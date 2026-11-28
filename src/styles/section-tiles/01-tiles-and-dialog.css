@@ -987,6 +987,17 @@
 
 }
 
+/* (THE SAME FAINT SYMBOL ON AN EMPTY CATEGORY'S OWN TILE (owner, 2026-11-28 23:52 UTC+2, phone round 8, point 19: "Compare the icons!"): the Resources dialog's
+   tile of a category that holds no card draws its symbol as the Resources tile's line does -- the faint ink, its lines alone (Symbols 11, emptySymbol) --
+   where it kept the card's hue.) */
+.section-tile-slot-empty .section-tile-title-symbol.symbol-mark {
+
+    --symbol-line-ink: var(--text-faint);
+
+    opacity: 0.55;
+
+}
+
 
 /* (WHERE THE CHAPTERS STAND SIDE BY SIDE, A DIALOG IS NO TALLER THAN ITS ROOM (owner, 2026-11-24 10:12 UTC+2: "Do not forget the margin is 12 px"): it ends 12px above
    the footer and its body scrolls; where the chapters stack, the page scrolls and the dialog keeps its tiles' height.) */
@@ -1064,20 +1075,10 @@
 
 /* (A DIALOG'S TILES TAKE THE ROOM UNDER THEM ON AN UPRIGHT PHONE (owner, 2026-11-28 23:33 UTC+2, phone round 8, point 20: one card on a big empty page, "spread
    the bullets to use the space, fewer ..."): two a row as before, each row half as tall again as the tiles are wide, so a tile shows its list (with its symbol,
-   where it has one) and more of its lines. The boxes that hold the grid follow the dialog's height (flex).) */
+   where it has one) and more of its lines. (Only the rows grow: the boxes around the grid keep their own layout.)) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    .section-tile-overlay .section-tile-dialog-body :is(*):has(.card-tile-grid):not(.card-tile-grid, .card-tile-grid *) {
-
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-
-    }
-
     .section-tile-overlay .section-tile-dialog-body .card-tile-grid.section-tiles {
-
-        flex: 1 1 auto;
 
         grid-template-rows: none;
         grid-auto-rows: calc(var(--section-tile-size) * 1.5);
@@ -1089,6 +1090,12 @@
 
         height: auto;
         min-height: var(--section-tile-size);
+
+    }
+
+    .section-tile-overlay .section-tile-dialog-body .card-tile-grid > :not(.section-tile-slot) {
+
+        align-self: start;
 
     }
 

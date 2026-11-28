@@ -161,6 +161,14 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         padding-top: var(--gap-12) !important;
     }
 
+    /* (THE LAYER'S OWN NAME ALONE BESIDE THE ARROW (owner, 2026-11-28, phone round 8, point 8: "Founders & Ownership ...AYA CHEN"; keep "1. Maya Chen" below): the
+       trail after the slash -- the founder, the category a dialog stands in -- is not written on a phone; the view under the title names it.) */
+    :root body [data-top-back] .dialog-heading-trail {
+
+        display: none;
+
+    }
+
     :root body [data-top-back] [data-top-title] {
         padding-left: calc(12px + var(--gap-12));
         margin-left: 0;

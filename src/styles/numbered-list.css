@@ -595,3 +595,46 @@
 
 }
 
+
+
+/* (A LINE'S PICKER OVER ITS WORDS ON A PHONE (owner, 2026-11-28, phone round 8, point 9: Skills, Expertise & Qualifications -- the skill's words broke mid-word in a
+   narrow column beside its type): where a numbered line ends with a picker, the picker takes the line's first row beside the number, the words the row under it,
+   both the line's whole width.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root:root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end {
+
+        grid-column: 2 / -1;
+        justify-self: stretch;
+        justify-content: stretch;
+
+        width: auto;
+        margin-left: 0;
+        grid-row: 1;
+
+    }
+
+    :root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end .option-picker,
+    :root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end .option-picker > .option-picker-trigger {
+
+        flex: 1 1 auto;
+
+        width: 100%;
+        max-width: none;
+
+    }
+
+    :root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-input {
+
+        grid-column: 2 / -1;
+        grid-row: 2;
+
+    }
+
+    :root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-number {
+
+        grid-row: 1;
+
+    }
+
+}
