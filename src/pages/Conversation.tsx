@@ -224,6 +224,11 @@ export default function Conversation() {
 
             const loadedSession = savedSession ?? interviewManager.create(system.id);
 
+            // (A System opened for the first time from its tile: its Introduction, whatever was saved -- SystemSelection, handleSystemSelection.)
+            if (location.state?.introduction === true) {
+                loadedSession.viewIntroduction();
+            }
+
             if (targetSectionNumber !== undefined) {
                 loadedSession.goToSection(targetSectionNumber - 1);
                 if (resume || openingField) {

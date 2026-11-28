@@ -454,7 +454,9 @@ export default function Landing() {
 
             {/* (RELOAD WITH THE OTHER BUTTONS OF THE LIST (owner, 2026-11-22 20:35 UTC+2: "Place the reload with the other similar buttons"): it refreshes the two
                 example Organisations of this list, then reloads the app.) */}
+            {/* (It glows in its blue while a new version waits (owner, 2026-11-28 19:34 UTC+2, round 7, point 1), as a missing answer glows in red: landing.css.) */}
             <AddButton
+                className={app.updateReady ? "organization-update-ready" : undefined}
                 aria-label="Reload the app and refresh the examples"
                 onClick={async () => { await refreshExampleOrganizations(); await AppInstallService.reload(); }}>
                 <svg className="organization-action-icon" viewBox="2 2 16 16" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3.5h-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -520,7 +522,7 @@ export default function Landing() {
 
         {/* (THE COPYRIGHT AND THE TWO LEGAL PAGES (owner, 2026-11-27 20:20 UTC+2: "In the app - yes do"): the notes' own line, its links the app's text links,
             opening the pages on the website.) */}
-        <p className="organization-hint">
+        <p className="organization-hint organization-legal">
             © 2026 North Stardust ·{" "}
             <TextLink as="a" href={TERMS_URL} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(TERMS_URL); }}>Terms</TextLink>
             {" "}·{" "}

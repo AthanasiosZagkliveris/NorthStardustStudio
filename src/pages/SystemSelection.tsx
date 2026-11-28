@@ -507,11 +507,21 @@ export default function SystemSelection() {
 
     function handleSystemSelection(system: FrameworkSystem) {
 
+        // (THE INTRODUCTION ONCE, THEN THE FIRST PAGE (owner, 2026-11-28 19:49 UTC+2, round 7, point 10: "When clicking 1st time on a system's tile, it should open its
+        // introduction page. After that, its first page"): the first press on a System's tile, for this Organisation, opens its Introduction; every press after it
+        // opens its first page. Remembered on this device, for each Organisation and System.)
+        const seenKey = "northstardust-intro-seen-" + (organizationId ?? "") + "-" + system.number;
+        let seen = false;
+        try {
+            seen = localStorage.getItem(seenKey) === "1";
+            localStorage.setItem(seenKey, "1");
+        } catch {
+            seen = false;
+        }
+
         navigate("/introduction", {
 
-            state: {
-                system
-            }
+            state: seen ? { system, targetSectionNumber: 1, resume: {} } : { system, introduction: true }
 
         });
 

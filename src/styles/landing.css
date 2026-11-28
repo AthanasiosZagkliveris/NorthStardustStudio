@@ -491,3 +491,52 @@
     flex: none;
 
 }
+
+/* (THE COPYRIGHT, TERMS AND PRIVACY AT THE PAGE'S FOOT (owner, 2026-11-28 19:35 UTC+2, round 7, point 2: "place the copyright, terms and privacy at the end of the page"):
+   the line stands at the window's foot, 12px above it (and above a phone's home bar), centred; the page keeps its room so nothing passes under it.) */
+.organization-legal {
+
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--gap-12) + env(safe-area-inset-bottom, 0px));
+
+    margin: 0;
+
+    text-align: center;
+
+}
+
+.landing {
+
+    padding-bottom: calc(4vh + 3em);
+
+}
+
+/* (THE RELOAD BUTTON GLOWS WHILE A NEW VERSION WAITS (owner, 2026-11-28 19:34 UTC+2, round 7, point 1: "glow the reload buttom in similar way to a tile/field that is
+   missing information. But in its blue colour"): the missing answer's glow (card-tile.css, card-incomplete-glow) in the button's own blue; steady where motion is
+   reduced.) */
+@keyframes organization-update-glow {
+
+    0%, 100% { box-shadow: 0 0 0 2px var(--line-primary), 0 0 6px 2px color-mix(in srgb, var(--bg-primary) 35%, transparent); }
+    50% { box-shadow: 0 0 0 2px var(--line-primary), 0 0 16px 6px color-mix(in srgb, var(--bg-primary) 85%, transparent); }
+
+}
+
+.organization-update-ready {
+
+    animation: organization-update-glow 1.4s ease-in-out infinite;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .organization-update-ready {
+
+        animation: none;
+
+        box-shadow: 0 0 0 2px var(--line-primary);
+
+    }
+
+}
