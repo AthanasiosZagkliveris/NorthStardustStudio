@@ -104,7 +104,31 @@ export function titleTopOf(node: HTMLElement, sample?: { current: { y: number; y
 function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => void }) {
     useLayoutEffect(() => {
         layer.setAttribute("data-top-back", "");
-        return () => layer.removeAttribute("data-top-back");
+        // (THE ARROW BESIDE THE LAYER'S TITLE (owner, 2026-11-28 23:33 UTC+2, phone round 8: "on mobiles, use only the symbol to the BACK button (hide the word), place
+        // the page/card's title next to the arrow, and align them properly to the page"): the layer's first title is marked (`data-top-title`, indented past the arrow in
+        // back-button.css) and its line measured into the layer (`--top-title-y`, `--top-title-h`), so the arrow stands on the title's line, centred on it.)
+        const title = layer.querySelector<HTMLElement>(":scope .floating-card-caption, :scope .business-foundation-subhead, :scope .field-group-title");
+        if (!title) {
+            return () => layer.removeAttribute("data-top-back");
+        }
+        title.setAttribute("data-top-title", "");
+        const measure = () => {
+            const box = layer.getBoundingClientRect();
+            const line = title.getBoundingClientRect();
+            layer.style.setProperty("--top-title-y", Math.round(line.top - box.top + layer.scrollTop) + "px");
+            layer.style.setProperty("--top-title-h", Math.round(line.height) + "px");
+        };
+        measure();
+        const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+        observer?.observe(title);
+        observer?.observe(layer);
+        return () => {
+            observer?.disconnect();
+            layer.removeAttribute("data-top-back");
+            title.removeAttribute("data-top-title");
+            layer.style.removeProperty("--top-title-y");
+            layer.style.removeProperty("--top-title-h");
+        };
     }, [layer]);
     return <BackButton className="back-link layer-top-back" onClick={onClick} />;
 }

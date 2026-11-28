@@ -70,6 +70,40 @@
 
 }
 
+/* (A FINGER MOVES NOTHING UNDER IT (owner, 2026-11-28 23:35 UTC+2, phone round 8, point 12: "I tap on the tiles, but they respond late, or after some times"): on a
+   screen with no pointer that hovers, a tap left the tile "hovered" -- grown and lifted, its growth running while the finger was still down -- and the tile under the
+   finger moved between the press and the release; a tile there keeps its size and place, its press answered at once (`touch-action: manipulation`: no wait for a
+   second tap to zoom).) */
+@media (hover: none) {
+
+    :root:root .section-tile-slot:hover,
+    :root:root .card-tile-slot:hover {
+
+        --tile-hover-scale: 1;
+
+        transform: none;
+
+        transition: none;
+
+    }
+
+    :root:root .section-tile-slot:hover > .section-tile,
+    :root:root .card-tile-slot:hover > .section-tile {
+
+        box-shadow: var(--box-inset);
+
+    }
+
+    :root .section-tile-slot,
+    :root .card-tile-slot,
+    :root .section-tile {
+
+        touch-action: manipulation;
+
+    }
+
+}
+
 /* A control whose focus came back after a CLICK (a mouse-opened card closed) draws no ring: the ring is the keyboard's. */
 [data-focus-quiet]:focus-visible {
 

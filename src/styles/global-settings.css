@@ -560,4 +560,109 @@
 
     }
 
+    /* (PHONE ROUND 8 (owner, 2026-11-28 23:13 to 23:14 UTC+2, points 1 to 3: "Check the drop down cell sizes. Adjust the columns. Check the vertical gaps"): a
+       list to pick from is the row's whole width under its label; the Channel Fee Table stands as one block a channel -- its name the row's width, its three
+       figures side by side under their headings, its note under them -- so nothing runs past the screen's edge; 12px between one setting and the next.) */
+    :root .settings-page .settings-field .option-picker,
+    :root .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
+
+        width:100%;
+
+    }
+
+    :root .settings-page .settings-table-wrap:has(> .settings-fee-table){
+
+        overflow:visible;
+
+    }
+
+    :root .settings-page .settings-fee-table,
+    :root .settings-page .settings-fee-table :is(thead, tbody){
+
+        display:block;
+
+        width:100%;
+
+    }
+
+    :root .settings-page .settings-fee-table colgroup{
+
+        display:none;
+
+    }
+
+    :root .settings-page .settings-fee-table tr{
+
+        display:grid;
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+        align-items:end;
+        gap:var(--gap-8) var(--gap-12);
+
+        padding-block:var(--gap-12);
+
+    }
+
+    :root .settings-page .settings-fee-table tr > :is(th, td):is(:first-child, :last-child){
+
+        grid-column:1 / -1;
+
+    }
+
+    :root .settings-page .settings-fee-table :is(th, td){
+
+        padding:0;
+
+        border:0;
+
+        text-align:left;
+
+    }
+
+    :root .settings-page .settings-fee-table tr{
+
+        border-bottom:1px solid var(--line-sheet);
+
+    }
+
+    /* (The title 24px under the header, as every page's on a phone; the page's sections 24px apart.) */
+    :root .review-page.settings-page{
+
+        padding-top:calc(var(--app-header-height, 64px) + var(--gap-24));
+
+    }
+
+    /* (The label's last word on the line's baseline, its "i" on the line's middle.) */
+    :root .settings-page .settings-label > .label-tail{
+
+        vertical-align:baseline;
+
+    }
+
+    :root .settings-page .settings-label > .label-tail > *{
+
+        vertical-align:middle;
+
+    }
+
+    :root .settings-page .settings-fee-table thead th{
+
+        font-size:var(--font-small);
+
+        white-space:normal;
+
+    }
+
+    :root .settings-page .settings-fee-table .settings-number,
+    :root .settings-page .settings-fee-table .settings-number.settings-percent{
+
+        width:100%;
+
+    }
+
+    :root .settings-page .settings-section > .settings-field + .settings-field{
+
+        margin-top:0;
+
+    }
+
 }

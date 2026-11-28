@@ -138,11 +138,19 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    foot keeps no second Back.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    /* (THE ARROW ALONE, BESIDE THE TITLE (owner, 2026-11-28 23:33 UTC+2, phone round 8: "on mobiles, use only the symbol to the BACK button (hide the word), place the
+       page/card's title next to the arrow, and align them properly to the page"): every Back on an upright phone shows its arrow alone (its name stays, aria-label); a
+       layer's Back stands on its first title's line, centred on it (CarouselArrows, LayerTopBack, measures it), the title indented past the arrow and left-aligned.) */
+    :root body .back-button.back-button .back-button-word {
+        display: none;
+    }
+
     :root body .back-button.back-button.back-button.layer-top-back {
         position: absolute;
-        inset: var(--gap-8) auto auto var(--gap-12);
+        inset: var(--top-title-y, var(--gap-12)) auto auto var(--gap-12);
         width: auto;
-        height: auto;
+        height: var(--top-title-h, var(--press-area, 44px));
+        padding: 0;
         translate: none;
         z-index: 2;
         white-space: nowrap;
@@ -150,7 +158,16 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     [data-top-back] {
         position: relative;
-        padding-top: calc(var(--press-area, 44px) + var(--gap-8)) !important;
+        padding-top: var(--gap-12) !important;
+    }
+
+    :root body [data-top-back] [data-top-title] {
+        padding-left: calc(12px + var(--gap-12));
+        margin-left: 0;
+        text-align: left;
+        justify-content: flex-start;
+        justify-self: start;
+        align-self: flex-start;
     }
 
     [data-top-back] .section-tile-dialog-foot .section-tile-back,

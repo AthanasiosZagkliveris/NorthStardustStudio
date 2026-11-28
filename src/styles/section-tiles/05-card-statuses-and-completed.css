@@ -576,6 +576,21 @@
 
 }
 
+/* (ITS "i" IN THE COMPLETED GREY TOO (owner, 2026-11-28 23:59 UTC+2, phone round 8, point 24: "At the completed floated cards, check the colours"): it still opens,
+   its ring and letter in the Completed line's ink (4.5:1 on the card's ground), on the card's ground; it kept the page's brown.) */
+:root .business-capability-activity-completed .info-note-button,
+:root .floating-card-item:has(.business-capability-activity-completed) .info-note-button {
+
+    --info-ink: var(--text-completed-ink);
+    --info-fill: var(--bg-completed-card);
+
+    border-color: var(--text-completed-ink) !important;
+
+    background: var(--bg-completed-card) !important;
+    color: var(--text-completed-ink) !important;
+
+}
+
 .business-capability-activity-completed input[type="checkbox"]:checked:not(.business-capability-done input) {
 
     background-color: var(--completed-dim);

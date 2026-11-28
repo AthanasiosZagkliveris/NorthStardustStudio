@@ -43,7 +43,7 @@ import FinancialPlanSettings from "../components/interview/editors/FinancialPlan
 import { STAGES, addMonthsIso, dayWords, stageEnds, stageOf, stageMessages, type StageKey } from "../framework/engine/BusinessStage";
 import { INFO as LEGAL_INFO } from "../components/interview/editors/legal/shared";
 import InfoNote from "../components/interview/fields/InfoNote";
-import FieldLabel from "../components/controls/FieldLabel";
+import FieldLabel, { LabelWords } from "../components/controls/FieldLabel";
 import { USEFUL_LIFE_MEANING, USEFUL_LIFE_SOURCES, usefulLifePoints } from "../framework/engine/UsefulLifeReferences";
 import { SOURCES } from "../framework/engine/Sources";
 
@@ -218,9 +218,10 @@ export default function GlobalSettings() {
         return (
             <div className="settings-field">
                 <span className="field-label settings-label">
-                    {label}
-                    {hint && <InfoNote label={label} points={[hint]} />}
-                    {note}
+                    <LabelWords text={label}>
+                        {hint && <InfoNote label={label} points={[hint]} />}
+                        {note}
+                    </LabelWords>
                 </span>
                 <span className="settings-control">
                     <NumberCell
@@ -331,8 +332,7 @@ export default function GlobalSettings() {
                     </h2>
                     <div className="settings-field">
                         <FieldLabel className="settings-label">
-                            Opening Date
-                            <InfoNote label="Opening Date" points={LEGAL_INFO.openingDate} />
+                            <LabelWords text="Opening Date"><InfoNote label="Opening Date" points={LEGAL_INFO.openingDate} /></LabelWords>
                         </FieldLabel>
                         <span className="settings-control"><span>{settings.openingDate === "" ? "Not set" : dayWords(settings.openingDate)}</span></span>
                         <span className="settings-hint">{settings.openingDate === "" ? "Set on the Organisation tile." : ""}</span>
