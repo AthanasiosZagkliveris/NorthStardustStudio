@@ -1382,7 +1382,9 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
    sides), evenly, as the page's own bullets in the band.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .carousel-rail.carousel-rail-tab .bullet-rail-list.bullet-rail-list {
+    /* (EVERY LAYER'S RAIL, A TAB OR NOT (owner, 2026-11-28 19:27 UTC+2, phone round 6, point 8: the Resources dialog's ninth dot cut at the band's right): its dots
+       share the room between the arrows, no fixed gap between them, so a long list fits as a short one does.) */
+    :root .carousel-rail .bullet-rail-list.bullet-rail-list {
 
         flex: none;
 
@@ -1391,8 +1393,15 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         max-width: none;
 
         justify-content: space-evenly;
+        gap: 0;
 
         margin-inline: 0;
+
+    }
+
+    :root .carousel-rail.carousel-rail.carousel-rail {
+
+        padding-inline: 0;
 
     }
 

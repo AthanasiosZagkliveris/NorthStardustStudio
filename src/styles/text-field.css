@@ -49,3 +49,17 @@ textarea:focus{
     box-shadow:0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 
 }
+
+/* (ON A PHONE AN OPEN ANSWER STARTS TWO LINES TALL (owner, 2026-11-28 19:15 UTC+2, phone round 6, point 2: "fix that on the root of the component. On mobiles the
+   default cell size for these open answer questions would be 2 rows"): every free-text box that answers more than a line -- not a one-line name or cell -- starts at
+   two lines, its padding and edge, and grows with its words (useAutoGrow); its desktop floor of 180px and its rows are a large screen's.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
+
+    textarea:not([rows="1"]){
+
+        min-height:0;
+        height:calc(2 * 1.6em + 2 * 15px + 2px);
+
+    }
+
+}

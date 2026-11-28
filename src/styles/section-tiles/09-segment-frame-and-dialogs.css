@@ -1146,3 +1146,18 @@
     }
 
 }
+
+/* (THE THEMES TWO A ROW ON A PHONE (owner, 2026-11-28 19:19 UTC+2, phone round 6, point 3: "On mobiles, when dialogue cards include tiles, place 2 per row"): as every
+   dialog's tiles there (TileGrid), each half the dialog less the 12px between them, so their titles and lines read whole.) */
+@media (max-width: 600px) {
+
+    :root .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
+    :root .strategy-period-themes .section-tiles {
+
+        --section-tile-size: calc((100cqw - var(--space-card)) / 2 - 0.01px);
+
+        grid-template-columns: repeat(2, var(--section-tile-size)) !important;
+
+    }
+
+}

@@ -1,6 +1,6 @@
 import { CSSProperties, ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { useVerticalAcross } from "../../../hooks/useVerticalLayout.ts";
+import { isPhone, useVerticalAcross } from "../../../hooks/useVerticalLayout.ts";
 
 import { TILE_GAP, pageTileSide, useTilesAcross } from "./CardTile.tsx";
 
@@ -28,7 +28,10 @@ export default function TileGrid({ label, className, columns, threeAcross = fals
     // (THE VERTICAL LAYOUT (owner, 2026-11-22 09:58 UTC+2: "Two a row on tablet, one on phone"): where the page's chapters stack, a dialog's tiles and boxes stand two a row,
     // one on a phone, each the share of the grid's width; the Strategy cards' three across and the Inventory's own grid keep theirs. Layout rules section 23.)
     const vertical = useVerticalAcross();
-    const verticalAcross = !threeAcross && !bare && vertical > 0 ? vertical : 0;
+    // (TWO A ROW IN EVERY DIALOG ON A PHONE (owner, 2026-11-28 19:19 UTC+2, phone round 6, point 3: "On mobiles, when dialogue cards include tiles, place 2 per row"): the
+    // Strategic Period's Themes too, whose three across cut every title on a 390px phone; elsewhere they keep their three.)
+    const phoneTwo = !bare && vertical === 2 && isPhone();
+    const verticalAcross = (!threeAcross || phoneTwo) && !bare && vertical > 0 ? vertical : 0;
     // (A DIALOG ON A TOUCH SCREEN KEEPS THREE ACROSS, FILLING ITS WIDTH (owner, 2026-11-26 17:04 UTC+2, the touch proposal; "keep 3 tiles per row", 2026-11-25): where the
     // page's tiles are too small for their names (under 180px, a tablet in landscape), the dialog takes at least 640px (dialogFrame) and its three tiles share it,
     // so a finger reads every title.)
@@ -37,7 +40,7 @@ export default function TileGrid({ label, className, columns, threeAcross = fals
         const node = grid.current;
         setTouchThree(!!node && !threeAcross && !bare && !fill && !verticalAcross && pageSide < 180 && node.closest(".section-tile-dialog") !== null && typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches);
     }, [threeAcross, bare, fill, verticalAcross, pageSide]);
-    const three = threeAcross || touchThree;
+    const three = (threeAcross && !phoneTwo) || touchThree;
     useLayoutEffect(() => {
         const node = grid.current;
         if (!(three || fill || verticalAcross) || !node) {

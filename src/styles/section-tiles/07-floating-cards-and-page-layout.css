@@ -2483,3 +2483,50 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (A PHONE'S FLOATING CARD IS THE SCREEN, IN ITS CARD'S COLOUR (owner, 2026-11-28 19:27 UTC+2, phone round 6, point 8: "Visit the floated cards, and check to
+   follow the current rules"): as a dialog (01-tiles-and-dialog.css), the card's layer runs from side to side and down to the window's foot on the card's own
+   ground, so its caption, the card and its "Recorded" note stand on one colour; the card draws no frame (section 23, "No frames on a phone"), and its last line
+   keeps its 12px and the footer's band under it.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .floating-card-host {
+
+        left: 0 !important;
+
+        box-sizing: border-box;
+        width: 100vw;
+        max-width: none !important;
+        min-height: calc(100vh - var(--app-header-height, 64px) - var(--gap-12));
+        padding-bottom: calc(var(--band-height, 48px) + var(--gap-12));
+
+        background: color-mix(in srgb, hsl(var(--floating-hue, var(--strategy-theme-hue, 0)) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+    }
+
+    :root .floating-card-host .floating-card-body > * {
+
+        border-color: transparent !important;
+        border-radius: 0 !important;
+
+        box-shadow: none !important;
+
+    }
+
+}
+
+/* (ONLY THE TILES HAVE COLOURS ON A PHONE'S PAGE (owner, 2026-11-28 19:21 and 19:22 UTC+2, phone round 6, points 5 and 6: "The inventory and completed tiles are out of
+   the chapters so, it needs another colour"; "Actually on mobile, only the tiles should have colours"): upright and sideways, the chapters, the page's ground, the
+   title's row and the Inventory and Completed row stand on the app's own page ground; the tiles keep their colours, the hairlines between the chapters stay, and a
+   dialog or a floating card keeps its own colour (19:23, "Dialogue should keep their colours"). It replaces the chapter's colour as the page's ground of
+   2026-11-27 14:14.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root:root .conversation-card :is(.business-foundation-input:has(.section-tiles-quad), .segment-chapter, .section-tiles-completed),
+    :root:root .capability-tiles > .capability-systems-frame {
+
+        background-color: var(--bg-page) !important;
+
+    }
+
+}

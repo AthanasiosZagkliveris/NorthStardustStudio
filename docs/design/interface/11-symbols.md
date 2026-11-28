@@ -211,6 +211,8 @@ A symbol stands for words that are kept for assistive technology (the line's wor
 
 ### 11.2 Colour: the card's own
 
+**An empty category's symbol is drawn empty** (owner, 2026-11-28 19:25 UTC+2: "Empty one should look empty"): a category that holds no card shows the same drawing with its lines alone -- every fill, solid or tint, taken out, and a tint with no line of its own not drawn (`emptySymbol`, `src/data/resourceIcons.ts`); a category that holds cards keeps its fills.
+
 A Resource symbol has **no colour of its own** (owner, 2026-11-26 21:30 UTC+2: "Their hue would change according to their card colour"): it follows the rule of section 8.1, as every symbol on a tile does. A Resources card has no `--tile-colour`, so the symbol takes its card's hue in the mark tone of the reading mode: Infrastructure's and the Offering's each their own, the Channel line's teal, an empty category's faint ink. Measured on the tiles of both examples (11.5), the line is 4.4:1 or more in every mode, above the 3:1 that WCAG 2.2, 1.4.11 asks of a graphic.
 
 ### 11.3 Sizes: eight drawings

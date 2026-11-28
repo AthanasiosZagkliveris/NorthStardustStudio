@@ -19,9 +19,42 @@ export function resourceIconName(category: string): string {
     return category.toLowerCase().replace(/&/g, " ").trim().split(/[^a-z0-9]+/).filter(Boolean).join("-");
 }
 
-/** The symbol of a Resource category, or undefined for a category of the founder's own. */
-export function getResourceIcon(category: string): string | undefined {
+/** The files' own drawings, for the empty symbol (below). */
+const iconTexts = import.meta.glob(
+    "../assets/resource-icons/*.svg",
+    {
+        eager: true,
+        query: "?raw",
+        import: "default"
+    }
+) as Record<string, string>;
+
+/**
+ * AN EMPTY CATEGORY'S SYMBOL IS DRAWN EMPTY (owner, 2026-11-28 19:25 UTC+2, phone round 6, point 7: "The icons do not follow the rules. Empty one should look
+ * empty"; Interface 11, section 11): the same drawing with its lines alone -- every fill (the solid parts and the 18% and 40% tints) taken out, a tint that has
+ * no line of its own not drawn --, so a category with no card reads as empty beside one that holds cards, which keeps its fills. Made once from the file itself.
+ */
+export function emptySymbol(svg: string): string {
+    return svg
+        .replace(/style="fill:currentColor;fill-opacity:\.(?:18|4);stroke:none"/g, 'style="display:none"')
+        .replace(/style="fill:currentColor(?:;fill-opacity:\.(?:18|4))?"/g, 'style="fill:none"');
+}
+
+const emptyIcons = new Map<string, string>();
+
+/** The symbol of a Resource category, or undefined for a category of the founder's own; `empty` for a category that holds no card (its lines alone). */
+export function getResourceIcon(category: string, empty = false): string | undefined {
     const name = resourceIconName(category);
     const found = Object.entries(iconFiles).find(([path]) => path.endsWith("/" + name + ".svg"));
-    return found?.[1];
+    if (!found || !empty) {
+        return found?.[1];
+    }
+    const text = Object.entries(iconTexts).find(([path]) => path.endsWith("/" + name + ".svg"))?.[1];
+    if (!text) {
+        return found[1];
+    }
+    if (!emptyIcons.has(name)) {
+        emptyIcons.set(name, "data:image/svg+xml;charset=utf-8," + encodeURIComponent(emptySymbol(text)));
+    }
+    return emptyIcons.get(name);
 }

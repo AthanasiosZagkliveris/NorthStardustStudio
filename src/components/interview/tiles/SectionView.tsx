@@ -69,7 +69,7 @@ function CategoryTile({
                 className: "section-tile-slot card-tile-slot" + (add ? " section-tile-slot-plus" : "") + (names.length === 0 ? " section-tile-slot-empty" : "") + (period ? " section-tile-slot-period" : "") + (alerts?.some(entry => entry && entry.length > 0) ? " card-tile-incomplete" : ""),
                 style: { transformOrigin: origin, ...(channel ? { "--strategy-theme-hue": CHANNEL_TILE_HUE } : {}) } as CSSProperties
             }}
-            face={<TileFace title={title} empty={names.length === 0} glyph={false} symbol={getResourceIcon(plainTitle(title))} />}
+            face={<TileFace title={title} empty={names.length === 0} glyph={false} symbol={getResourceIcon(plainTitle(title), names.length === 0)} />}
                 className={"section-tile section-tile-category" + (channel ? " section-tile-channel" : "")}
                 data-opens=""
                 data-anchor={anchor ?? "category-" + id}

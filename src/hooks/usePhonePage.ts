@@ -30,18 +30,13 @@ export function usePhonePage(): void {
                 root.style.removeProperty("--phone-ground-foot");
                 return;
             }
-            const grounds = [...document.querySelectorAll<HTMLElement>(CHAPTERS)]
-                .filter(chapter => chapter.offsetWidth > 0)
-                .sort((one, other) => one.getBoundingClientRect().top - other.getBoundingClientRect().top)
-                .map(chapter => getComputedStyle(chapter).backgroundColor)
-                .filter(colour => !clear(colour));
-            if (grounds.length === 0) {
-                root.style.removeProperty("--phone-ground-top");
-                root.style.removeProperty("--phone-ground-foot");
-                return;
-            }
-            root.style.setProperty("--phone-ground-top", grounds[0]);
-            root.style.setProperty("--phone-ground-foot", grounds[grounds.length - 1]);
+            // (ONLY THE TILES HAVE COLOURS ON A PHONE'S PAGE (owner, 2026-11-28 19:22 UTC+2, phone round 6, point 6: "Actually on mobile, only the tiles should have
+            // colours"): the page's ground stays the app's own -- the chapters' colours are no longer the page's (07-floating-cards-and-page-layout.css); a dialog
+            // and a floating card keep theirs (19:23: "Dialogue should keep their colours").)
+            root.style.removeProperty("--phone-ground-top");
+            root.style.removeProperty("--phone-ground-foot");
+            void CHAPTERS;
+            void clear;
             // (SIDEWAYS, THE ARROWS AND BACK ON THE TILES' EDGES (owner, 2026-11-28, phone round 5, points 16 and 21): where the first row of master tiles starts
             // and the last ends, from the window's top and foot -- the rail's "▲" and "▼" and Back stand on them (07-floating-cards-and-page-layout.css).)
             const tiles = [...document.querySelectorAll<HTMLElement>(".section-tiles-quad .section-tile, .capability-systems-frame .section-tile")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
