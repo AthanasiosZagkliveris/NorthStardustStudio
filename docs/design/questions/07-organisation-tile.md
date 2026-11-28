@@ -1,6 +1,6 @@
 # 7. The Organisation tile: every field and option, as built
 
-Status: **specification**, written 2026-11-01, updated 2026-11-21. Every field of the Organisation tile (Identity System, page 1, the tile before Early Positioning) in the order it is asked, with its control, when it is asked, its options, what its "i" says and what it connects to.
+Status: **specification**, written 2026-11-01. Every field of the Organisation tile (Identity System, page 1, the tile before Early Positioning) in the order it is asked, with its control, when it is asked, its options, what its "i" says and what it connects to.
 
 Related: Questions 8 (Early Positioning, the next tile, in the same form), Questions 12 (the Segment's questions), Questions 2 (8.5 the tile as designed; 8.2a the stage, the Opening Date and the key dates), Research 3 (the countries, the activity cascade and the codes), Questions 4 (the first version: six countries and Other), `src/components/interview/editors/legal/`.
 

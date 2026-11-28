@@ -1,6 +1,6 @@
 # 11. The symbols of the Capabilities, the Systems and the Resources
 
-Status: **current design**, written 2026-11-26, updated 2026-11-27 (the sizes by room and the hover tile, 1 and 11.1; the file names, 9). The 39 symbols of the app (6 Capabilities, 24 Systems, 9 Resource categories): how they are drawn, their sizes, lines, corners, tints, gaps and colours, the drawing each one uses at each size, and the files the app reads. Sections 1 to 10 hold for all 39; section 11 adds what is particular to the Resources. The names follow the owner's renaming of 2026-11-26 (Value Delivery, Information, Organisation, Communication, Performance; Product, Data, Analytics), and so do the eight file names (2026-11-27; the download set of 10.2 keeps the old names until it is written out again).
+Status: **current design**, written 2026-11-26. The 39 symbols of the app (6 Capabilities, 24 Systems, 9 Resource categories): how they are drawn, their sizes, lines, corners, tints, gaps and colours, the drawing each one uses at each size, and the files the app reads. Sections 1 to 10 hold for all 39; section 11 adds what is particular to the Resources. The names follow the owner's renaming of 2026-11-26 (Value Delivery, Information, Organisation, Communication, Performance; Product, Data, Analytics), and so do the eight file names (2026-11-27; the download set of 10.2 keeps the old names until it is written out again).
 
 Related: Interface 1 (shared components), layout-rules (`ai/09-layout-rules.md`, sections 8 and 9: the symbol under a tile's title), Records 1 (the log).
 

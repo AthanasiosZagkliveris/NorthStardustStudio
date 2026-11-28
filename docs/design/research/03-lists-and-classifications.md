@@ -1,6 +1,6 @@
 # 3. Lists and classifications: the countries, the shared lists, the industries and the codes
 
-Status: **proposal**, written 2026-10-29, updated 2026-11-21; parts are built (as Questions 2, from which this is section 5, split off on 2026-10-29; the sub-section numbers are unchanged, so "5.7" is still 5.7). Where the first published version differs, Questions 4 governs: the six countries and Other, with the four generic legal forms for Other; everything for more countries is a future feature (Questions 4).
+Status: **proposal**, written 2026-10-29; parts are built (as Questions 2, from which this is section 5, split off on 2026-10-29; the sub-section numbers are unchanged, so "5.7" is still 5.7). Where the first published version differs, Questions 4 governs: the six countries and Other, with the four generic legal forms for Other; everything for more countries is a future feature (Questions 4).
 
 > **First published version:** for a country other than the six, the legal form is one of the four generic forms and the activity and its code are typed; the ISIC cascade described below stays in the code and the data files as a future feature (Questions 4, item 4). The Organisation tile as built is Questions 7.
 

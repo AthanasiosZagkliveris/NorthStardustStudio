@@ -1,6 +1,6 @@
 # 15. The Value Proposition tile: the draft and the open items, as built in part
 
-Status: **specification**, written 2026-11-03, updated 2026-11-21. The Value Proposition tile (Business System, page 1): what it asks, the draft sentence it writes in, and the open items it lists, with what each reads. The text is built; the draft and the open items are **built** (owner, 2026-11-07: "Update the Value Proposition and Offering card according to their docs"; `OfferingQuestions.ts`), with what is not yet built named in each section.
+Status: **specification**, written 2026-11-03. The Value Proposition tile (Business System, page 1): what it asks, the draft sentence it writes in, and the open items it lists, with what each reads. The text is built; the draft and the open items are **built** (owner, 2026-11-07: "Update the Value Proposition and Offering card according to their docs"; `OfferingQuestions.ts`), with what is not yet built named in each section.
 
 Related: Questions 12 (the Segment), Questions 13 (the Profile: the needs, goals, frustrations and worries), Questions 8 (Positioning: the purpose; the differentiation and the outcomes it held until 2026-11-08), Questions 14 (K14, the Segment's Differentiation), Questions 14 (the Competitor: K8 and K10), Questions 16 (the Offering: O1, O4, O8 and the needs addressed), Research 3 (the value crosswalk, 5.2a), Questions 2 (6.7 and 8.2, the design this refines).
 

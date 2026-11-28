@@ -1,6 +1,6 @@
 # User guide: the app's tools and the Foundation
 
-Status: **playbook**, written 2026-11-09, updated 2026-11-23. How a founder uses the app, step by step: the Organisations screen, the tools (Workbook, Notes, Search, Settings, Focus, the reading modes, the Calendar) and the Foundation with its Identity System and Business System.
+Status: **playbook**, written 2026-11-09. How a founder uses the app, step by step: the Organisations screen, the tools (Workbook, Notes, Search, Settings, Focus, the reading modes, the Calendar) and the Foundation with its Identity System and Business System.
 
 Related: `app/01-contents.md` (the map of the app, for the team), `app/02-index.md` (every place in the app), `app/03-glossary.md` (the terms). The app's own help is the "i" beside a title or a question: it says what the question is for and how to answer it.
 

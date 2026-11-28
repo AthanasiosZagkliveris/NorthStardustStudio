@@ -1,6 +1,6 @@
 # Settings — the screens and choices that set how the app works
 
-Status: **specification**, written 2026-11-20, updated 2026-11-21 (the Global Settings screen, `global-settings.md` until 2026-11-21, is below). What a founder sets outside the Systems' questions: the **Global Settings** screen, and the two tools that set how the app is read, the **reading mode** and **Focus**. All three are in the header's **Menu** (layout rules, section 6, the Menu; owner, 2026-11-21 23:44 UTC+2: "Include the Reading Mode"; 2026-11-21 03:40: the reading mode is **Appearance**). Each is the one owner of what it sets; the figures and rules behind them are in the documents linked.
+Status: **specification**, written 2026-11-20. What a founder sets outside the Systems' questions: the **Global Settings** screen, and the two tools that set how the app is read, the **reading mode** and **Focus**. All three are in the header's **Menu** (layout rules, section 6, the Menu; owner, 2026-11-21 23:44 UTC+2: "Include the Reading Mode"; 2026-11-21 03:40: the reading mode is **Appearance**). Each is the one owner of what it sets; the figures and rules behind them are in the documents linked.
 
 | Setting | Where | Specification | Built by |
 |---|---|---|---|

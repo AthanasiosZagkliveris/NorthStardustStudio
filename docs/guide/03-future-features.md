@@ -1,6 +1,6 @@
 # 3. Future features: ideas for after Version 1
 
-Status: **proposal**, written 2026-11-21 (as part 5 of Guide 2), updated 2026-11-27 (its own document; owner, 2026-11-27 03:27 UTC+2: "lets divide them into 2 docs 1. future features will have ideas for features after version 1 (still working to complete the Beta). 2. To do list, are any features or changes for the Beta or Version 1"). Every idea the app may take up **after Version 1**: nothing here is scheduled. The work for the Beta and Version 1 is the to-do list (Records 2). An idea leaves this document for Records 2 when the owner moves it into the Beta or Version 1, and the log records it; a built idea is marked built in its row and recorded in the log.
+Status: **proposal**, written 2026-11-21 (as part 5 of Guide 2). Every idea the app may take up **after Version 1**: nothing here is scheduled. The work for the Beta and Version 1 is the to-do list (Records 2). An idea leaves this document for Records 2 when the owner moves it into the Beta or Version 1, and the log records it; a built idea is marked built in its row and recorded in the log.
 
 Related: Records 2 (the to-do list: the Beta and Version 1), Questions 4 (what the first published version contains), Guide 2 (the app as it is), Research 8 (the Beta questionnaire, which measures what founders want).
 

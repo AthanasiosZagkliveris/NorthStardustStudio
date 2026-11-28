@@ -1,6 +1,6 @@
 # 9. Kinds of app and what each system requires
 
-Status: **research**, written 2026-11-27, updated 2026-11-27. The kinds of app that exist, what each operating system and store requires of an app, and which of them fit Tiles for the Beta and Version 1. Asked by the owner on 2026-11-27 (14:43 UTC+2): "Understand the app's needs and purpose … Do online research about what kind of apps exists, what they require as an app, per system … Develop a well structured and detailed document."
+Status: **research**, written 2026-11-27. The kinds of app that exist, what each operating system and store requires of an app, and which of them fit Tiles for the Beta and Version 1. Asked by the owner on 2026-11-27 (14:43 UTC+2): "Understand the app's needs and purpose … Do online research about what kind of apps exists, what they require as an app, per system … Develop a well structured and detailed document."
 
 Related: Records 2, section 5.15 (the decision of 2026-11-27, "All!": an installable web app, store apps through Tauri, the desktop app); Guide 2 (what the app is); Guide 3, section 6 (the local-first roadmap).
 

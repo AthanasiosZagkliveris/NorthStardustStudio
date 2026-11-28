@@ -1,6 +1,6 @@
 # AI collaboration rules
 
-Status: **rules**, written 2026-08-02, updated 2026-11-19. The standing rules for any AI assistant working on this project, and how its work flows.
+Status: **rules**, written 2026-08-02. The standing rules for any AI assistant working on this project, and how its work flows.
 
 Standing rules for any AI assistant working on this project. They come from explicit instruction by the owner, not from inference: treat them as binding, not as defaults to weigh against convenience.
 

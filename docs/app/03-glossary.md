@@ -1,6 +1,6 @@
 # Glossary
 
-Status: **reference**, written 2026-08-02, updated 2026-11-27 (every term checked against its owner document and the code on 2026-11-02; the Glossary entry on 2026-11-09; the reading mode and the Review, Calendar and Notes on 2026-11-27). Covers the framework, the app, the questionnaire and the first version, and the documents.
+Status: **reference**, written 2026-08-02. Covers the framework, the app, the questionnaire and the first version, and the documents.
 
 One-line definitions, so that terminology is the same in every document and Skill; each term has one owner document, where the full explanation is. A name without a folder is a file in `docs/ai/`; "Questions 2" is the document numbered 28 in `docs/README.md`.
 

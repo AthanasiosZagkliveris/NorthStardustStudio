@@ -1,6 +1,6 @@
 # Overview of the app: its guide and its specifications
 
-Status: **reference**, written 2026-11-21, updated 2026-11-27 (its parts 5 and 6, the future features and their sources, are Guide 3 since 2026-11-27). It describes the app as it is and points to the one document that owns each fact. The future features are Guide 3; the to-do list for the Beta and Version 1 is Records 2. Asked by the owner on 2026-11-21 00:56 UTC+2: "create a new document with the app's guide and specs and its future features … Do online research and check what extra features the app needs now, or it could have in the future".
+Status: **reference**, written 2026-11-21. It describes the app as it is and points to the one document that owns each fact. The future features are Guide 3; the to-do list for the Beta and Version 1 is Records 2. Asked by the owner on 2026-11-21 00:56 UTC+2: "create a new document with the app's guide and specs and its future features … Do online research and check what extra features the app needs now, or it could have in the future".
 
 ## Contents
 

@@ -223,7 +223,7 @@ const CHAPTERS = [
 ];
 const idx = `# The documents of NorthStardustStudio
 
-Status: **index**, updated ${new Date().toISOString().slice(0, 10)}. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written ${new Date().toISOString().slice(0, 10)}. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -265,7 +265,7 @@ console.log("docs/README.md written");
         const runs = nums.reduce((all, n) => (all.length && all[all.length - 1][1] === n - 1 ? all[all.length - 1][1] = n : all.push([n, n]), all), []).map(([a, b]) => a === b ? String(a) : b === a + 1 ? a + ", " + b : a + " to " + b);
         const scope = CHAPTERS.find(([heading]) => heading.includes("`design/" + name + "/`"))[1];
         const text = ["# " + title + " (" + name[0].toUpperCase() + name.slice(1) + " " + (runs.length > 1 ? runs.slice(0, -1).join(", ") + " and " + runs[runs.length - 1] : runs[0]) + ")", "",
-            "Status: **index**, updated " + new Date().toISOString().slice(0, 10) + ". Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.", "",
+            "Status: **index**, written " + new Date().toISOString().slice(0, 10) + ". Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.", "",
             scope, "",
             "The standard for these documents is [the standard of the documents](../../standard.md); the contents of all the documents are [README.md](../../README.md) and the alphabetical index is [index.md](../../index.md).", "",
             "| Document | Kind | What it holds | Updated |", "|---|---|---|---|", ...list.map(rowIn), ""].join("\n");
@@ -282,7 +282,7 @@ const TOPICS = [["Accessibility (user needs)", [["Research 5 section 3", "design
     const missing = TOPICS.flatMap(([, refs]) => refs.map(r => r[1])).filter(f => !existsSync(R + "docs/" + f));
     if (missing.length) { console.error("index.md: missing files " + [...new Set(missing)].join(", ")); process.exit(1); }
     const sorted = [...TOPICS].sort((x, y) => x[0].localeCompare(y[0]));
-    const out = ["# Index of the documents", "", "Status: **index**, updated " + new Date().toISOString().slice(0, 10) + ", written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).", ""];
+    const out = ["# Index of the documents", "", "Status: **index**, written " + new Date().toISOString().slice(0, 10) + ", written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).", ""];
     let letter = "";
     for (const [topic, refs] of sorted) {
         const l = topic[0].toUpperCase();

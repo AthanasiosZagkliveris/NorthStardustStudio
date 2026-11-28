@@ -1,6 +1,6 @@
 # 13. Organising the documents and the code
 
-Status: **research**, written 2026-11-28, updated 2026-11-28. The practices most recommended for organising files, documents and code, the list of ideas they give, and each idea checked against `docs/` and `src/`: what already holds, what was applied on 2026-11-28 and what waits for the owner. Asked by the owner on 2026-11-28 (16:34 UTC+2): "Do online research about best way and practices for organising files and documents. Make a list, and check what could work on the docs folders and files. The idea is to make them well organised, structured and explained, clear, and simple ... Do the same for the code."
+Status: **research**, written 2026-11-28. The practices most recommended for organising files, documents and code, the list of ideas they give, and each idea checked against `docs/` and `src/`: what already holds, what was applied on 2026-11-28 and what waits for the owner. Asked by the owner on 2026-11-28 (16:34 UTC+2): "Do online research about best way and practices for organising files and documents. Make a list, and check what could work on the docs folders and files. The idea is to make them well organised, structured and explained, clear, and simple ... Do the same for the code."
 
 Related: the standard of the documents (`standard.md`), the index (`README.md`), AI 4 (the code map), AI 5 (the folder plan), Research 12 (the speed round of the same day).
 
@@ -10,7 +10,7 @@ Related: the standard of the documents (`standard.md`), the index (`README.md`),
 2. [The list for the documents](#2-the-list-for-the-documents)
 3. [The list for the code](#3-the-list-for-the-code)
 4. [How the documents and the code were read](#4-how-the-documents-and-the-code-were-read)
-5. [What waits for the owner](#5-what-waits-for-the-owner)
+5. [What the owner decided](#5-what-the-owner-decided)
 6. [Sources](#6-sources)
 
 ## 1. What the sources say
@@ -49,7 +49,7 @@ Each idea, what `docs/` does today, and what was done. "Holds" means the practic
 | D10 | Shallow folders | P7 | Holds: at most three levels below `docs/` (`docs/design/questions/`). | Nothing to do. |
 | D11 | Plain, front-loaded writing | P6 | Holds: the standard, section 3. The research chapter's sentence in the index had lost its commas. | Its sentence written again, with Research 13. |
 | D12 | Archive on a written rule | P9 | Holds: old log rows move to `archive/log/` by date; a finished proposal moves to `archive/proposals/`. | Nothing to do. |
-| D13 | The date of the last change in one place | P4, P5 | Two dates say when a document changed: the "updated" date of its status line (written by hand) and the index's Updated column (the date of its last commit). They differ in about half of the documents (63 of 119 on 2026-11-28). | Left for the owner (section 5, item 1). |
+| D13 | The date of the last change in one place | P4, P5 | Two dates say when a document changed: the "updated" date of its status line (written by hand) and the index's Updated column (the date of its last commit). They differed in about half of the documents (63 of 119 on 2026-11-28). | Decided by the owner on 2026-11-28 ("Do as you recommend"): the status line keeps the date the document was written, and the index's Updated column is the one date of the last change (the standard, section 2, item 2). |
 
 ## 3. The list for the code
 
@@ -60,17 +60,17 @@ Each idea, what `docs/` does today, and what was done. "Holds" means the practic
 | C3 | No export that nothing imports | P11 | 292 functions, constants and types (in 117 files) are exported and read only inside their own file; an export says "used elsewhere", so a reader looks for a second user that is absent. | The `export` taken off each of them; the type check proves the app is unchanged. |
 | C4 | A map of the code that names every folder | P2, P5 | Holds: AI 4 gives one line to each folder or group of folders, with the rules for a new file. | Nothing to do. |
 | C5 | The documents' rules checked by the code | P5 | `docs:standard` checks the head, the numbers, the links and the anchors. It left two rules of the standard unchecked: every document is in the index (D4), and a long document opens with its contents (D5). | Both added to `docs:standard`. |
-| C6 | Leftovers out of the project | P5, P9 | The owner's `delete/` folder holds 862 files (406 MB) waiting to be deleted by the owner. | Left for the owner (section 5, item 2). |
+| C6 | Leftovers out of the project | P5, P9 | The owner's `delete/` folder held 2,226 files (406 MB) of leftovers. | Deleted on 2026-11-28 by the owner's word ("you can delete"). |
 
 ## 4. How the documents and the code were read
 
 - **The documents:** all 118 Markdown files of `docs/` were read by a scan (title, status line, kind, both dates, sections, contents list, the citations by number, the `Related:` lines, every path in backticks, the contrast words of the voice rule) and every written document's head and `Related:` line was read in full. The standard, the index, the subject index, the AI map, AI 4 and AI 5 were read whole. The generated documents and the logs were read by the scan only: they are written by scripts or hold history.
 - **The code:** all 904 files of `src` were read by two scans: one for files nothing imports, one for exports nothing imports (each export's name looked for in every other file of `src` and `tools`). `tools/` was checked against AI 4 and AI 5.
 
-## 5. What waits for the owner
+## 5. What the owner decided
 
-1. **One date for the last change (D13).** Recommended: the status line keeps the date the document was written, and the index's Updated column (from git) is the one date of the last change; the "updated" date then leaves the status lines. A smaller step: keep both, and correct the ones that differ. **[D]**
-2. **The `delete/` folder (C6):** 406 MB of leftovers, to delete when convenient.
+1. **One date for the last change (D13):** the status line keeps the date the document was written; the index's Updated column (from git) is the one date of the last change (owner, 2026-11-28 17:26 UTC+2: "Do as you recommend").
+2. **The `delete/` folder (C6):** deleted (owner, the same message: "you can delete").
 
 ## 6. Sources
 

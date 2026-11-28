@@ -1,6 +1,6 @@
 # 2. Brand System — the page
 
-Status: **current design**, written 2026-11-20, updated 2026-11-21. The Brand System's one page: its two chapters, their tiles, what each asks, what it reads and writes, and the rules it follows. The questions are Questions 11's; the tile and card layout is the rulebook's (`ai/09-layout-rules.md`); this file names them and does not repeat them.
+Status: **current design**, written 2026-11-20. The Brand System's one page: its two chapters, their tiles, what each asks, what it reads and writes, and the rules it follows. The questions are Questions 11's; the tile and card layout is the rulebook's (`ai/09-layout-rules.md`); this file names them and does not repeat them.
 
 > **Keep this document true:** whoever changes a tile, a question, a draft or a read of this page changes this file in the same commit and writes the change in the log (`design/records/01-log.md`).
 

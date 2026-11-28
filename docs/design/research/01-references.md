@@ -1,6 +1,6 @@
 # 1. References
 
-Status: **reference**, written 2026-10-14, updated 2026-11-21 (checked against `src/framework/engine/Sources.ts`; the app's references written in the Harvard style, 2.1 and 2.2). Every decision in the app and in these documents should rest on a reference. This document holds the rule for what counts as a reference, the references the app itself shows, the references used in the research and analysis, and (section 2.7) the sources for the questionnaire. The sources for the positioning lists of Research 5 are in Research 6 (`06-positioning-sources.md`) and are not repeated here.
+Status: **reference**, written 2026-10-14. Every decision in the app and in these documents should rest on a reference. This document holds the rule for what counts as a reference, the references the app itself shows, the references used in the research and analysis, and (section 2.7) the sources for the questionnaire. The sources for the positioning lists of Research 5 are in Research 6 (`06-positioning-sources.md`) and are not repeated here.
 
 ## Contents
 

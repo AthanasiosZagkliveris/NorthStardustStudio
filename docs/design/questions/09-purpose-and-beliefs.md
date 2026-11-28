@@ -1,6 +1,6 @@
 # 9. Purpose & Beliefs: the six texts and their questions
 
-Status: **specification**, written 2026-11-09, updated 2026-11-21. How the Identity System's six texts (Mission, Vision, Values, Principles, Philosophy, Manifesto) become one chapter, "Purpose & Beliefs", of three pair tiles, and, for each text, the guiding questions, the control, the length, the "i" and the connections. **Built 2026-11-09** as the owner decided (section 6): the chapter, its three pair tiles, the page name and the "i" of the six texts; the saved keys stay as they are. Not built: the Positioning note beside the Mission (section 6, 7) and the codes in the register (section 5).
+Status: **specification**, written 2026-11-09. How the Identity System's six texts (Mission, Vision, Values, Principles, Philosophy, Manifesto) become one chapter, "Purpose & Beliefs", of three pair tiles, and, for each text, the guiding questions, the control, the length, the "i" and the connections. **Built 2026-11-09** as the owner decided (section 6): the chapter, its three pair tiles, the page name and the "i" of the six texts; the saved keys stay as they are. Not built: the Positioning note beside the Mission (section 6, 7) and the codes in the register (section 5).
 
 Related: Questions 1, section 11 (the form of a tile document), Interface 10 (what an "i" says), Questions 2 (4.1, the wording rules; 8.1, the page as built; 8.6a, the Review), Questions 8 (Positioning, which comes before), Questions 6 (the questions register and the code rule), Research 1 (the source rule).
 

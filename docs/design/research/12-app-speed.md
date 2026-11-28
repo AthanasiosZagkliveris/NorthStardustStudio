@@ -1,6 +1,6 @@
 # 12. How fast the app answers, and how to make it faster
 
-Status: **research**, written 2026-11-28, updated 2026-11-28. The speed targets apps are held to, the tools most used to check them, the ways recommended to make a web app faster, and what was done in Tiles with the measures before and after. Asked by the owner on 2026-11-28 (14:29 UTC+2): "Do online research regarding the most common, and the best speed, check apps how they fast they work ... the best ways to make it faster ... Document them, and do any change, optimisation to improve the speed (stylesheets included)."
+Status: **research**, written 2026-11-28. The speed targets apps are held to, the tools most used to check them, the ways recommended to make a web app faster, and what was done in Tiles with the measures before and after. Asked by the owner on 2026-11-28 (14:29 UTC+2): "Do online research regarding the most common, and the best speed, check apps how they fast they work ... the best ways to make it faster ... Document them, and do any change, optimisation to improve the speed (stylesheets included)."
 
 Related: the log, 2026-11-28 (the speed round and the stylesheet speed-up); AI 3, "How fast it answers" (`npm run check:speed`); AI 6, "Measure on change, not on render".
 

@@ -1,6 +1,6 @@
 # Review: how a screen is judged, and the checklist to tick
 
-Status: **rules**, written 2026-10-20, updated 2026-11-21. The standard a screen is judged by, how each criterion is measured, the form of a review report (sections 1 to 12), and the checklist to tick before saying done (section 13; it was `review-checklist.md` until 2026-11-21).
+Status: **rules**, written 2026-10-20. The standard a screen is judged by, how each criterion is measured, the form of a review report (sections 1 to 12), and the checklist to tick before saying done (section 13; it was `review-checklist.md` until 2026-11-21).
 
 This document is the standard a table, a tile, a card, a floating card, a dialog, a pop-up window, a page or a control is judged by. Section 13 is the short list to tick; sections 1 to 12 are the reference behind it: for each criterion, the standard, where the standard comes from, how to measure it and what counts as a failure. A review that does not name its criteria, measure them and report them is not a review.
 
