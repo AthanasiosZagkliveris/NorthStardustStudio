@@ -172,7 +172,8 @@ describe("the Business stages of the Global Settings", () => {
         // (Start and End: the Opening Date is where Planning ends and Launching starts; Managing runs from 12 months after it to 24.)
         expect(within(rows[0]).getAllByRole("cell").slice(0, 2).map(cell => cell.textContent)).toEqual(["1 Oct 1999", "1 Jan 2000"]);
         expect(within(rows[2]).getAllByRole("cell").slice(0, 2).map(cell => cell.textContent)).toEqual(["1 Jan 2001", "1 Jan 2002"]);
-        expect(screen.getByText("Opening Date")).toBeTruthy();
+        // (The label's last word stands with its "i" (LabelWords): the label is read whole.)
+        expect(screen.getAllByText((_, node) => node?.classList.contains("settings-label") === true && node.textContent?.startsWith("Opening Date") === true).length).toBe(1);
         expect(screen.getByRole("button", { name: "Business stages: what this means" })).toBeTruthy();
     });
 

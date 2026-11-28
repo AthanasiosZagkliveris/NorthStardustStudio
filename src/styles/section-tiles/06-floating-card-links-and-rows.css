@@ -504,6 +504,14 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
+/* (ITS ROW KEEPS THE LINE'S ROOM UNDER IT (owner, 2026-11-28, phone round 8, point 21: on a phone the ADD CARD box stood over "FROM 04/01/2025"): a grid whose tiles
+   carry their dates keeps, under each row, the line's 6px, its height and the grid's own gap, so the next row starts under the dates.) */
+:root .card-tile-grid.section-tiles:has(> .section-tile-slot-period) {
+
+    row-gap: calc(var(--space-card, 12px) + var(--gap-6) + var(--font-small) * 1.5);
+
+}
+
 /* THE CARD NUMBER AND THE CARD NAME on one centre line: a name shown as text (a founder's, a card made by a channel or a resource) is as tall as a line, the number's
    box as tall as a name box, so the text is centred in the head's row, as the name box is. */
 .strategy-box-head > :is(.strategy-name-static, .business-capability-child-name) {

@@ -187,6 +187,51 @@ function pinBarNames(roadmap: HTMLElement) {
  * live from the other two pages, so a change made there shows up
  * here without anything having to be kept in step.
  */
+/**
+ * THE ROADMAP SIDEWAYS ON A PHONE (owner, 2026-11-28 23:43 UTC+2, phone round 8, point 16: "On mobile, the road map should always been displayed at sidewords"):
+ * a timeline needs the long side of the screen. On an upright phone the Roadmap asks the browser to turn the screen (full screen, the orientation held to
+ * landscape: Android's Chrome allows it); where the browser refuses, the page is marked (`data-roadmap-sideways`) and the stylesheet turns the Roadmap's layer
+ * a quarter turn instead (strategy.css). Both are given back when the Roadmap closes.
+ */
+function useSidewaysOnPhone() {
+
+    useEffect(() => {
+
+        const upright = typeof window !== "undefined" && window.matchMedia?.("(max-width: 600px) and (orientation: portrait)").matches === true;
+        if (!upright) {
+            return;
+        }
+        const root = document.documentElement;
+        root.setAttribute("data-roadmap-sideways", "");
+        let wentFull = false;
+        let locked = false;
+        const orientation = screen.orientation as (ScreenOrientation & { lock?: (to: string) => Promise<void> }) | undefined;
+        if (root.requestFullscreen && orientation?.lock && !document.fullscreenElement) {
+            root.requestFullscreen({ navigationUI: "hide" })
+                .then(() => {
+                    wentFull = true;
+                    return orientation.lock?.("landscape");
+                })
+                .then(() => {
+                    locked = true;
+                })
+                .catch(() => undefined);
+        }
+
+        return () => {
+            root.removeAttribute("data-roadmap-sideways");
+            if (locked) {
+                orientation?.unlock?.();
+            }
+            if (wentFull && document.fullscreenElement) {
+                document.exitFullscreen?.().catch(() => undefined);
+            }
+        };
+
+    }, []);
+
+}
+
 export default function StrategicRoadmapEditor({
 
     foundation,
@@ -194,6 +239,8 @@ export default function StrategicRoadmapEditor({
     period
 
 }: StrategicRoadmapEditorProps) {
+
+    useSidewaysOnPhone();
 
     // Which Objectives have their Initiatives showing. Any number
     // at once: comparing what two Objectives are actually made of

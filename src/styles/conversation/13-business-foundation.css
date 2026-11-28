@@ -1626,3 +1626,44 @@
     display:none;
 
 }
+
+
+/* (THE NEEDS SIDE BY SIDE ON A PHONE TOO (owner, 2026-11-28, phone round 8, point 18: "Needs in 2 columns next to each other"): Emotional and Social stay two columns
+   on an upright phone's dialog, their two bands one tinted band across, the divider between them, as on a wider screen; their lines are short words.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
+
+        padding-right: var(--space-cell);
+
+    }
+
+    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
+
+        padding-left: var(--space-cell);
+
+        border-left: 1px solid var(--line-divider);
+
+    }
+
+    :root .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
+
+        border-top: 0;
+
+        background: var(--tint-row-band);
+
+    }
+
+    :root .business-proposition-needs + .business-proposition-items {
+
+        background: none;
+
+    }
+
+}

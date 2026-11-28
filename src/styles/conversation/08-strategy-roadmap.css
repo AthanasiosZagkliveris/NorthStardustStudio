@@ -1279,3 +1279,52 @@
    together under "Brand Style -- one row pitch" below.
 ========================================================== */
 
+
+
+/* (THE ROADMAP A QUARTER TURN ON AN UPRIGHT PHONE (owner, 2026-11-28 23:43 UTC+2, phone round 8, point 16: "On mobile, the road map should always been displayed
+   at sidewords"): where the browser does not turn the screen itself (StrategicRoadmapEditor, useSidewaysOnPhone), the Roadmap's layer stands turned clockwise over
+   the whole screen -- its top along the screen's right edge -- so the timeline reads across the long side; turn the phone and it reads level.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The app's header steps aside while the Roadmap stands turned: the layer's own Back, at its top left -- over the timeline's empty corner -- leads back.) */
+    :root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+
+        position: fixed;
+        top: var(--gap-12);
+        left: var(--gap-12);
+
+        z-index: 5;
+
+    }
+    :root[data-roadmap-sideways] .app-header {
+
+        visibility: hidden;
+
+    }
+
+    :root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) {
+
+        position: fixed;
+        inset: 0 auto auto 100vw;
+
+        width: 100dvh;
+        height: 100vw;
+
+        transform: rotate(90deg);
+        transform-origin: top left;
+
+        z-index: 1000;
+
+    }
+
+    :root:root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
+
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 100% !important;
+
+        margin: 0 !important;
+
+    }
+
+}
