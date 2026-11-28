@@ -874,6 +874,69 @@ export async function checkPhonePages(page, base) {
     return failures;
 }
 
+/**
+ * EVERY DIALOG SCROLLS UNDER A FINGER (owner, 2026-11-28 19:47 and 19:50 UTC+2, phone round 7: "Did you check the dialogue cards, to be able to scroll?"; "Dialogue
+ * cards do not scroll!!!"): on a touch phone (390 x 844, touch events, not the mouse's wheel), every master tile of every System page is opened, and a dialog
+ * taller than the screen is swiped up from its middle: its layer must move. A dialog's body or a tile's list that keeps the gesture to itself fails here.
+ */
+export async function checkDialogTouchScroll(page, base, example) {
+    const failures = [];
+    const context = await page.context().browser().newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await context.addInitScript(() => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} });
+    const phone = await context.newPage();
+    try {
+        await seedExample(phone, base, example);
+        const cdp = await context.newCDPSession(phone);
+        const pages = [["Identity System", "Identity System"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
+        for (const [system, name] of pages) {
+            if (!(await openPage(phone, base, system, name))) {
+                continue;
+            }
+            await phone.waitForTimeout(800);
+            const count = await phone.evaluate(() => document.querySelectorAll(".section-tiles-quad .section-tile").length);
+            for (let at = 0; at < count; at++) {
+                // (Each dialog closed before the next opens -- by its own Back: Escape on the page itself would leave the page.)
+                await phone.evaluate(() => { if (document.querySelector(".section-tile-overlay")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
+                await phone.waitForTimeout(400);
+                const title = await phone.evaluate(index => {
+                    window.scrollTo(0, 0);
+                    const tile = document.querySelectorAll(".section-tiles-quad .section-tile")[index];
+                    if (!tile || tile.getBoundingClientRect().width === 0) {
+                        return null;
+                    }
+                    tile.click();
+                    return tile.querySelector(".section-tile-title")?.textContent?.trim() ?? String(index);
+                }, at);
+                if (!title) {
+                    continue;
+                }
+                await phone.waitForTimeout(900);
+                const before = await phone.evaluate(() => {
+                    const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
+                    return layer ? { tall: layer.scrollHeight > layer.clientHeight + 40, top: layer.scrollTop } : null;
+                });
+                if (!before || !before.tall) {
+                    continue;
+                }
+                await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 195, y: 600 }] });
+                for (let step = 1; step <= 15; step++) {
+                    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 195, y: 600 - step * 20 }] });
+                    await phone.waitForTimeout(16);
+                }
+                await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+                await phone.waitForTimeout(500);
+                const after = await phone.evaluate(() => [...document.querySelectorAll(".section-tile-overlay")].pop()?.scrollTop ?? 0);
+                if (after <= before.top) {
+                    failures.push({ page: system + " › " + name + " › " + title, width: 390, height: 844, rule: "a dialog taller than the screen scrolls under a finger", detail: "the layer did not move" });
+                }
+            }
+        }
+    } finally {
+        await context.close();
+    }
+    return failures;
+}
+
 export async function runLayoutCheck(page, { base = "http://localhost:1420", probe, pages = PAGES, widths, sizes = (widths ?? WIDTHS).map(width => [width, 1000]), themes = THEMES, reference } = {}) {
     const failures = [];
     // The reference x: the first Legal Entity card's (measured here, or handed in by a run that measured it once).
@@ -1157,6 +1220,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
             failures.push(...(await checkCapabilityArrows(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkLandscapePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkPhonePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkDialogTouchScroll(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
         } finally {
             await page.context().close();
         }
