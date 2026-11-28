@@ -10,6 +10,7 @@ import { dialogFrame, emptyHalfCentre } from "./SectionTileGeometry.tsx";
 import { paintCardEnd, useCardEndGround } from "./cardEndGround.ts";
 import { settlePage, InnerBackContext, CrumbsContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
 import { CARD_LEVEL, CarouselArrows } from "./CarouselArrows.tsx";
+import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 
 /** The controls Tab reaches inside a layer, in order: shown, enabled, not taken out of the order. */
 function tabStops(layer: HTMLElement): HTMLElement[] {
@@ -337,13 +338,16 @@ export function FloatingCards({
         <div
             ref={overlay}
             className={"section-tile-overlay floating-overlay business-foundation business-engagement business-capability"}
-            data-carousel={step ? "" : undefined}
+            // (A carousel where it steps through cards, and on a phone always: there it holds the card's Back, so it is the topmost layer's.)
+            data-carousel={step || isPhone() ? "" : undefined}
             // (The overlay starts under the app header and scrolls: the header is the only edge that cuts a card.)
             style={place ? { top: place.band } : undefined}
         >
             {/* The chapter behind the card is shaded, the size and shape of its frame, and frozen: a press on it closes the card and does nothing else. */}
             {shade && <div className="floating-chapter-shade" aria-hidden="true" style={{ left: shade.left, top: shade.top, width: shade.width, height: shade.height, borderRadius: shade.radius }} onMouseDown={() => closeRef.current()} />}
-            {step && place && <CarouselArrows target={panel} step={step} hue={hue} />}
+            {/* (A FLOATING CARD'S BACK ON A PHONE (owner, 2026-11-28 19:54 UTC+2, phone round 7, point 11: "there is no back buttom!"): as a dialog's, at the
+                card's top left (CarouselArrows, LayerTopBack); a card alone, with no arrows, has it too.) */}
+            {place && (step || isPhone()) && <CarouselArrows target={panel} step={step ?? { what: "card", previous: () => undefined, next: () => undefined, items: [] }} hue={hue} back={isPhone() ? () => closeRef.current() : undefined} />}
             <div
                 ref={panel}
                 className={"floating-card-host floating-card-" + cards[0].kind}

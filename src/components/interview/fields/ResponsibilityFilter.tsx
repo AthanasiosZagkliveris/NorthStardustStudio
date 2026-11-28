@@ -6,6 +6,7 @@ import MenuHead from "../tiles/MenuHead.tsx";
 import { BusinessTicks } from "../cards/BusinessCardFields.tsx";
 import "../../../styles/capability-overview.css";
 import FunnelButton from "../../controls/FunnelButton.tsx";
+import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 
 /** What a founder's Responsibilities can be told apart by: where they stand (Infrastructure, Offerings) and what they are (Activities, Partners & Suppliers, Legal). */
 export const RESPONSIBILITY_FILTER_OPTIONS = ["Infrastructure", "Offerings", "Activities", "Partners & Suppliers", "Legal"] as const;
@@ -64,6 +65,11 @@ export default function ResponsibilityFilter({
         }
         const align = () => {
             node.style.transform = "";
+            // (Not on a phone: there the row is narrower than the date box's edge, and the funnel moved back over the count beside it -- owner, 2026-11-28 19:54
+            // UTC+2, phone round 7, point 11: "different fields intersect in others".)
+            if (isPhone()) {
+                return;
+            }
             const calendar = card.querySelector<HTMLElement>(".date-cell-field");
             const right = calendar ? calendar.getBoundingClientRect().right : 0;
             const mine = node.getBoundingClientRect().right;
