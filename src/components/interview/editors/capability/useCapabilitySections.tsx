@@ -758,7 +758,7 @@ export function useCapabilitySections(earlier: Earlier) {
             itemMarks: filled.flatMap((category): ItemMark[] => big(category)
                 ? [{
                     // (A Resources category's symbol, shown where the tile cannot list every category: the responsive layout, section 4.4.)
-                    symbol: args.id === "resources" ? getResourceIcon(category.title) : undefined,
+                    symbol: args.id === "resources" ? getResourceIcon(category.title, category.cards.length === 0) : undefined,
                     empty: category.cards.length === 0,
                     teal: args.scope === "offering" && args.id === "resources" && !!category.channel,
                     channel: args.scope === "offering" && args.id !== "resources" && category.cards.some(card => channelToneIds.has(card.id))

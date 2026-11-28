@@ -675,3 +675,15 @@
 
 }
 
+
+/* (THE ROADMAP'S NAME IN THE TILES' OWN SIZE ON A PHONE (owner, 2026-11-28 19:19 UTC+2, phone round 6, point 4: "check the text size on the roadmap tile" -- a first
+   heading's size in a 137px tile read "RO..."): there it is a tile like the Themes under it, its title in their size, whole.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    .strategy-period-roadmap .section-tile-title {
+
+        font-size: var(--font-small);
+
+    }
+
+}

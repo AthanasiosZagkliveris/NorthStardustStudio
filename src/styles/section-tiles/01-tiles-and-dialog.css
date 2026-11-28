@@ -1002,3 +1002,43 @@
     }
 
 }
+
+/* (A PHONE'S DIALOG IS THE SCREEN, IN ITS CARD'S COLOUR (owner, 2026-11-28 19:13 and 19:15 UTC+2, phone round 6, points 1 and 2: "They do not scroll up or down,
+   and their layout is broken. Fix the page to the card's colour, and place the fields properly"; "fix that on the root of the component"): upright and turned
+   sideways, every dialog runs from the header to the window's foot and from side to side -- no strip of the page round it --, at least as tall as the room
+   left; its own 12px and the footer's band are kept under its last field, so nothing stands under the band, and what is longer scrolls with the layer.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    .section-tile-overlay.business-foundation > .section-tile-dialog.business-foundation-card {
+
+        width: 100vw !important;
+        min-height: calc(100vh - var(--app-header-height, 64px)) !important;
+        margin: var(--app-header-height, 64px) 0 0 !important;
+
+        padding-top: calc(var(--card-padding) + var(--gap-12));
+        padding-bottom: calc(var(--band-height, 48px) + var(--card-padding));
+
+    }
+
+    /* (Its scroll is its own: at its end the page behind does not move.) */
+    .section-tile-overlay {
+
+        overscroll-behavior: contain;
+
+    }
+
+}
+
+/* (A DIALOG'S TILE TITLES WHOLE ON A PHONE (owner, 2026-11-28 19:19 and 19:27 UTC+2, phone round 6, points 3 and 8: "FINANCI...", "PRODUCTION MA..."): two a row, a
+   title that is longer than its tile's line takes a second line, balanced, as a page's master tiles do ("CORE MARKET / POSITIONING"), never an ellipsis.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    .section-tile-overlay .section-tile-title {
+
+        white-space: normal;
+        text-overflow: clip;
+        text-wrap: balance;
+
+    }
+
+}
