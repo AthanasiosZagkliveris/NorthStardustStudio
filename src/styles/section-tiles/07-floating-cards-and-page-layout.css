@@ -2504,7 +2504,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root .floating-card-host .floating-card-body > * {
+    :root .floating-card-host .floating-card-body > *,
+    :root .floating-card-host .floating-card-body .business-foundation-card,
+    :root .floating-card-host .floating-card-body .legal-entity-card {
 
         border-color: transparent !important;
         border-radius: 0 !important;
@@ -2526,6 +2528,66 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .capability-tiles > .capability-systems-frame {
 
         background-color: var(--bg-page) !important;
+
+    }
+
+}
+
+/* (A PHONE'S FLOATING CARD, LAID OUT (owner, 2026-11-28 19:54 and 19:58 UTC+2, phone round 7, point 11: "different fields intersect in others, the top and bottom
+   margins need improvement, the start date field could be horizontally"; "take the texts (Resources and recorded), out of the cells. Fix properly the layout"): the
+   card's caption and its "Recorded" note are words on the card's ground, no box round them; a field without a button beside it runs to the card's right edge, and a
+   field with one (the "+", the x) ends 12px before it, the button on that edge -- the column kept for the buttons on a wide card is not kept on a phone; the start
+   date's label stands beside its date, on one row.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .floating-card-host :is(.floating-card-caption, .floating-card-recorded) {
+
+        border-color: transparent;
+        border-radius: 0;
+
+        background: none;
+        box-shadow: none;
+
+    }
+
+    :root:root .floating-card-host .business-field-side:has(> .date-cell) {
+
+        grid-template-columns: max-content max-content;
+        justify-content: start;
+        align-items: center;
+        column-gap: var(--gap-12);
+
+    }
+
+    :root:root .floating-card-host .business-field-side:has(> .date-cell) > * {
+
+        grid-column: auto;
+        grid-row: 1;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-org-section {
+
+        padding-right: var(--card-padding);
+
+    }
+
+    :root:root:root .floating-card-host .business-capability-performer:has(.plus-box) {
+
+        margin-right: 0;
+
+    }
+
+}
+
+/* (A FOUNDER'S PAIRS ON A PHONE (point 11, "fields intersect"): a label longer than its half of the card -- "Working Hours (i)" beside "Delivery Hours (i)" on a 360px
+   phone -- takes a second line, its "i" with its last word, as the owner set them on 2026-11-23; on one line they ran into each other.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .business-founder-open .business-founder-grid > .business-foundation-field > :first-child,
+    :root .business-founder-open .business-founder-grid :is(.business-foundation-label-info, .field-label, .business-foundation-label) {
+
+        white-space: normal;
 
     }
 

@@ -1112,11 +1112,14 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
 }
 
+/* (A BACK IN THE FOOTER KEEPS ITS BAND (owner, 2026-11-28 19:42 UTC+2, phone round 7, point 6: "Settings need a footing, to place the BACK buttom properly,
+   right now it is not visible"): a page whose Back stands in the footer -- Settings, and every page without a title row of its own -- keeps the band's ground
+   under it, the band's height kept at the page's foot, so Back is always in view.) */
 /* (THE FOOTER BAND ONLY WITH BULLETS (owner, 2026-11-27 16:38 UTC+2: "The footing, should exists only when there are bullets"): on a phone, a screen with no
    bullet -- a list of one, the Landing, a page alone -- draws no band: no ground, no shadow, no edge; what it held, if anything, stands on the page.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    body:not(:has(.bullet-rail-dot, .bullet-rail-item)) :is(.workspace-footer, .bullet-rails) {
+    body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) :is(.workspace-footer, .bullet-rails) {
 
         background: none;
 
@@ -1129,7 +1132,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     /* (AND IT TAKES NO ROOM (owner, 2026-11-28 01:11 UTC+2, phone round 5: "the 3rd time I have asked to remove the footing here ... a deeper bug in the root"): the
        band's height is 0 there, so nothing reserves it -- the page's foot (below), a title's help, the tiles' side (footerBandHeight, useVerticalLayout) --; a
        page ends 12px under its content.) */
-    body:not(:has(.bullet-rail-dot, .bullet-rail-item)) {
+    body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) {
 
         --band-height: 0px;
 

@@ -83,7 +83,9 @@ export default function CalendarFunnel({
     onDateFormat: (next: DateFormat) => void;
 }) {
     const [open, setOpen] = useState(false);
-    const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(new Set(["Show"]));
+    // (EVERY GROUP FOLDED AT FIRST, SHOW TOO (owner, 2026-11-28 19:36 UTC+2, phone round 7, point 3: "On the Calendar all the arrows should be folded"), as every
+    // folded list of the app opens.)
+    const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(new Set());
     const [adding, setAdding] = useState(false);
     const [name, setName] = useState("");
     const [from, setFrom] = useState("");

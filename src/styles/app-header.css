@@ -332,7 +332,9 @@ body:has(.section-tile-overlay) .app-header {
         flex-shrink: 1;
         min-width: 0;
 
-        height: 32px;
+        /* (The buttons' height, as on every screen (owner, 2026-11-28 19:37 UTC+2, round 7, point 4: "The Tiles logo and the headers buttons should be same
+           size"); with the word hidden on a phone it has the room. It was 32px.) */
+        height: var(--add-button-height);
 
         object-fit: contain;
         object-position: left center;

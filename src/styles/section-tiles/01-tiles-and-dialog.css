@@ -1027,6 +1027,24 @@
 
     }
 
+    /* (A FINGER SCROLLS THE LAYER WHEREVER IT STARTS (owner, 2026-11-28 19:47 and 19:50 UTC+2, phone round 7, point 9: "Dialogue cards do not scroll!!!"): a
+       dialog's body and a tile's list were scrollers of their own that keep a gesture to themselves (overscroll-behavior: contain) -- a finger set down on
+       them moved nothing, though the mouse's wheel was handed on (useScrollRules). On a phone the body is no scroller -- the dialog grows with it and the layer
+       scrolls it -- and a list hands the gesture on at its ends.) */
+    .section-tile-overlay .section-tile-dialog-body {
+
+        overflow-y: visible;
+
+        overscroll-behavior: auto;
+
+    }
+
+    .section-tile-overlay .section-tile-list {
+
+        overscroll-behavior: auto;
+
+    }
+
 }
 
 /* (A DIALOG'S TILE TITLES WHOLE ON A PHONE (owner, 2026-11-28 19:19 and 19:27 UTC+2, phone round 6, points 3 and 8: "FINANCI...", "PRODUCTION MA..."): two a row, a

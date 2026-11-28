@@ -816,3 +816,28 @@
     }
 
 }
+
+/* (THE DOCUMENTS' TABS ON THE RULE ON A PHONE (owner, 2026-11-28 19:39 UTC+2, phone round 7, point 5: "The text, should not appear behind the tags"): the body keeps
+   12px above its document there, so the tabs stick 12px higher -- on the title's rule, nothing scrolling between them and it; the section's text size zooms the
+   tabs too, so the step is set for each size.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .workbook .workbook-section .tab-list {
+
+        top: calc(-1 * var(--gap-12));
+
+    }
+
+    :root .workbook .workbook-section[data-size="small"] .tab-list {
+
+        top: calc(-1 * var(--gap-12) * 18 / 14);
+
+    }
+
+    :root .workbook .workbook-section[data-size="large"] .tab-list {
+
+        top: calc(-1 * var(--gap-12) * 18 / 24);
+
+    }
+
+}
