@@ -467,3 +467,97 @@
     width:calc(var(--card-cell-height, 44px) + var(--gap-12));
 
 }
+
+/* (SETTINGS ON A PHONE (owner, 2026-11-28 19:42 and 19:44 UTC+2, phone round 7, points 6 and 7: "Generally check the setting page and try to fix it"): a label and its
+   "i" stay together -- a long label wraps and the "i" follows its last word; a figure's box stands at one place on every row, one width, its unit after it in a
+   column of its own, so the boxes line up down the page; a list to pick from takes the row's width under its label; the page's title and its sections' titles in the
+   phone's title sizes; 12px between one setting and the next.) */
+@media (max-width:600px), (orientation:landscape) and (max-height:479px){
+
+    :root .settings-page .settings-field{
+
+        grid-template-columns:minmax(0, 1fr) auto;
+        column-gap:var(--gap-12);
+        row-gap:var(--gap-8);
+
+    }
+
+    :root .settings-page .settings-label{
+
+        display:block;
+
+    }
+
+    :root .settings-page .settings-label > *{
+
+        vertical-align:middle;
+
+    }
+
+    :root .settings-page .settings-field:has(.option-picker){
+
+        grid-template-columns:minmax(0, 1fr);
+
+    }
+
+    :root .settings-page .settings-field:has(.option-picker) .settings-control{
+
+        display:flex;
+
+    }
+
+    :root .settings-page .settings-field:has(.option-picker) .option-picker{
+
+        flex:1 1 auto;
+
+        min-width:0;
+
+    }
+
+    :root .settings-page .settings-number{
+
+        width:72px;
+
+    }
+
+    /* (The control's column one width on every row -- the box, 8px, the unit's room -- so a box without a unit stands where the others do.) */
+    :root .settings-page .settings-field:not(:has(.option-picker)) .settings-control{
+
+        width:calc(72px + var(--gap-8) + 56px);
+
+        justify-content:flex-start;
+
+    }
+
+    /* (The tables' rows as close as the page's fields: their cells 6px above and below the words.) */
+    :root .settings-page .settings-table :is(th, td){
+
+        padding-block:var(--gap-6);
+
+    }
+
+    :root .settings-page .settings-unit{
+
+        min-width:56px;
+
+    }
+
+    :root .settings-page .settings-section{
+
+        gap:var(--gap-12);
+
+    }
+
+    :root .settings-page .review-title{
+
+        font-size:var(--font-h2);
+
+    }
+
+    :root .settings-page .review-group-title{
+
+        font-size:var(--font-h3);
+
+    }
+
+}
