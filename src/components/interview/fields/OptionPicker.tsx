@@ -318,11 +318,14 @@ export default function OptionPicker({
     // coordinates under the cell, over it where there is no room below, else capped to the larger room and scrolling, so no option is ever cut off.
     const [free, setFree] = useState(false);
 
+    // (A LIST OPENS UNDER ITS CELL FIRST (owner, 2026-11-28 23:13 UTC+2, phone round 8, point 1: the Plan Length list opened over the Settings title): a free list
+    // took a note's place, over its control, wherever it fitted there; a list is a P2 panel, below first, above only where there is no room below.)
     const { panelRef: listRef, panelStyle } = useFloatingPanel(
         open,
         triggerRef,
         listMaxHeight,
-        free
+        free,
+        true
     );
 
 

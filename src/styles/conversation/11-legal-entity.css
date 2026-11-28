@@ -1194,6 +1194,20 @@
 
 }
 
+/* (A LIST'S ROUNDS IN THE TICK BOXES' COLUMN (owner, 2026-11-28, phone round 8, point 6: "align the radio buttons with the tick boxes and their text"): the 16px round
+   centred in the 24px a tick box takes, its word 8px after that column, as a tick's word -- a list of rounds and a list of ticks start their words at one x.) */
+.radio-choice.legal-entity-radio-stack .radio-choice-option{
+
+    gap:var(--gap-8);
+
+}
+
+.radio-choice.legal-entity-radio-stack .radio-choice-option > input[type="radio"]{
+
+    margin-inline:calc((var(--size-mark, 24px) - var(--size-radio)) / 2);
+
+}
+
 /* Two subsections reading as a pair: how the organisation is
    registered, beside how it is identified for tax. Each half then
    stacks its own fields in one column, since half the page is not
@@ -1701,5 +1715,34 @@
 .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label{
 
     justify-content:flex-end;
+
+}
+
+
+/* (THE POSITIONING'S TWO COLUMNS ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-28, phone round 8, point 6: "even the gaps"; the extra space above Audience
+   Specialisation & Scale, the double line at the foot): the second column's first band follows the first column's last with no gap, a band's line between them,
+   as every band of the card; the double rule over Purpose is one line, as the other dividers of a phone's card.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .legal-entity-grid-organization.legal-entity-audience {
+
+        row-gap: 0;
+
+    }
+
+    .legal-entity-grid-organization.legal-entity-audience > .legal-entity-field + .legal-entity-field > :first-child > .legal-entity-org-section:first-child,
+    .legal-entity-grid-organization.legal-entity-audience > .legal-entity-field + .legal-entity-field > .legal-entity-org-section:first-child {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+    :root .legal-entity-audience .business-capability-card-rule.business-capability-card-rule-double {
+
+        height: 1px;
+
+        border-bottom: 0;
+
+    }
 
 }

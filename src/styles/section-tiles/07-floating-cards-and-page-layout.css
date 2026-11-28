@@ -2578,6 +2578,127 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (PHONE ROUND 8 (owner, 2026-11-28 23:33 to 23:59 UTC+2, points 10, 14, 15 and 22: "the coloured bands should cover the whole screen"; "use the empty side
+       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; under the
+       head (its name and its x) the card's fields take the x's column too, so a picker or a cell reaches the card's right edge (12px in) and shows its words.) */
+    :root .floating-card-host :is(.floating-card-stack, .floating-card-item, .floating-card-body) {
+
+        align-items: stretch;
+
+        width: 100%;
+        max-width: none;
+
+    }
+
+    :root .floating-card-host .floating-card-body > *,
+    :root .floating-card-host .floating-card-body :is(.legal-entity-card, .business-foundation-card) {
+
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+
+    }
+
+    :root:root .floating-card-host :is(.legal-entity-card, .business-foundation-card) > :not(.legal-entity-card-head, .fold-card-head, .strategy-box-head) {
+
+        --card-x-column: 0px;
+
+        grid-column: 2 / -1;
+
+    }
+
+}
+
+/* (Upright only: turned sideways the card has the room for its own rows, and its Back stands in the footer.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    /* (An expense's Date and Cost side by side, its Frequency the row's width under them (point 13: a Cost squeezed to nothing stood as a strip behind the
+       Frequency's list).) */
+    :root:root .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card {
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide):nth-child(3) {
+
+        grid-column: 1 / -1;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) :is(.date-cell, .number-cell, .option-picker, .option-picker > .option-picker-trigger) {
+
+        width: 100%;
+        max-width: none;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) .number-cell {
+
+        min-height: var(--card-cell-height, 44px);
+
+    }
+
+    /* (A COMPLETED CARD IS GREY FROM SIDE TO SIDE (point 24: "At the completed floated cards, check the colours"): the screen under it takes the Completed card's
+       ground, its caption and its "Recorded" note stand on it as words (no box), and every "i" in it is the Completed grey.) */
+    :root .floating-card-host:has(.business-capability-activity-completed) {
+
+        background: var(--bg-completed-card);
+
+    }
+
+    :root .floating-card-host .floating-card-item:has(.business-capability-activity-completed) {
+
+        --info-ink: var(--text-completed-ink);
+        --info-fill: var(--bg-completed-card);
+
+    }
+
+    :root:root .floating-overlay .floating-card-host .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
+
+        border-color: transparent;
+
+        background: none;
+
+    }
+
+    /* (A CARD OR A DIALOG ENDS WITH ITS LAST LINE (point 14: "the big empty area under Recorded"): the quarter of the window a long scroller keeps under its end
+       (useScrollRules, data-reserve) is not kept on a phone, as a phone's page keeps none; its last line, 12px and the footer's band end it.) */
+    :root:root .floating-card-host[data-reserve] .floating-card-stack,
+    :root:root .section-tile-dialog-body[data-reserve] {
+
+        padding-bottom: 0;
+
+    }
+
+    /* (A dialog's layer too (point 5: the Organisation's SIC and Notes ended over a white band above the footer).) */
+    :root:root .section-tile-overlay[data-reserve]::after {
+
+        display: none;
+
+    }
+
+    /* (A Completed card's bands meet on the Completed line's own colour.) */
+    :root .floating-card-item:has(.business-capability-activity-completed) {
+
+        --band-divider: var(--line-completed);
+
+    }
+
+    /* (A date cell keeps its whole date: "03/30/2025" was cut in an End date's narrower cell.) */
+    :root .floating-card-host .date-cell {
+
+        min-width: var(--control-date);
+
+    }
+
+    /* (The caption beside the Back's arrow: the arrow 12px in, the words 12px after it.) */
+    :root body .floating-card-host [data-top-title] {
+
+        padding-left: calc(var(--gap-12) * 3);
+
+    }
+
 }
 
 /* (A FOUNDER'S PAIRS ON A PHONE (point 11, "fields intersect"): a label longer than its half of the card -- "Working Hours (i)" beside "Delivery Hours (i)" on a 360px

@@ -680,3 +680,83 @@
 
 /* An Objective's From and To, each the S step, as every month. */
 
+
+
+/* (A THEME'S, A GOAL'S AND AN OBJECTIVE'S HEAD ON AN UPRIGHT PHONE (owner, 2026-11-28, phone round 8, point 17: the names squeezed and cut beside THEME / GOAL /
+   OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The theme's fields and its goals take the card's whole width, as an objective's fields take its box's; only a goal keeps its side column, where its
+       objectives' arrows, dots and fold button stand.) */
+    :root .strategy-theme-dialog,
+    :root .strategy-theme-dialog .strategy-goal-card,
+    :root .strategy-theme-dialog .strategy-objective-box {
+
+        --x-reserve: 12px;
+
+    }
+
+    :root:root .strategy-theme-dialog > .strategy-goal-card {
+
+        margin-right: 0;
+
+    }
+
+    :root .strategy-theme-dialog .strategy-goal-box {
+
+        --x-reserve: 56px;
+
+    }
+
+    /* (The Back's arrow on the head's first row, beside the kind's word.) */
+    :root body [data-top-back] .strategy-box-head[data-top-title] {
+
+        padding-left: 0;
+
+    }
+
+    :root body [data-top-back] .strategy-box-head[data-top-title] > .strategy-head-kind {
+
+        margin-left: calc(12px + var(--gap-12));
+
+    }
+
+    :root body [data-top-back]:has(.strategy-box-head[data-top-title]) > .back-button.back-button.back-button.layer-top-back {
+
+        height: var(--card-cell-height, 44px);
+
+    }
+
+    :root .strategy-theme-dialog .strategy-box-head {
+
+        flex-wrap: wrap;
+
+        row-gap: var(--gap-8);
+
+    }
+
+    :root .strategy-theme-dialog .strategy-box-head > .strategy-head-kind {
+
+        order: 0;
+
+        margin-right: auto;
+
+    }
+
+    :root .strategy-theme-dialog .strategy-box-head > .strategy-box-actions {
+
+        order: 1;
+
+    }
+
+    :root .strategy-theme-dialog .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        order: 2;
+
+        flex: 1 0 100%;
+
+        min-width: 0;
+
+    }
+
+}

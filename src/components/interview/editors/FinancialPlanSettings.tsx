@@ -8,7 +8,7 @@ import {
     type FinancialFoundationValue
 } from "../../../framework/engine/financial/FinancialModel.ts";
 import NumberCell from "../../controls/NumberCell.tsx";
-import FieldLabel from "../../controls/FieldLabel.tsx";
+import FieldLabel, { LabelWords } from "../../controls/FieldLabel.tsx";
 import type { LegalEntityValue, StrategyMonthValue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { jurisdictionProfile } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 
@@ -45,8 +45,7 @@ export default function FinancialPlanSettings({
     const row = (label: string, hint: string[], control: React.ReactNode, alarm = "") => (
         <div className="settings-field">
             <FieldLabel className="settings-label">
-                {label}
-                <InfoNote label={label} points={hint} />
+                <LabelWords text={label}><InfoNote label={label} points={hint} /></LabelWords>
             </FieldLabel>
             <span className="settings-control">{control}</span>
             <span className={"settings-hint" + (alarm ? " settings-alarm" : "")} role={alarm ? "alert" : undefined}>{alarm}</span>

@@ -656,3 +656,61 @@
     margin-bottom:8px;
 
 }
+
+
+/* (A FOUNDER IN THREE ROWS, ON THE BAND, ON A PHONE (owner, 2026-11-28, phone round 8, point 7: "2 to 3 rows per founder, release them from the frames, divider
+   lines between founders"): the Name's cell on the first row beside its x (its placeholder and its name say "Name"; the label above it is not drawn), the
+   Ownership and Capital labels on the second, their cells on the third; no frame, ground or round corners -- the founders stand on the band, a line between one
+   and the next.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .legal-entity-founders .legal-entity-founder-row {
+
+        padding: var(--space-cell) 0;
+
+        border: 0;
+        border-radius: 0;
+
+        background: none;
+
+    }
+
+    :root .legal-entity-founders .legal-entity-founder-row + .legal-entity-founder-row {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+    :root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-label:not(.legal-entity-founder-share, .legal-entity-founder-capital) {
+
+        display: none;
+
+    }
+
+    :root .legal-entity-founders .legal-entity-founder-row > .interview-input:not(.legal-entity-founder-share, .legal-entity-founder-capital) {
+
+        grid-row: 1;
+
+    }
+
+    :root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end > .card-remove {
+
+        grid-row: 1;
+
+        align-self: center;
+
+    }
+
+    :root .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital) {
+
+        grid-row: 2;
+
+    }
+
+    :root .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital).interview-input {
+
+        grid-row: 3;
+
+    }
+
+}

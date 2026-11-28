@@ -531,6 +531,11 @@ body {
   color: var(--label-color);
 }
 
+/* (A label's last word and its "i" on one line (LabelWords, FieldLabel.tsx; phone round 8, point 3).) */
+.label-tail {
+  white-space: nowrap;
+}
+
 /* ONE HIGHLIGHT FOR EVERY CAPABILITY AND SYSTEM ROW -- the Calendar
    panel's Capabilities and Systems lists alike. A row keeps its own colour (a Capability's, or
    its parent Capability's), set through --capability-list-ink-* so it

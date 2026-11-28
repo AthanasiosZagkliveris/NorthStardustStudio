@@ -1274,3 +1274,86 @@
     display: none;
 
 }
+
+
+/* (THE INVENTORY ON AN UPRIGHT PHONE (owner, 2026-11-28, phone round 8, point 23: the header took too much room; "the tiles should be 2 in a row"): one row holds
+   the count (beside the Back's arrow), Tiles / Table and the funnel; the kinds' key the rows under it, close together; the cards two a row, as wide as the dialog allows.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .capability-overview-bar {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: var(--gap-8) var(--gap-12);
+
+    }
+
+    :root .capability-overview-bar::before {
+
+        display: none;
+
+    }
+
+    :root .capability-overview-bar > .capability-overview-count {
+
+        grid-area: 1 / 1;
+
+    }
+
+    :root .capability-overview-bar > .capability-overview-views {
+
+        grid-area: 1 / 2;
+
+        gap: var(--gap-12);
+
+    }
+
+    :root .capability-overview-bar > .strategy-box-actions {
+
+        grid-area: 1 / 3;
+
+        margin-left: 0;
+
+    }
+
+    :root .capability-overview-bar > .capability-overview-legend {
+
+        grid-area: 2 / 1 / 3 / -1;
+
+        flex-wrap: wrap;
+        gap: var(--gap-6) var(--gap-12);
+
+    }
+
+    :root:root .capability-overview-scroll > .card-tile-grid.section-tiles {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+
+    }
+
+    :root:root .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot {
+
+        width: auto;
+        height: auto;
+        min-height: 0;
+
+        aspect-ratio: 1;
+
+    }
+
+    :root:root .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot > .section-tile {
+
+        width: 100%;
+        height: 100%;
+
+    }
+
+    :root:root .capability-overview-bar > .capability-overview-legend > * {
+
+        flex: none;
+
+    }
+
+}
