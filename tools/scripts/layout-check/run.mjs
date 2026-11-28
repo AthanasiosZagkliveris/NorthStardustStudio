@@ -815,7 +815,7 @@ export async function checkLandscapePages(page, base) {
 export async function checkPhonePages(page, base) {
     const failures = [];
     const pages = [["Identity System", "Identity System"], ["Identity System", "Introduction"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
-    for (const [width, height] of [[390, 844], [844, 390]]) {
+    for (const [width, height] of [[360, 780], [390, 844], [844, 390]]) {
         await page.setViewportSize({ width, height });
         const titles = new Map();
         const chapters = new Map();
