@@ -1,6 +1,6 @@
 # AI knowledge base: `docs/ai/`
 
-Status: **index**, written 2026-08-02, updated 2026-11-28. The map of the knowledge base for AI assistants: which file to read for which task, and what each file owns.
+Status: **index**, written 2026-08-02. The map of the knowledge base for AI assistants: which file to read for which task, and what each file owns.
 
 This folder is NorthStardustStudio's shared knowledge for AI assistants (Claude, ChatGPT, or any other coding assistant working on this project). It exists so an assistant does not have to re-derive facts about the code every session. This file is the map. It does not explain any concept itself; every concept below is owned by exactly one other file.
 

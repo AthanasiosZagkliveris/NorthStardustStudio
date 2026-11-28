@@ -4,7 +4,7 @@
 
 **One page, Financials (as built since the round of 2026-11-20 18:35 UTC+2):** this section is drawn on one page with Section 5: the pages rail's "3. Financials" (`PageGroups.ts`), the title "3. Financials" and the plan's months. This editor draws the page's one chapter, Financial Foundation, its own Revenue Streams first (a stream with no price says "Not priced yet"); the chapter's tiles, and the records that left them for the Workbook's Financial Documents, are Questions 20, section 14. Sections 5.1 to 7 below keep the requirement as written; where they describe a block on the page, the block is now in those documents. The history of the page: Questions 20, sections 11 to 14, and the log.
 
-Status: **specification**, written 2026-09-27, updated 2026-11-21. The requirement as written (sections 1 to 23) is preceded by "As built", which wins where they differ.
+Status: **specification**, written 2026-09-27. The requirement as written (sections 1 to 23) is preceded by "As built", which wins where they differ.
 
 > **3. Business System — Section 4 of 5, drawn on Page 3 of 3, Financials.**
 > The first of the two Financial sections; **Section 5 — Costs, Funding & Position** follows it, in Financials' one chapter, Financial Foundation.

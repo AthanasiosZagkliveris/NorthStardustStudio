@@ -4,7 +4,7 @@
 
 **One page, Financials (as built since the round of 2026-11-20 18:35 UTC+2):** this section is drawn on one page with Section 4: the pages rail's "3. Financials" (`PageGroups.ts`), the title "3. Financials" and the plan's months. Its editor draws no frame and hands its tiles, Costs and Funding, to the page's one chapter, Financial Foundation; the chapter's tiles, Funding's sources and the records that left them for the Workbook's Financial Documents are Questions 20, section 14. The section keeps its number, its title and its saved answer; nothing saved moved. The history: Questions 20, sections 11 to 14, and the log.
 
-Status: **specification**, written 2026-09-27, updated 2026-11-21. The requirement as written (sections 1 to 29) is preceded by "As built", which wins where they differ; section 30 gives the rules of the cost nature, the funds and the scheduling.
+Status: **specification**, written 2026-09-27. The requirement as written (sections 1 to 29) is preceded by "As built", which wins where they differ; section 30 gives the rules of the cost nature, the funds and the scheduling.
 
 > **3. Business System — Section 5 of 5, drawn on Page 3 of 3, Financials.**
 > The second of the two Financial sections; it follows **Section 4 — Revenue & Pricing**, in Financials' one chapter, Financial Foundation.

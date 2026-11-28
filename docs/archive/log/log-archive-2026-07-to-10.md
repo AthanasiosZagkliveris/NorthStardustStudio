@@ -1,6 +1,6 @@
 # The log: older rows (2026-07-26 to 2026-10-31)
 
-Status: **archive**, written 2026-11-03, updated 2026-11-21. The rows of the log (document 4, `design/core/01-log.md`) dated before 2026-11-01: those before 2026-10-22 moved here on 2026-11-03, those from 2026-10-22 to 2026-10-31 on 2026-11-10, to keep document 4 short; newest first, unchanged. Where its information now lives: it is held only here; the rows from 2026-11-01 on, and section 4.3, are in document 4; sections 4.2 (the drafts' versions) and 4.5 (the task plan F to K) moved here from document 4 on 2026-11-21.
+Status: **archive**, written 2026-11-03. The rows of the log (document 4, `design/core/01-log.md`) dated before 2026-11-01: those before 2026-10-22 moved here on 2026-11-03, those from 2026-10-22 to 2026-10-31 on 2026-11-10, to keep document 4 short; newest first, unchanged. Where its information now lives: it is held only here; the rows from 2026-11-01 on, and section 4.3, are in document 4; sections 4.2 (the drafts' versions) and 4.5 (the task plan F to K) moved here from document 4 on 2026-11-21.
 
 **Contents**
 

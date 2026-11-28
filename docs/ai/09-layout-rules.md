@@ -1,6 +1,6 @@
 # Layout rules: the Foundation pages' rulebook
 
-Status: **rules**, written 2026-10-01, updated 2026-11-23.
+Status: **rules**, written 2026-10-01.
 
 The measured rules every card, field and list on the Foundation pages (Identity, Brand, Business and Strategy Systems) follows, the tokens and classes that carry them, the closed set of sizes, and the automated check that proves them. A page that breaks a rule here is a bug; a new pattern is added here first, then built. Every rule is carried by a shared token or class (`src/styles/global.css`, `card-folding.css`, the folders `conversation/` and `section-tiles/`), never by a per-page number: to change a rule, change its token.
 

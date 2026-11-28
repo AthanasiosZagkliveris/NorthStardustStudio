@@ -1,6 +1,6 @@
 # The documents of NorthStardustStudio
 
-Status: **index**, updated 2026-11-28. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written 2026-11-28. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -212,7 +212,7 @@ Plans that are still open and not started; each leaves for the archive when it i
 |---|---|---|---|
 | [proposals/workspace-d-duplicate-scenarios-compare.md](proposals/workspace-d-duplicate-scenarios-compare.md) | proposal | Workspace features D, not started: duplicate an Organisation or a card, financial scenarios, compare. | 2026-11-27 |
 | [proposals/workspace-e-founder-helpers.md](proposals/workspace-e-founder-helpers.md) | proposal | Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints). | 2026-11-27 |
-| [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, not started: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-11-27 |
+| [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, not started: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-11-28 |
 
 ## 14. The archive (`archive/`)
 

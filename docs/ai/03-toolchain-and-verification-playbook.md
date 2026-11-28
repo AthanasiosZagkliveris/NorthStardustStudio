@@ -1,6 +1,6 @@
 # Toolchain and verification playbook
 
-Status: **playbook**, written 2026-10-21, updated 2026-11-28. The procedure for working on the frontend, and the record of which test failures are expected.
+Status: **playbook**, written 2026-10-21. The procedure for working on the frontend, and the record of which test failures are expected.
 
 The exact procedure for working on NorthStardustStudio's frontend, and the record of which test failures are expected. Everything here was checked by use. The list of what to look at on screen is `02-review.md`, section 13; this file is what to run.
 

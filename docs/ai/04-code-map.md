@@ -1,6 +1,6 @@
 # The code map: where things are in `src`
 
-Status: **reference**, written 2026-10-20, updated 2026-11-21. Where things are in `src`: one line for each folder, and the rules for a new file.
+Status: **reference**, written 2026-10-20. Where things are in `src`: one line for each folder, and the rules for a new file.
 
 One line per folder: what is in it and what is not. A file's name is its component's name (PascalCase for a component, camelCase for a module of functions); a test stands beside what it tests, with the same name and `.test`.
 

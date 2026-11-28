@@ -1,6 +1,6 @@
 # 7. Pop-ups: six categories
 
-Status: **current design**, written 2026-10-18, updated 2026-11-10. Every pop-up of the app, placed in six categories with one set of characteristics each.
+Status: **current design**, written 2026-10-18. Every pop-up of the app, placed in six categories with one set of characteristics each.
 
 Everything in the app that appears over the page when something is pressed, pointed at or happens is in one of **six categories**. Each category has one set of characteristics (position, trigger, size, style, how it closes); a new pop-up joins the category it fits and takes its characteristics, it does not invent its own. The reactions of what is inside a pop-up are in `05-reactions.md`.
 

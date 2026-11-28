@@ -1,6 +1,6 @@
 # 2. To-do list: the Beta and Version 1
 
-Status: **living list**, written 2026-10-14 (as "What has not been done yet"), updated 2026-11-27 (the to-do list; every idea for after Version 1 moved to Guide 3; owner, 2026-11-27 03:27 UTC+2: "lets divide them into 2 docs 1. future features will have ideas for features after version 1 (still working to complete the Beta). 2. To do list, are any features or changes for the Beta or Version 1"). The one list of the work still to do for the **Beta** and **Version 1**, each item marked with its stage. Every idea for after Version 1 is Guide 3 (`../../guide/03-future-features.md`). Sections 5.1 to 5.11 hold the open work, 5.12 counts every planned connection between answers ("Read by (not built yet)"), 5.13 points to the work whose design lives in another document, and 5.16 holds the steps only the owner can take. Remove an item when it is done and record it in the log (`01-log.md`); an item moves to Guide 3, or comes from it, only by the owner's word. Everything here is a plan or a proposal unless it says "decided".
+Status: **living list**, written 2026-10-14 (as "What has not been done yet"). The one list of the work still to do for the **Beta** and **Version 1**, each item marked with its stage. Every idea for after Version 1 is Guide 3 (`../../guide/03-future-features.md`). Sections 5.1 to 5.11 hold the open work, 5.12 counts every planned connection between answers ("Read by (not built yet)"), 5.13 points to the work whose design lives in another document, and 5.16 holds the steps only the owner can take. Remove an item when it is done and record it in the log (`01-log.md`); an item moves to Guide 3, or comes from it, only by the owner's word. Everything here is a plan or a proposal unless it says "decided".
 
 ## Contents
 
@@ -307,7 +307,6 @@ Still open (the requirement ids are those of 5.5):
 5. Is a rough cost per customer by channel wanted at this stage (C14)?
 6. (Closed: the 768 px floor went with the 320 px minimum width of 2026-11-22.)
 7. Is the new app still a web app with accounts (as in the Foundation App Plan), and does it keep the Examples (5.7, X2)? **(owner decides)**, with the extraction. Where it runs is decided (section 5.15), and its form: the Foundation edition of this app (5.7); the accounts and the Examples stay open.
-8. One date for the last change of a document: the status line's "updated" date, written by hand, or the index's Updated column, from git (Research 13, section 5, item 1). **(owner decides)**
 
 ## 5.9 Known open findings
 

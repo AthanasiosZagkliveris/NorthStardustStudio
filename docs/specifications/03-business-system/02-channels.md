@@ -1,6 +1,6 @@
 # Business System — Page 1, Foundation & Engagement: Channels
 
-Status: **specification**, written 2026-09-27, updated 2026-11-21. The requirement as written, with what the app does where it differs marked "as built". The page is called Customer Engagement in the app; the order of the page's sections and how they are built are in `README.md` (Section 2); the requirement's old page numbers are listed in `README.md`.
+Status: **specification**, written 2026-09-27. The requirement as written, with what the app does where it differs marked "as built". The page is called Customer Engagement in the app; the order of the page's sections and how they are built are in `README.md` (Section 2); the requirement's old page numbers are listed in `README.md`.
 
 > **3. Business System — Section 2 (Customer Engagement), part 1 of 2; drawn on the page Foundation & Engagement, the Segment's Engagement subchapter.**
 >

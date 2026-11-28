@@ -1,6 +1,6 @@
 # 11. The Terms of Use: the law and other apps
 
-Status: **research**, written 2026-11-27, updated 2026-11-27. What the law of Greece and the EU and of the six countries Tiles serves requires of its Terms of Use, what similar business-plan apps put in theirs, and the changes this makes to the draft Terms. Asked by the owner on 2026-11-27 (20:25 UTC+2): "do also a deeper research regarding the laws. Also check online other similar apps, their terms of use, and compare them." Not legal advice: a lawyer should read the final text before Version 1.
+Status: **research**, written 2026-11-27. What the law of Greece and the EU and of the six countries Tiles serves requires of its Terms of Use, what similar business-plan apps put in theirs, and the changes this makes to the draft Terms. Asked by the owner on 2026-11-27 (20:25 UTC+2): "do also a deeper research regarding the laws. Also check online other similar apps, their terms of use, and compare them." Not legal advice: a lawyer should read the final text before Version 1.
 
 Related: Research 10 (protecting the app), the proposal `apps-on-every-system.md` (batch 3b), the privacy policy at northstardust.studio/privacy.
 

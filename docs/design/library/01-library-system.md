@@ -1,6 +1,6 @@
 # 1. The library system: tables, library, inventory and logs
 
-Status: **specification**, written 2026-10-15, updated 2026-11-02. Approved by the owner on 2026-10-15; steps 1 to 6 (section 7) are built, step 7 (the sync) is not. It records the owner's requirements as stated in chat, and how they are met, step by step. The starting data is the catalogue (the card scan, the probes and Foundation 1 Part F), printed in Records 3 and 7.
+Status: **specification**, written 2026-10-15. Approved by the owner on 2026-10-15; steps 1 to 6 (section 7) are built, step 7 (the sync) is not. It records the owner's requirements as stated in chat, and how they are met, step by step. The starting data is the catalogue (the card scan, the probes and Foundation 1 Part F), printed in Records 3 and 7.
 
 ## 1. What a variable is
 

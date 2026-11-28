@@ -1,6 +1,6 @@
 # App tests guide
 
-Status: **reference**, written 2026-11-21, updated 2026-11-28. The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, grouped as screens, business rules, saved data and examples, whole pages, design system and docs, and content files. Counted on main of 2026-11-21; what to run after a change is AI 3.
+Status: **reference**, written 2026-11-21. The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, grouped as screens, business rules, saved data and examples, whole pages, design system and docs, and content files. Counted on main of 2026-11-21; what to run after a change is AI 3.
 
 **Contents**
 

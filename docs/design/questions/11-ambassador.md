@@ -1,6 +1,6 @@
 # 11. The Ambassador: every question and option, as proposed
 
-Status: **specification**, written 2026-11-12, updated 2026-11-21. The Ambassador: the Brand System's four tiles, their choices BA1 to BA4 and BA6 to BA9 with their starts, the drafts and the Style suggestions, with the owner's decisions D3 to D5. Built in part: BA1 to BA4 and BA6 to BA9, the drafts of section 3, the Values' ids (section 5, step 1; `valueIds`, `ValueIds.ts`), the Review item and the Business Plan's opening line (`AmbassadorChoices.ts`, `brand/AmbassadorChoices.tsx`); still to build: the Style suggestions (section 4). The dates of each step are in the log.
+Status: **specification**, written 2026-11-12. The Ambassador: the Brand System's four tiles, their choices BA1 to BA4 and BA6 to BA9 with their starts, the drafts and the Style suggestions, with the owner's decisions D3 to D5. Built in part: BA1 to BA4 and BA6 to BA9, the drafts of section 3, the Values' ids (section 5, step 1; `valueIds`, `ValueIds.ts`), the Review item and the Business Plan's opening line (`AmbassadorChoices.ts`, `brand/AmbassadorChoices.tsx`); still to build: the Style suggestions (section 4). The dates of each step are in the log.
 
 Related: Questions 1, section 11 (the form of a tile document), Interface 10 (what an "i" says), Questions 2 (8.3, the Brand System and its evidence), Questions 9 (the Values this card reads), Questions 17 (the relationship type, J3), Questions 6 (the register and the code rule), Research 1 (the sources).
 

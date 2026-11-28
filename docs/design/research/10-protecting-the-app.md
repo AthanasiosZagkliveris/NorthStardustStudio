@@ -1,6 +1,6 @@
 # 10. Protecting the app from copying and digging
 
-Status: **research**, written 2026-11-27, updated 2026-11-27. What can be protected in a web app that runs on the founder's device, the ways to protect it, how well each works, what each costs Tiles, and a recommendation in layers. Asked by the owner on 2026-11-27 (19:21 UTC+2): "Do a deep online research regarding the best ways to secure your app, from digging it."
+Status: **research**, written 2026-11-27. What can be protected in a web app that runs on the founder's device, the ways to protect it, how well each works, what each costs Tiles, and a recommendation in layers. Asked by the owner on 2026-11-27 (19:21 UTC+2): "Do a deep online research regarding the best ways to secure your app, from digging it."
 
 Related: Research 9 (the kinds of app), the proposal `apps-on-every-system.md` (batches 3b and 4a), Records 2, section 5.15.
 
