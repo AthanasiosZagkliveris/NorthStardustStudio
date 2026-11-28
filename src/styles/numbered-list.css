@@ -600,7 +600,7 @@
 /* (A LINE'S PICKER OVER ITS WORDS ON A PHONE (owner, 2026-11-28, phone round 8, point 9: Skills, Expertise & Qualifications -- the skill's words broke mid-word in a
    narrow column beside its type): where a numbered line ends with a picker, the picker takes the line's first row beside the number, the words the row under it,
    both the line's whole width.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+@media (max-width: 600px) and (orientation: portrait) {
 
     :root:root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end {
 

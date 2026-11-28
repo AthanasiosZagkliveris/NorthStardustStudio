@@ -2607,6 +2607,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+}
+
+/* (Upright only: turned sideways the card has the room for its own rows, and its Back stands in the footer.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
     /* (An expense's Date and Cost side by side, its Frequency the row's width under them (point 13: a Cost squeezed to nothing stood as a strip behind the
        Frequency's list).) */
     :root:root .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card {

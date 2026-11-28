@@ -1722,7 +1722,7 @@
 /* (THE POSITIONING'S TWO COLUMNS ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-28, phone round 8, point 6: "even the gaps"; the extra space above Audience
    Specialisation & Scale, the double line at the foot): the second column's first band follows the first column's last with no gap, a band's line between them,
    as every band of the card; the double rule over Purpose is one line, as the other dividers of a phone's card.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+@media (max-width: 600px) and (orientation: portrait) {
 
     .legal-entity-grid-organization.legal-entity-audience {
 

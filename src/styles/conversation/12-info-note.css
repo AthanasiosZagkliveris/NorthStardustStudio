@@ -662,7 +662,7 @@
    lines between founders"): the Name's cell on the first row beside its x (its placeholder and its name say "Name"; the label above it is not drawn), the
    Ownership and Capital labels on the second, their cells on the third; no frame, ground or round corners -- the founders stand on the band, a line between one
    and the next.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+@media (max-width: 600px) and (orientation: portrait) {
 
     :root .legal-entity-founders .legal-entity-founder-row {
 
