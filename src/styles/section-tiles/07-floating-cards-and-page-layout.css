@@ -2626,6 +2626,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         width: 100%;
         max-width: none;
 
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) .number-cell {
+
         min-height: var(--card-cell-height, 44px);
 
     }
