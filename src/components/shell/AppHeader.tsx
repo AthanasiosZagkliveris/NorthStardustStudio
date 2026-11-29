@@ -1,6 +1,9 @@
 // THE TILES LOGO (owner, 2026-11-22 18:58 UTC+2: "Replace the North Stardust logo with the Tiles logo"): the approved flat logo, the nine-tile T on its midnight
-// board (project Library, designs/tiles-logo/final), the same in every reading mode.
+// board (project Library, designs/tiles-logo/final), light and sepia reading modes; the dark mode shows its tiles without the board (below).
 import logo from "../../assets/tiles-logo.svg";
+// THE DARK READING MODE'S LOGO (owner, 2026-11-29 00:27 UTC+2: "Go with the option 3, adjusting its size, to look same size with the buttons"; 01:22: "Only the dark version would change"):
+// the nine tiles without their board, drawn edge to edge so they stand as tall as the header's buttons; app-header.css shows one logo per reading mode.
+import logoDark from "../../assets/tiles-logo-dark.svg";
 
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -66,7 +69,12 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                 <img
                     src={logo}
                     alt=""
-                    className="app-logo"
+                    className="app-logo app-logo-light"
+                />
+                <img
+                    src={logoDark}
+                    alt=""
+                    className="app-logo app-logo-dark"
                 />
                 <span className="app-brand-name">Tiles</span>
             </div>
