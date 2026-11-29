@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,358 tests in 213 files (2,356 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,359 tests in 213 files (2,357 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -45,7 +45,7 @@ More than four tests in five check either the screens (1,002) or the business ru
 | --- | --- | --- | --- | --- |
 | Screens | 999 | 96 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
 | Business rules | 905 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
-| Saved data and examples | 157 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
+| Saved data and examples | 158 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
 | Design system and docs | 117 | 19 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
 | Content files | 63 | 1 | `src/framework/parser/` | the Systems' Markdown links resolve and their three files agree |
@@ -71,9 +71,9 @@ These run the app's logic without drawing anything, so they are fast and exact a
 - **Channels** (39) and **legal** (29): channel resources and fees; legal facts, starts, suggestions and the US states.
 - **Everything else in `framework/engine/`** (544): the Business Documents and forecast, demand against capacity, journey suggestions, search, statuses, card dates, the palette, labels with "&".
 
-### Saved data and examples: 147 tests
+### Saved data and examples: 148 tests
 
-- **Services** (109): saving and loading an Organisation, bringing old answers up to date, and the two example businesses (Quillfield and Lumen & Loom) checked for drift and completeness.
+- **Services** (110): saving and loading an Organisation, bringing old answers up to date, and the two example businesses (Quillfield and Lumen & Loom) checked for drift and completeness.
 - **Data** (33) and **hooks** (4): the glossary places and the shared hooks.
 
 ### Whole pages: 115 tests
@@ -3128,7 +3128,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 ## Saved data and examples: every test
 
-14 files, 149 tests. They check how an Organisation is saved, read back and moved from older saves, and that the two example organisations (Lumen & Loom Studio and Quillfield Automation LLC) are complete and read the way the app reads them.
+14 files, 150 tests. They check how an Organisation is saved, read back and moved from older saves, and that the two example organisations (Lumen & Loom Studio and Quillfield Automation LLC) are complete and read the way the app reads them.
 
 ### src/data/ (4 files, 38 tests)
 
@@ -3196,12 +3196,13 @@ These files hold the interview's questions: which are asked, in what order, whic
   - keeps a renumbered run sequential when Enter inserts a new item in the middle
   - keeps the cursor at the end of a pasted numbered block whose renumbering adds a digit
 
-### src/services/ (12 files, 114 tests)
+### src/services/ (12 files, 115 tests)
 
-#### AppInstallService.test.ts (2)
+#### AppInstallService.test.ts (3)
 
-- **AppInstallService** (2)
+- **AppInstallService** (3)
   - offers Install once the browser fires its install prompt, and opens the browser's dialog
+  - looks for a new version when the app comes back to the screen, and every hour while it stays open
   - reloads the page when no new version waits
 
 #### BetaQuestionnaireService.test.ts (11)

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { AppInstallService } from "./AppInstallService";
+import { AppInstallService, watchForUpdates } from "./AppInstallService";
 
 describe("AppInstallService", () => {
 
@@ -17,6 +17,22 @@ describe("AppInstallService", () => {
         await AppInstallService.install();
         expect(prompt).toHaveBeenCalledOnce();
         expect(AppInstallService.state().canInstall).toBe(false);
+    });
+
+    it("looks for a new version when the app comes back to the screen, and every hour while it stays open", () => {
+        vi.useFakeTimers();
+        const check = vi.fn();
+        let visibility = "hidden";
+        const page = Object.defineProperty(new EventTarget(), "visibilityState", { get: () => visibility }) as unknown as Document;
+        watchForUpdates(check, page, 1000);
+        page.dispatchEvent(new Event("visibilitychange"));
+        expect(check).not.toHaveBeenCalled();
+        visibility = "visible";
+        page.dispatchEvent(new Event("visibilitychange"));
+        expect(check).toHaveBeenCalledTimes(1);
+        vi.advanceTimersByTime(1000);
+        expect(check).toHaveBeenCalledTimes(2);
+        vi.useRealTimers();
     });
 
     it("reloads the page when no new version waits", async () => {

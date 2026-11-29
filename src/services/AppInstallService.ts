@@ -48,6 +48,19 @@ function appleTouchDevice(): boolean {
     return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 }
 
+/** How often an app left open looks for a new version. */
+export const UPDATE_CHECK_EVERY_MS = 60 * 60 * 1000;
+
+/** Looks for a new version when the app comes back to the screen, and every hour while it stays open. */
+export function watchForUpdates(check: () => void, target: Document = document, everyMs: number = UPDATE_CHECK_EVERY_MS): void {
+    target.addEventListener("visibilitychange", () => {
+        if (target.visibilityState === "visible") {
+            check();
+        }
+    });
+    window.setInterval(check, everyMs);
+}
+
 export const AppInstallService = {
 
     /** Once, at start (main.tsx). */
@@ -77,6 +90,9 @@ export const AppInstallService = {
                     worker.addEventListener("controlling", () => window.location.reload());
                     worker.messageSkipWaiting();
                 };
+                // (A new version is looked for each time the app comes back to the screen and every hour while it stays open: an installed app
+                // resumed from the background loads no page, so the browser would not look by itself; owner, 2026-11-29, no Reload line on the phone.)
+                watchForUpdates(() => void worker.update());
                 return worker.register();
             }).catch(() => {
                 // No service worker: the app works the same, online.
