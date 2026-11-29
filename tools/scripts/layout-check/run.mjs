@@ -926,6 +926,24 @@ export async function checkPhoneLayers(page, base, example) {
                 }
             }
         }
+        // (THE SAME 12px UNDER EVERY CARD'S "Recorded" (phone round 11: "Is the bottom gap ... same on all the cards?"): scrolled to its end, a floating card's
+        // note stands 12px (10 to 14) over the footer's band, or over the screen's foot where the layer has no band.)
+        const recorded = layer.matches(".floating-card-host") ? layer.querySelector(".floating-card-recorded") : null;
+        if (recorded && recorded.getClientRects().length) {
+            const scroller = [layer, ...document.querySelectorAll(".section-tile-overlay")].find(node => node.scrollHeight > node.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(node).overflowY));
+            if (scroller) {
+                scroller.scrollTop = scroller.scrollHeight;
+            }
+            const band = [...document.querySelectorAll(".carousel-rail")].filter(rail => rail.getClientRects().length).map(rail => rail.getBoundingClientRect().top);
+            const foot = band.length ? Math.min(...band) : innerHeight;
+            const gap = Math.round(foot - recorded.getBoundingClientRect().bottom);
+            if (gap >= 0 && (gap < 10 || gap > 14) && recorded.getBoundingClientRect().bottom > innerHeight * 0.5) {
+                found.push({ rule: "a card's Recorded stands 12px over the footer", detail: gap + "px" });
+            }
+            if (scroller) {
+                scroller.scrollTop = 0;
+            }
+        }
         // (A label beside its control keeps 4px or more before it (phone round 10: the desktop's label column on a phone; a long label wraps, a ticked label
         // widens its column).)
         for (const field of layer.querySelectorAll(".business-field-side, .business-field-inline, .business-foundation-field, .legal-entity-field")) {

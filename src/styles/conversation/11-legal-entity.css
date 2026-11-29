@@ -1721,7 +1721,7 @@
 
 /* (THE POSITIONING'S TWO COLUMNS ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-28, phone round 8, point 6: "even the gaps"; the extra space above Audience
    Specialisation & Scale, the double line at the foot): the second column's first band follows the first column's last with no gap, a band's line between them,
-   as every band of the card; the double rule over Purpose is one line, as the other dividers of a phone's card.) */
+   as every band of the card.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
     .legal-entity-grid-organization.legal-entity-audience {
@@ -1737,11 +1737,15 @@
 
     }
 
-    :root .legal-entity-audience .business-capability-card-rule.business-capability-card-rule-double {
+    /* (A titled section keeps the shared double rule over its band on a phone too, as on the desktop (owner, 2026-11-29 16:50 UTC+2, phone round 11: "Check
+       how the section's bands should look like (double lines)"); round 8's one line is not kept.) */
 
-        height: 1px;
+    /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
+    .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {
 
-        border-bottom: 0;
+        justify-content: flex-start;
+
+        text-align: left;
 
     }
 

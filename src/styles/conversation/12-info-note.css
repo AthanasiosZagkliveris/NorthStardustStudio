@@ -734,3 +734,70 @@
     }
 
 }
+/* (A FOUNDER'S OWNERSHIP AND CAPITAL BESIDE THEIR LABELS ON A PHONE (owner, 2026-11-29 17:49 UTC+2, phone round 11: "Check how the % cells should look like.
+   Check if the fields could be horizontally aligned"; AI 9, "A field on one row, its cell at its step"): the name on the first row beside its x, then "Ownership %"
+   in the label column with its cell at the percent's step (XS), then "Capital (£)" with its cell at the money's step, both from the controls' x.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .legal-entity-founders .legal-entity-founder-row {
+
+        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr) 32px;
+        grid-template-rows: auto;
+        align-items: center;
+        column-gap: var(--gap-12);
+        row-gap: var(--gap-12);
+
+    }
+
+    :root:root .legal-entity-founders .legal-entity-founder-row > .interview-input:not(.legal-entity-founder-share, .legal-entity-founder-capital) {
+
+        grid-column: 1 / 3;
+        grid-row: 1;
+
+    }
+
+    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end,
+    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end > .card-remove {
+
+        grid-column: 3;
+        grid-row: 1;
+
+    }
+
+    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share:not(.interview-input) {
+
+        grid-column: 1;
+        grid-row: 2;
+
+    }
+
+    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input {
+
+        grid-column: 2;
+        grid-row: 2;
+
+        justify-self: start;
+
+        width: var(--control-xs, 80px);
+
+    }
+
+    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital:not(.interview-input) {
+
+        grid-column: 1;
+        grid-row: 3;
+
+    }
+
+    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input {
+
+        grid-column: 2;
+        grid-row: 3;
+
+        justify-self: start;
+
+        width: var(--control-code, 128px);
+
+    }
+
+}

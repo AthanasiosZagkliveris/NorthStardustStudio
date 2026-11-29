@@ -391,11 +391,76 @@ export default function StrategicRoadmapEditor({
             }
         }
 
+        /*
+            PINCH TO ZOOM ON A TOUCH SCREEN (owner, 2026-11-29 17:14 UTC+2, phone round 11: "we need to create a function, so the user could zoom in, by using
+            his fingers"; Research 14, section 3: two fingers apart zoom in, together zoom out, around the point between them, one finger still scrolls, and the
+            same levels stay reachable without the gesture). Two fingers drawn apart by a fifth take the timeline from quarters to months, the moment between
+            them kept under them; drawn together by a fifth, back to quarters -- the same two levels the wheel steps through. One finger scrolls as before.
+        */
+        const pinch = { start: 0, done: false };
+
+        function fingers(event: TouchEvent): { gap: number; x: number; y: number } {
+            const [a, b] = [event.touches[0], event.touches[1]];
+            return { gap: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+        }
+
+        function onTouchStart(event: TouchEvent) {
+            if (event.touches.length === 2) {
+                pinch.start = fingers(event).gap;
+                pinch.done = false;
+            }
+        }
+
+        function onTouchMove(event: TouchEvent) {
+            if (event.touches.length !== 2 || pinch.start <= 0 || !roadmap) {
+                return;
+            }
+            event.preventDefault();
+            if (pinch.done) {
+                return;
+            }
+            const now = fingers(event);
+            const ratio = now.gap / pinch.start;
+            if (ratio >= 1.2 && zoomRef.current === "quarters") {
+                const point = document.elementFromPoint(now.x, now.y);
+                const track = point?.closest(".roadmap-track");
+                if (track && roadmap.contains(track)) {
+                    const trackBox = track.getBoundingClientRect();
+                    // (Turned sideways on an upright phone, the timeline runs down the screen.)
+                    const sideways = document.documentElement.hasAttribute("data-roadmap-sideways");
+                    anchorRef.current = {
+                        track: [...roadmap.querySelectorAll(".roadmap-track")].indexOf(track),
+                        fraction: sideways ? trackFraction(now.y, trackBox.top, trackBox.height) : trackFraction(now.x, trackBox.left, trackBox.width),
+                        pointerOffset: sideways ? now.y - roadmap.getBoundingClientRect().top : now.x - roadmap.getBoundingClientRect().left
+                    };
+                }
+                pinch.done = true;
+                setZoom("months");
+            } else if (ratio <= 0.83 && zoomRef.current === "months") {
+                pinch.done = true;
+                setZoom("quarters");
+            }
+        }
+
+        function onTouchEnd(event: TouchEvent) {
+            if (event.touches.length < 2) {
+                pinch.start = 0;
+            }
+        }
+
         roadmap.addEventListener("wheel", onWheel, { passive: false });
         roadmap.addEventListener("scroll", onScroll, { passive: true });
+        roadmap.addEventListener("touchstart", onTouchStart, { passive: true });
+        roadmap.addEventListener("touchmove", onTouchMove, { passive: false });
+        roadmap.addEventListener("touchend", onTouchEnd, { passive: true });
+        roadmap.addEventListener("touchcancel", onTouchEnd, { passive: true });
         window.addEventListener("resize", onScroll);
 
         return () => {
+            roadmap.removeEventListener("touchstart", onTouchStart);
+            roadmap.removeEventListener("touchmove", onTouchMove);
+            roadmap.removeEventListener("touchend", onTouchEnd);
+            roadmap.removeEventListener("touchcancel", onTouchEnd);
             roadmap.removeEventListener("wheel", onWheel);
             roadmap.removeEventListener("scroll", onScroll);
             window.removeEventListener("resize", onScroll);

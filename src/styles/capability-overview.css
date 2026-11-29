@@ -1284,7 +1284,6 @@
 
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto;
-        align-items: center;
         gap: var(--gap-8) var(--gap-12);
 
     }
@@ -1353,6 +1352,25 @@
     :root:root .capability-overview-bar > .capability-overview-legend > * {
 
         flex: none;
+
+    }
+
+}
+/* (THE INVENTORY'S HEAD ON ONE LINE ON A PHONE (owner, 2026-11-29 17:37 UTC+2, phone round 11: "Align the texts"): the count, the Tiles and Table choice and the
+   filter centred on one line, the count in the body's size as the words beside it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .capability-overview-bar {
+
+        align-items: center;
+
+    }
+
+    :root .capability-overview-bar .capability-overview-count {
+
+        font-size: var(--font-body);
+
+        align-self: center !important;
 
     }
 

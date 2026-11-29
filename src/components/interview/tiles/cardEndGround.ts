@@ -24,6 +24,30 @@ function isTinted(colour: string): boolean {
     return !!colour && colour !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(colour) && !/\/\s*0\)$/.test(colour);
 }
 
+/** A colour's channels and alpha, from "rgb(a)(...)" or "color(srgb ...)" (0..1 each). */
+function channels(colour: string): [number, number, number, number] | null {
+    const srgb = /color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+))?\)/.exec(colour);
+    if (srgb) {
+        return [Number(srgb[1]), Number(srgb[2]), Number(srgb[3]), srgb[4] === undefined ? 1 : Number(srgb[4])];
+    }
+    const rgb = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/.exec(colour);
+    if (rgb) {
+        return [Number(rgb[1]) / 255, Number(rgb[2]) / 255, Number(rgb[3]) / 255, rgb[4] === undefined ? 1 : Number(rgb[4])];
+    }
+    return null;
+}
+
+/** A see-through colour over a solid ground, as one solid colour (the ground's own colour where either cannot be read). */
+export function overGround(tint: string, ground: string): string {
+    const top = channels(tint);
+    const under = channels(ground);
+    if (!top || !under) {
+        return tint;
+    }
+    const mix = (index: number) => Math.round((top[index] * top[3] + under[index] * (1 - top[3])) * 255);
+    return "rgb(" + mix(0) + ", " + mix(1) + ", " + mix(2) + ")";
+}
+
 /** The band drawn clear again, its own colour back. */
 function restoreBand(band: HTMLElement): void {
     band.style.removeProperty("background-color");
@@ -63,6 +87,43 @@ export function paintCardEnd(card: HTMLElement): void {
     }
     const ground = last ? (last.dataset.endBand ?? getComputedStyle(last).backgroundColor) : "";
     const tinted = isTinted(ground);
+    // (A FLOATING CARD ON A PHONE ENDS IN ONE COLOUR TO THE SCREEN'S FOOT (owner, 2026-11-29 17:05 UTC+2, phone round 11: "place the recorded information at the
+    // bottom part of the page, also it does not need this part to have different colours"; "check again the hairlines"): its last band's colour is painted on the
+    // card's host, from the band's top (under a band that stands alone, drawn clear) to the foot, so the room under the band and the "Recorded" note under the
+    // card are one colour, with no edge where they meet.)
+    const host = card.matches(".floating-card-body") && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px)").matches
+        ? card.closest<HTMLElement>(".floating-card-host")
+        : null;
+    if (host) {
+        if (last && tinted) {
+            if (last.dataset.endBand !== undefined) {
+                restoreBand(last);
+            }
+            // (The band's colour as it shows -- its see-through tint over the host's ground -- painted solid from the band's foot: where the two meet inside one
+            // screen pixel both are the one colour, so no line shows at any scale.)
+            const solid = overGround(ground, getComputedStyle(host).backgroundColor);
+            const hostBox = host.getBoundingClientRect();
+            const at = Math.round((lowest - hostBox.top - host.clientTop) * 100) / 100;
+            const hostImage = "linear-gradient(to bottom, transparent " + at + "px, " + solid + " " + at + "px)";
+            if (host.style.backgroundImage !== hostImage) {
+                host.style.backgroundImage = hostImage;
+                host.dataset.endGround = ground;
+            }
+            if (card.dataset.endGround !== undefined) {
+                card.style.backgroundImage = "";
+                delete card.dataset.endGround;
+            }
+            for (const inner of card.querySelectorAll<HTMLElement>("[data-end-ground]")) {
+                inner.style.removeProperty("background-image");
+                delete inner.dataset.endGround;
+            }
+            return;
+        }
+        if (host.dataset.endGround !== undefined) {
+            host.style.backgroundImage = "";
+            delete host.dataset.endGround;
+        }
+    }
     if (!last || !tinted || lowest >= box.bottom - 1) {
         if (last?.dataset.endBand !== undefined) {
             restoreBand(last);
@@ -87,15 +148,19 @@ export function paintCardEnd(card: HTMLElement): void {
     const line = parseFloat(lastStyle.borderTopWidth) || 0;
     const alone = !bands.some(band => band !== last && Math.abs(band.getBoundingClientRect().bottom - lowest) <= 1);
     const underLine = alone && line >= 1 && lastStyle.borderTopStyle !== "none" && !/\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(lastStyle.borderTopColor);
-    const seam = underLine ? lastBox.top + line / 2 : lowest;
-    const stop = (top: number, border: number) => underLine
+    // (NO SEAM AT ANY SCALE (owner, 2026-11-29 17:05 UTC+2, phone round 11: "check again the hairlines" -- a phone at 2.625 device pixels a CSS pixel showed a
+    // line where a last band with no divider of its own met the colour painted under it): a last band that stands alone is drawn clear and the colour painted
+    // from its top, under it, so the band and the colour under it have no edge between them.)
+    const under = alone;
+    const seam = underLine ? lastBox.top + line / 2 : under ? lastBox.top : lowest;
+    const stop = (top: number, border: number) => under
         ? Math.round((seam - top - border) * 100) / 100
         : Math.round(lowest) - Math.round(top) - border;
     // (Measured in the card's own box: where the colour starts, less its top edge.)
     const from = stop(box.top, card.clientTop);
     // (The vertical dividers below start at the band's foot, as before.)
     const foot = Math.round(lowest) - Math.round(box.top) - card.clientTop;
-    if (underLine) {
+    if (under) {
         if (last.dataset.endBand === undefined) {
             last.dataset.endBand = ground;
             last.style.setProperty("background-color", CLEAR, "important");
@@ -134,7 +199,7 @@ export function paintCardEnd(card: HTMLElement): void {
         const opaque = own !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(own) && !/\/\s*0\)$/.test(own);
         const r = inner.getBoundingClientRect();
         // (Under the line, a box that ends with the band is painted too: the band is drawn clear over it.)
-        if (!opaque || (!underLine && r.bottom <= lowest + 1)) {
+        if (!opaque || (!under && r.bottom <= lowest + 1)) {
             continue;
         }
         const at = stop(r.top, inner.clientTop);

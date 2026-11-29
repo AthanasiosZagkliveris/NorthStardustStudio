@@ -1713,6 +1713,14 @@
 
     }
 
+    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
+       flush.) */
+    .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
+
+        margin-bottom: 0;
+
+    }
+
     .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
 
         font-size: var(--font-body);
@@ -1733,9 +1741,15 @@
 
     }
 
+    .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
+
+        margin-top: 0;
+
+    }
+
     .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
 
-        margin-top: var(--space-field);
+        margin-top: 0;
         padding-top: 0;
 
     }
@@ -1743,6 +1757,18 @@
     .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
 
         border-top: 4px double var(--line-rule);
+
+    }
+
+}
+/* (The Social needs' head level with the Emotional's (owner, 2026-11-29, phone round 11: "Check the lines"): side by side the second column's first band draws no
+   line over it -- that line is for two columns one under the other.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > :first-child > .legal-entity-org-section:first-child,
+    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-section:first-child {
+
+        border-top: 0;
 
     }
 

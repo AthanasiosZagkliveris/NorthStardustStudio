@@ -1328,3 +1328,77 @@
     }
 
 }
+/* (THE ROADMAP ON A PHONE, ROUND 11 (owner, 2026-11-29 17:14 UTC+2: "Fix gaps, colours, instead of frames place dividing lines, place the BACK button at the
+   upper part, like the other cards"): turned sideways -- the phone turned, or the layer turned on an upright phone -- each Theme is a band of its colour from
+   one side of the timeline to the other, no frame or round corners, a line between one Theme and the next; Back stands at the top left, over the timeline's
+   empty corner, its arrow alone.) */
+@media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
+
+    :root .strategic-roadmap .roadmap-theme-box {
+
+        margin-block: 0;
+
+        border: 0;
+        border-bottom: 1px solid var(--band-divider);
+        border-radius: 0;
+
+        box-shadow: none;
+
+    }
+
+    :root .strategic-roadmap .roadmap-theme-box:has(+ .roadmap-theme-box),
+    :root .strategic-roadmap :has(> .roadmap-theme-box) {
+
+        row-gap: 0;
+
+        margin-bottom: 0;
+
+    }
+
+    :root .strategic-roadmap .roadmap-theme-box:first-of-type {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+}
+
+@media (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+
+        position: fixed;
+        top: calc(var(--app-header-height, 64px) + var(--gap-12));
+        bottom: auto;
+        left: var(--gap-12);
+
+        z-index: 5;
+
+    }
+
+    /* (The layer's own page arrows are not drawn over the timeline: Back at the top left leads back.) */
+    :root .section-tile-overlay:has(.strategic-roadmap) > .page-arrow.carousel-arrow,
+    :root body:has(.section-tile-overlay .strategic-roadmap) .interview-header-back {
+
+        display: none !important;
+
+    }
+
+    :root .section-tile-overlay:has(.strategic-roadmap) .section-tile-back .back-button-word {
+
+        display: none;
+
+    }
+
+}
+
+/* (Two fingers on the timeline zoom it (StrategicRoadmapEditor, the pinch), not the page; one finger still scrolls it either way.) */
+@media (hover: none) and (pointer: coarse) {
+
+    .roadmap {
+
+        touch-action: pan-x pan-y;
+
+    }
+
+}

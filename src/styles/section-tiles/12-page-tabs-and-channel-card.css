@@ -1393,13 +1393,21 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         flex: none;
 
         box-sizing: border-box;
-        width: calc(100vw - 2 * (var(--band-arrow-inset, 48px) + 48px));
+        /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
+        width: calc(100vw - 2 * (var(--band-arrow-inset, 48px) + 24px + var(--gap-12)));
         max-width: none;
 
         justify-content: space-evenly;
         gap: 0;
 
         margin-inline: 0;
+
+    }
+
+    /* (A long rail (six dots or more) runs from the first dot at the start of that room to the last at its end, the rest evenly between.) */
+    :root .carousel-rail .bullet-rail-list.bullet-rail-list:has(> :nth-child(6)) {
+
+        justify-content: space-between;
 
     }
 

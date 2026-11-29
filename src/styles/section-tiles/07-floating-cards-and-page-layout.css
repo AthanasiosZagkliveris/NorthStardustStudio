@@ -2653,7 +2653,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
 
         display: grid;
         grid-template-columns: var(--card-label-col) minmax(0, 1fr);
@@ -2662,7 +2662,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
 
         grid-column: 2;
         grid-row: 1;
@@ -2677,6 +2677,28 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         width: var(--control-code, 128px) !important;
         max-width: 100%;
+
+    }
+
+    /* (Each figure at its own step (AI 9, "A floating card's number cells at their width step"): a percent, hours, weeks, months or a count XS, a volume Code,
+       money S (round 11: a week's box had taken the Code step).) */
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="xs"]:last-child {
+
+        width: var(--control-xs, 80px) !important;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="s"]:last-child {
+
+        width: var(--control-s, 220px) !important;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .month-picker:last-child {
+
+        justify-self: start;
+
+        width: var(--control-date, 160px);
 
     }
 
@@ -2746,6 +2768,46 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (Without a quantity, the Price beside its label as the card's other rows (round 11, "Fix properly the alignment"): its label in the label column, its
+       figure from the controls' x, the currency 12px after it.) */
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row {
+
+        grid-template-columns: var(--card-label-col) minmax(0, var(--control-code, 128px)) max-content;
+        column-gap: var(--side-label-gap, 12px);
+        align-items: center;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row > .business-foundation-field:nth-child(1) {
+
+        display: contents;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row > .business-foundation-field:nth-child(1) > :first-child {
+
+        grid-column: 1;
+        grid-row: 1;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row > .business-foundation-field:nth-child(1) > :last-child {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        width: 100% !important;
+        min-width: 0;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row > .business-capability-cost-currency {
+
+        grid-column: 3;
+        grid-row: 1;
+
+    }
+
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:nth-child(3):not(.business-capability-cost-currency),
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid-quantity .business-capability-cost-row > .business-foundation-field:nth-child(4) {
 
@@ -2759,10 +2821,68 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (A Delivery's person rows on the card's label column (owner, 2026-11-29 17:36 UTC+2, phone round 11: "Fix the alignment"): the name at the left, the hours
+       from the controls' x, as every other figure of the card.) */
+    :root:root .floating-card-host .delivery-person {
+
+        grid-template-columns: var(--card-label-col) var(--control-xs, 80px);
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    /* (A CARD OPENED FROM A LINK UNDER THE CARD THAT LINKS TO IT stands under the shared double rule, from one side of the screen to the other, 12px under
+       the first card's last line (owner, 2026-11-29 17:30 UTC+2, phone round 11: "between these cards should exist a distinguished dividing line").) */
+    :root:root .floating-card-host .floating-card-item + .floating-card-item {
+
+        margin-top: var(--gap-12);
+        padding-top: var(--gap-12);
+
+        border-top: 4px double var(--line-rule);
+
+    }
+
     /* (A link symbol hangs out into the label's column, as on the desktop, so that a linked dropdown starts at the same x as every other control.) */
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
 
         margin-left: calc(-1 * var(--link-slot));
+
+    }
+
+    /* (A RESOURCE'S UNITS ON THE ROW UNDER ITS LIST (owner, 2026-11-29 17:32 UTC+2, phone round 11: "On this one a solution is to place the amount at the lower
+       row"): the list runs from the controls' x to the name cell's edge, its + or x in the x column, and the units it takes stand under it, from the same x; a
+       row with no units keeps no room for them.) */
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-people) {
+
+        flex-wrap: wrap;
+        row-gap: var(--gap-12);
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-people) > .option-picker {
+
+        flex: 0 0 calc(100% - var(--card-x-column, 44px));
+
+        width: auto;
+        max-width: none;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-people {
+
+        order: 10;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-row-spacer-units {
+
+        display: none;
+
+    }
+
+    /* (Beside a label that carries its own tick (Resources) the label takes its column's room: the link symbol stands after it, before the list.) */
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side:has(> .business-foundation-label-info > .business-foundation-tick-inline) .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+
+        margin-left: 0;
 
     }
 
@@ -2772,14 +2892,89 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         justify-content: start;
 
+        /* (Round 11 (owner, 2026-11-29 17:05 UTC+2: "Align the cells properly"): the card's label column, the Role and the Colour cells from the controls' x to
+           the name cell's right edge, as the name; the colour's x in the card's x column, level with the name's x.) */
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+
+    }
+
+    :root:root .floating-card-host .brand-side-rows .option-picker {
+
+        width: auto;
+
+    }
+
+    :root:root .floating-card-host .brand-side-rows .brand-colour-row {
+
+        margin-right: calc(-1 * var(--card-x-column, 44px));
+
+        column-gap: var(--gap-12);
+
+    }
+
+    :root:root .floating-card-host .brand-side-rows .brand-colour-row > .brand-colour-cell {
+
+        flex: 1 1 auto;
+
     }
 
     /* (An image's x in the card's x column (point 15: it stood past the screen's edge and slid the card sideways): the image ends where the name cell ends,
        its x 12px after it, level with the head's x.) */
-    :root:root .floating-card-host .brand-holder-wrap:has(> .strategy-box-remove) {
+    /* (Round 11 (owner, 2026-11-29 17:06 and 17:08 UTC+2: "Fix the image's size"; "Check the layout on the desktop ... and compare"): an image, a logo and an icon
+       stand from the card's left edge, their frame as tall as the picture needs (a wide logo no taller than itself, as on the desktop), and the x in the card's x
+       column, level with the head's x.) */
+    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) {
 
         box-sizing: border-box;
-        max-width: calc(100% - 32px - var(--gap-12));
+        width: 100% !important;
+        max-width: none !important;
+
+        flex: 1 1 auto !important;
+
+        justify-content: space-between;
+        align-items: flex-start;
+        column-gap: var(--gap-12);
+
+    }
+
+    /* (A brand asset's Notes under its picture in the asset's own band, no lighter box with round corners at the foot: on a phone the band runs on to the
+       dialog's end in one colour.) */
+    :root:root .section-tile-overlay .brand-asset-slot > .brand-slot-aside {
+
+        border-radius: 0;
+
+        background: transparent;
+
+    }
+
+    /* (An icon its desktop size, a square of 184px with its frame.) */
+    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
+
+        flex: 0 0 auto;
+
+        width: calc(184px + 2 * 8px);
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-slot-row:has(> .brand-holder-wrap > .strategy-box-remove) {
+
+        width: 100%;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview {
+
+        flex: 0 1 auto;
+
+        max-width: calc(100% - var(--card-x-column, 44px));
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview:has(img) {
+
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: auto !important;
 
     }
 
@@ -2854,30 +3049,56 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 
 
-    /* (An expense's Date and Cost side by side, its Frequency the row's width under them (point 13: a Cost squeezed to nothing stood as a strip behind the
-       Frequency's list).) */
+    /* (An expense's Date, Cost and Frequency each a row, its label in the card's label column beside its cell, as the card's other rows (owner, 2026-11-29
+       16:54 UTC+2, phone round 11: "Check the alignment, the fields are broken" -- round 10's label column had squeezed the round 9 pair, the date to 42px and
+       the cost past the screen): the date its own width, the cost a figure's, the Frequency to the name cell's right edge.) */
     :root:root .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card {
 
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
 
     }
 
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide):nth-child(3) {
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
 
         grid-column: 1 / -1;
 
-    }
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) :is(.date-cell, .number-cell, .option-picker, .option-picker > .option-picker-trigger) {
-
-        width: 100%;
-        max-width: none;
+        display: grid;
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
 
     }
 
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) .number-cell {
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > :last-child {
 
+        grid-column: 2;
+        grid-row: 1;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .date-cell {
+
+        justify-self: start;
+
+        width: var(--control-date, 160px);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .number-cell {
+
+        justify-self: start;
+
+        width: var(--control-code, 128px) !important;
         min-height: var(--card-cell-height, 44px);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .option-picker {
+
+        justify-self: stretch;
+
+        width: auto;
+        max-width: none;
 
     }
 
