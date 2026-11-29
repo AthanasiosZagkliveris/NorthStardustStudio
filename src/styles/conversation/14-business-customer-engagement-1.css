@@ -1417,3 +1417,32 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
 }
+
+/* (A RELATIONSHIP TYPE'S STAGES ON AN UPRIGHT PHONE (round 9 audit: the Journey Stage | Goals | Approach rows ran 30px past the screen and the Approach broke a
+   word a line): each row's stage at the left and its goals at the right, the approach under them the row's whole width; the heads' row the same.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .business-relationship-stage-row {
+
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        /* (The columns' lines drawn on the row are not kept: its parts stand one under the other.) */
+        background-image: none !important;
+
+    }
+
+    :root .business-relationship-stage-row > * {
+
+        border-inline: 0 !important;
+
+        background-image: none !important;
+
+    }
+
+    :root .business-relationship-stage-row > :nth-child(3) {
+
+        grid-column: 1 / -1;
+
+    }
+
+}

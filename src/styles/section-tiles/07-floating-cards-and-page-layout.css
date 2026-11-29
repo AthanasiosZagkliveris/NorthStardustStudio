@@ -2572,6 +2572,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         padding-right: var(--card-padding);
 
+        /* (A section that ends 12px from the screen's edge keeps no x column inside it: a row's x or + stands at the row's end, inside the section; round 9,
+           Activities and Partners rows ran past the screen.) */
+        --card-x-column: 0px;
+
     }
 
     :root:root:root .floating-card-host .business-capability-performer:has(.plus-box) {
@@ -2581,8 +2585,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     /* (PHONE ROUND 8 (owner, 2026-11-28 23:33 to 23:59 UTC+2, points 10, 14, 15 and 22: "the coloured bands should cover the whole screen"; "use the empty side
-       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; under the
-       head (its name and its x) the card's fields take the x's column too, so a picker or a cell reaches the card's right edge (12px in) and shows its words.) */
+       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; every field
+       ends where the name cell ends, its + or x in the card's x column beside it (round 9: the fields had taken the x's column, and the buttons kept there ran past the
+       screen's edge).) */
     :root .floating-card-host :is(.floating-card-stack, .floating-card-item, .floating-card-body) {
 
         align-items: stretch;
@@ -2601,13 +2606,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .floating-card-host :is(.legal-entity-card, .business-foundation-card) > :not(.legal-entity-card-head, .fold-card-head, .strategy-box-head) {
-
-        --card-x-column: 0px;
-
-        grid-column: 2 / -1;
-
-    }
 
 }
 
@@ -2717,6 +2715,15 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         width: 100%;
         max-width: none;
+
+    }
+
+    /* (A Competitor's channels: the tick, its subchannel's list and its "+" inside the band, the "+" at the band's right end.) */
+    :root:root .floating-card-host .business-competitor-channels {
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+
+        margin-right: 0;
 
     }
 
