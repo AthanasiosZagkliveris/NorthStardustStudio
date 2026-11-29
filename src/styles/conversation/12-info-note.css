@@ -681,6 +681,26 @@
 
     }
 
+    /* (12px, 1px, 12px between founders: the rows meet with no gap of their own; the first starts at the band's 12px.) */
+    :root .legal-entity-founders-band .legal-entity-founders {
+
+        row-gap: 0;
+
+    }
+
+    :root .legal-entity-founders-band .legal-entity-founder-row:first-of-type {
+
+        padding-top: 0;
+
+    }
+
+    /* (The same line under the last founder, over "+ Add founder" (owner, 2026-11-29, phone round 9, point 5), the button 12px under it.) */
+    :root .legal-entity-founders-band:has(.legal-entity-list-add) .legal-entity-founder-row:last-of-type {
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
     :root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-label:not(.legal-entity-founder-share, .legal-entity-founder-capital) {
 
         display: none;

@@ -350,7 +350,7 @@ describe("LegalEntityEditor where it is", () => {
         }
         render(<Capital />);
         expect(screen.getByTestId("expenses").textContent).toBe("Certificate of Assumed Name filing");
-        fireEvent.click(screen.getByRole("checkbox", { name: /Founders contribute capital/ }));
+        fireEvent.click(screen.getByRole("checkbox", { name: /Founders invest capital/ }));
         expect(screen.getByTestId("expenses").textContent).toBe("Certificate of Assumed Name filing");
 
     });
@@ -435,7 +435,7 @@ describe("LegalEntityEditor as tiles", () => {
         expect((screen.getByRole("textbox", { name: "Founder 1 name" }) as HTMLTextAreaElement).value).toBe("Jordan Ellis");
         // (No number before the name, no ownership table, no "founders contribute capital" tick: one owner, the whole of it.)
         expect(document.querySelector(".section-tile-dialog .legal-entity-card-number, .column-tile-content .legal-entity-card-number")).toBeNull();
-        expect(screen.queryByRole("checkbox", { name: /Founders contribute capital/ })).toBeNull();
+        expect(screen.queryByRole("checkbox", { name: /Founders invest capital/ })).toBeNull();
         expect(screen.queryByRole("textbox", { name: /ownership percentage/ })).toBeNull();
         // The capital is optional: a tick box with its word, the cell only once ticked.
         expect(screen.queryByRole("textbox", { name: "Founder 1 Capital ($)" })).toBeNull();
