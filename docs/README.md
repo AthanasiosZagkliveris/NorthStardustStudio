@@ -19,7 +19,7 @@ Status: **index**, written 2026-11-29. One line per document: where it is, what 
 4. [The design of the Foundation (`design/foundation/`, Foundation 1 and 2)](#4-the-design-of-the-foundation-designfoundation-foundation-1-and-2)
 5. [The questions (`design/questions/`, Questions 1 to 21)](#5-the-questions-designquestions-questions-1-to-21)
 6. [The interface (`design/interface/`, Interface 1 to 11)](#6-the-interface-designinterface-interface-1-to-11)
-7. [The research and the sources (`design/research/`, Research 1 to 14)](#7-the-research-and-the-sources-designresearch-research-1-to-14)
+7. [The research and the sources (`design/research/`, Research 1 to 15)](#7-the-research-and-the-sources-designresearch-research-1-to-15)
 8. [The library (`design/library/`, Library 1 to 7)](#8-the-library-designlibrary-library-1-to-7)
 9. [The records (`design/records/`, Records 1 to 4)](#9-the-records-designrecords-records-1-to-4)
 10. [The tests](#10-the-tests-testing)
@@ -113,9 +113,9 @@ What every screen shares, from the shared components (1) to the smallest text: t
 | [design/interface/10-help-texts-guide.md](design/interface/10-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-11-28 |
 | [design/interface/11-symbols.md](design/interface/11-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-11-28 |
 
-## 7. The research and the sources (`design/research/`, Research 1 to 14)
+## 7. The research and the sources (`design/research/`, Research 1 to 15)
 
-The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13) and tables and touch zoom on phones (14).
+The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14) and the currencies (15).
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
@@ -133,6 +133,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/12-app-speed.md](design/research/12-app-speed.md) | research | How fast the app answers: the speed targets (Core Web Vitals, RAIL), the tools most used to check speed, the ways recommended to make a web app faster, and what was done in Tiles with its measures before and after. | 2026-11-28 |
 | [design/research/13-organising-documents-and-code.md](design/research/13-organising-documents-and-code.md) | research | Organising the documents and the code: the practices most recommended (one purpose for each document, an entry point for each folder, one owner for each fact, current or deleted, nothing unused), the list of ideas they give, each checked against `docs/` and `src/`, and what was applied. | 2026-11-28 |
 | [design/research/14-tables-and-touch-zoom-on-phones.md](design/research/14-tables-and-touch-zoom-on-phones.md) | research | Tables and touch zoom on phones: the kinds of table on a small screen (scrolling, stacked records, grouped list, accordion, nested, pivot) and which fits each table of Tiles, the ways people zoom a timeline with their fingers, and what was built. | 2026-11-29 |
+| [design/research/15-currencies.md](design/research/15-currencies.md) | research | Currencies: how similar apps handle them (one currency for the plan), the practice most used, how the country of registration sets the currency in the six countries, how a cost paid in another currency fits, and the recommendation to remove the currency field and its list, with the symbol next to each amount. | 2026-11-29 |
 
 ## 8. The library (`design/library/`, Library 1 to 7)
 
@@ -165,7 +166,7 @@ What the app's tests check, file by file, and how they run.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [testing/01-app-tests-guide.md](testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-11-28 |
+| [testing/01-app-tests-guide.md](testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-11-29 |
 
 ## 11. Rules for the assistant (`ai/`)
 

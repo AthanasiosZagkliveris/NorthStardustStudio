@@ -1,8 +1,8 @@
-# The research and the sources (Research 1 to 14)
+# The research and the sources (Research 1 to 15)
 
 Status: **index**, written 2026-11-29. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
-The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13) and tables and touch zoom on phones (14).
+The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14) and the currencies (15).
 
 The standard for these documents is [the standard of the documents](../../standard.md); the contents of all the documents are [README.md](../../README.md) and the alphabetical index is [index.md](../../index.md).
 
@@ -22,3 +22,4 @@ The standard for these documents is [the standard of the documents](../../standa
 | [12-app-speed.md](12-app-speed.md) | research | How fast the app answers: the speed targets (Core Web Vitals, RAIL), the tools most used to check speed, the ways recommended to make a web app faster, and what was done in Tiles with its measures before and after. | 2026-11-28 |
 | [13-organising-documents-and-code.md](13-organising-documents-and-code.md) | research | Organising the documents and the code: the practices most recommended (one purpose for each document, an entry point for each folder, one owner for each fact, current or deleted, nothing unused), the list of ideas they give, each checked against `docs/` and `src/`, and what was applied. | 2026-11-28 |
 | [14-tables-and-touch-zoom-on-phones.md](14-tables-and-touch-zoom-on-phones.md) | research | Tables and touch zoom on phones: the kinds of table on a small screen (scrolling, stacked records, grouped list, accordion, nested, pivot) and which fits each table of Tiles, the ways people zoom a timeline with their fingers, and what was built. | 2026-11-29 |
+| [15-currencies.md](15-currencies.md) | research | Currencies: how similar apps handle them (one currency for the plan), the practice most used, how the country of registration sets the currency in the six countries, how a cost paid in another currency fits, and the recommendation to remove the currency field and its list, with the symbol next to each amount. | 2026-11-29 |

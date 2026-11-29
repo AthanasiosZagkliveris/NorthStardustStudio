@@ -38,6 +38,7 @@ Status: **index**, written 2026-11-29, written by `npm run docs:index` (the subj
 - **Components, shared**: [Interface 1](design/interface/01-shared-components.md)
 - **Cost model**: [Foundation 1 Part D](design/foundation/01-current-design.md)
 - **Countries of the first version**: [Questions 4 section 3](design/questions/04-specs-and-limitations.md)
+- **Currencies (one currency, from the country)**: [Research 15](design/research/15-currencies.md); [specifications, Business System](specifications/03-business-system/README.md)
 - **Customer Engagement**: [Questions 17 (built in part)](design/questions/17-customer-engagement.md); [specifications, page 1 (Engagement)](specifications/03-business-system/02-channels.md); [Questions 17 section 6 (was Questions 2, 7)](design/questions/17-customer-engagement.md)
 ## D
 
