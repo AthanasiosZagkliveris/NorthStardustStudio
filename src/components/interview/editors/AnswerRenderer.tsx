@@ -250,6 +250,10 @@ function MultiPartAnswerRenderer({
                 : part.id === "positioning" && onChangeLegalEntity
                     // The Early Positioning text under its questions is the shared optional note (the Notes of every card).
                     ? <OptionalNote label="Notes" fieldId={part.label} ariaLabel="Notes" value={typeof from[part.id] === "string" ? from[part.id] as string : ""} onChange={(next) => save({ ...from, [part.id]: next })} disabled={disabled} />
+                // (EVERY CELL HAS A LABEL (owner, 2026-11-29 17:02 UTC+2, phone round 11: "General! Cells need labels! Replace it with a Notes field"): the
+                // text under the Ambassador's choices and under the Mission's and the Vision's is the shared Notes, as the Positioning's.)
+                : ((AMBASSADOR_PARTS as readonly string[]).includes(part.id) && ambassadorHere && part.id !== "imprint") || part.id === "mission" || part.id === "vision"
+                    ? <OptionalNote label="Notes" fieldId={part.label} ariaLabel={part.label} value={typeof from[part.id] === "string" ? from[part.id] as string : ""} onChange={(next) => save({ ...from, [part.id]: next })} disabled={disabled} />
                 : part.id === "values" || part.id === "principles"
                     // (The Values keep an id for each line, beside their text: withValuesText, Questions 11, section 5.)
                     ? <NumberedTextList label={part.label} value={from[part.id]} onChange={(next) => save(part.id === "values" ? withValuesText(from, next) : { ...from, [part.id]: next })} disabled={disabled} />

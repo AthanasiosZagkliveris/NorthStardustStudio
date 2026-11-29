@@ -247,6 +247,8 @@ describe("Conversation records the last place worked", () => {
 
         // The pair's dialog holds both texts, each with its heading; what is written is saved where it always was.
         fireEvent.click(screen.getByRole("button", { name: /^Mission & Vision/ }));
+        // (Each text is the shared Notes under its choices (phone round 11, "Cells need labels"): ticked open first while empty.)
+        screen.getAllByRole("checkbox", { name: /^Notes/ }).forEach(tick => fireEvent.click(tick));
         const mission = screen.getByRole("textbox", { name: "Mission" });
         const vision = screen.getByRole("textbox", { name: "Vision" });
         fireEvent.change(mission, { target: { value: "We automate small offices." } });

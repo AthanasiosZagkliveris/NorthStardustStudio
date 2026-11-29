@@ -736,3 +736,238 @@
 
     }
 }
+
+/* (SETTINGS' BACK ON ITS TITLE'S ROW ON A PHONE (owner, 2026-11-29 17:42 UTC+2, phone round 11): the arrow at the page's left edge, the title after it, the line
+   under them from side to side; no footer band under the page. Elsewhere the footer's Back stays, and this one is not drawn.) */
+.settings-top-back {
+
+    display: none;
+
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page > .review-title {
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--gap-12);
+
+        text-align: left;
+
+        align-self: stretch;
+
+        width: auto;
+        max-width: none;
+        margin-inline: 0;
+
+    }
+
+    /* (Its line from the page's left edge to its right, under the arrow and the title.) */
+    :root .settings-page > .review-title::after {
+
+        left: 0;
+
+        width: 100%;
+
+    }
+
+    :root body .back-button.back-button.settings-top-back {
+
+        display: inline-flex;
+
+        order: -1;
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        margin: 0;
+
+        translate: none;
+
+    }
+
+    :root body .back-button.back-button.settings-top-back .back-button-word {
+
+        display: none;
+
+    }
+
+    body:has(.settings-page) .workspace-footer {
+
+        display: none;
+
+    }
+
+    :root .settings-page {
+
+        padding-bottom: var(--gap-24);
+
+    }
+
+}
+
+/* (THE BUSINESS STAGES AND THE ASSETS ON A PHONE (owner, 2026-11-29 17:41 UTC+2, phone round 11: "Check the Assets and Business Stages (tables) at the
+   Settings, and how they could fit properly on the mobile (portrait)"): the stacked layout of a table on a narrow screen (research in Research 14) -- one block a
+   row, its name the block's heading, then each figure on a row of its own, its column's name at the left in the label column and its value from the controls'
+   x, as the Channel Fee Table's; a duration's unit after its box; the column headings kept for screen readers; an empty cell not drawn; a line under each
+   block.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page .settings-table-wrap:has(> .settings-assets-table) {
+
+        overflow: visible;
+
+    }
+
+    :root .settings-page .settings-assets-table,
+    :root .settings-page .settings-assets-table tbody {
+
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+    }
+
+    :root .settings-page .settings-assets-table colgroup {
+
+        display: none;
+
+    }
+
+    :root .settings-page .settings-assets-table thead :is(tr, th) {
+
+        display: block;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+        white-space: nowrap;
+
+    }
+
+    :root .settings-page .settings-assets-table thead {
+
+        display: block;
+
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+        clip-path: inset(50%);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody tr {
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-12);
+
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+
+        padding: var(--gap-12) 0;
+
+        border-bottom: 1px solid var(--line-sheet);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody :is(th, td) {
+
+        padding: 0;
+
+        border: 0;
+
+        text-align: left;
+
+    }
+
+    :root .settings-page .settings-assets-table tbody td:not([data-label]):not(:has(*)) {
+
+        display: none;
+
+    }
+
+    /* (Each figure on the settings' one control column: its name at the left, its value 168px from the right, as every setting of the page.) */
+    :root .settings-page .settings-assets-table tbody td[data-label] {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 168px;
+        align-items: center;
+        column-gap: var(--gap-12);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody td[data-label]::before {
+
+        content: attr(data-label);
+
+        font-size: var(--font-body);
+        line-height: var(--label-line);
+
+        color: var(--label-color);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody td[data-label] .settings-number {
+
+        box-sizing: border-box;
+        width: 72px;
+
+    }
+
+    /* (A duration's unit after its box, inside the control column.) */
+    :root .settings-page .settings-assets-table tbody td[data-unit] {
+
+        grid-template-columns: minmax(0, 1fr) 72px calc(168px - 72px - var(--gap-12));
+
+    }
+
+    :root .settings-page .settings-assets-table tbody td[data-unit]::after {
+
+        content: attr(data-unit);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody td.settings-unit-cell {
+
+        display: none;
+
+    }
+
+    /* (A reset under its block's figures, from the control column.) */
+    :root .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
+
+        align-self: flex-end;
+
+        width: 168px;
+
+    }
+
+    /* (The stage the business is in today: its whole block on the selected ground, the words bold.) */
+    :root .settings-page .settings-assets-table tbody tr.settings-stage-current {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding-inline: var(--gap-12);
+
+        background: var(--bg-primary-selected-hover);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody tr.settings-stage-current :is(th, td) {
+
+        background: none;
+
+    }
+
+}

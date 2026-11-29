@@ -711,7 +711,8 @@
     /* (The Back's arrow on the head's first row, beside the kind's word.) */
     :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
 
-        padding-left: 0;
+        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
+        padding-left: var(--gap-12);
 
     }
 
@@ -803,5 +804,211 @@
         margin-right: 32px;
 
     }
+
+}
+/* (A THEME ON A PHONE WITHOUT FRAMES (owner, 2026-11-29 17:16 UTC+2, phone round 11: "Too many errors!! Check carefully the Theme cards"; 17:14: "instead of
+   frames place dividing lines"): a goal, an objective, a metric and the initiatives are not boxes inside boxes on an upright phone -- each starts under a
+   dividing line from one side of the screen to the other, 12px over and under it, its head and fields on the card's one left edge; an objective's arrows and
+   dots stand in a row under its head (◀ dots ▶), its fold symbol at the head's right end, beside its + and x.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .strategy-theme-dialog {
+
+        --x-reserve: 12px;
+
+    }
+
+    :root:root .strategy-theme-dialog :is(.strategy-goal-card, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
+
+        --x-reserve: 0px;
+
+    }
+
+    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
+
+        margin: var(--gap-12) calc(-1 * var(--gap-12)) 0 !important;
+        padding: var(--gap-12) var(--gap-12) 0 !important;
+
+        border: 0 !important;
+        border-top: 1px solid var(--band-divider) !important;
+        border-radius: 0 !important;
+
+        background: transparent !important;
+        box-shadow: none !important;
+
+    }
+
+    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > :is(.strategy-box-head, *) {
+
+        margin-inline: 0 !important;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-box-body {
+
+        width: auto;
+
+        padding-inline: 0 !important;
+
+    }
+
+    /* (The objective's fold symbol at its head's right end: the head keeps its room.) */
+    :root:root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head {
+
+        padding-right: calc(32px + var(--gap-12));
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-objective-box > .strategy-box-tiles {
+
+        top: calc(var(--gap-12) + 6px);
+        right: var(--gap-12);
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-objective-box > .strategy-card-nav-lane {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        margin-top: var(--gap-12) !important;
+
+        pointer-events: auto;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-objective-box > .strategy-card-nav-lane > .strategy-card-nav {
+
+        position: static;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: var(--gap-24);
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows {
+
+        display: contents;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :first-child {
+
+        order: 0;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
+
+        order: 1;
+
+        display: flex;
+        flex-direction: row;
+        gap: var(--gap-12);
+
+        margin: 0;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :last-child {
+
+        order: 2;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list > li {
+
+        margin: 0 !important;
+
+    }
+
+    /* (An objective's Start and End, and its Responsible, on the card's label column: the label at the left, the cell from the controls' x; the list to the
+       card's right edge.) */
+    :root:root .strategy-theme-dialog .strategy-objective-when > .month-picker {
+
+        display: grid;
+        grid-template-columns: var(--card-label-col, 112px) max-content;
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-objective-when > .business-field-side {
+
+        display: grid !important;
+        grid-template-columns: minmax(max-content, var(--card-label-col, 112px)) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: stretch;
+
+        width: auto;
+        max-width: none;
+
+    }
+
+    /* (Every name cell of the Theme to the card's right edge, its + and x above it on the head's first row.) */
+    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: 100%;
+        margin-right: 0;
+
+    }
+
+    :root:root .strategy-theme-dialog .strategy-metric-box {
+
+        width: auto !important;
+
+    }
+
+    /* (The Initiatives' fold arrow 8px before its title, as every label arrow.) */
+    :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head {
+
+        column-gap: var(--gap-8);
+
+    }
+
+}
+
+/* (THE COMPASS'S POINTS OF DIFFERENCE (owner, 2026-11-29, phone round 11): the lines the app writes under their label, a bullet each, from the band's left edge,
+   12px under the choices above.) */
+.strategy-compass-differences {
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-label);
+
+    margin-top: var(--gap-12);
+
+}
+
+.strategy-compass-differences-list {
+
+    margin: 0;
+
+    font-size: var(--font-body);
+
+    padding-left: var(--gap-24);
+
+    color: var(--text-muted);
+
+}
+
+/* (A label over its text in the strategy pages' columns (Summary, Direction): 6px over the cell, as every label over its cell.) */
+.brand-style-body > .field-label + .strategy-prose {
+
+    margin-top: calc(var(--gap-6, 6px) - var(--gap-12));
 
 }

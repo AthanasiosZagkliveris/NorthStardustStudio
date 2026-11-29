@@ -1,4 +1,5 @@
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import { numberStep } from "./BusinessEngagementModel.ts";
 import TextBox from "../../controls/TextBox.tsx";
@@ -869,14 +870,14 @@ export default function FinancialFoundationEditor({
                                         </div>
                         ,
                                         <div className="business-capability-row">
-                                            {textInput(nature === "debt" ? "Principal Amount" : "Total Amount", what + " amount",
+                                            {textInput(labelWithCurrency(nature === "debt" ? "Principal Amount" : "Total Amount", currency), what + " amount",
                                                 source.amount, (next) => changeSource(source.id, { amount: next }), amountPlaceholder,
                                                 undefined, NUMBER_LIMITS.money)}
                                             {picker("Status", what + " status", FUNDING_STATUSES, source.status,
                                                 (next) => changeSource(source.id, { status: next as FundingSourceValue["status"] }),
                                                 "Select a status", explain(FUNDING_STATUSES))}
                                             {confirmedStatus && textInput(
-                                                "Received So Far", what + " received so far", source.received,
+                                                labelWithCurrency("Received So Far", currency), what + " received so far", source.received,
                                                 (next) => changeSource(source.id, { received: next }),
                                                 source.status === "approved" ? amountPlaceholder : "All of it, unless less",
                                                 ["How much has actually arrived. The rest counts as confirmed future money."],

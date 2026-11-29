@@ -8,6 +8,7 @@ import TextField from "../components/controls/TextField.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AppFooter from "../components/shell/AppFooter";
+import BackButton from "../components/controls/BackButton.tsx";
 import AppHeader from "../components/shell/AppHeader";
 import { limitedNumberText, NUMBER_LIMITS, numberInputMode, type NumberLimit } from "../components/interview/fields/numberInput";
 import {
@@ -300,9 +301,13 @@ export default function GlobalSettings() {
             <main className="review-page settings-page business-foundation business-capability">
 
                 <h1 className="workspace-title review-title">
+                    {/* (BACK ON THE TITLE'S ROW ON A PHONE (owner, 2026-11-29 17:42 UTC+2, phone round 11: "place the back button on the top, at the same row with the
+                        Settings title. Then, remove the footing band"): its arrow beside the title, the footer's band not drawn there (global-settings.css).) */}
                     {/* (Its name "Settings", as the Menu says it: owner, 2026-11-23 17:28 UTC+2, "Change the Global Settings title to Settings".) */}
                     Settings
                     <InfoNote label="Settings" points={["The rates and limits the calculated lines use. Change one here and every line that uses it follows."]} />
+                    {/* (After the title in the page's order, so the heading is named "Settings"; drawn first, at the row's left, on a phone.) */}
+                    <BackButton className="back-link settings-top-back" onClick={back} />
                 </h1>
 
                 {plan && (
@@ -382,9 +387,9 @@ export default function GlobalSettings() {
                                                 {row.label}
                                                 <InfoNote label={row.label + " duration"} points={[row.meaning]} />
                                             </th>
-                                            <td>{window[0] === "" ? "" : dayWords(window[0])}</td>
-                                            <td>{window[1] === "" ? "" : dayWords(window[1])}</td>
-                                            <td className="settings-number-column">
+                                            <td data-label="Start">{window[0] === "" ? "" : dayWords(window[0])}</td>
+                                            <td data-label="End">{window[1] === "" ? "" : dayWords(window[1])}</td>
+                                            <td className="settings-number-column" data-label="Duration" data-unit={row.unit}>
                                                 <NumberCell
                                                     inputMode="numeric"
                                                     className="settings-number settings-percent"
@@ -393,7 +398,7 @@ export default function GlobalSettings() {
                                                     onChange={(event) => change({ stageDurations: { ...settings.stageDurations, [row.field]: limitedNumberText(event.target.value, typed, { max: row.max, decimals: 0 }) } })}
                                                 />
                                             </td>
-                                            <td>{row.unit}</td>
+                                            <td className="settings-unit-cell">{row.unit}</td>
                                             <td>
                                                 {typed !== fallback && (
                                                     <AddButton title={"Reset " + row.label + " to " + fallback + " " + row.unit}
@@ -475,7 +480,7 @@ export default function GlobalSettings() {
                                                         </th>
                                                         <td />
                                                         <td />
-                                                        <td className="settings-number-column">
+                                                        <td className="settings-number-column" data-label="Useful life (years)">
                                                             <NumberCell
                                                                 inputMode="decimal"
                                                                 className="settings-number settings-percent"
@@ -505,12 +510,12 @@ export default function GlobalSettings() {
                                                                 const code = slot.cost.currency && slot.cost.currency !== orgCurrency ? " " + slot.cost.currency : "";
                                                                 return (
                                                                     <>
-                                                                        <td className="settings-number-column">{amount.replace(/^[^0-9-]+/, "") + (amount ? code : "")}</td>
-                                                                        <td>{rest.join(" ")}</td>
+                                                                        <td className="settings-number-column" data-label={"Cost (" + orgCurrency + ")"}>{amount.replace(/^[^0-9-]+/, "") + (amount ? code : "")}</td>
+                                                                        <td data-label="Frequency">{rest.join(" ")}</td>
                                                                     </>
                                                                 );
                                                             })()}
-                                                            <td className="settings-number-column">
+                                                            <td className="settings-number-column" data-label="Useful life (years)">
                                                                 <NumberCell
                                                                     inputMode="numeric"
                                                                     className="settings-number settings-percent"
@@ -548,7 +553,7 @@ export default function GlobalSettings() {
                                                 </th>
                                                 <td />
                                                 <td />
-                                                <td className="settings-number-column">
+                                                <td className="settings-number-column" data-label="Useful life (years)">
                                                     <NumberCell
                                                         inputMode="decimal"
                                                         className="settings-number settings-percent"
@@ -575,9 +580,9 @@ export default function GlobalSettings() {
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
                             </TextLink>
                                                         </th>
-                                                        <td className="settings-number-column">{amount.replace(/^[^0-9-]+/, "")}</td>
-                                                        <td>{rest.join(" ")}</td>
-                                                        <td className="settings-number-column">
+                                                        <td className="settings-number-column" data-label={"Cost (" + orgCurrency + ")"}>{amount.replace(/^[^0-9-]+/, "")}</td>
+                                                        <td data-label="Frequency">{rest.join(" ")}</td>
+                                                        <td className="settings-number-column" data-label="Useful life (years)">
                                                             <NumberCell
                                                                 inputMode="decimal"
                                                                 className="settings-number settings-percent"

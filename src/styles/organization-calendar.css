@@ -1499,3 +1499,51 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
     min-height:0;
 
 }
+
+/* (THE MONTH ON THE FILTER'S ROW ON A PHONE (owner, 2026-11-29 16:57 UTC+2, phone round 11: "Hide this information, and move there the month with its arrows"):
+   the filter's summary is not written; the month and its arrows stand on its row, the filter at the row's right end.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .org-calendar-content-main {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        align-content: start;
+        column-gap: var(--gap-12);
+
+    }
+
+    :root .org-calendar-content-main > * {
+
+        grid-column: 1 / -1;
+
+    }
+
+    :root .org-calendar-content-main > .org-calendar-funnel {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        align-self: center;
+
+        margin: 0;
+
+    }
+
+    :root .org-calendar-content-main > .org-calendar-month-nav {
+
+        grid-column: 1;
+        grid-row: 1;
+
+        margin: 0;
+
+    }
+
+    :root .org-calendar-content-main .org-calendar-funnel-summary {
+
+        display: none;
+
+    }
+
+}

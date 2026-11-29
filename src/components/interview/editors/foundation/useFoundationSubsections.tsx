@@ -942,6 +942,9 @@ export function useFoundationSubsections(earlier: Earlier) {
                     still the app's; the details go in its Notes, under it.) */}
                 <AutoDraft text={segment.valueProposition} draft={fullDraft} write={(next) => updateSegment(segmentIndex, { valueProposition: next })} disabled={disabled} />
 
+                {/* (EVERY CELL HAS A LABEL (owner, 2026-11-29 17:02 UTC+2, phone round 11: "General! Cells need labels!").) */}
+                <FieldLabel className="business-foundation-label">Statement</FieldLabel>
+
                 <StrategyTextArea
                     className="interview-input business-foundation-proposition-input"
                     ariaLabel={
