@@ -4,6 +4,7 @@ import { land } from "../components/interview/tiles/jumpTo.ts";
 import AddButton from "../components/controls/AddButton.tsx";
 import NumberCell from "../components/controls/NumberCell.tsx";
 import TextBox from "../components/controls/TextBox.tsx";
+import TextField from "../components/controls/TextField.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AppFooter from "../components/shell/AppFooter";
@@ -643,15 +644,17 @@ export default function GlobalSettings() {
                                                 onChange={(event) => changeFee(row.id, { channel: event.target.value })}
                                             />
                                         </td>
-                                        <td className="settings-number-column">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
-                                        <td className="settings-number-column">{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
-                                        <td className="settings-number-column">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
-                                        <td>
-                                            <TextBox
-                                                className="interview-input"
-                                                aria-label={"Channel " + (index + 1) + " note"}
+                                        <td className="settings-number-column" data-label="Commission (%)">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
+                                        <td className="settings-number-column" data-label="Fixed fee (per order)">{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
+                                        <td className="settings-number-column" data-label="Chargeback or risk allowance (%)">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
+                                        <td data-label="Note">
+                                            {/* (A note is read whole: it grows with its words; owner, 2026-11-29, phone round 9, point 2: the notes were cut.) */}
+                                            <TextField
+                                                className="interview-input settings-fee-note"
+                                                ariaLabel={"Channel " + (index + 1) + " note"}
+                                                list={false}
                                                 value={row.note}
-                                                onChange={(event) => changeFee(row.id, { note: event.target.value })}
+                                                onChange={(next) => changeFee(row.id, { note: next })}
                                             />
                                         </td>
                                         {/* (No x: a row goes with its channel; owner, 2026-11-15 16:37.) */}
