@@ -2692,6 +2692,64 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (A card's section band (DESCRIPTION, MOTIVATIONS, NEEDS) from side to side of the screen, as every band of the card (point 17: it stood 12px in at each
+       side); its subsections' title bands with no bar at the screen's edge -- the bar marked a box inside a card, and a phone's card is the screen.) */
+    :root:root .floating-card-host .business-foundation-card > .business-group-fold-head {
+
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        margin-inline: calc(-1 * var(--card-padding));
+        padding-inline: var(--card-padding);
+
+    }
+
+    /* (A Competitor's and an Offering's Type: its list from its label to the name cell's right edge (point 18: "Direct co..." in a short list beside empty room);
+       a price range's From and To on one row, each cell sharing the room.) */
+    :root:root .floating-card-host .business-field-run-compact > .business-field-inline {
+
+        grid-template-columns: max-content minmax(0, 1fr) !important;
+
+    }
+
+    :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker,
+    :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker > .option-picker-trigger {
+
+        width: 100%;
+        max-width: none;
+
+    }
+
+    :root:root .floating-card-host .business-demand-range {
+
+        flex-wrap: nowrap;
+        gap: var(--gap-12);
+
+    }
+
+    :root:root .floating-card-host .business-demand-range > .business-field-inline {
+
+        flex: 1 1 0;
+
+        min-width: 0;
+
+    }
+
+    :root:root .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
+
+        flex: 1 1 auto;
+
+        width: auto !important;
+        min-width: 0;
+
+    }
+
+    :root:root .floating-card-host .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child {
+
+        box-shadow: none;
+
+    }
+
     :root:root .business-field-side > input.number-cell:last-child {
 
         width: var(--control-code, 128px) !important;
