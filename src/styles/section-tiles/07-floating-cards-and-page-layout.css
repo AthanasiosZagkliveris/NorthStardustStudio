@@ -2757,6 +2757,26 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (The same for a field drawn as a label over its one figure (a Revenue Stream's Price, First Month, Items per Order): one row, the figure at the right.) */
+    :root:root .floating-card-host :is(.business-foundation-field, .legal-entity-field):not(.business-field-side):has(> :first-child + :is(input.number-cell, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    :root:root .floating-card-host :is(.business-foundation-field, .legal-entity-field):not(.business-field-side):has(> :first-child + :is(input.number-cell, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :is(input.number-cell, .business-capability-price) {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        width: var(--control-code, 128px) !important;
+        max-width: none;
+
+    }
+
     :root:root .business-field-side > input.number-cell:last-child {
 
         width: var(--control-code, 128px) !important;
