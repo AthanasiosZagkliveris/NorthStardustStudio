@@ -169,13 +169,33 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    :root body [data-top-back] [data-top-title] {
+    /* (A card's head as the title (a card the app makes, with no caption): its number and name move past the arrow, the line under them stays.) */
+    :root body [data-top-back] .strategy-box-head[data-top-title] > .strategy-box-number {
+
+        padding-left: calc(10px + 12px + var(--gap-12));
+
+    }
+
+    :root body [data-top-back] .strategy-box-head[data-top-title] > .strategy-name-static {
+
+        padding-left: calc(38px + 12px + var(--gap-12));
+
+    }
+
+    :root body [data-top-back] [data-top-title]:not(.strategy-box-head) {
         padding-left: calc(12px + var(--gap-12));
         margin-left: 0;
         text-align: left;
         justify-content: flex-start;
         justify-self: start;
         align-self: flex-start;
+    }
+
+    /* (A floating card's caption stands at the card's edge: its words 12px after the arrow, 36px in.) */
+    :root body [data-top-back] .floating-card-caption[data-top-title] {
+
+        padding-left: calc(var(--gap-12) * 3);
+
     }
 
     [data-top-back] .section-tile-dialog-foot .section-tile-back,

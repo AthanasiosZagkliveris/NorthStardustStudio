@@ -2492,12 +2492,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :root .floating-card-host {
 
+        /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
+        top: 0 !important;
         left: 0 !important;
 
         box-sizing: border-box;
         width: 100vw;
         max-width: none !important;
-        min-height: calc(100vh - var(--app-header-height, 64px) - var(--gap-12));
+        min-height: calc(100vh - var(--app-header-height, 64px));
         padding-bottom: calc(var(--band-height, 48px) + var(--gap-12));
 
         background: color-mix(in srgb, hsl(var(--floating-hue, var(--strategy-theme-hue, 0)) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
@@ -2611,6 +2613,42 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 /* (Upright only: turned sideways the card has the room for its own rows, and its Back stands in the footer.) */
 @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A CARD'S BODY FROM THE CARD'S EDGE (owner, 2026-11-29, phone round 9, point 20: "content is indented"): the 44px a card keeps for its fold arrow's column
+       is not kept on an upright phone -- a floating card has no fold arrow -- so its sections, labels and cells start 12px in, as its head does.) */
+    :root .floating-card-host {
+
+        --card-body-indent: 0px;
+
+    }
+
+    /* (A SHORT CELL BESIDE ITS LABEL (owner, 2026-11-29, point 20: "short fields sit on their own rows"; layout rules, "Text holders and side cells"): a side-label
+       field whose control is one figure or one date stays one row on a phone -- the label at the left, the cell at the right end of the band, the label centred on
+       it; a list, a text or a row of controls still stands under its label.) */
+    :root:root .business-field-side:has(> input.number-cell:last-child),
+    :root:root .business-field-side:has(> .date-cell:last-child) {
+
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+
+    }
+
+    :root:root .business-field-side:has(> input.number-cell:last-child) > :not(:first-child),
+    :root:root .business-field-side:has(> .date-cell:last-child) > :not(:first-child) {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: end;
+
+    }
+
+    :root:root .business-field-side > input.number-cell:last-child {
+
+        width: var(--control-code, 128px) !important;
+        max-width: none;
+
+    }
 
     /* (An expense's Date and Cost side by side, its Frequency the row's width under them (point 13: a Cost squeezed to nothing stood as a strip behind the
        Frequency's list).) */
