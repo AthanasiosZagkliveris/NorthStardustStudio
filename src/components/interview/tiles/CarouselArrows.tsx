@@ -116,8 +116,11 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
         title.setAttribute("data-top-title", "");
         const measure = () => {
             const box = layer.getBoundingClientRect();
-            // (A card's head as the title: its first row, the number and the name -- not the line under it.)
-            const line = (title.matches(".strategy-box-head") ? title.firstElementChild ?? title : title).getBoundingClientRect();
+            // (A card's head as the title: its first row as drawn -- the number and the name, or, where the head wraps on a phone, its kind ("Theme") above the
+            // name -- not the line under it.)
+            const rows = title.matches(".strategy-box-head") ? [...title.children].filter((child) => child.getClientRects().length > 0) : [];
+            const first = rows.reduce<Element | null>((top, child) => (top && top.getBoundingClientRect().top <= child.getBoundingClientRect().top ? top : child), null);
+            const line = (first ?? title).getBoundingClientRect();
             layer.style.setProperty("--top-title-y", Math.round(line.top - box.top + layer.scrollTop) + "px");
             layer.style.setProperty("--top-title-h", Math.round(line.height) + "px");
         };

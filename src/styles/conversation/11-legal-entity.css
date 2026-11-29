@@ -1795,3 +1795,35 @@
     }
 
 }
+
+/* (The ownership badge on an upright phone (owner, 2026-11-29, phone round 10, "Use the web's monitor layout as a guide"): its mark, "Total Ownership:" and the
+   figure with its "i" on one line, as on the desktop, and what it says ("Fully allocated") on the next line, under the words; its corners rounded for two
+   lines.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .legal-entity-total-short,
+    .legal-entity-total-met,
+    .legal-entity-total-over {
+
+        flex-wrap: wrap;
+        row-gap: var(--gap-4);
+
+        border-radius: calc(var(--card-cell-height, 44px) / 2);
+
+    }
+
+    :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > :not(.legal-entity-total-said) {
+
+        white-space: nowrap;
+
+    }
+
+    :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > .legal-entity-total-said {
+
+        flex-basis: 100%;
+
+        padding-left: calc(var(--total-badge-mark, 18px) + var(--gap-8));
+
+    }
+
+}

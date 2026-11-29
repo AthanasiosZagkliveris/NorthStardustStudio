@@ -916,6 +916,32 @@ export async function checkPhoneLayers(page, base, example) {
             if (box.right > innerWidth + 1 || box.left < -1) {
                 found.push({ rule: "a phone's layer stays on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " at " + Math.round(box.left) + " to " + Math.round(box.right) });
             }
+            // (Words that do not wrap -- a figure line, a label -- stay on the screen too (phone round 10: a cost line ran past the tile).)
+            if (element.children.length === 0 && style.overflowX === "visible" && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2 && !element.matches("input, textarea, select")) {
+                const range = document.createRange();
+                range.selectNodeContents(element);
+                const words = range.getBoundingClientRect();
+                if (words.right > innerWidth + 1) {
+                    found.push({ rule: "a phone's words stay on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " to " + Math.round(words.right) });
+                }
+            }
+        }
+        // (A label beside its control keeps 4px or more before it (phone round 10: the desktop's label column on a phone; a long label wraps, a ticked label
+        // widens its column).)
+        for (const field of layer.querySelectorAll(".business-field-side, .business-field-inline, .business-foundation-field, .legal-entity-field")) {
+            const parts = [...field.children].filter(child => child.getClientRects().length);
+            const label = parts[0];
+            const cell = parts.slice(1).find(child => child.matches("input, textarea, .option-picker, .date-cell, .month-picker, .business-capability-price, .business-capability-performers"));
+            if (!label || !cell) {
+                continue;
+            }
+            const words = document.createRange();
+            words.selectNodeContents(label);
+            const left = words.getBoundingClientRect();
+            const right = cell.getBoundingClientRect();
+            if (right.top < left.bottom - 1 && left.right > right.left - 4) {
+                found.push({ rule: "a label beside its cell stands clear of it", detail: label.textContent.trim().slice(0, 40) + ": " + Math.round(left.right) + " over " + Math.round(right.left) });
+            }
         }
         const control = (node) => node && (node.matches("input, textarea, .option-picker, .date-cell") || node.firstElementChild?.matches?.("input, textarea, .option-picker, .date-cell"));
         for (const label of layer.querySelectorAll(".legal-entity-label-info, .business-foundation-label-info, .field-label")) {

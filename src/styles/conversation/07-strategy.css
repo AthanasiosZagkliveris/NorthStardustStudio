@@ -759,4 +759,49 @@
 
     }
 
+    /* (The Initiatives head keeps its one row, as on the desktop: its title, then its "i" (phone round 10: the "i" stood alone above the title).) */
+    :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head {
+
+        flex-wrap: nowrap;
+
+    }
+
+    :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head > * {
+
+        order: 0;
+
+        flex: 0 1 auto;
+
+    }
+
+    /* (A metric's Frequency and its Unit (the kind and the currency's code) each take the box's whole width, so every picker shows its option; Baseline and
+       Target, two figures, side by side under them.) */
+    :root .strategy-theme-dialog .strategy-metric-fields {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    :root .strategy-theme-dialog .strategy-metric-fields > .strategy-metric-field:nth-child(-n + 2) {
+
+        grid-column: 1 / -1;
+
+    }
+
+    /* (A goal's name ends where its description ends, before the goal's side column, as on the desktop (phone round 10); an objective's name ends before the
+       objective's left arrow, which stands on the name's row at the box's edge.) */
+    :root .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: calc(100% - var(--x-reserve, 56px) + 12px);
+        margin-right: calc(var(--x-reserve, 56px) - 12px);
+
+    }
+
+    :root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: calc(100% - 32px);
+        margin-right: 32px;
+
+    }
+
 }
