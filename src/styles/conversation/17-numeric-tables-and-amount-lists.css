@@ -517,7 +517,8 @@
 
     color:var(--text-default);
 
-    white-space:nowrap;
+    /* (A value of several parts (a cost and a fee) wraps between its parts, so it stays inside its tile on a phone; each figure stays whole.) */
+    white-space:normal;
 
 }
 

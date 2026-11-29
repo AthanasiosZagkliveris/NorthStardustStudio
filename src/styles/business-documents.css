@@ -928,3 +928,26 @@
 }
 
 /* The export buttons stand on the foot of the row, level with the cells (their own place is the top of a row). */
+
+/* (THE FORECAST'S PERIOD AND FORECAST ON A PHONE (owner, 2026-11-29, phone round 10: "Use the web's monitor layout as a guide"): the two rows share one label
+   column, so both pickers start at one x, each label beside its picker as on the desktop.) */
+@media (max-width: 600px){
+
+    .business-forecast-options{
+
+        display:grid;
+
+        grid-template-columns:max-content minmax(0, max-content);
+
+        row-gap:var(--gap-12);
+        column-gap:var(--gap-8);
+
+    }
+
+    .business-forecast-options .business-documents-option{
+
+        display:contents;
+
+    }
+
+}

@@ -584,13 +584,13 @@
 
     /* (PHONE ROUND 9 (owner, 2026-11-29, points 1 and 2: Plan Length, Amounts and Income Tax "label-left and field-right on one row, like Plan Start and Opening
        Date"; the Channel Fee Table "each number with its label beside it", the notes read whole): every setting is one row, its label at the left and its control at
-       the right end -- a list 168px wide, the Income Tax's rate and its % under its list at the same right end; the fee table one block a channel -- its name the
+       the right end -- a list 168px wide, the Income Tax's rate and its % under its list, from its left edge (round 10); the fee table one block a channel -- its name the
        block's width, then each figure on a row of its own, its label at the left and its box at the right, then its note, the label over a box that grows with
        the words; the column headings stay for screen readers.) */
     :root .settings-page .settings-field:has(.option-picker) .settings-control{
 
         flex-wrap:wrap;
-        justify-content:flex-end;
+        justify-content:flex-start;
         row-gap:var(--gap-8);
 
         max-width:168px;
@@ -713,9 +713,11 @@
 
     }
 
-    :root .settings-page .settings-field:has(.settings-number){
+    /* (A figure and its unit start at the control column's left edge, as on the desktop (phone round 10).) */
+    :root .settings-page .settings-field:has(.settings-number) .settings-control{
 
-        grid-template-columns:minmax(0, 1fr) auto;
+        justify-content:flex-start;
+        justify-self:start;
 
     }
 
