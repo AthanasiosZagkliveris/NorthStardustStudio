@@ -729,11 +729,12 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                             capitalApplies: event.target.checked
                         })}>
                     <span className="legal-entity-switch-label">
-                        Founders contribute capital to this organisation
+                        {/* (Short, on one line beside its tick: owner, 2026-11-29, phone round 9, point 6.) */}
+                        Founders invest capital
                     </span>
                 </TickField>
 
-                <InfoNote label="Founders contribute capital" points={INFO.capital} />
+                <InfoNote label="Founders invest capital" points={INFO.capital} />
 
             </div>
 

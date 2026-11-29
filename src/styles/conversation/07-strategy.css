@@ -709,19 +709,19 @@
     }
 
     /* (The Back's arrow on the head's first row, beside the kind's word.) */
-    :root body [data-top-back] .strategy-box-head[data-top-title] {
+    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
 
         padding-left: 0;
 
     }
 
-    :root body [data-top-back] .strategy-box-head[data-top-title] > .strategy-head-kind {
+    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind {
 
         margin-left: calc(12px + var(--gap-12));
 
     }
 
-    :root body [data-top-back]:has(.strategy-box-head[data-top-title]) > .back-button.back-button.back-button.layer-top-back {
+    :root body [data-top-back]:has(.strategy-theme-dialog .strategy-box-head[data-top-title]) > .back-button.back-button.back-button.layer-top-back {
 
         height: var(--card-cell-height, 44px);
 

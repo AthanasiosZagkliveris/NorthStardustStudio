@@ -2492,12 +2492,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :root .floating-card-host {
 
+        /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
+        top: 0 !important;
         left: 0 !important;
 
         box-sizing: border-box;
         width: 100vw;
         max-width: none !important;
-        min-height: calc(100vh - var(--app-header-height, 64px) - var(--gap-12));
+        min-height: calc(100vh - var(--app-header-height, 64px));
         padding-bottom: calc(var(--band-height, 48px) + var(--gap-12));
 
         background: color-mix(in srgb, hsl(var(--floating-hue, var(--strategy-theme-hue, 0)) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
@@ -2570,6 +2572,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         padding-right: var(--card-padding);
 
+        /* (A section that ends 12px from the screen's edge keeps no x column inside it: a row's x or + stands at the row's end, inside the section; round 9,
+           Activities and Partners rows ran past the screen.) */
+        --card-x-column: 0px;
+
     }
 
     :root:root:root .floating-card-host .business-capability-performer:has(.plus-box) {
@@ -2579,8 +2585,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     /* (PHONE ROUND 8 (owner, 2026-11-28 23:33 to 23:59 UTC+2, points 10, 14, 15 and 22: "the coloured bands should cover the whole screen"; "use the empty side
-       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; under the
-       head (its name and its x) the card's fields take the x's column too, so a picker or a cell reaches the card's right edge (12px in) and shows its words.) */
+       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; every field
+       ends where the name cell ends, its + or x in the card's x column beside it (round 9: the fields had taken the x's column, and the buttons kept there ran past the
+       screen's edge).) */
     :root .floating-card-host :is(.floating-card-stack, .floating-card-item, .floating-card-body) {
 
         align-items: stretch;
@@ -2599,18 +2606,183 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .floating-card-host :is(.legal-entity-card, .business-foundation-card) > :not(.legal-entity-card-head, .fold-card-head, .strategy-box-head) {
-
-        --card-x-column: 0px;
-
-        grid-column: 2 / -1;
-
-    }
 
 }
 
 /* (Upright only: turned sideways the card has the room for its own rows, and its Back stands in the footer.) */
 @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A CARD'S BODY FROM THE CARD'S EDGE (owner, 2026-11-29, phone round 9, point 20: "content is indented"): the 44px a card keeps for its fold arrow's column
+       is not kept on an upright phone -- a floating card has no fold arrow -- so its sections, labels and cells start 12px in, as its head does.) */
+    :root .floating-card-host {
+
+        --card-body-indent: 0px;
+
+    }
+
+    /* (A SHORT CARD RUNS TO THE SCREEN'S FOOT (owner, 2026-11-29, points 9 and 13: "a big empty area below Recorded"; layout rules, "The card's end is its last
+       band's colour"): the card's body takes the height the screen leaves, so the colour of its last band runs down to the "Recorded" note at the foot
+       (cardEndGround paints it), with no stretch of bare ground under the card.) */
+    :root .floating-card-host {
+
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    :root .floating-card-host > .floating-card-stack,
+    :root .floating-card-host .floating-card-item {
+
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+
+    }
+
+    :root .floating-card-host .floating-card-item > .floating-card-body {
+
+        flex: 1 0 auto;
+
+    }
+
+    /* (A frameless card has no edge at all: its see-through 1px edge drew a light line over and under the card where the last band's colour runs on.) */
+    :root .floating-card-host .floating-card-body :is(.business-foundation-card, .legal-entity-card) {
+
+        border-width: 0 !important;
+
+    }
+
+    /* (A SHORT CELL BESIDE ITS LABEL (owner, 2026-11-29, point 20: "short fields sit on their own rows"; layout rules, "Text holders and side cells"): a side-label
+       field whose control is one figure or one date stays one row on a phone -- the label at the left, the cell at the right end of the band, the label centred on
+       it; a list, a text or a row of controls still stands under its label.) */
+    :root:root .business-field-side:has(> input.number-cell:last-child),
+    :root:root .business-field-side:has(> .date-cell:last-child) {
+
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+
+    }
+
+    :root:root .business-field-side:has(> input.number-cell:last-child) > :not(:first-child),
+    :root:root .business-field-side:has(> .date-cell:last-child) > :not(:first-child) {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: end;
+
+    }
+
+    /* (A colour's and a typeface's Role and Colour rows from the card's left edge (point 13: they stood centred, the colour's x pushed off the screen): the
+       label column then the cells, from the left; the colour's x 12px after its cell.) */
+    :root:root .floating-card-host .brand-side-rows {
+
+        justify-content: start;
+
+    }
+
+    /* (An image's x in the card's x column (point 15: it stood past the screen's edge and slid the card sideways): the image ends where the name cell ends,
+       its x 12px after it, level with the head's x.) */
+    :root:root .floating-card-host .brand-holder-wrap:has(> .strategy-box-remove) {
+
+        box-sizing: border-box;
+        max-width: calc(100% - 32px - var(--gap-12));
+
+    }
+
+    /* (A card's section band (DESCRIPTION, MOTIVATIONS, NEEDS) from side to side of the screen, as every band of the card (point 17: it stood 12px in at each
+       side); its subsections' title bands with no bar at the screen's edge -- the bar marked a box inside a card, and a phone's card is the screen.) */
+    :root:root .floating-card-host .business-foundation-card > .business-group-fold-head {
+
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        margin-inline: calc(-1 * var(--card-padding));
+        padding-inline: var(--card-padding);
+
+    }
+
+    /* (A Competitor's and an Offering's Type: its list from its label to the name cell's right edge (point 18: "Direct co..." in a short list beside empty room);
+       a price range's From and To on one row, each cell sharing the room.) */
+    :root:root .floating-card-host .business-field-run-compact > .business-field-inline {
+
+        grid-template-columns: max-content minmax(0, 1fr) !important;
+
+    }
+
+    :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker,
+    :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker > .option-picker-trigger {
+
+        width: 100%;
+        max-width: none;
+
+    }
+
+    /* (A Competitor's channels: the tick, its subchannel's list and its "+" inside the band, the "+" at the band's right end.) */
+    :root:root .floating-card-host .business-competitor-channels {
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+
+        margin-right: 0;
+
+    }
+
+    :root:root .floating-card-host .business-demand-range {
+
+        flex-wrap: nowrap;
+        gap: var(--gap-12);
+
+    }
+
+    :root:root .floating-card-host .business-demand-range > .business-field-inline {
+
+        flex: 1 1 0;
+
+        min-width: 0;
+
+    }
+
+    :root:root .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
+
+        flex: 1 1 auto;
+
+        width: auto !important;
+        min-width: 0;
+
+    }
+
+    :root:root .floating-card-host .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child {
+
+        box-shadow: none;
+
+    }
+
+    /* (The same for a field drawn as a label over its one figure (a Revenue Stream's Price, First Month, Items per Order): one row, the figure at the right.) */
+    :root:root .floating-card-host :is(.business-foundation-field, .legal-entity-field):not(.business-field-side):has(> :first-child + :is(input.number-cell, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    :root:root .floating-card-host :is(.business-foundation-field, .legal-entity-field):not(.business-field-side):has(> :first-child + :is(input.number-cell, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :is(input.number-cell, .business-capability-price) {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        width: var(--control-code, 128px) !important;
+        max-width: none;
+
+    }
+
+    :root:root .business-field-side > input.number-cell:last-child {
+
+        width: var(--control-code, 128px) !important;
+        max-width: none;
+
+    }
 
     /* (An expense's Date and Cost side by side, its Frequency the row's width under them (point 13: a Cost squeezed to nothing stood as a strip behind the
        Frequency's list).) */

@@ -476,7 +476,6 @@
 
     :root .settings-page .settings-field{
 
-        grid-template-columns:minmax(0, 1fr) auto;
         column-gap:var(--gap-12);
         row-gap:var(--gap-8);
 
@@ -491,26 +490,6 @@
     :root .settings-page .settings-label > *{
 
         vertical-align:middle;
-
-    }
-
-    :root .settings-page .settings-field:has(.option-picker){
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
-    :root .settings-page .settings-field:has(.option-picker) .settings-control{
-
-        display:flex;
-
-    }
-
-    :root .settings-page .settings-field:has(.option-picker) .option-picker{
-
-        flex:1 1 auto;
-
-        min-width:0;
 
     }
 
@@ -560,54 +539,6 @@
 
     }
 
-    /* (PHONE ROUND 8 (owner, 2026-11-28 23:13 to 23:14 UTC+2, points 1 to 3: "Check the drop down cell sizes. Adjust the columns. Check the vertical gaps"): a
-       list to pick from is the row's whole width under its label; the Channel Fee Table stands as one block a channel -- its name the row's width, its three
-       figures side by side under their headings, its note under them -- so nothing runs past the screen's edge; 12px between one setting and the next.) */
-    :root .settings-page .settings-field .option-picker,
-    :root .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
-
-        width:100%;
-
-    }
-
-    :root .settings-page .settings-table-wrap:has(> .settings-fee-table){
-
-        overflow:visible;
-
-    }
-
-    :root .settings-page .settings-fee-table,
-    :root .settings-page .settings-fee-table :is(thead, tbody){
-
-        display:block;
-
-        width:100%;
-
-    }
-
-    :root .settings-page .settings-fee-table colgroup{
-
-        display:none;
-
-    }
-
-    :root .settings-page .settings-fee-table tr{
-
-        display:grid;
-        grid-template-columns:repeat(3, minmax(0, 1fr));
-        align-items:end;
-        gap:var(--gap-8) var(--gap-12);
-
-        padding-block:var(--gap-12);
-
-    }
-
-    :root .settings-page .settings-fee-table tr > :is(th, td):is(:first-child, :last-child){
-
-        grid-column:1 / -1;
-
-    }
-
     :root .settings-page .settings-fee-table :is(th, td){
 
         padding:0;
@@ -644,25 +575,162 @@
 
     }
 
-    :root .settings-page .settings-fee-table thead th{
-
-        font-size:var(--font-small);
-
-        white-space:normal;
-
-    }
-
-    :root .settings-page .settings-fee-table .settings-number,
-    :root .settings-page .settings-fee-table .settings-number.settings-percent{
-
-        width:100%;
-
-    }
-
     :root .settings-page .settings-section > .settings-field + .settings-field{
 
         margin-top:0;
 
     }
 
+
+    /* (PHONE ROUND 9 (owner, 2026-11-29, points 1 and 2: Plan Length, Amounts and Income Tax "label-left and field-right on one row, like Plan Start and Opening
+       Date"; the Channel Fee Table "each number with its label beside it", the notes read whole): every setting is one row, its label at the left and its control at
+       the right end -- a list 168px wide, the Income Tax's rate and its % under its list at the same right end; the fee table one block a channel -- its name the
+       block's width, then each figure on a row of its own, its label at the left and its box at the right, then its note, the label over a box that grows with
+       the words; the column headings stay for screen readers.) */
+    :root .settings-page .settings-field:has(.option-picker) .settings-control{
+
+        flex-wrap:wrap;
+        justify-content:flex-end;
+        row-gap:var(--gap-8);
+
+        max-width:168px;
+
+    }
+
+    :root .settings-page .settings-field .option-picker,
+    :root .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
+
+        flex:0 0 auto;
+
+        width:168px;
+
+    }
+
+    :root .settings-page .settings-table-wrap:has(> .settings-fee-table){
+
+        overflow:visible;
+
+    }
+
+    :root .settings-page .settings-fee-table,
+    :root .settings-page .settings-fee-table tbody{
+
+        display:block;
+
+        width:100%;
+
+    }
+
+    :root .settings-page .settings-fee-table colgroup{
+
+        display:none;
+
+    }
+
+    :root .settings-page .settings-fee-table thead{
+
+        position:absolute;
+
+        width:1px;
+        height:1px;
+
+        overflow:hidden;
+        clip-path:inset(50%);
+
+    }
+
+    :root .settings-page .settings-fee-table tbody tr{
+
+        display:flex;
+        flex-direction:column;
+        gap:var(--gap-12);
+
+        padding-block:var(--gap-12);
+
+        border-bottom:1px solid var(--line-sheet);
+
+    }
+
+    :root .settings-page .settings-fee-table td{
+
+        padding:0;
+
+        border:0;
+
+        text-align:left;
+
+    }
+
+    :root .settings-page .settings-fee-table td.settings-number-column{
+
+        display:grid;
+        grid-template-columns:minmax(0, 1fr) auto;
+        align-items:center;
+        column-gap:var(--gap-12);
+
+    }
+
+    :root .settings-page .settings-fee-table td[data-label]::before{
+
+        content:attr(data-label);
+
+        font-size:var(--font-body);
+        line-height:var(--label-line);
+
+        color:var(--label-color);
+
+    }
+
+    :root .settings-page .settings-fee-table td[data-label="Note"]{
+
+        display:flex;
+        flex-direction:column;
+        gap:var(--gap-6);
+
+    }
+
+    :root .settings-page .settings-fee-table .settings-number,
+    :root .settings-page .settings-fee-table .settings-number.settings-percent{
+
+        width:72px;
+
+    }
+
+    :root .settings-page .settings-fee-table td:first-child .interview-input,
+    :root .settings-page .settings-fee-table .settings-fee-note{
+
+        box-sizing:border-box;
+        width:100%;
+
+    }
+
+
+    /* (One control column on every row: 168px at the right, a list, a box with its unit or a written value starting at its left edge; a label beside a
+       control of two rows stands on the first row's middle.) */
+    :root .settings-page .settings-field{
+
+        grid-template-columns:minmax(0, 1fr) 168px;
+
+    }
+
+    :root .settings-page .settings-field:has(.settings-number){
+
+        grid-template-columns:minmax(0, 1fr) auto;
+
+    }
+
+    :root .settings-page .settings-field:has(.option-picker){
+
+        align-items:start;
+
+    }
+
+    :root .settings-page .settings-field:has(.option-picker) .settings-label{
+
+        display:flex;
+        align-items:center;
+
+        min-height:var(--card-cell-height, 44px);
+
+    }
 }

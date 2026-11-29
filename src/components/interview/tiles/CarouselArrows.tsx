@@ -107,14 +107,17 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
         // (THE ARROW BESIDE THE LAYER'S TITLE (owner, 2026-11-28 23:33 UTC+2, phone round 8: "on mobiles, use only the symbol to the BACK button (hide the word), place
         // the page/card's title next to the arrow, and align them properly to the page"): the layer's first title is marked (`data-top-title`, indented past the arrow in
         // back-button.css) and its line measured into the layer (`--top-title-y`, `--top-title-h`), so the arrow stands on the title's line, centred on it.)
-        const title = layer.querySelector<HTMLElement>(":scope .floating-card-caption, :scope .business-foundation-subhead, :scope .field-group-title, :scope .strategy-box-head, :scope .capability-overview-count");
+        // (A dialog whose own name is drawn on a phone -- Mission & Vision, its columns' titles now section bands -- has that name as its title.)
+        const shownName = layer.querySelector<HTMLElement>(":scope > .section-tile-dialog-name");
+        const title = (shownName && shownName.offsetHeight > 4 ? shownName : null) ?? layer.querySelector<HTMLElement>(":scope .floating-card-caption, :scope .business-foundation-subhead, :scope .field-group-title, :scope .strategy-box-head, :scope .capability-overview-count");
         if (!title) {
             return () => layer.removeAttribute("data-top-back");
         }
         title.setAttribute("data-top-title", "");
         const measure = () => {
             const box = layer.getBoundingClientRect();
-            const line = title.getBoundingClientRect();
+            // (A card's head as the title: its first row, the number and the name -- not the line under it.)
+            const line = (title.matches(".strategy-box-head") ? title.firstElementChild ?? title : title).getBoundingClientRect();
             layer.style.setProperty("--top-title-y", Math.round(line.top - box.top + layer.scrollTop) + "px");
             layer.style.setProperty("--top-title-h", Math.round(line.height) + "px");
         };

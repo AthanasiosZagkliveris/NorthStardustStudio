@@ -215,7 +215,13 @@ function useSidewaysOnPhone() {
                 .then(() => {
                     locked = true;
                 })
-                .catch(() => undefined);
+                .catch(() => {
+                    // (Full screen without the turn is no help: it is left at once, and the layer turned by the stylesheet stands instead.)
+                    if (wentFull && document.fullscreenElement) {
+                        wentFull = false;
+                        document.exitFullscreen?.().catch(() => undefined);
+                    }
+                });
         }
 
         return () => {

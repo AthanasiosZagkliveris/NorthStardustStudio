@@ -879,6 +879,123 @@ export async function checkPhonePages(page, base) {
  * cards do not scroll!!!"): on a touch phone (390 x 844, touch events, not the mouse's wheel), every master tile of every System page is opened, and a dialog
  * taller than the screen is swiped up from its middle: its layer must move. A dialog's body or a tile's list that keeps the gesture to itself fails here.
  */
+/**
+ * EVERY LAYER STAYS ON A 360PX PHONE'S SCREEN, ITS LABELS 6PX OVER THEIR CELLS (owner, 2026-11-29, phone round 9, point 16: "Check everywhere the gaps! Specially the
+ * vertical. Check what the documents say"; layout rules, "Card body": a label over its cell 6px apart): every master tile's dialog on six System pages and the
+ * first card or dialog each of its tiles opens, upright at 360 x 780 -- nothing drawn past the screen's sides (the page slid sideways), and every label that
+ * stands over its cell 4 to 8px above it. A fold arrow's press area, a turned Roadmap and a scroller's own content are not counted.
+ */
+export async function checkPhoneLayers(page, base, example) {
+    const failures = [];
+    const context = await page.context().browser().newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
+    await context.addInitScript(() => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} });
+    const phone = await context.newPage();
+    const measure = () => phone.evaluate(() => {
+        const layer = [...document.querySelectorAll(".section-tile-overlay, .floating-card-host")].pop();
+        if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+            return [];
+        }
+        const found = [];
+        const scrollsX = (element) => {
+            for (let node = element.parentElement; node && node !== layer.parentElement; node = node.parentElement) {
+                if (/(auto|scroll)/.test(getComputedStyle(node).overflowX) && node.scrollWidth > node.clientWidth + 1) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        for (const element of layer.querySelectorAll("*")) {
+            const box = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            if (box.width === 0 || box.height === 0 || style.visibility === "hidden" || style.position === "fixed" || style.clipPath !== "none") {
+                continue;
+            }
+            if (element.closest(".label-arrow, .roadmap, [data-scroll-x], .press-area") || scrollsX(element)) {
+                continue;
+            }
+            if (box.right > innerWidth + 1 || box.left < -1) {
+                found.push({ rule: "a phone's layer stays on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " at " + Math.round(box.left) + " to " + Math.round(box.right) });
+            }
+        }
+        const control = (node) => node && (node.matches("input, textarea, .option-picker, .date-cell") || node.firstElementChild?.matches?.("input, textarea, .option-picker, .date-cell"));
+        for (const label of layer.querySelectorAll(".legal-entity-label-info, .business-foundation-label-info, .field-label")) {
+            const next = label.nextElementSibling;
+            if (!control(next)) {
+                continue;
+            }
+            const above = label.getBoundingClientRect();
+            const below = next.getBoundingClientRect();
+            if (!above.height || !below.height || below.top < above.bottom - 1) {
+                continue;
+            }
+            const gap = Math.round(below.top - above.bottom);
+            if (gap < 4 || gap > 8) {
+                found.push({ rule: "a label stands 6px over its cell", detail: label.textContent.trim().slice(0, 40) + ": " + gap + "px" });
+            }
+        }
+        return found.slice(0, 6);
+    });
+    const layers = () => phone.evaluate(() => document.querySelectorAll(".section-tile-overlay, .floating-card-host").length);
+    const close = () => phone.evaluate(() => { if (document.querySelector(".section-tile-overlay, .floating-card-host")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
+    try {
+        await seedExample(phone, base, example);
+        const pages = [["Identity System", "Identity System"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
+        for (const [system, name] of pages) {
+            if (!(await openPage(phone, base, system, name))) {
+                continue;
+            }
+            await phone.waitForTimeout(800);
+            const count = await phone.evaluate(() => document.querySelectorAll(".section-tile").length);
+            for (let at = 0; at < count; at++) {
+                for (let guard = 0; guard < 4 && (await layers()) > 0; guard++) {
+                    await close();
+                    await phone.waitForTimeout(400);
+                }
+                const title = await phone.evaluate(index => {
+                    const tile = [...document.querySelectorAll(".section-tile")].filter(t => !t.closest(".section-tile-overlay") && t.getClientRects().length)[index];
+                    if (!tile) {
+                        return null;
+                    }
+                    tile.scrollIntoView({ block: "center" });
+                    tile.click();
+                    return (tile.getAttribute("aria-label") ?? tile.textContent ?? "").split(",")[0].trim().slice(0, 40);
+                }, at);
+                if (!title) {
+                    continue;
+                }
+                await phone.waitForTimeout(1000);
+                if ((await layers()) === 0) {
+                    continue;
+                }
+                for (const failure of await measure()) {
+                    failures.push({ page: system + " › " + name + " › " + title, width: 360, height: 780, ...failure });
+                }
+                const before = await layers();
+                const sub = await phone.evaluate(() => {
+                    const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
+                    const tile = layer && [...layer.querySelectorAll(".section-tile")].filter(t => t.getClientRects().length)[0];
+                    if (!tile) {
+                        return null;
+                    }
+                    tile.scrollIntoView({ block: "center" });
+                    tile.click();
+                    return (tile.getAttribute("aria-label") ?? tile.textContent ?? "").split(",")[0].trim().slice(0, 40);
+                });
+                await phone.waitForTimeout(1000);
+                await phone.evaluate(() => document.fullscreenElement && document.exitFullscreen()).catch(() => undefined);
+                if (sub && (await layers()) > before) {
+                    for (const failure of await measure()) {
+                        failures.push({ page: system + " › " + name + " › " + title + " › " + sub, width: 360, height: 780, ...failure });
+                    }
+                }
+            }
+        }
+    } finally {
+        await context.close();
+    }
+    return failures;
+}
+
 export async function checkDialogTouchScroll(page, base, example) {
     const failures = [];
     const context = await page.context().browser().newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -1221,6 +1338,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
             failures.push(...(await checkLandscapePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkPhonePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkDialogTouchScroll(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
+        failures.push(...(await checkPhoneLayers(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
         } finally {
             await page.context().close();
         }

@@ -1667,3 +1667,83 @@
     }
 
 }
+
+/* (TWO COLUMNS OF SECTIONS, ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-29, phone round 9, point 12: "Fix the sections. Vision's label is below its text cell.
+   Also, generally, section Titles require specific style"): a purpose dialog's two columns (Mission & Vision, Values & Principles, Philosophy & Manifesto)
+   stand one under the other, so each column's title is a section title band (the Profile's DESCRIPTION: light capitals on the card's band ink, the dialog's whole
+   width) and the second stands under the shared double rule, 12px under the first column's last line; the dialog's own name is its title beside Back.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        overflow: visible;
+        clip-path: none;
+
+        white-space: normal;
+
+        font-size: var(--font-h3);
+        font-weight: 700;
+        letter-spacing: var(--bold-tracking);
+        line-height: 1.3;
+
+        color: var(--title-ink, var(--text-default));
+
+        margin-bottom: var(--space-field);
+
+    }
+
+    .purpose-pair .legal-entity-field > .business-engagement-section-head {
+
+        box-sizing: border-box;
+        margin-inline: calc(-1 * var(--card-padding));
+        padding: var(--space-cell) var(--card-padding);
+
+        background: var(--card-band-ink, var(--bg-primary));
+
+        --info-fill: var(--card-band-ink, var(--bg-primary));
+        --info-ink: var(--text-on-fill);
+
+        /* (Its first band follows it flush, as a section band's does.) */
+        margin-bottom: calc(-1 * var(--space-field));
+
+    }
+
+    .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
+
+        font-size: var(--font-body);
+        font-weight: 400;
+
+        text-transform: uppercase;
+
+        color: var(--text-on-fill);
+
+    }
+
+    .purpose-pair .legal-entity-field > .business-engagement-section-head .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
+
+        border-color: var(--text-on-fill);
+
+        background: var(--card-band-ink, var(--bg-primary));
+        color: var(--text-on-fill);
+
+    }
+
+    .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
+
+        margin-top: var(--space-field);
+        padding-top: 0;
+
+    }
+
+    .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
+
+        border-top: 4px double var(--line-rule);
+
+    }
+
+}

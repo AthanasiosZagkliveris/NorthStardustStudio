@@ -1260,7 +1260,9 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         box-sizing: border-box;
         width: auto;
-        height: 64px;
+        /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
+           upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
+        height: var(--band-height, 64px);
         max-height: none !important;
 
         padding: 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12)) 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12));
