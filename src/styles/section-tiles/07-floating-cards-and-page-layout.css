@@ -2622,6 +2622,38 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (A SHORT CARD RUNS TO THE SCREEN'S FOOT (owner, 2026-11-29, points 9 and 13: "a big empty area below Recorded"; layout rules, "The card's end is its last
+       band's colour"): the card's body takes the height the screen leaves, so the colour of its last band runs down to the "Recorded" note at the foot
+       (cardEndGround paints it), with no stretch of bare ground under the card.) */
+    :root .floating-card-host {
+
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    :root .floating-card-host > .floating-card-stack,
+    :root .floating-card-host .floating-card-item {
+
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+
+    }
+
+    :root .floating-card-host .floating-card-item > .floating-card-body {
+
+        flex: 1 0 auto;
+
+    }
+
+    /* (A frameless card has no edge at all: its see-through 1px edge drew a light line over and under the card where the last band's colour runs on.) */
+    :root .floating-card-host .floating-card-body :is(.business-foundation-card, .legal-entity-card) {
+
+        border-width: 0 !important;
+
+    }
+
     /* (A SHORT CELL BESIDE ITS LABEL (owner, 2026-11-29, point 20: "short fields sit on their own rows"; layout rules, "Text holders and side cells"): a side-label
        field whose control is one figure or one date stays one row on a phone -- the label at the left, the cell at the right end of the band, the label centred on
        it; a list, a text or a row of controls still stands under its label.) */
@@ -2640,6 +2672,23 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         grid-row: 1;
 
         justify-self: end;
+
+    }
+
+    /* (A colour's and a typeface's Role and Colour rows from the card's left edge (point 13: they stood centred, the colour's x pushed off the screen): the
+       label column then the cells, from the left; the colour's x 12px after its cell.) */
+    :root:root .floating-card-host .brand-side-rows {
+
+        justify-content: start;
+
+    }
+
+    /* (An image's x in the card's x column (point 15: it stood past the screen's edge and slid the card sideways): the image ends where the name cell ends,
+       its x 12px after it, level with the head's x.) */
+    :root:root .floating-card-host .brand-holder-wrap:has(> .strategy-box-remove) {
+
+        box-sizing: border-box;
+        max-width: calc(100% - 32px - var(--gap-12));
 
     }
 
