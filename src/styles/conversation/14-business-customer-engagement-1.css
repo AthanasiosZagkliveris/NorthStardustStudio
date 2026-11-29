@@ -1308,3 +1308,112 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     display:block;
 
 }
+
+
+/* (A JOURNEY STAGE'S SUBCHANNELS ON AN UPRIGHT PHONE (owner, 2026-11-29, phone round 9, point 19: "place subchannels under their channel, so there will be more
+   horizontal space"): the table stands as a list -- each channel's name a heading, its subchannels under it one block each: the subchannel's name, then its
+   Offerings and its Actions under their own small labels, the whole width of the dialog; nothing runs past the screen's edge. The headings of the columns stay for
+   screen readers.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .section-tile-overlay table.capability-overview-table[data-record],
+    .section-tile-overlay table.capability-overview-table[data-record] tbody {
+
+        display: block;
+
+        width: 100%;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] thead {
+
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+        clip-path: inset(50%);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tr {
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-label);
+
+        padding: var(--space-cell) var(--card-padding);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] :is(td, th) {
+
+        display: block;
+
+        width: auto;
+        max-width: none;
+        padding: 0;
+
+        border: 0 !important;
+        box-shadow: none !important;
+
+        background: none;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="channel"] {
+
+        padding-bottom: var(--space-label);
+
+        font-weight: 600;
+        letter-spacing: var(--bold-tracking);
+
+        text-transform: uppercase;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] :is(td[data-col="offerings"], td[data-col="actions"])::before {
+
+        display: block;
+
+        margin-bottom: var(--space-label);
+
+        font-size: var(--font-small);
+
+        color: var(--label-color);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"]::before {
+
+        content: "Offerings";
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"]::before {
+
+        content: "Actions";
+
+    }
+
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+    /* (Each line of the list the dialog's width: the column widths a table measures are not kept.) */
+    .section-tile-overlay table.capability-overview-table[data-record] :is(td, th) > * {
+
+        max-width: none !important;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="channel"] {
+
+        padding: 0 0 var(--space-label) !important;
+
+    }
+
+}
