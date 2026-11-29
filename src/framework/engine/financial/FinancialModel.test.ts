@@ -113,7 +113,8 @@ describe("cost consolidation", () => {
         expect(byId.s1.sourceLabel).toBe("Infrastructure → Utilities → Premises Utilities");
         expect(byId.o1.group).toBe("offering");
         expect(byId.o1.offeringId).toBe("off-1");
-        expect(byId.s3.counted).toBe(false);
+        // (A currency saved on a card is no longer read: one currency, the organisation's; Research 15.)
+        expect(byId.s3.counted).toBe(true);
         expect(byId.s1.counted).toBe(true);
 
     });

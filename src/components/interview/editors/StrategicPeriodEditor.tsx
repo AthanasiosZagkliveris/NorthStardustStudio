@@ -1,4 +1,4 @@
-import CurrencyPicker from "../fields/CurrencyPicker.tsx";
+import CurrencyMark from "../fields/CurrencyMark.tsx";
 import { CSSProperties, ReactNode, useState } from "react";
 
 import FoldArrow from "../fields/FoldArrow.tsx";
@@ -1108,14 +1108,11 @@ function MetricList({
 
                             {/*
                                 A money Metric names its currency, as a
-                                Business price does: the compact
-                                currency picker beside the Unit, the
-                                pair as wide as the Target above it.
-                                The organization's own currency by
-                                default, changeable for this Metric
-                                alone; choosing the default back stores
-                                "", so it follows the Legal Entity
-                                country again.
+                                Business price does: the organization's
+                                one currency (the Legal Entity
+                                country's), its symbol as plain text
+                                beside the Unit, never chosen
+                                (Research 15).
                             */}
                             <div className="strategy-metric-field">
                                 <FieldLabel className="strategy-field-label">Unit</FieldLabel>
@@ -1129,14 +1126,7 @@ function MetricList({
                                                 value={metric.unit}
                                                 onChange={(unit) => updateMetric(metricIndex, { unit })}
                                             />
-                                            <CurrencyPicker
-                                                label={`Metric ${metricIndex + 1} currency`}
-                                                disabled={disabled}
-                                                value={metric.currency || organisationCurrency}
-                                                onChange={(next) => updateMetric(metricIndex, {
-                                                    currency: next === organisationCurrency ? "" : next
-                                                })}
-                                            />
+                                            <CurrencyMark code={organisationCurrency} />
                                         </div>
                                     )
                                     : (

@@ -894,7 +894,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 {extrasFields(
                     partner.name.trim() || "Entry " + number,
                     partnerExtraFieldKeys(partner.group, supplierConnections(capability, partner.id)),
-                    partner.extras, partner.cost.currency || organisationCurrency, (next) => change({ extras: next })
+                    partner.extras, organisationCurrency, (next) => change({ extras: next })
                 )}
 
                 {billingOf(scope, partner.group, partner.costOption) === "percentage" && rateOverrideField(

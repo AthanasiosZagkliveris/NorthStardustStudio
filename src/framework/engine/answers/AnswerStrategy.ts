@@ -47,7 +47,7 @@ export const STRATEGY_METRIC_FREQUENCIES = [
 
 /**
  * What a Metric's Baseline and Target are counted in. A money Metric
- * is Currency (its currency chosen beside it); anything else counted
+ * is Currency (the organisation's one currency, shown beside it); anything else counted
  * is a Number, what it counts said in the Metric's name or
  * description. (A "Custom" unit, named in a box of its own, was a
  * second way to say Currency -- "£" -- and is read as one of these
@@ -59,7 +59,7 @@ export const STRATEGY_METRIC_UNITS = [
     "Currency"
 ] as const;
 
-/** A money Metric: its currency is chosen as a Business price's is. */
+/** A money Metric: in the organisation's one currency, as a Business price is (Research 15). */
 export const STRATEGY_METRIC_CURRENCY_UNIT = "Currency";
 
 /**
@@ -121,9 +121,9 @@ export interface StrategyMetricValue {
     frequency: string;
     unit: string;
     /**
-     * For a Currency Metric: its currency code. "" is the
-     * organization's own (from the Legal Entity country), so it
-     * follows the registration as a Business price does.
+     * Always "": a Currency Metric is in the organization's own
+     * currency (from the Legal Entity country), as a Business price
+     * is (Research 15); a code saved before is no longer read.
      */
     currency: string;
 }
@@ -350,7 +350,8 @@ function strategyMetric(value: unknown): StrategyMetricValue {
         baseline: asText(source.baseline),
         target: asText(source.target),
         frequency: asText(source.frequency),
-        ...migratedMetricUnit(asText(source.unit), asText(source.customUnit), asText(source.currency), asText(source.description))
+        ...migratedMetricUnit(asText(source.unit), asText(source.customUnit), asText(source.currency), asText(source.description)),
+        currency: ""
     };
 
 }

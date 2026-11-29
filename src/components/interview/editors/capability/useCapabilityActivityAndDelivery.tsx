@@ -302,7 +302,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             return null;
         }
         const factor = resourceUnitCount(partner.quantity, partner.cost.frequency) ?? 1;
-        return { amount: Math.round(price * factor * 100) / 100, currency: partner.cost.currency || organisationCurrency };
+        return { amount: Math.round(price * factor * 100) / 100, currency: organisationCurrency };
     }
     /** The costs of the Staff, partners and suppliers on an activity's Team, one line each, after the last of it (a Staff card's as a partner's: owner, 2026-11-16 20:22). */
     function performerCosts(scope: Scope, activity: BusinessActivityValue) {
@@ -358,7 +358,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
             const factor = slot.cost.frequency === "per-unit"
                 ? parseDecimal(entry.units) ?? 1
                 : resourceUnitCount(slot.quantity, slot.cost.frequency) ?? 1;
-            return { amount: Math.round(price * factor * 100) / 100, currency: slot.cost.currency || organisationCurrency };
+            return { amount: Math.round(price * factor * 100) / 100, currency: organisationCurrency };
         };
         // A resource that a partner or supplier provides brings that partner's cost, under its own line.
         const providerOf = (entry: { id: string }) => {

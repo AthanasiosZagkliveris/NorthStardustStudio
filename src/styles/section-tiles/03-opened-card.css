@@ -86,12 +86,13 @@
 
 }
 
-.business-capability-cost-currency > .option-picker,
-.business-capability-cost-currency > .option-picker .option-picker-trigger.interview-input {
+/* The currency of the cost row is the organisation's symbol as plain text (Research 15), on the centre line of the Price box beside it. */
+.business-capability-cost-currency {
 
-    display: inline-grid;
+    display: flex;
+    align-items: center;
 
-    width: auto;
+    min-height: var(--card-cell-height);
 
 }
 

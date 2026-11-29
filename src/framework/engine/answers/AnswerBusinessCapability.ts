@@ -846,7 +846,8 @@ function asBusinessCost(value: unknown): BusinessCostValue {
         frequency: perOrder ? "per-unit" : asText(cost.frequency),
         frequencyOther: asText(cost.frequencyOther),
         unit: asText(cost.unit) || (perOrder ? "order" : ""),
-        currency: asText(cost.currency)
+        // One currency, the organisation's (Research 15): a currency saved on a card before is no longer read, and the amount counts in it.
+        currency: ""
     };
 
 }

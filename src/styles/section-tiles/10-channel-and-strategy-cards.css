@@ -984,14 +984,6 @@ table.business-relationship-table {
 
 }
 
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-unit-currency > .option-picker:not(:first-child) {
-
-    flex: 0 0 auto;
-
-    width: auto;
-
-}
-
 /* (The "+" beside a card's x is the shared AddButton box, `.plus-box`.) */
 .strategy-box-actions:has(> .plus-box) {
 
