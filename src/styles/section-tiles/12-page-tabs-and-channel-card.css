@@ -1316,11 +1316,13 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    /* (The arrows in the band, either side of the dots: "‹" after Back, "›" 12px from the right.) */
+    /* (The arrows in the band, either side of the dots: "‹" after Back, "›" 12px from the right; centred on the band's height, level with the dots (owner,
+       2026-11-29 09:07 UTC+2: "the footing's arrows ... Place them lower": the band is --band-height, 48px on a phone, and the arrows stood 10px up, as in the
+       64px band).) */
     .page-arrow.carousel-arrow.carousel-arrow {
 
         top: auto !important;
-        bottom: 10px;
+        bottom: calc((var(--band-height, 64px) - 44px) / 2);
 
         margin-top: 0;
 
