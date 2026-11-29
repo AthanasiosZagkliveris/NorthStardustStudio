@@ -89,6 +89,25 @@
 
 }
 
+/* One logo per reading mode (owner, 2026-11-29 UTC+2, Dark option 3): the dark mode shows the tiles without their board; light and sepia the boarded logo. */
+.app-logo-dark {
+
+    display: none;
+
+}
+
+:root[data-theme="dark"] .app-logo-light {
+
+    display: none;
+
+}
+
+:root[data-theme="dark"] .app-logo-dark {
+
+    display: block;
+
+}
+
 
 /* The active Organization's name, on the opposite side of
    the header from the logo (item: "on the Header, on the
