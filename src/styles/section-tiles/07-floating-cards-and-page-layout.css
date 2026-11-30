@@ -2651,7 +2651,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (Each figure at its own step (AI 9, "A floating card's number cells at their width step"): a percent, hours, weeks, months or a count XS, a volume Code,
        money S (round 11: a week's box had taken the Code step).) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="xs"]:last-child {
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="xs"]:not(.business-demand-number):last-child {
 
         width: var(--control-xs, 80px) !important;
 
