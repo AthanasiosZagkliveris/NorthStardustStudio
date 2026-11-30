@@ -1543,9 +1543,24 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
    link at the line's right end -- one line under each block from side to side.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    /* (THE DESKTOP TABLE'S LINES (owner, 2026-11-30, round 14: "see the line system how it works on the monitor screen, and adjust it for the mobile"): a
+       subchannel under the one before it in its channel stands under the table's 2px rule, a new channel under its 3px double rule, the actions of a
+       subchannel apart by the table's 1px line -- as the desktop table draws them.) */
     .section-tile-overlay table.capability-overview-table[data-record] tbody tr {
 
-        border-bottom: 1px solid var(--band-divider);
+        border-bottom: 0;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr[data-follows] {
+
+        border-top: 2px solid var(--table-line);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr:not(:first-child):not([data-follows]) {
+
+        border-top: 3px double var(--table-line);
 
     }
 
@@ -1578,7 +1593,7 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"] li + li {
 
-        border-top: 0 !important;
+        border-top: 1px solid var(--table-line) !important;
 
     }
 
