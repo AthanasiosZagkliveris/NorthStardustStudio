@@ -9,7 +9,8 @@ const listeners = new Set<Listener>();
 
 function readDateFormat(): DateFormat {
 
-    return localStorage.getItem(DATE_FORMAT_KEY) === "EU" ? "EU" : "US";
+    // (Day first unless the person chose month first: the app is written in UK English -- owner, 2026-11-30, round 16, "Recorded 11/30/2026" read as a US date.)
+    return localStorage.getItem(DATE_FORMAT_KEY) === "US" ? "US" : "EU";
 
 }
 
