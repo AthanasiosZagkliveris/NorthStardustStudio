@@ -742,7 +742,7 @@ export default function StrategicRoadmapEditor({
 
     const datedCount = themes.reduce((total, theme) => total + theme.datedCount, 0);
 
-    // (A sideways swipe on the Roadmap is its own: it moves the timeline and stays in the card; its rail moves to the other cards (owner, 2026-11-30, round 14).)
+    // (A sideways swipe on the Roadmap is its own: it moves the timeline and stays in the card (owner, 2026-11-30, round 14; the Roadmap has no rail, round 15).)
     return (
 
         <div className="strategic-roadmap" data-scroll-x="">

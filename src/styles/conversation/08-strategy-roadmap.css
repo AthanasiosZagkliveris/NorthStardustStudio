@@ -1378,7 +1378,8 @@
 
     }
 
-    /* (The page's own Back is not drawn over the timeline: the layer's Back at the top left leads back; the layer's arrows and rail stand in its foot's band, to the Themes (owner, 2026-11-30, round 14).) */
+    /* (The layer's own page arrows are not drawn over the timeline: Back at the top left leads back. The Roadmap is its own part of the Strategic Period, with no rail (owner, 2026-11-30 20:31 UTC+2, round 15).) */
+    :root .section-tile-overlay:has(.strategic-roadmap) > .page-arrow.carousel-arrow,
     :root body:has(.section-tile-overlay .strategic-roadmap) .interview-header-back {
 
         display: none !important;
