@@ -646,10 +646,12 @@
 
 /* A line across a card, between its fields and the rows of its state and its links. */
 /* Across the card's whole width: edge to edge, through its padding. */
+/* (ONE LINE BETWEEN TWO FIELDS, ONE THICKNESS AND ONE COLOUR (owner, 2026-11-30 22:14 UTC+2, round 16: "The thickness and the number per field of the lines"): the
+   single line between two fields is the band divider, the line that stands where one band meets the next; the double rule keeps the rule's ink.) */
 .business-capability-card-rule{
     height:1px;
     margin:0 calc(-1 * var(--card-padding));
-    background:var(--line-rule);
+    background:var(--band-divider);
 }
 /* THE DOUBLE RULE: two 1px lines with 2px between them (the groups of the Positioning card). */
 .business-capability-card-rule.business-capability-card-rule-double{
