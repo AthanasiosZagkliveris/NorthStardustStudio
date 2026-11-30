@@ -2707,12 +2707,45 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A row whose label carries its own tick (Responsible) keeps the tick, the words and the "i" on one line: its label column the card's (an End date's
-       control under the Start date's), wider only where the tick, the words and the "i" need more, the picker 12px after them to the name cell's right edge.) */
+    /* (A row whose label carries its own tick (Responsible): the tick, the words and the "i" on one line, its picker under them from the card's left edge to the
+       name cell's right edge, as a Notes' box under its tick -- the tick and the words are wider than the label column, so beside them the picker started 12px
+       after the other controls (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment").) */
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
 
-        grid-template-columns: minmax(max-content, var(--card-label-col)) minmax(0, 1fr);
-        column-gap: var(--side-label-gap, 12px);
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--gap-6);
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
+
+        grid-column: 1 !important;
+        grid-row: auto !important;
+
+    }
+
+    /* (And a legal expense's Linked registration over its list, the label whole: owner, 07:22, "Make the linked registrations field vertically (label up, cell
+       down)".) */
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide:has(> .option-picker) {
+
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: var(--gap-6);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide:has(> .option-picker) > * {
+
+        grid-column: 1 !important;
+        grid-row: auto !important;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide > .option-picker {
+
+        justify-self: stretch;
+
+        width: auto !important;
+        max-width: none !important;
 
     }
 

@@ -588,6 +588,8 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                                     label={"Expense " + (index + 1) + " linked registration"}
                                     // (An optional link: none is an answer too, so one registration stays a choice; owner, 2026-11-14 14:26.)
                                     keepChoice
+                                    // (Where a registration's name and number do not fit in the list, its name alone: owner, 2026-11-30, phone round 13.)
+                                    shortOption={(option) => option.split(": ")[0]}
                                     placeholder="Select"
                                     options={linkTargets.filter(target => !entity.requirements.some(requirement => requirement.id === target.id && requirement.offerInExpenses)).map(target => target.label)}
                                     disabled={disabled}

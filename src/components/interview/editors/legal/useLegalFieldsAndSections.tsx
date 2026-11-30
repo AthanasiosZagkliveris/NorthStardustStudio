@@ -964,11 +964,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                                     {percent(100 - totalOwnership)}% still to allocate
                                 </span>
                             )}
-                            {ownershipComplete && (
-                                <span className="legal-entity-total-said">
-                                    Fully allocated
-                                </span>
-                            )}
+                            {/* (Fully allocated, the tick says it alone: owner, 2026-11-30 07:17 UTC+2, phone round 13, "Remove the Fully allocated words".) */}
                             {ownershipOver && (
                                 <span className="legal-entity-total-said">
                                     Over by {percent(totalOwnership - 100)}%

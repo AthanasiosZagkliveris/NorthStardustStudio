@@ -155,6 +155,12 @@ interface OptionPickerProps {
      * as the group's label and never taken -- the keyboard moves over the options alone.
      */
     headings?: Readonly<Record<string, string>>;
+    /**
+     * THE SHORT WORDS OF AN OPTION TOO LONG FOR ITS LIST (owner, 2026-11-30 07:22 UTC+2, phone round 13, a legal expense's Linked registration: "If the total
+     * length (name, number) does not fit in the drop down card, place only the name, and use ..."): the list is as wide as its cell, and an option whose
+     * words do not fit there shows these words instead, ended with "…" where they still do not fit.
+     */
+    shortOption?: (option: string) => string;
 
     onChange: (value: string) => void;
 
@@ -219,6 +225,7 @@ export default function OptionPicker({
     keepChoice = false,
 
     headings,
+    shortOption,
 
     onChange
 
@@ -530,6 +537,21 @@ export default function OptionPicker({
      */
     const rows = matches.map(option => ({ value: option, text: option }));
 
+    // (Each option too long for the list's width shows its short words: shortOption.)
+    useLayoutEffect(() => {
+        const list = listRef.current;
+        if (!open || !shortOption || !list) {
+            return;
+        }
+        list.querySelectorAll<HTMLElement>(".option-picker-option").forEach(option => {
+            option.removeAttribute("data-short");
+            const full = option.querySelector<HTMLElement>(".option-picker-option-full");
+            if (full && full.scrollWidth > full.clientWidth + 0.5) {
+                option.setAttribute("data-short", "");
+            }
+        });
+    });
+
     if (sole !== null) {
         return (
             <div className="option-picker option-picker-record" data-size={fill === "fit" ? "fit" : fill ? "fill" : hug ? "hug" : step} ref={containerRef}>
@@ -598,9 +620,9 @@ export default function OptionPicker({
                             // (Free: its left edge is placed by hand, at the cell's; only its width is the cell's.)
                             ? (() => {
                                 const width = triggerRef.current?.getBoundingClientRect().width;
-                                return width ? { width: "max-content", minWidth: width, maxWidth: "min(560px, 92vw)" } : {};
+                                return width ? (shortOption ? { width, minWidth: width, maxWidth: width } : { width: "max-content", minWidth: width, maxWidth: "min(560px, 92vw)" }) : {};
                             })()
-                            : reach ? { left: reach.left, width: "max-content", minWidth: reach.width, maxWidth: "min(560px, 92vw)" } : {})
+                            : reach ? (shortOption ? (() => { const width = triggerRef.current?.getBoundingClientRect().width ?? reach.width; return { left: reach.left, width, minWidth: width, maxWidth: width }; })() : { left: reach.left, width: "max-content", minWidth: reach.width, maxWidth: "min(560px, 92vw)" }) : {})
                     }}
                     role="listbox"
                     aria-label={label}
@@ -656,7 +678,9 @@ export default function OptionPicker({
                                 onMouseEnter={() => setActiveIndex(position)}
                                 onClick={() => choose(row.value)}
                             >
-                                {row.text}
+                                {shortOption
+                                    ? <><span className="option-picker-option-full">{row.text}</span><span className="option-picker-option-short" aria-hidden="true">{shortOption(row.text)}</span></>
+                                    : row.text}
                             </div>
                             </Fragment>
 
