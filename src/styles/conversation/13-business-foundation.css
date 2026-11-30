@@ -1773,3 +1773,12 @@
     }
 
 }
+
+/* ONE LINE UNDER A SECTION'S TITLE BAND (owner, 2026-11-30, round 14: "Read the documents, and review the cards, how the lines and bands are used"; layout
+   rules section 8, "The light line is only between coloured bands"): the title band (DEMOGRAPHICS, Profiles, Differentiation) draws its own rule, and the
+   first question band under it adds none -- the two lines stood together, a 2px double line. */
+.legal-entity-org-section:has(> .legal-entity-label-info:only-child) + .legal-entity-org-section {
+
+    border-top: 0;
+
+}

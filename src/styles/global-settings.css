@@ -713,11 +713,12 @@
 
     }
 
-    /* (A figure and its unit start at the control column's left edge, as on the desktop (phone round 10).) */
+    /* (A figure at the control column's right end, its unit in its label, as the Channel Fee Table's figures stand (owner, 2026-11-30 16:18 UTC+2, round 14: "Be
+       consistent how will present the information ... and set up the lay out (columns, cells)").) */
     :root .settings-page .settings-field:has(.settings-number) .settings-control{
 
-        justify-content:flex-start;
-        justify-self:start;
+        justify-content:flex-end;
+        justify-self:end;
 
     }
 

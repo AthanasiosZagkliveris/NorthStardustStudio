@@ -33,7 +33,7 @@
   "section-tiles/05-card-statuses-and-completed.css | .plus-box):disabled | color",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-add-button | background",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-goal-box > .strategy-box-body > .strategy-add-button | background",
-  "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-goal-box [class*=\"strategy-\"][class*=\"-box\"]:not(.strategy-box-remove):not(.strategy-box-toggle):not(.plus-box):not(.strategy-box-tiles) | background,border-radius",
+  "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-goal-box [class*=\"strategy-\"][class*=\"-box\"]:not(.strategy-box-remove):not(.strategy-box-toggle):not(.plus-box):not(.strategy-box-tiles):not(.strategy-box-head):not(.strategy-box-number) | background,border-radius",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-subsection > .strategy-add-button | background",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-theme-dialog .strategy-add-button | background",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-theme-dialog .strategy-goal-box > .strategy-box-body > .strategy-add-button | background",

@@ -1737,7 +1737,8 @@
                     }
                     // THE TITLE'S FIRST LINE STANDS 24px FROM THE SQUARE'S TOP (+ the tile's 1px edge) on every tile of every size (docs/ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21): a title of two lines keeps its first line there.
                     // (A dialog's small tiles have it 12px from the top, so four lines of the list fit above the tile's foot: owner, 2026-11-09.)
-                    const firstFromTop = titleBox.top - box.top;
+                    // (A title moved down to end on its row's line (round 14, --tile-title-shift) is measured where it stands of itself.)
+                    const firstFromTop = titleBox.top - box.top - (parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-shift")) || 0);
                     const wantedTop = tile.closest(".section-tile-dialog") ? 13 : 25;
                     if (Math.abs(firstFromTop - wantedTop) > 2.5) {
                         fail("a tile's title has its first line 24px from the top of the square (12px on a dialog's small tile), whatever the number of lines", tile, { firstFromTop, wanted: wantedTop, tile: box.height });

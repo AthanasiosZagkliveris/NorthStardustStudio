@@ -2825,14 +2825,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (A RESOURCE'S UNITS ON THE ROW UNDER ITS LIST (owner, 2026-11-29 17:32 UTC+2, phone round 11: "On this one a solution is to place the amount at the lower
        row"): the list runs from the controls' x to the name cell's edge, its + or x in the x column, and the units it takes stand under it, from the same x; a
        row with no units keeps no room for them.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-people) {
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row):has(> .business-capability-people) {
 
         flex-wrap: wrap;
         row-gap: var(--gap-12);
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:has(> .business-capability-people) > .option-picker {
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row):has(> .business-capability-people) > .option-picker {
 
         flex: 0 0 calc(100% - var(--card-x-column, 44px));
 
@@ -2841,13 +2841,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-people {
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row) > .business-capability-people {
 
         order: 10;
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer > .business-capability-row-spacer-units {
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row) > .business-capability-row-spacer-units {
 
         display: none;
 
@@ -3166,9 +3166,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
+    :root:root .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
 
-        width: var(--founder-cell);
+        width: var(--control-code) !important;
 
     }
 
@@ -3183,6 +3183,26 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root .business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
 
         align-self: center;
+
+    }
+
+}
+
+/* (A FOUNDER'S START DATE ON THE SECOND COLUMN (owner, 2026-11-30 16:47 UTC+2, round 14: "Align the cells"): its cell starts where Frequency's and Delivery
+   Hours' cells start, the card's two columns read from the top.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .floating-card-host .business-founder-open .legal-entity-org-band > .business-foundation-field.business-field-side:has(.date-cell) {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: var(--space-cell) !important;
+
+    }
+
+    :root .floating-card-host .business-founder-open .business-founder-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: var(--space-cell) !important;
 
     }
 

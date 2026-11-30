@@ -313,10 +313,11 @@ table.business-relationship-table {
 
 }
 
-/* The Goal, the Objective and what is in them stand on the card's hue in every reading mode (never the neutral card ground). */
+/* The Goal, the Objective and what is in them stand on the card's hue in every reading mode (never the neutral card ground). (Not a box's head or its title: on a
+   phone the Initiatives' box stands on the dialog's ground and its title took a pill of the hue -- round 14.) */
 .strategy-goal-card .strategy-goal-box,
 .strategy-goal-card .strategy-objective-box,
-.strategy-goal-card .strategy-goal-box [class*="strategy-"][class*="-box"]:not(.strategy-box-remove):not(.strategy-box-toggle):not(.plus-box):not(.strategy-box-tiles) {
+.strategy-goal-card .strategy-goal-box [class*="strategy-"][class*="-box"]:not(.strategy-box-remove):not(.strategy-box-toggle):not(.plus-box):not(.strategy-box-tiles):not(.strategy-box-head):not(.strategy-box-number) {
 
     background: var(--nest-ground, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
 

@@ -1543,9 +1543,24 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
    link at the line's right end -- one line under each block from side to side.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    /* (THE DESKTOP TABLE'S LINES (owner, 2026-11-30, round 14: "see the line system how it works on the monitor screen, and adjust it for the mobile"): a
+       subchannel under the one before it in its channel stands under the table's 2px rule, a new channel under its 3px double rule, the actions of a
+       subchannel apart by the table's 1px line -- as the desktop table draws them.) */
     .section-tile-overlay table.capability-overview-table[data-record] tbody tr {
 
-        border-bottom: 1px solid var(--band-divider);
+        border-bottom: 0;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr[data-follows] {
+
+        border-top: 2px solid var(--table-line);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr:not(:first-child):not([data-follows]) {
+
+        border-top: 3px double var(--table-line);
 
     }
 
@@ -1578,7 +1593,7 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"] li + li {
 
-        border-top: 0 !important;
+        border-top: 1px solid var(--table-line) !important;
 
     }
 
@@ -1702,5 +1717,41 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 :root:root .business-relationship-stage-row[data-head] > :not(:first-child) {
 
     display: none;
+
+}
+
+/* (A JOURNEY STAGE'S LIST ON A PHONE, ROUND 14 (owner, 2026-11-30: the Market / Pop-up's costs ran one word a line, its band stood in strips): every part of a
+   subchannel's block the block's whole width -- the table's "as wide as its words" (1%) is a table's, never a list's -- its expenses under its name, the bold
+   line between them from the block's left edge to its right; a channel's band (every other channel) on the whole block, side to side, as the desktop's row.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody :is(th, td)[data-col] {
+
+        width: auto !important;
+
+        background: none !important;
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr[data-band="even"] {
+
+        background: var(--table-tint);
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody th[data-col] > .stage-record-expenses {
+
+        width: auto;
+        margin-inline: 0;
+        padding-inline: 0;
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] .stage-record-expenses li {
+
+        margin-inline: 0 !important;
+        padding-inline: 0 !important;
+
+    }
 
 }

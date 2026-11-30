@@ -342,7 +342,16 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             {
                 const tileBox = tile.getBoundingClientRect();
                 const scale = tile.offsetHeight > 0 ? tileBox.height / tile.offsetHeight : 1;
-                tile.style.setProperty("--tile-title-band", Math.round((node.getBoundingClientRect().bottom - tileBox.top) / (scale || 1)) + "px");
+                // (The band covers the title's words alone: a symbol under them stands on the tile's body -- owner, 2026-11-30 16:48 UTC+2, round 14, "The bands should cover only the titles".)
+                const words = node.querySelector<HTMLElement>(":scope > .section-tile-title-named");
+                const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
+                const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
+                // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
+                const shift = parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0;
+                const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
+                tile.dataset.ownBand = String(own);
+                tile.style.setProperty("--tile-title-band", own + shift + "px");
+                askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
             }
 
             // (A title with a forced break says itself on one line: a space where its lines meet.)
@@ -406,6 +415,49 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
  * share ONE width, the longest item of any of them (scrolled-away items too), so their bullets or names start at one point in every tile (owner, 21:31).
  * Text (plain or centred lines, a column page's text) and two-column lists keep their own width. Each TileList asks for its grid; one pass a frame.
  */
+/**
+ * THE TITLES OF A ROW END ON ONE LINE (owner, 2026-11-30 16:37 UTC+2, round 14: "On tiles, use the same width, and align the titles to the lower row"): in each row
+ * of a grid of tiles, a shorter title moves down so that every title's last line, and the band's foot, stand where the longest title's do
+ * (--tile-title-shift on the title; one band height, --tile-title-band, for the row).
+ */
+const rowsToAlign = new Set<HTMLElement>();
+let rowsFrame = 0;
+function alignTitleRows(grid: HTMLElement) {
+    const tiles = [...grid.querySelectorAll<HTMLElement>(":scope > .section-tile-slot > .section-tile")].filter(tile => tile.dataset.ownBand !== undefined && tile.getClientRects().length > 0);
+    const rows = new Map<number, HTMLElement[]>();
+    for (const tile of tiles) {
+        const top = Math.round((tile.parentElement as HTMLElement).offsetTop / 4);
+        rows.set(top, [...(rows.get(top) ?? []), tile]);
+    }
+    // (Only a row of titles alone -- the phone's tiles, a dialog's small ones: a title over a list keeps its place, its list starting 12px under its line; the
+    // layout check, round 14.)
+    const listShown = (tile: HTMLElement) => [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>(".section-tile-list")]
+        .some(list => list.getClientRects().length > 0 && getComputedStyle(list).visibility !== "hidden");
+    for (const row of rows.values()) {
+        const alone = !row.some(listShown);
+        const highest = alone ? Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0)) : 0;
+        for (const tile of row) {
+            const shift = alone ? highest - (Number(tile.dataset.ownBand) || 0) : 0;
+            tile.style.setProperty("--tile-title-shift", shift + "px");
+            tile.style.setProperty("--tile-title-band", (alone ? highest : Number(tile.dataset.ownBand) || 0) + "px");
+        }
+    }
+}
+function askTitleRows(grid: HTMLElement | null | undefined) {
+    if (!grid || typeof window === "undefined") {
+        return;
+    }
+    rowsToAlign.add(grid);
+    if (rowsFrame === 0) {
+        rowsFrame = window.requestAnimationFrame(() => {
+            rowsFrame = 0;
+            const grids = [...rowsToAlign];
+            rowsToAlign.clear();
+            grids.filter(each => each.isConnected).forEach(alignTitleRows);
+        });
+    }
+}
+
 const gridsToAlign = new Set<HTMLElement>();
 let alignFrame = 0;
 function alignGridLists(grid: HTMLElement) {
