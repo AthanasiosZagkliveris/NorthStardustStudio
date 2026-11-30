@@ -877,3 +877,39 @@
     }
 
 }
+
+/* (THE FILTER'S CARD FROM ONE LEFT EDGE (owner, 2026-11-30 07:42 UTC+2, phone round 13: "Fix the alignment"): the text sizes and the ticks from the card's
+   left edge (the ticks stood centred, 19px in), the card as wide as its widest row (it was held to the funnel's box and the sizes ran out of it), and the line between the two sets of ticks across
+   the card's content, as the funnel's other cards draw it.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .workbook .workbook-tools-panel {
+
+        align-items: stretch;
+
+        /* (As wide as its widest row: placed from the funnel's right edge, its width was held to the funnel's little box, and the sizes ran past it.) */
+        width: max-content;
+
+    }
+
+    :root .workbook .workbook-tools-panel .workbook-tools-slot > .responsibility-filter-inline {
+
+        flex: 1 1 auto;
+
+    }
+
+    :root .workbook .workbook-tools-panel .responsibility-filter-inline > .responsibility-filter-rule {
+
+        align-self: stretch;
+
+        width: auto;
+        height: 0;
+
+        margin: 0;
+
+        border: 0;
+        border-top: 1px solid var(--line-divider);
+
+    }
+
+}
