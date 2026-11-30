@@ -332,7 +332,7 @@ export default function StrategicPeriodEditor({
         return (
             <div className="strategy-embedded-tiles">
                 {/* (The tiles keep the hue of the dialog they stand in: the Foundation's.) */}
-                <SectionTiles small label="Roadmap and Strategic Themes" hue={workHue("discover")} tiles={only === "roadmap" ? roadmapTile : only === "themes" ? tiles : [...roadmapTile, ...tiles]} trailing={trailing} />
+                <SectionTiles small label="Roadmap and Strategic Themes" hue={workHue("discover")} tiles={only === "roadmap" ? roadmapTile : only === "themes" ? tiles : [...roadmapTile, ...tiles]} steps={[...roadmapTile, ...tiles]} trailing={trailing} />
             </div>
         );
     }
