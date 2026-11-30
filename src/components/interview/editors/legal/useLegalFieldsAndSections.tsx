@@ -904,7 +904,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     {entity.capitalApplies && (
                         <span className="legal-entity-total">
                             {amountLabel("Total Capital")}
-                            : {percent(totalCapital)}
+                            : {totalCapital.toLocaleString("en-GB", { maximumFractionDigits: 2 })}
                         </span>
                     )}
 
