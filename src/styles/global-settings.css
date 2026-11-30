@@ -745,15 +745,21 @@
     }
 }
 
-/* (SETTINGS' BACK ON ITS TITLE'S ROW ON A PHONE (owner, 2026-11-29 17:42 UTC+2, phone round 11): the arrow at the page's left edge, the title after it, the line
+/* (SETTINGS' BACK ON ITS TITLE'S ROW ON A PHONE, UPRIGHT OR SIDEWAYS (owner, 2026-11-29 17:42 UTC+2, phone round 11; sideways too, round 17): the arrow at the page's left edge, the title after it, the line
    under them from side to side; no footer band under the page. Elsewhere the footer's Back stays, and this one is not drawn.) */
-.settings-top-back {
+/* (On every screen but an upright phone it is not drawn: the shared Back's own "display: inline-flex" (.back-button.back-button) outweighed this, and the word
+   "BACK" stood behind the page's title on a monitor -- owner, 2026-11-30 23:31 UTC+2.) */
+@media (min-width: 601px) and (min-height: 480px) {
 
-    display: none;
+    :root .settings-page .back-button.back-button.settings-top-back {
+
+        display: none;
+
+    }
 
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root .settings-page > .review-title {
 
@@ -796,6 +802,14 @@
         margin: 0 9px 0 0;
 
         translate: none;
+
+    }
+
+    /* (Its arrow the page title's 24px, upright and sideways, as every Back on a phone.) */
+    :root body .back-button.back-button.settings-top-back > .back-arrow {
+
+        scale: 1.85;
+        transform-origin: left center;
 
     }
 
