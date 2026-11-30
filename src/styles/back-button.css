@@ -326,8 +326,8 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    and more on a floating card). The line, then the first band at once.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body, .floating-card-body, .business-foundation-description, .legal-entity-grid, .strategy-period-head, .column-tile-content),
-    :root body [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body, .floating-card-body, .business-foundation-description, .legal-entity-grid, .strategy-period-head, .column-tile-content) {
+    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content),
+    :root body [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
 
         margin-top: calc(-1 * var(--gap-12));
 

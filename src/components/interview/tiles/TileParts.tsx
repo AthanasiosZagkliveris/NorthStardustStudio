@@ -351,8 +351,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
                 tile.dataset.ownBand = String(own);
                 // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
-                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before").)
-                tile.toggleAttribute("data-title-alone", own * 2 >= tile.offsetHeight);
+                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
+                // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
+                tile.toggleAttribute("data-title-alone", tile.offsetWidth >= 2 * tile.offsetHeight && own * 2 >= tile.offsetHeight);
                 tile.style.setProperty("--tile-title-band", own + shift + "px");
                 askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
             }
