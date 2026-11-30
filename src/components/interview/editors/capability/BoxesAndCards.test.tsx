@@ -200,20 +200,22 @@ describe("the Responsible tick row is one row at every width", () => {
         expect(conversation).toMatch(/:not\(\.optional-field\):has/);
     });
 
-    it("puts Qty, Price, currency and Frequency on ONE row: the currency over the side pickers' left edge, the Frequency to the name cell's right edge, the Price between", () => {
+    it("puts Qty, Price and Frequency on ONE row (the currency in the Price's label, Research 15): the Frequency over the side pickers' left edge and to the name cell's right edge, the Price between", () => {
         expect(css).toMatch(/.business-capability-cost-row {[^}]*--cost-x: calc\(var\(--card-side-label, var\(--side-label-short\)\) \+ var\(--side-label-gap\)\);[^}]*--qty-w: 56px;/);
-        expect(css).toMatch(/\.business-capability-cost-row \{[^}]*grid-template-columns: calc\(var\(--cost-x\) - var\(--space-cell\)\) var\(--space-cell\) max-content var\(--space-cell\) minmax\(0, 1fr\);/);
-        expect(css).toMatch(/\.business-capability-cost-grid-quantity \.business-capability-cost-row \{[^}]*grid-template-columns: var\(--qty-w\) var\(--space-cell\) calc\(var\(--cost-x\) - var\(--qty-w\) - 2 \* var\(--space-cell\)\) var\(--space-cell\) max-content var\(--space-cell\) minmax\(0, 1fr\);/);
+        expect(css).toMatch(/\.business-capability-cost-row \{[^}]*grid-template-columns: calc\(var\(--cost-x\) - var\(--space-cell\)\) var\(--space-cell\) minmax\(0, 1fr\);/);
+        expect(css).toMatch(/\.business-capability-cost-grid-quantity \.business-capability-cost-row \{[^}]*grid-template-columns: var\(--qty-w\) var\(--space-cell\) calc\(var\(--cost-x\) - var\(--qty-w\) - 2 \* var\(--space-cell\)\) var\(--space-cell\) minmax\(0, 1fr\);/);
+        expect(css).not.toContain("business-capability-cost-currency");
     });
 
     it("lets the Frequency column give way to the room left, and puts a Per unit Frequency with its Unit under the row", () => {
         expect(css).toContain(".business-capability-cost-row:has(.business-capability-frequency-unit) {");
         expect(css).toMatch(/:has\(\.business-capability-frequency-unit\) \{[^}]*grid-template-columns: calc\(var\(--cost-x\) - var\(--space-cell\)\) var\(--space-cell\) max-content;/);
-        expect(css).toMatch(/:has\(\.business-capability-frequency-unit\) > \.business-foundation-field:nth-child\(4\) \{[^}]*grid-column: 1 \/ -1;/);
+        expect(css).toMatch(/:has\(\.business-capability-frequency-unit\) > \.business-capability-cost-frequency \{[^}]*grid-column: 1 \/ -1;/);
     });
 
     it("lets the Frequency go under the row in a card too narrow for them (under 358px of content)", () => {
-        expect(css).toMatch(/@container cost-fields \(max-width: 357\.98px\) \{\s*\.business-capability-cost-row \{\s*grid-template-columns: minmax\(0, 1fr\) var\(--space-cell\) max-content;/);
+        expect(css).toMatch(/@container cost-fields \(max-width: 357\.98px\) \{\s*\.business-capability-cost-row \{\s*grid-template-columns: minmax\(0, 1fr\);/);
+        expect(css).toMatch(/\.business-capability-cost-row > \.business-capability-cost-frequency \{ grid-column: 1 \/ -1; justify-self: start; \}/);
     });
 
 });

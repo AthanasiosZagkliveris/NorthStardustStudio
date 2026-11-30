@@ -2768,23 +2768,22 @@
                 const row = card.querySelector(".business-capability-cost-row");
                 if (row && visible(row)) {
                     const name = card.querySelector("textarea.card-name-input") || card.querySelector(".strategy-box-head > .strategy-name-static");
-                    const price = row.querySelector("input[aria-label$=' price']");
+                    const price = row.querySelector("input[aria-label$=' price'], input[aria-label*=' price (']");
                     const qty = row.querySelector("input[aria-label$=' quantity']");
-                    const currency = row.querySelector(".business-capability-cost-currency .option-picker-trigger");
                     const frequency = [...row.querySelectorAll(".option-picker-trigger")].filter(trigger => /payment frequency/.test(trigger.getAttribute("aria-label") || "")).pop();
-                    // The side pickers (Status's, Responsible's) of the card: where the currency's left edge stands.
+                    // The side pickers (Status's, Responsible's) of the card: where the Frequency's left edge stands (the currency is in the Price's label, Research 15).
                     const side = card.querySelector(".business-field-side .option-picker-trigger, .business-field-side .business-capability-automatic");
-                    const stacked = frequency && rect(frequency).top > rect(price).bottom + 4;
+                    const stacked = frequency && price && rect(frequency).top > rect(price).bottom + 4;
                     // (In a card of bands too: what stands in a band ends at the name cell's right edge, the x column clear; owner's screenshot, 2026-11-19 00:45 UTC+2.)
                     const edgeRight = name && rect(name).right;
                     if (name && frequency && !stacked && !rules.near(rect(frequency).right, edgeRight, tolerance + 0.75)) {
                         fail("the Frequency's right edge is the name cell's", frequency, { frequency: rect(frequency).right, name: edgeRight });
                     }
-                    if (side && currency && !rules.near(rect(currency).left, rect(side).left, tolerance + 0.75)) {
-                        fail("the currency's left edge is the side pickers' (Status's, Responsible's)", currency, { currency: rect(currency).left, side: rect(side).left });
+                    if (side && frequency && !stacked && !rules.near(rect(frequency).left, rect(side).left, tolerance + 0.75)) {
+                        fail("the Frequency's left edge is the side pickers' (Status's, Responsible's)", frequency, { frequency: rect(frequency).left, side: rect(side).left });
                     }
-                    if (price && currency && !rules.near(rect(currency).left - rect(price).right, spec.fieldGap, tolerance + 0.75)) {
-                        fail("the Price ends 12px before the currency", price, { gap: rect(currency).left - rect(price).right });
+                    if (price && frequency && !stacked && !rules.near(rect(frequency).left - rect(price).right, spec.fieldGap, tolerance + 0.75)) {
+                        fail("the Price ends 12px before the Frequency", price, { gap: rect(frequency).left - rect(price).right });
                     }
                     if (qty && price && !rules.near(rect(price).left - rect(qty).right, spec.fieldGap, tolerance + 0.75)) {
                         fail("the Price starts 12px after the Qty", price, { gap: rect(price).left - rect(qty).right });

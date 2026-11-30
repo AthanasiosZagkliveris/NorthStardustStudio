@@ -278,7 +278,7 @@ export default function FinancialFoundationEditor({
         );
     }
 
-    const amountPlaceholder = currency || "Amount";
+    const amountPlaceholder = "Amount";
 
     /* ---------- The four sections ---------- */
 

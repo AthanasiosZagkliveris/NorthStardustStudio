@@ -705,12 +705,6 @@ table.business-relationship-table {
 
 }
 
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-box:not(.strategy-initiatives-box) .strategy-metric-field > .strategy-metric-unit-currency {
-
-    width: 100%;
-
-}
-
 /* The add buttons of the strategy cards: one colour, the Strategy hue's (a card floating on its own takes the family a dialog's buttons already have). */
 .strategy-goal-card {
 
@@ -966,21 +960,6 @@ table.business-relationship-table {
 :is(.strategy-theme-dialog, .strategy-goal-card) :is(.strategy-initiatives-box > .strategy-box-head > .strategy-box-number, .strategy-tiles-label) {
 
     color: var(--label-color, var(--accent-ink));
-
-}
-
-/* The Unit and its currency (a money Metric) share the Metric's field: the currency code only as wide as its own word, the Unit takes the rest so "Currency" is never cut. */
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-unit-currency {
-
-    gap: var(--gap-4);
-
-}
-
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-unit-currency > .option-picker:first-child {
-
-    flex: 1 1 auto;
-
-    min-width: 0;
 
 }
 

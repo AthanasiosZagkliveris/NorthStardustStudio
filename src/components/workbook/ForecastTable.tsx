@@ -1,3 +1,4 @@
+import { labelWithCurrency } from "../../framework/engine/financial/Currencies.ts";
 import { type ForecastViewTable } from "../../framework/engine/financial/FinancialForecast.ts";
 
 /**
@@ -23,7 +24,7 @@ export default function ForecastTable({ table, currency, format, annual = false 
                 )}
                 <thead>
                     <tr>
-                        <th scope="col">{currency || "Amount"}</th>
+                        <th scope="col">{labelWithCurrency("Amount", currency)}</th>
                         {table.columns.map((column, index) => (
                             <th
                                 scope="col"

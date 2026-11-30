@@ -35,7 +35,7 @@ type Earlier = ReturnType<typeof useLegalState>;
 
 export function useLegalFieldsAndSections(earlier: Earlier) {
 
-    const { openingDate, onChangeOpeningDate, businessStage, updateFormation, description, onDescriptionChange, amountLabel, amountName, chooseCountry, chooseLegalForm, chooseSubdivision, countryChosen, currency, disabled, entity, forms, founderLabel, labelled, openOnPage, ownershipComplete, ownershipOver, ownershipShort, percent, placeChosen, placeHint, postalLabel, profiled, removeFieldButton, removeFounder, soleFounderForm, soleFounderSettled, soleFounderSurplus, subdivisionSpec, subsection, subsectionNumber, textControl, totalCapital, totalOwnership, update, updateFounder, updateOrganisation } = earlier;
+    const { openingDate, onChangeOpeningDate, businessStage, updateFormation, description, onDescriptionChange, amountLabel, amountName, chooseCountry, chooseLegalForm, chooseSubdivision, countryChosen, disabled, entity, forms, founderLabel, labelled, openOnPage, ownershipComplete, ownershipOver, ownershipShort, percent, placeChosen, placeHint, postalLabel, profiled, removeFieldButton, removeFounder, soleFounderForm, soleFounderSettled, soleFounderSurplus, subdivisionSpec, subsection, subsectionNumber, textControl, totalCapital, totalOwnership, update, updateFounder, updateOrganisation } = earlier;
 
     // THE COUNTRY is one of the six of the first published version or "Other" (design Questions 4, section 3): "Other" opens a second list of every other country. The choice of "Other" before a country is picked is held here.
     const [otherChosen, setOtherChosen] = useState(false);
@@ -833,7 +833,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                                 <NumberCell
                                     className="legal-entity-column-centre legal-entity-founder-capital"
                                     aria-label={"Founder " + (index + 1) + " " + amountName("capital")}
-                                    placeholder={currency || "Amount"}
+                                    placeholder="Amount"
                                     disabled={disabled}
                                     value={founder.capital}
                                     onChange={(event) => updateFounder(index, {

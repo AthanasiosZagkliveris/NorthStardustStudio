@@ -481,7 +481,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                             <NumberCell
                                 inputMode={numberInputMode(NUMBER_LIMITS.money)}
                                 aria-label={"Expense " + (index + 1) + " cost"}
-                                placeholder={currency || "Amount"}
+                                placeholder="Amount"
                                 disabled={disabled}
                                 value={expense.cost}
                                 onChange={(event) => update({
