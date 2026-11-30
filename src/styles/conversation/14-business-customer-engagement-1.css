@@ -1719,3 +1719,39 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     display: none;
 
 }
+
+/* (A JOURNEY STAGE'S LIST ON A PHONE, ROUND 14 (owner, 2026-11-30: the Market / Pop-up's costs ran one word a line, its band stood in strips): every part of a
+   subchannel's block the block's whole width -- the table's "as wide as its words" (1%) is a table's, never a list's -- its expenses under its name, the bold
+   line between them from the block's left edge to its right; a channel's band (every other channel) on the whole block, side to side, as the desktop's row.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody :is(th, td)[data-col] {
+
+        width: auto !important;
+
+        background: none !important;
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr[data-band="even"] {
+
+        background: var(--table-tint);
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody th[data-col] > .stage-record-expenses {
+
+        width: auto;
+        margin-inline: 0;
+        padding-inline: 0;
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] .stage-record-expenses li {
+
+        margin-inline: 0 !important;
+        padding-inline: 0 !important;
+
+    }
+
+}
