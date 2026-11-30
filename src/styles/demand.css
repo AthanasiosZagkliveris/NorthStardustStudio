@@ -262,6 +262,10 @@
 .floating-card-body .business-foundation-card :is(.business-segment-box, .legal-entity-field > .legal-entity-org-section) .business-demand-fields .business-demand-number[data-size="code"]{ width:var(--control-code); }
 .floating-card-body .business-foundation-card :is(.business-segment-box, .legal-entity-field > .legal-entity-org-section) .business-demand-fields .business-demand-number[data-size="s"]{ width:var(--control-s); }
 
+/* (ONE WIDTH FOR A CARD'S FIGURES (owner, 2026-11-30, round 16: a customer source's "625" and "1.6" stood in cells of two widths): every figure of a demand
+   card in the code step's cell (128px: ten characters, the largest count the card takes).) */
+:root:root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-demand-fields, .business-demand-side) .interview-input.number-cell.business-demand-number[data-size]{ width:var(--control-code); }
+
 /* A RANGE, FROM AND TO (a competitor's price, K15): one row, each label beside its cell, the cells the money step (owner, 2026-11-18 12:41 and 18:01: "From - To:
    place the fields horizontally, next to each other"). */
 .business-demand-fields.business-demand-range.business-demand-range{

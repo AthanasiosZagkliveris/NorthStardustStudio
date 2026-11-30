@@ -82,7 +82,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     // A REGULATED PROFESSION (Questions 10, stage 4): by the activity code, else the founder's answer in Definition (LF2); its body's registration, in every country.
     const code = f.legalEntity.organisation.activities[0]?.code ?? "";
     if ((professionFromCode(country, code) ?? f.legalEntity.organisation.regulatedProfession === "yes") && !said(f, /professional (body|registration)/i)) {
-        out.push({ rule: "professional", text: "Professional registration: a regulated profession works under its body's registration -- an accountant's, a solicitor's, an architect's, a financial adviser's, a health professional's. Add it under Additional Legal Requirements with its number.", source: "" });
+        out.push({ rule: "professional", text: "Professional registration: a regulated profession works under its body's registration: an accountant's, a solicitor's, an architect's, a financial adviser's, a health professional's. Add it under Additional Legal Requirements with its number.", source: "" });
     }
 
     if (country === "GB") {
@@ -106,7 +106,7 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
         // an activity code of PPL PRS's sectors (musicFromCode), or an In Person channel of public gatherings, Event / Talk or Market / Pop-up.
         const gatherings = f.engagement.segments.some(entry => entry.channels.some(channel => channel.name === "Event / Talk" || channel.name === "Market / Pop-up"));
         if ((musicFromCode(country, code) || gatherings) && !said(f, /music licen/i)) {
-            out.push({ rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work -- to customers, guests or staff -- or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none. It is costed with the premises or the activity.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" });
+            out.push({ rule: "GB18", text: "TheMusicLicence (PPL PRS): music, radio or TV played at work (to customers, guests or staff) or on a phone's hold line needs it; a one-off event can use a temporary permit, and royalty-free music needs none. It is costed with the premises or the activity.", source: "https://www.gov.uk/licence-to-play-live-or-recorded-music" });
         }
         // (c) EMPLOYERS' LIABILITY INSURANCE, once someone is employed: a paid Staff card, never a Partner or Supplier (a contractor is not employed). HSE40 (the HSE's
         // guide to the Act): close relatives are exempt, but not in a business incorporated as a limited company; a company employing only its owner, who holds 50% or more

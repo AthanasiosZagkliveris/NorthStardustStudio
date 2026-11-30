@@ -1126,3 +1126,19 @@
     translate: 0 var(--tile-title-shift, 0px);
 
 }
+
+/* (A DIALOG OF TWO COLUMNS (Mission | Vision, Values | Principles, Philosophy | Manifesto) KEEPS ITS DIVIDER TO ITS FOOT (owner, 2026-11-30, round 16: the line
+   stopped where the longer column's content stopped, the dialog standing taller): the columns fill the dialog's body, so the line between them runs down to
+   the dialog's end.) */
+.section-tile-dialog-body > .column-tile-content:has(> .legal-entity-grid-pairs) {
+
+    flex: 1 0 auto;
+
+}
+
+.section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs {
+
+    flex: 1 0 auto;
+    grid-auto-rows: 1fr;
+
+}

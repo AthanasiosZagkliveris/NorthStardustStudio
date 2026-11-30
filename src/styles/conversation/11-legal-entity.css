@@ -376,13 +376,7 @@
 
 }
 
-/* Total Capital above the ownership badge: its words start where the
-   badge's do, after the badge's edge, padding, mark and gap. */
-.legal-entity-totals:has(> [role="status"]) > .legal-entity-total:not([role="status"]){
-
-    padding-left:calc(1px + var(--total-badge-pad) + var(--total-badge-mark) + 8px);
-
-}
+/* (Total Capital starts on the card's left edge, as the ownership badge under it does: owner, 2026-11-30, round 16 -- its words stood indented to the badge's words.) */
 
 .legal-entity-total{
 

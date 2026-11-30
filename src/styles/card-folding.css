@@ -264,6 +264,15 @@
 
 }
 
+/* (A FLOATING CARD HAS NO FOLD ARROW, so it keeps no column for one, on every screen: its sections, labels and cells start where its head starts, under its section
+   bands (owner, 2026-11-30 22:10 UTC+2, round 16: the Competitor's, Offering's and a customer source's sections stood 44px in from their DESCRIPTION band;
+   the phone had it since round 9).) */
+:root .floating-card-host {
+
+    --card-body-indent: 0px;
+
+}
+
 .fold-card-head ~ :not(.fold-card-head) {
 
     margin-left: var(--card-body-indent);

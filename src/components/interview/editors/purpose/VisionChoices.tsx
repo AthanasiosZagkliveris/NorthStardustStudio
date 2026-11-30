@@ -34,7 +34,8 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
     return (
         // (One column of bands, the shared helper the Positioning's and the cards' questions stand in.)
         <SingleColumn>
-            <div className="legal-entity-org-section">
+            {/* (The Vision's shades step with the Mission's beside it: its first question tinted, as the Mission's is -- owner, 2026-11-30, round 16.) */}
+            <div className="legal-entity-org-section legal-entity-org-band">
                 <FieldRow pair fullList label="Where will your customers be?" info={PB8_INFO}>
                     <RadioChoice
                         label="Where will your customers be?"
@@ -55,7 +56,7 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
                     )}
                 </FieldRow>
             </div>
-            <div className="legal-entity-org-section legal-entity-org-band">
+            <div className="legal-entity-org-section">
                 <FieldRow pair fullList label="What will your business be when your Vision comes true?" info={PB7_INFO} labelNote={<span className="business-foundation-tick-note">{VISION_AMBITIONS_MAX + " max"}</span>}>
                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label="What will your business be when your Vision comes true?">
                         <BusinessTicks

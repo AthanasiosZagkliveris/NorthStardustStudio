@@ -86,7 +86,7 @@ One pop-up cell of the 32px pitch (the words centred, 12px at each side), the sm
 
 ## 5. The shortcut keys
 
-Every shortcut is a modifier and a key, or a key that types nothing (Escape, the arrows): no shortcut is a character alone (WCAG 2.2, 2.1.4), and none is one the browser, the system or a screen reader keeps (WAI-ARIA Authoring Practices, Developing a Keyboard Interface). A key is said the way the device says it: **Ctrl+K on Windows, Linux and Android, ⌘K on a Mac, an iPad and an iPhone** (Apple, Human Interface Guidelines, Keyboards), by one module (`keyLabel`, `isShortcut`, `keyShortcuts` in `src/components/controls/keys.ts`); both answer to Ctrl and to ⌘. A control that answers to a key names it in its tooltip (rule 4) and in `aria-keyshortcuts`; a Menu row shows it beside its word.
+Every shortcut is a modifier and a key, or a key that types nothing (Escape, the arrows): no shortcut is a character alone (WCAG 2.2, 2.1.4), and none is one the browser, the system or a screen reader keeps (WAI-ARIA Authoring Practices, Developing a Keyboard Interface). A key is said the way the device says it: **Ctrl+K on Windows, Linux and Android, ⌘K on a Mac, an iPad and an iPhone** (Apple, Human Interface Guidelines, Keyboards), by one module (`keyLabel`, `isShortcut`, `keyShortcuts` in `src/components/controls/keys.ts`); both answer to Ctrl and to ⌘. A control that answers to a key names it in its tooltip (rule 4) and in `aria-keyshortcuts`; a Menu row names it in its tooltip alone, never printed on the row (owner, 2026-11-30, round 16: "They should exist, only on the tooltips!").
 
 | Key | Does | Where it is named |
 |---|---|---|

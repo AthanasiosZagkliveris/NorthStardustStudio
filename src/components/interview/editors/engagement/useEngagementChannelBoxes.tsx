@@ -1286,15 +1286,6 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                                 }}
                                                             />
 
-                                                            {/* A stage recorded that its category
-                                                                does not usually take: kept, and said
-                                                                so quietly (stageIsUsual). */}
-                                                            {stageId && !stageIsUsual(channel.category, stageId) && (
-                                                                <span className="business-channel-stage-note">
-                                                                    Not usual for this category
-                                                                </span>
-                                                            )}
-
                                                             <div className="business-channel-steps">
 
                                                             {channel.stages.length > 0 && (
@@ -1311,6 +1302,16 @@ export function useEngagementChannelBoxes(earlier: Earlier) {
                                                             )}
 
                                                             </div>
+
+                                                            {/* A stage recorded that its category
+                                                                does not usually take: kept, and said
+                                                                so quietly (stageIsUsual), under the stage and its x: round 16, it stood the x on a row of its own. */}
+                                                            {stageId && !stageIsUsual(channel.category, stageId) && (
+                                                                <span className="business-channel-stage-note">
+                                                                    Not usual for this category
+                                                                </span>
+                                                            )}
+
 
                                                             {/* The add goes on its own line under the
                                                                 last pick, as the app's labelled add

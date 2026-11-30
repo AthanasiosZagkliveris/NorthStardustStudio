@@ -65,6 +65,8 @@ export interface ReviewItem {
     capability?: string;
     /** A key date: whether it is behind, today or ahead (the Review draws a past one quieter). */
     when?: "past" | "today" | "ahead";
+    /** Its official page, drawn as a "Source" link after the sentence, never as a bare address in it (owner, 2026-11-30, round 16). */
+    source?: string;
 }
 
 interface ReviewInput {
@@ -200,7 +202,8 @@ function secondLook(input: ReviewInput): ReviewItem[] {
         for (const suggestion of legalSuggestions(f, input.today)) {
             items.push({
                 group: "second-look",
-                text: input.titles[1] + " → " + pageName(legal) + ": " + suggestion.text + (suggestion.source ? " " + suggestion.source : ""),
+                text: input.titles[1] + " → " + pageName(legal) + ": " + suggestion.text,
+                ...(suggestion.source ? { source: suggestion.source } : {}),
                 place: { systemNumber: 1, sectionNumber: legal.number },
                 capability: "foundation"
             });

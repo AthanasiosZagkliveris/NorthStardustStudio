@@ -351,8 +351,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
                 tile.dataset.ownBand = String(own);
                 // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
-                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before").)
-                tile.toggleAttribute("data-title-alone", own * 2 >= tile.offsetHeight);
+                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
+                // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
+                tile.toggleAttribute("data-title-alone", tile.offsetWidth >= 2 * tile.offsetHeight && own * 2 >= tile.offsetHeight);
                 tile.style.setProperty("--tile-title-band", own + shift + "px");
                 askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
             }
@@ -434,8 +435,19 @@ function alignTitleRows(grid: HTMLElement) {
     }
     // (Only a row of titles alone -- the phone's tiles, a dialog's small ones: a title over a list keeps its place, its list starting 12px under its line; the
     // layout check, round 14.)
-    const listShown = (tile: HTMLElement) => [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>(".section-tile-list")]
-        .some(list => list.getClientRects().length > 0 && getComputedStyle(list).visibility !== "hidden");
+    // (Anything drawn under the title -- a list, swatches, symbols, pictures; not the "+" -- keeps the title in its place: round 16, the Colours title stood on its
+    // swatches.)
+    const listShown = (tile: HTMLElement) => {
+        const title = tile.querySelector<HTMLElement>(":scope > .section-tile-title");
+        const foot = title ? title.getBoundingClientRect().bottom : tile.getBoundingClientRect().top;
+        return [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>("*")].some(part => {
+            if (part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0 || getComputedStyle(part).visibility === "hidden") {
+                return false;
+            }
+            const box = part.getBoundingClientRect();
+            return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
+        });
+    };
     for (const row of rows.values()) {
         const alone = !row.some(listShown);
         const highest = alone ? Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0)) : 0;
