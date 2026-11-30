@@ -874,7 +874,7 @@ export default function StrategicRoadmapEditor({
                         nothing dated still gets it, since this
                         does not depend on any row being rendered.
                     */}
-                    <div className="roadmap-year-lines" aria-hidden="true">
+                    <div className="roadmap-year-lines" aria-hidden="true" style={{ "--roadmap-columns": columns.length } as CSSProperties}>
                         {yearBoundaries.map(offset => (
                             <span
                                 className="roadmap-year-line"
