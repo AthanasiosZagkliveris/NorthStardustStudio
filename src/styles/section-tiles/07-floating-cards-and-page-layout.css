@@ -3192,3 +3192,40 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (A FOUNDER'S PAY AND HOURS FROM ONE LEFT EDGE (owner, 2026-11-30 07:39 UTC+2, phone round 13, Maya Chen's card: "Fix the alignment"): Salary, Frequency,
+   Working Hours and Delivery Hours each a label over its cell, both starting on their column's left edge -- a short label (Salary, Frequency) stood centred
+   over its cell, and the cells stood in from the edge.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .business-founder-open .business-founder-grid > .business-foundation-field {
+
+        align-items: flex-start !important;
+
+    }
+
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
+
+        width: var(--founder-cell);
+
+    }
+
+    /* (A card's Links row (owner, 07:39: "Fix the alignment"): its fold arrow, "Links", the "i" and the count "0/9" from one top, so their words share a line; the funnel at the row's
+       end on its centre line.) */
+    :root .business-capability-responsibilities-head {
+
+        align-items: flex-start;
+
+    }
+
+    :root .business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
+
+        align-self: center;
+
+    }
+
+}
