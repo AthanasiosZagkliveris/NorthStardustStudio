@@ -1071,3 +1071,16 @@
     }
 
 }
+
+/* (EVERY DIALOG ENDS 12PX OVER THE FOOTER'S BAND (owner, 2026-11-30 07:26 UTC+2, phone round 13, the Icon & Logo card: "Fix the card's bottom part. It has
+   stuck there!"): a dialog whose last part is a field (the Icon & Logo, with no "Recorded" under it) keeps the band's height and 12px under its last line as a
+   card does, so it scrolls to its end.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    .section-tile-overlay.business-foundation > .section-tile-dialog {
+
+        padding-bottom: calc(var(--band-height, 48px) + var(--card-padding));
+
+    }
+
+}

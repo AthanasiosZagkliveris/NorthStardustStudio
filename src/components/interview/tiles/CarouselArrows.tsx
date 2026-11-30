@@ -120,7 +120,25 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             // name -- not the line under it.)
             const rows = title.matches(".strategy-box-head") ? [...title.children].filter((child) => child.getClientRects().length > 0) : [];
             const first = rows.reduce<Element | null>((top, child) => (top && top.getBoundingClientRect().top <= child.getBoundingClientRect().top ? top : child), null);
-            const line = (first ?? title).getBoundingClientRect();
+            // (A title that is words -- a dialog's name, a card's caption --: the first line of its words, not its box, which holds the 12px over the line under it, so the
+            // arrow stood that much low (owner, 2026-11-30 07:23 UTC+2, phone round 13, Mission & Vision: "Fix the alignment").)
+            const wordsLine = (): DOMRect | null => {
+                const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+                    if (!node.textContent?.trim() || node.parentElement?.closest(".info-note, button")) {
+                        continue;
+                    }
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    const rect = [...range.getClientRects()].find((each) => each.height > 0);
+                    if (rect) {
+                        return rect;
+                    }
+                }
+                return null;
+            };
+            const line = first ? first.getBoundingClientRect() : (wordsLine() ?? title.getBoundingClientRect());
             layer.style.setProperty("--top-title-y", Math.round(line.top - box.top + layer.scrollTop) + "px");
             layer.style.setProperty("--top-title-h", Math.round(line.height) + "px");
         };
