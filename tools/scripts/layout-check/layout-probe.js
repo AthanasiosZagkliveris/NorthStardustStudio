@@ -2973,7 +2973,8 @@
             if (number && !numberInside && !rules.near(nameBox.left - rect(number).right, 8, tolerance + 1.5)) {
                 fail("a card's number and its name are 8px apart", name, { gap: nameBox.left - rect(number).right });
             }
-            const headTop = rect(head).top - edge.top - (parseFloat(getComputedStyle(card).borderTopWidth) || 0);
+            // (A head on the card's title band (a floating card on a wider screen, round 16) starts at the card's top, its words one padding in: measured from its content.)
+            const headTop = rect(head).top + (parseFloat(getComputedStyle(head).paddingTop) || 0) - edge.top - (parseFloat(getComputedStyle(card).borderTopWidth) || 0);
             if (!rules.near(headTop, spec.cardPadding, tolerance + 0.5)) {
                 fail("a card's head is one card padding (12px) from its top", head, { gap: headTop });
             }
