@@ -409,7 +409,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    side to the other, as a dialog's title; the first section band at once under it.) */
 @media not ((max-width: 600px) and (orientation: portrait)) {
 
-    :root .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head:first-child {
+    :root .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen) > .strategy-box-head:first-child {
 
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
