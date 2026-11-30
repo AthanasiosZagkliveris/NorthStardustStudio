@@ -2,7 +2,6 @@ import { CSSProperties, ReactNode, useContext, useEffect, useLayoutEffect, useRe
 import Tile from "./Tile.tsx";
 import { freshCards } from "../cards/freshCards.ts";
 import { cardNameOf } from "../cards/cardNames.ts";
-import "../../../styles/section-tiles.css";
 import { type SectionTile, type TileLink, type TileAdd, type OpenRequest, type FloatingCentre, type FloatingOpen } from "./SectionTileTypes.ts";
 import { masterSide, measureAgainNextFrame, setTilesPage, setTilesPageWidth, fitHeading, unifyHeadings, cardsFloatOnly, revealSection, sectionAnchor, otherColumn, acrossFrom, gridColumns, tailPlacement, tileName, plainTitle, CHANNEL_TILE_HUE } from "./SectionTileGeometry.tsx";
 import { restoreFocus, trackPointer, OpenCardContext, InitialBoxContext, StackUnderContext } from "./DialogLevels.tsx";
@@ -742,7 +741,6 @@ export default function SectionTiles({
     );
 
 }
-
 
 /**
  * A PAGE TILE (docs/ai/09-layout-rules.md, "Tile anatomy" and "Reactions"): the tile's own button (title, the "+" of an empty

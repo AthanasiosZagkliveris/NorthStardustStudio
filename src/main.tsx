@@ -3,26 +3,12 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
 /*
-    Inter in every weight the styles use. With only the default
-    (400) loaded, the browser drew 500, 600 and 700 as a fake bold,
-    which looks blurred.
+    Every stylesheet, the Inter weights first, in one fixed order (see
+    styles/stylesheets.ts), before anything else is imported.
 */
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-
-import "./styles/colors.generated.css";
-import "./styles/sizes.generated.css";
-import "./styles/colors.css";
-import "./styles/global.css";
-import "./styles/remove-button.css";
+import "./styles/stylesheets";
 
 import App from "./App";
-// (After the App and every stylesheet it brings: the one look of the text links outranks the older rules of the pages.)
-import "./styles/text-links.css";
-import "./styles/cell-focus.css";
-import "./styles/back-button.css";
 import { installTextLinkMarquee } from "./components/interview/fields/textLinks.ts";
 import { installFocusClearOfStickyTitle } from "./components/interview/stickyFocus.ts";
 import { installConfirmationFocus } from "./components/shell/confirmationFocus.ts";

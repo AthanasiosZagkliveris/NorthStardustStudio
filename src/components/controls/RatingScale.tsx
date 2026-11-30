@@ -1,8 +1,5 @@
 import RatingScaleEnds from "./RatingScaleEnds";
 
-import "../../styles/radio-choice.css";
-import "../../styles/rating-scale.css";
-
 /** A rating: 1 (low) to 5 (high). Unrated is `undefined`: there is no "Not sure". */
 export type Rating = 1 | 2 | 3 | 4 | 5;
 

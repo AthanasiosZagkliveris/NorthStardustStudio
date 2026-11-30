@@ -1,7 +1,5 @@
 import { KeyboardEvent, useRef } from "react";
 
-import "../../styles/tab-list.css";
-
 /**
  * THE TAB LIST: every row of tabs that shows one of a few documents or views at a time (the Business Documents' three) is this one component: tabs along a rule, the chosen one lifted
  * onto the page's ground; the arrow keys move between them, Home and End go to the first and the last.

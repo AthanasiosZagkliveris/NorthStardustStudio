@@ -1,4 +1,3 @@
-import "../../styles/section-tiles.css";
 import { PALETTE } from "../../framework/engine/Palette";
 import type { AssetContract, AssetVariant } from "../contract";
 import Sample, { GROUNDS } from "./Sample";

@@ -1,8 +1,6 @@
 import type { ItemFolds } from "./useItemFolds";
 import TextLink from "./TextLink.tsx";
 
-import "../../../styles/card-folding.css";
-
 /**
  * "Expand all" / "Collapse all" for one group of item cards. Hidden
  * for a group of fewer than two, where it would only duplicate the

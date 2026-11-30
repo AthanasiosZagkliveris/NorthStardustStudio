@@ -9,8 +9,6 @@ import { editionSystems as systems } from "../../data/systems";
 import { nothingOpen, type ReviewGroup, type ReviewItem, type ReviewPlace } from "../../framework/engine/ReviewItems";
 import { OrganizationService } from "../../services/OrganizationService";
 
-import "../../styles/review.css";
-
 /*
     THE REVIEW OF ONE ORGANISATION, on the Workbook page's Review tab (Workbook.tsx: the open Organisation, or every one in the
     total review): its four groups, each by Capability, each item one sentence and a "Go there".

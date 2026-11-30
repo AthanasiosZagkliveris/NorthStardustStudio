@@ -6,8 +6,6 @@ import { useFloatingPanel } from "../../../hooks/useFloatingPanel.ts";
 
 import { consumeKey } from "./consumeKey.ts";
 
-import "../../../styles/option-picker.css";
-
 /** The standard control widths (global.css), smallest first. */
 const CONTROL_STEPS = ["s", "m", "l"] as const;
 
@@ -103,7 +101,6 @@ interface OptionPickerProps {
      * unless asked for.
      */
     searchable?: boolean;
-
 
     /**
      * Extra words each option can be found by, keyed by the option
@@ -324,7 +321,6 @@ export default function OptionPicker({
         free,
         true
     );
-
 
     /* THE LIST IS A CARD OF ITS OWN under the cell (the placement's gap, above it where there is no room below), exactly the cell's width: its left
        edge is the cell's and it is as wide as its longest option needs (never narrower than the cell). A very long option wraps (its full text is the tooltip). Measured on opening and on resizing. */

@@ -4,8 +4,6 @@ import AddButton from "../controls/AddButton.tsx";
 import RadioChoice from "../controls/RadioChoice.tsx";
 import { DateFormat, PreferencesService } from "../../services/PreferencesService.ts";
 
-import "../../styles/system-confirmation.css";
-
 interface UserPreferencesDialogProps {
 
     open: boolean;

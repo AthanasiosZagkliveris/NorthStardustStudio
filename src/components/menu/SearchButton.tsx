@@ -3,8 +3,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { isShortcut } from "../controls/keys.ts";
 import { OrganizationService } from "../../services/OrganizationService";
 
-import "../../styles/search.css";
-
 // The dialog, and the index it builds from every System's pages and
 // answers, are loaded when the search first opens, never with the page.
 const SearchDialog = lazy(() => import("./SearchDialog"));

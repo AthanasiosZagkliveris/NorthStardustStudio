@@ -1,7 +1,5 @@
 import { ButtonHTMLAttributes } from "react";
 
-import "../../styles/day-button.css";
-
 /**
  * THE DAY BUTTON: every button of a day or a month that is pressed to choose it (the calendar's days, the date cell's popup days and months) is this one component. It carries the
  * reactions and the states, and the place says only the size and the look at rest: under the pointer or the keyboard it has the add button's reaction (accent line, hover ground, the

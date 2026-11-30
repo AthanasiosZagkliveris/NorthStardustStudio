@@ -5,8 +5,6 @@ import AppHeader from "../components/shell/AppHeader";
 import AppFooter from "../components/shell/AppFooter";
 import CapabilityInput from "../components/capabilities/CapabilityInput";
 
-import "../styles/capability-generator.css";
-
 export default function CapabilityGenerator() {
 
     const navigate = useNavigate();

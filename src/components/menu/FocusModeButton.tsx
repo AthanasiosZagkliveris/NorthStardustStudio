@@ -4,8 +4,6 @@ import { createPortal } from "react-dom";
 
 import { FocusModeService } from "../../services/FocusModeService";
 
-import "../../styles/focus-mode.css";
-
 /** Whether focus mode is on (FocusModeService). */
 export function useFocusMode(): boolean {
     return useSyncExternalStore(FocusModeService.subscribe, FocusModeService.isOn, FocusModeService.isOn);

@@ -11,13 +11,6 @@ import { harvardCitation, SOURCES, type SourceId } from "../../framework/engine/
 import { GLOSSARY_KINDS, GlossaryService, type GlossaryKind } from "../../services/GlossaryService";
 import { OrganizationService } from "../../services/OrganizationService";
 
-// The funnel (ResponsibilityFilter) is drawn as it is on the System pages.
-// (The sheets in the order the System pages load them, section-tiles.css before conversation.css: whatever loads this first, its order is the
-// app's, and rules of the same weight in the two sheets resolve as on the pages they were written for.)
-import "../../styles/section-tiles.css";
-import "../../styles/conversation.css";
-import "../../styles/glossary.css";
-
 /** Your terms are drawn in this palette hue, the app's in the app's own blue: one colour for each kind (glossary.css). */
 export const YOUR_TERMS_HUE = PALETTE.find(colour => colour.name === "terracotta")?.hue ?? 14;
 

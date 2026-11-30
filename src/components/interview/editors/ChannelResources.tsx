@@ -38,7 +38,6 @@ import { consumeKey } from "../fields/consumeKey.ts";
 import type { ActionIsolation, ActionLit } from "./ActionMarkers.tsx";
 import { actionPlacements, markTint, resourceColours, tableActionIds } from "../../../framework/engine/ActionOrder.ts";
 
-import "../../../styles/notepad.css";
 import TextLink from "../fields/TextLink.tsx";
 
 /*

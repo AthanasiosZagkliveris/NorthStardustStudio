@@ -1,6 +1,3 @@
-import "../../../styles/fold-arrow.css";
-import "../../../styles/label-arrow.css";
-
 /**
  * THE FOLD ARROW: the one arrow that folds and unfolds, wherever it stands -- a card's head, a group's, a section's, a label's. An outlined triangle in the ink colour,
  * pointing right while what it folds is hidden and down while it is shown, filled under the pointer and the keyboard focus, with no ground and no ring under the

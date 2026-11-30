@@ -1,7 +1,3 @@
-import "../../styles/conversation.css";
-import "../../styles/section-tiles.css";
-import "../../styles/capability-edges.css";
-
 import InfoNote, { InfoText } from "../../components/interview/fields/InfoNote";
 import { PALETTE } from "../../framework/engine/Palette";
 import type { AssetContract, AssetVariant } from "../contract";

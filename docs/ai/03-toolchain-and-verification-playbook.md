@@ -78,7 +78,7 @@ Before and after a change that must not change the screen (code moved between fi
 
 ## Finding where something is styled
 
-`npm run css:where <class>` lists every rule that names a class (file, line, selector, what it sets; `-- --props` with the values); `npm run css:map <words>` lists the headed blocks of the stylesheets about a topic, in the order they load. The rules stay where they are: their order decides which wins.
+`npm run css:where <class>` lists every rule that names a class (file, line, selector, what it sets; `-- --props` with the values); `npm run css:map <words>` lists the headed blocks of the stylesheets about a topic, in the order they load. The rules stay where they are: their order decides which wins. That order is one list, `src/styles/stylesheets.ts`, which `main.tsx` imports before anything else: the dev server and the built app load every stylesheet in it, in its order, whatever page opens first (no component imports a stylesheet of its own; `stylesheets.test.ts` fails on one that does, and on a stylesheet the list does not reach). A new stylesheet goes into the list at the place its rules should win from; the Library pages' sheet (development only) stays with them.
 
 ## The console walk
 

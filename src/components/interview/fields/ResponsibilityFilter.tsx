@@ -4,7 +4,6 @@ import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
 import TickField from "../../controls/TickField.tsx";
 import MenuHead from "../tiles/MenuHead.tsx";
 import { BusinessTicks } from "../cards/BusinessCardFields.tsx";
-import "../../../styles/capability-overview.css";
 import FunnelButton from "../../controls/FunnelButton.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 

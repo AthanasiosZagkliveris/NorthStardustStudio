@@ -24,9 +24,6 @@ import { chargedFeeFor } from "../../../framework/engine/financial/CalculatedLin
 import { createGlobalSettings } from "../../../framework/engine/GlobalSettings.ts";
 import { asLegalEntityValue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { SECTIONS } from "./BusinessCapabilityModel.ts";
-import "../../../styles/system-confirmation.css";
-import "../../../styles/delivery.css";
-import "../../../styles/capability-edges.css";
 import type { BusinessCapabilityEditorProps } from "./capability/types.ts";
 import { useCapabilityState } from "./capability/useCapabilityState.tsx";
 import { useCapabilityCardFields } from "./capability/useCapabilityCardFields.tsx";

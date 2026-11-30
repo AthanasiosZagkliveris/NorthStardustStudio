@@ -19,9 +19,6 @@ import { Capability } from "../../types/capability";
 import { FrameworkSystem } from "../../types/system";
 import { getCapabilityColor } from "../../data/capabilities";
 
-import "../../styles/notepad.css";
-import "../../styles/organization-calendar.css";
-import "../../styles/system-confirmation.css";
 import { OPEN_CALENDAR } from "./calendarOpen";
 import { useRuleLevel } from "../../hooks/useRuleLevel";
 import { USER_CALENDAR_ID, loadUserAnnotations, saveUserAnnotation } from "../../services/UserCalendar";

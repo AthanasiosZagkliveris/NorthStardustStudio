@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { railsInBand } from "../../hooks/useVerticalLayout.ts";
 import BackButton from "../controls/BackButton.tsx";
 import AddButton from "../controls/AddButton.tsx";
-import "../../styles/workspace.css";
 
 interface AppFooterProps {
 

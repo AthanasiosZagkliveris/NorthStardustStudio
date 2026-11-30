@@ -7,8 +7,6 @@ import { inwardOrigin } from "./CardTile.tsx";
 import { AddTile } from "./SectionView.tsx";
 import type { CardBoxAdd } from "../cards/CardBoxes.tsx";
 
-import "../../../styles/section-tiles.css";
-
 /** One box of a dialog's grid that is a PICTURE: a colour, a typeface, an image. */
 export interface PictureBox {
 

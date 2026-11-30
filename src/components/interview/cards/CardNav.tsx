@@ -1,6 +1,4 @@
-import "../../../styles/status-shape.css";
 import NavArrow from "../../controls/NavArrow.tsx";
-import "../../../styles/bullet-rail.css";
 
 /**
  * A strategy card's own navigation, as the page system has it: the previous / next arrows (the page arrow's look) and a rail of bullets, one for

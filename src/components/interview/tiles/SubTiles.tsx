@@ -7,8 +7,6 @@ import { InitialBoxContext, InnerLevel, OpenCardContext, TileFace, TileLinks, Ti
 import { Dots, inwardOrigin } from "./CardTile.tsx";
 import type { FloorLink } from "./capabilityFloor.ts";
 
-import "../../../styles/section-tiles.css";
-
 /** What the carousel's left arrow asks of a dialog of sections it enters from the tile after it: open on its last section. */
 const LAST_SECTION = "@last";
 
@@ -64,7 +62,6 @@ export default function SubTiles({ tiles, label, header, tilesTitle }: { tiles: 
         : null,
         // (The rail follows the names of the dialog's sections while one is open.)
         open ? { items: tiles.map(tile => ({ id: tile.id, label: plainTitle(tile.title) })), current: tiles.findIndex(tile => tile.id === open.id), go: (id: string) => setOpenId(id) } : null);
-
 
     if (open) {
         return <InnerLevel>{open.content()}</InnerLevel>;

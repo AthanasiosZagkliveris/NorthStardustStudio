@@ -1,4 +1,3 @@
-import "../../styles/business-documents.css";
 import { type ForecastViewTable } from "../../framework/engine/financial/FinancialForecast.ts";
 
 /**

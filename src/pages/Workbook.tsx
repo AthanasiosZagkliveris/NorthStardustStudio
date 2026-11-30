@@ -10,7 +10,6 @@ import RadioChoice from "../components/controls/RadioChoice";
 import FunnelButton from "../components/controls/FunnelButton";
 import { usePopupDismiss } from "../components/controls/PopupPanel";
 import { TABLE_SIZES } from "../components/interview/tiles/CapabilityOverview";
-import "../styles/capability-overview.css";
 import { DialogHeading } from "../components/interview/tiles/SectionTiles";
 import { setTilesPage, setTilesPageWidth, widestPage } from "../components/interview/tiles/SectionTileGeometry";
 import { PHONE_QUERY } from "../hooks/useVerticalLayout";
@@ -29,17 +28,6 @@ import { harvardReference, referenceList } from "../framework/engine/Sources";
 import { OrganizationService } from "../services/OrganizationService";
 import { APP_GUIDE, FUTURE_FEATURES, SPECS_AND_LIMITATIONS, type HandbookPart } from "../data/handbook";
 import { organizationReview } from "../services/ReviewService";
-
-import "../styles/global.css";
-import "../styles/workspace.css";
-// The funnel (ResponsibilityFilter) and the "i" note links are drawn as they are on the System pages.
-import "../styles/conversation.css";
-import "../styles/section-tiles.css";
-// (The page card's width, --card-width, and the carousel's tab and bullets are the System pages'.)
-import "../styles/status-shape.css";
-import "../styles/bullet-rail.css";
-import "../styles/glossary.css";
-import "../styles/review.css";
 
 /** An upright phone: the Handbook's and Workbook's title row takes the open page's name and its buttons. */
 // (ON EVERY PHONE, UPRIGHT OR TURNED SIDEWAYS: the page's buttons in one funnel beside the title -- owner, 2026-11-28, phone round 5, point 15: "the documents' filter button identical (look and place) upright and sideways".)
@@ -470,7 +458,6 @@ export default function Workbook() {
             <CarouselArrows target={panel} step={step} hue={WORKBOOK_HUE} side="left" />
 
             <AppFooter onBack={back} />
-
 
         </div>
 

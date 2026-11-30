@@ -1,7 +1,5 @@
 import { ReactNode } from "react";
 
-import "../../../styles/numbered-list.css";
-
 interface ListStaticLine {
     key: string;
     text: ReactNode;

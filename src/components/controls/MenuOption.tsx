@@ -1,8 +1,5 @@
 import { ButtonHTMLAttributes, ReactNode } from "react";
 
-import "../../styles/option-picker.css";
-import "../../styles/menu-option.css";
-
 /**
  * THE MENU OPTION: a row of a menu that is pressed to choose it (the orders of a sort menu, the suggestions of a list) is this one component: the dropdown list's own row
  * (`option-picker-option`: its type, its glow under the pointer, its bold chosen row), as a button. `chosen` marks the order in use (bold, and a bullet in front where the
