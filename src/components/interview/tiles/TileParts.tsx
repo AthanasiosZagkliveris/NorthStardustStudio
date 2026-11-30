@@ -429,12 +429,17 @@ function alignTitleRows(grid: HTMLElement) {
         const top = Math.round((tile.parentElement as HTMLElement).offsetTop / 4);
         rows.set(top, [...(rows.get(top) ?? []), tile]);
     }
+    // (Only a row of titles alone -- the phone's tiles, a dialog's small ones: a title over a list keeps its place, its list starting 12px under its line; the
+    // layout check, round 14.)
+    const listShown = (tile: HTMLElement) => [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>(".section-tile-list")]
+        .some(list => list.getClientRects().length > 0 && getComputedStyle(list).visibility !== "hidden");
     for (const row of rows.values()) {
-        const highest = Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0));
+        const alone = !row.some(listShown);
+        const highest = alone ? Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0)) : 0;
         for (const tile of row) {
-            const shift = highest - (Number(tile.dataset.ownBand) || 0);
+            const shift = alone ? highest - (Number(tile.dataset.ownBand) || 0) : 0;
             tile.style.setProperty("--tile-title-shift", shift + "px");
-            tile.style.setProperty("--tile-title-band", highest + "px");
+            tile.style.setProperty("--tile-title-band", (alone ? highest : Number(tile.dataset.ownBand) || 0) + "px");
         }
     }
 }
