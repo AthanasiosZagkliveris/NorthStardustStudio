@@ -26,6 +26,7 @@ import {
     type GlobalSettingsValue
 } from "../framework/engine/GlobalSettings";
 import { countryCurrency } from "../framework/engine/legal/LegalEntityJurisdictions";
+import { labelWithCurrency } from "../framework/engine/financial/Currencies";
 import { costText } from "../framework/engine/export/ExportRenderers";
 import { assetUnitCost, isCostingStatus, isPurchaseGroup, type BusinessCapabilityValue, type BusinessResourceSlotValue } from "../framework/engine/answers/AnswerUtils";
 import { channelFeeRowFor, ownFeeChannelNames, resetChannelFees, shownChannelFees } from "../framework/engine/financial/CalculatedLines";
@@ -410,12 +411,12 @@ export default function GlobalSettings() {
                 <section className="settings-section" aria-label="Pay & tax">
                     {sectionTitle("Pay & tax")}
                     {figureField("Employer on-cost coefficient", "Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp" : ""), settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
-                    {figureField("Insurance per employee", "An amount a month, for key-person and health cover.", settings.insurancePerEmployee, (next) => change({ insurancePerEmployee: next }), NUMBER_LIMITS.money)}
+                    {figureField(labelWithCurrency("Insurance per employee", orgCurrency), "An amount a month, for key-person and health cover.", settings.insurancePerEmployee, (next) => change({ insurancePerEmployee: next }), NUMBER_LIMITS.money)}
                 </section>
 
                 <section className="settings-section" aria-label="Assets">
                     {sectionTitle("Assets")}
-                    {figureField("Capitalisation limit", "A purchase of one unit at or above it is CapEx; below it, OpEx.", settings.capitalisationLimit, (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.money) }), NUMBER_LIMITS.money, orgCurrency)}
+                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), "A purchase of one unit at or above it is CapEx; below it, OpEx.", settings.capitalisationLimit, (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.money) }), NUMBER_LIMITS.money)}
                     <div className="settings-table-wrap">
                         <table className="settings-table settings-assets-table" aria-label="Assets">
                             <colgroup>
@@ -435,7 +436,7 @@ export default function GlobalSettings() {
                                             points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years; an asset of the group can have its own under it, and an empty one takes the group's.", ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
                                         />
                                     </th>
-                                    <th scope="col" className="settings-number-column">{"Cost (" + orgCurrency + ")"}</th>
+                                    <th scope="col" className="settings-number-column">{labelWithCurrency("Cost", orgCurrency)}</th>
                                     <th scope="col">Frequency</th>
                                     <th scope="col" className="settings-number-column">Useful life (years)</th>
                                     <th scope="col">
@@ -499,10 +500,9 @@ export default function GlobalSettings() {
                                                             </th>
                                                             {(() => {
                                                                 const [amount = "", ...rest] = costText(slot.cost, orgCurrency).split(" ");
-                                                                const code = slot.cost.currency && slot.cost.currency !== orgCurrency ? " " + slot.cost.currency : "";
                                                                 return (
                                                                     <>
-                                                                        <td className="settings-number-column" data-label={"Cost (" + orgCurrency + ")"}>{amount.replace(/^[^0-9-]+/, "") + (amount ? code : "")}</td>
+                                                                        <td className="settings-number-column" data-label={labelWithCurrency("Cost", orgCurrency)}>{amount.replace(/^[^0-9-]+/, "")}</td>
                                                                         <td data-label="Frequency">{rest.join(" ")}</td>
                                                                     </>
                                                                 );
@@ -572,7 +572,7 @@ export default function GlobalSettings() {
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
                             </TextLink>
                                                         </th>
-                                                        <td className="settings-number-column" data-label={"Cost (" + orgCurrency + ")"}>{amount.replace(/^[^0-9-]+/, "")}</td>
+                                                        <td className="settings-number-column" data-label={labelWithCurrency("Cost", orgCurrency)}>{amount.replace(/^[^0-9-]+/, "")}</td>
                                                         <td data-label="Frequency">{rest.join(" ")}</td>
                                                         <td className="settings-number-column" data-label="Useful life (years)">
                                                             <NumberCell

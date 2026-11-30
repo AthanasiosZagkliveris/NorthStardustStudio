@@ -1,4 +1,4 @@
-import CurrencyMark from "../fields/CurrencyMark.tsx";
+import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { CSSProperties, ReactNode, useState } from "react";
 
 import FoldArrow from "../fields/FoldArrow.tsx";
@@ -1083,7 +1083,7 @@ function MetricList({
                             Two rows in the same two columns, tops
                             level: how the Metric is measured first
                             (Measurement Frequency | Unit, with the
-                            currency beside a Currency Unit), then the
+                            currency in a Currency Unit's label), then the
                             two figures the Objective is judged
                             between (Baseline | Target). A Custom
                             Unit's name comes last, so the pairs keep
@@ -1110,34 +1110,21 @@ function MetricList({
                                 A money Metric names its currency, as a
                                 Business price does: the organization's
                                 one currency (the Legal Entity
-                                country's), its symbol as plain text
-                                beside the Unit, never chosen
+                                country's), its symbol in the Unit's
+                                label, "Unit (£)", never chosen
                                 (Research 15).
                             */}
                             <div className="strategy-metric-field">
-                                <FieldLabel className="strategy-field-label">Unit</FieldLabel>
-                                {metric.unit === STRATEGY_METRIC_CURRENCY_UNIT
-                                    ? (
-                                        <div className="business-capability-price strategy-metric-unit-currency">
-                                            <OptionPicker
-                                                label={`Metric ${metricIndex + 1} unit`}
-                                                options={STRATEGY_METRIC_UNITS}
-                                                disabled={disabled}
-                                                value={metric.unit}
-                                                onChange={(unit) => updateMetric(metricIndex, { unit })}
-                                            />
-                                            <CurrencyMark code={organisationCurrency} />
-                                        </div>
-                                    )
-                                    : (
-                                        <OptionPicker
-                                            label={`Metric ${metricIndex + 1} unit`}
-                                            options={STRATEGY_METRIC_UNITS}
-                                            disabled={disabled}
-                                            value={metric.unit}
-                                            onChange={(unit) => updateMetric(metricIndex, { unit })}
-                                        />
-                                    )}
+                                <FieldLabel className="strategy-field-label">
+                                    {metric.unit === STRATEGY_METRIC_CURRENCY_UNIT ? labelWithCurrency("Unit", organisationCurrency) : "Unit"}
+                                </FieldLabel>
+                                <OptionPicker
+                                    label={`Metric ${metricIndex + 1} unit`}
+                                    options={STRATEGY_METRIC_UNITS}
+                                    disabled={disabled}
+                                    value={metric.unit}
+                                    onChange={(unit) => updateMetric(metricIndex, { unit })}
+                                />
                             </div>
 
                             <div className="strategy-metric-field" data-field-holder="">
