@@ -70,9 +70,10 @@ describe("the legal suggestions", () => {
         const offeringId = (saved.systems["3"].responses.find(response => response.sectionNumber === 1)!.value as unknown as { segments: { offerings: { id: string }[] }[] }).segments[0].offerings[0].id;
         saved.systems["3"].responses.find(response => response.sectionNumber === 3)!.value.offering.resources.push({ ...staff("costs", "1200"), offeringIds: [offeringId] });
         const sessions = Object.fromEntries([1, 2, 3, 4].map(number => [number, InterviewSession.fromJSON(saved.systems[String(number)] as never, frameworkRegistry.getFramework(ids[number]))])) as Record<number, InterviewSession | null>;
-        const text = reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2026-11-20T12:00:00") }).find(item => item.text.includes("Employers' liability"))?.text ?? "";
+        const found = reviewItems({ sessions, titles, organisationName: "Lumen", today: new Date("2026-11-20T12:00:00") }).find(item => item.text.includes("Employers' liability"));
+        const text = found?.text ?? "";
         expect(text).toContain("A limited company needs it for family members too");
-        expect(text).toContain("https://www.hse.gov.uk/pubns/hse40.pdf");
+        expect(found?.source ?? "").toContain("https://www.hse.gov.uk/pubns/hse40.pdf");
     });
 
 

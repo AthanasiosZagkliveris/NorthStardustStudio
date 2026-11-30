@@ -111,7 +111,7 @@ export default function OrganizationReview({ name, items, current, onGo, named =
                                         <ul className="review-list">
                                             {byGroup(group.id).filter(item => (item.capability ?? "foundation") === capability.id).map((item, index) => (
                                                 <li className={"review-item" + (item.when === "past" ? " review-item-past" : "")} key={group.id + index}>
-                                                    <span className="review-item-text">{item.text}</span>
+                                                    <span className="review-item-text">{item.text}{item.source && <>{" "}<a className="text-link" href={item.source} target="_blank" rel="noreferrer">Source</a></>}</span>
                                                     {item.place && (
                                                         <TextLink className="review-go" onClick={() => onGo(item.place!)}>
                                                             Go there
