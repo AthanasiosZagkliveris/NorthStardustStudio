@@ -20,7 +20,7 @@ Related: Guide 3 (the future features, which this list feeds), Research 9 (kinds
 - **Read directly:** the home and pricing pages of LivePlan and IdeaBuddy, and IdeaBuddy's feature pages for the Idea Plan and the Guide; a 12-tool comparison that tested four real plans over a quarter (Storyflow, 2026-09-22).
 - **Read through reviews and comparisons:** Upmetrics (its own site refuses automated reading), Bizplan, Enloop, Strategyzer, Causal, Notion, Miro, Canva, and the phone apps found in the App Store (Business Plan, Business Plan Quick Builder, Startmapp, Monét, Lean Canvas).
 - **Weighed:** most comparison pages are written by a vendor or carry affiliate links, so a claim made by one source only is marked as such. Prices change often and many sites showed sale prices in November 2026; they are given as a range.
-- **TILES** was read from its own guide and specifications (the App Guide and Specs & Limitations in the Handbook, Guide 2 and Guide 3) and from the live app.
+- **TILES** was read from its own texts: the App Guide and Specs & Limitations of the Handbook (`src/data/handbook.ts`), Guide 2, Guide 3, and the Terms of Use and the Privacy Policy on northstardust.studio. The screens were not opened for this comparison.
 
 ## 2. The apps
 
@@ -127,7 +127,7 @@ Importance: **High** (a founder or a store reviewer will notice soon, or it deci
 |---|---|---|---|
 | A1 | **Questions with options, filtered by earlier answers and the country** | Ends the blank page without generic AI text, the top complaint about competitors | High |
 | A2 | **Free during the Beta, no card, no trial clock** | Price is the sharpest complaint; competitors start at $15–40 a month | High |
-| A3 | **Private by design: on the device, no account, no tracking** | Plans hold personal finances; no competitor read offers this | High |
+| A3 | **Private by design: on the device, no account, no tracking**, said plainly in the Privacy Policy and the Terms linked on the Organisations screen | Plans hold personal finances; no competitor read offers this; competitors earn trust with security pages and money-back promises | High |
 | A4 | **Works offline and installs on phone, tablet and computer** | Competitors are web-only and online-only; phone apps lose work | High |
 | A5 | **Explanations from official and academic sources, each listed** | Trust; no competitor read lists its sources | Medium |
 | A6 | **Identity and Brand Systems** (purpose, values, voice, colours, typography, logo) | Competitors stop at a short company description | Medium |
@@ -156,6 +156,8 @@ Importance: **High** (a founder or a store reviewer will notice soon, or it deci
 | M13 | **More languages** | IdeaBuddy (several) | Planned (Guide 3, section 4) | Low |
 | M14 | **Human help** | Chat and email support, expert calls | An email address is given; a help page on the website with answers to common questions | Low |
 | M15 | **PowerPoint export** | LivePlan | With the pitch deck (M4) | Low |
+| M16 | **Answers kept only in the browser** (clearing the browser's data removes them; Specs & Limitations) | Plans kept in the cloud, on every device | Today Export and the storage request; saving to the cloud and on more devices later (Guide 3, section 2) | Medium |
+| M17 | **One-sided markets only** (a platform serving buyers and sellers is outside the app; Specs & Limitations) | Any kind of business | Multi-sided markets (Guide 3, section 8.1, item 5) | Low |
 
 ### 7.4 The matrix: effort against what makes a feature worth adding
 
@@ -192,7 +194,22 @@ Asked by the owner on 2026-11-30 (23:17 UTC+2): "What changes ... require the le
 
 **Least effort and time** (Effort 1, half a day each): M3 screenshots, M10 trust signals, M14 help page. **Best value for little effort** (Effort 2): M2 tour and video, M1 Word export, M6 "ready to send" Review. **Worth it but larger:** M4 one-page summary, M5 more examples. **Later:** M7, M15, M12, M8, M13, M11.
 
-### 7.5 In short
+### 7.5 The split: the Beta and the future features
+
+Asked by the owner on 2026-11-30 (23:27 UTC+2): "Split it between Beta and Future features. The Future features ones place them in the relative doc, and also check if already exist ... The others for the Beta, make a list regarding how would you split them in different batches."
+
+**For the Beta, in four batches** (about 11 working days; **[D]** the owner confirms the batches before they go to Records 2):
+
+| Batch | Contents | Days |
+|---|---|---|
+| B1 First impression | M3 screenshots for the stores and the website; M10 a "how your data is kept" page on the website, Beta founders' quotes once there are any; M14 a help page with common questions | 1.5 |
+| B2 Getting started | M2 a 3-step welcome on the first visit (what a System is, how a tile opens, where help is), from the app's existing message parts; the script of a 1-minute video the owner records | 1.5 |
+| B3 Documents out | M1 Word export of every document; M9 a share pack, one PDF with every document and a cover | 3.5 |
+| B4 Ready to send | M6 the Review as a checklist with a percentage and its reader (a bank, an investor); M4 the one-page summary from the answers | 4.5 |
+
+**For the future features** (Guide 3, each checked there): M5 more examples (item 8, there), M7 scenarios (item 4, there), M8 AI help (section 1, there), M11 plan against actual and accounting links (items 5 and 9, there), M13 languages (section 4, there), M15 PowerPoint (named in item 10), M16 the cloud (section 2, there), M17 multi-sided markets (section 8.1, item 5, there), and M12 links to official statistics per country (**new**, item 19). The onboarding tour (item 13) and the one-page summary (part of item 10) move to the Beta list; the full pitch deck stays a future feature.
+
+### 7.6 In short
 
 - **Say loudly:** free, private, offline, filtered options in place of a blank page, sourced explanations. Four of these answer the four commonest complaints about competitors.
 - **Do first (High):** Word export (M1), a first-run tour and a video (M2), screenshots for the stores and the website (M3).
