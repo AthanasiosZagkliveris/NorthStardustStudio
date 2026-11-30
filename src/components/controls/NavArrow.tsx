@@ -1,7 +1,5 @@
 import { ButtonHTMLAttributes, forwardRef } from "react";
 
-import "../../styles/nav-arrow.css";
-
 /**
  * THE NAVIGATION ARROW: every arrow that goes to the previous or the next of something -- a page, a card, a section, a month, a year, a row -- is this one component
  * ("‹" and "›"; "«" and "»" for a longer step; "▲" and "▼" for up and down, `vertical`). Drawn as typed glyphs here and as a shape by the class a place gives it (`page-arrow`,

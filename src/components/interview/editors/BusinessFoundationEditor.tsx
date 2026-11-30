@@ -11,7 +11,6 @@ import SectionTiles, { DialogHeading, useTitleSlide, type SectionTile, type Tile
 import { AddTile } from "../tiles/SectionView.tsx";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
-import "../../../styles/title-arrow.css";
 import MenuOption from "../../controls/MenuOption.tsx";
 import { BUSINESS_FOUNDATION_SUBSECTIONS, BusinessCustomerSegmentValue, createBusinessCompetitor, createBusinessCustomerProfile, createBusinessCustomerSegment, createBusinessOffering, segmentHue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import FoldAllToggle from "../fields/FoldAllToggle.tsx";

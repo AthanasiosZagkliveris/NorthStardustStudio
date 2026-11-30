@@ -4,8 +4,6 @@ import RatingScaleEnds from "./RatingScaleEnds";
 import RatingScale, { type Rating } from "./RatingScale";
 import TickField from "./TickField";
 
-import "../../styles/rating-scale.css";
-
 /**
  * THE RATING GROUP: several things rated on one scale, one RatingScale per row, each row's words on its left and its five rounds on its right, all rows' rounds
  * in one column. The end words are said ONCE, as the column's header over the first row, not repeated on every row (layout rules, "Noise"). A row left unrated

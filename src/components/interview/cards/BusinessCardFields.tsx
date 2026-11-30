@@ -18,8 +18,6 @@ import FoldArrow from "../fields/FoldArrow.tsx";
 import { drawnTitle } from "../tiles/SectionTiles.tsx";
 import { UndoService } from "../../../services/UndoService";
 
-import "../../../styles/card-folding.css";
-
 /**
  * The pieces every Business System page is built out of.
  *
@@ -1060,7 +1058,6 @@ export function BusinessCard({
     );
 
 }
-
 
 /**
  * THE RESPONSIBLE FIELD, one for every card that has one (an Activity, a Partner or Supplier, a Legal expense, a Strategy Objective): the label "Responsible"

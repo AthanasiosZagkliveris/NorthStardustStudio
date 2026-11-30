@@ -53,9 +53,6 @@ import { scrollToRailSection, useActiveRailSection } from "../components/intervi
 
 import useRailTab from "../hooks/useRailTab.ts";
 import useScrollRules from "../hooks/useScrollRules.ts";
-import "../styles/conversation.css";
-import "../styles/conversation-layout.css";
-import "../styles/system-confirmation.css";
 
 import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf, splitIntoSentences, withBold } from "./conversationHelpers";
 import { readCrossSystem } from "./crossSystemReaders.ts";
@@ -439,7 +436,6 @@ export default function Conversation() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [session, organizationId, system, session?.getCurrentSectionIndex()]);
 
-
     function redraw() {
         refresh(value => value + 1);
     }
@@ -671,7 +667,6 @@ export default function Conversation() {
         setExportOpenCount(count => count + 1);
         setExportStep("options");
     }
-
 
     // A Shared Answer Section (see AnswerType.SharedAnswer) holds no
     // data of its own: it renders ANOTHER System's Section and reads
@@ -1046,7 +1041,6 @@ export default function Conversation() {
         changeFoundersProfile,
         openLegalEntity
     } = readCrossSystem({ session, organizationId, systemNumber: system.number, navigate, redraw, persistAndRedraw, scrollToTop });
-
 
     // What the Strategy pages read from each other and from the Business System, and what they ask before a change (strategyReaders.ts).
     const {

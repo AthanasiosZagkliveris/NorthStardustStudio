@@ -3,7 +3,6 @@ import type { ChannelResourceRow, ChannelResourceTable as Table } from "../../..
 import { markTint } from "../../../framework/engine/ActionOrder.ts";
 import type { ActionLit } from "./ActionMarkers.tsx";
 
-import "../../../styles/channel-resource-table.css";
 import TextLink from "../fields/TextLink.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 

@@ -12,8 +12,6 @@ import { COUNTRIES } from "../../framework/engine/legal/LegalEntityJurisdictions
 import { BETA_QUESTIONNAIRE, SUS_STATEMENTS, type BetaAnswer, type BetaQuestion } from "../../data/betaQuestionnaire";
 import { BETA_CHANGED_EVENT, BetaQuestionnaireService, answerKey, isAsked, missingAnswers, type BetaRecord } from "../../services/BetaQuestionnaireService";
 
-import "../../styles/beta-questionnaire.css";
-
 const COUNTRY_NAMES = COUNTRIES.map(country => country.name);
 
 /** The record on this device, read again whenever it changes (an answer, a send, the receipt). */

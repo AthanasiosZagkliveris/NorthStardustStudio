@@ -70,14 +70,6 @@ const AMORTISATION_POINTS = [
 ];
 const AMORTISATION_SOURCES = [SOURCES.frs102Intangibles, SOURCES.ias38Examples, SOURCES.section197Amortisation, SOURCES.smallCompanyIntangibleLives];
 
-import "../styles/global.css";
-import "../styles/conversation.css";
-import "../styles/option-picker.css";
-import "../styles/workspace.css";
-import "../styles/review.css";
-import "../styles/global-settings.css";
-import "../styles/system-confirmation.css";
-
 /**
  * GLOBAL SETTINGS: the rates and limits the calculated lines read (GlobalSettings.ts), on a screen of their own, reached from the header. Every figure is
  * kept as it is typed, and saved at once. Back, and Escape, return to where it was opened from.

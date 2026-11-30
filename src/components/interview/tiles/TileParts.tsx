@@ -2,7 +2,6 @@ import { ComponentProps, Fragment, MouseEvent as ReactMouseEvent, ReactNode, Ref
 import AddButton from "../../controls/AddButton.tsx";
 import { type TileLink, type ItemMark } from "./SectionTileTypes.ts";
 import { PAGE_STATUS_WORDS } from "../../../framework/engine/status/PageStatus";
-import "../../../styles/status-shape.css";
 import { incompleteTitle, TILE_DIVIDER, drawnTitle, plainTitle, brokenLines, boldWords, scaleOrigin } from "./SectionTileGeometry.tsx";
 
 /**
@@ -51,7 +50,6 @@ export function TileFace({ title, empty, items, glyph = true, alerts, marks, ico
         </>
     );
 }
-
 
 /**
  * THE LONG TITLE'S SLIDE: a title cut by an ellipsis slides to the left under the pointer (over its tile) to show its whole name, and slides back when the pointer
@@ -124,7 +122,6 @@ export function useTitleSlide(ref: RefObject<HTMLElement | null>) {
         };
     }, [ref]);
 }
-
 
 /** What a title's measure depends on that a render can change without resizing its tile: its own words and the classes round it. */
 function titleSignature(node: HTMLElement, tile: HTMLElement): string {
@@ -348,6 +345,10 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         };
         drawn.current = { signature: "", apply };
         apply();
+        // (And once more when the page has settled -- its lists centred and lined up a frame later --, so the lift is measured on the layout that stays: the dev
+        // server and the built app, which finish loading at different moments, end on one value (owner, 2026-11-30: "update between the server dev and built app").)
+        let settle = 0;
+        settle = window.requestAnimationFrame(() => { settle = window.requestAnimationFrame(apply); });
         // (A symbol in the title takes its height when its picture has loaded: measured again then, so the list stands under it.)
         const pictures = Array.from(node.querySelectorAll("img")).filter(picture => !picture.complete);
         pictures.forEach(picture => picture.addEventListener("load", apply));
@@ -358,6 +359,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         window.addEventListener("tile-titles-unified", apply);
         const forget = () => {
             live = false;
+            window.cancelAnimationFrame(settle);
             drawn.current = null;
             window.removeEventListener("tile-titles-unified", apply);
             pictures.forEach(picture => picture.removeEventListener("load", apply));
@@ -380,7 +382,6 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         </span>
     );
 }
-
 
 /**
  * WHAT A SECTION INCLUDES, under its tile's title (docs/ai/09-layout-rules.md, "Tile anatomy"): a

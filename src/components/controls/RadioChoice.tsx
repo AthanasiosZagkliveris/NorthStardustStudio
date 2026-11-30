@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import "../../styles/radio-choice.css";
-
 /**
  * THE RADIO CHOICE: every choice of one among a few that is drawn as a round with a bullet and its word beside it (Units / %, Tiles / Table) is this one component.
  * Each option is a native radio (arrows move between them, Space chooses), named by `name` where its word is not enough. The place's class says only where it stands.

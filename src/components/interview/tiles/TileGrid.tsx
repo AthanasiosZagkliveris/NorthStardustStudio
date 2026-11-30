@@ -4,8 +4,6 @@ import { isPhone, useVerticalAcross } from "../../../hooks/useVerticalLayout.ts"
 
 import { TILE_GAP, pageTileSide, useTilesAcross } from "./CardTile.tsx";
 
-import "../../../styles/section-tiles.css";
-
 /**
  * THE TILE GRID of a dialog or page view (a section's tiles, a category's, a group's, a picture's boxes): the page's own tile size, as many across as fit, the tiles growing inwards (`inwardOrigin`). It draws the grid's box and gives its tiles the number across; the tiles are `children`, a function of it. `threeAcross` sizes the tiles to the card they stand in: three across, however wide it is (the Strategy cards' Goals, Objectives and Metrics), the tile a third of the width less the two gaps. `columns` is for a grid whose boxes keep their places: while the window has room for all those columns, they are the number across (`placed`); with less room the boxes follow one another.
  */

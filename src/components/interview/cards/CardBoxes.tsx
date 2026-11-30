@@ -7,8 +7,6 @@ import TileGrid from "../tiles/TileGrid.tsx";
 import { AddTile } from "../tiles/SectionView.tsx";
 import type { FloorLink, FloorTone } from "../tiles/capabilityFloor.ts";
 
-import "../../../styles/section-tiles.css";
-
 /** One card of a list, drawn as a CARD TILE (CardTile.tsx) until it is opened. */
 export interface CardBox {
 

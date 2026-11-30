@@ -15,7 +15,6 @@ import ReportFrame from "./ReportFrame.tsx";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_STATUSES } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { OpenCardContext, plainTitle, tileName } from "./SectionTiles.tsx";
 import CardTile, { Dots, SYMBOLS, inwardOrigin, toneHue } from "./CardTile.tsx";
-import "../../../styles/title-arrow.css";
 import { BusinessTicks } from "../cards/BusinessCardFields.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
 import {
@@ -41,7 +40,6 @@ import {
     tileLines,
     tileMarks,
     placeOf, floorColumnHasData } from "./capabilityFloor.ts";
-import "../../../styles/capability-overview.css";
 import { Chips, Values } from "../editors/ChannelResourceTable.tsx";
 import { markTint } from "../../../framework/engine/ActionOrder.ts";
 

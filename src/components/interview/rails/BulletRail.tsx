@@ -5,9 +5,6 @@ import { PAGE_STATUS_WORDS } from "../../../framework/engine/status/PageStatus";
 import { slotMargin, useRailSlot } from "./useRailSlot.ts";
 import { railsInBand } from "../../../hooks/useVerticalLayout.ts";
 
-import "../../../styles/status-shape.css";
-import "../../../styles/bullet-rail.css";
-
 /**
  * A column of bullets beside the interview card, under its name:
  * pages on the left, the current page's sections on the right (both

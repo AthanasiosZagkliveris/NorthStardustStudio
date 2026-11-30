@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,359 tests in 213 files (2,357 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,362 tests in 214 files (2,360 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -47,7 +47,7 @@ More than four tests in five check either the screens (1,002) or the business ru
 | Business rules | 905 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
 | Saved data and examples | 158 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
-| Design system and docs | 117 | 19 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
+| Design system and docs | 120 | 20 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
 | Content files | 63 | 1 | `src/framework/parser/` | the Systems' Markdown links resolve and their three files agree |
 
 ### What each group checks
@@ -3617,7 +3617,7 @@ Each test draws one page of an example organisation and compares it with the sav
   - points from each table to an id that exists in the table above it
   - holds the four Foundation systems and the three parts of the app
 
-### src/styles/ with its subfolder (4 files, 47 tests): stylesheets and colour tokens
+### src/styles/ with its subfolder (5 files, 50 tests): stylesheets and colour tokens
 
 #### layers.test.ts (1)
 
@@ -3678,6 +3678,13 @@ The contrast tests run once for each reading mode: light, dark and sepia.
   - is only the box and its words: the label is as wide as they are
 - **a radio's reaction** (1)
   - reacts under the pointer as a tick box does: its words underlined and the round's glow ring
+
+#### stylesheets.test.ts (3)
+
+- **the stylesheets' one order** (3)
+  - is imported first by main.tsx, and main.tsx imports no stylesheet of its own
+  - is the only place a component imports a stylesheet from
+  - holds every stylesheet, itself or through one that brings it in
 
 #### tokens/tokens.test.ts (6)
 

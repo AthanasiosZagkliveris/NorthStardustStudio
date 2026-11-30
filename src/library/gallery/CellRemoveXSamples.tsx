@@ -1,6 +1,3 @@
-import "../../styles/remove-button.css";
-import "../../styles/chip.css";
-
 import { PALETTE } from "../../framework/engine/Palette";
 import type { AssetContract } from "../contract";
 import Sample, { GROUNDS } from "./Sample";

@@ -19,8 +19,6 @@ import { USER_CALENDAR_ID } from "../../services/UserCalendar";
 import { OrganizationService } from "../../services/OrganizationService";
 import UndoToast from "./UndoToast";
 
-import "../../styles/app-header.css";
-
 /* The Notes panel and the Calendar's rail are loaded when an Organisation is open, after the page is drawn: they read the whole
    engine (every System's questions, the documents, the forecast), which the Landing page and the first paint do not need. */
 const NotepadPanel = lazy(() => import("../notepad/Notepad").then(module => ({ default: module.NotepadPanel })));
@@ -98,11 +96,9 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
             {/* Whether the open Organization's edits are saved --
                 only where one is open. */}
 
-
             {/* THE TOOLS (owner, 2026-11-21 00:56 and 23:44 UTC+2): one menu for Search, Notes, Calendar, Focus, Settings and the reading mode (ToolsMenu.tsx);
                 the reading mode alone where no Organisation is open. */}
             <ToolsMenu organizationOpen={!!organizationName} focusable={!!organizationName && focusable} userCalendar={!organizationName && totalReview} />
-
 
             {/* Focus mode, on an interview page: the page's look and its Exit focus button (turned on from the Tools menu). */}
             {organizationName && focusable && <FocusModeButton />}

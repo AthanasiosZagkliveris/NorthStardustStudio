@@ -3,8 +3,6 @@ import { Capability } from "../../types/capability";
 import { CapabilityDescription } from "../../framework/engine/CapabilityDescriptions.ts";
 import { getCapabilityIcon } from "../../data/capabilityIcons.ts";
 
-import "../../styles/capability-description.css";
-
 interface CapabilityDescriptionDialogProps {
 
     open: boolean;

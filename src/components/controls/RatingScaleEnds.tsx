@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import "../../styles/rating-scale.css";
-
 /**
  * THE NUMBERS OF A RATING: 1 to 5, each over its round, said once (owner, 2026-11-04: a word at an end could be long enough to stand over two rounds, so the
  * numbers stand there and the question's "i" says what 1 and 5 mean: ratingScaleMeaning, placed by withRatingMeaning). A RatingScale alone draws them over its own rounds; a

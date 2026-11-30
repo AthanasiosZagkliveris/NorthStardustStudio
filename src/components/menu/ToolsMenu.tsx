@@ -14,9 +14,6 @@ import { NotepadService } from "../../services/NotepadService";
 import { FocusModeService } from "../../services/FocusModeService";
 import { ThemeService, type Theme, type ThemeChoice } from "../../services/ThemeService";
 
-import "../../styles/conversation.css";
-import "../../styles/tools-menu.css";
-
 /** The appearances (the reading modes), in the menu's order. */
 const READING_MODES: readonly { value: ThemeChoice; label: string; title: string }[] = [
     { value: "light", label: "Light", title: "Light theme" },

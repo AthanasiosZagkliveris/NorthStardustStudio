@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "../../styles/fold-head.css";
 
 import FoldArrow from "../interview/fields/FoldArrow.tsx";
 

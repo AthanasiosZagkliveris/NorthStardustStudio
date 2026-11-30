@@ -22,7 +22,6 @@ import {
 } from "./SectionTiles.tsx";
 import CardTile, { inwardOrigin } from "./CardTile.tsx";
 import type { CardBox } from "../cards/CardBoxes.tsx";
-import "../../../styles/card-tile.css";
 import { getResourceIcon } from "../../../data/resourceIcons";
 
 /**
@@ -184,7 +183,6 @@ export default function SectionView({
         : null,
         // (The rail follows the names of the categories while one is open.)
         open ? { items: categories.filter(category => category.cards.length >= CATEGORY_TILE_MIN_CARDS).map(category => ({ id: category.id, label: plainTitle(category.title) })), current: categories.filter(category => category.cards.length >= CATEGORY_TILE_MIN_CARDS).findIndex(category => category.id === open.id), go: (id: string) => setOpenId(id) } : null);
-
 
     if (open) {
         return <InnerLevel>{open.content()}</InnerLevel>;
@@ -354,7 +352,6 @@ export function SubcategoryBoxes({
         : null,
         // (The rail follows the names of the groups while one is open.)
         open && items.length > 1 ? { items: items.filter(item => !item.blankUnnamed).map(item => ({ id: item.id, label: plainTitle(item.title) })), current: items.filter(item => !item.blankUnnamed).findIndex(item => item.id === open.id), go: (id: string) => setOpenId(id) } : null);
-
 
     // (A category with one group has that group's tile too, empty or not: the arrows that bring the user here never make a card.)
 

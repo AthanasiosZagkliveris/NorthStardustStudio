@@ -3,8 +3,6 @@ import { useAboveTip } from "../../controls/Tooltip.tsx";
 import { markTint } from "../../../framework/engine/ActionOrder.ts";
 import { consumeKey } from "../fields/consumeKey.ts";
 
-import "../../../styles/numbered-list.css";
-
 /*
     ACTION MARKERS (Customer Channel table). An action line says what it
     is tied to with up to two small symbols under its x:

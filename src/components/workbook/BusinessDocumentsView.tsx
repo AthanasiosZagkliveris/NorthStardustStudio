@@ -8,8 +8,6 @@ import WorkbookTools from "./WorkbookTools.tsx";
 import ForecastTable from "./ForecastTable.tsx";
 import { CashTimelineChart } from "../interview/editors/FinancialParts.tsx";
 
-
-
 import { ReviewManager } from "../../framework/application/ReviewManager.ts";
 import {
     CANVAS_BLOCKS,
@@ -36,8 +34,6 @@ import { asGlobalSettings } from "../../framework/engine/GlobalSettings";
 import { StorageService } from "../../services/StorageService.ts";
 import { BetaQuestionnaireService } from "../../services/BetaQuestionnaireService.ts";
 import { systems } from "../../data/systems.ts";
-
-import "../../styles/business-documents.css";
 
 const reviewManager = new ReviewManager();
 
@@ -231,7 +227,6 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
                     value={documentId}
                     onChange={setDocumentId}
                 />
-
 
                 {/* ONE EXPORT (owner, 2026-11-09: "a single button, with CSV, MD and PDF drop down options. It should have its symbol too"), in the Workbook's
                     title row with the other buttons (WorkbookTools): the formats the document has, the Forecast's CSV too. */}

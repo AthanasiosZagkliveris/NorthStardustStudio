@@ -22,10 +22,6 @@ import { AppInstallService } from "../services/AppInstallService.ts";
 import { TermsService, TERMS_URL, PRIVACY_URL } from "../services/TermsService.ts";
 import { openExternal } from "../components/references/HarvardReference.tsx";
 
-import "../styles/global.css";
-import "../styles/landing.css";
-import "../styles/system-confirmation.css";
-
 /** The user's name box's words, its placeholder and its accessible name: a plain message (owner, 2026-11-22 18:58 UTC+2: "The App User's name - should be a simple
  * message. Do not link it with the organization ownership or founders"): the app's user, whoever owns or founds the Organisations. */
 const USER_NAME_WORDS = "Your name";
@@ -530,7 +526,6 @@ export default function Landing() {
         </p>
 
       </section>
-
 
       {/* THE TERMS, AGREED ONCE (Research 11, section 3, change 2; owner, 2026-11-27 20:41 UTC+2: "Adjust the message to follow and use the apps standarts and
           components!"): the app's P6 confirmation (Interface 7: a question and two buttons, role alertdialog, closed only by a button), the remove dialog's parts:

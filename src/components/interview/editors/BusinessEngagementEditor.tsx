@@ -13,7 +13,6 @@ import { ActionPicker } from "./ChannelResources.tsx";
 import { IsolationNote } from "./ActionMarkers.tsx";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { SECTIONS, segmentQuestions } from "./BusinessEngagementModel.ts";
-import "../../../styles/demand.css";
 import { BusinessEngagementEditorProps } from "./engagement/shared.tsx";
 
 import { useEngagementState } from "./engagement/useEngagementState.tsx";

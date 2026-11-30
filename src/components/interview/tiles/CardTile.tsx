@@ -6,7 +6,6 @@ import { TilePlus } from "./TileParts.tsx";
 import { useAboveTip } from "../../controls/Tooltip.tsx";
 import type { FloorLink, FloorTone } from "./capabilityFloor.ts";
 import { rememberCardName } from "../cards/cardNames.ts";
-import "../../../styles/card-tile.css";
 
 /*
     THE CARD TILE: the ONE tile a card is shown as wherever cards are shown as tiles -- the Inventory overlay and every grid of cards in a dialog

@@ -23,7 +23,6 @@ import { consumeKey } from "../interview/fields/consumeKey";
 import DateCellInput, { isoToDisplay } from "../interview/fields/DateCellInput";
 import { PreferencesService } from "../../services/PreferencesService";
 
-import "../../styles/notepad.css";
 import TextLink from "../interview/fields/TextLink.tsx";
 import { useNotepad } from "./useNotepad";
 export { useNotepad } from "./useNotepad";
@@ -56,8 +55,6 @@ function places(): Promise<Places> {
     placesModule ??= import("./notepadPlaces");
     return placesModule;
 }
-
-
 
 /** A box that grows with what is in it, for a note. */
 function NoteText({ note, onKey, textRef }: {

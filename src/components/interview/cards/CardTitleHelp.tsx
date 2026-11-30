@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 
 import FoldArrow from "../fields/FoldArrow.tsx";
 import InfoNote, { InfoPoint } from "../fields/InfoNote.tsx";
-import "../../../styles/title-arrow.css";
 import { consumeKey } from "../fields/consumeKey.ts";
 
 /**

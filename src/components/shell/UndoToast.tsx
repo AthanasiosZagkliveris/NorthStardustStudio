@@ -4,8 +4,6 @@ import AddButton from "../controls/AddButton.tsx";
 import { isShortcut, keyLabel, keyShortcuts } from "../controls/keys.ts";
 import { UndoService } from "../../services/UndoService";
 
-import "../../styles/undo-toast.css";
-
 /** How long an offer stays, while the pointer and the focus are elsewhere. */
 export const UNDO_TIME = 10_000;
 

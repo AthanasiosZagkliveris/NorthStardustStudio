@@ -9,7 +9,6 @@ import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import MenuHead from "../interview/tiles/MenuHead.tsx";
 import DateCellInput from "../interview/fields/DateCellInput";
 import type { DateFormat } from "../../services/PreferencesService";
-import "../../styles/capability-overview.css";
 
 import { CARD_DATE_KINDS, type CardDateKind } from "../../framework/engine/cards/CalendarCardDates";
 import { newCustomPeriod, type CalendarPeriod } from "../../services/CalendarPeriods";

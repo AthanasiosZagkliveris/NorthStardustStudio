@@ -12,8 +12,6 @@ import { Capability } from "../types/capability";
 
 import { getCapabilityDescription } from "../framework/engine/CapabilityDescriptions.ts";
 import FoldArrow from "../components/interview/fields/FoldArrow.tsx";
-import "../styles/title-arrow.css";
-import "../styles/capability-description.css";
 
 import AppHeader from "../components/shell/AppHeader";
 import AppFooter from "../components/shell/AppFooter";
@@ -31,10 +29,6 @@ import PageArrow from "../components/interview/fields/PageArrow";
 import { masterSide, measureAgainNextFrame, setTilesPage, setTilesPageWidth } from "../components/interview/tiles/SectionTileGeometry.tsx";
 import { footerBandHeight, isPhone, masterAcross, ROW_OF_FOUR_QUERY, verticalAcross } from "../hooks/useVerticalLayout.ts";
 import { getSystemIcon } from "../data/systemIcons";
-import "../styles/status-shape.css";
-// (A Capability's dialog carries the rail of every dialog: its tab of bullets, as the System pages and the Workbook draw it.)
-import "../styles/status-shape.css";
-import "../styles/bullet-rail.css";
 import { PAGE_STATUS_WORDS } from "../framework/engine/status/PageStatus";
 
 /** A colour's hue (0 to 360), for a tile drawn in a Capability's colour (its hex in data/capabilities.ts). */
@@ -53,11 +47,6 @@ function hueOf(hex: string): number {
 import { OrganizationService } from "../services/OrganizationService";
 import { continuePlace, systemPages, systemProgress, type ContinuePlace } from "../services/ProgressService";
 import type { PageStatus } from "../framework/engine/status/PageStatus";
-
-import "../styles/workspace.css";
-// (The page of tiles is drawn as a System's page is: its card, frame and tiles; owner, 2026-11-22.)
-import "../styles/conversation.css";
-import "../styles/conversation-layout.css";
 
 export default function SystemSelection() {
 

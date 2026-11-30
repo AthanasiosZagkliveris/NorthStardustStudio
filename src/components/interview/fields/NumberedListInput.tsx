@@ -3,8 +3,6 @@ import { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode, useCallback, useE
 import { consumeKey } from "./consumeKey.ts";
 import { useListDrag } from "./ReorderControls.tsx";
 
-import "../../../styles/numbered-list.css";
-
 /**
  * One line of the list.
  *
