@@ -104,8 +104,6 @@ interface OptionPickerProps {
      */
     searchable?: boolean;
 
-    /** A currency code: the one cell width and the one list width every currency picker has (three letters). */
-    currency?: boolean;
 
     /**
      * Extra words each option can be found by, keyed by the option
@@ -208,7 +206,6 @@ export default function OptionPicker({
     disabled = false,
 
     searchable = false,
-    currency = false,
 
     searchAliases,
     searchPlaceholder = "Type to search",
@@ -539,7 +536,7 @@ export default function OptionPicker({
 
     if (sole !== null) {
         return (
-            <div className="option-picker option-picker-record" data-size={currency ? "currency" : fill === "fit" ? "fit" : fill ? "fill" : hug ? "hug" : step} ref={containerRef}>
+            <div className="option-picker option-picker-record" data-size={fill === "fit" ? "fit" : fill ? "fill" : hug ? "hug" : step} ref={containerRef}>
                 <span className="option-picker-record-value" role="textbox" aria-readonly="true" aria-label={label + ": " + sole} title={sole}>{sole}</span>
             </div>
         );
@@ -549,8 +546,8 @@ export default function OptionPicker({
 
         <div
             className="option-picker"
-            data-size={currency ? "currency" : fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step}
-            style={!currency && hug && !alone && hugWidth > 0 ? { width: "min(100%, " + hugWidth + "px)" } : undefined}
+            data-size={fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step}
+            style={hug && !alone && hugWidth > 0 ? { width: "min(100%, " + hugWidth + "px)" } : undefined}
             ref={containerRef}
         >
 
@@ -601,7 +598,7 @@ export default function OptionPicker({
                         ...panelStyle,
                         // (Not shifted sideways: the width and the left edge are the cell's.)
                         transform: undefined,
-                        ...(currency ? {} : free
+                        ...(free
                             // (Free: its left edge is placed by hand, at the cell's; only its width is the cell's.)
                             ? (() => {
                                 const width = triggerRef.current?.getBoundingClientRect().width;

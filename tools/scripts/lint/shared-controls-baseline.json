@@ -31,8 +31,6 @@
   "section-tiles/05-card-statuses-and-completed.css | .business-capability-activity-completed :is(.plus-box | background,border",
   "section-tiles/05-card-statuses-and-completed.css | .option-picker-trigger):disabled | background-color,color",
   "section-tiles/05-card-statuses-and-completed.css | .plus-box):disabled | color",
-  "section-tiles/07-floating-cards-and-page-layout.css | .business-capability-cost-currency .option-picker .option-picker-trigger.interview-input | padding-left",
-  "section-tiles/07-floating-cards-and-page-layout.css | .business-capability-cost-currency .option-picker .option-picker-trigger.interview-input | padding-left,padding-right",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-add-button | background",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-goal-box > .strategy-box-body > .strategy-add-button | background",
   "section-tiles/10-channel-and-strategy-cards.css | .strategy-goal-card .strategy-goal-box [class*=\"strategy-\"][class*=\"-box\"]:not(.strategy-box-remove):not(.strategy-box-toggle):not(.plus-box):not(.strategy-box-tiles) | background,border-radius",

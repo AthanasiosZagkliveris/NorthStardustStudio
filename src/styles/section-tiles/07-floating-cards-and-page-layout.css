@@ -1175,12 +1175,6 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
-.business-capability-cost-currency .option-picker .option-picker-trigger.interview-input {
-
-    padding-left: 8px;
-
-}
-
 .option-picker-list .option-picker-option {
 
     white-space: nowrap;
@@ -1301,17 +1295,6 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 .section-tiles-completed[data-squeezed] .section-tile-links-layer {
 
     display: none;
-
-}
-
-/* The currency cell is as small as its three letters (the widest code of the list) and the arrow; the Frequency beside it takes the rest of the row. */
-.business-capability-cost-currency .option-picker,
-.business-capability-cost-currency .option-picker .option-picker-trigger.interview-input {
-
-    width: 76px;
-
-    padding-left: 6px;
-    padding-right: 20px;
 
 }
 

@@ -70,7 +70,7 @@ Typical cases: a software subscription billed in US dollars to a UK founder, a s
 
 **Remove the currency field and the list of currencies (way A).** Every amount in the app is in the organisation's currency, set by the Legal Entity's Country and shown, never chosen:
 
-1. **The currency's symbol stands next to every amount** (owner, 2026-11-29 19:03 UTC+2: "Also place next to the cost/price or salary the relative currency symbol"): the Price and Cost of a card and the Salary of a founder or a Staff card show the organisation's symbol (£, €, $, CA$, A$, NZ$; `currencyMark`) as plain text 8px after the amount box, on one centre line, as the Workspace card's Deposit already does (AI 9, the Deposit); a screen reader hears the code ("Price, GBP"; `nameWithCurrency`). The cost row becomes `[Qty] [Price] £ ... [Frequency]`: the `CurrencyPicker` cell (66px on a phone) goes, which gives the row its room back.
+1. **The currency's symbol stands next to every amount** (owner, 2026-11-29 19:03 UTC+2: "Also place next to the cost/price or salary the relative currency symbol"): the organisation's symbol (£, €, $, CA$, A$, NZ$; `currencyMark`, the shared `CurrencyMark`) as plain text right after the amount box of the cost row's Price, of a Deposit, of a card's extras and of a money Metric's Unit; a screen reader hears the code. The Salary, a legal expense's Cost and a founder's Capital already name it beside their label ("Salary (£)", `labelWithCurrency`), and keep it there. The cost row becomes `[Qty] [Price] £ ... [Frequency]`: the currency picker goes, and the Frequency takes the room it leaves.
 2. **A money Metric** of the Strategic Period shows the organisation's currency in its Unit, with no picker.
 3. **The "i" of Price** gains one point: "A cost paid in another currency: type what it comes to in [pounds], as your bank shows it." (Interface 9, wording for the owner.)
 4. **The Channel Fee Table's** row currency follows the row's country, so a fixed fee is no longer left out for being foreign.
@@ -83,7 +83,7 @@ Typical cases: a software subscription billed in US dollars to a UK founder, a s
 
 ## 7. What the owner decided
 
-Open: the recommendation (section 6) waits for the owner.
+Applied (owner, 2026-11-29 21:11 UTC+2: "Currencies -yes apply the changes"): section 6, items 1 to 5; saved answers with another currency counted in the organisation's currency (item 6, without a Review item).
 
 ## 8. Sources
 

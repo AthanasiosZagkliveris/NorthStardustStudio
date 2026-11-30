@@ -235,8 +235,6 @@ body {
      size; a founder's capital, "£250,000"), plus the box's padding and
      border. */
   --control-code: 128px;
-  /* A currency code's cell and its list: three letters, the arrow, and the cell's padding. */
-  --control-currency: 84px;
   /* THE DATE step: the width of the one date cell, the day cell and the month cell alike: the widest month and year a month picker
      shows ("September 2030", 143px at body size), the 12px gap before it, 6px, the 32px calendar button and 6px ("00/00/0000", the longest text a date cell shows, is 103px at body size). */
   --control-date: 160px;
@@ -816,15 +814,6 @@ body {
 :where(.option-picker[data-size="m"]) { width: min(100%, var(--control-m)); }
 :where(.option-picker[data-size="l"]) { width: min(100%, var(--control-l)); }
 :where(.option-picker[data-size="full"]) { width: 100%; }
-
-/* EVERY CURRENCY PICKER is one size: a cell, and a list, wide enough for a three-letter code ("GBP") and its arrow. */
-.option-picker[data-size="currency"] { width: var(--control-currency); flex: none; }
-
-.option-picker[data-size="currency"] .option-picker-list {
-  width: var(--control-currency);
-  min-width: var(--control-currency);
-  max-width: var(--control-currency);
-}
 
 /* The trigger fills the width its step gives the picker. A CLOSED
    PICKER IS ONE LINE, always: where its column is narrower than the

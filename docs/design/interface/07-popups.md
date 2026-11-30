@@ -19,7 +19,7 @@ Everything in the app that appears over the page when something is pressed, poin
 
 | Pop-up | Category | Component |
 |---|---|---|
-| Dropdown cell's list (Status, Group, Frequency, Currency, Role...) | P1 | `OptionPicker` |
+| Dropdown cell's list (Status, Group, Frequency, Role...) | P1 | `OptionPicker` |
 | Suggestions under a name or a list line | P1 | `SuggestedInput`, `NumberedListInput` |
 | The Menu (the header's Search, Notes, Calendar, Focus, Settings and Appearance) and Appearance's side menu (Light, Sepia, Dark, Auto) | P1 | `ToolsMenu` |
 | Channel resource list | P1 | `ChannelResources` |

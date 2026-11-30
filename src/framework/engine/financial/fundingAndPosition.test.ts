@@ -226,7 +226,7 @@ describe("financial position", () => {
 
     });
 
-    test("an other-currency cost stays out of the timeline", () => {
+    test("a cost saved with another currency counts in the organisation's (one currency, Research 15)", () => {
 
         const capability = asBusinessCapabilityValue({
             founders: [],
@@ -239,8 +239,8 @@ describe("financial position", () => {
         const lines = consolidateCosts(value, sources({ capability }));
         const position = financialPosition(value, lines, asLegalEntityValue(undefined), "EUR", format);
 
-        expect(position.timeline.every(entry => entry.outflow === 0)).toBe(true);
-        expect(position.uncounted.currency).toHaveLength(1);
+        expect(position.timeline.some(entry => entry.outflow > 0)).toBe(true);
+        expect(position.uncounted.currency).toHaveLength(0);
 
     });
 

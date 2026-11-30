@@ -119,7 +119,7 @@ From the analysis in Research 2, R10. Must (M) is the Beta, should (S) Version 1
 |---|---|---|
 | **1. Requests information** by text, choice, field, number, with help | Field types on all pages; help notes; limits on numbers | F2–F4, C1, C4, I4–I5 (more choices instead of free text) |
 | **2. Stores and connects it** and creates further requests from it | Answers saved per organisation; cards link by id (resources, activities, offerings); generated cards (channel expenses, insurance) | C2, C11, C16 (links by id), I1 (Delivery Team shown on Delivery) |
-| **3. Calculates, records, presents** (tables, diagrams, by time and category) | Demand, capacity, costs by nature, Funding Need, Break Even, forecast, Calendar, Inventory | C14 (spend by channel), I7–I9, A6, D4 Compare |
+| **3. Calculates, records, presents** (tables, diagrams, by time and category) | Demand, capacity, costs by nature, Funding Need, Break Even, forecast, Calendar, Inventory | C14 (spend by channel), I7, I8, A6, D4 Compare |
 | **4. Proves and validates** | Completeness rules, open items, the Workbook's Review, capacity check, date checks, Stress Test, the Value Proposition's open items | A5, C9, E2 (Lender check), planOutcomes |
 | **5. Helps** (instructions, resources, pre-filled data; Note and Calendar; messages, errors, reminders, limits; smart navigation) | InfoNote, Notepad, Calendar, Search, rails, arrows, Undo | A6, E4 (Glossary), C5 (proposals) |
 | **6. Generates and exports Business Documents** | Business Plan, Canvas, Forecast; PDF and Markdown | E3 (One-Pager) |
@@ -133,7 +133,6 @@ Ordering of work: the **Tile System** first (built, but for 5.3), then the full 
 | A3 | WCAG 2.2 AA is the acceptance level, tested in all four reading modes (light, sepia, dark, auto). | M | Gap | V1 |
 | A4 | Every setting that belongs to a business lives with the data it governs; Global Settings keeps only per-user and per-device preferences (section 5.5.6). | S | Fix | V1 |
 | A5 | Completeness: each page names which answers are required, in one place, and the page status uses that list. Goals and targets are optional but nudged. | S | Gap | V1 |
-| A7 | Currency: an organization-level override beside the country default; cards of another currency are converted by a stated rate or flagged with a note the founder sees. | S | Gap | V1 |
 | A8 | Example organisations and their tests are updated with every interface or requirement change. | M | Rule | rule |
 | A9 | Documents in the project are Markdown; PDFs are exports only. | M | Rule | rule |
 | T3 | The old non-tile layout under the `asTiles` early return in four editors is removed once no screen opens it (section 5.3). | S | Fix | V1 |
@@ -219,7 +218,6 @@ The Delivery card as built is described in the Infrastructure & Capability speci
 | I4 | **Working hours**: hours per week stays; add optional **working days** and leave allowance; the week-to-month rule (52/12) is stated on the card. | S | Gap | V1 |
 | I6 | Legal form carries a **kind** (sole trader, company, partnership) used by the drawings and registry rules, instead of reading the label text. | M | Fix | Beta |
 | I7 | Inventory gets an **Offering** column and filter; missing prices are counted on the tile. | S | Gap | V1 |
-| I9 | Where a card is in another currency than the organisation's, the Inventory totals show each currency separately. | S | Fix | V1 |
 
 ### 5.5.5 Which information can link or filter (proposal)
 

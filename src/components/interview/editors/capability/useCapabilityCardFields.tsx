@@ -8,7 +8,7 @@ import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: HSE40, the Health and Safety Executive's guide to the Employers' Liability (Compulsory Insurance) Act 1969."];
-import CurrencyPicker from "../../fields/CurrencyPicker.tsx";
+import CurrencyMark from "../../fields/CurrencyMark.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import FoldList from "../../fields/FoldList.tsx";
@@ -138,15 +138,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     </BusinessField>
 
                     <div className="business-capability-cost-currency">
-                        <CurrencyPicker
-                            label={what + " currency"}
-                            disabled={disabled}
-                            value={cost.currency || organisationCurrency}
-                            onChange={(next) => onNext({
-                                ...cost,
-                                currency: next === organisationCurrency ? "" : next
-                            })}
-                        />
+                        <CurrencyMark code={organisationCurrency} />
                     </div>
 
                     {!(soleFrequency && soleFrequency.id === "one-time") && (
@@ -183,7 +175,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                 {total !== null && (
                     <p className="business-capability-total">
-                        Total: {count} × {moneyFormatter(cost.currency || organisationCurrency)(unitPrice)} = {moneyFormatter(cost.currency || organisationCurrency)(total)}
+                        Total: {count} × {moneyFormatter(organisationCurrency)(unitPrice)} = {moneyFormatter(organisationCurrency)(total)}
                     </p>
                 )}
 
@@ -635,9 +627,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             deposit: limitedNumberText(event.target.value, slot.deposit, NUMBER_LIMITS.money)
                         })}
                     />
-                    <span className="business-capability-deposit-currency">
-                        {slot.cost.currency || organisationCurrency}
-                    </span>
+                    <CurrencyMark code={organisationCurrency} />
                 </div>
             </OptionalField>
         );
@@ -712,7 +702,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
             const definition = BUSINESS_EXTRAS[key];
             const value = extras[key] ?? "";
             const suffix = definition.kind === "money"
-                ? [currency, key === "handling-pallet" ? "a pallet" : counted[definition.frequency]].filter(Boolean).join(" ")
+                ? (key === "handling-pallet" ? "a pallet" : counted[definition.frequency])
                 : definition.kind === "percent" ? counted[definition.frequency] : "units";
             return (
                 // (A FIELD ON ONE ROW, ITS CELL AT ITS STEP: the tick and its words, the cell, the unit; layout rules section 8; owner, 2026-11-19 13:34 UTC+2.)
@@ -738,7 +728,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 onNext({ ...extras, [key]: next });
                             }}
                         />
-                        <span className="business-capability-deposit-currency">{suffix}</span>
+                        {definition.kind === "money"
+                            ? <CurrencyMark code={currency} after={suffix} />
+                            : <span className="business-capability-deposit-currency">{suffix}</span>}
                     </div>
                 </OptionalField>
             );
@@ -942,7 +934,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {/* Technical Support services that install this asset are part of its value (rule C2). */}
                 {(() => {
                     const services = servicesOfAsset(capability, slot.id)
-                        .filter(partner => (partner.cost.currency || organisationCurrency) === (slot.cost.currency || organisationCurrency) && parseAmount(partner.cost.price) !== null);
+                        .filter(partner => parseAmount(partner.cost.price) !== null);
                     const own = parseAmount(slot.cost.price);
                     if (services.length === 0 || own === null) {
                         return null;
@@ -951,7 +943,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         + services.reduce((sum, partner) => sum + (parseAmount(partner.cost.price) ?? 0), 0);
                     return (
                         <p className="business-capability-total">
-                            {"Value with its services: " + moneyFormatter(slot.cost.currency || organisationCurrency)(Math.round(value * 100) / 100)}
+                            {"Value with its services: " + moneyFormatter(organisationCurrency)(Math.round(value * 100) / 100)}
                         </p>
                     );
                 })()}
@@ -972,7 +964,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {isCostingStatus(slot.status) && groupId === "royalties" && billingOf(scope, groupId, slot.costOption) === "lump-sum" && amortisationField("Resource " + number, slot.amortisationYears, (next) => onSlot({ amortisationYears: next }))}
 
                 {/* The extras this card offers: a bought space's tax and charge, a bought vehicle's road tax, a person's Allowance, Commission and Bonus. */}
-                {extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, slot.cost.currency || organisationCurrency, (next) => onSlot({ extras: next }))}
+                {extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next }))}
                 </BandSection>
 
                 {/* (A Staff card's hours a month they can give: their own row and bar in Capacity & Delivery; Questions 19, 14; owner, 2026-11-17. In the Team section, before the Notes:

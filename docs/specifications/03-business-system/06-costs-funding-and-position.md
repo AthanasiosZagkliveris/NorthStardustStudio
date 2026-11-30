@@ -65,7 +65,7 @@ Status: **specification**, written 2026-09-27. The requirement as written (secti
 **The section and the model it shares with Section 4.** Section 5 is a Structure of its own, `Financial Foundation` (editor `FinancialFoundationEditor`); Section 4 is `Financial Sustainability`. Every calculation on either page lives in one module of pure functions, `src/framework/engine/financial/FinancialModel.ts`, tested in `FinancialModel.test.ts` against the specifications' own worked examples. The two editors share their month field, figure tiles and cash timeline chart (`FinancialParts.tsx`). The four sections (`**Numbering:** Nested`) open from the tiles above: Costs from Costs; Funding Need, Capital & Funding and Financial Position from Funding (Uses, Sources, Financial Position).
 
 - **Time.** The month the plan starts is never typed: it is worked out from the Opening Date (set on the Identity System's Organisation tile) and the earliest cost, a card's or a legal expense's. That is Month 1; the plan length is set in the Global Settings, and every date on either page is a month picked within it.
-- **Currency.** Every total is in the organisation's currency (the Legal Entity country's). A cost priced in another currency on Infrastructure & Capability (Section 3) is listed, flagged "Other currency: not counted", and left out of every total: there are no exchange rates to convert it.
+- **Currency.** Every total is in the organisation's currency (the Legal Entity country's), the one currency of the app (owner, 2026-11-29 21:11 UTC+2: "Currencies -yes apply the changes"; Research 15): every cost is counted, none is left out for its currency.
 
 | Section | What the specification asks | How it is built |
 |---|---|---|

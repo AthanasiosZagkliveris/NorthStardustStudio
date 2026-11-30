@@ -540,12 +540,12 @@
 
 }
 
-/* The Deposit of a Workspace card: its currency is plain text taken from the Price, beside the amount. */
+/* THE CURRENCY BESIDE AN AMOUNT (`CurrencyMark`: the cost row's Price, a Deposit, a card's extras, a money Metric): the organisation's symbol, plain text. */
 .business-capability-deposit-currency {
 
     flex: 0 0 auto;
 
-    /* (Its letters start where the letters of the currency picker start: the picker's inner left padding.) */
+    /* (Its letters start where a dropdown's letters start: a picker's inner left padding.) */
     padding-left: 8.67px;
 
     font-size: var(--font-body);

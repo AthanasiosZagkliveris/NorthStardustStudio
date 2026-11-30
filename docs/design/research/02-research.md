@@ -840,7 +840,7 @@ The channel cost templates T1 to T12 (T11 was removed) are in Foundation 1, part
 | Team size | No (derived from founders; staff are cards with a quantity) | Delivery Team cards add cost but no hours to capacity |
 | Languages | No | Decided 2026-10-14: the app is English only |
 | Service area | No | Decided: Logistics & Fulfilment covers delivery pricing |
-| Currency override | Per cost card only | Organisation currency derives from the country; mixed currencies are never summed or converted |
+| Currency override | None (Research 15, owner 2026-11-29) | One currency, from the country; a cost paid in another currency is typed in it, as the bank shows it |
 
 ### R10.6 Global Settings: what could move (suggestions)
 

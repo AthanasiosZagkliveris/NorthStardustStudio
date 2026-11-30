@@ -7196,7 +7196,7 @@
                           "target": "72000",
                           "frequency": "Monthly",
                           "unit": "Currency",
-                          "currency": "GBP",
+                          "currency": "",
                           "description": "Funding received or agreed: £46,000 now, £72,000 with the angel round and the Kickstarter, against the £60.2k Funding Need"
                         }
                       ],
@@ -7229,7 +7229,7 @@
                           "target": "10800",
                           "frequency": "Monthly",
                           "unit": "Currency",
-                          "currency": "GBP",
+                          "currency": "",
                           "description": "Revenue earned in the month; break even at about £10,800"
                         },
                         {
@@ -7324,7 +7324,7 @@
                           "target": "100800",
                           "frequency": "Annually",
                           "unit": "Currency",
-                          "currency": "GBP",
+                          "currency": "",
                           "description": "Revenue from bespoke projects in a year at the normal level: three a month at about £2,800"
                         }
                       ],
