@@ -1410,11 +1410,20 @@
    every Theme -- not by each row's cells, whose lines stopped in the gaps between rows and between Themes and ran beside the year lines twice.) */
 .roadmap-year-lines {
 
-    background-image: linear-gradient(to right, transparent calc(100% - 1px), var(--line-rule) calc(100% - 1px));
-    background-size: calc(100% / var(--roadmap-columns, 1)) 100%;
-    background-repeat: repeat-x;
-    /* (On the pixel the timeline's own quarter rule takes, its left edge.) */
-    background-position: 1px 0;
+
+}
+
+/* (Each column's line a 1px border, which the browser draws on a whole pixel; a year's line stands over it where both fall.) */
+.roadmap-column-line {
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 0;
+
+    border-left: 1px solid var(--line-rule);
 
 }
 

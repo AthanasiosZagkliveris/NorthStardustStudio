@@ -876,6 +876,15 @@ export default function StrategicRoadmapEditor({
                         does not depend on any row being rendered.
                     */}
                     <div className="roadmap-year-lines" aria-hidden="true" style={{ "--roadmap-columns": columns.length } as CSSProperties}>
+                        {/* (Each column's line its own element on its border, so every line snaps to one whole pixel -- a gradient repeated at a fractional
+                            width drew lines of two thicknesses: owner, 2026-12-01, "the vertical lines look to have different thickness".) */}
+                        {columns.slice(1).map((_column, index) => (
+                            <span
+                                className="roadmap-column-line"
+                                key={"column-" + index}
+                                style={{ left: `${((index + 1) * 100) / columns.length}%` }}
+                            />
+                        ))}
                         {yearBoundaries.map(offset => (
                             <span
                                 className="roadmap-year-line"
