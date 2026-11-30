@@ -306,31 +306,6 @@
 
 }
 
-/* A money Metric's Unit and its currency, one pair on the Unit's row
-   as wide as the Target field above (a number's standard width): the
-   Unit takes what the compact currency picker leaves. */
-.strategy-metric-field > .strategy-metric-unit-currency{
-
-    width:min(100%, var(--control-s));
-
-}
-
-.strategy-metric-unit-currency > .option-picker:first-child{
-
-    flex:1 1 auto;
-
-    min-width:0;
-
-}
-
-.strategy-metric-unit-currency > .option-picker:first-child > .option-picker-trigger.interview-input{
-
-    display:grid;
-
-    width:100%;
-
-}
-
 /* A currency that is fixed (the organization's) is named in the
    label instead of a box beside the amount: "Salary (£)"
    (labelWithCurrency, Currencies.ts). */

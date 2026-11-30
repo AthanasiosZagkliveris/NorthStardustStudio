@@ -1,6 +1,6 @@
 # The documents of NorthStardustStudio
 
-Status: **index**, written 2026-11-29. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written 2026-11-30. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -101,15 +101,15 @@ What every screen shares, from the shared components (1) to the smallest text: t
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [design/interface/01-shared-components.md](design/interface/01-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-11-28 |
-| [design/interface/02-text-holders.md](design/interface/02-text-holders.md) | generated | The text holders: sizes, style classes and rules. | 2026-11-21 |
+| [design/interface/01-shared-components.md](design/interface/01-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-11-29 |
+| [design/interface/02-text-holders.md](design/interface/02-text-holders.md) | generated | The text holders: sizes, style classes and rules. | 2026-11-27 |
 | [design/interface/03-free-text-categories.md](design/interface/03-free-text-categories.md) | current design | Free texts in four categories: the categories, the owner's decisions, the proposed limits and what is still to build. | 2026-11-28 |
-| [design/interface/04-frequency-options.md](design/interface/04-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-11-21 |
+| [design/interface/04-frequency-options.md](design/interface/04-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-11-29 |
 | [design/interface/05-reactions.md](design/interface/05-reactions.md) | current design | How elements react to the pointer and the keyboard: the reactions by component. The check is in the layout rules; this is the lookup. | 2026-11-28 |
-| [design/interface/06-text-links.md](design/interface/06-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-11-21 |
-| [design/interface/07-popups.md](design/interface/07-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-11-28 |
+| [design/interface/06-text-links.md](design/interface/06-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-11-27 |
+| [design/interface/07-popups.md](design/interface/07-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-11-29 |
 | [design/interface/08-tooltips.md](design/interface/08-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-11-28 |
-| [design/interface/09-help-texts.md](design/interface/09-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-11-26 |
+| [design/interface/09-help-texts.md](design/interface/09-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-11-27 |
 | [design/interface/10-help-texts-guide.md](design/interface/10-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-11-28 |
 | [design/interface/11-symbols.md](design/interface/11-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-11-28 |
 
@@ -120,12 +120,12 @@ The source register (1), the research behind the design (2), the lists and class
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [design/research/01-references.md](design/research/01-references.md) | reference | The source register: the rule for what counts as a reference, and every decision in the app and in these documents with the source behind it. | 2026-11-28 |
-| [design/research/02-research.md](design/research/02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-11-28 |
+| [design/research/02-research.md](design/research/02-research.md) | research | The research behind the design decisions: the question, the recommendation, the reason and the source. Foundation 1 prevails where they differ. | 2026-11-29 |
 | [design/research/03-lists-and-classifications.md](design/research/03-lists-and-classifications.md) | proposal | The countries, the shared lists, the national crosswalks, the industry lists, the activity cascade, the codes and the classification data (section 5 of the former questionnaire specification). | 2026-11-28 |
 | [design/research/04-age-limits-by-activity.md](design/research/04-age-limits-by-activity.md) | research | Age limits by activity and country: which kinds of business are connected with a minimum age (direct or possible) in the six countries, with sources and status. | 2026-11-28 |
 | [design/research/05-positioning-categories.md](design/research/05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-11-28 |
 | [design/research/06-positioning-sources.md](design/research/06-positioning-sources.md) | research | The sources behind each positioning list of Research 5, what has none, and the pages checked. | 2026-11-28 |
-| [design/research/07-delivery-and-capacity-research.md](design/research/07-delivery-and-capacity-research.md) | proposal | Delivery and capacity: what the sources say, what the app asks today, what is missing, and seven additions in priority order; not built. | 2026-11-21 |
+| [design/research/07-delivery-and-capacity-research.md](design/research/07-delivery-and-capacity-research.md) | proposal | Delivery and capacity: what the sources say, what the app asks today, what is missing, and seven additions in priority order; not built. | 2026-11-27 |
 | [design/research/08-beta-questionnaire.md](design/research/08-beta-questionnaire.md) | proposal | The Beta questionnaire: what the app would ask its Beta founders about the app, in sections, with the choices of each; nothing built. | 2026-11-28 |
 | [design/research/09-kinds-of-app-and-systems.md](design/research/09-kinds-of-app-and-systems.md) | research | The kinds of app (web, installable web, store-packaged, web view, native) and what each system and store requires of an app (Android, iPhone and iPad, Windows, macOS, Linux), matched to Tiles. | 2026-11-28 |
 | [design/research/10-protecting-the-app.md](design/research/10-protecting-the-app.md) | research | Protecting the app from copying and digging: what a web app exposes, the ways to protect it (obfuscation, WebAssembly, integrity checks, a server, store integrity), the law (EU copyright, trade secrets), a recommendation in layers, and the GitHub check minutes. | 2026-11-28 |
@@ -142,10 +142,10 @@ The library system (1), the assets library with the component defaults (2), the 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [design/library/01-library-system.md](design/library/01-library-system.md) | specification | The library system: the tables, the library, the inventory and the two logs, with the procedure to change an asset and the steps built. | 2026-11-28 |
-| [design/library/02-assets-library.md](design/library/02-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-11-21 |
-| [design/library/03-components-list.md](design/library/03-components-list.md) | generated | The components, and which fields and cards use each. | 2026-11-21 |
-| [design/library/04-fields-list.md](design/library/04-fields-list.md) | generated | The fields, the add buttons and the field names. | 2026-11-21 |
-| [design/library/05-library-vs-app.md](design/library/05-library-vs-app.md) | generated | The library measured against the running app. | 2026-11-21 |
+| [design/library/02-assets-library.md](design/library/02-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-11-27 |
+| [design/library/03-components-list.md](design/library/03-components-list.md) | generated | The components, and which fields and cards use each. | 2026-11-27 |
+| [design/library/04-fields-list.md](design/library/04-fields-list.md) | generated | The fields, the add buttons and the field names. | 2026-11-27 |
+| [design/library/05-library-vs-app.md](design/library/05-library-vs-app.md) | generated | The library measured against the running app. | 2026-11-27 |
 | [design/library/06-library-log.md](design/library/06-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-11-28 |
 | [design/library/07-app-structure-log.md](design/library/07-app-structure-log.md) | log | The app structure log: every change of the tables, that is of the structure of the app, newest on top. | 2026-11-28 |
 
@@ -155,10 +155,10 @@ The log of every change (1), what has not been done (2), and the generated catal
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-11-29 |
-| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-11-28 |
-| [design/records/03-catalogue-record.md](design/records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-11-21 |
-| [design/records/04-structure-tables.md](design/records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-11-21 |
+| [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-11-30 |
+| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-11-30 |
+| [design/records/03-catalogue-record.md](design/records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-11-27 |
+| [design/records/04-structure-tables.md](design/records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-11-27 |
 
 ## 10. The tests (`testing/`)
 
@@ -166,7 +166,7 @@ What the app's tests check, file by file, and how they run.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [testing/01-app-tests-guide.md](testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-11-29 |
+| [testing/01-app-tests-guide.md](testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-11-30 |
 
 ## 11. Rules for the assistant (`ai/`)
 
@@ -177,14 +177,14 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 | [ai/README.md](ai/README.md) | index | The map of this folder: what to read first, what to read for a task. | 2026-11-28 |
 | [ai/01-ai-collaboration-rules.md](ai/01-ai-collaboration-rules.md) | rules | Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows. | 2026-11-28 |
 | [ai/02-review.md](ai/02-review.md) | rules | The standard a screen is judged by: criteria by kind (type, spacing, controls, colour, tiles, cards, tables, windows, pages, data), how each is measured and the report (sections 1 to 12), and the checklist to tick before saying done (section 13). | 2026-11-28 |
-| [ai/03-toolchain-and-verification-playbook.md](ai/03-toolchain-and-verification-playbook.md) | playbook | What to run after a change (typecheck, tests, the lints and document checks, build, layout check) and the list of expected test failures. | 2026-11-28 |
+| [ai/03-toolchain-and-verification-playbook.md](ai/03-toolchain-and-verification-playbook.md) | playbook | What to run after a change (typecheck, tests, the lints and document checks, build, layout check) and the list of expected test failures. | 2026-11-30 |
 | [ai/04-code-map.md](ai/04-code-map.md) | reference | Where things are in src: the folders and what is in each; the rules for a new file. | 2026-11-28 |
 | [ai/05-folder-plan.md](ai/05-folder-plan.md) | reference | The folders of the repository: the app files, the examples, the working files and the exports, and the documents folder. | 2026-11-28 |
 | [ai/06-framework-conventions-and-patterns.md](ai/06-framework-conventions-and-patterns.md) | reference | The architectural patterns and the data model of the framework. | 2026-11-28 |
 | [ai/07-framework-dsl-grammar.md](ai/07-framework-dsl-grammar.md) | reference | Grammar of the Markdown that defines a System's content. | 2026-11-28 |
 | [ai/08-card-kinds.md](ai/08-card-kinds.md) | reference | The kinds of card, where each one's code is, how its head is built. | 2026-11-28 |
-| [ai/09-layout-rules.md](ai/09-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-11-29 |
-| [ai/10-layout-assets.md](ai/10-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-11-23 |
+| [ai/09-layout-rules.md](ai/09-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-11-30 |
+| [ai/10-layout-assets.md](ai/10-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-11-27 |
 
 ## 12. The specifications (`specifications/`)
 
@@ -194,14 +194,14 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 |---|---|---|---|
 | [specifications/01-identity-system/01-definition.md](specifications/01-identity-system/01-definition.md) | current design | 1. Identity System, 1. Definition: the master tile with its four tiles (Organisation, Early Positioning, Mission, Vision), its layout, reactions and readers, and the extra information that is neither built nor a future feature. | 2026-11-28 |
 | [specifications/02-brand-system/01-brand.md](specifications/02-brand-system/01-brand.md) | current design | 2. Brand System: the one page, its two chapters and their tiles, what each asks, reads and writes, and the rules it follows. | 2026-11-28 |
-| [specifications/03-business-system/README.md](specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-11-28 |
+| [specifications/03-business-system/README.md](specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-11-29 |
 | [specifications/03-business-system/01-foundation.md](specifications/03-business-system/01-foundation.md) | specification | Page 1, Foundation & Engagement, Section 1: the Foundation. | 2026-11-28 |
 | [specifications/03-business-system/02-channels.md](specifications/03-business-system/02-channels.md) | specification | Page 1, Foundation & Engagement, Section 2, part 1: the channels. | 2026-11-28 |
 | [specifications/03-business-system/03-customer-relationships.md](specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-11-28 |
-| [specifications/03-business-system/04-infrastructure-and-capability.md](specifications/03-business-system/04-infrastructure-and-capability.md) | specification | Page 2, Section 3: Infrastructure & Capability. | 2026-11-28 |
+| [specifications/03-business-system/04-infrastructure-and-capability.md](specifications/03-business-system/04-infrastructure-and-capability.md) | specification | Page 2, Section 3: Infrastructure & Capability. | 2026-11-29 |
 | [specifications/03-business-system/05-revenue-and-pricing.md](specifications/03-business-system/05-revenue-and-pricing.md) | specification | Section 4: Revenue & Pricing, drawn on the page Financials. | 2026-11-28 |
-| [specifications/03-business-system/06-costs-funding-and-position.md](specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-11-28 |
-| [specifications/05-inventory/README.md](specifications/05-inventory/README.md) | current design | The Inventory: the help tile of Infrastructure & Capability that holds every card of the page, as tiles or a table, under one funnel. | 2026-11-21 |
+| [specifications/03-business-system/06-costs-funding-and-position.md](specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-11-29 |
+| [specifications/05-inventory/README.md](specifications/05-inventory/README.md) | current design | The Inventory: the help tile of Infrastructure & Capability that holds every card of the page, as tiles or a table, under one funnel. | 2026-11-27 |
 | [specifications/04-strategy-system/01-situation-and-direction.md](specifications/04-strategy-system/01-situation-and-direction.md) | current design | 4. Strategy System, Situation & Direction: the four Master Tiles, the cards of the Strategic Period, what the page reads and writes, and the rules it follows. | 2026-11-28 |
 | [specifications/06-workbook/README.md](specifications/06-workbook/README.md) | current design | The Workbook: the page drawn as a dialog, and each of its sections: Business Documents, Financial Documents, Review, References and Glossary, Card Notes. | 2026-11-28 |
 | [specifications/07-settings/README.md](specifications/07-settings/README.md) | specification | Settings: the Global Settings screen (how it is drawn and the rule each part follows), the reading mode (Appearance) and Focus, all three in the header's Menu. | 2026-11-28 |
@@ -224,17 +224,17 @@ Documents that are finished or replaced; each is kept for its information.
 |---|---|---|---|
 | [archive/log/library-log-archive.md](archive/log/library-log-archive.md) | archive | Older rows of the library log. | 2026-11-28 |
 | [archive/reports/engineering-phase-completion.md](archive/reports/engineering-phase-completion.md) | archive | The engineering phase completion report. | 2026-11-28 |
-| [archive/reports/questionnaire-decisions-done-2026-11-21.md](archive/reports/questionnaire-decisions-done-2026-11-21.md) | archive | The rows of Questions 2, section 13 (rebuilds, moves and decisions) that were built or superseded on 2026-11-21. | 2026-11-21 |
-| [archive/reports/question-guide-review-2026-10-26.md](archive/reports/question-guide-review-2026-10-26.md) | archive | The question guide's review of 2026-10-26 (Questions 3, sections 10 to 12): where each question stood, the conflicts decided and what was merged or deleted. | 2026-11-21 |
+| [archive/reports/questionnaire-decisions-done-2026-11-21.md](archive/reports/questionnaire-decisions-done-2026-11-21.md) | archive | The rows of Questions 2, section 13 (rebuilds, moves and decisions) that were built or superseded on 2026-11-21. | 2026-11-27 |
+| [archive/reports/question-guide-review-2026-10-26.md](archive/reports/question-guide-review-2026-10-26.md) | archive | The question guide's review of 2026-10-26 (Questions 3, sections 10 to 12): where each question stood, the conflicts decided and what was merged or deleted. | 2026-11-27 |
 | [archive/plans/2026-10-14-cleanup-and-library-plans.md](archive/plans/2026-10-14-cleanup-and-library-plans.md) | archive | The clean-up and library plans of 2026-10-14 (old sections 5.6, 5.11 to 5.14 of Records 2); what is left is in Records 2. | 2026-11-28 |
 | [archive/log/log-archive-2026-07-to-10.md](archive/log/log-archive-2026-07-to-10.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 before 2026-11-01, and sections 4.2 (the drafts' versions) and 4.5 (the task plan F to K). | 2026-11-28 |
-| [archive/log/log-archive-2026-11-01-to-07.md](archive/log/log-archive-2026-11-01-to-07.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-01 to 2026-11-07. | 2026-11-21 |
-| [archive/log/log-archive-2026-11-08-to-10.md](archive/log/log-archive-2026-11-08-to-10.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-08 to 2026-11-10. | 2026-11-21 |
-| [archive/log/log-archive-2026-11-11-to-17.md](archive/log/log-archive-2026-11-11-to-17.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-11 to 2026-11-17. | 2026-11-21 |
+| [archive/log/log-archive-2026-11-01-to-07.md](archive/log/log-archive-2026-11-01-to-07.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-01 to 2026-11-07. | 2026-11-27 |
+| [archive/log/log-archive-2026-11-08-to-10.md](archive/log/log-archive-2026-11-08-to-10.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-08 to 2026-11-10. | 2026-11-27 |
+| [archive/log/log-archive-2026-11-11-to-17.md](archive/log/log-archive-2026-11-11-to-17.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-11 to 2026-11-17. | 2026-11-27 |
 | [archive/log/log-archive-2026-11-18-to-21.md](archive/log/log-archive-2026-11-18-to-21.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-18 to 2026-11-21. | 2026-11-28 |
 | [archive/proposals/card-links.md](archive/proposals/card-links.md) | archive | Proposal: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources could link to each activity group (formerly Questions 14; not built). | 2026-11-28 |
 | [archive/proposals/cost-section-proposal.md](archive/proposals/cost-section-proposal.md) | archive | Proposal: what the Cost section should record (the page was built afterwards). | 2026-11-28 |
-| [archive/proposals/competitor-and-value-proposition-2026-11-03.md](archive/proposals/competitor-and-value-proposition-2026-11-03.md) | archive | The Competitor card and the Value Proposition tile as proposed on 2026-11-03; what is built is Questions 14 and 15. | 2026-11-21 |
+| [archive/proposals/competitor-and-value-proposition-2026-11-03.md](archive/proposals/competitor-and-value-proposition-2026-11-03.md) | archive | The Competitor card and the Value Proposition tile as proposed on 2026-11-03; what is built is Questions 14 and 15. | 2026-11-27 |
 | [archive/proposals/segment-questions-g-list-2026-10-23.md](archive/proposals/segment-questions-g-list-2026-10-23.md) | archive | The Segment card's earlier design (the G-list of 2026-10-23, ids G1 to G25); the questions as built are Questions 12. | 2026-11-28 |
 | [archive/proposals/segment-by-selection-proposal.md](archive/proposals/segment-by-selection-proposal.md) | archive | Proposal: building a Customer Segment by selection (not built). | 2026-11-28 |
 | [archive/proposals/responsive-layout-2026-11-23.md](archive/proposals/responsive-layout-2026-11-23.md) | archive | The responsive layout as proposed on 2026-11-23 (four tiers from monitor to phone); approved and built the same night, its rules are AI 9, sections 4 and 23. | 2026-11-28 |

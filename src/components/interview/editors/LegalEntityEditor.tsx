@@ -248,7 +248,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                                         update({ founders, capitalApplies: next.trim().length > 0 });
                                     },
                                     label: amountLabel("Capital"),
-                                    placeholder: currency || "Amount"
+                                    placeholder: "Amount"
                                 } : undefined}
                                 subTilesWith={<div className="legal-entity-body legal-entity-subview">{section1}</div>}
                                 // (THE PERSONAL SURVIVAL BUDGET (Questions 20, section 13): saved on the Legal Entity's founder, beside the capital; asked of a founder the business
@@ -264,7 +264,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                                         update({ founders });
                                     },
                                     label: amountLabel,
-                                    placeholder: currency || "Amount",
+                                    placeholder: "Amount",
                                     money: (amount) => moneyText(String(amount), currency)
                                 }}
                             />

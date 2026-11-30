@@ -70,8 +70,8 @@ Typical cases: a software subscription billed in US dollars to a UK founder, a s
 
 **Remove the currency field and the list of currencies (way A).** Every amount in the app is in the organisation's currency, set by the Legal Entity's Country and shown, never chosen:
 
-1. **The currency's symbol stands next to every amount** (owner, 2026-11-29 19:03 UTC+2: "Also place next to the cost/price or salary the relative currency symbol"): the organisation's symbol (£, €, $, CA$, A$, NZ$; `currencyMark`, the shared `CurrencyMark`) as plain text right after the amount box of the cost row's Price, of a Deposit, of a card's extras and of a money Metric's Unit; a screen reader hears the code. The Salary, a legal expense's Cost and a founder's Capital already name it beside their label ("Salary (£)", `labelWithCurrency`), and keep it there. The cost row becomes `[Qty] [Price] £ ... [Frequency]`: the currency picker goes, and the Frequency takes the room it leaves.
-2. **A money Metric** of the Strategic Period shows the organisation's currency in its Unit, with no picker.
+1. **The currency's symbol stands in the label of every money field** (owner, 2026-11-29 19:03 UTC+2: "Also place next to the cost/price or salary the relative currency symbol"; one way for every field (owner, 2026-11-30 07:16 UTC+2: "Use the currency symbol. Generally keep consistency on presenting similar fields", then "In the label")): the organisation's symbol (£, €, $, CA$, A$, NZ$; `currencyMark`) after the label, "Price (£)", "Deposit (£)", "Salary (£)", "Capitalisation limit (£)", and in a money column's heading, "Cost (£)" (`labelWithCurrency`); a screen reader hears the code, "Price (GBP)" (`nameWithCurrency`). The code itself is never shown, in a label, a heading or a placeholder. The cost row becomes `[Qty] [Price (£)] [Frequency]`: the currency picker goes, and the Frequency takes the room it leaves.
+2. **A money Metric** of the Strategic Period shows the organisation's currency in its Unit's label, "Unit (£)", with no picker.
 3. **The "i" of Price** gains one point: "A cost paid in another currency: type what it comes to in [pounds], as your bank shows it." (Interface 9, wording for the owner.)
 4. **The Channel Fee Table's** row currency follows the row's country, so a fixed fee is no longer left out for being foreign.
 5. **The rule "Other currency: not counted"** goes, with `CurrencyPicker`, `CURRENCY_CODES` and `CURRENCY_SEARCH_ALIASES`; Records 2 **A7** and **I9** are closed by it.
@@ -84,6 +84,8 @@ Typical cases: a software subscription billed in US dollars to a UK founder, a s
 ## 7. What the owner decided
 
 Applied (owner, 2026-11-29 21:11 UTC+2: "Currencies -yes apply the changes"): section 6, items 1 to 5; saved answers with another currency counted in the organisation's currency (item 6, without a Review item).
+
+Then one way for every money field (owner, 2026-11-30 07:16 UTC+2: "Use the currency symbol. Generally keep consistency on presenting similar fields", then "In the label"): the symbol in the label, never after the box and never the code (item 1).
 
 ## 8. Sources
 

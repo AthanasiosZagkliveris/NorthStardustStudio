@@ -1137,37 +1137,29 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
-/* ---- THE COST ROW: the currency as small as its code, the Frequency taking the room it leaves ----
-   The currency keeps its left edge (--cost-x) and is only as wide as its three letters and the arrow; the Frequency starts one gap after it and runs to the content's right
-   edge. Every option of the Frequency list is one line. */
+/* ---- THE COST ROW: the Frequency taking the room the Price leaves ----
+   The Frequency starts at the side pickers' left edge (--cost-x) and runs to the content's right edge. Every option of the Frequency list is one line.
+   (The currency is in the Price's label, Research 15.) */
 .business-capability-cost-row {
 
-    grid-template-columns: calc(var(--cost-x) - var(--space-cell)) var(--space-cell) max-content var(--space-cell) minmax(0, 1fr);
+    grid-template-columns: calc(var(--cost-x) - var(--space-cell)) var(--space-cell) minmax(0, 1fr);
 
 }
 
 .business-capability-cost-grid-quantity .business-capability-cost-row {
 
-    grid-template-columns: var(--qty-w) var(--space-cell) calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)) var(--space-cell) max-content var(--space-cell) minmax(0, 1fr);
+    grid-template-columns: var(--qty-w) var(--space-cell) calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)) var(--space-cell) minmax(0, 1fr);
 
 }
 
-.business-capability-cost-row > .business-foundation-field:nth-child(3):not(.business-capability-cost-currency) {
+.business-capability-cost-row > .business-capability-cost-frequency {
 
-    grid-column: 5;
     justify-self: stretch;
 
 }
 
-.business-capability-cost-grid-quantity .business-capability-cost-row > .business-foundation-field:nth-child(4) {
-
-    grid-column: 7;
-    justify-self: stretch;
-
-}
-
-.business-capability-cost-row > .business-foundation-field:is(:nth-child(3), :nth-child(4)):not(.business-capability-cost-currency) .option-picker,
-.business-capability-cost-row > .business-foundation-field:is(:nth-child(3), :nth-child(4)):not(.business-capability-cost-currency) .option-picker .option-picker-trigger.interview-input {
+.business-capability-cost-row > .business-capability-cost-frequency .option-picker,
+.business-capability-cost-row > .business-capability-cost-frequency .option-picker .option-picker-trigger.interview-input {
 
     display: grid;
 
@@ -1295,12 +1287,6 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 .section-tiles-completed[data-squeezed] .section-tile-links-layer {
 
     display: none;
-
-}
-
-.business-capability-cost-row > .business-capability-cost-currency {
-
-    justify-self: start;
 
 }
 
@@ -2739,23 +2725,18 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (With a Qty: Qty, then the Price at the width it has without one, the rest of the row empty; the Frequency under them, across the row. The currency is in the Price's label.) */
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid-quantity .business-capability-cost-row {
 
-        grid-template-columns: var(--qty-w) var(--space-cell) calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)) var(--space-cell) minmax(0, 1fr);
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-capability-cost-currency {
-
-        justify-self: start;
+        grid-template-columns: var(--qty-w) var(--space-cell) minmax(0, var(--control-code, 128px)) minmax(0, 1fr);
 
     }
 
     /* (Without a quantity, the Price beside its label as the card's other rows (round 11, "Fix properly the alignment"): its label in the label column, its
-       figure from the controls' x, the currency 12px after it.) */
+       figure from the controls' x.) */
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row {
 
-        grid-template-columns: var(--card-label-col) minmax(0, var(--control-code, 128px)) max-content;
+        grid-template-columns: var(--card-label-col) minmax(0, var(--control-code, 128px));
         column-gap: var(--side-label-gap, 12px);
         align-items: center;
 
@@ -2784,15 +2765,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid:not(.business-capability-cost-grid-quantity) .business-capability-cost-row > .business-capability-cost-currency {
-
-        grid-column: 3;
-        grid-row: 1;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:nth-child(3):not(.business-capability-cost-currency),
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid-quantity .business-capability-cost-row > .business-foundation-field:nth-child(4) {
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-capability-cost-frequency {
 
         grid-column: 1 / -1;
         justify-self: stretch;

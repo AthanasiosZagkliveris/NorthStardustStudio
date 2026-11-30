@@ -540,7 +540,7 @@
 
 }
 
-/* THE CURRENCY BESIDE AN AMOUNT (`CurrencyMark`: the cost row's Price, a Deposit, a card's extras, a money Metric): the organisation's symbol, plain text. */
+/* THE WORDS BESIDE AN EXTRA'S AMOUNT ("per month", "a pallet", "units"), plain text. (A money field's currency is in its label, "Price (£)", Research 15.) */
 .business-capability-deposit-currency {
 
     flex: 0 0 auto;

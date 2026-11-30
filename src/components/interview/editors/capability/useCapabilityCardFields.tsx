@@ -1,3 +1,4 @@
+import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
@@ -8,7 +9,6 @@ import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: HSE40, the Health and Safety Executive's guide to the Employers' Liability (Compulsory Insurance) Act 1969."];
-import CurrencyMark from "../../fields/CurrencyMark.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import FoldList from "../../fields/FoldList.tsx";
@@ -55,7 +55,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         onNext: (next: BusinessCostValue) => void,
         /** A resource's Quantity: any count but 1 makes this the price of one. */
         quantity = "",
-        /** A resource's Qty field (and the note under the row), set on the Price's row: Qty | Price | currency | Frequency. */
+        /** A resource's Qty field (and the note under the row), set on the Price's row: Qty | Price | Frequency. */
         quantityField?: { field: ReactNode; note?: ReactNode },
         /**
          * A partner's card: the two columns fill the card, and what is
@@ -111,9 +111,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
             ? Math.round(unitPrice * count * 100) / 100
             : null;
         return (
-            /* ONE ROW (business-capability-cost-row): [Qty] [Price .......] [currency] ... [Frequency], labels above Qty, Price and
-               Frequency. The currency's left edge is the side-label pickers' (Status's, Responsible's); the Frequency's right edge is the
-               name cell's; the Price takes what is left, 12px from the Qty and 12px from the currency. Under 358px of content the
+            /* ONE ROW (business-capability-cost-row): [Qty] [Price .......] [Frequency], labels above Qty, Price (£) and
+               Frequency. The Frequency's left edge is the side-label pickers' (Status's, Responsible's) and its right edge the
+               name cell's; the Price takes what is left, 12px from the Qty and 12px from the Frequency. Under 358px of content the
                Frequency goes under the row (business-capability-costs). */
             <div className="business-capability-costs">
             <div className={"business-capability-cost-grid" +
@@ -124,11 +124,11 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                     {quantityField?.field}
 
-                    <BusinessField label="Price">
-                        {/* A number and nothing else: the currency is beside it, and "per month" is Frequency. */}
+                    <BusinessField label={labelWithCurrency("Price", organisationCurrency)}>
+                        {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
                         <NumberCell
                             
-                            aria-label={what + " price"}
+                            aria-label={nameWithCurrency(what + " price", organisationCurrency)}
                             disabled={disabled}
                             value={cost.price}
                             onChange={(event) => onNext({
@@ -137,12 +137,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         />
                     </BusinessField>
 
-                    <div className="business-capability-cost-currency">
-                        <CurrencyMark code={organisationCurrency} />
-                    </div>
-
                     {!(soleFrequency && soleFrequency.id === "one-time") && (
-                        <BusinessField label="Frequency">
+                        <BusinessField label="Frequency" className="business-capability-cost-frequency">
                             {(() => {
                                 const picker = soleFrequency
                                     ? <span className="business-capability-static-value" title={soleFrequency.label}>{soleFrequency.label}</span>
@@ -605,14 +601,14 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /* ---------- 2. Deposit ---------- */
 
     /**
-     * An optional Deposit on a bought Premises card, as it was on the Workspace form: its tick, then the amount box and the card's currency as plain text
+     * An optional Deposit on a bought Premises card, as it was on the Workspace form: its tick, then the amount box, the card's currency in its label, "Deposit (£)"
      * (taken from the Price). One-time; an asset, never a cost (the Financial Foundation gathers it as an Establishment Deposit line). The landlord's own
      * extras come with the extras of the cards.
      */
     function depositField(slot: BusinessResourceSlotValue, onSlot: (patch: Partial<BusinessResourceSlotValue>) => void) {
         return (
             <OptionalField
-                label="Deposit"
+                label={labelWithCurrency("Deposit", organisationCurrency)}
                 filled={slot.deposit.trim() !== ""}
                 onClear={() => onSlot({ deposit: "" })}
                 disabled={disabled}
@@ -620,14 +616,13 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 <div className="business-capability-deposit-row">
                     <NumberCell
                         
-                        aria-label="Workspace deposit"
+                        aria-label={nameWithCurrency("Workspace deposit", organisationCurrency)}
                         disabled={disabled}
                         value={slot.deposit}
                         onChange={(event) => onSlot({
                             deposit: limitedNumberText(event.target.value, slot.deposit, NUMBER_LIMITS.money)
                         })}
                     />
-                    <CurrencyMark code={organisationCurrency} />
                 </div>
             </OptionalField>
         );
@@ -684,7 +679,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /* ---------- 2. Extras ---------- */
 
     /**
-     * THE EXTRAS of a card, one row each, all optional: the tick, then the figure (money in the card's currency, a percent, or a quantity) and, as plain text
+     * THE EXTRAS of a card, one row each, all optional: the tick, then the figure (money in the card's currency, named in the label, a percent, or a quantity) and, as plain text
      * beside it, how it is counted. Unticking clears the figure. Only a figure typed is kept.
      */
     function extrasFields(
@@ -708,7 +703,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 // (A FIELD ON ONE ROW, ITS CELL AT ITS STEP: the tick and its words, the cell, the unit; layout rules section 8; owner, 2026-11-19 13:34 UTC+2.)
                 <OptionalField
                     key={key}
-                    label={definition.label}
+                    label={definition.kind === "money" ? labelWithCurrency(definition.label, currency) : definition.label}
                     inline
                     filled={value !== ""}
                     onClear={() => onNext(Object.fromEntries(Object.entries(extras).filter(([name]) => name !== key)) as BusinessExtrasValue)}
@@ -718,7 +713,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         <NumberCell
                             inputMode={definition.kind === "quantity" ? "numeric" : "decimal"}
                             data-size={numberStep(definition.kind === "percent" ? NUMBER_LIMITS.percent : definition.kind === "quantity" ? { max: 9_999_999, decimals: 0 } : NUMBER_LIMITS.moneyExtra)}
-                            aria-label={what + " " + definition.label.toLowerCase()}
+                            aria-label={definition.kind === "money" ? nameWithCurrency(what + " " + definition.label.toLowerCase(), currency) : what + " " + definition.label.toLowerCase()}
                             disabled={disabled}
                             value={value}
                             onChange={(event) => {
@@ -728,9 +723,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 onNext({ ...extras, [key]: next });
                             }}
                         />
-                        {definition.kind === "money"
-                            ? <CurrencyMark code={currency} after={suffix} />
-                            : <span className="business-capability-deposit-currency">{suffix}</span>}
+                        <span className="business-capability-deposit-currency">{suffix}</span>
                     </div>
                 </OptionalField>
             );
