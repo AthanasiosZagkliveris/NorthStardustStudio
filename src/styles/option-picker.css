@@ -321,3 +321,31 @@
     color: var(--text-default);
 
 }
+
+/* (An option with short words (OptionPicker's shortOption; owner, 2026-11-30 07:22 UTC+2, phone round 13): its full words on one line in the list's width;
+   where they do not fit, the short words alone, ended with "…" where they still do not.) */
+.option-picker-option-full,
+.option-picker-option-short {
+
+    display: block;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+}
+
+.option-picker-option-short,
+.option-picker-option[data-short] > .option-picker-option-full {
+
+    display: none;
+
+}
+
+.option-picker-option[data-short] > .option-picker-option-short {
+
+    display: block;
+
+}

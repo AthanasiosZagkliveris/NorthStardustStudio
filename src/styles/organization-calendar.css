@@ -1532,8 +1532,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
     }
 
     :root .org-calendar-content-main > .org-calendar-month-nav {
-
-        grid-column: 1;
         grid-row: 1;
 
         margin: 0;
@@ -1541,6 +1539,75 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
     }
 
     :root .org-calendar-content-main .org-calendar-funnel-summary {
+
+        display: none;
+
+    }
+
+}
+
+/* (THE CALENDAR'S HEAD ON AN UPRIGHT PHONE (owner, 2026-11-30 07:10 UTC+2, phone round 13: "Place the folding arrow of the calendar at the left side"; "Place
+   the filter button, where the folded arrow is now"; "Fix the filter drop down card"; "Place the month in the centre"): the arrow that folds the Calendar at
+   the head's left, the title in the middle, the funnel at the head's right on the title's line; the month and its arrows centred on the calendar's width; the
+   funnel's card opens under the funnel, as wide as the screen leaves (16px each side), its words on their lines.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .org-calendar-side > .notepad-head > .notepad-title {
+
+        grid-column: 2;
+        grid-row: 1;
+
+    }
+
+    :root .org-calendar-side > .notepad-head > .notepad-close {
+
+        grid-column: 1;
+        grid-row: 1;
+
+        justify-self: start;
+
+    }
+
+    :root .org-calendar-content-main > .org-calendar-funnel {
+
+        position: absolute;
+        top: calc(16px + var(--press-area, 44px) / 2 - 16px);
+        right: 16px;
+        z-index: 30;
+
+    }
+
+    :root .org-calendar-content-main > .org-calendar-month-nav {
+
+        grid-column: 1 / -1;
+
+        justify-content: center;
+
+    }
+
+    :root .org-calendar-content-main .org-calendar-funnel-panel {
+
+        left: auto;
+        right: 0;
+
+        width: calc(100vw - 32px);
+
+    }
+
+}
+
+/* (ONE CALENDAR ON AN UPRIGHT PHONE (owner, 2026-11-30 07:13 UTC+2, phone round 13: "Check The calendar's lay out to be the same"): the Calendar opened over a
+   System's page and "Your Calendar" over the Organisations are drawn alike -- the head at its own height (the page's title rule, which it meets on a wide
+   screen, is under it here), and nothing of the page over it: the page's footer band, its rail of dots and its scroll marker wait while it is open.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .org-calendar-side > .notepad-head {
+
+        height: auto !important;
+
+    }
+
+    body:has(.org-calendar-side) :is(.workspace-footer, .phone-scroll-marker, .bullet-rails) {
 
         display: none;
 

@@ -450,8 +450,10 @@
             const name = nameBox(head);
             // THE NUMBER INSIDE THE NAME CELL (layout rules, "Order number inside the name cell"): the number is drawn over the left of the name cell, spec.numberInName in; the cell starts where the body does.
             if (name && number.column.left >= name.left - tolerance && number.column.right <= name.right + tolerance) {
-                if (!rules.near(number.text.left - name.left, spec.numberInName, tolerance)) {
-                    fail("number inside the name cell", head, { number: number.text.left - name.left, expected: spec.numberInName });
+                // (A name that is words, not a cell -- a card made from an earlier answer --: its number on the labels' edge, 0 in; owner, 2026-11-30, round 13.)
+                const frameless = head.querySelector(":scope > .strategy-name-static") !== null;
+                if (!rules.near(number.text.left - name.left, frameless ? 0 : spec.numberInName, tolerance)) {
+                    fail("number inside the name cell", head, { number: number.text.left - name.left, expected: frameless ? 0 : spec.numberInName });
                 }
                 if (body !== null && !rules.near(name.left, body, tolerance)) {
                     fail("name cell left = body-left", head, { name: name.left, body });

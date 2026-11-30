@@ -1233,6 +1233,26 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 }
 
+/* (ON AN UPRIGHT PHONE, THE TYPE OVER ITS CELL (owner, 2026-11-30 07:18 UTC+2, phone round 13, the ICO registration card: "Check for alignments!!"): the Type
+   stands over its drop-down as Reference or Number and Notes stand over theirs, so every control of the card starts on the card's left edge, under the name
+   cell, and ends at the name cell's right edge.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .floating-card-body .legal-entity-grid-requirement > .legal-entity-field.legal-entity-field-side {
+
+        grid-template-columns: minmax(0, 1fr) !important;
+
+    }
+
+    :root .floating-card-body .legal-entity-grid-requirement > .legal-entity-field.legal-entity-field-side > * {
+
+        grid-column: 1 !important;
+        grid-row: auto !important;
+
+    }
+
+}
+
 @container cost-fields (max-width: 599.98px) {
 
     .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > :not(:first-child) {
@@ -1416,5 +1436,22 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         padding-inline: 0;
 
     }
+
+}
+
+/* (A CARD'S NAME WITHOUT A CELL STARTS ON THE LABELS' EDGE (owner, 2026-11-30 07:22 UTC+2, phone round 13, an expense made from a requirement, "2. ICO
+   registration": "Fix the alignment"): where the name is words, not a cell (a card made from an earlier answer), its number stands on the card's left edge,
+   with the labels under it, and its words 28px after the number -- the 10px that set the number inside a cell's frame is for a cell alone.) */
+:is(.card-box-open > .business-capability-slot, .card-box-open > .business-capability-slot > .business-capability-frozen) > .strategy-box-head:has(> .strategy-name-static) > .strategy-box-number,
+:root:root .legal-entity-card > .legal-entity-card-head:has(> .strategy-name-static) > .legal-entity-card-number {
+
+    padding-left: 0;
+
+}
+
+:is(.card-box-open > .business-capability-slot, .card-box-open > .business-capability-slot > .business-capability-frozen) > .strategy-box-head > .strategy-name-static,
+:root:root .legal-entity-card > .legal-entity-card-head > .strategy-name-static {
+
+    padding-left: 28px;
 
 }
