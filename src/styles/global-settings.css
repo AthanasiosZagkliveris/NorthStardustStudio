@@ -379,7 +379,6 @@
 }
 
 .settings-page .settings-fee-table col.settings-col-channel{ width:200px; }
-.settings-page .settings-fee-table col.settings-col-figure{ width:130px; }
 .settings-page .settings-fee-table col.settings-col-note{ width:auto; }
 
 .settings-page .settings-fee-table :is(th, td){
@@ -974,3 +973,32 @@
     }
 
 }
+
+/* (A SETTING'S LABEL ON TWO LINES KEEPS ITS LAST WORD BESIDE THE ONE BEFORE IT (owner, 2026-11-30, round 16): its words flow as a line of text, the last word and
+   its "i" (LabelWords' tail) after them on the same line -- as a flex row the tail stood at the label's far right, "(%)" apart from its words. Every screen.) */
+:root .settings-page .settings-label:has(> .label-tail) {
+
+    display: block;
+
+}
+
+:root .settings-page .settings-label > .label-tail {
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-6, 6px);
+
+    vertical-align: baseline;
+
+}
+
+/* (The Channel Fee Table's figures under their right-aligned headings, at the column's right edge; the headings on one line.) */
+.settings-page .settings-fee-table td.settings-number-column > * {
+
+    margin-left: auto;
+
+}
+
+.settings-page .settings-fee-table col.settings-col-figure { width: 150px; }
+
+.settings-page .settings-fee-table thead th { white-space: nowrap; }
