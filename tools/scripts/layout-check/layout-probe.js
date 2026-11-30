@@ -3218,6 +3218,20 @@
             }
         }
 
+        // A2. A DIALOG'S TITLE BAND REACHES ITS TOP EDGE (owner, 2026-11-30 23:35 UTC+2, "This is how titles top coloured band should be", the Colours dialog): the
+        //     dialog's scrolling body starts at the dialog's top, so the band carried up over the room above the title is not cut, leaving a pale strip.
+        for (const dialog of [...document.querySelectorAll(".section-tile-dialog")].filter(visible)) {
+            const head = dialog.querySelector(".column-tile-content > .business-engagement-section-head:first-child");
+            const body = dialog.querySelector(":scope > .section-tile-dialog-body");
+            if (!head || !body || !visible(head) || getComputedStyle(head).getPropertyValue("--title-band").trim() === "" || getComputedStyle(body).overflowY === "visible") {
+                continue;
+            }
+            const strip = rect(body).top - (rect(dialog).top + dialog.clientTop);
+            if (strip > 1) {
+                fail("a dialog's title band reaches its top edge", dialog, { strip });
+            }
+        }
+
         // B. A card or dialog ends in its last band's colour: the lowest band of see-through tint (a band is as wide as the card or half of it) runs to the
         //    card's end, or the card paints its end in that colour (data-end-ground, cardEndGround.ts). Measured from the colours drawn, not from a list of
         //    band classes, so a band the end-colour helper does not know is caught.

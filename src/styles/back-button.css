@@ -387,7 +387,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     /* (The dialog's scrolling body reaches the dialog's top edge, so the band carried up over the 12px above the title is not cut off by it: a pale strip stood
        over the title (owner, 2026-11-30 20:31 UTC+2, round 15: "Check the colours, and gaps in the dialogue cards!").) */
-    :root .section-tile-dialog > .section-tile-dialog-body:has(> .column-tile-content > .business-engagement-section-head:first-child) {
+    :root .section-tile-dialog > .section-tile-dialog-body:has(.column-tile-content > .business-engagement-section-head:first-child) {
 
         margin-top: calc(-1 * var(--gap-12));
         padding-top: var(--gap-12);
