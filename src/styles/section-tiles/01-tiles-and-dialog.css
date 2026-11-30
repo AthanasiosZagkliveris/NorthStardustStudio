@@ -1154,3 +1154,23 @@
     border-radius: calc(var(--radius-lg) - 1px);
 
 }
+
+/* (The line between a two-column dialog's columns runs up through the title band to the dialog's top edge (owner, 2026-12-01 01:43 UTC+2: "at the middle of
+   the card there is a light small line"): it began at the titles, and over them the 12px of band between the two columns' heads showed the ground.) */
+:root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair::before {
+
+    top: calc(-1 * var(--gap-12));
+
+}
+
+/* (And the two columns' title bands meet under that line: each reaches half a pixel further, so no sliver of the ground shows between them at a fractional
+   column edge.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
+
+    }
+
+}
