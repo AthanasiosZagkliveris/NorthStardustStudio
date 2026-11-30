@@ -367,6 +367,15 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (A section's double rule is a line between two sections: the first section under the title band starts at once under it, with no rule of its own (the
+       Funding card's pale strip and double line under its title; owner, 2026-11-30 22:16 UTC+2, round 16). Fields under the title keep their 12px (the
+       Strategic Period's Start, End and Roadmap).) */
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
+
+        display: none;
+
+    }
+
     :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child {
 
         margin-inline: calc(-1 * var(--gap-12));
@@ -386,7 +395,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     /* (Its first band at once under it, as on a phone: the 12px under the title are the band's own.) */
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body, .floating-card-body, .business-foundation-description, .legal-entity-grid, .strategy-period-head, .column-tile-content) {
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
 
         margin-top: calc(-1 * var(--gap-12));
 
