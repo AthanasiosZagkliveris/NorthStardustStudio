@@ -853,3 +853,27 @@
     }
 
 }
+
+/* (THE TABS STAY IN PLACE (owner, 2026-11-30 07:41 UTC+2, phone round 13: "Fix the tabs, the should stay in place"): they start where they stick, on the
+   title's rule, so scrolling the document never moves them.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .workbook .workbook-section .tab-list {
+
+        margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+    :root .workbook .workbook-section[data-size="small"] .tab-list {
+
+        margin-top: calc(-1 * var(--gap-12) * 18 / 14);
+
+    }
+
+    :root .workbook .workbook-section[data-size="large"] .tab-list {
+
+        margin-top: calc(-1 * var(--gap-12) * 18 / 24);
+
+    }
+
+}

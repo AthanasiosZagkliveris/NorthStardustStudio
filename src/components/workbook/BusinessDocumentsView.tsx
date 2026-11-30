@@ -244,7 +244,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
 
                 {/* ONE PAGE WITH ITS TABS (owner, 2026-11-10, 18:27: "Connect the tags with the content as a solid page with page tags"): the chosen document is
                     drawn on one sheet under the tabs, the chosen tab opening into it; the Plan's own sheet is that page. */}
-                <div className="business-documents-page" data-first-tab={documentId === GROUP_TABS[group][0].id ? "" : undefined} role="tabpanel" aria-label={TAB_NAME(documentId)}>
+                <div className="business-documents-page" data-first-tab={documentId === GROUP_TABS[group][0].id ? "" : undefined} data-last-tab={documentId === GROUP_TABS[group][GROUP_TABS[group].length - 1].id ? "" : undefined} role="tabpanel" aria-label={TAB_NAME(documentId)}>
 
                 {documentId === "canvas" && (
                     <div className="business-canvas-head">
