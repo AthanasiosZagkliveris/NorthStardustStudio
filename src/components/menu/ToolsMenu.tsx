@@ -193,13 +193,14 @@ export default function ToolsMenu({ organizationOpen, focusable, userCalendar = 
                     {!organizationOpen && userCalendar && <MenuOption aria-label="Calendar" onClick={run(openCalendar)}>{row(ICONS.calendar, "Calendar")}</MenuOption>}
                     {organizationOpen && (
                         <>
-                            <MenuOption aria-label="Search" aria-keyshortcuts={keyShortcuts("k")} onClick={run(openSearch)}>{row(ICONS.search, "Search")}<span className="tools-menu-hint">{keyLabel("k")}</span></MenuOption>
+                            {/* (The shortcut in the tooltip alone, never printed on the row: owner, 2026-11-30 22:19 UTC+2, round 16, "Remove the short cuts from the drop down cells. They should exist, only on the tooltips!") */}
+                            <MenuOption aria-label="Search" aria-keyshortcuts={keyShortcuts("k")} title={"Search (" + keyLabel("k") + ")"} onClick={run(openSearch)}>{row(ICONS.search, "Search")}</MenuOption>
                             <MenuOption aria-label={"Notes, " + notes.length + (notes.length === 1 ? " note" : " notes")} onClick={run(() => NotepadService.toggle())}>
                                 {row(ICONS.notes, "Notes")}{notes.length > 0 && <span className="tools-menu-hint">{notes.length}</span>}
                             </MenuOption>
                             <MenuOption aria-label="Calendar" onClick={run(openCalendar)}>{row(ICONS.calendar, "Calendar")}</MenuOption>
                             {focusable && <MenuOption aria-label="Focus" onClick={run(() => FocusModeService.set(true))}>{row(<FocusIcon />, "Focus")}</MenuOption>}
-                            <MenuOption aria-label="Settings" aria-keyshortcuts={keyShortcuts(",")} chosen={location.pathname === "/settings"} onClick={run(() => openSettings(navigate, location))}>{row(ICONS.settings, "Settings")}<span className="tools-menu-hint">{keyLabel(",")}</span></MenuOption>
+                            <MenuOption aria-label="Settings" aria-keyshortcuts={keyShortcuts(",")} title={"Settings (" + keyLabel(",") + ")"} chosen={location.pathname === "/settings"} onClick={run(() => openSettings(navigate, location))}>{row(ICONS.settings, "Settings")}</MenuOption>
                         </>
                     )}
                     <div className="tools-menu-appearance" onMouseEnter={() => openSide(false)} onMouseLeave={() => setSide(false)}>

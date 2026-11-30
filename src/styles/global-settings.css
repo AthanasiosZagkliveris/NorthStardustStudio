@@ -368,17 +368,25 @@
 }
 
 /* The Channel Fee Table: fixed columns, the figures' headings right-aligned over their cells, the cells at the same right edge. */
+/* (Round 16, owner, 2026-11-30 22:18 UTC+2: "There is space to make the notes cell larger. Align to the top edge instead of the middle. Find some better, simpler and
+   smaller wording for the labels"): the table the page's width, the Note taking what the other columns leave; every cell from its row's top edge.) */
 .settings-page .settings-fee-table{
 
-    width:max-content;
+    width:100%;
 
     table-layout:fixed;
 
 }
 
 .settings-page .settings-fee-table col.settings-col-channel{ width:200px; }
-.settings-page .settings-fee-table col.settings-col-figure{ width:150px; }
-.settings-page .settings-fee-table col.settings-col-note{ width:240px; }
+.settings-page .settings-fee-table col.settings-col-figure{ width:130px; }
+.settings-page .settings-fee-table col.settings-col-note{ width:auto; }
+
+.settings-page .settings-fee-table :is(th, td){
+
+    vertical-align:top;
+
+}
 
 .settings-page .settings-fee-table th.settings-number-column,
 .settings-page .settings-fee-table td.settings-number-column{
