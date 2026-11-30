@@ -1145,3 +1145,12 @@
     grid-auto-rows: 1fr;
 
 }
+
+/* (A DIALOG'S BODY KEEPS THE DIALOG'S ROUND CORNERS (owner, 2026-12-01 01:36 UTC+2: "At the card's corners, I can see some small edges"): the scrolling
+   body, which carries the title band up to the dialog's top edge, is rounded as the dialog is, inside its 1px border, so neither the band nor a band at the
+   foot shows a square corner past the dialog's curve.) */
+.section-tile-dialog > .section-tile-dialog-body {
+
+    border-radius: calc(var(--radius-lg) - 1px);
+
+}
