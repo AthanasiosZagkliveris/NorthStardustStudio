@@ -43,17 +43,9 @@ export default function SectionTiles({
 
     trailing,
 
-    steps,
-
     cardsOnly = false
 
 }: {
-
-    /**
-     * The tiles a dialog's arrows and rail step through, where they are more than the tiles drawn here: the Strategic Period's Roadmap and its Themes stand in two
-     * groups, and each one's dialog steps through all of them (owner, 2026-11-30, round 14: the Roadmap "does not even have a rail system to move me to other cards").
-     */
-    steps?: readonly SectionTile[];
 
     /** No tiles are drawn: only their dialogs and floating cards, called for from elsewhere (a legal card on 3. Infrastructure & Capability). */
     cardsOnly?: boolean;
@@ -319,7 +311,7 @@ export default function SectionTiles({
         };
     }, [big, bigRows, across]);
 
-    const open = tiles.find(tile => tile.id === openId) ?? steps?.find(tile => tile.id === openId) ?? null;
+    const open = tiles.find(tile => tile.id === openId) ?? null;
     const openRef = useRef(open);
     openRef.current = open;
 
@@ -486,7 +478,7 @@ export default function SectionTiles({
         }
     }, [floating]);
 
-    const floatingTile = floating ? tiles.find(tile => tile.id === floating.tileId) ?? steps?.find(tile => tile.id === floating.tileId) ?? null : null;
+    const floatingTile = floating ? tiles.find(tile => tile.id === floating.tileId) ?? null : null;
     const floatingCard = floating && floatingTile?.cardFor ? floatingTile.cardFor(floating.id) : null;
 
     // The button last pressed, kept so that a card opened from a dialog's box knows which box it was.
@@ -602,7 +594,7 @@ export default function SectionTiles({
     };
     const floatingItems = siblingCards.map((id, at) => ({ id, missing: !!shownIncomplete?.has(id) || !!shownIncomplete?.has(id.replace(/^founder-/, "")), label: cardName(id) || cardName(id.replace(/^founder-/, "")) || lineAt(at) || (floatingTile?.groupFor?.(id) ?? floatingTile?.group ?? floatingTile?.title ?? "") }));
     const floatingAt = floating ? siblingCards.findIndex(item => item === floating.id || item === "founder-" + floating.id) : -1;
-    const steppable = (steps ?? tiles).filter(tile => !(cardsFloatOnly(tile) && !tile.view && tile.holds && tile.holds.length === 0 && tile.add) && !tile.direct);
+    const steppable = tiles.filter(tile => !(cardsFloatOnly(tile) && !tile.view && tile.holds && tile.holds.length === 0 && tile.add) && !tile.direct);
     const goDialog = (next: SectionTile) => {
         const from = opener.current ?? document.body;
         setOpenId(null);

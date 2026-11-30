@@ -60,7 +60,9 @@ export function paintCardEnd(card: HTMLElement): void {
     // the room under its last band, so every band counts, as the layout check measures them (owner, 2026-11-26: "the floated and dialoge cards, should be full
     // size long").)
     const wide = [...card.querySelectorAll<HTMLElement>("div, section")].filter(band => {
-        if (band.closest(".section-tile, .floating-card-caption")) {
+        // (Nor a layer's title band (--title-band, back-button.css): it is the card's head, never its last band -- a dialog of tiles under its title took the
+        // title's colour down to its end, a pale strip left at its top (owner, 2026-11-30 20:31 UTC+2, round 15: "Check the colours, and gaps in the dialogue cards!").)
+        if (band.closest(".section-tile, .floating-card-caption") || getComputedStyle(band).getPropertyValue("--title-band").trim() !== "") {
             return false;
         }
         const colour = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;

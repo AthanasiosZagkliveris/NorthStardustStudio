@@ -96,28 +96,28 @@ export default function FinancialPlanSettings({
             {row(
                 "Income Tax",
                 ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant."],
-                <>
-                    <OptionPicker
-                        label="Income tax"
-                        placeholder="Select"
-                        options={INCOME_TAX_BASES.map(entry => entry.label)}
-                        value={INCOME_TAX_BASES.find(entry => entry.id === value.incomeTax)?.label ?? ""}
-                        onChange={(next) => update({ incomeTax: INCOME_TAX_BASES.find(entry => entry.label === next)?.id ?? "" })}
-                    />
-                    {value.incomeTax === "rate" && (
-                        <>
-                            <NumberCell
-                                inputMode={numberInputMode(NUMBER_LIMITS.percent)}
-                                className="settings-number settings-percent"
-                                aria-label="Tax rate (%)"
-                                placeholder="25"
-                                value={value.incomeTaxRate}
-                                onChange={(event) => update({ incomeTaxRate: limitedNumberText(event.target.value, value.incomeTaxRate, NUMBER_LIMITS.percent) })}
-                            />
-                            <span className="settings-unit">%</span>
-                        </>
-                    )}
-                </>
+                <OptionPicker
+                    label="Income tax"
+                    placeholder="Select"
+                    options={INCOME_TAX_BASES.map(entry => entry.label)}
+                    value={INCOME_TAX_BASES.find(entry => entry.id === value.incomeTax)?.label ?? ""}
+                    onChange={(next) => update({ incomeTax: INCOME_TAX_BASES.find(entry => entry.label === next)?.id ?? "" })}
+                />
+            )}
+
+            {/* (THE RATE A ROW OF ITS OWN, ITS UNIT IN ITS LABEL, its figure on the page's figure column, as every other figure of the page (owner, 2026-11-30 20:49
+                UTC+2, round 15: "check the settings page thoroughly; make sure it is consistent").) */}
+            {value.incomeTax === "rate" && row(
+                "Tax rate (%)",
+                ["The share of the profit paid as income tax each year: for a company, the corporate rate of its country."],
+                <NumberCell
+                    inputMode={numberInputMode(NUMBER_LIMITS.percent)}
+                    className="settings-number settings-percent"
+                    aria-label="Tax rate (%)"
+                    placeholder="25"
+                    value={value.incomeTaxRate}
+                    onChange={(event) => update({ incomeTaxRate: limitedNumberText(event.target.value, value.incomeTaxRate, NUMBER_LIMITS.percent) })}
+                />
             )}
 
         </>

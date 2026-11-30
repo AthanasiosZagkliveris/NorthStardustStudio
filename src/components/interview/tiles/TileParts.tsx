@@ -350,6 +350,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 const shift = parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0;
                 const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
                 tile.dataset.ownBand = String(own);
+                // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
+                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before").)
+                tile.toggleAttribute("data-title-alone", own * 2 >= tile.offsetHeight);
                 tile.style.setProperty("--tile-title-band", own + shift + "px");
                 askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
             }

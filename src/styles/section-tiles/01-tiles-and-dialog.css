@@ -1106,6 +1106,14 @@
 
 }
 
+/* (A tile that is its title alone -- the Roadmap, Inventory, Completed -- is one colour, its own, with no band and no line (TileParts, data-title-alone; owner,
+   2026-11-30 20:31 UTC+2, round 15).) */
+:root .section-tile[data-title-alone] {
+
+    background-image: none;
+
+}
+
 :root .section-tile .section-tile-title {
 
     border-bottom-color: transparent;

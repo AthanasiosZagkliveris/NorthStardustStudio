@@ -3226,7 +3226,8 @@
             const box = rect(layer);
             let lowest = null;
             for (const band of layer.querySelectorAll("div, section")) {
-                if (band.closest(".section-tile-dialog, .floating-card-body") !== layer || band.closest(".section-tile, .floating-card-caption") || !visible(band)) {
+                // (Nor a layer's title band (--title-band): the card's head, never its last band -- round 15, cardEndGround.ts.)
+                if (band.closest(".section-tile-dialog, .floating-card-body") !== layer || band.closest(".section-tile, .floating-card-caption") || !visible(band) || getComputedStyle(band).getPropertyValue("--title-band").trim() !== "") {
                     continue;
                 }
                 const colour = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;
