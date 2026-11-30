@@ -1657,66 +1657,82 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
 }
 
-/* (A RELATIONSHIP'S STAGES AS BLOCKS ON EVERY SCREEN (owner, 2026-11-30 07:36 to 07:38 UTC+2, phone round 13: "Place the Goals horizontally"; "Optimise the
+/* (A RELATIONSHIP'S STAGES AS BLOCKS ON A PHONE (owner, 2026-11-30 07:36 to 07:38 UTC+2, phone round 13: "Place the Goals horizontally"; "Optimise the
    layout"; "On the journey tables, check its style on the monitor, and adjust it to look similar to the mobile"): each stage one block, one part under the
    other -- its name (its channels under its arrow), "Goals" with its "i" over Get, Keep and Grow on one row, "Approach" with its "i" over its text --; the heads'
    row names the stages alone ("Journey Stage" and its "i"), the other two heads now standing in every block.) */
-:root:root .business-relationship-stage-row:not([data-head]) {
+@media (max-width: 600px) and (orientation: portrait) {
 
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--gap-6, 6px);
+    :root:root .business-relationship-stage-row:not([data-head]) {
 
-    background-image: none !important;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--gap-6, 6px);
+
+        background-image: none !important;
+
+    }
+
+    :root:root .business-relationship-stage-row:not([data-head]) > * {
+
+        grid-column: 1 !important;
+        grid-row: auto !important;
+
+        width: auto;
+        max-width: none;
+
+        border-inline: 0 !important;
+
+        background-image: none !important;
+
+    }
+
+    :root:root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
+
+        margin-top: var(--gap-6, 6px);
+
+    }
+
+    :root:root .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack {
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--gap-24);
+
+    }
+
+    :root:root .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack::before,
+    :root:root .business-relationship-stage-row:not([data-head])::after {
+
+        content: none;
+
+    }
+
+    :root:root .business-relationship-stage-row:not([data-head]) > .interview-input {
+
+        margin-top: 0;
+
+    }
+
+    :root:root .business-relationship-stage-row[data-head] > :not(:first-child) {
+
+        display: none;
+
+    }
 
 }
 
-:root:root .business-relationship-stage-row:not([data-head]) > * {
+/* (ON A WIDER SCREEN THE STAGES STAY A TABLE (owner, 2026-11-30 22:11 UTC+2, round 16: "For this card, the changes were for the mobile lay out"): its
+   column heads name Goals and Approach, so the blocks' own labels are not drawn there.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
 
-    grid-column: 1 !important;
-    grid-row: auto !important;
+    .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
 
-    width: auto;
-    max-width: none;
+        display: none;
 
-    border-inline: 0 !important;
-
-    background-image: none !important;
-
-}
-
-:root:root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
-
-    margin-top: var(--gap-6, 6px);
-
-}
-
-:root:root .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack {
-
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--gap-24);
-
-}
-
-:root:root .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack::before,
-:root:root .business-relationship-stage-row:not([data-head])::after {
-
-    content: none;
-
-}
-
-:root:root .business-relationship-stage-row:not([data-head]) > .interview-input {
-
-    margin-top: 0;
-
-}
-
-:root:root .business-relationship-stage-row[data-head] > :not(:first-child) {
-
-    display: none;
+    }
 
 }
 

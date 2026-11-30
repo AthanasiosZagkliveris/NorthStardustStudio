@@ -434,8 +434,19 @@ function alignTitleRows(grid: HTMLElement) {
     }
     // (Only a row of titles alone -- the phone's tiles, a dialog's small ones: a title over a list keeps its place, its list starting 12px under its line; the
     // layout check, round 14.)
-    const listShown = (tile: HTMLElement) => [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>(".section-tile-list")]
-        .some(list => list.getClientRects().length > 0 && getComputedStyle(list).visibility !== "hidden");
+    // (Anything drawn under the title -- a list, swatches, symbols, pictures; not the "+" -- keeps the title in its place: round 16, the Colours title stood on its
+    // swatches.)
+    const listShown = (tile: HTMLElement) => {
+        const title = tile.querySelector<HTMLElement>(":scope > .section-tile-title");
+        const foot = title ? title.getBoundingClientRect().bottom : tile.getBoundingClientRect().top;
+        return [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>("*")].some(part => {
+            if (part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0 || getComputedStyle(part).visibility === "hidden") {
+                return false;
+            }
+            const box = part.getBoundingClientRect();
+            return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
+        });
+    };
     for (const row of rows.values()) {
         const alone = !row.some(listShown);
         const highest = alone ? Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0)) : 0;

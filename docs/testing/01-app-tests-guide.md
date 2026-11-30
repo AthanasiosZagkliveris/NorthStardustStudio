@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,362 tests in 214 files (2,360 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,364 tests in 215 files (2,362 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -3130,7 +3130,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 14 files, 150 tests. They check how an Organisation is saved, read back and moved from older saves, and that the two example organisations (Lumen & Loom Studio and Quillfield Automation LLC) are complete and read the way the app reads them.
 
-### src/data/ (4 files, 38 tests)
+### src/data/ (5 files, 40 tests)
 
 #### betaQuestionnaire.test.ts (7)
 
@@ -3155,6 +3155,12 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **the Resources' symbols** (2)
   - names a category's file from its words
   - has a symbol for each of the nine categories, and none for a founder's own
+
+#### examples/examplesFollowAppOptions.test.ts (2)
+
+- **the examples follow the app's options** (2): each example organisation records only the journey stages a channel's category usually takes (round 16).
+  - lumen-and-loom-studio.json records only the journey stages a channel's category usually takes
+  - quillfield-automation-llc.json records only the journey stages a channel's category usually takes
 
 #### glossaryPlaces.test.tsx (26)
 

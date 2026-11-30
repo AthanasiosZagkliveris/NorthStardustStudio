@@ -138,7 +138,8 @@ export const BUSINESS_CHANNEL_CATEGORIES = [
         id: "in-person",
         label: "In Person",
         description: "Physical locations, meetings, events or activities where you interact directly with customers.",
-        stages: ["discovery", "evaluation", "delivery", "support"],
+        // (All five: a shop, a stall, a fair or a sales visit takes the order and the payment on the spot -- round 16, owner: "double check the options if they are correct or have gaps".)
+        stages: ALL_STAGES,
         channels: [
             { label: "Studio / Shop", description: "A physical location for visiting, browsing or receiving offerings." },
             { label: "Market / Pop-up", description: "A temporary physical selling or promotional presence." },
