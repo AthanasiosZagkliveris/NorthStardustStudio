@@ -2973,7 +2973,8 @@
             if (number && !numberInside && !rules.near(nameBox.left - rect(number).right, 8, tolerance + 1.5)) {
                 fail("a card's number and its name are 8px apart", name, { gap: nameBox.left - rect(number).right });
             }
-            const headTop = rect(head).top - edge.top - (parseFloat(getComputedStyle(card).borderTopWidth) || 0);
+            // (A head on the card's title band (a floating card on a wider screen, round 16) starts at the card's top, its words one padding in: measured from its content.)
+            const headTop = rect(head).top + (parseFloat(getComputedStyle(head).paddingTop) || 0) - edge.top - (parseFloat(getComputedStyle(card).borderTopWidth) || 0);
             if (!rules.near(headTop, spec.cardPadding, tolerance + 0.5)) {
                 fail("a card's head is one card padding (12px) from its top", head, { gap: headTop });
             }
@@ -3215,6 +3216,20 @@
             const before = head.previousElementSibling;
             if (!before || !before.matches(".business-capability-card-rule-double") || !visible(before)) {
                 fail("a card's section after the first is split from the one before it by the double rule", head, { before: before ? before.className : null });
+            }
+        }
+
+        // A2. A DIALOG'S TITLE BAND REACHES ITS TOP EDGE (owner, 2026-11-30 23:35 UTC+2, "This is how titles top coloured band should be", the Colours dialog): the
+        //     dialog's scrolling body starts at the dialog's top, so the band carried up over the room above the title is not cut, leaving a pale strip.
+        for (const dialog of [...document.querySelectorAll(".section-tile-dialog")].filter(visible)) {
+            const head = dialog.querySelector(".column-tile-content > .business-engagement-section-head:first-child");
+            const body = dialog.querySelector(":scope > .section-tile-dialog-body");
+            if (!head || !body || !visible(head) || getComputedStyle(head).getPropertyValue("--title-band").trim() === "" || getComputedStyle(body).overflowY === "visible") {
+                continue;
+            }
+            const strip = rect(body).top - (rect(dialog).top + dialog.clientTop);
+            if (strip > 1) {
+                fail("a dialog's title band reaches its top edge", dialog, { strip });
             }
         }
 

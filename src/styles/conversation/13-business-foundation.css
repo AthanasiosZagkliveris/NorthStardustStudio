@@ -1170,6 +1170,18 @@
 }
 
 /* THE PROFILE CARD HAS THREE LEVELS, ONE DESIGN FOR EACH. The SECTIONS (Description, Motivations, Needs) are bands on the primary fill with light letters in capitals, in the Segment card's title style (18px, regular). The QUESTIONS are the labels over their options, as in the Segment card. BETWEEN them, the SUBSECTIONS (the boxes: Specific Personal Information, Psychographics, Goals & Desires ...) are lighter: a band on a tint of the primary fill with a 4px primary bar at its left and the title a size under the section's, in bold capitals spaced wide, in the title ink. */
+/* (The double rule over a section band runs side to side with the band it stands over (owner, 2026-11-30 23:40 UTC+2, "check the double line": the rule over
+   TERMS & SERVICE stopped 12px short of each side).) */
+:root .floating-card-body .column-tile-content > .business-foundation-card > .business-capability-card-rule{
+
+    grid-column:1 / -1;
+
+    width:auto;
+    max-width:none;
+    margin-inline:calc(-1 * var(--card-padding));
+
+}
+
 :root .floating-card-body .column-tile-content > .business-foundation-card > .business-group-fold-head{
 
     grid-column:1 / -1;

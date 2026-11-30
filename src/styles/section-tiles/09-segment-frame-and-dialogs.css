@@ -213,10 +213,11 @@
 
 }
 
-/* THE SEGMENT'S NAME CELL under the Segment Description's title: the card's width less its side margins (the dialog's own), a field gap above the first band. */
+/* THE SEGMENT'S NAME CELL under the Segment Description's title: the card's width less its side margins (the dialog's own); 12px above the first band, the
+   column's own gap (owner, 2026-11-30 23:39 UTC+2, "check the gaps": its own 12px under it doubled it to 24px).) */
 .segment-name-cell {
 
-    padding-bottom: var(--space-field);
+    padding-bottom: 0;
 
 }
 
