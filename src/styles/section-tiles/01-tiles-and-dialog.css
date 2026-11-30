@@ -1089,10 +1089,32 @@
    till the end of the title"; "The last change is a general change"): from the tile's top edge to the title's line, the tile's whole width, in the tile's own
    hue at a box title's strength (24% of its ink, as a card's box title band); TileTitle measures the height (--tile-title-band). Every screen.) */
 .section-tile {
-
-    background-image: linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent));
-    background-size: 100% var(--tile-title-band, 0px);
     background-repeat: no-repeat;
-    background-position: 0 0;
+
+}
+
+/* (THE LINE BETWEEN THE TWO BANDS, NOT UNDER THE WORDS (owner, 2026-11-30 16:20 UTC+2, round 14: "Remove the current underline under the titles, but place the one
+   that is documented between 2 different coloured bands"): the title's own underline goes; the band divider (a band's line, layout rules: 30% of the hue's ink) runs
+   from side to side where the title's band meets the tile's body.) */
+.section-tile {
+
+    background-image:
+        linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 30%, transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 30%, transparent)),
+        linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent));
+    background-size: 100% 1px, 100% var(--tile-title-band, 0px);
+    background-position: 0 calc(var(--tile-title-band, -2px) - 1px), 0 0;
+
+}
+
+:root .section-tile .section-tile-title {
+
+    border-bottom-color: transparent;
+
+}
+
+/* (A shorter title of a row moves down to end where the row's longest title ends: alignTitleRows, TileParts.tsx.) */
+.section-tile > .section-tile-title {
+
+    translate: 0 var(--tile-title-shift, 0px);
 
 }

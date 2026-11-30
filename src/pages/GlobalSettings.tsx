@@ -208,12 +208,12 @@ export default function GlobalSettings() {
         </h2>
     );
 
-    /** One labelled number box; what it means is in the "i" beside its label. */
+    /** One labelled number box; what it means is in the "i" beside its label. (ITS UNIT IN ITS LABEL, as the Channel Fee Table's columns name theirs -- "Commission (%)" --: owner, 2026-11-30 16:18 UTC+2, round 14, "Be consistent how will present the information (symbols, %, time period, months, etc.)".) */
     function figureField(label: string, hint: string, value: string, onNext: (next: string) => void, limits: NumberLimit, unit = "", note?: React.ReactNode) {
         return (
             <div className="settings-field">
                 <span className="field-label settings-label">
-                    <LabelWords text={label}>
+                    <LabelWords text={unit ? label + " (" + unit + ")" : label}>
                         {hint && <InfoNote label={label} points={[hint]} />}
                         {note}
                     </LabelWords>
@@ -226,7 +226,6 @@ export default function GlobalSettings() {
                         value={value}
                         onChange={(event) => onNext(limitedNumberText(event.target.value, value, limits))}
                     />
-                    {unit && <span className="settings-unit">{unit}</span>}
                 </span>
             </div>
         );

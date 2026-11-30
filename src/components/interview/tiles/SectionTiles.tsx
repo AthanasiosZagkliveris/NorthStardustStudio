@@ -275,6 +275,8 @@ export default function SectionTiles({
                 unifyHeadings(box.closest<HTMLElement>(".conversation-card"));
             }
             box.style.setProperty("--quad-max-side", Math.max(side, vertical ? 72 : 120) + "px");
+            // (ONE TILE WIDTH ON EVERY PAGE AND DIALOG (owner, 2026-11-30 16:37 UTC+2, round 14: "On tiles, use the same width"): the page's side is the dialogs' too, read from the root by 09-segment-frame-and-dialogs.css.)
+            document.documentElement.style.setProperty("--page-tile-side", Math.max(side, vertical ? 72 : 120) + "px");
             // The type of the four tiles from the type scale by their size: 24px titles and 18px lists from 250px a side, else 18px and 14px.
             // (EVERY CHAPTER HAS THE SAME TYPE (owner, 2026-11-19 22:47 UTC+2, the Segment chapters): the width is the first chapter's, the one shown, so a chapter
             // measured while hidden -- 0px wide -- takes the same size as the first, and measures again when it is shown.)
