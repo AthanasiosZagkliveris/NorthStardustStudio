@@ -1441,15 +1441,15 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 /* (A CARD'S NAME WITHOUT A CELL STARTS ON THE LABELS' EDGE (owner, 2026-11-30 07:22 UTC+2, phone round 13, an expense made from a requirement, "2. ICO
    registration": "Fix the alignment"): where the name is words, not a cell (a card made from an earlier answer), its number stands on the card's left edge,
-   with the labels under it, and its words 28px after the number -- the 10px that set the number inside a cell's frame is for a cell alone.) */
-:root:root .strategy-box-head:has(> .strategy-name-static) > .strategy-box-number,
+   with the labels under it, and its words 28px after the number -- the 10px that set the number inside a cell's frame is for a cell alone. A Delivery card keeps its own head: its name stands in its box.) */
+:root:root .strategy-box-head:has(> .strategy-name-static):not(.delivery-card *) > .strategy-box-number,
 :root:root .legal-entity-card > .legal-entity-card-head:has(> .strategy-name-static) > .legal-entity-card-number {
 
     padding-left: 0;
 
 }
 
-:root:root .strategy-box-head > .strategy-name-static,
+:root:root .strategy-box-head:not(.delivery-card *) > .strategy-name-static,
 :root:root .legal-entity-card > .legal-entity-card-head > .strategy-name-static {
 
     padding-left: 28px;
