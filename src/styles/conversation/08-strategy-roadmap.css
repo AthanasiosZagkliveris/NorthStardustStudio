@@ -1340,6 +1340,8 @@
 
         border: 0;
         border-bottom: 1px solid var(--band-divider);
+        /* (Its sides kept as the frame's width, unseen, so its timeline stands on the heading's columns to the pixel.) */
+        border-inline: 1px solid transparent;
         border-radius: 0;
 
         box-shadow: none;
@@ -1400,5 +1402,24 @@
         touch-action: pan-x pan-y;
 
     }
+
+}
+
+/* (THE COLUMNS' LINES UNBROKEN (owner, 2026-11-30 07:31 UTC+2, phone round 13: "fix the road map table. Alignments, no double intersecting, or broken lines
+   and parts"): each quarter's (or month's) line is drawn once, on the layer that carries the year lines over a whole Theme, from the timeline down through
+   every Theme -- not by each row's cells, whose lines stopped in the gaps between rows and between Themes and ran beside the year lines twice.) */
+.roadmap-year-lines {
+
+    background-image: linear-gradient(to right, transparent calc(100% - 1px), var(--line-rule) calc(100% - 1px));
+    background-size: calc(100% / var(--roadmap-columns, 1)) 100%;
+    background-repeat: repeat-x;
+    /* (On the pixel the timeline's own quarter rule takes, its left edge.) */
+    background-position: 1px 0;
+
+}
+
+.roadmap-theme-box .roadmap-cell {
+
+    border-left-color: transparent;
 
 }

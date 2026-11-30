@@ -63,6 +63,14 @@
 
 }
 
+/* (The last tab chosen: the page's top-right corner square under it, so the tab and the page are one shape (owner, 2026-11-30 07:43 UTC+2, phone round 13:
+   "Fix the design").) */
+.business-documents-page[data-last-tab]{
+
+    border-top-right-radius:0;
+
+}
+
 .business-documents-page > .business-document{
 
     padding:0;
@@ -947,6 +955,25 @@
     .business-forecast-options .business-documents-option{
 
         display:contents;
+
+    }
+
+}
+
+/* (THE CANVAS ON A PHONE, ONE EDGE FOR ITS WORDS (owner, 2026-11-30 07:43 UTC+2, phone round 13: "Fix the gaps"): each block a band from the page's one side to
+   the other, its words 12px in -- on the page's own edge for words, as the title's -- so the shaded Value Propositions keeps no strip of white beside it and every
+   block's words start where the page's start.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .business-documents-page .business-canvas {
+
+        margin-inline: calc(-1 * var(--gap-12));
+
+    }
+
+    :root .business-documents-page .business-canvas-box {
+
+        padding: var(--gap-12);
 
     }
 

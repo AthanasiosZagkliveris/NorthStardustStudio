@@ -120,9 +120,31 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             // name -- not the line under it.)
             const rows = title.matches(".strategy-box-head") ? [...title.children].filter((child) => child.getClientRects().length > 0) : [];
             const first = rows.reduce<Element | null>((top, child) => (top && top.getBoundingClientRect().top <= child.getBoundingClientRect().top ? top : child), null);
-            const line = (first ?? title).getBoundingClientRect();
+            // (A title that is words -- a dialog's name, a card's caption --: the first line of its words, not its box, which holds the 12px over the line under it, so the
+            // arrow stood that much low (owner, 2026-11-30 07:23 UTC+2, phone round 13, Mission & Vision: "Fix the alignment").)
+            const wordsLine = (): DOMRect | null => {
+                const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+                    if (!node.textContent?.trim() || node.parentElement?.closest(".info-note, button")) {
+                        continue;
+                    }
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    const rect = [...range.getClientRects()].find((each) => each.height > 0);
+                    if (rect) {
+                        return rect;
+                    }
+                }
+                return null;
+            };
+            const line = first ? first.getBoundingClientRect() : (wordsLine() ?? title.getBoundingClientRect());
             layer.style.setProperty("--top-title-y", Math.round(line.top - box.top + layer.scrollTop) + "px");
             layer.style.setProperty("--top-title-h", Math.round(line.height) + "px");
+            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top
+            // till the end of the title"; "general"): the title row's own ground, carried up to the layer's top by the room over it -- back-button.css paints it.)
+            const head = title.closest<HTMLElement>(".business-engagement-section-head, .capability-overview-bar, .strategy-box-head") ?? title;
+            layer.style.setProperty("--top-head-y", Math.max(0, Math.round(head.getBoundingClientRect().top - box.top + layer.scrollTop)) + "px");
         };
         measure();
         const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
@@ -134,6 +156,7 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             title.removeAttribute("data-top-title");
             layer.style.removeProperty("--top-title-y");
             layer.style.removeProperty("--top-title-h");
+            layer.style.removeProperty("--top-head-y");
         };
     }, [layer]);
     return <BackButton className="back-link layer-top-back" onClick={onClick} />;

@@ -775,17 +775,11 @@
 
     }
 
-    /* (A metric's Frequency and its Unit (the kind and the currency's code) each take the box's whole width, so every picker shows its option; Baseline and
-       Target, two figures, side by side under them.) */
+    /* (A metric's fields two on a row: Frequency beside Unit (its currency's sign after its list, inside its column), Baseline beside Target (owner,
+       2026-11-30 07:32 UTC+2, phone round 13: "Place Frequency and Unit next to each other, fix their fields, and cells sizes").) */
     :root .strategy-theme-dialog .strategy-metric-fields {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
-    :root .strategy-theme-dialog .strategy-metric-fields > .strategy-metric-field:nth-child(-n + 2) {
-
-        grid-column: 1 / -1;
 
     }
 
@@ -852,10 +846,11 @@
 
     }
 
-    /* (The objective's fold symbol at its head's right end: the head keeps its room.) */
-    :root:root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head {
+    /* (The objective's fold symbol at its head's right end, on the kind's row beside its + and x; its name under them as wide as its description, as a
+       Metric's (owner, 2026-11-30 07:33 UTC+2, phone round 13: "Fix alignments").) */
+    :root:root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > .strategy-box-actions {
 
-        padding-right: calc(32px + var(--gap-12));
+        margin-right: calc(32px + var(--gap-12));
 
     }
 
@@ -863,6 +858,8 @@
 
         top: calc(var(--gap-12) + 6px);
         right: var(--gap-12);
+        /* (Its desktop place, past the card's right edge, set the box wider than the screen and the dialog slid sideways: owner, 2026-11-30 07:33 UTC+2, round 13.) */
+        left: auto;
 
     }
 

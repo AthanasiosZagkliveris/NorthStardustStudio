@@ -1175,3 +1175,35 @@
     border-bottom-right-radius:calc(var(--radius-lg) - 1px);
 
 }
+
+/* (On a phone the Notes band of the Icon & Logo runs on under the footer's band, so its last line stands 12px over it and the card scrolls to its end (owner,
+   2026-11-30 07:26 UTC+2, phone round 13: "Fix the card's bottom part. It has stuck there!").) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-dialog .brand-asset-slot-icon > .brand-slot-aside {
+
+        padding-bottom: calc(var(--band-height, 48px) + var(--gap-12));
+
+    }
+
+}
+
+/* (AN IMAGE HOLDER'S SIZES AND GAPS (owner, 2026-11-30 07:28 UTC+2, phone round 13, Brand Images: "Fix the gap, sizes, aligbments"): the label, the holder and
+   the file's name 6px apart each (the label's row kept a button's height, 10px over the holder); a picture's holder as wide as the name cell above it, its x in
+   the x column level with its top.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .brand-slot-label-row.brand-slot-label-row {
+
+        min-height: 0;
+
+    }
+
+    :root:root .brand-asset-slot-image .brand-holder-wrap > .brand-holder-button {
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+    }
+
+}
