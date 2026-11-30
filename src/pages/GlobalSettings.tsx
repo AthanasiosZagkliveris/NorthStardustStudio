@@ -381,7 +381,7 @@ export default function GlobalSettings() {
                                             </th>
                                             <td data-label="Start">{window[0] === "" ? "" : dayWords(window[0])}</td>
                                             <td data-label="End">{window[1] === "" ? "" : dayWords(window[1])}</td>
-                                            <td className="settings-number-column" data-label="Duration" data-unit={row.unit}>
+                                            <td className="settings-number-column" data-label={"Duration (" + row.unit + ")"}>
                                                 <NumberCell
                                                     inputMode="numeric"
                                                     className="settings-number settings-percent"
@@ -624,7 +624,7 @@ export default function GlobalSettings() {
                                 <tr>
                                     <th scope="col">Channel</th>
                                     <th scope="col" className="settings-number-column">Commission (%)</th>
-                                    <th scope="col" className="settings-number-column">Fixed fee (per order)</th>
+                                    <th scope="col" className="settings-number-column">{labelWithCurrency("Fixed fee per order", orgCurrency)}</th>
                                     <th scope="col" className="settings-number-column">Chargeback or risk allowance (%)</th>
                                     <th scope="col">Note</th>
                                 </tr>
@@ -641,7 +641,7 @@ export default function GlobalSettings() {
                                             />
                                         </td>
                                         <td className="settings-number-column" data-label="Commission (%)">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
-                                        <td className="settings-number-column" data-label="Fixed fee (per order)">{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
+                                        <td className="settings-number-column" data-label={labelWithCurrency("Fixed fee per order", orgCurrency)}>{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
                                         <td className="settings-number-column" data-label="Chargeback or risk allowance (%)">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
                                         <td data-label="Note">
                                             {/* (A note is read whole: it grows with its words; owner, 2026-11-29, phone round 9, point 2: the notes were cut.) */}

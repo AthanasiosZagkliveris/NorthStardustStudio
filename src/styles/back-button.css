@@ -145,9 +145,9 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         display: none;
     }
 
-    /* (THE SAME BACK ARROW AS THE PAGE'S (owner, 2026-11-30 16:27 UTC+2, round 14: "Check the back arrow to be the same"): a layer's arrow grows to the page title's
+    /* (THE SAME BACK ARROW AS THE PAGE'S (owner, 2026-11-30 16:27 UTC+2, round 14: "Check the back arrow to be the same"): every Back's arrow (a layer's, a dialog's own, Settings', the Roadmap's; round 15: "Check that all back arrows on mobile are the same size") grows to the page title's
        24px (scale 1.85 from its left edge, 01-interview.css), and every title beside it stands 11px further in, keeping its 12px from the arrow.) */
-    :root body .back-button.back-button.back-button.layer-top-back > .back-arrow {
+    :root body .back-button.back-button.back-button > .back-arrow {
         scale: 1.85;
         transform-origin: left center;
     }
