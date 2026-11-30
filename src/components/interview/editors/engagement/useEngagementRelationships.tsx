@@ -730,6 +730,8 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                             )
                                                             : <span className="business-foundation-label-info"><FieldLabel className="business-foundation-label">{stage}</FieldLabel></span>}
                                                     </span>
+                                                    {/* (EACH STAGE A BLOCK, ITS PARTS LABELLED WITH THEIR "i" (owner, 2026-11-30 07:36 to 07:38 UTC+2, round 13: "Place the Goals horizontally"; "Optimise the layout"; "On the journey tables, check its style on the monitor, and adjust it to look similar to the mobile"): "Goals" over Get, Keep and Grow on one row, "Approach" over its text, on every screen; the heads' row names the stages alone.) */}
+                                                    <span className="business-foundation-label-info business-relationship-stage-label"><FieldLabel className="business-foundation-label"><InfoText text="Goals"><InfoNote label="Goals" points={SECTIONS.relationships.goals} fullList /></InfoText></FieldLabel></span>
                                                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={"Goals for " + about}>
                                                         <BusinessTicks
                                                             name={"Goals for " + about}
@@ -739,6 +741,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                             onChange={(next) => updateInteraction(segment.id, offeringId, typeId, interaction.key, interaction.legacyKeys, { goals: next }, start)}
                                                         />
                                                     </div>
+                                                    <span className="business-foundation-label-info business-relationship-stage-label"><FieldLabel className="business-foundation-label"><InfoText text="Approach"><InfoNote label="Approach" points={SECTIONS.relationships.approach} fullList /></InfoText></FieldLabel></span>
                                                     <AutoDraft text={answersFor.approach} draft={relationshipApproachDraft(typeId, interaction.groups.flatMap(group => group.channelIds.map(channelName)))} write={(next) => updateInteraction(segment.id, offeringId, typeId, interaction.key, interaction.legacyKeys, { approach: next }, start)} disabled={disabled} />
                                                     <StrategyTextArea
                                                         className="interview-input business-foundation-note"
