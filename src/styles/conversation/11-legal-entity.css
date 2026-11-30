@@ -1843,7 +1843,9 @@
 
 }
 
-:root:root .legal-entity-fold-cell > .legal-entity-sublabel {
+/* (Above label-arrow.css's ".field-label.field-label.field-label:has(> .label-arrow)" (inline-flex): in the built app its file comes later, so an equal weight lost there
+   and "SIC 13921" dropped 16px under "Primary" (owner, 2026-11-30 04:05 UTC+2, his phone).) */
+:root:root .legal-entity-fold-cell > .legal-entity-sublabel.field-label.field-label.field-label {
 
     display: inline;
 
