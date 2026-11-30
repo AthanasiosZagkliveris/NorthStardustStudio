@@ -327,3 +327,47 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
 }
+
+/* (A CARD'S TITLE BAND ON A PHONE (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and
+   for top till the end of the title"; "The last change is a general change"): the layer's top, to the line under its title row, a band of the card's own hue
+   at a box title's strength, from one side to the other (LayerTopBack measures --top-band-h).) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
+    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
+    :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
+    :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-color: var(--title-band);
+        box-shadow: 0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
+
+    }
+
+}
+
+/* (THE SAME TITLE BAND ON A WIDER SCREEN (owner, 07:55: "The last change is a general change"): a dialog's first heading takes the
+   card's title band from its top to the end of the title, from one side to the other.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .section-tile-dialog > .section-tile-dialog-body > .column-tile-content > .business-engagement-section-head:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-color: var(--title-band);
+
+    }
+
+    :root .section-tile-dialog > .section-tile-dialog-body > .column-tile-content > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
+
+}

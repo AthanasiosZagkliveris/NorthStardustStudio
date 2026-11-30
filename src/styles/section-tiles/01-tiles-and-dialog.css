@@ -1084,3 +1084,15 @@
     }
 
 }
+
+/* (A TILE'S TITLE BAND (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top
+   till the end of the title"; "The last change is a general change"): from the tile's top edge to the title's line, the tile's whole width, in the tile's own
+   hue at a box title's strength (24% of its ink, as a card's box title band); TileTitle measures the height (--tile-title-band). Every screen.) */
+.section-tile {
+
+    background-image: linear-gradient(color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent), color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent));
+    background-size: 100% var(--tile-title-band, 0px);
+    background-repeat: no-repeat;
+    background-position: 0 0;
+
+}

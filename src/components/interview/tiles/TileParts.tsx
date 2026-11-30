@@ -337,6 +337,14 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     tile.removeAttribute("data-tip-named");
                 }
             }
+            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top till the
+            // end of the title"; "The last change is a general change"): from the tile's top to the title's line, the tile's whole width -- 01-tiles-and-dialog.css.)
+            {
+                const tileBox = tile.getBoundingClientRect();
+                const scale = tile.offsetHeight > 0 ? tileBox.height / tile.offsetHeight : 1;
+                tile.style.setProperty("--tile-title-band", Math.round((node.getBoundingClientRect().bottom - tileBox.top) / (scale || 1)) + "px");
+            }
+
             // (A title with a forced break says itself on one line: a space where its lines meet.)
             node.title = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : part.textContent ?? "").join("");
             if (drawn.current) {

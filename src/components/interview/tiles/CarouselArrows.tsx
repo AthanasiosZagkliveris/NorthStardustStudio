@@ -141,6 +141,10 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             const line = first ? first.getBoundingClientRect() : (wordsLine() ?? title.getBoundingClientRect());
             layer.style.setProperty("--top-title-y", Math.round(line.top - box.top + layer.scrollTop) + "px");
             layer.style.setProperty("--top-title-h", Math.round(line.height) + "px");
+            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top
+            // till the end of the title"; "general"): the title row's own ground, carried up to the layer's top by the room over it -- back-button.css paints it.)
+            const head = title.closest<HTMLElement>(".business-engagement-section-head, .capability-overview-bar, .strategy-box-head") ?? title;
+            layer.style.setProperty("--top-head-y", Math.max(0, Math.round(head.getBoundingClientRect().top - box.top + layer.scrollTop)) + "px");
         };
         measure();
         const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
@@ -152,6 +156,7 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             title.removeAttribute("data-top-title");
             layer.style.removeProperty("--top-title-y");
             layer.style.removeProperty("--top-title-h");
+            layer.style.removeProperty("--top-head-y");
         };
     }, [layer]);
     return <BackButton className="back-link layer-top-back" onClick={onClick} />;
