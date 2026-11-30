@@ -841,3 +841,15 @@
     }
 
 }
+
+/* (THE SAME 12px UNDER A HANDBOOK'S OR A WORKBOOK'S LAST LINE (owner, 2026-11-29 21:12 UTC+2, round 12: "The gap between the text and the footing should be 12
+   px"; "Generally the bottom gap, should be 12 px"): scrolled to its end, the page's last line stands 12px over the footer's band.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .glossary-page .section-tile-dialog-body {
+
+        padding-bottom: var(--gap-12);
+
+    }
+
+}

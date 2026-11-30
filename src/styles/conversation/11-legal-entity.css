@@ -1831,3 +1831,37 @@
     }
 
 }
+
+/* (AN ACTIVITY'S "Primary" AND ITS CODE ON ONE BASELINE (owner, 2026-11-29 21:14 UTC+2, round 12: "It is the 3rd time that I ask to align properly the Primary
+   and the SIC number"): on every screen the arrow, "Primary" and "SIC 13921" are words of one line -- one line box, so their letters share its baseline
+   whatever the font's measures on the device -- the arrow centred on the line, "SIC 13921" 12px after "Primary".) */
+:root:root .legal-entity-fold-cell {
+
+    display: block;
+
+    line-height: var(--label-line);
+
+}
+
+:root:root .legal-entity-fold-cell > .legal-entity-sublabel {
+
+    display: inline;
+
+}
+
+:root:root .legal-entity-fold-cell > .legal-entity-sublabel > .label-arrow {
+
+    display: inline-block;
+
+    vertical-align: middle;
+
+}
+
+:root:root .legal-entity-fold-cell > .legal-entity-fold-code {
+
+    display: inline;
+
+    margin-left: var(--gap-12);
+
+}
+
