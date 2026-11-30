@@ -1013,6 +1013,7 @@
 
 }
 
-.settings-page .settings-fee-table col.settings-col-figure { width: 150px; }
+/* (A figure column as wide as its heading at the page's type size: "Chargebacks (%)" ran into "Note" on a wide screen -- round 16.) */
+.settings-page .settings-fee-table col.settings-col-figure { width: 11.5em; }
 
 .settings-page .settings-fee-table thead th { white-space: nowrap; }
