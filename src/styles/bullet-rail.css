@@ -1231,3 +1231,16 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
 }
+
+/* (A SYSTEM PAGE'S LAST CHAPTER RUNS TO THE FOOTER'S BAND (owner, 2026-11-29 21:12 to 21:13 UTC+2, round 12: "Generally the bottom gap, should be 12 px", "Like
+   this" -- the Organisation card, its last field 12px over the band, its colour to the band): on an upright phone the page keeps no strip of its own ground under
+   its last chapter, whose 12px padding stands its tiles 12px over the band. A page that ends with the Inventory and Completed row keeps its 12px under that row.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root main.conversation-content:has(.section-tiles-quad):not(:has(.section-tiles-completed)) {
+
+        padding-bottom: var(--band-height, 48px);
+
+    }
+
+}
