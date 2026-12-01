@@ -446,7 +446,6 @@
 }
 .settings-page .settings-assets-table col.settings-col-frequency{ width:140px; }
 .settings-page .settings-assets-table col.settings-col-life{ width:120px; }
-.settings-page .settings-assets-table col.settings-col-reset{ width:130px; }
 
 /* A date cell on the page is the one date cell (the Start date cell's size). */
 .settings-page .date-cell{
@@ -1219,35 +1218,7 @@
 
     }
 
-    /* (ONE STRUCTURE FOR EVERY SETTINGS TABLE (owner, 2026-12-01 15:40 UTC+2: "The table should follow a specific structure. right now the reset buttons are in
-       different places"): the row's name, its figures, and its last column: the table's Reset at the head's right end, a row's own Reset under it at the same
-       end (the Channel Fee Table's Reset beside its Note heading); a figure's unit beside its box where the rows differ (a stage in months or years).) */
-    :root .settings-page .settings-table tr:not(.settings-assets-category) > :is(th, td):last-child {
-
-        text-align: right;
-
-    }
-
-    :root .settings-page .settings-table tr:not(.settings-assets-category) > :is(th, td):last-child > :is(button, .add-button) {
-
-        width: fit-content;
-        margin-left: auto;
-
-    }
-
-    :root .settings-page .settings-fee-table tr > th.settings-head-with-reset.settings-head-with-reset {
-
-        text-align: left;
-        line-height: 44px;
-
-    }
-
-    :root .settings-page .settings-fee-table tr > th.settings-head-with-reset.settings-head-with-reset > :is(button, .add-button) {
-
-        float: right;
-
-    }
-
+    /* (A stage's unit beside its figure, "3 months": the rows differ in months or years.) */
     :root .settings-page .settings-stages-table td:has(> .settings-unit) {
 
         white-space: nowrap;
@@ -1265,12 +1236,6 @@
 
         min-width: 0;
         margin-left: var(--gap-8);
-
-    }
-
-    :root .settings-page .settings-table thead th:last-child > :is(button, .add-button) {
-
-        width: auto;
 
     }
 
@@ -1334,13 +1299,30 @@
 
 }
 
-/* (The Channel Fee Table's Reset under the table on an upright phone only; elsewhere it stands in the table's head.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
+/* (A ROW'S RESET BESIDE ITS NAME (owner, 2026-12-01 18:55 UTC+2: "no more reset all button, but only next to each row ... next to the name, with a symbol button and
+   a tooltip over hovering, only when a value has changed"): the "i"'s disc and ring, 6px after the name or its "i", on the name's line; its arrow in the ring's colour.) */
+.settings-page .row-reset-button {
 
-    :root .settings-page .settings-reset-below {
+    position: relative;
 
-        display: none;
+    margin-left: var(--info-gap, 6px);
 
-    }
+    vertical-align: middle;
+
+}
+
+.settings-page .row-reset-button > svg {
+
+    display: block;
+
+}
+
+/* (A channel's Reset beside its name box: the box gives it room on its line.) */
+:root .settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input.interview-input {
+
+    display: inline-block;
+    width: calc(100% - var(--size-mark) - var(--info-gap, 6px));
+
+    vertical-align: middle;
 
 }

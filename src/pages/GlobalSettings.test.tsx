@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import GlobalSettings from "./GlobalSettings";
 import ToolsMenu from "../components/menu/ToolsMenu";
-import { asGlobalSettings, createGlobalSettings } from "../framework/engine/GlobalSettings";
+import { asGlobalSettings } from "../framework/engine/GlobalSettings";
 import { OrganizationService } from "../services/OrganizationService";
 
 function Where({ name }: { name: string }) {
@@ -102,18 +102,10 @@ describe("the Global Settings screen", () => {
         expect(within(screen.getByRole("table", { name: "Channel Fee Table" })).getAllByRole("row")).toHaveLength(1);
     });
 
-    it("resets the Channel Fee Table after asking (owner, 2026-11-15 15:54)", () => {
+    it("has no table-wide Reset: a row puts back its own value from beside its name (owner, 2026-12-01 18:55 UTC+2)", () => {
         open();
-        const data = createGlobalSettings().channelFees.length;
-        // (Two: the head's, and the one under the table an upright phone shows.)
-        const reset = screen.getAllByTitle("Reset the Channel Fee Table to the app's rates for your country")[0];
-        fireEvent.click(reset);
-        const dialog = screen.getByRole("dialog", { name: "Reset the Channel Fee Table" });
-        fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
-        expect(screen.queryByRole("dialog", { name: "Reset the Channel Fee Table" })).toBeNull();
-        fireEvent.click(reset);
-        fireEvent.click(within(screen.getByRole("dialog", { name: "Reset the Channel Fee Table" })).getByRole("button", { name: "Reset" }));
-        expect(saved().channelFees).toHaveLength(data);
+        expect(screen.queryByTitle("Reset the Channel Fee Table to the app's rates for your country")).toBeNull();
+        expect(screen.queryByRole("button", { name: "Reset" })).toBeNull();
     });
 
     it("is kept for the Organisation it belongs to", () => {
@@ -134,7 +126,7 @@ describe("the Business stages of the Global Settings", () => {
         const table = screen.getByRole("table", { name: "Business stages" });
         expect(within(table).getAllByRole("row").slice(1).map(row => within(row).getAllByRole("rowheader")[0].textContent?.replace(/i$/, ""))).toEqual(["Planning", "Launching", "Managing", "Growing"]);
         // The columns: the stage, the action, the date (the key point), the duration, the unit it is in.
-        expect(within(table).getAllByRole("columnheader").map(head => head.textContent)).toEqual(["Stage", "Start", "End", "Duration", "Reset"]);
+        expect(within(table).getAllByRole("columnheader").map(head => head.textContent)).toEqual(["Stage", "Start", "End", "Duration"]);
         expect(within(within(table).getAllByRole("row")[4]).getAllByRole("cell").map(cell => cell.textContent).filter(Boolean)).toEqual(["years"]);
         expect((screen.getByLabelText("Planning duration (months)") as HTMLInputElement).value).toBe("3");
         expect((screen.getByLabelText("Launching duration (months)") as HTMLInputElement).value).toBe("12");
@@ -142,7 +134,7 @@ describe("the Business stages of the Global Settings", () => {
         expect((screen.getByLabelText("Growing duration (years)") as HTMLInputElement).value).toBe("3");
     });
 
-    it("takes whole numbers only, keeps them, and resets one stage or all", () => {
+    it("takes whole numbers only, keeps them, and resets a stage from beside its name", () => {
         open();
         const launching = screen.getByLabelText("Launching duration (months)") as HTMLInputElement;
         // (A decimal point, or more than 120 months, is refused: the box keeps what it had.)
@@ -157,10 +149,12 @@ describe("the Business stages of the Global Settings", () => {
         fireEvent.change(screen.getByLabelText("Growing duration (years)"), { target: { value: "5" } });
         expect(saved().stageDurations.growing).toBe("5");
 
-        // One stage's own Reset, then the table's.
-        fireEvent.click(screen.getByTitle("Reset Launching to 12 months"));
+        // Each changed stage has its own Reset beside its name, and only while it differs.
+        expect(screen.queryByRole("button", { name: "Reset Planning to 3 months" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Reset Launching to 12 months" }));
         expect(saved().stageDurations.launching).toBe("12");
-        fireEvent.click(within(screen.getByRole("table", { name: "Business stages" })).getAllByRole("button", { name: "Reset" })[0]);
+        expect(screen.queryByRole("button", { name: "Reset Launching to 12 months" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Reset Growing to 3 years" }));
         expect(saved().stageDurations).toEqual({ planning: "3", launching: "12", managing: "12", growing: "3" });
     });
 

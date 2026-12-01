@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import TextLink from "../components/interview/fields/TextLink.tsx";
 import { land } from "../components/interview/tiles/jumpTo.ts";
-import AddButton from "../components/controls/AddButton.tsx";
+import RowResetButton from "../components/controls/RowResetButton.tsx";
 import NumberCell from "../components/controls/NumberCell.tsx";
 import TextBox from "../components/controls/TextBox.tsx";
 import TextField from "../components/controls/TextField.tsx";
@@ -29,7 +29,7 @@ import { countryCurrency } from "../framework/engine/legal/LegalEntityJurisdicti
 import { labelWithCurrency } from "../framework/engine/financial/Currencies";
 import { costText } from "../framework/engine/export/ExportRenderers";
 import { assetUnitCost, isCostingStatus, isPurchaseGroup, type BusinessCapabilityValue, type BusinessResourceSlotValue } from "../framework/engine/answers/AnswerUtils";
-import { channelFeeRowFor, ownFeeChannelNames, resetChannelFees, shownChannelFees } from "../framework/engine/financial/CalculatedLines";
+import { channelFeeRowFor, ownFeeChannelNames, shownChannelFees } from "../framework/engine/financial/CalculatedLines";
 import { capabilityCards, costCardName } from "../framework/engine/channels/ChannelResources";
 import { asBusinessEngagementValue } from "../framework/engine/businessFoundation/engagementReaders";
 import { businessFoundationSegments } from "../framework/engine/answers/AnswerUtils";
@@ -260,6 +260,7 @@ export default function GlobalSettings() {
     const ownRows = [...new Set([...ownFeeChannelNames(engagementValue), ...paymentServices])]
         .filter(name => !settings.channelFees.some(row => (row.country || "GB") === feeCountry && channelFeeRowFor(name, [{ ...row, status: "checked", commission: row.commission || "0" }], feeCountry) !== undefined))
         .map(name => ({ ...createChannelFeeRow(feeCountry), id: "fee-own-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + feeCountry.toLowerCase(), channel: name, note: "Entered by you" }));
+    const appFees = createGlobalSettings().channelFees;
     const shownFees = [...shownChannelFees(settings.channelFees, feeCountry, usedNames), ...ownRows];
     /** A change to a shown row: a row of the table changed in place; a subchannel's own row made a row of the table by the first thing typed in it. */
     const changeFee = (rowId: string, patch: Partial<GlobalSettingsValue["channelFees"][number]>) => change({
@@ -267,8 +268,6 @@ export default function GlobalSettings() {
             ? settings.channelFees.map(row => row.id === rowId ? { ...row, ...patch } : row)
             : [...settings.channelFees, ...ownRows.filter(row => row.id === rowId).map(row => ({ ...row, ...patch }))]
     });
-    // (THE RESET of the Channel Fee Table asks first, in the app's confirmation dialog.)
-    const [confirmFeeReset, setConfirmFeeReset] = useState(false);
 
     // The business stage today, and what each stage lasts (the Opening Date is where they start).
     const stageDurations = stageDurationsOf(settings);
@@ -342,7 +341,6 @@ export default function GlobalSettings() {
                                 <col className="settings-col-date" />
                                 <col className="settings-col-date" />
                                 <col className="settings-col-life" />
-                                <col className="settings-col-reset" />
                             </colgroup>
                             <thead>
                                 <tr>
@@ -350,13 +348,6 @@ export default function GlobalSettings() {
                                     <th scope="col">Start</th>
                                     <th scope="col">End</th>
                                     <th scope="col" className="settings-number-column">Duration</th>
-                                    <th scope="col">
-                                        <AddButton title="Reset every stage to its default duration"
-                                            disabled={STAGE_ROWS.every(row => settings.stageDurations[row.field] === defaultStageDurationTexts()[row.field])}
-                                            onClick={() => change({ stageDurations: defaultStageDurationTexts() })}>
-                                            Reset
-                                        </AddButton>
-                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -376,6 +367,10 @@ export default function GlobalSettings() {
                                             <th scope="row">
                                                 {row.label}
                                                 <InfoNote label={row.label + " duration"} points={[row.meaning]} />
+                                                {typed !== fallback && (
+                                                    <RowResetButton label={"Reset " + row.label + " to " + fallback + " " + row.unit}
+                                                        onClick={() => change({ stageDurations: { ...settings.stageDurations, [row.field]: fallback } })} />
+                                                )}
                                             </th>
                                             <td data-label="Start">{window[0] === "" ? "" : dayWords(window[0])}</td>
                                             <td data-label="End">{window[1] === "" ? "" : dayWords(window[1])}</td>
@@ -388,14 +383,6 @@ export default function GlobalSettings() {
                                                     onChange={(event) => change({ stageDurations: { ...settings.stageDurations, [row.field]: limitedNumberText(event.target.value, typed, { max: row.max, decimals: 0 }) } })}
                                                 />
                                                 <span className="settings-unit">{row.unit}</span>
-                                            </td>
-                                            <td>
-                                                {typed !== fallback && (
-                                                    <AddButton title={"Reset " + row.label + " to " + fallback + " " + row.unit}
-                                                        onClick={() => change({ stageDurations: { ...settings.stageDurations, [row.field]: fallback } })}>
-                                                        Reset
-                                                    </AddButton>
-                                                )}
                                             </td>
                                         </tr>
                                     );
@@ -428,13 +415,7 @@ export default function GlobalSettings() {
                                         Chargebacks (%)
                                         <InfoNote label="Chargebacks" points={["A share of the channel's revenue set aside for the payments customers dispute and the provider takes back, with its fee. It is added to the commission in the fee line."]} />
                                     </th>
-                                    <th scope="col" className="settings-head-with-reset">
-                                        Note
-                                        <AddButton title="Reset the Channel Fee Table to the app's rates for your country"
-                                            onClick={() => setConfirmFeeReset(true)}>
-                                            Reset
-                                        </AddButton>
-                                    </th>
+                                    <th scope="col">Note</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -447,6 +428,14 @@ export default function GlobalSettings() {
                                                 value={row.channel}
                                                 onChange={(event) => changeFee(row.id, { channel: event.target.value })}
                                             />
+                                            {(() => {
+                                                // (A provider's row the user changed: its Reset puts back the app's rates and note for it; a row "Entered by you" has none to go back to.)
+                                                const app = appFees.find(entry => entry.id === row.id);
+                                                return app && (["channel", "commission", "fixedFee", "chargeback", "note"] as const).some(key => (row[key] ?? "") !== (app[key] ?? "")) && (
+                                                    <RowResetButton label={"Reset " + (app.channel || "this channel") + " to the app's rates"}
+                                                        onClick={() => changeFee(row.id, { channel: app.channel, commission: app.commission, fixedFee: app.fixedFee, chargeback: app.chargeback, note: app.note })} />
+                                                );
+                                            })()}
                                         </td>
                                         <td className="settings-number-column" data-label="Commission (%)">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
                                         <td className="settings-number-column" data-label={labelWithCurrency("Per order", orgCurrency)}>{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
@@ -467,31 +456,6 @@ export default function GlobalSettings() {
                             </tbody>
                         </table>
                     </div>
-                    {/* (On an upright phone the table's head is read, not seen: its Reset stands under the table.) */}
-                    <AddButton className="settings-reset-below" title="Reset the Channel Fee Table to the app's rates for your country"
-                        onClick={() => setConfirmFeeReset(true)}>
-                        Reset
-                    </AddButton>
-                    {confirmFeeReset && (
-                        <div className="confirmation-overlay" onClick={() => setConfirmFeeReset(false)}>
-                            <div className="confirmation-dialog" role="dialog" aria-modal="true" aria-label="Reset the Channel Fee Table" onClick={(event) => event.stopPropagation()}>
-                                <h2 className="confirmation-title">Reset the Channel Fee Table?</h2>
-                                <p className="confirmation-message">Your country's rows return to the app's rates. The rows you added stay as they are.</p>
-                                <div className="confirmation-actions">
-                                    <AddButton look="confirmation-button secondary" onClick={() => setConfirmFeeReset(false)}>
-                                        Cancel
-                                    </AddButton>
-                                    <AddButton look="confirmation-button primary" className="confirmation-button-danger"
-                                        onClick={() => {
-                                            change({ channelFees: resetChannelFees(settings.channelFees, feeCountry, createGlobalSettings().channelFees) });
-                                            setConfirmFeeReset(false);
-                                        }}>
-                                        Reset
-                                    </AddButton>
-                                </div>
-                            </div>
-                        </div>
-                    )}
                 </section>
 
                 <section className="settings-section" aria-label="Rates">
@@ -517,7 +481,6 @@ export default function GlobalSettings() {
                                 <col className="settings-col-cost" />
                                 <col className="settings-col-frequency" />
                                 <col className="settings-col-life" />
-                                <col className="settings-col-reset" />
                             </colgroup>
                             <thead>
                                 <tr>
@@ -533,20 +496,13 @@ export default function GlobalSettings() {
                                             points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years; an asset of the group can have its own under it, and an empty one takes the group's.", ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
                                         />
                                     </th>
-                                    <th scope="col">
-                                        <AddButton title="Reset every group to its default years"
-                                            disabled={USEFUL_LIFE_GROUPS.every(group => (settings.usefulLife[group.id] ?? "") === (DEFAULT_USEFUL_LIFE[group.id] ?? ""))}
-                                            onClick={() => change({ usefulLife: { ...DEFAULT_USEFUL_LIFE } })}>
-                                            Reset
-                                        </AddButton>
-                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {USEFUL_LIFE_CATEGORIES.filter(category => category.groups.some(groupId => assetsOf(groupId).length > 0)).map(category => (
                                     <Fragment key={category.id}>
                                         <tr className="settings-assets-category">
-                                            <th scope="rowgroup" colSpan={5}>
+                                            <th scope="rowgroup" colSpan={4}>
                                                 {category.label}
                                             </th>
                                         </tr>
@@ -564,6 +520,10 @@ export default function GlobalSettings() {
                                                                 size="wide"
                                                                 points={[...usefulLifePoints(group.id), ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
                                                             />
+                                                            {groupYears !== (DEFAULT_USEFUL_LIFE[group.id] ?? "") && (
+                                                                <RowResetButton label={"Reset " + group.label + " to " + (DEFAULT_USEFUL_LIFE[group.id] ?? "") + " years"}
+                                                                    onClick={() => change({ usefulLife: { ...settings.usefulLife, [group.id]: DEFAULT_USEFUL_LIFE[group.id] ?? "" } })} />
+                                                            )}
                                                         </th>
                                                         <td />
                                                         <td />
@@ -576,14 +536,6 @@ export default function GlobalSettings() {
                                                                 onChange={(event) => change({ usefulLife: { ...settings.usefulLife, [group.id]: limitedNumberText(event.target.value, groupYears, { max: 100, decimals: 1 }) } })}
                                                             />
                                                         </td>
-                                                        <td>
-                                                            {groupYears !== (DEFAULT_USEFUL_LIFE[group.id] ?? "") && (
-                                                                <AddButton title={"Reset " + group.label + " to " + (DEFAULT_USEFUL_LIFE[group.id] ?? "") + " years"}
-                                                                    onClick={() => change({ usefulLife: { ...settings.usefulLife, [group.id]: DEFAULT_USEFUL_LIFE[group.id] ?? "" } })}>
-                                                                    Reset
-                                                                </AddButton>
-                                                            )}
-                                                        </td>
                                                     </tr>
                                                     {assetsOf(group.id).map((slot, at) => (
                                                         <tr className="settings-assets-card" key={slot.id}>
@@ -591,6 +543,10 @@ export default function GlobalSettings() {
                                                                 <TextLink className="settings-asset-name" title="Open the Infrastructure & Capability page" onClick={openCardsPage}>
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
                             </TextLink>
+                                                                {slot.usefulLife !== "" && slot.usefulLife !== groupYears && (
+                                                                    <RowResetButton label={"Reset " + (slot.name.trim() || "this resource") + " to its group's " + (groupYears || "useful life") + (groupYears ? " years" : "")}
+                                                                        onClick={() => changeSlotLife(slot.id, "")} />
+                                                                )}
                                                             </th>
                                                             {(() => {
                                                                 const [amount = "", ...rest] = costText(slot.cost, orgCurrency).split(" ");
@@ -611,7 +567,6 @@ export default function GlobalSettings() {
                                                                     onChange={(event) => changeSlotLife(slot.id, event.target.value.replace(/\D/g, "").slice(0, 3))}
                                                                 />
                                                             </td>
-                                                            <td />
                                                         </tr>
                                                     ))}
                                                 </Fragment>
@@ -622,7 +577,7 @@ export default function GlobalSettings() {
                                 {/* THE INTANGIBLE ASSETS, as the physical ones: only the groups that hold a card, each card numbered under its group with its own years. */}
                                 {AMORTISATION_GROUPS.some(group => intangiblesOf(group.usedBy).length > 0) && (
                                     <tr className="settings-assets-category">
-                                        <th scope="rowgroup" colSpan={5}>
+                                        <th scope="rowgroup" colSpan={4}>
                                             Intangible assets
                                             <InfoNote label="Amortisation" fullList points={[...AMORTISATION_POINTS, ...AMORTISATION_SOURCES.map(source => ({ title: "Source", source }))]} />
                                         </th>
@@ -636,6 +591,10 @@ export default function GlobalSettings() {
                                                 <th scope="row">
                                                     {group.label}
                                                     <InfoNote label={group.label + " amortisation"} points={[group.note]} />
+                                                    {years !== (DEFAULT_AMORTISATION[group.id] ?? "") && (
+                                                        <RowResetButton label={"Reset " + group.label + " to " + (DEFAULT_AMORTISATION[group.id] ?? "") + " years"}
+                                                            onClick={() => change({ amortisation: { ...settings.amortisation, [group.id]: DEFAULT_AMORTISATION[group.id] ?? "" } })} />
+                                                    )}
                                                 </th>
                                                 <td />
                                                 <td />
@@ -648,14 +607,6 @@ export default function GlobalSettings() {
                                                         onChange={(event) => change({ amortisation: { ...settings.amortisation, [group.id]: limitedNumberText(event.target.value, years, { max: 100, decimals: 1 }) } })}
                                                     />
                                                 </td>
-                                                <td>
-                                                    {years !== (DEFAULT_AMORTISATION[group.id] ?? "") && (
-                                                        <AddButton title={"Reset " + group.label + " to " + (DEFAULT_AMORTISATION[group.id] ?? "") + " years"}
-                                                            onClick={() => change({ amortisation: { ...settings.amortisation, [group.id]: DEFAULT_AMORTISATION[group.id] ?? "" } })}>
-                                                            Reset
-                                                        </AddButton>
-                                                    )}
-                                                </td>
                                             </tr>
                                             {intangiblesOf(group.usedBy).map((slot, at) => {
                                                 const [amount = "", ...rest] = costText(slot.cost, orgCurrency).split(" ");
@@ -665,6 +616,10 @@ export default function GlobalSettings() {
                                                             <TextLink className="settings-asset-name" title="Open the Infrastructure & Capability page" onClick={openCardsPage}>
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
                             </TextLink>
+                                                            {slot.amortisationYears !== "" && slot.amortisationYears !== years && (
+                                                                <RowResetButton label={"Reset " + (slot.name.trim() || "this resource") + " to its group's " + (years || "years") + (years ? " years" : "")}
+                                                                    onClick={() => changeSlotLife(slot.id, "", "amortisationYears")} />
+                                                            )}
                                                         </th>
                                                         <td className="settings-number-column" data-label={labelWithCurrency("Cost", orgCurrency)}>{amount.replace(/^[^0-9-]+/, "")}</td>
                                                         <td data-label="Frequency">{rest.join(" ")}</td>
@@ -678,7 +633,6 @@ export default function GlobalSettings() {
                                                                 onChange={(event) => changeSlotLife(slot.id, event.target.value.replace(/\D/g, "").slice(0, 3), "amortisationYears")}
                                                             />
                                                         </td>
-                                                        <td />
                                                     </tr>
                                                 );
                                             })}
