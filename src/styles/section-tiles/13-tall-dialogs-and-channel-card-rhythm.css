@@ -673,7 +673,8 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-.carousel-rail .carousel-rail-back:is(:hover, :focus-visible) {
+/* (A touch screen keeps the tapped Back ":hover" until the next tap: under the pointer only where there is one (owner, 2026-12-01, round 24: "Why the arrow turns blue?").) */
+.carousel-rail .carousel-rail-back:focus-visible {
 
     color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation) var(--plus-fill-lightness));
 
@@ -683,9 +684,29 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-.carousel-rail .carousel-rail-back:is(:hover, :focus-visible) > .back-arrow {
+.carousel-rail .carousel-rail-back:focus-visible > .back-arrow {
 
     transform: scale(1.2);
+
+}
+
+@media (hover: hover) {
+
+    .carousel-rail .carousel-rail-back:hover {
+
+        color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation) var(--plus-fill-lightness));
+
+        /* Only Back is bold under the pointer (it is not a bullet): the bold shadow and the bold tracking. */
+        text-shadow: var(--hover-bold);
+        letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+    }
+
+    .carousel-rail .carousel-rail-back:hover > .back-arrow {
+
+        transform: scale(1.2);
+
+    }
 
 }
 

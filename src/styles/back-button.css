@@ -53,14 +53,29 @@
     transition: transform .15s ease;
 }
 
-.back-button.back-button:is(:hover, :focus-visible):not(:disabled) {
+/* (UNDER THE POINTER ONLY WHERE THERE IS ONE (owner, 2026-12-01 22:10 UTC+2, round 24: "Why the arrow turns blue?"): a touch screen keeps the last tapped thing ":hover" until the next tap, so the Back took the "+" box's colour after a tap and kept it; on a touch screen the Back keeps its own colour, the keyboard's focus still showing it.) */
+.back-button.back-button:focus-visible:not(:disabled) {
     color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation, 40%) var(--plus-fill-lightness, 30%));
     text-shadow: var(--hover-bold);
     letter-spacing: var(--rest-tracking, 0.1em) !important;
 }
 
-.back-button.back-button:is(:hover, :focus-visible):not(:disabled) > .back-arrow {
+.back-button.back-button:focus-visible:not(:disabled) > .back-arrow {
     transform: scale(1.2);
+}
+
+@media (hover: hover) {
+
+    .back-button.back-button:hover:not(:disabled) {
+        color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation, 40%) var(--plus-fill-lightness, 30%));
+        text-shadow: var(--hover-bold);
+        letter-spacing: var(--rest-tracking, 0.1em) !important;
+    }
+
+    .back-button.back-button:hover:not(:disabled) > .back-arrow {
+        transform: scale(1.2);
+    }
+
 }
 
 .back-button.back-button:focus-visible {
