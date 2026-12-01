@@ -81,13 +81,13 @@ Prices in US dollars, as listed in 2026; sources disagree often, and several sit
 
 ## 6. Testing it in the Beta
 
-The Beta asks what the plan is worth to the founder, at the end of moment 3, once the founder has weighed what TILES did for them, what more it could do, how it felt and how it compares (Research 8, section 1, E10):
+The Beta asks what the plan is worth to the founder, at the end of moment 3, once the founder has weighed what TILES did for them, what more it could do, how it felt and how it compares (Research 8, section 1, E8):
 
 | # | Question | Control | Options | How it helps |
 |---|---|---|---|---|
-| E10 | What is your plan worth to you? | Radio choice | Under £20 · £20 to £49 · £50 to £99 · £100 to £199 · £200 or more | The value founders place on the result; it sets the price range for this strategy |
+| E8 | What is your plan worth to you? | Radio choice | Under £20 · £20 to £49 · £50 to £99 · £100 to £199 · £200 or more | The value founders place on the result; it sets the price range for this strategy |
 
-Read together with E7 (how disappointed without TILES): the range chosen by those who would be very disappointed is the one to price within. B1 (who the plan is for) shows how many advisers and teachers there are, and so when the licence (E) is worth building.
+Read together with E5 (how disappointed without TILES): the range chosen by those who would be very disappointed is the one to price within. B1 (who the plan is for) shows how many advisers and teachers there are, and so when the licence (E) is worth building.
 
 ## 7. Decisions for the owner
 
