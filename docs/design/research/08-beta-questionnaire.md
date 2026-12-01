@@ -1,131 +1,22 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **proposal**, written 2026-11-21. The questions North Stardust would ask its Beta founders about the app, in sections, with the choices of each. Version 1 is built (section 8) and asked in the Beta; version 2, in three moments (before, as each System is completed, after), is proposed in section 9. Asked by the owner on 2026-11-21 00:56 UTC+2: "Create a questionnaire proposal for the app to the users as part of the Beta version".
+Status: **proposal**, written 2026-11-21, rewritten 2026-12-01. The questionnaire TILES asks its Beta founders: version 2, in three moments (before using the app, as each System is completed, after the first document), each question with how it helps, its "i" and how its answers show what to improve (sections 1 to 5), and why these questions (section 6). Version 1, built and asked in the Beta today, is kept in section 7 and its base in section 8. Asked by the owner on 2026-11-21 00:56 UTC+2: "Create a questionnaire proposal for the app to the users as part of the Beta version"; version 2 on 2026-12-01 11:36 UTC+2. **[D]** The owner approves version 2 before it replaces version 1 in the app.
 
-**Who answers:** Beta founders (early-stage, solo or a small team) after they have used the app for at least one System, and again after they have exported a document. **How long:** about 10 minutes; every question optional except the consent. **How:** a short form linked from the Workbook (a later build), or a hosted form; answers are anonymous unless the person chooses to leave an email. **Wording:** UK English, affirmative, one question at a time, choices first and a short text box where a choice cannot say it.
+**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** three questions before, two or three as each System is completed, ten at the first document; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2); nothing the app already knows is asked. **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
 
-## 0. Consent
+**Contents**
 
-1. I agree that my answers are used to improve North Stardust. (tick, required)
-2. You may contact me about my answers. (tick; then an email box)
+- [1. The questionnaire, in three moments](#1-the-questionnaire-in-three-moments)
+- [2. How it is shown](#2-how-it-is-shown)
+- [3. The wording and the download point](#3-the-wording-and-the-download-point)
+- [4. The "i" of each question](#4-the-i-of-each-question)
+- [5. How the answers show what to improve](#5-how-the-answers-show-what-to-improve)
+- [6. Why these questions](#6-why-these-questions)
+- [7. Version 1, as asked in the Beta today](#7-version-1-as-asked-in-the-beta-today)
+- [8. The base, as built](#8-the-base-as-built)
+- [9. Sources](#9-sources)
 
-## 1. About you and your business
-
-3. Where is your business today? (one choice: An idea / Planning to open / Opened in the last 12 months / Open for 1 to 3 years / Open for longer)
-4. How many people run it, you included? (one choice: Just me / 2 / 3 to 5 / 6 or more)
-5. Who does it sell to? (ticks: People / Businesses / Public bodies)
-6. In which country is it registered, or will it be? (dropdown)
-7. Have you written a business plan before? (one choice: Never / Once / Several times)
-
-## 2. Getting started
-
-8. How easy was it to start your first Organisation? (1 Very hard – 5 Very easy)
-9. What did you expect the app to do for you? (short text)
-10. Which System did you start with? (one choice: Identity / Brand / Business / Strategy)
-
-## 3. The Systems (asked for each System the person used)
-
-11. How clear were the questions on this System? (1 Unclear – 5 Very clear)
-12. How often did a question already know part of your answer from earlier pages? (one choice: Never / Sometimes / Often / Almost always)
-13. Which question took you longest, and why? (short text)
-14. Which question would you add? (short text)
-
-## 4. The documents (asked once a document was opened)
-
-15. Which documents did you open? (ticks: Business Plan / Business Model Canvas / Financial Forecast / Funding Request / Financial Plan)
-16. How close was the Business Plan to one you could send to a bank or investor? (1 Far – 5 Ready to send)
-17. Did any figure surprise you? Which one? (short text)
-18. Which format did you export? (ticks: PDF / Markdown / CSV / None yet)
-
-## 5. Using the app (System Usability Scale)
-
-The ten statements of the System Usability Scale (Brooke, 1996), each 1 Strongly disagree – 5 Strongly agree, in their published order and wording (adapted only by "the app" for "this system"). Scored as published: a score out of 100.
-
-## 6. Reading and access
-
-19. Which Appearance did you use most? (one choice: Light / Sepia / Dark / Auto)
-20. Did you use the keyboard, a screen reader or zoom to move around the app? (ticks: Keyboard only / Screen reader / Zoom above 150% / None of these)
-21. Was anything hard to read, reach or press? (short text)
-
-## 7. What comes next (the future features)
-
-22. Which of these would help you most? Choose up to three. (ticks, 3 max: An AI assistant that suggests answers and checks the plan / Working on one plan with your team / Answering by voice / The app in your language and country / Saving to the cloud and on more devices / Templates for your industry / A pitch deck from your answers / A link to your accounting software)
-23. What would an AI assistant need to do for you to trust its suggestions? (short text)
-24. Would you pay for North Stardust? (one choice: Yes, monthly / Yes, once / Only for some features / No)
-25. How likely are you to recommend North Stardust to another founder? (0–10)
-26. Anything else you would like to tell us? (short text)
-
-## 8. The base, as it will be built (Batch 4a; owner, 2026-11-27 21:45 UTC+2: "Beta questionnaire will change, but you can start and build a base")
-
-The questions will change; the base makes that cheap: **every question is one entry in one list**, and the screen, the checks and the sending are built from the list.
-
-### 8.1 The list (`src/data/betaQuestionnaire.ts`)
-
-- A **version** (sent with the answers, so a changed questionnaire never mixes with an older one) and **sections** in order, each with its questions.
-- A question: its **number** (1 to 26 as above, permanent, as the question codes), its **words**, its **kind** and, where it has them, its **options**:
-  - `consent`: a tick (question 1 required; question 2 optional, with its email box);
-  - `single`: one choice (the app's `FittingRadioChoice`);
-  - `multi`: ticks, with an optional most (`max: 3` for question 22) (`TickField`);
-  - `scale`: 1 to 5, or 0 to 10 (`RatingScale`), its two ends named;
-  - `sus`: the ten System Usability Scale statements, one `RatingScaleGroup`;
-  - `text`: a short answer (`TextField`).
-- **When** it is asked: always, for each System the founder used (questions 11 to 14), or once a document was opened (questions 15 to 18). The founder's own Organisations answer these conditions; nothing is asked twice.
-- **Required:** every question (owner, 2026-11-27 20:06 UTC+2: "every question should be answered"), **except** question 2, the permission to contact and its email: consent to contact must be freely given (GDPR, Research 11, section 1), so it stays a choice.
-
-### 8.2 Where it opens
-
-- The **Workbook's Business Documents and Financial Documents** show every document as today, with their Export button as today; until the questionnaire is sent, a format chosen in Export (PDF, Markdown, CSV) opens the questionnaire. Organisation **Export** on the Organisations screen stays open (owner, 2026-11-27).
-- The questionnaire is **a section of the Workbook**, "Beta Questionnaire", after the Financial Documents (built so on 2026-11-27: the Workbook already is the app's dialog with its carousel arrows and its tab of bullets, so the questionnaire needs no new layer): its sections as the Handbook's parts, each question its words over the app's own control, a question still to give marked as a card's missing cell is (`components/workbook/BetaQuestionnaire.tsx`); answers save as they are given, so it can be left and resumed.
-- Only in the **Foundation edition during the Beta**: `data/edition.ts` `BETA_QUESTIONNAIRE_ON`, on with `VITE_BETA=on` beside `VITE_EDITION=foundation` in the Cloudflare Pages project, set once the receiver is ready (8.4, step 4); left off, nothing is locked, and it is off for Version 1. The owner's full app never locks.
-
-### 8.3 Sending, offline first
-
-- **Send** is pressed once every required answer is given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in the repository's `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. The reply's receipt unlocks the downloads **on this device**, kept with the questionnaire's version.
-- Offline: "Saved. It will be sent when you are back online"; the app sends it on its own when the connection returns (the `online` event, and at the next start), then unlocks.
-- Nothing else leaves the device: not the Organisations, not the documents. The privacy policy's Tiles section is updated before the Beta opens: what is sent, why, how long it is kept, the right to delete it.
-
-### 8.4 What the owner sets up in Cloudflare (once, about 10 minutes, when the receiver is built)
-
-1. **Storage & databases › D1 › Create**: `tiles-beta`, in the EU location.
-2. **Turnstile › Add widget** for app.northstardust.studio: its site key (public, in the app) and secret key (a secret of the Pages project).
-3. **Workers & Pages › tiles › Settings › Bindings**: the D1 database as `BETA_DB`; **Variables and Secrets**: `TURNSTILE_SECRET` (the secret key) and `VITE_TURNSTILE_SITE_KEY` (the site key), always the two together.
-4. **Variables and Secrets**: `VITE_BETA` = `on` (Production), then a new deployment: the downloads wait for the questionnaire from then on.
-
-Built so far (2026-11-27): the list, the screen, the lock, the waiting and sending on the device (`services/BetaQuestionnaireService.ts`) and the receiver (`functions/api/beta.js`: one row per questionnaire in a table `answers`, made on its first use; the email kept only with its permission; a Turnstile token required once `TURNSTILE_SECRET` is set). The human check in the app (`services/TurnstileService.ts`): a fresh Turnstile token asked for as the answers go (a token lasts five minutes, so one never waits offline), the widget out of sight unless Cloudflare needs a press; `challenges.cloudflare.com` allowed in the security policy (`public/_headers`). Still to do: the privacy policy's update.
-
-### 8.5 Build order
-
-1. The list and its tests (every id unique; every required question has its kind's answer shape).
-2. The screen from the standard parts; the answers saved on the device.
-3. The lock on the download buttons, and the unlock.
-4. The receiver, the offline queue, the privacy update; then the owner's Cloudflare steps and a live test.
-
-## 9. Version 2 (proposal, 2026-12-01)
-
-Asked by the owner on 2026-12-01 (11:36 UTC+2), reviewed at 11:48: "Do online research regarding relative questionnaire. Check if other similar apps, have any questionnaire. Check my app, and its in app documents. Write a list with questions for the questionnaire. Think the best way to present them, their order, wording, and their style." **[D]** The owner approves the list before it replaces version 1 in `src/data/betaQuestionnaire.ts` (`BETA_QUESTIONNAIRE_VERSION` 2).
-
-### 9.1 What the research says
-
-- **Length:** about 10 questions is a good survey, 15 is long but acceptable, more than 20 fits only at the end of a beta [B1]. Version 1 asks 26 numbered questions, the 4 System questions again for each System used and the 10 usability statements: up to about 48 answers for a founder who used all four Systems.
-- **One thing per question,** neutral words, one line if possible; nothing chosen in advance, since people keep a pre-filled answer [B1][B2].
-- **Open questions sparingly:** one optional comment box at the end is often enough; a demanding open question is where people stop [B1][B3].
-- **Asked at the moment of use** gives more honest answers [B3]: TILES asks when a document is downloaded.
-- **Usability in two statements:** UMUX-Lite ("meets my needs", "easy to use") tracks the 10-statement System Usability Scale closely, with good reliability [B4][B5].
-- **Will people keep using it:** the Sean Ellis question, "How would you feel if you could no longer use the product?" (very, somewhat, not disappointed); 40% "very disappointed" is the common sign that a product fits its users; about 30 answers are needed before the share settles [B6][B7]. It suits an early product better than a 0-to-10 recommendation score.
-- **How people found the app:** asked once, it shows which marketing channel works (`marketing/01-marketing-plan.md`, section 6).
-
-### 9.2 What similar apps do
-
-No business planning app publishes its feedback questionnaire. LivePlan asks guided questions about the business to build the forecast and offers a personal onboarding call [B8]; IdeaBuddy opens with a setup assistant (from a third-party guide). Start-ups commonly use the Sean Ellis question with two or three follow-ups [B6][B7]. TILES's questionnaire is its own design.
-
-### 9.3 TILES checked
-
-- **The app has four Systems** (Identity, Brand, Business, Strategy), **five documents** (Business Plan, Business Model Canvas, Financial Forecast, Funding Request, Financial Plan) and **the tools** of the Handbook's App Guide: Notes, Calendar, Search, the Review, the Glossary, Focus, Appearance (Light, Sepia, Dark, Auto), the text size and the keyboard shortcuts.
-- **The Systems are answered in order, from Identity** (Guide 2, section 1; Guide 1): each builds on the one before, so a founder can rate only the Systems completed.
-- **Version 1 asks things the app already knows or that change nothing:** the System started with (q10), the export format (q18), whether earlier pages filled answers (q12); **and things for later:** trust in an AI assistant (q23).
-- **Version 1 repeats itself:** start ease (q8) and the usability statements; the recommendation score (q25) and paying (q24).
-
-### 9.4 The questionnaire in three moments
+## 1. The questionnaire, in three moments
 
 The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be answered by the app options, could be skipped. Avoid repeating"; 13:29: "by completing a system, the app should appear a message with Congratulations ... the related question at the congratulations message", "You have create by far too many open questions", and that the Systems are answered in order from Identity, each built on the one before; 13:47: "The user could not answer questions of parts that he has not completed. Also, questions should be split regarding before and after using the app"):
 
@@ -135,7 +26,7 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 - **One open question in all**, optional.
 - **The person may not be the business's owner** (an adviser, a mentor, a teacher, a student).
 
-"Was" gives the version 1 number; new questions take new numbers (the numbers are permanent, section 8.1).
+"Was" gives the version 1 number (section 7); new questions take new numbers (the numbers are permanent, section 8.1).
 
 **Moment 1, before: at the first visit, after the welcome (Research 18).** Heading "Before you start", the line "Three quick questions about you.", then three choices; "Later" keeps them for the Handbook tab.
 
@@ -147,7 +38,7 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 
 **Moment 2, during: when a System is completed (all its pages defined).** The congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", carries that System's own questions and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
 
-**Each System gets its own questions** (owner, 2026-12-01 15:14 UTC+2: "the point is to make the right tailored questions for each system, not just to repeat the same to each one"). Each asks what only that System can show and points to something in it to change. Effort is read from the active time per page (section 9.8), so no question asks about it. The Business System, the largest, has three; the others two.
+**Each System gets its own questions** (owner, 2026-12-01 15:14 UTC+2: "the point is to make the right tailored questions for each system, not just to repeat the same to each one"). Each asks what only that System can show and points to something in it to change. Effort is read from the active time per page (section 5), so no question asks about it. The Business System, the largest, has three; the others two.
 
 *Identity* (Organisation, Positioning, the six Purpose & Beliefs texts, Legal Entity, Founders)
 
@@ -197,7 +88,7 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 
 **Retired:** 3, 4, 5, 6 and 15 (filled in from the plan), 8 (now in 28), 9 (what you expected), 11 (clarity: now each System's own questions, 38 to 46), 10 (the System started with: the app starts every founder at Identity), 12 (answers filled from earlier pages: now 44, asked in the Business System), 13 and 14 (the open questions on each System: now the ratings of moment 2 and the one text box), 17 and 21 (open questions on figures and on reading: kept for the text box), 18 (the export format), 19 and 20 (Appearance, the keyboard and zoom), 23 (trust in an AI assistant), 24 (now 36 and 37: the model and the price, `marketing/04-pricing-strategy.md`), 25 (now 30), 27 (now 28 and 33).
 
-### 9.5 How it is shown
+## 2. How it is shown
 
 - **Moment 1:** the app's P6 confirmation (Interface 7) after the welcome, three radio choices and two buttons, "Later" and "Done".
 - **Moment 2:** the same confirmation, with the congratulations line, that System's questions and "Later" and "Done".
@@ -206,13 +97,13 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
 - **The answers are kept on the device** as they are given, and sent together at the end of moment 3 (section 8.3).
 
-### 9.6 The wording and the download point
+## 3. The wording and the download point
 
 - **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: the two UMUX-Lite statements in plain words, the Sean Ellis question in its standard words so its result compares with other products, short option labels as the app's radio choices use (owner, 2026-12-01 14:21 UTC+2: "use human voice, be simple, concise, check the wording on similar questions. Adjust the style to the app's").
 - **The download point stays as built** (section 8.2): moment 3 opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. It does not wait for every System: the documents are written from what is answered so far, and the Workbook says which Systems are unfinished. Moment 3 rates only the documents opened, and moment 2 only the Systems completed, so every question asked can be answered.
 - **[D]** The owner approves the list for building.
 
-### 9.7 The "i" of each question
+## 4. The "i" of each question
 
 Each question carries an "i", as every question in the app does (Interface 10: at most three points of at most 160 characters; what it means first, then why it is asked). Owner, 2026-12-01 14:58 UTC+2: "Extra information in their i."
 
@@ -241,7 +132,7 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 | 26 | A problem, an idea, or something you liked. · Every comment is read. |
 | 2 | Tick it if you are happy to hear from us about your answers. · We use your email for this alone. |
 
-### 9.8 How the answers show what to improve
+## 5. How the answers show what to improve
 
 The answers arrive in the database (section 8.3). Once a month during the Beta, a short report reads them and lists what to improve first, in this order. **Built with version 2:** a script in `tools/` that reads an export of the database and writes the report (`npm run beta:report`, name **[D]**).
 
@@ -270,7 +161,134 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 
 **Each improvement is checked the next month:** the same questions show whether the change helped.
 
-### 9.9 Sources for section 9
+**Kept private:** text answers are read in full; nothing is published with a name, and a comment is quoted (question 26) only with the contact permission of question 2.
+
+## 6. Why these questions
+
+### 6.1 What the research says
+
+- **Length:** about 10 questions is a good survey, 15 is long but acceptable, more than 20 fits only at the end of a beta [B1]. Version 1 asks 26 numbered questions, the 4 System questions again for each System used and the 10 usability statements: up to about 48 answers for a founder who used all four Systems.
+- **One thing per question,** neutral words, one line if possible; nothing chosen in advance, since people keep a pre-filled answer [B1][B2].
+- **Open questions sparingly:** one optional comment box at the end is often enough; a demanding open question is where people stop [B1][B3].
+- **Asked at the moment of use** gives more honest answers [B3]: TILES asks when a document is downloaded.
+- **Usability in two statements:** UMUX-Lite ("meets my needs", "easy to use") tracks the 10-statement System Usability Scale closely, with good reliability [B4][B5].
+- **Will people keep using it:** the Sean Ellis question, "How would you feel if you could no longer use the product?" (very, somewhat, not disappointed); 40% "very disappointed" is the common sign that a product fits its users; about 30 answers are needed before the share settles [B6][B7]. It suits an early product better than a 0-to-10 recommendation score.
+- **How people found the app:** asked once, it shows which marketing channel works (`marketing/01-marketing-plan.md`, section 6).
+
+### 6.2 What similar apps do
+
+No business planning app publishes its feedback questionnaire. LivePlan asks guided questions about the business to build the forecast and offers a personal onboarding call [B8]; IdeaBuddy opens with a setup assistant (from a third-party guide). Start-ups commonly use the Sean Ellis question with two or three follow-ups [B6][B7]. TILES's questionnaire is its own design.
+
+### 6.3 TILES checked
+
+- **The app has four Systems** (Identity, Brand, Business, Strategy), **five documents** (Business Plan, Business Model Canvas, Financial Forecast, Funding Request, Financial Plan) and **the tools** of the Handbook's App Guide: Notes, Calendar, Search, the Review, the Glossary, Focus, Appearance (Light, Sepia, Dark, Auto), the text size and the keyboard shortcuts.
+- **The Systems are answered in order, from Identity** (Guide 2, section 1; Guide 1): each builds on the one before, so a founder can rate only the Systems completed.
+- **Version 1 asks things the app already knows or that change nothing:** the System started with (q10), the export format (q18), whether earlier pages filled answers (q12); **and things for later:** trust in an AI assistant (q23).
+- **Version 1 repeats itself:** start ease (q8) and the usability statements; the recommendation score (q25) and paying (q24).
+
+## 7. Version 1, as asked in the Beta today
+
+The list built in `src/data/betaQuestionnaire.ts` (section 8), asked before a download until version 2 replaces it. Its numbers stay: version 2 names them under "Was" and in "Retired" (section 1).
+
+### 7.1 Consent
+
+1. I agree that my answers are used to improve North Stardust. (tick, required)
+2. You may contact me about my answers. (tick; then an email box)
+
+### 7.2 About you and your business
+
+3. Where is your business today? (one choice: An idea / Planning to open / Opened in the last 12 months / Open for 1 to 3 years / Open for longer)
+4. How many people run it, you included? (one choice: Just me / 2 / 3 to 5 / 6 or more)
+5. Who does it sell to? (ticks: People / Businesses / Public bodies)
+6. In which country is it registered, or will it be? (dropdown)
+7. Have you written a business plan before? (one choice: Never / Once / Several times)
+
+### 7.3 Getting started
+
+8. How easy was it to start your first Organisation? (1 Very hard – 5 Very easy)
+9. What did you expect the app to do for you? (short text)
+10. Which System did you start with? (one choice: Identity / Brand / Business / Strategy)
+
+### 7.4 The Systems (asked for each System the person used)
+
+11. How clear were the questions on this System? (1 Unclear – 5 Very clear)
+12. How often did a question already know part of your answer from earlier pages? (one choice: Never / Sometimes / Often / Almost always)
+13. Which question took you longest, and why? (short text)
+14. Which question would you add? (short text)
+
+### 7.5 The documents (asked once a document was opened)
+
+15. Which documents did you open? (ticks: Business Plan / Business Model Canvas / Financial Forecast / Funding Request / Financial Plan)
+16. How close was the Business Plan to one you could send to a bank or investor? (1 Far – 5 Ready to send)
+17. Did any figure surprise you? Which one? (short text)
+18. Which format did you export? (ticks: PDF / Markdown / CSV / None yet)
+
+### 7.6 Using the app (System Usability Scale)
+
+The ten statements of the System Usability Scale (Brooke, 1996), each 1 Strongly disagree – 5 Strongly agree, in their published order and wording (adapted only by "the app" for "this system"). Scored as published: a score out of 100.
+
+### 7.7 Reading and access
+
+19. Which Appearance did you use most? (one choice: Light / Sepia / Dark / Auto)
+20. Did you use the keyboard, a screen reader or zoom to move around the app? (ticks: Keyboard only / Screen reader / Zoom above 150% / None of these)
+21. Was anything hard to read, reach or press? (short text)
+
+### 7.8 What comes next (the future features)
+
+22. Which of these would help you most? Choose up to three. (ticks, 3 max: An AI assistant that suggests answers and checks the plan / Working on one plan with your team / Answering by voice / The app in your language and country / Saving to the cloud and on more devices / Templates for your industry / A pitch deck from your answers / A link to your accounting software)
+23. What would an AI assistant need to do for you to trust its suggestions? (short text)
+24. Would you pay for North Stardust? (one choice: Yes, monthly / Yes, once / Only for some features / No)
+25. How likely are you to recommend North Stardust to another founder? (0–10)
+26. Anything else you would like to tell us? (short text)
+
+## 8. The base, as built
+
+Batch 4a (owner, 2026-11-27 21:45 UTC+2: "Beta questionnaire will change, but you can start and build a base"). Version 2 changes the list (8.1) and where its moments open (section 2); the sending, the lock and the receiver stay.
+
+The questions will change; the base makes that cheap: **every question is one entry in one list**, and the screen, the checks and the sending are built from the list.
+
+### 8.1 The list (`src/data/betaQuestionnaire.ts`)
+
+- A **version** (sent with the answers, so a changed questionnaire never mixes with an older one) and **sections** in order, each with its questions.
+- A question: its **number** (1 to 26 in version 1, section 7; from 28 in version 2, section 1; permanent, as the question codes), its **words**, its **kind** and, where it has them, its **options**:
+  - `consent`: a tick (question 1 required; question 2 optional, with its email box);
+  - `single`: one choice (the app's `FittingRadioChoice`);
+  - `multi`: ticks, with an optional most (`max: 3` for question 22) (`TickField`);
+  - `scale`: 1 to 5, or 0 to 10 (`RatingScale`), its two ends named;
+  - `sus`: the ten System Usability Scale statements, one `RatingScaleGroup`;
+  - `text`: a short answer (`TextField`).
+- **When** it is asked: always, for each System the founder used (questions 11 to 14), or once a document was opened (questions 15 to 18). The founder's own Organisations answer these conditions; nothing is asked twice.
+- **Required:** every question (owner, 2026-11-27 20:06 UTC+2: "every question should be answered"), **except** question 2, the permission to contact and its email: consent to contact must be freely given (GDPR, Research 11, section 1), so it stays a choice.
+
+### 8.2 Where it opens
+
+- The **Workbook's Business Documents and Financial Documents** show every document as today, with their Export button as today; until the questionnaire is sent, a format chosen in Export (PDF, Markdown, CSV) opens the questionnaire. Organisation **Export** on the Organisations screen stays open (owner, 2026-11-27).
+- The questionnaire is **a section of the Workbook**, "Beta Questionnaire", after the Financial Documents (built so on 2026-11-27: the Workbook already is the app's dialog with its carousel arrows and its tab of bullets, so the questionnaire needs no new layer): its sections as the Handbook's parts, each question its words over the app's own control, a question still to give marked as a card's missing cell is (`components/workbook/BetaQuestionnaire.tsx`); answers save as they are given, so it can be left and resumed.
+- Only in the **Foundation edition during the Beta**: `data/edition.ts` `BETA_QUESTIONNAIRE_ON`, on with `VITE_BETA=on` beside `VITE_EDITION=foundation` in the Cloudflare Pages project, set once the receiver is ready (8.4, step 4); left off, nothing is locked, and it is off for Version 1. The owner's full app never locks.
+
+### 8.3 Sending, offline first
+
+- **Send** is pressed once every required answer is given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in the repository's `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. The reply's receipt unlocks the downloads **on this device**, kept with the questionnaire's version.
+- Offline: "Saved. It will be sent when you are back online"; the app sends it on its own when the connection returns (the `online` event, and at the next start), then unlocks.
+- Nothing else leaves the device: not the Organisations, not the documents. The privacy policy's Tiles section is updated before the Beta opens: what is sent, why, how long it is kept, the right to delete it.
+
+### 8.4 What the owner sets up in Cloudflare (once, about 10 minutes, when the receiver is built)
+
+1. **Storage & databases › D1 › Create**: `tiles-beta`, in the EU location.
+2. **Turnstile › Add widget** for app.northstardust.studio: its site key (public, in the app) and secret key (a secret of the Pages project).
+3. **Workers & Pages › tiles › Settings › Bindings**: the D1 database as `BETA_DB`; **Variables and Secrets**: `TURNSTILE_SECRET` (the secret key) and `VITE_TURNSTILE_SITE_KEY` (the site key), always the two together.
+4. **Variables and Secrets**: `VITE_BETA` = `on` (Production), then a new deployment: the downloads wait for the questionnaire from then on.
+
+Built so far (2026-11-27): the list, the screen, the lock, the waiting and sending on the device (`services/BetaQuestionnaireService.ts`) and the receiver (`functions/api/beta.js`: one row per questionnaire in a table `answers`, made on its first use; the email kept only with its permission; a Turnstile token required once `TURNSTILE_SECRET` is set). The human check in the app (`services/TurnstileService.ts`): a fresh Turnstile token asked for as the answers go (a token lasts five minutes, so one never waits offline), the widget out of sight unless Cloudflare needs a press; `challenges.cloudflare.com` allowed in the security policy (`public/_headers`). Still to do: the privacy policy's update.
+
+### 8.5 Build order
+
+1. The list and its tests (every id unique; every required question has its kind's answer shape).
+2. The screen from the standard parts; the answers saved on the device.
+3. The lock on the download buttons, and the unlock.
+4. The receiver, the offline queue, the privacy update; then the owner's Cloudflare steps and a live test.
+
+## 9. Sources
 
 - [B1] Centercode, "10 tips for writing great beta surveys": https://centercode.com/blog/10-tips-for-writing-great-beta-surveys
 - [B2] Centercode, "Our top 8 survey best practices for your next beta test": https://www.centercode.com/blog/our-top-8-survey-best-practices-for-your-next-beta-test
@@ -280,15 +298,6 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 - [B6] Typeform, "The product-market fit survey: the Sean Ellis test reimagined": https://www.typeform.com/blog/product-market-fit-survey-the-sean-ellis-test-reimagined
 - [B7] Formbricks, "Product-market fit survey questions": https://formbricks.com/blog/product-market-fit-survey-questions
 - [B8] Bplans, "Business plan software" (LivePlan): https://bplans.com/business-plan-software/
-
-## How the answers are used
-
-- The SUS score and Q25 (Net Promoter, 0–10) are tracked per Beta round.
-- Q11–Q14 point to the questions to change (Questions 6, the register; Questions 3, the question guide).
-- Q22–Q23 rank the future features (the app guide and future features document).
-- Text answers are read in full; nothing is published with a name.
-
-## References
 
 Brooke, J. (1996) 'SUS: a "quick and dirty" usability scale', in Jordan, P.W. et al. (eds) *Usability Evaluation in Industry*. London: Taylor & Francis, pp. 189–194.
 

@@ -2,7 +2,7 @@
 
 Status: **proposal**, written 2026-12-01. What the business planning apps closest to TILES charge and how, who they serve and how popular they are, TILES compared, the pricing options for Version 1 and the one recommended, and how the Beta questionnaire tests it. Asked by the owner on 2026-12-01 (15:03 UTC+2): "Do online research regarding other similar apps ... check their prices and charging system, popularity (sales), and target audience, and features. After that, we need to compare with mine, and figure out a pricing strategy." TILES is free during the Beta (the Terms of Use). Revised the same day (owner, 15:08 UTC+2, on "The business documents are not the core service but an output!"): the price now follows the service, not the export.
 
-Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the competitors and TILES's advantages), Research 8, section 9 (the questionnaire's price questions), `proposals/apps-on-every-system.md` (the stores).
+Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the competitors and TILES's advantages), Research 8, sections 1 and 4 (the questionnaire's price questions and their "i"), `proposals/apps-on-every-system.md` (the stores).
 
 ## Contents
 
@@ -81,7 +81,7 @@ Prices in US dollars, as listed in 2026; sources disagree often, and several sit
 
 ## 6. Testing it in the Beta
 
-"Would you pay for TILES?" (question 24) is replaced by two targeted questions (Research 8, section 9.4), the first a choice of model, the second a price ladder (the Gabor-Granger method in its simplest form [8]):
+"Would you pay for TILES?" (question 24) is replaced by two targeted questions (Research 8, section 1), the first a choice of model, the second a price ladder (the Gabor-Granger method in its simplest form [8]):
 
 | # | Question | Control | Options | How it helps |
 |---|---|---|---|---|
