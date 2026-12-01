@@ -2,7 +2,7 @@
 
 ## 01. Identity System
 
-First, **Definition** sets out what your organization does and where it stands in the market. Then **Purpose** records your mission, the future you are working towards, your values, the principles you follow, your philosophy, and your manifesto. **Legal Entity** records your legal form, founders and ownership, registration, tax, and running costs, even if you have not registered yet. Finally, **Founders Profile** records who the founders are, their experience and skills, and the gaps in the team and how they are covered. Everything else in the Foundation builds on these answers, so this is the place to start.
+First, **Definition** sets out what your organization does and where it stands in the market. Then **Purpose** records your mission, the future you are working towards, your values, the principles you follow, your philosophy, and your manifesto. **Legal Entity** records your legal form, founders and ownership, registration, tax, and running costs, even if you have not registered yet. Finally, **Founders Profile** records who the founders are, their roles, experience and skills. Everything else in the Foundation builds on these answers, so this is the place to start.
 
 ## 02. Brand System
 
@@ -10,7 +10,7 @@ First, you imagine your brand as a person, your **Ambassador**: how the Ambassad
 
 ## 03. Business System
 
-**Foundation** sets out your customer segments and profiles, your competitors, your value propositions, and your offerings. **Customer Engagement** records how customers find you, the relationships you keep with them, and how many sales to expect from each source. **Infrastructure & Capability** lists the founders, resources, activities, and partners you need, and checks that there are enough hours to deliver what you sell. **Financial Foundation** gathers your costs and works out how much funding you need. **Sustainability** turns expected sales into revenue, finds your break-even point, and stress-tests the plan. From your answers, the app writes a Business Plan, a Business Model Canvas, and a Financial Forecast.
+**Foundation** sets out your customer segments and profiles, your competitors, your value propositions, and your offerings. **Customer Engagement** records how customers find you, the relationships you keep with them, and how many sales to expect from each source. **Infrastructure & Capability** lists the founders, resources, activities, and partners you need, and checks that there are enough hours and skills to deliver what you sell, and how any missing skills are covered. **Financial Foundation** gathers your costs and works out how much funding you need. **Sustainability** turns expected sales into revenue, finds your break-even point, and stress-tests the plan. From your answers, the app writes a Business Plan, a Business Model Canvas, and a Financial Forecast.
 
 ## 04. Strategy System
 
