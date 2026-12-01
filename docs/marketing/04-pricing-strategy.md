@@ -1,0 +1,101 @@
+# The pricing strategy
+
+Status: **proposal**, written 2026-12-01. What the business planning apps closest to TILES charge and how, who they serve and how popular they are, TILES compared, the pricing options for Version 1 and the one recommended, and how the Beta questionnaire tests it. Asked by the owner on 2026-12-01 (15:03 UTC+2): "Do online research regarding other similar apps ... check their prices and charging system, popularity (sales), and target audience, and features. After that, we need to compare with mine, and figure out a pricing strategy." TILES is free during the Beta (the Terms of Use).
+
+Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the competitors and TILES's advantages), Research 8, section 9 (the questionnaire's price questions), `proposals/apps-on-every-system.md` (the stores).
+
+## Contents
+
+1. [What the competitors charge](#1-what-the-competitors-charge)
+2. [What the prices show](#2-what-the-prices-show)
+3. [TILES compared](#3-tiles-compared)
+4. [The options for Version 1](#4-the-options-for-version-1)
+5. [The recommendation](#5-the-recommendation)
+6. [Testing it in the Beta](#6-testing-it-in-the-beta)
+7. [Decisions for the owner](#7-decisions-for-the-owner)
+8. [Sources](#8-sources)
+
+## 1. What the competitors charge
+
+Prices in US dollars, as listed in 2026; sources disagree often, and several sites showed sale prices, so each is a range. Popularity is shown by what is published (user counts are rare; review counts are a rough sign of reach).
+
+| App | Billing | Price | Audience | Popularity | Main features |
+|---|---|---|---|---|---|
+| **LivePlan** | Subscription, monthly or yearly; per company | Standard $15–20 a month, Premium $30–40 (about half on annual billing or sales); 35-day refund; no free tier | Founders needing a plan for a bank or the SBA; advisers, lenders, educators | "Over 1.5M businesses served"; 4.5 of 5 from about 200 reviews on Capterra; its content site Bplans about 1.5M visits a month | Guided plan, AI writing, linked statements, funding-readiness review, pitch, dashboards and accounting links (Premium) [1][2] |
+| **Upmetrics** | Subscription, monthly or yearly | Premium $14–19 a month, Professional $37–49; 15-day refund | Formal plans on a smaller budget | "Thousands of users"; about 115 reviews on Capterra, 4.7 on G2 (29 reviews) | AI drafts, 400+ sample plans, 7-year forecast, pitch deck [3][4] |
+| **IdeaBuddy** | Subscription, monthly or yearly; once a lifetime deal | Dreamer $5–15, Founder $8–25, Team $25 a month; a lifetime deal reported at $145–195; 15-day free trial | First-time founders at the idea stage; schools and incubators | About 80 reviews on Capterra; "#1 for ideation" (Forbes, its own claim) | Guide, Idea Plan canvas, validation, financial plan, AI help [5][6] |
+| **Bizplan** | Subscription, or once | $29 a month, $249 a year, or **$349 once** (lifetime) | Start-ups raising money | Not published | Drag-and-drop plan, forecasting, investor sharing [7] |
+| **ProjectionHub** | **Once per projection**, or yearly | $99–119 a projection; $199–599 a year | Financial projections for loans | Not published | Projections and loan formats [7] |
+| **Enloop** | Subscription | $11–24 a month yearly, $20–40 monthly; reported closed to new sign-ups | A fast automated draft | Low | Automated plan and score [7] |
+| **PlanGuru** | Subscription | $83–99 a month | Accountants and finance work | Not published | Budgeting and forecasting [7] |
+
+## 2. What the prices show
+
+- **Most charge a monthly subscription**, $15 to $40, with half off for a year paid at once. That suits a business that plans every month (dashboards, actuals); it is the commonest complaint from founders who write one plan (Research 16, section 5).
+- **One-off prices exist** where the job is done once: Bizplan's $349 lifetime, ProjectionHub's $99–119 per projection, IdeaBuddy's lifetime deal of about $150–200.
+- **Free tiers are thin:** most give a trial of 15 to 35 days or one idea; none is free in full.
+- **The price follows a server's cost:** every competitor keeps the plans online, runs AI and accounting links, and pays for it monthly.
+
+## 3. TILES compared
+
+| | Competitors | TILES |
+|---|---|---|
+| Where the plan lives | On their servers | On the founder's device: no running cost per user |
+| How often it is used | Monthly tracking (Premium) | Mostly while writing the plan, weeks to months |
+| AI, accounting links, dashboards | Yes, the reason for the monthly price | Not yet (Guide 3) |
+| Depth for a start-up | Strong forecast (LivePlan), drafts (Upmetrics) | Four Systems, five documents, filtered options, sourced help (Research 16, section 7.2) |
+| Price today | $15–40 a month | Free in the Beta |
+
+**What this means:** a monthly price would ask founders to pay for something TILES does not do (servers, AI, tracking); a one-off price matches how TILES is used and what it costs to run.
+
+## 4. The options for Version 1
+
+| Option | How it works | For | Against |
+|---|---|---|---|
+| **A. Subscription** | $8–12 a month, less yearly | Steady income; the market's habit | The commonest complaint; little to pay monthly for; harder against free tools |
+| **B. One payment for the app** | One price, every Organisation, every update in Version 1 | Simple; matches local-first; stands out against subscriptions | Income only from new users |
+| **C. Free to plan, pay to export** | Everything free to use; the documents' export unlocked once | Founders see the value before paying; the export is the moment of value, already the Beta's lock | Some plan without exporting |
+| **D. Pay per plan** | A price for each Organisation exported | Fair for one plan | Feels counted; advisers with many clients pay often |
+| **E. A licence for advisers and courses** | One price for many clients or students | Opens channel 6 of the marketing plan | Later, once advisers are seen in the Beta answers |
+
+## 5. The recommendation
+
+**C with B's price: free to plan, one payment to export,** and **E** later.
+
+- **Free:** every System, every page, the Workbook to read, Notes, Calendar, Search, the examples. Everything a founder writes stays open to them.
+- **One payment** unlocks the documents' export (PDF, Word, Markdown, CSV, the zip of everything) for every Organisation on that device, with every update of Version 1. A **launch price of about £29 / €35 / $39**, then **about £39 / €45 / $49** **[D]**: well under one month of LivePlan Premium, Bizplan's lifetime or a ProjectionHub projection.
+- **Beta testers** who sent the questionnaire keep the export free for life: a thank-you that also brings testers.
+- **Later (E):** a yearly licence for advisers, enterprise centres and courses (many clients or students), priced from what the Beta shows (question 32).
+- **Later, if AI or the cloud are built:** those cost money each month, so they become an optional subscription on top, and the one payment stays.
+- **How it is paid:** in the stores, through their own billing (Google Play and the Microsoft Store take a share, about 15% for small developers **[D]** to check); on the web, through a payment service that also handles VAT for each country. The app keeps the unlock on the device, as the Beta's receipt is kept today (Research 8, section 8.3). The detail is its own piece of work.
+
+## 6. Testing it in the Beta
+
+"Would you pay for TILES?" (question 24) is replaced by two targeted questions (Research 8, section 9.4), the first a choice of model, the second a price ladder (the Gabor-Granger method in its simplest form [8]):
+
+| # | Question | Control | Options | How it helps |
+|---|---|---|---|---|
+| 36 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it is mine · A monthly subscription · A price for each plan I export · I would use it only while it is free | Tests the recommended model against the others |
+| 37 | What one-off price would feel fair for exporting your documents? (shown unless the last option above was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | Sets the price where most founders still say yes |
+
+Read together with question 30 (how disappointed without TILES): the price chosen by those who would be very disappointed is the one to set.
+
+## 7. Decisions for the owner
+
+- **[D]** The model (recommendation: C with a one-off payment).
+- **[D]** The launch and full price.
+- **[D]** Beta testers' export free for life.
+- **[D]** The price questions 36 and 37 in place of 24.
+
+## 8. Sources
+
+1. LivePlan, home and pricing pages, read 2026-11-30 (Research 16, source 1)
+2. Capterra, LivePlan: https://www.capterra.com/p/142049/LivePlan/
+3. Upmetrics, "Upmetrics vs LivePlan" (vendor-written): https://upmetrics.co/blog/upmetrics-vs-liveplan ; Startup Savant, Upmetrics review: https://startupsavant.com/service-reviews/upmetrics
+4. Capterra, Upmetrics: https://www.capterra.com/p/171456/Business-Plan-Software/
+5. G2, IdeaBuddy: https://www.g2.com/products/ideabuddy/reviews ; Capterra, IdeaBuddy: https://www.capterra.com/p/204342/IdeaBuddy/
+6. IdeaBuddy, "Best business plan software review (2026 update)" (vendor-written): https://ideabuddy.com/blog/best-business-plan-software/ ; Airyzing, IdeaBuddy review: https://airyzing.com/ideabuddy-review/
+7. Fit Small Business, "Best business plan software": https://fitsmallbusiness.com/best-business-plan-software/ ; Fortunly, "Best business plan software": https://fortunly.com/business/best-business-plan-software/ ; Seed Angels, "Business plan software, 8 tools compared": https://seedangels.ai/blog/business-plan-software
+8. SurveyMonkey, "Gabor-Granger vs. Van Westendorp": https://www.surveymonkey.com/market-research/resources/gabor-granger-vs-van-westendorp/
+
+Prices come from review and comparison sites that often disagree and age quickly; each is to be checked on the vendor's own page before it is quoted outside this document.

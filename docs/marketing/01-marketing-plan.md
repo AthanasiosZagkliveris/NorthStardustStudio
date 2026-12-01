@@ -91,6 +91,7 @@ Effort and cost are for the owner alone, with the assistant doing the writing an
 | 1 | This plan | Who, the message, the channels, the stages |
 | 2 | `marketing/02-store-text.md` | The words in the stores, and the stores' rules for them |
 | 3 | `marketing/03-promo-video.md` | Where a video is shown, how it is made, a first script |
+| 4 | `marketing/04-pricing-strategy.md` | What competitors charge, the options and the recommended price model |
 | Later | The screenshots plan, the founders' quotes, the posts calendar, the partnership email | Added here as they are written |
 
 The help page and the data page stay in Research 17, the welcome in Research 18 (they are parts of the app and the website, used by marketing).
