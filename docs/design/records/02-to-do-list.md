@@ -385,7 +385,7 @@ Each line points to the one place its design lives; the item leaves this list wh
 | What | Where its design lives | State | Stage |
 |---|---|---|---|
 | The Financials still to build (Offering Economics card, RV1, O19, K15 as a record, FN1, nested sub tiles, the Cash Timeline) | [Questions 20](../questions/20-financials-and-inventory.md), sections 1 and 14, and section 5.3 above | Not built | Beta |
-| The Beta questionnaire for the app's first founders | [Research 8](../research/08-beta-questionnaire.md) | Built and live (an earlier list); the 27 questions of Research 8 wait for the owner's approval to replace it | Beta |
+| The Beta questionnaire for the app's first founders | [Research 8](../research/08-beta-questionnaire.md) | Built and live (an earlier list); the 28 questions of Research 8 wait for the owner's approval to replace it | Beta |
 | The open points of the first version, and the research still to do | [Questions 4](../questions/04-specs-and-limitations.md), sections 9 and 12 | Open | V1 |
 | Delivery and capacity additions not yet on the cards | [Research 7](../research/07-delivery-and-capacity-research.md) and [Questions 19](../questions/19-capacity-and-delivery.md) (its status names the built parts) | Built in part | V1 **(owner decides)** |
 | The Strategy's Current Situation lines (the market, the competition, the capacity check) | [Questions 21](../questions/21-strategy.md), section 10 (from section 2.3) | Not built | V1 |
