@@ -385,6 +385,20 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (The Inventory dialog has no title: its bar -- the count, the kinds, Tiles / Table and the funnel -- takes the title band, as every other dialog on the page
+       (owner, 2026-12-01, round 17: "The issue it seems to be in all the dialogue cards in that page").) */
+    :root .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        background-color: var(--title-band);
+        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
     /* (The Completed dialog's title band in the grey of everything completed, as its ground: owner, 2026-12-01, round 17.) */
     :root .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child {
 
@@ -394,7 +408,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     /* (The dialog's scrolling body reaches the dialog's top edge, so the band carried up over the 12px above the title is not cut off by it: a pale strip stood
        over the title (owner, 2026-11-30 20:31 UTC+2, round 15: "Check the colours, and gaps in the dialogue cards!").) */
-    :root .section-tile-dialog > .section-tile-dialog-body:has(:is(.column-tile-content, .business-capability-section, .business-capability-column) > .business-engagement-section-head:first-child) {
+    :root .section-tile-dialog > .section-tile-dialog-body:has(:is(.column-tile-content, .business-capability-section, .business-capability-column) > .business-engagement-section-head:first-child, > .capability-overview > .capability-overview-bar:first-child) {
 
         margin-top: calc(-1 * var(--gap-12));
         padding-top: var(--gap-12);
