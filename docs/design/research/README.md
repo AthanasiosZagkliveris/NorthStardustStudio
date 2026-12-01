@@ -1,8 +1,8 @@
-# The research and the sources (Research 1 to 16)
+# The research and the sources (Research 1 to 18)
 
 Status: **index**, written 2026-12-01. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
-The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14) and the currencies (15).
+The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), business planning apps compared (16), the help and data pages (17) and welcoming new users (18).
 
 The standard for these documents is [the standard of the documents](../../standard.md); the contents of all the documents are [README.md](../../README.md) and the alphabetical index is [index.md](../../index.md).
 
@@ -24,3 +24,5 @@ The standard for these documents is [the standard of the documents](../../standa
 | [14-tables-and-touch-zoom-on-phones.md](14-tables-and-touch-zoom-on-phones.md) | research | Tables and touch zoom on phones: the kinds of table on a small screen (scrolling, stacked records, grouped list, accordion, nested, pivot) and which fits each table of Tiles, the ways people zoom a timeline with their fingers, and what was built. | 2026-11-29 |
 | [15-currencies.md](15-currencies.md) | research | Currencies: how similar apps handle them (one currency for the plan), the practice most used, how the country of registration sets the currency in the six countries, how a cost paid in another currency fits, and the recommendation to remove the currency field and its list, with the symbol next to each amount. | 2026-11-30 |
 | [16-business-planning-apps-compared.md](16-business-planning-apps-compared.md) | research | Business planning apps compared: what an app that turns an idea into a plan needs, what LivePlan, Upmetrics, IdeaBuddy and the others contain and how they look and speak, TILES compared, the list of what we share, our advantages and what is missing, and a matrix of effort against value. | 2026-12-01 |
+| [17-help-and-data-pages.md](17-help-and-data-pages.md) | research | The help page and the data page: how apps present their help and how they keep people's data, what TILES and the website have, and what is left to design and build (Research 16, M10 and M14). | 2026-12-01 |
+| [18-welcoming-new-users.md](18-welcoming-new-users.md) | research | Welcoming new users: what the research says about first-visit tours and help, what the planning apps do, what TILES has, and a welcome for TILES (Research 16, M2). | 2026-12-01 |

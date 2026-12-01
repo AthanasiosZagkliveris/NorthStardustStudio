@@ -19,14 +19,15 @@ Status: **index**, written 2026-12-01. One line per document: where it is, what 
 4. [The design of the Foundation (`design/foundation/`, Foundation 1 and 2)](#4-the-design-of-the-foundation-designfoundation-foundation-1-and-2)
 5. [The questions (`design/questions/`, Questions 1 to 21)](#5-the-questions-designquestions-questions-1-to-21)
 6. [The interface (`design/interface/`, Interface 1 to 11)](#6-the-interface-designinterface-interface-1-to-11)
-7. [The research and the sources (`design/research/`, Research 1 to 15)](#7-the-research-and-the-sources-designresearch-research-1-to-15)
+7. [The research and the sources (`design/research/`, Research 1 to 18)](#7-the-research-and-the-sources-designresearch-research-1-to-18)
 8. [The library (`design/library/`, Library 1 to 7)](#8-the-library-designlibrary-library-1-to-7)
 9. [The records (`design/records/`, Records 1 to 4)](#9-the-records-designrecords-records-1-to-4)
 10. [The tests](#10-the-tests-testing)
 11. [Rules for the assistant](#11-rules-for-the-assistant-ai)
 12. [The specifications](#12-the-specifications-specifications)
-13. [The proposals](#13-the-proposals-proposals)
-14. [The archive](#14-the-archive-archive)
+13. [The marketing](#13-the-marketing-marketing)
+14. [The proposals](#14-the-proposals-proposals)
+15. [The archive](#15-the-archive-archive)
 
 The design documents are grouped by what they hold, and each folder has its own sequence from 1, in the order the app shows things (the questions run Identity, Brand, Business, Strategy). A document is cited by its folder and number, "Questions 2" or "Interface 1"; the number is in the file name and the title. Until 2026-11-21 the documents had one sequence for all the folders (1 to 55); the old numbers are in the last table here, for reading older log rows, commits and PRs. The alphabetical index of the subjects is [index.md](index.md); the index of the places in the app is [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
 
@@ -113,9 +114,9 @@ What every screen shares, from the shared components (1) to the smallest text: t
 | [design/interface/10-help-texts-guide.md](design/interface/10-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-11-28 |
 | [design/interface/11-symbols.md](design/interface/11-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-11-28 |
 
-## 7. The research and the sources (`design/research/`, Research 1 to 15)
+## 7. The research and the sources (`design/research/`, Research 1 to 18)
 
-The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14) and the currencies (15).
+The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), business planning apps compared (16), the help and data pages (17) and welcoming new users (18).
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
@@ -135,6 +136,8 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/14-tables-and-touch-zoom-on-phones.md](design/research/14-tables-and-touch-zoom-on-phones.md) | research | Tables and touch zoom on phones: the kinds of table on a small screen (scrolling, stacked records, grouped list, accordion, nested, pivot) and which fits each table of Tiles, the ways people zoom a timeline with their fingers, and what was built. | 2026-11-29 |
 | [design/research/15-currencies.md](design/research/15-currencies.md) | research | Currencies: how similar apps handle them (one currency for the plan), the practice most used, how the country of registration sets the currency in the six countries, how a cost paid in another currency fits, and the recommendation to remove the currency field and its list, with the symbol next to each amount. | 2026-11-30 |
 | [design/research/16-business-planning-apps-compared.md](design/research/16-business-planning-apps-compared.md) | research | Business planning apps compared: what an app that turns an idea into a plan needs, what LivePlan, Upmetrics, IdeaBuddy and the others contain and how they look and speak, TILES compared, the list of what we share, our advantages and what is missing, and a matrix of effort against value. | 2026-12-01 |
+| [design/research/17-help-and-data-pages.md](design/research/17-help-and-data-pages.md) | research | The help page and the data page: how apps present their help and how they keep people's data, what TILES and the website have, and what is left to design and build (Research 16, M10 and M14). | 2026-12-01 |
+| [design/research/18-welcoming-new-users.md](design/research/18-welcoming-new-users.md) | research | Welcoming new users: what the research says about first-visit tours and help, what the planning apps do, what TILES has, and a welcome for TILES (Research 16, M2). | 2026-12-01 |
 
 ## 8. The library (`design/library/`, Library 1 to 7)
 
@@ -207,7 +210,16 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 | [specifications/06-workbook/README.md](specifications/06-workbook/README.md) | current design | The Workbook: the page drawn as a dialog, and each of its sections: Business Documents, Financial Documents, Review, References and Glossary, Card Notes. | 2026-11-28 |
 | [specifications/07-settings/README.md](specifications/07-settings/README.md) | specification | Settings: the Global Settings screen (how it is drawn and the rule each part follows), the reading mode (Appearance) and Focus, all three in the header's Menu. | 2026-11-28 |
 
-## 13. The proposals (`proposals/`)
+## 13. The marketing (`marketing/`)
+
+Everything that presents TILES to the people who may use it: the store text and the promotional video, and later the screenshots plan and the founders' quotes.
+
+| Document | Kind | What it holds | Updated |
+|---|---|---|---|
+| [marketing/01-store-text.md](marketing/01-store-text.md) | reference | The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording. | 2026-12-01 |
+| [marketing/02-promo-video.md](marketing/02-promo-video.md) | research | The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work). | 2026-12-01 |
+
+## 14. The proposals (`proposals/`)
 
 Plans that are still open and not started; each leaves for the archive when it is built or replaced.
 
@@ -217,7 +229,7 @@ Plans that are still open and not started; each leaves for the archive when it i
 | [proposals/workspace-e-founder-helpers.md](proposals/workspace-e-founder-helpers.md) | proposal | Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints). | 2026-11-28 |
 | [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, not started: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-11-28 |
 
-## 14. The archive (`archive/`)
+## 15. The archive (`archive/`)
 
 Documents that are finished or replaced; each is kept for its information.
 

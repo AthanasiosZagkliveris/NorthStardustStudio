@@ -24,6 +24,7 @@ Status: **index**, written 2026-12-01, written by `npm run docs:index` (the subj
 - **Buyer category and life stage**: [Questions 4 section 5](design/questions/04-specs-and-limitations.md); [Research 5](design/research/05-positioning-categories.md)
 ## C
 
+- **Capabilities after the Foundation (Value Delivery, Information, Organisation, Communication, Performance)**: [Guide 3 section 12](guide/03-future-features.md)
 - **Card kinds**: [card-kinds](ai/08-card-kinds.md)
 - **Card links (proposal)**: [archive](archive/proposals/card-links.md)
 - **Card structure**: [Foundation 2](design/foundation/02-card-structure.md); [layout-rules section 8](ai/09-layout-rules.md)
@@ -64,6 +65,7 @@ Status: **index**, written 2026-12-01, written by `npm run docs:index` (the subj
 - **Glossary**: [app/glossary](app/03-glossary.md)
 ## H
 
+- **Help page and data page (FAQ, how the data is kept)**: [Research 17](design/research/17-help-and-data-pages.md)
 - **Help texts**: [Interface 9 (as built)](design/interface/09-help-texts.md); [Interface 10 (what an "i" says)](design/interface/10-help-texts-guide.md)
 ## I
 
@@ -79,6 +81,7 @@ Status: **index**, written 2026-12-01, written by `npm run docs:index` (the subj
 ## M
 
 - **Market structure (single- and multi-sided)**: [Questions 8 section 4 (was Questions 2, 8.2)](design/questions/08-positioning-tile.md); [Questions 4 (multi-sided is future)](design/questions/04-specs-and-limitations.md)
+- **Marketing (store text, promotional video)**: [marketing/store-text](marketing/01-store-text.md); [marketing/promo-video](marketing/02-promo-video.md)
 ## O
 
 - **Offering card**: [Questions 16 (built in part)](design/questions/16-offering-questions.md); [Questions 2 section 6.8](design/questions/02-questionnaire-specification.md)
@@ -132,4 +135,5 @@ Status: **index**, written 2026-12-01, written by `npm run docs:index` (the subj
 - **Verification (what to run after a change)**: [toolchain playbook](ai/03-toolchain-and-verification-playbook.md)
 ## W
 
+- **Welcome and first visit (onboarding)**: [Research 18](design/research/18-welcoming-new-users.md)
 - **Workbook (Business and Financial Documents, Review, References, Glossary, Card Notes)**: [specifications, the Workbook](specifications/06-workbook/README.md)

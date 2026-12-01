@@ -16,6 +16,7 @@ Status: **rules**, written 2026-10-29. How a document in `docs/` is named, numbe
 | `docs/design/library/` | The library system, the assets library with the components' defaults, its generated lists and its two logs (Library 1 to 7) | `NN-name.md` |
 | `docs/design/records/` | The log, the to-do list, and the generated catalogue record and structure tables (Records 1 to 4) | `NN-name.md` |
 | `docs/testing/` | What the app's tests check, file by file, and how they run | `NN-name.md` |
+| `docs/marketing/` | Everything that presents TILES: the store text, the promotional video, later the screenshots plan and the founders' quotes | `NN-name.md` |
 | `docs/ai/` | Rules, references and playbooks for an AI assistant, the code map and the folder plan, with a README that maps them | `NN-name.md` |
 | `docs/specifications/NN-system/` | The pages of each System (`01-identity-system/` to `04-strategy-system/`). A System of several pages has a README (the Business System); a System of one page opens its page file with what the System holds and what crosses it | `NN-name.md` (NN is the page's place in the pages rail) |
 | `docs/specifications/05-inventory/`, `06-workbook/`, `07-settings/` | The Inventory, the Workbook (one section of the file for each of its sections) and the Settings (with the Global Settings screen), one README each | `README.md` |
