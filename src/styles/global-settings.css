@@ -1140,3 +1140,102 @@
     }
 
 }
+
+/* (ONE SET OF COLUMNS FOR THE WHOLE PAGE, ON A WIDER SCREEN (owner, 2026-12-01 13:42 UTC+2: "there is enough space not being used. Also, fix the alignment and make
+   proper columns"): the labels' column, then columns of one width (a fifth of what the labels leave) that every table shares, so a field's box, a stage's Start,
+   an asset's Cost and a channel's Commission stand on one line, the next columns on the next lines; every table the page's width, its last column taking what
+   the others leave. The labels' column narrows on a smaller window so the five columns keep their room.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .settings-page {
+
+        container-type: inline-size;
+
+    }
+
+    :root .settings-page > * {
+
+        --settings-label: clamp(160px, 100cqw - 740px, 340px);
+        --settings-first: calc(var(--settings-label) + 8px);
+        --settings-unit: calc((100cqw - var(--settings-first)) / 5);
+
+    }
+
+    :root .settings-page .settings-field {
+
+        grid-template-columns: minmax(0, var(--settings-label)) auto;
+
+    }
+
+    :root .settings-page :is(.settings-assets-table, .settings-stages-table, .settings-fee-table) {
+
+        width: 100%;
+
+        table-layout: fixed;
+
+    }
+
+    :root .settings-page .settings-table col:first-child {
+
+        width: var(--settings-first);
+
+    }
+
+    :root .settings-page .settings-table col:not(:first-child):not(:last-child) {
+
+        width: var(--settings-unit);
+
+    }
+
+    :root .settings-page .settings-table col:last-child {
+
+        width: auto;
+
+    }
+
+
+    /* (The Channel Fee Table as the other two: its headings in their small capitals on one line, every cell from its column's left edge, 12px in.) */
+    :root .settings-page .settings-fee-table :is(th, td) {
+
+        padding: 8px 12px;
+
+    }
+
+    :root .settings-page .settings-fee-table thead th {
+
+        font-size: var(--font-small);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: normal;
+
+        color: var(--text-subtle);
+
+    }
+
+    :root .settings-page .settings-fee-table :is(th, td).settings-number-column {
+
+        text-align: left;
+
+    }
+
+    :root .settings-page .settings-fee-table td.settings-number-column > * {
+
+        margin-left: 0;
+
+    }
+
+    /* (A table's Reset at its column's left edge, as wide as its word.) */
+    :root .settings-page .settings-table thead th:last-child {
+
+        text-align: left;
+
+    }
+
+    :root .settings-page .settings-table thead th:last-child > :is(button, .add-button) {
+
+        width: auto;
+
+    }
+
+}
