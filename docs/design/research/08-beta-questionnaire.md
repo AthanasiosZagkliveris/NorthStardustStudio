@@ -136,34 +136,34 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 
 "Was" gives the version 1 number; new questions take new numbers (the numbers are permanent, section 8.1).
 
-**Moment 1, before: at the first visit, after the welcome (Research 18).** Three quick choices; "Later" keeps them for the Handbook tab.
+**Moment 1, before: at the first visit, after the welcome (Research 18).** Heading "Before you start", the line "Three quick questions about you.", then three choices; "Later" keeps them for the Handbook tab.
 
 | # | Question | Control | Options | Was |
 |---|---|---|---|---|
-| 32 | Who are you planning for? | Radio choice | My own business · Someone else's business (as an adviser, mentor or teacher) · A course or practice | new |
-| 7 | Have you written a business plan before? | Radio choice | Never · Once · Several times | 7 |
-| 31 | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business support service or course · A search engine · An app store · A community or forum · Somewhere else | new |
+| 32 | Who is this plan for? | Radio choice | My own business · Someone else's business (I advise, mentor or teach) · A course or practice | new |
+| 7 | Have you written a business plan before? | Radio choice | This is my first · Once · More than once | 7 |
+| 31 | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business adviser or course · A search engine · An app store · An online community · Somewhere else | new |
 
-**Moment 2, during: when a System is completed (all its pages defined).** The congratulations message ("Congratulations, your Identity System is complete.") carries two ratings about that System only, and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
+**Moment 2, during: when a System is completed (all its pages defined).** The congratulations message, heading "Identity is complete" and the line "Well done. Two quick questions about this part.", carries two ratings about that System only, and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
 
 | # | Question | Control | Scale | Was |
 |---|---|---|---|---|
-| 11 | How clear were this System's questions? | Rating | 1 Unclear to 5 Very clear | 11 |
-| 35 | How confident do you feel about your answers here? | Rating | 1 Not sure to 5 Very confident | new |
+| 11 | How clear were the questions? | Rating | 1 Unclear to 5 Very clear | 11 |
+| 35 | How sure do you feel about your answers? | Rating | 1 Unsure to 5 Very sure | new |
 
-**Moment 3, after: at the first download, or from the Handbook tab once a document has been opened.** It shows the ratings already given and the facts filled in from the plan.
+**Moment 3, after: when a Business or Financial Document is first exported, or from the Handbook tab once a document has been opened.** Heading "About using TILES", the line "A few questions before your download. Your answers shape what comes next." It shows the ratings already given and the facts filled in from the plan.
 
 | # | Question | Control | Options or scale | Was |
 |---|---|---|---|---|
-| 1 | I agree that my answers, and the facts from my plan shown below, are used to improve TILES. | Tick | | 1 |
-| 16 | How ready is each document you opened to share? | Rating group, one row for each document opened | 1 Needs a lot of work to 5 Ready to send | 15, 16 |
-| 28 | How much do you agree? "TILES does what I need for my plan." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite; replaces 8 and 27) |
-| 33 | How did you feel using TILES? "I felt in control of my plan." "I felt calm while working through it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new |
-| 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (Sean Ellis; replaces 25) |
-| 22 | Which of these would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests answers and checks the plan · Working on one plan with your team · Saving to the cloud and on more devices · Templates for your industry · A one-page summary of the plan · A pitch deck from your answers · The app in your language and country · Answering by voice · A link to your accounting software | 22 |
-| 24 | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, once · Only for some features · No | 24 |
-| 26 | Anything else you would like to tell us, or a tool you would add? (**optional**) | Short text | | 14, 26 |
-| 2 | You may contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 |
+| 1 | I agree that TILES can use my answers, and the details from my plan shown below, to improve the app. | Tick | | 1 |
+| 16 | How ready to share is each document you opened? | Rating group, one row for each document opened | 1 Needs work to 5 Ready to send | 15, 16 |
+| 28 | How much do you agree? "TILES has what I need to plan my business." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite's two statements in plain words; replaces 8 and 27) |
+| 33 | And these? "I felt in control of my plan." "I felt calm while working on it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new |
+| 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (the Sean Ellis question, its standard words kept so the result compares with other products; replaces 25) |
+| 22 | Which would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | 22 |
+| 24 | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, a one-off payment · For some features only · No | 24 |
+| 26 | Anything else you'd like to tell us, or a tool you'd like added? (**optional**) | Short text | | 14, 26 |
+| 2 | You can contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 |
 
 **In all:** 3 questions before, 2 for each System completed, 9 after (2 of them optional); one open question.
 
@@ -178,10 +178,11 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
 - **The answers are kept on the device** as they are given, and sent together at the end of moment 3 (section 8.3).
 
-### 9.6 Decisions for the owner
+### 9.6 The wording and the download point
 
-- **[D]** The wording of the questions and the congratulations line.
-- **[D]** Whether moment 3's download lock waits for every System to be complete (today it opens at the first download).
+- **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: the two UMUX-Lite statements in plain words, the Sean Ellis question in its standard words so its result compares with other products, short option labels as the app's radio choices use (owner, 2026-12-01 14:21 UTC+2: "use human voice, be simple, concise, check the wording on similar questions. Adjust the style to the app's").
+- **The download point stays as built** (section 8.2): moment 3 opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. It does not wait for every System: the documents are written from what is answered so far, and the Workbook says which Systems are unfinished. Moment 3 rates only the documents opened, and moment 2 only the Systems completed, so every question asked can be answered.
+- **[D]** The owner approves the list for building.
 
 ### 9.7 Sources for section 9
 
