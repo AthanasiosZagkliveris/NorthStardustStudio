@@ -2,13 +2,13 @@
 
 Status: **proposal**, written 2026-12-01. The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, at the first document. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. **[D]** The owner approves the questions before they are built.
 
-**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 3 or 4 questions at the beginning, 1 to 5 as each System is completed, 11 at the end; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
+**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 5 or 6 questions at the beginning, 1 to 5 as each System is completed, 9 when the Foundation is complete; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
 
 **Contents**
 
 - [1. The questions](#1-the-questions)
 - [2. How they are shown](#2-how-they-are-shown)
-- [3. The wording and the download point](#3-the-wording-and-the-download-point)
+- [3. The wording and when the documents open](#3-the-wording-and-when-the-documents-open)
 - [4. The "i" of each question](#4-the-i-of-each-question)
 - [5. How the answers show what to improve](#5-how-the-answers-show-what-to-improve)
 - [6. Why these questions](#6-why-these-questions)
@@ -24,13 +24,14 @@ The rules:
 - **A rating wherever one fits,** 1 to 5, with its two ends named; a choice only where a rating cannot answer.
 - **Short, clear and one thing per question;** every option gives useful information (no "Not sure", no "Somewhere else").
 - **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened come from the plan and are shown on the last screen, where they can be corrected.
-- **One open question in all,** optional.
+- **Three pop-ups, each sent as it is answered:** the beginning, the end of each System, and the end of the Foundation; so answers arrive part by part, also from founders who stop halfway.
+- **A notes box ends every pop-up,** optional, the app's own Notes field: anything else the founder wants to say. No other open question.
 
 **Two numbers.** "#" counts every question in the order asked; a follow-up shown only after one answer takes its parent's number and a point (B2.1) (1 to 27). "No." counts within its part: **B** the beginning, **ID** Identity, **BR** Brand, **BU** Business, **ST** Strategy, **E** the end.
 
 ### The beginning
 
-At the first visit, after the welcome (Research 18). Heading "Before you start", the line "A few quick questions about you." "Later" keeps them for the Handbook tab. They set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
+At the first visit, after the welcome (Research 18). Heading "Before you start", the line "A few quick questions about you." "Later" keeps them waiting (section 2). It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered, then the notes box. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
 
 | # | No. | Question | Control | Options | How it helps |
 |---|---|---|---|---|---|
@@ -38,10 +39,12 @@ At the first visit, after the welcome (Research 18). Heading "Before you start",
 | 2 | B2 | How did you plan a business before? | Radio choice | This is my first plan · With a planning app · With a template (Word, Excel, a bank's or a course's form) · With an adviser or accountant · With my own notes | Shows whether TILES serves first-timers (invest in explanations and examples, say "your first business plan" in the store), and what it replaces; one choice, the way used most, so a first plan and another way never meet; it opens B2.1 and, at the end, E8 |
 | 3 | B2.1 | Which planning app did you use? Choose all that apply. (shown when "With a planning app" was chosen in B2) | Ticks; "Other" opens one row of three cells | LivePlan · Upmetrics · IdeaBuddy · Bizplan · Enloop · ProjectionHub · PlanGuru · Other: the app's name (text) · what it cost a month (figure, optional; 0 for a free app) · your experience of it (rating 1 to 10). A listed app asks nothing more: its price and features are known (`marketing/04-pricing-strategy.md`, sections 1 and 3) | Shows which competitors founders come from, so the price and the store text are set against them; "Other" adds an app to the comparison, with its price and how it was liked |
 | 4 | B3 | How did you hear about TILES? | Radio choice | LinkedIn · Another social network · A friend or colleague · An adviser, course or support service · A search engine · An app store · An online community or forum · An article or blog | Shows which marketing channel brings people, so time goes where it works (marketing plan, section 6) |
+| 5 | B4 | TILES can use my answers, and the details of my plan shown with them, to improve the app. | Tick (required) | | Required by law before any answer is kept; asked first, since each part is sent as soon as it is answered |
+| 6 | B5 | You can contact me about my answers. (optional, opens the email box) | Tick and email | | People to interview, Beta testers for Google Play, quotes for the website |
 
 ### The Systems
 
-When all of a System's pages are defined, a congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", with that System's questions and "Later". Asked once for each System, in the app's order. A System not completed is never asked about.
+When all of a System's pages are defined, a congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", with that System's questions and "Later". Asked once for each System, in the app's order. A System not completed is never asked about. Its answers, the notes and that System's active time are sent as soon as it is done.
 
 **What we need to learn** from each System is whether the founder can now do, in their own business, what the System is there for (its purpose, as its Introduction states it, `src/assets/systems-introduction.md`). So each question asks directly whether the founder can do one real task, in plain words, never the app's own names for its parts (section 6.1). Every rating runs from **1 Not yet to 5 Fully**, so the Systems can be compared from release to release.
 
@@ -49,72 +52,69 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
-| 5 | ID1 | Can you explain what your business does? | Rating | 1 Not yet to 5 Fully | Tests Definition: Organisation and Positioning |
-| 6 | ID2 | Can you say what your business stands for? | Rating | 1 Not yet to 5 Fully | Tests Purpose: the six Purpose & Beliefs texts |
-| 7 | ID3 | Do you know what it takes to set up your business legally? | Rating | 1 Not yet to 5 Fully | Tests Registrations & Expenses; read with the country from the plan, it shows which countries' rules to strengthen (Questions 10) |
-| 8 | ID4 | Can you show what each founder brings to the business? | Rating | 1 Not yet to 5 Fully | Tests Founders & Ownership and the founders' profiles; whether the team can run the business is asked in Business (BU3, BU4) |
+| 7 | ID1 | Can you explain what your business does? | Rating | 1 Not yet to 5 Fully | Tests Definition: Organisation and Positioning |
+| 8 | ID2 | Can you say what your business stands for? | Rating | 1 Not yet to 5 Fully | Tests Purpose: the six Purpose & Beliefs texts |
+| 9 | ID3 | Do you know what it takes to set up your business legally? | Rating | 1 Not yet to 5 Fully | Tests Registrations & Expenses; read with the country from the plan, it shows which countries' rules to strengthen (Questions 10) |
+| 10 | ID4 | Can you show what each founder brings to the business? | Rating | 1 Not yet to 5 Fully | Tests Founders & Ownership and the founders' profiles; whether the team can run the business is asked in Business (BU3, BU4) |
 
 **Brand.** What we need to learn: can the founder's brand be applied the same way by anyone, everywhere it appears?
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
-| 9 | BR1 | Will your business look and sound the same wherever people meet it? | Rating | 1 Not yet to 5 Fully | Tests the Brand System against its purpose |
+| 11 | BR1 | Will your business look and sound the same wherever people meet it? | Rating | 1 Not yet to 5 Fully | Tests the Brand System against its purpose |
 
 **Business.** What we need to learn: can the founder say who will buy and why, how they will win them, what the business needs, whether they can deliver, and whether the money works?
 
 | # | No. | Question | Control | Scale | How it helps |
 |---|---|---|---|---|---|
-| 10 | BU1 | Can you explain why customers will choose you? | Rating | 1 Not yet to 5 Fully | Tests Foundation: Segments, Profiles, Competitors, Value Propositions, Offerings |
-| 11 | BU2 | Do you know how you will win your customers? | Rating | 1 Not yet to 5 Fully | Tests Customer Engagement: Channels, Relationship, the journey |
-| 12 | BU3 | Do you know what you need to start and run the business? | Rating | 1 Not yet to 5 Fully | Tests Infrastructure & Capability: Founders, Resources, Activities, Partners & Suppliers, the Inventory |
-| 13 | BU4 | Can you deliver everything you plan to sell? | Rating | 1 Not yet to 5 Fully | Tests Capacity & Delivery: the hours, the skills and how missing ones are covered |
-| 14 | BU5 | Do you know when your business will make money? | Rating | 1 Not yet to 5 Fully | Tests the Sales Forecast, the Financial pages and the Financial Documents |
+| 12 | BU1 | Can you explain why customers will choose you? | Rating | 1 Not yet to 5 Fully | Tests Foundation: Segments, Profiles, Competitors, Value Propositions, Offerings |
+| 13 | BU2 | Do you know how you will win your customers? | Rating | 1 Not yet to 5 Fully | Tests Customer Engagement: Channels, Relationship, the journey |
+| 14 | BU3 | Do you know what you need to start and run the business? | Rating | 1 Not yet to 5 Fully | Tests Infrastructure & Capability: Founders, Resources, Activities, Partners & Suppliers, the Inventory |
+| 15 | BU4 | Can you deliver everything you plan to sell? | Rating | 1 Not yet to 5 Fully | Tests Capacity & Delivery: the hours, the skills and how missing ones are covered |
+| 16 | BU5 | Do you know when your business will make money? | Rating | 1 Not yet to 5 Fully | Tests the Sales Forecast, the Financial pages and the Financial Documents |
 
 **Strategy.** What we need to learn: does the founder know what to do next, and how to tell whether the plan is working?
 
 | # | No. | Question | Control | Scale | How it helps |
 |---|---|---|---|---|---|
-| 15 | ST1 | Do you know your next steps? | Rating | 1 Not yet to 5 Fully | Tests Situation & Direction: the Compass, Themes, Goals and Objectives |
-| 16 | ST2 | Can you tell whether your plan is on track? | Rating | 1 Not yet to 5 Fully | Tests the Roadmap and the Metrics as a way to review progress |
+| 17 | ST1 | Do you know your next steps? | Rating | 1 Not yet to 5 Fully | Tests Situation & Direction: the Compass, Themes, Goals and Objectives |
+| 18 | ST2 | Can you tell whether your plan is on track? | Rating | 1 Not yet to 5 Fully | Tests the Roadmap and the Metrics as a way to review progress |
 
 ### The end
 
-When a Business or Financial Document is first exported, or from the Handbook tab once a document has been opened. Heading "About using TILES", the line "A few questions before your download. Your answers shape what comes next." The questions follow one line of thought, in five groups, each one screen of the end: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), **how it compares, and what it is worth** (E8, E9), and **sending** (E10, E11). Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers already given and the facts from the plan, then the consent and Send.
+**When the Foundation is complete** (all four Systems defined), the app says "Your documents are ready" and the Business and Financial Documents' tiles flash: during the Beta the documents open only then (section 3). The end then opens as a pop-up, heading "About using TILES", the line "A few questions about your time with TILES. Your answers shape what comes next.": **when the founder closes the first document they opened**, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each one screen of the pop-up: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then the notes box and Send. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers and the facts from the plan before they are sent.
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
 | | | **What TILES did for you** | | | |
-| 17 | E1 | How well does each document present your business? | Rating group, one row for each document opened | 1 Poorly to 5 Very well | Shows which document to improve first; the founder judges what they can see (how the business comes across), never whether anything is missing |
-| 18 | E2 | How much did TILES help you with each of these? | Rating group, four rows | Seeing my business as a whole · Knowing my customers · Knowing whether the money works · Having a plan to act on; each 1 Not at all to 5 A great deal (the documents are rated in E1) | The strengths to keep and to market first, and the ones to improve |
-| 19 | E3 | How useful was each tool you used? | Rating group, one row for each tool the founder opened (from the summary of use) | Workbook · Review · Notes · Calendar · Search · Focus · Glossary · Handbook · Keyboard shortcuts · Appearance; each 1 Not useful to 5 Very useful | Which tools are used, and which help: what to keep, improve or show better in the welcome; a tool never opened is read from the summary of use, so it is never asked about |
+| 19 | E1 | How well does each document present your business? | Rating group, one row for each document opened | 1 Poorly to 5 Very well | Shows which document to improve first; the founder judges what they can see (how the business comes across), never whether anything is missing |
+| 20 | E2 | How much did TILES help you with each of these? | Rating group, four rows | Seeing my business as a whole · Knowing my customers · Knowing whether the money works · Having a plan to act on; each 1 Not at all to 5 A great deal (the documents are rated in E1) | The strengths to keep and to market first, and the ones to improve |
+| 21 | E3 | How useful was each tool you used? | Rating group, one row for each tool the founder opened (from the summary of use) | Workbook · Review · Notes · Calendar · Search · Focus · Glossary · Handbook · Keyboard shortcuts · Appearance; each 1 Not useful to 5 Very useful | Which tools are used, and which help: what to keep, improve or show better in the welcome; a tool never opened is read from the summary of use, so it is never asked about |
 | | | **What it could do next** | | | |
-| 20 | E4 | Which features should TILES add next? Choose up to three. | Ticks, three at most, and a short text box (optional) | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software · Your own idea (optional): what else TILES should do | Orders the future features (Guide 3) by what users want; the own ideas catch what no option names, and give words for testimonials, used with consent. Ticks here, because rating nine features one by one would double the end's length |
+| 22 | E4 | Which features should TILES add next? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | Orders the future features (Guide 3) by what users want. Ticks here, because rating nine features one by one would double the end's length |
 | | | **How it felt** | | | |
-| 21 | E5 | How did you feel while planning with TILES? | Rating group, three rows, each between two feelings | Confused to Confident · Stressed to Calm · Lost to In control | Shows how founders feel while planning, from release to release; strong scores become a marketing message, weak ones design work |
-| 22 | E6 | How easy and comfortable was TILES to use? | Rating group, seven rows, each between two ends | Using TILES overall: Hard to Easy · Reading the text: Hard to Easy · Understanding the words: Hard to Easy · After a session: Tired to Fresh · Contrast and colours: Hard to see to Clear · Text size: Too small to Comfortable · The reading mode you used (Light, Sepia, Dark or Auto): Uncomfortable to Comfortable | Accessibility and reading comfort (WCAG 2.2 AA; the reading modes): a low row points to the contrast, the text sizes, the wording or the length of a session; the reading mode used comes from the plan |
-| 23 | E7 | How much would you miss TILES if it were gone? | Rating | 1 Not at all to 5 Very much | How much founders need TILES, in the spirit of the Sean Ellis question as a rating: 40% or more rating 5 means invest and promote; fewer means improve first |
+| 23 | E5 | How did you feel while planning with TILES? | Rating group, three rows, each between two feelings | Confused to Confident · Stressed to Calm · Lost to In control | Shows how founders feel while planning, from release to release; strong scores become a marketing message, weak ones design work |
+| 24 | E6 | How easy and comfortable was TILES to use? | Rating group, seven rows, each between two ends | Using TILES overall: Hard to Easy · Reading the text: Hard to Easy · Understanding the words: Hard to Easy · After a session: Tired to Fresh · Contrast and colours: Hard to see to Clear · Text size: Too small to Comfortable · The reading mode you used (Light, Sepia, Dark or Auto): Uncomfortable to Comfortable | Accessibility and reading comfort (WCAG 2.2 AA; the reading modes): a low row points to the contrast, the text sizes, the wording or the length of a session; the reading mode used comes from the plan |
+| 25 | E7 | How much would you miss TILES if it were gone? | Rating | 1 Not at all to 5 Very much | How much founders need TILES, in the spirit of the Sean Ellis question as a rating: 40% or more rating 5 means invest and promote; fewer means improve first |
 | | | **How it compares, and what it is worth** | | | |
-| 24 | E8 | Was TILES more useful than what you used before? (shown when an app, a template or an adviser was chosen in B2) | Rating | 1 Less useful to 5 Far more useful | Where TILES stands against the alternatives founders know |
-| 25 | E9 | What would you pay each month for TILES? (shown unless B1 is "A course or practice") | Slider, one amount a month | From a little under the planned price to the top of the competitors' entry plans, in the Organisation's currency, in whole units: £8 to £30, €9 to €35, and 10 to 40 for USD, CAD, AUD and NZD with the currency's own symbol; any other currency in US dollars. The amount shows as the founder moves it; the handle appears at the first touch, so nothing is chosen in advance | The most a founder would pay each month, after weighing what TILES did for them; read with B2.1 against the apps they know, it sets the monthly price (`marketing/04-pricing-strategy.md`) |
-| | | **Sending** | | | |
-| 26 | E10 | TILES can use my answers and the plan details below to improve the app. | Tick (required) | | Required by law before any answer is kept |
-| 27 | E11 | You can contact me about my answers. (optional, opens the email box) | Tick and email | | People to interview, Beta testers for Google Play, quotes for the website |
+| 26 | E8 | Was TILES more useful than what you used before? (shown when an app, a template or an adviser was chosen in B2) | Rating | 1 Less useful to 5 Far more useful | Where TILES stands against the alternatives founders know |
+| 27 | E9 | What would you pay each month for TILES? (shown unless B1 is "A course or practice") | Slider, one amount a month | From a little under the planned price to the top of the competitors' entry plans, in the Organisation's currency, in whole units: £8 to £30, €9 to €35, and 10 to 40 for USD, CAD, AUD and NZD with the currency's own symbol; any other currency in US dollars. The amount shows as the founder moves it; the handle appears at the first touch, so nothing is chosen in advance | The most a founder would pay each month, after weighing what TILES did for them; read with B2.1 against the apps they know, it sets the monthly price (`marketing/04-pricing-strategy.md`) |
 
-**In all:** 4 at the beginning (B2.1 only after a planning app); 12 across the four Systems (ID 4, BR 1, BU 5, ST 2); 11 at the end (the own idea and the contact optional). Every question is a rating except where a rating cannot answer: who the plan is for, past planning, the apps used, where the founder heard of TILES, the features, the monthly price (a slider) and the two ticks of sending.
+**In all:** 6 at the beginning (B2.1 only after a planning app, B5 optional); 12 across the four Systems (ID 4, BR 1, BU 5, ST 2); 9 at the end; and an optional notes box in every pop-up. Every question is a rating except where a rating cannot answer: who the plan is for, past planning, the apps used, where the founder heard of TILES, the features, the monthly price (a slider) and the two ticks of consent and contact.
 
 ## 2. How they are shown
 
-- **The beginning:** the app's P6 confirmation (Interface 7) after the welcome: B1 to B3, with B2.1 under B2 when a planning app is chosen, and two buttons, "Later" and "Done".
-- **The Systems:** the same confirmation, with the congratulations line, that System's questions, "Later" and "Done".
-- **The end:** the questionnaire as it opens before a download (section 8.2), in five screens, one for each group of section 1; its last screen lists what is sent: the answers of all three parts and the facts from the plan.
-- **The Handbook has a "Beta Questionnaire" tab** with the three parts as its sections: what is answered, what is waiting ("Later"), and what is not open yet ("Opens when you complete Identity", "Opens after your first document").
+- **Three pop-ups,** each the app's P6 confirmation (Interface 7) with the app's own controls: **the beginning** after the welcome (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System**, with the congratulations line; **the end of the Foundation**, after "Your documents are ready", in four screens. Each has "Later" and "Done", and ends with the optional notes box.
+- **A part left with "Later"** waits under one line, "Questions waiting", in the Handbook's menu; nothing is asked ahead of its moment, and nothing is kept in a tab of its own.
+- **Each part is sent when its "Done" is pressed** (section 8.3), with the facts from the plan it needs; its last screen shows what is sent.
+- **The documents during the Beta:** hidden until the Foundation is complete; then "Your documents are ready", and their tiles flash until the first is opened.
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
-- **The answers are kept on the device** as they are given, and sent together when the end is sent (section 8.3).
+- **The answers are kept on the device** as they are given, and each part is sent when it is done (section 8.3).
 
-## 3. The wording and the download point
+## 3. The wording and when the documents open
 
 - **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: ratings with both ends named in plain words, feelings at the two ends of E5, the Sean Ellis question turned into a rating (E7), read in its spirit (section 6.1), short option labels.
-- **The download point** (section 8.2): the end opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. The documents are written from what is answered so far, and the end rates only the documents opened, so every question asked can be answered.
+- **When the documents open** (owner, 2026-12-02 01:20 and 01:26 UTC+2: "the business and financial documents should appear only after completing the whole capability"; "At least for the Beta should work like this"): during the Beta the Business and Financial Documents open only when all four Systems are defined, so they arrive complete and a founder never has to guess which parts a document needs. Strategy is the shortest System, so a founder in a hurry can answer it briefly. The end rates only the documents opened, so every question asked can be answered.
 
 ## 4. The "i" of each question
 
@@ -126,29 +126,29 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 | 2 | B2 | Any plan counts: a full plan, a lender's form or a plan for a course. · Choose the way you used most. · It shows what founders use besides TILES, and how much help first-timers need. |
 | 3 | B2.1 | Tick every app you used. · For another app, add its name, its monthly price and how you found it. · It shows which apps founders compare TILES with. |
 | 4 | B3 | The first place you heard of TILES. · It shows us where to tell other founders about it. |
-| 5 | ID1 | Think of telling a customer or a lender about your business today. · Your rating shows whether Identity helped you put it into words. |
-| 6 | ID2 | Your purpose, your values and where you want the business to be. · Your rating shows whether Identity helped you say it. |
-| 7 | ID3 | The registrations, taxes and legal costs for your country and business. · Your rating helps us check the rules for your country. |
-| 8 | ID4 | Each founder's roles, experience and skills. · Your rating shows whether Identity helped you present them. |
-| 9 | BR1 | Your website, your posts, your packaging, your emails. · Your rating shows whether Brand gave you clear standards. |
-| 10 | BU1 | Think of the people who will buy, and what makes them choose you. · Your rating shows whether Business helped you see it. |
-| 11 | BU2 | How people will hear of you, choose you and buy. · Your rating shows whether Business helped you plan it. |
-| 12 | BU3 | The people, things, activities and partners the business needs. · Your rating shows whether Business helped you list them. |
-| 13 | BU4 | Your time, your skills and the help you will need. · Your rating shows whether Business helped you check it. |
-| 14 | BU5 | Your sales, costs, funding and when you break even. · Your rating shows whether Business helped you work it out. |
-| 15 | ST1 | What you will do in the coming months, and in what order. · Your rating shows whether Strategy gave you a clear direction. |
-| 16 | ST2 | The goals, dates and measures that show progress. · Your rating shows whether Strategy helps you review your plan. |
-| 17 | E1 | How clearly and convincingly the document shows your business to a reader. · It shows which document to improve first. |
-| 18 | E2 | Rate each one for your plan. · Strong ratings are what we keep; low ones show what to improve. |
-| 19 | E3 | Only the tools you opened are listed. · Your ratings show which tools to keep and which to improve. |
-| 20 | E4 | Features TILES could add next, or your own idea. · Your choices set the order in which they are built, and every idea is read. |
-| 21 | E5 | Choose a point between the two feelings on each row. · Your ratings show whether TILES feels clear and calm to use. |
-| 22 | E6 | Think of using TILES overall, then reading, the words, the colours and the text size. · Your ratings show where TILES needs to be easier on the eyes and the mind. |
-| 23 | E7 | Imagine TILES were gone tomorrow. · Your rating shows how much TILES matters to the founders who use it. |
-| 24 | E8 | Compare with the app, template or help you used before. · Your rating shows where TILES stands. |
-| 25 | E9 | Think of what TILES does for your business each month. · Your answer helps set a fair monthly price after the Beta. |
-| 26 | E10 | Your plan itself stays on your device. · Only these answers and the details shown below are sent. · The Privacy Policy explains how they are kept, and for how long. |
-| 27 | E11 | Tick it if you are happy to hear from us about your answers. · We use your email for this alone. |
+| 5 | B4 | Your plan itself stays on your device. · Only your answers to these questions, and the details shown with each part, are sent. · The Privacy Policy explains how they are kept, and for how long. |
+| 6 | B5 | Tick it if you are happy to hear from us about your answers. · We use your email for this alone. |
+| 7 | ID1 | Think of telling a customer or a lender about your business today. · Your rating shows whether Identity helped you put it into words. |
+| 8 | ID2 | Your purpose, your values and where you want the business to be. · Your rating shows whether Identity helped you say it. |
+| 9 | ID3 | The registrations, taxes and legal costs for your country and business. · Your rating helps us check the rules for your country. |
+| 10 | ID4 | Each founder's roles, experience and skills. · Your rating shows whether Identity helped you present them. |
+| 11 | BR1 | Your website, your posts, your packaging, your emails. · Your rating shows whether Brand gave you clear standards. |
+| 12 | BU1 | Think of the people who will buy, and what makes them choose you. · Your rating shows whether Business helped you see it. |
+| 13 | BU2 | How people will hear of you, choose you and buy. · Your rating shows whether Business helped you plan it. |
+| 14 | BU3 | The people, things, activities and partners the business needs. · Your rating shows whether Business helped you list them. |
+| 15 | BU4 | Your time, your skills and the help you will need. · Your rating shows whether Business helped you check it. |
+| 16 | BU5 | Your sales, costs, funding and when you break even. · Your rating shows whether Business helped you work it out. |
+| 17 | ST1 | What you will do in the coming months, and in what order. · Your rating shows whether Strategy gave you a clear direction. |
+| 18 | ST2 | The goals, dates and measures that show progress. · Your rating shows whether Strategy helps you review your plan. |
+| 19 | E1 | How clearly and convincingly the document shows your business to a reader. · It shows which document to improve first. |
+| 20 | E2 | Rate each one for your plan. · Strong ratings are what we keep; low ones show what to improve. |
+| 21 | E3 | Only the tools you opened are listed. · Your ratings show which tools to keep and which to improve. |
+| 22 | E4 | Features TILES could add next. · Your choices set the order in which they are built. |
+| 23 | E5 | Choose a point between the two feelings on each row. · Your ratings show whether TILES feels clear and calm to use. |
+| 24 | E6 | Think of using TILES overall, then reading, the words, the colours and the text size. · Your ratings show where TILES needs to be easier on the eyes and the mind. |
+| 25 | E7 | Imagine TILES were gone tomorrow. · Your rating shows how much TILES matters to the founders who use it. |
+| 26 | E8 | Compare with the app, template or help you used before. · Your rating shows where TILES stands. |
+| 27 | E9 | Think of what TILES does for your business each month. · Your answer helps set a fair monthly price after the Beta. |
 
 ## 5. How the answers show what to improve
 
@@ -157,18 +157,18 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | What to look at | Questions | When it says "improve this" | What to improve |
 |---|---|---|---|
 | **Identity** | ID1 to ID4 | An average under 3.5, or one founder in five rating 1 or 2 | The part the low question tests: Definition (ID1), Purpose (ID2), Registrations & Expenses for the countries where ID3 is low, the founders' profiles (ID4) |
-| **Brand** | BR1 | The same | The Ambassador or the Style, read with the time per page and the own ideas (E4) |
+| **Brand** | BR1 | The same | The Ambassador or the Style, read with the time per page and the notes |
 | **Business** | BU1 to BU5 | The same, for each question | The page the low question tests: Foundation, Customer Engagement, Infrastructure & Capability, Capacity & Delivery, or the Financial pages |
 | **Strategy** | ST1, ST2 | The same | Situation & Direction, or the Roadmap |
 | **Time in each System** | Active time per page answered, and the "i" texts opened | Never by itself: it explains the rows above | Where a System's questions flag a part, a long time there confirms it |
 | **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
 | **What TILES does for founders** | E1, E2 | An average under 3.5 on a row | The document rated lowest (E1); the help rated highest (E2) becomes the marketing message, the lowest is improved |
-| **What to build next** | E4 | The three features chosen most, and the own ideas | The order of Guide 3 |
-| **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The parts named in the own ideas (E4); then the welcome and the help (Research 18) |
+| **What to build next** | E4 | The three features chosen most, and the notes | The order of Guide 3 |
+| **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The parts named in the notes; then the welcome and the help (Research 18) |
 | **Reading and access** | E6 | An average under 3.5 on a row | The row that is low: the wording (Understanding), the contrast and colours, the text sizes, the reading modes, or the length of a session (After a session); checked against WCAG 2.2 AA |
 | **The tools** | E3, and the tools opened from the summary of use | A tool used by few, or rated under 3.5 | Show it in the welcome (Research 18), or improve it |
 | **Is TILES needed** | E7 | Fewer than 40% rating 5 (with at least 30 answers) | What those rating 5 value most (E2) is what to strengthen; their profile (B1, B2, the plan's details) is the audience to market to |
-| **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan. B2.1's 1-to-10 experience of an "Other" app is read on its own (its median, with the app's monthly price), never averaged with E8's 1-to-5 | What that alternative does better, read in the own ideas (E4); for first-timers, explanations and examples first; an "Other" app named often joins the comparison of the pricing strategy |
+| **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan. B2.1's 1-to-10 experience of an "Other" app is read on its own (its median, with the app's monthly price), never averaged with E8's 1-to-5 | What that alternative does better, read in the notes; for first-timers, explanations and examples first; an "Other" app named often joins the comparison of the pricing strategy |
 | **What it is worth** | E9 | The median amount, above all of those rating 5 in E7; the amount most founders still accept | The price range for the pricing strategy |
 | **The marketing** | B1, B2, B3 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`marketing/01-marketing-plan.md`, section 6) |
 
@@ -177,19 +177,19 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 - **Active time only:** the app counts time while TILES is on screen and the person has typed, pressed or scrolled within the last minute; a break, another tab or a call stops the count. Work in another window at the same time cannot be told apart entirely, so time stays a weak sign.
 - **Per page answered:** each System's active time is divided by its pages answered, since the Business System holds far more than Brand or Strategy.
 - **Each System against itself:** the median across founders and the change from one release to the next; one System is never compared with another.
-- **Counted on the device, offline too:** the totals stay on the device beside the plan, as numbers only (for example, "Business: 94 minutes, 12 pages answered"), with the tools opened and the reading mode used (E3, E6), with no clock time and no content. They are sent only with the answers of the end, after the consent of E10, and the last screen shows them first. With no connection then, the answers wait on the device (section 8.3) and go the next time the app is online, with the line "Your answers will be sent when you're back online." A founder who is never online sends nothing.
+- **Counted on the device, offline too:** the totals stay on the device beside the plan, as numbers only (for example, "Business: 94 minutes, 12 pages answered"), with the tools opened and the reading mode used (E3, E6), with no clock time and no content. Each System's totals are sent with that System's answers, after the consent of B4, and its pop-up shows them first. With no connection then, the answers wait on the device (section 8.3) and go the next time the app is online, with the line "Your answers will be sent when you're back online." A founder who is never online sends nothing.
 - **Never the decision:** a System is flagged by its own questions (ID, BR, BU, ST); time and the "i" texts opened only help explain why.
 
-**Each improvement is checked the next month:** the same questions show whether the change helped. **Kept private:** text answers are read in full; nothing is published with a name, and an idea (E4) is quoted only with the contact permission of E11.
+**Each improvement is checked the next month:** the same questions show whether the change helped. **Kept private:** text answers are read in full; nothing is published with a name, and a note is quoted only with the contact permission of B5.
 
 ## 6. Why these questions
 
 ### 6.1 What the research says
 
-- **Length:** about 10 questions is a good survey, 15 is long but acceptable, more than 20 fits only at the end of a beta [B1]: hence three short parts of 3 to 4, 1 to 5 and 11.
+- **Length:** about 10 questions is a good survey, 15 is long but acceptable, more than 20 fits only at the end of a beta [B1]: hence three short parts of 5 to 6, 1 to 5 and 9.
 - **One thing per question,** neutral words, one line if possible; nothing chosen in advance, since people keep a pre-filled answer [B1][B2].
 - **Open questions sparingly:** one optional comment box at the end is often enough; a demanding open question is where people stop [B1][B3].
-- **Asked at the moment of use** gives more honest answers [B3]: TILES asks as each System is completed and when a document is downloaded.
+- **Asked at the moment of use** gives more honest answers [B3]: TILES asks as each System is completed and when the Foundation is complete.
 - **Ask what we need to learn, in the founder's words:** start from the decision each answer informs, and ask about the founder's goal and outcome, specific and neutral, never leading [B11]. Simple, concrete words; the app's own names for its parts are jargon to a founder [B10].
 - **Ask directly about one real task:** a question tied to one task of the domain shows what a person can now do; a direct question reads faster than an agree-or-disagree statement, and positive wording reads more clearly than negated items [B9].
 - **Ratings first:** a 1-to-5 rating with both ends named is quick to answer and easy to compare across founders and releases; ease of use stays one row of E6 ("Using TILES overall: Hard to Easy"), as UMUX-Lite measures it [B4][B5].
@@ -213,11 +213,11 @@ Five founders of different experience, age and kind of organisation, walked thro
 
 | Founder | Their path through TILES | What they meet, in order | What it showed |
 |---|---|---|---|
-| **Amira, 24**, first business, online shop, sole trader in the UK, works on her phone | Identity and Brand in a week; the Financial pages over a month; exports the Business Plan to apply for a grant | B1 to B3 on the first visit (her first plan); ID and BR as each completes; BU and ST later; the end at her export, in pounds | Asking past planning at the start (B2) fits a first-timer: she answers it before anything else, and the comparison at the end is skipped for her |
-| **Declan, 46**, career changer, café with a partner, limited company in Ireland, used a bank's template | All four Systems over two months; exports the Business Plan and the Financial Plan for the bank | The beginning; each System's questions; the end at his first export, in euros, with E8 (against the template) | E1 asks how well each document presents the business, which he can judge before a bank meeting; whether a document is complete he cannot judge |
+| **Amira, 24**, first business, online shop, sole trader in the UK, works on her phone | Identity and Brand in a week; the Financial pages over a month; Strategy in an evening; exports the Business Plan to apply for a grant | B1 to B3 on the first visit (her first plan); ID and BR as each completes; BU and ST later; the end when her Foundation is complete, in pounds | Asking past planning at the start (B2) fits a first-timer: she answers it before anything else, and the comparison at the end is skipped for her |
+| **Declan, 46**, career changer, café with a partner, limited company in Ireland, used a bank's template | All four Systems over two months; exports the Business Plan and the Financial Plan for the bank | The beginning; each System's questions; the end when his Foundation is complete, in euros, with E8 (against the template) | E1 asks how well each document presents the business, which he can judge before a bank meeting; whether a document is complete he cannot judge |
 | **Priya, 35**, consultant, LLC in the US, used LivePlan | Identity, Business and Strategy first, Brand last; exports the Funding Request | The beginning; the Systems in the order she completes them; the end in dollars, E8 against LivePlan | The comparison (E8) and the price (E9) read best one after the other: she weighs TILES against what she paid before |
-| **Gareth, 58**, enterprise-centre adviser, six client plans on one laptop | Works through each client's plan; exports for each client | The beginning once (B1: someone else's business); each System once, for the first client plan that completes it; the end once, at the first export | Asking once per device keeps an adviser from answering six times; his E9 is read as the monthly price for his own use, and his B1 answer marks it for the licence (marketing 4, option E) |
-| **Sofia, 20**, university student, a plan for coursework | Identity and Business for an assignment; exports the Business Plan to hand in | The beginning (B1: a course); ID and BU as they complete; the end at the export | The monthly price (E9) does not apply to coursework, so it is skipped when B1 is "A course or practice"; the course is priced through the licence |
+| **Gareth, 58**, enterprise-centre adviser, six client plans on one laptop | Works through each client's plan; exports for each client once its Foundation is complete | The beginning once (B1: someone else's business); each System once, for the first client plan that completes it; the end once, for the first client plan to complete the Foundation | Asking once per device keeps an adviser from answering six times; his E9 is read as the monthly price for his own use, and his B1 answer marks it for the licence (marketing 4, option E) |
+| **Sofia, 20**, university student, a plan for coursework | All four Systems for an assignment, Strategy kept short, since the documents open only then; exports the Business Plan to hand in | The beginning (B1: a course); each System as it completes; the end when the Foundation is complete | The monthly price (E9) does not apply to coursework, so it is skipped when B1 is "A course or practice"; the course is priced through the licence |
 
 **What changes from the walk-through:** past planning moves to the beginning (B2); the comparison (E8) and the price (E9) stand next to each other at the end; E9 is skipped for a course or practice; everything else keeps its place.
 
@@ -248,7 +248,7 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
 
 - A **version** (sent with the answers, so a changed questionnaire never mixes with an older one) and **sections** in order, each with its questions.
 - A question: its **number** (section 1), its **words**, its **kind** and, where it has them, its **options**:
-  - `consent`: a tick (E10 required; E11 optional, with its email box);
+  - `consent`: a tick (B4 required; B5 optional, with its email box);
   - `single`: one choice (the app's `FittingRadioChoice`);
   - `multi`: ticks, with an optional most (`TickField`);
   - `scale`: 1 to 5 (`RatingScale`), its two ends named, or a group of rows (`RatingScaleGroup`);
@@ -256,21 +256,21 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
   - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency, its handle shown at the first touch (E9); a new control **[D]**;
   - `appsUsed`: ticks of known apps, and "Other" as one row of three cells: the name (text), what it cost a month (figure, optional, 0 for a free app) and the experience of it (a rating 1 to 10) (B2.1).
 - **When** it is asked: the part of section 1, from the founder's own Organisations; nothing is asked twice.
-- **Per device or per Organisation:** the beginning (B1 to B3) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked at the first export, and the facts from the plan are the facts of the Organisation being exported. An adviser with several client plans on one device answers each part once.
+- **Per device or per Organisation:** the beginning (B1 to B5) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked when the first Organisation completes the Foundation, and the facts from the plan are that Organisation's. An adviser with several client plans on one device answers each part once.
 - **Ticks keep their order:** for E4 the answer records the order in which the ticks were made, so the report can tell a first choice from a third; the screen shows nothing more.
 - **The price** of E9 keeps the amount and the currency's code; the report converts each to pounds at the month's rate to read them on one scale.
-- **Required:** every question, **except** the own idea (E4) and the permission to contact with its email (E11): consent to contact must be freely given (GDPR, Research 11, section 1).
+- **Required:** every question, **except** the notes and the permission to contact with its email (B5): consent to contact must be freely given (GDPR, Research 11, section 1).
 
 ### 8.2 Where it opens
 
 - The **Workbook's Business Documents and Financial Documents** show every document, with their Export button; until the questionnaire is sent, a format chosen in Export (PDF, Markdown, CSV) opens it. Organisation **Export** on the Organisations screen stays open.
-- The beginning and the Systems open as the messages of section 2; all three parts sit in the Handbook tab, where answers save as they are given, so it can be left and resumed.
+- The three pop-ups open at their moments (section 2); answers save as they are given, so a part can be left with "Later" and resumed from "Questions waiting".
 - Only in the **Foundation edition during the Beta**: `data/edition.ts` `BETA_QUESTIONNAIRE_ON`, on with `VITE_BETA=on` beside `VITE_EDITION=foundation` in the Cloudflare Pages project (8.4, step 4); left off, nothing is locked, and it is off for Version 1. The owner's full app never locks.
 
 ### 8.3 Sending, offline first
 
-- **Send** is pressed once every required answer is given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. The reply's receipt unlocks the downloads **on this device**, kept with the questionnaire's version.
-- Offline: "Saved. It will be sent when you are back online." Pressing Send unlocks the downloads at once, offline too, since every required answer is given and kept on the device; the app sends the answers on its own when the connection returns (the `online` event, and at the next start).
+- **Each part is sent when its "Done" is pressed** and its required answers are given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. Each part carries one random number made on the device, so the parts of one founder join in the report; it says nothing about who they are, and the Privacy Policy says so.
+- Offline: "Saved. It will be sent when you are back online." Each part waits on the device and goes on its own when the connection returns (the `online` event, and at the next start). **[D]** Whether the downloads still wait for the end: recommended not, since the end now opens with the documents and each part is already sent.
 - Nothing else leaves the device: not the Organisations, not the documents. The privacy policy's Tiles section says what is sent, why, how long it is kept, and the right to delete it; it is updated before the time summary (section 5) is sent.
 
 ### 8.4 Cloudflare (set up)
@@ -285,6 +285,6 @@ What is built: the list, the screen, the lock, the waiting and sending on the de
 ### 8.5 Build order
 
 1. The list of section 1 and its tests (every number unique; every required question has its kind's answer shape); `BETA_QUESTIONNAIRE_VERSION` 2, which sets aside the answers kept on the device for version 1, so the two never mix.
-2. The beginning and the Systems: the confirmation messages (section 2) and the Handbook tab.
-3. The end at the first export, with the facts from the plan and the time summary on the last screen.
+2. The three pop-ups (section 2), "Questions waiting", the notes box, and sending each part with its random number.
+3. The documents hidden until the Foundation is complete, "Your documents are ready" and the flashing tiles; the end after the first document is closed, or at the next visit without E1.
 4. The monthly report script (section 5), and the privacy policy's update.
