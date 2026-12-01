@@ -2,7 +2,7 @@
 
 Status: **research**, written 2026-12-01. How short app videos are made and where they are shown, what the stores ask for, and a first plan and script for a TILES video. Needs further work before recording (owner, 2026-12-01 04:00 UTC+2: "Video - Same process with the above. Also, this part would need further work."). Asked with the welcome research (Research 18).
 
-Related: `marketing/01-store-text.md` (the words the video echoes), Research 16 (M2 and the batch B2), Research 18 (the welcome).
+Related: `marketing/01-marketing-plan.md` (where the video is used), `marketing/02-store-text.md` (the words the video echoes), Research 16 (M2 and the batch B2), Research 18 (the welcome).
 
 ## Contents
 
@@ -57,7 +57,7 @@ Related: `marketing/01-store-text.md` (the words the video echoes), Research 16 
 - The script read aloud and timed; the pictures chosen from the example businesses.
 - How to record: the screen recorder of the computer or phone; a quiet room; one take per beat.
 - Captions, the 30-second cut, and where each version goes (Google Play needs a YouTube upload).
-- Checked against the store text (`marketing/01-store-text.md`) so the words agree.
+- Checked against the store text (`marketing/02-store-text.md`) so the words agree.
 
 ## 6. Sources
 
