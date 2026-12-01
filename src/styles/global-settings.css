@@ -432,7 +432,6 @@
 /* The Business stages' columns: the day each stage starts and the day it ends, and the unit the duration is in. The first column is as wide as the label column above it, so the Start dates stand under the Opening Date. */
 
 .settings-page .settings-assets-table col.settings-col-date{ width:130px; }
-.settings-page .settings-assets-table col.settings-col-time{ width:100px; }
 
 /* The stage the business is in today: its row highlighted (the selected row's tint) and bold, with the bold text's tracking. */
 .settings-assets-table .settings-stage-current th,
@@ -447,7 +446,6 @@
 }
 .settings-page .settings-assets-table col.settings-col-frequency{ width:140px; }
 .settings-page .settings-assets-table col.settings-col-life{ width:120px; }
-.settings-page .settings-assets-table col.settings-col-reset{ width:130px; }
 
 /* A date cell on the page is the one date cell (the Start date cell's size). */
 .settings-page .date-cell{
@@ -954,12 +952,6 @@
 
     }
 
-    :root .settings-page .settings-assets-table tbody td.settings-unit-cell {
-
-        display: none;
-
-    }
-
     /* (A reset under its block's figures, from the control column.) */
     :root .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
 
@@ -1138,5 +1130,199 @@
         padding-inline: var(--gap-16);
 
     }
+
+}
+
+/* (ONE SET OF COLUMNS FOR THE WHOLE PAGE, ON A WIDER SCREEN (owner, 2026-12-01 13:42 UTC+2: "there is enough space not being used. Also, fix the alignment and make
+   proper columns"): the labels' column, then columns of one width (a fifth of what the labels leave) that every table shares, so a field's box, a stage's Start,
+   an asset's Cost and a channel's Commission stand on one line, the next columns on the next lines; every table the page's width, its last column taking what
+   the others leave. The labels' column narrows on a smaller window so the five columns keep their room; a window 900px wide or less (a tablet upright, a phone
+   on its side) keeps the tables fitted as round 18 left them.) */
+@media (min-width: 900.02px) {
+
+    :root .settings-page {
+
+        container-type: inline-size;
+
+    }
+
+    :root .settings-page > * {
+
+        --settings-label: clamp(160px, 100cqw - 740px, 340px);
+        --settings-first: calc(var(--settings-label) + 20px);
+        --settings-unit: calc((100cqw - var(--settings-first)) / 5);
+
+    }
+
+    :root .settings-page .settings-field {
+
+        grid-template-columns: minmax(0, var(--settings-label)) auto;
+
+    }
+
+    :root .settings-page :is(.settings-assets-table, .settings-stages-table, .settings-fee-table) {
+
+        width: 100%;
+
+        table-layout: fixed;
+
+    }
+
+    :root .settings-page .settings-table col:first-child {
+
+        width: var(--settings-first);
+
+    }
+
+    :root .settings-page .settings-table col:not(:first-child):not(:last-child) {
+
+        width: var(--settings-unit);
+
+    }
+
+    :root .settings-page .settings-table col:last-child {
+
+        width: auto;
+
+    }
+
+
+    /* (The Channel Fee Table as the other two: its headings in their small capitals on one line, every cell from its column's left edge, 12px in.) */
+    :root .settings-page .settings-fee-table :is(th, td) {
+
+        padding: 8px 12px;
+
+    }
+
+    :root .settings-page .settings-fee-table thead th {
+
+        font-size: var(--font-small);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: normal;
+
+        color: var(--text-subtle);
+
+    }
+
+    :root .settings-page .settings-fee-table :is(th, td).settings-number-column {
+
+        text-align: left;
+
+    }
+
+    :root .settings-page .settings-fee-table td.settings-number-column > * {
+
+        margin-left: 0;
+
+    }
+
+    /* (A stage's unit beside its figure, "3 months": the rows differ in months or years.) */
+    :root .settings-page .settings-stages-table td:has(> .settings-unit) {
+
+        white-space: nowrap;
+
+    }
+
+    :root .settings-page .settings-stages-table td:has(> .settings-unit) > * {
+
+        display: inline-block;
+        vertical-align: middle;
+
+    }
+
+    :root .settings-page .settings-stages-table td .settings-unit {
+
+        min-width: 0;
+        margin-left: var(--gap-8);
+
+    }
+
+}
+
+/* (ONE SHEET OF ROWS (owner, 2026-12-01 14:31 UTC+2: "Is every part of the Settings consistent? I can see some have lines others not"; "Check the texts size and
+   style, and gaps"): a setting is a row as a table's row is -- 8px above and below its box, the sheet's line under it --, so the fields and the tables read as one
+   sheet; the rows touch, as a table's do; a section band is 48px tall whether or not it has an "i"; the page's 24px between a section's last row and the next band.) */
+.settings-page .settings-section {
+
+    gap: 0;
+
+}
+
+.settings-page .settings-section > .settings-field {
+
+    padding-block: 8px;
+
+    border-bottom: 1px solid var(--line-sheet);
+
+}
+
+.settings-page .settings-section > :is(.settings-field, .settings-table-wrap) {
+
+    margin-top: 0;
+
+}
+
+.settings-page .settings-section > .review-group-title {
+
+    line-height: 24px;
+
+}
+
+/* (On a wider screen a setting's words stand 12px in from the sheet's edge, as a table's first cell's.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .settings-page .settings-section > .settings-field {
+
+        padding-inline: var(--gap-12);
+
+    }
+
+}
+
+/* (A table's row name -- a stage, an asset group -- is a label, as a setting's: the field label's colour.) */
+.settings-page .settings-assets-table tbody tr:not(.settings-assets-category) > th {
+
+    color: var(--label-color);
+
+}
+
+/* (On an upright phone a stage's unit is in its row's label, "Duration (months)".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page .settings-stages-table td .settings-unit {
+
+        display: none;
+
+    }
+
+}
+
+/* (A ROW'S RESET BESIDE ITS NAME (owner, 2026-12-01 18:55 UTC+2: "no more reset all button, but only next to each row ... next to the name, with a symbol button and
+   a tooltip over hovering, only when a value has changed"): the "i"'s disc and ring, 6px after the name or its "i", on the name's line; its arrow in the ring's colour.) */
+.settings-page .row-reset-button {
+
+    position: relative;
+
+    margin-left: var(--info-gap, 6px);
+
+    vertical-align: middle;
+
+}
+
+.settings-page .row-reset-button > svg {
+
+    display: block;
+
+}
+
+/* (A channel's Reset beside its name box: the box gives it room on its line.) */
+:root .settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input.interview-input {
+
+    display: inline-block;
+    width: calc(100% - var(--size-mark) - var(--info-gap, 6px));
+
+    vertical-align: middle;
 
 }
