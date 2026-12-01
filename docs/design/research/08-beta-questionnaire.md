@@ -185,7 +185,45 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 - **The download point stays as built** (section 8.2): moment 3 opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. It does not wait for every System: the documents are written from what is answered so far, and the Workbook says which Systems are unfinished. Moment 3 rates only the documents opened, and moment 2 only the Systems completed, so every question asked can be answered.
 - **[D]** The owner approves the list for building.
 
-### 9.7 Sources for section 9
+### 9.7 The "i" of each question
+
+Each question carries an "i", as every question in the app does (Interface 10: at most three points of at most 160 characters; what it means first, then why it is asked). Owner, 2026-12-01 14:58 UTC+2: "Extra information in their i."
+
+| # | Its "i" |
+|---|---|
+| 32 | Choose the one closest to you. · Advisers, mentors and teachers use TILES too; this helps us make it right for each. |
+| 7 | Any plan counts: a full plan, a lender's form or a plan for a course. · It shows how much help first-time founders need. |
+| 31 | The first place you heard of TILES. · It shows us where to tell other founders about it. |
+| 11 | Clear questions are easy to understand on first reading. · Your rating shows us which questions to rewrite first. |
+| 35 | How sure you are that your answers describe your business well. · A low rating shows where examples or better help would make answering easier. |
+| 1 | Your plan itself stays on your device. · Only these answers and the details shown below are sent. · The Privacy Policy explains how they are kept, and for how long. |
+| 16 | Ready to share means you would send it to a lender, an investor or a partner as it is. · It shows which document to improve first. |
+| 28 | Think about the whole of your time with TILES. · These two statements give a short, standard measure of how usable an app is. |
+| 33 | Think about how working on your plan felt. · TILES is made to feel calm and clear; your answer shows if it does. |
+| 30 | Imagine TILES were gone tomorrow. · Your answer shows how much TILES matters to the founders who use it. |
+| 22 | Choose the three that would help you most. · Your choices set the order in which new features are built. |
+| 24 | TILES is free during the Beta. · Your answer helps choose a fair way to pay for it later. |
+| 26 | A problem, an idea, or something you liked. · Every comment is read. |
+| 2 | Tick it if you are happy to hear from us about your answers. · We use your email for this alone. |
+
+### 9.8 How the answers show what to improve
+
+The answers arrive in the database (section 8.3). Once a month during the Beta, a short report reads them and lists what to improve first, in this order. **Built with version 2:** a script in `tools/` that reads an export of the database and writes the report (`npm run beta:report`, name **[D]**).
+
+| What to look at | Questions | When it says "improve this" | What to improve |
+|---|---|---|---|
+| **The Systems** | 11 (clear), 35 (sure), with the time spent in each System and the "i" texts opened from the summary of use | An average under 3.5 of 5, or one founder in five rating it 1 or 2; or a System that takes far longer than the others | That System's questions (11 low), its examples and "i" texts (35 low, many "i" opened), or its length (much time) |
+| **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
+| **The documents** | 16 | An average under 3.5, or the lowest of the five | That document's content and layout |
+| **Ease and feeling** | 28, 33 | An average under 3.5; or a fall from one release to the next | The parts named in the comments (26); then the welcome and the help (Research 18) |
+| **Is TILES needed** | 30 | Fewer than 40% "very disappointed" (with at least 30 answers) | Read the answers of those who are very disappointed: what they value is what to strengthen; their profile (32, 7, the plan's details) is the audience to market to |
+| **What to build next** | 22, 26 | The three features chosen most | The order of Guide 3 |
+| **The price** | 24 | The answer chosen most by those very disappointed in 30 | The price model after the Beta |
+| **The marketing** | 31, 32, 7 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`marketing/01-marketing-plan.md`, section 6) |
+
+**Each improvement is checked the next month:** the same questions show whether the change helped.
+
+### 9.9 Sources for section 9
 
 - [B1] Centercode, "10 tips for writing great beta surveys": https://centercode.com/blog/10-tips-for-writing-great-beta-surveys
 - [B2] Centercode, "Our top 8 survey best practices for your next beta test": https://www.centercode.com/blog/our-top-8-survey-best-practices-for-your-next-beta-test
