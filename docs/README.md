@@ -37,7 +37,7 @@ How the documents are numbered, headed and written.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [standard.md](standard.md) | rules | The standard of the documents: where a document goes, how it is numbered, the head every document has, the kinds, how a document is written, and how to add one. | 2026-11-28 |
+| [standard.md](standard.md) | rules | The standard of the documents: where a document goes, how it is numbered, the head every document has, the kinds, how a document is written, and how to add one. | 2026-12-01 |
 
 ## 2. The app (`app/`)
 
@@ -160,7 +160,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-01 |
-| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-11-30 |
+| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-01 |
 | [design/records/03-catalogue-record.md](design/records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-11-21 |
 | [design/records/04-structure-tables.md](design/records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-11-21 |
 
@@ -212,12 +212,13 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 
 ## 13. The marketing (`marketing/`)
 
-Everything that presents TILES to the people who may use it: the store text and the promotional video, and later the screenshots plan and the founders' quotes.
+Everything that presents TILES to the people who may use it: the marketing plan (1), the store text (2) and the promotional video (3), and later the screenshots plan and the founders' quotes.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [marketing/01-store-text.md](marketing/01-store-text.md) | reference | The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording. | 2026-12-01 |
-| [marketing/02-promo-video.md](marketing/02-promo-video.md) | research | The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work). | 2026-12-01 |
+| [marketing/01-marketing-plan.md](marketing/01-marketing-plan.md) | proposal | The marketing plan: who TILES is for and the message, how the competitors promote themselves, what works on a small budget, the channels in order, the stages from now to Version 1, and how to tell what works. | 2026-12-01 |
+| [marketing/02-store-text.md](marketing/02-store-text.md) | reference | The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording. | 2026-12-01 |
+| [marketing/03-promo-video.md](marketing/03-promo-video.md) | research | The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work). | 2026-12-01 |
 
 ## 14. The proposals (`proposals/`)
 
@@ -227,7 +228,7 @@ Plans that are still open and not started; each leaves for the archive when it i
 |---|---|---|---|
 | [proposals/workspace-d-duplicate-scenarios-compare.md](proposals/workspace-d-duplicate-scenarios-compare.md) | proposal | Workspace features D, not started: duplicate an Organisation or a card, financial scenarios, compare. | 2026-11-28 |
 | [proposals/workspace-e-founder-helpers.md](proposals/workspace-e-founder-helpers.md) | proposal | Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints). | 2026-11-28 |
-| [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, not started: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-11-28 |
+| [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, not started: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-12-01 |
 
 ## 15. The archive (`archive/`)
 

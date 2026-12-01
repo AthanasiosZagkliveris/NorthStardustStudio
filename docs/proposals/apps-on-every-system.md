@@ -95,7 +95,7 @@ Written once, used by every store.
 | G5.5 | Store icons and the Play feature graphic, from the approved logo (`npm run icons`) | all stores | C |
 | G5.6 | Support contact and a support page | all stores | O gives the address |
 
-The store text (G5.3) is in `marketing/01-store-text.md`.
+The store text (G5.3) is in `marketing/02-store-text.md`.
 
 ### G6. Accounts and identity (the owner's)
 
