@@ -1,6 +1,6 @@
 # The documents of NorthStardustStudio
 
-Status: **index**, written 2026-11-30. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written 2026-12-01. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -56,7 +56,7 @@ How a founder uses the app, step by step, and an overview of the app, its specif
 |---|---|---|---|
 | [guide/01-user-guide.md](guide/01-user-guide.md) | playbook | The user guide: how a founder uses the app step by step: the Organisations screen, the Foundation with its Identity and Business Systems, and the tools (Workbook, Notes, Search, Settings, Focus, the reading modes, the Calendar). | 2026-11-28 |
 | [guide/02-overview.md](guide/02-overview.md) | reference | The app: what it is, where its guide and specifications are, and how its answers connect. | 2026-11-28 |
-| [guide/03-future-features.md](guide/03-future-features.md) | proposal | Every idea for after Version 1: an AI Assistant, Team working mode, Voice mode, more languages and countries, the other features ranked and scored, what the first version leaves out, the Business System ideas for later, and the other proposals kept for later. | 2026-11-28 |
+| [guide/03-future-features.md](guide/03-future-features.md) | proposal | Every idea for after Version 1: an AI Assistant, Team working mode, Voice mode, more languages and countries, the other features ranked and scored, what the first version leaves out, the Business System ideas for later, and the other proposals kept for later. | 2026-12-01 |
 
 ## 4. The design of the Foundation (`design/foundation/`, Foundation 1 and 2)
 
@@ -134,7 +134,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/13-organising-documents-and-code.md](design/research/13-organising-documents-and-code.md) | research | Organising the documents and the code: the practices most recommended (one purpose for each document, an entry point for each folder, one owner for each fact, current or deleted, nothing unused), the list of ideas they give, each checked against `docs/` and `src/`, and what was applied. | 2026-11-28 |
 | [design/research/14-tables-and-touch-zoom-on-phones.md](design/research/14-tables-and-touch-zoom-on-phones.md) | research | Tables and touch zoom on phones: the kinds of table on a small screen (scrolling, stacked records, grouped list, accordion, nested, pivot) and which fits each table of Tiles, the ways people zoom a timeline with their fingers, and what was built. | 2026-11-29 |
 | [design/research/15-currencies.md](design/research/15-currencies.md) | research | Currencies: how similar apps handle them (one currency for the plan), the practice most used, how the country of registration sets the currency in the six countries, how a cost paid in another currency fits, and the recommendation to remove the currency field and its list, with the symbol next to each amount. | 2026-11-30 |
-| [design/research/16-business-planning-apps-compared.md](design/research/16-business-planning-apps-compared.md) | research | Business planning apps compared: what an app that turns an idea into a plan needs, what LivePlan, Upmetrics, IdeaBuddy and the others contain and how they look and speak, TILES compared, the list of what we share, our advantages and what is missing, and a matrix of effort against value. | 2026-11-30 |
+| [design/research/16-business-planning-apps-compared.md](design/research/16-business-planning-apps-compared.md) | research | Business planning apps compared: what an app that turns an idea into a plan needs, what LivePlan, Upmetrics, IdeaBuddy and the others contain and how they look and speak, TILES compared, the list of what we share, our advantages and what is missing, and a matrix of effort against value. | 2026-12-01 |
 
 ## 8. The library (`design/library/`, Library 1 to 7)
 
