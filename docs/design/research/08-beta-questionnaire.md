@@ -36,7 +36,7 @@ At the first visit, after the welcome (Research 18). Heading "Before you start",
 |---|---|---|---|---|---|
 | 1 | B1 | Who is this plan for? | Radio choice | My own business · Someone else's business (I advise, mentor or teach) · A course or practice | Shows whether advisers, mentors and teachers use TILES: if so, offer it to courses and support services (marketing plan, channel 6) and, later, a licence for them |
 | 2 | B2 | How did you plan a business before? | Radio choice | This is my first plan · With a planning app · With a template (Word, Excel, a bank's or a course's form) · With an adviser or accountant · With my own notes | Shows whether TILES serves first-timers (invest in explanations and examples, say "your first business plan" in the store), and what it replaces; one choice, the way used most, so a first plan and another way never meet; it opens B2.1 and, at the end, E8 |
-| 3 | B2.1 | Which planning app did you use? Choose all that apply. (shown when "With a planning app" was chosen in B2) | Ticks; "Other" opens one row of three cells | LivePlan · Upmetrics · IdeaBuddy · Bizplan · Enloop · ProjectionHub · PlanGuru · Other: the app's name (text) · what it cost a month (figure) · your experience of it (rating 1 to 10). A listed app asks nothing more: its price and features are known (`marketing/04-pricing-strategy.md`, sections 1 and 3) | Shows which competitors founders come from, so the price and the store text are set against them; "Other" adds an app to the comparison, with its price and how it was liked |
+| 3 | B2.1 | Which planning app did you use? Choose all that apply. (shown when "With a planning app" was chosen in B2) | Ticks; "Other" opens one row of three cells | LivePlan · Upmetrics · IdeaBuddy · Bizplan · Enloop · ProjectionHub · PlanGuru · Other: the app's name (text) · what it cost a month (figure, optional; 0 for a free app) · your experience of it (rating 1 to 10). A listed app asks nothing more: its price and features are known (`marketing/04-pricing-strategy.md`, sections 1 and 3) | Shows which competitors founders come from, so the price and the store text are set against them; "Other" adds an app to the comparison, with its price and how it was liked |
 | 4 | B3 | How did you hear about TILES? | Radio choice | LinkedIn · Another social network · A friend or colleague · An adviser, course or support service · A search engine · An app store · An online community or forum · An article or blog | Shows which marketing channel brings people, so time goes where it works (marketing plan, section 6) |
 
 ### The Systems
@@ -79,23 +79,22 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ### The end
 
-When a Business or Financial Document is first exported, or from the Handbook tab once a document has been opened. Heading "About using TILES", the line "A few questions before your download. Your answers shape what comes next." The questions follow one line of thought: what TILES did for you, what it could do next, how it felt and how much you would miss it, how it compares, and what it is worth. The last screen shows the answers already given and the facts from the plan, then the consent and Send.
+When a Business or Financial Document is first exported, or from the Handbook tab once a document has been opened. Heading "About using TILES", the line "A few questions before your download. Your answers shape what comes next." The questions follow one line of thought, in five groups, each one screen of the end: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), **how it compares, and what it is worth** (E8, E9), and **sending** (E10, E11). Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers already given and the facts from the plan, then the consent and Send.
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
 | | | **What TILES did for you** | | | |
 | 17 | E1 | How well does each document present your business? | Rating group, one row for each document opened | 1 Poorly to 5 Very well | Shows which document to improve first; the founder judges what they can see (how the business comes across), never whether anything is missing |
-| 18 | E2 | How much did TILES help you with each of these? | Rating group, five rows | Seeing my business as a whole · Knowing my customers · Knowing whether the money works · Having a plan to act on · Having documents to share; each 1 Not at all to 5 A great deal | The strengths to keep and to market first, and the ones to improve |
+| 18 | E2 | How much did TILES help you with each of these? | Rating group, four rows | Seeing my business as a whole · Knowing my customers · Knowing whether the money works · Having a plan to act on; each 1 Not at all to 5 A great deal (the documents are rated in E1) | The strengths to keep and to market first, and the ones to improve |
 | 19 | E3 | How useful was each tool you used? | Rating group, one row for each tool the founder opened (from the summary of use) | Workbook · Review · Notes · Calendar · Search · Focus · Glossary · Handbook · Keyboard shortcuts · Appearance; each 1 Not useful to 5 Very useful | Which tools are used, and which help: what to keep, improve or show better in the welcome; a tool never opened is read from the summary of use, so it is never asked about |
 | | | **What it could do next** | | | |
 | 20 | E4 | Which features should TILES add next? Choose up to three. | Ticks, three at most, and a short text box (optional) | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software · Your own idea (optional): what else TILES should do | Orders the future features (Guide 3) by what users want; the own ideas catch what no option names, and give words for testimonials, used with consent. Ticks here, because rating nine features one by one would double the end's length |
 | | | **How it felt** | | | |
-| 21 | E5 | How did TILES feel to use? | Rating group, four rows, each between two feelings | Confused to Confident · Stressed to Calm · Lost to In control · Hard to Easy | Shows how founders feel while planning, from release to release; strong scores become a marketing message, weak ones design work |
-| 22 | E6 | How comfortable was TILES to read and use? | Rating group, six rows, each between two ends | Reading the text: Hard to Easy · Understanding the words: Hard to Easy · After a session: Tired to Fresh · Contrast and colours: Hard to see to Clear · Text size: Too small to Comfortable · The reading mode you used (Light, Sepia, Dark or Auto): Uncomfortable to Comfortable | Accessibility and reading comfort (WCAG 2.2 AA; the reading modes): a low row points to the contrast, the text sizes, the wording or the length of a session; the reading mode used comes from the plan |
+| 21 | E5 | How did you feel while planning with TILES? | Rating group, three rows, each between two feelings | Confused to Confident · Stressed to Calm · Lost to In control | Shows how founders feel while planning, from release to release; strong scores become a marketing message, weak ones design work |
+| 22 | E6 | How easy and comfortable was TILES to use? | Rating group, seven rows, each between two ends | Using TILES overall: Hard to Easy · Reading the text: Hard to Easy · Understanding the words: Hard to Easy · After a session: Tired to Fresh · Contrast and colours: Hard to see to Clear · Text size: Too small to Comfortable · The reading mode you used (Light, Sepia, Dark or Auto): Uncomfortable to Comfortable | Accessibility and reading comfort (WCAG 2.2 AA; the reading modes): a low row points to the contrast, the text sizes, the wording or the length of a session; the reading mode used comes from the plan |
 | 23 | E7 | How much would you miss TILES if it were gone? | Rating | 1 Not at all to 5 Very much | How much founders need TILES, in the spirit of the Sean Ellis question as a rating: 40% or more rating 5 means invest and promote; fewer means improve first |
-| | | **How it compares** | | | |
+| | | **How it compares, and what it is worth** | | | |
 | 24 | E8 | Was TILES more useful than what you used before? (shown when an app, a template or an adviser was chosen in B2) | Rating | 1 Less useful to 5 Far more useful | Where TILES stands against the alternatives founders know |
-| | | **What it is worth** | | | |
 | 25 | E9 | What would you pay each month for TILES? (shown unless B1 is "A course or practice") | Slider, one amount a month | From a little under the planned price to the top of the competitors' entry plans, in the Organisation's currency, in whole units: £8 to £30, €9 to €35, and 10 to 40 for USD, CAD, AUD and NZD with the currency's own symbol; any other currency in US dollars. The amount shows as the founder moves it; the handle appears at the first touch, so nothing is chosen in advance | The most a founder would pay each month, after weighing what TILES did for them; read with B2.1 against the apps they know, it sets the monthly price (`marketing/04-pricing-strategy.md`) |
 | | | **Sending** | | | |
 | 26 | E10 | TILES can use my answers and the plan details below to improve the app. | Tick (required) | | Required by law before any answer is kept |
@@ -105,16 +104,16 @@ When a Business or Financial Document is first exported, or from the Handbook ta
 
 ## 2. How they are shown
 
-- **The beginning:** the app's P6 confirmation (Interface 7) after the welcome: two radio choices and two buttons, "Later" and "Done".
+- **The beginning:** the app's P6 confirmation (Interface 7) after the welcome: B1 to B3, with B2.1 under B2 when a planning app is chosen, and two buttons, "Later" and "Done".
 - **The Systems:** the same confirmation, with the congratulations line, that System's questions, "Later" and "Done".
-- **The end:** the questionnaire as it opens before a download (section 8.2); its last screen lists what is sent: the answers of all three parts and the facts from the plan.
+- **The end:** the questionnaire as it opens before a download (section 8.2), in five screens, one for each group of section 1; its last screen lists what is sent: the answers of all three parts and the facts from the plan.
 - **The Handbook has a "Beta Questionnaire" tab** with the three parts as its sections: what is answered, what is waiting ("Later"), and what is not open yet ("Opens when you complete Identity", "Opens after your first document").
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
 - **The answers are kept on the device** as they are given, and sent together when the end is sent (section 8.3).
 
 ## 3. The wording and the download point
 
-- **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: ratings with both ends named in plain words, feelings at the two ends of E5, the Sean Ellis question as a rating (E7) in its standard words so its result compares with other products, short option labels.
+- **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: ratings with both ends named in plain words, feelings at the two ends of E5, the Sean Ellis question turned into a rating (E7), read in its spirit (section 6.1), short option labels.
 - **The download point** (section 8.2): the end opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. The documents are written from what is answered so far, and the end rates only the documents opened, so every question asked can be answered.
 
 ## 4. The "i" of each question
@@ -144,7 +143,7 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 | 19 | E3 | Only the tools you opened are listed. · Your ratings show which tools to keep and which to improve. |
 | 20 | E4 | Features TILES could add next, or your own idea. · Your choices set the order in which they are built, and every idea is read. |
 | 21 | E5 | Choose a point between the two feelings on each row. · Your ratings show whether TILES feels clear and calm to use. |
-| 22 | E6 | Think of reading, the words, the colours and the text size. · Your ratings show where TILES needs to be easier on the eyes and the mind. |
+| 22 | E6 | Think of using TILES overall, then reading, the words, the colours and the text size. · Your ratings show where TILES needs to be easier on the eyes and the mind. |
 | 23 | E7 | Imagine TILES were gone tomorrow. · Your rating shows how much TILES matters to the founders who use it. |
 | 24 | E8 | Compare with the app, template or help you used before. · Your rating shows where TILES stands. |
 | 25 | E9 | Think of what TILES does for your business each month. · Your answer helps set a fair monthly price after the Beta. |
@@ -193,7 +192,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 - **Asked at the moment of use** gives more honest answers [B3]: TILES asks as each System is completed and when a document is downloaded.
 - **Ask what we need to learn, in the founder's words:** start from the decision each answer informs, and ask about the founder's goal and outcome, specific and neutral, never leading [B11]. Simple, concrete words; the app's own names for its parts are jargon to a founder [B10].
 - **Ask directly about one real task:** a question tied to one task of the domain shows what a person can now do; a direct question reads faster than an agree-or-disagree statement, and positive wording reads more clearly than negated items [B9].
-- **Ratings first:** a 1-to-5 rating with both ends named is quick to answer and easy to compare across founders and releases; ease of use stays one row of E5 ("Hard to Easy"), as UMUX-Lite measures it [B4][B5].
+- **Ratings first:** a 1-to-5 rating with both ends named is quick to answer and easy to compare across founders and releases; ease of use stays one row of E6 ("Using TILES overall: Hard to Easy"), as UMUX-Lite measures it [B4][B5].
 - **Value before price:** the end first asks what TILES did for the founder, then what more it could do, how it felt, and how it compares; the worth of the plan comes last, once its benefit has been weighed.
 - **Will people keep using it:** the Sean Ellis question, "How would you feel if you could no longer use the product?"; 40% "very disappointed" is the common sign that a product fits its users; about 30 answers are needed before the share settles [B6][B7]. TILES asks it as a rating (E7), with the top rating read as "very disappointed".
 - **How people found the app:** asked once, it shows which marketing channel works (`marketing/01-marketing-plan.md`, section 6).
@@ -253,7 +252,9 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
   - `single`: one choice (the app's `FittingRadioChoice`);
   - `multi`: ticks, with an optional most (`TickField`);
   - `scale`: 1 to 5 (`RatingScale`), its two ends named, or a group of rows (`RatingScaleGroup`);
-  - `text`: a short answer (`TextField`).
+  - `text`: a short answer (`TextField`);
+  - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency, its handle shown at the first touch (E9); a new control **[D]**;
+  - `appsUsed`: ticks of known apps, and "Other" as one row of three cells: the name (text), what it cost a month (figure, optional, 0 for a free app) and the experience of it (a rating 1 to 10) (B2.1).
 - **When** it is asked: the part of section 1, from the founder's own Organisations; nothing is asked twice.
 - **Per device or per Organisation:** the beginning (B1 to B3) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked at the first export, and the facts from the plan are the facts of the Organisation being exported. An adviser with several client plans on one device answers each part once.
 - **Ticks keep their order:** for E4 the answer records the order in which the ticks were made, so the report can tell a first choice from a third; the screen shows nothing more.
