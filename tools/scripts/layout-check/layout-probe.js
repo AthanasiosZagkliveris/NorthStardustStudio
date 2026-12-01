@@ -3179,7 +3179,13 @@
         //      tint band sequence"): in a run of bands that follow one another, the tints alternate -- never two tinted or two untinted side by side -- and the first
         //      band under a title band is untinted.
         {
-            const tinted = band => (rules.parseColor(getComputedStyle(band).backgroundColor) ?? [0, 0, 0, 0])[3] > 0;
+            // (A band is tinted where its ground shows any colour: "rgba(r, g, b, a)" or "color(srgb r g b / a)", whose last number is its alpha; an opaque colour counts.)
+            const tinted = band => {
+                const ground = getComputedStyle(band).backgroundColor;
+                if (ground === "transparent") return false;
+                const alpha = /\/\s*([\d.]+)\s*\)$/.exec(ground) ?? /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/.exec(ground);
+                return alpha ? parseFloat(alpha[1]) > 0 : true;
+            };
             const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box-title, .legal-entity-org-section.business-section-band");
             const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
             for (const parent of parents) {
