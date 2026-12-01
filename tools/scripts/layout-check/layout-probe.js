@@ -3181,12 +3181,14 @@
         {
             // (A band is tinted where its ground shows any colour: "rgba(r, g, b, a)" or "color(srgb r g b / a)", whose last number is its alpha; an opaque colour counts.)
             const tinted = band => {
-                const ground = getComputedStyle(band).backgroundColor;
+                // (The last band drawn clear while its colour is painted under it says its own colour in data-end-band: cardEndGround.ts.)
+                const ground = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;
                 if (ground === "transparent") return false;
                 const alpha = /\/\s*([\d.]+)\s*\)$/.exec(ground) ?? /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/.exec(ground);
                 return alpha ? parseFloat(alpha[1]) > 0 : true;
             };
-            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box-title, .legal-entity-org-section.business-section-band");
+            // (A title band: a section's or a box's head, or a band on the opaque section fill -- a Funding source's name.)
+            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head") || /^rgb\(/.test(getComputedStyle(node).backgroundColor);
             const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
             for (const parent of parents) {
                 const kids = [...parent.children].filter(node => visible(node) && rect(node).height > 0 && !node.matches(".business-capability-card-rule, .business-capability-card-rule-double"));

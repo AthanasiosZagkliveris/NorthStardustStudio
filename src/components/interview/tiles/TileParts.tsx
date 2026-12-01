@@ -353,7 +353,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
                 // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
                 // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
-                tile.toggleAttribute("data-title-alone", tile.offsetWidth >= 2 * tile.offsetHeight && own * 2 >= tile.offsetHeight);
+                // (The Roadmap's diagram tile holds nothing but its title on every screen: it is one colour whatever its shape -- on an upright phone it stands beside
+                // Start and End, less than twice as wide as tall, and its band covered two thirds of it over an empty strip; owner, 2026-12-01 18:58 UTC+2, round 23.)
+                tile.toggleAttribute("data-title-alone", (tile.classList.contains("section-tile-diagram") || tile.offsetWidth >= 2 * tile.offsetHeight) && own * 2 >= tile.offsetHeight);
                 tile.style.setProperty("--tile-title-band", own + shift + "px");
                 askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
             }
@@ -437,24 +439,30 @@ function alignTitleRows(grid: HTMLElement) {
     // layout check, round 14.)
     // (Anything drawn under the title -- a list, swatches, symbols, pictures; not the "+" -- keeps the title in its place: round 16, the Colours title stood on its
     // swatches.)
-    const listShown = (tile: HTMLElement) => {
+    // (Where the first thing under a tile's title stands, from the tile's top -- Infinity where nothing does.)
+    const contentTop = (tile: HTMLElement) => {
         const title = tile.querySelector<HTMLElement>(":scope > .section-tile-title");
         const foot = title ? title.getBoundingClientRect().bottom : tile.getBoundingClientRect().top;
-        return [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>("*")].some(part => {
+        const scale = tile.offsetHeight > 0 ? tile.getBoundingClientRect().height / tile.offsetHeight : 1;
+        const tops = [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>("*")].filter(part => {
             if (part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0 || getComputedStyle(part).visibility === "hidden") {
                 return false;
             }
             const box = part.getBoundingClientRect();
             return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
-        });
+        }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1));
+        return tops.length > 0 ? Math.min(...tops) : Infinity;
     };
     for (const row of rows.values()) {
-        const alone = !row.some(listShown);
-        const highest = alone ? Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0)) : 0;
+        // (A row's titles end on one line, and its bands with them, wherever that leaves the content under every title its 12px (owner, 2026-12-01 18:58 UTC+2,
+        // round 23, "Check also the other tiles": a one-line Theme's band stood shorter than its two-line neighbour's over lists on one line). Where a longer band
+        // would come nearer a list than 12px, each title keeps its own place (round 14).)
+        const highest = Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0));
+        const shift = (tile: HTMLElement) => highest - (Number(tile.dataset.ownBand) || 0);
+        const aligned = row.every(tile => contentTop(tile) >= highest + 12);
         for (const tile of row) {
-            const shift = alone ? highest - (Number(tile.dataset.ownBand) || 0) : 0;
-            tile.style.setProperty("--tile-title-shift", shift + "px");
-            tile.style.setProperty("--tile-title-band", (alone ? highest : Number(tile.dataset.ownBand) || 0) + "px");
+            tile.style.setProperty("--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
+            tile.style.setProperty("--tile-title-band", (aligned ? highest : Number(tile.dataset.ownBand) || 0) + "px");
         }
     }
 }
