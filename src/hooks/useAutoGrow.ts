@@ -84,11 +84,15 @@ export function useAutoGrow(
 
         refit();
 
+        // (The page's own type arriving after the first fit rewraps the text at the same width: a Settings note was cut by a line.)
+        let live = true;
+        document.fonts?.ready.then(() => { if (live) fit(el); });
+
         const observer = new ResizeObserver(refit);
 
         observer.observe(el);
 
-        return () => observer.disconnect();
+        return () => { live = false; observer.disconnect(); };
 
     }, [ref, enabled]);
 
