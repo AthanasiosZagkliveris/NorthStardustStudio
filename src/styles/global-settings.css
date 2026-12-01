@@ -1013,3 +1013,76 @@
 .settings-page .settings-fee-table col.settings-col-figure { width: 11.5em; }
 
 .settings-page .settings-fee-table thead th { white-space: nowrap; }
+
+/* (SETTINGS AS THE APP'S DIALOGS ARE, ON A WIDER SCREEN (owner, 2026-12-01 03:41 UTC+2: "Fix the layout of the Settings to match the apps: Place the title at the
+   proper level; Divide the sections with coloured bands"): the title at the page's top, on its title band from side to side, its words at the left, with no
+   line under it (the band is the title's frame); each section's name on the section band of a dialog -- the primary fill, its words in light capitals --,
+   from one side of the page to the other.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .review-page.settings-page {
+
+        padding-top: calc(var(--app-header-height, 64px) + var(--gap-24));
+
+    }
+
+    :root .settings-page > .review-title {
+
+        align-self: stretch;
+
+        box-sizing: border-box;
+        margin-inline: calc(-1 * var(--card-padding));
+        padding: var(--card-padding);
+
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        text-align: left;
+
+    }
+
+    :root .settings-page > .review-title::after {
+
+        content: none;
+
+    }
+
+    :root .settings-page .review-group-title {
+
+        box-sizing: border-box;
+        margin-inline: calc(-1 * var(--card-padding));
+        padding: var(--card-padding);
+
+        background: var(--card-band-ink, var(--bg-primary));
+        --info-fill: var(--card-band-ink, var(--bg-primary));
+
+        font-size: var(--font-body);
+        font-weight: 400;
+        letter-spacing: normal;
+        text-transform: uppercase;
+
+        color: var(--text-on-fill);
+
+    }
+
+}
+
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    /* (The first section band at once under the title band, as in a dialog; a section band's "i" in the band's light ink.) */
+    :root .settings-page > .review-title {
+
+        margin-bottom: calc(-1 * var(--gap-24));
+
+    }
+
+    :root .settings-page .review-group-title .info-note-button.info-note-button {
+
+        border-color: var(--text-on-fill);
+
+        color: var(--text-on-fill);
+
+    }
+
+}
