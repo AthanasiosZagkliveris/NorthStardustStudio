@@ -359,7 +359,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    card's title band from its top to the end of the title, from one side to the other.) */
 @media not ((max-width: 600px) and (orientation: portrait)) {
 
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child {
+    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
 
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
@@ -376,7 +376,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child {
+    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
 
         margin-inline: calc(-1 * var(--gap-12));
         padding: 0 var(--gap-12) var(--gap-12);
@@ -385,9 +385,30 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (The Inventory dialog has no title: its bar -- the count, the kinds, Tiles / Table and the funnel -- takes the title band, as every other dialog on the page
+       (owner, 2026-12-01, round 17: "The issue it seems to be in all the dialogue cards in that page").) */
+    :root .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        background-color: var(--title-band);
+        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
+    /* (The Completed dialog's title band in the grey of everything completed, as its ground: owner, 2026-12-01, round 17.) */
+    :root .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child {
+
+        --title-band: color-mix(in srgb, var(--text-muted) 24%, transparent);
+
+    }
+
     /* (The dialog's scrolling body reaches the dialog's top edge, so the band carried up over the 12px above the title is not cut off by it: a pale strip stood
        over the title (owner, 2026-11-30 20:31 UTC+2, round 15: "Check the colours, and gaps in the dialogue cards!").) */
-    :root .section-tile-dialog > .section-tile-dialog-body:has(.column-tile-content > .business-engagement-section-head:first-child) {
+    :root .section-tile-dialog > .section-tile-dialog-body:has(:is(.column-tile-content, .business-capability-section, .business-capability-column) > .business-engagement-section-head:first-child, > .capability-overview > .capability-overview-bar:first-child) {
 
         margin-top: calc(-1 * var(--gap-12));
         padding-top: var(--gap-12);
@@ -395,7 +416,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     /* (Its first band at once under it, as on a phone: the 12px under the title are the band's own.) */
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .capability-overview-table, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
 
         margin-top: calc(-1 * var(--gap-12));
 
@@ -417,6 +438,14 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         padding: var(--card-padding);
 
         background-color: var(--title-band);
+
+    }
+
+    /* (Its first band at once under it (a Profile's, Competitor's, Offering's DESCRIPTION; a Founder's Start date); a channel card's Offerings, a label on the
+       card's ground, 12px under it (owner, 2026-12-01 03:41 UTC+2: "The gap above the offerings needs more space", "an issue to all channel floated cards").) */
+    :root .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head.business-subchannel-head:first-child {
+
+        margin-bottom: 0;
 
     }
 
