@@ -214,7 +214,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 
 | What to look at | Questions | When it says "improve this" | What to improve |
 |---|---|---|---|
-| **The Systems** | 11 (clear), 35 (sure), with the time spent in each System and the "i" texts opened from the summary of use | An average under 3.5 of 5, or one founder in five rating it 1 or 2; or a System that takes far longer than the others | That System's questions (11 low), its examples and "i" texts (35 low, many "i" opened), or its length (much time) |
+| **The Systems** | 11 (clear), 35 (sure); then, to explain them, the active time per page and the "i" texts opened from the summary of use | An average under 3.5 of 5, or one founder in five rating it 1 or 2. Time never flags a System by itself | That System's questions (11 low); its examples and "i" texts (35 low, with many "i" opened or a long active time per page) |
 | **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
 | **The documents** | 16 | An average under 3.5, or the lowest of the five | That document's content and layout |
 | **Ease and feeling** | 28, 33 | An average under 3.5; or a fall from one release to the next | The parts named in the comments (26); then the welcome and the help (Research 18) |
@@ -222,6 +222,13 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | **What to build next** | 22, 26 | The three features chosen most | The order of Guide 3 |
 | **The price** | 36, 37 | The answer chosen most by those very disappointed in 30 | The price model after the Beta |
 | **The marketing** | 31, 32, 7 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`marketing/01-marketing-plan.md`, section 6) |
+
+**How time is measured** (owner, 2026-12-01 15:06 UTC+2: "Every system has different content. Business System is much bigger ... I cannot be sure if the app user was working only on the app, or had breaks, or multitasking"):
+
+- **Active time only:** the app counts time while TILES is on screen and the person has typed, pressed or scrolled within the last minute; a break, another tab or a call stops the count. Working in another window at the same time cannot be told apart entirely, so time stays a weak sign.
+- **Per page answered, not per System:** each System's active time is divided by its pages answered, since the Business System holds far more than Brand or Strategy.
+- **Each System against itself:** the median across founders (one very slow founder moves it little) and the change from one release to the next; one System is never compared with another.
+- **Never the decision:** a System is flagged by its ratings (11, 35); time and the "i" texts opened only help explain why.
 
 **Each improvement is checked the next month:** the same questions show whether the change helped.
 
