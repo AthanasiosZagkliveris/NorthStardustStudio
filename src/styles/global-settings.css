@@ -1112,26 +1112,9 @@
 
 }
 
-/* (ON A PHONE (owner, 2026-12-01 10:32 UTC+2: "check if the app on mobile or tablet follows the style"): the title, its arrow and its "i" on the title band and
-   each section's name on the section band, from the screen's one edge to the other, their words at the page's 16px; the first section band at once under the
-   title band; the band is the title's frame, so no line under it.) */
+/* (ON A PHONE (owner, 2026-12-01 10:32 UTC+2: "check if the app on mobile or tablet follows the style"): the title as every page's on a phone -- its arrow,
+   its words and the line under them --; each section's name on the section band, from the screen's one edge to the other, its words at the page's 16px.) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root .settings-page > .review-title {
-
-        box-sizing: border-box;
-        margin: calc(-1 * var(--gap-12)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
-        padding: var(--gap-12) var(--gap-16);
-
-        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-    }
-
-    :root .settings-page > .review-title::after {
-
-        content: none;
-
-    }
 
     /* (A group of assets: its band on the row, carried out to the screen's edges.) */
     :root .settings-page .settings-assets-table tbody tr.settings-assets-category {
