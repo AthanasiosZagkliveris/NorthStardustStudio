@@ -270,7 +270,7 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
 ### 8.3 Sending, offline first
 
 - **Each part is sent when its "Done" is pressed** and its required answers are given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. Each part carries one random number made on the device, so the parts of one founder join in the report; it says nothing about who they are, and the Privacy Policy says so.
-- Offline: "Saved. It will be sent when you are back online." Each part waits on the device and goes on its own when the connection returns (the `online` event, and at the next start). **[D]** Whether the downloads still wait for the end: recommended not, since the end now opens with the documents and each part is already sent.
+- Offline: "Saved. It will be sent when you are back online." Each part waits on the device and goes on its own when the connection returns (the `online` event, and at the next start). **The downloads wait for the end** (owner, 2026-12-02 01:28 UTC+2: "Besides the json docs, that is his organization, the rest YES, it is a condition"): every Business and Financial Document download (PDF, Markdown, CSV) opens once the end is sent, offline too as above; the Organisation's own Export, its JSON file, stays open at all times.
 - Nothing else leaves the device: not the Organisations, not the documents. The privacy policy's Tiles section says what is sent, why, how long it is kept, and the right to delete it; it is updated before the time summary (section 5) is sent.
 
 ### 8.4 Cloudflare (set up)
