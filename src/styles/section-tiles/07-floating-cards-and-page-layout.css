@@ -3272,3 +3272,23 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (A TICKED END DATE ON THE START DATE'S COLUMNS (owner, 2026-12-01 22:05 UTC+2, round 24: "Review thoroughly the layout, specially in the INFRUSTRUCTURE AND
+   OFFERINGS floating cards", the End date under its tick): ticked, its date stands in the controls' column on the tick's row, under the Start date's.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .floating-card-host .business-foundation-field.business-foundation-field.business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) {
+
+        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
+        align-items: center;
+
+    }
+
+    :root:root .floating-card-host .business-foundation-field.business-foundation-field.business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) > .date-cell {
+
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+    }
+
+}
