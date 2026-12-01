@@ -3175,6 +3175,31 @@
             }
         }
 
+        // 21d. THE BANDS' ORDER (layout rules section 8, "One band pattern on every card and dialog"; owner, 2026-12-01 19:02 UTC+2: "Check in all cards, the coloured
+        //      tint band sequence"): in a run of bands that follow one another, the tints alternate -- never two tinted or two untinted side by side -- and the first
+        //      band under a title band is untinted.
+        {
+            const tinted = band => (rules.parseColor(getComputedStyle(band).backgroundColor) ?? [0, 0, 0, 0])[3] > 0;
+            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box-title, .legal-entity-org-section.business-section-band");
+            const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
+            for (const parent of parents) {
+                const kids = [...parent.children].filter(node => visible(node) && rect(node).height > 0 && !node.matches(".business-capability-card-rule, .business-capability-card-rule-double"));
+                kids.forEach((node, at) => {
+                    if (!node.matches(".legal-entity-org-section") || isTitle(node)) return;
+                    const before = kids[at - 1];
+                    const name = (node.querySelector(".field-label, .legal-entity-label-info") ?? node).textContent.trim().slice(0, 30);
+                    if (before && before.matches(".legal-entity-org-section") && !isTitle(before) && tinted(before) === tinted(node)) {
+                        fail("the bands alternate their tints", node, { band: name, tinted: tinted(node) });
+                    }
+                    // (The first band of a run under a title band: the title is the run's previous sibling, or its container's.)
+                    const title = before ?? (() => { let up = parent; while (up && !up.previousElementSibling) up = up.parentElement; return up?.previousElementSibling ?? null; })();
+                    if ((!before || isTitle(before)) && title && isTitle(title) && tinted(node)) {
+                        fail("the first band under a title is untinted", node, { band: name, title: title.textContent.trim().slice(0, 30) });
+                    }
+                });
+            }
+        }
+
         // A remove x never lies on a cell, and keeps 12px from the cell beside it (it stands in the x column): no text box, picker or text area of the same card overlaps it
         // or ends less than 12px before it on its row.
         for (const remove of [...document.querySelectorAll(".strategy-box-remove, .card-remove")].filter(visible)) {
