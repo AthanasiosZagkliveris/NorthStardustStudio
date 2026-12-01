@@ -157,6 +157,8 @@ Importance: **High** (a founder or a store reviewer will notice soon, or it deci
 | M14 | **Human help** | Chat and email support, expert calls | An email address is given; a help page on the website with answers to common questions | Low |
 | M15 | **PowerPoint export** | LivePlan | With the pitch deck (M4) | Low |
 | M16 | **Answers kept only in the browser** (clearing the browser's data removes them; Specs & Limitations) | Plans kept in the cloud, on every device | Today Export and the storage request; saving to the cloud and on more devices later (Guide 3, section 2) | Medium |
+| M18 | **The app has not asked to agree again since the Privacy Policy changed** (2026-11-28, the Beta questionnaire); the Terms say Tiles asks again when something important changes, and the app still holds the version of 2026-11-27 (`TermsService.ts`) | Competitors ask again by email or at sign-in | Move the agreed version to 2026-11-28 so the message shows once more | High |
+| M19 | **The App Guide describes the full app**: "On the Capabilities page, choose a Capability", where the live Foundation edition opens on the Foundation, and Reload "in the header", where it stands beside Add, Export and Import | Guides that match the screens, with a tour | Bring the App Guide in line with the edition shown, before the welcome tour (B2) | High |
 | M17 | **One-sided markets only** (a platform serving buyers and sellers is outside the app; Specs & Limitations) | Any kind of business | Multi-sided markets (Guide 3, section 8.1, item 5) | Low |
 
 ### 7.4 The matrix: effort against what makes a feature worth adding
@@ -198,12 +200,12 @@ Asked by the owner on 2026-11-30 (23:17 UTC+2): "What changes ... require the le
 
 Asked by the owner on 2026-11-30 (23:27 UTC+2): "Split it between Beta and Future features. The Future features ones place them in the relative doc, and also check if already exist ... The others for the Beta, make a list regarding how would you split them in different batches."
 
-**For the Beta, in four batches** (about 11 working days; **[D]** the owner confirms the batches before they go to Records 2):
+**For the Beta, in four batches** (about 12 working days; **[D]** the owner confirms the batches before they go to Records 2). B1 and B2 take in what the live Terms of Use, Privacy Policy, App Guide and Specs & Limitations showed when read side by side on 2026-11-30 (owner, 23:45 UTC+2: "After checking the Privacy Terms, App guide, and Specs ... did you update also the items, and the batches?"):
 
 | Batch | Contents | Days |
 |---|---|---|
-| B1 First impression | M3 screenshots for the stores and the website; M10 a "how your data is kept" page on the website, Beta founders' quotes once there are any; M14 a help page with common questions | 1.5 |
-| B2 Getting started | M2 a 3-step welcome on the first visit (what a System is, how a tile opens, where help is), from the app's existing message parts; the script of a 1-minute video the owner records | 1.5 |
+| B1 First impression | M18 the agree-again prompt; M3 screenshots for the stores and the website; M10 a "how your data is kept" page on the website, Beta founders' quotes once there are any; M14 a help page with common questions, among them the ones the policies raise (where the answers are kept, what clearing the browser does, how to keep a copy, how to delete the data, what the questionnaire sends) | 2 |
+| B2 Getting started | M19 the App Guide matching the live app, first; then M2 a 3-step welcome on the first visit (what a System is, how a tile opens, where help is), from the app's existing message parts, and the script of a 1-minute video the owner records | 2 |
 | B3 Documents out | M1 Word export of every document; M9 a share pack, one PDF with every document and a cover | 3.5 |
 | B4 Ready to send | M6 the Review as a checklist with a percentage and its reader (a bank, an investor); M4 the one-page summary from the answers | 4.5 |
 
