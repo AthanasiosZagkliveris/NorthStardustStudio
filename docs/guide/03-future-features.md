@@ -17,6 +17,7 @@ Related: Records 2 (the to-do list: the Beta and Version 1), Questions 4 (what t
 9. [Business System ideas for later (from Records 2)](#9-business-system-ideas-for-later-from-records-2)
 10. [Other proposals kept for later](#10-other-proposals-kept-for-later)
 11. [Sources](#11-sources)
+12. [The other capabilities and their Systems](#12-the-other-capabilities-and-their-systems)
 
 A proposal from online research (official, university and standards sources; section 11). Product claims about other tools come from their own pages and are described, not quoted; check them again before publishing. Fixed constraints throughout: desktop web, React, from 768px, WCAG 2.2 AA, UK English, data in the browser.
 
@@ -358,3 +359,15 @@ The requirements of Records 2, section 5.5, that are **could** (C) or new ideas 
 [37] Department for Business and Trade (2025) *Longitudinal Small Business Survey 2024: businesses with no employees*. Available at: https://www.gov.uk/government/statistics/small-business-survey-2024-businesses-with-no-employees/longitudinal-small-business-survey-2024-businesses-with-no-employees (Accessed: 21 November 2026).
 
 **Notes on sources.** Competitor features [4][5][16][17][32] are vendor-reported or listing-reported and were not tested. ICO guidance [9][10][33] is under review after the Data (Use and Access) Act 2025. Browser support for on-device speech [23][24] is still changing. Bizplan was searched for but no reliable feature documentation was found, so it is left out.
+
+## 12. The other capabilities and their Systems
+
+The live app (the Foundation edition) holds the Foundation capability alone, Systems 1 to 4. The five capabilities below, and their twenty Systems, are future features: they exist in the full app's structure (`src/data/capabilities.ts`, `src/data/systems.ts`), with no questions yet. Each description is drawn from the capability descriptions of the framework (`src/assets/organization-framework-capabilities.md`). Owner, 2026-12-01 (04:00 UTC+2): "The other capabilities and systems belong to future features. there should exist a brief description."
+
+| Capability | What it is for | Its Systems |
+|---|---|---|
+| **Value Delivery** | Building repeatable value creation: the products, services and projects themselves, delivered the same good way every time, so results stop depending on who is staffed. | 5 Client, 6 Project, 7 Product, 8 Operations, 9 Innovation |
+| **Information** | Creating the organisation's memory: research, decisions, files and data captured, turned into usable knowledge and kept where the next person finds them. | 10 Documentation, 11 Research, 12 Knowledge, 13 Asset, 14 Data |
+| **Organisation** | Establishing accountability once the founders cannot hold everything in their heads: who is responsible for what, how decisions are made, how money and relationships are managed. | 15 Governance, 16 People, 17 Finance, 18 Stakeholder |
+| **Communication** | Creating shared understanding: how official content is written and kept current, organised into a website people can use, and carried into ongoing conversation. | 19 Publishing, 20 Website, 21 Social Media |
+| **Performance** | Enabling continuous learning: measuring results, judging quality and outcomes, and turning what is found into changes that last, in a loop that feeds back into the Foundation. | 22 Analytics, 23 Quality, 24 Improvement |
