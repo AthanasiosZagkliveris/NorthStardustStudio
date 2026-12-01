@@ -214,6 +214,54 @@ export function paintCardEnd(card: HTMLElement): void {
 }
 
 /** Keeps the end of every card and dialog under `root` in its last band's colour while they change (answers, folds, the window). */
+/**
+ * THE BANDS' ORDER, IN ONE PLACE (owner, 2026-12-01 19:02 UTC+2, round 23: "Check in all cards, the coloured tint band sequence"; docs/ai/09-layout-rules.md,
+ * section 8, "One band pattern"): under a title band the first band is untinted, then the tints alternate, band by band, as they stand one under the other. Each
+ * card counted its own bands, and where two columns stand one under the other (an upright phone: Core Market Positioning's B2C and B2B, SWOT) or a question is
+ * shown or hidden by an answer, two bands of one tint met. So the order is set here from what stands above each band: a band touching the one above it (in the
+ * same column, at most 30px under it) takes the other tint; a band under a title band is untinted; a band with nothing above it keeps the tint its card gave it
+ * (a card's head on the ground and its first band tinted). Only the shared band (legal-entity-org-section) is set; a section band (data-section), a box's title
+ * band and a section's title band are left as drawn.
+ */
+// (A card's head (strategy-box-head) is no title band here: the head of a card stands on the ground and its first band is tinted, as the layout rules say.)
+const BAND_TITLES = ".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child";
+
+export function orderBands(card: HTMLElement): void {
+    const own = (node: HTMLElement) => node.closest(".section-tile-dialog, .floating-card-body") === card && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0;
+    const titles = [...card.querySelectorAll<HTMLElement>(BAND_TITLES)].filter(own);
+    const bands = [...card.querySelectorAll<HTMLElement>(".legal-entity-org-section")].filter(own)
+        .filter(band => !band.matches(BAND_TITLES) && !band.hasAttribute("data-section") && !band.parentElement?.closest(".legal-entity-org-section"));
+    const all = [...new Set([...titles, ...bands])].map(node => ({ node, box: node.getBoundingClientRect(), title: titles.includes(node) }))
+        .sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left);
+    const tinted = (node: HTMLElement) => isTinted(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
+    const placed: { box: DOMRect; title: boolean; tint: boolean }[] = [];
+    for (const entry of all) {
+        // (What stands right above it, in its column: the lowest earlier entry that overlaps it across and ends within 30px over its top.)
+        const above = placed.filter(prev => prev.box.left < entry.box.right - 2 && prev.box.right > entry.box.left + 2 && entry.box.top - prev.box.bottom <= 30 && entry.box.top >= prev.box.bottom - 2)
+            .sort((a, b) => b.box.bottom - a.box.bottom)[0];
+        if (entry.title) {
+            placed.push({ box: entry.box, title: true, tint: true });
+            continue;
+        }
+        const want = !above ? tinted(entry.node) : above.title ? false : !above.tint;
+        if (want !== entry.node.classList.contains("legal-entity-org-band")) {
+            entry.node.classList.toggle("legal-entity-org-band", want);
+        }
+        placed.push({ box: entry.box, title: false, tint: tinted(entry.node) });
+    }
+    // (A card's Notes standing on their own under its bands (the Mission's, a Brand card's, the Organisation's) are the next band of the run: tinted where the
+    // band above them is not -- "Notes the next tint in the run".)
+    for (const notes of [...card.querySelectorAll<HTMLElement>(".business-foundation-field.optional-field")].filter(own).filter(node => !node.closest(".legal-entity-org-section"))) {
+        const box = notes.getBoundingClientRect();
+        const above = placed.filter(prev => prev.box.left < box.right - 2 && prev.box.right > box.left + 2 && box.top - prev.box.bottom <= 30 && box.top >= prev.box.bottom - 2)
+            .sort((x, y) => y.box.bottom - x.box.bottom)[0];
+        const want = !!above && !above.title && !above.tint;
+        if (want !== notes.classList.contains("band-note-tint")) {
+            notes.classList.toggle("band-note-tint", want);
+        }
+    }
+}
+
 export function useCardEndGround(root: RefObject<HTMLElement | null>, active = true): void {
     useEffect(() => {
         const node = root.current;
@@ -225,7 +273,7 @@ export function useCardEndGround(root: RefObject<HTMLElement | null>, active = t
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
                 const cards = [...(node.matches(".section-tile-dialog, .floating-card-body") ? [node] : []), ...node.querySelectorAll<HTMLElement>(".section-tile-dialog, .floating-card-body")];
-                cards.forEach(paintCardEnd);
+                cards.forEach(card => { orderBands(card); paintCardEnd(card); });
             });
         };
         paint();
