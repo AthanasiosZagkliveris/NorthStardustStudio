@@ -115,6 +115,15 @@
 
 }
 
+/* (Inside the Themes every month's line is the one column line, the same grey and thickness, a quarter's first month and a year's first alike: the
+   cells' own lighter quarter mark drawn over it made some lines read paler -- owner, 2026-12-01 03:41 UTC+2, "the lines aren't consistent throughout".
+   The heading keeps its quarter and year rules.) */
+.roadmap-zoomed .roadmap-theme-box .roadmap-quarter-start{
+
+    border-left-color:transparent;
+
+}
+
 /* A bar whose start is scrolled under the Theme names keeps its
    name in view, just right of them: moved in by the custom property
    StrategicRoadmapEditor's pinBarNames sets, never past the bar's

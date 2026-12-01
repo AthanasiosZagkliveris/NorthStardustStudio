@@ -220,10 +220,8 @@
 
     width:0;
 
-    /* Solid, and the same grey as the timeline's own year rules
-       -- dashed at a lighter tone, this read as a texture rather
-       than a division. */
-    border-left:1px solid var(--box-border);
+    /* Solid, and the same grey as every column's line (round 17: a lighter year line over a column line read paler). */
+    border-left:1px solid var(--line-rule);
 
 }
 
