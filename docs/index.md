@@ -81,7 +81,7 @@ Status: **index**, written 2026-12-01, written by `npm run docs:index` (the subj
 ## M
 
 - **Market structure (single- and multi-sided)**: [Questions 8 section 4 (was Questions 2, 8.2)](design/questions/08-positioning-tile.md); [Questions 4 (multi-sided is future)](design/questions/04-specs-and-limitations.md)
-- **Marketing (the plan, the store text, the promotional video, where to promote)**: [marketing/plan](marketing/01-marketing-plan.md); [marketing/store-text](marketing/02-store-text.md); [marketing/promo-video](marketing/03-promo-video.md)
+- **Marketing (the plan, the store text, the promotional video, where to promote, pricing)**: [marketing/plan](marketing/01-marketing-plan.md); [marketing/store-text](marketing/02-store-text.md); [marketing/promo-video](marketing/03-promo-video.md); [marketing/pricing](marketing/04-pricing-strategy.md)
 ## O
 
 - **Offering card**: [Questions 16 (built in part)](design/questions/16-offering-questions.md); [Questions 2 section 6.8](design/questions/02-questionnaire-specification.md)

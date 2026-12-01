@@ -162,13 +162,14 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 | 33 | And these? "I felt in control of my plan." "I felt calm while working on it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new | Tests the main promise of a calm app that does not wear people out: strong scores become a marketing message, weak ones design work |
 | 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (the Sean Ellis question, its standard words kept so the result compares with other products; replaces 25) | The clearest sign that people need TILES: 40% or more "very disappointed" means invest and promote; fewer means improve first; their other answers show the best audience |
 | 22 | Which would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | 22 | Orders the future features (Guide 3) by what users want |
-| 24 | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, a one-off payment · For some features only · No | 24 | Chooses the price model after the Beta: monthly, one-off or by feature |
+| 36 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it's mine · A monthly subscription · A price for each plan I export · Only while it's free | 24 | Tests the recommended model against the others (`marketing/04-pricing-strategy.md`) |
+| 37 | What one-off price would feel fair for exporting your documents? (shown unless "Only while it's free" was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | 24 | Sets the price where most founders still say yes; read with 30, the price those who value TILES most accept |
 | 26 | Anything else you'd like to tell us, or a tool you'd like added? (**optional**) | Short text | | 14, 26 | Catches what no question names, and gives words for testimonials, used with consent |
 | 2 | You can contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 | People to interview, Beta testers for Google Play, quotes for the website |
 
 **In all:** 3 questions before, 2 for each System completed, 9 after (2 of them optional); one open question.
 
-**Retired:** 3, 4, 5, 6 and 15 (filled in from the plan), 8 (now in 28), 9 (what you expected), 10 (the System started with: the app starts every founder at Identity), 12 (answers filled from earlier pages), 13 and 14 (the open questions on each System: now the ratings of moment 2 and the one text box), 17 and 21 (open questions on figures and on reading: kept for the text box), 18 (the export format), 19 and 20 (Appearance, the keyboard and zoom), 23 (trust in an AI assistant), 25 (now 30), 27 (now 28 and 33).
+**Retired:** 3, 4, 5, 6 and 15 (filled in from the plan), 8 (now in 28), 9 (what you expected), 10 (the System started with: the app starts every founder at Identity), 12 (answers filled from earlier pages), 13 and 14 (the open questions on each System: now the ratings of moment 2 and the one text box), 17 and 21 (open questions on figures and on reading: kept for the text box), 18 (the export format), 19 and 20 (Appearance, the keyboard and zoom), 23 (trust in an AI assistant), 24 (now 36 and 37: the model and the price, `marketing/04-pricing-strategy.md`), 25 (now 30), 27 (now 28 and 33).
 
 ### 9.5 How it is shown
 
@@ -202,7 +203,8 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 | 33 | Think about how working on your plan felt. · TILES is made to feel calm and clear; your answer shows if it does. |
 | 30 | Imagine TILES were gone tomorrow. · Your answer shows how much TILES matters to the founders who use it. |
 | 22 | Choose the three that would help you most. · Your choices set the order in which new features are built. |
-| 24 | TILES is free during the Beta. · Your answer helps choose a fair way to pay for it later. |
+| 36 | TILES is free during the Beta. · Your answer helps choose a fair way to pay for it later. |
+| 37 | One payment would unlock the downloads of your documents, for every plan on this device. · Your answer helps set a fair price. |
 | 26 | A problem, an idea, or something you liked. · Every comment is read. |
 | 2 | Tick it if you are happy to hear from us about your answers. · We use your email for this alone. |
 
@@ -218,7 +220,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | **Ease and feeling** | 28, 33 | An average under 3.5; or a fall from one release to the next | The parts named in the comments (26); then the welcome and the help (Research 18) |
 | **Is TILES needed** | 30 | Fewer than 40% "very disappointed" (with at least 30 answers) | Read the answers of those who are very disappointed: what they value is what to strengthen; their profile (32, 7, the plan's details) is the audience to market to |
 | **What to build next** | 22, 26 | The three features chosen most | The order of Guide 3 |
-| **The price** | 24 | The answer chosen most by those very disappointed in 30 | The price model after the Beta |
+| **The price** | 36, 37 | The answer chosen most by those very disappointed in 30 | The price model after the Beta |
 | **The marketing** | 31, 32, 7 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`marketing/01-marketing-plan.md`, section 6) |
 
 **Each improvement is checked the next month:** the same questions show whether the change helped.
