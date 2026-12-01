@@ -1144,8 +1144,9 @@
 /* (ONE SET OF COLUMNS FOR THE WHOLE PAGE, ON A WIDER SCREEN (owner, 2026-12-01 13:42 UTC+2: "there is enough space not being used. Also, fix the alignment and make
    proper columns"): the labels' column, then columns of one width (a fifth of what the labels leave) that every table shares, so a field's box, a stage's Start,
    an asset's Cost and a channel's Commission stand on one line, the next columns on the next lines; every table the page's width, its last column taking what
-   the others leave. The labels' column narrows on a smaller window so the five columns keep their room.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
+   the others leave. The labels' column narrows on a smaller window so the five columns keep their room; a window 900px wide or less (a tablet upright, a phone
+   on its side) keeps the tables fitted as round 18 left them.) */
+@media (min-width: 900.02px) {
 
     :root .settings-page {
 
