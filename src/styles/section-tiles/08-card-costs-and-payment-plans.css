@@ -344,3 +344,29 @@
 
 }
 
+
+/* (A PAYMENT PLAN'S ROWS ON AN UPRIGHT PHONE (owner, 2026-12-01 22:07 UTC+2, round 24: "Check the per project options alignment"): the amount, the percent with
+   its sign and the date on one row, in columns every row shares -- the amount 96px (74px after an instalment's number), the percent and its sign 56px, the date
+   the rest --, so a percent such as 33.3 reads whole and the date never covers it, whatever the card's label column.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .business-capability-plan-row:not(.business-capability-plan-stage) {
+
+        grid-template-columns: 96px 56px minmax(0, 1fr);
+
+    }
+
+    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage) {
+
+        grid-template-columns: 18px 74px 56px minmax(0, 1fr);
+
+    }
+
+    :root:root .business-capability-plan-row .business-capability-plan-percent-cell > .interview-input {
+
+        min-width: 0;
+        width: 44px;
+
+    }
+
+}
