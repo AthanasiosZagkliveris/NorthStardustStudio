@@ -24,7 +24,7 @@ const MARKETING = [
   ["docs/marketing/01-marketing-plan.md", "proposal", "The marketing plan: who TILES is for and the message, how the competitors promote themselves, what works on a small budget, the channels in order, the stages from now to Version 1, and how to tell what works.", true],
   ["docs/marketing/02-store-text.md", "reference", "The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording.", true],
   ["docs/marketing/03-promo-video.md", "research", "The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work).", true],
-  ["docs/marketing/04-pricing-strategy.md", "proposal", "The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (free to plan, one payment to export) and the Beta questions that test it.", true],
+  ["docs/marketing/04-pricing-strategy.md", "proposal", "The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (Identity free, one payment for the full service, paid upgrades, a licence for advisers), why it is sustainable, and the Beta questions that test it.", true],
 ];
 const TESTING = [
   ["docs/testing/01-app-tests-guide.md", "reference", "The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files).", false]

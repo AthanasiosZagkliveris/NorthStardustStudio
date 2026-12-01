@@ -188,8 +188,8 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 | 33 | And these? "I felt in control of my plan." "I felt calm while working on it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new | Tests the main promise of a calm app that does not wear people out: strong scores become a marketing message, weak ones design work |
 | 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (the Sean Ellis question, its standard words kept so the result compares with other products; replaces 25) | The clearest sign that people need TILES: 40% or more "very disappointed" means invest and promote; fewer means improve first; their other answers show the best audience |
 | 22 | Which would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | 22 | Orders the future features (Guide 3) by what users want |
-| 36 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it's mine · A monthly subscription · A price for each plan I export · Only while it's free | 24 | Tests the recommended model against the others (`marketing/04-pricing-strategy.md`) |
-| 37 | What one-off price would feel fair for exporting your documents? (shown unless "Only while it's free" was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | 24 | Sets the price where most founders still say yes; read with 30, the price those who value TILES most accept |
+| 36 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it's mine · A monthly subscription · A price for each plan · Only while it's free | 24 | Tests the recommended model against the others (`marketing/04-pricing-strategy.md`) |
+| 37 | What one-off price would feel fair for the full app, after the free start? (shown unless "Only while it's free" was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | 24 | Sets the price where most founders still say yes; read with 30, the price those who value TILES most accept |
 | 26 | Anything else you'd like to tell us, or a tool you'd like added? (**optional**) | Short text | | 14, 26 | Catches what no question names, and gives words for testimonials, used with consent |
 | 2 | You can contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 | People to interview, Beta testers for Google Play, quotes for the website |
 
@@ -237,7 +237,7 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 | 30 | Imagine TILES were gone tomorrow. · Your answer shows how much TILES matters to the founders who use it. |
 | 22 | Choose the three that would help you most. · Your choices set the order in which new features are built. |
 | 36 | TILES is free during the Beta. · Your answer helps choose a fair way to pay for it later. |
-| 37 | One payment would unlock the downloads of your documents, for every plan on this device. · Your answer helps set a fair price. |
+| 37 | After the free Identity System, one payment would unlock the rest of TILES, for every plan on this device. · Your answer helps set a fair price. |
 | 26 | A problem, an idea, or something you liked. · Every comment is read. |
 | 2 | Tick it if you are happy to hear from us about your answers. · We use your email for this alone. |
 
