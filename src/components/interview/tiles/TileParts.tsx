@@ -450,7 +450,9 @@ function alignTitleRows(grid: HTMLElement) {
             }
             const box = part.getBoundingClientRect();
             return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
-        }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1));
+        // (Less the push already given, which moved the list down with the title: measured where it stands unpushed, a pass never reads its own push as room and
+        // swaps to the moved title over an unmoved list -- the layout check at 1920 wide, the Identity page's tiles, round 24.)
+        }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1) - (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0));
         return tops.length > 0 ? Math.min(...tops) : Infinity;
     };
     for (const row of rows.values()) {
@@ -467,8 +469,14 @@ function alignTitleRows(grid: HTMLElement) {
         // supplier's band stood shorter than its two-line neighbour's).)
         const pushed = !aligned && tops.every(top => Number.isFinite(top));
         for (const tile of row) {
+            // (A push moves the title's foot, from which the list's lift is measured: where it changes, the titles measure again, so a list never keeps the lift of
+            // the row before -- the layout check, a page opened at 1280 then drawn at 1920, Revenue Streams' list 1px under its band; round 24.)
+            const push = (pushed ? shift(tile) : 0) + "px";
+            if (tile.style.getPropertyValue("--tile-title-push") !== push) {
+                announceTitlesUnified();
+            }
             tile.style.setProperty("--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
-            tile.style.setProperty("--tile-title-push", (pushed ? shift(tile) : 0) + "px");
+            tile.style.setProperty("--tile-title-push", push);
             tile.style.setProperty("--tile-title-band", (aligned || pushed ? highest : Number(tile.dataset.ownBand) || 0) + "px");
         }
     }
