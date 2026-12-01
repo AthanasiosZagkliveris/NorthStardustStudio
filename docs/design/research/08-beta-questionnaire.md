@@ -1,6 +1,6 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **proposal**, written 2026-11-21. The questions North Stardust would ask its Beta founders about the app, in sections, with the choices of each; nothing built and nothing collected. Asked by the owner on 2026-11-21 00:56 UTC+2: "Create a questionnaire proposal for the app to the users as part of the Beta version".
+Status: **proposal**, written 2026-11-21. The questions North Stardust would ask its Beta founders about the app, in sections, with the choices of each. Version 1 is built (section 8) and asked in the Beta; version 2, shorter, is proposed in section 9. Asked by the owner on 2026-11-21 00:56 UTC+2: "Create a questionnaire proposal for the app to the users as part of the Beta version".
 
 **Who answers:** Beta founders (early-stage, solo or a small team) after they have used the app for at least one System, and again after they have exported a document. **How long:** about 10 minutes; every question optional except the consent. **How:** a short form linked from the Workbook (a later build), or a hosted form; answers are anonymous unless the person chooses to leave an email. **Wording:** UK English, affirmative, one question at a time, choices first and a short text box where a choice cannot say it.
 
@@ -99,6 +99,82 @@ Built so far (2026-11-27): the list, the screen, the lock, the waiting and sendi
 2. The screen from the standard parts; the answers saved on the device.
 3. The lock on the download buttons, and the unlock.
 4. The receiver, the offline queue, the privacy update; then the owner's Cloudflare steps and a live test.
+
+## 9. Version 2 (proposal, 2026-12-01)
+
+Asked by the owner on 2026-12-01 (11:36 UTC+2): "Do online research regarding relative questionnaire. Check if other similar apps, have any questionnaire. Check my app, and its in app documents. Write a list with questions for the questionnaire. Think the best way to present them, their order, wording, and their style." **[D]** The owner approves the list before it replaces version 1 in `src/data/betaQuestionnaire.ts` (`BETA_QUESTIONNAIRE_VERSION` 2).
+
+### 9.1 What the research says
+
+- **Length:** about 10 questions is a good survey, 15 is long but acceptable, more than 20 fits only at the end of a beta [B1]. Version 1 asks 26 numbered questions, the 4 System questions again for each System used and the 10 usability statements: up to about 48 answers for a founder who used all four Systems.
+- **One thing per question,** neutral words, one line if possible; nothing chosen in advance, since people keep a pre-filled answer [B1][B2].
+- **Open questions sparingly:** one optional comment box at the end is often enough; a demanding open question is where people stop [B1][B3].
+- **Asked at the moment of use** gives more honest answers [B3]: TILES asks when a document is downloaded.
+- **Usability in two statements:** UMUX-Lite ("meets my needs", "easy to use") tracks the 10-statement System Usability Scale closely, with good reliability [B4][B5].
+- **Will people keep using it:** the Sean Ellis question, "How would you feel if you could no longer use the product?" (very, somewhat, not disappointed); 40% "very disappointed" is the common sign that a product fits its users; about 30 answers are needed before the share settles [B6][B7]. It suits an early product better than a 0-to-10 recommendation score.
+- **How people found the app:** asked once, it shows which marketing channel works (`marketing/01-marketing-plan.md`, section 6).
+
+### 9.2 What similar apps do
+
+No business planning app publishes its feedback questionnaire. LivePlan asks guided questions about the business to build the forecast and offers a personal onboarding call [B8]; IdeaBuddy opens with a setup assistant (from a third-party guide). Start-ups commonly use the Sean Ellis question with two or three follow-ups [B6][B7]. TILES's questionnaire is its own design.
+
+### 9.3 TILES checked
+
+- **The app has four Systems** (Identity, Brand, Business, Strategy), **five documents** (Business Plan, Business Model Canvas, Financial Forecast, Funding Request, Financial Plan) and **the tools** of the Handbook's App Guide: Notes, Calendar, Search, the Review, the Glossary, Focus, Appearance (Light, Sepia, Dark, Auto), the text size and the keyboard shortcuts.
+- **Version 1 asks things the app already knows or that change nothing:** the System started with (q10), the export format (q18), whether earlier pages filled answers (q12); **and things for later:** trust in an AI assistant (q23).
+- **Version 1 repeats itself:** start ease (q8) and the usability statements; the recommendation score (q25) and paying (q24).
+
+### 9.4 The list
+
+Eighteen questions in six sections, about 5 minutes. "Was" gives the version 1 number; new questions take new numbers (the numbers are permanent, section 8.1). Every question is required, except where marked **optional**.
+
+| # | Section | Question | Control | Options or scale | Was |
+|---|---|---|---|---|---|
+| 1 | **Consent** | I agree that my answers are used to improve TILES. | Tick | | 1 |
+| 3 | **About you** | Where is your business today? | Radio choice | An idea · Planning to open · Opened in the last 12 months · Open for 1 to 3 years · Open for longer | 3 |
+| 4 | | How many people run it, you included? | Radio choice | Just me · 2 · 3 to 5 · 6 or more | 4 |
+| 6 | | In which country is it registered, or will it be? | Drop-down (the app's list of countries) | | 6 |
+| 7 | | Have you written a business plan before? | Radio choice | Never · Once · Several times | 7 |
+| 28 | **Using TILES** | How much do you agree? "TILES does what I need for my plan." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite; replaces 8 and 27) |
+| 11 | | How clear were the questions in each System you used? | Rating group, one row for each System used | 1 Unclear to 5 Very clear | 11 |
+| 29 | | Which tools did you use? | Ticks | Notes · Calendar · Search · Review · Glossary · Focus · Appearance (Light, Sepia, Dark) · None of these | new |
+| 13 | | Which question took you longest, and why? (**optional**) | Short text | | 13, 14 |
+| 16 | **Your documents** | How ready is each document you opened to share? | Rating group with ticks: tick a document to rate it | 1 Needs a lot of work to 5 Ready to send; rows: the five documents | 15, 16 |
+| 17 | | Did any figure surprise you? Which one? (**optional**) | Short text | | 17 |
+| 21 | **Reading and access** | Was anything hard to read, reach or press? (**optional**) | Short text | | 19, 20, 21 |
+| 30 | **What comes next** | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (Sean Ellis; replaces 25) |
+| 22 | | Which of these would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests answers and checks the plan · Working on one plan with your team · Saving to the cloud and on more devices · Templates for your industry · A one-page summary of the plan · A pitch deck from your answers · The app in your language and country · Answering by voice · A link to your accounting software | 22 |
+| 24 | | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, once · Only for some features · No | 24 |
+| 31 | | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business support service or course · A search engine · An app store · A community or forum · Somewhere else | new |
+| 26 | | Anything else you would like to tell us? (**optional**) | Short text | | 26 |
+| 2 | **Contact** | You may contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 |
+
+**Retired:** 5 (who it sells to), 8 (start ease: now in 28), 9 (what you expected), 10 (the System started with), 12 (answers filled from earlier pages), 14 (a question to add: now in 13), 15 (documents opened: now the ticks of 16), 18 (the export format), 19 and 20 (Appearance and the keyboard: now in 29 and 21), 23 (trust in an AI assistant), 25 (recommendation score: now 30), 27 (the ten usability statements: now 28).
+
+### 9.5 How it is shown
+
+- **One section at a time,** with the section's name as its heading and the dots and arrows of the Workbook's dialog to move between the six sections (the app's existing carousel), so the founder sees "4 of 6" and the length is clear from the start **[D]**.
+- **Short and easy first,** effort later: consent, then facts about the business, then ratings, then the optional text boxes at the end of their sections, then the future and the comment.
+- **Each control is the app's own** (section 8.1): tick, radio choice, drop-down, rating and rating group, short text. Ratings start empty.
+- **The opening line:** "Thank you for trying TILES. Six short sections, about five minutes. Your answers shape what comes next, and once you send them your documents are ready to download."
+- **Questions asked only when they apply:** 11 shows a row for each System the founder used; 16 lists only the documents (all five) with a tick to choose the ones opened.
+
+### 9.6 Decisions for the owner
+
+- **[D]** The list, its order and its words.
+- **[D]** The four text questions optional, as the research advises (the owner's rule of 2026-11-27 asks every question); recommendation: optional.
+- **[D]** One section at a time, or one page.
+
+### 9.7 Sources for section 9
+
+- [B1] Centercode, "10 tips for writing great beta surveys": https://centercode.com/blog/10-tips-for-writing-great-beta-surveys
+- [B2] Centercode, "Our top 8 survey best practices for your next beta test": https://www.centercode.com/blog/our-top-8-survey-best-practices-for-your-next-beta-test
+- [B3] Userpilot, "Beta testing feedback form: template, best practices and examples": https://userpilot.com/blog/beta-testing-feedback-form-template-best-practices-and-examples/
+- [B4] Lewis, Utesch and Maher (2013), "UMUX-LITE: when there's no time for the SUS", CHI 2013: https://ccy05327.github.io/SDD/08-PDF/UMUX-LITE%20-%20when%20there's%20no%20time%20for%20the%20SUS.pdf
+- [B5] MeasuringU, UMUX-Lite and UX-Lite: https://measuringu.com/?p=28615
+- [B6] Typeform, "The product-market fit survey: the Sean Ellis test reimagined": https://www.typeform.com/blog/product-market-fit-survey-the-sean-ellis-test-reimagined
+- [B7] Formbricks, "Product-market fit survey questions": https://formbricks.com/blog/product-market-fit-survey-questions
+- [B8] Bplans, "Business plan software" (LivePlan): https://bplans.com/business-plan-software/
 
 ## How the answers are used
 
