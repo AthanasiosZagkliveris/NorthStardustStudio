@@ -1595,12 +1595,34 @@
 /* (A CARD'S NOTES AS THE NEXT BAND OF ITS RUN (owner, 2026-12-01 19:02 UTC+2, round 23: "Check in all cards, the coloured tint band sequence"): where the band
    above them is untinted, the Notes standing on their own under a card's bands take the band's tint, from side to side of the card, the light line and 12px above
    and below, as every band (orderBands, cardEndGround.ts, sets the class).) */
-.business-foundation-field.optional-field.band-note-tint{
+.business-foundation-field.optional-field.band-note{
 
-    margin:0 calc(-1 * var(--card-padding));
-    padding:var(--space-cell) var(--card-padding);
+    margin:0 calc(-1 * var(--gap-12));
+    padding:var(--space-cell) var(--gap-12);
 
     border-top:1px solid var(--band-divider);
+
+}
+
+.business-foundation-field.optional-field.band-note-tint{
+
+    background:var(--tint-row-band);
+
+}
+
+/* (The Organisation's Notes are its last band, from one side of the card to the other, as every band: they stood inside the card's padding.) */
+.legal-entity-org-section.legal-entity-org-description{
+
+    /* (At once under the band above it, its light line between them: the grid's 12px between blocks taken back.) */
+    margin:calc(-1 * var(--space-field) - 1px) calc(-1 * var(--gap-12)) 0;
+    padding-inline:var(--gap-12);
+
+    border-top:1px solid var(--band-divider);
+
+}
+
+/* (Tinted where the order says so, as every band: it stands outside the bands' own block.) */
+.legal-entity-org-section.legal-entity-org-description.legal-entity-org-band{
 
     background:var(--tint-row-band);
 
@@ -1875,3 +1897,33 @@
 
 }
 
+
+/* (EACH FOUNDER A BAND OF ITS OWN ON AN UPRIGHT PHONE (owner, 2026-12-01 21:48 UTC+2, round 24: "check the coloured tint bands, to switch every next field"):
+   the founders stand one under the other, so each is a band, the tints alternating from the first (tinted, as the band it stands in was); the band holding them
+   is drawn clear, its "+ Add founder" on the card's ground, and the Totals take the next tint (orderBands reads the clear band).) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .legal-entity-org-section.legal-entity-org-band:has(> .legal-entity-founders) {
+
+        padding-top: 0;
+
+        background: none;
+
+    }
+
+    :root .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: var(--space-cell) var(--gap-12);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+    :root .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row:nth-of-type(odd) {
+
+        background: var(--tint-row-band);
+
+    }
+
+}

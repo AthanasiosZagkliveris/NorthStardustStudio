@@ -16,7 +16,7 @@ import { useEffect, type RefObject } from "react";
  * a founder's band and a Brand inventory's row (its Notes the last). Every band draws the same tokens (--tint-row-band, --space-cell, --band-divider); a new kind of band is added here, and the layout check
  * ("a card ends in its last band's colour", measured from the colours drawn) fails on any band this list does not know.
  */
-export const CARD_BANDS = ".legal-entity-org-section, .legal-entity-grid-requirement > *, .legal-entity-grid-expense-card > *, .founders-profile .founder-band, .brand-inventory-rows > .brand-asset-slot";
+export const CARD_BANDS = ".legal-entity-org-section, .legal-entity-grid-requirement > *, .legal-entity-grid-expense-card > *, .founders-profile .founder-band, .brand-inventory-rows > .brand-asset-slot, .business-foundation-field.optional-field.band-note";
 
 const CLEAR = "transparent";
 
@@ -255,7 +255,12 @@ export function orderBands(card: HTMLElement): void {
         const box = notes.getBoundingClientRect();
         const above = placed.filter(prev => prev.box.left < box.right - 2 && prev.box.right > box.left + 2 && box.top - prev.box.bottom <= 30 && box.top >= prev.box.bottom - 2)
             .sort((x, y) => y.box.bottom - x.box.bottom)[0];
-        const want = !!above && !above.title && !above.tint;
+        // (Under a band, the Notes are a band of their own, tinted or clear: owner, 2026-12-01 21:48 UTC+2, round 24, "Some cards have the notes in separate".)
+        const band = !!above && !above.title;
+        if (band !== notes.classList.contains("band-note")) {
+            notes.classList.toggle("band-note", band);
+        }
+        const want = band && !above.tint;
         if (want !== notes.classList.contains("band-note-tint")) {
             notes.classList.toggle("band-note-tint", want);
         }
