@@ -3247,3 +3247,28 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (A FOUNDER'S ALLOWANCE, COMMISSION AND BONUS ON AN UPRIGHT PHONE, TICKED (owner, 2026-12-01 22:03 UTC+2, round 24: "Fix the layout. Generally, turn on any
+   ticked box, and check the layout"): each on the card's two columns, as its Start date and its Salary and Frequency -- the tick and its words in the first,
+   the figure and its unit in the second --, every figure's box one width, its unit 12px after it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .floating-card-host .business-founder-open .optional-field-inline {
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    }
+
+    :root:root .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row {
+
+        grid-template-columns: 84px max-content;
+
+    }
+
+    :root:root .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row > .number-cell {
+
+        width: 100%;
+
+    }
+
+}
