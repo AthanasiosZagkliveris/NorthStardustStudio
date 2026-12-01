@@ -1375,3 +1375,36 @@
     }
 
 }
+
+/* (THE JOURNEY TABLE ON AN UPRIGHT PHONE IN THE CARDS' BANDS (owner, 2026-12-01 21:59 and 22:00 UTC+2, round 24: "On the journey table, place lines, and
+   coloured tint bands"; "Also check the text size, and the line thickness, and the gap between the double lines"): each subchannel a band, the tints
+   alternating as every card's (the card's 12%), the light band line between two subchannels of one channel, and the shared double rule -- two 1px lines, 2px
+   apart, in the rule's ink -- where a channel starts.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .capability-overview-table[data-bare][data-grouped] tbody tr,
+    :root:root .capability-overview-table[data-bare][data-grouped] tbody tr > * {
+
+        background: none;
+
+    }
+
+    :root:root .capability-overview-table[data-bare][data-grouped] tbody tr:nth-child(odd) {
+
+        background: var(--tint-row-band);
+
+    }
+
+    :root:root .capability-overview-table[data-bare][data-grouped] tbody tr[data-follows] {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+    :root:root .capability-overview-table[data-bare][data-grouped] tbody tr:not(:first-child):not([data-follows]) {
+
+        border-top: 4px double var(--line-rule);
+
+    }
+
+}

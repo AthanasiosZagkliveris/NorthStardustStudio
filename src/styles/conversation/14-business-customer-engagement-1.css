@@ -1749,11 +1749,7 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     }
 
-    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr[data-band="even"] {
-
-        background: var(--table-tint);
-
-    }
+    /* (A subchannel's band: capability-overview.css, the journey table on an upright phone -- round 24.) */
 
     :root .section-tile-overlay table.capability-overview-table[data-record] tbody th[data-col] > .stage-record-expenses {
 
