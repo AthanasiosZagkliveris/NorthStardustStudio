@@ -209,7 +209,7 @@ Asked by the owner on 2026-11-30 (23:27 UTC+2): "Split it between Beta and Futur
 | B3 Documents out | "Export all": one .zip with every document in every format (PDF, Word, Markdown, the forecast as CSV), in place of M1 and M9 apart (owner, 2026-12-01 04:00 UTC+2: "all the docs, in different forms (word included) should be exported together as a zipped file") | 3.5 |
 | B4 Ready to send | M6 the Review as a checklist with a percentage and its reader (a bank, an investor); M4 the one-page summary from the answers | 4.5 |
 
-The help page and the data page (M10, M14) are researched in Research 17, the welcome (M2) in Research 18, the video in `marketing/02-promo-video.md`; the screenshots (M3) wait until the Beta is ready (Records 2, 5.16).
+The help page and the data page (M10, M14) are researched in Research 17, the welcome (M2) in Research 18, the video in `marketing/03-promo-video.md`; the screenshots (M3) wait until the Beta is ready (Records 2, 5.16).
 
 **For the future features** (Guide 3, each checked there): M5 more examples (item 8, there), M7 scenarios (item 4, there), M8 AI help (section 1, there), M11 plan against actual and accounting links (items 5 and 9, there), M13 languages (section 4, there), M15 PowerPoint (named in item 10), M16 the cloud (section 2, there), M17 multi-sided markets (section 8.1, item 5, there), and M12 links to official statistics per country (**new**, item 19). The onboarding tour (item 13) and the one-page summary (part of item 10) move to the Beta list; the full pitch deck stays a future feature.
 

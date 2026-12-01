@@ -2,7 +2,7 @@
 
 Status: **reference**, written 2026-12-01. The words of TILES on Google Play and the Microsoft Store (the short and the full description), in the owner's final wording of 2026-11-28 (15:37 UTC+2); moved here from the apps plan (G5.3) when the marketing folder was made (owner, 2026-12-01 04:00 UTC+2: "make a folder and name it promoting or marketing. There we should have all the documents, regarding the promo").
 
-Related: `proposals/apps-on-every-system.md` (G5, the store kit), `marketing/02-promo-video.md`, Research 16 (what competitors say).
+Related: `marketing/01-marketing-plan.md` (the plan this text serves), `proposals/apps-on-every-system.md` (G5, the store kit), `marketing/03-promo-video.md`, Research 16 (what competitors say).
 
 The same text for Google Play and the Microsoft Store: plain text, the titles in capitals on their own lines (the stores show no Markdown). About 530 words, 3,100 characters (Google Play allows 4,000; the Microsoft Store 10,000).
 
@@ -35,3 +35,9 @@ JOIN THE BETA
 
 TILES is currently in Beta, and I'd love for you to try it. Your experience will help me understand what works well, what needs improving, and what could make it more useful. When you're ready to download your documents, you'll be asked to answer a short questionnaire about your experience with the app. If you have a question, an idea, or something you'd like to share, write to me at northstardust.studio@gmail.com. I look forward to hearing from you.
 ```
+
+## The stores' rules for the text
+
+- **Google Play:** the app name 30 characters at most, the short description 80, the full description 4,000. Google's guidance discourages promotional or price words in the listing text ("Best", "#1", "Top", "New", "Free", "Sale") and asks that the short description is not repeated in the full one, and that the short description, the screenshots, the feature graphic and the video say different things, since they show side by side (Google Play Console Help, "Best practice for your store listing": https://support.google.com/googleplay/android-developer/answer/13393723).
+- **[D]** The full description's "TILES is free during the Beta" falls under the price words; keep it, or say it in the Beta note and the screenshots (`marketing/01-marketing-plan.md`, section 8).
+- **Microsoft Store:** the description up to 10,000 characters; the limits checked in Partner Center when the account opens.
