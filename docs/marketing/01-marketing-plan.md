@@ -78,7 +78,7 @@ Effort and cost are for the owner alone, with the assistant doing the writing an
 
 ## 6. How to tell what works
 
-- **The Beta questionnaire** (Research 8): its question on how people found TILES, if added **[D]**, shows which channel brings founders.
+- **The Beta questionnaire** (Research 8): question 3, how people found TILES, shows which channel brings founders.
 - **The stores' consoles:** store listing visitors, installs, ratings.
 - **The website:** visits to the Publishing card and the clicks to "Open TILES" (the site's analytics, with the visitor's consent).
 - **LinkedIn:** the posts' views and the messages they bring.
