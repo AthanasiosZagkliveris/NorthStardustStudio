@@ -67,7 +67,7 @@ Prices in US dollars, as listed in 2026; sources disagree often, and several sit
 - **Free, to start:** the Identity System in full (Organisation, Positioning, Purpose & Beliefs, Legal Entity, Founders) with its document, and the Notes, Calendar, Search and examples. The founder feels the method before paying. Everything written stays open to them.
 - **One payment for the full service:** it unlocks Brand, Business and Strategy, the Financial pages and every export (PDF, Word, Markdown, CSV, the zip of everything), for every Organisation on that device, with every update of the version bought. A **launch price of about £29 / €35 / $39**, then **about £39 / €45 / $49** **[D]**: well under one month of LivePlan Premium, Bizplan's lifetime or a ProjectionHub projection.
 - **A paid upgrade for each major version (G):** Version 2 and each later major version, with new Systems or new tools, at about half the full price **[D]**. The version bought keeps working for good.
-- **A yearly licence for advisers, enterprise centres and courses (E):** one price for many clients or students, priced from what the Beta shows (question 32).
+- **A yearly licence for advisers, enterprise centres and courses (E):** one price for many clients or students, priced from what the Beta shows (question 1 of Research 8).
 - **Later, if AI or the cloud are built:** those cost money each month, so they become an optional subscription on top, and the one payment stays.
 - **Beta testers** who sent the questionnaire keep the full service of Version 1 free: a thank-you that also brings testers **[D]**.
 - **How it is paid:** in the stores, through their own billing (Google Play and the Microsoft Store take a share, about 15% for small developers **[D]** to check); on the web, through a payment service that also handles VAT for each country. The app keeps the unlock on the device, as the Beta's receipt is kept today (Research 8, section 8.3). The detail is its own piece of work.
@@ -81,14 +81,14 @@ Prices in US dollars, as listed in 2026; sources disagree often, and several sit
 
 ## 6. Testing it in the Beta
 
-"Would you pay for TILES?" (question 24) is replaced by two targeted questions (Research 8, section 1), the first a choice of model, the second a price ladder (the Gabor-Granger method in its simplest form [8]):
+The Beta asks two targeted questions about price (Research 8, section 1, questions 19 and 20), the first a choice of model, the second a price ladder (the Gabor-Granger method in its simplest form [8]):
 
 | # | Question | Control | Options | How it helps |
 |---|---|---|---|---|
-| 36 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it's mine · A monthly subscription · A price for each plan · Only while it's free | Tests the recommended model against the others |
-| 37 | What one-off price would feel fair for the full app, after the free start? (shown unless "Only while it's free" was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | Sets the price where most founders still say yes |
+| 19 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it's mine · A monthly subscription · A price for each plan · Only while it's free | Tests the recommended model against the others |
+| 20 | What one-off price would feel fair for the full app, after the free start? (shown unless "Only while it's free" was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | Sets the price where most founders still say yes |
 
-Read together with question 30 (how disappointed without TILES): the price chosen by those who would be very disappointed is the one to set. Question 32 (who the plan is for) shows how many advisers and teachers there are, and so when the licence (E) is worth building.
+Read together with question 17 (how disappointed without TILES): the price chosen by those who would be very disappointed is the one to set. Question 1 (who the plan is for) shows how many advisers and teachers there are, and so when the licence (E) is worth building.
 
 ## 7. Decisions for the owner
 
