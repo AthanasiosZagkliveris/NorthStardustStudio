@@ -1770,6 +1770,26 @@
 
         border-top: 4px double var(--line-rule);
 
+        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
+           UTC+2, round 23: "Where is the double line").) */
+        background-clip: padding-box;
+
+    }
+
+    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
+       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
+    :root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
+
+        grid-auto-rows: auto;
+
+    }
+
+    /* (Its first column's section band follows the title band at once, as every section under a title (layout rules section 4, round 16; owner, 2026-12-01
+       19:11 UTC+2, round 23: "Why is there this gap?"): the dialog's 12px between its title and its body are taken back.) */
+    :root body [data-top-back]:has(.purpose-pair) > .section-tile-dialog-name[data-top-title] + .section-tile-dialog-body {
+
+        margin-top: calc(-1 * var(--gap-12) - 6px);
+
     }
 
 }

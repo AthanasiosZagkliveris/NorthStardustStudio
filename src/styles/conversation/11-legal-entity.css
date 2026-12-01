@@ -1592,6 +1592,20 @@
 
 }
 
+/* (A CARD'S NOTES AS THE NEXT BAND OF ITS RUN (owner, 2026-12-01 19:02 UTC+2, round 23: "Check in all cards, the coloured tint band sequence"): where the band
+   above them is untinted, the Notes standing on their own under a card's bands take the band's tint, from side to side of the card, the light line and 12px above
+   and below, as every band (orderBands, cardEndGround.ts, sets the class).) */
+.business-foundation-field.optional-field.band-note-tint{
+
+    margin:0 calc(-1 * var(--card-padding));
+    padding:var(--space-cell) var(--card-padding);
+
+    border-top:1px solid var(--band-divider);
+
+    background:var(--tint-row-band);
+
+}
+
 /* A double rule has no margin of its own: the section above ends 12px (its own bottom padding) from it, and the section below starts 12px (its top padding, made 12 here) from it, so the gap is one 12px, not two. */
 .legal-entity-audience .business-capability-card-rule-double{
 
