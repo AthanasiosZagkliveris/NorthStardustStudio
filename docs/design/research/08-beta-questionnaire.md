@@ -1,8 +1,8 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **proposal**, written 2026-12-01. The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, at the first document. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. **[D]** The owner approves the questions before they are built.
+Status: **proposal**, written 2026-12-01. The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, once all four Systems are complete. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. **[D]** The owner approves the questions before they are built.
 
-**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 5 or 6 questions at the beginning, 1 to 5 as each System is completed, 9 when the Foundation is complete; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
+**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 5 or 6 questions at the beginning, 1 to 5 as each System is completed, 9 once all four Systems are complete; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
 
 **Contents**
 
@@ -19,12 +19,12 @@ Status: **proposal**, written 2026-12-01. The 27 questions TILES asks its Beta f
 
 The rules:
 
-- **A question appears only when it can be answered:** at the beginning, about the person; as a System is completed, about that System; at the end, at the first document, about the experience and the documents.
+- **A question appears only when it can be answered:** at the beginning, about the person; as a System is completed, about that System; at the end, once all four Systems are complete, about the experience and the documents.
 - **Each System is asked whether it did its job:** what the founder can now do, asked directly, in plain words; the answers themselves show which part to improve.
 - **A rating wherever one fits,** 1 to 5, with its two ends named; a choice only where a rating cannot answer.
 - **Short, clear and one thing per question;** every option gives useful information (no "Not sure", no "Somewhere else").
 - **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened come from the plan and are shown on the last screen, where they can be corrected.
-- **Three pop-ups, each sent as it is answered:** the beginning, the end of each System, and the end of the Foundation; so answers arrive part by part, also from founders who stop halfway.
+- **Three pop-ups, each sent as it is answered:** the beginning, the end of each System, and the end, once all four Systems are complete; so answers arrive part by part, also from founders who stop halfway.
 - **A notes box ends every pop-up,** optional, the app's own Notes field: anything else the founder wants to say. No other open question.
 
 **Two numbers.** "#" counts every question in the order asked; a follow-up shown only after one answer takes its parent's number and a point (B2.1) (1 to 27). "No." counts within its part: **B** the beginning, **ID** Identity, **BR** Brand, **BU** Business, **ST** Strategy, **E** the end.
@@ -82,7 +82,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ### The end
 
-**When the Foundation is complete** (all four Systems defined), the app says "Your documents are ready" and the Business and Financial Documents' tiles flash: during the Beta the documents open only then (section 3). The end then opens as a pop-up, heading "About using TILES", the line "A few questions about your time with TILES. Your answers shape what comes next.": **when the founder closes the first document they opened**, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each one screen of the pop-up: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then the notes box and Send. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers and the facts from the plan before they are sent.
+**When all four Systems are complete** (every page defined), the app says "Your documents are ready" and the Business and Financial Documents' tiles flash: during the Beta the documents open only then (section 3). The end then opens as a pop-up, heading "About using TILES", the line "A few questions about your time with TILES. Your answers shape what comes next.": **when the founder closes the first document they opened**, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each one screen of the pop-up: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then the notes box and Send. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers and the facts from the plan before they are sent.
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
@@ -104,10 +104,10 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ## 2. How they are shown
 
-- **Three pop-ups,** each the app's P6 confirmation (Interface 7) with the app's own controls: **the beginning** after the welcome (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System**, with the congratulations line; **the end of the Foundation**, after "Your documents are ready", in four screens. Each has "Later" and "Done", and ends with the optional notes box.
+- **Three pop-ups,** each the app's P6 confirmation (Interface 7) with the app's own controls: **the beginning** after the welcome (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System**, with the congratulations line; **the end**, once all four Systems are complete, after "Your documents are ready", in four screens. Each has "Later" and "Done", and ends with the optional notes box.
 - **A part left with "Later"** waits under one line, "Questions waiting", in the Handbook's menu; nothing is asked ahead of its moment, and nothing is kept in a tab of its own.
 - **Each part is sent when its "Done" is pressed** (section 8.3), with the facts from the plan it needs; its last screen shows what is sent.
-- **The documents during the Beta:** hidden until the Foundation is complete; then "Your documents are ready", and their tiles flash until the first is opened.
+- **The documents during the Beta:** hidden until all four Systems are complete; then "Your documents are ready", and their tiles flash until the first is opened.
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
 - **The answers are kept on the device** as they are given, and each part is sent when it is done (section 8.3).
 
@@ -189,7 +189,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 - **Length:** about 10 questions is a good survey, 15 is long but acceptable, more than 20 fits only at the end of a beta [B1]: hence three short parts of 5 to 6, 1 to 5 and 9.
 - **One thing per question,** neutral words, one line if possible; nothing chosen in advance, since people keep a pre-filled answer [B1][B2].
 - **Open questions sparingly:** one optional comment box at the end is often enough; a demanding open question is where people stop [B1][B3].
-- **Asked at the moment of use** gives more honest answers [B3]: TILES asks as each System is completed and when the Foundation is complete.
+- **Asked at the moment of use** gives more honest answers [B3]: TILES asks as each System is completed and once all four Systems are complete.
 - **Ask what we need to learn, in the founder's words:** start from the decision each answer informs, and ask about the founder's goal and outcome, specific and neutral, never leading [B11]. Simple, concrete words; the app's own names for its parts are jargon to a founder [B10].
 - **Ask directly about one real task:** a question tied to one task of the domain shows what a person can now do; a direct question reads faster than an agree-or-disagree statement, and positive wording reads more clearly than negated items [B9].
 - **Ratings first:** a 1-to-5 rating with both ends named is quick to answer and easy to compare across founders and releases; ease of use stays one row of E6 ("Using TILES overall: Hard to Easy"), as UMUX-Lite measures it [B4][B5].
@@ -213,11 +213,11 @@ Five founders of different experience, age and kind of organisation, walked thro
 
 | Founder | Their path through TILES | What they meet, in order | What it showed |
 |---|---|---|---|
-| **Amira, 24**, first business, online shop, sole trader in the UK, works on her phone | Identity and Brand in a week; the Financial pages over a month; Strategy in an evening; exports the Business Plan to apply for a grant | B1 to B3 on the first visit (her first plan); ID and BR as each completes; BU and ST later; the end when her Foundation is complete, in pounds | Asking past planning at the start (B2) fits a first-timer: she answers it before anything else, and the comparison at the end is skipped for her |
-| **Declan, 46**, career changer, café with a partner, limited company in Ireland, used a bank's template | All four Systems over two months; exports the Business Plan and the Financial Plan for the bank | The beginning; each System's questions; the end when his Foundation is complete, in euros, with E8 (against the template) | E1 asks how well each document presents the business, which he can judge before a bank meeting; whether a document is complete he cannot judge |
+| **Amira, 24**, first business, online shop, sole trader in the UK, works on her phone | Identity and Brand in a week; the Financial pages over a month; Strategy in an evening; exports the Business Plan to apply for a grant | B1 to B3 on the first visit (her first plan); ID and BR as each completes; BU and ST later; the end when her four Systems are complete, in pounds | Asking past planning at the start (B2) fits a first-timer: she answers it before anything else, and the comparison at the end is skipped for her |
+| **Declan, 46**, career changer, café with a partner, limited company in Ireland, used a bank's template | All four Systems over two months; exports the Business Plan and the Financial Plan for the bank | The beginning; each System's questions; the end when his four Systems are complete, in euros, with E8 (against the template) | E1 asks how well each document presents the business, which he can judge before a bank meeting; whether a document is complete he cannot judge |
 | **Priya, 35**, consultant, LLC in the US, used LivePlan | Identity, Business and Strategy first, Brand last; exports the Funding Request | The beginning; the Systems in the order she completes them; the end in dollars, E8 against LivePlan | The comparison (E8) and the price (E9) read best one after the other: she weighs TILES against what she paid before |
-| **Gareth, 58**, enterprise-centre adviser, six client plans on one laptop | Works through each client's plan; exports for each client once its Foundation is complete | The beginning once (B1: someone else's business); each System once, for the first client plan that completes it; the end once, for the first client plan to complete the Foundation | Asking once per device keeps an adviser from answering six times; his E9 is read as the monthly price for his own use, and his B1 answer marks it for the licence (marketing 4, option E) |
-| **Sofia, 20**, university student, a plan for coursework | All four Systems for an assignment, Strategy kept short, since the documents open only then; exports the Business Plan to hand in | The beginning (B1: a course); each System as it completes; the end when the Foundation is complete | The monthly price (E9) does not apply to coursework, so it is skipped when B1 is "A course or practice"; the course is priced through the licence |
+| **Gareth, 58**, enterprise-centre adviser, six client plans on one laptop | Works through each client's plan; exports for each client once its four Systems are complete | The beginning once (B1: someone else's business); each System once, for the first client plan that completes it; the end once, for the first client plan to complete all four Systems | Asking once per device keeps an adviser from answering six times; his E9 is read as the monthly price for his own use, and his B1 answer marks it for the licence (marketing 4, option E) |
+| **Sofia, 20**, university student, a plan for coursework | All four Systems for an assignment, Strategy kept short, since the documents open only then; exports the Business Plan to hand in | The beginning (B1: a course); each System as it completes; the end when the four Systems are complete | The monthly price (E9) does not apply to coursework, so it is skipped when B1 is "A course or practice"; the course is priced through the licence |
 
 **What changes from the walk-through:** past planning moves to the beginning (B2); the comparison (E8) and the price (E9) stand next to each other at the end; E9 is skipped for a course or practice; everything else keeps its place.
 
@@ -256,14 +256,14 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
   - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency, its handle shown at the first touch (E9); a new control **[D]**;
   - `appsUsed`: ticks of known apps, and "Other" as one row of three cells: the name (text), what it cost a month (figure, optional, 0 for a free app) and the experience of it (a rating 1 to 10) (B2.1).
 - **When** it is asked: the part of section 1, from the founder's own Organisations; nothing is asked twice.
-- **Per device or per Organisation:** the beginning (B1 to B5) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked when the first Organisation completes the Foundation, and the facts from the plan are that Organisation's. An adviser with several client plans on one device answers each part once.
+- **Per device or per Organisation:** the beginning (B1 to B5) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked when the first Organisation completes all four Systems, and the facts from the plan are that Organisation's. An adviser with several client plans on one device answers each part once.
 - **Ticks keep their order:** for E4 the answer records the order in which the ticks were made, so the report can tell a first choice from a third; the screen shows nothing more.
 - **The price** of E9 keeps the amount and the currency's code; the report converts each to pounds at the month's rate to read them on one scale.
 - **Required:** every question, **except** the notes and the permission to contact with its email (B5): consent to contact must be freely given (GDPR, Research 11, section 1).
 
 ### 8.2 Where it opens
 
-- The **Workbook's Business Documents and Financial Documents** show every document, with their Export button; until the questionnaire is sent, a format chosen in Export (PDF, Markdown, CSV) opens it. Organisation **Export** on the Organisations screen stays open.
+- The **Workbook's Business Documents and Financial Documents** show every document, with their Export button; until the end is sent, a format chosen in Export (PDF, Markdown, CSV) opens the end; the Organisation's own Export (its JSON file) stays open. Organisation **Export** on the Organisations screen stays open.
 - The three pop-ups open at their moments (section 2); answers save as they are given, so a part can be left with "Later" and resumed from "Questions waiting".
 - Only in the **Foundation edition during the Beta**: `data/edition.ts` `BETA_QUESTIONNAIRE_ON`, on with `VITE_BETA=on` beside `VITE_EDITION=foundation` in the Cloudflare Pages project (8.4, step 4); left off, nothing is locked, and it is off for Version 1. The owner's full app never locks.
 
@@ -286,5 +286,5 @@ What is built: the list, the screen, the lock, the waiting and sending on the de
 
 1. The list of section 1 and its tests (every number unique; every required question has its kind's answer shape); `BETA_QUESTIONNAIRE_VERSION` 2, which sets aside the answers kept on the device for version 1, so the two never mix.
 2. The three pop-ups (section 2), "Questions waiting", the notes box, and sending each part with its random number.
-3. The documents hidden until the Foundation is complete, "Your documents are ready" and the flashing tiles; the end after the first document is closed, or at the next visit without E1.
+3. The documents hidden until all four Systems are complete, "Your documents are ready" and the flashing tiles; the end after the first document is closed, or at the next visit without E1.
 4. The monthly report script (section 5), and the privacy policy's update.
