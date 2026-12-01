@@ -359,6 +359,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
     :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
     :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
     :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
@@ -475,6 +476,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
     :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
     :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
@@ -487,9 +489,23 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     /* (A floating card's scroller starts under the app header: its caption stays 12px under the scroller's top, where it stands at rest.) */
     :root body .floating-card-host [data-top-back] .floating-card-caption[data-top-title][data-top-title],
-    :root body .floating-overlay .floating-card-caption[data-top-title][data-top-title] {
+    :root body .floating-overlay .floating-card-caption[data-top-title][data-top-title],
+    :root body .floating-overlay [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title][data-top-title],
+    :root body .floating-overlay [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) {
 
         top: var(--gap-12);
+
+    }
+
+}
+
+/* (A CARD THE APP MAKES (a customer source, a delivery) ON AN UPRIGHT PHONE (owner, 2026-12-01 22:02 UTC+2, round 24: "Check the lines, and the design and
+   style", the Sales funnel card): its head -- number, name and figure -- on the title band as every layer's title, and its first band at once under it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] + .legal-entity-grid {
+
+        margin-top: calc(-1 * var(--gap-12));
 
     }
 

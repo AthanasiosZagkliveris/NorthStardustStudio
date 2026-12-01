@@ -224,7 +224,8 @@ export function paintCardEnd(card: HTMLElement): void {
  * band and a section's title band are left as drawn.
  */
 // (A card's head (strategy-box-head) is no title band here: the head of a card stands on the ground and its first band is tinted, as the layout rules say.)
-const BAND_TITLES = ".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child";
+// (A head that is a layer's title on a phone -- a card the app makes -- stands on the title band, so it is one: round 24.)
+const BAND_TITLES = ".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title]";
 
 export function orderBands(card: HTMLElement): void {
     const own = (node: HTMLElement) => node.closest(".section-tile-dialog, .floating-card-body") === card && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0;
