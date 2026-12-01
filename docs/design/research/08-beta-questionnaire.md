@@ -1,6 +1,6 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **proposal**, written 2026-11-21. The questions North Stardust would ask its Beta founders about the app, in sections, with the choices of each. Version 1 is built (section 8) and asked in the Beta; version 2, shorter, is proposed in section 9. Asked by the owner on 2026-11-21 00:56 UTC+2: "Create a questionnaire proposal for the app to the users as part of the Beta version".
+Status: **proposal**, written 2026-11-21. The questions North Stardust would ask its Beta founders about the app, in sections, with the choices of each. Version 1 is built (section 8) and asked in the Beta; version 2, in three moments (before, as each System is completed, after), is proposed in section 9. Asked by the owner on 2026-11-21 00:56 UTC+2: "Create a questionnaire proposal for the app to the users as part of the Beta version".
 
 **Who answers:** Beta founders (early-stage, solo or a small team) after they have used the app for at least one System, and again after they have exported a document. **How long:** about 10 minutes; every question optional except the consent. **How:** a short form linked from the Workbook (a later build), or a hosted form; answers are anonymous unless the person chooses to leave an email. **Wording:** UK English, affirmative, one question at a time, choices first and a short text box where a choice cannot say it.
 
@@ -121,67 +121,67 @@ No business planning app publishes its feedback questionnaire. LivePlan asks gui
 ### 9.3 TILES checked
 
 - **The app has four Systems** (Identity, Brand, Business, Strategy), **five documents** (Business Plan, Business Model Canvas, Financial Forecast, Funding Request, Financial Plan) and **the tools** of the Handbook's App Guide: Notes, Calendar, Search, the Review, the Glossary, Focus, Appearance (Light, Sepia, Dark, Auto), the text size and the keyboard shortcuts.
+- **The Systems are answered in order, from Identity** (Guide 2, section 1; Guide 1): each builds on the one before, so a founder can rate only the Systems completed.
 - **Version 1 asks things the app already knows or that change nothing:** the System started with (q10), the export format (q18), whether earlier pages filled answers (q12); **and things for later:** trust in an AI assistant (q23).
 - **Version 1 repeats itself:** start ease (q8) and the usability statements; the recommendation score (q25) and paying (q24).
 
-### 9.4 The list
+### 9.4 The questionnaire in three moments
 
-The owner's review of the first draft (2026-12-01 11:48 UTC+2) set four rules, approved at 11:51 ("Ok."): the person using TILES may not be the business's owner; questions the app's own answers already settle are filled in and shown, not asked again; the app learns about its user from how the app was used as well as from the answers; the questionnaire asks for extra tools and future features, and how using TILES felt.
+The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be answered by the app options, could be skipped. Avoid repeating"; 13:29: "by completing a system, the app should appear a message with Congratulations ... the related question at the congratulations message", "You have create by far too many open questions", and that the Systems are answered in order from Identity, each built on the one before; 13:47: "The user could not answer questions of parts that he has not completed. Also, questions should be split regarding before and after using the app"):
 
-Sixteen questions for the person in six sections, about 5 minutes, then the facts the app fills in. "Was" gives the version 1 number; new questions take new numbers (the numbers are permanent, section 8.1). Every question is required, except where marked **optional**.
+- **A question appears only when it can be answered:** before using the app, about the person; during, about a System just completed; after, about the experience and the documents.
+- **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened are filled in from the Organisation and shown on the last screen, where they can be corrected.
+- **One open question in all**, optional.
+- **The person may not be the business's owner** (an adviser, a mentor, a teacher, a student).
 
-| # | Section | Question | Control | Options or scale | Was |
-|---|---|---|---|---|---|
-| 1 | **Consent** | I agree that my answers, and the summary of how I used TILES below, are used to improve TILES. | Tick | | 1 |
-| 32 | **About you** | Who are you planning for? | Radio choice | My own business · Someone else's business (as an adviser, mentor or teacher) · A course or practice | new |
-| 7 | | Have you written a business plan before? | Radio choice | Never · Once · Several times | 7 |
-| 28 | **Using TILES** | How much do you agree? "TILES does what I need for my plan." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite; replaces 8 and 27) |
-| 33 | | How did you feel using TILES? "I felt confident about my answers." "I felt in control of my plan." "I felt calm while working through it." | Rating group, three rows | 1 Strongly disagree to 5 Strongly agree | new |
-| 11 | | How clear were the questions in each System you used? | Rating group, one row for each System used | 1 Unclear to 5 Very clear | 11 |
-| 13 | | Which question took you longest, and why? (**optional**) | Short text | | 13, 14 |
-| 16 | **Your documents** | How ready is each document you opened to share? | Rating group, one row for each document opened | 1 Needs a lot of work to 5 Ready to send | 15, 16 |
-| 17 | | Did any figure surprise you? Which one? (**optional**) | Short text | | 17 |
-| 21 | **Reading and access** | Was anything hard to read, reach or press? (**optional**) | Short text | | 19, 20, 21 |
-| 30 | **What comes next** | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (Sean Ellis; replaces 25) |
-| 22 | | Which of these would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests answers and checks the plan · Working on one plan with your team · Saving to the cloud and on more devices · Templates for your industry · A one-page summary of the plan · A pitch deck from your answers · The app in your language and country · Answering by voice · A link to your accounting software | 22 |
-| 34 | | Which tool or feature would you add? (**optional**) | Short text | | new |
-| 24 | | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, once · Only for some features · No | 24 |
-| 31 | | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business support service or course · A search engine · An app store · A community or forum · Somewhere else | new |
-| 26 | | Anything else you would like to tell us? (**optional**) | Short text | | 26 |
-| 2 | **Contact** | You may contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 |
+"Was" gives the version 1 number; new questions take new numbers (the numbers are permanent, section 8.1).
 
-**Filled in from the app, shown and editable on the last screen** (not asked; from the Organisation the questionnaire was opened from): the country (was 6), the business stage (was 3), the number of founders (was 4), who it sells to (was 5), the Systems used (sets the rows of 11), the documents opened (sets the rows of 16).
+**Moment 1, before: at the first visit, after the welcome (Research 18).** Three quick choices; "Later" keeps them for the Handbook tab.
 
-**The summary of use, counted on the device and sent with the answers** (listed openly on the last screen; **needs the Privacy Policy updated first**, since it says today that no device details are kept):
+| # | Question | Control | Options | Was |
+|---|---|---|---|---|
+| 32 | Who are you planning for? | Radio choice | My own business · Someone else's business (as an adviser, mentor or teacher) · A course or practice | new |
+| 7 | Have you written a business plan before? | Radio choice | Never · Once · Several times | 7 |
+| 31 | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business support service or course · A search engine · An app store · A community or forum · Somewhere else | new |
 
-| Signal | What it shows |
-|---|---|
-| Time spent in each System, and in total | Where the effort goes; which System is hardest |
-| Days on which TILES was opened | A plan made in one sitting, or over weeks |
-| How complete the plan is (the Review's share answered) | How far founders get before downloading |
-| The "i" texts opened, by page | Where the questions need more help |
-| Whether an example business was opened, and when | Whether the examples help people start |
-| Phone, tablet or computer; installed or in the browser; used offline | Where and how TILES is used |
-| Appearance and text size chosen | Reading needs (was 19) |
-| Time taken by the questionnaire | Whether it stays short enough |
+**Moment 2, during: when a System is completed (all its pages defined).** The congratulations message ("Congratulations, your Identity System is complete.") carries two ratings about that System only, and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
 
-**Retired:** 3, 4, 5 and 6 (now filled in from the app), 8 (start ease: now in 28), 9 (what you expected), 10 (the System started with: now in the summary), 12 (answers filled from earlier pages), 14 (a question to add: now in 13 and 34), 15 (documents opened: now filled in), 18 (the export format), 19 (Appearance: now in the summary), 20 (the keyboard and zoom: now in 21), 23 (trust in an AI assistant), 25 (recommendation score: now 30), 27 (the ten usability statements: now 28 and 33).
+| # | Question | Control | Scale | Was |
+|---|---|---|---|---|
+| 11 | How clear were this System's questions? | Rating | 1 Unclear to 5 Very clear | 11 |
+| 35 | How confident do you feel about your answers here? | Rating | 1 Not sure to 5 Very confident | new |
+
+**Moment 3, after: at the first download, or from the Handbook tab once a document has been opened.** It shows the ratings already given and the facts filled in from the plan.
+
+| # | Question | Control | Options or scale | Was |
+|---|---|---|---|---|
+| 1 | I agree that my answers, and the facts from my plan shown below, are used to improve TILES. | Tick | | 1 |
+| 16 | How ready is each document you opened to share? | Rating group, one row for each document opened | 1 Needs a lot of work to 5 Ready to send | 15, 16 |
+| 28 | How much do you agree? "TILES does what I need for my plan." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite; replaces 8 and 27) |
+| 33 | How did you feel using TILES? "I felt in control of my plan." "I felt calm while working through it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new |
+| 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (Sean Ellis; replaces 25) |
+| 22 | Which of these would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests answers and checks the plan · Working on one plan with your team · Saving to the cloud and on more devices · Templates for your industry · A one-page summary of the plan · A pitch deck from your answers · The app in your language and country · Answering by voice · A link to your accounting software | 22 |
+| 24 | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, once · Only for some features · No | 24 |
+| 26 | Anything else you would like to tell us, or a tool you would add? (**optional**) | Short text | | 14, 26 |
+| 2 | You may contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 |
+
+**In all:** 3 questions before, 2 for each System completed, 9 after (2 of them optional); one open question.
+
+**Retired:** 3, 4, 5, 6 and 15 (filled in from the plan), 8 (now in 28), 9 (what you expected), 10 (the System started with: the app starts every founder at Identity), 12 (answers filled from earlier pages), 13 and 14 (the open questions on each System: now the ratings of moment 2 and the one text box), 17 and 21 (open questions on figures and on reading: kept for the text box), 18 (the export format), 19 and 20 (Appearance, the keyboard and zoom), 23 (trust in an AI assistant), 25 (now 30), 27 (now 28 and 33).
 
 ### 9.5 How it is shown
 
-- **One section at a time,** with the section's name as its heading and the dots and arrows of the Workbook's dialog to move between the six sections (the app's existing carousel), so the founder sees "4 of 6" and the length is clear from the start **[D]**.
-- **Short and easy first,** effort later: consent, then two facts about the person, then ratings, then the optional text boxes at the end of their sections, then the future and the comment.
-- **The last screen** shows what is sent: the answers, the facts filled in from the plan (each can be corrected) and the summary of use, before Send.
+- **Moment 1:** the app's P6 confirmation (Interface 7) after the welcome, three radio choices and two buttons, "Later" and "Done".
+- **Moment 2:** the same confirmation, with the congratulations line, the two ratings and "Later" and "Done".
+- **Moment 3:** the questionnaire as it opens today before a download (section 8.2), now holding only its own questions; the last screen lists what is sent: the answers of all three moments and the facts from the plan.
+- **The Handbook gets a "Beta Questionnaire" tab** with the three moments as its sections: what is answered, what is waiting ("Later"), and what is not open yet ("Opens when you complete Identity", "Opens after your first document"). Nothing is asked ahead of its moment.
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
-- **The opening line:** "Thank you for trying TILES. Six short sections, about five minutes. Your answers shape what comes next, and once you send them your documents are ready to download."
-- **Questions asked only when they apply:** 11 shows a row for each System used; 16 a row for each document opened.
+- **The answers are kept on the device** as they are given, and sent together at the end of moment 3 (section 8.3).
 
 ### 9.6 Decisions for the owner
 
-- **[D]** The wording of the list.
-- **[D]** The five text questions optional, as the research advises (the owner's rule of 2026-11-27 asks every question); recommendation: optional.
-- **[D]** One section at a time, or one page.
-- **[D]** The Privacy Policy's update for the summary of use, before version 2 goes live.
+- **[D]** The wording of the questions and the congratulations line.
+- **[D]** Whether moment 3's download lock waits for every System to be complete (today it opens at the first download).
 
 ### 9.7 Sources for section 9
 
