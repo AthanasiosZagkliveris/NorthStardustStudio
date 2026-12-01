@@ -105,7 +105,8 @@ describe("the Global Settings screen", () => {
     it("resets the Channel Fee Table after asking (owner, 2026-11-15 15:54)", () => {
         open();
         const data = createGlobalSettings().channelFees.length;
-        const reset = screen.getByTitle("Reset the Channel Fee Table to the app's rates for your country");
+        // (Two: the head's, and the one under the table an upright phone shows.)
+        const reset = screen.getAllByTitle("Reset the Channel Fee Table to the app's rates for your country")[0];
         fireEvent.click(reset);
         const dialog = screen.getByRole("dialog", { name: "Reset the Channel Fee Table" });
         fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
@@ -133,7 +134,7 @@ describe("the Business stages of the Global Settings", () => {
         const table = screen.getByRole("table", { name: "Business stages" });
         expect(within(table).getAllByRole("row").slice(1).map(row => within(row).getAllByRole("rowheader")[0].textContent?.replace(/i$/, ""))).toEqual(["Planning", "Launching", "Managing", "Growing"]);
         // The columns: the stage, the action, the date (the key point), the duration, the unit it is in.
-        expect(within(table).getAllByRole("columnheader").map(head => head.textContent)).toEqual(["Stage", "Start", "End", "Duration", "Time in:", "Reset"]);
+        expect(within(table).getAllByRole("columnheader").map(head => head.textContent)).toEqual(["Stage", "Start", "End", "Duration", "Reset"]);
         expect(within(within(table).getAllByRole("row")[4]).getAllByRole("cell").map(cell => cell.textContent).filter(Boolean)).toEqual(["years"]);
         expect((screen.getByLabelText("Planning duration (months)") as HTMLInputElement).value).toBe("3");
         expect((screen.getByLabelText("Launching duration (months)") as HTMLInputElement).value).toBe("12");

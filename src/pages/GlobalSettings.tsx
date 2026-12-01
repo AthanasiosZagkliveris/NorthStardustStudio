@@ -342,7 +342,6 @@ export default function GlobalSettings() {
                                 <col className="settings-col-date" />
                                 <col className="settings-col-date" />
                                 <col className="settings-col-life" />
-                                <col className="settings-col-time" />
                                 <col className="settings-col-reset" />
                             </colgroup>
                             <thead>
@@ -351,7 +350,6 @@ export default function GlobalSettings() {
                                     <th scope="col">Start</th>
                                     <th scope="col">End</th>
                                     <th scope="col" className="settings-number-column">Duration</th>
-                                    <th scope="col">Time in:</th>
                                     <th scope="col">
                                         <AddButton title="Reset every stage to its default duration"
                                             disabled={STAGE_ROWS.every(row => settings.stageDurations[row.field] === defaultStageDurationTexts()[row.field])}
@@ -389,8 +387,8 @@ export default function GlobalSettings() {
                                                     value={typed}
                                                     onChange={(event) => change({ stageDurations: { ...settings.stageDurations, [row.field]: limitedNumberText(event.target.value, typed, { max: row.max, decimals: 0 }) } })}
                                                 />
+                                                <span className="settings-unit">{row.unit}</span>
                                             </td>
-                                            <td className="settings-unit-cell">{row.unit}</td>
                                             <td>
                                                 {typed !== fallback && (
                                                     <AddButton title={"Reset " + row.label + " to " + fallback + " " + row.unit}
@@ -426,8 +424,17 @@ export default function GlobalSettings() {
                                     <th scope="col">Channel</th>
                                     <th scope="col" className="settings-number-column">Commission (%)</th>
                                     <th scope="col" className="settings-number-column">{labelWithCurrency("Per order", orgCurrency)}</th>
-                                    <th scope="col" className="settings-number-column">Chargebacks (%)</th>
-                                    <th scope="col">Note</th>
+                                    <th scope="col" className="settings-number-column">
+                                        Chargebacks (%)
+                                        <InfoNote label="Chargebacks" points={["A share of the channel's revenue set aside for the payments customers dispute and the provider takes back, with its fee. It is added to the commission in the fee line."]} />
+                                    </th>
+                                    <th scope="col" className="settings-head-with-reset">
+                                        Note
+                                        <AddButton title="Reset the Channel Fee Table to the app's rates for your country"
+                                            onClick={() => setConfirmFeeReset(true)}>
+                                            Reset
+                                        </AddButton>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -460,7 +467,8 @@ export default function GlobalSettings() {
                             </tbody>
                         </table>
                     </div>
-                    <AddButton title="Reset the Channel Fee Table to the app's rates for your country"
+                    {/* (On an upright phone the table's head is read, not seen: its Reset stands under the table.) */}
+                    <AddButton className="settings-reset-below" title="Reset the Channel Fee Table to the app's rates for your country"
                         onClick={() => setConfirmFeeReset(true)}>
                         Reset
                     </AddButton>
@@ -513,17 +521,18 @@ export default function GlobalSettings() {
                             </colgroup>
                             <thead>
                                 <tr>
-                                    <th scope="col">
-                                        Asset
+                                    <th scope="col">Asset</th>
+                                    <th scope="col" className="settings-number-column">{labelWithCurrency("Cost", orgCurrency)}</th>
+                                    <th scope="col">Frequency</th>
+                                    {/* (The Useful Life "i" beside the column it explains: owner, 2026-12-01 15:40 UTC+2, "Check if it is required any i".) */}
+                                    <th scope="col" className="settings-number-column">
+                                        Useful life (years)
                                         <InfoNote
                                             label="Useful Life"
                                             fullList
                                             points={[...USEFUL_LIFE_MEANING, "A group has one useful life in years; an asset of the group can have its own under it, and an empty one takes the group's.", ...USEFUL_LIFE_SOURCES.map(source => ({ title: "Source", source }))]}
                                         />
                                     </th>
-                                    <th scope="col" className="settings-number-column">{labelWithCurrency("Cost", orgCurrency)}</th>
-                                    <th scope="col">Frequency</th>
-                                    <th scope="col" className="settings-number-column">Useful life (years)</th>
                                     <th scope="col">
                                         <AddButton title="Reset every group to its default years"
                                             disabled={USEFUL_LIFE_GROUPS.every(group => (settings.usefulLife[group.id] ?? "") === (DEFAULT_USEFUL_LIFE[group.id] ?? ""))}

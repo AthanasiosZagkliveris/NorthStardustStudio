@@ -432,7 +432,6 @@
 /* The Business stages' columns: the day each stage starts and the day it ends, and the unit the duration is in. The first column is as wide as the label column above it, so the Start dates stand under the Opening Date. */
 
 .settings-page .settings-assets-table col.settings-col-date{ width:130px; }
-.settings-page .settings-assets-table col.settings-col-time{ width:100px; }
 
 /* The stage the business is in today: its row highlighted (the selected row's tint) and bold, with the bold text's tracking. */
 .settings-assets-table .settings-stage-current th,
@@ -954,12 +953,6 @@
 
     }
 
-    :root .settings-page .settings-assets-table tbody td.settings-unit-cell {
-
-        display: none;
-
-    }
-
     /* (A reset under its block's figures, from the control column.) */
     :root .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
 
@@ -1226,10 +1219,52 @@
 
     }
 
-    /* (A table's Reset at its column's left edge, as wide as its word.) */
-    :root .settings-page .settings-table thead th:last-child {
+    /* (ONE STRUCTURE FOR EVERY SETTINGS TABLE (owner, 2026-12-01 15:40 UTC+2: "The table should follow a specific structure. right now the reset buttons are in
+       different places"): the row's name, its figures, and its last column: the table's Reset at the head's right end, a row's own Reset under it at the same
+       end (the Channel Fee Table's Reset beside its Note heading); a figure's unit beside its box where the rows differ (a stage in months or years).) */
+    :root .settings-page .settings-table tr:not(.settings-assets-category) > :is(th, td):last-child {
+
+        text-align: right;
+
+    }
+
+    :root .settings-page .settings-table tr:not(.settings-assets-category) > :is(th, td):last-child > :is(button, .add-button) {
+
+        width: fit-content;
+        margin-left: auto;
+
+    }
+
+    :root .settings-page .settings-fee-table tr > th.settings-head-with-reset.settings-head-with-reset {
 
         text-align: left;
+        line-height: 44px;
+
+    }
+
+    :root .settings-page .settings-fee-table tr > th.settings-head-with-reset.settings-head-with-reset > :is(button, .add-button) {
+
+        float: right;
+
+    }
+
+    :root .settings-page .settings-stages-table td:has(> .settings-unit) {
+
+        white-space: nowrap;
+
+    }
+
+    :root .settings-page .settings-stages-table td:has(> .settings-unit) > * {
+
+        display: inline-block;
+        vertical-align: middle;
+
+    }
+
+    :root .settings-page .settings-stages-table td .settings-unit {
+
+        min-width: 0;
+        margin-left: var(--gap-8);
 
     }
 
@@ -1243,7 +1278,7 @@
 
 /* (ONE SHEET OF ROWS (owner, 2026-12-01 14:31 UTC+2: "Is every part of the Settings consistent? I can see some have lines others not"; "Check the texts size and
    style, and gaps"): a setting is a row as a table's row is -- 8px above and below its box, the sheet's line under it --, so the fields and the tables read as one
-   sheet; the rows touch, as a table's do; a section band is 48px tall whether or not it has an "i"; 12px under a section's last row before the next band.) */
+   sheet; the rows touch, as a table's do; a section band is 48px tall whether or not it has an "i"; the page's 24px between a section's last row and the next band.) */
 .settings-page .settings-section {
 
     gap: 0;
@@ -1270,12 +1305,6 @@
 
 }
 
-.settings-page .settings-section > :last-child:not(.review-group-title) {
-
-    margin-bottom: var(--gap-12);
-
-}
-
 /* (On a wider screen a setting's words stand 12px in from the sheet's edge, as a table's first cell's.) */
 @media not ((max-width: 600px) and (orientation: portrait)) {
 
@@ -1291,5 +1320,27 @@
 .settings-page .settings-assets-table tbody tr:not(.settings-assets-category) > th {
 
     color: var(--label-color);
+
+}
+
+/* (On an upright phone a stage's unit is in its row's label, "Duration (months)".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page .settings-stages-table td .settings-unit {
+
+        display: none;
+
+    }
+
+}
+
+/* (The Channel Fee Table's Reset under the table on an upright phone only; elsewhere it stands in the table's head.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .settings-page .settings-reset-below {
+
+        display: none;
+
+    }
 
 }
