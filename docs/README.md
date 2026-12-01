@@ -212,13 +212,14 @@ The pages of the four Systems (Identity, Brand, Business, Strategy), the Invento
 
 ## 13. The marketing (`marketing/`)
 
-Everything that presents TILES to the people who may use it: the marketing plan (1), the store text (2) and the promotional video (3), and later the screenshots plan and the founders' quotes.
+Everything that presents TILES to the people who may use it: the marketing plan (1), the store text (2) and the promotional video (3) and the pricing strategy (4), and later the screenshots plan and the founders' quotes.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [marketing/01-marketing-plan.md](marketing/01-marketing-plan.md) | proposal | The marketing plan: who TILES is for and the message, how the competitors promote themselves, what works on a small budget, the channels in order, the stages from now to Version 1, and how to tell what works. | 2026-12-01 |
 | [marketing/02-store-text.md](marketing/02-store-text.md) | reference | The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording. | 2026-12-01 |
 | [marketing/03-promo-video.md](marketing/03-promo-video.md) | research | The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work). | 2026-12-01 |
+| [marketing/04-pricing-strategy.md](marketing/04-pricing-strategy.md) | proposal | The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (free to plan, one payment to export) and the Beta questions that test it. | 2026-12-01 |
 
 ## 14. The proposals (`proposals/`)
 
