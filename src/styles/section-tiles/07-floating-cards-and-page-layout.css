@@ -3207,3 +3207,43 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (AN EXPENSE'S DATE, COST AND FREQUENCY, ONE UNDER THE OTHER ON AN UPRIGHT PHONE, EACH A BAND (owner, 2026-12-01 21:48 UTC+2, round 24: "check the coloured
+   tint bands, to switch every next field"): from side to side, 12px above and below, the light line between them, the tints alternating from the Date (tinted, under the head on the ground), so
+   the card reads Date, Cost, Frequency, Responsible, Linked registration, Notes in turn.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+
+        margin-left: calc(-1 * var(--card-padding));
+        margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
+        padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column, 0px)) var(--space-cell) var(--card-padding);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) + .legal-entity-field {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+    /* (The card's head stands on the ground, so its first band is tinted: Date, then every other row.) */
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:nth-child(odd of :not(.legal-entity-field-wide)) {
+
+        background: var(--tint-row-band);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
+
+        background: none;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
+
+        background: var(--tint-row-band);
+
+    }
+
+}
