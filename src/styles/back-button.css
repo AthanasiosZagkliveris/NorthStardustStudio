@@ -413,10 +413,18 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
-        margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) calc(-1 * var(--gap-12));
+        margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) 0;
         padding: var(--card-padding);
 
         background-color: var(--title-band);
+
+    }
+
+    /* (Its first band at once under it where a section band follows (a Profile's, Competitor's, Offering's DESCRIPTION; an Activity's dates); 12px where a
+       label follows (a channel card's Offerings: owner, 2026-12-01 03:41 UTC+2, "The gap above the offerings needs more space").) */
+    :root .floating-card-body :is(.column-tile-content > .business-foundation-card > .strategy-box-head:first-child:has(+ .business-capability-card-rule), .business-capability-slot > .business-capability-frozen > .strategy-box-head:first-child) {
+
+        margin-bottom: calc(-1 * var(--gap-12));
 
     }
 
