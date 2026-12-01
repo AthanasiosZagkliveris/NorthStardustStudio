@@ -359,7 +359,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    card's title band from its top to the end of the title, from one side to the other.) */
 @media not ((max-width: 600px) and (orientation: portrait)) {
 
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child {
+    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
 
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
@@ -376,7 +376,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child {
+    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
 
         margin-inline: calc(-1 * var(--gap-12));
         padding: 0 var(--gap-12) var(--gap-12);
@@ -385,9 +385,16 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (The Completed dialog's title band in the grey of everything completed, as its ground: owner, 2026-12-01, round 17.) */
+    :root .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child {
+
+        --title-band: color-mix(in srgb, var(--text-muted) 24%, transparent);
+
+    }
+
     /* (The dialog's scrolling body reaches the dialog's top edge, so the band carried up over the 12px above the title is not cut off by it: a pale strip stood
        over the title (owner, 2026-11-30 20:31 UTC+2, round 15: "Check the colours, and gaps in the dialogue cards!").) */
-    :root .section-tile-dialog > .section-tile-dialog-body:has(.column-tile-content > .business-engagement-section-head:first-child) {
+    :root .section-tile-dialog > .section-tile-dialog-body:has(:is(.column-tile-content, .business-capability-section, .business-capability-column) > .business-engagement-section-head:first-child) {
 
         margin-top: calc(-1 * var(--gap-12));
         padding-top: var(--gap-12);
