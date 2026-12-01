@@ -145,12 +145,38 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 | 7 | Have you written a business plan before? | Radio choice | This is my first · Once · More than once | 7 | Shows whether TILES serves first-timers: if most are, invest in explanations and examples first and say "your first business plan" in the store and in posts |
 | 31 | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business adviser or course · A search engine · An app store · An online community · Somewhere else | new | Shows which marketing channel brings people, so time goes where it works (marketing plan, section 6) |
 
-**Moment 2, during: when a System is completed (all its pages defined).** The congratulations message, heading "Identity is complete" and the line "Well done. Two quick questions about this part.", carries two ratings about that System only, and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
+**Moment 2, during: when a System is completed (all its pages defined).** The congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", carries that System's own questions and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
 
-| # | Question | Control | Scale | Was | How it helps |
+**Each System gets its own questions** (owner, 2026-12-01 15:14 UTC+2: "the point is to make the right tailored questions for each system, not just to repeat the same to each one"). Each asks what only that System can show and points to something in it to change. Effort is read from the active time per page (section 9.8), so no question asks about it. The Business System, the largest, has three; the others two.
+
+*Identity* (Organisation, Positioning, the six Purpose & Beliefs texts, Legal Entity, Founders)
+
+| # | Question | Control | Options or scale | Was | How it helps |
 |---|---|---|---|---|---|
-| 11 | How clear were the questions? | Rating | 1 Unclear to 5 Very clear | 11 | Points to the System whose questions to rewrite first |
-| 35 | How sure do you feel about your answers? | Rating | 1 Unsure to 5 Very sure | new | Clear words can still leave a founder unsure what to answer: a low score shows where to add examples or better "i" texts |
+| 38 | Which part was hardest to put into words? | Radio choice | Positioning · Mission & Vision · Values & Principles · Philosophy & Manifesto · None of them | new (with 39 to 46, replaces 11 and 35) | Shows which prompts and examples to improve first (Questions 8 and 9) |
+| 39 | Did the registrations and taxes listed match what your business needs? | Radio choice | Yes · Mostly · Something was missing or wrong · Not sure | new | Checks the legal starts for each country and legal form (Questions 10); the country comes from the plan, so the rules to check are known |
+
+*Brand* (the Ambassador's four tiles, drafted from the Values; Style)
+
+| # | Question | Control | Options or scale | Was | How it helps |
+|---|---|---|---|---|---|
+| 40 | How close were the drafted texts to your brand? | Rating | 1 Far from it to 5 Just right | new | Shows whether the Ambassador drafts written from the Values work (Questions 11, section 3) |
+| 41 | Did you have your colours, fonts and logo before? | Radio choice | Yes, all of them · Some · None yet | new | If most have none, the Style suggestions (Questions 11, still to build) move up the build order |
+
+*Business* (Foundation & Engagement for each Segment, Infrastructure & Capability, the two Financial pages)
+
+| # | Question | Control | Options or scale | Was | How it helps |
+|---|---|---|---|---|---|
+| 42 | Which part are you least sure about? | Radio choice | Your customers · Competitors · Offerings and value · Channels and sales forecast · Capacity and delivery · Revenue and costs | new | Points to the part of the largest System that needs better help or examples first |
+| 43 | Where did most of your figures come from? Choose up to two. | Ticks, two at most | Market research · Supplier quotes · My own experience · My best estimate | new | If most are estimates, sourced benchmarks for the sales forecast and the costs come first (Questions 18 and 20) |
+| 44 | How much work did the answers carried over from earlier pages save you? | Rating | 1 None to 5 A lot | new (asks again what 12 asked) | Tests the answers the app carries over to later pages (Questions 5): a low score points to the ones to check |
+
+*Strategy* (Situation & Direction, Goals & Objectives, Roadmap)
+
+| # | Question | Control | Options or scale | Was | How it helps |
+|---|---|---|---|---|---|
+| 45 | How well did the suggested SWOT points and Compass fit your business? | Rating | 1 Poorly to 5 Very well | new | Shows whether Strategy reads the Business System correctly (Questions 21) |
+| 46 | Could you follow the roadmap as it stands? | Radio choice | Yes · With changes · No | new | Tests whether the roadmap works as a plan of action; "No" points to the Goals and the Roadmap pages |
 
 **Moment 3, after: when a Business or Financial Document is first exported, or from the Handbook tab once a document has been opened.** Heading "About using TILES", the line "A few questions before your download. Your answers shape what comes next." It shows the ratings already given and the facts filled in from the plan.
 
@@ -167,14 +193,14 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 | 26 | Anything else you'd like to tell us, or a tool you'd like added? (**optional**) | Short text | | 14, 26 | Catches what no question names, and gives words for testimonials, used with consent |
 | 2 | You can contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 | People to interview, Beta testers for Google Play, quotes for the website |
 
-**In all:** 3 questions before, 2 for each System completed, 9 after (2 of them optional); one open question.
+**In all:** 3 questions before, 9 during (2 or 3 for each System completed), 10 after (2 of them optional); one open question.
 
-**Retired:** 3, 4, 5, 6 and 15 (filled in from the plan), 8 (now in 28), 9 (what you expected), 10 (the System started with: the app starts every founder at Identity), 12 (answers filled from earlier pages), 13 and 14 (the open questions on each System: now the ratings of moment 2 and the one text box), 17 and 21 (open questions on figures and on reading: kept for the text box), 18 (the export format), 19 and 20 (Appearance, the keyboard and zoom), 23 (trust in an AI assistant), 24 (now 36 and 37: the model and the price, `marketing/04-pricing-strategy.md`), 25 (now 30), 27 (now 28 and 33).
+**Retired:** 3, 4, 5, 6 and 15 (filled in from the plan), 8 (now in 28), 9 (what you expected), 11 (clarity: now each System's own questions, 38 to 46), 10 (the System started with: the app starts every founder at Identity), 12 (answers filled from earlier pages: now 44, asked in the Business System), 13 and 14 (the open questions on each System: now the ratings of moment 2 and the one text box), 17 and 21 (open questions on figures and on reading: kept for the text box), 18 (the export format), 19 and 20 (Appearance, the keyboard and zoom), 23 (trust in an AI assistant), 24 (now 36 and 37: the model and the price, `marketing/04-pricing-strategy.md`), 25 (now 30), 27 (now 28 and 33).
 
 ### 9.5 How it is shown
 
 - **Moment 1:** the app's P6 confirmation (Interface 7) after the welcome, three radio choices and two buttons, "Later" and "Done".
-- **Moment 2:** the same confirmation, with the congratulations line, the two ratings and "Later" and "Done".
+- **Moment 2:** the same confirmation, with the congratulations line, that System's questions and "Later" and "Done".
 - **Moment 3:** the questionnaire as it opens today before a download (section 8.2), now holding only its own questions; the last screen lists what is sent: the answers of all three moments and the facts from the plan.
 - **The Handbook gets a "Beta Questionnaire" tab** with the three moments as its sections: what is answered, what is waiting ("Later"), and what is not open yet ("Opens when you complete Identity", "Opens after your first document"). Nothing is asked ahead of its moment.
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
@@ -195,8 +221,15 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 | 32 | Choose the one closest to you. · Advisers, mentors and teachers use TILES too; this helps us make it right for each. |
 | 7 | Any plan counts: a full plan, a lender's form or a plan for a course. · It shows how much help first-time founders need. |
 | 31 | The first place you heard of TILES. · It shows us where to tell other founders about it. |
-| 11 | Clear questions are easy to understand on first reading. · Your rating shows us which questions to rewrite first. |
-| 35 | How sure you are that your answers describe your business well. · A low rating shows where examples or better help would make answering easier. |
+| 38 | Choose the part that took the most thought to write. · Your answer shows which prompts and examples to improve first. |
+| 39 | The list comes from your country, legal form and activities. · Your answer helps us check the rules for your country. |
+| 40 | The drafts are written from your Values. · Your rating shows whether they give you a good start. |
+| 41 | Colours, fonts and a logo you already used. · Your answer shows whether to suggest a style for you. |
+| 42 | Choose the part where you would most like more help. · It shows where to add examples and guidance first. |
+| 43 | Think of your prices, sales and costs. · It shows whether to add trusted figures to start from. |
+| 44 | Many answers are carried over from your earlier pages. · Your rating shows whether that saves time or needs checking. |
+| 45 | The suggestions come from your Business System. · Your rating shows how well TILES reads your plan. |
+| 46 | A roadmap you could start on, as it is. · Your answer shows whether the goals and steps are practical. |
 | 1 | Your plan itself stays on your device. · Only these answers and the details shown below are sent. · The Privacy Policy explains how they are kept, and for how long. |
 | 16 | Ready to share means you would send it to a lender, an investor or a partner as it is. · It shows which document to improve first. |
 | 28 | Think about the whole of your time with TILES. · These two statements give a short, standard measure of how usable an app is. |
@@ -214,7 +247,11 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 
 | What to look at | Questions | When it says "improve this" | What to improve |
 |---|---|---|---|
-| **The Systems** | 11 (clear), 35 (sure); then, to explain them, the active time per page and the "i" texts opened from the summary of use | An average under 3.5 of 5, or one founder in five rating it 1 or 2. Time never flags a System by itself | That System's questions (11 low); its examples and "i" texts (35 low, with many "i" opened or a long active time per page) |
+| **Identity** | 38, 39 | One part chosen by a third of founders or more (38); one founder in five or more choosing "Something was missing or wrong" (39) | That part's prompts and examples; the legal starts of the countries named |
+| **Brand** | 40, 41 | An average under 3.5 (40); half or more choosing "None yet" (41) | The Ambassador drafts; the Style suggestions move up the build order |
+| **Business** | 42, 43, 44 | One part chosen by a third of founders or more (42); half or more choosing "My best estimate" (43); an average under 3.5 (44) | That part's help and examples; sourced benchmarks for the figures; the answers carried over |
+| **Strategy** | 45, 46 | An average under 3.5 (45); one founder in five or more choosing "No" (46) | The SWOT and Compass suggestions; the Goals and Roadmap pages |
+| **Time in each System** | Active time per page answered, and the "i" texts opened, from the summary of use | Never by itself: it explains the rows above | Where a System's questions flag a part, a long time there confirms it |
 | **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
 | **The documents** | 16 | An average under 3.5, or the lowest of the five | That document's content and layout |
 | **Ease and feeling** | 28, 33 | An average under 3.5; or a fall from one release to the next | The parts named in the comments (26); then the welcome and the help (Research 18) |
@@ -228,7 +265,8 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 - **Active time only:** the app counts time while TILES is on screen and the person has typed, pressed or scrolled within the last minute; a break, another tab or a call stops the count. Working in another window at the same time cannot be told apart entirely, so time stays a weak sign.
 - **Per page answered, not per System:** each System's active time is divided by its pages answered, since the Business System holds far more than Brand or Strategy.
 - **Each System against itself:** the median across founders (one very slow founder moves it little) and the change from one release to the next; one System is never compared with another.
-- **Never the decision:** a System is flagged by its ratings (11, 35); time and the "i" texts opened only help explain why.
+- **Counted on the device, offline too:** the totals stay on the device beside the plan, as numbers only (for example, "Business: 94 minutes, 12 pages answered"), with no clock time and no content. They are sent only with the answers at the end of moment 3, after the consent of question 1, and the last screen shows them first. With no connection then, the answers wait on the device (section 8.3) and go the next time the app is online, with the line "Your answers will be sent when you're back online." A founder who is never online sends nothing.
+- **Never the decision:** a System is flagged by its own questions (38 to 46); time and the "i" texts opened only help explain why.
 
 **Each improvement is checked the next month:** the same questions show whether the change helped.
 
