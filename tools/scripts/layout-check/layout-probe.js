@@ -3188,12 +3188,13 @@
                 return alpha ? parseFloat(alpha[1]) > 0 : true;
             };
             // (A title band: a section's or a box's head, or a band on the opaque section fill -- a Funding source's name.)
-            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head") || /^rgb\(/.test(getComputedStyle(node).backgroundColor);
+            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child") || /^rgb\(/.test(getComputedStyle(node).backgroundColor);
             const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
             for (const parent of parents) {
                 const kids = [...parent.children].filter(node => visible(node) && rect(node).height > 0 && !node.matches(".business-capability-card-rule, .business-capability-card-rule-double"));
                 kids.forEach((node, at) => {
-                    if (!node.matches(".legal-entity-org-section") || isTitle(node)) return;
+                    // (A section band of page 3 (data-section) is drawn as its section is, and a card's head on the ground is no title band: its first band is tinted.)
+                    if (!node.matches(".legal-entity-org-section") || isTitle(node) || node.hasAttribute("data-section")) return;
                     const before = kids[at - 1];
                     const name = (node.querySelector(".field-label, .legal-entity-label-info") ?? node).textContent.trim().slice(0, 30);
                     if (before && before.matches(".legal-entity-org-section") && !isTitle(before) && tinted(before) === tinted(node)) {
