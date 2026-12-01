@@ -325,16 +325,21 @@
 
 }
 
+/* (THE TABLES FIT THE PAGE ON A TABLET (owner, 2026-12-01 10:32 UTC+2: "check if the app on mobile or tablet follows the style ... and the layout is not
+   broken"; at 768 to 1024 wide the Business stages and Assets tables ran past the page, their Reset cut): each table its own width where the page has the room
+   -- the first column what the others leave --, the page's width where it has less, its columns narrowing to their words.) */
 .settings-page .settings-assets-table{
 
-    width:max-content;
+    width:min(100%, 840px);
     min-width:0;
 
-    table-layout:fixed;
+    table-layout:auto;
 
 }
 
-.settings-page .settings-assets-table col.settings-col-asset{ width:340px; }
+.settings-page .settings-stages-table{ width:min(100%, 958px); }
+
+.settings-page .settings-assets-table col.settings-col-asset{ width:auto; }
 
 .settings-page .settings-assets-table .settings-number-column{
 
@@ -374,7 +379,7 @@
 
     width:100%;
 
-    table-layout:fixed;
+    table-layout:auto;
 
 }
 
@@ -1012,7 +1017,11 @@
 /* (A figure column as wide as its heading at the page's type size: "Chargebacks (%)" ran into "Note" on a wide screen -- round 16.) */
 .settings-page .settings-fee-table col.settings-col-figure { width: 11.5em; }
 
-.settings-page .settings-fee-table thead th { white-space: nowrap; }
+/* (Each heading on one line where the page has the room (round 16); on a tablet a heading breaks before its unit, so the channel's name and the note keep their
+   room: the channel at least 120px, the note 200px (owner, 2026-12-01 10:32 UTC+2: "the layout is not broken").) */
+.settings-page .settings-fee-table :is(th, td):first-child { min-width: 120px; }
+
+.settings-page .settings-fee-table :is(th, td):last-child { min-width: 200px; }
 
 /* (SETTINGS AS THE APP'S DIALOGS ARE, ON A WIDER SCREEN (owner, 2026-12-01 03:41 UTC+2: "Fix the layout of the Settings to match the apps: Place the title at the
    proper level; Divide the sections with coloured bands"): the title at the page's top, on its title band from side to side, its words at the left, with no
@@ -1048,24 +1057,6 @@
 
     }
 
-    :root .settings-page .review-group-title {
-
-        box-sizing: border-box;
-        margin-inline: calc(-1 * var(--card-padding));
-        padding: var(--card-padding);
-
-        background: var(--card-band-ink, var(--bg-primary));
-        --info-fill: var(--card-band-ink, var(--bg-primary));
-
-        font-size: var(--font-body);
-        font-weight: 400;
-        letter-spacing: normal;
-        text-transform: uppercase;
-
-        color: var(--text-on-fill);
-
-    }
-
 }
 
 @media not ((max-width: 600px) and (orientation: portrait)) {
@@ -1077,11 +1068,91 @@
 
     }
 
-    :root .settings-page .review-group-title .info-note-button.info-note-button {
+}
 
-        border-color: var(--text-on-fill);
+/* (THE SECTION BANDS AND THE ASSETS' SUBSECTIONS ON EVERY SCREEN (owner, 2026-12-01 10:32 UTC+2: "In Settings, Assets, in the subsection (Workstation,
+   Equipment, etc.), give them a different colour tint band like the cards"; "check if the app on mobile or tablet follows the style"): each section's name
+   on the section band, as a dialog's; each group of assets (Workstation, Equipment, Intangible Assets) on the question band of a card, 12% of the band's ink.) */
+:root .settings-page .review-group-title {
 
-        color: var(--text-on-fill);
+    box-sizing: border-box;
+    margin-inline: calc(-1 * var(--card-padding));
+    padding: var(--card-padding);
+
+    background: var(--card-band-ink, var(--bg-primary));
+    --info-fill: var(--card-band-ink, var(--bg-primary));
+
+    font-size: var(--font-body);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: uppercase;
+
+    color: var(--text-on-fill);
+
+}
+
+:root .settings-page .review-group-title .info-note-button.info-note-button {
+
+    border-color: var(--text-on-fill);
+
+    color: var(--text-on-fill);
+
+}
+
+.settings-page .settings-assets-table .settings-assets-category th {
+
+    background: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) 12%, transparent);
+
+}
+
+/* (A group's band holds its name 12px above and below, as every band.) */
+.settings-page .settings-assets-table .settings-assets-category th {
+
+    padding-block: var(--gap-12);
+
+}
+
+/* (ON A PHONE (owner, 2026-12-01 10:32 UTC+2: "check if the app on mobile or tablet follows the style"): the title, its arrow and its "i" on the title band and
+   each section's name on the section band, from the screen's one edge to the other, their words at the page's 16px; the first section band at once under the
+   title band; the band is the title's frame, so no line under it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page > .review-title {
+
+        box-sizing: border-box;
+        margin: calc(-1 * var(--gap-12)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
+        padding: var(--gap-12) var(--gap-16);
+
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+    }
+
+    :root .settings-page > .review-title::after {
+
+        content: none;
+
+    }
+
+    /* (A group of assets: its band on the row, carried out to the screen's edges.) */
+    :root .settings-page .settings-assets-table tbody tr.settings-assets-category {
+
+        --group-band: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) 12%, transparent);
+
+        background: var(--group-band);
+        box-shadow: calc(-1 * var(--gap-16)) 0 0 var(--group-band), var(--gap-16) 0 0 var(--group-band);
+
+    }
+
+    :root .settings-page .settings-assets-table tbody tr.settings-assets-category > th {
+
+        background: none;
+
+    }
+
+    :root .settings-page .review-group-title {
+
+        margin-inline: calc(-1 * var(--gap-16));
+        padding-inline: var(--gap-16);
 
     }
 
