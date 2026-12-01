@@ -407,6 +407,92 @@ export default function GlobalSettings() {
                     </div>
                 </section>
 
+                {/* (THE ORDER OF THE WORK (owner, 2026-12-01 14:31 UTC+2: "Check the sequence, does it follow a logical or activity order?"): the plan and its stages, then
+                    what the channels take (page 1, Foundation & Engagement), then what the people and the assets cost (page 2, Infrastructure & Capability), then the
+                    reserve the Funding holds (page 3, Financials).) */}
+                <section className="settings-section" aria-label="Channel Fee Table" data-anchor="channel-fees">
+                    {sectionTitle("Channel Fee Table", "What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, for the providers and marketplaces your subchannels and expense cards name, and the rows you add. Edit a rate once here.")}
+                    <div className="settings-table-wrap">
+                        <table className="settings-table settings-fee-table" aria-label="Channel Fee Table">
+                            <colgroup>
+                                <col className="settings-col-channel" />
+                                <col className="settings-col-figure" />
+                                <col className="settings-col-figure" />
+                                <col className="settings-col-figure" />
+                                <col className="settings-col-note" />
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Channel</th>
+                                    <th scope="col" className="settings-number-column">Commission (%)</th>
+                                    <th scope="col" className="settings-number-column">{labelWithCurrency("Per order", orgCurrency)}</th>
+                                    <th scope="col" className="settings-number-column">Chargebacks (%)</th>
+                                    <th scope="col">Note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {shownFees.map((row, index) => (
+                                    <tr key={row.id} data-anchor={"channel-fee-" + row.id}>
+                                        <td>
+                                            <TextBox
+                                                className="interview-input"
+                                                aria-label={"Channel " + (index + 1)}
+                                                value={row.channel}
+                                                onChange={(event) => changeFee(row.id, { channel: event.target.value })}
+                                            />
+                                        </td>
+                                        <td className="settings-number-column" data-label="Commission (%)">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
+                                        <td className="settings-number-column" data-label={labelWithCurrency("Per order", orgCurrency)}>{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
+                                        <td className="settings-number-column" data-label="Chargebacks (%)">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
+                                        <td data-label="Note">
+                                            {/* (A note is read whole: it grows with its words; owner, 2026-11-29, phone round 9, point 2: the notes were cut.) */}
+                                            <TextField
+                                                className="interview-input settings-fee-note"
+                                                ariaLabel={"Channel " + (index + 1) + " note"}
+                                                list={false}
+                                                value={row.note}
+                                                onChange={(next) => changeFee(row.id, { note: next })}
+                                            />
+                                        </td>
+                                        {/* (No x: a row goes with its channel; owner, 2026-11-15 16:37.) */}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    <AddButton title="Reset the Channel Fee Table to the app's rates for your country"
+                        onClick={() => setConfirmFeeReset(true)}>
+                        Reset
+                    </AddButton>
+                    {confirmFeeReset && (
+                        <div className="confirmation-overlay" onClick={() => setConfirmFeeReset(false)}>
+                            <div className="confirmation-dialog" role="dialog" aria-modal="true" aria-label="Reset the Channel Fee Table" onClick={(event) => event.stopPropagation()}>
+                                <h2 className="confirmation-title">Reset the Channel Fee Table?</h2>
+                                <p className="confirmation-message">Your country's rows return to the app's rates. The rows you added stay as they are.</p>
+                                <div className="confirmation-actions">
+                                    <AddButton look="confirmation-button secondary" onClick={() => setConfirmFeeReset(false)}>
+                                        Cancel
+                                    </AddButton>
+                                    <AddButton look="confirmation-button primary" className="confirmation-button-danger"
+                                        onClick={() => {
+                                            change({ channelFees: resetChannelFees(settings.channelFees, feeCountry, createGlobalSettings().channelFees) });
+                                            setConfirmFeeReset(false);
+                                        }}>
+                                        Reset
+                                    </AddButton>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </section>
+
+                <section className="settings-section" aria-label="Rates">
+                    {sectionTitle("Royalties & commissions")}
+                    {figureField("Royalty on sales", "The default rate; a card may set its own for its contract.", settings.royaltyRate, (next) => change({ royaltyRate: next }), NUMBER_LIMITS.percent, "%")}
+                    {figureField("Affiliate network or influencer commission", "The default rate.", settings.affiliateRate, (next) => change({ affiliateRate: next }), NUMBER_LIMITS.percent, "%")}
+                    {figureField("Sales agent or B2B broker commission", "The default rate.", settings.agentRate, (next) => change({ agentRate: next }), NUMBER_LIMITS.percent, "%")}
+                </section>
+
                 <section className="settings-section" aria-label="Pay & tax">
                     {sectionTitle("Pay & tax")}
                     {figureField("Employer on-cost coefficient", "Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp" : ""), settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
@@ -595,97 +681,13 @@ export default function GlobalSettings() {
                     </div>
                 </section>
 
-                <section className="settings-section" aria-label="Rates">
-                    {sectionTitle("Royalties & commissions")}
-                    {figureField("Royalty on sales", "The default rate; a card may set its own for its contract.", settings.royaltyRate, (next) => change({ royaltyRate: next }), NUMBER_LIMITS.percent, "%")}
-                    {figureField("Affiliate network or influencer commission", "The default rate.", settings.affiliateRate, (next) => change({ affiliateRate: next }), NUMBER_LIMITS.percent, "%")}
-                    {figureField("Sales agent or B2B broker commission", "The default rate.", settings.agentRate, (next) => change({ agentRate: next }), NUMBER_LIMITS.percent, "%")}
-                </section>
-
                 <section className="settings-section" aria-label="Reserve">
                     {sectionTitle("Reserve")}
                     {figureField("Startup Contingency Fund", "A share of the Total Pre-operational Budget, usually 10 to 20%. It is held when operations start. Source: NYU Entrepreneurship, The Runway Equation (2025).", settings.startupContingencyRate, (next) => change({ startupContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Operational Contingency Fund", "A share of a month's OpEx, 3 to 5%, set aside each month after the launch until the target is reached. A cash set-aside, held as savings.", settings.operationalContingencyRate, (next) => change({ operationalContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Target operating reserve", "Months of OpEx the Operational Contingency Fund builds up to. 3 by default; an investor may ask for 6.", settings.targetReserveMonths, (next) => change({ targetReserveMonths: next }), NUMBER_LIMITS.months, "months")}
                 </section>
-
-                <section className="settings-section" aria-label="Channel Fee Table" data-anchor="channel-fees">
-                    {sectionTitle("Channel Fee Table", "What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, for the providers and marketplaces your subchannels and expense cards name, and the rows you add. Edit a rate once here.")}
-                    <div className="settings-table-wrap">
-                        <table className="settings-table settings-fee-table" aria-label="Channel Fee Table">
-                            <colgroup>
-                                <col className="settings-col-channel" />
-                                <col className="settings-col-figure" />
-                                <col className="settings-col-figure" />
-                                <col className="settings-col-figure" />
-                                <col className="settings-col-note" />
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Channel</th>
-                                    <th scope="col" className="settings-number-column">Commission (%)</th>
-                                    <th scope="col" className="settings-number-column">{labelWithCurrency("Per order", orgCurrency)}</th>
-                                    <th scope="col" className="settings-number-column">Chargebacks (%)</th>
-                                    <th scope="col">Note</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {shownFees.map((row, index) => (
-                                    <tr key={row.id} data-anchor={"channel-fee-" + row.id}>
-                                        <td>
-                                            <TextBox
-                                                className="interview-input"
-                                                aria-label={"Channel " + (index + 1)}
-                                                value={row.channel}
-                                                onChange={(event) => changeFee(row.id, { channel: event.target.value })}
-                                            />
-                                        </td>
-                                        <td className="settings-number-column" data-label="Commission (%)">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
-                                        <td className="settings-number-column" data-label={labelWithCurrency("Per order", orgCurrency)}>{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
-                                        <td className="settings-number-column" data-label="Chargebacks (%)">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
-                                        <td data-label="Note">
-                                            {/* (A note is read whole: it grows with its words; owner, 2026-11-29, phone round 9, point 2: the notes were cut.) */}
-                                            <TextField
-                                                className="interview-input settings-fee-note"
-                                                ariaLabel={"Channel " + (index + 1) + " note"}
-                                                list={false}
-                                                value={row.note}
-                                                onChange={(next) => changeFee(row.id, { note: next })}
-                                            />
-                                        </td>
-                                        {/* (No x: a row goes with its channel; owner, 2026-11-15 16:37.) */}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                    <AddButton title="Reset the Channel Fee Table to the app's rates for your country"
-                        onClick={() => setConfirmFeeReset(true)}>
-                        Reset
-                    </AddButton>
-                    {confirmFeeReset && (
-                        <div className="confirmation-overlay" onClick={() => setConfirmFeeReset(false)}>
-                            <div className="confirmation-dialog" role="dialog" aria-modal="true" aria-label="Reset the Channel Fee Table" onClick={(event) => event.stopPropagation()}>
-                                <h2 className="confirmation-title">Reset the Channel Fee Table?</h2>
-                                <p className="confirmation-message">Your country's rows return to the app's rates. The rows you added stay as they are.</p>
-                                <div className="confirmation-actions">
-                                    <AddButton look="confirmation-button secondary" onClick={() => setConfirmFeeReset(false)}>
-                                        Cancel
-                                    </AddButton>
-                                    <AddButton look="confirmation-button primary" className="confirmation-button-danger"
-                                        onClick={() => {
-                                            change({ channelFees: resetChannelFees(settings.channelFees, feeCountry, createGlobalSettings().channelFees) });
-                                            setConfirmFeeReset(false);
-                                        }}>
-                                        Reset
-                                    </AddButton>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </section>
-
-            </main>
+            </main>
 
             <AppFooter onBack={back} />
 

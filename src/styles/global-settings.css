@@ -1157,7 +1157,7 @@
     :root .settings-page > * {
 
         --settings-label: clamp(160px, 100cqw - 740px, 340px);
-        --settings-first: calc(var(--settings-label) + 8px);
+        --settings-first: calc(var(--settings-label) + 20px);
         --settings-unit: calc((100cqw - var(--settings-first)) / 5);
 
     }
@@ -1238,5 +1238,58 @@
         width: auto;
 
     }
+
+}
+
+/* (ONE SHEET OF ROWS (owner, 2026-12-01 14:31 UTC+2: "Is every part of the Settings consistent? I can see some have lines others not"; "Check the texts size and
+   style, and gaps"): a setting is a row as a table's row is -- 8px above and below its box, the sheet's line under it --, so the fields and the tables read as one
+   sheet; the rows touch, as a table's do; a section band is 48px tall whether or not it has an "i"; 12px under a section's last row before the next band.) */
+.settings-page .settings-section {
+
+    gap: 0;
+
+}
+
+.settings-page .settings-section > .settings-field {
+
+    padding-block: 8px;
+
+    border-bottom: 1px solid var(--line-sheet);
+
+}
+
+.settings-page .settings-section > :is(.settings-field, .settings-table-wrap) {
+
+    margin-top: 0;
+
+}
+
+.settings-page .settings-section > .review-group-title {
+
+    line-height: 24px;
+
+}
+
+.settings-page .settings-section > :last-child:not(.review-group-title) {
+
+    margin-bottom: var(--gap-12);
+
+}
+
+/* (On a wider screen a setting's words stand 12px in from the sheet's edge, as a table's first cell's.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .settings-page .settings-section > .settings-field {
+
+        padding-inline: var(--gap-12);
+
+    }
+
+}
+
+/* (A table's row name -- a stage, an asset group -- is a label, as a setting's: the field label's colour.) */
+.settings-page .settings-assets-table tbody tr:not(.settings-assets-category) > th {
+
+    color: var(--label-color);
 
 }
