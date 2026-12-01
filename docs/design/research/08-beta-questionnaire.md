@@ -130,7 +130,8 @@ No business planning app publishes its feedback questionnaire. LivePlan asks gui
 The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be answered by the app options, could be skipped. Avoid repeating"; 13:29: "by completing a system, the app should appear a message with Congratulations ... the related question at the congratulations message", "You have create by far too many open questions", and that the Systems are answered in order from Identity, each built on the one before; 13:47: "The user could not answer questions of parts that he has not completed. Also, questions should be split regarding before and after using the app"):
 
 - **A question appears only when it can be answered:** before using the app, about the person; during, about a System just completed; after, about the experience and the documents.
-- **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened are filled in from the Organisation and shown on the last screen, where they can be corrected.
+- **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened are filled in from the Organisation and shown on the last screen, where they can be corrected. They show where TILES is used (which country to support or market in first), who uses it (so the marketing speaks to them) and where people stop (what to fix first).
+- **Every question names the decision it helps the owner make** (owner, 2026-12-01 14:36 UTC+2: "for each question that you do, I want to know how this question would help me"): the column "How it helps".
 - **One open question in all**, optional.
 - **The person may not be the business's owner** (an adviser, a mentor, a teacher, a student).
 
@@ -138,32 +139,32 @@ The owner's review of 2026-12-01 set the rules (11:48: "Questions that could be 
 
 **Moment 1, before: at the first visit, after the welcome (Research 18).** Heading "Before you start", the line "Three quick questions about you.", then three choices; "Later" keeps them for the Handbook tab.
 
-| # | Question | Control | Options | Was |
-|---|---|---|---|---|
-| 32 | Who is this plan for? | Radio choice | My own business · Someone else's business (I advise, mentor or teach) · A course or practice | new |
-| 7 | Have you written a business plan before? | Radio choice | This is my first · Once · More than once | 7 |
-| 31 | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business adviser or course · A search engine · An app store · An online community · Somewhere else | new |
+| # | Question | Control | Options | Was | How it helps |
+|---|---|---|---|---|---|
+| 32 | Who is this plan for? | Radio choice | My own business · Someone else's business (I advise, mentor or teach) · A course or practice | new | Shows whether advisers, mentors and teachers use TILES: if so, offer it to courses and support services (marketing plan, channel 6) and, later, tools for one person helping several businesses |
+| 7 | Have you written a business plan before? | Radio choice | This is my first · Once · More than once | 7 | Shows whether TILES serves first-timers: if most are, invest in explanations and examples first and say "your first business plan" in the store and in posts |
+| 31 | How did you hear about TILES? | Radio choice | LinkedIn · A friend or colleague · A business adviser or course · A search engine · An app store · An online community · Somewhere else | new | Shows which marketing channel brings people, so time goes where it works (marketing plan, section 6) |
 
 **Moment 2, during: when a System is completed (all its pages defined).** The congratulations message, heading "Identity is complete" and the line "Well done. Two quick questions about this part.", carries two ratings about that System only, and "Later". Asked four times at most, once for each System, in the app's order: Identity, Brand, Business, Strategy. A System not completed is never asked about.
 
-| # | Question | Control | Scale | Was |
-|---|---|---|---|---|
-| 11 | How clear were the questions? | Rating | 1 Unclear to 5 Very clear | 11 |
-| 35 | How sure do you feel about your answers? | Rating | 1 Unsure to 5 Very sure | new |
+| # | Question | Control | Scale | Was | How it helps |
+|---|---|---|---|---|---|
+| 11 | How clear were the questions? | Rating | 1 Unclear to 5 Very clear | 11 | Points to the System whose questions to rewrite first |
+| 35 | How sure do you feel about your answers? | Rating | 1 Unsure to 5 Very sure | new | Clear words can still leave a founder unsure what to answer: a low score shows where to add examples or better "i" texts |
 
 **Moment 3, after: when a Business or Financial Document is first exported, or from the Handbook tab once a document has been opened.** Heading "About using TILES", the line "A few questions before your download. Your answers shape what comes next." It shows the ratings already given and the facts filled in from the plan.
 
-| # | Question | Control | Options or scale | Was |
-|---|---|---|---|---|
-| 1 | I agree that TILES can use my answers, and the details from my plan shown below, to improve the app. | Tick | | 1 |
-| 16 | How ready to share is each document you opened? | Rating group, one row for each document opened | 1 Needs work to 5 Ready to send | 15, 16 |
-| 28 | How much do you agree? "TILES has what I need to plan my business." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite's two statements in plain words; replaces 8 and 27) |
-| 33 | And these? "I felt in control of my plan." "I felt calm while working on it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new |
-| 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (the Sean Ellis question, its standard words kept so the result compares with other products; replaces 25) |
-| 22 | Which would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | 22 |
-| 24 | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, a one-off payment · For some features only · No | 24 |
-| 26 | Anything else you'd like to tell us, or a tool you'd like added? (**optional**) | Short text | | 14, 26 |
-| 2 | You can contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 |
+| # | Question | Control | Options or scale | Was | How it helps |
+|---|---|---|---|---|---|
+| 1 | I agree that TILES can use my answers, and the details from my plan shown below, to improve the app. | Tick | | 1 | Required by law before any answer is kept |
+| 16 | How ready to share is each document you opened? | Rating group, one row for each document opened | 1 Needs work to 5 Ready to send | 15, 16 | Shows which document to improve first, and tests the store text's promise of documents to share |
+| 28 | How much do you agree? "TILES has what I need to plan my business." "TILES is easy to use." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new (UMUX-Lite's two statements in plain words; replaces 8 and 27) | A usability score to compare from release to release, so changes are seen to help |
+| 33 | And these? "I felt in control of my plan." "I felt calm while working on it." | Rating group, two rows | 1 Strongly disagree to 5 Strongly agree | new | Tests the main promise of a calm app that does not wear people out: strong scores become a marketing message, weak ones design work |
+| 30 | How would you feel if you could no longer use TILES? | Radio choice | Very disappointed · Somewhat disappointed · Not disappointed | new (the Sean Ellis question, its standard words kept so the result compares with other products; replaces 25) | The clearest sign that people need TILES: 40% or more "very disappointed" means invest and promote; fewer means improve first; their other answers show the best audience |
+| 22 | Which would help you most? Choose up to three. | Ticks, three at most | An AI assistant that suggests and checks answers · Working on a plan with your team · Saving to the cloud · Templates for your industry · A one-page summary · A pitch deck · TILES in your language · Answering by voice · A link to your accounting software | 22 | Orders the future features (Guide 3) by what users want |
+| 24 | Would you pay for TILES? | Radio choice | Yes, monthly · Yes, a one-off payment · For some features only · No | 24 | Chooses the price model after the Beta: monthly, one-off or by feature |
+| 26 | Anything else you'd like to tell us, or a tool you'd like added? (**optional**) | Short text | | 14, 26 | Catches what no question names, and gives words for testimonials, used with consent |
+| 2 | You can contact me about my answers. (**optional**, opens the email box) | Tick and email | | 2 | People to interview, Beta testers for Google Play, quotes for the website |
 
 **In all:** 3 questions before, 2 for each System completed, 9 after (2 of them optional); one open question.
 
