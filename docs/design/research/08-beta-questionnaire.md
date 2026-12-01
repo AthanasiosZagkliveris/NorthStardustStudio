@@ -1,6 +1,6 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **proposal**, written 2026-11-21, rewritten 2026-12-01. The 22 questions TILES asks its Beta founders, in three moments: before using the app, as each System is completed, and at the first document. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. Asked by the owner on 2026-11-21 00:56 UTC+2 ("Create a questionnaire proposal for the app to the users as part of the Beta version") and reviewed on 2026-12-01. **[D]** The owner approves these questions before they replace the list the app asks today (an earlier list of 26, kept in this document's history).
+Status: **proposal**, written 2026-12-01. The 22 questions TILES asks its Beta founders, in three moments: before using the app, as each System is completed, and at the first document. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. **[D]** The owner approves the questions before they are built.
 
 **Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 3 questions before, 2 or 3 as each System is completed, 10 at the first document; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
 
@@ -17,7 +17,7 @@ Status: **proposal**, written 2026-11-21, rewritten 2026-12-01. The 22 questions
 
 ## 1. The questions
 
-The rules (owner, 2026-12-01: 11:48 "Questions that could be answered by the app options, could be skipped. Avoid repeating"; 13:29 the congratulations message at each System completed, and "You have create by far too many open questions"; 13:47 "The user could not answer questions of parts that he has not completed. Also, questions should be split regarding before and after using the app"; 14:36 "for each question that you do, I want to know how this question would help me"; 15:14 "the right tailored questions for each system"):
+The rules:
 
 - **A question appears only when it can be answered:** before using the app, about the person; as a System is completed, about that System; at the first document, about the experience and the documents.
 - **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened come from the plan and are shown on the last screen, where they can be corrected.
@@ -98,8 +98,8 @@ When a Business or Financial Document is first exported, or from the Handbook ta
 
 ## 3. The wording and the download point
 
-- **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: the two UMUX-Lite statements in plain words, the Sean Ellis question in its standard words so its result compares with other products, short option labels (owner, 2026-12-01 14:21 UTC+2: "use human voice, be simple, concise, check the wording on similar questions. Adjust the style to the app's").
-- **The download point stays as built** (section 8.2): moment 3 opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. The documents are written from what is answered so far, and moment 3 rates only the documents opened, so every question asked can be answered.
+- **The wording** follows the app's voice (the standard, section 3: affirmative, natural, UK English, sentence case) and the usual words of such questions: the two UMUX-Lite statements in plain words, the Sean Ellis question in its standard words so its result compares with other products, short option labels.
+- **The download point** (section 8.2): moment 3 opens when a Business or Financial Document is first exported; the Organisation's own Export stays open. The documents are written from what is answered so far, and moment 3 rates only the documents opened, so every question asked can be answered.
 
 ## 4. The "i" of each question
 
@@ -149,7 +149,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | **The price** | 19, 20 | The answer chosen most by those very disappointed in 17 | The price model after the Beta |
 | **The marketing** | 1, 2, 3 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`marketing/01-marketing-plan.md`, section 6) |
 
-**How time is measured** (owner, 2026-12-01 15:06 UTC+2: "Every system has different content. Business System is much bigger ... I cannot be sure if the app user was working only on the app, or had breaks, or multitasking"):
+**How time is measured:**
 
 - **Active time only:** the app counts time while TILES is on screen and the person has typed, pressed or scrolled within the last minute; a break, another tab or a call stops the count. Work in another window at the same time cannot be told apart entirely, so time stays a weak sign.
 - **Per page answered:** each System's active time is divided by its pages answered, since the Business System holds far more than Brand or Strategy.
@@ -195,7 +195,7 @@ No business planning app publishes its feedback questionnaire. LivePlan asks gui
 
 ## 8. How it is built
 
-Built on 2026-11-27 (Batch 4a; owner, 21:45 UTC+2: "Beta questionnaire will change, but you can start and build a base"). The app asks an earlier list today; the questions of section 1 replace it once the owner approves them **[D]**. **Every question is one entry in one list**, and the screen, the checks and the sending are built from the list, so the change is in the list and where each moment opens (section 2).
+**Every question is one entry in one list**, and the screen, the checks and the sending are built from the list.
 
 ### 8.1 The list (`src/data/betaQuestionnaire.ts`)
 
@@ -207,12 +207,12 @@ Built on 2026-11-27 (Batch 4a; owner, 21:45 UTC+2: "Beta questionnaire will chan
   - `scale`: 1 to 5 (`RatingScale`), its two ends named, or a group of rows (`RatingScaleGroup`);
   - `text`: a short answer (`TextField`).
 - **When** it is asked: the moment of section 1, from the founder's own Organisations; nothing is asked twice.
-- **Required:** every question (owner, 2026-11-27 20:06 UTC+2: "every question should be answered"), **except** the comment (21) and the permission to contact with its email (22): consent to contact must be freely given (GDPR, Research 11, section 1).
+- **Required:** every question, **except** the comment (21) and the permission to contact with its email (22): consent to contact must be freely given (GDPR, Research 11, section 1).
 
 ### 8.2 Where it opens
 
-- The **Workbook's Business Documents and Financial Documents** show every document, with their Export button; until the questionnaire is sent, a format chosen in Export (PDF, Markdown, CSV) opens it. Organisation **Export** on the Organisations screen stays open (owner, 2026-11-27).
-- Today the questionnaire is **a section of the Workbook**, "Beta Questionnaire", after the Financial Documents (`components/workbook/BetaQuestionnaire.tsx`); answers save as they are given, so it can be left and resumed. With these questions it moves to the Handbook tab and the messages of section 2.
+- The **Workbook's Business Documents and Financial Documents** show every document, with their Export button; until the questionnaire is sent, a format chosen in Export (PDF, Markdown, CSV) opens it. Organisation **Export** on the Organisations screen stays open.
+- Moments 1 and 2 open as the messages of section 2; all three moments sit in the Handbook tab, where answers save as they are given, so it can be left and resumed.
 - Only in the **Foundation edition during the Beta**: `data/edition.ts` `BETA_QUESTIONNAIRE_ON`, on with `VITE_BETA=on` beside `VITE_EDITION=foundation` in the Cloudflare Pages project (8.4, step 4); left off, nothing is locked, and it is off for Version 1. The owner's full app never locks.
 
 ### 8.3 Sending, offline first
@@ -221,7 +221,7 @@ Built on 2026-11-27 (Batch 4a; owner, 21:45 UTC+2: "Beta questionnaire will chan
 - Offline: "Saved. It will be sent when you are back online"; the app sends it on its own when the connection returns (the `online` event, and at the next start), then unlocks.
 - Nothing else leaves the device: not the Organisations, not the documents. The privacy policy's Tiles section says what is sent, why, how long it is kept, and the right to delete it; it is updated before the time summary (section 5) is sent.
 
-### 8.4 What the owner sets up in Cloudflare (done)
+### 8.4 Cloudflare (set up)
 
 1. **Storage & databases › D1 › Create**: `tiles-beta`, in the EU location.
 2. **Turnstile › Add widget** for app.northstardust.studio: its site key (public, in the app) and secret key (a secret of the Pages project).
@@ -230,7 +230,7 @@ Built on 2026-11-27 (Batch 4a; owner, 21:45 UTC+2: "Beta questionnaire will chan
 
 What is built: the list, the screen, the lock, the waiting and sending on the device (`services/BetaQuestionnaireService.ts`), the receiver (`functions/api/beta.js`: one row per questionnaire in a table `answers`; the email kept only with its permission; a Turnstile token required) and the human check (`services/TurnstileService.ts`: a fresh token as the answers go, the widget out of sight unless Cloudflare needs a press; `challenges.cloudflare.com` allowed in `public/_headers`).
 
-### 8.5 Build order for these questions
+### 8.5 Build order
 
 1. The list of section 1 and its tests (every number unique; every required question has its kind's answer shape); `BETA_QUESTIONNAIRE_VERSION` 2.
 2. Moments 1 and 2: the confirmation messages (section 2) and the Handbook tab.
