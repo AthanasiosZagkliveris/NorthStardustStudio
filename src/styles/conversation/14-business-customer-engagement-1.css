@@ -1767,3 +1767,30 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
 }
+
+/* (A STAGE'S PARTS WITH THE BAND LINE BETWEEN THEM ON AN UPRIGHT PHONE (owner, 2026-12-01 22:01 UTC+2, round 24: "Place lines"): its name, its Goals and its
+   Approach one under the other, the light band line from side to side of the band in the middle of the 12px between them.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
+
+        position: relative;
+
+    }
+
+    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label::before {
+
+        content: "";
+
+        position: absolute;
+        top: calc(-1 * var(--gap-12) / 2);
+        left: calc(-1 * var(--gap-12));
+        right: calc(-1 * var(--gap-12));
+
+        height: 1px;
+
+        background: var(--band-divider);
+
+    }
+
+}
