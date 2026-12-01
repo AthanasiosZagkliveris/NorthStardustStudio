@@ -168,7 +168,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | **Reading and access** | E6 | An average under 3.5 on a row | The row that is low: the wording (Understanding), the contrast and colours, the text sizes, the reading modes, or the length of a session (After a session); checked against WCAG 2.2 AA |
 | **The tools** | E3, and the tools opened from the summary of use | A tool used by few, or rated under 3.5 | Show it in the welcome (Research 18), or improve it |
 | **Is TILES needed** | E7 | Fewer than 40% rating 5 (with at least 30 answers) | What those rating 5 value most (E2) is what to strengthen; their profile (B1, B2, the plan's details) is the audience to market to |
-| **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan | What that alternative does better, read in the own ideas (E4); for first-timers, explanations and examples first |
+| **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan. B2.1's 1-to-10 experience of an "Other" app is read on its own (its median, with the app's monthly price), never averaged with E8's 1-to-5 | What that alternative does better, read in the own ideas (E4); for first-timers, explanations and examples first; an "Other" app named often joins the comparison of the pricing strategy |
 | **What it is worth** | E9 | The median amount, above all of those rating 5 in E7; the amount most founders still accept | The price range for the pricing strategy |
 | **The marketing** | B1, B2, B3 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`marketing/01-marketing-plan.md`, section 6) |
 
@@ -258,7 +258,7 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
 - **When** it is asked: the part of section 1, from the founder's own Organisations; nothing is asked twice.
 - **Per device or per Organisation:** the beginning (B1 to B3) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked at the first export, and the facts from the plan are the facts of the Organisation being exported. An adviser with several client plans on one device answers each part once.
 - **Ticks keep their order:** for E4 the answer records the order in which the ticks were made, so the report can tell a first choice from a third; the screen shows nothing more.
-- **The price** of E9 is a slider in the Organisation's currency; the answer keeps the amount and the currency's code, and the report converts each to pounds at the month's rate to read them on one scale. The app has no slider yet: it is a new control, built in the app's style (Interface 1) **[D]**.
+- **The price** of E9 keeps the amount and the currency's code; the report converts each to pounds at the month's rate to read them on one scale.
 - **Required:** every question, **except** the own idea (E4) and the permission to contact with its email (E11): consent to contact must be freely given (GDPR, Research 11, section 1).
 
 ### 8.2 Where it opens
