@@ -2,7 +2,7 @@
 
 Status: **proposal**, written 2026-12-01. What the business planning apps closest to TILES charge and how, who they serve and how popular they are, TILES compared, the pricing options for Version 1 and the one recommended, and how the Beta questionnaire tests it. Asked by the owner on 2026-12-01 (15:03 UTC+2): "Do online research regarding other similar apps ... check their prices and charging system, popularity (sales), and target audience, and features. After that, we need to compare with mine, and figure out a pricing strategy." TILES is free during the Beta (the Terms of Use). Revised the same day (owner, 15:08 UTC+2, on "The business documents are not the core service but an output!"): the price now follows the service, not the export.
 
-Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the competitors and TILES's advantages), Research 8, sections 1 and 4 (the questionnaire's price questions and their "i"), `proposals/apps-on-every-system.md` (the stores).
+Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the competitors and TILES's advantages), Research 8, section 1 (the questionnaire's question on what the plan is worth), `proposals/apps-on-every-system.md` (the stores).
 
 ## Contents
 
@@ -81,14 +81,13 @@ Prices in US dollars, as listed in 2026; sources disagree often, and several sit
 
 ## 6. Testing it in the Beta
 
-The Beta asks two targeted questions about price (Research 8, section 1, questions 19 and 20), the first a choice of model, the second a price ladder (the Gabor-Granger method in its simplest form [8]):
+The Beta asks what the plan is worth to the founder, at the end of moment 3, once the founder has weighed what TILES did for them, what more it could do, how it felt and how it compares (Research 8, section 1, question 25):
 
 | # | Question | Control | Options | How it helps |
 |---|---|---|---|---|
-| 19 | After the Beta, how would you prefer to pay for TILES? | Radio choice | One payment, and it's mine · A monthly subscription · A price for each plan · Only while it's free | Tests the recommended model against the others |
-| 20 | What one-off price would feel fair for the full app, after the free start? (shown unless "Only while it's free" was chosen) | Radio choice | £15 · £29 · £39 · £49 · £79 or more | Sets the price where most founders still say yes |
+| 25 | How much would the plan TILES helped you write be worth to you? | Radio choice | Under £20 · £20 to £49 · £50 to £99 · £100 to £199 · £200 or more | The value founders place on the result; it sets the price range for this strategy |
 
-Read together with question 17 (how disappointed without TILES): the price chosen by those who would be very disappointed is the one to set. Question 1 (who the plan is for) shows how many advisers and teachers there are, and so when the licence (E) is worth building.
+Read together with question 22 (how disappointed without TILES): the range chosen by those who would be very disappointed is the one to price within. Question 1 (who the plan is for) shows how many advisers and teachers there are, and so when the licence (E) is worth building.
 
 ## 7. Decisions for the owner
 
