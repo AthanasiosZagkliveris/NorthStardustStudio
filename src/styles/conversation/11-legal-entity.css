@@ -1792,6 +1792,16 @@
 
     /* (A titled section keeps the shared double rule over its band on a phone too, as on the desktop (owner, 2026-11-29 16:50 UTC+2, phone round 11: "Check
        how the section's bands should look like (double lines)"); round 8's one line is not kept.) */
+    /* (A segment box's title band -- the Segment Description's PURCHASING POWER & BEHAVIOUR, standing under the column above -- is a titled section: its
+       double line, not one band line (owner, 2026-12-02: "no gap and no double line").) */
+    :root .legal-entity-grid-organization.legal-entity-audience > .legal-entity-field + .legal-entity-field > .business-segment-box:first-child > .legal-entity-org-section:first-child {
+
+        border-top: 4px double var(--line-rule);
+
+        background-clip: padding-box;
+
+    }
+
 
     /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
     .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {

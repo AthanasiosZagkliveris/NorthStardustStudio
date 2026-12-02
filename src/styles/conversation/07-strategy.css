@@ -716,9 +716,25 @@
 
     }
 
+    /* (THE THEME'S TITLE AS EVERY LAYER'S TITLE (owner, 2026-12-02, his phone's Theme card: "THEME" in small capitals with the Back's arrow against it): its word
+       12px after the arrow (the arrow 23px wide, round 14), at the layer title's size, weight, tracking and ink, in its own case -- the Strategic Period's
+       title beside its Back. checkPhoneRhythm, "a layer's title 12px after its Back".) */
     :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind {
 
-        margin-left: calc(12px + var(--gap-12));
+        margin-left: calc(23px + var(--gap-12));
+
+    }
+
+    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind .strategy-head-kind-name {
+
+        font-size: var(--font-h2);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        line-height: 28px;
+
+        text-transform: none;
+
+        color: var(--title-ink);
 
     }
 

@@ -1633,6 +1633,18 @@
 
 }
 
+/* (THE DOUBLE LINE OVER A SECTION BAND IN A CARD OF BANDS (owner, 2026-12-02, his phone's Segment Description: the 1 to 5 row ran into PURCHASING POWER &
+   BEHAVIOUR "with no gap and no double line"; the layout rules' section band: "a coloured band with a double line before it, the bottom line attached to the
+   band"): a section band under another band starts with the shared double rule, 1px, 2px of the card's ground, 1px. Every screen. checkPhoneRhythm, "a section
+   band has its double line".) */
+.legal-entity-org-section + .legal-entity-org-section.business-section-band{
+
+    border-top:4px double var(--line-rule);
+
+    background-clip:padding-box;
+
+}
+
 .legal-entity-org-section.business-section-band + .legal-entity-org-section > .business-offering-field > :is(.business-foundation-label-info, .field-label, .business-foundation-label){
 
     display:none;
