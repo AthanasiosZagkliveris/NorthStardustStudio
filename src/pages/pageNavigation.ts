@@ -1,6 +1,6 @@
 /*
     THE PAGE MOVES (Conversation.tsx): Start Interview, a page named on the opening screen, Next and Previous (which step over a companion
-    section), the page rail's jump and the way back to the Introduction; each first writes the Process Library's changes into the Operational
+    section), and the page rail's jump; each first writes the Process Library's changes into the Operational
     Log, then saves, redraws and returns to the top. Next on the last page opens the export (the empty answers, or Export Options). Moved out
     of Conversation.tsx as they were (2026-11-11, the owner: "optimise the app and the folders"): a plain function, since they keep nothing
     of their own; Conversation.tsx calls pageNavigation on every draw. Conversation.test.tsx turns the pages.
@@ -194,18 +194,6 @@ export function pageNavigation({ session, organizationId, system, persistAndRedr
 
     }
 
-    function goToIntroduction() {
-
-        if (!session) {
-            return;
-        }
-
-        session.viewIntroduction();
-        persistAndRedraw(session);
-        scrollToTop();
-
-    }
-
-    return { startInterview, startInterviewAt, nextSection, previousSection, goToPage, goToIntroduction };
+    return { startInterview, startInterviewAt, nextSection, previousSection, goToPage };
 
 }

@@ -3367,31 +3367,26 @@ Each heading is a change to how answers are saved; the tests check that an older
 
 ### src/pages/ (10 files, 115 tests)
 
-#### Conversation.test.tsx (21): the interview screen
+#### Conversation.test.tsx (16): the interview screen
 
 - **Conversation Escape** (3)
   - closes the Strategy confirmation and stays on the page
   - offers Focus on an interview page only, and in focus mode leaves it before leaving the page, after a dialog has closed
   - goes Back to the current System's capability after a cross-System jump
-- **Conversation records the last place worked** (10)
+- **Conversation records the last place worked** (9)
   - records the System and page once the interview shows, and the card a field is focused in
   - has no Sections rail on a page of tiles; the tile carries the column
   - draws Founders & Ownership and Registrations & Expenses on Definition, each saved in the Legal Entity's answer as before (owner, 2026-11-09 and 2026-11-20)
   - draws Purpose as three pair tiles, Mission & Vision saved in Definition under its own keys (Questions 9)
-  - turns the page with the arrows above the rails and with ← / →, back to the Introduction from the first page
+  - turns the page with the arrows above the rails and with ← / →, no further back than the first page
   - keeps the page while typing: ← in a box of the Identity System's one page stays there
-  - lists the Introduction first on the Pages rail, unnumbered and with no status, and opens it from there
-  - starts the interview at its first page, whichever page was last open
+  - lists the pages alone on the Pages rail, and opens a System never opened at its first page
   - opens the interview itself, at the page, when continued
   - opens the Identity System's one page when continued at the Legal Entity
-- **A System's opening screen** (7)
-  - shows a Foundation System's guiding question and pages, with no thinking time or uses from earlier
-  - names each page in bold in the introduction, without repeating the question
-  - opens the interview at a page named under What it covers
-  - offers Start Interview under the content as one arrow-shaped button, with no separate arrow; → starts it too
-  - is titled as a page is: the System, then the separator and Introduction in the page-title weight
-  - asks the Identity System's guiding question
-  - shows only what another System's content has
+- **What a System does: the title's drop-down (owner, 2026-12-02 10:27 UTC+2, in place of the Introduction page)** (3)
+  - opens at the page, titled with the System's name, with no Introduction and no Start Interview
+  - drops what the System does from the arrow beside its name: its guiding question, then its purpose and its parts, the parts in bold
+  - closes it with Escape, staying on the page, and with a press outside it
 - **3. Infrastructure & Capability folds its guidance per title** (1)
   - has no Hide Help button: each column title has its own arrow, the guidance hidden to begin with; other pages keep their button
 

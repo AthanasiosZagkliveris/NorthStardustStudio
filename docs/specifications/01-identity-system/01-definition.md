@@ -60,7 +60,7 @@ The questions behind the tiles are in `src/assets/system-questions/01_IdentitySy
   - **Founders & Ownership:** the founders' names with bullets, each a link to that founder's card in the dialog (a one-owner form: no links).
   - **Mission & Vision** (in Purpose): the Mission's lines, a divider line, the Vision's.
 - **At the narrow width** (768px, the smallest the app supports) the chapters stack, one to a row, below a window of 1200px, as on every page (layout rules, section 23; owner, 2026-11-20 15:35 UTC+2); the tiles keep their grid.
-- **The page's own controls** stand in the header: Reading mode (Auto), Focus, Search (Ctrl+K), Notes, Review (with the number of items), Global Settings, and the organisation's name; the lower left has Back. The **Pages rail** (a navigation named "Pages": Introduction, 1. Identity System) moves between the Introduction and the page; its previous arrow opens the Introduction (the System's one page is its last, so no next arrow stands there).
+- **The page's own controls** stand in the header: Reading mode (Auto), Focus, Search (Ctrl+K), Notes, Review (with the number of items), Global Settings, and the organisation's name; the lower left has Back. The System is one page, so it has no Pages rail and no page arrows; the arrow beside its name on the page title opens what the System does (owner, 2026-12-02: no Introduction page).
 
 ## 3. How a tile opens, moves and closes
 

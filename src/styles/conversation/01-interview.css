@@ -300,28 +300,10 @@
    the same --space-field above what it leads: the gap under the
    question is the gap under the title, and the rows hold the same
    rhythm on both sides. */
-.intro-layout{
-
-    --intro-lead-line:calc(var(--font-h3) * 1.35);
-
-    display:grid;
-
-    grid-template-columns:minmax(0, 60ch);
-    grid-template-areas:
-        "question"
-        "text"
-        "covers"
-        "facts";
-
-}
 
 .intro-guiding-question{ grid-area:question; }
 
-.intro-text{ grid-area:text; min-width:0; }
-
 .intro-covers-label{ grid-area:covers; }
-
-.intro-facts{ grid-area:facts; }
 
 /* Under the text on a narrow screen, the facts start a group gap
    below it. */
@@ -333,30 +315,10 @@
 
 @media (min-width: 1100px){
 
-    .intro-layout{
-
-        /* Two equal columns, so the rule between them (::before) is
-           at the exact middle of the page, with the same 32px to
-           each column and the same outer margins. */
-        grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas:
-            "question covers"
-            "text facts";
-        column-gap:64px;
-
-    }
-
     .intro-guiding-question,
     .intro-covers-label{
 
         align-self:last baseline;
-
-    }
-
-    .intro-text,
-    .intro-facts{
-
-        align-self:first baseline;
 
     }
 
@@ -370,23 +332,6 @@
        tall as the taller column: drawn by the layout itself, down
        the whole of the second column, rather than by the facts' own
        box (which ends where they do). */
-    .intro-layout::before{
-
-        content:"";
-
-        grid-column:2;
-        grid-row:1 / -1;
-
-        justify-self:start;
-        align-self:stretch;
-
-        /* In the middle of the 64px gap: half of it, less half the
-           1px rule. */
-        margin-left:-32.5px;
-
-        border-left:1px solid var(--line-divider);
-
-    }
 
 }
 
@@ -417,17 +362,6 @@
 /* What it covers, what it uses from earlier, and the thinking time:
    the caption title (global.css) over body text; one gap between a
    title and what it names, a larger one between the groups. */
-.intro-facts{
-
-    display:flex;
-    flex-direction:column;
-    gap:calc(2 * var(--space-field));
-
-    min-width:0;
-
-    margin:0;
-
-}
 
 .intro-fact-label{
 
@@ -439,41 +373,14 @@
 
 }
 
-.intro-fact-text{
-
-    margin:0;
-
-    font-size:var(--font-body);
-    line-height:var(--body-line);
-
-    color:var(--text-soft);
-
-}
-
-.intro-fact-line{
-
-    margin:0;
-
-}
-
 /* "You can stop at any time; everything is saved." -- a line of
    its own under the thinking time, quieter than it. */
-.intro-fact-note{
-
-    color:var(--text-subtle);
-
-}
 
 /* The System's pages, as the Pages rail names them, in the app's
    shown-not-asked numbered list (.numbered-list-static,
    numbered-list.css): its right-aligned number column, its text
    indent and its --space-row between lines. Each opens the
    interview at that page. */
-.intro-fact-text > .numbered-list-static{
-
-    margin-top:var(--space-label);
-
-}
 
 .intro-page-link{
 
@@ -605,30 +512,8 @@
    next-page arrow beside it (.page-arrow, global.css).
 ========================================================== */
 
-.intro-start{
-
-    grid-column:1 / -1;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    margin-top:48px;
-
-}
-
 /* (THE SAME ROOM ABOVE AND BELOW IT ON A PHONE (owner, 2026-11-27 23:4x UTC+2, phone round 4, point 6): the page ends 12px above the footer's band, so the button
    keeps 24px above it and 24px below -- its own 12px and the page's.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
-
-    .intro-start{
-
-        margin-top:var(--gap-24);
-        margin-bottom:var(--space-card);
-
-    }
-
-}
 
 /* START INTERVIEW, ONE SHAPE: a cell whose left side keeps the app's
    corner radius and whose right side tapers to a point -- the whole
