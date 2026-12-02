@@ -48,13 +48,13 @@ Each card ends by asking the founder to try the part or explore what it opens (o
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
 | 1 | The header's Menu | Menu | Here: your Calendar and the reading modes. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own words on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it with its ◀. | the Calendar closes |
-| 3 | The Menu, then its Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Open the Menu and try one. | a reading mode is chosen |
-| 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, read a tab, then close it. | the Handbook closes |
-| 5 | The name box at the top of the page | Your name | Write your name. | they leave the box, with a name or without |
-| 6 | The first Organisation's name | Your first business | Each business is an Organisation. Name this one. | they leave the name |
-| 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Press Add. | a second Organisation appears |
-| 8 | The new Organisation's x | Removing a business | Rest the pointer on an icon to read its name. Press this x, then confirm, to remove the business. | it is removed |
+| 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own entries on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it with its ◀. | the Calendar closes |
+| 3 | The Menu, then its Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Open the Menu and choose one. | a reading mode is chosen |
+| 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, choose a tab, then close it. | the Handbook closes |
+| 5 | The name box at the top of the page | Your name | Type your name. | they leave the box, with a name or without |
+| 6 | The first Organisation's name | Your first business | Each business is an Organisation. Type a name for this one. | they leave the name |
+| 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Click Add. | a second Organisation appears |
+| 8 | The new Organisation's x | Removing a business | Hover over an icon to see its name. Click this x, then confirm, to remove the business. | it is removed |
 | 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans. Explore them and try anything: changes reset the next time TILES opens, and Reload resets them now. Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
@@ -64,19 +64,19 @@ It follows the Organisations tour inside Lumen & Loom Studio, in the same order:
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
 | 1 | The header's Menu | Menu | Here: Search, Notes, this business's Calendar, Settings and the reading modes. Focus joins them on the Business pages. Open the Menu. | the Menu opens |
-| 2 | The Menu's Search | Search | Pages, fields, glossary terms and every answer; Ctrl+K opens it too. Press Search, type a word, then close it. | Search closes |
-| 3 | The Menu, then its Notes | Notes | Your notes, in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar. Open the Menu, then Notes; press Add note, write one, then close them. | the Notes panel closes |
-| 4 | The Menu, then its Calendar | This business's Calendar | Every date its cards hold, by day. Open the Menu, then Calendar; press a day, then close it with its ◀. | the Calendar closes |
+| 2 | The Menu's Search | Search | Pages, fields, glossary terms and every answer; Ctrl+K opens it too. Click Search, type a word, then close it. | Search closes |
+| 3 | The Menu, then its Notes | Notes | Your notes, in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar. Open the Menu, then Notes; click Add note, type a note, then close the panel. | the Notes panel closes |
+| 4 | The Menu, then its Calendar | This business's Calendar | Every date its cards hold, by day. Open the Menu, then Calendar; click a day, then close it with its ◀. | the Calendar closes |
 | 5 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
-| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Press Foundation. | the Foundation page opens |
-| 7 | The ▷ beside the title FOUNDATION | Folded help | A ▷ beside a title unfolds what it means. Press it, then press it again to fold it. | the help folds again |
-| 8 | The Identity tile; Saved in the header | The Systems | Answer one card at a time; Saved confirms each edit, and changes last until TILES closes. Open Identity and try an answer. | Identity opens; the tour is over |
+| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Click Foundation. | the Foundation page opens |
+| 7 | The ▷ beside the title FOUNDATION | Folded help | A ▷ beside a title unfolds what it means. Click it, then click it again to fold it. | the help folds again |
+| 8 | The Identity tile; Saved in the header | The Systems | Answer one card at a time; Saved confirms each edit, and changes last until TILES closes. Open Identity and answer a question. | Identity opens; the tour is over |
 
-In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 reads "Answer one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
+In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 reads "Answer one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
 
 ## 6. On the spot, outside the tours
 
-- **The first tile's hint**, once, above its first question: "Choose the options that fit, or write your own. The **i** explains each question." It goes with the first answer. The **i** is named here, where the first ones stand; the tooltips are named at the x (section 4, stop 8) and the folded help at the ▷ (section 5, stop 7).
+- **The first tile's hint**, once, above its first question: "Choose the options that fit, or type your own. The **i** explains each question." It goes with the first answer. The **i** is named here, where the first ones stand; the tooltips are named at the x (section 4, stop 8) and the folded help at the ▷ (section 5, stop 7).
 - **The first document's line**, once: "These are written from your answers and change when an answer changes."
 
 ## 7. The examples
@@ -91,12 +91,12 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 - **The highlight:** the stop's element keeps its place and its look, inside the app's focus halo. The rest of the screen, the header included, lies under the dialogs' shade (35%).
 - **The tour card:** the app's drop-down card, as a chapter's help drops (title-arrow.css): round corners, the soft menu shadow, 12px inside, in the default colours.
-  - On a laptop or tablet it is up to 320px wide and stands 12px from the highlighted part, on the side with room. A part in the header (the Menu, the Handbook, the Workbook) has its card under the header and to the left of the place its list opens in, so the header's other buttons and every option the part opens stay in view (owner, 2026-12-02 21:42 UTC+2: "avoid to hide the rest of the card's listed options (menu, handbook, workbook)"). The Menu's own options (Search, Notes, Calendar, Appearance) have their card to the left of the open Menu. While a panel or page the part opened is open (the Handbook, the Workbook, Search, Notes, a Calendar), the card steps out of sight, and the next stop shows when it closes. Its 12px arrow points at the part.
+  - On a laptop or tablet it is up to 320px wide and stands 12px from the highlighted part. A part in the header (the Menu, the Handbook, the Workbook) has its card right under it, 12px below the halo, with the arrow at the part (owner, 2026-12-02 22:31 UTC+2: the card stood too far from the button). Once the part opens, the card gives way to the next stop's card, beside the open list, or steps out of sight, so the header's other buttons and every option the part opens stay in view (owner, 21:42 UTC+2: "avoid to hide the rest of the card's listed options (menu, handbook, workbook)"). Any other part has its card on the first side, right, left, below or above, that has room and covers no other button, box or link (owner, 22:31 UTC+2, on Add: "the text message could be placed at the other side or below it"). The Menu's own options (Search, Notes, Calendar, Appearance) have their card to the left of the open Menu. While a panel or page the part opened is open (the Handbook, the Workbook, Search, Notes, a Calendar), the card steps out of sight, and the next stop shows when it closes. Its 12px arrow points at the part.
   - On a phone it takes the width less 16px each side and stands under the highlighted part, or above it when the room below is too small, with 12px clear between the tip of its arrow and the part's halo (owner, 21:40 and 21:41 UTC+2: "Just give more space between the text and the highlighted part", "like 12 px") (owner, 2026-12-02 21:40 UTC+2: "The description text under or above the highlighted part - on mobiles"). Its 12px arrow points at the part, and the part scrolls into view first.
 - **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 9" below in the muted ink. The card has no buttons: the highlighted part is the way on.
 - **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
 - **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape closes what is open, as it does everywhere in TILES (the Menu, a panel, a pop-up), and ends the tour when nothing is open (the one way out, for the keyboard and for anyone who has seen enough). While the tour runs, Escape never goes Back to the page before. The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
-- **Wording:** affirmative and in plain UK English. No stop repeats another's words or the introduction's.
+- **Wording:** affirmative and in plain UK English. The proper term for each action (owner, 22:31 UTC+2: "The user does not write but type!"): **type** in a box, **click** on a laptop and **tap** on a phone, **hover** to see a name, **choose** an option. No stop repeats another's words or the introduction's.
 
 ## 9. What changes in the app
 

@@ -938,7 +938,7 @@ describe("The first tile's hint (Interface 12, section 6)", () => {
 
         fireEvent.click(tileButton("Activities", infrastructureCard()));
         const hint = () => topDialog().querySelector(".first-time-hint");
-        expect(hint()?.textContent).toBe("Choose the options that fit, or write your own. The i explains each question.");
+        expect(hint()?.textContent).toBe("Choose the options that fit, or type your own. The i explains each question.");
         fireEvent.input(topDialog());
         expect(hint()).toBeNull();
 

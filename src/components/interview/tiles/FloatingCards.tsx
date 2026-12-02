@@ -619,7 +619,7 @@ export function TileDialog({
                 <div className="section-tile-dialog-body">
                     {firstHint && (
                         <div className="first-time-hint">
-                            <p className="business-foundation-empty">Choose the options that fit, or write your own. The <strong>i</strong> explains each question.</p>
+                            <p className="business-foundation-empty">Choose the options that fit, or type your own. The <strong>i</strong> explains each question.</p>
                         </div>
                     )}
                     <InnerBackContext.Provider value={innerContext.current}>
