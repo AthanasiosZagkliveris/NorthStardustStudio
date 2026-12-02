@@ -50,7 +50,7 @@ Each card ends by asking the founder to try the part or explore what it opens (o
 | 1 | The header's Menu | Menu | Here: your Calendar and the reading modes. Open the Menu. | the Menu opens |
 | 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own entries on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it with its ◀. | the Calendar closes |
 | 3 | The Menu, then its Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Open the Menu and choose one. | a reading mode is chosen |
-| 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, choose a tab, then close it. | the Handbook closes |
+| 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, turn a page with its arrows, then close it. | the Handbook closes |
 | 5 | The name box at the top of the page | Your name | Type your name. | they leave the box, with a name or without |
 | 6 | The first Organisation's name | Your first business | Each business is an Organisation. Type a name for this one. | they leave the name |
 | 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Click Add. | a second Organisation appears |
@@ -71,6 +71,8 @@ It follows the Organisations tour inside Lumen & Loom Studio, in the same order:
 | 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Click Foundation. | the Foundation page opens |
 | 7 | The ▷ beside the title FOUNDATION | Folded help | A ▷ beside a title unfolds what it means. Click it, then click it again to fold it. | the help folds again |
 | 8 | The Identity tile; Saved in the header | The Systems | Answer one card at a time; Saved confirms each edit, and changes last until TILES closes. Open Identity and answer a question. | Identity opens; the tour is over |
+
+In the web and store version (the Foundation edition, the Beta), an Organisation opens straight on its Foundation page, so stop 6 is left out and the tour has seven stops, "1 of 7" to "7 of 7" (checked in the running Beta build, 2026-12-02).
 
 In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 reads "Answer one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
 
