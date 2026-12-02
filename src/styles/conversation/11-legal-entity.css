@@ -1610,6 +1610,20 @@
 
 }
 
+/* (Notes that are the last band of a column beside a longer one run down to the column's foot, so the card ends in their colour, as every card ends in its last band's
+   (the layout check, "a card ends in its last band's colour": Quillfield's Mission & Vision at 1920 wide, round 24).) */
+.legal-entity-field:has(> .business-foundation-field.optional-field.band-note-tint:last-child){
+
+    align-self:stretch;
+
+}
+
+.legal-entity-field > .business-foundation-field.optional-field.band-note-tint:last-child{
+
+    flex-grow:1;
+
+}
+
 /* (The Organisation's Notes are its last band, from one side of the card to the other, as every band: they stood inside the card's padding.) */
 .legal-entity-org-section.legal-entity-org-description{
 
