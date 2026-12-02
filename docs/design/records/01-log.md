@@ -11,6 +11,7 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-11-29, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-02 | **Interface 12: under or above, on phones only (owner, 21:40 UTC+2).** On a laptop or tablet the card stands beside the part, on the side with room; on a phone, under it or above it. |
 | 2026-12-02 | **Interface 12: Search and Notes get stops of their own (owner, 21:39 UTC+2: "do not forget to mention the search, and Notes tools").** The Capabilities tour has eight stops: the Menu, Search (type a word), Notes (write one), the Calendar, the Workbook, Foundation, its ▷, Identity. |
 | 2026-12-02 | **Interface 12: the card stands under or above the highlighted part (owner, 21:37 UTC+2).** On every device, 12px under the part, or above it when the room below is too small; no longer at the side, nor at the foot of a phone screen. |
 | 2026-12-02 | **Interface 12: the cards checked against the app (owner, 20:51 UTC+2: "Be accurate! Also, do not forget to mention the tooltips, i, and folded arrows!").** The Organisations screen's Menu holds only Calendar and Appearance; its Calendar is the user's own, to coordinate all their businesses. The Capabilities page's Menu holds Search, Notes, Calendar, Settings and Appearance (Focus only on the Business pages). The tooltips are named at the x, the folded help at the ▷ beside FOUNDATION (two new stops: Foundation, then its ▷), the i in the first tile's hint. |
