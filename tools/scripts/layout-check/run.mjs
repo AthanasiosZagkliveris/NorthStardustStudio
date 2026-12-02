@@ -123,12 +123,17 @@ export async function openPage(page, base, system, pageName, capability = "Found
         await page.waitForTimeout(600);
     }
     const target = page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: new RegExp("^(\\d+\\. )?" + pageName) }).first();
-    if (!(await target.count())) {
-        return false;
+    if (await target.count()) {
+        // (Pressed in the page, not with the mouse: a fixed footer or tab over the rail must not make the check crash.)
+        await target.evaluate(node => node.click());
+        await page.waitForTimeout(800);
+    } else {
+        // (A System of one page has no Pages rail (2026-12-02): it opens at that page, its name on the title.)
+        const title = (await page.locator(".interview-header h1").first().textContent().catch(() => "")) ?? "";
+        if (!title.includes(pageName)) {
+            return false;
+        }
     }
-    // (Pressed in the page, not with the mouse: a fixed footer or tab over the rail must not make the check crash.)
-    await target.evaluate(node => node.click());
-    await page.waitForTimeout(800);
     // Every card open: "Expand all", then any arrow still folded.
     for (let round = 0; round < 3; round++) {
         for (const button of await page.getByRole("button", { name: /^(Expand all|Maximize)/ }).all()) {

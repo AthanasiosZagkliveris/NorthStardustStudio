@@ -47,7 +47,7 @@ export const APP_GUIDE: readonly HandbookPart[] = [
         heading: "Systems, pages and tiles",
         blocks: [
             { points: [
-                "On the Capabilities page, choose a Capability: its page shows its Systems, each listing its pages, chapters or sections; press a line to go straight there. The arrow beside the Capability's name opens what it is. The arrows and the left and right keys go round the Capabilities. Then choose a System. Its Introduction says what it covers; Start Interview opens its first page.",
+                "On the Capabilities page, choose a Capability: its page shows its Systems, each listing its pages, chapters or sections; press a line to go straight there. The arrow beside the Capability's name opens what it is. The arrows and the left and right keys go round the Capabilities. Then choose a System: it opens at its page, and the arrow beside its name opens what it does.",
                 "A System's tile lists what it holds: its PAGES; the CHAPTERS of its one page; or the SECTIONS of its one chapter.",
                 "The rail at the left lists the System's pages, each bullet showing its state: empty, in progress or defined. The arrows go to the previous and the next page.",
                 "A page holds large tiles. Press a tile to open its dialog; press a card in it to open the card beside the dialog. The arrows beside a card step through its list.",

@@ -22,7 +22,6 @@ import type { RailItem } from "../../components/interview/rails/railItems";
  */
 
 const PAGES: RailItem[] = [
-    { id: "introduction", label: "Introduction", capitals: true },
     { id: "definition", label: "1. Definition", status: "defined" },
     { id: "organization", label: "2. Organization", status: "in-progress" }
 ];

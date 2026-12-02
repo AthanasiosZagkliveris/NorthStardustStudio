@@ -3,9 +3,8 @@ import type { RailItem } from "../../components/interview/rails/railItems";
 import type { AssetContract } from "../contract";
 import Sample from "./Sample";
 
-/** The Pages rail: the Introduction, then pages with their status shapes; the third is lit. */
+/** The Pages rail: the pages with their status shapes; the third is lit. */
 const PAGES: RailItem[] = [
-    { id: "introduction", label: "Introduction", capitals: true },
     { id: "definition", label: "1. Definition", status: "defined" },
     { id: "organization", label: "2. Organization", status: "in-progress" },
     { id: "brand", label: "3. Brand System", status: "not-started" }

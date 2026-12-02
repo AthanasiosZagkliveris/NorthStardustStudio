@@ -6,6 +6,10 @@ Every change of the tables, that is, of the structure of the app: a placement pl
 
 | Id | Date | Change | Where | Asset | Not in the library | What | Note |
 |---|---|---|---|---|---|---|---|
+| A1409 | 2026-12-02 | edited | S S4 |  |  | row changed: pages |  |
+| A1408 | 2026-12-02 | edited | S S3 |  |  | row changed: pages |  |
+| A1407 | 2026-12-02 | edited | S S2 |  |  | row changed: pages |  |
+| A1406 | 2026-12-02 | edited | S S1 |  |  | row changed: pages |  |
 | A1405 | 2026-11-21 | edited | K K053 |  |  | row changed: source |  |
 | A1404 | 2026-11-21 | edited | K K052 |  |  | row changed: source |  |
 | A1403 | 2026-11-21 | edited | K K051 |  |  | row changed: source |  |

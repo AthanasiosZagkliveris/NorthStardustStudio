@@ -180,7 +180,7 @@ The Pages and Sections rails: a column of items, each a bullet and a label in on
 
 | Variant | Where | Note |
 |---|---|---|
-| pages-left | left | the Pages rail: label then bullet; page status shapes (not started, in progress, defined) and the Introduction in capitals; one lit item |
+| pages-left | left | the Pages rail: label then bullet; page status shapes (not started, in progress, defined); one lit item |
 | sections-right | right | the Sections rail: bullet then label; plain bullets; one lit item |
 
 | Number | Value |

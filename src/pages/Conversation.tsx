@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import TextLink from "../components/interview/fields/TextLink.tsx";
 import AddButton from "../components/controls/AddButton.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -43,9 +42,9 @@ import { FieldPageProvider } from "../components/interview/fields/fieldMarks.tsx
 import BulletRail from "../components/interview/rails/BulletRail";
 import PageArrow, { pageKey } from "../components/interview/fields/PageArrow";
 
-/** The Introduction's place on the PAGES rail, above "1. …". */
-const INTRODUCTION_RAIL_ID = "introduction";
-import ListStatic from "../components/interview/fields/ListStatic";
+import FoldArrow from "../components/interview/fields/FoldArrow.tsx";
+import { getCapabilityColor } from "../data/capabilities";
+import { footerBandHeight } from "../hooks/useVerticalLayout";
 import { drawnAsTiles, pageIndexFromRailId, pageRailItems, sectionRailItems } from "../components/interview/rails/railItems";
 import { pageStatuses } from "../framework/engine/status/PageStatus";
 import { sectionStatuses } from "../framework/engine/status/SectionStatus";
@@ -54,7 +53,7 @@ import { scrollToRailSection, useActiveRailSection } from "../components/intervi
 import useRailTab from "../hooks/useRailTab.ts";
 import useScrollRules from "../hooks/useScrollRules.ts";
 
-import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf, splitIntoSentences, withBold } from "./conversationHelpers";
+import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf, withBold } from "./conversationHelpers";
 import { readCrossSystem } from "./crossSystemReaders.ts";
 import { sectionName } from "../framework/engine/answers/dynamicSources.ts";
 import { readStrategy } from "./strategyReaders.ts";
@@ -158,6 +157,46 @@ export default function Conversation() {
         return () => window.removeEventListener("keydown", onKey);
     }, []);
 
+    // (THE SYSTEM'S DESCRIPTION UNDER ITS TITLE: the title's arrow drops it, as the Capability's; a press outside it, or Escape, closes it.)
+    const [describeOpen, setDescribeOpen] = useState(false);
+    const describeBlock = useRef<HTMLDivElement | null>(null);
+    useEffect(() => {
+        setDescribeOpen(false);
+    }, [system?.id]);
+    useEffect(() => {
+        if (!describeOpen) {
+            return;
+        }
+        const press = (event: MouseEvent) => {
+            const header = document.querySelector(".conversation-card .interview-header");
+            if (event.target instanceof Node && !describeBlock.current?.contains(event.target) && !header?.contains(event.target)) {
+                setDescribeOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", press);
+        return () => document.removeEventListener("mousedown", press);
+    }, [describeOpen]);
+    // (Its size, as the Capability's (SystemSelection): no taller than the room down to 12px over the footer, what is longer scrolling inside it; on a phone the
+    // page's whole width, as the Capability's runs the width of its frame there (title-arrow.css's phone query).)
+    useEffect(() => {
+        const block = describeBlock.current;
+        if (!describeOpen || !block) {
+            return;
+        }
+        const fit = () => {
+            const top = block.getBoundingClientRect().top;
+            block.style.setProperty("--help-height", Math.max(200, Math.round(window.innerHeight - footerBandHeight() - 12 - top)) + "px");
+            if (window.matchMedia?.("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches) {
+                block.style.setProperty("--help-width", "100%");
+            } else {
+                block.style.removeProperty("--help-width");
+            }
+        };
+        fit();
+        window.addEventListener("resize", fit);
+        return () => window.removeEventListener("resize", fit);
+    }, [describeOpen]);
+
     // Escape acts as "Back" everywhere in the app: first close
     // whichever popup is currently open (here, the Strategy
     // confirmation or the Export flow's own two-step dialog), and
@@ -168,6 +207,11 @@ export default function Conversation() {
         function handleKeyDown(event: KeyboardEvent) {
 
             if (event.key !== "Escape") {
+                return;
+            }
+
+            if (describeOpen) {
+                setDescribeOpen(false);
                 return;
             }
 
@@ -195,7 +239,7 @@ export default function Conversation() {
 
         return () => window.removeEventListener("keydown", handleKeyDown);
 
-    }, [strategyPrompt, exportStep, navigate, system]);
+    }, [describeOpen, strategyPrompt, exportStep, navigate, system]);
 
     useEffect(() => {
 
@@ -221,9 +265,9 @@ export default function Conversation() {
 
             const loadedSession = savedSession ?? interviewManager.create(system.id);
 
-            // (A System opened for the first time from its tile: its Introduction, whatever was saved -- SystemSelection, handleSystemSelection.)
-            if (location.state?.introduction === true) {
-                loadedSession.viewIntroduction();
+            // (NO INTRODUCTION PAGE (owner, 2026-12-02 10:27 UTC+2): a System opens at a page; what it does is in the title's drop-down.)
+            if (!loadedSession.hasStartedInterview()) {
+                loadedSession.startInterview();
             }
 
             if (targetSectionNumber !== undefined) {
@@ -455,8 +499,8 @@ export default function Conversation() {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
 
-    // The page moves: Start Interview, Next, Previous, the rail's jump, the Introduction (pageNavigation.ts).
-    const { startInterview, startInterviewAt, nextSection, previousSection, goToPage, goToIntroduction } = pageNavigation({ session, organizationId, system, persistAndRedraw, scrollToTop, setValidationIssues, setExportStep, openExportOptions });
+    // The page moves: Next, Previous and the rail's jump (pageNavigation.ts).
+    const { nextSection, previousSection, goToPage } = pageNavigation({ session, organizationId, system, persistAndRedraw, scrollToTop, setValidationIssues, setExportStep, openExportOptions });
 
     // Stabilized so this is the SAME function reference across a
     // keystroke-driven re-render triggered by editing THIS field --
@@ -897,26 +941,20 @@ export default function Conversation() {
 
     const framework = session.getFramework();
     const introduction = framework.introduction;
+    // (Only a System with words to say has the arrow: the four of the Foundation.)
+    const describes = introduction.introductionText.trim() !== "" || !!introduction.guidingQuestion;
     const currentSection = session.getCurrentSection();
 
-    const showIntroduction = !session.hasStartedInterview();
-
-    // The page arrows (above the rails; beside Start Interview on the
-    // Introduction) and ← / →: back to the Introduction from the first
-    // page, and no further than the last.
-    const previousPage = session.isFirstSection() ? goToIntroduction : previousSection;
+    // The page arrows (above the rails) and ← / →: no further back than the first page, and no further on than the last.
+    const onFirstPage = session.isFirstSection();
     // (The last page: no page of its own follows it.)
     const lastPageIndex = session.getSections().reduce((last, section, index) => isCompanion(groupSystemNumber, section.number) ? last : index, 0);
     const onLastPage = session.getCurrentSectionIndex() >= lastPageIndex;
     pageTurn.current = (direction) => {
-        if (showIntroduction) {
-            if (direction === "next") {
-                startInterview();
-            }
-            return;
-        }
         if (direction === "previous") {
-            previousPage();
+            if (!onFirstPage) {
+                previousSection();
+            }
         } else if (!onLastPage && !nextDisabled) {
             nextSection();
         }
@@ -927,7 +965,7 @@ export default function Conversation() {
     // only while the interview itself is showing.
     function recordFocusedCard(event: React.FocusEvent<HTMLElement>) {
 
-        if (!organizationId || !system || !session || showIntroduction) {
+        if (!organizationId || !system || !session) {
             return;
         }
 
@@ -1361,7 +1399,7 @@ export default function Conversation() {
                 the Business System's pages -- Foundation & Engagement, Infrastructure & Capability and Financials --, the densest in the app, chapters of master
                 tiles with floating cards over them, where the header and the rails take room the work needs; the other pages are short, and their rails are how
                 one finds one's way.) */}
-            <AppHeader organizationName={organizationName} focusable={!showIntroduction && system?.number === 3} />
+            <AppHeader organizationName={organizationName} focusable={system?.number === 3} />
 
             <main className="conversation-content" onFocus={recordFocusedCard}>
                 <div className="conversation-card">
@@ -1369,107 +1407,36 @@ export default function Conversation() {
                         systemNumber={String(framework.metadata.systemNumber)}
                         systemName={framework.metadata.systemName}
                         capabilityId={system?.capability}
-                        pageTitle={
-                            // The opening screen is named as a page is: "— Introduction".
-                            showIntroduction
-                                ? "Introduction"
-                                : mergesTitleIntoHeader ? pageTitle : undefined
-                        }
-                        pageTitleCapitals={showIntroduction}
+                        pageTitle={mergesTitleIntoHeader ? pageTitle : undefined}
+                        note={describes ? (
+                            <FoldArrow variant="label"
+                                open={describeOpen}
+                                name={(describeOpen ? "Hide what " : "Show what ") + framework.metadata.systemName + " does"}
+                                controls="system-description"
+                                onToggle={() => setDescribeOpen(current => !current)}
+                            />
+                        ) : undefined}
                     />
 
-                    {showIntroduction ? (
-                        <section className="interview-section intro-layout">
-                            {/*
-                                Two rows, so the columns' first lines
-                                line up whatever their sizes: the
-                                question beside the first fact's title,
-                                then the introduction beside the facts
-                                (each pair on one baseline). Kept to a
-                                reading measure; the facts beside the
-                                text on a wide screen, under it on a
-                                narrow one (conversation.css).
-                            */}
-
-                            {/* The question the System answers: the lead. */}
-                            {introduction.guidingQuestion && (
-                                <p className="intro-guiding-question">
-                                    {introduction.guidingQuestion}
-                                </p>
-                            )}
-
-                            {/* What the System covers: its scope and its
-                                pages, each opening the interview there. */}
-                            <h2 className="intro-fact-label intro-covers-label" id="intro-covers">What it covers</h2>
-
-                            <div className="interview-block-content intro-text">
-                                {splitIntoSentences(introduction.introductionText).map((sentence, index) => (
-                                    <p key={index} className="intro-sentence">
-                                        {withBold(sentence)}
-                                    </p>
-                                ))}
-                            </div>
-
-                            {/* Then what it draws from Systems answered
-                                earlier, and how long it takes -- each only
-                                where the content has it. */}
-                            <div className="intro-facts">
-                                <div className="intro-fact-text" role="group" aria-labelledby="intro-covers">
-                                    {introduction.systemScope && (
-                                        <p className="intro-fact-line">{introduction.systemScope}</p>
-                                    )}
-                                    {/* The app's one shown-not-asked
-                                        numbered list: its number column,
-                                        its indent and its gap. */}
-                                    <ListStatic
-                                        lines={railPages.map(page => ({
-                                            key: page.id,
-                                            className: "intro-page",
-                                            text: (
-                                                <TextLink className="intro-page-link" onClick={() => startInterviewAt(pageIndexFromRailId(page.id, session.getSections()))}>
-                                                    {page.label.replace(/^\d+\.\s+/, "")}
-                                                </TextLink>
-                                            )
-                                        }))}
-                                    />
+                    {/* (THE SYSTEM'S DESCRIPTION, A POP-UP OF THE PAGE TITLE (owner, 2026-12-02 10:27 UTC+2: "It would not have anymore its own page, but would be in a
+                        form as extra information, similar to the capability one ... Next to the system's name, on the page's title will be a drop down arrow, same as the
+                        capability's"): dropped by the title's arrow, floating over the page under the title's rule, in the Capability description's look; it moves nothing.) */}
+                    {describes && (
+                        <div className="card-title-block capability-help-block" ref={describeBlock}>
+                            {describeOpen && (
+                                <div className="answer-column-questions card-title-help capability-help" id="system-description" role="region" aria-label={"What " + framework.metadata.systemName + " does"} style={{ "--capability-color": getCapabilityColor(system?.capability) } as React.CSSProperties}>
+                                    {introduction.guidingQuestion && <p className="capability-description-tagline">{introduction.guidingQuestion}</p>}
+                                    <div className="capability-description-body">
+                                        {introduction.introductionText.split(/\n\s*\n/).filter(paragraph => paragraph.trim() !== "").map((paragraph, index) => (
+                                            <p key={index}>{withBold(paragraph.trim())}</p>
+                                        ))}
+                                    </div>
                                 </div>
+                            )}
+                        </div>
+                    )}
 
-                                {introduction.usesFromEarlier && (
-                                    <div className="intro-fact">
-                                        <h2 className="intro-fact-label">Uses from earlier</h2>
-                                        <div className="intro-fact-text">
-                                            <p className="intro-fact-line">{withBold(introduction.usesFromEarlier)}</p>
-                                        </div>
-                                    </div>
-                                )}
 
-                                {introduction.thinkingTime && (
-                                    <div className="intro-fact">
-                                        <h2 className="intro-fact-label">Thinking time</h2>
-                                        <div className="intro-fact-text">
-                                            <p className="intro-fact-line">{introduction.thinkingTime}</p>
-                                            <p className="intro-fact-line intro-fact-note">
-                                                You can stop at any time; everything is saved.
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Under the content, centred on the page: Start
-                                Interview, one button shaped as an arrow (→
-                                starts it too). Its focus ring is drawn by the
-                                wrapper, which the shape does not clip. */}
-                            <div className="intro-start">
-                                <span className="start-arrow">
-                                    <AddButton look="primary-button" className="start-arrow-button"
-                                        onClick={startInterview}>
-                                        Start Interview
-                                    </AddButton>
-                                </span>
-                            </div>
-                        </section>
-                    ) : (
                         <>
                             {showProductSubtitle && (
                                 <div className="product-name-banner">
@@ -1528,15 +1495,13 @@ export default function Conversation() {
                                 now -- the user will decide how it is offered. Its code,
                                 dialogs and route stay as they are. */}
                         </>
-                    )}
                 </div>
             </main>
 
             {/*
                 Two bullet rails flank the card once the interview has
-                started: the left one lists the System's Introduction and
-                pages and jumps between them (not on the Introduction
-                itself, which lists the pages under What it covers); the
+                started: the left one lists the System's pages and jumps
+                between them (a System of one page has none); the
                 right one lists the current page's sections and scrolls
                 to them. Rendered after
                 <main> so the card's own fields come first in the tab
@@ -1545,26 +1510,20 @@ export default function Conversation() {
                 wrapper holds both, so they start at one height and
                 move up together (see bullet-rail.css).
             */}
-            {!showIntroduction && (
+            {(
                 <div className="bullet-rails">
                     <div className="bullet-rails-row">
                         <BulletRail
                             side="left"
                             label="Pages"
-                            // The Introduction first, unnumbered and with no status.
-                            items={[{ id: INTRODUCTION_RAIL_ID, label: "Introduction", capitals: true }, ...railPages]}
+                            // (The pages alone (owner, 2026-12-02 10:27 UTC+2: "by removing the introduction page, the rail system of each system should be change too"); a
+                            // System of one page has no Pages rail and no page arrow (owner, 2026-11-22 18:58 UTC+2: "If a system consists of only a single page there is
+                            // no need for navigation arrow").)
+                            items={railPages.length <= 1 ? [] : railPages}
                             activeId={"page-" + currentSection.number}
-                            onSelect={id => id === INTRODUCTION_RAIL_ID
-                                ? goToIntroduction()
-                                : goToPage(pageIndexFromRailId(id, session.getSections()))}
-                            // (A System of one page has no page arrow (owner, 2026-11-22 18:58 UTC+2: "If a system consists of only a single page there is no
-                            // need for navigation arrow"): its rail's Introduction is one press away.)
-                            arrow={railPages.length <= 1 ? undefined : (
-                                <PageArrow
-                                    direction="previous"
-                                    label={session.isFirstSection() ? "Previous page: the Introduction" : undefined}
-                                    onClick={previousPage}
-                                />
+                            onSelect={id => goToPage(pageIndexFromRailId(id, session.getSections()))}
+                            arrow={railPages.length <= 1 || onFirstPage ? undefined : (
+                                <PageArrow direction="previous" onClick={previousSection} />
                             )}
                         />
                         {/* (NO SEGMENT RAIL (owner, 2026-11-27: "now that there is this drop down option, remove the rail tag for the segments"): a Segment is chosen

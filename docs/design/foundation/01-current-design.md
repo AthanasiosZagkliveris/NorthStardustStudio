@@ -140,7 +140,7 @@ Pages come from `src/assets/system-answers/01..04_*.md`. Each page's `Structure`
 | Element | Contains and does | File |
 |---|---|---|
 | Interview header | System number and name, em dash, page title; capability colour and icon | `I/editors/InterviewHeader.tsx` |
-| Introduction page | Guiding question, what it covers (numbered list of page links), what it uses from earlier, thinking time, Start Interview arrow | `Conversation.tsx` |
+| What the System does | A pop-up dropped by the arrow beside the System's name on the page title (as a Capability's): the guiding question, then the System's purpose and its parts in bold (written in src/assets/systems-introduction.md); a press outside or Escape closes it. No Introduction page: a System opens at its page (owner, 2026-12-02) | `Conversation.tsx` |
 | Bullet rail | Bullets with names or tooltips and status shape; the active bullet blooms; the left Pages rail (Introduction first) and the right Sections rail. The rails are one system: a bullet and a label in one button, the lit item bold, a hovered item only underlined, below 1700px the bullets alone with the name as a tooltip | `I/rails/BulletRail.tsx`, `railItems.ts`, `useActiveRailSection.ts`, `styles/bullet-rail.css`; contract `src/library/assets/rails.ts` (the rails in a dialog's tab are not in the contract yet) |
 | Page arrow | Previous and next arrow above each rail; ← and → keys | `I/fields/PageArrow.tsx` |
 | Title help arrow | Arrow that folds a title's guidance: the label arrow after the column title and its "i" | `I/fields/FoldArrow.tsx`, `CardTitleHelp.tsx`, `ColumnHeads.tsx` |
@@ -288,7 +288,7 @@ Tile dialogs (`SectionTiles.tsx`): header with a trail and Back (`DialogHeading`
 
 ### C.12 What the record shows
 
-- **In code, not named in `08-card-kinds.md`:** `SubTiles`, `PictureBoxes`, `CardBoxes`, `SectionView`, `SubcategoryBoxes`, `AddTile`, `CardNav`, `BoxActions`, `FoldAllToggle`, `FigureTiles`, `CashTimelineChart`, the Introduction page, the status line, Focus mode, the undo toast, the Notepad, the search dialog, the Inventory funnel, "Completed".
+- **In code, not named in `08-card-kinds.md`:** `SubTiles`, `PictureBoxes`, `CardBoxes`, `SectionView`, `SubcategoryBoxes`, `AddTile`, `CardNav`, `BoxActions`, `FoldAllToggle`, `FigureTiles`, `CashTimelineChart`, the System's description pop-up, the status line, Focus mode, the undo toast, the Notepad, the search dialog, the Inventory funnel, "Completed".
 - **Named in documents, not in code:** "Master Tile", "Chapter" and "help tile" are the owner's words and have no code counterpart. "Marker column" is gone, as `08-card-kinds.md` says.
 - **Unused:** `InterviewProgress` is switched off.
 - **Near-duplicates (the shared components are in Interface 1):** the two funnels (`CapabilityOverview`, `CalendarFunnel`); the confirmation-dialog markup repeated in six places; `business-channel-table` and `business-relationship-table`; the three rails (`BulletRail`, `CardNav`, the dialog rail); several "empty note" classes.

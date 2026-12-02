@@ -28,7 +28,7 @@ export const rails: AssetContract = {
     parts: ["nav (the rail)", "list (18px between items)", "item button (label, 12px gap, bullet; 2px padding above and below)", "bullet (a plain dot, or a page status shape)", "label (a tooltip in the dots-only tab; inline, one 16px row, in the named tab)"],
     states: ["rest", "hover", "focus", "open"],
     variants: [
-        { id: "pages-left", context: "left", note: "the Pages rail: label then bullet; page status shapes (not started, in progress, defined) and the Introduction in capitals; one lit item" },
+        { id: "pages-left", context: "left", note: "the Pages rail: label then bullet; page status shapes (not started, in progress, defined); one lit item" },
         { id: "sections-right", context: "right", note: "the Sections rail: bullet then label; plain bullets; one lit item" }
     ],
     tokens: [

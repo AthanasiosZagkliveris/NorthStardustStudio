@@ -41,7 +41,7 @@ The app's own terms keep their capitals (Offering, Resource, Status, page names)
 | The × (`RemoveButton`) | yes (rule 2) | "Remove <what>" |
 | The "+" box (`AddButton` box) | yes (rule 2) | "Add <what>" |
 | The fold arrow (`FoldArrow`), the label arrow | yes (rule 2) | "Minimise <what>" / "Maximise <what>" |
-| The navigation arrows (`NavArrow`) | yes where it says more | the key: "Previous card (←)", "Next page (→)"; a page arrow also says where it goes where that is not a page ("Previous page: the Introduction (←)") |
+| The navigation arrows (`NavArrow`) | yes where it says more | the key: "Previous card (←)", "Next page (→)"; the first page has no previous arrow |
 | The funnel (`FunnelButton`) | yes (rule 2) | what it filters |
 | The Back button (`BackButton`) | yes (rule 4: the key; rule 2 while its word is hidden) | "Click to go back, or press Escape" |
 | The Undo of a removal (`UndoToast`) | yes (rule 4: the key) | "Click to undo, or press Ctrl+Z" |

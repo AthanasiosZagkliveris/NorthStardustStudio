@@ -145,10 +145,10 @@ for (const p of pageRows) {
     p.type = p.master_tiles || p.frames.length ? "tiles page (chapters of master tiles)" : "not seen by the probe yet";
 }
 const leftOut = [...unmatched].sort().join("; ");
-table("S. Systems", "Foundation capability only, from src/data/systems.ts; their pages as the pages rail shows them (the Systems' answer files and PageGroups.ts). The page rail of every system also lists an Introduction page.",
+table("S. Systems", "Foundation capability only, from src/data/systems.ts; their pages as the pages rail shows them (the Systems' answer files and PageGroups.ts).",
     SYSTEMS.map(([id, name, number]) => {
         const mine = pageRows.filter(p => p.system === id);
-        return { id, name, number, pages: mine.length + " (plus Introduction)", page_ids: mine.map(p => p.id).join(", "), page_names: mine.map(p => p.name).join("; "), page_types: [...new Set(mine.map(p => p.type))].join("; ") };
+        return { id, name, number, pages: String(mine.length), page_ids: mine.map(p => p.id).join(", "), page_names: mine.map(p => p.name).join("; "), page_types: [...new Set(mine.map(p => p.type))].join("; ") };
     }));
 table("P. Pages", "Every page the pages rail shows, from the app's definitions (the Systems' answer files, PageGroups.ts). Its id is its System and its own section (P3.4: the Business System's page of section 4), never its place; its name is the rail's, numbered by order as the rail draws it; its sections by their ids in the saved answer. Base content: the header (system number and name, em dash, page title), the Pages rail, the page arrows, the master tiles or cards of the page. Chapters and master tiles are counted from the tables below.",
     pageRows.map(p => ({ id: p.id, system: p.system, name: p.name, sections: p.sections, type: p.type, chapters: p.chapters, master_tiles: p.master_tiles, base_content: "header; Pages rail; page arrows" + (p.master_tiles || p.frames.length ? "; chapter frames" : "") })));
