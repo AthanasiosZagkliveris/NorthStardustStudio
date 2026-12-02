@@ -909,7 +909,7 @@
    cards"; round 13's rule, "add coloured bands on tiles and card title parts, from side to side, and for top till the end of the title"): the head row -- the
    title and its tools -- takes a dialog's title band (back-button.css), from the card's top to 12px under the row, from one side to the other. On an upright
    phone, a phone turned sideways and a tablet the header holds the title and the head is not drawn (app-header.css), so the band is drawn only where the head is.) */
-@media (min-width: 1101px) and (min-height: 701px) and (pointer: fine) {
+@media (min-width: 1100px) and (not (max-height: 700px)) and (pointer: fine) {
 
     :root .workbook .workbook-panel > .workbook-head {
 

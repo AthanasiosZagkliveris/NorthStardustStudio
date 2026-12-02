@@ -184,5 +184,71 @@
   "example": "quillfield-automation-llc.json",
   "page": "Business System › Infrastructure",
   "rule": "a button smaller than 24px takes the click across a 24px box, or stands clear of the others (WCAG 2.2, 2.5.8)"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Identity System › Identity System › Founders & Ownership||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Identity System › Identity System › Founders & Ownership",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Foundation & Engagement › Competitors › Competitor 1: Independent weaving studio||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Foundation & Engagement › Competitors › Competitor 1: Independent weaving studio",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Foundation & Engagement › Customer's Relationship › 1. Homeware Collection||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Foundation & Engagement › Customer's Relationship › 1. Homeware Collection",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Foundation & Engagement › Sales Forecast › 1. Homeware Collection||412|915|a band's content stands 12px under its top||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Foundation & Engagement › Sales Forecast › 1. Homeware Collection",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Foundation & Engagement › Sales Forecast › 1. Homeware Collection||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Foundation & Engagement › Sales Forecast › 1. Homeware Collection",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Infrastructure & Capability › Partners & Suppliers › Partners||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Infrastructure & Capability › Partners & Suppliers › Partners",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: Homeware Collection||412|915|a band's content stands 12px under its top||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: Homeware Collection",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: Homeware Collection||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: Homeware Collection",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Financials › Revenue Streams › Revenue Stream 1: Homeware Collection||412|915|a band's content stands 12px under its top||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Financials › Revenue Streams › Revenue Stream 1: Homeware Collection",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Financials › Revenue Streams › Revenue Stream 1: Homeware Collection||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Financials › Revenue Streams › Revenue Stream 1: Homeware Collection",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "lumen-and-loom-studio.json|Business System › Financials › Funding › Funding Source 1: Hackney Growth Grant||412|915|a band's content stands 12px over its foot||",
+  "example": "lumen-and-loom-studio.json",
+  "page": "Business System › Financials › Funding › Funding Source 1: Hackney Growth Grant",
+  "rule": "a band's content stands 12px over its foot"
  }
 ]

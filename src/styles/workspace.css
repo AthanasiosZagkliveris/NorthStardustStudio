@@ -206,7 +206,7 @@
 /* (ON A LAPTOP, THE BACK'S ARROW UNDER THE LOGO'S LEFT EDGE (owner, 2026-12-02 17:41 UTC+2, his laptop's Identity, Workbook and Settings: "The arrow's left side,
    should align with the Tiles' Icon left side"): the footer's Back stands at the header's own 28px (app-header.css), on every page -- the Workbook's 16px and the
    pages' 48px gave three places, one cut at the window's edge. Phones and tablets keep their own places. Checked by checkBackUnderLogo (phone-rhythm.mjs).) */
-@media (min-width: 901px) and (pointer: fine) {
+@media (min-width: 900.02px) and (pointer: fine) {
 
     :root:root body:not(:has(.org-calendar-panel)) .workspace-footer .back-link.back-link.back-link {
 

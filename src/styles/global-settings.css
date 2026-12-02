@@ -1331,8 +1331,8 @@
    the Settings title."): 24px under the header, the title's words stood 20px under the Calendar's and the Notes' and its band's foot 18px under their heads' line.
    The title band starts at the header's foot, as the panels' heads do, with their 16px over the words, so the words share the panels' titles' middle -- and every
    page title's (Identity System, Workbook) -- and the band ends on the panels' line. A wider screen only: on an upright phone the title is the header's.
-   Checked by checkSettingsTitleLevel (phone-rhythm.mjs).) */
-@media (min-width: 601px) and (min-height: 480px) {
+   Checked by checkLaptop (wide-passes.mjs).) */
+@media (min-width: 601px) and (not (max-height: 479px)) {
 
     :root .review-page.settings-page {
 
@@ -1340,9 +1340,15 @@
 
     }
 
+    /* (As tall as the panels' heads on every such screen -- their 16px, their fold arrow's 44px box, 12px and their line -- with the words on its middle:
+       on a tablet the title's smaller words left the band 4 to 8px short of the panels' line.) */
     :root .settings-page > .review-title.review-title {
 
-        padding-block: 16px 15px;
+        box-sizing: border-box;
+        min-height: calc(16px + 44px + var(--gap-12) + 1px);
+        padding-block: 0;
+        /* (Its words on the band's middle, the title staying a block: its "i" keeps its space after the words.) */
+        align-content: center;
 
         border-radius: 0;
 
