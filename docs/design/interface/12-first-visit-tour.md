@@ -43,18 +43,19 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 ## 4. The Organisations tour
 
-Each card says what to do in its last sentence, in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
+Each card ends by asking the founder to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Appearance and your Calendar are here. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | Your notes, and the dates of any business you tick. Each business also has its own Calendar. Open it, then close it. | the Calendar closes |
-| 3 | The header's Handbook | Handbook | The guide, the glossary and more. Open it, then close it. | the Handbook closes |
-| 4 | The name box at the top of the page | Your name | Write your name. | they leave the box, with a name or without |
-| 5 | The first Organisation's name | Your first business | Each business is an Organisation. Name this one. | they leave the name |
-| 6 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Press Add. | a second Organisation appears |
-| 7 | The new Organisation's x | Removing a business | Press its x to remove it. | it is removed |
-| 8 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans to explore. Your changes reset the next time TILES opens; Reload resets them now. Open Lumen & Loom Studio. | the example opens |
+| 1 | The header's Menu | Menu | Settings for every business. Open the Menu. | the Menu opens |
+| 2 | The Menu's Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Try one. | a reading mode is chosen |
+| 3 | The Menu's Calendar | Your Calendar | Your notes, and the dates of any business you tick. Each business also has its own Calendar. Open yours, look around, then close it. | the Calendar closes |
+| 4 | The header's Handbook | Handbook | The guide to every tool, the glossary and more. Open it, read a tab, then close it. | the Handbook closes |
+| 5 | The name box at the top of the page | Your name | Write your name. | they leave the box, with a name or without |
+| 6 | The first Organisation's name | Your first business | Each business is an Organisation. Name this one. | they leave the name |
+| 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Press Add. | a second Organisation appears |
+| 8 | The new Organisation's x | Removing a business | Press its x to remove it. | it is removed |
+| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans. Explore them and try anything: changes reset the next time TILES opens, and Reload resets them now. Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
@@ -62,12 +63,12 @@ It follows the Organisations tour inside Lumen & Loom Studio, in the same order:
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Search, Notes, Settings and Focus. Open the Menu. | the Menu opens |
+| 1 | The header's Menu | Menu | Search, Notes, Settings and Focus: try each as you work. Open the Menu. | the Menu opens |
 | 2 | The Menu's Calendar | This Organisation's Calendar | Every date in this business, by day. Open it, press a day, then close it. | the Calendar closes |
-| 3 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open it, then close it. | the Workbook closes |
-| 4 | The Foundation tile and its four Systems; Saved in the header | The Systems | Answer one card at a time. The circle shows progress, and Saved confirms each edit. Changes last until TILES closes. Open Identity. | Identity opens; the tour is over |
+| 3 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
+| 4 | The Foundation tile and its four Systems; Saved in the header | The Systems | Answer one card at a time. The circle shows progress, and Saved confirms each edit. Changes last until TILES closes. Open Identity and try an answer. | Identity opens; the tour is over |
 
-In the founder's own Organisation: stop 3 adds "In the Beta, the documents open once all four Systems are complete", and stop 4 drops "Changes last until TILES closes". When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open in order, from Identity."
+In the founder's own Organisation: stop 3 adds "In the Beta, the documents open once all four Systems are complete", and stop 4 drops "Changes last until TILES closes" and ends "Open Identity.". When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open in order, from Identity."
 
 ## 6. On the spot, outside the tours
 
@@ -88,7 +89,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **The tour card:** the app's drop-down card, as a chapter's help drops (title-arrow.css): round corners, the soft menu shadow, 12px inside, in the default colours.
   - On a laptop or tablet it is up to 320px wide and stands 12px from its element, on the side with room. Its 12px arrow points at the element.
   - On an upright phone it stands at the foot of the screen, 16px from each side and above the page band. The element scrolls into view above it.
-- **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 8" below in the muted ink. The card has no buttons: the highlighted part is the way on.
+- **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 9" below in the muted ink. The card has no buttons: the highlighted part is the way on.
 - **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
 - **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape ends the tour at any stop (the one way out, for the keyboard and for anyone who has seen enough). The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
 - **Wording:** affirmative and in plain UK English. No stop repeats another's words or the introduction's.
@@ -118,5 +119,5 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), the order of the first visit (section 2, 18:31 UTC+2), and the beginning questionnaire after the introduction and the Terms (section 2, 18:41 UTC+2).
 
-- **[D1] Add and its x** (section 4, stops 6 and 7). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 6 only names Add, and stop 7 goes.
-- **[D2] The wording** of the introduction and the twelve stops.
+- **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 7 only names Add, and stop 8 goes.
+- **[D2] The wording** of the introduction and the thirteen stops.
