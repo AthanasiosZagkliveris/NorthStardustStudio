@@ -1860,7 +1860,8 @@
 
     }
 
-    :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > :not(.legal-entity-total-said) {
+    /* (Its parts are spans, named so: a rule whose last part names no tag or class is tried on every element of the page -- owner, 2026-12-02, the speed round.) */
+    :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > span:not(.legal-entity-total-said) {
 
         white-space: nowrap;
 
