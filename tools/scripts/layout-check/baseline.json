@@ -250,5 +250,77 @@
   "example": "lumen-and-loom-studio.json",
   "page": "Business System › Financials › Funding › Funding Source 1: Hackney Growth Grant",
   "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Foundation & Engagement › Competitors › Competitor 1: Freelance specialists||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Foundation & Engagement › Competitors › Competitor 1: Freelance specialists",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Foundation & Engagement › Customer's Relationship › 1. AI Workflow Audit||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Foundation & Engagement › Customer's Relationship › 1. AI Workflow Audit",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Foundation & Engagement › Sales Forecast › 1. AI Workflow Audit||412|915|a band's content stands 12px under its top||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Foundation & Engagement › Sales Forecast › 1. AI Workflow Audit",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Foundation & Engagement › Sales Forecast › 1. AI Workflow Audit||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Foundation & Engagement › Sales Forecast › 1. AI Workflow Audit",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Infrastructure & Capability › Partners & Suppliers › Partners||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Infrastructure & Capability › Partners & Suppliers › Partners",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: AI Workflow Audit||412|915|a band's content stands 12px under its top||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: AI Workflow Audit",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: AI Workflow Audit||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Infrastructure & Capability › Capacity & Delivery › Delivery 1: AI Workflow Audit",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Infrastructure & Capability › Completed › Activity 1: Register business name||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Infrastructure & Capability › Completed › Activity 1: Register business name",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Financials › Revenue Streams › Revenue Stream 1: AI Workflow Audit||412|915|a band's content stands 12px under its top||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Financials › Revenue Streams › Revenue Stream 1: AI Workflow Audit",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Financials › Revenue Streams › Revenue Stream 1: AI Workflow Audit||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Financials › Revenue Streams › Revenue Stream 1: AI Workflow Audit",
+  "rule": "a band's content stands 12px over its foot"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Financials › Funding › Funding Source 1: SBA Microloan||412|915|a band's content stands 12px under its top||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Financials › Funding › Funding Source 1: SBA Microloan",
+  "rule": "a band's content stands 12px under its top"
+ },
+ {
+  "key": "quillfield-automation-llc.json|Business System › Financials › Funding › Funding Source 1: SBA Microloan||412|915|a band's content stands 12px over its foot||",
+  "example": "quillfield-automation-llc.json",
+  "page": "Business System › Financials › Funding › Funding Source 1: SBA Microloan",
+  "rule": "a band's content stands 12px over its foot"
  }
 ]
