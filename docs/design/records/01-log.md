@@ -11,6 +11,9 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-11-29, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-02 | **Interface 12: a run-through of both tours on a laptop and a phone (owner, 21:44 UTC+2).** Every stop was done in the running app. Fixed in the plan: the x asks to confirm (stop 8), Notes needs Add note (stop 3), the Calendars close with their ◀, Escape closes what is open and ends the tour only when nothing is open (never Back), the Foundation stop highlights the tile's title only, and the date pop-up goes before the tour is built. |
+| 2026-12-02 | **Interface 12: the card leaves every option in view on a laptop (owner, 21:42 UTC+2).** A header part's card stands left of where its list opens; the Menu's options have their card left of the open Menu; while an opened panel or page is open, the card steps out of sight. |
+| 2026-12-02 | **Interface 12: more room between the card and the part on a phone (owner, 21:40 and 21:41 UTC+2: "like 12 px").** 12px clear between the tip of the card's arrow and the part's halo; the laptop stays as it is. |
 | 2026-12-02 | **Interface 12: under or above, on phones only (owner, 21:40 UTC+2).** On a laptop or tablet the card stands beside the part, on the side with room; on a phone, under it or above it. |
 | 2026-12-02 | **Interface 12: Search and Notes get stops of their own (owner, 21:39 UTC+2: "do not forget to mention the search, and Notes tools").** The Capabilities tour has eight stops: the Menu, Search (type a word), Notes (write one), the Calendar, the Workbook, Foundation, its ▷, Identity. |
 | 2026-12-02 | **Interface 12: the card stands under or above the highlighted part (owner, 21:37 UTC+2).** On every device, 12px under the part, or above it when the room below is too small; no longer at the side, nor at the foot of a phone screen. |

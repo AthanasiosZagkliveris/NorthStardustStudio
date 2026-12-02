@@ -48,13 +48,13 @@ Each card ends by asking the founder to try the part or explore what it opens (o
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
 | 1 | The header's Menu | Menu | Here: your Calendar and the reading modes. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own words on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it. | the Calendar closes |
+| 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own words on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it with its ◀. | the Calendar closes |
 | 3 | The Menu, then its Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Open the Menu and try one. | a reading mode is chosen |
 | 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, read a tab, then close it. | the Handbook closes |
 | 5 | The name box at the top of the page | Your name | Write your name. | they leave the box, with a name or without |
 | 6 | The first Organisation's name | Your first business | Each business is an Organisation. Name this one. | they leave the name |
 | 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Press Add. | a second Organisation appears |
-| 8 | The new Organisation's x | Removing a business | Rest the pointer on an icon to read its name. Press this x to remove the business. | it is removed |
+| 8 | The new Organisation's x | Removing a business | Rest the pointer on an icon to read its name. Press this x, then confirm, to remove the business. | it is removed |
 | 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans. Explore them and try anything: changes reset the next time TILES opens, and Reload resets them now. Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
@@ -65,10 +65,10 @@ It follows the Organisations tour inside Lumen & Loom Studio, in the same order:
 |---|---|---|---|---|
 | 1 | The header's Menu | Menu | Here: Search, Notes, this business's Calendar, Settings and the reading modes. Focus joins them on the Business pages. Open the Menu. | the Menu opens |
 | 2 | The Menu's Search | Search | Pages, fields, glossary terms and every answer; Ctrl+K opens it too. Press Search, type a word, then close it. | Search closes |
-| 3 | The Menu, then its Notes | Notes | Your notes, in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar. Open the Menu, then Notes; write one, then close them. | the Notes panel closes |
-| 4 | The Menu, then its Calendar | This business's Calendar | Every date its cards hold, by day. Open the Menu, then Calendar; press a day, then close it. | the Calendar closes |
+| 3 | The Menu, then its Notes | Notes | Your notes, in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar. Open the Menu, then Notes; press Add note, write one, then close them. | the Notes panel closes |
+| 4 | The Menu, then its Calendar | This business's Calendar | Every date its cards hold, by day. Open the Menu, then Calendar; press a day, then close it with its ◀. | the Calendar closes |
 | 5 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
-| 6 | The Foundation tile | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Press Foundation. | the Foundation page opens |
+| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Press Foundation. | the Foundation page opens |
 | 7 | The ▷ beside the title FOUNDATION | Folded help | A ▷ beside a title unfolds what it means. Press it, then press it again to fold it. | the help folds again |
 | 8 | The Identity tile; Saved in the header | The Systems | Answer one card at a time; Saved confirms each edit, and changes last until TILES closes. Open Identity and try an answer. | Identity opens; the tour is over |
 
@@ -91,11 +91,11 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 - **The highlight:** the stop's element keeps its place and its look, inside the app's focus halo. The rest of the screen, the header included, lies under the dialogs' shade (35%).
 - **The tour card:** the app's drop-down card, as a chapter's help drops (title-arrow.css): round corners, the soft menu shadow, 12px inside, in the default colours.
-  - On a laptop or tablet it is up to 320px wide and stands 12px from the highlighted part, on the side with room. A part in the header (the Menu, the Handbook, the Workbook) has its card under it, so the header's other buttons stay clear. Its 12px arrow points at the part.
-  - On a phone it takes the width less 16px each side and stands 12px under the highlighted part, or 12px above it when the room below is too small (owner, 2026-12-02 21:40 UTC+2: "The description text under or above the highlighted part - on mobiles"). Its 12px arrow points at the part, and the part scrolls into view first.
+  - On a laptop or tablet it is up to 320px wide and stands 12px from the highlighted part, on the side with room. A part in the header (the Menu, the Handbook, the Workbook) has its card under the header and to the left of the place its list opens in, so the header's other buttons and every option the part opens stay in view (owner, 2026-12-02 21:42 UTC+2: "avoid to hide the rest of the card's listed options (menu, handbook, workbook)"). The Menu's own options (Search, Notes, Calendar, Appearance) have their card to the left of the open Menu. While a panel or page the part opened is open (the Handbook, the Workbook, Search, Notes, a Calendar), the card steps out of sight, and the next stop shows when it closes. Its 12px arrow points at the part.
+  - On a phone it takes the width less 16px each side and stands under the highlighted part, or above it when the room below is too small, with 12px clear between the tip of its arrow and the part's halo (owner, 21:40 and 21:41 UTC+2: "Just give more space between the text and the highlighted part", "like 12 px") (owner, 2026-12-02 21:40 UTC+2: "The description text under or above the highlighted part - on mobiles"). Its 12px arrow points at the part, and the part scrolls into view first.
 - **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 9" below in the muted ink. The card has no buttons: the highlighted part is the way on.
 - **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
-- **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape ends the tour at any stop (the one way out, for the keyboard and for anyone who has seen enough). The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
+- **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape closes what is open, as it does everywhere in TILES (the Menu, a panel, a pop-up), and ends the tour when nothing is open (the one way out, for the keyboard and for anyone who has seen enough). While the tour runs, Escape never goes Back to the page before. The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
 - **Wording:** affirmative and in plain UK English. No stop repeats another's words or the introduction's.
 
 ## 9. What changes in the app
@@ -107,14 +107,14 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
   - The examples as in section 7.
 - **Changed:**
   - The Terms message is titled Terms of Use.
-  - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
+  - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). It goes before the tour is built, since today it opens at stop 5 and covers stops 6 to 8. Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
   - The beginning of the Beta questionnaire comes after the Terms, before the tour. Research 8, "The beginning", loses its greeting once this is approved.
   - The Handbook's "Show the welcome again" becomes **Show the tour again**.
 - **Kept:** the two hints (section 6), and the App Guide as the full reference.
 - **Tests:**
   - The order of section 2, each part once.
   - A stop whose element is missing is skipped.
-  - Each stop moves on only by what its last column names; a press elsewhere does nothing; Enter and Space work as a press; Escape ends the tour.
+  - Each stop moves on only by what its last column names; a press elsewhere does nothing; Enter and Space work as a press; Escape closes what is open, ends the tour when nothing is open, and never goes Back.
   - An example's changes are gone at the next start, and it has no Export.
   - Show the tour again plays both tours again.
 - **Effort:** about 2.5 days with the beginning questionnaire and the examples, or 1.5 days for the introduction and the tours alone.
