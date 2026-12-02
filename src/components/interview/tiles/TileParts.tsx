@@ -489,7 +489,21 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
 const rowsToAlign = new Set<HTMLElement>();
 let rowsFrame = 0;
 function alignTitleRows(grid: HTMLElement) {
-    const tiles = [...grid.querySelectorAll<HTMLElement>(":scope > .section-tile-slot > .section-tile")].filter(tile => tile.dataset.ownBand !== undefined && tile.getClientRects().length > 0);
+    const shownTiles = [...grid.querySelectorAll<HTMLElement>(":scope > .section-tile-slot > .section-tile")].filter(tile => tile.dataset.ownBand !== undefined && tile.getClientRects().length > 0);
+    // (A TITLE ON THE TILE'S MIDDLE STANDS OUT OF ITS ROW (owner, 2026-12-02, "check if there is further space for improvement"): its band reaches down to where
+    // the title stands, the middle, so the row read it as a title of two lines more and pushed its neighbours' titles and lists down by as much; a pushed list
+    // lost its room and showed its title alone, and its neighbour then came back to the top -- the Registrations & Expenses dialog on a phone did this without end.
+    // Such a title keeps its own band, unshifted and unpushed.)
+    const centred = (tile: HTMLElement) => (tile.parentElement as HTMLElement).matches("[data-list-no-room], [data-title-alone]");
+    for (const tile of shownTiles.filter(centred)) {
+        if ((parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0) !== 0) {
+            announceTitlesUnified();
+        }
+        writeIfChanged(tile, "--tile-title-shift", "0px");
+        writeIfChanged(tile, "--tile-title-push", "0px");
+        writeIfChanged(tile, "--tile-title-band", (Number(tile.dataset.ownBand) || 0) + "px");
+    }
+    const tiles = shownTiles.filter(tile => !centred(tile));
     const rows = new Map<number, HTMLElement[]>();
     for (const tile of tiles) {
         const top = Math.round((tile.parentElement as HTMLElement).offsetTop / 4);
