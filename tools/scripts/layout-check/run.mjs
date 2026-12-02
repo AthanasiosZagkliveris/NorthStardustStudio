@@ -1387,7 +1387,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
             failures.push(...(await checkLandscapePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkPhonePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkDialogTouchScroll(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
-        failures.push(...(await checkPhoneLayers(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkPhoneLayers(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
+            // (THE ITEMS HIS PICTURES FOUND, KEPT FIXED (owner, 2026-12-02: "I DO NOT WANT TO COME BACK FOR THE SAME MISTAKES AGAIN!!!!"): every layer upright on his
+            // phone (phone-rhythm.mjs), held sideways and on a laptop (wide-passes.mjs). Imported here, as they import this file's helpers.)
+            const { checkPhoneRhythm } = await import("./phone-rhythm.mjs");
+            const { checkLaptop, checkSideways } = await import("./wide-passes.mjs");
+            const example = readFileSync(jobs[0].file, "utf8");
+            failures.push(...(await checkPhoneRhythm(page, base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkSideways(page.context().browser(), base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkLaptop(page.context().browser(), base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
         } finally {
             await page.context().close();
         }

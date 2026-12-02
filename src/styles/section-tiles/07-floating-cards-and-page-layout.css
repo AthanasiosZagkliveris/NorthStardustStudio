@@ -3294,7 +3294,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 }
 
 /* (NO END RESERVE ON A PHONE HELD SIDEWAYS EITHER (owner, 2026-12-02, his phone held sideways: the empty band under the Roadmap's last Theme circled): the quarter of
-   the window a long scroller keeps under its end is not kept, as upright; a layer ends with its last line and 12px. checkPhoneRhythm's sideways pass, "scrolled to
+   the window a long scroller keeps under its end is not kept, as upright; a layer ends with its last line and 12px. wide-passes.mjs, checkSideways, "scrolled to
    its end, a layer ends with its last line".) */
 @media (orientation: landscape) and (max-height: 479px) {
 
@@ -3308,6 +3308,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .section-tile-overlay[data-reserve]::after {
 
         display: none;
+
+    }
+
+    /* (The Inventory and Completed, wider than the window's measured square: their overlay kept the desk's 16px round the dialog, so its title stood 16px under
+       its Back and 16px of the page showed under its end; as every other layer held sideways, none.) */
+    :root:root .section-tile-overlay.business-foundation {
+
+        padding: 0;
 
     }
 

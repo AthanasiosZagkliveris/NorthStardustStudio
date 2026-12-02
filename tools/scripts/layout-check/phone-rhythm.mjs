@@ -13,6 +13,10 @@
       5. Scrolled, then resized (a box growing, the phone's bars, a font), the layer's Back still stands on its title's line, under the header ("Bug!": the Back
          gone, the title band slipped down).
       6. A tapped Back keeps its own colour (the Back blue after a tap, reported three times).
+      7. A section band standing on another band keeps its double line (PURCHASING, a Segment's second column).
+      8. A layer's title stands 12px after its Back.
+      9. On the page, the lists of the card tiles in a row start on one edge (Utility).
+    Held sideways and on a laptop: wide-passes.mjs.
 
     Run alone, with the dev server up:  node tools/scripts/layout-check/phone-rhythm.mjs   (CHECK_EXAMPLES=lumen,quillfield)
     run.mjs runs it with the first example.
@@ -40,7 +44,7 @@ function measureLayer() {
     const walker = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
         const node = walker.currentNode;
-        if (!node.textContent.trim() || !node.parentElement || !shown(node.parentElement) || node.parentElement.closest("[data-top-title], .layer-top-back, .press-area, .sr-only, .visually-hidden, textarea, .option-picker-list")) {
+        if (!node.textContent.trim() || !node.parentElement || !shown(node.parentElement) || node.parentElement.closest("[data-top-title], .layer-top-back, .press-area, .sr-only, .visually-hidden, textarea, .option-picker-list, .section-tile, .section-tile-links-layer")) {
             continue;
         }
         const range = document.createRange();
@@ -51,7 +55,8 @@ function measureLayer() {
             }
         }
     }
-    for (const node of layer.querySelectorAll("input:not([type=hidden]), textarea, select, .option-picker-trigger, .date-cell, .plus-box, .strategy-box-remove, .rating-scale input")) {
+    // (A tile is read by its own box: its words stand inside its own bands.)
+    for (const node of layer.querySelectorAll("input:not([type=hidden]), textarea, select, .option-picker-trigger, .date-cell, .plus-box, .strategy-box-remove, .rating-scale input, .section-tile, .add-card-tile, .delivery-budget-bar")) {
         if (!shown(node) || node.closest("[data-top-title]")) {
             continue;
         }
@@ -103,7 +108,7 @@ function measureLayer() {
         if (!loose.length) {
             const strip = Math.round(band.box.top - before.box.bottom);
             // (A section band's double rule, 4px, stands on the band before it: the rule, not a strip.)
-            const rule = band.section && [...layer.querySelectorAll(".business-capability-card-rule-double")].some(node => { const box = node.getBoundingClientRect(); return box.height > 0 && box.top >= before.box.bottom - 1 && box.bottom <= band.box.top + 1; });
+            const rule = (getComputedStyle(band.node).borderTopStyle === "double" || getComputedStyle(band.node, "::before").borderTopStyle === "double" || [...layer.querySelectorAll(".business-capability-card-rule-double, .business-capability-card-rule, .legal-entity-org-rule")].some(node => { const box = node.getBoundingClientRect(); return box.height > 0 && box.top >= before.box.bottom - 1 && box.bottom <= band.box.top + 1; }));
             // (Under a band with no ground of its own the space reads as the card's, not as a strip: only a tinted band's foot is measured.)
             if (before.tint && strip > (rule ? 5 : 2)) {
                 found.push({ rule: "two bands meet on one line, no strip between them", detail: name(before) + " / " + name(band) + ": " + strip + "px" });
@@ -127,7 +132,53 @@ function measureLayer() {
             found.push({ rule: "the first section band starts on the title band's foot", detail: name(first) + ": " + Math.round(first.box.top - foot) + "px under the title band" });
         }
     }
+    // 7. A section band that stands on another band keeps its double line (PURCHASING, Segment, 2026-12-02).
+    for (let at = 1; at < sorted.length; at++) {
+        const band = sorted[at];
+        const before = sorted[at - 1];
+        if (!band.node.matches(".business-section-band") || band.box.top - before.box.bottom > 6) {
+            continue;
+        }
+        const style = getComputedStyle(band.node);
+        const rule = [...layer.querySelectorAll(".business-capability-card-rule-double")].some(node => { const box = node.getBoundingClientRect(); return box.height > 0 && box.top >= before.box.bottom - 1 && box.bottom <= band.box.top + 5; });
+        if (!rule && !(style.borderTopStyle === "double" && parseFloat(style.borderTopWidth) >= 3)) {
+            found.push({ rule: "a section band keeps its double line over it", detail: name(band) });
+        }
+    }
+    // 8. The layer's title stands 12px after its Back (round 8: "arrow only, title beside it").
+    const back = [...document.querySelectorAll(".layer-top-back")].filter(node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden").pop();
+    const title = layer.querySelector("[data-top-title]");
+    if (back && title && shown(title)) {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const words = [...range.getClientRects()].filter(rect => rect.width > 0)[0];
+        const arrow = (back.querySelector(".back-arrow") ?? back).getBoundingClientRect();
+        if (words && Math.abs(words.top + words.height / 2 - (arrow.top + arrow.height / 2)) < 20) {
+            const gap = Math.round(words.left - arrow.right);
+            if (gap < 9 || gap > 16) {
+                found.push({ rule: "a layer's title stands 12px after its Back", detail: (title.textContent || "").trim().slice(0, 30) + ": " + gap + "px" });
+            }
+        }
+    }
     return found.slice(0, 8);
+}
+
+/** On the page: the lists of the card tiles in a row start on one edge (Utility, 2026-12-02). */
+function measureTileLists() {
+    const lists = [...document.querySelectorAll(".section-tile.card-tile > .section-tile-list")].filter(node => node.getClientRects().length && !node.closest(".section-tile-overlay"));
+    const rows = new Map();
+    for (const list of lists) {
+        const tile = list.closest(".section-tile").getBoundingClientRect();
+        const key = Math.round(tile.top);
+        rows.set(key, [...(rows.get(key) ?? []), Math.round(list.getBoundingClientRect().left - tile.left)]);
+    }
+    const found = [];
+    for (const [top, insets] of rows) {
+        if (Math.max(...insets) - Math.min(...insets) > 1) {
+            found.push({ rule: "the lists of card tiles in a row start on one edge", detail: "row at " + top + "px: " + insets.join(", ") + "px in" });
+        }
+    }
+    return found;
 }
 
 /** Scrolled to its end, the layer's last line clears the footer's band. */
@@ -141,7 +192,8 @@ function measureEnd() {
         return [];
     }
     scroller.scrollTop = scroller.scrollHeight;
-    const band = [...document.querySelectorAll(".carousel-rail")].filter(rail => rail.getClientRects().length).map(rail => rail.getBoundingClientRect().top);
+    // (The footer's band lies along the window's foot; held sideways the rails are tabs at the sides, not a band.)
+    const band = [...document.querySelectorAll(".carousel-rail")].filter(rail => rail.getClientRects().length).map(rail => rail.getBoundingClientRect()).filter(box => box.width > box.height && box.bottom >= innerHeight - 4).map(box => box.top);
     const foot = band.length ? Math.min(...band) : innerHeight;
     let lowest = 0;
     let what = "";
@@ -160,6 +212,17 @@ function measureEnd() {
         if (tile && box.bottom > tile.getBoundingClientRect().bottom + 1) {
             continue;
         }
+        // (Nor lines a box of its own scrolls or clips inside the layer: the Inventory's list scrolls in its own frame.)
+        let clipped = false;
+        for (let up = parent; up && up !== scroller; up = up.parentElement) {
+            if (getComputedStyle(up).overflowY !== "visible" && box.bottom > up.getBoundingClientRect().bottom + 1) {
+                clipped = true;
+                break;
+            }
+        }
+        if (clipped) {
+            continue;
+        }
         if (box.height && box.bottom > lowest) {
             lowest = box.bottom;
             what = node.textContent.trim().slice(0, 30);
@@ -168,6 +231,8 @@ function measureEnd() {
     scroller.scrollTop = 0;
     return lowest > foot + 1 ? [{ rule: "scrolled to its end, a layer's last line stands over the footer's band", detail: "\"" + what + "\" " + Math.round(lowest - foot) + "px under the band" }] : [];
 }
+
+export { measureEnd };
 
 export async function checkPhoneRhythm(page, base, example) {
     const failures = [];
@@ -232,6 +297,9 @@ export async function checkPhoneRhythm(page, base, example) {
                 continue;
             }
             await phone.waitForTimeout(800);
+            for (const failure of await phone.evaluate(measureTileLists)) {
+                failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
+            }
             const count = await phone.evaluate(() => document.querySelectorAll(".section-tile").length);
             for (let at = 0; at < count; at++) {
                 for (let guard = 0; guard < 4 && (await layers()) > 0; guard++) {
