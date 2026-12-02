@@ -46,7 +46,7 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 | # | Stop (what is highlighted) | Title | Text |
 |---|---|---|---|
-| 1 | The name box at the top | Your name | Write your name here. TILES then asks how you like dates written. |
+| 1 | The name box at the top | Your name | Write your name here. |
 | 2 | The first Organisation's row | Your businesses | Each business you plan is an Organisation. Name it in its row; the arrow beside it opens it. |
 | 3 | Add, Export and Import | More businesses, and files | Add starts another business. Export saves the selected one as a file to keep or move to another device; Import opens such a file. |
 | 4 | Reload | Reload | Refreshes the app, and glows blue when a new version is ready. |
@@ -81,7 +81,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 - **Always there:** Lumen & Loom Studio and Quillfield Automation are on the Organisations screen of every device from the first visit, after the founder's own Organisation 1.
 - **Free to try:** every page of an example can be changed while TILES is open. The next time it opens, the example is back to its original.
-- **Kept inside the app:** an example has no Export, and its documents have no downloads. **[D]** Whether an example also loses its x, so that it cannot be removed.
+- **Kept inside the app:** an example has no Export, and its documents have no downloads. An example has no x: since it never fills the device and returns as it was, removing it would only take away the one finished plan to compare with.
 
 ## 8. The style
 
@@ -102,6 +102,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
   - The examples as in section 7.
 - **Changed:**
   - The Terms message is titled Terms of Use.
+  - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
   - The beginning of the Beta questionnaire comes after the Organisations tour. Research 8, "The beginning", loses its greeting once this is approved.
   - The Handbook's "Show the welcome again" becomes **Show the tour again**.
 - **Kept:** the two hints (section 6), and the App Guide as the full reference.
@@ -115,7 +116,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 ## 10. Decisions for the owner
 
-- **[D1] The date question after the name.** The first time a name is typed, the pop-up "Welcome! Set your preferences" opens. It says "You can change any of these later from the Framework Navigator on the System Selection page", and it asks "Date presentation: MM/DD (US) or DD/MM (EU)", with Save. It is another welcome, the Framework Navigator no longer exists, and nothing else in the app sets the date format. **Recommended:** title it "How you like dates" and drop the old line. Alternatively, the question could join the beginning questionnaire.
-- **[D2] The tour card's buttons.** Next goes to the next stop; on the last stop it reads Done and closes the tour. End tour closes the tour at any stop, for someone who has seen enough.
-- **[D3] The wording** of the introduction and the twelve stops.
-- **[D4] An example's x** (section 7).
+Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2) and the removal of the date pop-up (section 9, 18:01 UTC+2).
+
+- **[D1] The tour card's buttons.** Next goes to the next stop; on the last stop it reads Done and closes the tour. End tour closes the tour at any stop, for someone who has seen enough.
+- **[D2] The wording** of the introduction and the twelve stops.
