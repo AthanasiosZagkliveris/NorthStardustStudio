@@ -1,6 +1,7 @@
 import { useLayoutEffect } from "react";
 
 import { channelPresetNames, fittedColumns, journeyStageLabels, shareTheRest, widest } from "../../../framework/engine/channels/ChannelTableColumns.ts";
+import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
 
 /*
     FITS THE CUSTOMER CHANNEL TABLE'S JOURNEY STAGE AND CHANNEL COLUMNS
@@ -148,11 +149,13 @@ export function useChannelColumns(): void {
         run();
 
         let live = true;
-        document.fonts?.ready.then(() => {
-            if (live) {
-                run();
-            }
-        });
+        if (!fontsSettled()) {
+            void fontsReady().then(() => {
+                if (live) {
+                    run();
+                }
+            });
+        }
 
         // The rest is shared again as the window (and so the table) changes width.
         const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(run);
