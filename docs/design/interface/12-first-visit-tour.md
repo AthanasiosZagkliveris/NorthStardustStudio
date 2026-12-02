@@ -27,7 +27,7 @@ The order is the owner's (2026-12-02, 18:31 UTC+2: "Brief introduction of the ap
 
 1. **The introduction**: what the app is for, in one short message (section 3).
 2. **The Terms** (section 3).
-3. **The beginning questionnaire** (the Beta only): the band "Before you start" with B1 to B5 and the notes, then Save (Research 8, "The beginning"). It has no greeting of its own. Version 1 skips this step. **[D1]** It stands before the tour, since the tour now ends inside an example.
+3. **The beginning questionnaire** (the Beta only): the band "Before you start" with B1 to B5 and the notes, then Save (Research 8, "The beginning"). It has no greeting of its own. Version 1 skips this step. It stands after the introduction and the Terms, before the tour (owner, 18:41 UTC+2).
 4. **The Organisations tour**: the header first, then the main page, and last an example, which it opens (section 4).
 5. **The Capabilities tour**, in that example (section 5). If the founder ended the first tour with Escape, it shows instead the first time any Organisation opens.
 
@@ -116,8 +116,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 ## 10. Decisions for the owner
 
-Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), and the order of the first visit (section 2, 18:31 UTC+2).
+Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), the order of the first visit (section 2, 18:31 UTC+2), and the beginning questionnaire after the introduction and the Terms (section 2, 18:41 UTC+2).
 
-- **[D1] The beginning questionnaire before the tour** (section 2, step 3). The tour now ends inside an example, so the questionnaire moves ahead of it. **Alternatively**, it opens when the founder first comes back to the Organisations screen.
-- **[D2] Add and its x** (section 4, stops 6 and 7). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 6 only names Add, and stop 7 goes.
-- **[D3] The wording** of the introduction and the twelve stops.
+- **[D1] Add and its x** (section 4, stops 6 and 7). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 6 only names Add, and stop 7 goes.
+- **[D2] The wording** of the introduction and the twelve stops.
