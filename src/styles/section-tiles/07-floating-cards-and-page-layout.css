@@ -3207,3 +3207,88 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (AN EXPENSE'S DATE, COST AND FREQUENCY, ONE UNDER THE OTHER ON AN UPRIGHT PHONE, EACH A BAND (owner, 2026-12-01 21:48 UTC+2, round 24: "check the coloured
+   tint bands, to switch every next field"): from side to side, 12px above and below, the light line between them, the tints alternating from the Date (tinted, under the head on the ground), so
+   the card reads Date, Cost, Frequency, Responsible, Linked registration, Notes in turn.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+
+        margin-left: calc(-1 * var(--card-padding));
+        margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
+        padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column, 0px)) var(--space-cell) var(--card-padding);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) + .legal-entity-field {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+    /* (The card's head stands on the ground, so its first band is tinted: Date, then every other row.) */
+    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:nth-child(odd of :not(.legal-entity-field-wide)) {
+
+        background: var(--tint-row-band);
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
+
+        background: none;
+
+    }
+
+    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
+
+        background: var(--tint-row-band);
+
+    }
+
+}
+
+/* (A FOUNDER'S ALLOWANCE, COMMISSION AND BONUS ON AN UPRIGHT PHONE, TICKED (owner, 2026-12-01 22:03 UTC+2, round 24: "Fix the layout. Generally, turn on any
+   ticked box, and check the layout"): each on the card's two columns, as its Start date and its Salary and Frequency -- the tick and its words in the first,
+   the figure and its unit in the second --, every figure's box one width, its unit 12px after it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .floating-card-host .business-founder-open .optional-field-inline {
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    }
+
+    :root:root .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row {
+
+        grid-template-columns: 84px max-content;
+
+    }
+
+    :root:root .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row > .number-cell {
+
+        width: 100%;
+
+    }
+
+}
+
+/* (A TICKED END DATE ON THE START DATE'S COLUMNS (owner, 2026-12-01 22:05 UTC+2, round 24: "Review thoroughly the layout, specially in the INFRUSTRUCTURE AND
+   OFFERINGS floating cards", the End date under its tick): ticked, its date stands in the controls' column on the tick's row, under the Start date's.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root:root .floating-card-host .business-foundation-field.business-foundation-field.business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) {
+
+        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
+        align-items: center;
+
+    }
+
+    :root:root .floating-card-host .business-foundation-field.business-foundation-field.business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) > .date-cell {
+
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+    }
+
+}

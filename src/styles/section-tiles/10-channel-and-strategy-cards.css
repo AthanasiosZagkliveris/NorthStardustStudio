@@ -750,7 +750,8 @@ table.business-relationship-table {
 }
 
 /* A head and its buttons stand on the card, never on a band of their own (the generic "-box" ground of a floating card must not paint them), and the x keeps the app's one reaction: filled red, the x in the card's ground. */
-:is(.strategy-theme-dialog, .strategy-goal-card) :is(.strategy-box-head, .strategy-box-actions) {
+/* (But the layer's title head on a phone, which takes the title band: owner, 2026-12-01 21:56 UTC+2, round 24, "There are gaps without reason (top)".) */
+:is(.strategy-theme-dialog, .strategy-goal-card) :is(.strategy-box-head:not([data-top-title]), .strategy-box-actions) {
 
     background: transparent !important;
 

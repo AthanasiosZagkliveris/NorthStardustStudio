@@ -455,7 +455,8 @@ export default function Landing() {
                 className={app.updateReady ? "organization-update-ready" : undefined}
                 aria-label="Reload the app and refresh the examples"
                 onClick={async () => { await refreshExampleOrganizations(); await AppInstallService.reload(); }}>
-                <svg className="organization-action-icon" viewBox="2 2 16 16" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3.5h-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                {/* (The Improvement System's round arrow, its 24px drawing (src/assets/system-icons/24-improvement.svg) without the tick: owner, 2026-12-01 22:13 UTC+2, round 24.) */}
+                <svg className="organization-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <span className="organization-action-word">Reload</span>
             </AddButton>
 

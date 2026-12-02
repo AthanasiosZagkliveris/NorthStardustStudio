@@ -347,7 +347,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
                 const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
                 // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
-                const shift = parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0;
+                const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
                 const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
                 tile.dataset.ownBand = String(own);
                 // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
@@ -450,7 +450,9 @@ function alignTitleRows(grid: HTMLElement) {
             }
             const box = part.getBoundingClientRect();
             return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
-        }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1));
+        // (Less the push already given, which moved the list down with the title: measured where it stands unpushed, a pass never reads its own push as room and
+        // swaps to the moved title over an unmoved list -- the layout check at 1920 wide, the Identity page's tiles, round 24.)
+        }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1) - (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0));
         return tops.length > 0 ? Math.min(...tops) : Infinity;
     };
     for (const row of rows.values()) {
@@ -459,10 +461,23 @@ function alignTitleRows(grid: HTMLElement) {
         // would come nearer a list than 12px, each title keeps its own place (round 14).)
         const highest = Math.max(...row.map(tile => Number(tile.dataset.ownBand) || 0));
         const shift = (tile: HTMLElement) => highest - (Number(tile.dataset.ownBand) || 0);
-        const aligned = row.every(tile => contentTop(tile) >= highest + 12);
+        // (A tile whose list is not drawn yet counts as having one: the row aligns only where every tile's content is measured and clear of the longer band, or where no tile has any.)
+        const tops = row.map(contentTop);
+        const aligned = tops.every(top => top === Infinity) || tops.every(top => Number.isFinite(top) && top >= highest + 12);
+        // (Where a list follows each title, a shorter title is pushed down in the tile's flow and its list with it, so the row's bands are one height and every
+        // list keeps its 12px under its band (owner, 2026-12-01 21:42 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"; a one-line
+        // supplier's band stood shorter than its two-line neighbour's).)
+        const pushed = !aligned && tops.every(top => Number.isFinite(top));
         for (const tile of row) {
+            // (A push moves the title's foot, from which the list's lift is measured: where it changes, the titles measure again, so a list never keeps the lift of
+            // the row before -- the layout check, a page opened at 1280 then drawn at 1920, Revenue Streams' list 1px under its band; round 24.)
+            const push = (pushed ? shift(tile) : 0) + "px";
+            if (tile.style.getPropertyValue("--tile-title-push") !== push) {
+                announceTitlesUnified();
+            }
             tile.style.setProperty("--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
-            tile.style.setProperty("--tile-title-band", (aligned ? highest : Number(tile.dataset.ownBand) || 0) + "px");
+            tile.style.setProperty("--tile-title-push", push);
+            tile.style.setProperty("--tile-title-band", (aligned || pushed ? highest : Number(tile.dataset.ownBand) || 0) + "px");
         }
     }
 }
