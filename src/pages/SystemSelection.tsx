@@ -510,7 +510,7 @@ export default function SystemSelection() {
 
         navigate("/introduction", {
 
-            state: seen ? { system, targetSectionNumber: 1, resume: {} } : { system, introduction: true }
+            state: seen ? { system, targetSectionNumber: 1, resume: {} } : { system }
 
         });
 

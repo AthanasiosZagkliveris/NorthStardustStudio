@@ -33,8 +33,8 @@ The header of this screen holds the Menu and the **Handbook**: the App Guide, Sp
 ### 3.1 Find your way in
 
 1. On **Capabilities** (System Selection), each Capability is a tile in its own colour and with its icon, listing its Systems, each with its state as its bullet (section 3.2), two rows of three. Press **Foundation**: its page holds a tile for each System, in one frame, two by two where it has three or four; each tile lists what the System holds -- its PAGES, the CHAPTERS of its one page, or the SECTIONS of its one chapter -- each line's bullet its state. The arrow beside the Capability's name opens a pop-up with what the Capability is; press it again, or Escape, to close it. Press a line of a System's list to go straight to that page or place. The rail at the left and the arrows, or the left and right keys, go round the six. Back returns to the Capabilities.
-2. Press **Identity System** (or another System). Its **Introduction** says what the System answers and lists its pages.
-3. Press **Start Interview**, or a page in the Introduction's list, to begin.
+2. Press **Identity System** (or another System). It opens at its first page, or where you left it.
+3. The arrow beside the System's name, on the page's title, opens a pop-up with what the System does: its guiding question, its purpose and its parts. Press it again, press outside it, or press Escape, to close it.
 
 The line "back to the last place worked" on System Selection takes you straight back to the page you left.
 

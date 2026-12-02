@@ -2,19 +2,27 @@
 
 ## 01. Identity System
 
-First, **Definition** sets out what your organization does and where it stands in the market. Then **Purpose** records your mission, the future you are working towards, your values, the principles you follow, your philosophy, and your manifesto. **Legal Entity** records your legal form, founders and ownership, registration, tax, and running costs, even if you have not registered yet. Finally, **Founders Profile** records who the founders are, their experience and skills, and the gaps in the team and how they are covered. Everything else in the Foundation builds on these answers, so this is the place to start.
+Identity sets out who your business is and what it stands for; every other System builds on it.
+
+**Definition** records your organisation, its positioning, its founders and owners, and the registrations, taxes and legal costs it needs. **Purpose** turns what you stand for into your mission and vision, your values and principles, and your philosophy and manifesto.
 
 ## 02. Brand System
 
-First, you imagine your brand as a person, your **Ambassador**: how the Ambassador looks, behaves, and sounds, and the impression the Ambassador leaves. Then **Style** sets your colours, your typefaces and what each is for, and the size of each text level. Finally, **Inventory** gathers your icon, your logo, and the images that show your brand's character. The result is a set of brand standards that anyone working with you can apply the same way.
+Brand makes your identity visible, so everyone who works with you presents the business the same way.
+
+**Ambassador** imagines your brand as a person: how it looks, comes across and speaks, and what people feel and remember, each text starting from your Values. **Style** sets your colours, typefaces and text sizes, your icon and logo, and your brand images.
 
 ## 03. Business System
 
-**Foundation** sets out your customer segments and profiles, your competitors, your value propositions, and your offerings. **Customer Engagement** records how customers find you, the relationships you keep with them, and how many sales to expect from each source. **Infrastructure & Capability** lists the founders, resources, activities, and partners you need, and checks that there are enough hours to deliver what you sell. **Financial Foundation** gathers your costs and works out how much funding you need. **Sustainability** turns expected sales into revenue, finds your break-even point, and stress-tests the plan. From your answers, the app writes a Business Plan, a Business Model Canvas, and a Financial Forecast.
+Business shows how your business makes money: who buys and why, how you reach them, what you need to deliver, and whether the money works.
+
+**Foundation & Engagement** takes one customer Segment at a time, from its Profiles, competitors, value proposition and offerings to its channels, relationship and sales forecast. **Infrastructure & Capability** lists the people, resources, activities and partners you need, and checks you have the hours and skills to deliver. **Financials** sets your revenue, costs and funding, and works out your break-even point and how long your money lasts. Your answers write the Business Plan, the Business Model Canvas and the Financial Documents.
 
 ## 04. Strategy System
 
-The Strategy System is one page, **Situation & Direction**. It looks at where you are today, your strengths, weaknesses, opportunities, and threats, and your Strategic Compass: the way you will move towards your Vision. Its Strategic Period sets the dates and the Strategic Themes that frame the plan; each Theme's card turns the Theme into Goals, each Goal into Objectives with dates, an owner, the Initiatives that deliver them and the Metrics that show progress, and the Roadmap tile lays every Objective across the period, so you can see what happens when and review the plan as things change.
+Strategy turns your plan into a direction you can follow and review.
+
+**Situation & Direction** drafts where your business stands today, suggests your strengths, weaknesses, opportunities and threats, and sets the way you will move towards your Vision. The **Strategic Period** turns each Theme into Goals and Objectives with dates, owners and measures, and the **Roadmap** shows what happens when.
 
 ## 05. Client System
 

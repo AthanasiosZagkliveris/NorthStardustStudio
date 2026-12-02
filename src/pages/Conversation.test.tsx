@@ -70,7 +70,6 @@ describe("Conversation Escape", () => {
 
         renderConversation();
 
-        fireEvent.click(screen.getByRole("button", { name: "Start Interview" }));
         fireEvent.click(screen.getByRole("button", { name: "Ask to refresh" }));
         expect(screen.getByText("Replace your Current Situation?")).toBeTruthy();
 
@@ -88,11 +87,6 @@ describe("Conversation Escape", () => {
         vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
         renderConversation();
 
-        // (Focus in the Menu, on an interview page only.)
-        fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-        expect(screen.queryByRole("menuitem", { name: "Focus" })).toBeNull();
-        fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-        fireEvent.click(screen.getByRole("button", { name: "Start Interview" }));
         // (Focus is offered on the Business System's pages only (owner, 2026-11-23 17:57 UTC+2): not on the Strategy System's.)
         fireEvent.click(screen.getByRole("button", { name: "Menu" }));
         expect(screen.queryByRole("menuitem", { name: "Focus" })).toBeNull();
@@ -154,10 +148,7 @@ describe("Conversation records the last place worked", () => {
 
         renderIdentity({});
 
-        // The Introduction alone is not working on anything.
-        expect(OrganizationService.getLastPlace(organization.id)).toBeNull();
-
-        fireEvent.click(screen.getByRole("button", { name: "Start Interview" }));
+        // (A System opens at its page (owner, 2026-12-02 10:27 UTC+2: no Introduction page), so the place is recorded at once.)
         expect(OrganizationService.getLastPlace(organization.id)).toEqual({ systemNumber: 1, sectionIndex: 0 });
 
         // (The Identity System's one page holds the Definition chapter and the Purpose chapter: Philosophy & Manifesto's dialog opens, and the field in it is focused.)
@@ -175,7 +166,6 @@ describe("Conversation records the last place worked", () => {
 
         // A System of several pages records the page opened from the Pages rail, found by its name.
         renderBusiness({});
-        fireEvent.click(screen.getByRole("button", { name: "Start Interview" }));
         expect(OrganizationService.getLastPlace(organization.id)).toEqual({ systemNumber: 3, sectionIndex: 0 });
         fireEvent.click(within(pagesRail()).getByRole("button", { name: /Infrastructure & Capability/ }));
         expect(OrganizationService.getLastPlace(organization.id)).toEqual({ systemNumber: 3, sectionIndex: 2 });
@@ -223,9 +213,8 @@ describe("Conversation records the last place worked", () => {
         expect(JSON.stringify(section(3).founders)).toContain("Jordan Ellis");
         expect(section(1).founders).toBeUndefined();
 
-        // The Identity System is one page: the Pages rail holds the Introduction and "Identity System", with no Legal Entity page.
-        expect([...pagesRail().querySelectorAll(".bullet-rail-item")].map(item => (item.textContent ?? "").split(":")[0])).toEqual(["Introduction", "Identity System"]);
-        expect(within(pagesRail()).queryByRole("button", { name: /Legal Entity/ })).toBeNull();
+        // The Identity System is one page: no Pages rail, and so no Legal Entity page on it.
+        expect(document.querySelectorAll("[aria-label='Pages'] .bullet-rail-item").length).toBe(0);
 
     });
 
@@ -261,7 +250,7 @@ describe("Conversation records the last place worked", () => {
 
     });
 
-    it("turns the page with the arrows above the rails and with ← / →, back to the Introduction from the first page", () => {
+    it("turns the page with the arrows above the rails and with ← / →, no further back than the first page", () => {
 
         const organization = OrganizationService.create("Quillfield");
         vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
@@ -280,9 +269,10 @@ describe("Conversation records the last place worked", () => {
         fireEvent.click(screen.getByRole("button", { name: "Previous page" }));
         expect(current()).toMatch(/^1. /);
 
-        // Then to the Introduction.
-        fireEvent.click(screen.getByRole("button", { name: "Previous page" }));
-        expect(screen.getByRole("button", { name: "Start Interview" })).toBeTruthy();
+        // The first page has no Previous page arrow, and ← keeps it.
+        expect(screen.queryByRole("button", { name: "Previous page" })).toBeNull();
+        fireEvent.keyDown(document.body, { key: "ArrowLeft" });
+        expect(current()).toMatch(/^1. /);
 
     });
 
@@ -292,59 +282,32 @@ describe("Conversation records the last place worked", () => {
         vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
 
         renderIdentity({ targetSectionNumber: 1, resume: {} });
-        expect(current()).toMatch(/^Identity System/);
+        const page = () => document.querySelector(".interview-header h1")?.textContent;
+        expect(page()).toMatch(/^Identity System/);
 
         // (The Organisation tile's dialog holds boxes.)
         fireEvent.click(screen.getByRole("button", { name: /^Organisation/ }));
         const box = document.querySelector<HTMLElement>("[role='dialog'] textarea, [role='dialog'] input, .section-tile-dialog textarea, .section-tile-dialog input")!;
         fireEvent.keyDown(box, { key: "ArrowLeft" });
-        expect(current()).toMatch(/^Identity System/);
+        expect(page()).toMatch(/^Identity System/);
         fireEvent.keyDown(document.body, { key: "Escape" });
 
-        // Its one page has no page arrow (owner, 2026-11-22: "If a system consists of only a single page there is no need for navigation arrow"); the rail's
-        // Introduction leads back.
+        // Its one page has no page arrow (owner, 2026-11-22: "If a system consists of only a single page there is no need for navigation arrow") and no Pages rail.
         expect(screen.queryByRole("button", { name: "Previous page" })).toBeNull();
-        fireEvent.click(screen.getByRole("button", { name: "Introduction" }));
-        expect(screen.getByRole("button", { name: "Start Interview" })).toBeTruthy();
+        expect(document.querySelectorAll("[aria-label='Pages'] .bullet-rail-item").length).toBe(0);
 
     });
 
-    it("lists the Introduction first on the Pages rail, unnumbered and with no status, and opens it from there", () => {
+    it("lists the pages alone on the Pages rail, and opens a System never opened at its first page", () => {
 
         const organization = OrganizationService.create("Quillfield");
         vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
 
-        renderBusiness({ targetSectionNumber: 3, resume: {} });
-        const items = pagesRail().querySelectorAll(".bullet-rail-item");
-        expect(items[0].textContent).toBe("Introduction");
-        // Drawn in capitals.
-        expect(items[0].classList.contains("bullet-rail-item-capitals")).toBe(true);
-        expect(items[0].querySelector(".bullet-rail-dot")?.getAttribute("data-status")).toBeNull();
-        expect(items[1].textContent).toMatch(/^1. /);
-
-        fireEvent.click(items[0]);
-        expect(screen.getByRole("button", { name: "Start Interview" })).toBeTruthy();
-        // The Introduction lists the pages itself: no rails there.
-        expect(screen.queryByRole("navigation", { name: "Pages" })).toBeNull();
-
-    });
-
-    it("starts the interview at its first page, whichever page was last open", () => {
-
-        const organization = OrganizationService.create("Quillfield");
-        vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
-
-        renderBusiness({ targetSectionNumber: 3, resume: {} });
-        expect(current()).toMatch(/^2. /);
-
-        fireEvent.click(screen.getByRole("button", { name: "Introduction" }));
-        fireEvent.click(screen.getByRole("button", { name: "Start Interview" }));
-        expect(current()).toMatch(/^1. /);
-
-        // And → on the Introduction does the same.
-        fireEvent.click(within(pagesRail()).getByRole("button", { name: /Infrastructure & Capability/ }));
-        fireEvent.click(screen.getByRole("button", { name: "Introduction" }));
-        fireEvent.keyDown(document.body, { key: "ArrowRight" });
+        renderBusiness({});
+        const items = [...pagesRail().querySelectorAll(".bullet-rail-item")].map(item => item.textContent ?? "");
+        expect(items).toHaveLength(3);
+        expect(items[0]).toMatch(/^1. /);
+        expect(items.some(item => item.includes("Introduction"))).toBe(false);
         expect(current()).toMatch(/^1. /);
 
     });
@@ -370,14 +333,14 @@ describe("Conversation records the last place worked", () => {
         renderIdentity({ targetSectionNumber: 3, resume: {} });
 
         expect(screen.queryByRole("button", { name: "Start Interview" })).toBeNull();
-        expect(current()).toMatch(/^Identity System/);
+        expect(document.querySelector(".interview-header h1")?.textContent).toMatch(/^Identity System/);
         expect(document.querySelector("[data-tile=legal-entity-registrations]")).toBeTruthy();
 
     });
 
 });
 
-describe("A System's opening screen", () => {
+describe("What a System does: the title's drop-down (owner, 2026-12-02 10:27 UTC+2, in place of the Introduction page)", () => {
 
     function renderOpening(id: string) {
         const system = systems.find(candidate => candidate.id === id)!;
@@ -385,119 +348,49 @@ describe("A System's opening screen", () => {
             <MemoryRouter initialEntries={[{ pathname: "/conversation", state: { system } }]}>
                 <Routes>
                     <Route path="/conversation" element={<Conversation />} />
+                    <Route path="/assistant" element={<div>Assistant</div>} />
                 </Routes>
             </MemoryRouter>
         );
     }
 
-    // What a fact says: the content after its title, or, for What it
-    // covers (whose title shares the first row with the question), the
-    // group its title labels.
-    function fact(label: string) {
-        const title = screen.queryByRole("heading", { name: label });
-        if (!title) {
-            return null;
-        }
-        const group = document.querySelector("[aria-labelledby='" + title.id + "']");
-        return (group ?? title.nextElementSibling)?.textContent ?? "";
-    }
-
-    it("shows a Foundation System's guiding question, pages, what it uses from earlier and its thinking time", () => {
+    it("opens at the page, titled with the System's name, with no Introduction and no Start Interview", () => {
 
         renderOpening("business");
 
-        expect(screen.getByText("How do we create, deliver and capture value?").className)
-            .toBe("intro-guiding-question");
-
-        // In the shared numbered list, which draws the numbers.
-        expect(document.querySelector(".intro-page")?.closest("ol")?.className).toBe("numbered-list-static");
-        expect(Array.from(document.querySelectorAll(".intro-page")).map(page => page.textContent)).toEqual([
-            "Foundation & Engagement",
-            "Infrastructure & Capability",
-            "Financials"
-        ]);
-        expect(fact("What it covers")).toContain("Defines how the organization creates, delivers, and sustains value over time.");
-        expect(fact("Uses from earlier")).toBe("Your target audience, founders and legal details from 1. Identity System.");
-        // The System's name in it is bold.
-        expect(screen.getByText("1. Identity System", { selector: "strong" })).toBeTruthy();
-        expect(Array.from(screen.getByRole("heading", { name: "Thinking time" }).nextElementSibling!.children)
-            .map(line => line.textContent)).toEqual([
-                "About 3–4 hr",
-                "You can stop at any time; everything is saved."
-            ]);
-
-        // The button is as it was.
-        expect(screen.getByRole("button", { name: "Start Interview" })).toBeTruthy();
+        expect(screen.queryByRole("button", { name: "Start Interview" })).toBeNull();
+        expect(document.querySelector(".interview-header h1")?.textContent).not.toContain("Introduction");
+        expect(screen.getByRole("navigation", { name: "Pages" }).querySelector("[aria-current='true']")?.getAttribute("aria-label")).toMatch(/^1. /);
 
     });
 
-    it("names each page in bold in the introduction, without repeating the question", () => {
+    it("drops what the System does from the arrow beside its name: its guiding question, then its purpose and its parts, the parts in bold", () => {
 
         renderOpening("identity");
 
-        expect(Array.from(document.querySelectorAll(".intro-sentence strong")).map(name => name.textContent)).toEqual([
-            "Definition", "Purpose", "Legal Entity", "Founders Profile"
-        ]);
-        expect(document.querySelector(".intro-sentence")!.textContent).not.toContain("why do we exist");
+        expect(screen.queryByRole("region", { name: "What Identity System does" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Show what Identity System does" }));
+        const panel = screen.getByRole("region", { name: "What Identity System does" });
+        expect(panel.querySelector(".capability-description-tagline")?.textContent).toBe("Who are we, and why do we exist?");
+        expect(panel.querySelectorAll(".capability-description-body p")).toHaveLength(2);
+        expect(panel.textContent).toContain("Identity sets out who your business is and what it stands for");
+        expect([...panel.querySelectorAll("strong")].map(name => name.textContent)).toEqual(["Definition", "Purpose"]);
 
     });
 
-    it("opens the interview at a page named under What it covers", () => {
+    it("closes it with Escape, staying on the page, and with a press outside it", () => {
 
         renderOpening("business");
 
-        fireEvent.click(screen.getByRole("button", { name: "Infrastructure & Capability" }));
+        fireEvent.click(screen.getByRole("button", { name: "Show what Business System does" }));
+        expect(screen.getByRole("region", { name: "What Business System does" })).toBeTruthy();
+        fireEvent.keyDown(window, { key: "Escape" });
+        expect(screen.queryByRole("region", { name: "What Business System does" })).toBeNull();
+        expect(screen.queryByText("Assistant")).toBeNull();
 
-        expect(screen.queryByRole("button", { name: "Start Interview" })).toBeNull();
-        expect(screen.getByRole("navigation", { name: "Pages" }).querySelector("[aria-current='true']")?.getAttribute("aria-label"))
-            .toMatch(/^2. Infrastructure & Capability/);
-
-    });
-
-    it("offers Start Interview under the content as one arrow-shaped button, with no separate arrow; → starts it too", () => {
-
-        renderOpening("identity");
-        const start = screen.getByRole("button", { name: "Start Interview" });
-        expect(start.classList.contains("start-arrow-button")).toBe(true);
-        expect(start.closest(".intro-start")).toBeTruthy();
-        expect(screen.queryByRole("button", { name: "Next page" })).toBeNull();
-        fireEvent.click(start);
-        expect(screen.queryByRole("button", { name: "Start Interview" })).toBeNull();
-        cleanup();
-
-        renderOpening("identity");
-        fireEvent.keyDown(document.body, { key: "ArrowRight" });
-        expect(screen.queryByRole("button", { name: "Start Interview" })).toBeNull();
-
-    });
-
-    it("is titled as a page is: the System, then the separator and Introduction in the page-title weight", () => {
-        renderOpening("identity");
-        const title = screen.getByRole("heading", { level: 1 });
-        // (The System's order number is not drawn: owner, 2026-11-23 17:28 UTC+2, "Hide the Systems order numbers on their tiles, and titles".)
-        expect(title.textContent).toBe("Identity System — Introduction");
-        expect(title.querySelector(".interview-header-page-title")?.textContent).toBe(" — Introduction");
-        // In capitals on screen, by CSS; the words stay "Introduction".
-        expect(title.querySelector(".interview-header-page-title")?.classList.contains("interview-header-page-title-capitals")).toBe(true);
-    });
-
-    it("says the Identity System is the starting point", () => {
-
-        renderOpening("identity");
-
-        expect(screen.getByText("Who are we, and why do we exist?")).toBeTruthy();
-        expect(fact("Uses from earlier")).toBe("Nothing. It's the starting point.");
-
-    });
-
-    it("shows only what another System's content has", () => {
-
-        renderOpening("client");
-
-        expect(document.querySelector(".intro-guiding-question")).toBeNull();
-        expect(fact("Uses from earlier")).toBeNull();
-        expect(fact("Thinking time")).toBeNull();
-        expect(fact("What it covers")).toContain("Clients");
+        fireEvent.click(screen.getByRole("button", { name: "Show what Business System does" }));
+        fireEvent.mouseDown(document.body);
+        expect(screen.queryByRole("region", { name: "What Business System does" })).toBeNull();
 
     });
 

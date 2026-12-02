@@ -6,7 +6,7 @@ export const foundationTables: readonly TableData[] = [
  {
   "code": "S",
   "title": "Systems",
-  "note": "Foundation capability only, from src/data/systems.ts; their pages as the pages rail shows them (the Systems' answer files and PageGroups.ts). The page rail of every system also lists an Introduction page.",
+  "note": "Foundation capability only, from src/data/systems.ts; their pages as the pages rail shows them (the Systems' answer files and PageGroups.ts).",
   "columns": [
    "id",
    "name",
@@ -21,7 +21,7 @@ export const foundationTables: readonly TableData[] = [
     "id": "S1",
     "name": "Identity System",
     "number": 1,
-    "pages": "1 (plus Introduction)",
+    "pages": "1",
     "page_ids": "P1.1",
     "page_names": "Identity System",
     "page_types": "tiles page (chapters of master tiles)"
@@ -30,7 +30,7 @@ export const foundationTables: readonly TableData[] = [
     "id": "S2",
     "name": "Brand System",
     "number": 2,
-    "pages": "1 (plus Introduction)",
+    "pages": "1",
     "page_ids": "P2.1",
     "page_names": "Brand System",
     "page_types": "tiles page (chapters of master tiles)"
@@ -39,7 +39,7 @@ export const foundationTables: readonly TableData[] = [
     "id": "S3",
     "name": "Business System",
     "number": 3,
-    "pages": "3 (plus Introduction)",
+    "pages": "3",
     "page_ids": "P3.1, P3.3, P3.4",
     "page_names": "1. Foundation & Engagement; 2. Infrastructure & Capability; 3. Financials",
     "page_types": "tiles page (chapters of master tiles)"
@@ -48,7 +48,7 @@ export const foundationTables: readonly TableData[] = [
     "id": "S4",
     "name": "Strategy System",
     "number": 4,
-    "pages": "1 (plus Introduction)",
+    "pages": "1",
     "page_ids": "P4.1",
     "page_names": "Strategy System",
     "page_types": "tiles page (chapters of master tiles)"
