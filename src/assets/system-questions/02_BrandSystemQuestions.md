@@ -3,8 +3,6 @@ System Name: Brand System
 Capability: Foundation
 System Scope: Defines how the organization expresses its identity consistently across every audience, channel, and experience.
 Guiding Question: How do we look, sound and feel to others?
-Uses From Earlier: Your Values from **1. Identity System** start the Ambassador's texts.
-Thinking Time: About 45 min–1 hr
 
 ## 1. Ambassador
 

@@ -140,7 +140,7 @@ Pages come from `src/assets/system-answers/01..04_*.md`. Each page's `Structure`
 | Element | Contains and does | File |
 |---|---|---|
 | Interview header | System number and name, em dash, page title; capability colour and icon | `I/editors/InterviewHeader.tsx` |
-| Introduction page | Guiding question, what it covers (numbered list of page links), what it uses from earlier, thinking time, Start Interview arrow | `Conversation.tsx` |
+| Introduction page | Guiding question, what it covers (numbered list of page links), Start Interview arrow | `Conversation.tsx` |
 | Bullet rail | Bullets with names or tooltips and status shape; the active bullet blooms; the left Pages rail (Introduction first) and the right Sections rail. The rails are one system: a bullet and a label in one button, the lit item bold, a hovered item only underlined, below 1700px the bullets alone with the name as a tooltip | `I/rails/BulletRail.tsx`, `railItems.ts`, `useActiveRailSection.ts`, `styles/bullet-rail.css`; contract `src/library/assets/rails.ts` (the rails in a dialog's tab are not in the contract yet) |
 | Page arrow | Previous and next arrow above each rail; ← and → keys | `I/fields/PageArrow.tsx` |
 | Title help arrow | Arrow that folds a title's guidance: the label arrow after the column title and its "i" | `I/fields/FoldArrow.tsx`, `CardTitleHelp.tsx`, `ColumnHeads.tsx` |

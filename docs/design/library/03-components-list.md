@@ -727,7 +727,7 @@ A text that opens a page or a view: underlined (the pages of an introduction, an
 
 ##### TXS.BUC.001.004 Body bold underlined capitals
 
-A subtitle: bold, underlined, capitals (What it covers, Uses from earlier, the title of a page tag).
+A subtitle: bold, underlined, capitals (What it covers, the title of a page tag).
 
 - Kind: Text you read, underlined, capitals
 - Placed in: Used as: Underlined subtitles of an introduction, the title of a rail. Seen on: Identity, Brand, Business, Strategy; classes intro-fact-label 8; intro-fact-label.intro-covers-label 4; bullet-rail-title 3.

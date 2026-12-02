@@ -3385,12 +3385,12 @@ Each heading is a change to how answers are saved; the tests check that an older
   - opens the interview itself, at the page, when continued
   - opens the Identity System's one page when continued at the Legal Entity
 - **A System's opening screen** (7)
-  - shows a Foundation System's guiding question, pages, what it uses from earlier and its thinking time
+  - shows a Foundation System's guiding question and pages, with no thinking time or uses from earlier
   - names each page in bold in the introduction, without repeating the question
   - opens the interview at a page named under What it covers
   - offers Start Interview under the content as one arrow-shaped button, with no separate arrow; → starts it too
   - is titled as a page is: the System, then the separator and Introduction in the page-title weight
-  - says the Identity System is the starting point
+  - asks the Identity System's guiding question
   - shows only what another System's content has
 - **3. Infrastructure & Capability folds its guidance per title** (1)
   - has no Hide Help button: each column title has its own arrow, the guidance hidden to begin with; other pages keep their button

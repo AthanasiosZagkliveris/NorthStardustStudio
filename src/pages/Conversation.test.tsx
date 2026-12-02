@@ -402,7 +402,7 @@ describe("A System's opening screen", () => {
         return (group ?? title.nextElementSibling)?.textContent ?? "";
     }
 
-    it("shows a Foundation System's guiding question, pages, what it uses from earlier and its thinking time", () => {
+    it("shows a Foundation System's guiding question and pages, with no thinking time or uses from earlier", () => {
 
         renderOpening("business");
 
@@ -417,14 +417,9 @@ describe("A System's opening screen", () => {
             "Financials"
         ]);
         expect(fact("What it covers")).toContain("Defines how the organization creates, delivers, and sustains value over time.");
-        expect(fact("Uses from earlier")).toBe("Your target audience, founders and legal details from 1. Identity System.");
-        // The System's name in it is bold.
-        expect(screen.getByText("1. Identity System", { selector: "strong" })).toBeTruthy();
-        expect(Array.from(screen.getByRole("heading", { name: "Thinking time" }).nextElementSibling!.children)
-            .map(line => line.textContent)).toEqual([
-                "About 3–4 hr",
-                "You can stop at any time; everything is saved."
-            ]);
+        // (Removed, owner, 2026-12-02 02:55 UTC+2: the time depends on the organisation's size, and the Systems open in order.)
+        expect(fact("Uses from earlier")).toBeNull();
+        expect(fact("Thinking time")).toBeNull();
 
         // The button is as it was.
         expect(screen.getByRole("button", { name: "Start Interview" })).toBeTruthy();
@@ -436,7 +431,7 @@ describe("A System's opening screen", () => {
         renderOpening("identity");
 
         expect(Array.from(document.querySelectorAll(".intro-sentence strong")).map(name => name.textContent)).toEqual([
-            "Definition", "Purpose", "Legal Entity", "Founders Profile"
+            "Definition", "Positioning", "Founders & Ownership", "Registrations & Expenses", "Purpose", "Mission & Vision", "Values & Principles", "Philosophy & Manifesto"
         ]);
         expect(document.querySelector(".intro-sentence")!.textContent).not.toContain("why do we exist");
 
@@ -481,12 +476,12 @@ describe("A System's opening screen", () => {
         expect(title.querySelector(".interview-header-page-title")?.classList.contains("interview-header-page-title-capitals")).toBe(true);
     });
 
-    it("says the Identity System is the starting point", () => {
+    it("asks the Identity System's guiding question", () => {
 
         renderOpening("identity");
 
         expect(screen.getByText("Who are we, and why do we exist?")).toBeTruthy();
-        expect(fact("Uses from earlier")).toBe("Nothing. It's the starting point.");
+        expect(fact("Uses from earlier")).toBeNull();
 
     });
 
