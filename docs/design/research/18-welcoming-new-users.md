@@ -1,6 +1,6 @@
 # 18. Welcoming new users
 
-Status: **research**, written 2026-12-01. How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
+Status: **research**, written 2026-12-01, updated 2026-12-02 (the Introduction page gone, the Beta's first pop-up, the build). How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
 
 Related: Research 16 (the list and the batches), Research 17 (the help page), Interface 7 (pop-ups), Interface 9 and 10 (the "i"), the Handbook's App Guide (`src/data/handbook.ts`).
 
@@ -40,13 +40,13 @@ Every one gives a **clear first step** and **an example to look at**; the larger
 | The Terms message | The first thing on a new device: agree to the Terms and the Privacy Policy |
 | The Organisations screen | Your name, Add, Export, Import, Reload; the two example businesses listed |
 | The Foundation page | The four Systems as tiles, each with its symbol and its state |
-| A System's Introduction | What the System covers, then Start Interview |
+| What a System does | The arrow beside the System's name on its page title drops its guiding question, its purpose and its parts (since 2026-12-02; the Introduction page is gone, and a System opens at its page) |
 | The "i" | Help beside every title, question and tile: "pull" help, as the research recommends |
 | The rails and the states | Each page's state (not started, in progress, defined) on the left |
 | The Review | What still needs an answer, with a link to it |
 | The Handbook | The App Guide, Specs & Limitations, Future Features |
 
-**What this shows:** TILES already has the kind of help the research favours (the "i", the Introduction of each System, the Review). What it lacks is the **first two minutes**: after agreeing to the Terms, a new person sees an empty name box, an Organisation list with examples and four buttons, with nothing saying what to do first or that the examples are there to explore.
+**What this shows:** TILES already has the kind of help the research favours (the "i", what each System does under its title, the Review). What it lacks is the **first two minutes**: after agreeing to the Terms, a new person sees an empty name box, an Organisation list with examples and four buttons, with nothing saying what to do first or that the examples are there to explore.
 
 ## 4. How it could work in TILES
 
@@ -55,18 +55,20 @@ The research points away from a long tour and towards a **short welcome with one
 ### 4.1 The welcome (first visit only)
 
 - **When:** right after the Terms message is agreed, once per device.
-- **What:** one message in the app's P6 confirmation style (Interface 7), three short lines and two buttons:
-  - "Welcome to TILES. You answer questions about your business, one at a time; TILES turns them into your plan."
-  - "Open an example business to see a finished plan, or add your own to start."
-  - "Every **i** explains what a question means. Your work saves as you go, on this device."
-  - Buttons: **Open an example** (secondary) and **Start my business** (primary: adds an Organisation and selects its name box).
+- **What:** one message in the app's P6 confirmation style (Interface 7): the greeting, three short lines and two buttons. The wording below is proposed and waits for the owner's approval; the build uses it until then.
+  - **Welcome to TILES**
+  - "You answer questions about your business, one step at a time, and TILES turns your answers into your plan."
+  - "Open an example to see a finished plan, or start with your own business."
+  - "Each **i** explains its question. Your work saves as you go, on this device."
+  - Buttons: **Open an example** (secondary: opens the first example Organisation) and **Start my business** (primary: adds an Organisation and selects its name box).
 - **Why three lines in one message, not three screens:** the study above found that screens to tap through add nothing; one message that leads straight into the first action matches what helps.
+- **In the Beta:** the welcome opens the beginning pop-up of the Beta questionnaire (Research 8, "The beginning"): the greeting and its lines, then the band "Before you start" with B1 to B5, and Save. Once it is saved, the two choices follow as the welcome's buttons. Until the questionnaire is built, the welcome stands alone, as in Version 1.
 
 ### 4.2 Hints at the moment they are needed
 
-- **The first time a System opens:** its Introduction already explains it; the Start Interview button is the next step. Nothing new.
+- **The first time a System opens:** it opens at its first page, and the arrow beside its name holds what it does. Nothing new.
 - **The first time a tile opens:** a one-line hint above its first question, shown once: "Choose the options that fit, or write your own. The **i** explains each question." It closes itself when the first answer is given.
-- **The first document opened:** one line under the Workbook title, shown once: "These are written from your answers and change when an answer changes."
+- **The first document opened:** one line under the Workbook title, shown once: "These are written from your answers and change when an answer changes." In the Beta the documents open once all four Systems are complete (Research 8), so the line greets them then.
 
 ### 4.3 A way back
 
@@ -82,8 +84,9 @@ The research points away from a long tour and towards a **short welcome with one
 
 ### 4.5 Decisions for the owner
 
-- **[D]** The wording of the three lines and the two buttons.
-- **[D]** Whether to build the welcome alone first, or the welcome and the hints together.
+- **[D]** The wording of the three lines and the two buttons (proposed in 4.1).
+- **Decided (owner, 2026-12-02 13:38 UTC+2: "update all the documents and code"):** the welcome and the hints are built together.
+- **With the Systems unlocked in order** (Records 2, Beta, not built): the welcome's first step stays the same; once the order is built, the Foundation page shows which System opens next.
 
 ## 5. Notes kept along the way
 
