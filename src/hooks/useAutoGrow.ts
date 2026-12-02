@@ -1,4 +1,5 @@
 import { RefObject, useEffect, useLayoutEffect, useRef } from "react";
+import { fontsReady, fontsSettled } from "./fontsReady.ts";
 
 // Sets the textarea's height to fit its content, so it never
 // scrolls inside itself. Collapsing to "auto" first lets it shrink
@@ -86,7 +87,9 @@ export function useAutoGrow(
 
         // (The page's own type arriving after the first fit rewraps the text at the same width: a Settings note was cut by a line.)
         let live = true;
-        document.fonts?.ready.then(() => { if (live) fit(el); });
+        if (!fontsSettled()) {
+            void fontsReady().then(() => { if (live) fit(el); });
+        }
 
         const observer = new ResizeObserver(refit);
 
