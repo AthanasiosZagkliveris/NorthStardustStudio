@@ -23,16 +23,15 @@ The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to ac
 
 ## 2. The first visit, in order
 
-The order is the owner's (2026-12-02, 17:53 UTC+2):
+The order is the owner's (2026-12-02, 18:31 UTC+2: "Brief introduction of the app. Start from the header, then to the main page. Last the example, move to the capability page. Capability tour"):
 
 1. **The introduction**: what the app is for, in one short message (section 3).
 2. **The Terms** (section 3).
-3. **The Organisations tour**: eight stops on the Organisations screen (section 4).
-4. **The beginning questionnaire** (the Beta only): the band "Before you start" with B1 to B5 and the notes, then Save (Research 8, "The beginning"). It has no greeting of its own. Version 1 skips this step.
-5. **The founder's choice**: they name and open their own Organisation, or open an example to explore it.
-6. **The Capabilities tour**: the first time any Organisation opens, an example included (section 5).
+3. **The beginning questionnaire** (the Beta only): the band "Before you start" with B1 to B5 and the notes, then Save (Research 8, "The beginning"). It has no greeting of its own. Version 1 skips this step. **[D1]** It stands before the tour, since the tour now ends inside an example.
+4. **The Organisations tour**: the header first, then the main page, and last an example, which it opens (section 4).
+5. **The Capabilities tour**, in that example (section 5). If the founder ended the first tour with Escape, it shows instead the first time any Organisation opens.
 
-Each part shows once on a device. The App Guide's Getting started holds **Show the tour again**, which plays both tours again: the Organisations tour at once, and the Capabilities tour when an Organisation next opens.
+Each part shows once on a device. The App Guide's Getting started holds **Show the tour again**, which plays both tours again from the Organisations screen.
 
 ## 3. The introduction and the Terms
 
@@ -44,33 +43,31 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 ## 4. The Organisations tour
 
-Each stop says what to do in its last sentence. The column "Moves on when" is what the founder does. The order goes from the founder, to their own business and what can be done with it, to the examples, to what serves every business (the Menu and the Calendar), and ends on the Handbook, where everything is found again.
+Each stop says what to do in its last sentence. The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The name box at the top | Your name | Write your name here. | they leave the box, with a name or without |
-| 2 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Give this one its name. | they leave the name |
-| 3 | Add | Another business | Export and Import beside it carry the selected business as a file, to keep or to open on another device. Press Add. | a second Organisation appears |
-| 4 | The new Organisation's x | Removing a business | Press its x to remove this one. | it is removed |
-| 5 | The two example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Try any change in them: each returns to its original the next time TILES opens, and Reload, at the end of the row of buttons, brings it back at once (it glows blue when a new version of TILES is ready). Select one. | a row is selected |
-| 6 | The header's Menu | Menu | Its Appearance sets Light, Sepia, Dark, or Auto to follow your device. Open the Menu. | the Menu opens |
-| 7 | The Menu's Calendar | Your Calendar | Your Calendar holds your dated notes and the dates of each Organisation you tick; every Organisation also keeps a Calendar of its own. Open yours, then close it. | the Calendar closes |
-| 8 | The header's Handbook | Handbook | The App Guide, Specs & Limitations and Future Features; a Review of every Organisation; the Glossary and the References. Open it, then close it. | the Handbook closes |
-
-The beginning questionnaire follows the last stop.
+| 1 | The header's Menu | Menu | Its Appearance sets Light, Sepia, Dark, or Auto to follow your device. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | Your Calendar | Your Calendar holds your dated notes and the dates of each Organisation you tick; every Organisation also keeps a Calendar of its own. Open yours, then close it. | the Calendar closes |
+| 3 | The header's Handbook | Handbook | The App Guide, Specs & Limitations and Future Features; a Review of every Organisation; the Glossary and the References. Open it, then close it. | the Handbook closes |
+| 4 | The name box at the top of the page | Your name | Write your name here. | they leave the box, with a name or without |
+| 5 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Give this one its name. | they leave the name |
+| 6 | Add | Another business | Export and Import beside it carry the selected business as a file, to keep or to open on another device. Press Add. | a second Organisation appears |
+| 7 | The new Organisation's x | Removing a business | Press its x to remove this one. | it is removed |
+| 8 | Lumen & Loom Studio's arrow, with both example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Try any change in them: each returns to its original the next time TILES opens, and Reload, at the end of the row of buttons, brings it back at once (it glows blue when a new version of TILES is ready). Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
-It shows the first time an Organisation opens, whether the founder's own or an example. It goes from the tools used while answering (the Menu), to where the answers show (the Calendar and the Workbook), and ends on the Systems, so the founder's last press starts the work by opening the first one.
+It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header, then the page, ending on the Systems so that the last press opens the first one. When it shows in the founder's own Organisation instead, the words in brackets change as noted below the table.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
 | 1 | The header's Menu | Menu | The tools for answering: Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open it, then close it. | the Menu closes |
-| 2 | The Calendar rail at the left | This Organisation's Calendar | Every date your cards hold, by day. Press a day. | a day is pressed |
-| 3 | The header's Workbook | Workbook | This Organisation's documents, written from your answers; the Review of what still waits; the Glossary; your Card Notes. In the Beta, the documents open once all four Systems are complete. Open it, then close it. | the Workbook closes |
-| 4 | The Foundation frame and its four System tiles; Saved in the header | The Systems | Identity, Brand, Business and Strategy. You answer questions, one card at a time; each System's circle shows how far it has come, and Saved confirms every answer as you go. Open Identity. | Identity opens; the tour is over |
+| 2 | The header's Workbook | Workbook | This Organisation's documents, written from its answers; the Review of what still waits; the Glossary; the Card Notes. Open it, then close it. | the Workbook closes |
+| 3 | The Calendar rail at the left | This Organisation's Calendar | Every date its cards hold, by day. Press a day. | a day is pressed |
+| 4 | The Foundation frame and its four System tiles; Saved in the header | The Systems | Identity, Brand, Business and Strategy, answered one card at a time; each System's circle shows how far it has come. Change anything: Saved confirms it, and it stays until TILES closes. Open Identity. | Identity opens; the tour is over |
 
-For an example, stop 4 reads: "… and your changes stay until TILES closes. Open Identity to see its answers." When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open one after another, from Identity."
+In the founder's own Organisation: stop 2 says "your answers" and adds "In the Beta, the documents open once all four Systems are complete"; stop 3 says "your cards"; stop 4 ends "Saved confirms every answer as you go. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open one after another, from Identity."
 
 ## 6. On the spot, outside the tours
 
@@ -106,7 +103,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **Changed:**
   - The Terms message is titled Terms of Use.
   - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
-  - The beginning of the Beta questionnaire comes after the Organisations tour. Research 8, "The beginning", loses its greeting once this is approved.
+  - The beginning of the Beta questionnaire comes after the Terms, before the tour. Research 8, "The beginning", loses its greeting once this is approved.
   - The Handbook's "Show the welcome again" becomes **Show the tour again**.
 - **Kept:** the two hints (section 6), and the App Guide as the full reference.
 - **Tests:**
@@ -119,7 +116,8 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 ## 10. Decisions for the owner
 
-Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), and a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2).
+Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), and the order of the first visit (section 2, 18:31 UTC+2).
 
-- **[D1] Add and its x (stops 3 and 4).** The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 3 only names Add, and stop 4 goes.
-- **[D2] The wording** of the introduction and the twelve stops (eight and four).
+- **[D1] The beginning questionnaire before the tour** (section 2, step 3). The tour now ends inside an example, so the questionnaire moves ahead of it. **Alternatively**, it opens when the founder first comes back to the Organisations screen.
+- **[D2] Add and its x** (section 4, stops 6 and 7). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 6 only names Add, and stop 7 goes.
+- **[D3] The wording** of the introduction and the twelve stops.
