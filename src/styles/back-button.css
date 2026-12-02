@@ -53,14 +53,29 @@
     transition: transform .15s ease;
 }
 
-.back-button.back-button:is(:hover, :focus-visible):not(:disabled) {
+/* (UNDER THE POINTER ONLY WHERE THERE IS ONE (owner, 2026-12-01 22:10 UTC+2, round 24: "Why the arrow turns blue?"): a touch screen keeps the last tapped thing ":hover" until the next tap, so the Back took the "+" box's colour after a tap and kept it; on a touch screen the Back keeps its own colour, the keyboard's focus still showing it.) */
+.back-button.back-button:focus-visible:not(:disabled) {
     color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation, 40%) var(--plus-fill-lightness, 30%));
     text-shadow: var(--hover-bold);
     letter-spacing: var(--rest-tracking, 0.1em) !important;
 }
 
-.back-button.back-button:is(:hover, :focus-visible):not(:disabled) > .back-arrow {
+.back-button.back-button:focus-visible:not(:disabled) > .back-arrow {
     transform: scale(1.2);
+}
+
+@media (hover: hover) {
+
+    .back-button.back-button:hover:not(:disabled) {
+        color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation, 40%) var(--plus-fill-lightness, 30%));
+        text-shadow: var(--hover-bold);
+        letter-spacing: var(--rest-tracking, 0.1em) !important;
+    }
+
+    .back-button.back-button:hover:not(:disabled) > .back-arrow {
+        transform: scale(1.2);
+    }
+
 }
 
 .back-button.back-button:focus-visible {
@@ -152,14 +167,15 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         transform-origin: left center;
     }
 
+    /* (Fixed where it stands, under the app header, so it stays with its title while the layer scrolls -- round 24, "their header, should stay in place".) */
     :root body .back-button.back-button.back-button.layer-top-back {
-        position: absolute;
-        inset: var(--top-title-y, var(--gap-12)) auto auto var(--gap-12);
+        position: fixed;
+        inset: calc(var(--app-header-height, 64px) + var(--top-title-y, var(--gap-12))) auto auto var(--gap-12);
         width: auto;
         height: var(--top-title-h, var(--press-area, 44px));
         padding: 0;
         translate: none;
-        z-index: 2;
+        z-index: 4;
         white-space: nowrap;
     }
 
@@ -247,9 +263,14 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     /* (A floating card's caption stands at the card's edge: its words 12px after the arrow, 36px in.) */
+    /* (Its row as tall as a dialog's title row: no room above its words, the title's line height -- owner, 2026-12-01 22:08 UTC+2, round 24, "Same text, symbol,
+       but different band size!".) */
     :root body [data-top-back] .floating-card-caption[data-top-title] {
 
+        padding-top: 0;
         padding-left: calc(var(--gap-12) * 3 + 11px);
+
+        line-height: 28px;
 
     }
 
@@ -336,8 +357,8 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    and more on a floating card). The line, then the first band at once.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content),
-    :root body [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
+    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content),
+    :root body [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
 
         margin-top: calc(-1 * var(--gap-12));
 
@@ -353,10 +374,12 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
     :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
     :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
     :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+        /* (The band's 24% laid on the layer's ground as one solid colour: the row stays in place while the layer scrolls under it -- round 24.) */
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
 
         background-color: var(--title-band);
         box-shadow: 0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
@@ -426,7 +449,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     /* (Its first band at once under it, as on a phone: the 12px under the title are the band's own.) */
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> .strategy-period-column:first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .capability-overview-table, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .capability-overview-table, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
 
         margin-top: calc(-1 * var(--gap-12));
 
@@ -456,6 +479,48 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     :root .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head.business-subchannel-head:first-child {
 
         margin-bottom: 0;
+
+    }
+
+}
+
+/* (A LAYER'S TITLE STAYS IN PLACE ON AN UPRIGHT PHONE (owner, 2026-12-01 21:58 UTC+2, round 24: "In all cards, their header, should stay in place"): the
+   title row -- the Back, the title and its band -- stays under the app header while the layer scrolls under it, on its own ground (the layer's, with the band
+   over it), so nothing shows through it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
+    :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
+    :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
+    :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+
+        position: sticky;
+        top: calc(var(--app-header-height, 64px) + var(--gap-12) + 1px);
+        z-index: 3;
+
+
+    }
+
+    /* (A floating card's scroller starts under the app header: its caption stays 12px under the scroller's top, where it stands at rest.) */
+    :root body .floating-card-host [data-top-back] .floating-card-caption[data-top-title][data-top-title],
+    :root body .floating-overlay .floating-card-caption[data-top-title][data-top-title],
+    :root body .floating-overlay [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title][data-top-title],
+    :root body .floating-overlay [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) {
+
+        top: var(--gap-12);
+
+    }
+
+}
+
+/* (A CARD THE APP MAKES (a customer source, a delivery) ON AN UPRIGHT PHONE (owner, 2026-12-01 22:02 UTC+2, round 24: "Check the lines, and the design and
+   style", the Sales funnel card): its head -- number, name and figure -- on the title band as every layer's title, and its first band at once under it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] + .legal-entity-grid {
+
+        margin-top: calc(-1 * var(--gap-12));
 
     }
 

@@ -1174,3 +1174,27 @@
     }
 
 }
+
+/* (ONE BAND AND ONE GAP ON EVERY DIALOG TILE (owner, 2026-12-01 21:43 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"): a dialog
+   tile's title band holds its words with 12px under their last line, whether a list or a symbol follows, and what follows stands 12px under the band -- a list
+   tile's band stood 4px under its words, a symbol tile's at the words' foot.) */
+.section-tile-dialog .section-tile > .section-tile-title {
+
+    padding-bottom: var(--gap-12);
+
+}
+
+.section-tile-dialog[data-symbol-layout="named"] .section-tile-title > .section-tile-title-named {
+
+    /* (Two lines' room and the 12px under them: every symbol tile's band one height, its words at the band's foot.) */
+    box-sizing: content-box;
+    padding-bottom: var(--gap-12);
+
+}
+
+/* (A shorter title of a row of list tiles is pushed down in the tile's flow, its list with it: alignTitleRows, --tile-title-push.) */
+.section-tile > .section-tile-title {
+
+    padding-top: var(--tile-title-push, 0px);
+
+}

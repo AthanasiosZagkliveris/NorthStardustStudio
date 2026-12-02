@@ -10,7 +10,7 @@ The app helps you write down the decisions your business runs on: who you are, w
 
 - **Everything saves as you type.** The header shows "Saved" once an answer is kept. The answers stay in this browser on this device; export an Organisation to keep a copy or to move it to another device (section 2).
 - **Every "i" is help.** Press the small "i" beside a title, a question or a tile to read what it means and how to answer it.
-- **Back and Escape** return you to where you came from: the Back button at the bottom left of every page, and Escape closes the card, the dialog or the tool that is open.
+- **Back and Escape** return you to where you came from: the Back button at the bottom left of every page (on an upright phone, the arrow beside the open dialog's or card's title, which stays at the top while you scroll), and Escape closes the card, the dialog or the tool that is open.
 
 ## 2. The Organisations screen
 
@@ -24,7 +24,7 @@ The first screen lists your Organisations: each business you plan is one Organis
 6. **Install the app** (in a browser): where the browser offers it, a line under the list reads "Install Tiles as an app": press **Install** for its own icon and window, and it opens with no connection. On an iPhone or iPad, press Share, then **Add to Home Screen**. Each installed copy keeps its own Organisations: Export and Import move one between them.
 7. **A new version**: when one is ready, a line under the list says so; press **Reload** to use it.
 
-Two examples come with the app, Lumen & Loom Studio and Quillfield Automation: open them to see a finished Foundation. The **Reload** button beside the reading mode reloads the app and refreshes the examples.
+Two examples come with the app, Lumen & Loom Studio and Quillfield Automation: open them to see a finished Foundation. The **Reload** button, beside Add, Export and Import, reloads the app and refreshes the examples; it glows blue while a new version waits.
 
 The header of this screen holds the Menu and the **Handbook**: the App Guide, Specs & Limitations, Future Features, the app's Glossary and the References.
 
@@ -79,11 +79,11 @@ Two buttons stand in the header at the top of every page with an Organisation op
 Everything you have written and everything the app explains, on one page.
 
 1. Press **Workbook** in the header. The page opens on its first section, in a framed panel. Go round the sections with the arrows at its sides, or press a bullet in the tab beside it.
-2. **Card Notes**: the Notes field of every card, page by page. The funnel chooses the pages; press a note to open its card.
-3. **Review**: Still open, Worth a second look, Missing from the documents and Key dates. "Go there" opens the page or card an item is about.
-4. **Glossary**: every term from A to Z, the app's words in blue (with their meaning and sources) and the names you gave in terracotta (with "Open the …"). The funnel chooses the kinds and the letter ranges.
-5. **Business Documents**: the Business Plan and the Business Model Canvas, a tab each (section 3.5). **Export**, at the right of the title, downloads the one shown.
-6. **Financial Documents**, under it: the Financial Forecast, the Funding Request and the Financial Plan, a tab each, with the same Export.
+2. **Business Documents**: the Business Plan and the Business Model Canvas, a tab each (section 3.5). **Export**, at the right of the title, downloads the one shown.
+3. **Financial Documents**: the Financial Forecast, the Funding Request and the Financial Plan, a tab each, with the same Export.
+4. **Review**: Still open, Worth a second look, Missing from the documents and Key dates. "Go there" opens the page or card an item is about.
+5. **Glossary**: every term from A to Z, the app's words in blue (with their meaning and sources) and the names you gave in terracotta (with "Open the …"). The funnel chooses the kinds and the letter ranges.
+6. **Card Notes**: the Notes field of every card, page by page. The funnel chooses the pages; press a note to open its card.
 
 A citation in the Glossary, or a source in an "i", opens the **Handbook's References** (the Organisations screen's book: section 2).
 
@@ -106,7 +106,7 @@ Open **Menu** and press **Search**, or press **Ctrl+K**, and type. The results c
 
 ### 4.4 Settings
 
-Open **Menu** and press **Settings**, or press **Ctrl+,**, for the **Global Settings**: the rates and limits every calculated line uses. Change one and every figure that uses it follows.
+Open **Menu** and press **Settings**, or press **Ctrl+,**, for the **Global Settings**: the rates and limits every calculated line uses. Change one and every figure that uses it follows. A value you change shows a round arrow beside its name: press it to put the app's own value back (its tooltip says which).
 
 - **Financial plan**: the plan's start (worked out from the Opening Date) and its length.
 - **Business stages**: the Opening Date as recorded, and how long each stage lasts: Planning, Launching, Managing, Growing.

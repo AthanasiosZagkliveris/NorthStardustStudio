@@ -1,6 +1,6 @@
 # The documents of NorthStardustStudio
 
-Status: **index**, written 2026-12-01. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written 2026-12-02. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -127,7 +127,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/05-positioning-categories.md](design/research/05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-11-28 |
 | [design/research/06-positioning-sources.md](design/research/06-positioning-sources.md) | research | The sources behind each positioning list of Research 5, what has none, and the pages checked. | 2026-11-28 |
 | [design/research/07-delivery-and-capacity-research.md](design/research/07-delivery-and-capacity-research.md) | proposal | Delivery and capacity: what the sources say, what the app asks today, what is missing, and seven additions in priority order; not built. | 2026-11-21 |
-| [design/research/08-beta-questionnaire.md](design/research/08-beta-questionnaire.md) | proposal | The Beta questionnaire: the 27 questions in three moments (before, as each System is completed, at the first document), each with how it helps and its i; how the answers show what to improve; why these questions; how it is built. | 2026-12-01 |
+| [design/research/08-beta-questionnaire.md](design/research/08-beta-questionnaire.md) | specification | The Beta questionnaire: the 27 questions in three moments (before, as each System is completed, at the first document), each with how it helps and its i; how the answers show what to improve; why these questions; how it is built. | 2026-12-02 |
 | [design/research/09-kinds-of-app-and-systems.md](design/research/09-kinds-of-app-and-systems.md) | research | The kinds of app (web, installable web, store-packaged, web view, native) and what each system and store requires of an app (Android, iPhone and iPad, Windows, macOS, Linux), matched to Tiles. | 2026-11-28 |
 | [design/research/10-protecting-the-app.md](design/research/10-protecting-the-app.md) | research | Protecting the app from copying and digging: what a web app exposes, the ways to protect it (obfuscation, WebAssembly, integrity checks, a server, store integrity), the law (EU copyright, trade secrets), a recommendation in layers, and the GitHub check minutes. | 2026-11-28 |
 | [design/research/11-terms-of-use-law-and-practice.md](design/research/11-terms-of-use-law-and-practice.md) | research | The Terms of Use: what the law of Greece and the EU and of the six countries requires of them, what similar business-plan apps put in theirs, and the changes this made to the Terms. | 2026-11-28 |
@@ -159,8 +159,8 @@ The log of every change (1), what has not been done (2), and the generated catal
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-01 |
-| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-01 |
+| [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-02 |
+| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-02 |
 | [design/records/03-catalogue-record.md](design/records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-11-21 |
 | [design/records/04-structure-tables.md](design/records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-11-21 |
 
@@ -216,10 +216,10 @@ Everything that presents TILES to the people who may use it: the marketing plan 
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [marketing/01-marketing-plan.md](marketing/01-marketing-plan.md) | proposal | The marketing plan: who TILES is for and the message, how the competitors promote themselves, what works on a small budget, the channels in order, the stages from now to Version 1, and how to tell what works. | 2026-12-01 |
+| [marketing/01-marketing-plan.md](marketing/01-marketing-plan.md) | proposal | The marketing plan: who TILES is for and the message, how the competitors promote themselves, what works on a small budget, the channels in order, the stages from now to Version 1, and how to tell what works. | 2026-12-02 |
 | [marketing/02-store-text.md](marketing/02-store-text.md) | reference | The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording. | 2026-12-01 |
 | [marketing/03-promo-video.md](marketing/03-promo-video.md) | research | The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work). | 2026-12-01 |
-| [marketing/04-pricing-strategy.md](marketing/04-pricing-strategy.md) | proposal | The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (Identity free, one payment for the full service, paid upgrades, a licence for advisers), why it is sustainable, and the Beta questions that test it. | 2026-12-01 |
+| [marketing/04-pricing-strategy.md](marketing/04-pricing-strategy.md) | proposal | The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (Identity free, one payment for the full service, paid upgrades, a licence for advisers), why it is sustainable, and the Beta questions that test it. | 2026-12-02 |
 
 ## 14. The proposals (`proposals/`)
 

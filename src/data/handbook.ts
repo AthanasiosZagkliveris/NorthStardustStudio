@@ -25,7 +25,7 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "Everything saves as you type. \"Saved\" in the header says the last answer is kept.",
                 "Your answers stay in this browser on this device. Export an Organisation to keep a copy or to move it to another device.",
                 "Every \"i\" is help: press it beside a title, a question or a tile to read what it means and how to answer it.",
-                "Back, at the bottom left, and Escape take you back to where you came from."
+                "Back and Escape take you back to where you came from. Back stands at the bottom left; on an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
             ] }
         ]
     },
@@ -40,7 +40,7 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "The arrow beside a row opens that Organisation's Capabilities.",
                 "Calendar, in the Menu, opens your own Calendar: your general notes, and each Organisation's dates when you tick it under Calendars. Other, in its funnel, sets a period of your own."
             ] },
-            { text: "Two example Organisations come with the app, Lumen & Loom Studio and Quillfield Automation: open them to see every page answered. Reload, in the header, refreshes them." }
+            { text: "Two example Organisations come with the app, Lumen & Loom Studio and Quillfield Automation: open them to see every page answered. Reload, beside Add, Export and Import, reloads the app and refreshes them; it glows blue while a new version of the app waits." }
         ]
     },
     {
@@ -80,7 +80,7 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "Notes: your own notes in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar.",
                 "Calendar: every date your cards hold, in a panel at the left. Press a day to see what falls on it.",
                 "Focus: on the Business System's pages, hides the rails, the help and the header so you can write without distraction.",
-                "Settings: the rates and limits every calculation uses.",
+                "Settings: the rates and limits every calculation uses. A value you change shows a round arrow beside its name: press it to put the app's own value back.",
                 "Appearance: Light, Sepia, Dark, or Auto to follow your computer."
             ] },
             { text: "Workbook, beside Menu, holds one Organisation's documents, review, glossary and card notes. On the Organisations screen the same place holds this Handbook." }

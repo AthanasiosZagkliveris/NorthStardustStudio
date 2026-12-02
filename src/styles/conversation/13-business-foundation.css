@@ -1782,6 +1782,19 @@
 
         grid-auto-rows: auto;
 
+        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
+           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
+        row-gap: 0;
+
+    }
+
+    /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
+       layer title's size (round 24, "All should look the same!").) */
+    :root body .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
+
+        font-size: var(--font-body);
+        letter-spacing: normal;
+
     }
 
     /* (Its first column's section band follows the title band at once, as every section under a title (layout rules section 4, round 16; owner, 2026-12-01
