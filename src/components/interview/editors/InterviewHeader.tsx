@@ -93,7 +93,9 @@ export default function InterviewHeader({
             const words = document.createRange();
             words.selectNodeContents(node);
             const room = node.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-            const runsPast = node.scrollWidth > node.clientWidth + 1 || (style.whiteSpace === "nowrap" && typeof words.getBoundingClientRect === "function" && words.getBoundingClientRect().width > room + 0.5);
+            // (The title's arrow hangs a few pixels past the words by its own negative margin, as drawn: that is not the title running past -- it hid "Business
+            // System" on every Business page of a laptop; owner, 2026-12-02 21:50 UTC+2, "Where is the Business system title?". 8px of grace.)
+            const runsPast = node.scrollWidth > node.clientWidth + 8 || (style.whiteSpace === "nowrap" && typeof words.getBoundingClientRect === "function" && words.getBoundingClientRect().width > room + 0.5);
             if (pageTitle && line > 0 && (node.getBoundingClientRect().height > line * 1.5 || runsPast)) {
                 node.classList.add("interview-header-page-only");
             }

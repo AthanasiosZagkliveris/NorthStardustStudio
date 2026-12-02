@@ -132,6 +132,49 @@ function measureLayer() {
             found.push({ rule: "the first section band starts on the title band's foot", detail: name(first) + ": " + Math.round(first.box.top - foot) + "px under the title band" });
         }
     }
+    // 4b. A table of bands (a Journey stage's) under the title band: its first tinted row starts on the title band's foot ("Why is there this gap?", 2026-12-02).
+    if (head) {
+        const foot = head.getBoundingClientRect().bottom;
+        const row = [...layer.querySelectorAll("table > tbody > tr")].find(node => shown(node) && !transparent(getComputedStyle(node).backgroundColor) && node.getBoundingClientRect().width >= L.width - 8);
+        const box = row && row.getBoundingClientRect();
+        const loose = box && contents.some(item => item.top >= foot - 1 && item.bottom <= box.top + 1 && !head.contains(item.node));
+        if (box && !loose && box.top - foot > 2 && box.top - foot < 40) {
+            found.push({ rule: "the first section band starts on the title band's foot", detail: "table row: " + Math.round(box.top - foot) + "px under the title band" });
+        }
+    }
+    // 4c. The Icon's Notes are their own band, the other tint from the Icon's ("Different colour tint", 2026-12-02).
+    for (const aside of layer.querySelectorAll(".brand-asset-slot-icon > .brand-slot-aside")) {
+        if (shown(aside) && getComputedStyle(aside).backgroundColor === getComputedStyle(aside.parentElement).backgroundColor || shown(aside) && transparent(getComputedStyle(aside).backgroundColor)) {
+            found.push({ rule: "Notes is its own band, in the other tint", detail: "Icon & Logo: the Notes on the Icon's tint" });
+        }
+    }
+    // 4d. An in-card rail as the page's rail at the foot: its arrows 12px in from the card's sides, its dots centred between them (2026-12-02).
+    for (const nav of layer.querySelectorAll(".strategy-card-nav-lane > .strategy-card-nav")) {
+        const arrows = [...nav.querySelectorAll(".page-arrow")].filter(shown).map(node => node.getBoundingClientRect());
+        const card = nav.parentElement.parentElement.getBoundingClientRect();
+        if (arrows.length !== 2 || !shown(nav)) {
+            continue;
+        }
+        const [left, right] = arrows.sort((a, b) => a.left - b.left);
+        const inLeft = Math.round(left.left - card.left), inRight = Math.round(card.right - right.right);
+        if (inLeft < 10 || inLeft > 16 || inRight < 10 || inRight > 16) {
+            found.push({ rule: "an in-card rail's arrows at the card's sides, 12px in", detail: (nav.parentElement.parentElement.className || "").split(" ")[0] + ": " + inLeft + "px / " + inRight + "px" });
+        }
+    }
+    // 4e. A payment plan's rows between the labels' left edge and the dropdowns' right edge ("Fix the project options layout", 2026-12-02).
+    for (const type of layer.querySelectorAll(".business-capability-plan-type")) {
+        if (!shown(type)) {
+            continue;
+        }
+        const edge = type.getBoundingClientRect();
+        for (const row of [...layer.querySelectorAll(".business-capability-plan-row")].filter(shown)) {
+            const boxes = [...row.querySelectorAll("input, button, .date-cell")].filter(shown).map(node => node.getBoundingClientRect());
+            const left = Math.min(...boxes.map(box => box.left)), right = Math.max(...boxes.map(box => box.right));
+            if (Math.abs(left - edge.left) > 1 || right > edge.right + 1) {
+                found.push({ rule: "a payment plan's rows between the labels' and the dropdowns' edges", detail: Math.round(left - edge.left) + "px at the left, " + Math.round(right - edge.right) + "px past the right" });
+            }
+        }
+    }
     // 7. A section band that stands on another band keeps its double line (PURCHASING, Segment, 2026-12-02).
     for (let at = 1; at < sorted.length; at++) {
         const band = sorted[at];
@@ -342,6 +385,54 @@ export async function checkPhoneRhythm(page, base, example) {
                     await check(system + " › " + name + " › " + box.title + " › " + sub);
                 }
             }
+        }
+        // 11. Settings' Business stages: a stage's Start, End and Duration in one column ("Why 2 columns?", 2026-12-02), its band clear of the header when landed on.
+        await phone.goto(base + "/settings");
+        await phone.waitForTimeout(1000);
+        const stages = await phone.evaluate(() => {
+            const out = [];
+            for (const row of document.querySelectorAll(".settings-stages-table tbody tr")) {
+                const starts = [...row.querySelectorAll("td[data-label]")].map(cell => {
+                    const box = cell.querySelector("input");
+                    if (box) {
+                        return Math.round(box.getBoundingClientRect().left);
+                    }
+                    const range = document.createRange();
+                    range.selectNodeContents(cell);
+                    const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
+                    return rects.length ? Math.round(Math.max(...rects.map(rect => rect.left))) : null;
+                }).filter(value => value !== null);
+                if (starts.length > 1 && Math.max(...starts) - Math.min(...starts) > 2) {
+                    out.push((row.querySelector("th")?.textContent ?? "").trim() + ": values start at " + starts.join(", "));
+                }
+                const input = row.querySelector("input");
+                if (input && input.getBoundingClientRect().right > innerWidth - 12) {
+                    out.push((row.querySelector("th")?.textContent ?? "").trim() + ": the Duration box ends " + Math.round(innerWidth - input.getBoundingClientRect().right) + "px from the screen's edge");
+                }
+            }
+            // (Settings' title band: no line under it, the first section band on its foot -- "No need to have underline and band", 2026-12-02.)
+            const title = document.querySelector(".settings-page > .review-title");
+            const first = document.querySelector(".settings-page .settings-section .review-group-title");
+            if (title && first) {
+                const line = getComputedStyle(title, "::after").content;
+                if (line !== "none" && line !== "normal") {
+                    out.push("Settings' title keeps a line under it over the first band");
+                }
+                const strip = Math.round(first.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
+                if (Math.abs(strip) > 1) {
+                    out.push("Settings' first band stands " + strip + "px from the title band's foot");
+                }
+            }
+            const band = document.querySelector('section[aria-label="Business stages"]');
+            band?.scrollIntoView({ block: "start" });
+            const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 64;
+            if (band && band.getBoundingClientRect().top < header - 1) {
+                out.push("the Business stages band lands " + Math.round(header - band.getBoundingClientRect().top) + "px under the header");
+            }
+            return out;
+        });
+        for (const detail of stages) {
+            failures.push({ page: "Settings › Business stages", width: 412, height: 915, rule: "a stage's values stand in one column", detail });
         }
     } finally {
         await context.close();

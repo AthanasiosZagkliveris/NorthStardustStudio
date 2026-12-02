@@ -727,3 +727,49 @@
     }
 
 }
+
+/* (THE PAGE'S TITLE BAND AS A CARD'S (owner, 2026-12-02 21:01 UTC+2, the preview on his phone, Brand System's title and Revenue Streams' circled: "The top bands
+   should be equal, and have similar style"): on an upright phone the page's title row is a band as a card's title row is -- from the header's foot, side to side,
+   the page's own colour at a title band's 24%, the title on its middle, one line under it -- and as tall: 12px, the title's line, 12px and the line. The line
+   under the title (the System's colour, 2px, inset) gives way to the band's own. phone-rhythm.mjs, "the page's and a card's title bands match".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .conversation-card > .interview-header {
+
+        --page-band-ink: var(--capability-color, var(--bg-primary));
+
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+
+        margin-inline: calc(-1 * var(--gap-16));
+        /* (2px over: the words' middle on the card titles' middle.) */
+        padding: 2px var(--gap-16) 0;
+
+        background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
+        border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
+
+    }
+
+    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
+    :root .conversation-card > .interview-header::before {
+
+        display: none;
+
+    }
+
+    :root .conversation-card > .interview-header .interview-divider {
+
+        display: none;
+
+    }
+
+    :root .conversation-card > .interview-header > .interview-header-title-row {
+
+        margin-block: 0;
+
+    }
+
+}

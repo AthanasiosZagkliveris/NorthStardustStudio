@@ -1844,3 +1844,30 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
 }
+
+/* (AN ACTION'S NUMBER ON ITS WORDS' FIRST LINE (owner, 2026-12-02 21:08 UTC+2, the preview on his phone, a Journey stage's table: "Fix the labels' text"): an action
+   with a link beside it stood its words on the link symbol's baseline, lower than its "1." by up to 8px; the words, the "#" and the symbols stand from the row's
+   top, so the number and the first line share one line. phone-rhythm.mjs, "a list's number on its words' first line".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root :is(.section-tile-overlay, .floating-card-host) table.capability-overview-table[data-record] .stage-record-action,
+    :root .stage-record-action {
+
+        align-items: start;
+
+    }
+
+}
+
+/* (A STAGE'S TABLE ON ITS TITLE BAND'S FOOT (owner, 2026-12-02 21:15 UTC+2, the preview on his phone, Discover: "Why is there this gap?"): the card's 12px field
+   gap stood as a strip of ground between the title band and the first channel's band; the first band starts on the title band's foot, as every card's first
+   section (layout rules, "the first section band on the title band's foot"). phone-rhythm.mjs, "the first band on the title band's foot".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head + .capability-overview-table[data-bare] {
+
+        margin-top: calc(-1 * var(--space-field));
+
+    }
+
+}

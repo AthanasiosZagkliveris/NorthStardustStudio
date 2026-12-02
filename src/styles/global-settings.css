@@ -952,6 +952,14 @@
 
     }
 
+    /* (A STAGE'S FIGURES IN ONE COLUMN (owner, 2026-12-02, preview: "Why 2 columns?"): its Duration box starts where its Start and End dates and the Opening
+       Date start, not at the column's far end, so a stage's three values read down one line.) */
+    :root .settings-page .settings-stages-table tbody td[data-label] .settings-number {
+
+        justify-self: start;
+
+    }
+
     /* (A reset under its block's figures, from the control column.) */
     :root .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
 
@@ -1351,6 +1359,48 @@
         align-content: center;
 
         border-radius: 0;
+
+    }
+
+}
+
+/* (SETTINGS' TITLE ON ITS TITLE BAND ON AN UPRIGHT PHONE TOO (owner, 2026-12-02 21:24 UTC+2, the preview on his phone: "No need to have underline and band.
+   Remove the underline, and fix the gap"; and "The top bands should be equal, and have similar style"): no line under the title; the title on the band every
+   page and card title has on a phone -- side to side, as tall, its Back at the left --, the FINANCIAL PLAN band at once on its foot. phone-rhythm.mjs,
+   "Settings' title band".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page > .review-title.review-title {
+
+        box-sizing: border-box;
+        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+        /* (Side to side and straight under the app's header: the page's 16px sides and its 24px over the title taken back.) */
+        margin: calc(-1 * var(--gap-24)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
+        padding: 2px var(--gap-16) 0;
+
+        border-bottom: 1px solid color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 34%, var(--bg-page));
+
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, var(--bg-page));
+
+    }
+
+    :root .settings-page > .review-title.review-title::after {
+
+        content: none;
+
+    }
+
+    :root body .settings-page > .review-title .back-button.back-button.settings-top-back {
+
+        align-self: center;
+
+        /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
+        margin: 0 9px 0 0;
+        padding: 0;
+
+        border-radius: 0;
+
+        background: none;
 
     }
 

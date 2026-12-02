@@ -899,8 +899,13 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        justify-content: center;
-        gap: var(--gap-24);
+        /* (AS THE PAGE'S RAIL AT THE FOOT (owner, 2026-12-02 21:05 UTC+2, the preview: "The arrows and rail system, should work as the page rail at the footing.
+           Move further the arrows, and align them to the boarders (do not forget the gaps), centered."): the arrows at the card's two sides, 12px in from its
+           edges, the dots centred between them. phone-rhythm.mjs, "an in-card rail's arrows at the card's sides".) */
+        justify-content: space-between;
+        gap: var(--gap-12);
+
+        width: 100%;
 
     }
 
@@ -921,8 +926,10 @@
         order: 1;
 
         display: flex;
+        flex: 1 1 auto;
         flex-direction: row;
         align-items: center;
+        justify-content: center;
         /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
         align-self: center;
         gap: var(--gap-12);

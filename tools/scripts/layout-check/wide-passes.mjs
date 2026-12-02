@@ -79,6 +79,48 @@ export async function checkLaptop(browser, base, example) {
                 await page.waitForTimeout(700);
                 await backs("Identity System");
             }
+            // 1b. Every System page's title names its System ("Where is the Business system title?", 2026-12-02); its chapters centred under the title ("align them
+            // in the center"); a Capability's Systems with no frame and no title, centred ("Remove the systems title and frame., place the tile in the centre").
+            for (const [system, name] of [["Identity System", "Identity System"], ["Business System", "Foundation & Engagement"], ["Business System", "Financials"], ["Strategy System", "Strategy System"]]) {
+                if (!(await openPage(page, base, system, name))) {
+                    continue;
+                }
+                await page.waitForTimeout(700);
+                const read = await page.evaluate(() => {
+                    const h1 = document.querySelector(".interview-header h1");
+                    const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+                    const chapters = [...document.querySelectorAll(".page-group > .field-page > .answer-columns, .page-group > .answer-columns, .segment-chapter, .conversation-card > .field-page > .answer-columns .business-foundation-input:has(.section-tiles-quad), .column-tiles-page")].filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect());
+                    const left = Math.min(...chapters.map(box => box.left)), right = Math.max(...chapters.map(box => box.right));
+                    return { title: h1?.innerText ?? "", off: rule && chapters.length ? Math.round((left + right) / 2 - (rule.left + rule.right) / 2) : 0 };
+                });
+                if (!read.title.includes(system)) {
+                    fail(system + " › " + name, "a System page's title names its System", "the title reads \"" + read.title + "\"");
+                }
+                if (Math.abs(read.off) > 2) {
+                    fail(system + " › " + name, "a page's chapters centred under its title", read.off + "px off the title's middle");
+                }
+            }
+            await page.goto(base + "/assistant");
+            await page.waitForTimeout(700);
+            await page.getByText("Foundation", { exact: true }).first().click().catch(() => undefined);
+            await page.waitForTimeout(300);
+            await page.keyboard.press("Escape");
+            await page.evaluate(() => [...document.querySelectorAll(".capability-tiles .section-tile")].find(tile => /Foundation/.test(tile.closest(".section-tile-slot")?.textContent ?? ""))?.click());
+            await page.waitForTimeout(1000);
+            const systems = await page.evaluate(() => {
+                const frame = document.querySelector(".capability-systems-frame");
+                const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+                if (!frame || !rule) {
+                    return null;
+                }
+                const tiles = frame.querySelector(".section-tiles").getBoundingClientRect();
+                const style = getComputedStyle(frame);
+                const framed = !/rgba\(0, 0, 0, 0\)|transparent/.test(style.borderTopColor) || !/rgba\(0, 0, 0, 0\)|transparent/.test(style.backgroundColor) && style.backgroundColor !== getComputedStyle(document.body).backgroundColor;
+                return { framed, titled: !!frame.querySelector(".tiles-frame-head"), off: Math.round((tiles.left + tiles.right) / 2 - (rule.left + rule.right) / 2) };
+            });
+            if (systems && (systems.framed || systems.titled || Math.abs(systems.off) > 2)) {
+                fail("Foundation", "a Capability's Systems centred, with no frame and no title", JSON.stringify(systems));
+            }
             // 2. The Workbook's title band.
             await page.goto(base + "/");
             await page.waitForTimeout(800);

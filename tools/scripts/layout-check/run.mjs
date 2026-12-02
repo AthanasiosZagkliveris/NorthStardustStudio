@@ -1272,7 +1272,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const stopServer = await ensureServer(process.env.BASE_URL ?? "http://localhost:1420");
     process.on("exit", stopServer);
     const { chromium } = await import("playwright");
-    const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+    const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
     // STEADIER ON A BUSY MACHINE: every wait of the check is first the fonts being ready (a line measured before the font swaps has the wrong height), then its time times CHECK_SLOW
     // (1.5 by default; CHECK_SLOW=3 on a machine that is busy with other work, 1 on a quiet one).
     const slow = Number(process.env.CHECK_SLOW ?? 1.5);

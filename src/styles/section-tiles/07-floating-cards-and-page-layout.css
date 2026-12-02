@@ -2917,6 +2917,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         border-radius: 0;
 
+    }
+
+    /* (The Icon's Notes are the exception: their own band on the dialog's ground, the other tint from the Icon's band (owner, 2026-12-02, preview: "Different
+       colour tint"; Notes is its own band, 2026-12-01).) */
+    :root:root .section-tile-overlay .brand-asset-slot:not(.brand-asset-slot-icon) > .brand-slot-aside {
+
         background: transparent;
 
     }
@@ -3132,7 +3138,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (The caption beside the Back's arrow: the arrow 12px in, the words 12px after it.) */
     :root body .floating-card-host [data-top-title] {
 
-        padding-left: calc(var(--gap-12) * 3);
+        padding-left: calc(var(--gap-12) * 3 + var(--top-back-shift, 0px));
 
     }
 

@@ -1084,3 +1084,22 @@
 
 
 }
+
+/* (NO FRAME ROUND A CAPABILITY'S SYSTEMS, THE TILES CENTRED (owner, 2026-12-02 21:48 UTC+2: "Remove the systems title and frame., place the tile in the centre";
+   SystemSelection): no edge, no ground, no corners round the tiles; the tiles' block on the page's middle on every screen. layout check, "a Capability's Systems
+   centred, with no frame".) */
+:root .capability-tiles:has(> .capability-systems-frame),
+:root:root body .conversation-card > .capability-tiles:has(> .capability-systems-frame) {
+
+    margin-inline: auto;
+
+}
+
+:root .capability-tiles > .capability-systems-frame {
+
+    border-color: transparent;
+    border-radius: 0;
+
+    background: none;
+
+}

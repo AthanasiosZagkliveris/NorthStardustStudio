@@ -173,8 +173,10 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     /* (Fixed where it stands, under the app header, so it stays with its title while the layer scrolls -- round 24, "their header, should stay in place".) */
     :root body .back-button.back-button.back-button.layer-top-back {
         position: fixed;
-        inset: calc(var(--app-header-height, 64px) + var(--top-title-y, var(--gap-12))) auto auto var(--gap-12);
+        inset: calc(var(--app-header-height, 64px) + var(--top-title-y, var(--gap-12))) auto auto calc(var(--gap-12) + var(--top-back-shift, 0px));
         width: auto;
+        /* (Its box as wide as its drawn arrow, as the page's Back: the arrow is never cut at the box's edge.) */
+        min-width: calc(12px * 1.85);
         height: var(--top-title-h, var(--press-area, 44px));
         padding: 0;
         translate: none;
@@ -198,13 +200,13 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     /* (A card's head as the title (a card the app makes, with no caption): its number and name move past the arrow, the line under them stays.) */
     :root body [data-top-back] .strategy-box-head[data-top-title] > .strategy-box-number {
 
-        padding-left: calc(10px + 23px + var(--gap-12));
+        padding-left: calc(10px + 23px + var(--gap-12) + var(--top-back-shift, 0px));
 
     }
 
     :root body [data-top-back] .strategy-box-head[data-top-title] > .strategy-name-static {
 
-        padding-left: calc(38px + 23px + var(--gap-12));
+        padding-left: calc(38px + 23px + var(--gap-12) + var(--top-back-shift, 0px));
 
     }
 
@@ -228,13 +230,13 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] > .strategy-box-number {
 
-        padding-left: calc(23px + var(--gap-12));
+        padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
 
     }
 
     :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] > .strategy-name-static {
 
-        padding-left: calc(23px + var(--gap-12) + 28px);
+        padding-left: calc(23px + var(--gap-12) + 28px + var(--top-back-shift, 0px));
 
     }
 
@@ -247,7 +249,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     :root body [data-top-back] [data-top-title]:not(.strategy-box-head) {
-        padding-left: calc(23px + var(--gap-12));
+        padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
         margin-left: 0;
         text-align: left;
         justify-content: flex-start;
@@ -271,7 +273,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     :root body [data-top-back] .floating-card-caption[data-top-title] {
 
         padding-top: 0;
-        padding-left: calc(var(--gap-12) * 3 + 11px);
+        padding-left: calc(var(--gap-12) * 3 + 11px + var(--top-back-shift, 0px));
 
         line-height: 28px;
 
@@ -308,7 +310,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
         margin-inline: calc(-1 * var(--gap-12));
-        padding-left: calc(var(--gap-12) * 3 + 11px);
+        padding-left: calc(var(--gap-12) * 3 + 11px + var(--top-back-shift, 0px));
         padding-right: var(--gap-12);
 
         /* (The line, then 12px to the dialog's first line.) */
@@ -545,6 +547,19 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] + .legal-entity-grid {
 
         margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+}
+
+/* (THE CARD'S BACK WHERE THE PAGE'S IS (owner, 2026-12-02 21:01 UTC+2, the preview on his phone, the Brand System page's title band and Revenue Streams' circled:
+   "The top bands should be equal, and have similar style"): on an upright phone a layer's Back stands 16px in, under the logo's left edge, as the page's Back does,
+   and every layer title moves with it, keeping its 12px after the arrow. wide-passes.mjs and phone-rhythm.mjs, "the title bands match".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root {
+
+        --top-back-shift: calc(16px - var(--gap-12));
 
     }
 
