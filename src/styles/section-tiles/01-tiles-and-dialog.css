@@ -93,7 +93,9 @@
 
 /* (A MASTER TILE WITH ITS TITLE ALONE HAS IT IN ITS MIDDLE (owner, 2026-11-24 03:14 UTC+2: "When there is not enough space in the tiles, let only the titles, and
    place them in the centre").) */
-.section-tile-slot:has(> .section-tile-links-layer > .section-tile-list[data-no-room]) > .section-tile > :is(.section-tile-title),
+/* (The slot carries its list's want of room as a mark of its own, data-list-no-room (TileList): a :has() asking for the list's mark made every change of it
+   send the browser up the page to its body, restyling the whole page -- owner, 2026-12-02 10:15 UTC+2, "Check how it could be optimised the best!".) */
+.section-tile-slot[data-list-no-room] > .section-tile > :is(.section-tile-title),
 .section-tile-slot[data-title-alone] > .section-tile > :is(.section-tile-title) {
 
     /* (By the offset TileList measures: the tile's middle less the title's, --title-centre on the slot.) */

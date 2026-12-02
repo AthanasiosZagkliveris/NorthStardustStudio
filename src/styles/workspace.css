@@ -566,7 +566,8 @@
 
 }
 
-.capability-system-slot:has(> .capability-system-links > .capability-system-body[data-no-room]) > .section-tile > .section-tile-title {
+/* (The slot's own mark, data-list-no-room (SystemSelection), as a master tile's: 01-tiles-and-dialog.css.) */
+.capability-system-slot[data-list-no-room] > .section-tile > .section-tile-title {
 
     translate: 0 var(--title-centre, 0px);
 

@@ -17,6 +17,7 @@ import {
     SCHEME_CODE_LABEL,
     childrenOf,
     loadClassification,
+    loadedClassification,
     pathOf,
     schemeKeyOf,
     shownTitle,
@@ -114,14 +115,16 @@ function TypedActivities({ activities, onChange, disabled = false }: Omit<Activi
 
 function ClassifiedActivities({ country, activities, onChange, disabled = false }: ActivitiesFieldProps) {
     const key = schemeKeyOf(country);
-    const [scheme, setScheme] = useState<ClassificationScheme | null>(null);
+    // (A classification loaded before is there in the card's first frame (owner, 2026-12-02 09:14 UTC+2, "Fix and resolve any still open issue": the Organisation
+    // card's activity name came a moment after the card, and moved its Notes down).)
+    const [scheme, setScheme] = useState<ClassificationScheme | null>(() => loadedClassification(key));
     const [rows, setRows] = useState<Row[]>(() => activities.length > 0
         ? activities.map(activity => ({ code: activity.code, picks: [], open: false }))
         : [{ code: "", picks: [], open: true }]);
 
     useEffect(() => {
         let live = true;
-        setScheme(null);
+        setScheme(loadedClassification(key));
         void loadClassification(key).then(loaded => {
             if (live) {
                 setScheme(loaded);
@@ -182,9 +185,10 @@ function ClassifiedActivities({ country, activities, onChange, disabled = false 
                                     ? <AddButton shape="box" small aria-label="Add activity" title="Add activity" disabled={disabled} onClick={add} />
                                     : <span className="business-capability-performer-slot" aria-hidden="true" />}
                         </div>
-                        {!row.open && last && (
+                        {/* (While the classification loads, a finished row keeps its name's line, empty: the name fills it, and nothing under it moves.) */}
+                        {!row.open && (last || (!scheme && row.code !== "")) && (
                             <div className="legal-entity-fold-body">
-                                <span className="legal-entity-fold-name marquee-text">{shownTitle(last.title)}</span>
+                                <span className="legal-entity-fold-name marquee-text">{last ? shownTitle(last.title) : "\u00a0"}</span>
                             </div>
                         )}
                         {row.open && scheme && (

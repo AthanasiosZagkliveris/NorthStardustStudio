@@ -12,6 +12,11 @@
  *   restyles      how many times the browser worked out the page's styles again while it opened (each a layout of the page forced by a measure)
  *   keyMedianMs   the middle of the times a key took to show, keyWorstMs the longest
  *
+ * A BUDGET (owner, 2026-12-02 07:58 UTC+2: "the app is lagging; when opening a tile, many parts flicker ... make it easy to spot errors and bugs"): a tile that
+ * takes more than RESTYLE_BUDGET restyles to open fails the check (exit 1), so a measure that writes the page's styles over and over is caught before it
+ * ships. The Resources tile -- the dialog of the most tiles, its titles and lists measured together -- took 618 before the speed round of 2026-12-02 and
+ * 154 after (Lumen & Loom, a phone slowed four times).
+ *
  * The numbers move a little from run to run (the machine's other work): compare two runs on the same machine, before and after a change. Measured on
  * 2026-11-28 (docs/design/records/01-log.md): before the speed round a key took 232 to 1,608ms (the middle) and a dialog opened in 82 to 85 renders; after,
  * 40 to 72ms and 7 to 10 renders.
@@ -23,7 +28,9 @@ import { openPage, seedExample } from "./run.mjs";
 const arg = name => (process.argv.includes("--" + name) ? process.argv[process.argv.indexOf("--" + name) + 1] : null);
 const base = arg("base") ?? "http://localhost:4173";
 const SLOWDOWN = 4;
-const PAGES = [["Business System", "Foundation & Engagement"], ["Identity System", "Identity System"], ["Strategy System", "Strategy System"]];
+const RESTYLE_BUDGET = 250;
+// (The page, and the tile tapped on it: the first, where none is named.)
+const PAGES = [["Business System", "Foundation & Engagement"], ["Identity System", "Identity System"], ["Strategy System", "Strategy System"], ["Business System", "Infrastructure & Capability", "Resources"]];
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ ...devices["Pixel 7"] });
@@ -45,7 +52,7 @@ const restyles = async () => (await cdp.send("Performance.getMetrics")).metrics.
 const at = (values, share) => values.length ? Math.round([...values].sort((a, b) => a - b)[Math.floor(share * (values.length - 1))]) : null;
 
 const rows = [];
-for (const [system, name] of PAGES) {
+for (const [system, name, tileName] of PAGES) {
     if (!(await openPage(page, base, system, name))) {
         rows.push({ page: name, note: "did not open" });
         continue;
@@ -53,7 +60,8 @@ for (const [system, name] of PAGES) {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: SLOWDOWN });
     await page.evaluate(() => { window.__speed.commits = 0; window.__speed.events = []; });
     const before = await restyles();
-    await page.locator(".conversation-card .section-tile").first().tap();
+    const tiles = page.locator(".conversation-card .section-tile");
+    await (tileName ? tiles.filter({ hasText: new RegExp(tileName, "i") }) : tiles).first().tap({ force: true });
     await page.waitForTimeout(2500);
     const opened = await page.evaluate(() => ({ commits: window.__speed.commits, taps: window.__speed.events.filter(event => /pointer|click/.test(event.name)).map(event => event.duration) }));
     const restyled = (await restyles()) - before;
@@ -77,7 +85,12 @@ for (const [system, name] of PAGES) {
         keys = await page.evaluate(() => window.__speed.events.filter(event => /key|input/.test(event.name)).map(event => event.duration));
     }
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
-    rows.push({ page: name, openMs: at(opened.taps, 1), renders: opened.commits, restyles: restyled, keyMedianMs: at(keys, 0.5), keyWorstMs: at(keys, 1) });
+    rows.push({ page: name + (tileName ? ", " + tileName : ""), openMs: at(opened.taps, 1), renders: opened.commits, restyles: restyled, keyMedianMs: at(keys, 0.5), keyWorstMs: at(keys, 1) });
 }
 await browser.close();
 console.table(rows);
+const over = rows.filter(row => typeof row.restyles === "number" && row.restyles > RESTYLE_BUDGET);
+if (over.length > 0) {
+    console.error("Over the budget of " + RESTYLE_BUDGET + " restyles to open a tile: " + over.map(row => row.page + " (" + row.restyles + ")").join(", "));
+    process.exitCode = 1;
+}

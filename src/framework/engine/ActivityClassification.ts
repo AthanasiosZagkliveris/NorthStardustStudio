@@ -55,10 +55,22 @@ const loaded = new Map<SchemeKey, Promise<ClassificationScheme>>();
 export function loadClassification(key: SchemeKey): Promise<ClassificationScheme> {
     let promise = loaded.get(key);
     if (!promise) {
-        promise = loaders[key]().then(module => module.default as ClassificationScheme);
+        promise = loaders[key]().then(module => {
+            const scheme = module.default as ClassificationScheme;
+            ready.set(key, scheme);
+            return scheme;
+        });
         loaded.set(key, promise);
     }
     return promise;
+}
+
+/** The classifications already loaded, to draw at once: a card opened again shows its activities' names in its first frame. */
+const ready = new Map<SchemeKey, ClassificationScheme>();
+
+/** The classification, where it has already loaded; null while it has not. */
+export function loadedClassification(key: SchemeKey): ClassificationScheme | null {
+    return ready.get(key) ?? null;
 }
 
 /** The entries one level below `parent` (the top level for null), in the official order; the UK offers only the codes Companies House accepts. */
