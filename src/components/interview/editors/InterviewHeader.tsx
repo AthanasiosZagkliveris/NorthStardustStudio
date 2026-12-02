@@ -5,6 +5,7 @@ import { usePhonePage } from "../../../hooks/usePhonePage.ts";
 
 import { getCapabilityColor } from "../../../data/capabilities";
 import { getSystemIcon } from "../../../data/systemIcons";
+import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
 
 interface InterviewHeaderProps {
     /** The symbol's drawing fills its square (a Capability's): drawn smaller, so every page's symbol is one height (owner, 2026-11-24 01:59 UTC+2). */
@@ -113,7 +114,9 @@ export default function InterviewHeader({
             }
         };
         fit();
-        void document.fonts?.ready.then(fit);
+        if (!fontsSettled()) {
+            void fontsReady().then(fit);
+        }
         const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => fit());
         if (node.parentElement) {
             observer?.observe(node.parentElement);
@@ -186,7 +189,9 @@ export default function InterviewHeader({
         const again = () => window.requestAnimationFrame(alignSymbol);
         window.addEventListener("resize", again);
         window.addEventListener("tiles-fit", again);
-        void document.fonts?.ready.then(again);
+        if (!fontsSettled()) {
+            void fontsReady().then(again);
+        }
         const observer = typeof ResizeObserver === "undefined" || !heading.current ? null : new ResizeObserver(again);
         if (heading.current) {
             observer?.observe(heading.current);
