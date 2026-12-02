@@ -1268,7 +1268,9 @@ async function ensureServer(base) {
 }
 
 // As a script: node tools/scripts/layout-check/run.mjs
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+// (Run inside an async function, not with top-level await, so this module finishes loading at once: phone-rhythm.mjs and wide-passes.mjs import its helpers,
+// and with top-level await their import waited for this script to end, which waited for them -- the run never ended (CI, 2026-12-02: 90+ minutes).)
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (async () => {
     const stopServer = await ensureServer(process.env.BASE_URL ?? "http://localhost:1420");
     process.on("exit", stopServer);
     const { chromium } = await import("playwright");
@@ -1438,4 +1440,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
         console.log(failures.length === 0 ? "Layout check: 0 failures." : "Layout check: " + failures.length + " failures.");
     }
     process.exit(shown.length === 0 ? 0 : 1);
-}
+})().catch(error => {
+    console.error(error);
+    process.exit(1);
+});
