@@ -1103,3 +1103,11 @@
     background: none;
 
 }
+
+/* (The Systems heading's room kept, nothing drawn in it: the tiles start where every page's tiles start, so the page arrows stay level between the rows (layout rules
+   section 10, "One arrow level"); SystemSelection.) */
+:root .capability-systems-frame > .capability-systems-head-room {
+
+    visibility: hidden;
+
+}

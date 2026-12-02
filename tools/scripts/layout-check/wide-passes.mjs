@@ -116,7 +116,7 @@ export async function checkLaptop(browser, base, example) {
                 const tiles = frame.querySelector(".section-tiles").getBoundingClientRect();
                 const style = getComputedStyle(frame);
                 const framed = !/rgba\(0, 0, 0, 0\)|transparent/.test(style.borderTopColor) || !/rgba\(0, 0, 0, 0\)|transparent/.test(style.backgroundColor) && style.backgroundColor !== getComputedStyle(document.body).backgroundColor;
-                return { framed, titled: !!frame.querySelector(".tiles-frame-head"), off: Math.round((tiles.left + tiles.right) / 2 - (rule.left + rule.right) / 2) };
+                return { framed, titled: [...frame.querySelectorAll(".tiles-frame-head")].some(head => getComputedStyle(head).visibility !== "hidden" && head.getClientRects().length > 0), off: Math.round((tiles.left + tiles.right) / 2 - (rule.left + rule.right) / 2) };
             });
             if (systems && (systems.framed || systems.titled || Math.abs(systems.off) > 2)) {
                 fail("Foundation", "a Capability's Systems centred, with no frame and no title", JSON.stringify(systems));
