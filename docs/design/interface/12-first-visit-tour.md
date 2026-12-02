@@ -19,7 +19,7 @@ Related: Research 18 (what the research and other apps show about welcoming new 
 
 ## 1. The aim
 
-The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to acknowledge to the user what exists". Each stop highlights a real part of the screen and names what it is for, once. The App Guide holds the detail. The tours leave the tooltips and the help (the "i" and the drop-down cards) to explain themselves, and they point out how the user's own Calendar differs from an Organisation's. Nothing is said twice. Research 18 explains why the tour stays short and on the spot: a deck of cards to tap through helps no one.
+The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to acknowledge to the user what exists". Each stop highlights a real part of the screen and names what it is for, once, and the founder uses it to go on: the tour moves when they press the highlighted part, so they learn the app by working it (owner, 2026-12-02 18:03 UTC+2: "the user should click on the highlighted parts"). The App Guide holds the detail. The tours leave the tooltips and the help (the "i" and the drop-down cards) to explain themselves, and they point out how the user's own Calendar differs from an Organisation's. Nothing is said twice. Research 18 explains why the tour stays short and on the spot: a deck of cards to tap through helps no one.
 
 ## 2. The first visit, in order
 
@@ -27,7 +27,7 @@ The order is the owner's (2026-12-02, 17:53 UTC+2):
 
 1. **The introduction**: what the app is for, in one short message (section 3).
 2. **The Terms** (section 3).
-3. **The Organisations tour**: seven stops on the Organisations screen (section 4).
+3. **The Organisations tour**: eight stops on the Organisations screen (section 4).
 4. **The beginning questionnaire** (the Beta only): the band "Before you start" with B1 to B5 and the notes, then Save (Research 8, "The beginning"). It has no greeting of its own. Version 1 skips this step.
 5. **The founder's choice**: they name and open their own Organisation, or open an example to explore it.
 6. **The Capabilities tour**: the first time any Organisation opens, an example included (section 5).
@@ -44,31 +44,33 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 ## 4. The Organisations tour
 
-| # | Stop (what is highlighted) | Title | Text |
-|---|---|---|---|
-| 1 | The name box at the top | Your name | Write your name here. |
-| 2 | The first Organisation's row | Your businesses | Each business you plan is an Organisation. Name it in its row; the arrow beside it opens it. |
-| 3 | Add, Export and Import | More businesses, and files | Add starts another business. Export saves the selected one as a file to keep or move to another device; Import opens such a file. |
-| 4 | Reload | Reload | Refreshes the app, and glows blue when a new version is ready. |
-| 5 | The two example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Explore and try changes freely: each returns to its original the next time TILES opens. |
-| 6 | The header's Menu | Menu | Appearance: Light, Sepia, Dark, or Auto to follow your device. Calendar: your own, with your dated notes and the dates of each Organisation you tick. Every Organisation also keeps a Calendar of its own dates, in its Menu. |
-| 7 | The header's Handbook | Handbook | The App Guide, Specs & Limitations and Future Features; a Review of every Organisation; the Glossary and the References. |
+Each stop says what to do in its last sentence. The column "Moves on when" is what the founder does.
+
+| # | Stop (what is highlighted) | Title | Text | Moves on when |
+|---|---|---|---|---|
+| 1 | The name box at the top | Your name | Write your name here. | they leave the box, with a name or without |
+| 2 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Give this one its name. | they leave the name |
+| 3 | Add | Another business | Export and Import beside it carry a business as a file, to keep or to open on another device; Reload refreshes the app and glows blue when a new version is ready. Press Add. | a second Organisation appears |
+| 4 | The new Organisation's x | Removing a business | Press its x to remove this one. | it is removed |
+| 5 | The two example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Try any change in them: each returns to its original the next time TILES opens. Select one. | a row is selected |
+| 6 | The header's Menu | Menu | Open the Menu. | the Menu opens |
+| 7 | The Menu's Calendar | Your Calendar | Appearance above it sets Light, Sepia, Dark, or Auto to follow your device. Your Calendar holds your dated notes and the dates of each Organisation you tick; every Organisation also keeps a Calendar of its own. Open yours, then close it. | the Calendar closes |
+| 8 | The header's Handbook | Handbook | The App Guide, Specs & Limitations and Future Features; a Review of every Organisation; the Glossary and the References. Open it, then close it. | the Handbook closes |
 
 The beginning questionnaire follows the last stop.
 
 ## 5. The Capabilities tour
 
-It shows the first time an Organisation opens, whether the founder's own or an example. Stops 1 and 5 have a second text for an example.
+It shows the first time an Organisation opens, whether the founder's own or an example. It ends on the Systems, so the founder's last press opens the first one.
 
-| # | Stop (what is highlighted) | Title | Text |
-|---|---|---|---|
-| 1 | The Organisation's name in the header, and Saved | Saved as you go | Every answer keeps as you type, on this device; Saved confirms the last one. *For an example:* Your changes stay until TILES closes; your own Organisations keep every answer. |
-| 2 | The Foundation frame and its four System tiles | The Systems | Identity, Brand, Business and Strategy. You answer questions, one card at a time, and each System's circle shows how far it has come. |
-| 3 | The Calendar rail at the left | This Organisation's Calendar | Every date its cards hold, by day. Press a day to see what falls on it. |
-| 4 | The header's Menu | Menu | Here it adds Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. |
-| 5 | The header's Workbook | Workbook | This Organisation's documents, written from your answers; the Review of what still waits; the Glossary; your Card Notes. In the Beta, the documents open once all four Systems are complete. *For an example:* its documents are there to read. |
+| # | Stop (what is highlighted) | Title | Text | Moves on when |
+|---|---|---|---|---|
+| 1 | The Calendar rail at the left | This Organisation's Calendar | Every date its cards hold, by day. Press a day. | a day is pressed |
+| 2 | The header's Menu | Menu | Here it adds Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open it, then close it. | the Menu closes |
+| 3 | The header's Workbook | Workbook | This Organisation's documents, written from your answers; the Review of what still waits; the Glossary; your Card Notes. In the Beta, the documents open once all four Systems are complete. Open it, then close it. | the Workbook closes |
+| 4 | The Foundation frame and its four System tiles; Saved in the header | The Systems | Identity, Brand, Business and Strategy. You answer questions, one card at a time; each System's circle shows how far it has come, and Saved confirms every answer as you go. Open Identity. | Identity opens; the tour is over |
 
-When the Systems open in order (Records 2, Beta, not built yet), stop 2 adds: "They open one after another, from Identity."
+For an example, stop 4 reads: "… and your changes stay until TILES closes. Open Identity to see its answers." When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open one after another, from Identity."
 
 ## 6. On the spot, outside the tours
 
@@ -89,8 +91,9 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **The tour card:** the app's drop-down card, as a chapter's help drops (title-arrow.css): round corners, the soft menu shadow, 12px inside, in the default colours.
   - On a laptop or tablet it is up to 320px wide and stands 12px from its element, on the side with room. Its 12px arrow points at the element.
   - On an upright phone it stands at the foot of the screen, 16px from each side and above the page band. The element scrolls into view above it.
-- **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing. The foot holds "2 of 7" at the left in the muted ink, and **End tour** (a text link) and **Next** (the small primary button) at the right. On the last stop, Next reads **Done**.
-- **Keys and access:** → and Enter go on, ← goes back, Escape ends the tour. The focus starts on Next, and Tab goes round the card. The card is a dialog named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
+- **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 8" below in the muted ink. The card has no buttons: the highlighted part is the way on.
+- **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
+- **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape ends the tour at any stop (the one way out, for the keyboard and for anyone who has seen enough). The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
 - **Wording:** affirmative and in plain UK English. No stop repeats another's words or the introduction's.
 
 ## 9. What changes in the app
@@ -109,14 +112,14 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **Tests:**
   - The order of section 2, each part once.
   - A stop whose element is missing is skipped.
-  - Next, Done, End tour, Escape and the keys work, and the focus stays in the card.
+  - Each stop moves on only by what its last column names; a press elsewhere does nothing; Enter and Space work as a press; Escape ends the tour.
   - An example's changes are gone at the next start, and it has no Export.
   - Show the tour again plays both tours again.
 - **Effort:** about 2.5 days with the beginning questionnaire and the examples, or 1.5 days for the introduction and the tours alone.
 
 ## 10. Decisions for the owner
 
-Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2) and the removal of the date pop-up (section 9, 18:01 UTC+2).
+Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), and a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2).
 
-- **[D1] The tour card's buttons.** Next goes to the next stop; on the last stop it reads Done and closes the tour. End tour closes the tour at any stop, for someone who has seen enough.
-- **[D2] The wording** of the introduction and the twelve stops.
+- **[D1] Add and its x (stops 3 and 4).** The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 3 only names Add, and stop 4 goes.
+- **[D2] The wording** of the introduction and the twelve stops (eight and four).
