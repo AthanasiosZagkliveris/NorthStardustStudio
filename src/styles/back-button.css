@@ -148,10 +148,13 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 }
 
+/* (A PHONE HELD SIDEWAYS TOO (owner, 2026-12-02, his phone's Roadmap held sideways: "Back outside the card"; the Strategic Period's Back stood over its End
+   label): every block of this file that places a layer's Back on its title's line reads the upright phone and the phone held sideways alike (`LAYER_TOP_BACK_QUERY`,
+   CarouselArrows.tsx), so a layer's Back is on its title's line, inside the card, on both.) */
 /* (A LAYER'S BACK ON AN UPRIGHT PHONE (owner, 2026-11-27 01:54 UTC+2, option 3, and 16:35: "Back arrow position"): in a light row of its own at the layer's top,
    its left edge on the layer's content edge, the layer's title under it; the footer band keeps the card arrows and the bullets alone (CarouselArrows). The layer's
    foot keeps no second Back.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     /* (THE ARROW ALONE, BESIDE THE TITLE (owner, 2026-11-28 23:33 UTC+2, phone round 8: "on mobiles, use only the symbol to the BACK button (hide the word), place the
        page/card's title next to the arrow, and align them properly to the page"): every Back on an upright phone shows its arrow alone (its name stays, aria-label); a
@@ -314,7 +317,9 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     [data-top-back] .section-tile-dialog-foot .section-tile-back,
-    body:has(.layer-top-back) .conversation-card > .page-top-back {
+    body:has(.layer-top-back) .conversation-card > .page-top-back,
+    /* (The page's own Back under an open layer: held sideways it stood over the layer's fields -- the Strategic Period's End, 2026-12-02.) */
+    body:has(.layer-top-back) .interview-header-back {
         display: none;
     }
 
@@ -323,7 +328,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (THE SAME 12px UNDER EVERY LAYER'S LAST LINE (owner, 2026-11-29 16:52 UTC+2, phone round 11: "Is the bottom gap (and generally the gaps) same on all the
    cards?" -- measured: 12px under a floating card's "Recorded", 25px under a dialog's last field): on an upright phone a dialog whose Back stands at its top keeps
    no foot of its own and no extra room under its body, so its last line stands 12px over the footer's band, as a card's "Recorded" does.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root body [data-top-back] > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))) {
 
@@ -342,7 +347,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 /* (A floating card with no footer band under it (a card opened alone, its layer holding no rail): its "Recorded" 12px over the screen's foot, not over a band
    that is not there (round 11, the bottom gap).) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root .section-tile-overlay.floating-overlay:not(:has(> .carousel-rail)) > .floating-card-host {
 
@@ -355,7 +360,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (12PX FROM A CARD'S TITLE LINE TO WHAT FOLLOWS (owner, 2026-11-30 07:16 and 07:27 UTC+2, phone round 13: "Check this gap to all the cards"; "Check the
    gaps"): the title's line already stands 12px over its first band, whose own 12px hold its first label -- the column's gap between them doubled it (24px,
    and more on a floating card). The line, then the first band at once.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content),
     :root body [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
@@ -369,7 +374,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (A CARD'S TITLE BAND ON A PHONE (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and
    for top till the end of the title"; "The last change is a general change"): the layer's top, to the line under its title row, a band of the card's own hue
    at a box title's strength, from one side to the other (LayerTopBack measures --top-band-h).) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
     :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
@@ -388,9 +393,28 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 }
 
+/* (ON A PHONE TOO, THE FIRST SECTION AT ONCE UNDER THE TITLE BAND (owner, 2026-12-02, his phone's Funding: the strip and the double line under its title, round 16's
+   report, fixed then on wider screens only): the first section band of a card under its title band starts on the title band's foot, with no rule of its own.
+   checkPhoneRhythm, "two bands meet on one line".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
+
+        margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
+
+        display: none;
+
+    }
+
+}
+
 /* (THE SAME TITLE BAND ON A WIDER SCREEN (owner, 07:55: "The last change is a general change"): a dialog's first heading -- each column's, where the dialog has columns (Mission | Vision; owner, 2026-11-30 10:33 UTC+2: "I meant the top title part") -- takes the
    card's title band from its top to the end of the title, from one side to the other.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
     :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
 
@@ -461,7 +485,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (A FLOATING CARD'S TITLE BAND ON A WIDER SCREEN (owner, 2026-11-30 23:35 UTC+2: "This is how titles top coloured band should be", the Colours dialog): the
    card's head -- its numbered name, its x, and its Type where it has one -- on the card's title band, from the card's top edge to 12px under the head, from one
    side to the other, as a dialog's title; the first section band at once under it.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
     :root .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen) > .strategy-box-head:first-child {
 
@@ -487,7 +511,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (A LAYER'S TITLE STAYS IN PLACE ON AN UPRIGHT PHONE (owner, 2026-12-01 21:58 UTC+2, round 24: "In all cards, their header, should stay in place"): the
    title row -- the Back, the title and its band -- stays under the app header while the layer scrolls under it, on its own ground (the layer's, with the band
    over it), so nothing shows through it.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
@@ -516,7 +540,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 /* (A CARD THE APP MAKES (a customer source, a delivery) ON AN UPRIGHT PHONE (owner, 2026-12-01 22:02 UTC+2, round 24: "Check the lines, and the design and
    style", the Sales funnel card): its head -- number, name and figure -- on the title band as every layer's title, and its first band at once under it.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] + .legal-entity-grid {
 

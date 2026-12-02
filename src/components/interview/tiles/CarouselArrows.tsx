@@ -5,6 +5,9 @@ import { type CarouselStep } from "./SectionTileTypes.ts";
 import { arrowLevel } from "./SectionTileGeometry.tsx";
 import { type RailSlot, slotMargin, useRailSlot } from "../rails/useRailSlot.ts";
 import { isPhone, railsInBand } from "../../../hooks/useVerticalLayout.ts";
+
+/** Where a layer's Back stands on its title's line: an upright phone and a phone held sideways (back-button.css, the same words). */
+export const LAYER_TOP_BACK_QUERY = "(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)";
 import { createPortal } from "react-dom";
 
 /** The carousel arrow's box: the page arrow's (24 x 44), 10% larger. */
@@ -392,7 +395,8 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     const topBack = typeof window !== "undefined" && railsInBand() && window.innerWidth > 600 && window.matchMedia?.("(orientation: portrait)").matches === true;
     // (AN UPRIGHT PHONE: the layer's Back in a light row of its own at the layer's top, left (owner, 2026-11-27 01:54 UTC+2, option 3: "just to indicate you where
     // the arrow should be"; 16:35: "Back arrow position", a card's Back squeezed against its ◁ in the footer band); back-button.css, .layer-top-back.)
-    const phoneBack = typeof window !== "undefined" && isPhone() && window.matchMedia?.("(orientation: portrait)").matches === true;
+    // (Held sideways too (owner, 2026-12-02: "Back outside the card"): the layer's Back on its title's line, as upright; back-button.css reads the same query.)
+    const phoneBack = typeof window !== "undefined" && window.matchMedia?.(LAYER_TOP_BACK_QUERY).matches === true;
 
     // (ONE CARD OR ONE PAGE HAS NO ARROWS (owner, 2026-11-27 16:38 UTC+2, the general rule after his Foundation page: a list of one has nowhere to go); its Back stays.)
     const alone = !!step.items && step.items.length <= 1;

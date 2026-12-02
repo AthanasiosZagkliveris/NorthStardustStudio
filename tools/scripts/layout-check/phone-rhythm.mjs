@@ -104,7 +104,8 @@ function measureLayer() {
             const strip = Math.round(band.box.top - before.box.bottom);
             // (A section band's double rule, 4px, stands on the band before it: the rule, not a strip.)
             const rule = band.section && [...layer.querySelectorAll(".business-capability-card-rule-double")].some(node => { const box = node.getBoundingClientRect(); return box.height > 0 && box.top >= before.box.bottom - 1 && box.bottom <= band.box.top + 1; });
-            if (strip > (rule ? 5 : 2)) {
+            // (Under a band with no ground of its own the space reads as the card's, not as a strip: only a tinted band's foot is measured.)
+            if (before.tint && strip > (rule ? 5 : 2)) {
                 found.push({ rule: "two bands meet on one line, no strip between them", detail: name(before) + " / " + name(band) + ": " + strip + "px" });
             }
             continue;
@@ -116,11 +117,25 @@ function measureLayer() {
             }
         }
     }
+    // 4. Under the title band: the first band starts on its foot, with no strip and no rule of its own (Funding, round 16 and 2026-12-02).
+    const head = [...layer.querySelectorAll(".business-engagement-section-head, .strategy-box-head, .floating-card-caption, .capability-overview-bar")].find(node => shown(node) && (node.matches(":has([data-top-title])") || node.hasAttribute("data-top-title")));
+    if (head && sorted.length) {
+        const foot = head.getBoundingClientRect().bottom;
+        const first = sorted.find(band => band.box.top >= foot - 1);
+        const loose = first && contents.some(item => item.top >= foot - 1 && item.bottom <= first.box.top + 1 && !head.contains(item.node));
+        if (first && !loose && first.section && first.box.top - foot > 2) {
+            found.push({ rule: "the first section band starts on the title band's foot", detail: name(first) + ": " + Math.round(first.box.top - foot) + "px under the title band" });
+        }
+    }
     return found.slice(0, 8);
 }
 
 /** Scrolled to its end, the layer's last line clears the footer's band. */
 function measureEnd() {
+    // (The Roadmap turned sideways is measured by its own check, in its own turned frame.)
+    if (document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
     const scroller = [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].filter(node => node.getClientRects().length && node.scrollHeight > node.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(node).overflowY)).pop();
     if (!scroller) {
         return [];
@@ -140,6 +155,11 @@ function measureEnd() {
         const range = document.createRange();
         range.selectNodeContents(node);
         const box = range.getBoundingClientRect();
+        // (A tile's list lines past its foot are cut by the tile, not drawn.)
+        const tile = parent.closest(".section-tile");
+        if (tile && box.bottom > tile.getBoundingClientRect().bottom + 1) {
+            continue;
+        }
         if (box.height && box.bottom > lowest) {
             lowest = box.bottom;
             what = node.textContent.trim().slice(0, 30);

@@ -3292,3 +3292,23 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (NO END RESERVE ON A PHONE HELD SIDEWAYS EITHER (owner, 2026-12-02, his phone held sideways: the empty band under the Roadmap's last Theme circled): the quarter of
+   the window a long scroller keeps under its end is not kept, as upright; a layer ends with its last line and 12px. checkPhoneRhythm's sideways pass, "scrolled to
+   its end, a layer ends with its last line".) */
+@media (orientation: landscape) and (max-height: 479px) {
+
+    :root:root .floating-card-host[data-reserve] .floating-card-stack,
+    :root:root .section-tile-dialog-body[data-reserve] {
+
+        padding-bottom: 0;
+
+    }
+
+    :root:root .section-tile-overlay[data-reserve]::after {
+
+        display: none;
+
+    }
+
+}
