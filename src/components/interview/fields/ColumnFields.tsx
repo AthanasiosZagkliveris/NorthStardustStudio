@@ -45,25 +45,34 @@ export function joinImprint(first: string, lasting: string): string {
 export function ImprintFields({ value, onChange, disabled }: { value: unknown; onChange: (next: string) => void; disabled?: boolean }) {
     const { first, lasting } = splitImprint(value);
     return (
-        <div className="column-fields">
-            <FieldLabel as="label">First impression</FieldLabel>
-            <StrategyTextArea
-                className="interview-input"
-                ariaLabel="First impression"
-                placeholder="What first impression does the Ambassador leave?"
-                disabled={disabled}
-                value={first}
-                onChange={(next) => onChange(joinImprint(next, lasting))}
-            />
-            <FieldLabel as="label">Lasting impression</FieldLabel>
-            <StrategyTextArea
-                className="interview-input"
-                ariaLabel="Lasting impression"
-                placeholder="What lasting impression remains? What should people feel and remember?"
-                disabled={disabled}
-                value={lasting}
-                onChange={(next) => onChange(joinImprint(first, next))}
-            />
+        // (EACH IMPRESSION ITS OWN BAND (owner, 2026-12-02, his phone's Imprint: the two texts in one untinted block, no line between them; layout rules, section 8,
+        // "One band pattern"): the First and the Lasting impression each a band of the card's run, tinted in turn by orderBands (cardEndGround.ts).)
+        // (The one column of bands, as SingleColumn draws it (foundation/shared.tsx), each band holding its label and its text.)
+        <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-single">
+        <div className="legal-entity-field">
+            <div className="legal-entity-org-section column-fields">
+                <FieldLabel as="label">First impression</FieldLabel>
+                <StrategyTextArea
+                    className="interview-input"
+                    ariaLabel="First impression"
+                    placeholder="What first impression does the Ambassador leave?"
+                    disabled={disabled}
+                    value={first}
+                    onChange={(next) => onChange(joinImprint(next, lasting))}
+                />
+            </div>
+            <div className="legal-entity-org-section column-fields">
+                <FieldLabel as="label">Lasting impression</FieldLabel>
+                <StrategyTextArea
+                    className="interview-input"
+                    ariaLabel="Lasting impression"
+                    placeholder="What lasting impression remains? What should people feel and remember?"
+                    disabled={disabled}
+                    value={lasting}
+                    onChange={(next) => onChange(joinImprint(first, next))}
+                />
+            </div>
+        </div>
         </div>
     );
 }

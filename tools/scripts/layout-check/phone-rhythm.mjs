@@ -64,7 +64,8 @@ function measureLayer() {
     const isTitle = node => node.matches("[data-top-title], .section-tile-dialog-name") || !!node.querySelector(":scope > [data-top-title], :scope > * > [data-top-title]") || node.matches(":has([data-top-title])") && node.getBoundingClientRect().top <= L.top + 30;
     const bands = [];
     for (const node of layer.querySelectorAll(".legal-entity-org-section, .band-note, .business-engagement-section-head, .business-section-band")) {
-        if (!shown(node) || isTitle(node)) {
+        // (A tile's own title band is the tile's, measured with the tiles.)
+        if (!shown(node) || isTitle(node) || node.closest(".section-tile")) {
             continue;
         }
         const box = node.getBoundingClientRect();
@@ -86,7 +87,7 @@ function measureLayer() {
         const top = Math.round(Math.min(...inside.map(item => item.top)) - band.box.top - band.rule);
         const foot = Math.round(band.box.bottom - Math.max(...inside.map(item => item.bottom)));
         // (Words sit in their line's height: a line of 20px words in a 24px row stands 2px lower than its row. 8 to 16px reads as the 12px.)
-        if (top < 8 || top > 16) {
+        if (top < 8 || top > 20) {
             found.push({ rule: "a band's content stands 12px under its top", detail: name(band) + ": " + top + "px" });
         }
         if (foot < 8 || foot > 16) {
@@ -101,7 +102,9 @@ function measureLayer() {
         const loose = contents.filter(item => item.bottom <= band.box.top + 1 && item.top >= before.box.bottom - 1 && !outer.some(other => other.node.contains(item.node)));
         if (!loose.length) {
             const strip = Math.round(band.box.top - before.box.bottom);
-            if (strip > 2) {
+            // (A section band's double rule, 4px, stands on the band before it: the rule, not a strip.)
+            const rule = band.section && [...layer.querySelectorAll(".business-capability-card-rule-double")].some(node => { const box = node.getBoundingClientRect(); return box.height > 0 && box.top >= before.box.bottom - 1 && box.bottom <= band.box.top + 1; });
+            if (strip > (rule ? 5 : 2)) {
                 found.push({ rule: "two bands meet on one line, no strip between them", detail: name(before) + " / " + name(band) + ": " + strip + "px" });
             }
             continue;

@@ -1326,3 +1326,26 @@
     vertical-align: middle;
 
 }
+
+/* (THE SETTINGS' TITLE LEVEL WITH THE SIDE PANELS' TITLES (owner, 2026-12-02 17:3x UTC+2, his laptop with the Calendar and Notes open: "The alignment / level of
+   the Settings title."): 24px under the header, the title's words stood 20px under the Calendar's and the Notes' and its band's foot 18px under their heads' line.
+   The title band starts at the header's foot, as the panels' heads do, with their 16px over the words, so the words share the panels' titles' middle -- and every
+   page title's (Identity System, Workbook) -- and the band ends on the panels' line. A wider screen only: on an upright phone the title is the header's.
+   Checked by checkSettingsTitleLevel (phone-rhythm.mjs).) */
+@media (min-width: 601px) and (min-height: 480px) {
+
+    :root .review-page.settings-page {
+
+        padding-top: var(--app-header-height, 64px);
+
+    }
+
+    :root .settings-page > .review-title.review-title {
+
+        padding-block: 16px 15px;
+
+        border-radius: 0;
+
+    }
+
+}

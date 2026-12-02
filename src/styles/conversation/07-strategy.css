@@ -990,7 +990,8 @@
     flex-direction: column;
     gap: var(--space-label);
 
-    margin-top: var(--gap-12);
+    /* (A band of its own now (owner, 2026-12-02): the band's 12px is its room over it.) */
+    margin-top: 0;
 
 }
 

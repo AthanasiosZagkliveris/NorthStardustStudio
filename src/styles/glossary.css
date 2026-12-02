@@ -904,3 +904,23 @@
     }
 
 }
+
+/* (THE WORKBOOK'S AND THE HANDBOOK'S TITLE BAND (owner, 2026-12-02 17:39 UTC+2, the Business Documents and App Guide cards: "The top coloured tint band on the
+   cards"; round 13's rule, "add coloured bands on tiles and card title parts, from side to side, and for top till the end of the title"): the head row -- the
+   title and its tools -- takes a dialog's title band (back-button.css), from the card's top to 12px under the row, from one side to the other. On an upright
+   phone, a phone turned sideways and a tablet the header holds the title and the head is not drawn (app-header.css), so the band is drawn only where the head is.) */
+@media (min-width: 1101px) and (min-height: 701px) and (pointer: fine) {
+
+    :root .workbook .workbook-panel > .workbook-head {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        margin-inline: calc(-1 * var(--card-padding));
+        padding: 0 var(--card-padding) var(--gap-12);
+
+        background-color: var(--title-band);
+        box-shadow: 0 calc(-1 * var(--card-padding)) 0 0 var(--title-band);
+
+    }
+
+}

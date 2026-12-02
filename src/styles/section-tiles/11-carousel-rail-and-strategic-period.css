@@ -687,3 +687,36 @@
     }
 
 }
+
+/* (THE ROADMAP'S TILE NO TALLER THAN ITS NAME ON A PHONE (owner, 2026-12-02 17:44 UTC+2, his phone's Strategic Period, the Roadmap's tile crossed out: "Too large
+   gap!!!"): stretched from the Start's top to the End's foot, the one word stood in 100px of empty tile. On a phone the tile is its name and 12px round it, its top
+   on the Start's line; the desktop keeps the tile over both rows. Checked by checkPhoneRhythm (phone-rhythm.mjs, "a tile no taller than what it holds").) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .strategy-period-top > .strategy-period-roadmap {
+
+        align-self: start;
+
+    }
+
+    :root .strategy-period-roadmap > .strategy-embedded-tiles {
+
+        position: static;
+
+    }
+
+    :root .strategy-period-roadmap :is(.strategy-embedded-tiles, .section-tiles-box, .section-tiles, .section-tile-slot, .section-tile) {
+
+        height: auto;
+
+    }
+
+    :root .strategy-period-roadmap .section-tile.section-tile {
+
+        min-height: var(--press-area, 44px);
+
+        padding: var(--gap-12);
+
+    }
+
+}

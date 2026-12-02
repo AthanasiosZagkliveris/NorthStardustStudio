@@ -336,3 +336,11 @@
     width:var(--control-xs);
 
 }
+
+/* (Each part of Capacity its own band (DialogSectionBand fields): the band's 12px is the only room round it.) */
+.legal-entity-org-section > .delivery-capacity,
+.legal-entity-org-section > .delivery-budget{
+
+    margin:0;
+
+}

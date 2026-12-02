@@ -1964,4 +1964,19 @@
 
     }
 
+    /* (The founders' totals band over the Profiles' double rule and section band: the same strip, taken back the same way.) */
+    :root .legal-entity-body:has(.legal-entity-founders-totals-band) + .legal-entity-grid:has(> .legal-entity-field:first-child > .business-capability-card-rule-double:first-child) {
+
+        margin-top: calc(-1 * var(--space-field));
+
+    }
+
+}
+
+/* (A BAND'S LINE WHERE ONE COLUMN OF BANDS FOLLOWS ANOTHER (owner, 2026-12-02, the Strategic Compass's Direction and the Imprint's impressions, each now a band:
+   "need bands and lines"): the line between two bands is drawn where they are siblings; a column of bands that follows another starts with the same line.) */
+.legal-entity-audience:has(> .legal-entity-field > .legal-entity-org-section:last-child) + .legal-entity-audience > .legal-entity-field:first-child > .legal-entity-org-section:first-child {
+
+    border-top: 1px solid var(--band-divider);
+
 }
