@@ -116,6 +116,13 @@ function compare(a, b) {
     return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 }
 
+/** What a part of specificity `weight` lacks to weigh `target`, as negations every element matches; null where it would have to weigh less. */
+function padding(weight, target) {
+    const lack = [target[0] - weight[0], target[1] - weight[1], target[2] - weight[2]];
+    if (lack.some(n => n < 0)) return null;
+    return ":not(#n-pad)".repeat(lack[0]) + ":not(.n-pad)".repeat(lack[1]) + ":not(n-pad)".repeat(lack[2]);
+}
+
 /** The selectors one selector stands for, its last compound's leading `:is()` written out; the selector itself where that would not be the same rule. */
 export function expandSubject(selector) {
     const start = lastCompoundStart(selector);
@@ -126,13 +133,17 @@ export function expandSubject(selector) {
     const rest = compound.slice(close + 1);
     if (args.length < 2 || args.length > 24 || args.some(arg => arg === "" || /::|:-|&/.test(arg))) return [selector];
     const weights = args.map(complexSpecificity);
-    if (weights.some(w => w === null) || weights.some(w => compare(w, weights[0]) !== 0)) return [selector];
+    if (weights.some(w => w === null)) return [selector];
+    const heaviest = weights.reduce((a, b) => compare(a, b) >= 0 ? a : b);
     // (A part with a combinator or a :has() cannot be filed by a class either: those parts stay together in one :is(), the others are written out.)
     const plain = args.filter(arg => !/[\s>+~]|:has\(/.test(arg));
     const kept = args.filter(arg => !plain.includes(arg));
     if (plain.length === 0) return [selector];
+    const keptWeight = kept.length > 0 ? kept.map(complexSpecificity).reduce((a, b) => compare(a, b) >= 0 ? a : b) : null;
+    const pads = [...plain.map(arg => padding(complexSpecificity(arg), heaviest)), ...(keptWeight ? [padding(keptWeight, heaviest)] : [])];
+    if (pads.some(pad => pad === null)) return [selector];
     const before = selector.slice(0, start);
-    return [...plain.map(arg => before + arg + rest), ...(kept.length > 0 ? [before + ":is(" + kept.join(", ") + ")" + rest] : [])];
+    return [...plain.map((arg, at) => before + arg + pads[at] + rest), ...(kept.length > 0 ? [before + ":is(" + kept.join(", ") + ")" + pads[pads.length - 1] + rest] : [])];
 }
 
 export default function expandSubjectIs() {

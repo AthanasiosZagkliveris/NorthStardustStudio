@@ -13,6 +13,37 @@ import { incompleteTitle, TILE_DIVIDER, drawnTitle, plainTitle, brokenLines, bol
  * here; however many say it in a frame, every tile hears it once, in the next frame (each telling it apart had every tile measure again once for each of them).
  */
 let unifyFrame = 0;
+
+/**
+ * A WORD'S WIDTH IN AN ELEMENT'S TYPE, MEASURED OFF THE PAGE (owner, 2026-12-02 10:15 UTC+2, "Check how it could be optimised the best!"): a span added to the
+ * title and taken away again changed the page's elements, and every rule of the stylesheet that asks what an element holds (`:has()`) was checked again --
+ * the whole page restyled each time a title measured. The word is drawn on a canvas in the element's font, letter spacing and capitals instead (the same
+ * width to a hundredth of a pixel, measured at 412, 1366 and 1920 wide).
+ */
+let wordCanvas: CanvasRenderingContext2D | null | undefined;
+function wordWidth(element: HTMLElement, word: string): number {
+    if (wordCanvas === undefined) {
+        wordCanvas = typeof document === "undefined" ? null : document.createElement("canvas").getContext?.("2d") ?? null;
+    }
+    const style = getComputedStyle(element);
+    if (!wordCanvas) {
+        return 0;
+    }
+    wordCanvas.font = style.font || [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(" ");
+    wordCanvas.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
+    const shown = style.textTransform === "uppercase" ? word.toUpperCase() : style.textTransform === "lowercase" ? word.toLowerCase() : word;
+    return wordCanvas.measureText(shown).width;
+}
+
+/**
+ * A MEASURED VALUE WRITTEN ONLY WHERE IT CHANGES (owner, 2026-12-02 07:58 UTC+2: "when opening a tile, many parts flicker"): every write to an element's style
+ * makes the browser work out the page's styles again, and the tiles measure many times as a screen settles, mostly to the same values.
+ */
+export function writeIfChanged(element: HTMLElement, property: string, value: string): void {
+    if (element.style.getPropertyValue(property) !== value) {
+        element.style.setProperty(property, value);
+    }
+}
 export function announceTitlesUnified(): void {
     if (typeof window === "undefined" || unifyFrame !== 0) {
         return;
@@ -159,11 +190,23 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         }
         // EVERY TITLE AT ONE PLACE (layout rules section 8, "Tile anatomy"): it wraps to three lines at most, growing upward; a longer one is cut with an ellipsis and its full text
         // is the tooltip. The list under it starts the same distance under the rule on every tile of a size.
+        // (MEASURED ONCE FOR WHAT IT DEPENDS ON (owner, 2026-12-02 07:58 UTC+2: "the app is lagging; when opening a tile, many parts flicker"): a title's width and
+        // its need of the small size depend on its words, its classes, its tile's width and the page's one title size. Measuring them clears the title's width and
+        // style and sets them again -- a fresh layout of the page each time --, and a title was asked to measure up to six times as a dialog opened (drawn, two
+        // frames later, the fonts, the page's titles taking one size, its tile resized), every time on the same inputs. Where they are the same as at the last
+        // measure, the last answer stands and the title is not touched.)
+        let measured: { key: string; needs: boolean } | null = null;
         const apply = () => {
+            const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
+            const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
+            const key = [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|");
+            const fresh = measured === null || measured.key !== key;
             // (A TITLE THAT WRAPS IS AS WIDE AS ITS LONGEST LINE (layout rules section 8, "Tile anatomy"; 2026-11-20): its rule then runs under its words, as a
             // title broken by hand does, never across the whole tile.)
-            tile.removeAttribute("data-title-small");
-            tile.closest<HTMLElement>(".section-tile-slot")?.removeAttribute("data-title-small");
+            if (fresh) {
+                tile.removeAttribute("data-title-small");
+                slotNode?.removeAttribute("data-title-small");
+            }
             const fitWidth = () => {
             node.style.width = "";
             // (A dialog's title over its symbol stands across the tile, its words centred: never fitted to its widest line.)
@@ -194,7 +237,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 node.style.width = Math.ceil(widest + (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0)) + "px";
             }
             };
-            fitWidth();
+            if (fresh) {
+                fitWidth();
+            }
             // (A MASTER TILE'S TITLE TOO LONG FOR THE ROOM ABOVE ITS LINE DROPS TO THE SMALL SIZE, THAT TITLE ONLY (layout rules section 8, "Tile anatomy": its first line at
             // least 12px from the square's top; 2026-11-20, "BREAK-EVEN & SUSTAINABILITY" at 1366 and 768): the tile and its slot take data-title-small, and it is measured again.)
             // (A WORD WIDER THAN THE TILE takes the small size too: a word is never cut at a letter ("RESOURCE / S"), now that the title keeps the window's size on
@@ -218,16 +263,13 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             // (The same on every page of a window: the longest word of the app's master tile titles, RELATIONSHIP (Customer's Relationship), measured in this title's
             // type against the tile's width -- where it would not stand whole, every master tile takes the small size, whatever its own words.)
             const longestTooWide = (): boolean => {
-                const probe = document.createElement("span");
-                probe.textContent = "Relationship";
-                probe.style.cssText = "position: absolute; visibility: hidden; white-space: nowrap;";
-                node.appendChild(probe);
-                const width = probe.getBoundingClientRect().width;
-                probe.remove();
+                const width = wordWidth(node, "Relationship");
                 const style = getComputedStyle(tile);
                 return width > tile.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) + 0.5;
             };
-            const needs = shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide());
+            const needs = fresh || !measured
+                ? shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide())
+                : measured.needs;
             // (ONE TITLE SIZE ON A PAGE (owner, 2026-11-24 03:14 UTC+2: "Be consistent, use only the same size and style for the text per titles"): where one master tile's
             // title needs the small size, every master tile's title of the page takes it; the others are told to measure again.)
             const quad = !!node.closest(".section-tiles-quad");
@@ -239,11 +281,17 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 announceTitlesUnified();
             }
             const small = quad && (card ? card.querySelector(".section-tiles-quad .section-tile[data-title-needs-small]") !== null : needs);
-            if (small) {
+            if (small && (fresh || !tile.hasAttribute("data-title-small"))) {
                 tile.setAttribute("data-title-small", "");
-                tile.closest<HTMLElement>(".section-tile-slot")?.setAttribute("data-title-small", "");
+                slotNode?.setAttribute("data-title-small", "");
+                fitWidth();
+            } else if (!small && !fresh && tile.hasAttribute("data-title-small")) {
+                tile.removeAttribute("data-title-small");
+                slotNode?.removeAttribute("data-title-small");
                 fitWidth();
             }
+            // (The key read after the size is settled: the next measure on the same inputs finds it.)
+            measured = { key: [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|"), needs };
             if (card && card.hasAttribute("data-titles-small") !== small) {
                 card.toggleAttribute("data-titles-small", small);
                 announceTitlesUnified();
@@ -255,19 +303,24 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             // The distance from the title's rule to the foot of the title's row: the list under it comes up by that (or goes down, a title of two lines).
             const row = parseFloat(getComputedStyle(tile).gridTemplateRows.split(" ")[0]) || 0;
             const standing = String(row > 0 ? Math.round((row - (node.offsetTop + node.offsetHeight + tile.clientTop)) * 10) / 10 : parseFloat(getComputedStyle(node).marginBottom) || 0) + "px";
-            tile.style.setProperty("--tile-lift", standing);
-            tile.closest<HTMLElement>(".section-tile-slot")?.style.setProperty("--tile-lift", standing);
             // The list stands exactly one gap (12px) under the rule: what the layout leaves over is taken off (not while the tile is scaled by the pointer).
+            // (WORKED OUT FIRST, WRITTEN ONCE (owner, 2026-12-02 07:58 UTC+2, "many parts flicker"): the list moves up by the lift, pixel for pixel, so where it would
+            // stand under the standing lift is read from where it stands under the present one; the tile and its slot take the one value, and only where it changes.)
             const slot = tile.closest<HTMLElement>(".section-tile-slot");
             const list = slot?.querySelector<HTMLElement>(".section-tile-list");
             const box = tile.getBoundingClientRect();
+            let lift = standing;
             if (slot && list && Math.abs(box.height - tile.offsetHeight) < 0.5) {
+                const present = parseFloat(getComputedStyle(list).getPropertyValue("--tile-lift")) || 0;
                 // (Less the list's own centring in its room: TileList's --list-centre.)
-                const extra = list.getBoundingClientRect().top - node.getBoundingClientRect().bottom - 12 - (parseFloat(list.style.getPropertyValue("--list-centre")) || 0);
+                const extra = list.getBoundingClientRect().top + present - parseFloat(standing) - node.getBoundingClientRect().bottom - 12 - (parseFloat(list.style.getPropertyValue("--list-centre")) || 0);
                 if (Math.abs(extra) > 0.2 && Math.abs(extra) < 6) {
-                    const corrected = String(Math.round((parseFloat(standing) + extra) * 10) / 10) + "px";
-                    tile.style.setProperty("--tile-lift", corrected);
-                    slot.style.setProperty("--tile-lift", corrected);
+                    lift = String(Math.round((parseFloat(standing) + extra) * 10) / 10) + "px";
+                }
+            }
+            for (const target of [tile, slot]) {
+                if (target && target.style.getPropertyValue("--tile-lift") !== lift) {
+                    target.style.setProperty("--tile-lift", lift);
                 }
             }
             // (A DIALOG'S TITLES AS THEIR SYMBOLS WHERE THEY DO NOT FIT (owner, 2026-11-24 10:12 UTC+2, the Resources dialog at 1366 x 640: "the used could read only 4
@@ -318,8 +371,8 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                         // (Alone: in the middle across, and down in the room above the "+", 12px clear of it: the tile's true middle would meet the "+".)
                         const above = box.top - outer.top - 2 * 12;
                         const size = Math.floor(layout === "named" ? Math.min(proper, across) : Math.min(proper, above));
-                        dialog.style.setProperty("--title-symbol-size", String(size) + "px");
-                        dialog.style.setProperty("--title-symbol-room", String(Math.floor(box.top - outer.top - 12)) + "px");
+                        writeIfChanged(dialog, "--title-symbol-size", String(size) + "px");
+                        writeIfChanged(dialog, "--title-symbol-room", String(Math.floor(box.top - outer.top - 12)) + "px");
                     }
                 }
                 if (dialog.getAttribute("data-symbol-layout") !== layout) {
@@ -330,7 +383,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     }
                 }
                 if (layout === "alone") {
-                    tile.setAttribute("data-tip", named.textContent ?? "");
+                    if (tile.getAttribute("data-tip") !== (named.textContent ?? "")) {
+                        tile.setAttribute("data-tip", named.textContent ?? "");
+                    }
                     tile.setAttribute("data-tip-named", "");
                 } else {
                     tile.removeAttribute("data-tip");
@@ -349,19 +404,24 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
                 const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
                 const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
-                tile.dataset.ownBand = String(own);
+                if (tile.dataset.ownBand !== String(own)) {
+                    tile.dataset.ownBand = String(own);
+                }
                 // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
                 // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
                 // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
                 // (The Roadmap's diagram tile holds nothing but its title on every screen: it is one colour whatever its shape -- on an upright phone it stands beside
                 // Start and End, less than twice as wide as tall, and its band covered two thirds of it over an empty strip; owner, 2026-12-01 18:58 UTC+2, round 23.)
                 tile.toggleAttribute("data-title-alone", (tile.classList.contains("section-tile-diagram") || tile.offsetWidth >= 2 * tile.offsetHeight) && own * 2 >= tile.offsetHeight);
-                tile.style.setProperty("--tile-title-band", own + shift + "px");
+                writeIfChanged(tile, "--tile-title-band", own + shift + "px");
                 askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
             }
 
             // (A title with a forced break says itself on one line: a space where its lines meet.)
-            node.title = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : part.textContent ?? "").join("");
+            const said = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : part.textContent ?? "").join("");
+            if (node.title !== said) {
+                node.title = said;
+            }
             if (drawn.current) {
                 drawn.current.signature = titleSignature(node, tile);
             }
@@ -429,7 +489,21 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
 const rowsToAlign = new Set<HTMLElement>();
 let rowsFrame = 0;
 function alignTitleRows(grid: HTMLElement) {
-    const tiles = [...grid.querySelectorAll<HTMLElement>(":scope > .section-tile-slot > .section-tile")].filter(tile => tile.dataset.ownBand !== undefined && tile.getClientRects().length > 0);
+    const shownTiles = [...grid.querySelectorAll<HTMLElement>(":scope > .section-tile-slot > .section-tile")].filter(tile => tile.dataset.ownBand !== undefined && tile.getClientRects().length > 0);
+    // (A TITLE ON THE TILE'S MIDDLE STANDS OUT OF ITS ROW (owner, 2026-12-02, "check if there is further space for improvement"): its band reaches down to where
+    // the title stands, the middle, so the row read it as a title of two lines more and pushed its neighbours' titles and lists down by as much; a pushed list
+    // lost its room and showed its title alone, and its neighbour then came back to the top -- the Registrations & Expenses dialog on a phone did this without end.
+    // Such a title keeps its own band, unshifted and unpushed.)
+    const centred = (tile: HTMLElement) => (tile.parentElement as HTMLElement).matches("[data-list-no-room], [data-title-alone]");
+    for (const tile of shownTiles.filter(centred)) {
+        if ((parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0) !== 0) {
+            announceTitlesUnified();
+        }
+        writeIfChanged(tile, "--tile-title-shift", "0px");
+        writeIfChanged(tile, "--tile-title-push", "0px");
+        writeIfChanged(tile, "--tile-title-band", (Number(tile.dataset.ownBand) || 0) + "px");
+    }
+    const tiles = shownTiles.filter(tile => !centred(tile));
     const rows = new Map<number, HTMLElement[]>();
     for (const tile of tiles) {
         const top = Math.round((tile.parentElement as HTMLElement).offsetTop / 4);
@@ -475,9 +549,9 @@ function alignTitleRows(grid: HTMLElement) {
             if (tile.style.getPropertyValue("--tile-title-push") !== push) {
                 announceTitlesUnified();
             }
-            tile.style.setProperty("--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
-            tile.style.setProperty("--tile-title-push", push);
-            tile.style.setProperty("--tile-title-band", (aligned || pushed ? highest : Number(tile.dataset.ownBand) || 0) + "px");
+            writeIfChanged(tile, "--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
+            writeIfChanged(tile, "--tile-title-push", push);
+            writeIfChanged(tile, "--tile-title-band", (aligned || pushed ? highest : Number(tile.dataset.ownBand) || 0) + "px");
         }
     }
 }
@@ -626,15 +700,23 @@ export function TileList({
             if (!slot || !tile || !title) {
                 return;
             }
-            slot.style.removeProperty("--title-centre");
+            // (Measured where it stands, less the offset it already has -- the title's translate --, and written only where it changes: clearing it to measure
+            // drew every title-alone tile of the screen twice each time a tile of it measured; owner, 2026-12-02 07:58 UTC+2, "when opening a tile, many parts
+            // flicker".)
             const box = tile.getBoundingClientRect();
-            const words = title.getBoundingClientRect();
+            const placed = getComputedStyle(title).translate;
+            const by = placed && placed !== "none" ? parseFloat(placed.split(" ")[1] ?? "0") || 0 : 0;
+            const seen = title.getBoundingClientRect();
+            const words = { top: seen.top - by, bottom: seen.bottom - by };
             // (An Inventory or Completed rectangle has no rule: its words stand on the middle.)
             const line = slot.closest(".section-tiles-completed") ? (words.top + words.bottom) / 2 : words.bottom;
             // (NEVER ABOVE THE TILE'S TOP (owner, 2026-11-27 14:07 UTC+2, a phone turned sideways: "Check the tiles'layout"): a title taller than half the tile -- a
             // Capability's name on two lines with its symbol, in a 131px tile -- stood half above it; its top stays 12px inside the tile, its rule as near the middle as
             // that leaves.)
-            slot.style.setProperty("--title-centre", Math.round(Math.max((box.top + box.bottom) / 2 - line, box.top + 12 - words.top)) + "px");
+            const centre = Math.round(Math.max((box.top + box.bottom) / 2 - line, box.top + 12 - words.top)) + "px";
+            if (slot.style.getPropertyValue("--title-centre") !== centre) {
+                slot.style.setProperty("--title-centre", centre);
+            }
         };
         // (ONE RULE FOR EVERY TILE OF A SCREEN (owner, 2026-11-24 10:12 UTC+2: "cannot have in the same screen size, some cells only with their titles, others with a
         // few symbols, and other with names. The rule should cover them all"): a tile short of room -- its title alone, or a grid of symbols missing rows -- says so,
@@ -645,7 +727,7 @@ export function TileList({
             if (!layer || !centresOnMidline(node) || node.closest(".section-tiles-completed")) {
                 return;
             }
-            const short = node.hasAttribute("data-no-room") || (node.hasAttribute("data-symbols") && Number(node.getAttribute("data-symbol-rows") ?? "3") < 3);
+            const short = noRoom || (node.hasAttribute("data-symbols") && Number(node.getAttribute("data-symbol-rows") ?? "3") < 3);
             if (node.hasAttribute("data-room-short") !== short) {
                 node.toggleAttribute("data-room-short", short);
                 announceTitlesUnified();
@@ -669,7 +751,7 @@ export function TileList({
                 }
             }
             if (any) {
-                node.setAttribute("data-no-room", "");
+                noRoom = true;
                 node.removeAttribute("data-symbols");
                 node.style.removeProperty("translate");
                 node.style.removeProperty("--list-centre");
@@ -677,9 +759,25 @@ export function TileList({
                 titleOnMiddle();
             }
         };
+        // (DECIDED FIRST, MARKED ONCE (owner, 2026-12-02 10:15 UTC+2, "Check how it could be optimised the best!"): a list with no room was unmarked to measure and
+        // marked again, and the stylesheet asks which tiles hold such a list (`:has(... [data-no-room])`): each time, the browser checked every tile and the page
+        // up to its body, and restyled the whole page -- twenty times as Resources opened on a phone. The mark only hides the list, its size unchanged, so the
+        // list is measured with it as it stands; whether it has room is decided, and the mark changed only where the answer did.)
+        let noRoom = false;
         const snap = () => {
+            noRoom = false;
             snapOwn();
             oneRule();
+            if (node.hasAttribute("data-no-room") !== noRoom) {
+                node.toggleAttribute("data-no-room", noRoom);
+            }
+            const slot = layer ? node.closest<HTMLElement>(".section-tile-slot") : null;
+            if (slot && slot.hasAttribute("data-list-no-room") !== noRoom) {
+                slot.toggleAttribute("data-list-no-room", noRoom);
+            }
+            if (slot && !noRoom && slot.style.getPropertyValue("--title-centre") !== "") {
+                slot.style.removeProperty("--title-centre");
+            }
         };
         const snapOwn = () => {
             if (!layer) {
@@ -713,13 +811,11 @@ export function TileList({
             const room = rows.length > 1 && Number.isFinite(rows[1]) ? rows[1] - (parseFloat(getComputedStyle(node).marginTop) || 0) + 5 : 0;
             if (room <= 0) {
                 // (No room at all under the title: the list is not shown -- the title alone, as below.)
-                node.setAttribute("data-no-room", "");
+                noRoom = true;
                 return;
             }
             node.style.height = "auto";
             node.style.maxHeight = "none";
-            node.removeAttribute("data-no-room");
-            node.closest<HTMLElement>(".section-tile-slot")?.style.removeProperty("--title-centre");
             node.removeAttribute("data-symbols");
             node.style.removeProperty("translate");
             node.querySelectorAll<HTMLElement>("[data-symbol-off]").forEach(line => line.removeAttribute("data-symbol-off"));
@@ -835,7 +931,7 @@ export function TileList({
             // (Nor is a list whose first item does not fit whole and cannot end at a line: a name with what is said of it, cut under the name.)
             // (Three lines at the least since 2026-11-24 01:59 UTC+2 -- "when there is not much space ... let the tiles show only their titles".)
             if ((cut && shownHeight < 3 * line - 1) || (!byLines && !clamped && fit === 0 && node.children.length > 0)) {
-                node.setAttribute("data-no-room", "");
+                noRoom = true;
                 // (The title alone stands in the tile's middle: the offset from where it stands.)
                 const slot = node.closest<HTMLElement>(".section-tile-slot");
                 const tile = slot?.querySelector<HTMLElement>(".section-tile");
@@ -846,7 +942,7 @@ export function TileList({
             }
             // (A MASTER TILE'S LIST IN THE MIDDLE OF ITS ROOM (owner, 2026-11-24 03:14 UTC+2: "Generally place the tile's content (listed items, icons etc.) in the centre of
             // the Tile, and give some space, specially when there is enough"): what the room leaves is shared above and below it.)
-            if (centresOnMidline(node) && !node.hasAttribute("data-no-room")) {
+            if (centresOnMidline(node) && !noRoom) {
                 // (Room to spare spreads the lines: up to 8px between two, where the whole list then still stands with room above and below.)
                 // (ONE SPACING ON A PAGE (owner, 2026-11-24 05:16 UTC+2, his Identity page: lists side by side spaced unevenly, the Organisation's address cut): each
                 // list says the most it allows -- 0 where it is full --, and every list of the page, or of the dialog, takes the least of them; a one-line list asks
@@ -888,10 +984,32 @@ export function TileList({
         // (WHAT FOLLOWS A LIST'S MEASURE IS MEASURED AGAIN WITH IT: its title's lift reads where the list stands, and a dialog's lists share one width -- so where a
         // measure moves or resizes the list, the titles measure again and the dialog's grid lines its lists up again. A few rounds at most, while they settle.)
         let settling = 0;
+        // (MEASURED ONCE FOR WHAT IT DEPENDS ON (owner, 2026-12-02 07:58 UTC+2: "the app is lagging; when opening a tile, many parts flicker"): a list's measure
+        // takes back its height, spacing and centring and sets them again, and every list of the screen was asked to each time any tile of it measured. What the
+        // answer depends on -- the room its layer gives it, its width and margin, its tile's height, whether it is shown, and what the other lists of its page or
+        // dialog say (one spacing, the title alone) -- is read after each measure; where it is the same when asked again, the list is left as it stands.)
+        const scopeSays = () => {
+            const scope = scopeOfList(node);
+            return scope ? Array.from(scope.querySelectorAll<HTMLElement>(".section-tile-list")).map(other => (other.getAttribute("data-air-allows") ?? "") + (other.hasAttribute("data-room-short") ? "s" : "") + (other.getClientRects().length > 0 ? "" : "h")).join(",") : "";
+        };
+        const inputs = () => [
+            layer ? getComputedStyle(layer).gridTemplateRows : node.parentElement?.clientHeight ?? 0,
+            layer?.clientWidth ?? 0,
+            node.clientWidth,
+            getComputedStyle(node).marginTop,
+            node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile")?.clientHeight ?? 0,
+            node.getClientRects().length,
+            scopeSays()
+        ].join("|");
+        let measuredOn = "";
         const measure = () => {
+            if (inputs() === measuredOn) {
+                return;
+            }
             const shape = node.style.cssText;
             snap();
             setScrolls(node.scrollHeight > node.clientHeight + 1);
+            measuredOn = inputs();
             if (node.style.cssText !== shape && settling < 6) {
                 settling += 1;
                 announceTitlesUnified();
