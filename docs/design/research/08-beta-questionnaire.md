@@ -1,6 +1,6 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **proposal**, written 2026-12-01. The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, once all four Systems are complete. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. **[D]** The owner approves the questions before they are built.
+Status: **specification**, written 2026-12-01, approved by the owner on 2026-12-02 (01:38 UTC+2); not built yet (section 8.5). The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, once all four Systems are complete. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. Next: the build (section 8.5).
 
 **Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 5 or 6 questions at the beginning, 1 to 5 as each System is completed, 9 once all four Systems are complete; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
 
@@ -31,7 +31,7 @@ The rules:
 
 ### The beginning
 
-At the first visit, after the welcome (Research 18). Heading "Before you start", the line "A few quick questions about you." "Later" keeps them waiting (section 2). It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered, then the notes box. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
+At the first visit, in one pop-up with the welcome (Research 18): the greeting "Welcome to TILES" and its lines, then the band "Before you start" with the questions. It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered, then the notes box. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
 
 | # | No. | Question | Control | Options | How it helps |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ At the first visit, after the welcome (Research 18). Heading "Before you start",
 
 ### The Systems
 
-When all of a System's pages are defined, a congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", with that System's questions and "Later". Asked once for each System, in the app's order. A System not completed is never asked about. Its answers, the notes and that System's active time are sent as soon as it is done.
+When all of a System's pages are defined, a congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", with that System's questions. Asked once for each System, in the app's order. A System not completed is never asked about. Its answers, the notes and that System's active time are sent as soon as it is done.
 
 **What we need to learn** from each System is whether the founder can now do, in their own business, what the System is there for (its purpose, as its Introduction states it, `src/assets/systems-introduction.md`). So each question asks directly whether the founder can do one real task, in plain words, never the app's own names for its parts (section 6.1). Every rating runs from **1 Not yet to 5 Fully**, so the Systems can be compared from release to release.
 
@@ -82,7 +82,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ### The end
 
-**When all four Systems are complete** (every page defined), the app says "Your documents are ready" and the Business and Financial Documents' tiles flash: during the Beta the documents open only then (section 3). The end then opens as a pop-up, heading "About using TILES", the line "A few questions about your time with TILES. Your answers shape what comes next.": **when the founder closes the first document they opened**, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each one screen of the pop-up: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then the notes box and Send. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers and the facts from the plan before they are sent.
+**When all four Systems are complete** (every page defined), the app says "Your documents are ready" and the Business and Financial Documents' tiles flash: during the Beta the documents open only then (section 3). The end then opens as a pop-up, heading "About using TILES", the line "A few questions about your time with TILES. Your answers shape what comes next.": **when the founder closes the first document they opened**, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each under its heading band in one scrolling list: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then the Notes and Save. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price. The last screen shows the answers and the facts from the plan before they are sent.
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
@@ -104,9 +104,9 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ## 2. How they are shown
 
-- **Three pop-ups,** each the app's P6 confirmation (Interface 7) with the app's own controls: **the beginning** after the welcome (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System**, with the congratulations line; **the end**, once all four Systems are complete, after "Your documents are ready", in four screens. Each has "Later" and "Done", and ends with the optional notes box.
-- **A part left with "Later"** waits under one line, "Questions waiting", in the Handbook's menu; nothing is asked ahead of its moment, and nothing is kept in a tab of its own.
-- **Each part is sent when its "Done" is pressed** (section 8.3), with the facts from the plan it needs; its last screen shows what is sent.
+- **Three pop-ups,** each the app's P6 confirmation (Interface 7) in its default colours, with the app's own controls, as one list that scrolls, and **one Save button**, always in view (owner, 2026-12-02 01:53: "there should not exist Later or next button ... Only save button"): **the beginning** opens with the welcome (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System** opens with "Congratulations!"; **the end** opens with "Your documents are ready". The greeting is the app's largest heading size (--font-h1), in its blue, with its lines under it. Each part starts with a heading band in the app's blue (the section band); its questions stand in the app's question bands, every other one tinted, a line between them (the band rule). Each System's questions are one rating group. Every question has its "i", which holds what the ends of a rating mean and any detail. The optional notes are the app's Notes, its tick field with its "i". Samples in Light, Sepia and Dark, on phone, tablet and computer, were shown to the owner on 2026-12-02.
+- **A pop-up closed without saving** waits under one line, "Questions waiting", in the Handbook's menu; nothing is asked ahead of its moment, and nothing is kept in a tab of its own.
+- **Each part is sent when its Save is pressed** (section 8.3), with the facts from the plan it needs; above the button it shows what is sent.
 - **The documents during the Beta:** hidden until all four Systems are complete; then "Your documents are ready", and their tiles flash until the first is opened.
 - **Each control is the app's own** (section 8.1): tick, radio choice, rating and rating group, short text. Ratings start empty.
 - **The answers are kept on the device** as they are given, and each part is sent when it is done (section 8.3).
@@ -152,7 +152,7 @@ Each question carries an "i", as every question in the app does (Interface 10: a
 
 ## 5. How the answers show what to improve
 
-The answers arrive in the database (section 8.3). Once a month during the Beta, a short report reads them and lists what to improve first. It is a script in `tools/` that reads an export of the database and writes the report (`npm run beta:report`, name **[D]**), built with these questions.
+The answers arrive in the database (section 8.3). Once a month during the Beta, a short report reads them and lists what to improve first. It is a script in `tools/` that reads an export of the database and writes the report (`npm run beta:report`, beside the project's other commands such as `docs:check` and `check:layout`), built with these questions. The name is only the command the owner runs once a month; founders never see it.
 
 | What to look at | Questions | When it says "improve this" | What to improve |
 |---|---|---|---|
@@ -253,7 +253,7 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
   - `multi`: ticks, with an optional most (`TickField`);
   - `scale`: 1 to 5 (`RatingScale`), its two ends named, or a group of rows (`RatingScaleGroup`);
   - `text`: a short answer (`TextField`);
-  - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency, its handle shown at the first touch (E9); a new control **[D]**;
+  - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency (E9), a new control in the style of the Rating Scale (owner, 2026-12-02 01:38: "review the app's style, and use a slider to match with it"): the track drawn as the radio's recess (radio-choice.css), the part up to the handle in the radio's blue, the handle a round of the radio's size with its ring and glow, the lowest and highest amounts at the two ends in the small type of the Rating Scale's end words (rating-scale.css), the chosen amount over the handle in body type; no handle until the first touch or key, so nothing is chosen in advance; the arrow keys move by one unit, Page Up and Page Down by five; a screen reader says the amount and its currency; listed in Interface 1 beside the Rating Scale;
   - `appsUsed`: ticks of known apps, and "Other" as one row of three cells: the name (text), what it cost a month (figure, optional, 0 for a free app) and the experience of it (a rating 1 to 10) (B2.1).
 - **When** it is asked: the part of section 1, from the founder's own Organisations; nothing is asked twice.
 - **Per device or per Organisation:** the beginning (B1 to B5) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked when the first Organisation completes all four Systems, and the facts from the plan are that Organisation's. An adviser with several client plans on one device answers each part once.
@@ -264,12 +264,12 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
 ### 8.2 Where it opens
 
 - The **Workbook's Business Documents and Financial Documents** show every document, with their Export button; until the end is sent, a format chosen in Export (PDF, Markdown, CSV) opens the end; the Organisation's own Export (its JSON file) stays open. Organisation **Export** on the Organisations screen stays open.
-- The three pop-ups open at their moments (section 2); answers save as they are given, so a part can be left with "Later" and resumed from "Questions waiting".
+- The three pop-ups open at their moments (section 2); answers save as they are given, so a pop-up closed without saving can be resumed from "Questions waiting".
 - Only in the **Foundation edition during the Beta**: `data/edition.ts` `BETA_QUESTIONNAIRE_ON`, on with `VITE_BETA=on` beside `VITE_EDITION=foundation` in the Cloudflare Pages project (8.4, step 4); left off, nothing is locked, and it is off for Version 1. The owner's full app never locks.
 
 ### 8.3 Sending, offline first
 
-- **Each part is sent when its "Done" is pressed** and its required answers are given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. Each part carries one random number made on the device, so the parts of one founder join in the report; it says nothing about who they are, and the Privacy Policy says so.
+- **Each part is sent when its Save is pressed** and its required answers are given. Online: the answers go to `POST /api/beta` on app.northstardust.studio (a Cloudflare Pages Function in `functions/`), checked by Cloudflare Turnstile, kept in a D1 database. Each part carries one random number made on the device, so the parts of one founder join in the report; it says nothing about who they are, and the Privacy Policy says so.
 - Offline: "Saved. It will be sent when you are back online." Each part waits on the device and goes on its own when the connection returns (the `online` event, and at the next start). **The downloads wait for the end** (owner, 2026-12-02 01:28 UTC+2: "Besides the json docs, that is his organization, the rest YES, it is a condition"): every Business and Financial Document download (PDF, Markdown, CSV) opens once the end is sent, offline too as above; the Organisation's own Export, its JSON file, stays open at all times.
 - Nothing else leaves the device: not the Organisations, not the documents. The privacy policy's Tiles section says what is sent, why, how long it is kept, and the right to delete it; it is updated before the time summary (section 5) is sent.
 
