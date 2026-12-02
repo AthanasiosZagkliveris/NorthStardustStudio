@@ -952,6 +952,14 @@
 
     }
 
+    /* (A STAGE'S FIGURES IN ONE COLUMN (owner, 2026-12-02, preview: "Why 2 columns?"): its Duration box starts where its Start and End dates and the Opening
+       Date start, not at the column's far end, so a stage's three values read down one line.) */
+    :root .settings-page .settings-stages-table tbody td[data-label] .settings-number {
+
+        justify-self: start;
+
+    }
+
     /* (A reset under its block's figures, from the control column.) */
     :root .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
 
@@ -1324,5 +1332,76 @@
     width: calc(100% - var(--size-mark) - var(--info-gap, 6px));
 
     vertical-align: middle;
+
+}
+
+/* (THE SETTINGS' TITLE LEVEL WITH THE SIDE PANELS' TITLES (owner, 2026-12-02 17:3x UTC+2, his laptop with the Calendar and Notes open: "The alignment / level of
+   the Settings title."): 24px under the header, the title's words stood 20px under the Calendar's and the Notes' and its band's foot 18px under their heads' line.
+   The title band starts at the header's foot, as the panels' heads do, with their 16px over the words, so the words share the panels' titles' middle -- and every
+   page title's (Identity System, Workbook) -- and the band ends on the panels' line. A wider screen only: on an upright phone the title is the header's.
+   Checked by checkLaptop (wide-passes.mjs).) */
+@media (min-width: 601px) and (not (max-height: 479px)) {
+
+    :root .review-page.settings-page {
+
+        padding-top: var(--app-header-height, 64px);
+
+    }
+
+    /* (As tall as the panels' heads on every such screen -- their 16px, their fold arrow's 44px box, 12px and their line -- with the words on its middle:
+       on a tablet the title's smaller words left the band 4 to 8px short of the panels' line.) */
+    :root .settings-page > .review-title.review-title {
+
+        box-sizing: border-box;
+        min-height: calc(16px + 44px + var(--gap-12) + 1px);
+        padding-block: 0;
+        /* (Its words on the band's middle, the title staying a block: its "i" keeps its space after the words.) */
+        align-content: center;
+
+        border-radius: 0;
+
+    }
+
+}
+
+/* (SETTINGS' TITLE ON ITS TITLE BAND ON AN UPRIGHT PHONE TOO (owner, 2026-12-02 21:24 UTC+2, the preview on his phone: "No need to have underline and band.
+   Remove the underline, and fix the gap"; and "The top bands should be equal, and have similar style"): no line under the title; the title on the band every
+   page and card title has on a phone -- side to side, as tall, its Back at the left --, the FINANCIAL PLAN band at once on its foot. phone-rhythm.mjs,
+   "Settings' title band".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .settings-page > .review-title.review-title {
+
+        box-sizing: border-box;
+        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+        /* (Side to side and straight under the app's header: the page's 16px sides and its 24px over the title taken back.) */
+        margin: calc(-1 * var(--gap-24)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
+        padding: 2px var(--gap-16) 0;
+
+        border-bottom: 1px solid color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 34%, var(--bg-page));
+
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, var(--bg-page));
+
+    }
+
+    :root .settings-page > .review-title.review-title::after {
+
+        content: none;
+
+    }
+
+    :root body .settings-page > .review-title .back-button.back-button.settings-top-back {
+
+        align-self: center;
+
+        /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
+        margin: 0 9px 0 0;
+        padding: 0;
+
+        border-radius: 0;
+
+        background: none;
+
+    }
 
 }

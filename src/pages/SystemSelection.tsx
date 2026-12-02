@@ -648,9 +648,11 @@ export default function SystemSelection() {
                                 // (owner, 2026-11-23 17:28 UTC+2: "Place all the system tiles in a frame without title, so the rail system to have a proper design";
                                 // "Align all the tiles to the left side"): the frame a chapter's, the rail at its edge.)
                                 <div className="section-tiles-box capability-systems-frame" ref={systemsFrame} style={{ "--tile-colour": getCapabilityColor(shown.id) } as React.CSSProperties}>
-                                    {/* (ITS HEADING, AS EVERY CHAPTER'S (owner, 2026-11-23 18:02 UTC+2: "Add to all of the capability chapters, SYSTEMS as title"): the chapters' own
-                                        heading -- business-engagement-section-head, tiles-frame-head --.) */}
-                                    <div className="business-engagement-section-head tiles-frame-head"><span className="field-group-title business-foundation-subhead">Systems</span></div>
+                                    {/* (NO SYSTEMS TITLE AND NO FRAME, THE TILES ON THE PAGE'S MIDDLE (owner, 2026-12-02 21:48 UTC+2: "Remove the systems title and frame., place the
+                                        tile in the centre"; it replaces the SYSTEMS title of 2026-11-23 18:02 and the frame of 17:28): the tiles alone, centred under the title,
+                                        on every screen -- a phone drew neither already. Its room stays, hidden, so the tiles start where every page's tiles start and the
+                                        page arrows keep the one arrow level between the rows (layout rules section 10; arrowLevel counts a frame head of 61px).) */}
+                                    <div className="business-engagement-section-head tiles-frame-head capability-systems-head-room" aria-hidden="true"><span className="field-group-title business-foundation-subhead">Systems</span></div>
                                     <div className="section-tiles" role="group" aria-label={shown.title + " Systems"} style={{ "--tile-colour": getCapabilityColor(shown.id) } as React.CSSProperties}>
                                         {shownSystems.length === 0
                                             ? <p className="legal-entity-empty-note">No Systems in this Capability yet.</p>

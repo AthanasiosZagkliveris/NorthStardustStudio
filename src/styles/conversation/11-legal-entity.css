@@ -1598,6 +1598,11 @@
 .business-foundation-field.optional-field.band-note{
 
     margin:0 calc(-1 * var(--gap-12));
+
+    /* (AT ONCE UNDER THE BAND ABOVE, ITS LIGHT LINE BETWEEN THEM (owner, 2026-12-02 15:18 to 15:23 UTC+2, his phone: Core Market Positioning, Mission & Vision,
+       Communication & Voice -- "an empty strip and a single line" between a list and the Notes): the column's 12px between blocks stood between the two bands as a
+       strip of the card's ground. Taken back, as the Organisation's Notes do (below); checkBandRhythm (run.mjs) fails a strip between two bands.) */
+    margin-top:calc(-1 * var(--space-field));
     padding:var(--space-cell) var(--gap-12);
 
     border-top:1px solid var(--band-divider);
@@ -1630,6 +1635,10 @@
     /* (At once under the band above it, its light line between them: the grid's 12px between blocks taken back.) */
     margin:calc(-1 * var(--space-field) - 1px) calc(-1 * var(--gap-12)) 0;
     padding-inline:var(--gap-12);
+
+    /* (12px inside it, over the Notes' tick and under their box, as every band (owner, 2026-12-02 15:18 UTC+2, his phone: the Notes' tick on the band's line
+       and the box on its foot); checkPhoneRhythm (phone-rhythm.mjs) measures every band.) */
+    padding-block:var(--space-cell);
 
     border-top:1px solid var(--band-divider);
 
@@ -1783,6 +1792,16 @@
 
     /* (A titled section keeps the shared double rule over its band on a phone too, as on the desktop (owner, 2026-11-29 16:50 UTC+2, phone round 11: "Check
        how the section's bands should look like (double lines)"); round 8's one line is not kept.) */
+    /* (A segment box's title band -- the Segment Description's PURCHASING POWER & BEHAVIOUR, standing under the column above -- is a titled section: its
+       double line, not one band line (owner, 2026-12-02: "no gap and no double line").) */
+    :root .legal-entity-grid-organization.legal-entity-audience > .legal-entity-field + .legal-entity-field > .business-segment-box:first-child > .legal-entity-org-section:first-child {
+
+        border-top: 4px double var(--line-rule);
+
+        background-clip: padding-box;
+
+    }
+
 
     /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
     .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {
@@ -1938,6 +1957,48 @@
     :root .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row:nth-of-type(odd) {
 
         background: var(--tint-row-band);
+
+    }
+
+}
+
+/* (TWO BANDS MEET ON ONE LINE ON A PHONE (owner, 2026-12-02 15:18 to 15:35 UTC+2, his phone pictures: "an empty strip and a single line" between bands; round 23,
+   "Make sure the bands and gaps are the same across all tiles"): where a block of questions that ends in a band stands over another that starts with one -- the
+   SWOT's Strengths, Weaknesses, Opportunities and Threats, each its own grid in the card's column --, the column's 12px between blocks stood between the two bands
+   as a strip of the card's ground. Taken back, so the next band starts on the line under the last. checkPhoneRhythm, "two bands meet on one line".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .legal-entity-grid:has(> .legal-entity-field:last-child > .legal-entity-org-section:last-child) + .legal-entity-grid:has(> .legal-entity-field:first-child > .legal-entity-org-section:first-child) {
+
+        margin-top: calc(-1 * var(--space-field));
+
+    }
+
+    /* (The founders' totals band over the Profiles' double rule and section band: the same strip, taken back the same way.) */
+    :root .legal-entity-body:has(.legal-entity-founders-totals-band) + .legal-entity-grid:has(> .legal-entity-field:first-child > .business-capability-card-rule-double:first-child) {
+
+        margin-top: calc(-1 * var(--space-field));
+
+    }
+
+}
+
+/* (A BAND'S LINE WHERE ONE COLUMN OF BANDS FOLLOWS ANOTHER (owner, 2026-12-02, the Strategic Compass's Direction and the Imprint's impressions, each now a band:
+   "need bands and lines"): the line between two bands is drawn where they are siblings; a column of bands that follows another starts with the same line.) */
+.legal-entity-audience:has(> .legal-entity-field > .legal-entity-org-section:last-child) + .legal-entity-audience > .legal-entity-field:first-child > .legal-entity-org-section:first-child {
+
+    border-top: 1px solid var(--band-divider);
+
+}
+
+/* (A SECTION'S DOUBLE LINE ON THE BAND BEFORE IT, ACROSS TWO GRIDS (2026-12-02, the phone rhythm check: Capacity & Delivery's last band, then 12px of the card's
+   ground, then SKILLS' double line): where a grid ends on a band and the next grid opens with a section's double line, the line stands at once under the band, as it
+   does inside one grid (PURCHASING). docs/ai/09-layout-rules.md, section 4, "One rhythm on a phone, checked"; phone-rhythm.mjs, "two bands meet on one line".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .legal-entity-audience:has(> .legal-entity-field:last-child > .business-segment-box:last-child > .legal-entity-org-section:last-child) + .legal-entity-audience:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
+
+        margin-top: calc(-1 * var(--gap-12));
 
     }
 
