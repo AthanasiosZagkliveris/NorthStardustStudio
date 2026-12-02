@@ -831,6 +831,19 @@
 
 }
 
+/* (ON A PHONE THE FOOTER'S BAND STANDS OVER THE DIALOG'S FOOT (owner, 2026-12-02 15:29 UTC+2, his phone, a Journey stage's table: "It does not moved further up!"):
+   with no room kept under the table, its last rows stayed under the band and could not be scrolled up from it. The band's height and the 12px are kept under the
+   last row, as under every phone dialog (01-tiles-and-dialog.css, "A phone's dialog is the screen"); checkBandRhythm (run.mjs) scrolls every layer to its end.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-overlay .section-tile-dialog:has(.capability-overview-table[data-bare]) {
+
+        padding-bottom: calc(var(--band-height, 48px) + var(--card-padding)) !important;
+
+    }
+
+}
+
 
 
 .section-tile-dialog:has(.capability-overview-table[data-bare]) .section-tile-dialog-body {

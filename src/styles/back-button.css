@@ -64,7 +64,7 @@
     transform: scale(1.2);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 
     .back-button.back-button:hover:not(:disabled) {
         color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation, 40%) var(--plus-fill-lightness, 30%));

@@ -115,6 +115,15 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
         }
         title.setAttribute("data-top-title", "");
         const measure = () => {
+            // (MEASURED WHERE THE TITLE STANDS AT REST, NOT WHERE IT IS STUCK (owner, 2026-12-02 15:25 to 15:27 UTC+2, his phone: a card scrolled, the Back gone and the
+            // title's band low with words showing over it, the fourth report of "their header, should stay in place"): the title row is sticky on an upright phone, and a
+            // measure run while the layer was scrolled -- a box growing as one types, the phone's bars coming and going, a font arriving -- read the stuck row's place as
+            // its own, so the Back was set a scroll's length down (off the screen) and the band's ground carried up by as much. The row is measured unstuck, at once,
+            // before the browser draws; checkStuckTitle (run.mjs) scrolls a layer, resizes the window and checks the Back is still on the title's line.)
+            const stuck = title.closest<HTMLElement>(".business-engagement-section-head, .capability-overview-bar, .strategy-box-head, .floating-card-caption, .section-tile-dialog-name") ?? title;
+            const was = stuck.style.getPropertyValue("position");
+            const wasPriority = stuck.style.getPropertyPriority("position");
+            stuck.style.setProperty("position", "static", "important");
             const box = layer.getBoundingClientRect();
             // (A card's head as the title: its first row as drawn -- the number and the name, or, where the head wraps on a phone, its kind ("Theme") above the
             // name -- not the line under it.)
@@ -145,6 +154,11 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             // till the end of the title"; "general"): the title row's own ground, carried up to the layer's top by the room over it -- back-button.css paints it.)
             const head = title.closest<HTMLElement>(".business-engagement-section-head, .capability-overview-bar, .strategy-box-head") ?? title;
             layer.style.setProperty("--top-head-y", Math.max(0, Math.round(head.getBoundingClientRect().top - box.top + layer.scrollTop)) + "px");
+            if (was) {
+                stuck.style.setProperty("position", was, wasPriority);
+            } else {
+                stuck.style.removeProperty("position");
+            }
         };
         measure();
         const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);

@@ -203,9 +203,10 @@
 
 }
 
-.back-link:hover,
-.back-link:focus,
-.back-link:active {
+/* (A TAPPED BACK KEEPS ITS OWN COLOUR (owner, 2026-12-02 15:20 UTC+2, his phone: the Back blue again after a tap, the third report after round 24): a tap leaves
+   the button focused (":focus", not ":focus-visible") and, on phones that say they have a hover (some Samsung phones with a pen), ":hover" too, so the Back took
+   the links' blue and kept it. The colour answers the keyboard's focus, and the pointer only where there is a fine one. Checked by checkTappedBack (run.mjs).) */
+.back-link:focus-visible {
 
     color: var(--text-primary);
 
@@ -215,6 +216,17 @@
     letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     text-decoration: none;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .back-link:hover {
+        color: var(--text-primary);
+        text-shadow: var(--hover-bold);
+        letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+        text-decoration: none;
+    }
 
 }
 

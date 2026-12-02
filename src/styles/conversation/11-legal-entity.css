@@ -1598,6 +1598,11 @@
 .business-foundation-field.optional-field.band-note{
 
     margin:0 calc(-1 * var(--gap-12));
+
+    /* (AT ONCE UNDER THE BAND ABOVE, ITS LIGHT LINE BETWEEN THEM (owner, 2026-12-02 15:18 to 15:23 UTC+2, his phone: Core Market Positioning, Mission & Vision,
+       Communication & Voice -- "an empty strip and a single line" between a list and the Notes): the column's 12px between blocks stood between the two bands as a
+       strip of the card's ground. Taken back, as the Organisation's Notes do (below); checkBandRhythm (run.mjs) fails a strip between two bands.) */
+    margin-top:calc(-1 * var(--space-field));
     padding:var(--space-cell) var(--gap-12);
 
     border-top:1px solid var(--band-divider);
@@ -1630,6 +1635,10 @@
     /* (At once under the band above it, its light line between them: the grid's 12px between blocks taken back.) */
     margin:calc(-1 * var(--space-field) - 1px) calc(-1 * var(--gap-12)) 0;
     padding-inline:var(--gap-12);
+
+    /* (12px inside it, over the Notes' tick and under their box, as every band (owner, 2026-12-02 15:18 UTC+2, his phone: the Notes' tick on the band's line
+       and the box on its foot); checkPhoneRhythm (phone-rhythm.mjs) measures every band.) */
+    padding-block:var(--space-cell);
 
     border-top:1px solid var(--band-divider);
 
@@ -1938,6 +1947,20 @@
     :root .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row:nth-of-type(odd) {
 
         background: var(--tint-row-band);
+
+    }
+
+}
+
+/* (TWO BANDS MEET ON ONE LINE ON A PHONE (owner, 2026-12-02 15:18 to 15:35 UTC+2, his phone pictures: "an empty strip and a single line" between bands; round 23,
+   "Make sure the bands and gaps are the same across all tiles"): where a block of questions that ends in a band stands over another that starts with one -- the
+   SWOT's Strengths, Weaknesses, Opportunities and Threats, each its own grid in the card's column --, the column's 12px between blocks stood between the two bands
+   as a strip of the card's ground. Taken back, so the next band starts on the line under the last. checkPhoneRhythm, "two bands meet on one line".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .legal-entity-grid:has(> .legal-entity-field:last-child > .legal-entity-org-section:last-child) + .legal-entity-grid:has(> .legal-entity-field:first-child > .legal-entity-org-section:first-child) {
+
+        margin-top: calc(-1 * var(--space-field));
 
     }
 
