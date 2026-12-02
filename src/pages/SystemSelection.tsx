@@ -276,22 +276,33 @@ export default function SystemSelection() {
             if (!body || !tile || !title) {
                 return;
             }
-            body.removeAttribute("data-no-room");
-            slot.style.removeProperty("--title-centre");
             // (A SYSTEM'S TILE IS ITS TITLE AND SYMBOL ALONE (owner, 2026-11-24 05:32 UTC+2: "from the System Tiles, hide their content. Keep only their Titles and
             // icons"): what it holds is never shown on the tile -- the System's Introduction lists it --, and the title and symbol stand in the tile's middle.)
             {
-                body.setAttribute("data-no-room", "");
+                // (Marked once, and measured where it stands -- the title's present offset taken back --, each value written only where it changes: owner,
+                // 2026-12-02 10:15 UTC+2, "Check how it could be optimised the best!".)
+                if (!body.hasAttribute("data-no-room")) {
+                    body.setAttribute("data-no-room", "");
+                }
+                if (!slot.hasAttribute("data-list-no-room")) {
+                    slot.setAttribute("data-list-no-room", "");
+                }
                 // (ITS TITLE IN THE TILE'S LOWER THIRD, ITS SYMBOL LARGE ABOVE IT (owner, 2026-11-24 10:25 UTC+2: "On the capability page, when there is enough space,
                 // the tiles have title and icons. So place at the 1/3 bottom the title, and scale up the icon, so it can be easier readable and recognisable"): the
                 // symbol, 40% of the tile (workspace.css), above the words.)
-                const words = (title.querySelector<HTMLElement>(".section-tile-title-words") ?? title).getBoundingClientRect();
+                const placed = getComputedStyle(title).translate;
+                const by = placed && placed !== "none" ? parseFloat(placed.split(" ")[1] ?? "0") || 0 : 0;
+                const seen = (title.querySelector<HTMLElement>(".section-tile-title-words") ?? title).getBoundingClientRect();
+                const words = { top: seen.top - by };
                 const box = tile.getBoundingClientRect();
                 // (Its rule a third of the tile up from its foot (owner, 2026-11-24 10:46 UTC+2: "place the title to the 1/3 from the bottom, and then the icon above
                 // the title").)
                 // (The title's TOP a third of the tile up from its foot (owner, 2026-11-25: "The title's top part should reach the 1/3 of the card from its bottom").)
                 const line = box.top + box.height * 2 / 3;
-                slot.style.setProperty("--title-centre", Math.round(line - words.top) + "px");
+                const centre = Math.round(line - words.top) + "px";
+                if (slot.style.getPropertyValue("--title-centre") !== centre) {
+                    slot.style.setProperty("--title-centre", centre);
+                }
             }
         });
     });

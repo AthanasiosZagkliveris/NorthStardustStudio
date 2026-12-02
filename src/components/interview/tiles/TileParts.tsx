@@ -15,6 +15,27 @@ import { incompleteTitle, TILE_DIVIDER, drawnTitle, plainTitle, brokenLines, bol
 let unifyFrame = 0;
 
 /**
+ * A WORD'S WIDTH IN AN ELEMENT'S TYPE, MEASURED OFF THE PAGE (owner, 2026-12-02 10:15 UTC+2, "Check how it could be optimised the best!"): a span added to the
+ * title and taken away again changed the page's elements, and every rule of the stylesheet that asks what an element holds (`:has()`) was checked again --
+ * the whole page restyled each time a title measured. The word is drawn on a canvas in the element's font, letter spacing and capitals instead (the same
+ * width to a hundredth of a pixel, measured at 412, 1366 and 1920 wide).
+ */
+let wordCanvas: CanvasRenderingContext2D | null | undefined;
+function wordWidth(element: HTMLElement, word: string): number {
+    if (wordCanvas === undefined) {
+        wordCanvas = typeof document === "undefined" ? null : document.createElement("canvas").getContext?.("2d") ?? null;
+    }
+    const style = getComputedStyle(element);
+    if (!wordCanvas) {
+        return 0;
+    }
+    wordCanvas.font = style.font || [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(" ");
+    wordCanvas.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
+    const shown = style.textTransform === "uppercase" ? word.toUpperCase() : style.textTransform === "lowercase" ? word.toLowerCase() : word;
+    return wordCanvas.measureText(shown).width;
+}
+
+/**
  * A MEASURED VALUE WRITTEN ONLY WHERE IT CHANGES (owner, 2026-12-02 07:58 UTC+2: "when opening a tile, many parts flicker"): every write to an element's style
  * makes the browser work out the page's styles again, and the tiles measure many times as a screen settles, mostly to the same values.
  */
@@ -242,12 +263,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             // (The same on every page of a window: the longest word of the app's master tile titles, RELATIONSHIP (Customer's Relationship), measured in this title's
             // type against the tile's width -- where it would not stand whole, every master tile takes the small size, whatever its own words.)
             const longestTooWide = (): boolean => {
-                const probe = document.createElement("span");
-                probe.textContent = "Relationship";
-                probe.style.cssText = "position: absolute; visibility: hidden; white-space: nowrap;";
-                node.appendChild(probe);
-                const width = probe.getBoundingClientRect().width;
-                probe.remove();
+                const width = wordWidth(node, "Relationship");
                 const style = getComputedStyle(tile);
                 return width > tile.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) + 0.5;
             };
@@ -697,7 +713,7 @@ export function TileList({
             if (!layer || !centresOnMidline(node) || node.closest(".section-tiles-completed")) {
                 return;
             }
-            const short = node.hasAttribute("data-no-room") || (node.hasAttribute("data-symbols") && Number(node.getAttribute("data-symbol-rows") ?? "3") < 3);
+            const short = noRoom || (node.hasAttribute("data-symbols") && Number(node.getAttribute("data-symbol-rows") ?? "3") < 3);
             if (node.hasAttribute("data-room-short") !== short) {
                 node.toggleAttribute("data-room-short", short);
                 announceTitlesUnified();
@@ -721,7 +737,7 @@ export function TileList({
                 }
             }
             if (any) {
-                node.setAttribute("data-no-room", "");
+                noRoom = true;
                 node.removeAttribute("data-symbols");
                 node.style.removeProperty("translate");
                 node.style.removeProperty("--list-centre");
@@ -729,9 +745,25 @@ export function TileList({
                 titleOnMiddle();
             }
         };
+        // (DECIDED FIRST, MARKED ONCE (owner, 2026-12-02 10:15 UTC+2, "Check how it could be optimised the best!"): a list with no room was unmarked to measure and
+        // marked again, and the stylesheet asks which tiles hold such a list (`:has(... [data-no-room])`): each time, the browser checked every tile and the page
+        // up to its body, and restyled the whole page -- twenty times as Resources opened on a phone. The mark only hides the list, its size unchanged, so the
+        // list is measured with it as it stands; whether it has room is decided, and the mark changed only where the answer did.)
+        let noRoom = false;
         const snap = () => {
+            noRoom = false;
             snapOwn();
             oneRule();
+            if (node.hasAttribute("data-no-room") !== noRoom) {
+                node.toggleAttribute("data-no-room", noRoom);
+            }
+            const slot = layer ? node.closest<HTMLElement>(".section-tile-slot") : null;
+            if (slot && slot.hasAttribute("data-list-no-room") !== noRoom) {
+                slot.toggleAttribute("data-list-no-room", noRoom);
+            }
+            if (slot && !noRoom && slot.style.getPropertyValue("--title-centre") !== "") {
+                slot.style.removeProperty("--title-centre");
+            }
         };
         const snapOwn = () => {
             if (!layer) {
@@ -765,13 +797,11 @@ export function TileList({
             const room = rows.length > 1 && Number.isFinite(rows[1]) ? rows[1] - (parseFloat(getComputedStyle(node).marginTop) || 0) + 5 : 0;
             if (room <= 0) {
                 // (No room at all under the title: the list is not shown -- the title alone, as below.)
-                node.setAttribute("data-no-room", "");
+                noRoom = true;
                 return;
             }
             node.style.height = "auto";
             node.style.maxHeight = "none";
-            node.removeAttribute("data-no-room");
-            node.closest<HTMLElement>(".section-tile-slot")?.style.removeProperty("--title-centre");
             node.removeAttribute("data-symbols");
             node.style.removeProperty("translate");
             node.querySelectorAll<HTMLElement>("[data-symbol-off]").forEach(line => line.removeAttribute("data-symbol-off"));
@@ -887,7 +917,7 @@ export function TileList({
             // (Nor is a list whose first item does not fit whole and cannot end at a line: a name with what is said of it, cut under the name.)
             // (Three lines at the least since 2026-11-24 01:59 UTC+2 -- "when there is not much space ... let the tiles show only their titles".)
             if ((cut && shownHeight < 3 * line - 1) || (!byLines && !clamped && fit === 0 && node.children.length > 0)) {
-                node.setAttribute("data-no-room", "");
+                noRoom = true;
                 // (The title alone stands in the tile's middle: the offset from where it stands.)
                 const slot = node.closest<HTMLElement>(".section-tile-slot");
                 const tile = slot?.querySelector<HTMLElement>(".section-tile");
@@ -898,7 +928,7 @@ export function TileList({
             }
             // (A MASTER TILE'S LIST IN THE MIDDLE OF ITS ROOM (owner, 2026-11-24 03:14 UTC+2: "Generally place the tile's content (listed items, icons etc.) in the centre of
             // the Tile, and give some space, specially when there is enough"): what the room leaves is shared above and below it.)
-            if (centresOnMidline(node) && !node.hasAttribute("data-no-room")) {
+            if (centresOnMidline(node) && !noRoom) {
                 // (Room to spare spreads the lines: up to 8px between two, where the whole list then still stands with room above and below.)
                 // (ONE SPACING ON A PAGE (owner, 2026-11-24 05:16 UTC+2, his Identity page: lists side by side spaced unevenly, the Organisation's address cut): each
                 // list says the most it allows -- 0 where it is full --, and every list of the page, or of the dialog, takes the least of them; a one-line list asks
