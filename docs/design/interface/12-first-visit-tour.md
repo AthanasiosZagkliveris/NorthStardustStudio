@@ -44,29 +44,29 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 ## 4. The Organisations tour
 
-Each stop says what to do in its last sentence. The column "Moves on when" is what the founder does.
+Each stop says what to do in its last sentence. The column "Moves on when" is what the founder does. The order goes from the founder, to their own business and what can be done with it, to the examples, to what serves every business (the Menu and the Calendar), and ends on the Handbook, where everything is found again.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
 | 1 | The name box at the top | Your name | Write your name here. | they leave the box, with a name or without |
 | 2 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Give this one its name. | they leave the name |
-| 3 | Add | Another business | Export and Import beside it carry a business as a file, to keep or to open on another device; Reload refreshes the app and glows blue when a new version is ready. Press Add. | a second Organisation appears |
+| 3 | Add | Another business | Export and Import beside it carry the selected business as a file, to keep or to open on another device. Press Add. | a second Organisation appears |
 | 4 | The new Organisation's x | Removing a business | Press its x to remove this one. | it is removed |
-| 5 | The two example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Try any change in them: each returns to its original the next time TILES opens. Select one. | a row is selected |
-| 6 | The header's Menu | Menu | Open the Menu. | the Menu opens |
-| 7 | The Menu's Calendar | Your Calendar | Appearance above it sets Light, Sepia, Dark, or Auto to follow your device. Your Calendar holds your dated notes and the dates of each Organisation you tick; every Organisation also keeps a Calendar of its own. Open yours, then close it. | the Calendar closes |
+| 5 | The two example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Try any change in them: each returns to its original the next time TILES opens, and Reload, at the end of the row of buttons, brings it back at once (it glows blue when a new version of TILES is ready). Select one. | a row is selected |
+| 6 | The header's Menu | Menu | Its Appearance sets Light, Sepia, Dark, or Auto to follow your device. Open the Menu. | the Menu opens |
+| 7 | The Menu's Calendar | Your Calendar | Your Calendar holds your dated notes and the dates of each Organisation you tick; every Organisation also keeps a Calendar of its own. Open yours, then close it. | the Calendar closes |
 | 8 | The header's Handbook | Handbook | The App Guide, Specs & Limitations and Future Features; a Review of every Organisation; the Glossary and the References. Open it, then close it. | the Handbook closes |
 
 The beginning questionnaire follows the last stop.
 
 ## 5. The Capabilities tour
 
-It shows the first time an Organisation opens, whether the founder's own or an example. It ends on the Systems, so the founder's last press opens the first one.
+It shows the first time an Organisation opens, whether the founder's own or an example. It goes from the tools used while answering (the Menu), to where the answers show (the Calendar and the Workbook), and ends on the Systems, so the founder's last press starts the work by opening the first one.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The Calendar rail at the left | This Organisation's Calendar | Every date its cards hold, by day. Press a day. | a day is pressed |
-| 2 | The header's Menu | Menu | Here it adds Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open it, then close it. | the Menu closes |
+| 1 | The header's Menu | Menu | The tools for answering: Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open it, then close it. | the Menu closes |
+| 2 | The Calendar rail at the left | This Organisation's Calendar | Every date your cards hold, by day. Press a day. | a day is pressed |
 | 3 | The header's Workbook | Workbook | This Organisation's documents, written from your answers; the Review of what still waits; the Glossary; your Card Notes. In the Beta, the documents open once all four Systems are complete. Open it, then close it. | the Workbook closes |
 | 4 | The Foundation frame and its four System tiles; Saved in the header | The Systems | Identity, Brand, Business and Strategy. You answer questions, one card at a time; each System's circle shows how far it has come, and Saved confirms every answer as you go. Open Identity. | Identity opens; the tour is over |
 
