@@ -19,7 +19,7 @@ Related: Research 18 (what the research and other apps show about welcoming new 
 
 ## 1. The aim
 
-The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to acknowledge to the user what exists". Each stop highlights a real part of the screen and names what it is for, once, and the founder uses it to go on: the tour moves when they press the highlighted part, so they learn the app by working it (owner, 2026-12-02 18:03 UTC+2: "the user should click on the highlighted parts"). The App Guide holds the detail. The tours leave the tooltips and the help (the "i" and the drop-down cards) to explain themselves, and they point out how the user's own Calendar differs from an Organisation's. Nothing is said twice. Research 18 explains why the tour stays short and on the spot: a deck of cards to tap through helps no one.
+The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to acknowledge to the user what exists". Each stop highlights a real part of the screen and names what it is for, once, and the founder uses it to go on: the tour moves when they press the highlighted part, so they learn the app by working it (owner, 2026-12-02 18:03 UTC+2: "the user should click on the highlighted parts"). The App Guide holds the detail. The tours name the tooltips, the folded help (▷) and the **i** where each first stands (owner, 2026-12-02 20:51 UTC+2: "do not forget to mention the tooltips, i, and folded arrows"), and they point out how the user's own Calendar differs from an Organisation's. Nothing is said twice. Research 18 explains why the tour stays short and on the spot: a deck of cards to tap through helps no one.
 
 ## 2. The first visit, in order
 
@@ -47,32 +47,34 @@ Each card ends by asking the founder to try the part or explore what it opens (o
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Settings for every business. Open the Menu. | the Menu opens |
-| 2 | The Menu's Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Try one. | a reading mode is chosen |
-| 3 | The Menu's Calendar | Your Calendar | Your notes, and the dates of any business you tick. Each business also has its own Calendar. Open yours, look around, then close it. | the Calendar closes |
-| 4 | The header's Handbook | Handbook | The guide to every tool, the glossary and more. Open it, read a tab, then close it. | the Handbook closes |
+| 1 | The header's Menu | Menu | Here: your Calendar and the reading modes. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own words on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it. | the Calendar closes |
+| 3 | The Menu, then its Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Open the Menu and try one. | a reading mode is chosen |
+| 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, read a tab, then close it. | the Handbook closes |
 | 5 | The name box at the top of the page | Your name | Write your name. | they leave the box, with a name or without |
 | 6 | The first Organisation's name | Your first business | Each business is an Organisation. Name this one. | they leave the name |
 | 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Press Add. | a second Organisation appears |
-| 8 | The new Organisation's x | Removing a business | Press its x to remove it. | it is removed |
+| 8 | The new Organisation's x | Removing a business | Rest the pointer on an icon to read its name. Press this x to remove the business. | it is removed |
 | 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans. Explore them and try anything: changes reset the next time TILES opens, and Reload resets them now. Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
-It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, its Calendar, the Workbook), then the page, ending on the Systems so that the last press opens the first one. When it shows in the founder's own Organisation instead, the cards change as noted below the table.
+It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, its Calendar, the Workbook), then the page: the Foundation tile, the folded help beside its title, and the Systems, so that the last press opens the first one. When it shows in the founder's own Organisation instead, the cards change as noted below the table.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Search, Notes, Settings and Focus: try each as you work. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | This Organisation's Calendar | Every date in this business, by day. Open it, press a day, then close it. | the Calendar closes |
+| 1 | The header's Menu | Menu | Here: Search, Notes, this business's Calendar, Settings and the reading modes. Focus joins them on the Business pages. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | This business's Calendar | Every date its cards hold, by day. Open it, press a day, then close it. | the Calendar closes |
 | 3 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
-| 4 | The Foundation tile and its four Systems; Saved in the header | The Systems | Answer one card at a time. The circle shows progress, and Saved confirms each edit. Changes last until TILES closes. Open Identity and try an answer. | Identity opens; the tour is over |
+| 4 | The Foundation tile | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Press Foundation. | the Foundation page opens |
+| 5 | The ▷ beside the title FOUNDATION | Folded help | A ▷ beside a title unfolds what it means. Press it, then press it again to fold it. | the help folds again |
+| 6 | The Identity tile; Saved in the header | The Systems | Answer one card at a time; Saved confirms each edit, and changes last until TILES closes. Open Identity and try an answer. | Identity opens; the tour is over |
 
-In the founder's own Organisation: stop 3 adds "In the Beta, the documents open once all four Systems are complete", and stop 4 drops "Changes last until TILES closes" and ends "Open Identity.". When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open in order, from Identity."
+In the founder's own Organisation: stop 3 adds "In the Beta, the documents open once all four Systems are complete", and stop 6 reads "Answer one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 6 adds: "They open in order, from Identity." On a phone, stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer.
 
 ## 6. On the spot, outside the tours
 
-- **The first tile's hint**, once, above its first question: "Choose the options that fit, or write your own. The **i** explains each question." It goes with the first answer. This is the one place the **i** is named.
+- **The first tile's hint**, once, above its first question: "Choose the options that fit, or write your own. The **i** explains each question." It goes with the first answer. The **i** is named here, where the first ones stand; the tooltips are named at the x (section 4, stop 8) and the folded help at the ▷ (section 5, stop 5).
 - **The first document's line**, once: "These are written from your answers and change when an answer changes."
 
 ## 7. The examples
@@ -119,5 +121,5 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), the order of the first visit (section 2, 18:31 UTC+2), and the beginning questionnaire after the introduction and the Terms (section 2, 18:41 UTC+2).
 
-- **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 7 only names Add, and stop 8 goes.
-- **[D2] The wording** of the introduction and the thirteen stops.
+- **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 7 only names Add, stop 8 goes, and its line on the tooltips moves to stop 7.
+- **[D2] The wording** of the introduction and the fifteen stops.
