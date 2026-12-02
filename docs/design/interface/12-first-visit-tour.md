@@ -37,37 +37,37 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 - **The introduction** is the app's P6 message (Interface 7) with one button.
   - Title: **Welcome to TILES**
-  - Text: "TILES helps you plan your business. You answer questions, one card at a time, and TILES writes your Business Plan, your Business Model Canvas and your Financial Documents from your answers."
+  - Text: "Answer questions about your business, one card at a time. TILES turns them into your plan."
   - Button: **Continue** (primary).
 - **The Terms** follow, as today (`TermsService`). Since the introduction now holds the greeting, the Terms message is titled **Terms of Use**. Its text and its buttons, Read Terms and I agree, stay as they are.
 
 ## 4. The Organisations tour
 
-Each stop says what to do in its last sentence. The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
+Each card says what to do in its last sentence, in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Its Appearance sets Light, Sepia, Dark, or Auto to follow your device. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | Your Calendar holds your dated notes and the dates of each Organisation you tick; every Organisation also keeps a Calendar of its own. Open yours, then close it. | the Calendar closes |
-| 3 | The header's Handbook | Handbook | The App Guide, Specs & Limitations and Future Features; a Review of every Organisation; the Glossary and the References. Open it, then close it. | the Handbook closes |
-| 4 | The name box at the top of the page | Your name | Write your name here. | they leave the box, with a name or without |
-| 5 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Give this one its name. | they leave the name |
-| 6 | Add | Another business | Export and Import beside it carry the selected business as a file, to keep or to open on another device. Press Add. | a second Organisation appears |
-| 7 | The new Organisation's x | Removing a business | Press its x to remove this one. | it is removed |
-| 8 | Lumen & Loom Studio's arrow, with both example rows | Two finished examples | Lumen & Loom Studio and Quillfield Automation have every page answered. Try any change in them: each returns to its original the next time TILES opens, and Reload, at the end of the row of buttons, brings it back at once (it glows blue when a new version of TILES is ready). Open Lumen & Loom Studio. | the example opens |
+| 1 | The header's Menu | Menu | Appearance and your Calendar are here. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | Your Calendar | Your notes, and the dates of any business you tick. Each business also has its own Calendar. Open it, then close it. | the Calendar closes |
+| 3 | The header's Handbook | Handbook | The guide, the glossary and more. Open it, then close it. | the Handbook closes |
+| 4 | The name box at the top of the page | Your name | Write your name. | they leave the box, with a name or without |
+| 5 | The first Organisation's name | Your first business | Each business is an Organisation. Name this one. | they leave the name |
+| 6 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Press Add. | a second Organisation appears |
+| 7 | The new Organisation's x | Removing a business | Press its x to remove it. | it is removed |
+| 8 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans to explore. Your changes reset the next time TILES opens; Reload resets them now. Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
-It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, its Calendar, the Workbook), then the page, ending on the Systems so that the last press opens the first one. When it shows in the founder's own Organisation instead, the words in brackets change as noted below the table.
+It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, its Calendar, the Workbook), then the page, ending on the Systems so that the last press opens the first one. When it shows in the founder's own Organisation instead, the cards change as noted below the table.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | The tools for answering: Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | This Organisation's Calendar | Every date its cards hold, by day, in a panel at the left. Open it, press a day, then close it. | the Calendar closes |
-| 3 | The header's Workbook | Workbook | This Organisation's documents, written from its answers; the Review of what still waits; the Glossary; the Card Notes. Open it, then close it. | the Workbook closes |
-| 4 | The Foundation tile and its four Systems; Saved in the header | The Systems | Identity, Brand, Business and Strategy, answered one card at a time; each System's circle shows how far it has come. Change anything: Saved confirms it, and it stays until TILES closes. Open Identity. | Identity opens; the tour is over |
+| 1 | The header's Menu | Menu | Search, Notes, Settings and Focus. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | This Organisation's Calendar | Every date in this business, by day. Open it, press a day, then close it. | the Calendar closes |
+| 3 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open it, then close it. | the Workbook closes |
+| 4 | The Foundation tile and its four Systems; Saved in the header | The Systems | Answer one card at a time. The circle shows progress, and Saved confirms each edit. Changes last until TILES closes. Open Identity. | Identity opens; the tour is over |
 
-In the founder's own Organisation: stop 2 says "your answers" and adds "In the Beta, the documents open once all four Systems are complete"; stop 2 says "your cards"; stop 4 ends "Saved confirms every answer as you go. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open one after another, from Identity."
+In the founder's own Organisation: stop 3 adds "In the Beta, the documents open once all four Systems are complete", and stop 4 drops "Changes last until TILES closes". When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open in order, from Identity."
 
 ## 6. On the spot, outside the tours
 

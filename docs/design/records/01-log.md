@@ -11,6 +11,7 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-11-29, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-02 | **Interface 12: the cards in a few plain words (owner, 19:09 UTC+2: "Write simple and concise instructions.").** The introduction and the twelve stops shortened; each ends with what to do. |
 | 2026-12-02 | **Interface 12: the Capabilities tour corrected against the app.** An Organisation's Calendar opens from its Menu as a panel at the left (there is no rail on the page), so stop 2 is the Menu's Calendar; the Foundation is a tile listing its four Systems. |
 | 2026-12-02 | **Interface 12: the beginning questionnaire placed (owner, 18:41 UTC+2: "After the introduction and terms.").** It stands before the Organisations tour. |
 | 2026-12-02 | **Interface 12: the first visit in the owner's new order (18:31 UTC+2).** The introduction, the Terms, the beginning questionnaire (now before the tour, D1), the Organisations tour from the header (Menu, Calendar, Handbook) down the page (name, business, Add, x) to opening Lumen & Loom Studio, then the Capabilities tour in that example (Menu, Workbook, Calendar rail, Systems). |
