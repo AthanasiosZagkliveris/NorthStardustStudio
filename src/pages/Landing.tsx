@@ -101,7 +101,7 @@ export default function Landing() {
 
     }, []);
 
-    // The welcome, once on a device, after the Terms (Research 18, 4.1; WelcomeService). Seen as soon as it closes, by either button or Escape.
+    // The welcome, once on a device, after the Terms (PR 206; Interface 12 replaces it; WelcomeService). Seen as soon as it closes, by either button or Escape.
     const [welcomeOpen, setWelcomeOpen] = useState(() => !TermsService.mustAsk() && WelcomeService.mustShow("welcome"));
 
     function closeWelcome() {
@@ -607,7 +607,7 @@ export default function Landing() {
 
       )}
 
-      {/* THE WELCOME (Research 18, 4.1; owner, 2026-12-02 13:38 UTC+2: "update all the documents and code"; its wording proposed, waiting for the owner): the
+      {/* THE WELCOME (PR 206, to be replaced by Interface 12; owner, 2026-12-02 13:38 UTC+2: "update all the documents and code"; its wording proposed, waiting for the owner): the
           app's P6 confirmation, as the Terms message before it -- its title, three short lines, "Open an example" (secondary) and "Start my business" (primary).
           Escape closes it too; seen once on the device. */}
       {welcomeOpen && (

@@ -39,7 +39,7 @@ export async function refreshExampleOrganizations(): Promise<string[]> {
 }
 
 /**
- * The example the welcome's "Open an example" opens (Research 18, 4.1): the first example already saved (by its id, or an imported copy by its name);
+ * The example the welcome's "Open an example" opens (PR 206): the first example already saved (by its id, or an imported copy by its name);
  * otherwise the first example is added as a new Organisation, as an import adds one. Returns its id, or null when it cannot be added.
  */
 export async function exampleToOpen(): Promise<string | null> {

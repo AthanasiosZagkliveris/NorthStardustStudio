@@ -927,7 +927,7 @@ describe("the slide of a long title", () => {
 
 });
 
-describe("The first tile's hint (Research 18, 4.2)", () => {
+describe("The first tile's hint (Interface 12, section 6)", () => {
 
     afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 

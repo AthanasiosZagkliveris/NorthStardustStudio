@@ -27,7 +27,7 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "Every \"i\" is help: press it beside a title, a question or a tile to read what it means and how to answer it.",
                 "Back and Escape take you back to where you came from. Back stands at the bottom left; on an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
             ] },
-            // (Research 18, 4.3: the welcome of the first visit, shown again on the Organisations screen.)
+            // (PR 206; Interface 12, section 2: the welcome of the first visit, shown again on the Organisations screen.)
             { welcome: "Show the welcome again" }
         ]
     },

@@ -221,7 +221,7 @@ describe("the Workbook, a whole page (owner, 2026-11-09)", () => {
         act(() => { fireEvent.click(screen.getAllByRole("button", { name: button === "landing" ? /^Handbook/ : /^Workbook/ })[0]); });
     }
 
-    it("says once on the device, over the first document, that the documents are written from the answers (Research 18, 4.2)", () => {
+    it("says once on the device, over the first document, that the documents are written from the answers (Interface 12, section 6)", () => {
         vi.spyOn(WelcomeService, "mustShow").mockImplementation(what => !WelcomeService.seen(what));
         openFrom("/assistant");
         expect(document.querySelector(".first-time-hint")?.textContent).toBe("These are written from your answers and change when an answer changes.");

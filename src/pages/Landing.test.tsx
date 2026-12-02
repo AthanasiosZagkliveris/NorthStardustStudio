@@ -162,7 +162,7 @@ describe("Landing storage warning", () => {
 
 });
 
-describe("Landing welcome (Research 18, 4.1)", () => {
+describe("Landing welcome (PR 206; Interface 12 replaces it)", () => {
 
     function renderWelcome() {
         vi.spyOn(WelcomeService, "mustShow").mockImplementation(what => !WelcomeService.seen(what));

@@ -127,7 +127,7 @@ export default function Workbook() {
     const first = (wanted?: WorkbookTab): WorkbookTab => wanted && tabs.some(entry => entry.id === wanted) ? wanted : tabs[0].id;
     const [tab, setTab] = useState<WorkbookTab>(() => first(state.tab));
 
-    // (THE FIRST DOCUMENT'S HINT (Research 18, 4.2): once on a device, the first time a document tab shows; seen as it shows.)
+    // (THE FIRST DOCUMENT'S HINT (Interface 12, section 6): once on a device, the first time a document tab shows; seen as it shows.)
     const onDocuments = tab === "documents" || tab === "financial-documents";
     const [documentHint, setDocumentHint] = useState(false);
     useEffect(() => {

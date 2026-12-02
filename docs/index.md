@@ -135,5 +135,5 @@ Status: **index**, written 2026-12-02, written by `npm run docs:index` (the subj
 - **Verification (what to run after a change)**: [toolchain playbook](ai/03-toolchain-and-verification-playbook.md)
 ## W
 
-- **Welcome and first visit (onboarding)**: [Research 18](design/research/18-welcoming-new-users.md)
+- **Welcome and first visit (onboarding)**: [Research 18](design/research/18-welcoming-new-users.md); [Interface 12](design/interface/12-first-visit-tour.md)
 - **Workbook (Business and Financial Documents, Review, References, Glossary, Card Notes)**: [specifications, the Workbook](specifications/06-workbook/README.md)

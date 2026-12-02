@@ -1,5 +1,5 @@
 /*
-    THE WELCOME AND THE FIRST-TIME HINTS, EACH SHOWN ONCE ON A DEVICE (Research 18, section 4; owner, 2026-12-02 13:38 UTC+2: "update all the documents and
+    THE WELCOME AND THE FIRST-TIME HINTS, EACH SHOWN ONCE ON A DEVICE (PR 206; Interface 12 replaces the welcome with the tours; owner, 2026-12-02 13:38 UTC+2: "update all the documents and
     code"). The welcome follows the Terms message on the first visit; a hint stands at the first tile opened and at the first document opened. What was seen is
     kept on this device, as the Terms agreement is (TermsService); storage that cannot be read means it is shown again next time. The Handbook's "Show the
     welcome again" forgets the welcome.

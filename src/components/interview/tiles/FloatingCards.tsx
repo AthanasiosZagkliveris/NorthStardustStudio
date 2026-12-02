@@ -464,7 +464,7 @@ export function TileDialog({
     const stepLevels = useRef<(((direction: 1 | -1) => boolean) | null)[]>([]);
     const railLevels = useRef<(DialogRail | null)[]>([]);
     const [innerRail, setInnerRail] = useState<DialogRail | null>(null);
-    // (THE FIRST TILE'S HINT (Research 18, 4.2): once on a device, above the first tile's questions; seen as it shows, gone with the first answer.)
+    // (THE FIRST TILE'S HINT (Interface 12, section 6): once on a device, above the first tile's questions; seen as it shows, gone with the first answer.)
     const [firstHint, setFirstHint] = useState(() => WelcomeService.mustShow("tile-hint"));
     useEffect(() => {
         if (!firstHint) {

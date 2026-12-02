@@ -1475,7 +1475,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - slides a title cut by an ellipsis to its end while the pointer is over its tile, and back when it leaves
   - does not move a title that fits; one that is cut slides whatever the motion setting (it moves only under the pointer, and is the one way to read it)
   - keeps the title's box: the slide is a scroll, so its size and place are the same
-- **The first tile's hint (Research 18, 4.2)** (1)
+- **The first tile's hint (Interface 12, section 6)** (1)
   - stands above the first tile's questions once on the device, and goes with the first answer
 
 #### capabilityFloor.test.ts (21): the Inventory's rows, filters and sorts
@@ -3287,7 +3287,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 #### WelcomeService.test.ts (3)
 
-- **WelcomeService (the welcome and the first-time hints, each once on a device: Research 18)** (3)
+- **WelcomeService (the welcome and the first-time hints, each once on a device: Interface 12)** (3)
   - shows each in the web and store version until seen, then never again
   - shows the welcome again once forgotten (the Handbook's Show the welcome again)
   - never shows in the owner's full app
@@ -3437,7 +3437,7 @@ Each heading is a change to how answers are saved; the tests check that an older
   - shows the Workbook, the one button of every header, and it opens the Review of every Organisation
 - **Landing user name** (1)
   - has no label above the box: the words inside it say what is asked and why, and name it for a screen reader
-- **Landing welcome (Research 18, 4.1)** (3)
+- **Landing welcome (PR 206; Interface 12 replaces it)** (3)
   - shows once: its title, three lines and two buttons; Start my business selects the Organisation's name box
   - closes with Escape
   - opens an example with Open an example, adding it when the device has none
@@ -3482,7 +3482,7 @@ Each heading is a change to how answers are saved; the tests check that an older
 - **the Glossary's titles** (1)
   - carry an i with what the page is and how to read it, at most three points of 160 characters
 - **the Workbook, a whole page (owner, 2026-11-09)** (10)
-  - says once on the device, over the first document, that the documents are written from the answers (Research 18, 4.2)
+  - says once on the device, over the first document, that the documents are written from the answers (Interface 12, section 6)
   - opens from the header's Workbook on the Business Documents, the tabs in a report's order, the Card Notes last (owner, 2026-11-10)
   - opens from the Landing page's Workbook (the same button) with the Landing's tabs: the total review, the Glossary and the References
   - leaves the Notes tool as it was: opening the Workbook does not close its side panel
