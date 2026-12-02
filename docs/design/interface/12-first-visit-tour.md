@@ -58,16 +58,16 @@ Each stop says what to do in its last sentence. The column "Moves on when" is wh
 
 ## 5. The Capabilities tour
 
-It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header, then the page, ending on the Systems so that the last press opens the first one. When it shows in the founder's own Organisation instead, the words in brackets change as noted below the table.
+It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, its Calendar, the Workbook), then the page, ending on the Systems so that the last press opens the first one. When it shows in the founder's own Organisation instead, the words in brackets change as noted below the table.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | The tools for answering: Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open it, then close it. | the Menu closes |
-| 2 | The header's Workbook | Workbook | This Organisation's documents, written from its answers; the Review of what still waits; the Glossary; the Card Notes. Open it, then close it. | the Workbook closes |
-| 3 | The Calendar rail at the left | This Organisation's Calendar | Every date its cards hold, by day. Press a day. | a day is pressed |
-| 4 | The Foundation frame and its four System tiles; Saved in the header | The Systems | Identity, Brand, Business and Strategy, answered one card at a time; each System's circle shows how far it has come. Change anything: Saved confirms it, and it stays until TILES closes. Open Identity. | Identity opens; the tour is over |
+| 1 | The header's Menu | Menu | The tools for answering: Search (Ctrl+K), Notes linked to any page or card, Settings for the rates and limits behind every figure, and Focus on the Business pages. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | This Organisation's Calendar | Every date its cards hold, by day, in a panel at the left. Open it, press a day, then close it. | the Calendar closes |
+| 3 | The header's Workbook | Workbook | This Organisation's documents, written from its answers; the Review of what still waits; the Glossary; the Card Notes. Open it, then close it. | the Workbook closes |
+| 4 | The Foundation tile and its four Systems; Saved in the header | The Systems | Identity, Brand, Business and Strategy, answered one card at a time; each System's circle shows how far it has come. Change anything: Saved confirms it, and it stays until TILES closes. Open Identity. | Identity opens; the tour is over |
 
-In the founder's own Organisation: stop 2 says "your answers" and adds "In the Beta, the documents open once all four Systems are complete"; stop 3 says "your cards"; stop 4 ends "Saved confirms every answer as you go. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open one after another, from Identity."
+In the founder's own Organisation: stop 2 says "your answers" and adds "In the Beta, the documents open once all four Systems are complete"; stop 2 says "your cards"; stop 4 ends "Saved confirms every answer as you go. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 4 adds: "They open one after another, from Identity."
 
 ## 6. On the spot, outside the tours
 
