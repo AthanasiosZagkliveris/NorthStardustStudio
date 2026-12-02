@@ -50,6 +50,8 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 **The app on every system** (decided 2026-11-27; Beta and V1): section 5.15.
 
+**The Systems unlocked in order** (Beta; owner, 2026-12-02 12:56 UTC+2: "Systems unlocked in order - Yes", the idea he gave at 02:55 when Uses From Earlier was removed): Identity first, then Brand, Business and Strategy, each opening once the one before it is complete; the Foundation page shows a locked System with what opens it. My reading of "in order", to be corrected if wrong. Not built.
+
 **The catalogue records** (V1; `03-catalogue-record.md` and the crawl behind it) still show Quillfield as an LLC (its "Form the LLC and get an EIN" activity); the next full crawl rewrites them. Quillfield is a sole proprietorship in the example now, and its figures moved with it (Funding Need $24,734, cash in hand $10,675, still short after the SBA loan's repayments $1,208; the golden files: `WRITE_GOLDEN=all`).
 
 **The checks** (V1): the wide layout check (`npm run check:layout:wide`) has a baseline (`baseline-wide.json`, rewritten 2026-11-22 by the owner's decision) that accepts 1,147 findings in 8 rules, 0 under the 24px rule, all on Business System › Infrastructure, so it shows only new ones; two full runs now give the same list (the review of 2026-11-21, `../../archive/proposals/app-review-2026-11-21.md`, section 4, L1 and L3; what is left of it is in 5.6); the standard baseline (31 findings, all the 24px target size) is rewritten only by the owner's decision.
