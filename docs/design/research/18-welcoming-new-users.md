@@ -58,9 +58,9 @@ The research points away from a long tour and towards a **short welcome with one
 - **What:** one message in the app's P6 confirmation style (Interface 7): the greeting, three short lines and two buttons. The wording below is proposed and waits for the owner's approval; the build uses it until then.
   - Title: **How TILES works** (the Terms message before it already says "Welcome to TILES", so the title tells what comes next)
   - "You answer questions about your business, one step at a time, and TILES turns your answers into your plan."
-  - "Open an example to see a finished plan, or start with your own business."
+  - "An example shows a finished plan, ready to explore." (The buttons name the two ways in, so the line does not repeat them.)
   - "Each **i** explains its question. Your work saves as you go, on this device."
-  - Buttons: **Open an example** (secondary: opens the first example Organisation) and **Start my business** (primary: adds an Organisation and selects its name box).
+  - Buttons: **Open an example** (secondary: opens the first example Organisation, added when the device has none) and **Start my business** (primary: selects the name box of the Organisation the app made on the first visit, ready to type over).
 - **Why three lines in one message, not three screens:** the study above found that screens to tap through add nothing; one message that leads straight into the first action matches what helps.
 - **In the Beta:** the welcome opens the beginning pop-up of the Beta questionnaire (Research 8, "The beginning"): the greeting and its lines, then the band "Before you start" with B1 to B5, and Save. Once it is saved, the two choices follow as the welcome's buttons. Until the questionnaire is built, the welcome stands alone, as in Version 1.
 

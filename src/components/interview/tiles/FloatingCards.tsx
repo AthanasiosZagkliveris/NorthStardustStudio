@@ -11,6 +11,7 @@ import { paintCardEnd, useCardEndGround } from "./cardEndGround.ts";
 import { settlePage, InnerBackContext, CrumbsContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
 import { CARD_LEVEL, CarouselArrows } from "./CarouselArrows.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
+import { WelcomeService } from "../../../services/WelcomeService.ts";
 
 /** The controls Tab reaches inside a layer, in order: shown, enabled, not taken out of the order. */
 function tabStops(layer: HTMLElement): HTMLElement[] {
@@ -463,6 +464,24 @@ export function TileDialog({
     const stepLevels = useRef<(((direction: 1 | -1) => boolean) | null)[]>([]);
     const railLevels = useRef<(DialogRail | null)[]>([]);
     const [innerRail, setInnerRail] = useState<DialogRail | null>(null);
+    // (THE FIRST TILE'S HINT (Research 18, 4.2): once on a device, above the first tile's questions; seen as it shows, gone with the first answer.)
+    const [firstHint, setFirstHint] = useState(() => WelcomeService.mustShow("tile-hint"));
+    useEffect(() => {
+        if (!firstHint) {
+            return;
+        }
+        WelcomeService.markSeen("tile-hint");
+        const node = panel.current;
+        const answered = () => setFirstHint(false);
+        node?.addEventListener("input", answered);
+        node?.addEventListener("change", answered);
+        return () => {
+            node?.removeEventListener("input", answered);
+            node?.removeEventListener("change", answered);
+        };
+        // (Set up once, as the dialog opens.)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
     const innerContext = useRef<InnerBackApi>({
         set: (depth, back, name, note) => {
             levels.current[depth] = back ? { back, name, note } : null;
@@ -598,6 +617,11 @@ export function TileDialog({
                 <span id={nameId} className="section-tile-dialog-name">{subtitle ? tile.title + ", " + subtitle : tile.title}</span>
 
                 <div className="section-tile-dialog-body">
+                    {firstHint && (
+                        <div className="first-time-hint">
+                            <p className="business-foundation-empty">Choose the options that fit, or write your own. The <strong>i</strong> explains each question.</p>
+                        </div>
+                    )}
                     <InnerBackContext.Provider value={innerContext.current}>
                         <CrumbsContext.Provider value={crumbs}>
                             <InitialBoxContext.Provider value={initialBox}>

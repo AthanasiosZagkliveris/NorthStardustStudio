@@ -37,3 +37,26 @@ export async function refreshExampleOrganizations(): Promise<string[]> {
     return refreshed;
 
 }
+
+/**
+ * The example the welcome's "Open an example" opens (Research 18, 4.1): the first example already saved (by its id, or an imported copy by its name);
+ * otherwise the first example is added as a new Organisation, as an import adds one. Returns its id, or null when it cannot be added.
+ */
+export async function exampleToOpen(): Promise<string | null> {
+
+    const saved = OrganizationService.list();
+    const all = await examples();
+
+    for (const example of all) {
+        const copy = saved.find(entry => entry.id === example.id) ?? saved.find(entry => entry.name.trim() === example.name.trim());
+        if (copy) {
+            return copy.id;
+        }
+    }
+
+    const added = all.length ? OrganizationService.importDocument(JSON.parse(JSON.stringify(all[0].document))) : null;
+    OrganizationService.flushPendingWrites();
+
+    return added?.id ?? null;
+
+}

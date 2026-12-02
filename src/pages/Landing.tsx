@@ -17,9 +17,10 @@ import {
 } from "../services/OrganizationService";
 import { PreferencesService } from "../services/PreferencesService.ts";
 import { IndexedDbStorage } from "../services/IndexedDbStorage.ts";
-import { refreshExampleOrganizations } from "../services/ExampleOrganizations.ts";
+import { exampleToOpen, refreshExampleOrganizations } from "../services/ExampleOrganizations.ts";
 import { AppInstallService } from "../services/AppInstallService.ts";
 import { TermsService, TERMS_URL, PRIVACY_URL } from "../services/TermsService.ts";
+import { WelcomeService } from "../services/WelcomeService.ts";
 import { openExternal } from "../components/references/HarvardReference.tsx";
 
 /** The user's name box's words, its placeholder and its accessible name: a plain message (owner, 2026-11-22 18:58 UTC+2: "The App User's name - should be a simple
@@ -100,6 +101,37 @@ export default function Landing() {
 
     }, []);
 
+    // The welcome, once on a device, after the Terms (Research 18, 4.1; WelcomeService). Seen as soon as it closes, by either button or Escape.
+    const [welcomeOpen, setWelcomeOpen] = useState(() => !TermsService.mustAsk() && WelcomeService.mustShow("welcome"));
+
+    function closeWelcome() {
+        WelcomeService.markSeen("welcome");
+        setWelcomeOpen(false);
+    }
+
+    /** "Open an example": the first example, added when this device has none, opened at its Capabilities. */
+    async function openExample() {
+        closeWelcome();
+        const id = await exampleToOpen();
+        if (id) {
+            setOrganizations(OrganizationService.list());
+            openOrganization(id);
+        }
+    }
+
+    /** "Start my business": the selected Organisation's name box (the one the app made on the first visit), its words selected to be typed over. */
+    function startMyBusiness() {
+        closeWelcome();
+        // (After the dialog has gone and the focus has gone back to where it was: confirmationFocus.)
+        window.setTimeout(() => {
+            const rows = [...document.querySelectorAll<HTMLElement>(".organization-row")];
+            const row = rows.find(candidate => candidate.classList.contains("organization-row-selected")) ?? rows[0];
+            const box = row?.querySelector<HTMLInputElement>(".organization-name-input");
+            box?.focus();
+            box?.select();
+        }, 0);
+    }
+
     // Escape closes whichever popup is open here (Landing is the
     // root page -- there's no "Back" destination to fall through
     // to, so unlike every other page's own Escape handler this one
@@ -109,6 +141,11 @@ export default function Landing() {
         function handleKeyDown(event: KeyboardEvent) {
 
             if (event.key !== "Escape") {
+                return;
+            }
+
+            if (welcomeOpen) {
+                closeWelcome();
                 return;
             }
 
@@ -127,7 +164,8 @@ export default function Landing() {
 
         return () => window.removeEventListener("keydown", handleKeyDown);
 
-    }, [preferencesOpen, pendingRemoveId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [preferencesOpen, pendingRemoveId, welcomeOpen]);
 
     function addOrganization() {
 
@@ -557,8 +595,54 @@ export default function Landing() {
 
                     <AddButton look="confirmation-button primary"
                         autoFocus
-                        onClick={() => { TermsService.agree(); setTermsOpen(false); }}>
+                        onClick={() => { TermsService.agree(); setTermsOpen(false); setWelcomeOpen(WelcomeService.mustShow("welcome")); }}>
                         I agree
+                    </AddButton>
+
+                </div>
+
+            </div>
+
+        </div>
+
+      )}
+
+      {/* THE WELCOME (Research 18, 4.1; owner, 2026-12-02 13:38 UTC+2: "update all the documents and code"; its wording proposed, waiting for the owner): the
+          app's P6 confirmation, as the Terms message before it -- its title, three short lines, "Open an example" (secondary) and "Start my business" (primary).
+          Escape closes it too; seen once on the device. */}
+      {welcomeOpen && (
+
+        <div className="confirmation-overlay">
+
+            <div className="confirmation-dialog welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+
+                <h2 id="welcome-title" className="confirmation-title">
+                    How TILES works
+                </h2>
+
+                <p className="confirmation-question">
+                    You answer questions about your business, one step at a time, and TILES turns your answers into your plan.
+                </p>
+
+                <p className="confirmation-question">
+                    An example shows a finished plan, ready to explore.
+                </p>
+
+                <p className="confirmation-question">
+                    Each <strong>i</strong> explains its question. Your work saves as you go, on this device.
+                </p>
+
+                <div className="confirmation-actions">
+
+                    <AddButton look="confirmation-button secondary"
+                        onClick={() => { void openExample(); }}>
+                        Open an example
+                    </AddButton>
+
+                    <AddButton look="confirmation-button primary"
+                        autoFocus
+                        onClick={startMyBusiness}>
+                        Start my business
                     </AddButton>
 
                 </div>

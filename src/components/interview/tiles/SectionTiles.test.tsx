@@ -6,6 +6,7 @@ import BusinessCapabilityEditor from "../editors/BusinessCapabilityEditor";
 import { cardBoxes, closeAllTiles, closeTile, descendSole, infrastructureCard, offeringCard, openBox, openCard, openTile, tileButton, topDialog } from "../../../test/interviewTestUtils";
 import { asBusinessCapabilityValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils";
 import { stylesheet } from "../../../test/stylesheet";
+import { WelcomeService } from "../../../services/WelcomeService";
 import SectionTiles, { drawnTitle, gridColumns, tileName } from "./SectionTiles";
 
 afterEach(cleanup);
@@ -922,6 +923,29 @@ describe("the slide of a long title", () => {
         const quad = css.slice(css.indexOf(".section-tiles-quad .section-tile-title {"), css.indexOf("}", css.indexOf(".section-tiles-quad .section-tile-title {")));
         expect(quad).toMatch(/white-space: normal;/);
         expect(quad).toMatch(/-webkit-line-clamp: 3;/);
+    });
+
+});
+
+describe("The first tile's hint (Research 18, 4.2)", () => {
+
+    afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
+
+    it("stands above the first tile's questions once on the device, and goes with the first answer", () => {
+
+        vi.spyOn(WelcomeService, "mustShow").mockImplementation(what => !WelcomeService.seen(what));
+        render(<Harness />);
+
+        fireEvent.click(tileButton("Activities", infrastructureCard()));
+        const hint = () => topDialog().querySelector(".first-time-hint");
+        expect(hint()?.textContent).toBe("Choose the options that fit, or write your own. The i explains each question.");
+        fireEvent.input(topDialog());
+        expect(hint()).toBeNull();
+
+        closeAllTiles();
+        fireEvent.click(tileButton("Activities", infrastructureCard()));
+        expect(hint()).toBeNull();
+
     });
 
 });

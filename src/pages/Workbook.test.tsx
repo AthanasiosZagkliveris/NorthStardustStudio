@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { WelcomeService } from "../services/WelcomeService";
 
 vi.mock("../services/GlossaryService", async (importOriginal) => {
     const original = await importOriginal<typeof import("../services/GlossaryService")>();
@@ -219,6 +220,16 @@ describe("the Workbook, a whole page (owner, 2026-11-09)", () => {
         );
         act(() => { fireEvent.click(screen.getAllByRole("button", { name: button === "landing" ? /^Handbook/ : /^Workbook/ })[0]); });
     }
+
+    it("says once on the device, over the first document, that the documents are written from the answers (Research 18, 4.2)", () => {
+        vi.spyOn(WelcomeService, "mustShow").mockImplementation(what => !WelcomeService.seen(what));
+        openFrom("/assistant");
+        expect(document.querySelector(".first-time-hint")?.textContent).toBe("These are written from your answers and change when an answer changes.");
+        cleanup();
+        openFrom("/assistant");
+        expect(document.querySelector(".first-time-hint")).toBeNull();
+        vi.restoreAllMocks();
+    });
 
     it("opens from the header's Workbook on the Business Documents, the tabs in a report's order, the Card Notes last (owner, 2026-11-10)", () => {
         NotepadService.addNote(OrganizationService.getSelected()!);
