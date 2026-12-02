@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 
 /**
  * THE CARD'S END TAKES ITS LAST BAND'S COLOUR (owner, 2026-11-09: "The end of all the cards' colour should follow the last field's colour"; docs/ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21,
@@ -269,30 +269,50 @@ export function orderBands(card: HTMLElement): void {
 }
 
 export function useCardEndGround(root: RefObject<HTMLElement | null>, active = true): void {
-    useEffect(() => {
+    // (BEFORE THE CARD IS DRAWN (owner, 2026-12-02 07:58 UTC+2: "when opening a tile, many parts flicker"): its bands and its end were painted a frame after it
+    // showed, so a card's Notes were drawn once plain and then again as a band, a jump of their edge and padding. The paint runs as the card is put on the page
+    // and as its observers report -- both before the browser draws -- and the records of its own writes are dropped, so it never calls itself again. Past three
+    // runs in a frame, the next waits for the frame.)
+    useLayoutEffect(() => {
         const node = root.current;
         if (!node || !active) {
             return;
         }
         let frame = 0;
-        const paint = () => {
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => {
-                const cards = [...(node.matches(".section-tile-dialog, .floating-card-body") ? [node] : []), ...node.querySelectorAll<HTMLElement>(".section-tile-dialog, .floating-card-body")];
-                cards.forEach(card => { orderBands(card); paintCardEnd(card); });
-            });
+        let runs = 0;
+        let fresh = 0;
+        const work = () => {
+            const cards = [...(node.matches(".section-tile-dialog, .floating-card-body") ? [node] : []), ...node.querySelectorAll<HTMLElement>(".section-tile-dialog, .floating-card-body")];
+            cards.forEach(card => { orderBands(card); paintCardEnd(card); });
+            mutation?.takeRecords();
         };
-        paint();
-        const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(paint);
+        const later = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(work);
+        };
+        const now = () => {
+            if (runs >= 3) {
+                later();
+                return;
+            }
+            runs += 1;
+            if (fresh === 0) {
+                fresh = requestAnimationFrame(() => { fresh = 0; runs = 0; });
+            }
+            work();
+        };
+        const mutation = typeof MutationObserver === "undefined" ? null : new MutationObserver(now);
+        now();
+        const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(now);
         resize?.observe(node);
-        const mutation = typeof MutationObserver === "undefined" ? null : new MutationObserver(paint);
         mutation?.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "open", "aria-expanded"] });
-        window.addEventListener("resize", paint);
+        window.addEventListener("resize", later);
         return () => {
             cancelAnimationFrame(frame);
+            cancelAnimationFrame(fresh);
             resize?.disconnect();
             mutation?.disconnect();
-            window.removeEventListener("resize", paint);
+            window.removeEventListener("resize", later);
         };
     }, [root, active]);
 }
