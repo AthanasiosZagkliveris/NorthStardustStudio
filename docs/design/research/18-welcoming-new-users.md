@@ -56,7 +56,7 @@ The research points away from a long tour and towards a **short welcome with one
 
 - **When:** right after the Terms message is agreed, once per device.
 - **What:** one message in the app's P6 confirmation style (Interface 7): the greeting, three short lines and two buttons. The wording below is proposed and waits for the owner's approval; the build uses it until then.
-  - **Welcome to TILES**
+  - Title: **How TILES works** (the Terms message before it already says "Welcome to TILES", so the title tells what comes next)
   - "You answer questions about your business, one step at a time, and TILES turns your answers into your plan."
   - "Open an example to see a finished plan, or start with your own business."
   - "Each **i** explains its question. Your work saves as you go, on this device."
