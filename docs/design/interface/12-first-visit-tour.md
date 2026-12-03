@@ -35,19 +35,18 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 ## 3. The welcome, the beginning questionnaire and the invitation
 
-- **The welcome** is today's Terms message (`TermsService`, the P6 message of Interface 7), with one paragraph added before the agreement. Pressing I agree is the agreement, as today.
+- **The welcome** is today's Terms message (`TermsService`, the P6 message of Interface 7), rewritten (owner, 2026-12-03 05:44 UTC+2: "introduce/explain first what is the Tiles, then how it works, and then the benefits and outcomes"; "There is no reason to mention that this is the Beta"; "Just add ticked boxes to accept the requirements").
   - Title: **Welcome to TILES**
-  - First paragraph, what the app is for: "Plan your business one question at a time. Choose or type your answers, and TILES turns them into your business plan, business model canvas and financial documents."
-  - Second paragraph, the agreement: "TILES is free during the Beta. To start, confirm that you are 18 or over and agree to the Terms of Use and the Privacy Policy." (The two names are text links, as today. Version 1 leaves out the first sentence.)
-  - Buttons: **Read Terms** (secondary) and **I agree** (primary), as today.
-- **The beginning questionnaire** stands in the same frame as the other P6 messages (owner, 2026-12-03 04:49 UTC+2: "The beginning questionnaire card style needs to be fixed"):
+  - Text, in three sentences: what it is, how it works, what it gives. "TILES helps you plan your business, one step at a time. It asks the questions a new business owner needs to answer, with options to choose from and a short explanation for each. Your answers become your business plan, business model canvas and financial forecast, to help you make decisions and prepare for funding."
+  - Two tick boxes, both empty at first (Research 18, section 5): "I am 18 or over." and "I agree to the Terms of Use and have read the Privacy Policy." (The two names are text links, as today.)
+  - One button, **Continue** (primary), which works once both boxes are ticked. Ticking the boxes and pressing Continue is the agreement, recorded as today.
+- **The beginning questionnaire** (owner, 2026-12-03 05:44 UTC+2: "Should have a title and should run under the header"):
   - its title, **Before you start**, in the P6 title style, in place of the blue band at its top;
-  - clear of the header, with the same space above and below as the other messages;
-  - the questions scroll inside the card, and Save stays in view at its foot.
-- **The invitation** is a P6 message with two buttons. It shows once, and opens the Organisations tour.
-  - Title: **A short tour**
-  - Text: "TILES can show you around in nine short steps. Each step lights up one part of the screen; click it to go on. Getting started, in the App Guide, plays the tour again at any time." (On a phone: "tap it".)
-  - Buttons: **Later** (secondary), which leaves both tours for Getting started, and **Start the tour** (primary).
+  - it runs under the header: the header stays on top, and the card scrolls beneath it with the page, down to Save.
+- **The invitation** is a P6 message with no buttons (owner, 2026-12-03 05:44 UTC+2: "Let's do a short tour (sound human, and friendly), then express the reason (to explore and warm up)"). It shows once.
+  - Title: **Let's take a short tour**
+  - Text: "Have a look around TILES and warm up before you start on your own plan."
+  - A click (on a phone, a tap) anywhere goes on to the first stop. Escape ends the tour, as on every stop.
 
 ## 4. The Organisations tour
 
@@ -116,8 +115,8 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
   - One shared tour (its stops, the card and the halo), used by both screens. `WelcomeService` keeps "invitation", "organisations-tour" and "capabilities-tour", each seen once on the device.
   - The examples as in section 7.
 - **Changed:**
-  - The Terms message becomes the welcome (section 3): a first paragraph added, "To continue" reads "To start".
-  - The beginning questionnaire takes the frame of section 3.
+  - The Terms message becomes the welcome (section 3): new text, two tick boxes and Continue in place of Read Terms and I agree.
+  - The beginning questionnaire gets its title and runs under the header (section 3).
   - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). It goes before the tour is built, since today it opens at stop 5 and covers stops 6 to 8. Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
   - The beginning of the Beta questionnaire comes after the welcome, before the invitation. Research 8, "The beginning", loses its greeting once this is approved.
   - The Handbook's "Show the welcome again" becomes **Show the tour again**.
