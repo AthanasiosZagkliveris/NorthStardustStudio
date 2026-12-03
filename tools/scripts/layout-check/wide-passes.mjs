@@ -4,9 +4,11 @@
 
     On a laptop, 1440 x 900 and 1280 x 800, a mouse:
       1. The page's Back arrow starts on the logo's left edge ("The arrow's left side, should align with the Tiles' Icon left side").
-      2. The Workbook's card has its top title band, side to side ("The top coloured tint band on the cards").
+      2. The Workbook's card has its top title band, side to side ("The top coloured tint band on the cards"); every Handbook and Workbook card's band one
+         height ("One bands size on the workbook." "and handbook", 2026-12-03).
       3. Settings' title stands level with its panels' titles ("The alignment / level of the Settings title").
-      4. Every master tile's card, and the first card in it, has its top title band.
+      4. Every master tile's card, and the first card in it, has its top title band; a card opened beside its dialog ends level with it ("The cards, lower
+         part's level.", 2026-12-03); every band in a card at a step of the tint hierarchy (2026-12-03).
     Held sideways, 915 x 412, touch:
       5. A layer shows one Back, on its title's line, inside its card.
       6. No empty reserve under a layer's end; its last line clears the footer's band.
@@ -19,7 +21,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { seedExample, openPage, EXAMPLES } from "./run.mjs";
-import { RHYTHM_PAGES, measureEnd } from "./phone-rhythm.mjs";
+import { RHYTHM_PAGES, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints } from "./phone-rhythm.mjs";
 
 const agreed = () => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} };
 
@@ -121,6 +123,31 @@ export async function checkLaptop(browser, base, example) {
             if (systems && (systems.framed || systems.titled || Math.abs(systems.off) > 2)) {
                 fail("Foundation", "a Capability's Systems centred, with no frame and no title", JSON.stringify(systems));
             }
+            // (The Systems fill the laptop's room: square, their gap grown in proportion, the rows even about the arrow level, from the chapter line or down to
+            // the chapter's foot 12px over the band, and the page not scrolled -- owner, 2026-12-03, "If there is space, first define their available space top and
+            // bottom limit, then grow the tiles and give them some more in between gap, proportionally.")
+            const room = await page.evaluate(() => {
+                const tiles = [...document.querySelectorAll(".capability-systems-frame .section-tile")].map(tile => tile.getBoundingClientRect());
+                const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+                const band = document.querySelector(".workspace-footer")?.getBoundingClientRect();
+                const level = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--arrow-level"));
+                if (tiles.length !== 4 || !rule || !band) {
+                    return null;
+                }
+                const side = Math.round(tiles[0].width);
+                const gap = Math.round(tiles[2].top - tiles[0].bottom);
+                const across = Math.round(tiles[1].left - tiles[0].right);
+                const top = Math.round(tiles[0].top - rule.bottom - 12);
+                const bottom = Math.round(band.top - 12 - 13 - tiles[3].bottom);
+                const middle = (tiles[0].bottom + tiles[2].top) / 2;
+                const square = tiles.every(tile => Math.abs(tile.width - tile.height) < 1);
+                const scrolls = document.scrollingElement.scrollHeight > window.innerHeight + 1;
+                const bad = !square || scrolls || gap !== across || gap < 12 || top < -1 || bottom < -1 || Math.min(top, bottom) > 2 || (Number.isFinite(level) && Math.abs(middle - level) > 1.5);
+                return bad ? { side, gap, across, top, bottom, middle, level, square, scrolls } : null;
+            });
+            if (room) {
+                fail("Foundation", "a Capability's Systems fill the laptop's room, gaps in proportion", JSON.stringify(room));
+            }
             // 2. The Workbook's title band.
             await page.goto(base + "/");
             await page.waitForTimeout(800);
@@ -130,6 +157,33 @@ export async function checkLaptop(browser, base, example) {
                 const band = await topBand(page, probe);
                 if (band) {
                     fail("Workbook", "a card has its top title band", band);
+                }
+            }
+            // 2b. ONE TITLE BAND HEIGHT ON EVERY CARD of the Handbook (the Landing's, opened above) and the Workbook ("One bands size on the workbook." "and
+            // handbook", 2026-12-03): each card's band, from the card's top to its head's foot, the same height whatever tools its head holds.
+            for (const [where, open] of [["Handbook", null], ["Workbook", base + "/workbook"]]) {
+                if (open) {
+                    await page.goto(open);
+                    await page.waitForTimeout(1500);
+                }
+                const heights = {};
+                const dots = await page.locator(".workbook .bullet-rail-dot").count();
+                for (let at = 0; at < dots; at += 1) {
+                    await page.locator(".workbook .bullet-rail-dot").nth(at).click({ timeout: 3000 }).catch(() => {});
+                    await page.waitForTimeout(600);
+                    const read = await page.evaluate(() => {
+                        const head = document.querySelector(".workbook-panel > .workbook-head");
+                        if (!head || !head.getClientRects().length) {
+                            return null;
+                        }
+                        return { name: head.querySelector(".field-group-title")?.textContent.trim() ?? "?", band: Math.round(head.getBoundingClientRect().bottom - head.closest(".workbook-panel").getBoundingClientRect().top) };
+                    });
+                    if (read) {
+                        heights[read.name] = read.band;
+                    }
+                }
+                if (new Set(Object.values(heights)).size > 1) {
+                    fail(where, "the Workbook's and Handbook's title bands are one height", JSON.stringify(heights));
                 }
             }
             // 3. Settings' title level with its panels'.
@@ -185,6 +239,9 @@ export async function checkLaptop(browser, base, example) {
                             if (band) {
                                 fail(where, "a card has its top title band", band);
                             }
+                            for (const measure of [measureNameRows, measureDoubleLines, measureTints]) {
+                                (await page.evaluate(measure)).forEach(found => fail(where, found.rule, found.detail));
+                            }
                         }
                         const sub = await page.evaluate(() => {
                             const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
@@ -202,6 +259,11 @@ export async function checkLaptop(browser, base, example) {
                             if (band) {
                                 fail(where + " › " + sub, "a card has its top title band", band);
                             }
+                            (await page.evaluate(measureNameRows)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
+                            (await page.evaluate(measureDoubleLines)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
+                            (await page.evaluate(measureFloatTop)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
+                            (await page.evaluate(measureTints)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
+                            (await page.evaluate(measureLevel)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
                         }
                     }
                 }

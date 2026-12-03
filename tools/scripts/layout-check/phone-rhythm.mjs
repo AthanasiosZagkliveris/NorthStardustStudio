@@ -275,7 +275,143 @@ function measureEnd() {
     return lowest > foot + 1 ? [{ rule: "scrolled to its end, a layer's last line stands over the footer's band", detail: "\"" + what + "\" " + Math.round(lowest - foot) + "px under the band" }] : [];
 }
 
-export { measureEnd };
+/** A card's name stands in the middle of its row (owner, 2026-12-03: "Why the names are not centered? I have asked it 5 times or more"): every numbered
+    card's name row (fold-card-head) in the open layer, the room over its words the same as the room under them to the next band, within 2px. */
+function measureNameRows() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const found = [];
+    for (const head of layer.querySelectorAll(".fold-card-head")) {
+        const next = head.nextElementSibling;
+        if (!head.getClientRects().length || !next || !next.getClientRects().length) {
+            continue;
+        }
+        const words = [...head.querySelectorAll("*")].filter(node => !node.children.length && node.textContent.trim() && node.getClientRects().length).map(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect(); }).filter(rect => rect.height > 0);
+        if (!words.length) {
+            continue;
+        }
+        const top = Math.min(...words.map(rect => rect.top));
+        const bottom = Math.max(...words.map(rect => rect.bottom));
+        const band = next.querySelector("[class*=band]") ?? next;
+        const above = Math.round(top - head.getBoundingClientRect().top);
+        const below = Math.round(band.getBoundingClientRect().top - bottom);
+        if (Math.abs(above - below) > 2) {
+            found.push({ rule: "a card's name stands in the middle of its row", detail: head.textContent.trim().slice(0, 30) + ": " + above + "px over, " + below + "px under" });
+        }
+    }
+    return found.slice(0, 4);
+}
+
+/** The double line stands only before a Section's band, and two fields meet on one line (owner, 2026-12-03: "The double line is placed only above the
+    section part."; SWOT: "Why this gap?"): in the open layer, every double rule is followed by a Section band (its own solid ground), and banded fields stacked
+    one after another leave no strip between them. */
+function measureDoubleLines() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const found = [];
+    for (const rule of layer.querySelectorAll(".business-capability-card-rule-double")) {
+        if (!rule.getClientRects().length || rule.getBoundingClientRect().height < 2) {
+            continue;
+        }
+        const next = rule.nextElementSibling;
+        const band = next && (next.matches(".legal-entity-org-section, .fold-group-head") ? next : next.querySelector(".legal-entity-org-section, .fold-group-head"));
+        const ground = band ? getComputedStyle(band).backgroundColor : "";
+        const solid = /^rgb\(/.test(ground) || /\/\s*1\)$/.test(ground);
+        if (!solid) {
+            const words = (band ?? next)?.textContent?.trim().slice(0, 30) ?? "?";
+            found.push({ rule: "the double line stands only before a Section band", detail: "before " + words });
+        }
+    }
+    for (const grid of layer.querySelectorAll(".legal-entity-grid + .legal-entity-grid")) {
+        const above = grid.previousElementSibling;
+        if (!grid.getClientRects().length || !above.getClientRects().length || !above.querySelector(".legal-entity-org-band")) {
+            continue;
+        }
+        const gap = Math.round(grid.getBoundingClientRect().top - above.getBoundingClientRect().bottom);
+        if (gap > 1) {
+            found.push({ rule: "two fields meet on one line", detail: (grid.textContent ?? "").trim().slice(0, 30) + ": " + gap + "px strip" });
+        }
+    }
+    return found.slice(0, 4);
+}
+
+/** A floated card has its top title band (owner, 2026-12-03: "All the floating should follow the same style"): at the open floated card's top, under its
+    middle, a band of its own -- a ground or a drawn band (a brand card's) less than half the card's height -- over the card's ground. */
+function measureFloatTop() {
+    const card = [...document.querySelectorAll(".floating-card-body")].filter(node => node.getClientRects().length).pop();
+    if (!card) {
+        return [];
+    }
+    const frame = (card.closest(".floating-card") ?? card).getBoundingClientRect();
+    const clear = colour => /rgba\(0, 0, 0, 0\)|\/ 0\)$|transparent/.test(colour);
+    for (let node = document.elementFromPoint(frame.left + frame.width / 2, frame.top + 4); node && node !== document.body; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        if (box.width > frame.width * 0.8 && box.height < frame.height * 0.45 && !clear(style.backgroundColor)) {
+            return [];
+        }
+        if (style.backgroundImage.includes("gradient") && parseFloat(style.backgroundSize.split(" ")[1] ?? "0") > 0 && parseFloat(style.backgroundSize.split(" ")[1]) < frame.height * 0.45) {
+            return [];
+        }
+        if (node === card) {
+            break;
+        }
+    }
+    return [{ rule: "a floated card has its top title band", detail: (card.textContent ?? "").trim().slice(0, 30) }];
+}
+
+/** A floating card opened beside a dialog ends level with it: scrolled to its end, the card's foot on the dialog's foot (owner, 2026-12-03, "The cards, lower part's level."). */
+async function measureLevel() {
+    const host = [...document.querySelectorAll(".floating-card-host")].filter(node => node.getClientRects().length).pop();
+    const dialog = document.querySelector(".section-tile-overlay:not(.floating-overlay) > .section-tile-dialog");
+    if (!host || !dialog || !host.parentElement) {
+        return [];
+    }
+    const sheet = dialog.getBoundingClientRect();
+    const box = host.getBoundingClientRect();
+    if (sheet.bottom > window.innerHeight || !(box.left >= sheet.right - 1 || box.right <= sheet.left + 1)) {
+        return [];
+    }
+    const layer = host.parentElement;
+    const before = layer.scrollTop;
+    layer.scrollTop = layer.scrollHeight;
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const card = [...host.querySelectorAll(".floating-card-body")].pop();
+    const foot = card ? card.getBoundingClientRect().bottom : 0;
+    layer.scrollTop = before;
+    const off = Math.round(foot - sheet.bottom);
+    return Math.abs(off) > 2 ? [{ rule: "a floating card beside a dialog ends level with it", detail: "the card's foot " + Math.round(foot) + "px, the dialog's " + Math.round(sheet.bottom) }] : [];
+}
+
+/** Every band in the topmost card at a step of the tint hierarchy, never a title's 24% inside the card (layout rules section 8, "Every tint has a reason"; owner, 2026-12-03). */
+function measureTints() {
+    const layer = [...document.querySelectorAll(".floating-card-body, .section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    if (!layer) {
+        return [];
+    }
+    const steps = [0, 0.12, 0.18, 1];
+    const found = [];
+    for (const band of layer.querySelectorAll(".legal-entity-org-section, .business-foundation-field.optional-field.band-note")) {
+        if (!band.getClientRects().length) {
+            continue;
+        }
+        const colour = getComputedStyle(band).backgroundColor;
+        const alpha = /\/\s*([\d.]+)\)$/.exec(colour)?.[1] ?? /rgba\([^)]*,\s*([\d.]+)\)$/.exec(colour)?.[1];
+        const value = alpha === undefined ? 1 : Number(alpha);
+        // (24% is a title's: a box's title band holds its title and no field.)
+        const title = Math.abs(value - 0.24) < 0.015 && !band.querySelector("input, select, textarea, [role=combobox], [contenteditable=true]");
+        if (!title && !steps.some(step => Math.abs(step - value) < 0.015)) {
+            found.push({ rule: "every tint in a card is a step of the tint hierarchy", detail: (band.textContent ?? "").trim().slice(0, 40) + ": " + colour });
+        }
+    }
+    return found;
+}
+
+export { measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints };
 
 export async function checkPhoneRhythm(page, base, example) {
     const failures = [];
@@ -285,7 +421,7 @@ export async function checkPhoneRhythm(page, base, example) {
     const layers = () => phone.evaluate(() => document.querySelectorAll(".section-tile-overlay, .floating-card-host").length);
     const close = () => phone.evaluate(() => { if (document.querySelector(".section-tile-overlay, .floating-card-host")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
     const check = async (where) => {
-        for (const failure of await phone.evaluate(measureLayer)) {
+        for (const failure of [...(await phone.evaluate(measureLayer)), ...(await phone.evaluate(measureNameRows)), ...(await phone.evaluate(measureDoubleLines))]) {
             failures.push({ page: where, width: 412, height: 915, ...failure });
         }
         for (const failure of await phone.evaluate(measureEnd)) {

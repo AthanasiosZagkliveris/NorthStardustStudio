@@ -340,7 +340,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             {set.model === "b2c" && models.includes("b2c") && endsUser("b2c") && userStages.length !== 1 && userStageQuestion(column)}
         </div>
     );
-    const doubleRule = (key: string) => <div key={key} className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />;
+    // (ONE LINE BETWEEN TWO GROUPS OF FIELDS (owner, 2026-12-03 02:48 UTC+2: "The double line is placed only above the section part"): the groups have no
+    // Section band, so the line between them is the band divider, one line; the double rule stands only before a Section's band (DialogSectionBand).)
+    const doubleRule = (key: string) => <div key={key} className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />;
     const consumerSet = audienceSets.find(set => set.model === "b2c")!;
     const businessSet = audienceSets.find(set => set.model === "b2b")!;
     const both = models.includes("b2c") && models.includes("b2b");

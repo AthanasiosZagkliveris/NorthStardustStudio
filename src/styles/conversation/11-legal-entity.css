@@ -1652,14 +1652,14 @@
 }
 
 /* A double rule has no margin of its own: the section above ends 12px (its own bottom padding) from it, and the section below starts 12px (its top padding, made 12 here) from it, so the gap is one 12px, not two. */
-.legal-entity-audience .business-capability-card-rule-double{
+.legal-entity-audience :is(.business-capability-card-rule-double, .legal-entity-group-rule){
 
     margin-block:0;
 
 }
 
-.legal-entity-audience .business-capability-card-rule-double + .legal-entity-org-section,
-.legal-entity-audience .business-capability-card-rule-double + .legal-entity-org-set > .legal-entity-org-section:first-child{
+.legal-entity-audience :is(.business-capability-card-rule-double, .legal-entity-group-rule) + .legal-entity-org-section,
+.legal-entity-audience :is(.business-capability-card-rule-double, .legal-entity-group-rule) + .legal-entity-org-set > .legal-entity-org-section:first-child{
 
     padding-top:var(--space-field);
 
@@ -2001,5 +2001,15 @@
         margin-top: calc(-1 * var(--gap-12));
 
     }
+
+}
+
+/* (BANDS MEET, ONE LINE BETWEEN TWO FIELDS (owner, 2026-12-03 02:51 UTC+2, SWOT Analysis: "Why this gap?"): two groups of banded fields one after the other --
+   SWOT's Strengths and Weaknesses, the Imprint's impressions, a Competitor's changes, Capacity's Skills -- meet with no gap, so one band ends where the next
+   begins and the one line between them is the band divider; the column's 12px gap had left an untinted strip under a tinted band, read as a second line.
+   layout rules, "Tint bands"; layout check, "two fields meet on one line".) */
+.legal-entity-grid:has(.legal-entity-org-section) + .legal-entity-grid:has(.legal-entity-org-section) {
+
+    margin-top: calc(-1 * var(--space-field));
 
 }

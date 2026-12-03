@@ -228,6 +228,10 @@ export default function InterviewHeader({
                     as information, documents and coding"): the number stays in the documents, the code and the heading's data, not drawn.) */}
                 <h1 ref={heading} data-system-number={systemNumber}>
                     <span className={"interview-header-system" + (nameCapitals ? " interview-header-page-title-capitals" : "")}>{systemName}</span>
+                    {/* (THE ARROW BESIDE THE SYSTEM'S NAME, BEFORE THE PAGE'S TITLE (owner, 2026-12-03 02:54 UTC+2: "Or the arrow will be placed next to the system
+                        (before the page title), or the help / information text will be moved under the arrow"; the first chosen): it stands where every System's
+                        title has it, beside the name ("Identity System ▷"), so the information card it opens under the title's start is under it.) */}
+                    {note}
                     {pageTitle && (
                         <span className={"interview-header-page-title" + (pageTitleCapitals ? " interview-header-page-title-capitals" : "")}>
                             {/* (In the vertical layout the page's title stands on a line of its own under the System's name, without the dash: 01-interview.css.) */}
@@ -237,7 +241,6 @@ export default function InterviewHeader({
                     )}
                     {/* (Drawn for the eye; the heading's name stays the Handbook's or the Workbook's, its tab named by the tab itself.) */}
                     {tabName && <span className="interview-header-tab-name" aria-hidden="true">{tabName}</span>}
-                    {note}
                 </h1>
 
                 {actions}

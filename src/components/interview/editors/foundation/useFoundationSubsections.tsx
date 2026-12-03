@@ -611,7 +611,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 <SingleColumn>
                         {boxes.map((entry, at) => (
                             <Fragment key={entry.box}>
-                                {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />}
+                                {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />}
                                 <div className="business-segment-box">
                                     <div className="legal-entity-org-section">
                                         <span className="business-foundation-label-info legal-entity-label-info">

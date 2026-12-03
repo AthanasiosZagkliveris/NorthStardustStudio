@@ -921,6 +921,12 @@
         background-color: var(--title-band);
         box-shadow: 0 calc(-1 * var(--card-padding)) 0 0 var(--title-band);
 
+        /* (ONE BAND HEIGHT ON EVERY CARD (owner, 2026-12-03 02:44 UTC+2: "One bands size on the workbook." "and handbook"): the row as tall as its tallest
+           tool, the Export header tool (--add-button-height), on every card -- Card Notes' funnel and Review's text sizes alone made it shorter. layout check,
+           "the Workbook's and Handbook's title bands are one height".) */
+        min-height: calc(var(--add-button-height) + var(--gap-12));
+        box-sizing: border-box;
+
     }
 
 }

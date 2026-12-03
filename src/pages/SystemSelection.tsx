@@ -26,7 +26,7 @@ import { systemContents } from "../components/systems/systemContents";
 import BulletRail from "../components/interview/rails/BulletRail";
 import useRailTab from "../hooks/useRailTab.ts";
 import PageArrow from "../components/interview/fields/PageArrow";
-import { masterSide, measureAgainNextFrame, setTilesPage, setTilesPageWidth } from "../components/interview/tiles/SectionTileGeometry.tsx";
+import { arrowLevel, masterSide, measureAgainNextFrame, setTilesPage, setTilesPageWidth } from "../components/interview/tiles/SectionTileGeometry.tsx";
 import { footerBandHeight, isPhone, masterAcross, ROW_OF_FOUR_QUERY, verticalAcross } from "../hooks/useVerticalLayout.ts";
 import { getSystemIcon } from "../data/systemIcons";
 import { PAGE_STATUS_WORDS } from "../framework/engine/status/PageStatus";
@@ -250,6 +250,8 @@ export default function SystemSelection() {
     const [tileSide, setTileSide] = useState<number | null>(null);
     // (Where the chapters stack, the Systems stand in the page's row of master tiles: two, or four on a phone in landscape -- masterAcross.)
     const [stackedRow, setStackedRow] = useState<number | null>(null);
+    // (The Systems grown into the room the laptop's window leaves: their gap and how far they move up from the page's first row of tiles.)
+    const [grown, setGrown] = useState<{ gap: number; lift: number } | null>(null);
     // (A SYSTEM'S TILE SHORT OF ROOM SHOWS ITS TITLE ALONE, CENTRED (owner, 2026-11-24 03:14 UTC+2: "When there is not enough space in the tiles, let only the
     // titles, and place them in the centre"), as a page's master tiles do (TileList, data-no-room): where what it holds would run past the tile's foot, less 12px,
     // it is not shown, and the title (its name and symbol) stands in the tile's middle.)
@@ -348,6 +350,30 @@ export default function SystemSelection() {
                 const side = stacked
                     ? Math.max(72, isPhone() ? fill : Math.min(fill, 260))
                     : Math.max(120, Math.min(tall, Math.floor(room / across), master ?? Infinity));
+                // (THE SYSTEMS FILL THE LAPTOP'S ROOM (owner, 2026-12-03: "If there is space, first define their available space top and bottom limit, then grow the
+                // tiles and give them some more in between gap, proportionally."; "These changes for the laptop view"; layout rules section 4, "A Capability's Systems
+                // on a laptop"): the room runs from the page's first chapter line (12px under the title's rule) to the chapter's foot 12px over the footer's band; the rows stand evenly
+                // about the one arrow level (section 10), so the arrows stay between them; the tiles grow, still square, and their gap with them in proportion
+                // (12px at the page's master side). A laptop only: a mouse, the chapters side by side; a tablet, a phone and a stacked page keep their sizes.)
+                const laptop = !stacked && !sideways && typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches;
+                const level = laptop ? arrowLevel() : null;
+                let grow: { gap: number; lift: number } | null = null;
+                let grownSide = side;
+                if (laptop && level !== null && count >= 3 && count <= 4) {
+                    const chapterTop = box.getBoundingClientRect().top;
+                    // (The chapter's foot -- 13px, its padding and edge, under the tiles -- 12px over the band, as every page's: layout rules section 4, "The footer's band".)
+                    const limit = window.innerHeight - footer - 12 - 13;
+                    const half = Math.min(level - chapterTop, limit - level);
+                    const wide = page - 2 * 54 - 2 * pad - 2;
+                    const fits = Math.floor(Math.min(half / (1 + 6 / side), wide / (2 + 12 / side)));
+                    if (fits > side) {
+                        grownSide = fits;
+                        const gap = Math.round(12 * fits / side);
+                        // (Where the page's first row of tiles starts -- the chapter's edge, padding and head, 61px under its line -- less where this one starts.)
+                        grow = { gap, lift: Math.round(chapterTop + 61 - (level - gap / 2 - fits)) };
+                    }
+                }
+                setGrown(previous => previous && grow && previous.gap === grow.gap && previous.lift === grow.lift ? previous : grow);
                 setStackedRow(stacked ? row : null);
                 // (The page as wide as its tiles, as every page of tiles: tilesPageWidth; where the chapters stack, as wide as the frame, as a stacked chapter's page.)
                 if (stacked) {
@@ -355,9 +381,10 @@ export default function SystemSelection() {
                 } else {
                     setTilesPage(document.querySelector<HTMLElement>(".conversation-page"), master);
                 }
-                setTileSide(side);
+                setTileSide(grownSide);
                 return;
             }
+            setGrown(null);
             setTilesPage(document.querySelector<HTMLElement>(".conversation-page"), null);
             // (ON A PHONE, THE PAGES' MASTER TILES' SIDE (owner, 2026-11-27 14:24 UTC+2: "Why tiles have different size per page?"): two across in the window's width
             // less its gutters and a chapter's inset (13px a side), 12px apart -- 160px at 390px, as every page's -- where the window's height gave the six
@@ -638,7 +665,7 @@ export default function SystemSelection() {
 
                     {/* (NO FRAME (owner, 2026-11-22 20:58 UTC+2: "the capability tiles do not need to be in a frame"): the six tiles, two rows of three, each the
                         master tiles' size (`--capability-side`, the side a page's 2 x 2 has in this window), centred under the title.) */}
-                    <div ref={tilesBox} className="capability-tiles" style={{ "--strategy-theme-hue": hueOf(getCapabilityColor(shown?.id ?? "foundation")), ...(tileSide ? { "--capability-side": tileSide + "px" } : {}),
+                    <div ref={tilesBox} className="capability-tiles" style={{ "--strategy-theme-hue": hueOf(getCapabilityColor(shown?.id ?? "foundation")), ...(tileSide ? { "--capability-side": tileSide + "px" } : {}), ...(grown ? { "--capability-gap": grown.gap + "px", "--capability-lift": grown.lift + "px" } : {}),
                         // (FOUR TILES STAND TWO BY TWO (owner, 2026-11-22 21:37 UTC+2: "If there are 4 tiles make the layout 2 x 2"), as a chapter's four; else three a row.)
                         // (And three, two by two, the fourth place empty: owner, 2026-11-23 17:28 UTC+2, "If there are 3 tiles the lay out should still be 2 x 2".)
                         ...(stackedRow ? { "--capability-across": stackedRow } : shown && shownSystems.length >= 3 && shownSystems.length <= 4 ? { "--capability-across": 2 } : {}) } as React.CSSProperties}>

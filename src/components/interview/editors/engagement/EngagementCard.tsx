@@ -87,7 +87,7 @@ export function EngagementBoxes({ children }: { children: ReactNode[] }) {
         <>
             {boxes.map((box, at) => (
                 <Fragment key={at}>
-                    {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />}
+                    {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />}
                     {box}
                 </Fragment>
             ))}

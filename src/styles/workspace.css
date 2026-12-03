@@ -1111,3 +1111,20 @@
     visibility: hidden;
 
 }
+
+/* (A CAPABILITY'S SYSTEMS FILL THE LAPTOP'S ROOM (owner, 2026-12-03: "If there is space, first define their available space top and bottom limit, then grow the
+   tiles and give them some more in between gap, proportionally."; layout rules section 4, "A Capability's Systems on a laptop"; SystemSelection sets the two
+   values on a laptop alone): the gap grown with the tiles, and the rows moved from the page's first row to stand evenly about the arrow level.) */
+:root .capability-tiles:has(> .capability-systems-frame) {
+
+    width: min(100%, calc(var(--capability-across, 3) * var(--capability-side, var(--quad-cap)) + (var(--capability-across, 3) - 1) * var(--capability-gap, var(--space-card)) + 2 * var(--frame-pad) + 2px));
+
+}
+
+:root .capability-tiles > .capability-systems-frame > .section-tiles {
+
+    gap: var(--capability-gap, var(--space-card));
+
+    margin-top: calc(-1 * var(--capability-lift, 0px));
+
+}
