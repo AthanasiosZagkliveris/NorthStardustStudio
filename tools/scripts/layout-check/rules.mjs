@@ -124,6 +124,7 @@ export const RULES = [
     { id: "card-hover-text-link", rule: "reacts on hover in a card: text link", doc: "AI 9 s6, \"Text link (every one: text-links.css)\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
     { id: "card-hover-box", rule: "reacts on hover in a card: box in a dialog", doc: "AI 9 s6, \"Box in a dialog (subcategory, founder, add; a card has no inset light and shade, only its drop shadow)\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
     { id: "card-hover-i", rule: "reacts on hover in a card: i", doc: "AI 9 s6, \"\"i\" of a coloured card\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
+    { id: "opener-halo", rule: "the tile that opened the open card keeps a steady halo in its tint; a link that opened it is bold", doc: "AI 9 s6, \"The tile or box that opened the open card\"", sizes: ["phone", "laptop"], on: "layer", by: measures.measureOpener },
     { id: "card-hover-link-symbol", rule: "reacts on hover in a card: link symbol", doc: "AI 9 s6, \"Link symbol\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
     { id: "card-hover-funnel", rule: "reacts on hover in a card: funnel", doc: "AI 9 s6, \"Funnel (founder's Responsibilities)\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
     { id: "back-under-logo", rule: "the page's Back arrow starts on the logo's left edge", doc: LAPTOP_ROUND + " (item 1)", sizes: LAPTOPS, on: "page", by: acts.backUnderLogo },
