@@ -85,6 +85,110 @@ function writeTitle(write: () => void): void {
     }
 }
 
+/**
+ * THE LISTS MEASURED TOGETHER (owner, 2026-12-03 13:14 UTC+2: "Opening inventory takes some time ... just fix it!"). Each list read what its measure depends on,
+ * measured, and read again, one list after another: every read after the list before it had written made the browser lay the page out again, some four hundred
+ * times as the Inventory's seventy lists opened. A list now asks to be measured; the lists asked in one go (as a dialog is drawn, as their sizes change, as the
+ * page's titles take one size) read what they depend on together, measure, read their result together, and only then tell the page. Asked as a dialog is drawn,
+ * they measure before it is first shown.
+ */
+type ListMeasure = { joined: boolean; read: () => string; prepare: (inputs: string) => boolean; run: () => void; settle: () => void; finish: () => void };
+const listsToMeasure = new Set<ListMeasure>();
+let listsNextFrame = false;
+function measureLists(): void {
+    const asked = [...listsToMeasure];
+    listsToMeasure.clear();
+    // (A list that takes part in its page's one spacing and one rule reads what the lists measured before it say: these measure one after another, as they
+    // always have, and the rest together.)
+    asked.filter(list => list.joined).forEach(list => {
+        if (list.prepare(list.read())) {
+            list.run();
+            list.settle();
+            list.finish();
+        }
+    });
+    const lists = asked.filter(list => !list.joined);
+    const inputs = lists.map(list => list.read());
+    const measured = lists.filter((list, at) => list.prepare(inputs[at]));
+    // (A card tile's list sets its height once every list has measured: listWrites.)
+    listWrites = [];
+    try {
+        measured.forEach(list => list.run());
+    } finally {
+        const writes = listWrites;
+        listWrites = null;
+        writes.forEach(write => write());
+    }
+    measured.forEach(list => list.settle());
+    measured.forEach(list => list.finish());
+}
+let listWrites: (() => void)[] | null = null;
+function measureList(list: ListMeasure, when: "soon" | "next frame"): void {
+    listsToMeasure.add(list);
+    if (when === "soon") {
+        measureSoon();
+    } else if (when === "next frame" && !listsNextFrame) {
+        listsNextFrame = true;
+        window.requestAnimationFrame(() => {
+            listsNextFrame = false;
+            measureLists();
+        });
+    }
+}
+/**
+ * THE TITLES' FIRST MEASURE, TOGETHER (owner, 2026-12-03 13:14 UTC+2: "Opening inventory takes some time"). A title drawn measures the width of its lines and
+ * whether a word of it is wider than its tile, clearing and setting its width to do so: seventy titles one after another made the browser lay the page out
+ * three times each. The titles drawn at the same time now clear together, read together, and set their widths together; each then finishes its measure with
+ * what was read, their bands written once the last has read. Then the lists measure (measureLists), and the page is shown.
+ */
+type TitleFirst = { clear: () => void; read: () => void; loosen: () => void; readOver: () => void; restore: () => void; apply: () => void };
+const titlesToMeasureFirst = new Set<TitleFirst>();
+function measureTitleSoon(title: TitleFirst): () => void {
+    titlesToMeasureFirst.add(title);
+    measureSoon();
+    return () => titlesToMeasureFirst.delete(title);
+}
+let soon = false;
+function measureSoon(): void {
+    if (soon) {
+        return;
+    }
+    soon = true;
+    queueMicrotask(() => {
+        soon = false;
+        const titles = [...titlesToMeasureFirst];
+        titlesToMeasureFirst.clear();
+        if (titles.length > 0) {
+            titles.forEach(title => title.clear());
+            titles.forEach(title => title.read());
+            titles.forEach(title => title.loosen());
+            titles.forEach(title => title.readOver());
+            titles.forEach(title => title.restore());
+            titleWrites = [];
+            try {
+                titles.forEach(title => title.apply());
+            } finally {
+                const writes = titleWrites;
+                titleWrites = null;
+                writes.forEach(write => write());
+            }
+        }
+        measureLists();
+    });
+}
+// (One watcher of the lists' sizes, so the lists that change size together measure together.)
+const listResized = new WeakMap<Element, () => void>();
+let listSizes: ResizeObserver | null = null;
+function watchListSize(target: Element, resized: () => void): () => void {
+    listSizes ??= new ResizeObserver(entries => entries.forEach(entry => listResized.get(entry.target)?.()));
+    listResized.set(target, resized);
+    listSizes.observe(target);
+    return () => {
+        listSizes?.unobserve(target);
+        listResized.delete(target);
+    };
+}
+
 let scopeVersion = 0;
 const scopeSaying = new WeakMap<Element, { version: number; frame: number | null; says: string }>();
 function scopeChanged(): void {
@@ -244,7 +348,8 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
     useLayoutEffect(() => {
         const node = title.current;
         const tile = node?.closest<HTMLElement>(".section-tile");
-        if (!node || !tile || !drawn.current) {
+        // (Not before its first measure, which every title drawn together takes at once: measureTitlesSoon.)
+        if (!node || !tile || !drawn.current || drawn.current.signature === "") {
             return;
         }
         if (titleSignature(node, tile) !== drawn.current.signature) {
@@ -300,22 +405,12 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             }
 
         };
-        const apply = () => {
-            const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
-            const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
-            const key = [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|");
-            const fresh = measured === null || measured.key !== key;
-            // (A TITLE THAT WRAPS IS AS WIDE AS ITS LONGEST LINE (layout rules section 8, "Tile anatomy"; 2026-11-20): its rule then runs under its words, as a
-            // title broken by hand does, never across the whole tile.)
-            if (fresh) {
-                tile.removeAttribute("data-title-small");
-                slotNode?.removeAttribute("data-title-small");
-            }
-            const fitWidth = () => {
-            node.style.width = "";
-            // (A dialog's title over its symbol stands across the tile, its words centred: never fitted to its widest line.)
-            if (node.querySelector(":scope > .section-tile-title-symbol") && tile.closest(".section-tile-dialog[data-symbol-layout]")) {
-                return;
+        // (A TITLE THAT WRAPS IS AS WIDE AS ITS LONGEST LINE: the width it takes, read from its lines as they stand at the tile's width; none for a title of one line.)
+        // (A dialog's title over its symbol stands across the tile, its words centred: never fitted to its widest line.)
+        const overSymbol = () => !!node.querySelector(":scope > .section-tile-title-symbol") && !!tile.closest(".section-tile-dialog[data-symbol-layout]");
+        const fittedWidth = (): string | null => {
+            if (overSymbol()) {
+                return null;
             }
             const range = document.createRange();
             // (A title with a symbol under it measures its words alone: TileFace's `mark`.)
@@ -338,7 +433,34 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             if (lines.length > 1) {
                 const style = getComputedStyle(node);
                 const widest = Math.max(...lines.map(line => line.right - line.left));
-                node.style.width = Math.ceil(widest + (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0)) + "px";
+                return Math.ceil(widest + (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0)) + "px";
+            }
+            return null;
+        };
+        // (What the first measure reads, read with every title drawn at the same time: measureTitlesSoon.)
+        let first: { width: string | null; shown: boolean; over: boolean } | null = null;
+        const apply = () => {
+            const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
+            const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
+            const key = [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|");
+            const fresh = measured === null || measured.key !== key;
+            // (A TITLE THAT WRAPS IS AS WIDE AS ITS LONGEST LINE (layout rules section 8, "Tile anatomy"; 2026-11-20): its rule then runs under its words, as a
+            // title broken by hand does, never across the whole tile.)
+            if (fresh) {
+                tile.removeAttribute("data-title-small");
+                slotNode?.removeAttribute("data-title-small");
+            }
+            const fitWidth = () => {
+            // (Worked out with the other titles drawn at the same time, the first time: measureTitlesSoon.)
+            // (The dialog may have taken its titles' symbols since, from a title measured before this one: then it stands across.)
+            if (first) {
+                node.style.width = overSymbol() ? "" : first.width ?? "";
+                return;
+            }
+            node.style.width = "";
+            const width = fittedWidth();
+            if (width) {
+                node.style.width = width;
             }
             };
             if (fresh) {
@@ -349,6 +471,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             // (A WORD WIDER THAN THE TILE takes the small size too: a word is never cut at a letter ("RESOURCE / S"), now that the title keeps the window's size on
             // every tile -- the responsive layout approved, 2026-11-23 23:21 UTC+2, section 4.2. Laid out with its words whole, it runs past its own width.)
             const wordTooWide = (): boolean => {
+                if (first) {
+                    return first.over;
+                }
                 const width = node.style.width;
                 node.style.width = "";
                 node.style.overflowWrap = "normal";
@@ -360,7 +485,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 return over;
             };
             // (A tile not shown -- another Segment's chapter, behind the carousel -- measures nothing and needs nothing: it never makes the page's titles small.)
-            const shown = tile.getBoundingClientRect().width > 0;
+            const shown = first ? first.shown : tile.getBoundingClientRect().width > 0;
             // (EVERY TILE TITLE ONE SIZE (owner, 2026-11-24 04:54 UTC+2: "All the tiles' titles should have the same size!"): a master tile's title keeps the size
             // and wraps onto its lines; only a word wider than the tile -- never cut at a letter -- takes the small size, and then every title of the page.)
             const quadTile = !!node.closest(".section-tiles-quad");
@@ -374,6 +499,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             const needs = fresh || !measured
                 ? shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide())
                 : measured.needs;
+            first = null;
             // (ONE TITLE SIZE ON A PAGE (owner, 2026-11-24 03:14 UTC+2: "Be consistent, use only the same size and style for the text per titles"): where one master tile's
             // title needs the small size, every master tile's title of the page takes it; the others are told to measure again.)
             const quad = !!node.closest(".section-tiles-quad");
@@ -513,7 +639,40 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         drawn.current = { signature: "", apply };
         const bandAgain = () => drawBand();
         titleMeasures.set(tile, bandAgain);
-        apply();
+        // (Measured first with every title drawn at the same time, before the page is shown: measureTitlesSoon.)
+        let live = true;
+        const unaskedFirst = measureTitleSoon({
+            clear: () => {
+                tile.removeAttribute("data-title-small");
+                tile.closest<HTMLElement>(".section-tile-slot")?.removeAttribute("data-title-small");
+                node.style.width = "";
+            },
+            read: () => {
+                first = { width: fittedWidth(), shown: tile.getBoundingClientRect().width > 0, over: false };
+            },
+            loosen: () => {
+                node.style.overflowWrap = "normal";
+                node.style.wordBreak = "normal";
+            },
+            readOver: () => {
+                if (first) {
+                    first.over = node.scrollWidth > node.clientWidth + 1;
+                }
+            },
+            restore: () => {
+                node.style.overflowWrap = "";
+                node.style.wordBreak = "";
+                if (first?.width) {
+                    node.style.width = first.width;
+                }
+            },
+            apply: () => {
+                if (live) {
+                    apply();
+                }
+                first = null;
+            }
+        });
         // (And once more when the page has settled -- its lists centred and lined up a frame later --, so the lift is measured on the layout that stays: the dev
         // server and the built app, which finish loading at different moments, end on one value (owner, 2026-11-30: "update between the server dev and built app").)
         let settle = 0;
@@ -522,7 +681,6 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         const pictures = Array.from(node.querySelectorAll("img")).filter(picture => !picture.complete);
         pictures.forEach(picture => picture.addEventListener("load", apply));
         // (And when the type's own font has loaded: its words are wider than the fallback's and may take a line more.)
-        let live = true;
         // (Every title of the page together: measureTitleAgain.)
         const unasked = measureTitleAgain(() => { if (live) apply(); });
         document.fonts?.addEventListener?.("loadingdone", apply);
@@ -530,6 +688,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         const forget = () => {
             live = false;
             unasked();
+            unaskedFirst();
             if (titleMeasures.get(tile) === bandAgain) {
                 titleMeasures.delete(tile);
             }
@@ -900,7 +1059,14 @@ export function TileList({
                     }
                 }
                 if (fit > 0) {
-                    node.style.height = fit + "px";
+                    const height = fit + "px";
+                    if (listWrites) {
+                        listWrites.push(() => {
+                            node.style.height = height;
+                        });
+                    } else {
+                        node.style.height = height;
+                    }
                 }
                 return;
             }
@@ -1109,39 +1275,59 @@ export function TileList({
         ].join("|");
         let measuredOn = "";
         scopeChanged();
-        const measure = () => {
-            if (inputs() === measuredOn) {
-                return;
-            }
-            const shape = node.style.cssText;
-            snap();
-            setScrolls(node.scrollHeight > node.clientHeight + 1);
-            measuredOn = inputs();
-            if (node.style.cssText !== shape && settling < 6) {
-                settling += 1;
-                announceTitlesUnified();
-                const slot = node.closest<HTMLElement>(".section-tile-slot, .card-tile-slot");
-                if (slot?.closest(".section-tile-dialog")) {
-                    askToAlign(slot.parentElement);
+        // (Measured with the other lists asked at the same time: measureLists. What it depends on is read, the list measured where that changed, its scrolling
+        // and inputs read again once every list has measured, and then the page told.)
+        let shape = "";
+        let scrollsNow = false;
+        const measurer: ListMeasure = {
+            joined,
+            read: inputs,
+            prepare: now => {
+                if (now === measuredOn) {
+                    return false;
+                }
+                shape = node.style.cssText;
+                // (A card tile's list is measured at its own height: cleared together, before any list measures.)
+                if (!layer) {
+                    node.style.height = "";
+                }
+                return true;
+            },
+            run: snap,
+            settle: () => {
+                scrollsNow = node.scrollHeight > node.clientHeight + 1;
+                measuredOn = inputs();
+            },
+            finish: () => {
+                setScrolls(scrollsNow);
+                if (node.style.cssText !== shape && settling < 6) {
+                    settling += 1;
+                    announceTitlesUnified();
+                    const slot = node.closest<HTMLElement>(".section-tile-slot, .card-tile-slot");
+                    if (slot?.closest(".section-tile-dialog")) {
+                        askToAlign(slot.parentElement);
+                    }
                 }
             }
         };
-        measure();
+        measureList(measurer, "soon");
         if (typeof ResizeObserver === "undefined") {
-            return;
+            return () => {
+                listsToMeasure.delete(measurer);
+            };
         }
         // (A new size is a new round of settling.)
-        const observer = new ResizeObserver(() => {
+        const unwatch = watchListSize(layer ?? node, () => {
             settling = 0;
-            measure();
+            measureList(measurer, "soon");
         });
-        observer.observe(layer ?? node);
         // (Measured again when the page's titles take one size: TileTitle.)
-        const again = () => window.requestAnimationFrame(measure);
+        const again = () => measureList(measurer, "next frame");
         window.addEventListener("tile-titles-unified", again);
         return () => {
             scopeChanged();
-            observer.disconnect();
+            listsToMeasure.delete(measurer);
+            unwatch();
             window.removeEventListener("tile-titles-unified", again);
         };
     }, [drawnKey]);
