@@ -144,6 +144,14 @@ export const RULES = [
     { id: "master-square", rule: "every master tile is square and one size", doc: "AI 9 s4, \"The page's sizes\", Master tile side", sizes: LANDSCAPE, on: "page", by: acts.landscapePage },
 
     // ---- Places. ----
+    // ---- AI 9 rows that had no check (2026-12-03, Research 20 step 2, second part). ----
+    { id: "page-tags-12", rule: "a page's rail starts 12px under its chapter's top", doc: "AI 9 s4, \"The page tags' place\"", sizes: [...LAPTOPS, ...LANDSCAPE], on: "page", by: measures.measurePageTags },
+    { id: "press-area", rule: "a small control presses over 44px on a touch screen, 24px with a mouse", doc: "AI 9 s4, \"A touch screen\"", sizes: ["phone", "sideways", "laptop"], on: "page", by: measures.measurePressArea },
+    { id: "one-tile-rule", rule: "where one tile is short of room, every tile there shows its title alone", doc: "AI 9 s4, \"One rule for a screen's tiles\"", sizes: ["phone", "phone-narrow", "sideways", "laptop", "laptop-small"], on: "page", by: measures.measureOneTileRule },
+    { id: "one-tile-rule-layer", rule: "where one tile is short of room, every tile there shows its title alone", doc: "AI 9 s4, \"One rule for a screen's tiles\"", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureOneTileRule },
+    { id: "dialog-symbol", rule: "a dialog tile's symbol is at most 48px, centred, 12px clear of its \"+\"", doc: "AI 9 s4, \"A dialog tile's symbol\"", sizes: ["phone", "sideways"], on: "layer", by: measures.measureDialogSymbols },
+    { id: "landing-name", rule: "an Organisation's name ends before its arrow", doc: "AI 9 s4, \"The Landing page\"", sizes: ["phone", "laptop"], on: "place", by: acts.landingPage },
+    { id: "landing-phone-buttons", rule: "a phone's Landing buttons are their symbols alone, in the header buttons' box", doc: "AI 9 s4, \"The Landing page\"", sizes: ["phone"], on: "place", by: acts.landingPage },
     { id: "capability-arrows", rule: "a Capability page's arrows stand between its rows of Systems", doc: "AI 9 s10, \"On a Capability's page the arrows stand between the Systems' rows\"", sizes: ["window-1870x1000", "window-1366x768"], on: "place", by: acts.capabilityArrows },
     { id: "systems-centred", rule: "a Capability's Systems centred, with no frame and no title", doc: "AI 9 s4, \"A System's tile on its Capability's page\"; owner 2026-12-02", sizes: LAPTOPS, on: "place", by: acts.foundationSystems },
     { id: "systems-fill", rule: "a Capability's Systems fill the laptop's room, gaps in proportion", doc: LAPTOP_ROUND, sizes: LAPTOPS, on: "place", by: acts.foundationSystems },

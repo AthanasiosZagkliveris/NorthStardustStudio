@@ -946,4 +946,86 @@ function measurePhoneRails() {
 }
 
 
-export { measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** The page tags' place (AI 9 s4, "The page tags' place"): where the page's rails stand at its sides, each starts 12px under the top of the chapter it stands
+ *  against (a Segment's chapter included), the page at rest. */
+function measurePageTags() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const frame = [...document.querySelectorAll(".conversation-card :is(.business-foundation-card, .capability-systems-frame):not(.section-tile-dialog)")].filter(node => shown(node) && node.getBoundingClientRect().width > 300)[0];
+    if (!frame || window.scrollY > 0) {
+        return found;
+    }
+    const top = (frame.closest(".segment-chapter") ?? frame).getBoundingClientRect().top + 12;
+    for (const rail of [...document.querySelectorAll(".bullet-rails .bullet-rail")].filter(shown)) {
+        if (rail.closest(".workspace-footer, .carousel-rail-band")) {
+            continue;
+        }
+        const off = rail.getBoundingClientRect().top - top;
+        if (Math.abs(off) > 1.5) {
+            found.push({ rule: "a page's rail starts 12px under its chapter's top", detail: (rail.getAttribute("aria-label") ?? "a rail") + ": " + Math.round(off + 12) + "px under" });
+        }
+    }
+    return found;
+}
+
+/** A touch screen (AI 9 s4, "A touch screen"): read from the input; every small control presses over 44px on a touch screen, 24px with a mouse. */
+function measurePressArea() {
+    const coarse = matchMedia("(pointer: coarse)").matches;
+    const area = getComputedStyle(document.documentElement).getPropertyValue("--press-area").trim();
+    const want = coarse ? "44px" : "24px";
+    return area === want ? [] : [{ rule: "a small control presses over 44px on a touch screen, 24px with a mouse", detail: (coarse ? "touch" : "mouse") + ": " + (area || "no --press-area") }];
+}
+
+/** One rule for a screen's tiles (AI 9 s4): where one master tile of a page or a dialog is short of room, every one there shows its title alone. */
+function measureOneTileRule() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const scopeOf = node => node.closest(".section-tile-dialog, .conversation-card, .capability-tiles");
+    const lists = [...document.querySelectorAll(".section-tile-list")].filter(list => !list.closest(".section-tiles-completed") && list.closest(".section-tile-slot") && shown(list.closest(".section-tile-slot")));
+    for (const scope of new Set(lists.map(scopeOf).filter(Boolean))) {
+        const own = lists.filter(list => scopeOf(list) === scope);
+        if (!own.some(list => list.hasAttribute("data-room-short"))) {
+            continue;
+        }
+        const showing = own.filter(list => !list.hasAttribute("data-no-room") && shown(list) && list.getBoundingClientRect().height > 0);
+        if (showing.length) {
+            const name = list => (list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getAttribute("aria-label") ?? "a tile").split(",")[0].trim();
+            found.push({ rule: "where one tile is short of room, every tile there shows its title alone", detail: showing.map(name).join(", ") + " still show their lists" });
+        }
+    }
+    return found;
+}
+
+/** A dialog tile's symbol (AI 9 s4, "A dialog tile's symbol"): where a dialog's titles show their symbols (a touch screen, or titles that do not fit three across),
+ *  each symbol is centred across its tile, at most 48px, and never nearer the tile's "+" than 12px. */
+function measureDialogSymbols() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const dialog = [...document.querySelectorAll(".section-tile-dialog[data-symbol-layout]")].filter(shown).pop();
+    if (!dialog) {
+        return found;
+    }
+    for (const symbol of [...dialog.querySelectorAll(".section-tile-slot > .section-tile .section-tile-title-symbol")].filter(shown)) {
+        const tile = symbol.closest(".section-tile");
+        const plus = tile.parentElement?.querySelector(":scope > .section-tile-plus");
+        const name = (tile.getAttribute("aria-label") ?? "a tile").split(",")[0].trim();
+        const mark = symbol.getBoundingClientRect();
+        const box = tile.getBoundingClientRect();
+        if (Math.max(mark.width, mark.height) > 48.5) {
+            found.push({ rule: "a dialog tile's symbol is at most 48px, centred, 12px clear of its \"+\"", detail: name + ": " + Math.round(mark.width) + "px" });
+        }
+        if (Math.abs((mark.left + mark.right) / 2 - (box.left + box.right) / 2) > 1.5) {
+            found.push({ rule: "a dialog tile's symbol is at most 48px, centred, 12px clear of its \"+\"", detail: name + ": " + Math.round((mark.left + mark.right) / 2 - (box.left + box.right) / 2) + "px off the middle" });
+        }
+        if (plus && shown(plus)) {
+            const add = plus.getBoundingClientRect();
+            const apart = Math.max(add.left - mark.right, mark.left - add.right, add.top - mark.bottom, mark.top - add.bottom);
+            if (apart < 11.5) {
+                found.push({ rule: "a dialog tile's symbol is at most 48px, centred, 12px clear of its \"+\"", detail: name + ": " + Math.round(apart) + "px from the \"+\"" });
+            }
+        }
+    }
+    return found;
+}
+
+export { measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
