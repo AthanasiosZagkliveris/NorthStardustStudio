@@ -29,6 +29,7 @@ import PageArrow from "../components/interview/fields/PageArrow";
 import { masterSide, measureAgainNextFrame, setTilesPage, setTilesPageWidth } from "../components/interview/tiles/SectionTileGeometry.tsx";
 import { footerBandHeight, isPhone, masterAcross, ROW_OF_FOUR_QUERY, verticalAcross } from "../hooks/useVerticalLayout.ts";
 import { getSystemIcon } from "../data/systemIcons";
+import { prepareSymbol } from "../components/interview/editors/symbolInk";
 import { PAGE_STATUS_WORDS } from "../framework/engine/status/PageStatus";
 
 /** A colour's hue (0 to 360), for a tile drawn in a Capability's colour (its hex in data/capabilities.ts). */
@@ -414,6 +415,16 @@ export default function SystemSelection() {
     // (One tile a Capability, in its colour (the Framework's own, data/capabilities.ts) and with its icon; its Systems its list and its dialog's tiles.)
     const shown = capabilities.find(capability => capability.id === shownCapability) ?? null;
     const shownSystems = shown ? systems.filter(system => system.capability === shown.id) : [];
+    // (The symbols of the Systems shown, loaded and measured now, so each System's page opens with its symbol drawn: InterviewHeader's prepareSymbol.)
+    useEffect(() => {
+        shownSystems.forEach(system => {
+            const icon = getSystemIcon(system.number);
+            if (icon) {
+                prepareSymbol(icon);
+            }
+        });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [shownCapability]);
 
     const capabilityTiles: SectionTile[] = capabilities.map(capability => {
         const own = systems.filter(system => system.capability === capability.id);

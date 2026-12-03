@@ -387,6 +387,12 @@ export default function OrganizationCalendarPanel({
 
     useEffect(() => {
 
+        // (Read when the Calendar opens (owner, 2026-12-03 02:34 UTC+2, "a total thorough check if there is space to improve the speed"): its dates are drawn only
+        // in the open Calendar, and reading them -- every System's answers -- took a twentieth of a second at every page opened.)
+        if (activeTab !== "calendar") {
+            return;
+        }
+
         reloadTasks();
 
         // Also re-scan every time the Calendar tab is actually
