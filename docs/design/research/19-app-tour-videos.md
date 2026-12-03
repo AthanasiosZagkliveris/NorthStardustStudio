@@ -61,22 +61,22 @@ What they share: the app itself on screen, one idea per scene, a visible pointer
 
 | | Research | Before (2026-12-02) | Now (2026-12-03) |
 |---|---|---|---|
-| Length, laptop | 1 to 5 minutes for a full walkthrough; under 2 keeps the most viewers | 3:23 | 2:04 |
-| Length, phone | as above | 3:25 | 2:04 |
+| Length, laptop | 1 to 5 minutes for a full walkthrough; under 2 keeps the most viewers | 3:23 | 2:10 |
+| Length, phone | as above | 3:25 | 2:10 |
 | Reading time of a card | about 20 characters a second, at least 2.5 s | 1.6 s plus 26 characters a second | 0.4 s plus 40 characters a second, at least 1.25 s (half the research pace, the owner's choice) |
 | Average card (110 characters, about 19 words) | about 6 s | 5.8 s | 3.2 s |
 | Laptop picture | the screen's own pixels | 1440 x 900 scaled down to 1280 x 800 | 1440 x 900, unscaled |
 | Phone picture | sharp small text | 390 x 844 | 390 x 844, the same (the browser's screen feed gives the page's own size; double pixels need another recorder) |
 | Frame rate | 30 | 25 | 30 |
 | Coding | | VP9 at a fixed rate, made in real time (0.7 and 0.4 Mbit/s) | VP9 at constant quality, made after recording |
-| File size, laptop and phone | under the Library's 20 MB | 18.1 MB and 11.3 MB | 3.4 MB and 1.9 MB |
+| File size, laptop and phone | under the Library's 20 MB | 18.1 MB and 11.3 MB | 3.4 MB and 2.0 MB |
 | Format | WebM for the web; MP4 for the App Store later | WebM | WebM |
 | Chapters | short parts | five labelled parts | five labelled parts, times below |
 | Words | readable muted | the tour cards, no sound | the same |
 
 **Where the time goes:** reading the 16 tour cards takes about 51 seconds of each video (1 minute 41 seconds at the research pace); the introduction, the Terms and the beginning questions take 15 seconds; the clicks, typing and pages opening take the rest.
 
-**Chapters (laptop / phone):** 1. The introduction 0:00 / 0:00; 2. Terms of Use 0:04 / 0:04; 3. Before you start 0:08 / 0:08; 4. The Organisations tour 0:15 / 0:15; 5. The Capabilities tour 1:06 / 1:06; the end 2:01 / 2:02.
+**Chapters (the same on both):** 1. Welcome 0:00; 2. Before you start 0:08; 3. The invitation 0:15; 4. The Organisations tour 0:20; 5. The Capabilities tour 1:11; the end 2:07. (Recorded again on 2026-12-03 after the Foundation tiles change, with the welcome card that holds the Terms, the questionnaire's title, the invitation and the stops of Interface 12.)
 
 ## 7. What was changed
 
@@ -88,7 +88,7 @@ What they share: the app itself on screen, one idea per scene, a visible pointer
 
 ## 8. Choices for the owner
 
-- **A shorter video:** at half the reading time the videos last 2:04. Separate clips per chapter (about 15 seconds to 1 minute each) also fit the research.
+- **A shorter video:** at half the reading time the videos last 2:10. Separate clips per chapter (about 15 seconds to 1 minute each) also fit the research.
 - **MP4:** the tools here write WebM only; MP4 for the App Store needs a full ffmpeg, later.
 - **A voice:** the videos work muted; a voice would follow the 150 words a minute of Marketing 3.
 
