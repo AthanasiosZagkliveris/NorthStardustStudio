@@ -1,6 +1,6 @@
 # The documents of NorthStardustStudio
 
-Status: **index**, written 2026-12-02. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written 2026-12-03. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -139,6 +139,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/16-business-planning-apps-compared.md](design/research/16-business-planning-apps-compared.md) | research | Business planning apps compared: what an app that turns an idea into a plan needs, what LivePlan, Upmetrics, IdeaBuddy and the others contain and how they look and speak, TILES compared, the list of what we share, our advantages and what is missing, and a matrix of effort against value. | 2026-12-01 |
 | [design/research/17-help-and-data-pages.md](design/research/17-help-and-data-pages.md) | research | The help page and the data page: how apps present their help and how they keep people's data, what TILES and the website have, and what is left to design and build (Research 16, M10 and M14). | 2026-12-01 |
 | [design/research/18-welcoming-new-users.md](design/research/18-welcoming-new-users.md) | research | Welcoming new users: what the research says about first-visit tours and help, what the planning apps do, what TILES has, and a welcome for TILES (Research 16, M2). | 2026-12-02 |
+| [design/research/19-app-tour-videos.md](design/research/19-app-tour-videos.md) | research | App tour videos: how long they last, how fast people read, picture quality, captions, how other apps' tours look, the two TILES preview videos compared, and what was changed in them (Interface 12). | 2026-12-03 |
 
 ## 8. The library (`design/library/`, Library 1 to 7)
 
