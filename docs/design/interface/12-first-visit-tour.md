@@ -16,10 +16,11 @@ Related: Research 18 (what the research and other apps show about welcoming new 
 8. [The style](#8-the-style)
 9. [What changes in the app](#9-what-changes-in-the-app)
 10. [Decisions for the owner](#10-decisions-for-the-owner)
+11. [Sources](#11-sources)
 
 ## 1. The aim
 
-The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to acknowledge to the user what exists". Each stop highlights a real part of the screen and names what it is for, once, and the founder uses it to go on: the tour moves when they press the highlighted part, so they learn the app by working it (owner, 2026-12-02 18:03 UTC+2: "the user should click on the highlighted parts"). The App Guide holds the detail. The tours name the tooltips, the folded help (▷) and the **i** where each first stands (owner, 2026-12-02 20:51 UTC+2: "do not forget to mention the tooltips, i, and folded arrows"), and they point out how the user's own Calendar differs from an Organisation's. Nothing is said twice. Research 18 explains why the tour stays short and on the spot: a deck of cards to tap through helps no one.
+The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to acknowledge to the user what exists". Each stop highlights a real part of the screen and names what it is for, once, and the founder uses it to go on: the tour moves when they press the highlighted part, so they learn the app by working it (owner, 2026-12-02 18:03 UTC+2: "the user should click on the highlighted parts"). The App Guide holds the detail. The tours name the tooltips, the folded help (▷) and the **i** where each first stands (owner, 2026-12-02 20:51 UTC+2: "do not forget to mention the tooltips, i, and folded arrows"; since 2026-12-03 an arrow that only explains is an "i", section 5), and they point out how the user's own Calendar differs from an Organisation's. Nothing is said twice. Research 18 explains why the tour stays short and on the spot: a deck of cards to tap through helps no one.
 
 ## 2. The first visit, in order
 
@@ -35,57 +36,63 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 ## 3. The welcome, the beginning questionnaire and the invitation
 
+Each of the three is drawn as section 8 sets out: the title on its title band, what it says in a band under it, and what the founder does set apart (owner, 2026-12-03 07:02 UTC+2: "define information from actions (Click anywhere to begin). Use different line and colour to distinguish them").
+
 - **The welcome** is today's Terms message (`TermsService`, the P6 message of Interface 7), rewritten (owner, 2026-12-03 05:44 UTC+2: "introduce/explain first what is the Tiles, then how it works, and then the benefits and outcomes"; "There is no reason to mention that this is the Beta"; "Just add ticked boxes to accept the requirements").
   - Title: **Welcome to TILES**
   - Text, in two sentences: what TILES is, how it works and what it gives (owner, 06:39 UTC+2: "be concise") (owner, 06:15 UTC+2: "The documens are the outputs but not the purpose!"). Its purpose is the Foundation's (`src/assets/organization-framework-capabilities.md`): the core decisions a business runs on, made on purpose and put in writing. "TILES is a guided framework for building your business's foundation. Its questions connect to one another and light up the path that suits your business best, from your first decision to your business plan." (From the owner's ideas, 2026-12-03 06:35 UTC+2: a guided framework, the foundation, connected questions, the path that benefits the founder most.)
-  - One tick box, empty at first: "I agree to the Terms of Use and the Privacy Policy." (The two names are text links, as today.) Similar apps ask for these two and nothing more; the age of 18 stays in the Terms of Use (Research 18, section 5; owner, 06:15 UTC+2: "use the requirements, that similar apps use only").
+  - One tick box, empty at first, in a band of its own (the tint of the band pattern): "I agree to the Terms of Use and the Privacy Policy." (The two names are text links, as today.) Similar apps ask for these two and nothing more; the age of 18 stays in the Terms of Use (Research 18, section 5; owner, 06:15 UTC+2: "use the requirements, that similar apps use only").
   - One button, **Continue** (primary), which works once the box is ticked. Ticking the box and pressing Continue is the agreement, recorded as today.
 - **The beginning questionnaire** (owner, 2026-12-03 05:44 UTC+2: "Should have a title and should run under the header"):
-  - its title, **Before you start**, in the P6 title style, in place of the blue band at its top;
-  - it runs under the header: the header stays on top, and the card scrolls beneath it with the page, down to Save.
+  - its title, **Before you start**, on the title band, as every dialog's;
+  - each question a band of its own, the tints alternating, the band divider between them, with the controls the Workbook's Beta Questionnaire already uses (`BetaQuestionnaire`: `RadioChoice` through `FittingRadioChoice`, `TickField`, `FieldLabel`, the shared Notes), and **Save** (primary) at its foot;
+  - it runs under the header as a dialog layer (P5): the header stays on top, and the card scrolls beneath it with the page, down to Save.
 - **The invitation** is a P6 message with no buttons (owner, 2026-12-03 05:44 UTC+2: "Let's do a short tour (sound human, and friendly), then express the reason (to explore and warm up)"). It shows once.
   - Title: **Let's take a short tour**
-  - Text: "TILES will guide you through the tools, documents and interface, so you can explore them and warm up before your first answer. Click anywhere to begin." (Owner, 06:35 UTC+2: "Use singular, do not talk generic but specific".) (On a phone: "Tap anywhere to begin". Owner, 06:15 UTC+2: "we direct him, you need to change the wording"; Research 18, section 6.)
+  - Text: "TILES will guide you through the tools, documents and interface, so you can explore them and warm up before your first answer." (Owner, 06:35 UTC+2: "Use singular, do not talk generic but specific".)
+  - Action, set apart: "Click anywhere to begin." (On a phone: "Tap anywhere to begin". Owner, 06:15 UTC+2: "we direct him, you need to change the wording"; Research 18, section 6.)
   - A click (on a phone, a tap) anywhere goes on to the first stop. Escape ends the tour, as on every stop.
 
 ## 4. The Organisations tour
 
-Each card says first what the part gives the founder, in one idea of about 10 to 20 words (Research 18, section 6), and ends by asking them to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
+Each card says first what the part gives the founder, in one idea of about 10 to 20 words (Research 18, section 6), and ends by asking them to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Says" is the information; "Asks" is the action, drawn apart from it (section 8). A list of things, or of steps, is a list of bullets (owner, 2026-12-03 07:02 UTC+2: "If a text has a list of orders or information, use bullet points"; the British Dyslexia Association's style guide, section 8). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
 
-| # | Stop (what is highlighted) | Title | Text | Moves on when |
-|---|---|---|---|---|
-| 1 | The header's Menu | Menu | Your Calendar and the reading modes are here. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | See the dates of all your businesses together, and add your own on any day. Each business also keeps a Calendar of its own. Open yours, then close it with its ◀. | the Calendar closes |
-| 3 | The Menu, then its Appearance | Reading modes | Choose the look that suits your eyes: Light, Sepia, Dark, or Auto to follow your device. Open the Menu and choose one. | a reading mode is chosen |
-| 4 | The header's Handbook | Handbook | Find help when you need it: the App Guide, a Review of every business, the Glossary and more. Open it, turn a page with its arrows, then close it. | the Handbook closes |
-| 5 | The name box at the top of the page | Your name | Type your name. | they leave the box, with a name or without |
-| 6 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Type a name for this one. | they leave the name |
-| 7 | Add | Another business | Plan as many businesses as you like; Export and Import keep each one as a file. Click Add. | a second Organisation appears |
-| 8 | The new Organisation's x | Removing a business | Hover over an icon to see its name. Click this x, then confirm, to remove the business. | it is removed |
-| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | See two finished plans before you start yours. Change anything: TILES resets them when it opens again, or now with Reload. Open Lumen & Loom Studio. | the example opens |
+| # | Stop (what is highlighted) | Title | Says | Asks | Moves on when |
+|---|---|---|---|---|---|
+| 1 | The header's Menu | Menu | Your Calendar and the reading modes are here. | Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | Your Calendar | See the dates of all your businesses together, and add your own on any day. Each business also keeps a Calendar of its own. | • Open your Calendar.<br>• Close it with its ◀. | the Calendar closes |
+| 3 | The Menu, then its Appearance | Reading modes | Choose the look that suits your eyes:<br>• Light<br>• Sepia<br>• Dark<br>• Auto, which follows your device | • Open the Menu.<br>• Choose a reading mode. | a reading mode is chosen |
+| 4 | The header's Handbook | Handbook | Find help when you need it:<br>• the App Guide<br>• a Review of every business<br>• the Glossary, and more | • Open the Handbook.<br>• Turn a page with its arrows.<br>• Close it. | the Handbook closes |
+| 5 | The name box at the top of the page | Your name | | Type your name. | they leave the box, with a name or without |
+| 6 | The first Organisation's name | Your first business | Each business you plan is an Organisation. | Type a name for this one. | they leave the name |
+| 7 | Add | Another business | Plan as many businesses as you like. Export and Import keep each one as a file. | Click Add. | a second Organisation appears |
+| 8 | The new Organisation's x | Removing a business | Hover over an icon to see its name. | • Click this x.<br>• Confirm, to remove the business. | it is removed |
+| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | See two finished plans before you start yours. Change anything: TILES resets them when it opens again, or now with Reload. | Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
-It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, then its Search, Notes and Calendar, then the Workbook), then the page: the Foundation tile, the folded help beside its title, and the Systems, so that the last press opens the first one. When it shows in the founder's own Organisation instead, the cards change as noted below the table.
+It follows the Organisations tour inside Lumen & Loom Studio, in the same order: the header (the Menu, then its Search, Notes and Calendar, then the Workbook), then the page: the Foundation tile, the "i" beside its title, and the Systems, so that the last press opens the first one. When it shows in the founder's own Organisation instead, the cards change as noted below the table.
 
-| # | Stop (what is highlighted) | Title | Text | Moves on when |
-|---|---|---|---|---|
-| 1 | The header's Menu | Menu | Your working tools are here: Search, Notes, this business's Calendar, Settings and the reading modes. Open the Menu. | the Menu opens |
-| 2 | The Menu's Search | Search | Find any page, field, term or answer in seconds; Ctrl+K opens it too. Click Search, type a word, then close it. | Search closes |
-| 3 | The Menu, then its Notes | Notes | Keep your thoughts beside your work; a note can link to a page, a card or a field. Open the Menu, then Notes; click Add note, type a note, then close the panel. | the Notes panel closes |
-| 4 | The Menu, then its Calendar | This business's Calendar | See every date this business holds, day by day, with your dated notes. Open the Menu, then Calendar; click a day, then close it with its ◀. | the Calendar closes |
-| 5 | The header's Workbook | Workbook | Your answers become your documents here, and it shows what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
-| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Click Foundation. | the Foundation page opens |
-| 7 | The ▷ beside the title FOUNDATION | Folded help | Unfold a ▷ beside a title to see what it means. Click it, then click it again to fold it. | the help folds again |
-| 8 | The Identity tile; Saved in the header | The Systems | Build your foundation one card at a time; Saved confirms each edit, and changes here last until TILES closes. Open Identity and answer a question. | Identity opens; the tour is over |
+| # | Stop (what is highlighted) | Title | Says | Asks | Moves on when |
+|---|---|---|---|---|---|
+| 1 | The header's Menu | Menu | Your working tools are here:<br>• Search<br>• Notes<br>• this business's Calendar<br>• Settings<br>• the reading modes | Open the Menu. | the Menu opens |
+| 2 | The Menu's Search | Search | Find any page, field, term or answer in seconds. Ctrl+K opens it too. | • Click Search.<br>• Type a word.<br>• Close it. | Search closes |
+| 3 | The Menu, then its Notes | Notes | Keep your thoughts beside your work. A note can link to a page, a card or a field. | • Open the Menu, then Notes.<br>• Click Add note and type a note.<br>• Close the panel. | the Notes panel closes |
+| 4 | The Menu, then its Calendar | This business's Calendar | See every date this business holds, day by day, with your dated notes. | • Open the Menu, then Calendar.<br>• Click a day.<br>• Close it with its ◀. | the Calendar closes |
+| 5 | The header's Workbook | Workbook | Your answers become your documents here, and the Workbook shows what still waits. | • Open a document and read it.<br>• Close the Workbook. | the Workbook closes |
+| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. | Click Foundation. | the Foundation page opens |
+| 7 | The "i" beside the title FOUNDATION | Help beside a title | An "i" beside a title or a label says what it means. | • Click the "i".<br>• Click it again to close it. | the help closes |
+| 8 | The Identity tile; Saved in the header | The Systems | Build your foundation one card at a time. Saved confirms each edit, and changes here last until TILES closes. | Open Identity and answer a question. | Identity opens; the tour is over |
+
+Stop 7 follows the change of 2026-12-03 (owner, 07:02 UTC+2: "Existed arrows that provide information should change to i"): the ▷ beside the title FOUNDATION becomes an "i", and a folded arrow stays only where it opens a list, as the Segments' does. Until that change is built, stop 7 shows the ▷ with its earlier words, "Unfold a ▷ beside a title to see what it means."
 
 In the web and store version (the Foundation edition, the Beta), an Organisation opens straight on its Foundation page, so stop 6 is left out and the tour has seven stops, "1 of 7" to "7 of 7" (checked in the running Beta build, 2026-12-02).
 
-In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 reads "Build your foundation one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
+In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 says "Build your foundation one card at a time. Saved confirms each edit." and asks "Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour says nothing before its action, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
 
 ## 6. On the spot, outside the tours
 
-- **The first tile's hint**, once, above its first question: "Choose the options that fit, or type your own. The **i** explains each question." It goes with the first answer. The **i** is named here, where the first ones stand; the tooltips are named at the x (section 4, stop 8) and the folded help at the ▷ (section 5, stop 7).
+- **The first tile's hint**, once, above its first question: "Choose the options that fit, or type your own. The **i** explains each question." It goes with the first answer. The **i** is named here, where the first ones stand; the tooltips are named at the x (section 4, stop 8) and the "i" beside a title at section 5, stop 7. A folded arrow now opens a list only (the Segments'), and needs no stop of its own.
 - **The first document's line**, once: "These are written from your answers and change when an answer changes."
 
 ## 7. The examples
@@ -102,7 +109,14 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **The tour card:** the app's drop-down card, as a chapter's help drops (title-arrow.css): round corners, the soft menu shadow, 12px inside, in the default colours.
   - On a laptop or tablet it is up to 320px wide and stands 12px from the highlighted part. A part in the header (the Menu, the Handbook, the Workbook) has its card right under it, 12px below the halo, with the arrow at the part (owner, 2026-12-02 22:31 UTC+2: the card stood too far from the button). Once the part opens, the card gives way to the next stop's card, beside the open list, or steps out of sight, so the header's other buttons and every option the part opens stay in view (owner, 21:42 UTC+2: "avoid to hide the rest of the card's listed options (menu, handbook, workbook)"). Any other part has its card on the first side, right, left, below or above, that has room and covers no other button, box or link (owner, 22:31 UTC+2, on Add: "the text message could be placed at the other side or below it"). The Menu's own options (Search, Notes, Calendar, Appearance) have their card to the left of the open Menu. While a panel or page the part opened is open (the Handbook, the Workbook, Search, Notes, a Calendar), the card steps out of sight, and the next stop shows when it closes. Its 12px arrow points at the part.
   - On a phone it takes the width less 16px each side and stands under the highlighted part, or above it when the room below is too small, with 12px clear between the tip of its arrow and the part's halo (owner, 21:40 and 21:41 UTC+2: "Just give more space between the text and the highlighted part", "like 12 px") (owner, 2026-12-02 21:40 UTC+2: "The description text under or above the highlighted part - on mobiles"). A Menu option (Search, Notes, Calendar, Appearance) has its card under the whole open Menu, so every option stays in view (owner, 2026-12-02 22:58 UTC+2: "If something is doable, that is fine"). Its 12px arrow points at the part, and the part scrolls into view first.
-- **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 9" below in the muted ink. The card has no buttons: the highlighted part is the way on.
+- **Inside the card, and inside the welcome, the questionnaire and the invitation** (owner, 2026-12-03 07:02 UTC+2: "Uses existed components, and make sure the follow the app's style (text size, spacing, lines, coloured bands, etc)"; 07:04: "Make sure the app uses only existed components"). Every part is one the app already draws; nothing new is made:
+  - **The title** on the title band, as every card and dialog has it (`docs/ai/09-layout-rules.md`, round 13: the card's hue at a box title's strength, `--tint-box-title`, from the top edge to the line under the title, side to side), in the card heading's size, bold, sentence case, at the left, 12px of band under its words. It replaces the P6 title in the middle with nothing under it, and the stray line it left under "Before you start".
+  - **What it says** (the information) in the band under the title, on the card's ground: the body size, 1.5 line spacing, at the left with a ragged right edge, 12px above and below, as every band.
+  - **A list** of things or steps with the shown list's bullet (`ListStatic`, `--bullet-size` 6px, `--bullet-gap` 12px), one item to a line.
+  - **What it asks** (the action) in the boxed line the Capability's description already uses for its core principle (`capability-description-principle`, with no label): its own ground and a bar down its left edge, so an action reads apart from what is said by a different line and colour. A card with steps puts them in the box as bullets.
+  - **"2 of 9"** under the box, in the small muted ink.
+  - The card has no buttons: the highlighted part is the way on.
+- **Readable for everyone** (owner, 07:02 UTC+2: "Consider also accessibility factors, like people with dyslexia or visibility problems"). The British Dyslexia Association's style guide [1] and WCAG 2.2 [2] ask for what the cards above do: text at the left with a ragged right edge, lines of about 60 to 70 characters or fewer, 1.5 line spacing, bullets and numbering in place of a run of prose, short direct sentences, clear instructions, bold for emphasis with no italics, no underlining but links and no words in capitals, a box or border to set a line apart, dark text on a light ground at 4.5:1 or more, and text that grows to 200% and reflows at 320px without loss. The cards keep the reading mode the founder chose (Sepia is the cream ground the guide prefers).
 - **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
 - **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape closes what is open, as it does everywhere in TILES (the Menu, a panel, a pop-up), and ends the tour when nothing is open (the one way out, for the keyboard and for anyone who has seen enough). While the tour runs, Escape never goes Back to the page before. The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
 - **Wording:** affirmative and in plain UK English. The proper term for each action (owner, 22:31 UTC+2: "The user does not write but type!"): **type** in a box, **click** on a laptop and **tap** on a phone, **hover** to see a name, **choose** an option. No stop repeats another's words or the welcome's.
@@ -116,7 +130,8 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
   - The examples as in section 7.
 - **Changed:**
   - The Terms message becomes the welcome (section 3): new text, one tick box and Continue in place of Read Terms and I agree.
-  - The beginning questionnaire gets its title and runs under the header (section 3).
+  - The beginning questionnaire gets its title band, one band a question with the Workbook questionnaire's controls, and runs under the header (section 3).
+  - Every card of the first visit takes the look of section 8: the title band, the information in a band, the action in the core principle's box, lists as bullets.
   - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). It goes before the tour is built, since today it opens at stop 5 and covers stops 6 to 8. Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
   - The beginning of the Beta questionnaire comes after the welcome, before the invitation. Research 8, "The beginning", loses its greeting once this is approved.
   - The Handbook's "Show the welcome again" becomes **Show the tour again**.
@@ -135,3 +150,8 @@ Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the
 
 - **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 7 only names Add, stop 8 goes, and its line on the tooltips moves to stop 7.
 - **[D2] The wording** of the welcome, the invitation and the seventeen stops.
+
+## 11. Sources
+
+1. British Dyslexia Association, *Dyslexia Style Guide* (the copy hosted by Wigan Council, read 2026-12-03): https://www.wigan.gov.uk/Docs/PDF/Business/Professionals/SEN/HEFA/Dyslexia-Style-Guide.pdf
+2. W3C, Web Content Accessibility Guidelines 2.2: 1.4.3 Contrast (Minimum), 1.4.4 Resize Text, 1.4.8 Visual Presentation, 1.4.10 Reflow, 1.4.12 Text Spacing: https://www.w3.org/TR/WCAG22/
