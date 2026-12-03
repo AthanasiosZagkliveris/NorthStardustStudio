@@ -61,26 +61,26 @@ What they share: the app itself on screen, one idea per scene, a visible pointer
 
 | | Research | Before (2026-12-02) | Now (2026-12-03) |
 |---|---|---|---|
-| Length, laptop | 1 to 5 minutes for a full walkthrough; under 2 keeps the most viewers | 3:23 | 3:10 |
-| Length, phone | as above | 3:25 | 3:01 |
-| Reading time of a card | about 20 characters a second, at least 2.5 s | 1.6 s plus 26 characters a second | 0.8 s plus 20 characters a second, at least 2.5 s |
-| Average card (110 characters, about 19 words) | about 6 s | 5.8 s | 6.3 s |
+| Length, laptop | 1 to 5 minutes for a full walkthrough; under 2 keeps the most viewers | 3:23 | 2:04 |
+| Length, phone | as above | 3:25 | 2:04 |
+| Reading time of a card | about 20 characters a second, at least 2.5 s | 1.6 s plus 26 characters a second | 0.4 s plus 40 characters a second, at least 1.25 s (half the research pace, the owner's choice) |
+| Average card (110 characters, about 19 words) | about 6 s | 5.8 s | 3.2 s |
 | Laptop picture | the screen's own pixels | 1440 x 900 scaled down to 1280 x 800 | 1440 x 900, unscaled |
 | Phone picture | sharp small text | 390 x 844 | 390 x 844, the same (the browser's screen feed gives the page's own size; double pixels need another recorder) |
 | Frame rate | 30 | 25 | 30 |
 | Coding | | VP9 at a fixed rate, made in real time (0.7 and 0.4 Mbit/s) | VP9 at constant quality, made after recording |
-| File size, laptop and phone | under the Library's 20 MB | 18.1 MB and 11.3 MB | 4.0 MB and 2.2 MB |
+| File size, laptop and phone | under the Library's 20 MB | 18.1 MB and 11.3 MB | 3.4 MB and 1.9 MB |
 | Format | WebM for the web; MP4 for the App Store later | WebM | WebM |
 | Chapters | short parts | five labelled parts | five labelled parts, times below |
 | Words | readable muted | the tour cards, no sound | the same |
 
-**Where the time goes:** reading the 16 tour cards takes about 1 minute 41 seconds of each video; the introduction, the Terms and the beginning questions take 18 seconds; the clicks, typing and pages opening take the rest.
+**Where the time goes:** reading the 16 tour cards takes about 51 seconds of each video (1 minute 41 seconds at the research pace); the introduction, the Terms and the beginning questions take 15 seconds; the clicks, typing and pages opening take the rest.
 
-**Chapters (laptop / phone):** 1. The introduction 0:00 / 0:00; 2. Terms of Use 0:07 / 0:07; 3. Before you start 0:11 / 0:11; 4. The Organisations tour 0:18 / 0:18; 5. The Capabilities tour 1:45 / 1:36; the end 3:07 / 2:58.
+**Chapters (laptop / phone):** 1. The introduction 0:00 / 0:00; 2. Terms of Use 0:04 / 0:04; 3. Before you start 0:08 / 0:08; 4. The Organisations tour 0:15 / 0:15; 5. The Capabilities tour 1:06 / 1:06; the end 2:01 / 2:02.
 
 ## 7. What was changed
 
-1. **Reading time from the research:** 0.8 s to find the card plus 20 characters a second, at least 2.5 s. Long cards now stay longer; short ones stay at least 2.5 s. The introduction uses the same rule.
+1. **Reading time:** first set from the research (0.8 s to find the card plus 20 characters a second, at least 2.5 s; laptop 3:10, phone 3:00), then halved at the owner's request (2026-12-03): 0.4 s plus 40 characters a second, at least 1.25 s. A viewer who wants more time pauses the video. The introduction uses the same rule.
 2. **Idle time cut:** the pointer moves in 0.45 s (was 0.7), typing runs at 60 ms a letter (was 85), and the pauses after each page opens are shorter (for example the Workbook 2 s, was 3; the folded help 2.2 s, was 3.5). The Terms show for 3 s, enough to see the message and "I agree".
 3. **No blank opening:** recording starts once the app is on screen.
 4. **Sharper picture:** the browser's own frames at the screen's pixels, 30 frames a second, coded with VP9 at constant quality after recording. The laptop text is crisper because it is no longer scaled down; the phone looks the same as before. Both files are four to five times smaller.
@@ -88,7 +88,7 @@ What they share: the app itself on screen, one idea per scene, a visible pointer
 
 ## 8. Choices for the owner
 
-- **A shorter video:** under 2 minutes needs fewer stops or shorter cards, since reading alone takes 1:41. Separate clips per chapter (about 20 seconds to 1:30 each) also fit the research.
+- **A shorter video:** at half the reading time the videos last 2:04. Separate clips per chapter (about 15 seconds to 1 minute each) also fit the research.
 - **MP4:** the tools here write WebM only; MP4 for the App Store needs a full ffmpeg, later.
 - **A voice:** the videos work muted; a voice would follow the 150 words a minute of Marketing 3.
 
