@@ -929,12 +929,14 @@
         flex: 1 1 auto;
         flex-direction: row;
         align-items: center;
-        justify-content: center;
+        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
+           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
+        justify-content: space-evenly;
         /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
         align-self: center;
         gap: var(--gap-12);
 
-        margin: 0;
+        margin: 0 calc(24px - var(--gap-12));
 
     }
 
