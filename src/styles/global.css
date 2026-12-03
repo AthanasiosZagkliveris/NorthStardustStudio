@@ -1515,7 +1515,8 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 .business-foundation-card,
 .section-tile-dialog,
 .legal-entity-card,
-.floating-card-body {
+.floating-card-body,
+.first-visit-card {
   --card-band-ink: hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink));
   --tint-row-band: color-mix(in srgb, var(--card-band-ink) 12%, transparent);
   --tint-box-title: color-mix(in srgb, var(--card-band-ink) 24%, transparent);
@@ -1532,7 +1533,7 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 }
 
 /* (In the dark the bands are dark, so the light line is the card's ink, lighter than them.) */
-:root[data-theme="dark"] :is(.business-foundation-card, .section-tile-dialog, .legal-entity-card, .floating-card-body) {
+:root[data-theme="dark"] :is(.business-foundation-card, .section-tile-dialog, .legal-entity-card, .floating-card-body, .first-visit-card) {
   --band-divider: var(--card-band-ink);
 }
 

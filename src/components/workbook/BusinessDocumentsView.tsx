@@ -1,6 +1,5 @@
 import TabList from "../controls/TabList.tsx";
 import { useEffect, useMemo, useRef, useState, Fragment } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import AddButton from "../controls/AddButton.tsx";
 import MenuOption from "../controls/MenuOption.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
@@ -34,6 +33,8 @@ import { asGlobalSettings } from "../../framework/engine/GlobalSettings";
 import { StorageService } from "../../services/StorageService.ts";
 import { BetaQuestionnaireService } from "../../services/BetaQuestionnaireService.ts";
 import { systems } from "../../data/systems.ts";
+import { EDITION } from "../../data/edition.ts";
+import { isExampleOrganization } from "../../services/ExampleOrganizations.ts";
 
 const reviewManager = new ReviewManager();
 
@@ -160,22 +161,26 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
 
     }, [organizationId]);
 
-    // THE BETA (Research 8, section 8.2): the documents read as always; a download waits for the Beta questionnaire, which asks about the Systems answered
-    // in and the documents seen. (Outside the Beta every download is open.)
-    const navigate = useNavigate();
-    const location = useLocation();
+    // THE BETA (Research 8, sections 2 and 8.2): the documents read as always; each one opened in the Organisation that completed Foundation is noted (E1),
+    // and closing them makes the end due. A download waits for the end: until it is saved, a format chosen opens it. (Outside the Beta every download is open.)
+    const own = BetaQuestionnaireService.read().foundationComplete === organizationId;
     useEffect(() => {
-        if (loaded) {
-            BetaQuestionnaireService.noteUse({ systems: FOUNDATION.filter(system => loaded.sessions[system.id as "identity"]).map(system => system.title.replace(/ System$/, "")), documentsOpened: true });
+        if (loaded && own) {
+            BetaQuestionnaireService.noteDocument(TAB_NAME(documentId));
         }
-    }, [loaded]);
+    }, [loaded, own, documentId]);
+    useEffect(() => () => { if (own) BetaQuestionnaireService.documentClosed(); }, [own]);
     const whenOpen = (run: () => void) => () => {
         if (BetaQuestionnaireService.downloadsOpen()) {
             run();
             return;
         }
-        navigate(location.pathname, { state: { ...(location.state as object | null ?? {}), tab: "beta" } });
+        if (!BetaQuestionnaireService.reach("end")) {
+            BetaQuestionnaireService.open("end");
+        }
     };
+    // (An example has no downloads: it stays inside TILES (Interface 12, section 7).)
+    const example = EDITION === "foundation" && isExampleOrganization(organizationId, OrganizationService.getSummary(organizationId)?.name);
 
     if (!loaded) {
         return null;
@@ -230,7 +235,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
 
                 {/* ONE EXPORT (owner, 2026-11-09: "a single button, with CSV, MD and PDF drop down options. It should have its symbol too"), in the Workbook's
                     title row with the other buttons (WorkbookTools): the formats the document has, the Forecast's CSV too. */}
-                <WorkbookTools>
+                {!example && <WorkbookTools>
                     <ExportMenu
                         what={TAB_NAME(documentId)}
                         disabled={!anySession}
@@ -240,7 +245,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
                             { label: "PDF", run: whenOpen(() => anySession && reviewManager.exportPdf(anySession, "Foundation", exported())) }
                         ]}
                     />
-                </WorkbookTools>
+                </WorkbookTools>}
 
                 {/* ONE PAGE WITH ITS TABS (owner, 2026-11-10, 18:27: "Connect the tags with the content as a solid page with page tags"): the chosen document is
                     drawn on one sheet under the tabs, the chosen tab opening into it; the Plan's own sheet is that page. */}

@@ -1,6 +1,6 @@
 # 12. The first visit and the tour
 
-Status: **proposal**, written 2026-12-02. What a founder meets the first time TILES opens on a device, in order: one welcome message that holds the Terms, the beginning of the Beta questionnaire, an invitation to the tour, the Organisations tour, and the Capabilities tour the first time an Organisation opens. It sets out the text of each stop, how the tour looks, the two hints that show on the spot, and how the examples behave. Not built: the app today has the "How TILES works" message and the two hints (PR 206), and this proposal replaces that message.
+Status: **specification**, written 2026-12-02, built on 2026-12-03 (owner, 13:33 UTC+2: "Yes, Build it!"). What a founder meets the first time TILES opens on a device, in order: one welcome message that holds the Terms, the beginning of the Beta questionnaire, an invitation to the tour, the Organisations tour, and the Capabilities tour the first time an Organisation opens. It sets out the text of each stop, how the tour looks, the two hints that show on the spot, and how the examples behave. The "How TILES works" message (PR 206) is gone; the two hints stay. Built in `components/shell/FirstVisitTour.tsx` (the invitation and both tours), `FirstVisitCard.tsx` (the cards' parts), `data/firstVisit.ts` (every word), the welcome in `pages/Landing.tsx`, and the examples in `services/ExampleOrganizations.ts`.
 
 Related: Research 18 (what the research and other apps show about welcoming new users), Research 8 (the Beta questionnaire and its beginning), Interface 7 (pop-ups), the Handbook's App Guide (`src/data/handbook.ts`), which keeps the full detail.
 
@@ -45,7 +45,7 @@ Each of the three is drawn as section 8 sets out: the title on its title band, w
   - One button, **Continue** (primary), which works once the box is ticked. Ticking the box and pressing Continue is the agreement, recorded as today.
 - **The beginning questionnaire** (owner, 2026-12-03 05:44 UTC+2: "Should have a title and should run under the header"):
   - its title, **Before you start**, on the title band, as every dialog's;
-  - each question a band of its own, the tints alternating, the band divider between them, with the controls the Workbook's Beta Questionnaire already uses (`BetaQuestionnaire`: `RadioChoice` through `FittingRadioChoice`, `TickField`, `FieldLabel`, the shared Notes), and **Save** (primary) at its foot;
+  - each question a band of its own, the tints alternating, the band divider between them, with the app's own controls (`BetaPopups`: `RadioChoice` through `FittingRadioChoice`, `TickField`, `FieldLabel`, the shared Notes), and **Save** (primary) at its foot;
   - it runs under the header as a dialog layer (P5): the header stays on top, and the card scrolls beneath it with the page, down to Save.
 - **The invitation** is a P6 message with no buttons (owner, 2026-12-03 05:44 UTC+2: "Let's do a short tour (sound human, and friendly), then express the reason (to explore and warm up)"). It shows once.
   - Title: **Let's take a short tour**
@@ -152,7 +152,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 
 Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), the order of the first visit (section 2, 18:31 UTC+2), and the beginning questionnaire after the introduction and the Terms (section 2, 18:41 UTC+2).
 
-- **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 7 only names Add, stop 8 goes, and its line on the tooltips moves to stop 7.
+- **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. Built this way; the owner may still choose the alternative. **Alternatively**, stop 7 only names Add, stop 8 goes, and its line on the tooltips moves to stop 7.
 - **[D2] The wording** of the welcome, the invitation and the seventeen stops.
 
 ## 11. Sources

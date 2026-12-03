@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import TitleTooltips from "./components/controls/TitleTooltips";
 import ScrollbarGrab from "./components/controls/ScrollbarGrab";
 import PointerStill from "./components/controls/PointerStill";
+import { BETA_QUESTIONNAIRE_ON, EDITION } from "./data/edition";
 
 // Loaded lazily, one chunk per page, instead of all four being
 // bundled and evaluated together up front. This matters most for
@@ -52,6 +53,10 @@ export function loadPageFor(pathname: string): Promise<unknown> {
 
 // The asset library's gallery: development only (`npm run dev`), absent from the built app.
 // dev-only:start (`npm run export:app` leaves everything between the two markers out of the exported app)
+/* THE FIRST VISIT AND THE BETA QUESTIONNAIRE (Interface 12; Research 8): only the web and store version has them, loaded after the first draw. */
+const FirstVisitTour = EDITION === "foundation" ? lazy(() => import("./components/shell/FirstVisitTour")) : null;
+const BetaPopups = BETA_QUESTIONNAIRE_ON ? lazy(() => import("./components/shell/BetaPopups")) : null;
+
 const Library = import.meta.env.DEV ? lazy(() => import("./pages/Library")) : null;
 const Inventory = import.meta.env.DEV ? lazy(() => import("./pages/Inventory")) : null;
 const Looks = import.meta.env.DEV ? lazy(() => import("./pages/Looks")) : null;
@@ -68,6 +73,10 @@ export default function App() {
             <ScrollbarGrab />
 
             <PointerStill />
+
+            {FirstVisitTour && <FirstVisitTour />}
+
+            {BetaPopups && <BetaPopups />}
 
             <Routes>
 

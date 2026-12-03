@@ -1,40 +1,178 @@
-/* THE BETA QUESTIONNAIRE (BetaQuestionnaire.tsx, a section of the Workbook during the Beta): the Handbook's parts (a heading over its questions), each question
-   its words over its control, 8px apart, 16px between questions; a question still to give glows as a card's missing cell does (card-tile.css), its words in the danger ink. */
-.handbook-part.beta-questionnaire-part{
+/* THE BETA QUESTIONNAIRE'S POP-UPS (BetaPopups.tsx; Research 8, section 2, approved by the owner on 2026-12-02 02:55 UTC+2: "pop up windows looks good").
+   One long card: the shade starts under the app's header, which is never covered; a card shorter than the room stands in its middle, a longer one starts at
+   its top and runs on down, the shade scrolling. Up to 720px wide, the window less 16px each side on a phone. */
+.confirmation-overlay.beta-overlay {
 
-    gap:var(--gap-16);
+    top: var(--app-header-height);
 
-}
+    align-items: flex-start;
 
-.beta-question,
-.beta-question-consent,
-.beta-question-ticks,
-.beta-questionnaire-foot{
+    overflow-y: auto;
 
-    display:flex;
-    flex-direction:column;
-    gap:var(--gap-8);
+    padding: var(--gap-16) 0;
+
+    box-sizing: border-box;
 
 }
 
-.beta-question-ends{
+.confirmation-dialog.beta-popup {
 
-    margin:0;
+    width: min(720px, calc(100vw - 2 * var(--gap-16)));
 
-    font-size:var(--font-small);
-    color:var(--text-muted);
-
-}
-
-.beta-questionnaire-send{
-
-    align-self:flex-start;
+    margin: auto;
 
 }
 
-/* (A question still to give: its words in the danger ink too, so a choice or a rating, which has no box to glow, is marked as well.) */
-.beta-question.business-field-missing > .beta-question-words{
+/* The greeting of a System's and the end's pop-up, and of "Foundation is complete!": the app's largest heading, in its blue, a blue line under it, its short
+   lines in the blue too. */
+.beta-popup-greeting {
 
-    color:var(--text-danger);
+    padding: var(--first-visit-side) var(--first-visit-side) 12px;
+
+    text-align: center;
+
+}
+
+.beta-popup-hello {
+
+    margin: 0 0 12px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 2px solid var(--line-primary);
+
+    font-size: var(--font-h1);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+    color: var(--text-primary);
+
+}
+
+.beta-popup-line {
+
+    margin: 0 0 6px;
+
+    font-size: var(--font-body);
+    line-height: 1.5;
+    font-weight: 500;
+
+    color: var(--text-primary);
+
+}
+
+.beta-popup-saved {
+
+    padding: 12px var(--first-visit-side);
+
+    text-align: center;
+
+}
+
+/* The bands run from side to side of the card; the words stand 12px in (the band rule): the list holds the 12px the bands reach back over, as a tile does. */
+.beta-popup-list {
+
+    padding-inline: 12px;
+
+}
+
+/* Text lines 1.5 apart (WCAG 1.4.8, 1.4.12), as the rest of the card. */
+.beta-popup :is(.rating-scale-group-label, .business-foundation-tick-label, .radio-choice-option > span) {
+
+    line-height: 1.5;
+
+}
+
+/* The mid-line rule (layout rules): a row of rounds stands on the FIRST line of its words. */
+.beta-popup .rating-scale-group {
+
+    align-items: start;
+
+}
+
+.beta-popup-consent {
+
+    display: grid;
+
+    row-gap: var(--gap-8);
+
+}
+
+/* B2.1's Other: one row of three cells, the name, the monthly cost and the experience. */
+.beta-popup-other {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+    gap: var(--gap-8);
+
+    margin-top: var(--gap-8);
+
+}
+
+.beta-popup-other > :last-child {
+
+    grid-column: 1 / -1;
+
+}
+
+.beta-popup-facts {
+
+    margin: 0;
+
+    padding: 12px 12px 0;
+
+    font-size: var(--font-small);
+    line-height: 1.5;
+
+    color: var(--text-muted);
+
+}
+
+/* Save stands at the end of the card, alone, in the middle. */
+.confirmation-actions.beta-popup-actions {
+
+    margin: 0;
+
+    padding: 12px var(--first-visit-side) var(--first-visit-side);
+
+}
+
+.beta-popup-actions .confirmation-button {
+
+    flex: 0 0 auto;
+
+    width: min(240px, 100%);
+
+    max-width: 240px;
+
+}
+
+.beta-popup-actions .confirmation-button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+}
+
+/* THE DOCUMENTS ARE READY: the Workbook flashes, as Reload does while a new version waits (landing.css), until the first document is opened. */
+.beta-documents-ready header button[aria-label^="Workbook"] {
+
+    animation: organization-update-glow 1.4s ease-in-out infinite;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .beta-documents-ready header button[aria-label^="Workbook"] {
+
+        animation: none;
+
+        box-shadow: 0 0 0 2px var(--line-primary);
+
+    }
 
 }

@@ -1,0 +1,280 @@
+/* THE FIRST VISIT (Interface 12, section 8): the welcome, the invitation, the beginning questionnaire's title and the tour's cards, all drawn from the app's own
+   parts. The title on the title band (the card's hue at a box title's strength, --tint-box-title), in the middle; what it says in the band under it, body size,
+   1.5 line spacing, at the left; what it asks in the Capability's core-principle box (capability-description-principle), in the body's size and ink; lists as the
+   shown list's bullets. The band tokens come from the card scope (global.css, "THE BANDS IN THE CARD'S OWN HUE"). */
+.first-visit-card {
+
+    --first-visit-side: 12px;
+
+}
+
+/* (A message of the first visit, the P6 dialog: the bands run from side to side, the words at the dialog's own padding.) */
+.confirmation-dialog.first-visit-card {
+
+    --first-visit-side: 28px;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    text-align: left;
+
+}
+
+.first-visit-title-band {
+
+    padding: 12px var(--first-visit-side);
+
+    background: var(--tint-box-title);
+
+}
+
+.first-visit-title {
+
+    margin: 0;
+
+    text-align: center;
+
+    font-size: var(--font-h3);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+    color: var(--text-black);
+
+}
+
+.first-visit-body {
+
+    display: grid;
+
+    row-gap: var(--gap-12);
+
+    padding: 12px var(--first-visit-side);
+
+}
+
+.first-visit-says {
+
+    display: grid;
+
+    row-gap: var(--gap-8);
+
+}
+
+.first-visit-text {
+
+    margin: 0;
+
+    font-size: var(--font-body);
+    line-height: 1.5;
+
+    color: var(--text-body);
+
+}
+
+.first-visit-says .bullet-list-static,
+.first-visit-asks .bullet-list-static {
+
+    margin: 0;
+
+    font-size: var(--font-body);
+    line-height: 1.5;
+
+    color: var(--text-body);
+
+}
+
+/* (The action, set apart: the core principle's box, with no label, its words in the card's own size and ink.) */
+.capability-description-principle.first-visit-asks {
+
+    margin-top: 0;
+
+    padding: 12px 16px;
+
+}
+
+.capability-description-principle.first-visit-asks p {
+
+    font-size: var(--font-body);
+    line-height: 1.5;
+
+    color: var(--text-body);
+
+}
+
+.first-visit-count {
+
+    margin: 0;
+
+    font-size: var(--font-small);
+
+    color: var(--text-muted);
+
+}
+
+/* THE WELCOME'S AGREEMENT: one tick in a band of its own, the band's tint, the words at 1.5 line spacing, the tick on the first line's centre. */
+.first-visit-agreement {
+
+    padding: 12px var(--first-visit-side);
+
+    border-top: 1px solid var(--band-divider);
+
+    background: var(--tint-row-band);
+
+}
+
+.first-visit-agreement .tick-field {
+
+    align-items: flex-start;
+
+}
+
+.first-visit-agreement-words {
+
+    font-size: var(--font-body);
+    line-height: 1.5;
+
+    color: var(--text-body);
+
+}
+
+.first-visit-agreement .tick-field > input {
+
+    margin-top: calc((1.5em - var(--size-mark)) / 2);
+
+}
+
+.confirmation-actions.first-visit-actions {
+
+    margin: 0;
+
+    padding: var(--first-visit-side);
+
+    border-top: 1px solid var(--band-divider);
+
+}
+
+/* (The invitation: no buttons; the room under its action box is the dialog's padding.) */
+.first-visit-message .first-visit-body:last-child {
+
+    padding-bottom: var(--first-visit-side);
+
+}
+
+/* THE TOUR: the shade over everything but the highlighted part (the dialogs' shade, 35%), the part inside the focus halo, the card beside it. */
+.first-visit-shade {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* (Over the page and the header (1001); a question asked in a dialog (1100) and what the part opens stand above it.) */
+    z-index: 1050;
+
+    pointer-events: none;
+
+}
+
+.first-visit-shade-ground {
+
+    fill: var(--bg-overlay);
+
+}
+
+.first-visit-halo {
+
+    fill: none;
+
+    stroke: var(--line-primary);
+    stroke-opacity: 0.55;
+    stroke-width: 4;
+
+}
+
+.first-visit-tour-card {
+
+    position: fixed;
+
+    z-index: 1060;
+
+    box-sizing: border-box;
+
+    width: 320px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--bg-help);
+
+    box-shadow: var(--shadow-menu);
+
+}
+
+.first-visit-tour-card > .first-visit-title-band {
+
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+
+}
+
+/* Its 12px arrow points at the part: the card's ground, or the title band's where it stands beside the title. */
+.first-visit-arrow {
+
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--bg-help);
+
+    transform: rotate(45deg);
+
+}
+
+.first-visit-arrow-on-title {
+
+    background: linear-gradient(var(--tint-box-title), var(--tint-box-title)), var(--bg-help);
+
+}
+
+@media (max-width: 600px) {
+
+    .confirmation-dialog.first-visit-card {
+
+        --first-visit-side: 20px;
+
+    }
+
+    .first-visit-tour-card {
+
+        width: calc(100vw - 32px);
+
+    }
+
+}
+
+/* (While a card shows, the app's tooltips stay hidden: the card already names the part.) */
+.first-visit-tour-on .app-tooltip {
+
+    visibility: hidden;
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .first-visit-shade,
+    .first-visit-tour-card {
+
+        animation: first-visit-fade 0.15s ease-out;
+
+    }
+
+}
+
+@keyframes first-visit-fade {
+
+    from { opacity: 0; }
+
+}
