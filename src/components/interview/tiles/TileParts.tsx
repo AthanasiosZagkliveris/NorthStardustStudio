@@ -609,17 +609,22 @@ function alignTitleRows(grid: HTMLElement) {
         const title = tile.querySelector<HTMLElement>(":scope > .section-tile-title");
         const foot = title ? title.getBoundingClientRect().bottom : tile.getBoundingClientRect().top;
         const scale = tile.offsetHeight > 0 ? tile.getBoundingClientRect().height / tile.offsetHeight : 1;
+        // (The cheapest questions first -- a part with parts of its own, inside the title, not drawn, above the title's foot --, its style asked last, of what is left:
+        // the same parts, read in a fraction of the time -- owner, 2026-12-03, "Tapping and working on the inventory, seem to lag".)
         const tops = [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>("*")].filter(part => {
-            if (part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0 || getComputedStyle(part).visibility === "hidden") {
+            if (part.children.length > 0 || part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0) {
                 return false;
             }
             const box = part.getBoundingClientRect();
-            return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
+            return box.width > 0 && box.height > 0 && box.top >= foot - 1 && getComputedStyle(part).visibility !== "hidden";
         // (Less the push already given, which moved the list down with the title: measured where it stands unpushed, a pass never reads its own push as room and
         // swaps to the moved title over an unmoved list -- the layout check at 1920 wide, the Identity page's tiles, round 24.)
         }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1) - (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0));
         return tops.length > 0 ? Math.min(...tops) : Infinity;
     };
+    // (EVERY ROW READ, THEN EVERY ROW WRITTEN (owner, 2026-12-03, the Inventory's lag): a row's writes move nothing in another row, and a write before the next
+    // row's reads made the browser lay the page out again for each row.)
+    const writes: (() => void)[] = [];
     for (const row of rows.values()) {
         // (A row's titles end on one line, and its bands with them, wherever that leaves the content under every title its 12px (owner, 2026-12-01 18:58 UTC+2,
         // round 23, "Check also the other tiles": a one-line Theme's band stood shorter than its two-line neighbour's over lists on one line). Where a longer band
@@ -633,7 +638,7 @@ function alignTitleRows(grid: HTMLElement) {
         // list keeps its 12px under its band (owner, 2026-12-01 21:42 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"; a one-line
         // supplier's band stood shorter than its two-line neighbour's).)
         const pushed = !aligned && tops.every(top => Number.isFinite(top));
-        for (const tile of row) {
+        writes.push(() => row.forEach(tile => {
             // (A push moves the title's foot, from which the list's lift is measured: where it changes, the titles measure again, so a list never keeps the lift of
             // the row before -- the layout check, a page opened at 1280 then drawn at 1920, Revenue Streams' list 1px under its band; round 24.)
             const push = (pushed ? shift(tile) : 0) + "px";
@@ -643,8 +648,9 @@ function alignTitleRows(grid: HTMLElement) {
             writeIfChanged(tile, "--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
             writeIfChanged(tile, "--tile-title-push", push);
             writeIfChanged(tile, "--tile-title-band", (aligned || pushed ? highest : Number(tile.dataset.ownBand) || 0) + "px");
-        }
+        }));
     }
+    writes.forEach(write => write());
 }
 function askTitleRows(grid: HTMLElement | null | undefined) {
     if (!grid || typeof window === "undefined") {
