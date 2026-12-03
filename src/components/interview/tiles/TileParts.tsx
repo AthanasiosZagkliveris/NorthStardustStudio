@@ -101,6 +101,18 @@ function scopeSaid(scope: Element): string {
     scopeSaying.set(scope, { version: scopeVersion, frame, says });
     return says;
 }
+/**
+ * EACH TILE'S TITLE, MEASURED AGAIN WHEN ITS LIST CHANGES ITS PLACE (owner, 2026-12-03 02:53 UTC+2: "When I click on the Business tile ... I think still can spot a
+ * flicker"). A list that finds no room puts its title on the tile's middle; the title, measured a moment before, drew its band to its old place for one frame and
+ * then grew it. The list now asks its own tile's title to measure again at once, before the page is drawn.
+ */
+const titleMeasures = new WeakMap<HTMLElement, () => void>();
+function measureTitleIn(slot: HTMLElement): void {
+    const tile = slot.querySelector<HTMLElement>(":scope > .section-tile");
+    const measure = tile ? titleMeasures.get(tile) : undefined;
+    measure?.();
+}
+
 export function announceTitlesUnified(): void {
     if (typeof window === "undefined" || unifyFrame !== 0) {
         return;
@@ -253,6 +265,41 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         // frames later, the fonts, the page's titles taking one size, its tile resized), every time on the same inputs. Where they are the same as at the last
         // measure, the last answer stands and the title is not touched.)
         let measured: { key: string; needs: boolean } | null = null;
+        // (The band alone, measured again where the title has moved -- titleMeasures --, or with the rest of the title, its list's lift written with it.)
+        const drawBand = (writeLift?: () => void) => {
+            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top till the
+            // end of the title"; "The last change is a general change"): from the tile's top to the title's line, the tile's whole width -- 01-tiles-and-dialog.css.)
+            {
+                const tileBox = tile.getBoundingClientRect();
+                const scale = tile.offsetHeight > 0 ? tileBox.height / tile.offsetHeight : 1;
+                // (The band covers the title's words alone: a symbol under them stands on the tile's body -- owner, 2026-11-30 16:48 UTC+2, round 14, "The bands should cover only the titles".)
+                const words = node.querySelector<HTMLElement>(":scope > .section-tile-title-named");
+                const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
+                const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
+                // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
+                const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
+                const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
+                // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
+                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
+                // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
+                // (The Roadmap's diagram tile holds nothing but its title on every screen: it is one colour whatever its shape -- on an upright phone it stands beside
+                // Start and End, less than twice as wide as tall, and its band covered two thirds of it over an empty strip; owner, 2026-12-01 18:58 UTC+2, round 23.)
+                const alone = (tile.classList.contains("section-tile-diagram") || tile.offsetWidth >= 2 * tile.offsetHeight) && own * 2 >= tile.offsetHeight;
+                // (Written once every title measuring with it has read: measureTitleAgain.)
+                writeTitle(() => {
+                    if (tile.dataset.ownBand !== String(own)) {
+                        tile.dataset.ownBand = String(own);
+                    }
+                    writeLift?.();
+                    if (tile.hasAttribute("data-title-alone") !== alone) {
+                        tile.toggleAttribute("data-title-alone", alone);
+                    }
+                    writeIfChanged(tile, "--tile-title-band", own + shift + "px");
+                    askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
+                });
+            }
+
+        };
         const apply = () => {
             const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
             const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
@@ -452,37 +499,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     tile.removeAttribute("data-tip-named");
                 }
             }
-            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top till the
-            // end of the title"; "The last change is a general change"): from the tile's top to the title's line, the tile's whole width -- 01-tiles-and-dialog.css.)
-            {
-                const tileBox = tile.getBoundingClientRect();
-                const scale = tile.offsetHeight > 0 ? tileBox.height / tile.offsetHeight : 1;
-                // (The band covers the title's words alone: a symbol under them stands on the tile's body -- owner, 2026-11-30 16:48 UTC+2, round 14, "The bands should cover only the titles".)
-                const words = node.querySelector<HTMLElement>(":scope > .section-tile-title-named");
-                const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
-                const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
-                // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
-                const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
-                const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
-                // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
-                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
-                // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
-                // (The Roadmap's diagram tile holds nothing but its title on every screen: it is one colour whatever its shape -- on an upright phone it stands beside
-                // Start and End, less than twice as wide as tall, and its band covered two thirds of it over an empty strip; owner, 2026-12-01 18:58 UTC+2, round 23.)
-                const alone = (tile.classList.contains("section-tile-diagram") || tile.offsetWidth >= 2 * tile.offsetHeight) && own * 2 >= tile.offsetHeight;
-                // (Written once every title measuring with it has read: measureTitleAgain.)
-                writeTitle(() => {
-                    if (tile.dataset.ownBand !== String(own)) {
-                        tile.dataset.ownBand = String(own);
-                    }
-                    writeLift();
-                    if (tile.hasAttribute("data-title-alone") !== alone) {
-                        tile.toggleAttribute("data-title-alone", alone);
-                    }
-                    writeIfChanged(tile, "--tile-title-band", own + shift + "px");
-                    askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
-                });
-            }
+            drawBand(writeLift);
 
             // (A title with a forced break says itself on one line: a space where its lines meet.)
             const said = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : part.textContent ?? "").join("");
@@ -494,6 +511,8 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             }
         };
         drawn.current = { signature: "", apply };
+        const bandAgain = () => drawBand();
+        titleMeasures.set(tile, bandAgain);
         apply();
         // (And once more when the page has settled -- its lists centred and lined up a frame later --, so the lift is measured on the layout that stays: the dev
         // server and the built app, which finish loading at different moments, end on one value (owner, 2026-11-30: "update between the server dev and built app").)
@@ -511,6 +530,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         const forget = () => {
             live = false;
             unasked();
+            if (titleMeasures.get(tile) === bandAgain) {
+                titleMeasures.delete(tile);
+            }
             window.cancelAnimationFrame(settle);
             drawn.current = null;
             window.removeEventListener("tile-titles-unified", apply);
@@ -785,6 +807,8 @@ export function TileList({
             const centre = Math.round(Math.max((box.top + box.bottom) / 2 - line, box.top + 12 - words.top)) + "px";
             if (slot.style.getPropertyValue("--title-centre") !== centre) {
                 slot.style.setProperty("--title-centre", centre);
+                // (The title moved: its band follows it at once -- titleMeasures.)
+                measureTitleIn(slot);
             }
         };
         // (ONE RULE FOR EVERY TILE OF A SCREEN (owner, 2026-11-24 10:12 UTC+2: "cannot have in the same screen size, some cells only with their titles, others with a
@@ -845,6 +869,7 @@ export function TileList({
             const slot = layer ? node.closest<HTMLElement>(".section-tile-slot") : null;
             if (slot && slot.hasAttribute("data-list-no-room") !== noRoom) {
                 slot.toggleAttribute("data-list-no-room", noRoom);
+                measureTitleIn(slot);
             }
             if (slot && !noRoom && slot.style.getPropertyValue("--title-centre") !== "") {
                 slot.style.removeProperty("--title-centre");
