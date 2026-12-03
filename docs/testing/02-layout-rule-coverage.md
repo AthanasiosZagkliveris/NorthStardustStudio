@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 91 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 13 have neither yet.**
+**119 rows: 94 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 10 have neither yet.**
 
 ## Checked
 
@@ -37,7 +37,9 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A text tile's last line |  | probe: "a tile's list items are one line each (two where a forced break is) and inside the list" |
 | s4 | A tile with too little room |  | probe: "a tile's list shows at least one line" |
 | s4 | The page tags' place | `page-tags-12` |  |
+| s4 | A rail too long for the window | `rail-across` |  |
 | s4 | The tiers |  | rule table `landscape-no-scroll`; probe: "a page of tiles whose chapters fit above the footer does not scroll" |
+| s4 | A Resources tile short of room | `resource-symbols`, `resource-symbols-layer` |  |
 | s4 | The page title | `title-names-system` |  |
 | s4 | A tile's content |  | probe: "a tile's list starts 12px under the title's underline", "a tile's symbol stands 12px under its title's rule" |
 | s4 | Titles on a page | `chapters-centred` | probe: "a Master Tile's title wraps before it is cut, three lines at most" |
@@ -75,6 +77,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Cards on a phone (round 24) | `first-band-on-title` |  |
 | s4 | One rhythm on a phone, checked (2026-12-02) | `band-content-top`, `band-content-foot`, `bands-meet`, `section-band-gap`, `section-band-double`, `title-after-back`, `layer-end`, `section-band-height`, `section-band-no-line`, `fold-arrow-line`, `list-stays-open`, `back-after-resize`, `tapped-back`, `tile-lists-edge` |  |
 | s4 | One section band, one header on a phone (2026-12-03) | `line-1px`, `double-4px`, `section-band-48` |  |
+| s4 | Larger symbols where a tile has the room | `resource-symbols` |  |
 | s4 | A System's symbol on a laptop's grown tiles | `system-symbol` |  |
 | s4 | One rule for a screen's tiles | `one-tile-rule`, `one-tile-rule-layer` |  |
 | s4 | A dialog's titles that do not fit |  | probe: "a section tile's title is inside its square" |
@@ -126,15 +129,12 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 | AI 9 | Rule |
 |---|---|
-| s4 | A rail too long for the window |
-| s4 | A Resources tile short of room |
 | s4 | A touch screen (a tablet) |
 | s4 | A phone's title row, band and scrolling |
 | s4 | A phone's Calendar and a card's stacked rows (round 13) |
 | s4 | Cards, dialogs and Settings (round 16) |
 | s4 | Dialogs, cards and Settings on a wider screen (round 17) |
 | s4 | Settings on every screen (round 18) |
-| s4 | Larger symbols where a tile has the room |
 | s6 | Calendar card, colour picker card |
 | s6 | Link symbol |
 | s6 | Funnel (founder's Responsibilities) |
