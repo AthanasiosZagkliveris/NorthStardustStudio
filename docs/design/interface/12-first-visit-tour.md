@@ -37,32 +37,32 @@ Each part shows once on a device. The App Guide's Getting started holds **Show t
 
 - **The welcome** is today's Terms message (`TermsService`, the P6 message of Interface 7), rewritten (owner, 2026-12-03 05:44 UTC+2: "introduce/explain first what is the Tiles, then how it works, and then the benefits and outcomes"; "There is no reason to mention that this is the Beta"; "Just add ticked boxes to accept the requirements").
   - Title: **Welcome to TILES**
-  - Text, in three sentences: what it is, how it works, what it gives. "TILES helps you plan your business, one step at a time. It asks the questions a new business owner needs to answer, with options to choose from and a short explanation for each. Your answers become your business plan, business model canvas and financial forecast, to help you make decisions and prepare for funding."
-  - Two tick boxes, both empty at first (Research 18, section 5): "I am 18 or over." and "I agree to the Terms of Use and have read the Privacy Policy." (The two names are text links, as today.)
-  - One button, **Continue** (primary), which works once both boxes are ticked. Ticking the boxes and pressing Continue is the agreement, recorded as today.
+  - Text, in three sentences: what TILES is, how it works, what it gives (owner, 06:15 UTC+2: "The documens are the outputs but not the purpose!"). Its purpose is the Foundation's (`src/assets/organization-framework-capabilities.md`): the core decisions a business runs on, made on purpose and put in writing. "TILES is a guided framework for building the foundation of your business: who you are, what you stand for, how you create value and where you are heading. It takes you through four connected systems, Identity, Brand, Business and Strategy, one question at a time, with options to choose from and a short explanation for each. You make each decision on purpose and keep it in writing, as a clear reference for everything you do next; your business plan and financial forecast follow from your answers."
+  - One tick box, empty at first: "I agree to the Terms of Use and the Privacy Policy." (The two names are text links, as today.) Similar apps ask for these two and nothing more; the age of 18 stays in the Terms of Use (Research 18, section 5; owner, 06:15 UTC+2: "use the requirements, that similar apps use only").
+  - One button, **Continue** (primary), which works once the box is ticked. Ticking the box and pressing Continue is the agreement, recorded as today.
 - **The beginning questionnaire** (owner, 2026-12-03 05:44 UTC+2: "Should have a title and should run under the header"):
   - its title, **Before you start**, in the P6 title style, in place of the blue band at its top;
   - it runs under the header: the header stays on top, and the card scrolls beneath it with the page, down to Save.
 - **The invitation** is a P6 message with no buttons (owner, 2026-12-03 05:44 UTC+2: "Let's do a short tour (sound human, and friendly), then express the reason (to explore and warm up)"). It shows once.
   - Title: **Let's take a short tour**
-  - Text: "Have a look around TILES and warm up before you start on your own plan."
+  - Text: "We'll guide you through the main parts of TILES, so you can explore them and warm up before your first answers. Click anywhere to begin." (On a phone: "Tap anywhere to begin". Owner, 06:15 UTC+2: "we direct him, you need to change the wording"; Research 18, section 6.)
   - A click (on a phone, a tap) anywhere goes on to the first stop. Escape ends the tour, as on every stop.
 
 ## 4. The Organisations tour
 
-Each card ends by asking the founder to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
+Each card says first what the part gives the founder, in one idea of about 10 to 20 words (Research 18, section 6), and ends by asking them to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Here: your Calendar and the reading modes. Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | Your own Calendar, to coordinate all your businesses: the dates of each business you tick under Calendars, and your own entries on any day. Each business keeps a Calendar of its own. Open yours, look around, then close it with its ◀. | the Calendar closes |
-| 3 | The Menu, then its Appearance | Reading modes | Light, Sepia, Dark, or Auto to follow your device. Open the Menu and choose one. | a reading mode is chosen |
-| 4 | The header's Handbook | Handbook | The App Guide, a Review of every business, the Glossary and more. Open it, turn a page with its arrows, then close it. | the Handbook closes |
+| 1 | The header's Menu | Menu | Your Calendar and the reading modes are here. Open the Menu. | the Menu opens |
+| 2 | The Menu's Calendar | Your Calendar | See the dates of all your businesses together, and add your own on any day. Each business also keeps a Calendar of its own. Open yours, then close it with its ◀. | the Calendar closes |
+| 3 | The Menu, then its Appearance | Reading modes | Choose the look that suits your eyes: Light, Sepia, Dark, or Auto to follow your device. Open the Menu and choose one. | a reading mode is chosen |
+| 4 | The header's Handbook | Handbook | Find help when you need it: the App Guide, a Review of every business, the Glossary and more. Open it, turn a page with its arrows, then close it. | the Handbook closes |
 | 5 | The name box at the top of the page | Your name | Type your name. | they leave the box, with a name or without |
-| 6 | The first Organisation's name | Your first business | Each business is an Organisation. Type a name for this one. | they leave the name |
-| 7 | Add | Another business | Add another business. Export and Import save one as a file and open it again. Click Add. | a second Organisation appears |
+| 6 | The first Organisation's name | Your first business | Each business you plan is an Organisation. Type a name for this one. | they leave the name |
+| 7 | Add | Another business | Plan as many businesses as you like; Export and Import keep each one as a file. Click Add. | a second Organisation appears |
 | 8 | The new Organisation's x | Removing a business | Hover over an icon to see its name. Click this x, then confirm, to remove the business. | it is removed |
-| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | Two finished plans. Explore them and try anything: changes reset the next time TILES opens, and Reload resets them now. Open Lumen & Loom Studio. | the example opens |
+| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | See two finished plans before you start yours. Change anything: TILES resets them when it opens again, or now with Reload. Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
@@ -70,18 +70,18 @@ It follows the Organisations tour inside Lumen & Loom Studio, in the same order:
 
 | # | Stop (what is highlighted) | Title | Text | Moves on when |
 |---|---|---|---|---|
-| 1 | The header's Menu | Menu | Here: Search, Notes, this business's Calendar, Settings and the reading modes. Focus joins them on the Business pages. Open the Menu. | the Menu opens |
-| 2 | The Menu's Search | Search | Pages, fields, glossary terms and every answer; Ctrl+K opens it too. Click Search, type a word, then close it. | Search closes |
-| 3 | The Menu, then its Notes | Notes | Your notes, in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar. Open the Menu, then Notes; click Add note, type a note, then close the panel. | the Notes panel closes |
-| 4 | The Menu, then its Calendar | This business's Calendar | Every date its cards hold, by day. Open the Menu, then Calendar; click a day, then close it with its ◀. | the Calendar closes |
-| 5 | The header's Workbook | Workbook | The documents written from the answers, and what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
+| 1 | The header's Menu | Menu | Your working tools are here: Search, Notes, this business's Calendar, Settings and the reading modes. Open the Menu. | the Menu opens |
+| 2 | The Menu's Search | Search | Find any page, field, term or answer in seconds; Ctrl+K opens it too. Click Search, type a word, then close it. | Search closes |
+| 3 | The Menu, then its Notes | Notes | Keep your thoughts beside your work; a note can link to a page, a card or a field. Open the Menu, then Notes; click Add note, type a note, then close the panel. | the Notes panel closes |
+| 4 | The Menu, then its Calendar | This business's Calendar | See every date this business holds, day by day, with your dated notes. Open the Menu, then Calendar; click a day, then close it with its ◀. | the Calendar closes |
+| 5 | The header's Workbook | Workbook | Your answers become your documents here, and it shows what still waits. Open a document and read it, then close the Workbook. | the Workbook closes |
 | 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. Click Foundation. | the Foundation page opens |
-| 7 | The ▷ beside the title FOUNDATION | Folded help | A ▷ beside a title unfolds what it means. Click it, then click it again to fold it. | the help folds again |
-| 8 | The Identity tile; Saved in the header | The Systems | Answer one card at a time; Saved confirms each edit, and changes last until TILES closes. Open Identity and answer a question. | Identity opens; the tour is over |
+| 7 | The ▷ beside the title FOUNDATION | Folded help | Unfold a ▷ beside a title to see what it means. Click it, then click it again to fold it. | the help folds again |
+| 8 | The Identity tile; Saved in the header | The Systems | Build your foundation one card at a time; Saved confirms each edit, and changes here last until TILES closes. Open Identity and answer a question. | Identity opens; the tour is over |
 
 In the web and store version (the Foundation edition, the Beta), an Organisation opens straight on its Foundation page, so stop 6 is left out and the tour has seven stops, "1 of 7" to "7 of 7" (checked in the running Beta build, 2026-12-02).
 
-In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 reads "Answer one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
+In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 reads "Build your foundation one card at a time; Saved confirms each edit. Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour drops its first sentence, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
 
 ## 6. On the spot, outside the tours
 
@@ -115,7 +115,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
   - One shared tour (its stops, the card and the halo), used by both screens. `WelcomeService` keeps "invitation", "organisations-tour" and "capabilities-tour", each seen once on the device.
   - The examples as in section 7.
 - **Changed:**
-  - The Terms message becomes the welcome (section 3): new text, two tick boxes and Continue in place of Read Terms and I agree.
+  - The Terms message becomes the welcome (section 3): new text, one tick box and Continue in place of Read Terms and I agree.
   - The beginning questionnaire gets its title and runs under the header (section 3).
   - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). It goes before the tour is built, since today it opens at stop 5 and covers stops 6 to 8. Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
   - The beginning of the Beta questionnaire comes after the welcome, before the invitation. Research 8, "The beginning", loses its greeting once this is approved.

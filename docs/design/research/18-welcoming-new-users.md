@@ -1,6 +1,6 @@
 # 18. Welcoming new users
 
-Status: **research**, written 2026-12-01, updated 2026-12-02 (the tour itself moved to Interface 12) and 2026-12-03 (the agreement tick boxes, section 5; owner: "Do online research regarding the app's required ticked boxes for using an app, on similar apps"). How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
+Status: **research**, written 2026-12-01, updated 2026-12-02 (the tour itself moved to Interface 12) and 2026-12-03 (the agreement tick boxes, section 5, and how the texts are written, section 6; owner: "Do online research regarding the app's required ticked boxes for using an app, on similar apps"). How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
 
 Related: Research 16 (the list and the batches), Research 17 (the help page), Interface 7 (pop-ups), Interface 9 and 10 (the "i"), the Handbook's App Guide (`src/data/handbook.ts`).
 
@@ -11,8 +11,9 @@ Related: Research 16 (the list and the batches), Research 17 (the help page), In
 3. [What TILES has today](#3-what-tiles-has-today)
 4. [The tour for TILES](#4-the-tour-for-tiles)
 5. [The agreement tick boxes](#5-the-agreement-tick-boxes)
-6. [Notes kept along the way](#6-notes-kept-along-the-way)
-7. [Sources](#7-sources)
+6. [How a welcome, an invitation and a tour are written](#6-how-a-welcome-an-invitation-and-a-tour-are-written)
+7. [Notes kept along the way](#7-notes-kept-along-the-way)
+8. [Sources](#8-sources)
 
 ## 1. What the research says
 
@@ -60,17 +61,28 @@ What an app asks a person to tick before they use it, and how.
 - **An active step.** An agreement made by ticking a box or pressing a button is a "clickwrap"; it holds best when the person takes the step themselves, the box starts empty, and the terms are linked, clear and next to it [9][10]. Pre-ticked boxes are banned in some places and are poor practice everywhere [9][11].
 - **One box, one matter.** A box that joins unrelated matters is weak; each needs its own [9]. Consent to use personal data stands apart from the terms and is never a condition of using the service unless the service needs it [11].
 - **The terms and the privacy policy differ.** The person agrees to the terms (a contract). The privacy policy informs: the person reads it, and agreeing to the terms is never taken as consent to anything in it [11].
-- **Age.** A tick box confirming an age (self-declaration) suits low-risk services; services with risks to children need stronger checks [12][13]. TILES asks no sensitive data and holds the plan on the device, so a tick box fits.
-- **What similar apps do.** Many sign-up pages use one line under the button ("By signing up you agree to...") with no box; others use an "I agree" box [14][15]. Upmetrics' policy says that using the service is agreement [16]; LivePlan's and IdeaBuddy's sign-up pages were not found. One line under a button is easy to miss, and an empty box beside a disabled button tells the person what to do [15].
-- **For TILES:** two empty boxes on the welcome card, one for the age and one for the terms with the privacy policy to read, and one button that works once both are ticked (Interface 12, section 3). The Beta's consent to use the answers stays its own box in the beginning questionnaire (Research 8).
+- **Age.** A tick box confirming an age (self-declaration) suits low-risk services; services with risks to children need stronger checks [12][13]. Similar apps ask none at sign-up and set the age in their terms (below).
+- **What similar apps ask, read on their sign-up pages (2026-12-03).** IdeaBuddy: "By continuing, you agree to our Terms and Conditions and Privacy Policy." Notion: "By continuing, you acknowledge that you understand and agree to the Terms & Conditions and Privacy Policy." Canva: "By continuing, you agree to Canva's Terms of Use. Read our Privacy Policy." LivePlan shows none on its first sign-up step. None asks for an age: the age limit sits in the terms. Upmetrics' policy says that using the service is agreement [16].
+- **For TILES:** what these apps ask, the Terms of Use and the Privacy Policy, as one empty tick box beside one button that works once it is ticked (owner, 2026-12-03 06:15 UTC+2: "use the requirements, that similar apps use only"). The age of 18 stays in the Terms of Use. The Beta's consent to use the answers stays its own box in the beginning questionnaire (Research 8).
 
-## 6. Notes kept along the way
+## 6. How a welcome, an invitation and a tour are written
+
+- **A welcome says what the product is and what it gives, briefly:** a high-level view of its value, so the person knows how they will benefit; no list of features [17][18].
+- **A title of five words or fewer**, and copy of about 140 characters or less for a welcome or an invitation [19][20].
+- **A friendly, conversational voice** that leads: "Let's show you around" is the common invitation; the tour can be ended and played again [20][21].
+- **Each tour step:** one idea, about 10 to 20 words, starting from what the person can do with the part, then a verb that says what to do; nothing they already know [21][22][23].
+- **Few steps:** long tours are skipped, so each step earns its place [23].
+- **Clarity first:** short help text is read only when every word serves it [24].
+
+Interface 12 applies these to the welcome, the invitation and the seventeen stops.
+
+## 7. Notes kept along the way
 
 - The study in [1] covers mobile apps and four products only; it is the strongest evidence found, from an independent research group, and the vendor guides [6][7] agree with its direction.
 - IdeaBuddy's first-login assistant is known only from a third-party guide, so it is kept as a note, not a pattern.
 - A welcome in TILES has to work with the Terms message: two messages in a row on the first visit is the most the first minute should hold.
 
-## 7. Sources
+## 8. Sources
 
 1. Nielsen Norman Group, "Mobile Tutorials: Wasted Effort or Efficient Onboarding?": https://www.nngroup.com/articles/mobile-tutorials/
 2. Nielsen Norman Group, "Mobile-App Onboarding: An Analysis of Components and Techniques": https://www.nngroup.com/articles/mobile-app-onboarding/
@@ -87,6 +99,14 @@ What an app asks a person to tick before they use it, and how.
 13. Information Commissioner's Office (UK), Age appropriate design code, "Age appropriate application": https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/3-age-appropriate-application/
 14. iubenda, "Quick guide to the 'Agree to the Terms and Conditions' checkbox" (vendor guide): https://www.iubenda.com/en/help/148839/-quick-guide-to-the-agree-to-the-terms-and-conditions-checkbox
 15. Elastic Path, "Account creation friction" (vendor view): https://www.elasticpath.com/blog/account-creation-friction ; Uxcel, "Add links to legal agreements": https://app.uxcel.com/lessons/ux-design-process-breakdown--signing-up-page-295/add-links-to-the-terms-of-use-and-privacy-policy-8530
-16. Upmetrics, Terms and Policies: https://upmetrics.co/terms-and-policies
+16. Upmetrics, Terms and Policies: https://upmetrics.co/terms-and-policies ; the sign-up pages of IdeaBuddy (https://app.ideabuddy.com/signup), Notion (https://www.notion.so/signup), Canva (https://www.canva.com/signup) and LivePlan (https://www.liveplan.com/signup), read 2026-12-03
+17. Appcues, "Onboarding UX: 10 patterns, best practices, and real examples" (vendor guide): https://www.appcues.com/blog/user-onboarding-guide
+18. Adobe Spectrum, "Writing for onboarding": https://spectrum.adobe.com/page/writing-for-onboarding
+19. SAP Fiori design guidelines, WalkMe UI toolkit (welcome titles of five words at most): https://www.sap.com/design-system/fiori-design-web/v1-148/foundations/writing-and-wording/walkme/walkme-toolkit-guidelines
+20. Kompassify, "Product tour modal examples" (vendor guide): https://kompassify.com/blog/product-tour-modal-examples
+21. PatternFly, UX writing, "Product tours": https://patternfly.org/ux-writing/product-tours
+22. Intuit Content Design, "Tooltips": https://contentdesign.intuit.com/product-and-ui/tooltips/ ; Produktly, "How to write great tooltip copy": https://produktly.com/guides/how-to-write-great-tooltip-copy
+23. Userpilot, "Tooltip best practices": https://userpilot.com/blog/tooltip-best-practices/ ; Whatfix, "What is a product tour?": https://whatfix.com/guided-tour
+24. Nielsen Norman Group, "The 3 C's of informational microcopy": https://www.nngroup.com/articles/3-cs-microcopy/
 
-Sources 11 to 13 are regulators; the others are legal and vendor guides. This section is research, not legal advice: the Terms and the age rule stay as the Terms of Use say.
+Sources 11 to 13 are regulators, and 18, 19, 21, 22 and 24 are design systems and research firms; the others are legal and vendor guides. This section is research, not legal advice: the Terms and the age rule stay as the Terms of Use say.
