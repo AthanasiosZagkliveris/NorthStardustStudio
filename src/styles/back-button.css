@@ -489,7 +489,11 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    side to the other, as a dialog's title; the first section band at once under it.) */
 @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
-    :root .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen) > .strategy-box-head:first-child {
+    /* (EVERY FLOATED CARD (owner, 2026-12-03 02:59 UTC+2: "All the floating should follow the same style ... some floating cards of the Identity and Brand system
+       do not have a coulered tint band at their top, title part"): the Registrations' and Expenses' cards, the Brand cards (Colours, Typography, Images) and the
+       Resources' and Partners' cards take the same band. layout check, "a floated card has its top title band".) */
+    :root .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child,
+    :root .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
 
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
@@ -560,6 +564,24 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     :root {
 
         --top-back-shift: calc(16px - var(--gap-12));
+
+    }
+
+}
+
+/* (A BRAND CARD'S TITLE BAND (owner, 2026-12-03 02:59 UTC+2: "All the floating should follow the same style"): a colour's, typeface's or image's card lays its
+   head's number, name and x on the card's own grid (the head is not a box of its own), so the band is the card's: from its top edge to 12px under the name
+   row (the card's padding, the name cell's height, the row gap), from one side to the other, over the card's own ground.) */
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    :root .floating-card-body .brand-style-card:has(> .strategy-box-head:first-child) {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-image: linear-gradient(var(--title-band), var(--title-band));
+        background-position: 0 0;
+        background-size: 100% calc(var(--card-padding) + var(--card-cell-height) + var(--space-field));
+        background-repeat: no-repeat;
 
     }
 

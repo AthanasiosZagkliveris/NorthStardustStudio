@@ -1159,6 +1159,15 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
+/* (THE NAME CENTRED IN ITS ROW (owner, 2026-12-03 02:47 UTC+2: "Why the names are not centered? I have asked it 5 times or more"): the card's 12px row gap
+   stood between the name's row and the first band, so the name had 12px over it and 24px under it before Roles' tinted band; the band follows the row, 12px
+   above and below the name. layout check, "a card's name stands in the middle of its row".) */
+.column-tile-content .founders-profile > .legal-entity-card {
+
+    row-gap: 0;
+
+}
+
 .column-tile-content .founders-profile .founder-band {
 
     margin-inline: calc(-1 * var(--card-padding));

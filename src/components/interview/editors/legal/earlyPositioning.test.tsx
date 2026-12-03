@@ -308,9 +308,10 @@ describe("LegalEntityEditor Early Positioning: the two columns and the order of 
         const names = (column: Element) => [...column.querySelectorAll("[role=radiogroup], [role=group]")].map(group => group.getAttribute("aria-label"));
         expect(names(left)).toEqual(["Seller & Buyer Relationship", "Buyer's Life-Stage", "Buyer's category (B2C)", "Buyer & End User relationship (B2C)", "End User's Life-Stage"]);
         expect(names(right)).toEqual(["Audience Specialisation & Scale", "Buyer's category (B2B)", "Buyer & End User relationship (B2B)", "Purpose"]);
-        // (A double rule between one group and the next in a column.)
-        expect(left.querySelectorAll(".business-capability-card-rule-double")).toHaveLength(1);
-        expect(right.querySelectorAll(".business-capability-card-rule-double")).toHaveLength(1);
+        // (One line between one group and the next in a column: the double rule stands only before a Section's band.)
+        expect(left.querySelectorAll(".legal-entity-group-rule")).toHaveLength(1);
+        expect(right.querySelectorAll(".legal-entity-group-rule")).toHaveLength(1);
+        expect(left.querySelectorAll(".business-capability-card-rule-double")).toHaveLength(0);
 
     });
 

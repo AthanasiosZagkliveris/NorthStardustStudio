@@ -1515,6 +1515,9 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
   --card-band-ink: hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink));
   --tint-row-band: color-mix(in srgb, var(--card-band-ink) 12%, transparent);
   --tint-box-title: color-mix(in srgb, var(--card-band-ink) 24%, transparent);
+  /* (A PART A CHOICE OPENS INSIDE A CARD -- a Resource's Status part -- its own step between a field band and a title band (owner, 2026-12-03: "Every colour tint
+     should exist for a reason, and define the app's style, and the part in a card"; layout rules section 8, "Every tint has a reason"): never the title's 24%.) */
+  --tint-part: color-mix(in srgb, var(--card-band-ink) 18%, transparent);
   /* THE COMPLETED BAND (owner, 2026-11-19 00:20 and 01:08 UTC+2): the bands' own saturation and lightness, a hue of its own -- 150, a green no page-3 card is drawn
      in (Foundation 1, "The band hues inside a card") -- at a band's strength. */
   --completed-band-hue: 150;

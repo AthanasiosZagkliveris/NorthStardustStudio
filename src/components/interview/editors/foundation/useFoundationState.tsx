@@ -371,7 +371,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
         /** The boxes of a column, a double rule between one box and the next (as between the Positioning card's groups). */
         const column = (list: DescriptionPart[]) => list.map((part, at) => (
             <Fragment key={part.id}>
-                {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />}
+                {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />}
                 {box(part)}
             </Fragment>
         ));

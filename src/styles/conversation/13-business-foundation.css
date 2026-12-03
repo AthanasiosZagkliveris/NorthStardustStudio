@@ -1598,10 +1598,11 @@
 
 /* WHAT A STATUS OPENS, ITS OWN STEP OF THE CARD'S HUE (owner, 2026-11-19 16:52 UTC+2, 3.2, and 19:44 UTC+2: the card's own hue, a step of its own, no new hue): the
    Status section of a Resource card (a Partner's or Supplier's Category, Group and Name, an Activity, a Rent's landlord, the further Status rows) takes the card's
-   stronger tint, the one a box's title band has (--tint-box-title, 24% of the card's ink), so it reads as its own section in the card's colour. */
+   part tint (--tint-part, 18% of the card's ink), so it reads as its own part in the card's colour -- a step of its own, not the title's 24% it had until
+   2026-12-03 ("Every colour tint should exist for a reason ... and the part in a card"; layout rules section 8, "Every tint has a reason"). */
 .legal-entity-org-section.legal-entity-org-section[data-section="status"]{
 
-    background:var(--tint-box-title);
+    background:var(--tint-part);
 
 }
 

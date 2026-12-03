@@ -1,4 +1,4 @@
-import { Children, ReactNode, useRef, useState } from "react";
+import { Children, ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import PopupPanel from "../../controls/PopupPanel.tsx";
 
@@ -215,7 +215,17 @@ export default function InfoNote({
     const [open, setOpen] = useState(false);
 
     const containerRef = useRef<HTMLSpanElement | null>(null);
-    const buttonRef = useRef<HTMLButtonElement | null>(null);
+    const buttonRef = useRef<HTMLElement | null>(null);
+    // (AN "i" IN A LOCKED CARD STILL OPENS (owner, 2026-12-03 04:30 UTC+2: "on phone, check the i how react on tapping, seems to have an error"): a done
+    // Activity's fields stand in a disabled fieldset (useCapabilitySections, `business-capability-frozen`), which disabled its "i" too -- a tap did nothing.
+    // There the "i" is drawn as a button of its own role, which no fieldset disables; the same look, the same keys.)
+    const [locked, setLocked] = useState(false);
+    useLayoutEffect(() => {
+        const inside = !!buttonRef.current?.closest("fieldset:disabled");
+        if (inside !== locked) {
+            setLocked(inside);
+        }
+    });
 
     // (Placed, drawn outside the boxes around its button, in the hue of the box it opens from, and closed by a press outside or Escape: PopupPanel.)
 
@@ -236,17 +246,40 @@ export default function InfoNote({
     return (
         <span className="info-note" ref={containerRef}>
 
-            <button
-                type="button"
-                className="info-note-button"
-                ref={buttonRef}
-                aria-label={label + ": what this means"}
-                aria-expanded={open}
-                aria-haspopup="dialog"
-                onClick={() => setOpen(current => !current)}
-            >
-                i
-            </button>
+            {locked
+                ? (
+                    <span
+                        role="button"
+                        tabIndex={0}
+                        className="info-note-button"
+                        ref={buttonRef}
+                        aria-label={label + ": what this means"}
+                        aria-expanded={open}
+                        aria-haspopup="dialog"
+                        onClick={() => setOpen(current => !current)}
+                        onKeyDown={event => {
+                            if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                setOpen(current => !current);
+                            }
+                        }}
+                    >
+                        i
+                    </span>
+                )
+                : (
+                    <button
+                        type="button"
+                        className="info-note-button"
+                        ref={element => { buttonRef.current = element; }}
+                        aria-label={label + ": what this means"}
+                        aria-expanded={open}
+                        aria-haspopup="dialog"
+                        onClick={() => setOpen(current => !current)}
+                    >
+                        i
+                    </button>
+                )}
 
             <PopupPanel open={open} onClose={(reason) => reason === "escape" ? close() : setOpen(false)} anchorRef={buttonRef} insideRefs={[containerRef]} className={"info-note-panel" + (size === "wide" ? " info-note-panel-wide" : size === "double" ? " info-note-panel-double" : "")} ariaLabel={label} focusOnOpen>
                     {/* The lead: what the question asks, plain text over the list (`lead`). */}

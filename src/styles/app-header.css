@@ -756,3 +756,11 @@ body:has(.app-brand-mark-end[data-square]) {
     }
 
 }
+
+/* (THE PAGE'S TITLE CLEAR OF THE ARROW BESIDE THE SYSTEM'S NAME (owner, 2026-12-03 02:54 UTC+2: the arrow moved next to the System's name, before the page's
+   title; InterviewHeader): the arrow hangs into its own margin as drawn, so the dash or, on a phone, the page's title stands 8px after it.) */
+.interview-header h1 > :not(.interview-header-system, .interview-header-page-title) + .interview-header-page-title {
+
+    margin-inline-start: var(--gap-8);
+
+}
