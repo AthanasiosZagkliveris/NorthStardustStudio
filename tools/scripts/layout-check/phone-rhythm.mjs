@@ -672,8 +672,10 @@ export async function checkPhoneRhythm(page, base, example) {
             failures.push({ page: where, width: 412, height: 915, ...failure });
         }
         // 12. A list opened in place stays open while the layer scrolls (2026-12-03: "If I maximise the journey, and scroll down, then the journey folds back!").
-        const listArrow = phone.locator(".section-tile-dialog .label-arrow[aria-expanded=\"false\"]:not([aria-controls]), .floating-card-body .label-arrow[aria-expanded=\"false\"]:not([aria-controls])").last();
-        if (await listArrow.count() && await listArrow.isVisible()) {
+        // Held as a handle: once opened, the arrow no longer matches the [aria-expanded="false"] selector.
+        const listLocator = phone.locator(".section-tile-dialog .label-arrow[aria-expanded=\"false\"]:not([aria-controls]), .floating-card-body .label-arrow[aria-expanded=\"false\"]:not([aria-controls])").last();
+        const listArrow = await listLocator.count() && await listLocator.isVisible() ? await listLocator.elementHandle() : null;
+        if (listArrow) {
             await listArrow.scrollIntoViewIfNeeded();
             await listArrow.evaluate(node => node.click());
             await phone.waitForTimeout(300);
