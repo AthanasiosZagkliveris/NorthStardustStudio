@@ -77,10 +77,12 @@ export default function AppFooter({
         }
         const fit = () => {
             const back = node.querySelector<HTMLElement>(".back-button");
+            node.classList.remove("workspace-footer-back-short");
+            // (No Back in the footer -- a phone upright keeps it in the title's row --: no mark either. It stayed from a first measure taken before the Back
+            // moved, on some runs and not others, and the screen comparison saw the footer differ.)
             if (!back) {
                 return;
             }
-            node.classList.remove("workspace-footer-back-short");
             const rect = back.getBoundingClientRect();
             const obstacles = Array.from(document.querySelectorAll<HTMLElement>(BACK_OBSTACLES))
                 .filter(element => !element.contains(back))
