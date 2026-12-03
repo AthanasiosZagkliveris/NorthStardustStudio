@@ -79,8 +79,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         );
     };
     /** THE SKILLS BAND of Capacity & Delivery: LC1's ticks, each ticked one's cover beside it; Other as a numbered list; one shared Notes. */
-    const skillsBand = () => (
-        <div className="delivery-capacity delivery-skills">
+    const skillsBand = () => [
+        <div className="delivery-capacity delivery-skills" key="skills">
             <BusinessField label="Which skills does the business still need?" info={SKILLS_HELP}>
                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label="Which skills does the business still need?">
                     {SKILLS.map(skill => {
@@ -108,11 +108,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     </>
                 )}
             </BusinessField>
-            <BusinessField label="Notes">
-                <NotesField ariaLabel="Skills notes" disabled={disabled} value={skills.notes} onChange={(next) => saveSkills({ skillsNotes: next })} />
-            </BusinessField>
-        </div>
-    );
+        </div>,
+        // (The Notes a band of their own, the next tint in the run.)
+        <BusinessField label="Notes" key="notes">
+            <NotesField ariaLabel="Skills notes" disabled={disabled} value={skills.notes} onChange={(next) => saveSkills({ skillsNotes: next })} />
+        </BusinessField>
+    ];
 
     /**
      * A NEW CARD FROM AN ACTIVITY'S TEAM (owner, 2026-11-16 20:22: "+ New Card"): a blank Staff (the place's Human Resources group), Partner or Supplier card,
@@ -1384,7 +1385,9 @@ batches && (
                         />
                     )}
 
-                <DialogSectionBand title="Capacity">
+                {/* (EACH PART ITS OWN BAND (owner, 2026-12-02, his phone's Capacity & Delivery: one untinted block under CAPACITY; layout rules, section 8, "One band
+                    pattern": tints alternate field by field): the capacity and its breakdown, each founder's month, each person's hours, the busy times. */}
+                <DialogSectionBand title="Capacity" fields>
                 <div className="delivery-capacity">
                     <p className="delivery-capacity-line">
                         <InfoText
@@ -1404,6 +1407,7 @@ batches && (
                             ))}
                         </ul>
                     )}
+                </div>
                     {/* EACH FOUNDER'S MONTH, as a budget: what they have,
                         what each Offering takes at the expected sales,
                         and what is left. On this page, before
@@ -1540,11 +1544,10 @@ batches && (
                             </p>
                         );
                     })()}
-                </div>
 
                 </DialogSectionBand>
 
-                <DialogSectionBand title="Skills">{skillsBand()}</DialogSectionBand>
+                <DialogSectionBand title="Skills" fields>{skillsBand()}</DialogSectionBand>
 
 
             </>

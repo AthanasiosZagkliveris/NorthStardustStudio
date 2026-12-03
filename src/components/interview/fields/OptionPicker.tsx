@@ -5,6 +5,7 @@ import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
 import { useFloatingPanel } from "../../../hooks/useFloatingPanel.ts";
 
 import { consumeKey } from "./consumeKey.ts";
+import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
 
 /** The standard control widths (global.css), smallest first. */
 const CONTROL_STEPS = ["s", "m", "l"] as const;
@@ -301,7 +302,9 @@ export default function OptionPicker({
         };
 
         measure();
-        document.fonts?.ready.then(measure);
+        if (!fontsSettled()) {
+            void fontsReady().then(measure);
+        }
 
         return () => { live = false; };
 

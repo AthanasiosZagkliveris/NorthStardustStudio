@@ -1418,6 +1418,37 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
 }
 
+/* (A LINE BETWEEN A SUBCHANNEL'S PARTS ON AN UPRIGHT PHONE (owner, 2026-12-02, his phone's Discover: lines drawn under Pinterest, under its Offerings and under
+   "Actions"): the subchannel's name, its Offerings and its Actions each stand over the band's 1px line, as its actions already stand one over the next; 6px
+   on either side of each line. checkPhoneRhythm, "a journey record's parts stand over a line".) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr > :is(td[data-col="offerings"], td[data-col="actions"]) {
+
+        margin-top: var(--space-label);
+        padding-top: var(--space-label) !important;
+
+        border-top: 1px solid var(--band-divider) !important;
+
+    }
+
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="actions"]::before {
+
+        padding-bottom: var(--space-label);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+    /* (The first action as far under the line as each next action under its own.) */
+    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="actions"] > .channel-resource-list {
+
+        margin-top: 0;
+
+    }
+
+}
+
 /* (A RELATIONSHIP TYPE'S STAGES ON AN UPRIGHT PHONE (round 9 audit: the Journey Stage | Goals | Approach rows ran 30px past the screen and the Approach broke a
    word a line): each row's stage at the left and its goals at the right, the approach under them the row's whole width; the heads' row the same.) */
 @media (max-width: 600px) and (orientation: portrait) {
@@ -1465,9 +1496,28 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     }
 
+    /* (THE STAGE'S NAME 12px UNDER ITS LINE (owner, 2026-12-02, his phone's relationship card: "The gaps!" -- Discover and Evaluation stood 26px under their
+       lines): on a phone the stage's name heads its own row, so the desktop table's cell centring (its padding over the name) and the fold arrow's press height
+       are not kept over it. checkPhoneRhythm, "a band's content stands 12px under its top".) */
     :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-head {
 
         grid-row: 1;
+
+        padding-top: 0;
+
+    }
+
+    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-head :is(.business-foundation-field, .business-foundation-label-info, .field-label) {
+
+        height: auto;
+        min-height: 0;
+
+    }
+
+    /* (The fold arrow's press area overhangs the name's line, as a label arrow's does beside its words (label-arrow.css), rather than setting its height.) */
+    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-head .label-arrow {
+
+        margin-block: calc((var(--font-body) * var(--field-line) - var(--label-arrow-hit)) / 2);
 
     }
 
@@ -1790,6 +1840,33 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         height: 1px;
 
         background: var(--band-divider);
+
+    }
+
+}
+
+/* (AN ACTION'S NUMBER ON ITS WORDS' FIRST LINE (owner, 2026-12-02 21:08 UTC+2, the preview on his phone, a Journey stage's table: "Fix the labels' text"): an action
+   with a link beside it stood its words on the link symbol's baseline, lower than its "1." by up to 8px; the words, the "#" and the symbols stand from the row's
+   top, so the number and the first line share one line. phone-rhythm.mjs, "a list's number on its words' first line".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root :is(.section-tile-overlay, .floating-card-host) table.capability-overview-table[data-record] .stage-record-action,
+    :root .stage-record-action {
+
+        align-items: start;
+
+    }
+
+}
+
+/* (A STAGE'S TABLE ON ITS TITLE BAND'S FOOT (owner, 2026-12-02 21:15 UTC+2, the preview on his phone, Discover: "Why is there this gap?"): the card's 12px field
+   gap stood as a strip of ground between the title band and the first channel's band; the first band starts on the title band's foot, as every card's first
+   section (layout rules, "the first section band on the title band's foot"). phone-rhythm.mjs, "the first band on the title band's foot".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head + .capability-overview-table[data-bare] {
+
+        margin-top: calc(-1 * var(--space-field));
 
     }
 

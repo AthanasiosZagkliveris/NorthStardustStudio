@@ -113,7 +113,7 @@ What every screen shares, from the shared components (1) to the smallest text: t
 | [design/interface/09-help-texts.md](design/interface/09-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-11-26 |
 | [design/interface/10-help-texts-guide.md](design/interface/10-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-11-28 |
 | [design/interface/11-symbols.md](design/interface/11-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-11-28 |
-| [design/interface/12-first-visit-tour.md](design/interface/12-first-visit-tour.md) | proposal | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-02 |
+| [design/interface/12-first-visit-tour.md](design/interface/12-first-visit-tour.md) | proposal | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-03 |
 
 ## 7. The research and the sources (`design/research/`, Research 1 to 18)
 
@@ -138,7 +138,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/15-currencies.md](design/research/15-currencies.md) | research | Currencies: how similar apps handle them (one currency for the plan), the practice most used, how the country of registration sets the currency in the six countries, how a cost paid in another currency fits, and the recommendation to remove the currency field and its list, with the symbol next to each amount. | 2026-11-30 |
 | [design/research/16-business-planning-apps-compared.md](design/research/16-business-planning-apps-compared.md) | research | Business planning apps compared: what an app that turns an idea into a plan needs, what LivePlan, Upmetrics, IdeaBuddy and the others contain and how they look and speak, TILES compared, the list of what we share, our advantages and what is missing, and a matrix of effort against value. | 2026-12-01 |
 | [design/research/17-help-and-data-pages.md](design/research/17-help-and-data-pages.md) | research | The help page and the data page: how apps present their help and how they keep people's data, what TILES and the website have, and what is left to design and build (Research 16, M10 and M14). | 2026-12-01 |
-| [design/research/18-welcoming-new-users.md](design/research/18-welcoming-new-users.md) | research | Welcoming new users: what the research says about first-visit tours and help, what the planning apps do, what TILES has, and a welcome for TILES (Research 16, M2). | 2026-12-02 |
+| [design/research/18-welcoming-new-users.md](design/research/18-welcoming-new-users.md) | research | Welcoming new users: what the research says about first-visit tours and help, what the planning apps do, what TILES has, and a welcome for TILES (Research 16, M2). | 2026-12-03 |
 | [design/research/19-app-tour-videos.md](design/research/19-app-tour-videos.md) | research | App tour videos: how long they last, how fast people read, picture quality, captions, how other apps' tours look, the two TILES preview videos compared, and what was changed in them (Interface 12). | 2026-12-03 |
 
 ## 8. The library (`design/library/`, Library 1 to 7)
@@ -161,7 +161,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-02 |
+| [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-03 |
 | [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-02 |
 | [design/records/03-catalogue-record.md](design/records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-11-21 |
 | [design/records/04-structure-tables.md](design/records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-02 |

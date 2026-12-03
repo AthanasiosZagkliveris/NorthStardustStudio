@@ -8,7 +8,7 @@ import InfoNote, { type InfoPoint } from "../fields/InfoNote.tsx";
  * the Founders & Ownership's founder Profiles (owner, 2026-11-09). Its "i", where it has one, stands beside its title (the Strategic Period's Themes; owner,
  * 2026-11-10: "move the i from the Add Card, next to the THEMES").
  */
-export default function DialogSectionBand({ title, tiles = false, info, infoSize, children }: { title: string; tiles?: boolean; info?: InfoPoint[]; infoSize?: "standard" | "wide" | "double"; children: ReactNode }) {
+export default function DialogSectionBand({ title, tiles = false, fields = false, info, infoSize, children }: { title: string; tiles?: boolean; fields?: boolean; info?: InfoPoint[]; infoSize?: "standard" | "wide" | "double"; children: ReactNode }) {
     // (TITLES ONLY OVER WHAT THEY TITLE (owner, 2026-11-19 22:48 UTC+2: "Titles - only when they have been defined, or already exist."): a section with nothing in it
     // draws no title and no band.)
     if (Children.toArray(children).length === 0) {
@@ -25,9 +25,14 @@ export default function DialogSectionBand({ title, tiles = false, info, infoSize
                             {info && info.length > 0 && <InfoNote label={title} points={info} fullList size={infoSize} />}
                         </span>
                     </div>
-                    <div className={"legal-entity-org-section" + (tiles ? " business-profiles-band" : "")}>
-                        {children}
-                    </div>
+                    {/* (`fields`: each part its own band, the tints alternating band by band (orderBands) -- the layout rules' one band pattern, section 8.) */}
+                    {fields
+                        ? Children.toArray(children).map((child, at) => <div className="legal-entity-org-section" key={at}>{child}</div>)
+                        : (
+                            <div className={"legal-entity-org-section" + (tiles ? " business-profiles-band" : "")}>
+                                {children}
+                            </div>
+                        )}
                 </div>
             </div>
         </div>

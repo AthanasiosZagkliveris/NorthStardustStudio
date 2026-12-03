@@ -1,5 +1,6 @@
 import { ComponentProps, Fragment, MouseEvent as ReactMouseEvent, ReactNode, RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import AddButton from "../../controls/AddButton.tsx";
+import { fontsReady } from "../../../hooks/fontsReady.ts";
 import { type TileLink, type ItemMark } from "./SectionTileTypes.ts";
 import { PAGE_STATUS_WORDS } from "../../../framework/engine/status/PageStatus";
 import { incompleteTitle, TILE_DIVIDER, drawnTitle, plainTitle, brokenLines, boldWords, scaleOrigin } from "./SectionTileGeometry.tsx";
@@ -44,6 +45,74 @@ export function writeIfChanged(element: HTMLElement, property: string, value: st
         element.style.setProperty(property, value);
     }
 }
+/**
+ * WHAT THE LISTS OF A PAGE OR DIALOG SAY, READ ONCE A FRAME (owner, 2026-12-02 21:26 UTC+2: "the app seems to lag, when click on, or be in the inventory"): each
+ * list reads what every other list of its page or dialog says -- the spacing it allows, whether it is short of room, whether it is shown -- to know whether it
+ * must measure again; the Inventory's seventy lists, each reading the seventy at each measure, asked some ten thousand questions as it opened. The answer is
+ * kept until a list's word changes, or the frame ends.
+ */
+/**
+ * THE TITLES MEASURED AGAIN TOGETHER (owner, 2026-12-02 21:26 UTC+2: "the app seems to lag, when click on, or be in the inventory"). Once the type's fonts are
+ * known loaded, every title of a page or a card measures itself again, its lists now in place; each, measuring and then writing, made the browser lay the whole
+ * page out again before the next could read -- seventy times as the Inventory opened. They measure one after another and write after the last has read: the
+ * same values, the page laid out once.
+ */
+let titleWrites: (() => void)[] | null = null;
+const titlesToMeasure = new Set<() => void>();
+function measureTitleAgain(apply: () => void): () => void {
+    titlesToMeasure.add(apply);
+    if (titlesToMeasure.size === 1) {
+        void fontsReady().then(() => {
+            const titles = [...titlesToMeasure];
+            titlesToMeasure.clear();
+            titleWrites = [];
+            try {
+                titles.forEach(each => each());
+            } finally {
+                const writes = titleWrites;
+                titleWrites = null;
+                writes.forEach(write => write());
+            }
+        });
+    }
+    return () => titlesToMeasure.delete(apply);
+}
+function writeTitle(write: () => void): void {
+    if (titleWrites) {
+        titleWrites.push(write);
+    } else {
+        write();
+    }
+}
+
+let scopeVersion = 0;
+const scopeSaying = new WeakMap<Element, { version: number; frame: number | null; says: string }>();
+function scopeChanged(): void {
+    scopeVersion += 1;
+}
+function scopeSaid(scope: Element): string {
+    // (The frame's time: one value for all the work of a frame, a new one at the next.)
+    const frame = typeof document !== "undefined" && document.timeline ? Number(document.timeline.currentTime ?? NaN) : NaN;
+    const kept = scopeSaying.get(scope);
+    if (kept && kept.version === scopeVersion && kept.frame === frame && !Number.isNaN(frame)) {
+        return kept.says;
+    }
+    const says = Array.from(scope.querySelectorAll<HTMLElement>(".section-tile-list")).map(other => (other.getAttribute("data-air-allows") ?? "") + (other.hasAttribute("data-room-short") ? "s" : "") + (other.getClientRects().length > 0 ? "" : "h")).join(",");
+    scopeSaying.set(scope, { version: scopeVersion, frame, says });
+    return says;
+}
+/**
+ * EACH TILE'S TITLE, MEASURED AGAIN WHEN ITS LIST CHANGES ITS PLACE (owner, 2026-12-03 02:53 UTC+2: "When I click on the Business tile ... I think still can spot a
+ * flicker"). A list that finds no room puts its title on the tile's middle; the title, measured a moment before, drew its band to its old place for one frame and
+ * then grew it. The list now asks its own tile's title to measure again at once, before the page is drawn.
+ */
+const titleMeasures = new WeakMap<HTMLElement, () => void>();
+function measureTitleIn(slot: HTMLElement): void {
+    const tile = slot.querySelector<HTMLElement>(":scope > .section-tile");
+    const measure = tile ? titleMeasures.get(tile) : undefined;
+    measure?.();
+}
+
 export function announceTitlesUnified(): void {
     if (typeof window === "undefined" || unifyFrame !== 0) {
         return;
@@ -196,6 +265,41 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         // frames later, the fonts, the page's titles taking one size, its tile resized), every time on the same inputs. Where they are the same as at the last
         // measure, the last answer stands and the title is not touched.)
         let measured: { key: string; needs: boolean } | null = null;
+        // (The band alone, measured again where the title has moved -- titleMeasures --, or with the rest of the title, its list's lift written with it.)
+        const drawBand = (writeLift?: () => void) => {
+            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top till the
+            // end of the title"; "The last change is a general change"): from the tile's top to the title's line, the tile's whole width -- 01-tiles-and-dialog.css.)
+            {
+                const tileBox = tile.getBoundingClientRect();
+                const scale = tile.offsetHeight > 0 ? tileBox.height / tile.offsetHeight : 1;
+                // (The band covers the title's words alone: a symbol under them stands on the tile's body -- owner, 2026-11-30 16:48 UTC+2, round 14, "The bands should cover only the titles".)
+                const words = node.querySelector<HTMLElement>(":scope > .section-tile-title-named");
+                const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
+                const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
+                // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
+                const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
+                const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
+                // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
+                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
+                // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
+                // (The Roadmap's diagram tile holds nothing but its title on every screen: it is one colour whatever its shape -- on an upright phone it stands beside
+                // Start and End, less than twice as wide as tall, and its band covered two thirds of it over an empty strip; owner, 2026-12-01 18:58 UTC+2, round 23.)
+                const alone = (tile.classList.contains("section-tile-diagram") || tile.offsetWidth >= 2 * tile.offsetHeight) && own * 2 >= tile.offsetHeight;
+                // (Written once every title measuring with it has read: measureTitleAgain.)
+                writeTitle(() => {
+                    if (tile.dataset.ownBand !== String(own)) {
+                        tile.dataset.ownBand = String(own);
+                    }
+                    writeLift?.();
+                    if (tile.hasAttribute("data-title-alone") !== alone) {
+                        tile.toggleAttribute("data-title-alone", alone);
+                    }
+                    writeIfChanged(tile, "--tile-title-band", own + shift + "px");
+                    askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
+                });
+            }
+
+        };
         const apply = () => {
             const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
             const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
@@ -318,11 +422,14 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     lift = String(Math.round((parseFloat(standing) + extra) * 10) / 10) + "px";
                 }
             }
-            for (const target of [tile, slot]) {
-                if (target && target.style.getPropertyValue("--tile-lift") !== lift) {
-                    target.style.setProperty("--tile-lift", lift);
+            // (Written after the band is read, below: the lift moves the list alone, and a value written before a read makes the browser lay the page out again.)
+            const writeLift = () => {
+                for (const target of [tile, slot]) {
+                    if (target && target.style.getPropertyValue("--tile-lift") !== lift) {
+                        target.style.setProperty("--tile-lift", lift);
+                    }
                 }
-            }
+            };
             // (A DIALOG'S TITLES AS THEIR SYMBOLS WHERE THEY DO NOT FIT (owner, 2026-11-24 10:12 UTC+2, the Resources dialog at 1366 x 640: "the used could read only 4
             // letters. Here, place 2 columns, instead of 3, and also replace their titles with their symbols and add tooltips"): a title with a symbol measures its
             // words against a third of the dialog's grid -- three across --; where one does not fit, the dialog takes two across and every such title shows its
@@ -392,30 +499,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     tile.removeAttribute("data-tip-named");
                 }
             }
-            // (THE TITLE'S BAND (owner, 2026-11-30 07:54 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and for top till the
-            // end of the title"; "The last change is a general change"): from the tile's top to the title's line, the tile's whole width -- 01-tiles-and-dialog.css.)
-            {
-                const tileBox = tile.getBoundingClientRect();
-                const scale = tile.offsetHeight > 0 ? tileBox.height / tile.offsetHeight : 1;
-                // (The band covers the title's words alone: a symbol under them stands on the tile's body -- owner, 2026-11-30 16:48 UTC+2, round 14, "The bands should cover only the titles".)
-                const words = node.querySelector<HTMLElement>(":scope > .section-tile-title-named");
-                const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
-                const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
-                // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
-                const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
-                const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
-                if (tile.dataset.ownBand !== String(own)) {
-                    tile.dataset.ownBand = String(own);
-                }
-                // (A TILE THAT IS ITS TITLE ALONE -- the Roadmap, Inventory, Completed: its band would be most of it -- stays one colour, no band and no line (owner,
-                // 2026-11-30 20:31 UTC+2, round 15: "should have a single colour, without any dividing line. As they were before"). A bar, at least twice as wide as it is tall: a
-                // square tile of a phone that shows its title alone keeps its band -- round 16, "the single line titles have no colour band!".)
-                // (The Roadmap's diagram tile holds nothing but its title on every screen: it is one colour whatever its shape -- on an upright phone it stands beside
-                // Start and End, less than twice as wide as tall, and its band covered two thirds of it over an empty strip; owner, 2026-12-01 18:58 UTC+2, round 23.)
-                tile.toggleAttribute("data-title-alone", (tile.classList.contains("section-tile-diagram") || tile.offsetWidth >= 2 * tile.offsetHeight) && own * 2 >= tile.offsetHeight);
-                writeIfChanged(tile, "--tile-title-band", own + shift + "px");
-                askTitleRows(tile.closest<HTMLElement>(".section-tiles"));
-            }
+            drawBand(writeLift);
 
             // (A title with a forced break says itself on one line: a space where its lines meet.)
             const said = [...node.childNodes].map(part => part.nodeName === "BR" ? " " : part.textContent ?? "").join("");
@@ -427,6 +511,8 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             }
         };
         drawn.current = { signature: "", apply };
+        const bandAgain = () => drawBand();
+        titleMeasures.set(tile, bandAgain);
         apply();
         // (And once more when the page has settled -- its lists centred and lined up a frame later --, so the lift is measured on the layout that stays: the dev
         // server and the built app, which finish loading at different moments, end on one value (owner, 2026-11-30: "update between the server dev and built app").)
@@ -437,11 +523,16 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         pictures.forEach(picture => picture.addEventListener("load", apply));
         // (And when the type's own font has loaded: its words are wider than the fallback's and may take a line more.)
         let live = true;
-        void document.fonts?.ready.then(() => { if (live) apply(); });
+        // (Every title of the page together: measureTitleAgain.)
+        const unasked = measureTitleAgain(() => { if (live) apply(); });
         document.fonts?.addEventListener?.("loadingdone", apply);
         window.addEventListener("tile-titles-unified", apply);
         const forget = () => {
             live = false;
+            unasked();
+            if (titleMeasures.get(tile) === bandAgain) {
+                titleMeasures.delete(tile);
+            }
             window.cancelAnimationFrame(settle);
             drawn.current = null;
             window.removeEventListener("tile-titles-unified", apply);
@@ -518,17 +609,22 @@ function alignTitleRows(grid: HTMLElement) {
         const title = tile.querySelector<HTMLElement>(":scope > .section-tile-title");
         const foot = title ? title.getBoundingClientRect().bottom : tile.getBoundingClientRect().top;
         const scale = tile.offsetHeight > 0 ? tile.getBoundingClientRect().height / tile.offsetHeight : 1;
+        // (The cheapest questions first -- a part with parts of its own, inside the title, not drawn, above the title's foot --, its style asked last, of what is left:
+        // the same parts, read in a fraction of the time -- owner, 2026-12-03, "Tapping and working on the inventory, seem to lag".)
         const tops = [...(tile.parentElement as HTMLElement).querySelectorAll<HTMLElement>("*")].filter(part => {
-            if (part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0 || getComputedStyle(part).visibility === "hidden") {
+            if (part.children.length > 0 || part.closest(".section-tile-title, .plus-box, .section-tile-add") || part.getClientRects().length === 0) {
                 return false;
             }
             const box = part.getBoundingClientRect();
-            return box.width > 0 && box.height > 0 && box.top >= foot - 1 && part.children.length === 0;
+            return box.width > 0 && box.height > 0 && box.top >= foot - 1 && getComputedStyle(part).visibility !== "hidden";
         // (Less the push already given, which moved the list down with the title: measured where it stands unpushed, a pass never reads its own push as room and
         // swaps to the moved title over an unmoved list -- the layout check at 1920 wide, the Identity page's tiles, round 24.)
         }).map(part => (part.getBoundingClientRect().top - tile.getBoundingClientRect().top) / (scale || 1) - (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0));
         return tops.length > 0 ? Math.min(...tops) : Infinity;
     };
+    // (EVERY ROW READ, THEN EVERY ROW WRITTEN (owner, 2026-12-03, the Inventory's lag): a row's writes move nothing in another row, and a write before the next
+    // row's reads made the browser lay the page out again for each row.)
+    const writes: (() => void)[] = [];
     for (const row of rows.values()) {
         // (A row's titles end on one line, and its bands with them, wherever that leaves the content under every title its 12px (owner, 2026-12-01 18:58 UTC+2,
         // round 23, "Check also the other tiles": a one-line Theme's band stood shorter than its two-line neighbour's over lists on one line). Where a longer band
@@ -542,7 +638,7 @@ function alignTitleRows(grid: HTMLElement) {
         // list keeps its 12px under its band (owner, 2026-12-01 21:42 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"; a one-line
         // supplier's band stood shorter than its two-line neighbour's).)
         const pushed = !aligned && tops.every(top => Number.isFinite(top));
-        for (const tile of row) {
+        writes.push(() => row.forEach(tile => {
             // (A push moves the title's foot, from which the list's lift is measured: where it changes, the titles measure again, so a list never keeps the lift of
             // the row before -- the layout check, a page opened at 1280 then drawn at 1920, Revenue Streams' list 1px under its band; round 24.)
             const push = (pushed ? shift(tile) : 0) + "px";
@@ -552,8 +648,9 @@ function alignTitleRows(grid: HTMLElement) {
             writeIfChanged(tile, "--tile-title-shift", (aligned ? shift(tile) : 0) + "px");
             writeIfChanged(tile, "--tile-title-push", push);
             writeIfChanged(tile, "--tile-title-band", (aligned || pushed ? highest : Number(tile.dataset.ownBand) || 0) + "px");
-        }
+        }));
     }
+    writes.forEach(write => write());
 }
 function askTitleRows(grid: HTMLElement | null | undefined) {
     if (!grid || typeof window === "undefined") {
@@ -716,6 +813,8 @@ export function TileList({
             const centre = Math.round(Math.max((box.top + box.bottom) / 2 - line, box.top + 12 - words.top)) + "px";
             if (slot.style.getPropertyValue("--title-centre") !== centre) {
                 slot.style.setProperty("--title-centre", centre);
+                // (The title moved: its band follows it at once -- titleMeasures.)
+                measureTitleIn(slot);
             }
         };
         // (ONE RULE FOR EVERY TILE OF A SCREEN (owner, 2026-11-24 10:12 UTC+2: "cannot have in the same screen size, some cells only with their titles, others with a
@@ -730,6 +829,7 @@ export function TileList({
             const short = noRoom || (node.hasAttribute("data-symbols") && Number(node.getAttribute("data-symbol-rows") ?? "3") < 3);
             if (node.hasAttribute("data-room-short") !== short) {
                 node.toggleAttribute("data-room-short", short);
+                scopeChanged();
                 announceTitlesUnified();
             }
             const scope = scopeOfList(node);
@@ -770,10 +870,12 @@ export function TileList({
             oneRule();
             if (node.hasAttribute("data-no-room") !== noRoom) {
                 node.toggleAttribute("data-no-room", noRoom);
+                scopeChanged();
             }
             const slot = layer ? node.closest<HTMLElement>(".section-tile-slot") : null;
             if (slot && slot.hasAttribute("data-list-no-room") !== noRoom) {
                 slot.toggleAttribute("data-list-no-room", noRoom);
+                measureTitleIn(slot);
             }
             if (slot && !noRoom && slot.style.getPropertyValue("--title-centre") !== "") {
                 slot.style.removeProperty("--title-centre");
@@ -954,6 +1056,7 @@ export function TileList({
                 const before = node.getAttribute("data-air-allows");
                 node.setAttribute("data-air-allows", String(allows));
                 if (before !== String(allows)) {
+                    scopeChanged();
                     announceTitlesUnified();
                 }
                 const scopeOf = (list: Element) => list.closest(".section-tile-dialog, .conversation-card, .capability-tiles");
@@ -990,8 +1093,11 @@ export function TileList({
         // dialog say (one spacing, the title alone) -- is read after each measure; where it is the same when asked again, the list is left as it stands.)
         const scopeSays = () => {
             const scope = scopeOfList(node);
-            return scope ? Array.from(scope.querySelectorAll<HTMLElement>(".section-tile-list")).map(other => (other.getAttribute("data-air-allows") ?? "") + (other.hasAttribute("data-room-short") ? "s" : "") + (other.getClientRects().length > 0 ? "" : "h")).join(",") : "";
+            return scope ? scopeSaid(scope) : "";
         };
+        // (What the other lists say counts only for a list that takes part in its screen's one spacing and one rule -- a list in a tile's links layer, on its
+        // midline; a card tile's list, as the Inventory's seventy, takes part in neither.)
+        const joined = !!layer && centresOnMidline(node);
         const inputs = () => [
             layer ? getComputedStyle(layer).gridTemplateRows : node.parentElement?.clientHeight ?? 0,
             layer?.clientWidth ?? 0,
@@ -999,9 +1105,10 @@ export function TileList({
             getComputedStyle(node).marginTop,
             node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile")?.clientHeight ?? 0,
             node.getClientRects().length,
-            scopeSays()
+            joined ? scopeSays() : ""
         ].join("|");
         let measuredOn = "";
+        scopeChanged();
         const measure = () => {
             if (inputs() === measuredOn) {
                 return;
@@ -1033,6 +1140,7 @@ export function TileList({
         const again = () => window.requestAnimationFrame(measure);
         window.addEventListener("tile-titles-unified", again);
         return () => {
+            scopeChanged();
             observer.disconnect();
             window.removeEventListener("tile-titles-unified", again);
         };

@@ -199,6 +199,7 @@ export default function SectionTiles({
                     hug.style.marginInline = "";
                     box.closest(".conversation-card")?.querySelectorAll<HTMLElement>("[data-hug-pair]").forEach(row => {
                         row.style.gridTemplateColumns = "";
+                        row.style.justifyContent = "";
                         row.removeAttribute("data-hug-pair");
                     });
                 }
@@ -237,7 +238,8 @@ export default function SectionTiles({
                     if (pair) {
                         hug.style.setProperty("width", both + "px", "important");
                         hug.style.maxWidth = "100%";
-                        hug.style.marginInline = "0 auto";
+                        // (Centred in its row: "align them in the center", 2026-12-02.)
+                        hug.style.marginInline = "auto";
                     } else {
                         // (The grid that holds both chapters: its two columns take the chapters' width, and a third takes what is left, so what spans the row -- the
                         // Inventory and Completed row -- stays where it stood.)
@@ -259,7 +261,10 @@ export default function SectionTiles({
                         if (row && getComputedStyle(row).display === "grid") {
                             const one = Math.ceil(2 * side + 12 + round + around);
                             row.setAttribute("data-hug-pair", "");
-                            row.style.gridTemplateColumns = one + "px " + one + "px minmax(0, 1fr)";
+                            // (THE TWO CHAPTERS ON THE PAGE'S MIDDLE (owner, 2026-12-02 21:49 UTC+2, a laptop's Identity System: "align them in the center"): the two
+                            // columns alone, centred in the row under the title; the Inventory and Completed row spans them.)
+                            row.style.gridTemplateColumns = one + "px " + one + "px";
+                            row.style.justifyContent = "center";
                         }
                     }
                 }

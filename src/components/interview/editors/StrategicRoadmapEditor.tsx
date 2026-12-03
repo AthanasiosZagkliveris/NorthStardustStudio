@@ -169,6 +169,50 @@ function pinBarNames(roadmap: HTMLElement) {
 }
 
 /**
+ * A BAR'S NAME WHOLE BESIDE IT WHERE THE BAR IS TOO SHORT FOR IT (owner, 2026-12-02, his phone's Roadmap held sideways: "1. Clos...", "2. Publish s..."): a bar
+ * whose name does not fit is marked `data-name-out` -- "after" where its row has the room to its right, "before" where it has it to its left -- and on a phone
+ * (08-strategy-roadmap.css) the name stands whole beside the bar, in the bar's ink. Measured in the layout's own frame (offsets), so a Roadmap turned sideways
+ * reads the same. Elsewhere the mark is not drawn and the ellipsis stays. Checked by checkRoadmapSideways (phone-rhythm.mjs).
+ */
+function placeBarNames(roadmap: HTMLElement) {
+
+    roadmap.querySelectorAll<HTMLElement>(".roadmap-bar").forEach(bar => {
+
+        const label = bar.querySelector<HTMLElement>(".roadmap-bar-label");
+        const row = bar.offsetParent as HTMLElement | null;
+
+        if (!label || !row) {
+            return;
+        }
+
+        bar.removeAttribute("data-name-out");
+
+        const natural = label.scrollWidth;
+
+        if (natural <= label.clientWidth + 1) {
+            return;
+        }
+
+        const after = row.clientWidth - (bar.offsetLeft + bar.offsetWidth);
+        // (The Theme's names stand at the row's start: the room before a bar is the timeline's, from the track's start.)
+        const track = bar.closest<HTMLElement>(".roadmap-track");
+        const start = track && track !== row ? track.offsetLeft : 0;
+        const before = bar.offsetLeft - start;
+
+        if (after >= natural + BAR_GAP) {
+            bar.setAttribute("data-name-out", "after");
+        } else if (before >= natural + BAR_GAP) {
+            bar.setAttribute("data-name-out", "before");
+        }
+
+    });
+
+}
+
+/** The room between a bar and its name standing beside it. */
+const BAR_GAP = 16;
+
+/**
  * The Strategy System's Roadmap page (see
  * AnswerType.StrategicRoadmap).
  *
@@ -607,6 +651,7 @@ export default function StrategicRoadmapEditor({
     useLayoutEffect(() => {
         if (roadmapRef.current) {
             pinBarNames(roadmapRef.current);
+            placeBarNames(roadmapRef.current);
         }
     });
 

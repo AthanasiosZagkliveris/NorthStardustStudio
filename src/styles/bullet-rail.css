@@ -1244,3 +1244,22 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
 }
+
+/* (THE CHAPTERS ON THE TITLE'S MIDDLE BESIDE A RAIL (owner, 2026-12-02 21:49 UTC+2: "align them in the center"; 21:48, "place the tile in the centre"): where a
+   page has its rail at the left, its chapters keep the rail's room on the right too, so they stand centred under the title rule, the rail beside them.) */
+@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+    body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .page-group,
+    body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns:not(.column-tiles-page) {
+
+        margin-right: var(--rail-inset);
+
+    }
+
+    body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
+
+        margin-right: calc(var(--rail-inset) - 13px);
+
+    }
+
+}

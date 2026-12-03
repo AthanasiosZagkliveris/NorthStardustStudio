@@ -831,6 +831,19 @@
 
 }
 
+/* (ON A PHONE THE FOOTER'S BAND STANDS OVER THE DIALOG'S FOOT (owner, 2026-12-02 15:29 UTC+2, his phone, a Journey stage's table: "It does not moved further up!"):
+   with no room kept under the table, its last rows stayed under the band and could not be scrolled up from it. The band's height and the 12px are kept under the
+   last row, as under every phone dialog (01-tiles-and-dialog.css, "A phone's dialog is the screen"); checkBandRhythm (run.mjs) scrolls every layer to its end.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-overlay .section-tile-dialog:has(.capability-overview-table[data-bare]) {
+
+        padding-bottom: calc(var(--band-height, 48px) + var(--card-padding)) !important;
+
+    }
+
+}
+
 
 
 .section-tile-dialog:has(.capability-overview-table[data-bare]) .section-tile-dialog-body {
@@ -1404,6 +1417,53 @@
     :root:root .capability-overview-table[data-bare][data-grouped] tbody tr:not(:first-child):not([data-follows]) {
 
         border-top: 4px double var(--line-rule);
+
+    }
+
+}
+
+/* (THE BAR'S CONTROLS IN THE FUNNEL'S WINDOW ON A PHONE (owner, 2026-12-02 21:23 UTC+2: "On mobile, any controls out of the filter button, place them in it, to
+   save space"; ReportFrame): under the window's "View" title, as its other groups -- Tiles or Table, the table's text sizes, then the legend, each on its row
+   from the window's left, a field gap apart; the window's 12px round them, the Show group 12px under them.) */
+.capability-overview-menu.capability-overview-menu-controls {
+
+    padding-bottom: 0;
+
+}
+
+.capability-overview-menu-controls .capability-overview-menu-section {
+
+    align-items: flex-start;
+
+}
+
+.capability-overview-menu-controls :is(.capability-overview-views, .capability-overview-sizes) {
+
+    margin: 0;
+
+}
+
+.capability-overview-menu-controls .capability-overview-legend {
+
+    flex-wrap: wrap;
+
+    margin: 0;
+
+}
+
+.capability-overview-menu-controls .capability-overview-menu-section-title {
+
+    align-self: stretch;
+
+}
+
+/* (A PHONE HELD SIDEWAYS: THE REPORT CLEAR OF THE LAYER'S ARROWS (owner, 2026-12-02 21:23 UTC+2, his Inventory sideways: the page arrows stood over the table's
+   header row): the arrows stand 4px from the window's sides, 24px wide; the tiles and the table start 12px after them.) */
+@media (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-overlay[data-carousel] .capability-overview-scroll {
+
+        padding-inline: calc(4px + 24px + var(--gap-12) - var(--gap-12));
 
     }
 

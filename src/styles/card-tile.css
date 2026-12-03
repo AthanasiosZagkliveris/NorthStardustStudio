@@ -437,3 +437,14 @@ body:has(.floating-card-host .business-capability-activity-completed) .section-t
     text-decoration: underline;
 
 }
+
+/* (A CARD'S TILE KEEPS ITS LINES ON ITS OWN LEFT EDGE (owner, 2026-12-02, his phone's utility cards: the fourth tile's lines stood 17px further in than the
+   first three's): a list centred as a block stood where its longest line put it, so tiles in one row started their lines at different places. A card's tile
+   lists from its padding's edge, the same in every tile. Every screen. checkPhoneRhythm, "a row of card tiles starts its lines on one edge".) */
+:root .section-tile.card-tile > .section-tile-list {
+
+    justify-self: stretch;
+
+    width: auto;
+
+}

@@ -1268,11 +1268,13 @@ async function ensureServer(base) {
 }
 
 // As a script: node tools/scripts/layout-check/run.mjs
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+// (Run inside an async function, not with top-level await, so this module finishes loading at once: phone-rhythm.mjs and wide-passes.mjs import its helpers,
+// and with top-level await their import waited for this script to end, which waited for them -- the run never ended (CI, 2026-12-02: 90+ minutes).)
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (async () => {
     const stopServer = await ensureServer(process.env.BASE_URL ?? "http://localhost:1420");
     process.on("exit", stopServer);
     const { chromium } = await import("playwright");
-    const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+    const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
     // STEADIER ON A BUSY MACHINE: every wait of the check is first the fonts being ready (a line measured before the font swaps has the wrong height), then its time times CHECK_SLOW
     // (1.5 by default; CHECK_SLOW=3 on a machine that is busy with other work, 1 on a quiet one).
     const slow = Number(process.env.CHECK_SLOW ?? 1.5);
@@ -1387,7 +1389,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
             failures.push(...(await checkLandscapePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkPhonePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
             failures.push(...(await checkDialogTouchScroll(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
-        failures.push(...(await checkPhoneLayers(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkPhoneLayers(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
+            // (THE ITEMS HIS PICTURES FOUND, KEPT FIXED (owner, 2026-12-02: "I DO NOT WANT TO COME BACK FOR THE SAME MISTAKES AGAIN!!!!"): every layer upright on his
+            // phone (phone-rhythm.mjs), held sideways and on a laptop (wide-passes.mjs). Imported here, as they import this file's helpers.)
+            const { checkPhoneRhythm } = await import("./phone-rhythm.mjs");
+            const { checkLaptop, checkSideways } = await import("./wide-passes.mjs");
+            const example = readFileSync(jobs[0].file, "utf8");
+            failures.push(...(await checkPhoneRhythm(page, base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkSideways(page.context().browser(), base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
+            failures.push(...(await checkLaptop(page.context().browser(), base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
         } finally {
             await page.context().close();
         }
@@ -1430,4 +1440,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
         console.log(failures.length === 0 ? "Layout check: 0 failures." : "Layout check: " + failures.length + " failures.");
     }
     process.exit(shown.length === 0 ? 0 : 1);
-}
+})().catch(error => {
+    console.error(error);
+    process.exit(1);
+});

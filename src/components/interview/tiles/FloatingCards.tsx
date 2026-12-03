@@ -9,7 +9,7 @@ import { type SectionTile, type TileAdd, type CrumbNote, type CarouselStep, type
 import { dialogFrame, emptyHalfCentre } from "./SectionTileGeometry.tsx";
 import { paintCardEnd, useCardEndGround } from "./cardEndGround.ts";
 import { settlePage, InnerBackContext, CrumbsContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
-import { CARD_LEVEL, CarouselArrows } from "./CarouselArrows.tsx";
+import { CARD_LEVEL, CarouselArrows, LAYER_TOP_BACK_QUERY } from "./CarouselArrows.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 import { WelcomeService } from "../../../services/WelcomeService.ts";
 
@@ -335,12 +335,15 @@ export function FloatingCards({
         };
     }, [pair]);
 
+    // (A PHONE HELD SIDEWAYS TOO (owner, 2026-12-02: "Back outside the card"): a floating card held sideways had no Back of its own, and the page's Back stood over
+    // its fields; as upright, its Back stands on its title's line -- the same query the layers' Back reads, LAYER_TOP_BACK_QUERY.)
+    const phoneLayer = isPhone() || (typeof window !== "undefined" && window.matchMedia?.(LAYER_TOP_BACK_QUERY).matches === true);
     return createPortal(
         <div
             ref={overlay}
             className={"section-tile-overlay floating-overlay business-foundation business-engagement business-capability"}
             // (A carousel where it steps through cards, and on a phone always: there it holds the card's Back, so it is the topmost layer's.)
-            data-carousel={step || isPhone() ? "" : undefined}
+            data-carousel={step || phoneLayer ? "" : undefined}
             // (The overlay starts under the app header and scrolls: the header is the only edge that cuts a card.)
             style={place ? { top: place.band } : undefined}
         >
@@ -348,7 +351,7 @@ export function FloatingCards({
             {shade && <div className="floating-chapter-shade" aria-hidden="true" style={{ left: shade.left, top: shade.top, width: shade.width, height: shade.height, borderRadius: shade.radius }} onMouseDown={() => closeRef.current()} />}
             {/* (A FLOATING CARD'S BACK ON A PHONE (owner, 2026-11-28 19:54 UTC+2, phone round 7, point 11: "there is no back buttom!"): as a dialog's, at the
                 card's top left (CarouselArrows, LayerTopBack); a card alone, with no arrows, has it too.) */}
-            {place && (step || isPhone()) && <CarouselArrows target={panel} step={step ?? { what: "card", previous: () => undefined, next: () => undefined, items: [] }} hue={hue} back={isPhone() ? () => closeRef.current() : undefined} />}
+            {place && (step || phoneLayer) && <CarouselArrows target={panel} step={step ?? { what: "card", previous: () => undefined, next: () => undefined, items: [] }} hue={hue} back={phoneLayer ? () => closeRef.current() : undefined} />}
             <div
                 ref={panel}
                 className={"floating-card-host floating-card-" + cards[0].kind}

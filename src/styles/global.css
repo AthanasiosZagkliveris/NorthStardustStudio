@@ -16,6 +16,8 @@
    visibly jumps left/right as you move between interview steps. */
 html {
   scrollbar-gutter: stable;
+  /* (A part a link lands on stops under the fixed app header, not behind it (owner, 2026-12-02, preview: the Business stages band under the header).) */
+  scroll-padding-top: var(--app-header-height);
   /* (A phone turned to landscape never enlarges the text on its own: the fluid scale sizes it by the window -- the responsive layout, section 4.5.) */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

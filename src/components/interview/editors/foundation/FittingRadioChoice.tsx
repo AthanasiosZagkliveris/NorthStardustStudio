@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
+import { fontsReady, fontsSettled } from "../../../../hooks/fontsReady.ts";
 
 /**
  * A RADIO CHOICE OF SHORT OPTIONS that stands in ONE row where the whole row fits the column, and in ONE column where it does not: never a row that wraps onto a second line.
@@ -29,7 +30,9 @@ export default function FittingRadioChoice<T extends string>(props: Omit<Paramet
         }
         const observer = new ResizeObserver(measure);
         observer.observe(node);
-        void document.fonts?.ready.then(measure);
+        if (!fontsSettled()) {
+            void fontsReady().then(measure);
+        }
         return () => observer.disconnect();
     }, [props.options]);
 

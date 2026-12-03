@@ -735,6 +735,8 @@ export default function CapabilityOverview({ rows, format = String, currency = "
                         <InfoNote label="Incomplete" points={["A card that lacks a required answer is shown here, red, but counted nowhere else until it is fixed."]} />
                     </span>
                 )}
+            </>}
+            legend={<>
                 <div className="capability-overview-legend" role="group" aria-label="Show only tiles with a connection">
                     {(["resource", "activity", "partner", "provider"] as const).map(type => (
                         <TextLink
@@ -750,6 +752,8 @@ export default function CapabilityOverview({ rows, format = String, currency = "
                         </TextLink>
                     ))}
                 </div>
+            </>}
+            chip={<>
                 {focus && (
                     <span className="capability-overview-chip">
                         {"Connected to " + focus.name}

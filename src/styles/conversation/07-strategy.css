@@ -716,9 +716,25 @@
 
     }
 
+    /* (THE THEME'S TITLE AS EVERY LAYER'S TITLE (owner, 2026-12-02, his phone's Theme card: "THEME" in small capitals with the Back's arrow against it): its word
+       12px after the arrow (the arrow 23px wide, round 14), at the layer title's size, weight, tracking and ink, in its own case -- the Strategic Period's
+       title beside its Back. checkPhoneRhythm, "a layer's title 12px after its Back".) */
     :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind {
 
-        margin-left: calc(12px + var(--gap-12));
+        margin-left: calc(23px + var(--gap-12));
+
+    }
+
+    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind .strategy-head-kind-name {
+
+        font-size: var(--font-h2);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        line-height: 28px;
+
+        text-transform: none;
+
+        color: var(--title-ink);
 
     }
 
@@ -883,8 +899,13 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        justify-content: center;
-        gap: var(--gap-24);
+        /* (AS THE PAGE'S RAIL AT THE FOOT (owner, 2026-12-02 21:05 UTC+2, the preview: "The arrows and rail system, should work as the page rail at the footing.
+           Move further the arrows, and align them to the boarders (do not forget the gaps), centered."): the arrows at the card's two sides, 12px in from its
+           edges, the dots centred between them. phone-rhythm.mjs, "an in-card rail's arrows at the card's sides".) */
+        justify-content: space-between;
+        gap: var(--gap-12);
+
+        width: 100%;
 
     }
 
@@ -905,8 +926,10 @@
         order: 1;
 
         display: flex;
+        flex: 1 1 auto;
         flex-direction: row;
         align-items: center;
+        justify-content: center;
         /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
         align-self: center;
         gap: var(--gap-12);
@@ -990,7 +1013,8 @@
     flex-direction: column;
     gap: var(--space-label);
 
-    margin-top: var(--gap-12);
+    /* (A band of its own now (owner, 2026-12-02): the band's 12px is its room over it.) */
+    margin-top: 0;
 
 }
 

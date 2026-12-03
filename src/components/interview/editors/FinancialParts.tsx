@@ -11,6 +11,7 @@ import { BusinessField } from "../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import TextLink from "../fields/TextLink.tsx";
+import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
 
 /*
     The pieces the two Financial pages share: a month within the
@@ -125,7 +126,9 @@ export function FigureTable({ className, children }: { className?: string; child
         };
 
         measure();
-        document.fonts?.ready.then(measure);
+        if (!fontsSettled()) {
+            void fontsReady().then(measure);
+        }
 
         return () => { live = false; };
 
