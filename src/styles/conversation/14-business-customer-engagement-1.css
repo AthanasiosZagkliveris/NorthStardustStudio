@@ -1898,4 +1898,13 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     }
 
+
+    /* (A stage's channels arrow on its words' middle (owner, 2026-12-03 11:00 UTC+2, "why the arrow is not proper aligned with the text?"): the label is a
+       flex row that set its items at its top, so the 16px triangle stood 2px over the middle of the 20px words.) */
+    :root .business-relationship-stage-head .field-label.business-foundation-label:has(> .label-arrow) {
+
+        align-items: center;
+
+    }
+
 }
