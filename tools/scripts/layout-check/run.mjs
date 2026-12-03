@@ -151,7 +151,10 @@ export async function openPage(page, base, system, pageName, capability = "Found
 /** An example Organization (src/data/examples) put in the browser's storage and opened. */
 export async function seedExample(page, base, exampleText) {
     const example = JSON.parse(exampleText);
-    await page.goto(base + "/");
+    // (Written before the app first starts, from a plain file of the same site: the app then moves it in and keeps its examples beside it, the same way
+    // on every run. Written after the start, it joined the examples' list first on some runs and second on others, so the Landing page differed between
+    // two runs of the same code.)
+    await page.goto(base + "/tiles-icon.svg");
     await page.evaluate(org => {
         localStorage.setItem("northstardust-organization-" + org.id, JSON.stringify(org));
         const list = JSON.parse(localStorage.getItem("northstardust-organizations") || "[]");
@@ -161,6 +164,7 @@ export async function seedExample(page, base, exampleText) {
         localStorage.setItem("northstardust-organizations", JSON.stringify(list));
         localStorage.setItem("northstardust-selected-organization", org.id);
     }, example);
+    await page.goto(base + "/");
 }
 
 /**
