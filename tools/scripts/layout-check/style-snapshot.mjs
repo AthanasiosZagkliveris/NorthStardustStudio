@@ -126,7 +126,9 @@ async function shoot(page, sceneBase, themes, cards) {
         await page.mouse.move(1, 1);
         await page.waitForTimeout(250);
         const scene = sceneBase + " | " + theme;
-        // (Measured once more on a settled page: the footer's Back and the tiles fit themselves on a resize.)
+        // (Measured once more on a settled page, with its fonts in: the footer's Back and the tiles fit themselves on a resize; on a busy machine the
+        // Back once measured before the type had arrived.)
+        await page.evaluate(() => document.fonts?.ready).catch(() => {});
         await page.evaluate(() => window.dispatchEvent(new Event("resize")));
         await page.waitForTimeout(250);
         snapshot[scene] = await take(page, "body");
