@@ -4093,8 +4093,10 @@
             if (Math.abs(b.top - c.bottom - 12) > 1) fail("a floating card's box name is 12px above the card", { gap: b.top - c.bottom });
             if (body.contains(caption) || caption.closest("input, textarea, button, .option-picker, .business-foundation-card, .section-tile")) fail("a floating card's box name is plain text outside any cell or box", {});
         }
-        // (A card taller than the window is wholly in it as far as the window goes: it extends down and scrolls in its host.)
-        if (mine.left < 7.5 || mine.top < 7.5 || mine.right > window.innerWidth - 7.5 || (mine.bottom > window.innerHeight - 7.5 && mine.height <= window.innerHeight - 15 && mine.top > 140)) {
+        // (A card taller than the window is wholly in it as far as the window goes: it extends down and scrolls in its host. So is a card standing level with
+        // the dialog beside it whose layer scrolls: it scrolls until its foot stands on the dialog's -- FloatingCards, data-level, 2026-12-03.)
+        const levelScrolls = host.hasAttribute("data-level") && !!host.parentElement && host.parentElement.scrollHeight > host.parentElement.clientHeight + 1;
+        if (mine.left < 7.5 || mine.top < 7.5 || mine.right > window.innerWidth - 7.5 || (!levelScrolls && mine.bottom > window.innerHeight - 7.5 && mine.height <= window.innerHeight - 15 && mine.top > 140)) {
             fail("a floating card is wholly in the window", { card: [mine.left, mine.top, mine.right, mine.bottom] });
         }
         // A CARD OPENED FROM A DIALOG STANDS ON THE OTHER HALF OF THE PAGE, clear of the dialog's tiles (layout rules, "A floating card opens on the half of the page its tile

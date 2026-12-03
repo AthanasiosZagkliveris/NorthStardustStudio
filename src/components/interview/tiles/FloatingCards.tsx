@@ -230,25 +230,23 @@ export function FloatingCards({
                 const sheet = dialog.getBoundingClientRect();
                 const host = node.getBoundingClientRect();
                 // (A dialog that runs past the window's foot scrolls in its own layer: there is no foot in view to stand level with.)
-                const beside = host.width > 0 && sheet.bottom <= window.innerHeight && (host.left >= sheet.right - 1 || host.right <= sheet.left + 1);
+                // (What stands under the card -- its "Recorded" note and the gap over it -- must fit under the dialog's foot, 8px clear of the window's: where it
+                // does not, the card keeps its own length, wholly in the window.)
+                const under = host.bottom - (parseFloat(getComputedStyle(node).paddingBottom) || 0) - card.getBoundingClientRect().bottom;
+                const view = layer.getBoundingClientRect();
+                const room = Math.round(view.bottom - sheet.bottom - under);
+                const beside = host.width > 0 && sheet.bottom <= window.innerHeight && room >= 8 && (host.left >= sheet.right - 1 || host.right <= sheet.left + 1);
                 if (beside) {
                     // (Its own end is the level: the quarter of the window a tall card's stack keeps under its end (useScrollRules.ts) is not kept here.)
                     node.dataset.level = "";
                     node.removeAttribute("data-reserve");
-                    const view = layer.getBoundingClientRect();
                     const end = card.getBoundingClientRect();
                     // (Where the dialog ends, in the layer's own scrolled content.)
                     const shortBy = sheet.bottom - (end.bottom + layer.scrollTop);
                     if (shortBy > 0.5) {
                         body.style.minHeight = body.getBoundingClientRect().height + shortBy + "px";
                     }
-                    // (Measured again: the card may just have grown.)
-                    const under = node.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(node).paddingBottom) || 0) - card.getBoundingClientRect().bottom;
-                    const room = Math.round(view.bottom - sheet.bottom - under);
-                    // (Down to none: the "Recorded" note may stand at the window's foot, never the card above the dialog's foot.)
-                    if (room >= 0) {
-                        node.style.paddingBottom = room + "px";
-                    }
+                    node.style.paddingBottom = room + "px";
                 }
             }
             // (Its end in its last band's colour, as every card's: cardEndGround.ts.)

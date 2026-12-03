@@ -47,6 +47,22 @@ function measureLayer() {
         if (!node.textContent.trim() || !node.parentElement || !shown(node.parentElement) || node.parentElement.closest("[data-top-title], .layer-top-back, .press-area, .sr-only, .visually-hidden, textarea, .option-picker-list, .section-tile, .section-tile-links-layer")) {
             continue;
         }
+        // (Words inside a box of their own -- a button, a chip, a figure's tile, anything drawn with an edge or a ground -- are read by that box: its edge is
+        // what stands 12px in from the band's, not the words padded inside it.)
+        let boxed = null;
+        for (let up = node.parentElement; up && up !== layer && !up.matches(".legal-entity-org-section, .band-note, .business-engagement-section-head, .business-section-band"); up = up.parentElement) {
+            const style = getComputedStyle(up);
+            // (Not a band within the band: a box that does not run from side to side.)
+            if (up.getBoundingClientRect().width < L.width - 8 && (parseFloat(style.borderTopWidth) > 0 && !transparent(style.borderTopColor) || !transparent(style.backgroundColor))) {
+                boxed = up;
+                break;
+            }
+        }
+        if (boxed) {
+            const box = boxed.getBoundingClientRect();
+            contents.push({ top: box.top, bottom: box.bottom, left: box.left, node: boxed, what: node.textContent.trim().slice(0, 30) });
+            continue;
+        }
         const range = document.createRange();
         range.selectNodeContents(node);
         for (const rect of range.getClientRects()) {
@@ -95,7 +111,8 @@ function measureLayer() {
         if (top < 8 || top > 20) {
             found.push({ rule: "a band's content stands 12px under its top", detail: name(band) + ": " + top + "px" });
         }
-        if (foot < 8 || foot > 16) {
+        // (The same reading over the foot as under the top: words in a line's height stand up to 8px further in than the line's edge, both ways.)
+        if (foot < 8 || foot > 20 || Math.abs(foot - top) > 8) {
             found.push({ rule: "a band's content stands 12px over its foot", detail: name(band) + ": " + foot + "px" });
         }
     }
@@ -377,6 +394,12 @@ async function measureLevel() {
         return [];
     }
     const layer = host.parentElement;
+    // (Where its "Recorded" note cannot stand under the dialog's foot, 8px clear of the window's, the card keeps its own length.)
+    const card0 = [...host.querySelectorAll(".floating-card-body")].pop();
+    const under = card0 ? box.bottom - (parseFloat(getComputedStyle(host).paddingBottom) || 0) - card0.getBoundingClientRect().bottom : 0;
+    if (layer.getBoundingClientRect().bottom - sheet.bottom - under < 8) {
+        return [];
+    }
     const before = layer.scrollTop;
     layer.scrollTop = layer.scrollHeight;
     await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -411,7 +434,57 @@ function measureTints() {
     return found;
 }
 
-export { measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints };
+/** The lines of the topmost layer, by the style's standard: a line 1px, a double line 4px (two 1px lines), every Section band 44px (owner,
+    2026-12-03: "if the coloured bands, lines, double lines, and their size and thickness are proper and follow the style's standards"). */
+function measureLines() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const found = [];
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    for (const rule of layer.querySelectorAll(".business-capability-card-rule, .legal-entity-org-rule, .legal-entity-group-rule")) {
+        if (!shown(rule)) {
+            continue;
+        }
+        const style = getComputedStyle(rule);
+        const box = rule.getBoundingClientRect();
+        const top = parseFloat(style.borderTopWidth) || 0;
+        const bottom = parseFloat(style.borderBottomWidth) || 0;
+        const where = (rule.nextElementSibling?.innerText || rule.parentElement?.innerText || "").trim().split("\n")[0].slice(0, 30);
+        if (rule.matches(".business-capability-card-rule-double")) {
+            if (Math.abs(box.height - 4) > 0.5 || top !== 1 || bottom !== 1) {
+                found.push({ rule: "a double line is two 1px lines, 4px in all", detail: where + ": " + box.height + "px, lines " + top + "/" + bottom });
+            }
+        } else {
+            const drawn = top + bottom > 0 ? top + bottom : box.height;
+            // (A line closed to nothing is not drawn: a section's place between two questions that are not ticks or radio choices -- owner, 2026-11-18 23:56.)
+            if (drawn > 0 && Math.abs(drawn - 1) > 0.5) {
+                found.push({ rule: "a line is 1px", detail: where + ": " + drawn + "px" });
+            }
+        }
+    }
+    // (A Section band: a band on a solid ground, the card's ink, its words white.)
+    const solid = node => { const colour = getComputedStyle(node).backgroundColor; const m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(colour) || /color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(colour); if (!m) return false; const v = [1, 2, 3].map(i => Number(m[i]) > 1 ? Number(m[i]) / 255 : Number(m[i])); return v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11 < 0.5; };
+    const width = layer.getBoundingClientRect().width;
+    for (const band of [...layer.querySelectorAll(".legal-entity-org-section, .fold-group-head, .business-section-band")].filter(node => shown(node) && solid(node) && !node.closest(".section-tile") && node.getBoundingClientRect().width > width - 8)) {
+        // (Its ground: a double line drawn as its top edge is the line's, not the band's.)
+        const edges = getComputedStyle(band);
+        const height = band.getBoundingClientRect().height - (parseFloat(edges.borderTopWidth) || 0) - (parseFloat(edges.borderBottomWidth) || 0);
+        if (Math.abs(height - 44) > 1.5) {
+            found.push({ rule: "every Section band is 44px, 8px above and below its line", detail: (band.innerText || "").trim().split("\n")[0].slice(0, 30) + ": " + Math.round(height) + "px" + (globalThis.__probeDebug ? " " + band.className + " pad " + edges.padding + " in " + (layer.querySelector("[data-top-title]")?.textContent ?? "") : "") });
+        }
+    }
+    return found;
+}
+
+/** Every "i" in the topmost layer answers a tap: none disabled (a locked card's disabled fieldset disabled its "i"s; owner, 2026-12-03, "check the i how react on tapping"). */
+function measureInfoEnabled() {
+    const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length).pop() ?? document.body;
+    return [...layer.querySelectorAll(".info-note-button")].filter(node => node.getClientRects().length && node.matches(":disabled")).map(node => ({ rule: "every \"i\" answers a tap", detail: (node.getAttribute("aria-label") ?? "").slice(0, 40) }));
+}
+
+export { measureInfoEnabled, measureLines, measureLayer, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints };
 
 export async function checkPhoneRhythm(page, base, example) {
     const failures = [];
@@ -421,7 +494,7 @@ export async function checkPhoneRhythm(page, base, example) {
     const layers = () => phone.evaluate(() => document.querySelectorAll(".section-tile-overlay, .floating-card-host").length);
     const close = () => phone.evaluate(() => { if (document.querySelector(".section-tile-overlay, .floating-card-host")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
     const check = async (where) => {
-        for (const failure of [...(await phone.evaluate(measureLayer)), ...(await phone.evaluate(measureNameRows)), ...(await phone.evaluate(measureDoubleLines))]) {
+        for (const failure of [...(await phone.evaluate(measureLayer)), ...(await phone.evaluate(measureNameRows)), ...(await phone.evaluate(measureDoubleLines)), ...(await phone.evaluate(measureLines)), ...(await phone.evaluate(measureInfoEnabled))]) {
             failures.push({ page: where, width: 412, height: 915, ...failure });
         }
         for (const failure of await phone.evaluate(measureEnd)) {

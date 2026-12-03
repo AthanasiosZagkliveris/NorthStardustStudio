@@ -21,7 +21,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { seedExample, openPage, EXAMPLES } from "./run.mjs";
-import { RHYTHM_PAGES, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints } from "./phone-rhythm.mjs";
+import { RHYTHM_PAGES, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureInfoEnabled } from "./phone-rhythm.mjs";
 
 const agreed = () => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} };
 
@@ -239,7 +239,7 @@ export async function checkLaptop(browser, base, example) {
                             if (band) {
                                 fail(where, "a card has its top title band", band);
                             }
-                            for (const measure of [measureNameRows, measureDoubleLines, measureTints]) {
+                            for (const measure of [measureNameRows, measureDoubleLines, measureTints, measureInfoEnabled]) {
                                 (await page.evaluate(measure)).forEach(found => fail(where, found.rule, found.detail));
                             }
                         }
@@ -263,6 +263,7 @@ export async function checkLaptop(browser, base, example) {
                             (await page.evaluate(measureDoubleLines)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
                             (await page.evaluate(measureFloatTop)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
                             (await page.evaluate(measureTints)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
+                            (await page.evaluate(measureInfoEnabled)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
                             (await page.evaluate(measureLevel)).forEach(found => fail(where + " › " + sub, found.rule, found.detail));
                         }
                     }

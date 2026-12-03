@@ -99,4 +99,17 @@ describe("InfoNote", () => {
 
     });
 
+    it("opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)", () => {
+
+        render(<fieldset disabled><InfoNote label="Team" points={["Who does this work."]} /></fieldset>);
+        const button = screen.getByRole("button", { name: "Team: what this means" });
+        expect((button as HTMLButtonElement).disabled).toBeFalsy();
+        fireEvent.click(button);
+        expect(screen.getByText("Who does this work.")).toBeTruthy();
+        fireEvent.click(button);
+        fireEvent.keyDown(button, { key: "Enter" });
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+
+    });
+
 });

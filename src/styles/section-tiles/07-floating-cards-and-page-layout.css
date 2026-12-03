@@ -3326,3 +3326,69 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
 }
+
+/* (12PX INSIDE EVERY BAND ON A PHONE, ROUND 25 (owner, 2026-12-03 04:27 and 04:30 UTC+2: "What have you done about it?"; "Check on phone also, if the coloured
+   bands, lines, double lines, and their size and thickness are proper and follow the style's standards"; layout rules section 4, "One rhythm on a phone,
+   checked"): the four bands the phone check found with more or less than 12px under their last line --
+   a box's title band (Profile, "Specific Personal Information"): its label keeps a field label's 4px under it and the band none, so the words stood 7px over
+   its foot -- the band's 12px less the label's 4px;
+   a value the app placed, on a row of its own (a Partner's one Frequency, "Annually"): drawn as the 44px cell it stands for, its words 24px over the band's
+   foot -- on a phone each value is a row of its own, so it takes its words' line;
+   a rating scale's last row (a Competitor's "How do they do on what matters most"): its 3px under the circles on top of the band's 12px;
+   a tick alone on its row, with no box after it (a done Activity's unticked "Resources"): its row a cell's 44px, the tick 22px over the band's foot -- it
+   takes the tick's line.) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+
+        padding-bottom: calc(var(--space-cell) - 4px);
+
+    }
+
+    :root :is(.business-field-side, .business-foundation-field, .business-capability-cost-row) .business-capability-static-value {
+
+        height: auto;
+        min-height: 0;
+
+        line-height: var(--field-line);
+
+    }
+
+    /* (A Section band one height on a phone (layout rules section 8, the tint hierarchy's Section band): a dialog's Section bands (a group's solid head in a
+       dialog's grid: the Founders' PROFILES, a Segment's BUSINESS DATA and GEOGRAPHICS) stood 58 to 62px, their words 19px and 20px from their edges, beside the
+       44px of every card's Section band (DESCRIPTION, SWOT ANALYSIS): they take its 8px above and below a 28px line.) */
+    :root .business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+
+        padding-block: 8px;
+
+    }
+
+    /* (And a card's own Section band (EngagementCard's headings: a Partner's OFFERINGS), whose 8px above lost to a card band's 12px: 48px.) */
+    :root .legal-entity-org-section.legal-entity-org-section.business-section-band {
+
+        padding-block: 8px;
+
+    }
+
+    :root .business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
+
+        min-height: 0;
+        padding-bottom: 0;
+
+    }
+
+    :root .optional-field-inline:not(:has(textarea, select, input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)) > .optional-field-head {
+
+        height: auto;
+        min-height: 0;
+
+    }
+
+    :root .rating-scale-group-label:nth-last-child(2),
+    :root .rating-scale:last-child {
+
+        padding-bottom: 0;
+
+    }
+
+}
