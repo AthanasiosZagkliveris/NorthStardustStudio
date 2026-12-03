@@ -1,6 +1,6 @@
 # 12. The first visit and the tour
 
-Status: **proposal**, written 2026-12-02. What a founder meets the first time TILES opens on a device, in order: the introduction, the Terms, the Organisations tour, the beginning of the Beta questionnaire, and the Capabilities tour the first time an Organisation opens. It sets out the text of each stop, how the tour looks, the two hints that show on the spot, and how the examples behave. Not built: the app today has the "How TILES works" message and the two hints (PR 206), and this proposal replaces that message.
+Status: **proposal**, written 2026-12-02. What a founder meets the first time TILES opens on a device, in order: one welcome message that holds the Terms, the beginning of the Beta questionnaire, an invitation to the tour, the Organisations tour, and the Capabilities tour the first time an Organisation opens. It sets out the text of each stop, how the tour looks, the two hints that show on the spot, and how the examples behave. Not built: the app today has the "How TILES works" message and the two hints (PR 206), and this proposal replaces that message.
 
 Related: Research 18 (what the research and other apps show about welcoming new users), Research 8 (the Beta questionnaire and its beginning), Interface 7 (pop-ups), the Handbook's App Guide (`src/data/handbook.ts`), which keeps the full detail.
 
@@ -8,7 +8,7 @@ Related: Research 18 (what the research and other apps show about welcoming new 
 
 1. [The aim](#1-the-aim)
 2. [The first visit, in order](#2-the-first-visit-in-order)
-3. [The introduction and the Terms](#3-the-introduction-and-the-terms)
+3. [The welcome, the beginning questionnaire and the invitation](#3-the-welcome-the-beginning-questionnaire-and-the-invitation)
 4. [The Organisations tour](#4-the-organisations-tour)
 5. [The Capabilities tour](#5-the-capabilities-tour)
 6. [On the spot, outside the tours](#6-on-the-spot-outside-the-tours)
@@ -25,21 +25,29 @@ The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to ac
 
 The order is the owner's (2026-12-02, 18:31 UTC+2: "Brief introduction of the app. Start from the header, then to the main page. Last the example, move to the capability page. Capability tour"):
 
-1. **The introduction**: what the app is for, in one short message (section 3).
-2. **The Terms** (section 3).
-3. **The beginning questionnaire** (the Beta only): the band "Before you start" with B1 to B5 and the notes, then Save (Research 8, "The beginning"). It has no greeting of its own. Version 1 skips this step. It stands after the introduction and the Terms, before the tour (owner, 18:41 UTC+2).
+1. **The welcome**: what the app is for and the Terms, in one message (section 3; owner, 2026-12-03 04:49 UTC+2: "The first 2 cards could be combined to a single one").
+2. **The beginning questionnaire** (the Beta only): B1 to B5 and the notes, then Save (Research 8, "The beginning"; its look in section 3). It has no greeting of its own. Version 1 skips this step. It stands after the welcome, before the tour (owner, 2026-12-02 18:41 UTC+2).
+3. **The invitation to the tour** (section 3; owner, 2026-12-03 04:49 UTC+2: "Before starting the tour, there should be a relevant message, as an invitation to the short tour").
 4. **The Organisations tour**: the header first, then the main page, and last an example, which it opens (section 4).
 5. **The Capabilities tour**, in that example (section 5). If the founder ended the first tour with Escape, it shows instead the first time any Organisation opens.
 
 Each part shows once on a device. The App Guide's Getting started holds **Show the tour again**, which plays both tours again from the Organisations screen.
 
-## 3. The introduction and the Terms
+## 3. The welcome, the beginning questionnaire and the invitation
 
-- **The introduction** is the app's P6 message (Interface 7) with one button.
+- **The welcome** is today's Terms message (`TermsService`, the P6 message of Interface 7), with one paragraph added before the agreement. Pressing I agree is the agreement, as today.
   - Title: **Welcome to TILES**
-  - Text: "Answer questions about your business, one card at a time. TILES turns them into your plan."
-  - Button: **Continue** (primary).
-- **The Terms** follow, as today (`TermsService`). Since the introduction now holds the greeting, the Terms message is titled **Terms of Use**. Its text and its buttons, Read Terms and I agree, stay as they are.
+  - First paragraph, what the app is for: "Plan your business one question at a time. Choose or type your answers, and TILES turns them into your business plan, business model canvas and financial documents."
+  - Second paragraph, the agreement: "TILES is free during the Beta. To start, confirm that you are 18 or over and agree to the Terms of Use and the Privacy Policy." (The two names are text links, as today. Version 1 leaves out the first sentence.)
+  - Buttons: **Read Terms** (secondary) and **I agree** (primary), as today.
+- **The beginning questionnaire** stands in the same frame as the other P6 messages (owner, 2026-12-03 04:49 UTC+2: "The beginning questionnaire card style needs to be fixed"):
+  - its title, **Before you start**, in the P6 title style, in place of the blue band at its top;
+  - clear of the header, with the same space above and below as the other messages;
+  - the questions scroll inside the card, and Save stays in view at its foot.
+- **The invitation** is a P6 message with two buttons. It shows once, and opens the Organisations tour.
+  - Title: **A short tour**
+  - Text: "TILES can show you around in nine short steps. Each step lights up one part of the screen; click it to go on. Getting started, in the App Guide, plays the tour again at any time." (On a phone: "tap it".)
+  - Buttons: **Later** (secondary), which leaves both tours for Getting started, and **Start the tour** (primary).
 
 ## 4. The Organisations tour
 
@@ -98,19 +106,20 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **Inside the card:** the title in the card heading's size and weight, the text in the body size at 1.5 line spacing, and "2 of 9" below in the muted ink. The card has no buttons: the highlighted part is the way on.
 - **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
 - **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape closes what is open, as it does everywhere in TILES (the Menu, a panel, a pop-up), and ends the tour when nothing is open (the one way out, for the keyboard and for anyone who has seen enough). While the tour runs, Escape never goes Back to the page before. The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
-- **Wording:** affirmative and in plain UK English. The proper term for each action (owner, 22:31 UTC+2: "The user does not write but type!"): **type** in a box, **click** on a laptop and **tap** on a phone, **hover** to see a name, **choose** an option. No stop repeats another's words or the introduction's.
+- **Wording:** affirmative and in plain UK English. The proper term for each action (owner, 22:31 UTC+2: "The user does not write but type!"): **type** in a box, **click** on a laptop and **tap** on a phone, **hover** to see a name, **choose** an option. No stop repeats another's words or the welcome's.
 
 ## 9. What changes in the app
 
 - **Removed:** the "How TILES works" message (PR 206).
 - **New:**
-  - The introduction message.
-  - One shared tour (its stops, the card and the halo), used by both screens. `WelcomeService` keeps "introduction", "organisations-tour" and "capabilities-tour", each seen once on the device.
+  - The invitation to the tour.
+  - One shared tour (its stops, the card and the halo), used by both screens. `WelcomeService` keeps "invitation", "organisations-tour" and "capabilities-tour", each seen once on the device.
   - The examples as in section 7.
 - **Changed:**
-  - The Terms message is titled Terms of Use.
+  - The Terms message becomes the welcome (section 3): a first paragraph added, "To continue" reads "To start".
+  - The beginning questionnaire takes the frame of section 3.
   - The pop-up "Welcome! Set your preferences", opened the first time a name is typed, is removed (owner, 2026-12-02 18:01 UTC+2: "remove the whole message"). It goes before the tour is built, since today it opens at stop 5 and covers stops 6 to 8. Dates stay day first (DD/MM) until changed in a Calendar's funnel, which already holds the choice.
-  - The beginning of the Beta questionnaire comes after the Terms, before the tour. Research 8, "The beginning", loses its greeting once this is approved.
+  - The beginning of the Beta questionnaire comes after the welcome, before the invitation. Research 8, "The beginning", loses its greeting once this is approved.
   - The Handbook's "Show the welcome again" becomes **Show the tour again**.
 - **Kept:** the two hints (section 6), and the App Guide as the full reference.
 - **Tests:**
@@ -119,11 +128,11 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
   - Each stop moves on only by what its last column names; a press elsewhere does nothing; Enter and Space work as a press; Escape closes what is open, ends the tour when nothing is open, and never goes Back.
   - An example's changes are gone at the next start, and it has no Export.
   - Show the tour again plays both tours again.
-- **Effort:** about 2.5 days with the beginning questionnaire and the examples, or 1.5 days for the introduction and the tours alone.
+- **Effort:** about 2.5 days with the beginning questionnaire and the examples, or 1.5 days for the welcome, the invitation and the tours alone.
 
 ## 10. Decisions for the owner
 
 Decided on 2026-12-02: the examples (section 7, 17:53 UTC+2), the removal of the date pop-up (section 9, 18:01 UTC+2), a tour moved by the highlighted parts, with no buttons (section 8, 18:03 UTC+2), the order of the first visit (section 2, 18:31 UTC+2), and the beginning questionnaire after the introduction and the Terms (section 2, 18:41 UTC+2).
 
 - **[D1] Add and its x** (section 4, stops 7 and 8). The founder adds a business and removes it, so they have done both once. **Alternatively**, stop 7 only names Add, stop 8 goes, and its line on the tooltips moves to stop 7.
-- **[D2] The wording** of the introduction and the seventeen stops.
+- **[D2] The wording** of the welcome, the invitation and the seventeen stops.
