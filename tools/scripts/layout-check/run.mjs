@@ -994,7 +994,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     // ONE PART OF THE RUN (CHECK_PART, for CI's jobs side by side): "desktop", the probe's pages at the desktop widths; "phone", "sideways" or "laptop", the
     // rule table's walk at those sizes ("laptop" with the windows of the landscape and Capability rules). Without it, the whole run.
     const part = process.env.CHECK_PART;
-    const PARTS = { desktop: () => false, phone: size => /^phone/.test(size), sideways: size => size === "sideways", laptop: size => /^(laptop|window)/.test(size) };
+    const PARTS = { desktop: () => false, phone: size => /^phone/.test(size), sideways: size => size === "sideways" || /^tablet/.test(size), laptop: size => /^(laptop|window)/.test(size) };
     if (part && !PARTS[part]) {
         throw new Error("CHECK_PART is one of " + Object.keys(PARTS).join(", "));
     }
