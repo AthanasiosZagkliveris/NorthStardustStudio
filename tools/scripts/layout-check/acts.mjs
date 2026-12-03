@@ -571,3 +571,34 @@ export async function layerHover(page) {
     await page.mouse.move(1, 1);
     return found;
 }
+
+/** The Landing page (AI 9 s4, "The Landing page"): each Organisation's name cell ends before its arrow; on a phone, Add, Export, Import and Reload are their
+ *  symbols alone, each in the header buttons' box. */
+export async function landingPage(page, ctx) {
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(1200);
+    const found = await page.evaluate(() => {
+        const out = [];
+        const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+        for (const row of [...document.querySelectorAll(".organization-row")].filter(shown)) {
+            const name = row.querySelector(".organization-name");
+            const arrow = row.querySelector(".organization-open");
+            if (name && arrow && shown(arrow) && name.getBoundingClientRect().right > arrow.getBoundingClientRect().left + 0.5) {
+                out.push({ rule: "an Organisation's name ends before its arrow", detail: (arrow.getAttribute("aria-label") ?? "a row") + ": " + Math.round(name.getBoundingClientRect().right - arrow.getBoundingClientRect().left) + "px over" });
+            }
+        }
+        if (matchMedia("(max-width: 600px)").matches) {
+            const box = document.querySelector("header .header-tool")?.getBoundingClientRect();
+            for (const button of [...document.querySelectorAll(".landing button.strategy-add-button")].filter(shown)) {
+                const words = [...button.querySelectorAll("*"), button].filter(shown).some(node => [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim()));
+                const rect = button.getBoundingClientRect();
+                const sized = box && Math.abs(rect.width - box.width) < 1 && Math.abs(rect.height - box.height) < 1;
+                if (words || !sized) {
+                    out.push({ rule: "a phone's Landing buttons are their symbols alone, in the header buttons' box", detail: (button.getAttribute("aria-label") ?? "a button") + (words ? ": shows words" : "") + (sized ? "" : ": " + Math.round(rect.width) + "x" + Math.round(rect.height)) });
+                }
+            }
+        }
+        return out;
+    });
+    return found.map(finding => ({ page: "Landing", ...finding }));
+}

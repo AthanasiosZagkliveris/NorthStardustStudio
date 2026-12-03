@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 84 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 20 have neither yet.**
+**119 rows: 89 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 15 have neither yet.**
 
 ## Checked
 
@@ -36,15 +36,19 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Arrow level |  | rule table `capability-arrows` |
 | s4 | A text tile's last line |  | probe: "a tile's list items are one line each (two where a forced break is) and inside the list" |
 | s4 | A tile with too little room |  | probe: "a tile's list shows at least one line" |
+| s4 | The page tags' place | `page-tags-12` |  |
 | s4 | The tiers |  | rule table `landscape-no-scroll`; probe: "a page of tiles whose chapters fit above the footer does not scroll" |
 | s4 | The page title | `title-names-system` |  |
 | s4 | A tile's content |  | probe: "a tile's list starts 12px under the title's underline", "a tile's symbol stands 12px under its title's rule" |
 | s4 | Titles on a page | `chapters-centred` | probe: "a Master Tile's title wraps before it is cut, three lines at most" |
 | s4 | The Workbook and the Handbook | `band-heights` | rule table `band-heights` |
+| s4 | The Landing page | `landing-name`, `landing-phone-buttons` |  |
 | s4 | A tile under the pointer |  | probe: the hover reactions ("a page tile grows") |
 | s4 | A System's tile on its Capability's page | `systems-centred` |  |
 | s4 | A Capability's Systems on a laptop | `back-under-logo`, `systems-fill`, `workbook-back`, `workbook-top-band`, `settings-level` |  |
 | s4 | Spacing between list lines |  | probe: "a tile's list items are one line each ... and inside the list" |
+| s4 | A dialog tile's symbol | `dialog-symbol` |  |
+| s4 | A touch screen | `press-area` |  |
 | s4 | A card's length (floating cards and dialogs) |  | probe: "a card ends 12px above the footer at the lowest", "a card's body does not scroll on its own" |
 | s4 | A floating card beside its dialog | `float-level` |  |
 | s4 | A phone | `phone-layer-under-header` |  |
@@ -71,6 +75,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | One rhythm on a phone, checked (2026-12-02) | `band-content-top`, `band-content-foot`, `bands-meet`, `section-band-gap`, `section-band-double`, `title-after-back`, `layer-end`, `section-band-height`, `section-band-no-line`, `fold-arrow-line`, `list-stays-open`, `back-after-resize`, `tapped-back`, `tile-lists-edge` |  |
 | s4 | One section band, one header on a phone (2026-12-03) | `line-1px`, `double-4px`, `section-band-48` |  |
 | s4 | A System's symbol on a laptop's grown tiles | `system-symbol` |  |
+| s4 | One rule for a screen's tiles | `one-tile-rule`, `one-tile-rule-layer` |  |
 | s4 | A dialog's titles that do not fit |  | probe: "a section tile's title is inside its square" |
 | s4 | A dialog's height |  | probe: "a card ends 12px above the footer at the lowest" |
 | s4 | A phone's page title | `page-titles-one` |  |
@@ -119,21 +124,16 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 | AI 9 | Rule |
 |---|---|
-| s4 | The page tags' place |
 | s4 | A rail too long for the window |
 | s4 | A Resources tile short of room |
 | s4 | A touch screen (a tablet) |
-| s4 | The Landing page |
 | s4 | One place per part per screen size |
-| s4 | A dialog tile's symbol |
-| s4 | A touch screen |
 | s4 | A phone's title row, band and scrolling |
 | s4 | A phone's Calendar and a card's stacked rows (round 13) |
 | s4 | Cards, dialogs and Settings (round 16) |
 | s4 | Dialogs, cards and Settings on a wider screen (round 17) |
 | s4 | Settings on every screen (round 18) |
 | s4 | Larger symbols where a tile has the room |
-| s4 | One rule for a screen's tiles |
 | s4 | The page title in the header |
 | s6 | Calendar card, colour picker card |
 | s6 | Link symbol |
