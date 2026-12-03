@@ -172,7 +172,7 @@ function pinBarNames(roadmap: HTMLElement) {
  * A BAR'S NAME WHOLE BESIDE IT WHERE THE BAR IS TOO SHORT FOR IT (owner, 2026-12-02, his phone's Roadmap held sideways: "1. Clos...", "2. Publish s..."): a bar
  * whose name does not fit is marked `data-name-out` -- "after" where its row has the room to its right, "before" where it has it to its left -- and on a phone
  * (08-strategy-roadmap.css) the name stands whole beside the bar, in the bar's ink. Measured in the layout's own frame (offsets), so a Roadmap turned sideways
- * reads the same. Elsewhere the mark is not drawn and the ellipsis stays. Checked by checkRoadmapSideways (phone-rhythm.mjs).
+ * reads the same. Elsewhere the mark is not drawn and the ellipsis stays. Checked by the rule table's roadmap-bar-name (tools/scripts/layout-check/rules.mjs).
  */
 function placeBarNames(roadmap: HTMLElement) {
 

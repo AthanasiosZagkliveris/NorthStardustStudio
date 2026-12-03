@@ -62,9 +62,16 @@ jobs:
         run: npm run library:check
 
   # THE LAYOUT CHECK needs a browser, so it is its own job: on pull requests to main and when started by hand, alone on its machine (it starts the dev server itself).
+  # In four parts side by side (Research 20, step 2, 2026-12-03): the probe's desktop pages, and the rule table's walk on the phone, held sideways and on the
+  # laptop (tools/scripts/layout-check/rules.mjs). Each part fails on its own findings; the others still run.
   layout:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [desktop, phone, sideways, laptop]
+    name: layout (${{ matrix.part }})
 
     steps:
       - uses: actions/checkout@v7
@@ -80,3 +87,5 @@ jobs:
 
       - name: Layout check
         run: npm run check:layout
+        env:
+          CHECK_PART: ${{ matrix.part }}

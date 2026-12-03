@@ -27,7 +27,8 @@ const MARKETING = [
   ["docs/marketing/04-pricing-strategy.md", "proposal", "The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (Identity free, one payment for the full service, paid upgrades, a licence for advisers), why it is sustainable, and the Beta questions that test it.", true],
 ];
 const TESTING = [
-  ["docs/testing/01-app-tests-guide.md", "reference", "The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files).", false]
+  ["docs/testing/01-app-tests-guide.md", "reference", "The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files).", false],
+  ["docs/testing/02-layout-rule-coverage.md", "generated", "Which written layout rule (AI 9's tables) has a check: the rule table's check ids, or the probe, the Screens comparison or a test; and the rows with none yet.", false]
 ];
 const AI = [
   ["docs/ai/README.md", "index", "The map of this folder: what to read first, what to read for a task.", false],
