@@ -1,37 +1,9 @@
 /*
-    THE PHONE'S RHYTHM (owner, 2026-12-02 15:17 UTC+2: "Every time, I can see different errors in the app, or the same spotted errors not haved been fixed!"):
-    the rules his phone pictures keep finding broken, checked on every layer a phone opens -- every master tile's dialog on the System pages and the first card
-    each of its tiles opens -- upright at 412 x 915 (his phone) with touch, so a fixed thing cannot silently come back. docs/ai/09-layout-rules.md, section 4,
-    "One rhythm on a phone, checked (2026-12-02)".
-
-      1. A band's words and cells stand 12px inside it, top and foot (the Organisation's Notes stood on the band's line).
-      2. Two bands meet on one line: no strip of the card's ground between them (Core Market Positioning, Mission & Vision, Communication & Voice: a strip and a
-         line over the Notes).
-      3. A section band's double rule stands 12px under the words or box above it, or at once under a band (Values & Principles: a list on the rule; Philosophy &
-         Manifesto: 130px over MANIFESTO).
-      4. Scrolled to its end, a layer's last line stands clear of the footer's band (a Journey stage's last rows under the band, "It does not moved further up!").
-      5. Scrolled, then resized (a box growing, the phone's bars, a font), the layer's Back still stands on its title's line, under the header ("Bug!": the Back
-         gone, the title band slipped down).
-      6. A tapped Back keeps its own colour (the Back blue after a tap, reported three times).
-      7. A section band standing on another band keeps its double line (PURCHASING, a Segment's second column).
-      8. A layer's title stands 12px after its Back.
-      9. On the page, the lists of the card tiles in a row start on one edge (Utility).
-     12. A list opened in place (a journey stage's channels) stays open while its layer scrolls; only a drop-down closes.
-     11. A list's arrow on its words' centre line (2026-12-03: a journey stage's ▷ beside "Discover").
-     10. Every section band one band: 48px tall, no line across it (2026-12-03: PROFILES, ADDITIONAL LEGAL REQUIREMENTS, PRINCIPLES, MANIFESTO).
-    Held sideways and on a laptop: wide-passes.mjs.
-
-    Run alone, with the dev server up:  node tools/scripts/layout-check/phone-rhythm.mjs   (CHECK_EXAMPLES=lumen,quillfield)
-    run.mjs runs it with the first example.
+    THE MEASURES OF THE RULE TABLE (rules.mjs): each runs inside the page, on what is open now (the page, or its topmost layer), and returns its findings as
+    { rule, detail }, the rule's words as rules.mjs names them. They moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20,
+    section 4, step 2, 2026-12-03): one place for every measure, one walker (walk.mjs) that runs them.
 */
 
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { seedExample, openPage, EXAMPLES } from "./run.mjs";
-
-export const RHYTHM_PAGES = [["Identity System", "Identity System"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
-
-/** Measured in the page: the topmost layer's bands, strips, section rules and end. */
 function measureLayer() {
     const layers = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length > 0 && !node.closest("[hidden]"));
     const layer = layers.pop();
@@ -363,7 +335,7 @@ function measureDoubleLines() {
     shoyld look the same!"; 2026-12-03 10:43, the Founders' PROFILES, the Registrations' ADDITIONAL LEGAL REQUIREMENTS, the Values' PRINCIPLES, the MANIFESTO): read
     as what the eye reads -- a block the layer's width on the band's ink with white words --, each is 48px tall, with or without its "i" (layout rules section 8,
     as Settings' bands, round 20), and no line runs across it (a question's underline stood inside the Profiles band). */
-export function measureSectionBands() {
+function measureSectionBands() {
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
     if (!layer) {
         return [];
@@ -449,7 +421,7 @@ export function measureSectionBands() {
 
 /** A list's arrow on its words' centre line (owner, 2026-12-03 11:00 UTC+2, a journey stage's ▷ beside "Discover": "why the arrow is not proper aligned with
     the text?"): the arrow's drawn shape and the line of words after it share one middle, within a pixel. */
-export function measureFoldArrows() {
+function measureFoldArrows() {
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop() ?? document.querySelector("main") ?? document.body;
     const found = [];
     for (const arrow of layer.querySelectorAll(".strategy-box-toggle, .label-arrow")) {
@@ -657,239 +629,321 @@ function measureNoteType() {
     return out;
 }
 
-export { measureNoteType, measureTitleArrows, measureInfoEnabled, measureLines, measureLayer, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints };
-
-export async function checkPhoneRhythm(page, base, example) {
-    const failures = [];
-    const context = await page.context().browser().newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
-    await context.addInitScript(() => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} });
-    const phone = await context.newPage();
-    const layers = () => phone.evaluate(() => document.querySelectorAll(".section-tile-overlay, .floating-card-host").length);
-    const close = () => phone.evaluate(() => { if (document.querySelector(".section-tile-overlay, .floating-card-host")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
-    const check = async (where) => {
-        for (const failure of [...(await phone.evaluate(measureLayer)), ...(await phone.evaluate(measureNameRows)), ...(await phone.evaluate(measureDoubleLines)), ...(await phone.evaluate(measureLines)), ...(await phone.evaluate(measureInfoEnabled)), ...(await phone.evaluate(measureSectionBands)), ...(await phone.evaluate(measureFoldArrows))]) {
-            failures.push({ page: where, width: 412, height: 915, ...failure });
+/** Held sideways: the layer's Backs, its end, and (on the Roadmap) its width and bar names. */
+function measureSideways() {
+    const found = [];
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return found;
+    }
+    const L = layer.getBoundingClientRect();
+    const roadmap = document.documentElement.hasAttribute("data-roadmap-sideways") || !!layer.querySelector(".roadmap-bar");
+    // (A Back counts where it is drawn on top: the layers under the topmost keep theirs, covered.)
+    const onTop = node => { const box = node.getBoundingClientRect(); const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2); return !!hit && (node.contains(hit) || hit.contains(node)); };
+    const backs = [...document.querySelectorAll(".layer-top-back, .section-tile-back, .interview-header-back")].filter(node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none" && node.getBoundingClientRect().width > 4 && node.getBoundingClientRect().bottom > 0 && node.getBoundingClientRect().top < innerHeight && onTop(node));
+    if (!roadmap && !layer.closest(".section-tile-dialog, .floating-card-host")?.querySelector(":scope > .layer-top-back")) {
+        found.push({ rule: "a layer held sideways has its Back on its title's line", detail: "no Back at its top" });
+    }
+    if (backs.length !== 1) {
+        found.push({ rule: "a layer held sideways shows one Back", detail: backs.length + " shown: " + backs.map(node => String(node.className).split(" ")[0]).join(", ") });
+    }
+    const back = backs[0];
+    if (back) {
+        const box = back.getBoundingClientRect();
+        if (box.left < L.left - 1 || box.right > L.right + 1) {
+            found.push({ rule: "a layer's Back held sideways stands inside its card", detail: "Back " + Math.round(box.left) + "-" + Math.round(box.right) + ", card " + Math.round(L.left) + "-" + Math.round(L.right) });
         }
-        for (const failure of await phone.evaluate(measureEnd)) {
-            failures.push({ page: where, width: 412, height: 915, ...failure });
-        }
-        // 12. A list opened in place stays open while the layer scrolls (2026-12-03: "If I maximise the journey, and scroll down, then the journey folds back!").
-        // Held as a handle: once opened, the arrow no longer matches the [aria-expanded="false"] selector.
-        const listLocator = phone.locator(".section-tile-dialog .label-arrow[aria-expanded=\"false\"]:not([aria-controls]), .floating-card-body .label-arrow[aria-expanded=\"false\"]:not([aria-controls])").last();
-        const listArrow = await listLocator.count() && await listLocator.isVisible() ? await listLocator.elementHandle() : null;
-        if (listArrow) {
-            await listArrow.scrollIntoViewIfNeeded();
-            await listArrow.evaluate(node => node.click());
-            await phone.waitForTimeout(300);
-            await phone.evaluate(() => [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].filter(node => node.getClientRects().length).forEach(node => { node.scrollBy(0, 600); }));
-            await phone.waitForTimeout(400);
-            if (await listArrow.getAttribute("aria-expanded") !== "true") {
-                failures.push({ page: where, width: 412, height: 915, rule: "a list opened in place stays open while its layer scrolls", detail: (await listArrow.getAttribute("aria-label")) ?? "a list" });
-            } else {
-                await listArrow.evaluate(node => node.click());
+        const title = layer.querySelector("[data-top-title]");
+        if (title && title.getClientRects().length) {
+            const words = title.getBoundingClientRect();
+            if (Math.abs(words.top + words.height / 2 - (box.top + box.height / 2)) > 12) {
+                found.push({ rule: "a layer's Back held sideways stands on its title's line", detail: "Back middle " + Math.round(box.top + box.height / 2) + ", title middle " + Math.round(words.top + words.height / 2) });
             }
-            await phone.evaluate(() => [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].forEach(node => { node.scrollTop = 0; }));
-            await phone.waitForTimeout(200);
         }
-        // 5. Scrolled, then resized: the Back on its title's line.
-        const scrolled = await phone.evaluate(() => {
-            const scroller = [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].filter(node => node.getClientRects().length && node.scrollHeight > node.clientHeight + 200).pop();
-            if (!scroller || !document.querySelector(".layer-top-back")) {
-                return false;
-            }
-            scroller.scrollTop = 300;
-            return true;
-        });
-        if (scrolled) {
-            await phone.setViewportSize({ width: 400, height: 915 });
-            await phone.waitForTimeout(400);
-            const read = await phone.evaluate(() => {
-                const back = [...document.querySelectorAll(".layer-top-back")].filter(node => node.getClientRects().length).pop();
-                const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 64;
-                return back ? { top: Math.round(back.getBoundingClientRect().top), header: Math.round(header) } : null;
-            });
-            if (read && (read.top < read.header || read.top > read.header + 40)) {
-                failures.push({ page: where, width: 400, height: 915, rule: "scrolled and resized, a layer's Back stays on its title's line under the header", detail: "the Back at " + read.top + "px, the header ends at " + read.header });
-            }
-            await phone.setViewportSize({ width: 412, height: 915 });
-            await phone.evaluate(() => [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].forEach(node => { node.scrollTop = 0; }));
-            await phone.waitForTimeout(300);
+    }
+    const overlay = layer.closest(".section-tile-overlay");
+    if (overlay) {
+        const after = getComputedStyle(overlay, "::after");
+        const reserve = parseFloat(getComputedStyle(overlay).paddingBottom) + (after.display !== "none" && after.content !== "none" ? parseFloat(after.height) || 0 : 0);
+        if (reserve > 1) {
+            found.push({ rule: "no empty reserve under a layer held sideways", detail: Math.round(reserve) + "px" });
         }
-        // 6. A Back focused by a tap keeps its colour.
-        const colour = await phone.evaluate(() => {
-            const back = [...document.querySelectorAll(".layer-top-back")].filter(node => node.getClientRects().length).pop();
-            if (!back) {
-                return null;
-            }
-            const arrow = back.querySelector(".back-arrow") ?? back;
-            const rest = getComputedStyle(arrow).backgroundColor + " " + getComputedStyle(back).color;
-            back.focus({ preventScroll: true });
-            const tapped = getComputedStyle(arrow).backgroundColor + " " + getComputedStyle(back).color;
-            back.blur();
-            return rest === tapped ? null : rest + " -> " + tapped;
-        });
-        if (colour) {
-            failures.push({ page: where, width: 412, height: 915, rule: "a tapped Back keeps its own colour", detail: colour });
+    }
+    if (roadmap) {
+        const room = overlay ? overlay.clientWidth : innerWidth;
+        if (L.width < room - 2) {
+            found.push({ rule: "the Roadmap held sideways fills the width", detail: Math.round(L.width) + " of " + room + "px" });
         }
-    };
-    try {
-        await seedExample(phone, base, example);
-        await phone.addStyleTag({ content: "*:focus-visible{}" });
-        for (const [system, name] of RHYTHM_PAGES) {
-            if (!(await openPage(phone, base, system, name))) {
+        for (const bar of layer.querySelectorAll(".roadmap-bar")) {
+            const label = bar.querySelector(".roadmap-bar-label");
+            if (!label || !label.getClientRects().length || bar.hasAttribute("data-name-out") || label.scrollWidth <= label.clientWidth + 1) {
                 continue;
             }
-            await phone.waitForTimeout(800);
-            for (const failure of await phone.evaluate(measureTitleArrows)) {
-                failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
-            }
-            // The first title's "i" (a chapter's, else the page's): its note reads as every note, and it closes once its "i" scrolls out of sight (owner,
-            // 2026-12-03: "if a folded arrow scrolls under the heading, the popped-up help information should close").
-            const chapterNote = phone.locator(".card-title-row .info-note-button").first();
-            const titleNote = await chapterNote.count() ? chapterNote : phone.locator(".interview-header .info-note-button").first();
-            if (await titleNote.count() && await titleNote.isVisible()) {
-                await titleNote.tap();
-                await phone.waitForTimeout(400);
-                for (const failure of await phone.evaluate(measureNoteType)) {
-                    failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
-                }
-                const hid = await titleNote.evaluate(node => {
-                    if (node.closest(".interview-header")) {
-                        return null;
-                    }
-                    for (let box = node.parentElement; box; box = box.parentElement) {
-                        if (box === document.body || box.scrollHeight > box.clientHeight + 100 && /auto|scroll/.test(getComputedStyle(box).overflowY)) {
-                            (box === document.body ? document.scrollingElement : box).scrollBy(0, node.getBoundingClientRect().top + 40);
-                            return true;
-                        }
-                    }
-                    return null;
-                });
-                await phone.waitForTimeout(400);
-                if (hid && await phone.evaluate(() => document.querySelectorAll(".info-note-panel").length)) {
-                    failures.push({ page: system + " › " + name, width: 412, height: 915, rule: "a pop-up closes when its control scrolls out of sight", detail: "the note stayed open" });
-                }
-                await phone.evaluate(() => { document.dispatchEvent(new MouseEvent("mousedown", { bubbles: true })); document.scrollingElement.scrollTo(0, 0); });
-                await phone.waitForTimeout(200);
-                await openPage(phone, base, system, name);
-                await phone.waitForTimeout(600);
-            }
-            for (const failure of await phone.evaluate(measureTileLists)) {
-                failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
-            }
-            const count = await phone.evaluate(() => document.querySelectorAll(".section-tile").length);
-            for (let at = 0; at < count; at++) {
-                for (let guard = 0; guard < 4 && (await layers()) > 0; guard++) {
-                    await close();
-                    await phone.waitForTimeout(400);
-                }
-                // (Tapped, as a finger does: a tap leaves what it pressed focused.)
-                const box = await phone.evaluate(index => {
-                    const tile = [...document.querySelectorAll(".section-tile")].filter(t => !t.closest(".section-tile-overlay") && t.getClientRects().length)[index];
-                    if (!tile) {
-                        return null;
-                    }
-                    tile.scrollIntoView({ block: "center" });
-                    const rect = tile.getBoundingClientRect();
-                    return { x: rect.left + rect.width / 2, y: rect.top + Math.min(rect.height / 2, 40), title: (tile.getAttribute("aria-label") ?? tile.textContent ?? "").split(",")[0].trim().slice(0, 40) };
-                }, at);
-                if (!box) {
-                    continue;
-                }
-                await phone.touchscreen.tap(box.x, box.y);
-                await phone.waitForTimeout(1000);
-                if ((await layers()) === 0) {
-                    continue;
-                }
-                await check(system + " › " + name + " › " + box.title);
-                const before = await layers();
-                const sub = await phone.evaluate(() => {
-                    const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
-                    const tile = layer && [...layer.querySelectorAll(".section-tile")].filter(t => t.getClientRects().length)[0];
-                    if (!tile) {
-                        return null;
-                    }
-                    tile.scrollIntoView({ block: "center" });
-                    tile.click();
-                    return (tile.getAttribute("aria-label") ?? tile.textContent ?? "").split(",")[0].trim().slice(0, 40);
-                });
-                await phone.waitForTimeout(1000);
-                await phone.evaluate(() => document.fullscreenElement && document.exitFullscreen()).catch(() => undefined);
-                if (sub && (await layers()) > before) {
-                    await check(system + " › " + name + " › " + box.title + " › " + sub);
-                }
+            const row = bar.parentElement.getBoundingClientRect();
+            const box = bar.getBoundingClientRect();
+            if (row.right - box.right >= label.scrollWidth + 16 || box.left - row.left >= label.scrollWidth + 16) {
+                found.push({ rule: "a Roadmap bar's name is whole where its row has the room", detail: label.textContent.trim().slice(0, 30) });
             }
         }
-        // 11. Settings' Business stages: a stage's Start, End and Duration in one column ("Why 2 columns?", 2026-12-02), its band clear of the header when landed on.
-        await phone.goto(base + "/settings");
-        await phone.waitForTimeout(1000);
-        const stages = await phone.evaluate(() => {
-            const out = [];
-            for (const row of document.querySelectorAll(".settings-stages-table tbody tr")) {
-                const starts = [...row.querySelectorAll("td[data-label]")].map(cell => {
-                    const box = cell.querySelector("input");
-                    if (box) {
-                        return Math.round(box.getBoundingClientRect().left);
-                    }
-                    const range = document.createRange();
-                    range.selectNodeContents(cell);
-                    const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
-                    return rects.length ? Math.round(Math.max(...rects.map(rect => rect.left))) : null;
-                }).filter(value => value !== null);
-                if (starts.length > 1 && Math.max(...starts) - Math.min(...starts) > 2) {
-                    out.push((row.querySelector("th")?.textContent ?? "").trim() + ": values start at " + starts.join(", "));
-                }
-                const input = row.querySelector("input");
-                if (input && input.getBoundingClientRect().right > innerWidth - 12) {
-                    out.push((row.querySelector("th")?.textContent ?? "").trim() + ": the Duration box ends " + Math.round(innerWidth - input.getBoundingClientRect().right) + "px from the screen's edge");
-                }
-            }
-            // (Settings' title band: no line under it, the first section band on its foot -- "No need to have underline and band", 2026-12-02.)
-            const title = document.querySelector(".settings-page > .review-title");
-            const first = document.querySelector(".settings-page .settings-section .review-group-title");
-            if (title && first) {
-                const line = getComputedStyle(title, "::after").content;
-                if (line !== "none" && line !== "normal") {
-                    out.push("Settings' title keeps a line under it over the first band");
-                }
-                const strip = Math.round(first.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
-                if (Math.abs(strip) > 1) {
-                    out.push("Settings' first band stands " + strip + "px from the title band's foot");
-                }
-            }
-            const band = document.querySelector('section[aria-label="Business stages"]');
-            band?.scrollIntoView({ block: "start" });
-            const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 64;
-            if (band && band.getBoundingClientRect().top < header - 1) {
-                out.push("the Business stages band lands " + Math.round(header - band.getBoundingClientRect().top) + "px under the header");
-            }
-            return out;
-        });
-        for (const detail of stages) {
-            failures.push({ page: "Settings › Business stages", width: 412, height: 915, rule: "a stage's values stand in one column", detail });
-        }
-    } finally {
-        await context.close();
     }
-    return failures;
+    return found;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-    const { chromium } = await import("playwright");
-    const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
-    const base = process.env.BASE_URL ?? "http://localhost:1420";
-    const wanted = (process.env.CHECK_EXAMPLES ?? "lumen").split(",");
-    const failures = [];
-    for (const example of EXAMPLES.filter(entry => !entry.pages && wanted.some(word => entry.name.includes(word)))) {
-        const page = await (await browser.newContext()).newPage();
-        const found = await checkPhoneRhythm(page, base, readFileSync(example.file, "utf8"));
-        failures.push(...found.map(failure => ({ example: example.name, ...failure })));
-        await page.context().close();
+/** On a phone: nothing of the topmost layer drawn past the screen's sides, its words on the screen, a card's Recorded 12px over the footer, a label beside its cell
+ *  clear of it, a label over its cell 6px above it (was checkPhoneLayers, run.mjs; phone rounds 9 to 11). */
+function measurePhoneLayer() {
+    const layer = [...document.querySelectorAll(".section-tile-overlay, .floating-card-host")].pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
     }
-    await browser.close();
-    for (const failure of failures) {
-        console.log(JSON.stringify(failure));
+    const found = [];
+    const scrollsX = (element) => {
+        for (let node = element.parentElement; node && node !== layer.parentElement; node = node.parentElement) {
+            if (/(auto|scroll)/.test(getComputedStyle(node).overflowX) && node.scrollWidth > node.clientWidth + 1) {
+                return true;
+            }
+        }
+        return false;
+    };
+    for (const element of layer.querySelectorAll("*")) {
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        if (box.width === 0 || box.height === 0 || style.visibility === "hidden" || style.position === "fixed" || style.clipPath !== "none") {
+            continue;
+        }
+        if (element.closest(".label-arrow, .roadmap, [data-scroll-x], .press-area") || scrollsX(element)) {
+            continue;
+        }
+        if (box.right > innerWidth + 1 || box.left < -1) {
+            found.push({ rule: "a phone's layer stays on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " at " + Math.round(box.left) + " to " + Math.round(box.right) });
+        }
+        // (Words that do not wrap -- a figure line, a label -- stay on the screen too (phone round 10: a cost line ran past the tile).)
+        if (element.children.length === 0 && style.overflowX === "visible" && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2 && !element.matches("input, textarea, select")) {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const words = range.getBoundingClientRect();
+            if (words.right > innerWidth + 1) {
+                found.push({ rule: "a phone's words stay on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " to " + Math.round(words.right) });
+            }
+        }
     }
-    console.error(failures.length + " findings.");
-    process.exit(failures.length ? 1 : 0);
+    // (THE SAME 12px UNDER EVERY CARD'S "Recorded" (phone round 11: "Is the bottom gap ... same on all the cards?"): scrolled to its end, a floating card's
+    // note stands 12px (10 to 14) over the footer's band, or over the screen's foot where the layer has no band.)
+    const recorded = layer.matches(".floating-card-host") ? layer.querySelector(".floating-card-recorded") : null;
+    if (recorded && recorded.getClientRects().length) {
+        const scroller = [layer, ...document.querySelectorAll(".section-tile-overlay")].find(node => node.scrollHeight > node.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(node).overflowY));
+        if (scroller) {
+            scroller.scrollTop = scroller.scrollHeight;
+        }
+        const band = [...document.querySelectorAll(".carousel-rail")].filter(rail => rail.getClientRects().length).map(rail => rail.getBoundingClientRect().top);
+        const foot = band.length ? Math.min(...band) : innerHeight;
+        const gap = Math.round(foot - recorded.getBoundingClientRect().bottom);
+        if (gap >= 0 && (gap < 10 || gap > 14) && recorded.getBoundingClientRect().bottom > innerHeight * 0.5) {
+            found.push({ rule: "a card's Recorded stands 12px over the footer", detail: gap + "px" });
+        }
+        if (scroller) {
+            scroller.scrollTop = 0;
+        }
+    }
+    // (A label beside its control keeps 4px or more before it (phone round 10: the desktop's label column on a phone; a long label wraps, a ticked label
+    // widens its column).)
+    for (const field of layer.querySelectorAll(".business-field-side, .business-field-inline, .business-foundation-field, .legal-entity-field")) {
+        const parts = [...field.children].filter(child => child.getClientRects().length);
+        const label = parts[0];
+        const cell = parts.slice(1).find(child => child.matches("input, textarea, .option-picker, .date-cell, .month-picker, .business-capability-price, .business-capability-performers"));
+        if (!label || !cell) {
+            continue;
+        }
+        const words = document.createRange();
+        words.selectNodeContents(label);
+        const left = words.getBoundingClientRect();
+        const right = cell.getBoundingClientRect();
+        if (right.top < left.bottom - 1 && left.right > right.left - 4) {
+            found.push({ rule: "a label beside its cell stands clear of it", detail: label.textContent.trim().slice(0, 40) + ": " + Math.round(left.right) + " over " + Math.round(right.left) });
+        }
+    }
+    const control = (node) => node && (node.matches("input, textarea, .option-picker, .date-cell") || node.firstElementChild?.matches?.("input, textarea, .option-picker, .date-cell"));
+    for (const label of layer.querySelectorAll(".legal-entity-label-info, .business-foundation-label-info, .field-label")) {
+        const next = label.nextElementSibling;
+        if (!control(next)) {
+            continue;
+        }
+        const above = label.getBoundingClientRect();
+        const below = next.getBoundingClientRect();
+        if (!above.height || !below.height || below.top < above.bottom - 1) {
+            continue;
+        }
+        const gap = Math.round(below.top - above.bottom);
+        if (gap < 4 || gap > 8) {
+            found.push({ rule: "a label stands 6px over its cell", detail: label.textContent.trim().slice(0, 40) + ": " + gap + "px" });
+        }
+    }
+    return found.slice(0, 6);
 }
+
+/** A phone's page at rest, read once (was checkPhonePages, run.mjs; phone round 5): its footer band, the reserve at its foot, the first row's gap under the title's
+ *  rule, the page title's and the chapter titles' looks. */
+function readPhonePage() {
+    const footer = document.querySelector(".workspace-footer");
+    const style = footer ? getComputedStyle(footer) : null;
+    const drawn = !!footer && footer.offsetHeight > 0 && style.display !== "none" && (style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.boxShadow !== "none");
+    const shown = node => node.offsetWidth > 0 && node.offsetHeight > 0 && getComputedStyle(node).visibility !== "hidden";
+    const holds = [...document.querySelectorAll(".workspace-footer button, .workspace-footer a, .bullet-rails .bullet-rail-dot, .bullet-rails .page-arrow")].some(shown);
+    const main = document.querySelector("main.conversation-content");
+    const reserve = main ? parseFloat(getComputedStyle(main).paddingBottom) : 0;
+    const rule = document.querySelector(".interview-divider");
+    const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
+    const span = [...document.querySelectorAll(".interview-header h1 > span")].find(node => node.getClientRects().length > 0 && node.textContent.trim());
+    const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
+    return {
+        emptyBand: drawn && !holds,
+        reserve,
+        holds,
+        firstGap: rule && rule.offsetWidth > 0 && tiles.length > 0 ? Math.round(Math.min(...tiles.map(box => box.top)) - rule.getBoundingClientRect().bottom) : null,
+        title: span ? getComputedStyle(span).fontSize + " " + getComputedStyle(span).fontWeight : null,
+        chapter: heads.map(node => getComputedStyle(node).fontSize)
+    };
+}
+
+/** A phone's topmost layer, upright (rounds 5, 6 and 8): the screen itself -- side to side, from the header's foot, no frame --; its Back the arrow alone; a
+ *  dialog's tiles two a row; an open answer at least two lines tall. */
+function measurePhoneScreen() {
+    const found = [];
+    const host = [...document.querySelectorAll(".section-tile-overlay > .section-tile-dialog, .floating-card-host")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!host || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return found;
+    }
+    const box = host.getBoundingClientRect();
+    const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 64;
+    const name = (host.getAttribute("aria-label") ?? host.querySelector("[data-top-title]")?.textContent ?? "").trim().slice(0, 40);
+    if (Math.abs(box.left) > 1 || Math.abs(box.right - innerWidth) > 1) {
+        found.push({ rule: "a phone's layer runs side to side", detail: name + ": " + Math.round(box.left) + " to " + Math.round(box.right) + " of " + innerWidth });
+    }
+    if (Math.abs(box.top - header) > 1 && host.closest(".section-tile-overlay, .floating-overlay, body").scrollTop === 0) {
+        found.push({ rule: "a phone's layer starts at the header's foot", detail: name + ": its top " + Math.round(box.top) + ", the header's foot " + Math.round(header) });
+    }
+    const style = getComputedStyle(host);
+    const seen = colour => !(colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour));
+    const edge = ["Top", "Right", "Bottom", "Left"].some(side => parseFloat(style["border" + side + "Width"]) > 0 && style["border" + side + "Style"] !== "none" && seen(style["border" + side + "Color"]));
+    if (edge || style.boxShadow !== "none" || parseFloat(style.borderTopLeftRadius) > 0) {
+        found.push({ rule: "a phone's layer draws no frame", detail: name + ": " + [edge ? "an edge" : "", style.boxShadow !== "none" ? "a shadow" : "", parseFloat(style.borderTopLeftRadius) > 0 ? "round corners" : ""].filter(Boolean).join(", ") });
+    }
+    for (const back of [...document.querySelectorAll(".layer-top-back")].filter(node => node.getClientRects().length && host.contains(node) || node.parentElement === host.parentElement)) {
+        if (back.innerText.trim()) {
+            found.push({ rule: "upright, a Back shows its arrow alone", detail: name + ": \"" + back.innerText.trim().slice(0, 20) + "\"" });
+        }
+        if (!(back.getAttribute("aria-label") ?? back.textContent ?? "").trim()) {
+            found.push({ rule: "upright, a Back keeps its name for assistive technology", detail: name });
+        }
+    }
+    if (host.matches(".section-tile-dialog")) {
+        // (The square tiles: a bar tile, the Roadmap's, stands on a row of its own.)
+        const tiles = [...host.querySelectorAll(".section-tile")].filter(tile => tile.getClientRects().length && !tile.closest(".floating-card-host") && Math.abs(tile.getBoundingClientRect().width - tile.getBoundingClientRect().height) < 2);
+        const lefts = [...new Set(tiles.map(tile => Math.round(tile.getBoundingClientRect().left)))];
+        if (tiles.length >= 2 && lefts.length !== 2) {
+            found.push({ rule: "a dialog's tiles stand two a row on an upright phone", detail: name + ": " + lefts.length + " a row" });
+        }
+    }
+    for (const field of host.querySelectorAll("textarea.interview-input:not(.card-name-input)")) {
+        if (!field.getClientRects().length || field.closest(".option-picker, [data-one-line]") || field.rows === 1 && field.matches("[data-single-line], .single-line")) {
+            continue;
+        }
+        const line = parseFloat(getComputedStyle(field).lineHeight) || parseFloat(getComputedStyle(field).fontSize) * 1.4;
+        const inner = field.clientHeight - parseFloat(getComputedStyle(field).paddingTop) - parseFloat(getComputedStyle(field).paddingBottom);
+        if (inner < line * 2 - 1) {
+            found.push({ rule: "an open answer starts two lines tall", detail: (field.getAttribute("aria-label") ?? "").slice(0, 40) + ": " + Math.round(inner) + "px for a " + Math.round(line) + "px line" });
+        }
+    }
+    return found.slice(0, 8);
+}
+
+/** A phone's page, upright (rounds 4, 6 and 12): its band 48px; only the tiles coloured (the chapters on the page's ground); scrolled to its end, the last
+ *  chapter's tiles 12px over the band. */
+function measurePhonePageLook() {
+    const found = [];
+    const band = document.querySelector(".workspace-footer");
+    if (band && band.getClientRects().length && getComputedStyle(band).display !== "none" && band.offsetHeight > 0 && Math.abs(band.offsetHeight - 48) > 0.5) {
+        found.push({ rule: "a phone's page band is 48px", detail: band.offsetHeight + "px" });
+    }
+    const ground = getComputedStyle(document.body).backgroundColor;
+    const clear = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || colour === ground;
+    for (const chapter of document.querySelectorAll(".page-group, .segment-chapter, .business-foundation-input:has(.section-tiles-quad), .column-tiles-page")) {
+        if (chapter.getClientRects().length && !clear(getComputedStyle(chapter).backgroundColor)) {
+            found.push({ rule: "on a phone only the tiles are coloured on a page", detail: String(chapter.className).split(" ")[0] + ": " + getComputedStyle(chapter).backgroundColor });
+        }
+    }
+    const tiles = [...document.querySelectorAll(".section-tile")].filter(tile => tile.getClientRects().length && !tile.closest(".section-tile-overlay, .floating-card-host"));
+    // (Only a page that scrolls: a short page stands its tiles at its top, the band at the screen's foot.)
+    if (band && band.getClientRects().length && band.offsetHeight > 0 && tiles.length && document.scrollingElement.scrollHeight > innerHeight + 1) {
+        const scroller = document.scrollingElement;
+        const before = scroller.scrollTop;
+        scroller.scrollTop = scroller.scrollHeight;
+        const last = Math.max(...tiles.map(tile => tile.getBoundingClientRect().bottom));
+        const gap = Math.round(band.getBoundingClientRect().top - last);
+        scroller.scrollTop = before;
+        if (gap < 11 || gap > 26) {
+            found.push({ rule: "scrolled to its end, a phone's page stands its last tiles 12px over the band", detail: gap + "px (12px, and the chapter's own 12px padding and edge where it runs to the band)" });
+        }
+    }
+    return found;
+}
+
+
+/** On an upright phone every Back arrow is one size, the page title's 24px (rounds 14 and 15), and a layer's title is the page title's size, --font-h2 (round 23). */
+function measurePhoneBackAndTitle() {
+    const found = [];
+    for (const arrow of document.querySelectorAll(".back-arrow")) {
+        const box = arrow.getBoundingClientRect();
+        if (!box.width || getComputedStyle(arrow).visibility === "hidden" || box.bottom < 0 || box.top > innerHeight) {
+            continue;
+        }
+        if (Math.abs(box.width - 24) > 0.5 && Math.abs(box.height - 24) > 0.5) {
+            found.push({ rule: "every Back arrow on an upright phone is 24px", detail: (arrow.closest("[aria-label]")?.getAttribute("aria-label") ?? "Back") + ": " + box.width.toFixed(1) + " x " + box.height.toFixed(1) });
+        }
+    }
+    const host = [...document.querySelectorAll(".section-tile-overlay > .section-tile-dialog, .floating-card-host")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    const title = host && [...host.querySelectorAll("[data-top-title]")].find(node => node.getClientRects().length);
+    if (title) {
+        const ruler = document.createElement("span");
+        ruler.style.cssText = "position:absolute;visibility:hidden;font-size:var(--font-h2)";
+        document.body.append(ruler);
+        const h2 = parseFloat(getComputedStyle(ruler).fontSize);
+        ruler.remove();
+        const words = [title, ...title.querySelectorAll("*")].filter(node => node.childNodes.length && [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim()));
+        const size = parseFloat(getComputedStyle(words[0] ?? title).fontSize);
+        if (Number.isFinite(h2) && Math.abs(size - h2) > 0.5) {
+            found.push({ rule: "a layer's title on an upright phone is the page title's size", detail: (title.textContent ?? "").trim().slice(0, 30) + ": " + size + "px, the page title " + h2 + "px" });
+        }
+    }
+    return found;
+}
+
+
+/** A phone's rails (AI 9 s4, "A phone's band, arrows and Back"): a rail lying across the band spreads its bullets evenly; one of a single bullet shows no arrows. */
+function measurePhoneRails() {
+    const found = [];
+    for (const rail of document.querySelectorAll(".carousel-rail, .bullet-rail")) {
+        if (!rail.getClientRects().length || getComputedStyle(rail).visibility === "hidden") {
+            continue;
+        }
+        const dots = [...rail.querySelectorAll(".bullet-rail-item")].filter(dot => dot.getClientRects().length).map(dot => dot.getBoundingClientRect());
+        const across = dots.length > 1 && dots.every(dot => Math.abs(dot.top - dots[0].top) < 2);
+        if (across && dots.length >= 3) {
+            const centres = dots.map(dot => dot.left + dot.width / 2).sort((a, b) => a - b);
+            const steps = centres.slice(1).map((centre, at) => centre - centres[at]);
+            if (Math.max(...steps) - Math.min(...steps) > 1.5) {
+                found.push({ rule: "a phone's rail spreads its bullets evenly", detail: (rail.getAttribute("aria-label") ?? "a rail") + ": " + steps.map(Math.round).join(", ") + "px apart" });
+            }
+        }
+        if (dots.length === 1) {
+            const arrows = [...(rail.closest(".carousel-rail-band, .workspace-footer, .section-tile-overlay, .floating-card-host") ?? rail).querySelectorAll(".page-arrow, .carousel-arrow")].filter(arrow => arrow.getClientRects().length && getComputedStyle(arrow).visibility !== "hidden");
+            if (arrows.length) {
+                found.push({ rule: "a list of one shows no arrows", detail: (rail.getAttribute("aria-label") ?? "a rail") + ": " + arrows.length + " arrows" });
+            }
+        }
+    }
+    return found;
+}
+
+
+export { measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

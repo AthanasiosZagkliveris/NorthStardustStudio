@@ -1,0 +1,573 @@
+/*
+    THE ACTS OF THE RULE TABLE (rules.mjs): the rules that cannot be read from the page as it stands, because they press, scroll, resize or take a picture first.
+    Each is `async (page, ctx)` and returns its findings as { rule, detail }; ctx holds the size, the address, the place's name and a second page for pictures.
+    Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
+*/
+
+import { measureNoteType } from "./measures.mjs";
+
+const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
+
+/** A list opened in place stays open while its layer scrolls (2026-12-03: "If I maximise the journey, and scroll down, then the journey folds back!"). */
+export async function listStaysOpen(page) {
+    // (Held as a handle: once opened, the arrow no longer matches the [aria-expanded="false"] selector.)
+    const listLocator = page.locator(".section-tile-dialog .label-arrow[aria-expanded=\"false\"]:not([aria-controls]), .floating-card-body .label-arrow[aria-expanded=\"false\"]:not([aria-controls])").last();
+    const listArrow = await listLocator.count() && await listLocator.isVisible() ? await listLocator.elementHandle() : null;
+    if (!listArrow) {
+        return [];
+    }
+    const found = [];
+    await listArrow.scrollIntoViewIfNeeded();
+    await listArrow.evaluate(node => node.click());
+    await page.waitForTimeout(300);
+    await page.evaluate(hosts => [...document.querySelectorAll(hosts)].filter(node => node.getClientRects().length).forEach(node => { node.scrollBy(0, 600); }), layerHosts);
+    await page.waitForTimeout(400);
+    if (await listArrow.getAttribute("aria-expanded") !== "true") {
+        found.push({ rule: "a list opened in place stays open while its layer scrolls", detail: (await listArrow.getAttribute("aria-label")) ?? "a list" });
+    } else {
+        await listArrow.evaluate(node => node.click());
+    }
+    await page.evaluate(hosts => [...document.querySelectorAll(hosts)].forEach(node => { node.scrollTop = 0; }), layerHosts);
+    await page.waitForTimeout(200);
+    return found;
+}
+
+/** Scrolled, then resized (a box growing, the phone's bars, a font), the layer's Back still stands on its title's line, under the header ("Bug!", 2026-12-02). */
+export async function backAfterResize(page, ctx) {
+    const scrolled = await page.evaluate(hosts => {
+        const scroller = [...document.querySelectorAll(hosts)].filter(node => node.getClientRects().length && node.scrollHeight > node.clientHeight + 200).pop();
+        if (!scroller || !document.querySelector(".layer-top-back")) {
+            return false;
+        }
+        scroller.scrollTop = 300;
+        return true;
+    }, layerHosts);
+    if (!scrolled) {
+        return [];
+    }
+    const found = [];
+    await page.setViewportSize({ width: ctx.size.width - 12, height: ctx.size.height });
+    await page.waitForTimeout(400);
+    const read = await page.evaluate(() => {
+        const back = [...document.querySelectorAll(".layer-top-back")].filter(node => node.getClientRects().length).pop();
+        const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 64;
+        return back ? { top: Math.round(back.getBoundingClientRect().top), header: Math.round(header) } : null;
+    });
+    if (read && (read.top < read.header || read.top > read.header + 40)) {
+        found.push({ rule: "scrolled and resized, a layer's Back stays on its title's line under the header", detail: "the Back at " + read.top + "px, the header ends at " + read.header, width: ctx.size.width - 12 });
+    }
+    await page.setViewportSize({ width: ctx.size.width, height: ctx.size.height });
+    await page.evaluate(hosts => [...document.querySelectorAll(hosts)].forEach(node => { node.scrollTop = 0; }), layerHosts);
+    await page.waitForTimeout(300);
+    return found;
+}
+
+/** A Back focused by a tap keeps its colour (the Back blue after a tap, reported three times). */
+export async function tappedBack(page) {
+    const colour = await page.evaluate(() => {
+        const back = [...document.querySelectorAll(".layer-top-back")].filter(node => node.getClientRects().length).pop();
+        if (!back) {
+            return null;
+        }
+        const arrow = back.querySelector(".back-arrow") ?? back;
+        const rest = getComputedStyle(arrow).backgroundColor + " " + getComputedStyle(back).color;
+        back.focus({ preventScroll: true });
+        const tapped = getComputedStyle(arrow).backgroundColor + " " + getComputedStyle(back).color;
+        back.blur();
+        return rest === tapped ? null : rest + " -> " + tapped;
+    });
+    return colour ? [{ rule: "a tapped Back keeps its own colour", detail: colour }] : [];
+}
+
+/** A dialog taller than the screen moves under a finger's swipe (phone round 7: "Dialogue cards do not scroll!!!"): touch events, not the mouse's wheel. */
+export async function touchScroll(page, ctx) {
+    const before = await page.evaluate(() => {
+        const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
+        return layer ? { tall: layer.scrollHeight > layer.clientHeight + 40, top: layer.scrollTop } : null;
+    });
+    if (!before || !before.tall) {
+        return [];
+    }
+    const cdp = await ctx.cdp();
+    const x = Math.round(ctx.size.width / 2), y = Math.round(ctx.size.height * 0.7);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let step = 1; step <= 15; step++) {
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - step * 20 }] });
+        await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(500);
+    const after = await page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay")].pop()?.scrollTop ?? 0);
+    await page.evaluate(() => { const layer = [...document.querySelectorAll(".section-tile-overlay")].pop(); if (layer) { layer.scrollTop = 0; } });
+    return after <= before.top ? [{ rule: "a dialog taller than the screen scrolls under a finger", detail: "the layer did not move" }] : [];
+}
+
+/** The top 6px of the topmost card: a band is a ground other than the card's own (read from the drawn pixels: a band can be a shadow). */
+export async function topBand(page, ctx) {
+    const card = await page.evaluate(() => {
+        const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body, .workbook-panel")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+        if (!layer) {
+            return null;
+        }
+        const box = layer.getBoundingClientRect();
+        return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + 5), left: Math.round(box.left + 6), ground: getComputedStyle(layer).backgroundColor };
+    });
+    if (!card || !/\d/.test(card.ground)) {
+        return [];
+    }
+    const png = (await page.screenshot()).toString("base64");
+    const probe = await ctx.picturePage();
+    const drawn = await probe.evaluate(async ({ png, points }) => {
+        const image = await createImageBitmap(await (await fetch("data:image/png;base64," + png)).blob());
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const pen = canvas.getContext("2d");
+        pen.drawImage(image, 0, 0);
+        return points.map(([x, y]) => [...pen.getImageData(x, y, 1, 1).data].slice(0, 3));
+    }, { png, points: [[card.x, card.y], [card.left, card.y]] });
+    // (The page measured comes to the front again: a page behind another draws no new frame, so a pointer's hover would not be drawn on it.)
+    await page.bringToFront();
+    const ground = card.ground.match(/\d+/g).slice(0, 3).map(Number);
+    const same = colour => colour.every((value, at) => Math.abs(value - ground[at]) < 4);
+    return drawn.every(same) ? [{ rule: "a card has its top title band", detail: "no title band at the card's top" }] : [];
+}
+
+/** The first title's "i" (a chapter's, else the page's): its note reads as every note, and it closes once its "i" scrolls out of sight (owner, 2026-12-03). */
+export async function titleNote(page, ctx) {
+    const chapterNote = page.locator(".card-title-row .info-note-button").first();
+    const note = await chapterNote.count() ? chapterNote : page.locator(".interview-header .info-note-button").first();
+    if (!(await note.count()) || !(await note.isVisible())) {
+        return [];
+    }
+    const found = [];
+    if (ctx.size.touch) {
+        await note.tap();
+    } else {
+        await note.click();
+    }
+    await page.waitForTimeout(400);
+    found.push(...await page.evaluate(measureNoteType));
+    const hid = await note.evaluate(node => {
+        if (node.closest(".interview-header")) {
+            return null;
+        }
+        for (let box = node.parentElement; box; box = box.parentElement) {
+            if (box === document.body || box.scrollHeight > box.clientHeight + 100 && /auto|scroll/.test(getComputedStyle(box).overflowY)) {
+                (box === document.body ? document.scrollingElement : box).scrollBy(0, node.getBoundingClientRect().top + 40);
+                return true;
+            }
+        }
+        return null;
+    });
+    await page.waitForTimeout(400);
+    if (hid && await page.evaluate(() => document.querySelectorAll(".info-note-panel").length)) {
+        found.push({ rule: "a pop-up closes when its control scrolls out of sight", detail: "the note stayed open" });
+    }
+    await page.evaluate(() => { document.dispatchEvent(new MouseEvent("mousedown", { bubbles: true })); document.scrollingElement.scrollTo(0, 0); });
+    await page.waitForTimeout(200);
+    ctx.reopen = true;
+    return found;
+}
+
+/** A phone's page at rest (phone round 5): no empty footer band, no reserve under an empty one, the first row 12px under the title's rule (upright), and the
+ *  page and chapter titles' looks kept for the rules that compare every page. */
+export async function phonePage(page, ctx) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    const { readPhonePage } = await import("./measures.mjs");
+    const read = await page.evaluate(readPhonePage);
+    const found = [];
+    if (read.emptyBand) {
+        found.push({ rule: "no footer band is drawn with nothing in it", detail: "an empty band" });
+    }
+    if (!read.holds && read.reserve > 13) {
+        found.push({ rule: "an empty band takes no room: the page ends 12px under its content", detail: "the page keeps " + read.reserve + "px at its foot" });
+    }
+    if (ctx.size.height > ctx.size.width && read.firstGap !== null && (read.firstGap < 11 || read.firstGap > 14)) {
+        found.push({ rule: "the first row of tiles stands 12px under the title's rule", detail: read.firstGap + "px" });
+    }
+    if (read.title) {
+        ctx.fact("page title look", ctx.where, read.title);
+    }
+    read.chapter.forEach(size => ctx.fact("chapter title size", ctx.where + " " + size, size));
+    return found;
+}
+
+/** No page of tiles scrolls on a landscape screen; its master tiles square and one size (layout rules section 4, "The page's sizes"). */
+export async function landscapePage(page) {
+    await page.waitForTimeout(400);
+    const read = await page.evaluate(() => {
+        const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile")].map(tile => tile.getBoundingClientRect()).filter(rect => rect.width > 0);
+        return {
+            scroll: document.documentElement.scrollHeight - window.innerHeight,
+            square: tiles.every(rect => Math.abs(rect.width - rect.height) <= 1),
+            sides: [...new Set(tiles.map(rect => Math.round(rect.width)))],
+            tiles: tiles.length
+        };
+    });
+    const found = [];
+    if (read.tiles === 0) {
+        return found;
+    }
+    if (read.scroll > 1) {
+        found.push({ rule: "a page of tiles never scrolls on a landscape screen", detail: "it scrolls " + read.scroll + "px" });
+    }
+    if (!read.square || read.sides.length > 1) {
+        found.push({ rule: "every master tile is square and one size", detail: read.sides.join(", ") });
+    }
+    return found;
+}
+
+/** On a laptop: the page's Back arrow starts on the logo's left edge ("The arrow's left side, should align with the Tiles' Icon left side"). */
+export async function backUnderLogo(page) {
+    const read = await page.evaluate(() => {
+        const logo = [...document.querySelectorAll(".app-header img, .app-header svg, header img, header svg")].find(node => node.getClientRects().length && node.getBoundingClientRect().top < 80);
+        const back = [...document.querySelectorAll(".workspace-footer .back-link")].find(node => node.getClientRects().length);
+        if (!logo || !back) {
+            return null;
+        }
+        return { logo: Math.round(logo.getBoundingClientRect().left), arrow: Math.round((back.querySelector(".back-arrow") ?? back).getBoundingClientRect().left) };
+    });
+    return read && Math.abs(read.logo - read.arrow) > 1 ? [{ rule: "the page's Back arrow starts on the logo's left edge", detail: "the arrow at " + read.arrow + "px, the logo at " + read.logo }] : [];
+}
+
+/** On a laptop: every System page's title names its System (2026-12-02), its chapters centred under the title ("align them in the center"). */
+export async function titleAndCentre(page, ctx) {
+    const read = await page.evaluate(() => {
+        const h1 = document.querySelector(".interview-header h1");
+        const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+        const chapters = [...document.querySelectorAll(".page-group > .field-page > .answer-columns, .page-group > .answer-columns, .segment-chapter, .conversation-card > .field-page > .answer-columns .business-foundation-input:has(.section-tiles-quad), .column-tiles-page")].filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect());
+        const left = Math.min(...chapters.map(box => box.left)), right = Math.max(...chapters.map(box => box.right));
+        return { title: h1?.innerText ?? "", off: rule && chapters.length ? Math.round((left + right) / 2 - (rule.left + rule.right) / 2) : 0 };
+    });
+    const found = [];
+    if (!read.title.includes(ctx.system)) {
+        found.push({ rule: "a System page's title names its System", detail: "the title reads \"" + read.title + "\"" });
+    }
+    if (Math.abs(read.off) > 2) {
+        found.push({ rule: "a page's chapters centred under its title", detail: read.off + "px off the title's middle" });
+    }
+    return found;
+}
+
+/* ---- Places: opened once a size, outside the System pages. ---- */
+
+/** Each Capability's page: where its Systems stand in two rows, its page arrow's centre on the middle of the gap between them. */
+export async function capabilityArrows(page, ctx) {
+    const found = [];
+    await page.goto(ctx.base + "/assistant");
+    await page.waitForTimeout(1000);
+    const names = await page.evaluate(() => [...document.querySelectorAll(".capability-tiles .section-tile")].map(tile => (tile.getAttribute("aria-label") ?? "").split(",")[0]));
+    for (const name of names) {
+        await page.goto(ctx.base + "/assistant");
+        await page.waitForTimeout(800);
+        await page.evaluate(wanted => [...document.querySelectorAll(".capability-tiles .section-tile")].find(tile => (tile.getAttribute("aria-label") ?? "").split(",")[0] === wanted)?.click(), name);
+        await page.waitForTimeout(1500);
+        const read = await page.evaluate(() => {
+            const tiles = [...document.querySelectorAll(".capability-systems-frame .section-tile")].map(tile => tile.getBoundingClientRect()).filter(rect => rect.width > 0);
+            const arrow = document.querySelector(".bullet-rail-head > .page-arrow")?.getBoundingClientRect();
+            const tops = [...new Set(tiles.map(rect => Math.round(rect.top)))].sort((a, b) => a - b);
+            if (!arrow || tops.length !== 2) {
+                return null;
+            }
+            const upper = Math.max(...tiles.filter(rect => Math.round(rect.top) === tops[0]).map(rect => rect.bottom));
+            return { arrow: arrow.top + arrow.height / 2, middle: (upper + tops[1]) / 2 };
+        });
+        if (read && Math.abs(read.arrow - read.middle) > 2) {
+            found.push({ page: "Capabilities › " + name, rule: "a Capability page's arrows stand between its rows of Systems", detail: "the arrow's centre " + Math.round(read.arrow) + ", the gap's middle " + Math.round(read.middle) });
+        }
+    }
+    return found;
+}
+
+/** The Foundation's page on a laptop: its Systems centred with no frame and no title, filling the room with gaps in proportion, a grown symbol on its drawn size. */
+export async function foundationSystems(page, ctx) {
+    const found = [];
+    const fail = (rule, detail) => found.push({ page: "Foundation", rule, detail });
+    await page.goto(ctx.base + "/assistant");
+    await page.waitForTimeout(700);
+    await page.getByText("Foundation", { exact: true }).first().click().catch(() => undefined);
+    await page.waitForTimeout(300);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => [...document.querySelectorAll(".capability-tiles .section-tile")].find(tile => /Foundation/.test(tile.closest(".section-tile-slot")?.textContent ?? ""))?.click());
+    await page.waitForTimeout(1000);
+    const systems = await page.evaluate(() => {
+        const frame = document.querySelector(".capability-systems-frame");
+        const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+        if (!frame || !rule) {
+            return null;
+        }
+        const tiles = frame.querySelector(".section-tiles").getBoundingClientRect();
+        const style = getComputedStyle(frame);
+        const framed = !/rgba\(0, 0, 0, 0\)|transparent/.test(style.borderTopColor) || !/rgba\(0, 0, 0, 0\)|transparent/.test(style.backgroundColor) && style.backgroundColor !== getComputedStyle(document.body).backgroundColor;
+        return { framed, titled: [...frame.querySelectorAll(".tiles-frame-head")].some(head => getComputedStyle(head).visibility !== "hidden" && head.getClientRects().length > 0), off: Math.round((tiles.left + tiles.right) / 2 - (rule.left + rule.right) / 2) };
+    });
+    if (systems && (systems.framed || systems.titled || Math.abs(systems.off) > 2)) {
+        fail("a Capability's Systems centred, with no frame and no title", JSON.stringify(systems));
+    }
+    // (The Systems fill the laptop's room: square, their gap grown in proportion, the rows even about the arrow level, from the chapter line or down to the
+    // chapter's foot 12px over the band, and the page not scrolled -- owner, 2026-12-03.)
+    const room = await page.evaluate(() => {
+        const tiles = [...document.querySelectorAll(".capability-systems-frame .section-tile")].map(tile => tile.getBoundingClientRect());
+        const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+        const band = document.querySelector(".workspace-footer")?.getBoundingClientRect();
+        const level = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--arrow-level"));
+        if (tiles.length !== 4 || !rule || !band) {
+            return null;
+        }
+        const side = Math.round(tiles[0].width);
+        const gap = Math.round(tiles[2].top - tiles[0].bottom);
+        const across = Math.round(tiles[1].left - tiles[0].right);
+        const top = Math.round(tiles[0].top - rule.bottom - 12);
+        const bottom = Math.round(band.top - 12 - 13 - tiles[3].bottom);
+        const middle = (tiles[0].bottom + tiles[2].top) / 2;
+        const square = tiles.every(tile => Math.abs(tile.width - tile.height) < 1);
+        const scrolls = document.scrollingElement.scrollHeight > window.innerHeight + 1;
+        const bad = !square || scrolls || gap !== across || gap < 12 || top < -1 || bottom < -1 || Math.min(top, bottom) > 2 || (Number.isFinite(level) && Math.abs(middle - level) > 1.5);
+        return bad ? { side, gap, across, top, bottom, middle, level, square, scrolls } : null;
+    });
+    if (room) {
+        fail("a Capability's Systems fill the laptop's room, gaps in proportion", JSON.stringify(room));
+    }
+    const marks = await page.evaluate(() => {
+        const ladder = [20, 24, 36, 48, 66, 84, 120];
+        const tiles = [...document.querySelectorAll(".capability-systems-frame .section-tile")];
+        const sides = tiles.map(tile => tile.getBoundingClientRect());
+        const marks = tiles.map(tile => tile.querySelector(".section-tile-title-mark")?.getBoundingClientRect().width ?? 0).map(Math.round);
+        const nearest = ladder.reduce((best, step) => Math.abs(step - sides[0].width * 0.4) < Math.abs(best - sides[0].width * 0.4) ? step : best);
+        const level = sides.length === 4 && Math.abs(sides[0].top - sides[1].top) < 0.5 && Math.abs(sides[2].top - sides[3].top) < 0.5 && sides.every(box => Math.abs(box.width - sides[0].width) < 0.5);
+        const arrow = !!document.querySelector(".interview-header .label-arrow");
+        const note = !!document.querySelector(".interview-header .info-note-button");
+        return level && marks.every(mark => mark === nearest) && !arrow && note ? null : { side: Math.round(sides[0]?.width ?? 0), marks, nearest, level, arrow, note };
+    });
+    if (marks) {
+        fail("a grown System's symbol on its drawn size, the tiles one size and level, the title's help an \"i\"", JSON.stringify(marks));
+    }
+    return found;
+}
+
+/** The Workbook from the Landing: its Back under the logo, its card's top title band. */
+export async function workbookBand(page, ctx) {
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(800);
+    if (!(await page.getByRole("button", { name: /Workbook/i }).first().click({ timeout: 3000 }).then(() => true, () => false))) {
+        return [];
+    }
+    await page.waitForTimeout(1000);
+    return [...(await backUnderLogo(page)), ...(await topBand(page, ctx))].map(found => ({ page: "Workbook", ...found }));
+}
+
+/** One title band height on every card of the Handbook (the Landing's) and the Workbook ("One bands size on the workbook." "and handbook", 2026-12-03). */
+export async function bandHeights(page, ctx) {
+    const found = [];
+    for (const [where, open] of [["Handbook", ctx.base + "/"], ["Workbook", ctx.base + "/workbook"]]) {
+        await page.goto(open);
+        await page.waitForTimeout(1500);
+        const heights = {};
+        const dots = await page.locator(".workbook .bullet-rail-dot").count();
+        for (let at = 0; at < dots; at += 1) {
+            await page.locator(".workbook .bullet-rail-dot").nth(at).click({ timeout: 3000 }).catch(() => {});
+            await page.waitForTimeout(600);
+            const read = await page.evaluate(() => {
+                const head = document.querySelector(".workbook-panel > .workbook-head");
+                if (!head || !head.getClientRects().length) {
+                    return null;
+                }
+                return { name: head.querySelector(".field-group-title")?.textContent.trim() ?? "?", band: Math.round(head.getBoundingClientRect().bottom - head.closest(".workbook-panel").getBoundingClientRect().top) };
+            });
+            if (read) {
+                heights[read.name] = read.band;
+            }
+        }
+        if (new Set(Object.values(heights)).size > 1) {
+            found.push({ page: where, rule: "the Workbook's and Handbook's title bands are one height", detail: JSON.stringify(heights) });
+        }
+    }
+    return found;
+}
+
+/** Settings' title stands level with its panels' titles ("The alignment / level of the Settings title"). */
+export async function settingsLevel(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const menu = async name => {
+        await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 });
+        await page.waitForTimeout(300);
+        await page.getByRole("menuitem", { name: new RegExp("^" + name) }).first().click({ timeout: 3000 });
+        await page.waitForTimeout(700);
+    };
+    if (!(await menu("Calendar").then(() => menu("Notes")).then(() => true, () => false))) {
+        return [];
+    }
+    const level = await page.evaluate(() => {
+        const middle = node => { const range = document.createRange(); range.selectNodeContents(node); const box = range.getBoundingClientRect(); return box.top + box.height / 2; };
+        const title = document.querySelector(".settings-page > .review-title");
+        const head = [...document.querySelectorAll(".notepad-head")].find(node => node.getClientRects().length);
+        const words = head?.querySelector("h2, h3, [class*=title]");
+        return title && words ? { title: Math.round(middle(title)), panel: Math.round(middle(words)), foot: Math.round(title.getBoundingClientRect().bottom), panelFoot: Math.round(head.getBoundingClientRect().bottom) } : null;
+    });
+    return level && (Math.abs(level.title - level.panel) > 2 || Math.abs(level.foot - level.panelFoot) > 2) ? [{ page: "Settings", rule: "Settings' title stands level with its panels' titles", detail: "title middle " + level.title + " / panel " + level.panel + ", band foot " + level.foot + " / " + level.panelFoot }] : [];
+}
+
+/** Settings' Business stages on a phone: a stage's Start, End and Duration in one column ("Why 2 columns?", 2026-12-02); the title band with no line, the first
+ *  section band on its foot; the Business stages band clear of the header when landed on. */
+export async function settingsStages(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(1000);
+    const stages = await page.evaluate(() => {
+        const out = [];
+        for (const row of document.querySelectorAll(".settings-stages-table tbody tr")) {
+            const starts = [...row.querySelectorAll("td[data-label]")].map(cell => {
+                const box = cell.querySelector("input");
+                if (box) {
+                    return Math.round(box.getBoundingClientRect().left);
+                }
+                const range = document.createRange();
+                range.selectNodeContents(cell);
+                const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
+                return rects.length ? Math.round(Math.max(...rects.map(rect => rect.left))) : null;
+            }).filter(value => value !== null);
+            if (starts.length > 1 && Math.max(...starts) - Math.min(...starts) > 2) {
+                out.push((row.querySelector("th")?.textContent ?? "").trim() + ": values start at " + starts.join(", "));
+            }
+            const input = row.querySelector("input");
+            if (input && input.getBoundingClientRect().right > innerWidth - 12) {
+                out.push((row.querySelector("th")?.textContent ?? "").trim() + ": the Duration box ends " + Math.round(innerWidth - input.getBoundingClientRect().right) + "px from the screen's edge");
+            }
+        }
+        const title = document.querySelector(".settings-page > .review-title");
+        const first = document.querySelector(".settings-page .settings-section .review-group-title");
+        if (title && first) {
+            const line = getComputedStyle(title, "::after").content;
+            if (line !== "none" && line !== "normal") {
+                out.push("Settings' title keeps a line under it over the first band");
+            }
+            const strip = Math.round(first.getBoundingClientRect().top - title.getBoundingClientRect().bottom);
+            if (Math.abs(strip) > 1) {
+                out.push("Settings' first band stands " + strip + "px from the title band's foot");
+            }
+        }
+        const band = document.querySelector('section[aria-label="Business stages"]');
+        band?.scrollIntoView({ block: "start" });
+        const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 64;
+        if (band && band.getBoundingClientRect().top < header - 1) {
+            out.push("the Business stages band lands " + Math.round(header - band.getBoundingClientRect().top) + "px under the header");
+        }
+        return out;
+    });
+    return stages.map(detail => ({ page: "Settings › Business stages", rule: "a stage's values stand in one column", detail }));
+}
+
+/** Settings as one sheet (rounds 20 and 22): every section band 48px; the sections in the order of the work; no table-wide Reset; a row's Reset 6px after
+ *  its name and its "i". */
+export async function settingsSheet(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(1200);
+    const found = await page.evaluate(() => {
+        const out = [];
+        const order = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Pay & tax", "Assets", "Reserve"];
+        const titles = [...document.querySelectorAll(".settings-page .settings-section .review-group-title")].filter(node => node.getClientRects().length);
+        const names = titles.map(node => [...node.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim() || node.textContent.trim().replace(/i$/, ""));
+        for (const [at, node] of titles.entries()) {
+            const height = node.getBoundingClientRect().height;
+            if (Math.abs(height - 48) > 0.5) {
+                out.push({ rule: "every Settings section band is 48px", detail: names[at] + ": " + height.toFixed(1) + "px" });
+            }
+        }
+        const known = names.filter(name => order.includes(name));
+        if (known.join("|") !== order.filter(name => known.includes(name)).join("|")) {
+            out.push({ rule: "Settings' sections stand in the order of the work", detail: names.join(", ") });
+        }
+        for (const button of document.querySelectorAll(".settings-page thead button")) {
+            if (/reset/i.test(button.getAttribute("aria-label") ?? button.textContent ?? "")) {
+                out.push({ rule: "no table-wide Reset in a Settings table", detail: button.getAttribute("aria-label") ?? "" });
+            }
+        }
+        for (const button of document.querySelectorAll(".settings-page tbody th button, .settings-page .settings-row button")) {
+            if (!/^Reset /.test(button.getAttribute("aria-label") ?? "") || !button.getClientRects().length) {
+                continue;
+            }
+            const before = button.previousElementSibling ?? button.parentElement.previousElementSibling;
+            if (!before || !before.getClientRects().length) {
+                continue;
+            }
+            const box = button.getBoundingClientRect(), left = before.getBoundingClientRect();
+            if (Math.abs(box.top + box.height / 2 - (left.top + left.height / 2)) < 12) {
+                const gap = Math.round(box.left - left.right);
+                if (gap < 5 || gap > 7) {
+                    out.push({ rule: "a row's Reset stands 6px after its name and its \"i\"", detail: (button.getAttribute("aria-label") ?? "").slice(0, 40) + ": " + gap + "px" });
+                }
+            }
+        }
+        // (Round 19, a window wider than 900px: one set of columns for every table -- the labels' column one width, the columns after it one width, the
+        // last taking what is left -- and every cell's content 12px in from its column's left edge.)
+        if (innerWidth > 900) {
+            const tables = [...document.querySelectorAll(".settings-page table")].filter(table => table.getClientRects().length);
+            const rows = tables.map(table => [...(table.querySelector("tbody tr") ?? table.querySelector("tr"))?.cells ?? []]).filter(cells => cells.length > 1);
+            const firsts = [...new Set(rows.map(cells => Math.round(cells[0].getBoundingClientRect().width)))];
+            const middles = [...new Set(rows.flatMap(cells => cells.slice(1, -1).map(cell => Math.round(cell.getBoundingClientRect().width))))];
+            if (firsts.length > 1 || middles.length > 1) {
+                out.push({ rule: "Settings' tables share one set of columns", detail: "labels' columns " + firsts.join(", ") + "px; columns " + middles.join(", ") + "px" });
+            }
+            for (const cells of rows) {
+                for (const cell of cells) {
+                    const box = cell.getBoundingClientRect();
+                    const control = cell.querySelector("input, .option-picker-trigger");
+                    const range = document.createRange();
+                    range.selectNodeContents(cell);
+                    const words = [...range.getClientRects()].filter(rect => rect.width > 0);
+                    const left = control ? control.getBoundingClientRect().left : words.length ? Math.min(...words.map(rect => rect.left)) : null;
+                    if (left !== null && Math.abs(left - box.left - 12) > 1) {
+                        out.push({ rule: "a Settings cell's content stands 12px in from its column's edge", detail: (cell.closest("tr")?.querySelector("th, td")?.textContent ?? "").trim().slice(0, 30) + ": " + Math.round(left - box.left) + "px" });
+                        break;
+                    }
+                }
+            }
+        }
+        return out;
+    });
+    return found.map(finding => ({ page: "Settings", ...finding }));
+}
+
+/** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
+ *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
+export const LAYER_REACTIONS = [
+    { kind: "date cell", selector: ".date-cell input:not(:disabled):not(:focus)", property: "boxShadow", on: "parent" },
+    { kind: "calendar button", selector: ".date-cell-calendar-button:not(:disabled)", property: "backgroundColor" },
+    { kind: "text link", selector: ".text-link", property: "textDecorationLine" },
+    { kind: "box in a dialog", selector: ".section-tile-dialog .section-tile:not(:disabled)", property: "boxShadow" },
+    { kind: "i", selector: ".info-note-button:not(:disabled)", property: "backgroundColor" }
+];
+
+export async function layerHover(page) {
+    const found = [];
+    for (const reaction of LAYER_REACTIONS) {
+        const handles = await page.evaluateHandle(({ selector }) => {
+            const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length).pop();
+            if (!layer) {
+                return [];
+            }
+            const inView = node => { const box = node.getBoundingClientRect(); return box.width > 0 && box.top >= 0 && box.bottom <= innerHeight; };
+            return [...layer.querySelectorAll(selector)].filter(inView).slice(0, 2);
+        }, reaction);
+        const count = await handles.evaluate(list => list.length);
+        for (let at = 0; at < count; at++) {
+            const element = await handles.evaluateHandle((list, index) => list[index], at);
+            await page.mouse.move(1, 1);
+            await page.waitForTimeout(80);
+            const read = () => element.evaluate((node, { property, on }) => getComputedStyle(on === "parent" ? node.parentElement : node)[property], reaction);
+            const rest = await read();
+            const box = await element.evaluate(node => { const rect = node.getBoundingClientRect(); return { x: rect.left + Math.min(rect.width / 2, 20), y: rect.top + rect.height / 2 }; });
+            await page.mouse.move(box.x, box.y);
+            await page.waitForTimeout(450);
+            const hovered = await read();
+            const covered = await element.evaluate((node, { x, y }) => { const hit = document.elementFromPoint(x, y); return !hit || !(node === hit || node.contains(hit) || hit.contains(node)); }, box);
+            if (hovered === rest && !covered) {
+                found.push({ rule: "reacts on hover in a card: " + reaction.kind, detail: (await element.evaluate(node => node.getAttribute("aria-label") || String(node.className).split(" ")[0])) + ": " + reaction.property + " stays " + String(rest).slice(0, 40) });
+            }
+        }
+    }
+    await page.mouse.move(1, 1);
+    return found;
+}

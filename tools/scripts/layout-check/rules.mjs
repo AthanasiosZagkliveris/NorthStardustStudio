@@ -1,0 +1,277 @@
+/*
+    THE RULE TABLE (Research 20, section 4, step 2, 2026-12-03): every rule the layout check holds outside the probe's own rulebook (layout-probe.js), one row
+    each. A row names:
+
+      id     the rule's check id, cited by AI 9 (docs/ai/09-layout-rules.md, section 18, "The rule table") beside the rule it checks;
+      rule   its words, as a finding names it (a row with `prefix` matches the words that start with them: "reacts on hover: tick box");
+      doc    where the rule is written (AI 9 section and row, or another document);
+      sizes  the screen sizes it runs at (SIZES below);
+      on     what it runs on:
+               "page"   every page of every Foundation System, at rest, as opened;
+               "layer"  every layer the walker opens on those pages: each master tile's dialog, the first card or dialog in it, and every Roadmap;
+               "place"  a place outside the System pages, once a size (the Capability pages, the Workbook, the Handbook, the Settings);
+               "set"    every page of a size compared with the others (a fact each page gave);
+               "desktop" a page of each example at the desktop widths and modes (run.mjs, runLayoutCheck, beside the probe);
+      by     the measure (measures.mjs, run in the page) or the act (acts.mjs, or run.mjs for the desktop's) that finds it. Rows that share one measure run it once.
+
+    The walker (walk.mjs) opens each size once, each page once and each layer once, and runs on it every row whose size and kind match. A rule written once is
+    then checked everywhere it applies; a finding whose words no row names fails as "a finding names a row of the rule table", so nothing is checked unlisted.
+*/
+
+import * as measures from "./measures.mjs";
+import * as acts from "./acts.mjs";
+
+/** The screen sizes. The walk sizes are the Screens job's three (phone upright, sideways, laptop), the narrowest phone and a small laptop; the window sizes
+ *  are for the page rules that read a whole page in one window (no layer is opened at them). */
+export const SIZES = {
+    "phone": { width: 412, height: 915, touch: true, tap: true },
+    "phone-narrow": { width: 360, height: 780, touch: true },
+    "sideways": { width: 915, height: 412, touch: true },
+    "laptop": { width: 1440, height: 900 },
+    "laptop-small": { width: 1280, height: 800 },
+    "window-1920x950": { width: 1920, height: 950 },
+    "window-1536x730": { width: 1536, height: 730 },
+    "window-1440x770": { width: 1440, height: 770 },
+    "window-1366x640": { width: 1366, height: 640 },
+    "window-1024x768": { width: 1024, height: 768 },
+    "window-1870x1000": { width: 1870, height: 1000 },
+    "window-1366x768": { width: 1366, height: 768 }
+};
+
+const PHONES = ["phone-narrow", "phone", "sideways"];
+const LANDSCAPE = ["window-1920x950", "window-1536x730", "window-1440x770", "window-1366x640", "window-1024x768"];
+const LAPTOPS = ["laptop", "laptop-small"];
+const PHONE_RHYTHM = "AI 9 s4, \"One rhythm on a phone, checked (2026-12-02)\"";
+const SECTION_BAND = "AI 9 s4, \"One section band, one header on a phone (2026-12-03)\"";
+const TINTS = "AI 9 s8, \"Every tint has a reason\"";
+const LAPTOP_ROUND = "AI 9 s4, \"A Capability's Systems on a laptop\"; owner 2026-12-03 laptop round";
+const SIDEWAYS = "AI 9 s4, \"A phone in landscape\" (Records 2 s5.14)";
+
+export const RULES = [
+    // ---- Every layer upright on his phone (was phone-rhythm.mjs, items 1 to 12). ----
+    { id: "band-content-top", rule: "a band's content stands 12px under its top", doc: PHONE_RHYTHM + ", item 1", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "band-content-foot", rule: "a band's content stands 12px over its foot", doc: PHONE_RHYTHM + ", item 1", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "bands-meet", rule: "two bands meet on one line, no strip between them", doc: PHONE_RHYTHM + ", item 2", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "section-band-gap", rule: "a section band stands 12px under what is above it", doc: PHONE_RHYTHM + ", item 3", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "section-band-double", rule: "a section band keeps its double line over it", doc: PHONE_RHYTHM + ", item 7", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "title-after-back", rule: "a layer's title stands 12px after its Back", doc: PHONE_RHYTHM + ", item 8", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "first-band-on-title", rule: "the first section band starts on the title band's foot", doc: "AI 9 s4, \"Cards on a phone (round 24)\"", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "notes-own-band", rule: "Notes is its own band, in the other tint", doc: TINTS + "; owner 2026-12-01", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "rail-arrows-in-card", rule: "an in-card rail's arrows at the card's sides, 12px in", doc: "AI 9 s10, a card's own rail", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "payment-plan-rows", rule: "a payment plan's rows between the labels' and the dropdowns' edges", doc: "AI 9 s4, \"A phone's cards and dialogs after the desktop (round 10)\"", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "layer-end", rule: "scrolled to its end, a layer's last line stands over the footer's band", doc: PHONE_RHYTHM + ", item 4", sizes: ["phone", "sideways"], on: "layer", by: measures.measureEnd },
+    { id: "name-middle", rule: "a card's name stands in the middle of its row", doc: "AI 9 s5, \"The mid-line rule\"; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureNameRows },
+    { id: "double-before-section", rule: "the double line stands only before a Section band", doc: "AI 9 s8, the tint hierarchy; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureDoubleLines },
+    { id: "fields-meet", rule: "two fields meet on one line", doc: "AI 9 s8, the tint hierarchy; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureDoubleLines },
+    { id: "line-1px", rule: "a line is 1px", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },
+    { id: "double-4px", rule: "a double line is two 1px lines, 4px in all", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },
+    { id: "section-band-48", rule: "every Section band is 48px", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },
+    { id: "info-answers", rule: "every \"i\" answers a tap", doc: "Interface 10 s5; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureInfoEnabled },
+    { id: "section-band-height", rule: "a section band is 48px tall", doc: PHONE_RHYTHM + ", item 10", sizes: ["phone"], on: "layer", by: measures.measureSectionBands },
+    { id: "section-band-no-line", rule: "no line runs across a section band", doc: PHONE_RHYTHM + ", item 10", sizes: ["phone"], on: "layer", by: measures.measureSectionBands },
+    { id: "fold-arrow-line", rule: "a list's arrow on its words' centre line", doc: PHONE_RHYTHM + ", item 11; AI 9 s6, \"The label arrow\"", sizes: ["phone"], on: "layer", by: measures.measureFoldArrows },
+    { id: "list-stays-open", rule: "a list opened in place stays open while its layer scrolls", doc: PHONE_RHYTHM + ", item 12", sizes: ["phone"], on: "layer", by: acts.listStaysOpen },
+    { id: "back-after-resize", rule: "scrolled and resized, a layer's Back stays on its title's line under the header", doc: PHONE_RHYTHM + ", item 5", sizes: ["phone"], on: "layer", by: acts.backAfterResize },
+    { id: "tapped-back", rule: "a tapped Back keeps its own colour", doc: PHONE_RHYTHM + ", item 6", sizes: ["phone"], on: "layer", by: acts.tappedBack },
+    { id: "touch-scroll", rule: "a dialog taller than the screen scrolls under a finger", doc: "AI 9 s4, \"A phone's dialogs, floating cards and pages (round 7)\"", sizes: ["phone"], on: "layer", by: acts.touchScroll, master: true },
+
+    // ---- A phone's layers and pages, upright: the phone rounds 4, 5, 6, 8 and 12 (owner's pictures, 2026-11-27 to 2026-11-29), added 2026-12-03. ----
+    { id: "phone-layer-side-to-side", rule: "a phone's layer runs side to side", doc: "AI 9 s4, \"A phone's colours, dialogs and cards (round 6)\"; \"A phone's Back, cards and dialogs (round 8)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-layer-under-header", rule: "a phone's layer starts at the header's foot", doc: "AI 9 s4, \"A phone\"; \"A phone's colours, dialogs and cards (round 6)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-layer-no-frame", rule: "a phone's layer draws no frame", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-back-arrow-alone", rule: "upright, a Back shows its arrow alone", doc: "AI 9 s4, \"A phone's Back, cards and dialogs (round 8)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-back-named", rule: "upright, a Back keeps its name for assistive technology", doc: "AI 9 s4, \"A phone's Back, cards and dialogs (round 8)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-dialog-two-a-row", rule: "a dialog's tiles stand two a row on an upright phone", doc: "AI 9 s4, \"A phone's colours, dialogs and cards (round 6)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-open-answer-two-lines", rule: "an open answer starts two lines tall", doc: "AI 9 s4, \"A phone's colours, dialogs and cards (round 6)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneScreen },
+    { id: "phone-band-48", rule: "a phone's page band is 48px", doc: "AI 9 s4, \"A phone's band and pages, upright (round 4)\"", sizes: ["phone", "phone-narrow"], on: "page", by: measures.measurePhonePageLook },
+    { id: "phone-only-tiles-coloured", rule: "on a phone only the tiles are coloured on a page", doc: "AI 9 s4, \"A phone's colours, dialogs and cards (round 6)\"; \"A phone's page of chapters\"", sizes: ["phone", "phone-narrow", "sideways"], on: "page", by: measures.measurePhonePageLook },
+    { id: "phone-page-end", rule: "scrolled to its end, a phone's page stands its last tiles 12px over the band", doc: "AI 9 s4, \"A phone's bottom gap and an activity's line (round 12)\"", sizes: ["phone", "phone-narrow"], on: "page", by: measures.measurePhonePageLook },
+
+    { id: "phone-back-24", rule: "every Back arrow on an upright phone is 24px", doc: "AI 9 s4, \"A phone's lines, tiles and cards (round 14)\"; \"A phone's tiles, dialogs, Back and Settings (round 15)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneBackAndTitle },
+    { id: "phone-layer-title-h2", rule: "a layer's title on an upright phone is the page title's size", doc: "AI 9 s4, \"Cards and tiles on a phone (round 23)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneBackAndTitle },
+
+    { id: "phone-rail-even", rule: "a phone's rail spreads its bullets evenly", doc: "AI 9 s4, \"A phone's band, arrows and Back\"; owner 2026-12-03 (rail dots spread equally between the arrows)", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneRails },
+    { id: "phone-one-no-arrows", rule: "a list of one shows no arrows", doc: "AI 9 s4, \"A phone's band, arrows and Back\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneRails },
+    { id: "phone-page-rail-even", rule: "a phone's rail spreads its bullets evenly", doc: "AI 9 s4, \"A phone's band, arrows and Back\"", sizes: ["phone", "phone-narrow"], on: "page", by: measures.measurePhoneRails },
+    { id: "phone-page-one-no-arrows", rule: "a list of one shows no arrows", doc: "AI 9 s4, \"A phone's band, arrows and Back\"", sizes: ["phone", "phone-narrow"], on: "page", by: measures.measurePhoneRails },
+
+    // ---- The narrowest phone (was checkPhoneLayers, run.mjs; phone rounds 9 to 11). ----
+    { id: "phone-on-screen", rule: "a phone's layer stays on the screen", doc: "AI 9 s4, \"A phone's settings, cards and dialogs (round 9)\"", sizes: ["phone-narrow"], on: "layer", by: measures.measurePhoneLayer },
+    { id: "phone-words-on-screen", rule: "a phone's words stay on the screen", doc: "AI 9 s4, \"A phone's cards and dialogs after the desktop (round 10)\"", sizes: ["phone-narrow"], on: "layer", by: measures.measurePhoneLayer },
+    { id: "recorded-gap", rule: "a card's Recorded stands 12px over the footer", doc: "AI 9 s4, \"A phone's cards and dialogs (round 11)\"", sizes: ["phone-narrow"], on: "layer", by: measures.measurePhoneLayer },
+    { id: "label-beside-clear", rule: "a label beside its cell stands clear of it", doc: "AI 9 s4, \"A phone's cards and dialogs after the desktop (round 10)\"", sizes: ["phone-narrow"], on: "layer", by: measures.measurePhoneLayer },
+    { id: "label-over-6", rule: "a label stands 6px over its cell", doc: "AI 9 s3, \"Card body\"", sizes: ["phone-narrow"], on: "layer", by: measures.measurePhoneLayer },
+
+    // ---- Held sideways (was wide-passes.mjs, items 5 to 7). ----
+    { id: "sideways-back-on-title", rule: "a layer held sideways has its Back on its title's line", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+    { id: "sideways-one-back", rule: "a layer held sideways shows one Back", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+    { id: "sideways-back-inside", rule: "a layer's Back held sideways stands inside its card", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+    { id: "sideways-back-line", rule: "a layer's Back held sideways stands on its title's line", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+    { id: "sideways-no-reserve", rule: "no empty reserve under a layer held sideways", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+    { id: "roadmap-full-width", rule: "the Roadmap held sideways fills the width", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+    { id: "roadmap-bar-name", rule: "a Roadmap bar's name is whole where its row has the room", doc: SIDEWAYS, sizes: ["sideways"], on: "layer", by: measures.measureSideways },
+
+    // ---- On a laptop (was wide-passes.mjs, items 1 to 4). ----
+    { id: "card-top-band", rule: "a card has its top title band", doc: "AI 9 s4, \"A card's title, its foot and its rows (round 13, second batch)\"; \"A phone's tiles, dialogs, Back and Settings (round 15)\"", sizes: ["laptop", "phone"], on: "layer", by: acts.topBand },
+    { id: "tint-steps", rule: "every tint in a card is a step of the tint hierarchy", doc: TINTS, sizes: ["laptop"], on: "layer", by: measures.measureTints },
+    { id: "float-top-band", rule: "a floated card has its top title band", doc: "AI 9 s4, round 13; owner 2026-12-03 (\"All the floating should follow the same style\")", sizes: ["laptop"], on: "layer", by: measures.measureFloatTop },
+    { id: "float-level", rule: "a floating card beside a dialog ends level with it", doc: "AI 9 s4, \"A floating card beside its dialog\"", sizes: ["laptop"], on: "layer", by: measures.measureLevel },
+    { id: "card-hover-date", rule: "reacts on hover in a card: date cell", doc: "AI 9 s6, \"Date cell, month cell\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
+    { id: "card-hover-calendar", rule: "reacts on hover in a card: calendar button", doc: "AI 9 s6, \"Calendar button (inside a date or month cell)\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
+    { id: "card-hover-text-link", rule: "reacts on hover in a card: text link", doc: "AI 9 s6, \"Text link (every one: text-links.css)\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
+    { id: "card-hover-box", rule: "reacts on hover in a card: box in a dialog", doc: "AI 9 s6, \"Box in a dialog (subcategory, founder, add; a card has no inset light and shade, only its drop shadow)\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
+    { id: "card-hover-i", rule: "reacts on hover in a card: i", doc: "AI 9 s6, \"\"i\" of a coloured card\"", sizes: ["laptop"], on: "layer", by: acts.layerHover },
+    { id: "back-under-logo", rule: "the page's Back arrow starts on the logo's left edge", doc: LAPTOP_ROUND + " (item 1)", sizes: LAPTOPS, on: "page", by: acts.backUnderLogo },
+    { id: "title-names-system", rule: "a System page's title names its System", doc: "AI 9 s4, \"The page title\"; owner 2026-12-02", sizes: LAPTOPS, on: "page", by: acts.titleAndCentre },
+    { id: "chapters-centred", rule: "a page's chapters centred under its title", doc: "AI 9 s4, \"Titles on a page\"; owner 2026-12-02 (centred on wide screens)", sizes: LAPTOPS, on: "page", by: acts.titleAndCentre },
+
+    // ---- On the page, upright (was phone-rhythm.mjs, items 9 and the title's "i"). ----
+    { id: "tile-lists-edge", rule: "the lists of card tiles in a row start on one edge", doc: PHONE_RHYTHM + ", item 9", sizes: ["phone"], on: "page", by: measures.measureTileLists },
+    { id: "title-arrow-list", rule: "an arrow beside a title opens a list; a title's help is an \"i\"", doc: "AI 9 s6, \"The label arrow\"; owner 2026-12-03", sizes: ["phone"], on: "page", by: measures.measureTitleArrows },
+    { id: "note-type", rule: "a note's text: 1.5 line spacing, upright, left-aligned", doc: "Interface 10 s5", sizes: ["phone"], on: "page", by: acts.titleNote },
+    { id: "note-gaps", rule: "a note's paragraphs and lists stand 12px apart", doc: "Interface 10 s5", sizes: ["phone"], on: "page", by: acts.titleNote },
+    { id: "popup-closes", rule: "a pop-up closes when its control scrolls out of sight", doc: "Interface 7; owner 2026-12-03", sizes: ["phone"], on: "page", by: acts.titleNote },
+
+    // ---- A phone's pages (was checkPhonePages, run.mjs; phone round 5). ----
+    { id: "no-empty-band", rule: "no footer band is drawn with nothing in it", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "page", by: acts.phonePage },
+    { id: "empty-band-no-room", rule: "an empty band takes no room: the page ends 12px under its content", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "page", by: acts.phonePage },
+    { id: "first-row-gap", rule: "the first row of tiles stands 12px under the title's rule", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "page", by: acts.phonePage },
+    { id: "page-titles-one", rule: "every page title is one size and weight", doc: "AI 9 s4, \"A phone's page title\"", sizes: PHONES, on: "set", fact: "page title look", by: acts.phonePage },
+    { id: "chapter-titles-one", rule: "every chapter title is one size", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "set", fact: "chapter title size", by: acts.phonePage },
+
+    // ---- Landscape windows (was checkLandscapePages, run.mjs). ----
+    { id: "landscape-no-scroll", rule: "a page of tiles never scrolls on a landscape screen", doc: "AI 9 s4, \"The page's sizes\"; owner 2026-11-23", sizes: LANDSCAPE, on: "page", by: acts.landscapePage },
+    { id: "master-square", rule: "every master tile is square and one size", doc: "AI 9 s4, \"The page's sizes\", Master tile side", sizes: LANDSCAPE, on: "page", by: acts.landscapePage },
+
+    // ---- Places. ----
+    { id: "capability-arrows", rule: "a Capability page's arrows stand between its rows of Systems", doc: "AI 9 s10, \"On a Capability's page the arrows stand between the Systems' rows\"", sizes: ["window-1870x1000", "window-1366x768"], on: "place", by: acts.capabilityArrows },
+    { id: "systems-centred", rule: "a Capability's Systems centred, with no frame and no title", doc: "AI 9 s4, \"A System's tile on its Capability's page\"; owner 2026-12-02", sizes: LAPTOPS, on: "place", by: acts.foundationSystems },
+    { id: "systems-fill", rule: "a Capability's Systems fill the laptop's room, gaps in proportion", doc: LAPTOP_ROUND, sizes: LAPTOPS, on: "place", by: acts.foundationSystems },
+    { id: "system-symbol", rule: "a grown System's symbol on its drawn size, the tiles one size and level, the title's help an \"i\"", doc: "AI 9 s4, \"A System's symbol on a laptop's grown tiles\"", sizes: LAPTOPS, on: "place", by: acts.foundationSystems },
+    { id: "workbook-back", rule: "the page's Back arrow starts on the logo's left edge", doc: LAPTOP_ROUND + " (item 1, the Workbook)", sizes: LAPTOPS, on: "place", by: acts.workbookBand, same: "back-under-logo" },
+    { id: "workbook-top-band", rule: "a card has its top title band", doc: LAPTOP_ROUND + " (item 2, the Workbook)", sizes: LAPTOPS, on: "place", by: acts.workbookBand, same: "card-top-band" },
+    { id: "band-heights", rule: "the Workbook's and Handbook's title bands are one height", doc: "AI 9 s4, \"The Workbook and the Handbook\"; owner 2026-12-03", sizes: LAPTOPS, on: "place", by: acts.bandHeights },
+    { id: "settings-level", rule: "Settings' title stands level with its panels' titles", doc: LAPTOP_ROUND + " (item 3)", sizes: LAPTOPS, on: "place", by: acts.settingsLevel },
+    { id: "settings-stages", rule: "a stage's values stand in one column", doc: "AI 9 s4, \"Settings' tables, one structure (round 21)\"; owner 2026-12-02", sizes: ["phone"], on: "place", by: acts.settingsStages },
+
+    { id: "settings-band-48", rule: "every Settings section band is 48px", doc: "AI 9 s4, \"Settings as one sheet (round 20)\"", sizes: ["phone", "sideways", "laptop"], on: "place", by: acts.settingsSheet },
+    { id: "settings-order", rule: "Settings' sections stand in the order of the work", doc: "AI 9 s4, \"Settings as one sheet (round 20)\"", sizes: ["laptop"], on: "place", by: acts.settingsSheet },
+    { id: "settings-no-table-reset", rule: "no table-wide Reset in a Settings table", doc: "AI 9 s4, \"Settings' row Resets (round 22)\"", sizes: ["phone", "laptop"], on: "place", by: acts.settingsSheet },
+    { id: "settings-row-reset-gap", rule: "a row's Reset stands 6px after its name and its \"i\"", doc: "AI 9 s4, \"Settings' row Resets (round 22)\"", sizes: ["phone", "laptop"], on: "place", by: acts.settingsSheet },
+
+    { id: "settings-one-set-of-columns", rule: "Settings' tables share one set of columns", doc: "AI 9 s4, \"Settings' columns (round 19)\"", sizes: ["laptop"], on: "place", by: acts.settingsSheet },
+    { id: "settings-cell-12-in", rule: "a Settings cell's content stands 12px in from its column's edge", doc: "AI 9 s4, \"Settings' columns (round 19)\"", sizes: ["laptop"], on: "place", by: acts.settingsSheet },
+
+    // ---- The desktop pages, beside the probe (run.mjs, runLayoutCheck: each example, every page; widths and modes as the run asks). ----
+    { id: "hover-reacts", rule: "reacts on hover: ", prefix: true, doc: "AI 9 s6, \"Interactions: one set of reactions per kind\"", sizes: ["desktop"], on: "desktop", by: "checkReactions" },
+    { id: "hover-list-item", rule: "reacts on hover: list item", doc: "AI 9 s6, \"Item of a page tile's list\"", sizes: ["desktop"], on: "desktop", by: "checkReactions" },
+    { id: "hover-i", rule: "reacts on hover: i", doc: "AI 9 s6, \"\"i\" of a coloured card\"", sizes: ["desktop"], on: "desktop", by: "checkReactions" },
+    { id: "hover-one", rule: "one reaction per kind: ", prefix: true, doc: "AI 9 s6, \"Interactions: one set of reactions per kind\"", sizes: ["desktop"], on: "desktop", by: "checkReactions" },
+    { id: "one-x", rule: "the one x (as a Legal Entity card's)", doc: "AI 9 s6, \"Interactions\", the one x", sizes: ["desktop"], on: "desktop", by: "checkRemoveLook" },
+    { id: "chapters-alike", rule: "every chapter is drawn alike", doc: "AI 9 s23, \"One shape for every page of chapters\"", sizes: ["desktop"], on: "desktop", by: "checkChapters" },
+    { id: "rail-lit-name", rule: "the rail holds its lit name", doc: "AI 9 s10, rails", sizes: ["desktop"], on: "desktop", by: "checkChapters" },
+    { id: "dialog-at-frame-top", rule: "every dialog opens at its frame's top", doc: "AI 9 s8, the dialog", sizes: ["desktop"], on: "desktop", by: "checkDialogLevel" },
+    { id: "scrolled-dialog-top", rule: "a dialog opened from a scrolled page stands 12px under the page title's underline", doc: "AI 9 s18, the stacked page (2)", sizes: ["desktop"], on: "desktop", by: "checkScrolledDialog" },
+    { id: "scrolled-dialog-tab", rule: "a dialog opened from a scrolled page has its tab 12px under its top", doc: "AI 9 s18, the stacked page (2)", sizes: ["desktop"], on: "desktop", by: "checkScrolledDialog" },
+    { id: "long-tab-opens", rule: "a dialog with a long tab opens in a short window, and the page stands", doc: "AI 9 s18, \"A long tab in a short window\"", sizes: ["desktop"], on: "desktop", by: "checkLongRail", pages: /^Strategy System$/ },
+    { id: "long-tab-rest", rule: "a long tab comes to rest", doc: "AI 9 s18, \"A long tab in a short window\"", sizes: ["desktop"], on: "desktop", by: "checkLongRail", pages: /^Strategy System$/ },
+    { id: "tooltip-beside", rule: "a tooltip stands beside its trigger", doc: "Interface 8", sizes: ["desktop"], on: "desktop", by: "checkTooltips" },
+    { id: "tooltip-place", rule: "a tooltip stands 6px above its trigger, on its left edge (under it only where there is no room)", doc: "Interface 8", sizes: ["desktop"], on: "desktop", by: "checkTooltips" },
+    { id: "tooltip-one", rule: "a rail's bullet shows the app's one tooltip, never a tip of its own", doc: "Interface 8", sizes: ["desktop"], on: "desktop", by: "checkTooltips" },
+    { id: "tooltip-no-underline", rule: "a tooltip's text has no underline", doc: "Interface 8", sizes: ["desktop"], on: "desktop", by: "checkTooltips" },
+    { id: "real-mouse-box", rule: "a list item of a first-row tile has a box at the top of the page", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-in-view", rule: "a list item of a first-row tile stays in view under the pointer", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-still", rule: "a press on a list item does not move it from under the pointer", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-opens", rule: "a real click on a list item of a first-row tile opens its card", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-enter", rule: "Enter on a list item opens its card", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-default", rule: "closing returns to the default page: no tile stays grown", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-no-ring", rule: "closing a mouse-opened card draws no ring on its opener", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-key-ring", rule: "closing a keyboard-opened card draws no ring on its opener either (the owner's rule)", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ },
+    { id: "real-mouse-key-grow", rule: "closing a keyboard-opened card grows no tile", doc: "AI 9 s18, \"The real mouse\"", sizes: ["desktop"], on: "desktop", by: "checkRealMouse", pages: /Infrastructure/ }
+];
+
+/** The row a finding belongs to: by its words (a prefix row by their start), among the rows of the measure or act that found it. */
+export function rowOf(finding, rows) {
+    // (A row of the exact words first: "reacts on hover: i" is its own row, not the prefix row's.)
+    return rows.find(row => !row.prefix && row.rule === finding.rule) ?? rows.find(row => row.prefix && String(finding.rule).startsWith(row.rule));
+}
+
+/** The rows for a size and a kind of place. */
+export function rowsFor(size, on) {
+    return RULES.filter(row => row.on === on && row.sizes.includes(size));
+}
+
+/** The sizes any row runs at, in the table's order. */
+export function sizesUsed() {
+    return Object.keys(SIZES).filter(size => RULES.some(row => row.sizes.includes(size)));
+}
+
+/**
+ * AI 9 ROWS CHECKED OUTSIDE THIS TABLE (coverage.mjs): the row's name, as AI 9 writes it, and what checks it -- the probe's rulebook (layout-probe.js, run by
+ * run.mjs at the desktop widths), the Screens comparison of every pull request (screens.mjs), or a test.
+ */
+export const COVERED = {
+    "Proximity": "probe: \"label gap (6) and row gap (12, or 24 across a dividing rule) in every card\" (AI 9 s18, Rules checked)",
+    "Right-sized controls": "probe: \"control width is a size step\"",
+    "Readability": "probe: \"a tile's list text holds 4.5:1 on the tile\", \"a box name over a floating card holds 4.5:1\"",
+    "Noise": "Review (AI 2 s13): a principle judged on the screen, no one measure",
+    "Related to the answers": "Review (AI 2 s13): a principle about content, no one measure",
+    "arrow 36": "probe: \"a founder's fold arrow keeps the standard 36px size\"",
+    "XS": "probe: \"control width is a size step\"",
+    "Code": "probe: \"control width is a size step\"",
+    "Date": "probe: \"control width is a size step\"",
+    "S": "probe: \"control width is a size step\"",
+    "M": "probe: \"control width is a size step\"",
+    "L": "probe: \"control width is a size step\"",
+    "Column": "probe: \"control width is a size step\"",
+    "Master tile side": "probe: \"a chapter's master tiles are min((the box's width - the gap) / 2, --quad-max-side) a side\"; rule table `master-square`",
+    "Page width (the title rule)": "Screens: a computed width; every change shows at the three sizes",
+    "Rail room at each end of the rule": "probe: \"a page rail is the dots-only or the named width\"",
+    "A frame's padding and edge": "probe: \"a chapter of master tiles hugs them (two sides, the gap, its padding)\"",
+    "Between two chapters, between two tiles, under a frame's head": "probe: \"card tiles are 12px apart\", page grid gaps (12)",
+    "A frame's head (its title)": "Screens: one token (--section-head-height), checked by tokens:check",
+    "The page's head": "probe: \"a card starts 12px under the page heading's underline\"",
+    "First tile row's top": "probe: \"a card starts 12px under the page heading's underline\"",
+    "A lone chapter": "probe: \"a chapter of master tiles hugs them\"",
+    "The type": "Screens: the fluid scale is tokens (tokens:check); every computed size is compared",
+    "The footer's band": "probe: \"a card ends 12px above the footer at the lowest\"",
+    "Rails and arrows": "probe: \"a page rail's arrow is centred on its rail\"",
+    "Arrow level": "rule table `capability-arrows`",
+    "A text tile's last line": "probe: \"a tile's list items are one line each (two where a forced break is) and inside the list\"",
+    "A tile with too little room": "probe: \"a tile's list shows at least one line\"",
+    "The tiers": "rule table `landscape-no-scroll`; probe: \"a page of tiles whose chapters fit above the footer does not scroll\"",
+    "A tile's content": "probe: \"a tile's list starts 12px under the title's underline\", \"a tile's symbol stands 12px under its title's rule\"",
+    "Titles on a page": "probe: \"a Master Tile's title wraps before it is cut, three lines at most\"",
+    "The Workbook and the Handbook": "rule table `band-heights`",
+    "A tile under the pointer": "probe: the hover reactions (\"a page tile grows\")",
+    "The page's symbol": "Screens: a drawn size from the ink; every change shows",
+    "Spacing between list lines": "probe: \"a tile's list items are one line each ... and inside the list\"",
+    "A dialog's height": "probe: \"a card ends 12px above the footer at the lowest\"",
+    "A card's length (floating cards and dialogs)": "probe: \"a card ends 12px above the footer at the lowest\", \"a card's body does not scroll on its own\"",
+    "A dialog's titles that do not fit": "probe: \"a section tile's title is inside its square\"",
+    "Window": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Phone 390 x 844 (upright)": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Phone 412 x 915 (upright)": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Phone 844 x 390 (sideways)": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Tablet 768 x 1024 (upright)": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Tablet 820 x 1180 (upright)": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Tablet or laptop 1024 x 768": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Tablet 1180 x 820 (sideways)": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Laptop 1280 x 800": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Laptop 1366 x 768": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Monitor 1536 x 864": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Monitor 1920 x 1080 and wider": "Screens: a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request",
+    "Text box (input, textarea)": "rule table `hover-reacts`, `hover-one` (the text box)",
+    "Text holder (an image's name and description, one box)": "rule table `hover-reacts` (the text holder)",
+    "Picker": "rule table `hover-reacts` (the picker)",
+    "Tick box": "rule table `hover-reacts` (the tick box)",
+    "Radio (RadioChoice)": "rule table `hover-reacts` (the radio)",
+    "Add button": "rule table `hover-reacts` (the add button)",
+    "x (remove)": "rule table `hover-one`, `one-x`",
+    "\"+\" box (a page tile's, 36px; the Activity card's Add Team, 32px)": "probe: \"a tile's + box is a 32px square\", \"a tile's + box stands at its lower right, 12px from the edges\"",
+    "Label arrow (beside a label or a card title)": "probe: \"a title arrow is centred on its title's line\", \"a title arrow's glyph is the title's size\"; rule table `fold-arrow-line`",
+    "Fold arrow (FoldArrow, 36px)": "probe: \"a founder's fold arrow keeps the standard 36px size\"",
+    "Page tile (its slot: button, list, \"+\")": "probe: \"a page tile's slot is the tile's size\"",
+    "A child's name (the link to its parent)": "probe: \"a child's name text starts at the name cell's left edge\", \"the link of a child opens it with its parent\"",
+    "Line under a parent's Status (\"Open Activity “...”\", an alarm when the child holds details)": "probe: \"a parent says ONE thing under its Status: Open Activity “...”\""
+};

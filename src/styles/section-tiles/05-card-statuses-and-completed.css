@@ -574,6 +574,14 @@
 
 }
 
+/* (Under the pointer, or open, it reacts as every "i" does (AI 9 s6), in the Completed hover ground: the rule above held it still, found by the rule table's card-hover-i.) */
+:root .business-capability-activity-completed .info-note-button:is(:hover, [aria-expanded="true"]),
+:root .floating-card-item:has(.business-capability-activity-completed) .info-note-button:is(:hover, [aria-expanded="true"]) {
+
+    background: var(--bg-completed-hover) !important;
+
+}
+
 .business-capability-activity-completed input[type="checkbox"]:checked:not(.business-capability-done input) {
 
     background-color: var(--completed-dim);

@@ -188,6 +188,10 @@ export const REACTIONS = [
     { kind: "add button", selector: ".strategy-add-button:not(:disabled)", property: "backgroundColor", on: "self" },
     // A card's ×: its ground.
     { kind: "remove", selector: ".strategy-box-remove:not(:disabled)", property: "backgroundColor", on: "self", same: true },
+    // An item of a page tile's list: underlined (its line drawn in, from none at rest; AI 9 s6, added 2026-12-03, Research 20 step 2).
+    { kind: "list item", selector: "button.section-tile-link", property: "textDecorationColor", on: "self" },
+    // The "i": a swap, filled with its tint (AI 9 s6, "\"i\" of a coloured card"; added 2026-12-03).
+    { kind: "i", selector: ".info-note-button:not(:disabled)", property: "backgroundColor", on: "self" },
 ];
 
 export async function checkReactions(page, where, sample = 3) {
@@ -743,368 +747,31 @@ export async function checkScrolledDialog(page, where) {
     return failures;
 }
 
-/**
- * THE CAPABILITY PAGES' ARROWS (owner, 2026-11-23 19:16 UTC+2: "enlarge the tiles and system frames, so the navigation arrow to be in the mid between the Tiles";
- * layout rules section 10): on each Capability's page whose Systems stand in two rows, the page arrow's centre stands in the gap between the rows (2px at most
- * from its middle), in a wide and a laptop window.
- */
-export async function checkCapabilityArrows(page, base) {
-    const failures = [];
-    for (const [width, height] of [[1870, 1000], [1366, 768]]) {
-        await page.setViewportSize({ width, height });
-        await page.goto(base + "/assistant");
-        await page.waitForTimeout(1000);
-        const names = await page.evaluate(() => [...document.querySelectorAll(".capability-tiles .section-tile")].map(tile => (tile.getAttribute("aria-label") ?? "").split(",")[0]));
-        for (const name of names) {
-            await page.goto(base + "/assistant");
-            await page.waitForTimeout(800);
-            await page.evaluate(wanted => [...document.querySelectorAll(".capability-tiles .section-tile")].find(tile => (tile.getAttribute("aria-label") ?? "").split(",")[0] === wanted)?.click(), name);
-            await page.waitForTimeout(1500);
-            const read = await page.evaluate(() => {
-                const tiles = [...document.querySelectorAll(".capability-systems-frame .section-tile")].map(tile => tile.getBoundingClientRect()).filter(rect => rect.width > 0);
-                const arrow = document.querySelector(".bullet-rail-head > .page-arrow")?.getBoundingClientRect();
-                const tops = [...new Set(tiles.map(rect => Math.round(rect.top)))].sort((a, b) => a - b);
-                if (!arrow || tops.length !== 2) {
-                    return null;
-                }
-                const upper = Math.max(...tiles.filter(rect => Math.round(rect.top) === tops[0]).map(rect => rect.bottom));
-                return { arrow: arrow.top + arrow.height / 2, middle: (upper + tops[1]) / 2 };
-            });
-            if (read && Math.abs(read.arrow - read.middle) > 2) {
-                failures.push({ page: "Capabilities › " + name, width, height, rule: "a Capability page's arrows stand between its rows of Systems", detail: "the arrow's centre " + Math.round(read.arrow) + ", the gap's middle " + Math.round(read.middle) });
-            }
-        }
-    }
-    return failures;
-}
+/* The phone, sideways, laptop, landscape and Capability checks that stood here (checkCapabilityArrows, checkLandscapePages, checkPhonePages,
+ * checkPhoneLayers, checkDialogTouchScroll) are rows of the rule table since 2026-12-03: rules.mjs, their measures in measures.mjs and acts.mjs, walked by walk.mjs. */
 
 /**
- * NO PAGE OF TILES SCROLLS ON A LANDSCAPE SCREEN (owner, 2026-11-23 20:58 UTC+2: "I do not want the user, specially on landscape size screens to scroll down"; layout
- * rules section 4, "The page's sizes"): every System page of tiles at four landscape windows (the browser's visible area on common screens), its master tiles square
- * and one size, the page no taller than the window.
+ * THE DESKTOP ROWS OF THE RULE TABLE (rules.mjs, on "desktop"): each finding of a desktop check gets its row's id; one that no row of that check names is
+ * itself a finding. A row's `pages` says on which pages it runs.
  */
-export async function checkLandscapePages(page, base) {
-    const failures = [];
-    const pages = [["Identity System", "Identity System"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
-    for (const [width, height] of [[1920, 950], [1536, 730], [1440, 770], [1366, 640], [1024, 768]]) {
-        await page.setViewportSize({ width, height });
-        for (const [system, name] of pages) {
-            if (!(await openPage(page, base, system, name))) {
-                continue;
-            }
-            await page.waitForTimeout(1200);
-            const read = await page.evaluate(() => {
-                const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile")].map(tile => tile.getBoundingClientRect()).filter(rect => rect.width > 0);
-                return {
-                    scroll: document.documentElement.scrollHeight - window.innerHeight,
-                    square: tiles.every(rect => Math.abs(rect.width - rect.height) <= 1),
-                    sides: [...new Set(tiles.map(rect => Math.round(rect.width)))],
-                };
-            });
-            const where = system + " › " + name;
-            if (read.scroll > 1) {
-                failures.push({ page: where, width, height, rule: "a page of tiles never scrolls on a landscape screen", detail: "it scrolls " + read.scroll + "px" });
-            }
-            if (!read.square || read.sides.length > 1) {
-                failures.push({ page: where, width, height, rule: "every master tile is square and one size", detail: read.sides.join(", ") });
-            }
-        }
-    }
-    return failures;
+let DESKTOP_ROWS = null;
+async function desktopRows() {
+    const table = await import("./rules.mjs");
+    rowOf = table.rowOf;
+    DESKTOP_ROWS ??= table.RULES.filter(row => row.on === "desktop");
+    return DESKTOP_ROWS;
 }
-
-/**
- * THE PHONE'S PAGES (owner, 2026-11-28 01:11 to 01:36 UTC+2, phone round 5: "Obvious, there is a deeper bug in the root"; layout rules section 4, "A phone's band and
- * pages"): on an upright phone (390 x 844) and one turned sideways (844 x 390), every System page of tiles and a System's Introduction --
- * 1. no footer band is drawn with nothing in it, and an empty band takes no room: the page ends 12px under its content;
- * 2. upright, the first chapter's content -- its heading's words, or its first row of master tiles -- stands 12px under the title's rule (the chapter's 1px
- *    edge, and the line round a heading's letters, aside);
- * 3. every page title is one size and weight, and every chapter title one size.
- */
-export async function checkPhonePages(page, base) {
-    const failures = [];
-    const pages = [["Identity System", "Identity System"], ["Identity System", "Introduction"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
-    for (const [width, height] of [[360, 780], [390, 844], [844, 390]]) {
-        await page.setViewportSize({ width, height });
-        const titles = new Map();
-        const chapters = new Map();
-        for (const [system, name] of pages) {
-            if (!(await openPage(page, base, system, name))) {
-                continue;
-            }
-            await page.waitForTimeout(1200);
-            // (Measured at the page's top, as it opens: opening the page's cards may have scrolled it.)
-            await page.evaluate(() => window.scrollTo(0, 0));
-            await page.waitForTimeout(300);
-            const read = await page.evaluate(() => {
-                const footer = document.querySelector(".workspace-footer");
-                const style = footer ? getComputedStyle(footer) : null;
-                const drawn = !!footer && footer.offsetHeight > 0 && style.display !== "none" && (style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.boxShadow !== "none");
-                const shown = node => node.offsetWidth > 0 && node.offsetHeight > 0 && getComputedStyle(node).visibility !== "hidden";
-                const holds = [...document.querySelectorAll(".workspace-footer button, .workspace-footer a, .bullet-rails .bullet-rail-dot, .bullet-rails .page-arrow")].some(shown);
-                const main = document.querySelector("main.conversation-content");
-                const reserve = main ? parseFloat(getComputedStyle(main).paddingBottom) : 0;
-                const rule = document.querySelector(".interview-divider");
-                const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
-                const span = [...document.querySelectorAll(".interview-header h1 > span")].find(node => node.getClientRects().length > 0 && node.textContent.trim());
-                const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
-                return {
-                    emptyBand: drawn && !holds,
-                    reserve,
-                    holds,
-                    firstGap: rule && rule.offsetWidth > 0 && tiles.length > 0 ? Math.round(Math.min(...tiles.map(box => box.top)) - rule.getBoundingClientRect().bottom) : null,
-                    title: span ? getComputedStyle(span).fontSize + " " + getComputedStyle(span).fontWeight : null,
-                    chapter: heads.map(node => getComputedStyle(node).fontSize)
-                };
-            });
-            const where = system + " › " + name;
-            if (read.emptyBand) {
-                failures.push({ page: where, width, height, rule: "no footer band is drawn with nothing in it", detail: "an empty band" });
-            }
-            if (!read.holds && read.reserve > 13) {
-                failures.push({ page: where, width, height, rule: "an empty band takes no room: the page ends 12px under its content", detail: "the page keeps " + read.reserve + "px at its foot" });
-            }
-            if (height > width && read.firstGap !== null && (read.firstGap < 11 || read.firstGap > 14)) {
-                failures.push({ page: where, width, height, rule: "the first row of tiles stands 12px under the title's rule", detail: read.firstGap + "px" });
-            }
-            if (read.title) {
-                titles.set(where, read.title);
-            }
-            read.chapter.forEach(size => chapters.set(where + " " + size, size));
-        }
-        if (new Set(titles.values()).size > 1) {
-            failures.push({ page: "every phone page", width, height, rule: "every page title is one size and weight", detail: [...titles].map(([where, look]) => where + ": " + look).join("; ") });
-        }
-        if (new Set(chapters.values()).size > 1) {
-            failures.push({ page: "every phone page", width, height, rule: "every chapter title is one size", detail: [...chapters.keys()].join("; ") });
-        }
-    }
-    await page.setViewportSize({ width: 1920, height: 1000 });
-    return failures;
-}
-
-/**
- * EVERY DIALOG SCROLLS UNDER A FINGER (owner, 2026-11-28 19:47 and 19:50 UTC+2, phone round 7: "Did you check the dialogue cards, to be able to scroll?"; "Dialogue
- * cards do not scroll!!!"): on a touch phone (390 x 844, touch events, not the mouse's wheel), every master tile of every System page is opened, and a dialog
- * taller than the screen is swiped up from its middle: its layer must move. A dialog's body or a tile's list that keeps the gesture to itself fails here.
- */
-/**
- * EVERY LAYER STAYS ON A 360PX PHONE'S SCREEN, ITS LABELS 6PX OVER THEIR CELLS (owner, 2026-11-29, phone round 9, point 16: "Check everywhere the gaps! Specially the
- * vertical. Check what the documents say"; layout rules, "Card body": a label over its cell 6px apart): every master tile's dialog on six System pages and the
- * first card or dialog each of its tiles opens, upright at 360 x 780 -- nothing drawn past the screen's sides (the page slid sideways), and every label that
- * stands over its cell 4 to 8px above it. A fold arrow's press area, a turned Roadmap and a scroller's own content are not counted.
- */
-export async function checkPhoneLayers(page, base, example) {
-    const failures = [];
-    const context = await page.context().browser().newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
-    await context.addInitScript(() => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} });
-    const phone = await context.newPage();
-    const measure = () => phone.evaluate(() => {
-        const layer = [...document.querySelectorAll(".section-tile-overlay, .floating-card-host")].pop();
-        if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
-            return [];
-        }
-        const found = [];
-        const scrollsX = (element) => {
-            for (let node = element.parentElement; node && node !== layer.parentElement; node = node.parentElement) {
-                if (/(auto|scroll)/.test(getComputedStyle(node).overflowX) && node.scrollWidth > node.clientWidth + 1) {
-                    return true;
-                }
-            }
-            return false;
-        };
-        for (const element of layer.querySelectorAll("*")) {
-            const box = element.getBoundingClientRect();
-            const style = getComputedStyle(element);
-            if (box.width === 0 || box.height === 0 || style.visibility === "hidden" || style.position === "fixed" || style.clipPath !== "none") {
-                continue;
-            }
-            if (element.closest(".label-arrow, .roadmap, [data-scroll-x], .press-area") || scrollsX(element)) {
-                continue;
-            }
-            if (box.right > innerWidth + 1 || box.left < -1) {
-                found.push({ rule: "a phone's layer stays on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " at " + Math.round(box.left) + " to " + Math.round(box.right) });
-            }
-            // (Words that do not wrap -- a figure line, a label -- stay on the screen too (phone round 10: a cost line ran past the tile).)
-            if (element.children.length === 0 && style.overflowX === "visible" && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 2 && !element.matches("input, textarea, select")) {
-                const range = document.createRange();
-                range.selectNodeContents(element);
-                const words = range.getBoundingClientRect();
-                if (words.right > innerWidth + 1) {
-                    found.push({ rule: "a phone's words stay on the screen", detail: element.tagName.toLowerCase() + "." + String(element.className).split(" ")[0] + " to " + Math.round(words.right) });
-                }
-            }
-        }
-        // (THE SAME 12px UNDER EVERY CARD'S "Recorded" (phone round 11: "Is the bottom gap ... same on all the cards?"): scrolled to its end, a floating card's
-        // note stands 12px (10 to 14) over the footer's band, or over the screen's foot where the layer has no band.)
-        const recorded = layer.matches(".floating-card-host") ? layer.querySelector(".floating-card-recorded") : null;
-        if (recorded && recorded.getClientRects().length) {
-            const scroller = [layer, ...document.querySelectorAll(".section-tile-overlay")].find(node => node.scrollHeight > node.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(node).overflowY));
-            if (scroller) {
-                scroller.scrollTop = scroller.scrollHeight;
-            }
-            const band = [...document.querySelectorAll(".carousel-rail")].filter(rail => rail.getClientRects().length).map(rail => rail.getBoundingClientRect().top);
-            const foot = band.length ? Math.min(...band) : innerHeight;
-            const gap = Math.round(foot - recorded.getBoundingClientRect().bottom);
-            if (gap >= 0 && (gap < 10 || gap > 14) && recorded.getBoundingClientRect().bottom > innerHeight * 0.5) {
-                found.push({ rule: "a card's Recorded stands 12px over the footer", detail: gap + "px" });
-            }
-            if (scroller) {
-                scroller.scrollTop = 0;
-            }
-        }
-        // (A label beside its control keeps 4px or more before it (phone round 10: the desktop's label column on a phone; a long label wraps, a ticked label
-        // widens its column).)
-        for (const field of layer.querySelectorAll(".business-field-side, .business-field-inline, .business-foundation-field, .legal-entity-field")) {
-            const parts = [...field.children].filter(child => child.getClientRects().length);
-            const label = parts[0];
-            const cell = parts.slice(1).find(child => child.matches("input, textarea, .option-picker, .date-cell, .month-picker, .business-capability-price, .business-capability-performers"));
-            if (!label || !cell) {
-                continue;
-            }
-            const words = document.createRange();
-            words.selectNodeContents(label);
-            const left = words.getBoundingClientRect();
-            const right = cell.getBoundingClientRect();
-            if (right.top < left.bottom - 1 && left.right > right.left - 4) {
-                found.push({ rule: "a label beside its cell stands clear of it", detail: label.textContent.trim().slice(0, 40) + ": " + Math.round(left.right) + " over " + Math.round(right.left) });
-            }
-        }
-        const control = (node) => node && (node.matches("input, textarea, .option-picker, .date-cell") || node.firstElementChild?.matches?.("input, textarea, .option-picker, .date-cell"));
-        for (const label of layer.querySelectorAll(".legal-entity-label-info, .business-foundation-label-info, .field-label")) {
-            const next = label.nextElementSibling;
-            if (!control(next)) {
-                continue;
-            }
-            const above = label.getBoundingClientRect();
-            const below = next.getBoundingClientRect();
-            if (!above.height || !below.height || below.top < above.bottom - 1) {
-                continue;
-            }
-            const gap = Math.round(below.top - above.bottom);
-            if (gap < 4 || gap > 8) {
-                found.push({ rule: "a label stands 6px over its cell", detail: label.textContent.trim().slice(0, 40) + ": " + gap + "px" });
-            }
-        }
-        return found.slice(0, 6);
+let rowOf = null;
+async function tagged(by, findings) {
+    const rows = (await desktopRows()).filter(row => row.by === by);
+    return findings.map(finding => {
+        const row = rowOf(finding, rows);
+        return row ? { id: row.id, ...finding } : { ...finding, id: "unlisted", rule: "a finding names a row of the rule table", detail: "\"" + finding.rule + "\": " + JSON.stringify(finding.detail) };
     });
-    const layers = () => phone.evaluate(() => document.querySelectorAll(".section-tile-overlay, .floating-card-host").length);
-    const close = () => phone.evaluate(() => { if (document.querySelector(".section-tile-overlay, .floating-card-host")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
-    try {
-        await seedExample(phone, base, example);
-        const pages = [["Identity System", "Identity System"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
-        for (const [system, name] of pages) {
-            if (!(await openPage(phone, base, system, name))) {
-                continue;
-            }
-            await phone.waitForTimeout(800);
-            const count = await phone.evaluate(() => document.querySelectorAll(".section-tile").length);
-            for (let at = 0; at < count; at++) {
-                for (let guard = 0; guard < 4 && (await layers()) > 0; guard++) {
-                    await close();
-                    await phone.waitForTimeout(400);
-                }
-                const title = await phone.evaluate(index => {
-                    const tile = [...document.querySelectorAll(".section-tile")].filter(t => !t.closest(".section-tile-overlay") && t.getClientRects().length)[index];
-                    if (!tile) {
-                        return null;
-                    }
-                    tile.scrollIntoView({ block: "center" });
-                    tile.click();
-                    return (tile.getAttribute("aria-label") ?? tile.textContent ?? "").split(",")[0].trim().slice(0, 40);
-                }, at);
-                if (!title) {
-                    continue;
-                }
-                await phone.waitForTimeout(1000);
-                if ((await layers()) === 0) {
-                    continue;
-                }
-                for (const failure of await measure()) {
-                    failures.push({ page: system + " › " + name + " › " + title, width: 360, height: 780, ...failure });
-                }
-                const before = await layers();
-                const sub = await phone.evaluate(() => {
-                    const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
-                    const tile = layer && [...layer.querySelectorAll(".section-tile")].filter(t => t.getClientRects().length)[0];
-                    if (!tile) {
-                        return null;
-                    }
-                    tile.scrollIntoView({ block: "center" });
-                    tile.click();
-                    return (tile.getAttribute("aria-label") ?? tile.textContent ?? "").split(",")[0].trim().slice(0, 40);
-                });
-                await phone.waitForTimeout(1000);
-                await phone.evaluate(() => document.fullscreenElement && document.exitFullscreen()).catch(() => undefined);
-                if (sub && (await layers()) > before) {
-                    for (const failure of await measure()) {
-                        failures.push({ page: system + " › " + name + " › " + title + " › " + sub, width: 360, height: 780, ...failure });
-                    }
-                }
-            }
-        }
-    } finally {
-        await context.close();
-    }
-    return failures;
 }
-
-export async function checkDialogTouchScroll(page, base, example) {
-    const failures = [];
-    const context = await page.context().browser().newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    await context.addInitScript(() => { try { localStorage.setItem("northstardust-terms-agreed", "2026-11-27"); } catch {} });
-    const phone = await context.newPage();
-    try {
-        await seedExample(phone, base, example);
-        const cdp = await context.newCDPSession(phone);
-        const pages = [["Identity System", "Identity System"], ["Brand System", "Brand System"], ["Strategy System", "Strategy System"], ["Business System", "Foundation & Engagement"], ["Business System", "Infrastructure & Capability"], ["Business System", "Financials"]];
-        for (const [system, name] of pages) {
-            if (!(await openPage(phone, base, system, name))) {
-                continue;
-            }
-            await phone.waitForTimeout(800);
-            const count = await phone.evaluate(() => document.querySelectorAll(".section-tiles-quad .section-tile").length);
-            for (let at = 0; at < count; at++) {
-                // (Each dialog closed before the next opens -- by its own Back: Escape on the page itself would leave the page.)
-                await phone.evaluate(() => { if (document.querySelector(".section-tile-overlay")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
-                await phone.waitForTimeout(400);
-                const title = await phone.evaluate(index => {
-                    window.scrollTo(0, 0);
-                    const tile = document.querySelectorAll(".section-tiles-quad .section-tile")[index];
-                    if (!tile || tile.getBoundingClientRect().width === 0) {
-                        return null;
-                    }
-                    tile.click();
-                    return tile.querySelector(".section-tile-title")?.textContent?.trim() ?? String(index);
-                }, at);
-                if (!title) {
-                    continue;
-                }
-                await phone.waitForTimeout(900);
-                const before = await phone.evaluate(() => {
-                    const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
-                    return layer ? { tall: layer.scrollHeight > layer.clientHeight + 40, top: layer.scrollTop } : null;
-                });
-                if (!before || !before.tall) {
-                    continue;
-                }
-                await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 195, y: 600 }] });
-                for (let step = 1; step <= 15; step++) {
-                    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 195, y: 600 - step * 20 }] });
-                    await phone.waitForTimeout(16);
-                }
-                await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-                await phone.waitForTimeout(500);
-                const after = await phone.evaluate(() => [...document.querySelectorAll(".section-tile-overlay")].pop()?.scrollTop ?? 0);
-                if (after <= before.top) {
-                    failures.push({ page: system + " › " + name + " › " + title, width: 390, height: 844, rule: "a dialog taller than the screen scrolls under a finger", detail: "the layer did not move" });
-                }
-            }
-        }
-    } finally {
-        await context.close();
-    }
-    return failures;
+async function runsOn(by, name) {
+    const rows = (await desktopRows()).filter(row => row.by === by);
+    return rows.length > 0 && rows.every(row => !row.pages || row.pages.test(name));
 }
 
 export async function runLayoutCheck(page, { base = "http://localhost:1420", probe, pages = PAGES, widths, sizes = (widths ?? WIDTHS).map(width => [width, 1000]), themes = THEMES, reference } = {}) {
@@ -1125,9 +792,11 @@ export async function runLayoutCheck(page, { base = "http://localhost:1420", pro
             }
             await page.addScriptTag({ content: probe });
             await page.setViewportSize({ width: 1920, height: 1000 });
-            failures.push(...(await checkReactions(page, system + " › " + name)));
-            if (referenceX) {
-                failures.push(...(await checkRemoveLook(page, system + " › " + name, referenceX)));
+            if (await runsOn("checkReactions", name)) {
+                failures.push(...await tagged("checkReactions", await checkReactions(page, system + " › " + name)));
+            }
+            if (referenceX && await runsOn("checkRemoveLook", name)) {
+                failures.push(...await tagged("checkRemoveLook", await checkRemoveLook(page, system + " › " + name, referenceX)));
             }
             for (const theme of themes) {
                 await page.evaluate(value => document.documentElement.setAttribute("data-theme", value), theme);
@@ -1153,27 +822,29 @@ export async function runLayoutCheck(page, { base = "http://localhost:1420", pro
                     failures.push(...found.map(failure => ({ page: system + " › " + name, theme, width, ...(height !== 1000 ? { height } : {}), ...failure })));
                 }
             }
-            failures.push(...(await checkChapters(page, system + " › " + name)));
-            failures.push(...(await checkDialogLevel(page, system + " › " + name)));
-            failures.push(...(await checkScrolledDialog(page, system + " › " + name)));
-            if (/^Strategy System$/.test(name)) {
-                failures.push(...(await checkLongRail(page, base, system + " › " + name)));
+            for (const [by, check] of [["checkChapters", checkChapters], ["checkDialogLevel", checkDialogLevel], ["checkScrolledDialog", checkScrolledDialog]]) {
+                if (await runsOn(by, name)) {
+                    failures.push(...await tagged(by, await check(page, system + " › " + name)));
+                }
+            }
+            if (await runsOn("checkLongRail", name)) {
+                failures.push(...await tagged("checkLongRail", await checkLongRail(page, base, system + " › " + name)));
             }
             // THE ARROWS' AND THE RAILS' TOOLTIPS, beside their triggers and never underlined (Interface 8), at a wide and a narrow window.
-            for (const [width, height] of [[1920, 1100], [1366, 768]]) {
+            for (const [width, height] of (await runsOn("checkTooltips", name)) ? [[1920, 1100], [1366, 768]] : []) {
                 await page.setViewportSize({ width, height });
                 await page.waitForTimeout(300);
-                failures.push(...(await checkTooltips(page, system + " › " + name + " (" + width + " x " + height + ")")));
+                failures.push(...await tagged("checkTooltips", await checkTooltips(page, system + " › " + name + " (" + width + " x " + height + ")")));
             }
             await page.setViewportSize({ width: 1920, height: 1000 });
             await page.waitForTimeout(300);
             // The real mouse on the list items of the first-row tiles (3. Infrastructure & Capability), in a tall and a low window.
-            if (/Infrastructure/.test(name)) {
+            if (await runsOn("checkRealMouse", name)) {
                 await page.evaluate(value => document.documentElement.setAttribute("data-theme", value), "light");
                 for (const [width, height] of [[1366, 1000], [1366, 700], [1920, 1000]]) {
                     await page.setViewportSize({ width, height });
                     await page.waitForTimeout(300);
-                    failures.push(...(await checkRealMouse(page, system + " › " + name + " (" + width + " x " + height + ")")));
+                    failures.push(...await tagged("checkRealMouse", await checkRealMouse(page, system + " › " + name + " (" + width + " x " + height + ")")));
                 }
             }
             // A SUBCHANNEL'S CARD WITH ITS ACTIONS (owner, 2026-11-16 14:24: "Ensure the cards align properly within each row"): from Customer Engagement, the
@@ -1320,6 +991,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     const exampleFilter = only("CHECK_EXAMPLES");
     // SIDE BY SIDE (CHECK_WORKERS, 4 by default): every page of every example is a job, checked in a page of its own with its example seeded afresh;
     // the findings are listed in the same order as before (by example, then page).
+    // ONE PART OF THE RUN (CHECK_PART, for CI's jobs side by side): "desktop", the probe's pages at the desktop widths; "phone", "sideways" or "laptop", the
+    // rule table's walk at those sizes ("laptop" with the windows of the landscape and Capability rules). Without it, the whole run.
+    const part = process.env.CHECK_PART;
+    const PARTS = { desktop: () => false, phone: size => /^phone/.test(size), sideways: size => size === "sideways", laptop: size => /^(laptop|window)/.test(size) };
+    if (part && !PARTS[part]) {
+        throw new Error("CHECK_PART is one of " + Object.keys(PARTS).join(", "));
+    }
+    const walkExample = EXAMPLES.find(entry => !entry.pages && (!exampleFilter || exampleFilter.some(text => entry.name.includes(text))));
     const jobs = [];
     for (const { name: example, file, pages: ownPages } of EXAMPLES.filter(entry => !exampleFilter || exampleFilter.some(text => entry.name.includes(text)))) {
         // (A fixture opens only the pages it is made for, within CHECK_PAGES.)
@@ -1381,30 +1060,20 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
             }
         }
     };
+    if (part && part !== "desktop") {
+        jobs.length = 0;
+    }
     const workers = Math.max(1, Number(process.env.CHECK_WORKERS ?? 4));
     await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, worker));
     results.forEach(found => failures.push(...(found ?? [])));
-    // (The Capability pages, once, with the first example, where no page was picked: checkCapabilityArrows.)
-    if (!pageFilter && jobs.length > 0) {
-        const page = await newCheckPage();
-        try {
-            await seedExample(page, base, readFileSync(jobs[0].file, "utf8"));
-            failures.push(...(await checkCapabilityArrows(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
-            failures.push(...(await checkLandscapePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
-            failures.push(...(await checkPhonePages(page, base)).map(failure => ({ example: jobs[0].example, ...failure })));
-            failures.push(...(await checkDialogTouchScroll(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
-            failures.push(...(await checkPhoneLayers(page, base, readFileSync(jobs[0].file, "utf8"))).map(failure => ({ example: jobs[0].example, ...failure })));
-            // (THE ITEMS HIS PICTURES FOUND, KEPT FIXED (owner, 2026-12-02: "I DO NOT WANT TO COME BACK FOR THE SAME MISTAKES AGAIN!!!!"): every layer upright on his
-            // phone (phone-rhythm.mjs), held sideways and on a laptop (wide-passes.mjs). Imported here, as they import this file's helpers.)
-            const { checkPhoneRhythm } = await import("./phone-rhythm.mjs");
-            const { checkLaptop, checkSideways } = await import("./wide-passes.mjs");
-            const example = readFileSync(jobs[0].file, "utf8");
-            failures.push(...(await checkPhoneRhythm(page, base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
-            failures.push(...(await checkSideways(page.context().browser(), base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
-            failures.push(...(await checkLaptop(page.context().browser(), base, example)).map(failure => ({ example: jobs[0].example, ...failure })));
-        } finally {
-            await page.context().close();
-        }
+    // THE RULE TABLE (rules.mjs), walked at every size it names (walk.mjs): the phone upright, the narrowest phone, held sideways, the laptop, the windows of the
+    // landscape and Capability rules, every page of every Foundation System and every layer on it, and the places (Research 20, step 2). Once a run, with the
+    // first example, where no page was picked.
+    if (!pageFilter && walkExample && part !== "desktop") {
+        const { walkRules } = await import("./walk.mjs");
+        const { sizesUsed } = await import("./rules.mjs");
+        const sizesOfPart = sizesUsed().filter(size => !part || PARTS[part](size));
+        failures.push(...(await walkRules(browser, base, readFileSync(walkExample.file, "utf8"), { slow, sizes: sizesOfPart })).map(failure => ({ example: walkExample.name, ...failure })));
     }
     console.error("Checked " + jobs.length + " pages (" + [...new Set(jobs.map(job => job.example))].join(", ") + "), " + Math.min(workers, jobs.length) + " side by side.");
     await browser.close();
@@ -1416,7 +1085,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     // WHAT THIS RUN COVERED (2026-11-22): the pages it opened, not the pages it found something on. A page checked with no findings had kept its old
     // entries, so the wide baseline held 2,709 entries no run found any more (all 397 under the 24px rule, and two pages since renamed). A full run
     // (every example, page, window and mode) covers every entry, old page names too; a run of some pages covers the entries of the pages it opened.
-    const fullRun = !pageFilter && !exampleFilter && !sizeText && !widths && !only("CHECK_THEMES");
+    const fullRun = !pageFilter && !exampleFilter && !sizeText && !widths && !only("CHECK_THEMES") && !part;
     const covered = entry => fullRun || jobs.some(job => job.example === entry.example && String(entry.page).startsWith(job.system + " › " + job.name));
     if (process.argv.includes("--write-baseline")) {
         const merged = new Map();

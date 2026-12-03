@@ -1,0 +1,48 @@
+# THE NIGHTLY WIDE RUN (owner, 2026-12-03: long runs on GitHub; Research 20): every night, the layout check in full -- both examples and the check-only
+# fixture, every desktop width (1920, 1536, 1366, 768 and the short laptop) in light and dark, and the rule table's walk at every size -- on main. Too long for
+# every pull request; a finding opens an issue, so it is there for the next day's work. Started by hand too.
+name: Nightly
+
+"on":
+  schedule:
+    # 02:17 UTC every day (04:17 UTC+2): a minute off the hour, when GitHub's runners are least busy.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  layout-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Layout check, full
+        id: full
+        run: node tools/scripts/layout-check/run.mjs > layout-full.txt 2>&1 || (cat layout-full.txt && exit 1)
+
+      - name: Open an issue with the findings
+        if: failure() && steps.full.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The nightly full layout check found what the pull request checks did not (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo '```'
+            tail -n 80 layout-full.txt
+            echo '```'
+          } > body.md
+          gh issue create --title "Nightly layout check: findings on $(date -u +%Y-%m-%d)" --body-file body.md
