@@ -161,12 +161,6 @@ export async function seedExample(page, base, exampleText) {
         localStorage.setItem("northstardust-organizations", JSON.stringify(list));
         localStorage.setItem("northstardust-selected-organization", org.id);
     }, example);
-    // (Once more, so the app moves the seed into its own store and keeps its examples before anything is measured: the first start's writes
-    // can still be on their way when the next page opens, and the Landing page then drew without its selected Organisation, by chance.)
-    await page.reload();
-    await page.waitForLoadState("networkidle").catch(() => {});
-    await page.waitForFunction(() => !Object.keys(localStorage).some(key => key.startsWith("northstardust-organization")), null, { timeout: 10000 }).catch(() => {});
-    await page.waitForTimeout(600);
 }
 
 /**

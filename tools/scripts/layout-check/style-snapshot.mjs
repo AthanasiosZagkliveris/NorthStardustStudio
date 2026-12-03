@@ -171,6 +171,16 @@ async function shootApp(page, exampleName) {
         // (A page loaded on demand (the Workbook) draws after its code arrives.)
         await page.waitForLoadState("networkidle").catch(() => {});
         await page.waitForTimeout(1000);
+        // (The Landing page draws its seeded Organisation selected; on a busy machine it once drew before the selection arrived, so it waits for it,
+        // and opens once more where it is still missing.)
+        const selected = () => page.waitForFunction(() => !document.querySelector(".organization-row") || document.querySelector(".organization-row-selected"), null, { timeout: 5000 }).then(() => true, () => false);
+        if (name === "Landing" && !(await selected())) {
+            await page.reload();
+            await page.waitForLoadState("networkidle").catch(() => {});
+            if (!(await selected())) {
+                console.error("\nthe Landing page drew no Organisation selected: " + exampleName);
+            }
+        }
         await still();
         snapshot[exampleName + " | " + name + " | light"] = await take(page, "body");
     }
