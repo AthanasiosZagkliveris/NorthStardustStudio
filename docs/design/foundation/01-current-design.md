@@ -132,7 +132,7 @@ Pages come from `src/assets/system-answers/01..04_*.md`. Each page's `Structure`
 | Financial Documents | A section of the Workbook page (2026-11-20, owner 20:46 UTC+2), under Business Documents, drawn by the same view: tabs Financial Forecast (period picker, the two cash charts), Funding Request, Financial Plan; downloads (Questions 20, section 14) | `C/workbook/BusinessDocumentsView.tsx` (`group="financial"`) | `/workbook` |
 | Confirmation dialog | Overlay, title, message, action buttons | Markup repeated in `Conversation.tsx`, `Landing.tsx` and others (6 uses; no shared component) | Delete, strategy prompt, export steps |
 | Export dialogs | Two steps: options, then Markdown or PDF | `Conversation.tsx` | Last page |
-| Error screen | Message with a clear-saved-data action | `C/shell/ErrorBoundary.tsx` | App-wide |
+| Error screen | Message with a clear-saved-data action; a part of the app from an older release (a tab opened before a new release) reloads the page once instead (`C/shell/staleChunk.ts`; a second failure within 10 s shows the screen) | `C/shell/ErrorBoundary.tsx` | App-wide |
 | Interview progress line | Thin bar, switched off | `C/systems/InterviewProgress.tsx` | Hidden |
 
 ### C.3 Layer B: page furniture
