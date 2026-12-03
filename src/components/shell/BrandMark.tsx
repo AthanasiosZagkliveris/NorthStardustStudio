@@ -10,6 +10,10 @@ import { asBrandInventoryValue, asBrandStyleValue, brandMarkFile } from "../../f
 
 const BRAND = systems.find(system => system.id === "brand");
 
+// (Whether each picture is square, kept once measured (owner, 2026-12-03 02:53 UTC+2, the flicker on opening a System): the header drawn again on the next page
+// shows the mark at once, where it stood, and never pushes the buttons beside it a moment later.)
+const squareness = new Map<string, boolean>();
+
 /** The Brand System's icon, else its logo, as a picture's address; null where neither is given. */
 function brandMarkOf(organizationId: string): string | null {
     if (!BRAND) {
@@ -26,7 +30,7 @@ export default function BrandMark({ organizationId, organizationName, lead = fal
 
     const src = useMemo(() => brandMarkOf(organizationId), [organizationId]);
     // (Square: its sides within a tenth of each other, measured once the picture is loaded.)
-    const [square, setSquare] = useState(false);
+    const [square, setSquare] = useState(() => (src ? squareness.get(src) ?? false : false));
 
     if (!src) {
         return null;
@@ -41,7 +45,9 @@ export default function BrandMark({ organizationId, organizationName, lead = fal
             data-square={square ? "" : undefined}
             onLoad={(event) => {
                 const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
-                setSquare(width > 0 && height > 0 && Math.abs(width - height) <= 0.1 * Math.max(width, height));
+                const isSquare = width > 0 && height > 0 && Math.abs(width - height) <= 0.1 * Math.max(width, height);
+                squareness.set(src, isSquare);
+                setSquare(isSquare);
             }}
         />
     );

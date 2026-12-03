@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import AddButton from "../components/controls/AddButton.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -241,7 +241,9 @@ export default function Conversation() {
 
     }, [describeOpen, strategyPrompt, exportStep, navigate, system]);
 
-    useEffect(() => {
+    // (Read before the page is first drawn (owner, 2026-12-03 02:53 UTC+2: "When I click on the Business tile ... I think still can spot a flicker"): the saved
+    // interview is read at once, from this device, so the page's first picture is the page, never a blank one saying it is loading.)
+    useLayoutEffect(() => {
 
         if (!organizationId) {
             setLoadingError("No Organisation selected.");

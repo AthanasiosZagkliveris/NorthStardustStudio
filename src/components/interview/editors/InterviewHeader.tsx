@@ -6,6 +6,7 @@ import { usePhonePage } from "../../../hooks/usePhonePage.ts";
 import { getCapabilityColor } from "../../../data/capabilities";
 import { getSystemIcon } from "../../../data/systemIcons";
 import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
+import { inkOf, readInk } from "./symbolInk.ts";
 
 interface InterviewHeaderProps {
     /** The symbol's drawing fills its square (a Capability's): drawn smaller, so every page's symbol is one height (owner, 2026-11-24 01:59 UTC+2). */
@@ -130,7 +131,7 @@ export default function InterviewHeader({
     // size), and moved so the ink's middle is the capitals' middle. Every System's and Capability's symbol alike, a new one too; a page with no title text keeps
     // the stylesheet's 36px.)
     const symbol = useRef<HTMLImageElement | null>(null);
-    const ink = useRef<{ top: number; bottom: number } | null>(null);
+    const ink = useRef<{ top: number; bottom: number } | null>(icon ? inkOf.get(icon) ?? null : null);
     const alignSymbol = () => {
         const picture = symbol.current;
         const title = heading.current;
@@ -155,37 +156,22 @@ export default function InterviewHeader({
         picture.style.translate = "0 " + Math.round((capitals - middle) * 10) / 10 + "px";
     };
     const measureInk = (picture: HTMLImageElement) => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 96;
-        canvas.height = 96;
-        let context: CanvasRenderingContext2D | null = null;
-        try {
-            context = canvas.getContext("2d");
-        } catch {
-            context = null;
-        }
-        if (!context) {
+        const read = (icon ? inkOf.get(icon) : undefined) ?? readInk(picture);
+        if (!read) {
             return;
         }
-        context.drawImage(picture, 0, 0, 96, 96);
-        const data = context.getImageData(0, 0, 96, 96).data;
-        let top = 96;
-        let bottom = -1;
-        for (let y = 0; y < 96; y++) {
-            for (let x = 0; x < 96; x++) {
-                if (data[(y * 96 + x) * 4 + 3] > 40) {
-                    top = Math.min(top, y);
-                    bottom = Math.max(bottom, y);
-                }
-            }
+        ink.current = read;
+        if (icon) {
+            inkOf.set(icon, ink.current);
         }
-        if (bottom < top) {
-            return;
-        }
-        ink.current = { top: top / 96, bottom: (bottom + 1) / 96 };
         alignSymbol();
     };
     useLayoutEffect(() => {
+        // (A symbol measured before stands at its size and place in the page's first picture: inkOf.)
+        if (icon && inkOf.get(icon) && ink.current !== inkOf.get(icon)) {
+            ink.current = inkOf.get(icon) ?? null;
+        }
+        alignSymbol();
         const again = () => window.requestAnimationFrame(alignSymbol);
         window.addEventListener("resize", again);
         window.addEventListener("tiles-fit", again);
@@ -220,6 +206,7 @@ export default function InterviewHeader({
                         title={systemName}
                         ref={symbol}
                         className={"interview-header-icon" + (iconFull ? " interview-header-icon-full" : "")}
+                        decoding="sync"
                         onLoad={(event) => measureInk(event.currentTarget)}
                     />
                 )}
