@@ -567,7 +567,7 @@ function measureTints() {
     return found;
 }
 
-/** The lines of the topmost layer, by the style's standard: a line 1px, a double line 4px (two 1px lines), every Section band 44px (owner,
+/** The lines of the topmost layer, by the style's standard: a line 1px, a double line 4px (two 1px lines), every Section band 48px since 2026-12-03 (owner,
     2026-12-03: "if the coloured bands, lines, double lines, and their size and thickness are proper and follow the style's standards"). */
 function measureLines() {
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
@@ -585,7 +585,8 @@ function measureLines() {
         const top = parseFloat(style.borderTopWidth) || 0;
         const bottom = parseFloat(style.borderBottomWidth) || 0;
         const where = (rule.nextElementSibling?.innerText || rule.parentElement?.innerText || "").trim().split("\n")[0].slice(0, 30);
-        if (rule.matches(".business-capability-card-rule-double")) {
+        // (A double line drawn as one 4px element with a 1px line at its top and foot (a Segment description's boxes, 2026-12-03) is a double line too.)
+        if (rule.matches(".business-capability-card-rule-double") || top === 1 && bottom === 1 && Math.abs(box.height - 4) <= 0.5) {
             if (Math.abs(box.height - 4) > 0.5 || top !== 1 || bottom !== 1) {
                 found.push({ rule: "a double line is two 1px lines, 4px in all", detail: where + ": " + box.height + "px, lines " + top + "/" + bottom });
             }
@@ -604,8 +605,9 @@ function measureLines() {
         // (Its ground: a double line drawn as its top edge is the line's, not the band's.)
         const edges = getComputedStyle(band);
         const height = band.getBoundingClientRect().height - (parseFloat(edges.borderTopWidth) || 0) - (parseFloat(edges.borderBottomWidth) || 0);
-        if (Math.abs(height - 44) > 1.5) {
-            found.push({ rule: "every Section band is 44px, 8px above and below its line", detail: (band.innerText || "").trim().split("\n")[0].slice(0, 30) + ": " + Math.round(height) + "px" + (globalThis.__probeDebug ? " " + band.className + " pad " + edges.padding + " in " + (layer.querySelector("[data-top-title]")?.textContent ?? "") : "") });
+        // (48px since 2026-12-03, layout rules "One section band, one header on a phone": it was 44px.)
+        if (Math.abs(height - 48) > 1.5) {
+            found.push({ rule: "every Section band is 48px", detail: (band.innerText || "").trim().split("\n")[0].slice(0, 30) + ": " + Math.round(height) + "px" + (globalThis.__probeDebug ? " " + band.className + " pad " + edges.padding + " in " + (layer.querySelector("[data-top-title]")?.textContent ?? "") : "") });
         }
     }
     return found;

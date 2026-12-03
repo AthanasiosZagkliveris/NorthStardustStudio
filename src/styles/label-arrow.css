@@ -45,8 +45,9 @@
 
 }
 
-/* (A field label's arrow, inline before its words: "middle" is the baseline's half x-height, 0.15em over the words' own middle.) */
-.field-label > .label-arrow {
+/* (A field label's arrow, inline before its words: "middle" is the baseline's half x-height, 0.15em over the words' own middle. Only in an inline label
+   (Organisation's "Primary activity"): in a flex label (a Founder's Links) the arrow is already centred, and the 0.15em stood it 2.5px low.) */
+.field-label.legal-entity-sublabel > .label-arrow {
 
     top: 0.15em;
 

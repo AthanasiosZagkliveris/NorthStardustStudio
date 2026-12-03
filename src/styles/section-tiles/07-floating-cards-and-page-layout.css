@@ -3380,6 +3380,25 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (A box title band whose words wrap (a Profile's SPECIFIC PERSONAL INFORMATION, INFORMATION & SHOPPING HABITS) keeps space round its words: one line
+       stands in the 48px, two lines grow the band with 10px above and below, not 4px and 2px (layout check, 2026-12-03).) */
+    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+
+        box-sizing: border-box;
+        padding-block: 10px;
+
+    }
+
+    /* (A card's fold-group Section band (a Profile's, a Competitor's and an Offering's DESCRIPTION, MOTIVATIONS, SWOT ANALYSIS) is the same 48px as every
+       Section band on a phone; it stood 44px.) */
+    :root .fold-group-head.business-group-fold-head {
+
+        box-sizing: border-box;
+        min-height: var(--section-band-height, 48px);
+        padding-block: 10px;
+
+    }
+
     /* (A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03 11:0x UTC+2, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look
        randomly wrong!"; layout rules section 8, the tint hierarchy: "only it has a double line before it"): a Segment description's boxes stack into one column on a
        phone, each title a Section band, so the single line between two boxes is the shared double rule, and the first box, under the Segment's name, has one too,
