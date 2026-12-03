@@ -38,6 +38,19 @@
 
     cursor: pointer;
 
+    /* (Inline in a label's words (a field's "Primary activity", a journey stage's channels): its middle on the words' middle, not its foot on their baseline,
+       which stood the triangle 2 to 2.5px high (owner, 2026-12-03 11:0x UTC+2: "why the arrow is not proper aligned with the text?"); in a row it is a flex
+       item, where this is not read.) */
+    vertical-align: middle;
+
+}
+
+/* (A field label's arrow, inline before its words: "middle" is the baseline's half x-height, 0.15em over the words' own middle. Only in an inline label
+   (Organisation's "Primary activity"): in a flex label (a Founder's Links) the arrow is already centred, and the 0.15em stood it 2.5px low.) */
+.field-label.legal-entity-sublabel > .label-arrow {
+
+    top: 0.15em;
+
 }
 
 /* The triangle (an SVG): the Completed arrow's shape (11 wide, 18 high pointing right, 18 x 11 pointing down at an 18px label), scaled with the label's letters: 1em high, 0.611em deep; a 2px line drawn inside its edge. */

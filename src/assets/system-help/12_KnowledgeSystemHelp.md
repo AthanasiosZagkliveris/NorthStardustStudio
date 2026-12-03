@@ -9,7 +9,7 @@ Setting a real review date is what keeps this knowledge trustworthy and current.
 
 ## 02. Lessons Learned Help
 
-Lessons Learned preserve what your organization actually learned from experience, so the same mistakes don't get repeated.
+Lessons Learned preserve what your organisation actually learned from experience, so the same mistakes don't get repeated.
 For each lesson, state what was learned, the context it came from, and a concrete recommendation for applying it going forward.
 Turn each lesson into a specific instruction, like "involve engineering, design, security, and operations from the beginning," not just a vague observation.
 This is what makes hard-won experience actually useful to people who weren't there when it happened.
@@ -19,7 +19,7 @@ This is what makes hard-won experience actually useful to people who weren't the
 Best Practices record the approaches that have consistently worked, so they can be repeated deliberately.
 For each one, state what should be done, why it's considered a best practice, and which topic it relates to.
 Always explain the "why," tying code reviews to reduced defects, so the practice isn't just a rule people follow without understanding.
-Standardizing practices like these is what keeps quality consistent as more people do the same kind of work.
+Standardising practices like these is what keeps quality consistent as more people do the same kind of work.
 
 ## 04. FAQs Help
 
@@ -32,5 +32,5 @@ This section saves time by turning repeated questions into a quick, reliable loo
 
 The Knowledge Summary pulls the most important entries from this whole System into one quick-reference view.
 List your key knowledge, key lessons, key practices, and key FAQs, then set a date for your next review.
-Keep every list short and genuinely prioritized, three items each, drawn from the detail documented above.
+Keep every list short and genuinely prioritised, three items each, drawn from the detail documented above.
 This is the section people will actually check regularly, so keep it current.

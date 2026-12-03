@@ -142,7 +142,10 @@ export function usePhonePage(): void {
             // drop-down stood over the page's title once its own title had gone under it; its arrow is pressed again, as a press elsewhere closes it.)
             if (query.matches) {
                 const rule = document.querySelector(".interview-divider")?.getBoundingClientRect().bottom ?? 0;
-                document.querySelectorAll<HTMLButtonElement>(".label-arrow[aria-expanded=\"true\"]").forEach(arrow => {
+                // (A drop-down only -- an arrow that names the window it opens (aria-controls: the Segments' list, a menu's head) --, never a list that unfolds in
+                // place: a journey stage's channels folded back under the finger (owner, 2026-12-03 11:02 UTC+2: "If I maximise the journey, and scroll down, then
+                // the journey folds back!").)
+                document.querySelectorAll<HTMLButtonElement>(".label-arrow[aria-expanded=\"true\"][aria-controls]").forEach(arrow => {
                     if (!arrow.closest(".interview-header") && arrow.getBoundingClientRect().bottom < rule) {
                         arrow.click();
                     }

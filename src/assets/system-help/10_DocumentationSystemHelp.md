@@ -3,8 +3,8 @@
 ## 01. Folder Structure Help
 
 Folder Structure defines where information actually lives, so anyone can find (or file) a document without guessing.
-List your primary folders and what each one is for, then set a few rules for how folders should be created and organized.
-Organize by function, separating "Customer Support" from "Governance & Compliance," which keeps content easy to locate regardless of who created it.
+List your primary folders and what each one is for, then set a few rules for how folders should be created and organised.
+Organise by function, separating "Customer Support" from "Governance & Compliance," which keeps content easy to locate regardless of who created it.
 Getting this right once saves everyone from creating duplicate folders later.
 
 ## 02. Metadata Standards Help
@@ -26,7 +26,7 @@ Keeping categories few and clearly defined is what prevents duplicate or inconsi
 Dictionaries record the key terms your documentation relies on, so everyone means the same thing when they use them.
 For each term, provide a clear definition and note how it's actually used.
 Define terms that could otherwise be interpreted loosely, like "Archive" and "Documentation Owner," so there's no ambiguity about what they mean in practice.
-This matters more as your organization grows and more people are writing documentation independently.
+This matters more as your organisation grows and more people are writing documentation independently.
 
 ## 05. Naming Conventions Help
 

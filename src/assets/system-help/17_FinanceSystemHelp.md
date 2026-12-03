@@ -2,10 +2,10 @@
 
 ## 01. Financial Model Help
 
-The Financial Model documents how your organization actually generates and sustains money: the foundation the rest of this System builds on.
+The Financial Model documents how your organisation actually generates and sustains money: the foundation the rest of this System builds on.
 List your revenue streams, funding sources, financial objectives, and the principles that guide financial decisions.
 Tie each revenue stream and funding source to a clear purpose, like "Research Grants: innovation and technology development."
-Getting this right first is what keeps your budgeting and planning grounded in how money actually moves through the organization.
+Getting this right first is what keeps your budgeting and planning grounded in how money actually moves through the organisation.
 
 ## 02. Financial Resources Help
 
@@ -16,7 +16,7 @@ Clear controls here are what prevent spending from drifting away from what leade
 
 ## 03. Budgeting Help
 
-Budgeting documents how financial resources are actually planned and allocated across the organization.
+Budgeting documents how financial resources are actually planned and allocated across the organisation.
 Define your budget categories, how allocation decisions get made, the approval process, and how often budgets get reviewed.
 Lay out the approval process as a clear path (department to finance review to executive leadership), so everyone knows who signs off.
 A regular review schedule, monthly and quarterly, is what keeps budgets responsive to change through the year.
@@ -31,13 +31,13 @@ Planning ahead like this is what lets you respond to opportunities and downturns
 ## 05. Financial Monitoring Help
 
 Financial Monitoring documents how you actually track financial performance through the year.
-List the indicators you track (revenue, cash flow, operating costs, budget variance, and similar), your review schedule, and how you analyze performance.
+List the indicators you track (revenue, cash flow, operating costs, budget variance, and similar), your review schedule, and how you analyse performance.
 Tie each indicator to a clear purpose: use Budget Variance, for instance, specifically to "compare actual spending against approved budgets."
 Regular monitoring like this is what catches financial problems while there's still time to act on them.
 
 ## 06. Financial Risk Help
 
-Financial Risk documents the financial threats your organization actually faces and how you'd handle them.
+Financial Risk documents the financial threats your organisation actually faces and how you'd handle them.
 List your financial risks, evaluate each one's likelihood and impact, define mitigation measures, and prepare contingency plans.
 Pair every risk with a specific mitigation and a separate contingency plan: for instance, hedging currency exposure day-to-day but revising pricing and forecasts if exchange rates move sharply.
 Preparing this in advance is what turns a financial shock into a manageable situation.

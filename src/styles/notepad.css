@@ -643,3 +643,68 @@ html.notepad-picking [data-pick-hover] {
     }
 
 }
+
+/* (THE NOTES' HEAD ON A PHONE, UPRIGHT OR SIDEWAYS, IS EVERY LAYER'S (owner, 2026-12-03 13:19 UTC+2, his phone's Notes: "Instead of fixing you break the existed!";
+   layout rules section 4, "Phone Back = arrow only, title beside it"; section 8, the tint hierarchy's Title band): the Back arrow at the left, the title 12px after it,
+   on the title band from side to side, "+ Add note" 12px under the band. Elsewhere the fold arrow and the centred title stay, and this Back is not drawn.) */
+.notepad-head > .back-button.back-button.notepad-top-back {
+
+    display: none;
+
+}
+
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .notepad-panel > .notepad-head {
+
+        display: flex;
+        align-items: center;
+        gap: var(--gap-12);
+
+        min-height: var(--band-height, 52px);
+        padding: var(--gap-12) var(--gap-12) var(--gap-12) 16px;
+
+        background: color-mix(in srgb, var(--text-muted) 24%, var(--bg-surface));
+
+        border-bottom: 1px solid var(--band-divider, var(--line-rule));
+
+    }
+
+    :root .notepad-panel > .notepad-head > .notepad-close {
+
+        display: none;
+
+    }
+
+    :root body .notepad-panel > .notepad-head > .back-button.back-button.notepad-top-back {
+
+        display: inline-flex;
+        position: static;
+
+        width: auto;
+        min-width: calc(12px * 1.85);
+        height: auto;
+        margin: 0;
+        padding: 0;
+
+        translate: none;
+
+    }
+
+    :root .notepad-panel > .notepad-head > .notepad-title {
+
+        font-size: var(--font-h2);
+        font-weight: 700;
+        text-align: left;
+
+        color: var(--title-ink, var(--text-default));
+
+    }
+
+    :root .notepad-panel > .notepad-list {
+
+        padding-top: var(--gap-12);
+
+    }
+
+}

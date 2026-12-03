@@ -1263,3 +1263,31 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
 }
+
+/* (THE PAGE'S RAIL IN THE PAGE'S TINT ON A PHONE (owner, 2026-12-03 12:55 UTC+2, Business page 2: "Check gaps, arrow colour, gaps around titles" -- its footer's
+   arrows filled blue and its bullets black, where every layer's are outlined and dotted in its own colour): the System page's footer arrows are drawn as a layer's
+   (07-floating-cards-and-page-layout.css, "THE CAROUSEL ARROWS' COLOURS"): the page's ground outlined in the page's colour (its Capability's, the title band's,
+   Conversation.tsx); its bullets that colour at the layer's steps.) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .bullet-rails[style*="--capability-color"] .bullet-rail {
+
+        --rail-dot: color-mix(in srgb, var(--capability-color) 38%, transparent);
+        --rail-dot-active: var(--capability-color);
+        --rail-bloom: color-mix(in srgb, var(--capability-color) 28%, transparent);
+        --rail-dot-hover: color-mix(in srgb, var(--capability-color) 75%, transparent);
+        --rail-hover-ring: color-mix(in srgb, var(--capability-color) 40%, transparent);
+        --rail-status: var(--capability-color);
+        --rail-status-hover: color-mix(in srgb, var(--capability-color) 65%, var(--text-strong));
+
+    }
+
+    :root .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow) {
+
+        color: var(--bg-page);
+
+        filter: drop-shadow(1px 0 0 var(--capability-color)) drop-shadow(-1px 0 0 var(--capability-color)) drop-shadow(0 1px 0 var(--capability-color)) drop-shadow(0 -1px 0 var(--capability-color));
+
+    }
+
+}

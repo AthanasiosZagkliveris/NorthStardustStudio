@@ -1,7 +1,7 @@
 System Number: 14
 System Name: Data System
 Capability: Information
-System Scope: Defines how organizational data is managed, protected, governed, and maintained throughout its lifecycle.
+System Scope: Defines how organisational data is managed, protected, governed, and maintained throughout its lifecycle.
 
 ## 1. Data Inventory
 

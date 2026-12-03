@@ -2,14 +2,14 @@
 
 ## 01. Handbook Help
 
-The Handbook is the high-level reference anyone should read first to understand how your organization actually operates day to day.
+The Handbook is the high-level reference anyone should read first to understand how your organisation actually operates day to day.
 Explain why you operate the way you do, describe how work is structured across teams, and record the key rules everyone is expected to follow.
 Make your rules non-negotiable and specific, like "safety is the highest operational priority," not general encouragement.
 This sets the operational foundation that your Processes and SOPs will build on in more detail.
 
 ## 02. Process Library Help
 
-The Process Library records every recurring activity your organization performs regularly, and how to actually do it.
+The Process Library records every recurring activity your organisation performs regularly, and how to actually do it.
 Start with the Process itself: name it, state its purpose, note who does it, how often it happens, and its status (active, draft, retired).
 A simple Process can stay one level -- just add its Steps directly, like Receive, Inspect, Log, Shelve for a basic intake process.
 Once a Process genuinely has more than one distinct procedure -- like separate SOPs for Domestic Shipping and International Shipping under one

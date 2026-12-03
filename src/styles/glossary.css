@@ -931,3 +931,42 @@
     }
 
 }
+
+/* (THE WORKBOOK'S AND HANDBOOK'S TITLE ON THE PAGE'S TITLE BAND ON AN UPRIGHT PHONE (owner, 2026-12-03 13:18 UTC+2, his phone's Business Documents: "Just fix the
+   ... layout"; layout rules section 8, the tint hierarchy's Title band; 01-interview.css, "THE PAGE'S TITLE BAND AS A CARD'S"): the title row is a band as every
+   System page's -- from the header's foot, side to side, the Workbook's colour at a title band's 24%, the Back, symbol, title and funnel on its middle, the band's
+   line under it in place of the page's rule.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .workbook .glossary-page > .interview-header {
+
+        --page-band-ink: hsl(var(--workbook-hue, 270) var(--theme-bg-ink));
+
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+
+        margin-inline: calc(-1 * var(--gap-16));
+        padding: 2px var(--gap-16) 0;
+
+        background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
+        border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
+
+    }
+
+    :root .workbook .glossary-page > .interview-header::before,
+    :root .workbook .glossary-page > .interview-header .interview-divider {
+
+        display: none;
+
+    }
+
+    :root .workbook .glossary-page > .interview-header > .interview-header-title-row {
+
+        margin-block: 0;
+
+    }
+
+}

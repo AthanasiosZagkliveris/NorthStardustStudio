@@ -1,6 +1,6 @@
 # 16. People System
 
-## 01. Organization Structure
+## 01. Organisation Structure
 
 **Structure:** Fixed Variant Text
 

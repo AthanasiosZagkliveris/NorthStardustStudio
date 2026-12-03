@@ -814,3 +814,51 @@
     }
 
 }
+
+/* (THE PAGE TITLE'S "i", ONE STYLE (owner, 2026-12-03 10:46 to 11:04 UTC+2, his phone: Identity System, FOUNDATION, Strategy System, Infrastructure &
+   Capability: "the replaced arrows by i, do not follow the colour cards tint"; layout rules section 8, "Every tint has a reason": an "i" is drawn in its own
+   ground's ink): the title's "i" takes the title's own ink, the header's, as a card's "i" takes its card's (capability-edges.css), never the links' blue that
+   stood on Identity and Strategy and not on FOUNDATION; 6px after the words, as a label's "i" (Interface 10, section 5), not the row's 8px and 6px more.) */
+.interview-header h1 > .info-note{
+
+    margin-left:calc(6px - var(--interview-title-gap, 0px));
+
+}
+
+:root:root:root .interview-header h1 .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+
+    border-color:color-mix(in srgb, var(--capability-color, var(--text-default)) var(--capability-title-weight), var(--capability-title-base));
+
+    color:color-mix(in srgb, var(--capability-color, var(--text-default)) var(--capability-title-weight), var(--capability-title-base));
+
+}
+
+/* (On a phone the System's name gives way to the page's (app-header.css): its "i" follows the page's title, as every title's "i" does, never between the
+   symbol and the words (owner, 2026-12-03 11:04: the "i" stood before "2. Infrastructure & C..."); the words are cut with "…", the "i" stays whole.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
+
+    .interview-header h1{
+
+        --interview-title-gap:var(--gap-8);
+
+    }
+
+    .interview-header h1:has(> .interview-header-page-title) > .info-note{
+
+        order:2;
+
+    }
+
+    .interview-header h1 > .interview-header-page-title{
+
+        order:1;
+
+    }
+
+    :root .interview-header h1 > .info-note + .interview-header-page-title{
+
+        margin-inline-start:0;
+
+    }
+
+}

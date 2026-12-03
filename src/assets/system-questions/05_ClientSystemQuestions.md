@@ -1,7 +1,7 @@
 System Number: 5
 System Name: Client System
 Capability: Value Delivery
-System Scope: Defines who the organization serves, what they need, and how lasting customer relationships are developed.
+System Scope: Defines who the organisation serves, what they need, and how lasting customer relationships are developed.
 
 ## 1. Clients
 

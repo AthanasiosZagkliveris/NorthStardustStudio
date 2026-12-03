@@ -2,8 +2,8 @@
 
 ## 01. Data Inventory Help
 
-Data Inventory is your list of the actual data your organization holds, so you know what exists before you can govern it.
-For each data asset, name it, categorize it (customer, employee, financial, project, and similar), and classify its sensitivity (public, internal, confidential, restricted).
+Data Inventory is your list of the actual data your organisation holds, so you know what exists before you can govern it.
+For each data asset, name it, categorise it (customer, employee, financial, project, and similar), and classify its sensitivity (public, internal, confidential, restricted).
 Don't treat all data the same: mark financial and infrastructure monitoring data as Restricted while usage analytics stays only Internal.
 Getting the classification right here is what determines how carefully each dataset needs to be protected.
 
@@ -18,7 +18,7 @@ Clear ownership is what makes every other section in this System (quality, secur
 
 Data Quality documents how you actually keep your data accurate and usable.
 Define your quality standards, the methods you use to validate data, how often quality gets reviewed, and what improvement actions are underway.
-Name concrete standards, like "duplicate records minimized," and pair them with a real review cadence, such as monthly audits by a named team.
+Name concrete standards, like "duplicate records minimised," and pair them with a real review cadence, such as monthly audits by a named team.
 Consistent quality here is what makes every report and decision built on this data trustworthy.
 
 ## 04. Data Security Help
@@ -47,4 +47,4 @@ This section is your evidence that data governance isn't just a policy on paper:
 Data Review is how this entire System stays current: a regular check on whether your governance approach still works as your data and requirements change.
 Set a review schedule, describe what the review actually evaluates, and list improvement actions coming out of it.
 Cover everything above it in one pass (ownership, security, quality, and compliance), seeing how each part affects the others.
-Without this section, even a well-designed governance framework slowly falls out of step with how the organization actually operates.
+Without this section, even a well-designed governance framework slowly falls out of step with how the organisation actually operates.

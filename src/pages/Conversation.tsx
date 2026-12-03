@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { getCapabilityColor } from "../data/capabilities";
 import AddButton from "../components/controls/AddButton.tsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -1447,7 +1448,8 @@ export default function Conversation() {
                 move up together (see bullet-rail.css).
             */}
             {(
-                <div className="bullet-rails">
+                // (The page's colour on its rail, for a phone's footer: its arrows and bullets in the page's tint, as every layer's (bullet-rail.css).)
+                <div className="bullet-rails" style={{ "--capability-color": getCapabilityColor(system?.capability) } as CSSProperties}>
                     <div className="bullet-rails-row">
                         <BulletRail
                             side="left"

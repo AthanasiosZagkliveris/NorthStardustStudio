@@ -152,9 +152,9 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - selectable: a ticked row shows its rating, unticking hides and clears it, and the tick works from the keyboard
   - shows what a row carries under it
 
-#### TitleTooltips.test.tsx (9)
+#### TitleTooltips.test.tsx (10)
 
-- **TitleTooltips** (9)
+- **TitleTooltips** (10)
   - shows a title in the app's tooltip and keeps the name of an icon with no text
   - describes, and does not rename, an element that has words of its own
   - shows nothing for what is not a pressed control, and nothing for a control that only repeats its own words
@@ -164,6 +164,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - has no tip for a dropdown cell, whose value is on it
   - gives a Back button that shows only its arrow (its word hidden in a narrow window) a tooltip
   - says the whole title of a tile whose title is cut short by an ellipsis, and nothing for one that fits
+  - raises no tip from a finger's focus however late it comes, and takes a tip away on a scroll (owner, 2026-12-03 11:00)
 
 #### Tooltip.test.tsx (2)
 
@@ -3481,7 +3482,7 @@ Each heading is a change to how answers are saved; the tests check that an older
   - is hidden when nothing has been worked on
   - is hidden when the place no longer exists
 
-#### Workbook.test.tsx (20): the Workbook, Glossary and References
+#### Workbook.test.tsx (18): the Workbook, Glossary and References
 
 - **the Glossary** (5)
   - lists the app's terms and yours, each kind in its own colour, A to Z
@@ -3496,15 +3497,13 @@ Each heading is a change to how answers are saved; the tests check that an older
   - returns on Escape to where it was opened from
 - **the Glossary's titles** (1)
   - carry an i with what the page is and how to read it, at most three points of 160 characters
-- **the Workbook, a whole page (owner, 2026-11-09)** (10)
-  - says once on the device, over the first document, that the documents are written from the answers (Interface 12, section 6)
+- **the Workbook, a whole page (owner, 2026-11-09)** (8)
   - opens from the header's Workbook on the Business Documents, the tabs in a report's order, the Card Notes last (owner, 2026-11-10)
-  - opens from the Landing page's Workbook (the same button) with the Landing's tabs: the total review, the Glossary and the References
+  - opens the Handbook from the Landing page: the App Guide, Specs & Limitations, Future Features, the app's Glossary and the References (owner, 2026-11-22)
   - leaves the Notes tool as it was: opening the Workbook does not close its side panel
-  - filters the total review by Organisation: all ticked at first, one ticked off leaves its review out (owner, 2026-11-09)
   - has no Organisation funnel on one Organisation's review (the header's Workbook)
   - is drawn as a dialog of the app: the title over its rule, the sections in one framed panel with arrows and a tab of bullets (owner, 2026-11-09)
-  - lists every Organisation's terms in the Landing page's Glossary, each named, under the one funnel
+  - lists the app's terms alone in the Handbook's Glossary (owner, 2026-11-22: "Glossary App only")
   - lists the open Organisation's terms alone, with no Organisation in the funnel, inside an Organisation
   - keeps the old addresses: /glossary, /review and /documents open the Workbook on their section
 

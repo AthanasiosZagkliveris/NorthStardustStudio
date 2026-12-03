@@ -46,8 +46,12 @@ interface FieldAddress {
 /**
  * UK spellings in a label keep the key it was saved under (owner, 2026-11-03: UK English only, saved keys unchanged): "Organisation" -> "organization".
  */
-const US_STEM: Record<string, string> = { organis: "organiz", specialis: "specializ", authoris: "authoriz" };
-const UK_SPELLING = /(organis|specialis|authoris)(?=a|e|i)/g;
+const US_STEM: Record<string, string> = {
+    organis: "organiz", specialis: "specializ", authoris: "authoriz",
+    // (The grammar pass of 2026-12-03 (owner: "Check all over the texts for proper grammar"): the content files' other -ize words to UK -ise, their keys kept.)
+    optimis: "optimiz", prioritis: "prioritiz", standardis: "standardiz", categoris: "categoriz", summaris: "summariz", minimis: "minimiz", formalis: "formaliz", centralis: "centraliz"
+};
+const UK_SPELLING = /(organis|specialis|authoris|optimis|prioritis|standardis|categoris|summaris|minimis|formalis|centralis)(?=a|e|i)/g;
 
 /** A label as a path segment: "Legal Form" -> "legal-form". */
 export function slug(label: string): string {

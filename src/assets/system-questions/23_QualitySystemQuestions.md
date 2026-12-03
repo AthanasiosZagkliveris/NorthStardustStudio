@@ -1,7 +1,7 @@
 System Number: 23
 System Name: Quality System
 Capability: Performance
-System Scope: Defines how quality is planned, evaluated, maintained, and continuously improved across the organization.
+System Scope: Defines how quality is planned, evaluated, maintained, and continuously improved across the organisation.
 
 ## 1. Quality Standards
 

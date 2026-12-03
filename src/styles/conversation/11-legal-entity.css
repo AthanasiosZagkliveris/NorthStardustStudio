@@ -1886,6 +1886,19 @@
 
     }
 
+    /* (NO FRAMES ON A PHONE (layout rules section 4, round 5: "No frames on a phone"; owner, 2026-12-03 10:43 UTC+2, the Founders' Total Ownership marked): the
+       badge draws no edge and no glow; its state is still said three ways, its mark, its ink and its words (SC 1.4.1). Its words start on the band's 12px,
+       as the Total Capital line over it.) */
+    :root .legal-entity-total:is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) {
+
+        padding-inline: 0;
+
+        border-color: transparent;
+
+        box-shadow: none;
+
+    }
+
     :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > .legal-entity-total-said {
 
         flex-basis: 100%;

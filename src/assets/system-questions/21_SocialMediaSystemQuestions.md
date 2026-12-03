@@ -1,7 +1,7 @@
 System Number: 21
 System Name: Social Media System
 Capability: Communication
-System Scope: Defines how the organization communicates, engages, and builds relationships through social media.
+System Scope: Defines how the organisation communicates, engages, and builds relationships through social media.
 
 ## 1. Audience Profiles
 

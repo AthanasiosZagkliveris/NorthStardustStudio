@@ -941,6 +941,15 @@
 
 }
 
+/* (NO LINE ACROSS A SECTION BAND (owner, 2026-12-03 10:43 UTC+2, the Founders' PROFILES: "I am really tired, asking you to fix the ... layout!"; layout rules
+   section 8, the tint hierarchy's Section band): the band's title is not a question's title, so it takes no underline of the Positioning's questions
+   (.legal-entity-audience .legal-entity-label-info, 11-legal-entity.css): it drew a light line across PROFILES, THEMES, DEMOGRAPHICS, CAPACITY.) */
+.business-segment-grid .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info{
+
+    border-bottom:0;
+
+}
+
 .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child .business-foundation-label{
 
     color:var(--text-on-fill);

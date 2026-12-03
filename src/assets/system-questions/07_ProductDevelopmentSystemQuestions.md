@@ -12,7 +12,7 @@ System Scope: Defines how products and services are designed, developed, maintai
 - What problem does the product solve?
 - What evidence suggests people want this product?
 - What alternatives already exist?
-- Does the product support the organization's goals and priorities?
+- Does the product support the organisation's goals and priorities?
 - What is the decision?
 
 ## 3. Product Brief

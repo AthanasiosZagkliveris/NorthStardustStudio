@@ -2,7 +2,7 @@
 
 ## 01. Quality Standards Help
 
-Quality Standards defines what "acceptable quality" actually means in each area of your organization.
+Quality Standards defines what "acceptable quality" actually means in each area of your organisation.
 For each quality area (products, services, projects, documentation, and similar), state the standard and who's responsible for it.
 Make standards checkable, like "products meet defined quality specifications before delivery."
 This is the baseline every other section in this System measures against.
@@ -23,7 +23,7 @@ These controls are what catch quality issues early.
 
 ## 04. Quality Reviews Help
 
-Quality Reviews documents how you step back and evaluate quality across the organization as a whole.
+Quality Reviews documents how you step back and evaluate quality across the organisation as a whole.
 Set a review schedule, the areas you'll cover, and the methods you'll use (inspections, audits, customer feedback, and similar).
 Review at multiple cadences (daily production checks up to an annual full quality system review), combining several review methods.
 This is what surfaces patterns that individual quality controls alone would miss.

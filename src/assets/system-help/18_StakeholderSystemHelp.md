@@ -2,10 +2,10 @@
 
 ## 01. Stakeholder Categories Help
 
-Stakeholder Categories groups the different kinds of people and organizations who affect or are affected by your organization.
+Stakeholder Categories groups the different kinds of people and organisations who affect or are affected by your organisation.
 List each category (customers, employees, suppliers, investors, regulators, community, and similar) with a short description.
-Cover more than the obvious categories, including "Educational & Research Institutions," to reflect the full range of relationships that actually matter to the organization.
-This is the starting point for identifying every stakeholder your organization needs to actively manage.
+Cover more than the obvious categories, including "Educational & Research Institutions," to reflect the full range of relationships that actually matter to the organisation.
+This is the starting point for identifying every stakeholder your organisation needs to actively manage.
 
 ## 02. Stakeholder Register Help
 
@@ -17,7 +17,7 @@ This register is what turns "we should manage this relationship" into someone's 
 ## 03. Stakeholder Expectations Help
 
 Stakeholder Expectations documents what each group actually needs from you, and what you're committing to in return.
-For each stakeholder, note their expectations and your organizational commitment to meeting them.
+For each stakeholder, note their expectations and your organisational commitment to meeting them.
 Pair each expectation with a real, specific commitment, such as meeting employees' expectation of career development with an actual promise of professional development programs.
 This is what keeps your relationships built on stated, checkable commitments.
 
@@ -39,5 +39,5 @@ Getting this right is what makes sure the right information reaches the right pe
 
 Stakeholder Review is how this whole System stays current: a regular check on whether your relationships are actually working.
 Set a review schedule, define what the review evaluates (satisfaction, relationship quality, communication effectiveness, and similar), and list improvement actions.
-Review on a set schedule but also trigger a review after significant organizational changes.
+Review on a set schedule but also trigger a review after significant organisational changes.
 This is what keeps your stakeholder relationships responsive to change.

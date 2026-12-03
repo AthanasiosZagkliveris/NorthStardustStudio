@@ -180,24 +180,34 @@ export default function TitleTooltips() {
         // (A FINGER SHOWS NO TOOLTIP (owner, 2026-11-26 17:04 UTC+2, the touch proposal): a tap is not a pointer resting over a control, and the tip it raised stayed on
         // the screen -- the Handbook's and Workbook's buttons on a tablet and a phone, the screens catalogue. A touch's pointer and the focus a tap gives raise none;
         // the names a finger needs are drawn.)
-        let touched = 0;
+        // (A FINGER'S FOCUS RAISES NONE, HOWEVER LATE IT COMES (owner, 2026-12-03 11:00 UTC+2, a phone: "What happens if I open the arrow, and scroll down?" -- the
+        // "Maximise Discover channels" tip stood under the header after the tap): a focus raises a tip only while the keys are what moved it, as a focus ring does
+        // (:focus-visible); the last finger or key decides, not a second's timer.)
+        let touching = false;
         const over = (event: PointerEvent) => {
             if (event.pointerType === "touch") {
-                touched = Date.now();
+                touching = true;
                 return;
             }
+            touching = false;
             show(reach(event.target));
         };
         const focus = (event: FocusEvent) => {
-            if (Date.now() - touched < 1000) {
+            if (touching) {
                 return;
             }
             show(reach(event.target));
         };
+        const keyed = () => {
+            touching = false;
+        };
+        // (A tip goes as soon as anything scrolls: its control moves away from it, and on a phone under the header.)
+        const scrolled = () => setTip(null);
         const ownOpened = () => setTip(null);
         document.addEventListener(OWN_TIP_EVENT, ownOpened);
         const away = () => setTip(null);
         const key = (event: KeyboardEvent) => {
+            keyed();
             if (event.key === "Escape") {
                 setTip(null);
             }
@@ -208,7 +218,9 @@ export default function TitleTooltips() {
         document.addEventListener("focusin", focus, true);
         document.addEventListener("focusout", away, true);
         document.addEventListener("keydown", key, true);
+        document.addEventListener("scroll", scrolled, true);
         return () => {
+            document.removeEventListener("scroll", scrolled, true);
             document.removeEventListener("pointerover", over, true);
             document.removeEventListener("pointerdown", away, true);
             document.removeEventListener("pointerleave", away, true);

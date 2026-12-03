@@ -18,7 +18,7 @@ describe("the Capability descriptions", () => {
         const foundation = getCapabilityDescription("Foundation")!;
         expect(foundation.paragraphs.join("\n")).not.toContain("## 02.");
         expect(foundation.paragraphs.join("\n")).not.toContain("---");
-        expect(foundation.tagline).toBe("Developing organizational alignment");
+        expect(foundation.tagline).toBe("Developing organisational alignment");
     });
 
 });

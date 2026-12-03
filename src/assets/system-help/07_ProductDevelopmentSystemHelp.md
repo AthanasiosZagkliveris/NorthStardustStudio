@@ -2,7 +2,7 @@
 
 ## 01. Product Register Help
 
-The Product Register is your at-a-glance list of every product across the organization, current or past.
+The Product Register is your at-a-glance list of every product across the organisation, current or past.
 For each product, record its name, category, status (planned, in development, released, retired), and launch date.
 Keep it simple and current, showing exactly when the product launched and its category, so the register stays useful even as the portfolio grows.
 This is your single source of truth for what you actually offer, at any given moment.

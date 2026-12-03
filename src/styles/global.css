@@ -401,7 +401,11 @@ body {
   --shadow-tile-lift: 0 4px 16px -6px var(--shadow-ink-16);
   /* (Both end in clear: one blur only, wide against its offset, its colour faint; a tile lifted under the pointer takes the menu's.) */
   /* THE LINE BETWEEN TWO BANDS (owner, 2026-11-10: "a divider line (12px, 1px, 12px) with a light colour (the card's tint colour)"): 1px in a light step of the card's own hue, the bands' 12px on each side of it. */
-  --band-divider: color-mix(in srgb, hsl(var(--strategy-theme-hue, 220) var(--theme-bg-ink)) 30%, hsl(var(--strategy-theme-hue, 220) var(--theme-bg-inner)));
+  --band-divider: color-mix(in srgb, hsl(var(--strategy-theme-hue, 220) var(--theme-bg-ink)) var(--band-divider-weight), hsl(var(--strategy-theme-hue, 220) var(--theme-bg-inner)));
+  /* (SEEN, AT 3:1 (owner, 2026-12-03 11:06 UTC+2, an Activity's card on his phone: "The divide lines should make some contrast so to be seen. Use the proper tint
+     colour!"): the line between two bands is still the card's own hue, but 70% of its ink, not 30%: 3:1 and more against the card's ground on every hue (WCAG
+     1.4.11, non-text contrast), 2.6:1 and more against a 12% band; at 30% it stood 1.4:1 to 1.8:1 and was lost.) */
+  --band-divider-weight: 70%;
   --cell-inset-recess: inset 2px 2px 3px var(--cell-shade), inset -2px -2px 3px var(--cell-light);
   /* The "+" box's fill: the darker tone of the tile's hue (the card's hue at this saturation and lightness). */
   --plus-fill-saturation: 36%;
@@ -1523,9 +1527,9 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
      in (Foundation 1, "The band hues inside a card") -- at a band's strength. */
   --completed-band-hue: 150;
   --tint-completed-band: color-mix(in srgb, hsl(var(--completed-band-hue) var(--theme-bg-ink)) 12%, transparent);
-  /* (The line between two bands is a light tint of the card's colour (owner, 2026-11-10: "I did not say white, but a light card's colour tint!"):
-     30% of the card's ink in the card's light tone.) */
-  --band-divider: color-mix(in srgb, var(--card-band-ink) 30%, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-inner)));
+  /* (The line between two bands is a tint of the card's colour (owner, 2026-11-10: "I did not say white, but a light card's colour tint!"), strong enough to be
+     seen (2026-12-03): --band-divider-weight of the card's ink in the card's light tone.) */
+  --band-divider: color-mix(in srgb, var(--card-band-ink) var(--band-divider-weight, 70%), hsl(var(--strategy-theme-hue, 217) var(--theme-bg-inner)));
 }
 
 /* (In the dark the bands are dark, so the light line is the card's ink, lighter than them.) */

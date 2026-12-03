@@ -1,7 +1,7 @@
 System Number: 12
 System Name: Knowledge System
 Capability: Information
-System Scope: Defines how organizational knowledge is captured, shared, preserved, and reused over time.
+System Scope: Defines how organisational knowledge is captured, shared, preserved, and reused over time.
 
 ## 1. Knowledge Base
 

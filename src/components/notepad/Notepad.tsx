@@ -4,6 +4,7 @@ import { useRuleLevel } from "../../hooks/useRuleLevel";
 import ChipOpen from "../controls/ChipOpen.tsx";
 import SuggestionOption from "../controls/SuggestionOption.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
+import BackButton from "../controls/BackButton.tsx";
 import TextField from "../controls/TextField.tsx";
 import AddButton from "../controls/AddButton.tsx";
 import TickBox from "../controls/TickBox.tsx";
@@ -385,6 +386,9 @@ export function NotepadPanel() {
                 the Notes right side panel, swap the arrow with the title, to match the calendar"), the dividing line under them; "+ Add note" first under the line. */}
             <div className="notepad-head" ref={head}>
                 <NavArrow direction="next" label="Close notes" className="page-arrow notepad-close" onClick={() => NotepadService.close()} />
+                {/* (On a phone, upright or sideways, the head is every layer's: the Back arrow, the title 12px after it, on the title band (owner, 2026-12-03 13:19
+                    UTC+2, his phone's Notes: "Instead of fixing you break the existed!"); notepad.css draws one of the two arrows by the screen.) */}
+                <BackButton className="back-link notepad-top-back" onClick={() => NotepadService.close()} />
                 <h2 className="notepad-title">Notes</h2>
             </div>
 

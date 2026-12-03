@@ -1,7 +1,7 @@
 System Number: 9
 System Name: Innovation System
 Capability: Value Delivery
-System Scope: Defines how opportunities, ideas, and improvements are explored, evaluated, and transformed into organizational value.
+System Scope: Defines how opportunities, ideas, and improvements are explored, evaluated, and transformed into organisational value.
 
 ## 1. Ideas
 
