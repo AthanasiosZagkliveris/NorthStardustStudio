@@ -212,19 +212,13 @@
 
 }
 
-/* The orders are the dropdown's options: the body size, regular, no capitals. */
+/* The orders are the dropdown's options: the body size, regular, no capitals, one 32px row each (and the chosen one not widened: it is bold by its weight alone). */
 .strategy-sort-menu-wide .menu-option {
 
-    display: flex;
-    align-items: center;
-
-    box-sizing: border-box;
-    height: var(--size-box-button);
-    padding-block: 0;
-
-    font-size: var(--font-body);
-    letter-spacing: normal;
-    text-transform: none;
+    --menu-option-height: var(--size-box-button);
+    --menu-option-padding-block: 0;
+    --menu-option-case: none;
+    --bold-tracking: 0em;
 
 }
 

@@ -242,67 +242,7 @@ button.card-tile-symbol[aria-pressed="true"] {
 
 }
 
-.add-card-tile {
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--gap-2);
-
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    padding: var(--gap-12);
-
-    line-height: 1.25;
-
-    border: 1px dashed hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
-    border-radius: var(--tile-radius);
-
-    background: transparent;
-    color: inherit;
-
-    font: inherit;
-    font-size: var(--font-small);
-    font-weight: 600;
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
-    text-transform: uppercase;
-
-
-    cursor: pointer;
-
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-
-}
-
-.add-card-plus {
-
-    font-size: var(--font-h3);
-    font-weight: 400;
-    line-height: 1;
-
-}
-
-/* On hover: the dashed stroke goes, the ground turns semi-transparent, the label and the "+" take the dark tint of the card's colour; nothing scales. */
-.add-card-tile:hover:not(:disabled),
-.add-card-tile:focus-visible {
-
-    border-color: transparent;
-
-    background: color-mix(in srgb, currentColor 16%, transparent);
-
-    /* The label and the "+" take the dark tint of the card's colour (its darker tone, --plus-fill). */
-    color: hsl(var(--strategy-theme-hue, 0) var(--plus-fill-saturation) var(--plus-fill-lightness));
-
-}
-
-.add-card-tile:disabled {
-
-    cursor: not-allowed;
-    opacity: 0.6;
-
-}
+/* (The "+ ADD" tile's own look -- its dashed edge, its letters, its hover -- is the add buttons' stylesheet's, add-button.css.) */
 
 /* EVERY TILE'S TITLE IS IN CAPITALS, BUT A CARD TILE'S (owner, 2026-11-20 21:27 UTC+2: "All tile titles are capitalised, except the tiles that open floated cards";
    layout rules section 9, "Tile title"): a page's Master Tiles, a dialog's tiles (a Journey Stage, a channel, an Offering, a Strategic Theme), the category
@@ -337,7 +277,7 @@ button.card-tile-symbol[aria-pressed="true"] {
 }
 
 /* A CELL AN INCOMPLETE CARD LACKS (BusinessField, via the card's list of what is missing): the cell flashes the red of the card's tile, and a short line under it says
-   why. The card's Name, in its head, flashes too. Steady where motion is reduced. */
+   why. The card's Name, in its head, flashes too. Steady where motion is reduced (a drop-down's steady red: option-picker.css). */
 .business-field-missing :is(.interview-input, .option-picker-trigger, .date-cell, .brand-tick-box) {
 
     animation: card-incomplete-glow 1.4s ease-in-out infinite;
@@ -352,7 +292,7 @@ button.card-tile-symbol[aria-pressed="true"] {
 
 @media (prefers-reduced-motion: reduce) {
 
-    .business-field-missing :is(.interview-input, .option-picker-trigger, .date-cell, .brand-tick-box),
+    .business-field-missing :is(.interview-input, .date-cell, .brand-tick-box),
     [data-lacks*="|Name|"] :is(.card-name-input, .strategy-name-input, input[aria-label$=" name"]):not([type="checkbox"]) {
 
         animation: none;

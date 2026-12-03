@@ -129,7 +129,7 @@
 
 }
 
-.business-capability-activity[data-frozen] .business-capability-frozen :is(.interview-input, .option-picker-trigger):disabled {
+.business-capability-activity[data-frozen] .business-capability-frozen .interview-input:disabled {
 
     background-color: var(--bg-completed-ground);
 
@@ -141,7 +141,7 @@
 
 }
 
-.business-capability-activity[data-frozen] .business-capability-frozen :is(.strategy-box-remove, .plus-box):disabled {
+.business-capability-activity[data-frozen] .business-capability-frozen .strategy-box-remove:disabled {
 
     opacity: .55;
 
@@ -617,23 +617,7 @@
 
 }
 
-.business-capability-activity-completed .option-picker-trigger.interview-input:disabled {
-
-    background-color: var(--bg-completed-ground) !important;
-
-    /* (The disabled shorthand of the page rules wipes the chevron and its place: put back whole.) */
-    background-image: var(--select-chevron);
-    background-repeat: no-repeat;
-    background-position: right var(--select-chevron-inset) center;
-    background-size: 12px 8px;
-
-    box-shadow: var(--cell-inset) !important;
-
-    border-color: transparent;
-
-    cursor: default;
-
-}
+/* (A completed card's drop-down, in the same greys: option-picker.css.) */
 
 .business-capability-activity-completed input[type="checkbox"]:not(:checked):disabled:not(.business-capability-done input) {
 
@@ -643,7 +627,8 @@
 
 }
 
-.business-capability-activity-completed :is(.plus-box, .strategy-box-remove, .date-cell-calendar-button, .month-picker-calendar):not(.business-capability-done *) {
+/* (The "+" of a completed card, the same: the "+"'s own stylesheet, 04-tile-slot-and-floating-card.css.) */
+.business-capability-activity-completed :is(.strategy-box-remove, .date-cell-calendar-button, .month-picker-calendar):not(.business-capability-done *) {
 
     opacity: 1 !important;
 

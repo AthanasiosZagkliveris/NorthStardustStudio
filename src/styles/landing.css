@@ -322,8 +322,7 @@
 
         width: auto;
 
-        min-height: var(--add-button-height);
-        padding: 4px 10px;
+        --add-button-padding: 4px 10px;
 
     }
 
