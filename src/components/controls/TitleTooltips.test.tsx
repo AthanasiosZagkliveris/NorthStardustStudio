@@ -36,6 +36,18 @@ describe("TitleTooltips", () => {
         expect(screen.queryByRole("tooltip")).toBeNull();
     });
 
+    it("raises no tip from a finger's focus however late it comes, and takes a tip away on a scroll (owner, 2026-12-03 11:00)", () => {
+        render(<><TitleTooltips /><button type="button" title="Maximise Discover channels" data-testid="fold">▷</button></>);
+        const fold = screen.getByTestId("fold");
+        act(() => { fireEvent.pointerOver(fold, { pointerType: "touch", clientX: 5, clientY: 5 }); });
+        act(() => { fireEvent.focusIn(fold); });
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        act(() => { fireEvent.keyDown(document, { key: "Tab" }); fireEvent.focusIn(fold); });
+        expect(screen.getByRole("tooltip").textContent).toBe("Maximise Discover channels");
+        act(() => { fireEvent.scroll(document); });
+        expect(screen.queryByRole("tooltip")).toBeNull();
+    });
+
     it("says the name of an icon that has no title", () => {
         render(<><TitleTooltips /><button type="button" aria-label="Frequency: what this means" data-testid="i">i</button></>);
         act(() => { fireEvent.pointerOver(screen.getByTestId("i"), { clientX: 5, clientY: 5 }); });

@@ -127,15 +127,6 @@ export default function Workbook() {
     const first = (wanted?: WorkbookTab): WorkbookTab => wanted && tabs.some(entry => entry.id === wanted) ? wanted : tabs[0].id;
     const [tab, setTab] = useState<WorkbookTab>(() => first(state.tab));
 
-    // (THE FIRST DOCUMENT'S HINT (Interface 12, section 6): once on a device, the first time a document tab shows; seen as it shows.)
-    const onDocuments = tab === "documents" || tab === "financial-documents";
-    const [documentHint, setDocumentHint] = useState(false);
-    useEffect(() => {
-        if (onDocuments && WelcomeService.mustShow("document-hint")) {
-            WelcomeService.markSeen("document-hint");
-            setDocumentHint(true);
-        }
-    }, [onDocuments]);
     const [lettersOff, setLettersOff] = useState<ReadonlySet<string>>(new Set());
     // The total review's funnel: the Organisations ticked off (by name; every one shows at first).
     const [organisationsOff, setOrganisationsOff] = useState<ReadonlySet<string>>(new Set());
@@ -358,7 +349,7 @@ export default function Workbook() {
 
         <div
             className="workspace glossary workbook"
-            style={{ "--glossary-yours-hue": YOUR_TERMS_HUE } as CSSProperties}
+            style={{ "--glossary-yours-hue": YOUR_TERMS_HUE, "--workbook-hue": WORKBOOK_HUE } as CSSProperties}
         >
 
             {/* (Opened from the Landing page: its header, not the selected Organisation's.) */}
@@ -458,11 +449,6 @@ export default function Workbook() {
                     </section>
                 )}
 
-                {onDocuments && documentHint && (
-                    <div className="first-time-hint">
-                        <p className="business-foundation-empty">These are written from your answers and change when an answer changes.</p>
-                    </div>
-                )}
                 {tab === "documents" && organizationId && <BusinessDocumentsView organizationId={organizationId} />}
                 {tab === "financial-documents" && organizationId && <BusinessDocumentsView key={state.document ?? "financial"} organizationId={organizationId} group="financial" start={state.document} />}
                 {tab === "beta" && <BetaQuestionnaire onDocuments={() => show("documents")} />}

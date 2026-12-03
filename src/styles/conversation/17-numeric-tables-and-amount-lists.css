@@ -847,3 +847,23 @@
 
 }
 
+
+/* (A FINANCIAL PAGE'S SECTIONS ON A PHONE, ONE UNDER THE OTHER, AS EVERY DIALOG'S (owner, 2026-12-03 13:16 UTC+2, the Funding page: "Financial page, its cards' bands
+   are broken"; layout rules section 4, "A section band's double rule stands 12px under the words or box above it"): the body's row gap is the dialogs' 12px, which a
+   section's rule takes back (11-legal-entity.css), so the rule follows the section above, 12px under its last words -- the 16px gap stood EXTERNAL's rule 30px and
+   OTHER's 16px under the words above. A section held in a wrapper (the founders' capital, drawn by the Identity System's part) is taken back the same.) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .financial-section-body {
+
+        gap: var(--gap-12);
+
+    }
+
+    :root .financial-section-body > :not(.legal-entity-grid):has(> .legal-entity-grid:only-child .legal-entity-org-section) + .legal-entity-grid:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
+
+        margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+}

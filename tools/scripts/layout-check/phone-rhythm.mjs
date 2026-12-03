@@ -16,6 +16,9 @@
       7. A section band standing on another band keeps its double line (PURCHASING, a Segment's second column).
       8. A layer's title stands 12px after its Back.
       9. On the page, the lists of the card tiles in a row start on one edge (Utility).
+     12. A list opened in place (a journey stage's channels) stays open while its layer scrolls; only a drop-down closes.
+     11. A list's arrow on its words' centre line (2026-12-03: a journey stage's ▷ beside "Discover").
+     10. Every section band one band: 48px tall, no line across it (2026-12-03: PROFILES, ADDITIONAL LEGAL REQUIREMENTS, PRINCIPLES, MANIFESTO).
     Held sideways and on a laptop: wide-passes.mjs.
 
     Run alone, with the dev server up:  node tools/scripts/layout-check/phone-rhythm.mjs   (CHECK_EXAMPLES=lumen,quillfield)
@@ -356,6 +359,136 @@ function measureDoubleLines() {
     return found.slice(0, 4);
 }
 
+/** Every Section band of a layer is one band (owner, 2026-12-01 21:51 UTC+2, round 24: "Check the differencies between the section bands (double line, gaps). All
+    shoyld look the same!"; 2026-12-03 10:43, the Founders' PROFILES, the Registrations' ADDITIONAL LEGAL REQUIREMENTS, the Values' PRINCIPLES, the MANIFESTO): read
+    as what the eye reads -- a block the layer's width on the band's ink with white words --, each is 48px tall, with or without its "i" (layout rules section 8,
+    as Settings' bands, round 20), and no line runs across it (a question's underline stood inside the Profiles band). */
+export function measureSectionBands() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const L = layer.getBoundingClientRect();
+    const solid = colour => /^rgb\(/.test(colour) || /\/\s*1\)$/.test(colour);
+    const light = colour => { const v = (colour.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number); return v.length === 3 && (v[0] > 1 ? v : v.map(x => x * 255)).every(x => x > 225); };
+    const found = [];
+    const seen = new Set();
+    for (const node of layer.querySelectorAll("div, header, section")) {
+        const style = getComputedStyle(node);
+        if (!solid(style.backgroundColor) || !node.getClientRects().length || node.closest(".section-tile, .tile-list, [data-top-title]")) {
+            continue;
+        }
+        const box = node.getBoundingClientRect();
+        const words = [...node.querySelectorAll("*")].filter(child => child.textContent.trim() && child.getClientRects().length && !child.closest(".info-note, .sr-only, .visually-hidden") && [...child.childNodes].some(text => text.nodeType === 3 && text.textContent.trim())).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)[0];
+        if (box.width < L.width - 8 || box.height > 90 || !words || !light(getComputedStyle(words).color) || [...seen].some(other => other.contains(node))) {
+            continue;
+        }
+        seen.add(node);
+        const name = (node.innerText || "").trim().split("\n")[0].slice(0, 36);
+        if (globalThis.__bandSignatures) {
+            const ws = getComputedStyle(words);
+            const wr = words.getBoundingClientRect();
+            const info = node.querySelector(".info-note-button");
+            const prev = node.previousElementSibling ?? node.parentElement?.previousElementSibling;
+            const rule = [node, prev].filter(Boolean).map(el => { const c = getComputedStyle(el); return c.borderTopStyle === "double" ? "double " + c.borderTopWidth + " " + c.borderTopColor : el.matches(".business-capability-card-rule-double") ? "rule-el " + Math.round(el.getBoundingClientRect().height) + " " + c.borderTopColor : ""; }).join("");
+            // (What the eye reads as the thing above or below: a box with an edge or a ground, a cell, or a line of words.)
+            const transparentC = c => c === "transparent" || /,\s*0\)$|\/\s*0\)$/.test(c);
+            const seenBoxes = [];
+            for (const el of layer.querySelectorAll("*")) {
+                if (el === node || node.contains(el) || el.contains(node) || !el.getClientRects().length || el.closest(".sr-only, .visually-hidden, [hidden]")) {
+                    continue;
+                }
+                const c = getComputedStyle(el);
+                if (c.visibility === "hidden" || c.opacity === "0") {
+                    continue;
+                }
+                const r = el.getBoundingClientRect();
+                const drawn = !transparentC(c.backgroundColor) || parseFloat(c.borderTopWidth) > 0 && !transparentC(c.borderTopColor) && c.borderTopStyle !== "none" || /^(INPUT|TEXTAREA|SELECT|IMG|svg)$/.test(el.tagName);
+                if (drawn && r.width > 4 && r.height > 2) {
+                    seenBoxes.push({ top: r.top, bottom: r.bottom, band: r.width >= L.width - 8 && !transparentC(c.backgroundColor), el });
+                }
+                for (const t of el.childNodes) {
+                    if (t.nodeType === 3 && t.textContent.trim()) {
+                        const range = document.createRange();
+                        range.selectNodeContents(t);
+                        for (const rr of range.getClientRects()) {
+                            seenBoxes.push({ top: rr.top, bottom: rr.bottom, band: false, el });
+                        }
+                    }
+                }
+            }
+            const ruleTop = box.top - (prev && prev.matches(".business-capability-card-rule-double") ? prev.getBoundingClientRect().height : 0);
+            const up = seenBoxes.filter(b => b.bottom <= ruleTop + 0.5 && b.bottom > ruleTop - 80 && !(prev && (b.el === prev || prev.contains(b.el))));
+            const upNear = up.length ? up.reduce((a, b) => b.bottom > a.bottom ? b : a) : null;
+            const down = seenBoxes.filter(b => b.top >= box.bottom - 0.5 && b.top < box.bottom + 80);
+            const downNear = down.length ? down.reduce((a, b) => b.top < a.top ? b : a) : null;
+            globalThis.__bandGaps = { above: upNear ? Math.round(ruleTop - upNear.bottom) + (upNear.band ? " band" : "") : null, below: downNear ? Math.round(downNear.top - box.bottom) + (downNear.band ? " band" : "") : null };
+            const above = [...layer.querySelectorAll("*")].filter(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom <= box.top - 4.5 && r.bottom > box.top - 60 && !el.contains(node) && el.children.length === 0; }).map(el => box.top - el.getBoundingClientRect().bottom);
+            const below = [...layer.querySelectorAll("*")].filter(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= box.bottom - 0.5 && r.top < box.bottom + 60 && !node.contains(el) && (el.children.length === 0 || /input|textarea|button/i.test(el.tagName)); }).map(el => el.getBoundingClientRect().top - box.bottom);
+            globalThis.__bandSignatures.push({ name, h: Math.round(box.height), font: ws.fontSize + " " + ws.fontWeight + " " + ws.textTransform + " " + ws.letterSpacing + " " + ws.color, x: Math.round(wr.left - box.left), info: info ? Math.round(info.getBoundingClientRect().width) + " " + Math.round(info.getBoundingClientRect().left - wr.right) : "-", rule, gapAbove: globalThis.__bandGaps.above, gapBelow: globalThis.__bandGaps.below, left: Math.round(box.left - L.left), right: Math.round(L.right - box.right) });
+        }
+        const height = Math.round(box.height - (parseFloat(style.borderTopWidth) || 0));
+        if (Math.abs(height - 48) > 1) {
+            found.push({ rule: "a section band is 48px tall", detail: name + ": " + height + "px" });
+        }
+        for (const child of node.querySelectorAll("*")) {
+            const cs = getComputedStyle(child);
+            const r = child.getBoundingClientRect();
+            if (r.width < box.width / 2 || !child.getClientRects().length) {
+                continue;
+            }
+            for (const side of ["Top", "Bottom"]) {
+                if (parseFloat(cs["border" + side + "Width"]) > 0 && cs["border" + side + "Style"] !== "none" && cs["border" + side + "Color"] !== style.backgroundColor && !/,\s*0\)$|\/\s*0\)$/.test(cs["border" + side + "Color"])) {
+                    found.push({ rule: "no line runs across a section band", detail: name + ": a line at the " + side.toLowerCase() + " of " + child.className.toString().split(" ")[0] });
+                }
+            }
+        }
+    }
+    return found.slice(0, 6);
+}
+
+/** A list's arrow on its words' centre line (owner, 2026-12-03 11:00 UTC+2, a journey stage's ▷ beside "Discover": "why the arrow is not proper aligned with
+    the text?"): the arrow's drawn shape and the line of words after it share one middle, within a pixel. */
+export function measureFoldArrows() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop() ?? document.querySelector("main") ?? document.body;
+    const found = [];
+    for (const arrow of layer.querySelectorAll(".strategy-box-toggle, .label-arrow")) {
+        if (!arrow.getClientRects().length || getComputedStyle(arrow).visibility === "hidden") {
+            continue;
+        }
+        const shape = arrow.querySelector("svg, .fold-arrow-shape") ?? arrow;
+        const a = shape.getBoundingClientRect();
+        if (a.width < 4 || a.bottom < 0 || a.top > innerHeight) {
+            continue;
+        }
+        // (The words after it: the first line of words that starts within 48px to its right and overlaps its row.)
+        let best = null;
+        const walker = document.createTreeWalker(arrow.parentElement?.parentElement ?? arrow, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const text = walker.currentNode;
+            if (!text.textContent.trim() || arrow.contains(text.parentElement) || text.parentElement.closest(".sr-only, .visually-hidden, .info-note")) {
+                continue;
+            }
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const rect = [...range.getClientRects()].find(r => r.width > 0);
+            if (rect && rect.left >= a.right - 2 && rect.left - a.right < 48 && rect.top < a.bottom && rect.bottom > a.top) {
+                if (!best || rect.left < best.left) {
+                    best = rect;
+                }
+            }
+        }
+        if (!best) {
+            continue;
+        }
+        const off = Math.round(((a.top + a.bottom) / 2 - (best.top + best.bottom) / 2) * 2) / 2;
+        if (Math.abs(off) > 1.5) {
+            found.push({ rule: "a list's arrow on its words' centre line", detail: (arrow.getAttribute("aria-label") ?? "arrow").slice(0, 40) + ": " + off + "px off" });
+        }
+    }
+    return found.slice(0, 4);
+}
+
 /** A floated card has its top title band (owner, 2026-12-03: "All the floating should follow the same style"): at the open floated card's top, under its
     middle, a band of its own -- a ground or a drawn band (a brand card's) less than half the card's height -- over the card's ground. */
 function measureFloatTop() {
@@ -532,11 +665,27 @@ export async function checkPhoneRhythm(page, base, example) {
     const layers = () => phone.evaluate(() => document.querySelectorAll(".section-tile-overlay, .floating-card-host").length);
     const close = () => phone.evaluate(() => { if (document.querySelector(".section-tile-overlay, .floating-card-host")) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } });
     const check = async (where) => {
-        for (const failure of [...(await phone.evaluate(measureLayer)), ...(await phone.evaluate(measureNameRows)), ...(await phone.evaluate(measureDoubleLines)), ...(await phone.evaluate(measureLines)), ...(await phone.evaluate(measureInfoEnabled))]) {
+        for (const failure of [...(await phone.evaluate(measureLayer)), ...(await phone.evaluate(measureNameRows)), ...(await phone.evaluate(measureDoubleLines)), ...(await phone.evaluate(measureLines)), ...(await phone.evaluate(measureInfoEnabled)), ...(await phone.evaluate(measureSectionBands)), ...(await phone.evaluate(measureFoldArrows))]) {
             failures.push({ page: where, width: 412, height: 915, ...failure });
         }
         for (const failure of await phone.evaluate(measureEnd)) {
             failures.push({ page: where, width: 412, height: 915, ...failure });
+        }
+        // 12. A list opened in place stays open while the layer scrolls (2026-12-03: "If I maximise the journey, and scroll down, then the journey folds back!").
+        const listArrow = phone.locator(".section-tile-dialog .label-arrow[aria-expanded=\"false\"]:not([aria-controls]), .floating-card-body .label-arrow[aria-expanded=\"false\"]:not([aria-controls])").last();
+        if (await listArrow.count() && await listArrow.isVisible()) {
+            await listArrow.scrollIntoViewIfNeeded();
+            await listArrow.evaluate(node => node.click());
+            await phone.waitForTimeout(300);
+            await phone.evaluate(() => [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].filter(node => node.getClientRects().length).forEach(node => { node.scrollBy(0, 600); }));
+            await phone.waitForTimeout(400);
+            if (await listArrow.getAttribute("aria-expanded") !== "true") {
+                failures.push({ page: where, width: 412, height: 915, rule: "a list opened in place stays open while its layer scrolls", detail: (await listArrow.getAttribute("aria-label")) ?? "a list" });
+            } else {
+                await listArrow.evaluate(node => node.click());
+            }
+            await phone.evaluate(() => [...document.querySelectorAll(".floating-card-host, .floating-overlay, .section-tile-overlay")].forEach(node => { node.scrollTop = 0; }));
+            await phone.waitForTimeout(200);
         }
         // 5. Scrolled, then resized: the Back on its title's line.
         const scrolled = await phone.evaluate(() => {

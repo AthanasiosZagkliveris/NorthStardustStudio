@@ -93,7 +93,7 @@ In the founder's own Organisation: stop 5 adds "In the Beta, the documents open 
 ## 6. On the spot, outside the tours
 
 - **The first tile's hint**, once, above its first question: "Choose the options that fit, or type your own. The **i** explains each question." It goes with the first answer. The **i** is named here, where the first ones stand; the tooltips are named at the x (section 4, stop 8) and the "i" beside a title at section 5, stop 7. A folded arrow now opens a list only (the Segments'), and needs no stop of its own.
-- **The first document's line**, once: "These are written from your answers and change when an answer changes."
+- **No line over the documents** (owner, 2026-12-03 13:18 UTC+2: "No need this text, do not add things that I have not requested!"): the document tabs open straight on the document.
 
 ## 7. The examples
 

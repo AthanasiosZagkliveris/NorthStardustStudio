@@ -388,6 +388,28 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
         }
     });
 
+    // (THE LAYER THE BACK STANDS IN, HELD AS STATE (owner, 2026-12-03 13:11 UTC+2, his phone's Resources: "Where is the arrow and the voloured band! Already I have
+    // told you about this bug!!!"): read from the ref at render, a layer not yet attached when these arrows first drew -- a slow phone -- or drawn anew under them
+    // kept no Back and no title band until something else drew them again; the layer is taken once it is there, and again whenever it changes, and the phone's
+    // query is listened to, not read once.)
+    const [layer, setLayer] = useState<HTMLElement | null>(null);
+    useLayoutEffect(() => {
+        if (target.current !== layer) {
+            setLayer(target.current);
+        }
+    });
+    const [phoneBack, setPhoneBack] = useState(() => typeof window !== "undefined" && window.matchMedia?.(LAYER_TOP_BACK_QUERY).matches === true);
+    useEffect(() => {
+        const query = typeof window === "undefined" ? undefined : window.matchMedia?.(LAYER_TOP_BACK_QUERY);
+        if (!query) {
+            return;
+        }
+        const changed = () => setPhoneBack(query.matches);
+        changed();
+        query.addEventListener?.("change", changed);
+        return () => query.removeEventListener?.("change", changed);
+    }, []);
+
     if (!at || !topmost || covered) {
         return null;
     }
@@ -396,7 +418,6 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     // (AN UPRIGHT PHONE: the layer's Back in a light row of its own at the layer's top, left (owner, 2026-11-27 01:54 UTC+2, option 3: "just to indicate you where
     // the arrow should be"; 16:35: "Back arrow position", a card's Back squeezed against its ◁ in the footer band); back-button.css, .layer-top-back.)
     // (Held sideways too (owner, 2026-12-02: "Back outside the card"): the layer's Back on its title's line, as upright; back-button.css reads the same query.)
-    const phoneBack = typeof window !== "undefined" && window.matchMedia?.(LAYER_TOP_BACK_QUERY).matches === true;
 
     // (ONE CARD OR ONE PAGE HAS NO ARROWS (owner, 2026-11-27 16:38 UTC+2, the general rule after his Foundation page: a list of one has nowhere to go); its Back stays.)
     const alone = !!step.items && step.items.length <= 1;
@@ -459,7 +480,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
             {/* (A TABLET IN PORTRAIT: the layer's Back at its top, left of it, as the page's (owner, 2026-11-25: "The back arrow should not be next to the
                 navigation arrow. Place it on the top part of the page to align to the top card's edge"; back-button.css, .page-top-back).) */}
             {back && topBack && target.current && createPortal(<BackButton className="back-link page-top-back" onClick={back} />, target.current)}
-            {back && phoneBack && target.current && createPortal(<LayerTopBack layer={target.current} onClick={back} />, target.current)}
+            {back && phoneBack && layer && createPortal(<LayerTopBack layer={layer} onClick={back} />, layer)}
         </>
     );
 }

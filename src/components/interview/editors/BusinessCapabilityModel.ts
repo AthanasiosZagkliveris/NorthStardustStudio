@@ -288,8 +288,10 @@ function sameAsFresh<T extends { id: string }>(card: T | undefined, fresh: T): b
 
 // (An Offering card's category and group are where it stands, not something the user wrote.)
 export const blankSlot = (slot: BusinessResourceSlotValue | undefined) => sameAsFresh(slot && { ...slot, category: "", group: "" }, createBusinessResourceSlot());
-// (Its category is where it stands, not something the user wrote.)
-export const blankActivity = (activity: BusinessActivityValue | undefined) => sameAsFresh(activity && { ...activity, category: "" }, createBusinessActivity());
+// (Its category, and its group where it was added inside one -- a "+" under Pre-Operational --, are where it stands, not something the user wrote: a card left
+// with nothing written is taken away (layout rules section 11, "An empty card is taken away when it is left"; owner, 2026-12-03 11:09 UTC+2: "I have said,
+// empty cards, should be deleted!" -- a card added in its group stayed, its name and Responsible marked missing).)
+export const blankActivity = (activity: BusinessActivityValue | undefined) => sameAsFresh(activity && { ...activity, category: "", type: "" }, createBusinessActivity());
 // (A partner's group is where it stands -- the type's one group, filed on its own -- not something the user wrote.)
 export const blankPartner = (partner: BusinessPartnerValue | undefined) => sameAsFresh(partner && { ...partner, group: "" }, createBusinessPartner("", partner?.category ?? ""));
 

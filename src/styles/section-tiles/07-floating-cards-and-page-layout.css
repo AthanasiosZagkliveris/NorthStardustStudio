@@ -328,7 +328,9 @@
 
 }
 
-/* The frame round the two: a chapter's frame (the Segment's hue as ground, a 1px edge in it, the large radius), its edge drawn inside so it takes no room: the
+/* The frame round the two: a chapter's frame (the Segment's hue as ground, a 1px edge in it, the large radius),
+   its ground every chapter frame's own (--theme-bg-ground, 96%, as .business-foundation > .business-foundation-input; owner, 2026-12-03: "Why the
+   1. Foundation & Engagement background colour is different from the Offering's Capability?": it stood at the inner cards' 92%), its edge drawn inside so it takes no room: the
    chapters' own 1px border and 12px padding stand where a chapter's do. Its head over both, as a chapter's head stands in its frame. */
 .segment-chapter {
 
@@ -340,10 +342,10 @@
 
     border-radius: var(--radius-lg);
 
-    background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+    background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-ground)) var(--theme-ground-weight), var(--theme-ground-paper));
     box-shadow: inset 0 0 0 1px hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
 
-    --x-ground: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+    --x-ground: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-ground)) var(--theme-ground-weight), var(--theme-ground-paper));
 
 }
 
@@ -1851,8 +1853,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
        page.) */
     .conversation-card .business-foundation-input:has(.section-tiles-quad) > .card-title-block {
 
-        /* (Half the words' line (--font-h2, 1.24 high) less half the 44px.) */
-        margin-block: calc(var(--phone-chapter-title, var(--font-h3)) * 0.62 - var(--press-area, 44px) / 2);
+        /* (Since the heading's arrow became its "i" (2026-12-03), the row is the words' own line, no 44px press area to take back: the 12px stand as they are
+           (owner, 2026-12-03 11:04 UTC+2: "Check the gaps"; the words had stood 2px from the header and the tiles).) */
+        margin-block: 0;
 
     }
 
@@ -3339,12 +3342,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    takes the tick's line.) */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
-
-        padding-bottom: calc(var(--space-cell) - 4px);
-
-    }
-
     :root :is(.business-field-side, .business-foundation-field, .business-capability-cost-row) .business-capability-static-value {
 
         height: auto;
@@ -3357,20 +3354,33 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (A Section band one height on a phone (layout rules section 8, the tint hierarchy's Section band): a dialog's Section bands (a group's solid head in a
        dialog's grid: the Founders' PROFILES, a Segment's BUSINESS DATA and GEOGRAPHICS) stood 58 to 62px, their words 19px and 20px from their edges, beside the
        44px of every card's Section band (DESCRIPTION, SWOT ANALYSIS): they take its 8px above and below a 28px line.) */
-    :root .business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+    /* (EVERY SECTION BAND 48px (owner, 2026-12-01 21:51 UTC+2, round 24: "Check the differencies between the section bands (double line, gaps). All shoyld look
+       the same!"; 2026-12-03 10:43 to 10:48, PROFILES, ADDITIONAL LEGAL REQUIREMENTS, PRINCIPLES, MANIFESTO, THEMES; layout rules section 4, Settings' "every
+       section band 48px tall" taken for every layer): a dialog's group head stood 45px, a purpose dialog's 52 to 56px, with or without an "i": each is now 48px,
+       its words on its middle; a band whose words wrap grows with them.) */
+    /* (A card's box title band too (owner, 2026-12-03 13:13 and 13:17 UTC+2, the Delivery card's WHAT IS DELIVERED, the Funding card's SOURCE & AMOUNT,
+       a Revenue Stream's PRICE: "Check the bands, they are broken"): it stood 58px, its words 15px from its edges; now the one 48px, its words on its middle.) */
+    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
+    :root .legal-entity-org-section.legal-entity-org-section.business-section-band,
+    :root .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
-        padding-block: 8px;
+        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
+        box-sizing: content-box;
+        min-height: var(--section-band-height, 48px);
+        padding-block: 0;
+
+        justify-content: center;
 
     }
 
-    /* (And a card's own Section band (EngagementCard's headings: a Partner's OFFERINGS), whose 8px above lost to a card band's 12px: 48px.) */
-    :root .legal-entity-org-section.legal-entity-org-section.business-section-band {
+    :root .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
-        padding-block: 8px;
+        align-items: center;
+        justify-content: flex-start;
 
     }
 
-    :root .business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
+    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
 
         min-height: 0;
         padding-bottom: 0;
