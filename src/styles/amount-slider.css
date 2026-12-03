@@ -1,0 +1,110 @@
+/* THE AMOUNT SLIDER (AmountSlider; Research 8, section 8.1, E9), in the Rating Scale's style: the track the radio's recess (radio-choice.css), the part up to the
+   handle in the radio's blue, the handle a round of the radio's size with its ring and glow; the ends in the rating numbers' small type (rating-scale.css); the
+   chosen amount over the handle in body type. Before the first touch there is no handle and no blue. */
+.amount-slider {
+
+    display: grid;
+
+    row-gap: var(--gap-6);
+
+    font-size: var(--font-body);
+
+}
+
+.amount-slider-amount {
+
+    justify-self: center;
+
+    font-weight: 600;
+
+    color: var(--text-default);
+
+}
+
+.amount-slider-ends {
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: var(--font-small);
+
+}
+
+.amount-slider-input {
+
+    appearance: none;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 8px;
+
+    margin: 8px 0;
+
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius-sm);
+
+    background: linear-gradient(var(--choice-fill), var(--choice-fill)) no-repeat 0 0 / var(--amount-at) 100%, var(--cell-fill);
+
+    box-shadow: var(--cell-inset-recess);
+
+    cursor: pointer;
+
+}
+
+.amount-slider-input::-webkit-slider-thumb {
+
+    appearance: none;
+
+    box-sizing: border-box;
+
+    width: var(--size-radio);
+    height: var(--size-radio);
+
+    border: 1px solid var(--choice-fill);
+    border-radius: 50%;
+
+    background: radial-gradient(circle, var(--choice-mark) 0 32%, transparent 36%), var(--choice-fill);
+
+    box-shadow: var(--choice-glow);
+
+}
+
+.amount-slider-input::-moz-range-thumb {
+
+    box-sizing: border-box;
+
+    width: var(--size-radio);
+    height: var(--size-radio);
+
+    border: 1px solid var(--choice-fill);
+    border-radius: 50%;
+
+    background: radial-gradient(circle, var(--choice-mark) 0 32%, transparent 36%), var(--choice-fill);
+
+    box-shadow: var(--choice-glow);
+
+}
+
+/* (No handle until the first touch or key: nothing is chosen in advance.) */
+.amount-slider-unset .amount-slider-input::-webkit-slider-thumb {
+
+    opacity: 0;
+
+}
+
+.amount-slider-unset .amount-slider-input::-moz-range-thumb {
+
+    opacity: 0;
+
+}
+
+.amount-slider-input:focus-visible {
+
+    outline: none;
+
+    border-color: var(--line-primary);
+
+    box-shadow: var(--cell-inset-recess), var(--choice-ring);
+
+}

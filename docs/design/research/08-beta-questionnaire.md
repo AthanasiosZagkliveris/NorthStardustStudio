@@ -1,8 +1,8 @@
 # 8. Beta questionnaire: what the app asks its Beta founders
 
-Status: **specification**, written 2026-12-01, approved by the owner on 2026-12-02 (01:38 UTC+2); not built yet (section 8.5). The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, once all four Systems are complete. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. Next: the build (section 8.5).
+Status: **specification**, written 2026-12-01, approved by the owner on 2026-12-02 (01:38 UTC+2); built on 2026-12-03, steps 1 to 3 of section 8.5 (step 4 waits). The 27 questions TILES asks its Beta founders, in three parts: the beginning, before using the app; the Systems, as each is completed; and the end, once all four Systems are complete. Each question has its options, how it helps, and its "i". The document also covers how the answers show what to improve, why these questions, and how the questionnaire is built. Next: the monthly report script and the privacy policy's update (section 8.5, step 4).
 
-**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 5 or 6 questions at the beginning, 1 to 5 as each System is completed, 9 once all four Systems are complete; about two minutes each time. **How:** the app's own confirmation messages and a "Beta Questionnaire" tab in the Handbook (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
+**Who answers:** Beta founders (early-stage, solo or a small team), and the advisers, mentors and teachers who use TILES with them. **How long:** 5 or 6 questions at the beginning, 1 to 5 as each System is completed, 9 once all four Systems are complete; about two minutes each time. **How:** the app's own confirmation messages and "Questions waiting" in the Handbook for a pop-up closed without saving (section 2). **Wording:** UK English, affirmative, natural, one question at a time, choices first and one optional text box (section 3).
 
 **Contents**
 
@@ -291,7 +291,7 @@ What is built: the list, the screen, the lock, the waiting and sending on the de
 
 ### 8.5 Build order
 
-1. The list of section 1 and its tests (every number unique; every required question has its kind's answer shape); `BETA_QUESTIONNAIRE_VERSION` 2, which sets aside the answers kept on the device for version 1, so the two never mix.
-2. The three pop-ups (section 2), "Questions waiting", the notes box, and sending each part with its random number.
-3. The documents hidden until all four Systems are complete, "Your documents are ready" and the flashing tiles; the end after the first document is closed, or at the next visit without E1.
-4. The monthly report script (section 5), and the privacy policy's update.
+1. **Built 2026-12-03.** The list of section 1 and its tests (every number unique; every required question has its kind's answer shape); `BETA_QUESTIONNAIRE_VERSION` 2, which sets aside the answers kept on the device for version 1, so the two never mix.
+2. **Built 2026-12-03** (`components/shell/BetaPopups.tsx`, the slider `controls/AmountSlider.tsx`). The three pop-ups (section 2), "Questions waiting", the notes box, and sending each part with its random number.
+3. **Built 2026-12-03** (`pages/Workbook.tsx`, `components/workbook/BusinessDocumentsView.tsx`). The documents hidden until all four Systems are complete, "Your documents are ready" and the flashing tiles; the end after the first document is closed, or at the next visit without E1.
+4. **Not built yet.** The monthly report script (section 5), and the privacy policy's update.

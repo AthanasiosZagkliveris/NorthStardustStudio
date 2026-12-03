@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,371 tests in 217 files (2,369 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the welcome round of 2026-12-02. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,376 tests in 217 files (2,374 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -1742,14 +1742,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **the progress line** (1)
   - is hidden for now by ONE switch (SHOW\_PROGRESS\_LINE), which draws nothing, not even a gap
 
-### src/components/workbook/ (2 files, 6 tests): the Beta questionnaire and the Workbook's Financial Documents
-
-#### BetaQuestionnaire.test.tsx (3)
-
-- **the Beta questionnaire** (3)
-  - opens from a document's download until it is sent, asking about each System answered in
-  - marks the answers still to give when Send is pressed early
-  - thanks the founder once sent, and opens the downloads
+### src/components/workbook/ (1 file, 3 tests): the Workbook's Financial Documents
 
 #### FinancialDocuments.test.tsx (3)
 
@@ -3142,16 +3135,18 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 ### src/data/ (5 files, 40 tests)
 
-#### betaQuestionnaire.test.ts (7)
+#### betaQuestionnaire.test.ts (9)
 
-- **the Beta questionnaire** (7)
-  - numbers every question once
-  - asks questions 1 to 26 of Research 8 and the usability statements
-  - gives every choice question its options, and every scale its range
-  - requires every question but the contact consent
-  - starts with the consent and keeps every section filled
+- **the Beta questionnaire, version 2** (9)
+  - is version 2
+  - numbers the 27 questions 1 to 27 in order, each with a code of its own
+  - asks 6 at the beginning, 4, 1, 5 and 2 for the Systems, and 9 at the end
+  - gives every question its i, every choice its options, every rating its two ends
+  - requires every question but the permission to contact
+  - asks B2.1 after a planning app, E8 after an app, a template or an adviser, and E9 unless the plan is for a course
+  - rates only the documents and tools opened, and leaves out a group with none
   - counts an answer only when it fits its question
-  - scores the usability statements as published
+  - sets E9's range by the Organisation's currency, US dollars for any other
 
 #### edition.test.ts (3)
 
@@ -3212,7 +3207,7 @@ These files hold the interview's questions: which are asked, in what order, whic
   - keeps a renumbered run sequential when Enter inserts a new item in the middle
   - keeps the cursor at the end of a pasted numbered block whose renumbering adds a digit
 
-### src/services/ (12 files, 115 tests)
+### src/services/ (13 files, 121 tests)
 
 #### AppInstallService.test.ts (3)
 
@@ -3221,21 +3216,32 @@ These files hold the interview's questions: which are asked, in what order, whic
   - looks for a new version when the app comes back to the screen, and every hour while it stays open
   - reloads the page when no new version waits
 
-#### BetaQuestionnaireService.test.ts (11)
+#### BetaQuestionnaireService.test.ts (15)
 
-- **the Beta questionnaire's answers** (7)
-  - keeps every download open outside the Beta
-  - asks each System's questions for every System answered in, and the documents' once one is opened
-  - sends only once every required answer is given, and asks for the email once contact is allowed
-  - keeps the answers waiting offline, and sends them when back online
-  - keeps the answers waiting when the receiver does not take them
+- **the Beta questionnaire's parts** (10)
+  - keeps every download open outside the Beta, and in it opens them once the end is saved
+  - saves a part only once its required answers are given, and asks for the email once contact is allowed
+  - makes each part due once, and lists the unsaved ones as waiting
+  - makes a System due when it is completed, and says once when all four are
+  - makes the end due when the first document opened is closed
+  - sends each part with the device's number, once the consent is given, and keeps it waiting offline
+  - keeps a part waiting until the consent is given
   - counts as sent only with the receiver's receipt
+  - opens the downloads once the end is saved, offline too
   - starts again for a questionnaire of another version
-- **the Beta questionnaire's receiver** (4)
-  - keeps a questionnaire and replies with its receipt, the email only with its permission
+  - names the tool a press opened
+- **the Beta questionnaire's receiver** (5)
+  - keeps a part with its device number and replies with its receipt, the email only with its permission
+  - still keeps a version 1 questionnaire
   - refuses what is not a questionnaire, and waits while the database is not set up
   - keeps nothing without the consent to use the answers
   - asks for the human check once its secret is set
+
+#### ExampleOrganizations.test.ts (2)
+
+- **the example Organisations** (2)
+  - names each example file by its own id and name
+  - knows an example by its id, or a copy by its name, and the founder's own Organisation as none
 
 #### GlossaryService.test.ts (3)
 
@@ -3295,9 +3301,9 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 #### WelcomeService.test.ts (3)
 
-- **WelcomeService (the welcome and the first-time hints, each once on a device: Interface 12)** (3)
+- **WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 12)** (3)
   - shows each in the web and store version until seen, then never again
-  - shows the welcome again once forgotten (the Handbook's Show the welcome again)
+  - shows a tour again once forgotten (the Handbook's Show the tour again)
   - never shows in the owner's full app
 
 #### TurnstileService.test.ts (3)
@@ -3439,16 +3445,17 @@ Each heading is a change to how answers are saved; the tests check that an older
   - says plainly that a file from a newer version cannot be imported
   - imports a version 1 file as before
 - **Landing reload** (2)
-  - offers a Reload tool in the header that reloads the app view and keeps the data
+  - offers Reload beside Add, Import and Export, which reloads the app view and keeps the data
   - refreshes the saved examples from the current example files, and no other Organisation
 - **Landing header Workbook** (1)
-  - shows the Workbook, the one button of every header, and it opens the Review of every Organisation
+  - shows the Handbook in the header's place of the Workbook, and it opens the Handbook (owner, 2026-11-22)
 - **Landing user name** (1)
   - has no label above the box: the words inside it say what is asked and why, and name it for a screen reader
-- **Landing welcome (PR 206; Interface 12 replaces it)** (3)
-  - shows once: its title, three lines and two buttons; Start my business selects the Organisation's name box
-  - closes with Escape
-  - opens an example with Open an example, adding it when the device has none
+- **Landing storage warning** (1)
+  - asks for an Export when the browser will not keep the data, and says nothing when it will
+- **Landing welcome (Interface 12, section 3)** (2)
+  - holds the Terms in one tick, and Continue works once it is ticked
+  - opens no pop-up when the name is first typed
 
 #### Review.test.tsx (6): the Review
 
