@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,376 tests in 217 files (2,374 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,376 tests in 216 files (2,374 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -1318,18 +1318,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (10 files, 189 tests): tiles, dialogs, floating cards and the Inventory
+### src/components/interview/tiles/ (9 files, 189 tests): tiles, dialogs, floating cards and the Inventory
 
-#### AllLinks.test.tsx (2)
+#### AllLinks.test.tsx (3)
 
-- **every link of every tile's list** (2)
+- **every link of every tile's list** (3)
   - opens the right card (the item that was pressed, of the kind its tile holds) under its tile's name; Back closes it and the focus is back on the item; a second press works
   - draws no list item under the + box of its tile
-
-#### AllLinksFresh.test.tsx (1)
-
-- **every link of every tile's list, on a fresh organisation** (1)
-  - walks the page of a fresh organisation too: every tile without a link is plain, and nothing breaks
+  - walks the page of a fresh organisation too: every tile without a link is plain, and nothing breaks (was AllLinksFresh.test.tsx, merged 2026-12-03, Research 20 step 4)
 
 #### AllTiles.test.tsx (14): the Inventory tile
 

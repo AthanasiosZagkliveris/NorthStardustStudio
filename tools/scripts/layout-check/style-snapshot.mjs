@@ -126,7 +126,9 @@ async function shoot(page, sceneBase, themes, cards) {
         await page.mouse.move(1, 1);
         await page.waitForTimeout(250);
         const scene = sceneBase + " | " + theme;
-        // (Measured once more on a settled page: the footer's Back and the tiles fit themselves on a resize.)
+        // (Measured once more on a settled page, with its fonts in: the footer's Back and the tiles fit themselves on a resize; on a busy machine the
+        // Back once measured before the type had arrived.)
+        await page.evaluate(() => document.fonts?.ready).catch(() => {});
         await page.evaluate(() => window.dispatchEvent(new Event("resize")));
         await page.waitForTimeout(250);
         snapshot[scene] = await take(page, "body");
@@ -171,6 +173,16 @@ async function shootApp(page, exampleName) {
         // (A page loaded on demand (the Workbook) draws after its code arrives.)
         await page.waitForLoadState("networkidle").catch(() => {});
         await page.waitForTimeout(1000);
+        // (The Landing page draws its seeded Organisation selected; on a busy machine it once drew before the selection arrived, so it waits for it,
+        // and opens once more where it is still missing.)
+        const selected = () => page.waitForFunction(() => !document.querySelector(".organization-row") || document.querySelector(".organization-row-selected"), null, { timeout: 5000 }).then(() => true, () => false);
+        if (name === "Landing" && !(await selected())) {
+            await page.reload();
+            await page.waitForLoadState("networkidle").catch(() => {});
+            if (!(await selected())) {
+                console.error("\nthe Landing page drew no Organisation selected: " + exampleName);
+            }
+        }
         await still();
         snapshot[exampleName + " | " + name + " | light"] = await take(page, "body");
     }
