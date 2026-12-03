@@ -1871,3 +1871,31 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
 }
+
+/* (A STAGE'S PARTS TOLD APART AT A LOOK ON A PHONE (owner, 2026-12-03 12:58 UTC+2, a relationship's Journey Stage: "The user, should be able with a single look,
+   to recieve as more information is possible. Use the app's style, to distinguish different part of the table"; layout rules section 8, the tint hierarchy):
+   the stage's name stays its fold row; each channel's name stands on a part band (18%), side to side, 12px round its words; its subchannels on the card's ground
+   under it, the band divider between one channel and the next.) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .business-relationship-stage-head .fold-list-group > .business-capability-card-link:not(.fold-list-line-bullet):first-child {
+
+        align-self: stretch;
+        max-width: none;
+
+        margin-inline: calc(-1 * var(--space-cell));
+        padding: var(--gap-12) var(--space-cell);
+
+        background: var(--tint-part);
+
+    }
+
+    :root .business-relationship-stage-head .fold-list-group + .fold-list-group {
+
+        padding-top: 0;
+
+        border-top: 1px solid var(--band-divider, var(--line-divider));
+
+    }
+
+}
