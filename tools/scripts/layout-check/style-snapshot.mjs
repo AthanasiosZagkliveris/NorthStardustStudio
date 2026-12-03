@@ -25,7 +25,9 @@ import { ALL_SYSTEMS, EXAMPLES, PAGES, openPage, pagesOf, seedExample } from "./
 const arg = name => (process.argv.includes("--" + name) ? process.argv[process.argv.indexOf("--" + name) + 1] : null);
 const base = arg("base") ?? "http://localhost:1420";
 const [sizeWidth, sizeHeight] = (arg("size") ?? "1440x1000").split("x").map(Number);
-const THEMES = ["light", "dark", "sepia"];
+// --themes light,dark picks the reading modes (all three by default); --examples quillfield picks the examples by name (both by default).
+const THEMES = (arg("themes") ?? "light,dark,sepia").split(",");
+const EXAMPLE_FILTER = arg("examples")?.split(",");
 const PROPS = [
     "display", "position", "box-sizing", "width", "height", "min-width", "max-width", "min-height", "max-height",
     "margin-top", "margin-right", "margin-bottom", "margin-left", "padding-top", "padding-right", "padding-bottom", "padding-left",
@@ -74,7 +76,7 @@ if (!out) {
     console.log("usage: --out FILE | --compare FIRST SECOND");
     process.exit(1);
 }
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
 const snapshot = {};
 
 /** A page of its own (a browser context of its own: its own storage), with the same clock and no transitions, so two runs of the same code are the same. */
@@ -117,11 +119,16 @@ const take = (page, rootSelector) => page.evaluate(async ([selector, props]) => 
 
 /** One page: the page, every section tile's dialog in turn and (with `cards`) the floating cards its tiles open, in each of `themes`. */
 async function shoot(page, sceneBase, themes, cards) {
+    // (The page settles first: the footer's Back measures its room again up to 1.5s after the page is drawn (AppFooter), so two runs agree.)
+    await page.waitForTimeout(1600);
     for (const theme of themes) {
         await page.evaluate(value => document.documentElement.setAttribute("data-theme", value), theme);
         await page.mouse.move(1, 1);
         await page.waitForTimeout(250);
         const scene = sceneBase + " | " + theme;
+        // (Measured once more on a settled page: the footer's Back and the tiles fit themselves on a resize.)
+        await page.evaluate(() => window.dispatchEvent(new Event("resize")));
+        await page.waitForTimeout(250);
         snapshot[scene] = await take(page, "body");
         const tiles = await page.locator("button.section-tile[data-tile]").count();
         for (let t = 0; t < tiles; t++) {
@@ -156,11 +163,31 @@ async function shoot(page, sceneBase, themes, cards) {
     }
 }
 
+/** The Landing page, the Notes panel (opened from the Menu over the first Foundation page), the Workbook and the Settings. */
+async function shootApp(page, exampleName) {
+    const still = async () => { await page.mouse.move(1, 1); await page.waitForTimeout(450); };
+    for (const [path, name] of [["/", "Landing"], ["/workbook", "Workbook"], ["/settings", "Settings"]]) {
+        await page.goto(base + path);
+        // (A page loaded on demand (the Workbook) draws after its code arrives.)
+        await page.waitForLoadState("networkidle").catch(() => {});
+        await page.waitForTimeout(1000);
+        await still();
+        snapshot[exampleName + " | " + name + " | light"] = await take(page, "body");
+    }
+    const [system, names] = PAGES[0];
+    if (await openPage(page, base, system, names[0])) {
+        await page.getByRole("button", { name: "Menu" }).first().click();
+        await page.waitForTimeout(250);
+        await page.getByRole("menuitem", { name: /^Notes/ }).first().evaluate(node => node.click()).catch(() => page.locator("[aria-label^='Notes,']").first().evaluate(node => node.click()));
+        await still();
+        snapshot[exampleName + " | Notes over " + names[0] + " | light"] = await take(page, "body");
+    }
+}
 // THE JOBS: every Foundation page (three reading modes, its tiles' dialogs and floating cards), then every page of every other System (the light page), for
 // both examples; checked side by side (SNAPSHOT_WORKERS, 4 by default), each in a page of its own with its example seeded afresh.
 const foundationOnly = process.argv.includes("--foundation");
 const jobs = [];
-for (const example of EXAMPLES.slice(0, 2)) {
+for (const example of EXAMPLES.slice(0, 2).filter(entry => !EXAMPLE_FILTER || EXAMPLE_FILTER.some(text => entry.name.includes(text)))) {
     for (const [system, names] of PAGES) {
         for (const pageName of names) {
             jobs.push({ example, capability: "Foundation", system, pageName, themes: THEMES, cards: true });
@@ -171,24 +198,46 @@ for (const example of EXAMPLES.slice(0, 2)) {
             jobs.push({ example, capability, system, pageName: null, themes: ["light"], cards: true });
         }
     }
+    // THE APP'S OTHER LAYERS (owner, 2026-12-03: the Notes panel lost its Back while the bands were fixed, and nothing compared it): the Landing page,
+    // the Notes panel over the first Foundation page, the Workbook and the Settings, in the light page.
+    jobs.push({ example, app: true });
 }
 let next = 0;
 const worker = async () => {
     while (next < jobs.length) {
         const job = jobs[next++];
         const page = await newPage();
+        // (A job that fails on a busy machine (a page that did not open in time) is taken once more, in a fresh page, so a scene is not missing by chance.)
+        job.tries = (job.tries ?? 0) + 1;
         try {
             await seedExample(page, base, readFileSync(job.example.file, "utf8"));
+            if (job.app) {
+                await shootApp(page, job.example.name);
+                process.stdout.write(".");
+                continue;
+            }
             // (A System of another capability: its pages as its rail lists them.)
             const names = job.pageName ? [job.pageName] : await pagesOf(page, base, job.capability, job.system);
+            if (!names.length && job.tries < 2) {
+                throw new Error("no pages found: " + job.system);
+            }
             for (const pageName of names) {
                 // (Once more where the first try finds no page: the first page after a cold start can still be drawing.)
                 if (!(await openPage(page, base, job.system, pageName, job.capability)) && !(await openPage(page, base, job.system, pageName, job.capability))) {
-                    console.log("not found: " + job.system + " > " + pageName);
+                    if (job.tries < 2) {
+                        throw new Error("not found: " + job.system + " > " + pageName);
+                    }
+                    console.error("not found: " + job.system + " > " + pageName);
                     continue;
                 }
                 await shoot(page, job.example.name + " | " + job.system + " > " + pageName, job.themes, job.cards);
                 process.stdout.write(".");
+            }
+        } catch (error) {
+            if (job.tries < 2) {
+                jobs.push(job);
+            } else {
+                console.error("\nnot taken: " + job.example.name + " " + (job.system ?? "the app's layers") + ": " + String(error).split("\n")[0]);
             }
         } finally {
             await page.context().close();
