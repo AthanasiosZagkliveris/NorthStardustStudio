@@ -129,5 +129,19 @@ Words to avoid in an "i": *tile, card, locked, frozen, driver, check, Segment fr
 4. **The standard phrases** stand as in 3.4: short, active fragments ("Choose the group that pays, even when another group uses it.").
 5. **The check lists warnings only; it never fails.** Interface 9 has a *Warnings* section (a point over 160 characters, the same text under several labels, an industry code, a jargon acronym, an internal word), written by `help-texts-doc.mjs`; the docs check does not read it.
 
-Nothing in this document is open except the first rewrite of each text, which waits for its field.
+Nothing in this document is open except the first rewrite of each text, which waits for its field. How every help text reads (its type, spacing and lists) is section 5.
+
+## 5. How a help text reads: one style for every "i" (owner, 2026-12-03)
+
+The owner asked (2026-12-03): *"Existed arrows that provide information should change to i ... All the help texts from i, should have the same style"*; *"Check the system and Foundation help texts, structure and paragraphs, and give them the proper spacing to keep them readable"*; *"If a text has a list of orders or information, use bullet points ... Consider also accessibility factors, like people with dyslexia or visibility problems"*.
+
+1. **Every help text opens from an "i"** (`InfoNote`), in one panel (`.info-note-panel`): a field's, a chapter title's (3. Infrastructure & Capability), a System's title (what the System does) and a Capability's title (its description). An arrow beside a title opens a **list** only (a Segment's chapter title lists the Segments); one that opened words is an "i" now (layout rules, section 6, "The label arrow").
+2. **One type**: the body size, regular weight, upright (no italics: a slanted line is harder to read for a reader with dyslexia), left-aligned and never justified, in the text's secondary ink (10.3:1 on white). **Bold** names a point or a page only, never a whole sentence.
+3. **Line spacing 1.5** in every note, and **12px between paragraphs**, half a line more than inside them, so where a paragraph ends is seen (WCAG 2.2, 1.4.8 Visual Presentation: line spacing at least 1.5 and paragraphs at least 1.5 times that apart; 1.4.12 Text Spacing).
+4. **A line of 45 to 75 characters**: the standard note is 360px, a written text (a System's or a Capability's) the wide note, 540px, at most the window less 24px (1.4.8 asks 80 at most).
+5. **A list is bullets**: a text that lists steps, parts or items draws them as bullets, one item a line, led by the sentence that names them ("It is built from four connected systems:"). Written as "- " lines in the source; the "i" draws them (`InfoNote` `text`).
+6. **Short paragraphs**: one idea each, at most about four lines in the note; a long paragraph is split where its idea turns.
+7. **What comes first**: a written text opens with its one-line lead (a System's guiding question, a Capability's tagline), then its paragraphs and lists, then its principle, named in bold ("**Core principle:**").
+
+Sources: W3C, [Understanding SC 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) (Level AAA, applied here as the target) and SC 1.4.12 Text Spacing (Level AA); Dyslexia Scotland, [Dyslexia-friendly typed formats](https://dyslexiascotland.org.uk/dyslexia-friendly-typed-formats) (left-aligned, no italics, short paragraphs, bullets, generous spacing). Found on 2026-12-03 by a search; the pages themselves could not be opened from the build machine, so the figures are those the criteria are known by and are to be read again (Research 1).
 

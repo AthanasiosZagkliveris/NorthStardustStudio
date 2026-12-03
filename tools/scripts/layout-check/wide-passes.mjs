@@ -148,6 +148,23 @@ export async function checkLaptop(browser, base, example) {
             if (room) {
                 fail("Foundation", "a Capability's Systems fill the laptop's room, gaps in proportion", JSON.stringify(room));
             }
+            // (A grown System's symbol is a drawn size, the one nearest 40% of its tile, never scaled past it; the four tiles one size and level at rest; the
+            // page's title has an "i", no arrow -- owner, 2026-12-03: "check if you can use different size of the icons"; "Existed arrows that provide information
+            // should change to i".)
+            const marks = await page.evaluate(() => {
+                const ladder = [20, 24, 36, 48, 66, 84, 120];
+                const tiles = [...document.querySelectorAll(".capability-systems-frame .section-tile")];
+                const sides = tiles.map(tile => tile.getBoundingClientRect());
+                const marks = tiles.map(tile => tile.querySelector(".section-tile-title-mark")?.getBoundingClientRect().width ?? 0).map(Math.round);
+                const nearest = ladder.reduce((best, step) => Math.abs(step - sides[0].width * 0.4) < Math.abs(best - sides[0].width * 0.4) ? step : best);
+                const level = sides.length === 4 && Math.abs(sides[0].top - sides[1].top) < 0.5 && Math.abs(sides[2].top - sides[3].top) < 0.5 && sides.every(box => Math.abs(box.width - sides[0].width) < 0.5);
+                const arrow = !!document.querySelector(".interview-header .label-arrow");
+                const note = !!document.querySelector(".interview-header .info-note-button");
+                return level && marks.every(mark => mark === nearest) && !arrow && note ? null : { side: Math.round(sides[0]?.width ?? 0), marks, nearest, level, arrow, note };
+            });
+            if (marks) {
+                fail("Foundation", "a grown System's symbol on its drawn size, the tiles one size and level, the title's help an \"i\"", JSON.stringify(marks));
+            }
             // 2. The Workbook's title band.
             await page.goto(base + "/");
             await page.waitForTimeout(800);

@@ -72,6 +72,35 @@ export default function PopupPanel({ open, onClose, anchorRef, insideRefs = [], 
         }
     }, [open, focusOnOpen, panelRef]);
     usePopupDismiss(open, [anchorRef, panelRef, ...insideRefs], onClose, { escape });
+    // (A POP-UP CLOSES WHEN ITS CONTROL SCROLLS OUT OF SIGHT (owner, 2026-12-03: "if a folded arrow scrolls under the heading, the popped-up help information should
+    // close ... This is only for the pop-up windows, not for lists"): on a scroll, a control whose middle is no longer seen -- under the app's header, the page's
+    // title or a dialog's title band, or out of its scroller -- closes what it opened, as a press outside would. Lists (Links, Journey stages) are not pop-ups.)
+    useEffect(() => {
+        if (!open) {
+            return;
+        }
+        const check = () => {
+            const anchor = anchorRef.current;
+            if (!anchor) {
+                return;
+            }
+            const box = anchor.getBoundingClientRect();
+            const x = box.left + box.width / 2;
+            const y = box.top + box.height / 2;
+            const seen = y >= 0 && y <= window.innerHeight && x >= 0 && x <= window.innerWidth
+                && (() => {
+                    const at = document.elementFromPoint(x, y);
+                    return !at || anchor.contains(at) || at.contains(anchor) || !!panelRef.current?.contains(at);
+                })();
+            if (!seen) {
+                onClose("press");
+            }
+        };
+        window.addEventListener("scroll", check, true);
+        return () => window.removeEventListener("scroll", check, true);
+        // (The control and the closing are read when a scroll comes.)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
     const host = open ? anchorRef.current?.closest<HTMLElement>(".section-tile-overlay") ?? document.body : null;
     if (!open || !host) {
         return null;

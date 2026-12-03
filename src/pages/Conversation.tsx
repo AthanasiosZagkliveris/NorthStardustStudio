@@ -42,9 +42,7 @@ import { FieldPageProvider } from "../components/interview/fields/fieldMarks.tsx
 import BulletRail from "../components/interview/rails/BulletRail";
 import PageArrow, { pageKey } from "../components/interview/fields/PageArrow";
 
-import FoldArrow from "../components/interview/fields/FoldArrow.tsx";
-import { getCapabilityColor } from "../data/capabilities";
-import { footerBandHeight } from "../hooks/useVerticalLayout";
+import InfoNote from "../components/interview/fields/InfoNote.tsx";
 import { drawnAsTiles, pageIndexFromRailId, pageRailItems, sectionRailItems } from "../components/interview/rails/railItems";
 import { pageStatuses } from "../framework/engine/status/PageStatus";
 import { sectionStatuses } from "../framework/engine/status/SectionStatus";
@@ -53,7 +51,7 @@ import { scrollToRailSection, useActiveRailSection } from "../components/intervi
 import useRailTab from "../hooks/useRailTab.ts";
 import useScrollRules from "../hooks/useScrollRules.ts";
 
-import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf, withBold } from "./conversationHelpers";
+import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf } from "./conversationHelpers";
 import { readCrossSystem } from "./crossSystemReaders.ts";
 import { sectionName } from "../framework/engine/answers/dynamicSources.ts";
 import { readStrategy } from "./strategyReaders.ts";
@@ -157,46 +155,6 @@ export default function Conversation() {
         return () => window.removeEventListener("keydown", onKey);
     }, []);
 
-    // (THE SYSTEM'S DESCRIPTION UNDER ITS TITLE: the title's arrow drops it, as the Capability's; a press outside it, or Escape, closes it.)
-    const [describeOpen, setDescribeOpen] = useState(false);
-    const describeBlock = useRef<HTMLDivElement | null>(null);
-    useEffect(() => {
-        setDescribeOpen(false);
-    }, [system?.id]);
-    useEffect(() => {
-        if (!describeOpen) {
-            return;
-        }
-        const press = (event: MouseEvent) => {
-            const header = document.querySelector(".conversation-card .interview-header");
-            if (event.target instanceof Node && !describeBlock.current?.contains(event.target) && !header?.contains(event.target)) {
-                setDescribeOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", press);
-        return () => document.removeEventListener("mousedown", press);
-    }, [describeOpen]);
-    // (Its size, as the Capability's (SystemSelection): no taller than the room down to 12px over the footer, what is longer scrolling inside it; on a phone the
-    // page's whole width, as the Capability's runs the width of its frame there (title-arrow.css's phone query).)
-    useEffect(() => {
-        const block = describeBlock.current;
-        if (!describeOpen || !block) {
-            return;
-        }
-        const fit = () => {
-            const top = block.getBoundingClientRect().top;
-            block.style.setProperty("--help-height", Math.max(200, Math.round(window.innerHeight - footerBandHeight() - 12 - top)) + "px");
-            if (window.matchMedia?.("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches) {
-                block.style.setProperty("--help-width", "100%");
-            } else {
-                block.style.removeProperty("--help-width");
-            }
-        };
-        fit();
-        window.addEventListener("resize", fit);
-        return () => window.removeEventListener("resize", fit);
-    }, [describeOpen]);
-
     // Escape acts as "Back" everywhere in the app: first close
     // whichever popup is currently open (here, the Strategy
     // confirmation or the Export flow's own two-step dialog), and
@@ -207,11 +165,6 @@ export default function Conversation() {
         function handleKeyDown(event: KeyboardEvent) {
 
             if (event.key !== "Escape") {
-                return;
-            }
-
-            if (describeOpen) {
-                setDescribeOpen(false);
                 return;
             }
 
@@ -239,7 +192,7 @@ export default function Conversation() {
 
         return () => window.removeEventListener("keydown", handleKeyDown);
 
-    }, [describeOpen, strategyPrompt, exportStep, navigate, system]);
+    }, [strategyPrompt, exportStep, navigate, system]);
 
     // (Read before the page is first drawn (owner, 2026-12-03 02:53 UTC+2: "When I click on the Business tile ... I think still can spot a flicker"): the saved
     // interview is read at once, from this device, so the page's first picture is the page, never a blank one saying it is loading.)
@@ -1362,14 +1315,15 @@ export default function Conversation() {
                                                     reading and
                                                     answering.
                                                 */}
-                                                <button
-                                                    type="button"
-                                                    className={"interview-help-toggle interview-instructions-toggle" + (SHOW_PROGRESS_LINE ? "" : " interview-instructions-toggle-last")}
+                                                {/* (The help toggle is the shared AddButton in its help look, as InterviewSection's: one control, not a second drawn here.) */}
+                                                <AddButton
+                                                    look="interview-help-toggle"
+                                                    className={"interview-instructions-toggle" + (SHOW_PROGRESS_LINE ? "" : " interview-instructions-toggle-last")}
                                                     aria-expanded={instructionsOpen}
                                                     onClick={() => setInstructionsOpen(open => !open)}
                                                 >
                                                     {instructionsOpen ? "Hide Help" : "Need Help?"}
-                                                </button>
+                                                </AddButton>
 
                                                 <InterviewProgress
                                                     current={session.getCurrentSectionIndex() + 1}
@@ -1411,32 +1365,12 @@ export default function Conversation() {
                         capabilityId={system?.capability}
                         pageTitle={mergesTitleIntoHeader ? pageTitle : undefined}
                         note={describes ? (
-                            <FoldArrow variant="label"
-                                open={describeOpen}
-                                name={(describeOpen ? "Hide what " : "Show what ") + framework.metadata.systemName + " does"}
-                                controls="system-description"
-                                onToggle={() => setDescribeOpen(current => !current)}
-                            />
+                            // (A TITLE'S HELP IS AN "i" (owner, 2026-12-03: "Existed arrows that provide information should change to i"): what the System does, its
+                            // guiding question first, in the note every "i" opens -- the arrow beside a title is kept for a list (a Segment's).)
+                            <InfoNote label={"What " + framework.metadata.systemName + " does"} points={[]} size="wide"
+                                text={[introduction.guidingQuestion, introduction.introductionText].filter(part => part && part.trim() !== "").join("\n\n")} />
                         ) : undefined}
                     />
-
-                    {/* (THE SYSTEM'S DESCRIPTION, A POP-UP OF THE PAGE TITLE (owner, 2026-12-02 10:27 UTC+2: "It would not have anymore its own page, but would be in a
-                        form as extra information, similar to the capability one ... Next to the system's name, on the page's title will be a drop down arrow, same as the
-                        capability's"): dropped by the title's arrow, floating over the page under the title's rule, in the Capability description's look; it moves nothing.) */}
-                    {describes && (
-                        <div className="card-title-block capability-help-block" ref={describeBlock}>
-                            {describeOpen && (
-                                <div className="answer-column-questions card-title-help capability-help" id="system-description" role="region" aria-label={"What " + framework.metadata.systemName + " does"} style={{ "--capability-color": getCapabilityColor(system?.capability) } as React.CSSProperties}>
-                                    {introduction.guidingQuestion && <p className="capability-description-tagline">{introduction.guidingQuestion}</p>}
-                                    <div className="capability-description-body">
-                                        {introduction.introductionText.split(/\n\s*\n/).filter(paragraph => paragraph.trim() !== "").map((paragraph, index) => (
-                                            <p key={index}>{withBold(paragraph.trim())}</p>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    )}
 
 
                         <>

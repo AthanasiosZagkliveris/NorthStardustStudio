@@ -508,22 +508,6 @@
 
 }
 
-/* THE SECTION'S HELP DROP-DOWN (1. Infrastructure, 2. Offering's Capability; CardTitleHelp): exactly 480px wide (the card's width where that is less),
-   centred under the title row as it was. */
-.answer-columns.business-capability .card-title-block > .card-title-help {
-
-    --help-width: 480px;
-
-    left: 50%;
-    right: auto;
-
-    width: min(var(--help-width), 100%);
-
-    transform: translateX(-50%);
-
-}
-
-
 /* A COMPLETED ACTIVITY'S CARD IS GREY WHEREVER IT FLOATS OR IS OPENED, whatever hue its tile gives the other cards (the rules of the opened and floating cards,
    which tint a card by its tile, are outranked by the name of the class and the card's own). What it holds looks deactivated -- the fields flat, the
    labels, links and boxes in the Completed grey -- except its Completed row, which is the card's own control. */

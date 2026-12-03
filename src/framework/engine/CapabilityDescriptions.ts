@@ -113,3 +113,23 @@ export function getCapabilityDescription(
     );
 
 }
+
+/**
+ * A Capability's description as the written text its title's "i" opens (InfoNote `text`): the tagline, the paragraphs (a list in them kept as its "- " lines),
+ * then the core principle, named in bold.
+ */
+export function capabilityHelpText(title: string): string {
+
+    const description = getCapabilityDescription(title);
+
+    if (!description) {
+        return "A description of this Capability is on its way.";
+    }
+
+    return [
+        description.tagline,
+        ...description.paragraphs,
+        description.corePrinciple ? "**Core principle:** " + description.corePrinciple : ""
+    ].filter(part => part.trim() !== "").join("\n\n");
+
+}

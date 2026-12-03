@@ -104,7 +104,7 @@ describe("the page's cards and titles", () => {
             .toEqual(["1.Infrastructure", "2.Offering's Capability"]);
         expect(document.querySelector(".business-capability > .answer-column-label")).toBeNull();
         // No fold arrow at all on the page itself (the tiles are the grouping), nor "Expand all".
-        expect(toggles(/.*/).filter(b => !/^(Show|Hide) help for /.test(b.getAttribute("aria-label") ?? ""))).toHaveLength(0);
+        expect(toggles(/.*/)).toHaveLength(0);
         expect(screen.queryByRole("button", { name: /Expand all|Collapse all/ })).toBeNull();
         // The sections have no headings on the page (their tiles stand in for them); the heading is drawn in the section's dialog.
         expect(document.querySelectorAll(".business-capability-section > .business-engagement-section-head .business-foundation-subhead")).toHaveLength(0);
@@ -122,64 +122,45 @@ describe("the page's cards and titles", () => {
         expect(stylesheet("global.css")).toMatch(/--section-head-height: 36px;/);
     });
 
-    it("hides every title's guidance to begin with, and opens one at a time with its own arrow", () => {
+    it("gives each title its guidance in its own 'i' (owner, 2026-12-03: arrows that give information become an 'i'), closed to begin with, one open at a time", () => {
         render(<Harness />);
-        expect(document.querySelector(".answer-column-questions")).toBeNull();
-
-        const first = screen.getByRole("button", { name: "Show help for Infrastructure" });
-        const second = screen.getByRole("button", { name: "Show help for Offering's Capability" });
+        expect(document.querySelector(".card-title-row .label-arrow")).toBeNull();
+        const first = screen.getByRole("button", { name: "Infrastructure: what this means" });
+        const second = screen.getByRole("button", { name: "Offering's Capability: what this means" });
         expect(first.getAttribute("aria-expanded")).toBe("false");
         expect(second.getAttribute("aria-expanded")).toBe("false");
 
         fireEvent.click(first);
-        const open = screen.getByRole("button", { name: "Hide help for Infrastructure" });
-        expect(open.getAttribute("aria-expanded")).toBe("true");
-        const help = document.getElementById(open.getAttribute("aria-controls")!)!;
+        expect(first.getAttribute("aria-expanded")).toBe("true");
+        const help = screen.getByRole("dialog", { name: "Infrastructure" });
+        expect(help.classList.contains("info-note-panel")).toBe(true);
         expect(help.textContent).toMatch(/Record the resources, activities, partners and suppliers/);
-        // The other title is untouched.
-        expect(screen.getByRole("button", { name: "Show help for Offering's Capability" }).getAttribute("aria-expanded")).toBe("false");
-        expect(document.querySelectorAll(".answer-column-questions")).toHaveLength(1);
+        expect(help.querySelectorAll("li").length).toBeGreaterThan(1);
 
-        // Opening the other closes this one: one panel at a time.
+        // A press on the other closes this one (a press outside a note): one at a time.
+        fireEvent.mouseDown(second);
         fireEvent.click(second);
-        expect(document.querySelectorAll(".answer-column-questions")).toHaveLength(1);
-        expect(screen.getByRole("button", { name: "Show help for Infrastructure" })).toBeTruthy();
-        expect(screen.getByRole("button", { name: "Hide help for Offering's Capability" })).toBeTruthy();
-
-        // The arrow closes it.
-        fireEvent.click(screen.getByRole("button", { name: "Hide help for Offering's Capability" }));
-        expect(document.querySelectorAll(".answer-column-questions")).toHaveLength(0);
-    });
-
-    it("drops the guidance over the card, taking no room: it is absolutely positioned under the title", () => {
-        render(<Harness />);
-        fireEvent.click(screen.getByRole("button", { name: "Show help for Infrastructure" }));
-        const panel = document.querySelector(".card-title-help")!;
-        expect(panel.parentElement!.classList.contains("card-title-block")).toBe(true);
-        const css = stylesheet("title-arrow.css");
-        expect(css).toMatch(/\.card-title-block \{[^}]*position: relative;/);
-        expect(css).toMatch(/\.card-title-block > \.card-title-help \{[^}]*position: absolute;[^}]*left: 0;[^}]*right: 0;[^}]*z-index: 22;/);
+        expect(screen.queryByRole("dialog", { name: "Infrastructure" })).toBeNull();
+        expect(screen.getByRole("dialog", { name: "Offering's Capability" })).toBeTruthy();
     });
 
     it("closes the guidance with Escape (the key goes no further) and with a press outside it", () => {
         render(<Harness />);
         const page = vi.fn();
         window.addEventListener("keydown", page);
-        const arrow = () => screen.getByRole("button", { name: /help for Infrastructure/ });
+        const note = () => screen.getByRole("button", { name: "Infrastructure: what this means" });
 
-        fireEvent.click(arrow());
-        expect(document.querySelector(".card-title-help")).toBeTruthy();
-        fireEvent.keyDown(document.body, { key: "Escape" });
-        expect(document.querySelector(".card-title-help")).toBeNull();
+        fireEvent.click(note());
+        fireEvent.keyDown(screen.getByRole("dialog", { name: "Infrastructure" }), { key: "Escape" });
+        expect(screen.queryByRole("dialog", { name: "Infrastructure" })).toBeNull();
         expect(page).not.toHaveBeenCalled();
         window.removeEventListener("keydown", page);
 
-        fireEvent.click(arrow());
-        // A press inside the panel keeps it; one outside closes it.
-        fireEvent.mouseDown(document.querySelector(".card-title-help")!);
-        expect(document.querySelector(".card-title-help")).toBeTruthy();
+        fireEvent.click(note());
+        fireEvent.mouseDown(screen.getByRole("dialog", { name: "Infrastructure" }));
+        expect(screen.getByRole("dialog", { name: "Infrastructure" })).toBeTruthy();
         fireEvent.mouseDown(document.body);
-        expect(document.querySelector(".card-title-help")).toBeNull();
+        expect(screen.queryByRole("dialog", { name: "Infrastructure" })).toBeNull();
     });
 
     it("sets the tile titles one step up the type scale, the body size (18px)", () => {
