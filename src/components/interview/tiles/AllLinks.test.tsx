@@ -157,4 +157,10 @@ describe("every link of every tile's list", () => {
         expect(document.querySelectorAll(".section-tile-slot-plus > .section-tile-links-layer").length).toBeGreaterThan(0);
     });
 
+    // (On a fresh organisation, merged from AllLinksFresh.test.tsx: one file loads the editor once. Research 20, section 4, step 4.)
+    it("walks the page of a fresh organisation too: every tile without a link is plain, and nothing breaks", () => {
+        render(<Harness initial={asBusinessCapabilityValue(undefined)} />);
+        expect(walkEveryLink()).toBeGreaterThanOrEqual(6);
+    }, 90000);
+
 });
