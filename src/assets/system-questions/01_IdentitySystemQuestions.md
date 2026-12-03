@@ -1,7 +1,7 @@
 System Number: 1
 System Name: Identity System
 Capability: Foundation
-System Scope: Defines the organization's identity, purpose, guiding beliefs, and the principles that shape every decision.
+System Scope: Defines the organisation's identity, purpose, guiding beliefs, and the principles that shape every decision.
 Guiding Question: Who are we, and why do we exist?
 
 ## 1. Definition

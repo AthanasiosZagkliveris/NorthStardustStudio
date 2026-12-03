@@ -85,7 +85,7 @@ describe("SystemSelection: the Capabilities as tiles", () => {
         expect(document.querySelector(".interview-header h1")?.textContent).toContain("Foundation");
         fireEvent.click(screen.getByRole("button", { name: "What Foundation covers: what this means" }));
         const note = screen.getByRole("dialog", { name: "What Foundation covers" });
-        expect(note.querySelector("p")?.textContent).toBe("Developing organizational alignment");
+        expect(note.querySelector("p")?.textContent).toBe("Developing organisational alignment");
         expect(screen.getByText("Core principle:")).toBeTruthy();
         fireEvent.keyDown(note, { key: "Escape" });
         expect(screen.queryByText("Core principle:")).toBeNull();

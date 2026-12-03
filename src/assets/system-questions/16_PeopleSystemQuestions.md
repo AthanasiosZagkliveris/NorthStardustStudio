@@ -1,9 +1,9 @@
 System Number: 16
 System Name: People System
 Capability: Organisation
-System Scope: Defines how people, roles, responsibilities, and organizational relationships are structured and coordinated.
+System Scope: Defines how people, roles, responsibilities, and organisational relationships are structured and coordinated.
 
-## 1. Organization Structure
+## 1. Organisation Structure
 
 - Document the departments.
 - Document the teams.

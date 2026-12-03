@@ -1,12 +1,12 @@
 System Number: 10
 System Name: Documentation System
 Capability: Information
-System Scope: Defines how organizational documentation is created, structured, maintained, and governed.
+System Scope: Defines how organisational documentation is created, structured, maintained, and governed.
 
 ## 1. Folder Structure
 
 - Record the primary folders and their purposes.
-- Define how folders should be created and organized.
+- Define how folders should be created and organised.
 
 ## 2. Metadata Standards
 
@@ -16,7 +16,7 @@ System Scope: Defines how organizational documentation is created, structured, m
 ## 3. Categories
 
 - Record the primary categories used throughout the documentation system.
-- Define how information should be categorized.
+- Define how information should be categorised.
 
 ## 4. Dictionaries
 

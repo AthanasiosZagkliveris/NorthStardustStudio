@@ -2,7 +2,7 @@
 
 ## 01. Performance Areas Help
 
-Performance Areas identifies the major organizational functions whose performance actually gets measured.
+Performance Areas identifies the major organisational functions whose performance actually gets measured.
 For each area, name it, state its performance objective, and note the source system or process the data comes from.
 Tie each area to a real data source, like Manufacturing tracked through the Manufacturing Execution System.
 This is the foundation your KPIs in the next section will be built on.
@@ -25,7 +25,7 @@ Getting this right is what keeps people from being buried in detail they don't n
 
 Performance Review is where the numbers actually get discussed, evaluated, and turned into conclusions.
 Set your review schedule, the areas you'll cover (finance, operations, customer service, and similar), and what to look for in key findings.
-Review at multiple cadences (daily operational reviews up through an annual organizational assessment) so both immediate issues and long-term trends get caught.
+Review at multiple cadences (daily operational reviews up through an annual organisational assessment) so both immediate issues and long-term trends get caught.
 This is the step that turns collected data into genuine insight the team discusses.
 
 ## 05. Improvement Actions Help

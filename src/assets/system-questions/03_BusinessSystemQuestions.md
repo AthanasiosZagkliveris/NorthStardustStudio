@@ -1,7 +1,7 @@
 System Number: 3
 System Name: Business System
 Capability: Foundation
-System Scope: Defines how the organization creates, delivers, and sustains value over time.
+System Scope: Defines how the organisation creates, delivers, and sustains value over time.
 Guiding Question: How do we create, deliver and capture value?
 
 ## 1. Foundation

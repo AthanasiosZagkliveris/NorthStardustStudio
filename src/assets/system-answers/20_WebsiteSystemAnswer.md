@@ -48,7 +48,7 @@
 - Column 4: Key Content
 - Column 5: Status - Status Field
 
-## 04. Search Engine Optimization Plan
+## 04. Search Engine Optimisation Plan
 
 **Structure:** Fixed Variant Text
 
@@ -56,8 +56,8 @@
 
 **Variants:**
 - Variant 1: Target Keywords
-- Variant 2: Content Optimization
-- Variant 3: Technical Optimization
+- Variant 2: Content Optimisation
+- Variant 3: Technical Optimisation
 
 ## 05. Analytics Plan
 

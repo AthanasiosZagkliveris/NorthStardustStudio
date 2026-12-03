@@ -14,12 +14,12 @@ For each one, name the improvement, note where it came from, its expected benefi
 Tie every improvement back to its source (for instance, tracing "reduce workplace ergonomic risks" back to a Safety Review) so you can see which sources are actually driving change.
 This register is what keeps opportunities from getting lost once they've been raised.
 
-## 03. Improvement Prioritization Help
+## 03. Improvement Prioritisation Help
 
-Improvement Prioritization decides which improvements actually get worked on first, since you can't do everything at once.
+Improvement Prioritisation decides which improvements actually get worked on first, since you can't do everything at once.
 For each improvement, set a priority (high, medium, low), a target completion, and its approval status.
 Reserve "High" for improvements with real, immediate impact, like reducing ergonomic risks.
-Honest prioritization here is what keeps limited resources focused on what actually matters most.
+Honest prioritisation here is what keeps limited resources focused on what actually matters most.
 
 ## 04. Improvement Implementation Help
 

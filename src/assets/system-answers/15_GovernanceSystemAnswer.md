@@ -8,7 +8,7 @@
 
 **Variants:**
 - Variant 1: Governance Principles
-- Variant 2: Organizational Responsibilities
+- Variant 2: Organisational Responsibilities
 - Variant 3: Decision Authority
 - Variant 4: Accountability Structure
 - Variant 5: Governance Objectives
@@ -20,7 +20,7 @@
 **Number of Variants:** 5
 
 **Variants:**
-- Variant 1: Organizational Policies
+- Variant 1: Organisational Policies
 - Variant 2: Internal Standards
 - Variant 3: Code of Conduct
 - Variant 4: Ethical Principles

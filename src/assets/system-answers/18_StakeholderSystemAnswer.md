@@ -34,7 +34,7 @@
 - Column 1: #
 - Column 2: Stakeholder - Dynamic Field (Stakeholder Register: Stakeholder)
 - Column 3: Expectations
-- Column 4: Organizational Commitment
+- Column 4: Organisational Commitment
 
 ## 04. Stakeholder Engagement
 

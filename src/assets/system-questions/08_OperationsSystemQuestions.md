@@ -1,12 +1,12 @@
 System Number: 8
 System Name: Operations System
 Capability: Value Delivery
-System Scope: Defines how everyday activities are organized, executed, and improved to deliver consistent operational performance.
+System Scope: Defines how everyday activities are organised, executed, and improved to deliver consistent operational performance.
 
 ## 1. Handbook
 
-- Explain why the organization operates the way it does.
-- Describe how work is organized.
+- Explain why the organisation operates the way it does.
+- Describe how work is organised.
 - Record important operational rules and expectations.
 
 ## 2. Process Library

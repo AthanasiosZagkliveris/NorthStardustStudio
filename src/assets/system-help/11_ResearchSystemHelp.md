@@ -3,7 +3,7 @@
 ## 01. Research Overview Help
 
 The Research Overview sets the scope of your research before you start collecting anything: what you're studying and what you're trying to learn.
-Name the research, classify its type (market, product, customer, technical, and similar), summarize it briefly, and state a clear objective.
+Name the research, classify its type (market, product, customer, technical, and similar), summarise it briefly, and state a clear objective.
 Make the objective specific and decision-oriented, like "determine which AI capabilities provide the greatest business value."
 A tight objective here keeps every source and finding that follows actually relevant.
 
@@ -32,14 +32,14 @@ Keeping findings separate from conclusions is what lets your Analysis section in
 
 Analysis is where your Findings actually turn into meaning: patterns, relationships, and implications for your decision.
 For each analysis, describe the observation, interpret what it means, link it to the findings that support it, and rate your confidence.
-Draw a real interpretation, connecting a pattern in customer behavior to what it means for adoption.
+Draw a real interpretation, connecting a pattern in customer behaviour to what it means for adoption.
 This is the step that turns evidence into something you can actually act on.
 
 ## 06. Actions Help
 
 Actions turns your analysis into specific next steps, so the research actually leads somewhere.
 For each action, describe what should happen, explain why it's recommended, set a priority, and track its status.
-Tie every action directly back to a reason drawn from the analysis, like prioritizing integrated AI features "because customers prefer familiar workflows."
+Tie every action directly back to a reason drawn from the analysis, like prioritising integrated AI features "because customers prefer familiar workflows."
 Actions like these are what turn research into change.
 
 ## 07. Research Summary Help

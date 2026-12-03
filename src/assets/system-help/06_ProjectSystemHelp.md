@@ -26,7 +26,7 @@ A clearly scoped project is what prevents quiet scope creep and mismatched expec
 Project Resources lists everything this project draws on: related Systems, documents, assets, or research that inform how it's carried out.
 For each resource, name it, classify its type, and describe how it actually supports the project.
 Don't just list resources: explain their role, like a Market Analysis "supporting location selection and expected demand."
-This keeps the project connected to your organization's existing knowledge, so it builds on what you already have.
+This keeps the project connected to your organisation's existing knowledge, so it builds on what you already have.
 
 ## 05. Deliverables Help
 

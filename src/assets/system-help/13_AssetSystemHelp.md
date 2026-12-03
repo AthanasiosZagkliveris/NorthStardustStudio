@@ -25,5 +25,5 @@ Keeping this current is what prevents assets from quietly becoming outdated.
 
 The Assets Summary gives a quick, high-level view of your whole asset inventory, without needing to read every individual record.
 List your key assets, note which are currently active, flag update priorities, add one Key Takeaway, and set your next review date.
-Make the Key Takeaway a real point, such as centralizing assets improving consistency and speed.
+Make the Key Takeaway a real point, such as centralising assets improving consistency and speed.
 This is the section to check first when deciding where maintenance attention should go next.

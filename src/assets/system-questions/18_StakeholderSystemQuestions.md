@@ -19,7 +19,7 @@ System Scope: Defines how relationships with stakeholders are identified, manage
 
 - Document the stakeholder.
 - Document the expectations.
-- Document the organizational commitment.
+- Document the organisational commitment.
 
 ## 4. Stakeholder Engagement
 

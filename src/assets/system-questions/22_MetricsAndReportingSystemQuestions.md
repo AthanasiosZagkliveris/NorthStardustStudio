@@ -1,7 +1,7 @@
 System Number: 22
 System Name: Analytics System
 Capability: Performance
-System Scope: Defines how organizational performance is measured, monitored, analyzed, and reported.
+System Scope: Defines how organisational performance is measured, monitored, analysed, and reported.
 
 ## 1. Performance Areas
 

@@ -1,19 +1,19 @@
 System Number: 15
 System Name: Governance System
 Capability: Organisation
-System Scope: Defines how authority, decision-making, policies, accountability, and organizational oversight are established.
+System Scope: Defines how authority, decision-making, policies, accountability, and organisational oversight are established.
 
 ## 1. Governance Framework
 
 - Document the governance principles.
-- Document the organizational responsibilities.
+- Document the organisational responsibilities.
 - Document the decision authority.
 - Document the accountability structure.
 - Document the governance objectives.
 
 ## 2. Policies & Standards
 
-- Document the organizational policies.
+- Document the organisational policies.
 - Document the internal standards.
 - Document the code of conduct.
 - Document the ethical principles.

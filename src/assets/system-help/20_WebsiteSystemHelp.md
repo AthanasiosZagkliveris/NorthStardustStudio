@@ -9,7 +9,7 @@ Getting this right first is what keeps every later section, architecture, pages,
 
 ## 02. Content Architecture Help
 
-Content Architecture defines how information is organized across your website, so visitors can actually find what they're looking for.
+Content Architecture defines how information is organised across your website, so visitors can actually find what they're looking for.
 List your main sections, describe how visitors navigate between them, and map out the page hierarchy.
 Keep navigation consistent across a large, multi-site ecosystem, using the same primary structure everywhere.
 Getting this right is what keeps a growing website easy to use and find your way around.
@@ -19,12 +19,12 @@ Getting this right is what keeps a growing website easy to use and find your way
 Website Pages is your complete inventory of every page the site needs, with its purpose and what goes on it.
 For each page, record its name, purpose, key content, and status (planned, in development, published, archived).
 Tie every page to a specific job (the Careers page, for instance, exists for "recruitment" with "open positions and culture" as its content).
-This inventory is what keeps development organized as the site grows past just a handful of pages.
+This inventory is what keeps development organised as the site grows past just a handful of pages.
 
-## 04. Search Engine Optimization Plan Help
+## 04. Search Engine Optimisation Plan Help
 
 The SEO Plan defines how people will actually find your website through search.
-Identify your target keywords, then cover both content optimization (titles, meta descriptions, headings, internal links) and technical optimization (sitemaps, mobile performance, structured data).
+Identify your target keywords, then cover both content optimisation (titles, meta descriptions, headings, internal links) and technical optimisation (sitemaps, mobile performance, structured data).
 Tie each practice to a specific outcome, such as image alt text existing to "improve accessibility and search indexing," not just a checkbox to complete.
 Covering both content and technical sides is what actually moves your search visibility.
 
@@ -39,5 +39,5 @@ This is what turns your website from something you launched into something you a
 
 The Website Roadmap lays out how your website will develop over time, phase by phase, beyond the initial launch.
 For each phase, define the time period, its focus, and the deliverables expected by the end of it.
-Move logically from foundational pages, to content expansion, to user experience improvements, to ongoing optimization, with each phase building on the last.
-This is what keeps website development purposeful and prioritized.
+Move logically from foundational pages, to content expansion, to user experience improvements, to ongoing optimisation, with each phase building on the last.
+This is what keeps website development purposeful and prioritised.

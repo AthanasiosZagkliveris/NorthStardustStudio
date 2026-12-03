@@ -1,7 +1,7 @@
 System Number: 2
 System Name: Brand System
 Capability: Foundation
-System Scope: Defines how the organization expresses its identity consistently across every audience, channel, and experience.
+System Scope: Defines how the organisation expresses its identity consistently across every audience, channel, and experience.
 Guiding Question: How do we look, sound and feel to others?
 
 ## 1. Ambassador

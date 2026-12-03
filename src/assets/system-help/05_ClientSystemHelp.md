@@ -3,7 +3,7 @@
 ## 01. Clients Help
 
 The Clients section is your master record of who you actually serve: one entry per client or client group.
-For each one, capture their name, type (individual, business, organization, and similar), a brief description, their primary contact, and current status (prospect, active, inactive, former).
+For each one, capture their name, type (individual, business, organisation, and similar), a brief description, their primary contact, and current status (prospect, active, inactive, former).
 Group similar clients together sensibly, treating "Marketplace Sellers" as one client type, if you serve many similar clients.
 This record is what every other section in this System (Requests, Services, Relationships) will reference by name.
 

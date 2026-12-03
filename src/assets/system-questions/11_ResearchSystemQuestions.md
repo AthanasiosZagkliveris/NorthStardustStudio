@@ -1,7 +1,7 @@
 System Number: 11
 System Name: Research System
 Capability: Information
-System Scope: Defines how information is gathered, evaluated, and applied to support informed organizational decisions.
+System Scope: Defines how information is gathered, evaluated, and applied to support informed organisational decisions.
 
 ## 1. Research Overview
 

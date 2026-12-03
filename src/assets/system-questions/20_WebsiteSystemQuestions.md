@@ -1,7 +1,7 @@
 System Number: 20
 System Name: Website System
 Capability: Communication
-System Scope: Defines how the organization's website communicates information, supports its objectives, and serves its audiences.
+System Scope: Defines how the organisation's website communicates information, supports its objectives, and serves its audiences.
 
 ## 1. Website Specification
 
@@ -14,17 +14,17 @@ System Scope: Defines how the organization's website communicates information, s
 
 - List the primary sections of the website.
 - Describe how visitors move through the website.
-- Describe how pages are organized.
+- Describe how pages are organised.
 
 ## 3. Website Pages
 
 - For each page, record page name, purpose, key content, and status.
 
-## 4. Search Engine Optimization Plan
+## 4. Search Engine Optimisation Plan
 
 - Identify important search terms relevant to the website.
-- Describe content optimization practices.
-- Identify technical optimization considerations.
+- Describe content optimisation practices.
+- Identify technical optimisation considerations.
 
 ## 5. Analytics Plan
 

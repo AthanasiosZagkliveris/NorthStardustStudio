@@ -1,7 +1,7 @@
 System Number: 24
 System Name: Improvement System
 Capability: Performance
-System Scope: Defines how organizational improvements are identified, prioritized, implemented, evaluated, and sustained.
+System Scope: Defines how organisational improvements are identified, prioritised, implemented, evaluated, and sustained.
 
 ## 1. Improvement Sources
 
@@ -15,7 +15,7 @@ System Scope: Defines how organizational improvements are identified, prioritize
 - Document the expected benefit.
 - Document the responsible role.
 
-## 3. Improvement Prioritization
+## 3. Improvement Prioritisation
 
 - Document the improvement.
 - Document the priority.

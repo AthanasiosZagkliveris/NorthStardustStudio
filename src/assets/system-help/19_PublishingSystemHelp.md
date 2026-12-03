@@ -25,7 +25,7 @@ This is what keeps publishing coordinated across teams, with a shared record eve
 
 The Article Template gives every piece of written content the same reliable structure, so readers know what to expect.
 Define what belongs in each section: title, introduction, main content, conclusion, and references if needed.
-Explain the purpose of each section along with its name: the conclusion, for instance, exists to "summarize key points and reinforce the message."
+Explain the purpose of each section along with its name: the conclusion, for instance, exists to "summarise key points and reinforce the message."
 A consistent structure like this is what makes your content easier to write, edit, and read.
 
 ## 05. Review Workflow Help

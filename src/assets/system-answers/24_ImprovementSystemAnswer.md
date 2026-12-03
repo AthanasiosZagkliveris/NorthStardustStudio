@@ -17,7 +17,7 @@
 - Column 4: Expected Benefit
 - Column 5: Responsible Role
 
-## 03. Improvement Prioritization
+## 03. Improvement Prioritisation
 
 **Structure:** Table
 
