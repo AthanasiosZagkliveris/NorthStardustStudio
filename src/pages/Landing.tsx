@@ -8,7 +8,9 @@ import TextBox from "../components/controls/TextBox.tsx";
 import { useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/shell/AppHeader";
-import UserPreferencesDialog from "../components/shell/UserPreferencesDialog";
+import TickField from "../components/controls/TickField.tsx";
+import { FirstVisitBody, FirstVisitTitle } from "../components/shell/FirstVisitCard.tsx";
+import { FIRST_VISIT_NEXT_EVENT } from "../services/WelcomeService.ts";
 
 import {
     OrganizationService,
@@ -17,10 +19,12 @@ import {
 } from "../services/OrganizationService";
 import { PreferencesService } from "../services/PreferencesService.ts";
 import { IndexedDbStorage } from "../services/IndexedDbStorage.ts";
-import { exampleToOpen, refreshExampleOrganizations } from "../services/ExampleOrganizations.ts";
+import { isExampleOrganization, keepExampleOrganizations, refreshExampleOrganizations } from "../services/ExampleOrganizations.ts";
 import { AppInstallService } from "../services/AppInstallService.ts";
 import { TermsService, TERMS_URL, PRIVACY_URL } from "../services/TermsService.ts";
-import { WelcomeService } from "../services/WelcomeService.ts";
+import { BetaQuestionnaireService } from "../services/BetaQuestionnaireService.ts";
+import { BETA_QUESTIONNAIRE_ON, EDITION } from "../data/edition.ts";
+import { WELCOME } from "../data/firstVisit.ts";
 import { openExternal } from "../components/references/HarvardReference.tsx";
 
 /** The user's name box's words, its placeholder and its accessible name: a plain message (owner, 2026-11-22 18:58 UTC+2: "The App User's name - should be a simple
@@ -41,12 +45,9 @@ export default function Landing() {
     const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
 
     // The App's single User Name (one per App, not per
-    // Organization) -- freely editable at any time; only the
-    // very first time it goes from empty to non-empty does
-    // committing it also open the first-run Preferences popup
-    // (see `commitUserName`).
+    // Organization) -- freely editable at any time. (The first-run Preferences pop-up it once opened is gone: Interface 12, section 9; owner,
+    // 2026-12-02 18:01 UTC+2: "remove the whole message". Dates stay day first until changed in a Calendar's funnel.)
     const [userName, setUserName] = useState(() => PreferencesService.getUserName());
-    const [preferencesOpen, setPreferencesOpen] = useState(false);
 
     function commitUserName() {
 
@@ -56,13 +57,7 @@ export default function Landing() {
             return;
         }
 
-        const hadNameAlready = PreferencesService.getUserName().trim().length > 0;
-
         PreferencesService.setUserName(trimmed);
-
-        if (!hadNameAlready) {
-            setPreferencesOpen(true);
-        }
 
     }
 
@@ -99,38 +94,18 @@ export default function Landing() {
         OrganizationService.setSelected(selected);
         setSelectedId(selected);
 
-    }, []);
-
-    // The welcome, once on a device, after the Terms (PR 206; Interface 12 replaces it; WelcomeService). Seen as soon as it closes, by either button or Escape.
-    const [welcomeOpen, setWelcomeOpen] = useState(() => !TermsService.mustAsk() && WelcomeService.mustShow("welcome"));
-
-    function closeWelcome() {
-        WelcomeService.markSeen("welcome");
-        setWelcomeOpen(false);
-    }
-
-    /** "Open an example": the first example, added when this device has none, opened at its Capabilities. */
-    async function openExample() {
-        closeWelcome();
-        const id = await exampleToOpen();
-        if (id) {
-            setOrganizations(OrganizationService.list());
-            openOrganization(id);
+        // (THE EXAMPLES, always there and fresh at each start, in the web and store version: Interface 12, section 7.)
+        let live = true;
+        if (EDITION === "foundation") {
+            void keepExampleOrganizations().then(changed => {
+                if (live && changed) {
+                    setOrganizations(OrganizationService.list());
+                }
+            });
         }
-    }
+        return () => { live = false; };
 
-    /** "Start my business": the selected Organisation's name box (the one the app made on the first visit), its words selected to be typed over. */
-    function startMyBusiness() {
-        closeWelcome();
-        // (After the dialog has gone and the focus has gone back to where it was: confirmationFocus.)
-        window.setTimeout(() => {
-            const rows = [...document.querySelectorAll<HTMLElement>(".organization-row")];
-            const row = rows.find(candidate => candidate.classList.contains("organization-row-selected")) ?? rows[0];
-            const box = row?.querySelector<HTMLInputElement>(".organization-name-input");
-            box?.focus();
-            box?.select();
-        }, 0);
-    }
+    }, []);
 
     // Escape closes whichever popup is open here (Landing is the
     // root page -- there's no "Back" destination to fall through
@@ -141,16 +116,6 @@ export default function Landing() {
         function handleKeyDown(event: KeyboardEvent) {
 
             if (event.key !== "Escape") {
-                return;
-            }
-
-            if (welcomeOpen) {
-                closeWelcome();
-                return;
-            }
-
-            if (preferencesOpen) {
-                setPreferencesOpen(false);
                 return;
             }
 
@@ -165,7 +130,7 @@ export default function Landing() {
         return () => window.removeEventListener("keydown", handleKeyDown);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [preferencesOpen, pendingRemoveId, welcomeOpen]);
+    }, [pendingRemoveId]);
 
     function addOrganization() {
 
@@ -194,8 +159,19 @@ export default function Landing() {
         return () => { live = false; };
     }, []);
 
-    // The Terms of Use, agreed once on a device (TermsService; the user guide, section 2).
+    // THE WELCOME, which holds the Terms of Use, agreed once on a device (Interface 12, section 3; TermsService): its one tick, then Continue.
     const [termsOpen, setTermsOpen] = useState(() => TermsService.mustAsk());
+    const [termsTicked, setTermsTicked] = useState(false);
+
+    /** Continue: the agreement, then the beginning questionnaire (the Beta) and the invitation to the tour. */
+    function agreeAndContinue() {
+        TermsService.agree();
+        setTermsOpen(false);
+        if (BETA_QUESTIONNAIRE_ON) {
+            BetaQuestionnaireService.reach("beginning");
+        }
+        window.dispatchEvent(new Event(FIRST_VISIT_NEXT_EVENT));
+    }
 
     // Install and a new version (AppInstallService; the user guide, section 2, items 6 and 7).
     const app = useSyncExternalStore(AppInstallService.subscribe, AppInstallService.state);
@@ -336,6 +312,9 @@ export default function Landing() {
 
     }
 
+    /** An example is kept inside the app: no Export, no x (Interface 12, section 7). */
+    const selectedIsExample = EDITION === "foundation" && isExampleOrganization(selectedId ?? undefined, organizations.find(organization => organization.id === selectedId)?.name);
+
     /** An Organisation's arrow: it is selected, and its Capabilities open. */
     function openOrganization(id: string) {
 
@@ -436,10 +415,12 @@ export default function Landing() {
 
                         {/* (THE X INSIDE THE CELL (owner, 2026-11-23 16:19 UTC+2: "Instead of having the x (delete) buttons out next to the organisation's cells, place
                             them in, and use the proper x button"): the in-cell x, frameless, at the cell's right end, as a Journey subchannel's line has it.) */}
-                        <CellRemoveButton
-                            className="organization-cell-remove"
-                            aria-label={`Remove ${organization.name || "organization"}`}
-                            onClick={(event) => { event.stopPropagation(); requestRemoveOrganization(organization.id); }} />
+                        {!(EDITION === "foundation" && isExampleOrganization(organization.id, organization.name)) && (
+                            <CellRemoveButton
+                                className="organization-cell-remove"
+                                aria-label={`Remove ${organization.name || "organization"}`}
+                                onClick={(event) => { event.stopPropagation(); requestRemoveOrganization(organization.id); }} />
+                        )}
 
                     </PressRow>
 
@@ -472,8 +453,8 @@ export default function Landing() {
             {/* (Export before Import: keep a copy first, then bring one in; owner, 2026-11-22 20:41 UTC+2: "Swap export with import, as it seems more logical order".) */}
             <AddButton
                 aria-label="Export Organisation"
-                disabled={!selectedId}
-                title={selectedId ? undefined : "Select an Organisation to export"}
+                disabled={!selectedId || selectedIsExample}
+                title={selectedIsExample ? "An example stays inside TILES" : selectedId ? undefined : "Select an Organisation to export"}
                 onClick={exportOrganization}>
                 <svg className="organization-action-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12V3M6.5 6.5 10 3l3.5 3.5M4 13v3h12v-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <span className="organization-action-word">Export</span>
@@ -566,83 +547,38 @@ export default function Landing() {
 
       </section>
 
-      {/* THE TERMS, AGREED ONCE (Research 11, section 3, change 2; owner, 2026-11-27 20:41 UTC+2: "Adjust the message to follow and use the apps standarts and
-          components!"): the app's P6 confirmation (Interface 7: a question and two buttons, role alertdialog, closed only by a button), the remove dialog's parts:
-          its title, its question with the two pages as text links, "Read Terms" (secondary) and "I agree" (primary). Pressing "I agree" is the agreement. */}
+      {/* THE WELCOME (Interface 12, sections 3 and 8; owner, 2026-12-03 04:49 UTC+2: "The first 2 cards could be combined to a single one"): what TILES is, then
+          the Terms of Use and the Privacy Policy as one tick in a band of its own, then Continue, which works once the box is ticked; ticking and Continue are the
+          agreement. The app's P6 message (Interface 7), closed only by Continue, in the first visit's card parts. */}
       {termsOpen && (
 
         <div className="confirmation-overlay">
 
-            <div className="confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="terms-title" aria-describedby="terms-question">
+            <div className="confirmation-dialog first-visit-card first-visit-message" role="alertdialog" aria-modal="true" aria-labelledby="terms-title" aria-describedby="terms-question">
 
-                <h2 id="terms-title" className="confirmation-title">
-                    Welcome to TILES
-                </h2>
+                <FirstVisitTitle id="terms-title">{WELCOME.title}</FirstVisitTitle>
 
-                <p id="terms-question" className="confirmation-question">
-                    TILES is free during the Beta. To continue, confirm that you are 18 or over and agree to the{" "}
-                    <TextLink as="a" href={TERMS_URL} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(TERMS_URL); }}>Terms of Use</TextLink>
-                    {" "}and the{" "}
-                    <TextLink as="a" href={PRIVACY_URL} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(PRIVACY_URL); }}>Privacy Policy</TextLink>.
-                </p>
-
-                <div className="confirmation-actions">
-
-                    <AddButton look="confirmation-button secondary"
-                        onClick={() => openExternal(TERMS_URL)}>
-                        Read Terms
-                    </AddButton>
-
-                    <AddButton look="confirmation-button primary"
-                        autoFocus
-                        onClick={() => { TermsService.agree(); setTermsOpen(false); setWelcomeOpen(WelcomeService.mustShow("welcome")); }}>
-                        I agree
-                    </AddButton>
-
+                <div id="terms-question">
+                    <FirstVisitBody says={WELCOME.says} />
                 </div>
 
-            </div>
+                <div className="first-visit-agreement">
+                    <TickField checked={termsTicked} onChange={(event) => setTermsTicked(event.currentTarget.checked)}>
+                        <span className="first-visit-agreement-words">
+                            I agree to the{" "}
+                            <TextLink as="a" href={TERMS_URL} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(TERMS_URL); }}>Terms of Use</TextLink>
+                            {" "}and the{" "}
+                            <TextLink as="a" href={PRIVACY_URL} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(PRIVACY_URL); }}>Privacy Policy</TextLink>.
+                        </span>
+                    </TickField>
+                </div>
 
-        </div>
-
-      )}
-
-      {/* THE WELCOME (PR 206, to be replaced by Interface 12; owner, 2026-12-02 13:38 UTC+2: "update all the documents and code"; its wording proposed, waiting for the owner): the
-          app's P6 confirmation, as the Terms message before it -- its title, three short lines, "Open an example" (secondary) and "Start my business" (primary).
-          Escape closes it too; seen once on the device. */}
-      {welcomeOpen && (
-
-        <div className="confirmation-overlay">
-
-            <div className="confirmation-dialog welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-
-                <h2 id="welcome-title" className="confirmation-title">
-                    How TILES works
-                </h2>
-
-                <p className="confirmation-question">
-                    You answer questions about your business, one step at a time, and TILES turns your answers into your plan.
-                </p>
-
-                <p className="confirmation-question">
-                    An example shows a finished plan, ready to explore.
-                </p>
-
-                <p className="confirmation-question">
-                    Each <strong>i</strong> explains its question. Your work saves as you go, on this device.
-                </p>
-
-                <div className="confirmation-actions">
-
-                    <AddButton look="confirmation-button secondary"
-                        onClick={() => { void openExample(); }}>
-                        Open an example
-                    </AddButton>
+                <div className="confirmation-actions first-visit-actions">
 
                     <AddButton look="confirmation-button primary"
-                        autoFocus
-                        onClick={startMyBusiness}>
-                        Start my business
+                        disabled={!termsTicked}
+                        onClick={agreeAndContinue}>
+                        Continue
                     </AddButton>
 
                 </div>
@@ -687,11 +623,6 @@ export default function Landing() {
         </div>
 
       )}
-
-      <UserPreferencesDialog
-          open={preferencesOpen}
-          onClose={() => setPreferencesOpen(false)}
-      />
 
     </main>
   );

@@ -14,6 +14,52 @@ async function examples(): Promise<{ id: string; name: string; document: unknown
     });
 }
 
+/** The examples' own ids and names (src/data/examples; checked against the files by ExampleOrganizations.test.ts). */
+export const EXAMPLE_ORGANIZATIONS: readonly { id: string; name: string }[] = [
+    { id: "org-muighrqr-dai8lf", name: "Lumen & Loom Studio" },
+    { id: "org-quillfield-0001", name: "Quillfield Automation" }
+];
+
+/**
+ * Whether an Organisation is one of the examples (Interface 12, section 7): by its id, or a copy by its name. An example is kept inside the app: it has no x, no
+ * Export and no downloads, and it is back to its original the next time TILES opens.
+ */
+export function isExampleOrganization(id?: string, name?: string): boolean {
+    return EXAMPLE_ORGANIZATIONS.some(example => example.id === id || (name !== undefined && example.name === name.trim()));
+}
+
+/**
+ * THE EXAMPLES, ALWAYS THERE AND FRESH AT EACH START (Interface 12, section 7; owner, 2026-12-02 17:53 UTC+2: "The examples are part of the app, the user could
+ * edit them while he is using the app, but he cannot download them or save the changes"): each example missing from this device is added, after the founder's
+ * own Organisations, and each one there is put back to its original. Returns whether the list changed.
+ */
+export function keepExampleOrganizations(): Promise<boolean> {
+    // (Once for each start of the app: a second call -- the screen shown again, or drawn twice -- shares the first one's work, so no example is added twice.)
+    kept ??= keepOnce();
+    return kept;
+}
+
+let kept: Promise<boolean> | null = null;
+
+/** Forgets that the examples were kept (tests). */
+export function resetKeptExamples(): void {
+    kept = null;
+}
+
+async function keepOnce(): Promise<boolean> {
+    const files = await examples();
+    const saved = OrganizationService.list();
+    let added = false;
+    for (const example of files) {
+        if (!saved.some(entry => entry.id === example.id || entry.name.trim() === example.name.trim())) {
+            OrganizationService.importDocument(JSON.parse(JSON.stringify(example.document)));
+            added = true;
+        }
+    }
+    const refreshed = await refreshExampleOrganizations();
+    return added || refreshed.length > 0;
+}
+
 /** Replaces the saved copy of each example that exists; returns the ids it refreshed. */
 export async function refreshExampleOrganizations(): Promise<string[]> {
 
@@ -35,28 +81,5 @@ export async function refreshExampleOrganizations(): Promise<string[]> {
     OrganizationService.flushPendingWrites();
 
     return refreshed;
-
-}
-
-/**
- * The example the welcome's "Open an example" opens (PR 206): the first example already saved (by its id, or an imported copy by its name);
- * otherwise the first example is added as a new Organisation, as an import adds one. Returns its id, or null when it cannot be added.
- */
-export async function exampleToOpen(): Promise<string | null> {
-
-    const saved = OrganizationService.list();
-    const all = await examples();
-
-    for (const example of all) {
-        const copy = saved.find(entry => entry.id === example.id) ?? saved.find(entry => entry.name.trim() === example.name.trim());
-        if (copy) {
-            return copy.id;
-        }
-    }
-
-    const added = all.length ? OrganizationService.importDocument(JSON.parse(JSON.stringify(all[0].document))) : null;
-    OrganizationService.flushPendingWrites();
-
-    return added?.id ?? null;
 
 }

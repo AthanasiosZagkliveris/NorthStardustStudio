@@ -408,7 +408,6 @@
     font: inherit;
     font-size: var(--font-body);
     font-weight: 600;
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     color: var(--text-default);
 
@@ -424,38 +423,6 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow-color) 18%, transparent);
 }
 
-/* ==========================================================
-   First-run Preferences dialog (UserPreferencesDialog.tsx) --
-   reuses the shared `.confirmation-overlay`/`.confirmation-dialog`
-   look (system-confirmation.css), these rules only add the
-   Preferences-specific bits inside it.
-========================================================== */
-
-.user-preferences-dialog {
-
-    text-align: left;
-}
-
-.user-preferences-field {
-
-    display: flex;
-    flex-direction: column;
-
-    gap: var(--gap-8);
-
-    margin: 18px 0 4px;
-}
-
-.user-preferences-label {
-
-    font-size: var(--font-small);
-    font-weight: 700;
-
-    text-transform: uppercase;
-    letter-spacing: .4px;
-
-    color: var(--text-faint);
-}
 /* The Organization titles on the landing page. 5% tracking, the
    same every bold title in the app carries -- bold sets tighter
    than regular at the same size, and these are what a reader
@@ -468,8 +435,7 @@
 
 /* Bold labels on the landing page, brought up to the app's 5%
    floor for bold text from the 0.4px (~3%) they carried. */
-.user-name-input,
-.user-preferences-label {
+.user-name-input {
 
     letter-spacing: 0.05em;
 

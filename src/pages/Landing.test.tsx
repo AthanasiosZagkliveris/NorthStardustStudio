@@ -3,8 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import Landing from "./Landing";
-import { WelcomeService } from "../services/WelcomeService";
-import { OrganizationService } from "../services/OrganizationService";
+import { TermsService } from "../services/TermsService";
 
 afterEach(() => {
     cleanup();
@@ -162,59 +161,34 @@ describe("Landing storage warning", () => {
 
 });
 
-describe("Landing welcome (PR 206; Interface 12 replaces it)", () => {
-
-    function renderWelcome() {
-        vi.spyOn(WelcomeService, "mustShow").mockImplementation(what => !WelcomeService.seen(what));
-        function Where() {
-            return <span data-testid="where">{useLocation().pathname}</span>;
-        }
-        render(
-            <MemoryRouter initialEntries={["/"]}>
-                <Routes>
-                    <Route path="/" element={<Landing />} />
-                    <Route path="/assistant" element={<Where />} />
-                </Routes>
-            </MemoryRouter>
-        );
-    }
+describe("Landing welcome (Interface 12, section 3)", () => {
 
     afterEach(() => vi.restoreAllMocks());
 
-    it("shows once: its title, three lines and two buttons; Start my business selects the Organisation's name box", async () => {
+    it("holds the Terms in one tick, and Continue works once it is ticked", () => {
 
-        renderWelcome();
+        vi.spyOn(TermsService, "mustAsk").mockImplementation(() => !TermsService.agreed());
+        render(<MemoryRouter><Landing /></MemoryRouter>);
 
-        const dialog = screen.getByRole("dialog", { name: "How TILES works" });
-        expect(dialog.querySelectorAll(".confirmation-question")).toHaveLength(3);
-        expect([...dialog.querySelectorAll("button")].map(button => button.textContent)).toEqual(["Open an example", "Start my business"]);
-
-        fireEvent.click(screen.getByRole("button", { name: "Start my business" }));
-        expect(screen.queryByRole("dialog", { name: "How TILES works" })).toBeNull();
-        await waitFor(() => expect(document.activeElement?.classList.contains("organization-name-input")).toBe(true));
-        expect(WelcomeService.seen("welcome")).toBe(true);
-
-        cleanup();
-        renderWelcome();
-        expect(screen.queryByRole("dialog", { name: "How TILES works" })).toBeNull();
+        const dialog = screen.getByRole("alertdialog", { name: "Welcome to TILES" });
+        const go = screen.getByRole("button", { name: "Continue" }) as HTMLButtonElement;
+        expect([...dialog.querySelectorAll("button")].map(button => button.textContent)).toEqual(["Continue"]);
+        expect(go.disabled).toBe(true);
+        fireEvent.click(dialog.querySelector("input[type=checkbox]")!);
+        expect(go.disabled).toBe(false);
+        fireEvent.click(go);
+        expect(screen.queryByRole("alertdialog", { name: "Welcome to TILES" })).toBeNull();
+        expect(TermsService.agreed()).toBe(true);
 
     });
 
-    it("closes with Escape", () => {
+    it("opens no pop-up when the name is first typed", () => {
 
-        renderWelcome();
-        fireEvent.keyDown(window, { key: "Escape" });
-        expect(screen.queryByRole("dialog", { name: "How TILES works" })).toBeNull();
-        expect(WelcomeService.seen("welcome")).toBe(true);
-
-    });
-
-    it("opens an example with Open an example, adding it when the device has none", async () => {
-
-        renderWelcome();
-        fireEvent.click(screen.getByRole("button", { name: "Open an example" }));
-        expect((await screen.findByTestId("where")).textContent).toBe("/assistant");
-        expect(OrganizationService.list().some(organization => organization.name === "Lumen & Loom Studio")).toBe(true);
+        render(<MemoryRouter><Landing /></MemoryRouter>);
+        const box = screen.getByRole("textbox", { name: "Your name" });
+        fireEvent.change(box, { target: { value: "Alex" } });
+        fireEvent.blur(box);
+        expect(document.querySelector(".confirmation-overlay")).toBeNull();
 
     });
 

@@ -14,7 +14,6 @@ import { DialogHeading } from "../components/interview/tiles/SectionTiles";
 import { setTilesPage, setTilesPageWidth, widestPage } from "../components/interview/tiles/SectionTileGeometry";
 import { PHONE_QUERY } from "../hooks/useVerticalLayout";
 import BusinessDocumentsView from "../components/workbook/BusinessDocumentsView";
-import BetaQuestionnaire from "../components/workbook/BetaQuestionnaire";
 import { BETA_QUESTIONNAIRE_ON } from "../data/edition";
 import { workHue } from "../framework/engine/WorkColours";
 import ResponsibilityFilter, { FilterInline } from "../components/interview/fields/ResponsibilityFilter";
@@ -29,6 +28,10 @@ import { OrganizationService } from "../services/OrganizationService";
 import { APP_GUIDE, FUTURE_FEATURES, SPECS_AND_LIMITATIONS, type HandbookPart } from "../data/handbook";
 import { organizationReview } from "../services/ReviewService";
 import { WelcomeService } from "../services/WelcomeService.ts";
+import { BetaQuestionnaireService } from "../services/BetaQuestionnaireService.ts";
+import { foundationCompleted } from "../services/ProgressService.ts";
+import { FIRST_VISIT_REPLAY_EVENT } from "../services/WelcomeService.ts";
+import type { SystemPart } from "../data/betaQuestionnaire.ts";
 import { EDITION } from "../data/edition";
 import TextLink from "../components/interview/fields/TextLink.tsx";
 
@@ -45,9 +48,12 @@ type WorkbookTab = NonNullable<WorkbookState["tab"]>;
 /** The Workbook's colour: the work done in it is reviewing (WorkColours.ts; docs/design/foundation/01-current-design.md, part I). */
 const WORKBOOK_HUE = workHue("review");
 
-const TAB_LABELS: Record<WorkbookTab, string> = { "card-notes": "Card Notes", review: "Review", glossary: "Glossary", references: "References", documents: "Business Documents", "financial-documents": "Financial Documents", beta: "Beta Questionnaire", guide: "App Guide", specs: "Specs & Limitations", future: "Future Features" };
+const TAB_LABELS: Record<WorkbookTab, string> = { "card-notes": "Card Notes", review: "Review", glossary: "Glossary", references: "References", documents: "Business Documents", "financial-documents": "Financial Documents", guide: "App Guide", specs: "Specs & Limitations", future: "Future Features", waiting: "Questions waiting" };
 
 /** The Handbook's own sections (src/data/handbook.ts): written to the app's user. */
+/** Each waiting part by its pop-up's title. */
+const WAITING_NAMES: Record<string, string> = { beginning: "Before you start", identity: "Identity is complete", brand: "Brand is complete", business: "Business is complete", strategy: "Strategy is complete", end: "About your time with TILES" };
+
 const HANDBOOK_TEXT: Partial<Record<WorkbookTab, readonly HandbookPart[]>> = { guide: APP_GUIDE, specs: SPECS_AND_LIMITATIONS, future: FUTURE_FEATURES };
 
 /** A section of the Handbook's own text: its parts, each a heading over its paragraphs and lists. */
@@ -60,9 +66,9 @@ function HandbookText({ parts, label }: { parts: readonly HandbookPart[]; label:
                     <h3 className="handbook-heading">{part.heading}</h3>
                     {part.blocks.map((block, at) => "text" in block
                         ? <p key={at} className="handbook-text">{block.text}</p>
-                        : "welcome" in block
-                            // (The welcome shows on the Organisations screen once it is forgotten (WelcomeService); only the web and store version has it.)
-                            ? EDITION !== "foundation" ? null : <p key={at} className="handbook-text"><TextLink onClick={() => { WelcomeService.forget("welcome"); navigate("/"); }}>{block.welcome}</TextLink></p>
+                        : "tour" in block
+                            // (Both tours play again from the Organisations screen (FirstVisitTour); only the web and store version has them.)
+                            ? EDITION !== "foundation" ? null : <p key={at} className="handbook-text"><TextLink onClick={() => { window.dispatchEvent(new Event(FIRST_VISIT_REPLAY_EVENT)); navigate("/"); }}>{block.tour}</TextLink></p>
                             : <ul key={at} className="handbook-points">{block.points.map(point => <li key={point}>{point}</li>)}</ul>)}
                 </div>
             ))}
@@ -122,8 +128,12 @@ export default function Workbook() {
     // Reading): the Business Documents (the body), the Review (what to look at again), the References, the Glossary, and the Card Notes (the working notes,
     // an appendix).
     // (THE TOTAL REVIEW IN THE HANDBOOK (owner, 2026-11-22 20:35 UTC+2: "Create a total review"): every Organisation's review, after the app's own sections.)
-    const tabs = useMemo(() => (landing ? ["guide", "specs", "future", "review", "glossary", "references"] as const : ["documents", "financial-documents", ...(BETA_QUESTIONNAIRE_ON ? ["beta"] as const : []), "review", "glossary", "card-notes"] as const)
-        .map(id => ({ id: id as WorkbookTab, label: TAB_LABELS[id] })), [landing]);
+    // (THE DOCUMENTS DURING THE BETA (Research 8, section 3; owner, 2026-12-02 01:20 UTC+2): hidden until the Organisation has completed all four Systems.)
+    const documentsShown = useMemo(() => !organizationId || !BETA_QUESTIONNAIRE_ON || BetaQuestionnaireService.documentsShown(foundationCompleted(organizationId) as SystemPart[]), [organizationId]);
+    const tabs = useMemo(() => ([...(landing ? ["guide", "specs", "future", "review", "glossary", "references"] as const : documentsShown ? ["documents", "financial-documents", "review", "glossary", "card-notes"] as const : ["review", "glossary", "card-notes"] as const)] as WorkbookTab[])
+        // (QUESTIONS WAITING (Research 8, section 2): a pop-up closed without Save waits here, in the Handbook, one line for it, until it is saved.)
+        .concat(BetaQuestionnaireService.waiting().length > 0 ? ["waiting"] : [])
+        .map(id => ({ id: id as WorkbookTab, label: TAB_LABELS[id] })), [landing, documentsShown]);
     const first = (wanted?: WorkbookTab): WorkbookTab => wanted && tabs.some(entry => entry.id === wanted) ? wanted : tabs[0].id;
     const [tab, setTab] = useState<WorkbookTab>(() => first(state.tab));
 
@@ -389,6 +399,16 @@ export default function Workbook() {
 
                 {tab === "card-notes" && <WorkbookCardNotes />}
 
+                {tab === "waiting" && (
+                    <section className="glossary-section handbook-section" aria-label="Questions waiting">
+                        <div className="handbook-part">
+                            {BetaQuestionnaireService.waiting().map(part => (
+                                <p key={part} className="handbook-text"><TextLink onClick={() => BetaQuestionnaireService.open(part)}>{WAITING_NAMES[part]}</TextLink></p>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
                 {HANDBOOK_TEXT[tab] && <HandbookText parts={HANDBOOK_TEXT[tab]!} label={TAB_LABELS[tab]} />}
 
                 {tab === "review" && organisationFunnel && (
@@ -465,7 +485,6 @@ export default function Workbook() {
                 )}
                 {tab === "documents" && organizationId && <BusinessDocumentsView organizationId={organizationId} />}
                 {tab === "financial-documents" && organizationId && <BusinessDocumentsView key={state.document ?? "financial"} organizationId={organizationId} group="financial" start={state.document} />}
-                {tab === "beta" && <BetaQuestionnaire onDocuments={() => show("documents")} />}
 
                 </div>
                 </div>

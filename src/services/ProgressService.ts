@@ -197,3 +197,15 @@ export function systemProgress(organizationId: string, system: FrameworkSystem):
     return pages ? systemStatus(pages.map(page => page.status)) : null;
 
 }
+
+/**
+ * The Foundation Systems an Organisation has completed (every page defined), by id: what the Beta questionnaire's Systems pop-ups and the documents wait for
+ * (Research 8, sections 1 and 3).
+ */
+export function foundationCompleted(organizationId: string): string[] {
+
+    return systems
+        .filter(system => system.capability === "foundation" && systemProgress(organizationId, system) === "defined")
+        .map(system => system.id);
+
+}

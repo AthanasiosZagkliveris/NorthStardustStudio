@@ -1,165 +1,265 @@
 /*
-    THE BETA QUESTIONNAIRE (Research 8; its base: section 8). Every question is one entry of this list: the screen, the
-    checks of what is answered and the sending are made from it, so changing, adding or removing a question is changing this
-    file (owner, 2026-11-27 21:45 UTC+2: "Beta questionnaire will change, but you can start and build a base").
+    THE BETA QUESTIONNAIRE, VERSION 2 (Research 8, approved by the owner on 2026-12-02 01:38 UTC+2). Every question is one entry of this list: the pop-ups, the
+    checks of what is answered and the sending are made from it, so changing, adding or removing a question is changing this file.
 
-    A question's number is permanent (as the question codes): a question taken out leaves its number unused. The version goes
-    with the answers when they are sent, so answers to a changed questionnaire are never mixed with older ones.
+    Three parts (Research 8, section 1): the beginning, once on the device; each System, once, when its pages are all defined; and the end, once all four
+    Systems are complete. A question's number (#, 1 to 27) and its code (B1, ID1, E9) are permanent; the version goes with every part sent, so answers to a
+    changed questionnaire are never mixed with older ones.
 */
 
 /** Raise it whenever a question, its words or its options change. */
-export const BETA_QUESTIONNAIRE_VERSION = 1;
+export const BETA_QUESTIONNAIRE_VERSION = 2;
 
-/** The kinds of question, each drawn with one of the app's existing controls (Research 8, section 8.1). */
-type BetaQuestionKind =
-    | "consent"   // a tick (TickField)
+/** The parts, each its own pop-up and each sent on its own. */
+export type BetaPart = "beginning" | "identity" | "brand" | "business" | "strategy" | "end";
+
+/** The four Systems, in the app's order (their ids, data/systems.ts). */
+export const SYSTEM_PARTS = ["identity", "brand", "business", "strategy"] as const;
+export type SystemPart = typeof SYSTEM_PARTS[number];
+
+/** The kinds of question, each drawn with one of the app's own controls (Research 8, section 8.1). */
+export type BetaQuestionKind =
+    | "consent"   // a tick (TickField); B5 opens its email box
     | "single"    // one choice (FittingRadioChoice)
-    | "multi"     // ticks, up to `max` (TickField)
-    | "country"   // the app's country list (OptionPicker)
-    | "scale"     // a rating from `from` to `to` (RatingScale)
-    | "sus"       // the ten System Usability Scale statements (RatingScaleGroup)
-    | "text";     // a short answer (TextField)
+    | "multi"     // ticks, up to `max` (TickField), kept in the order ticked
+    | "appsUsed"  // ticks of known apps, and Other as one row of three cells (B2.1)
+    | "scale"     // a rating 1 to 5 (RatingScale)
+    | "group"     // several rows rated 1 to 5 (RatingScaleGroup)
+    | "slider";   // one amount a month (BetaSlider, E9)
 
-/** When a question is asked: always, once for each System the founder used, or once a document was opened. */
-type BetaQuestionWhen = "always" | "per-system" | "documents-opened";
+/** What the founder's answers and plan make known when a part opens: the documents and tools they opened (E1, E3). */
+export interface BetaContext {
+    documentsOpened: string[];
+    toolsUsed: string[];
+}
 
 export interface BetaQuestion {
+    /** # in Research 8: the order asked, 1 to 27. */
     number: number;
+    /** No. in Research 8: B1, ID1, BU5, E9. */
+    code: string;
+    part: BetaPart;
     words: string;
     kind: BetaQuestionKind;
     options?: string[];
     /** For "multi": the most ticks. */
     max?: number;
-    /** For "scale": the range and the words at each end. */
-    from?: number;
-    to?: number;
+    /** For "group": its rows, fixed or from what the founder opened. */
+    rows?: string[];
+    rowsFrom?: "documents" | "tools";
+    /** For "scale" and "group": what 1 and 5 mean (said in the "i"). */
     lowWords?: string;
     highWords?: string;
-    when?: BetaQuestionWhen;
-    /** Every question must be answered (owner, 2026-11-27), except where consent must stay a free choice (GDPR). */
+    /** The heading band it starts, at the end (Research 8, "The end"). */
+    heading?: string;
+    /** Its "i" (Research 8, section 4). */
+    info: string[];
+    /** Shown only after an earlier answer (B2.1, E8, E9). */
+    showIf?: (answers: Readonly<Record<string, BetaAnswer>>) => boolean;
+    /** Every question must be answered, except where consent must stay a free choice (B5; GDPR). */
     optional?: boolean;
-    /** For question 2: the email box it opens when ticked. */
+    /** B5: the email box it opens when ticked. */
     withEmail?: boolean;
 }
 
-interface BetaSection {
-    title: string;
-    questions: BetaQuestion[];
+/** The planning apps founders name most (marketing/04-pricing-strategy.md, sections 1 and 3). */
+export const KNOWN_PLANNING_APPS = ["LivePlan", "Upmetrics", "IdeaBuddy", "Bizplan", "Enloop", "ProjectionHub", "PlanGuru"];
+
+/** The tools whose use E3 asks about, as the summary of use records them (BetaQuestionnaireService.noteTool). */
+export const BETA_TOOLS = ["Workbook", "Review", "Notes", "Calendar", "Search", "Focus", "Glossary", "Handbook", "Keyboard shortcuts", "Appearance"];
+
+const NOT_YET_FULLY = { lowWords: "Not yet", highWords: "Fully" };
+
+const B2_PLANNING_APP = "With a planning app";
+
+export const BETA_QUESTIONS: BetaQuestion[] = [
+
+    // The beginning: once on the device, after the welcome (Interface 12, section 3).
+    {
+        number: 1, code: "B1", part: "beginning", kind: "single", words: "Who is this plan for?",
+        options: ["My own business", "Someone else's business (I advise, mentor or teach)", "A course or practice"],
+        info: ["Choose the one closest to you.", "Advisers, mentors and teachers use TILES too; this helps us make it right for each."]
+    },
+    {
+        number: 2, code: "B2", part: "beginning", kind: "single", words: "How did you plan a business before?",
+        options: ["This is my first plan", B2_PLANNING_APP, "With a template (Word, Excel, a bank's or a course's form)", "With an adviser or accountant", "With my own notes"],
+        info: ["Any plan counts: a full plan, a lender's form or a plan for a course.", "Choose the way you used most.", "It shows what founders use besides TILES, and how much help first-timers need."]
+    },
+    {
+        number: 3, code: "B2.1", part: "beginning", kind: "appsUsed", words: "Which planning app did you use? Choose all that apply.",
+        options: KNOWN_PLANNING_APPS,
+        showIf: answers => answers.B2 === B2_PLANNING_APP,
+        info: ["Tick every app you used.", "For another app, add its name, its monthly price and how you found it.", "It shows which apps founders compare TILES with."]
+    },
+    {
+        number: 4, code: "B3", part: "beginning", kind: "single", words: "How did you hear about TILES?",
+        options: ["LinkedIn", "Another social network", "A friend or colleague", "An adviser, course or support service", "A search engine", "An app store", "An online community or forum", "An article or blog"],
+        info: ["The first place you heard of TILES.", "It shows us where to tell other founders about it."]
+    },
+    {
+        number: 5, code: "B4", part: "beginning", kind: "consent", words: "TILES can use my answers, and the details of my plan shown with them, to improve the app.",
+        info: ["Your plan itself stays on your device.", "Only your answers to these questions, and the details shown with each part, are sent.", "The Privacy Policy explains how they are kept, and for how long."]
+    },
+    {
+        number: 6, code: "B5", part: "beginning", kind: "consent", words: "You can contact me about my answers.", optional: true, withEmail: true,
+        info: ["Tick it if you are happy to hear from us about your answers.", "We use your email for this alone."]
+    },
+
+    // Identity.
+    { number: 7, code: "ID1", part: "identity", kind: "scale", words: "Can you explain what your business does?", ...NOT_YET_FULLY, info: ["Think of telling a customer or a lender about your business today.", "Your rating shows whether Identity helped you put it into words."] },
+    { number: 8, code: "ID2", part: "identity", kind: "scale", words: "Can you say what your business stands for?", ...NOT_YET_FULLY, info: ["Your purpose, your values and where you want the business to be.", "Your rating shows whether Identity helped you say it."] },
+    { number: 9, code: "ID3", part: "identity", kind: "scale", words: "Do you know what it takes to set up your business legally?", ...NOT_YET_FULLY, info: ["The registrations, taxes and legal costs for your country and business.", "Your rating helps us check the rules for your country."] },
+    { number: 10, code: "ID4", part: "identity", kind: "scale", words: "Can you show what each founder brings to the business?", ...NOT_YET_FULLY, info: ["Each founder's roles, experience and skills.", "Your rating shows whether Identity helped you present them."] },
+
+    // Brand.
+    { number: 11, code: "BR1", part: "brand", kind: "scale", words: "Will your business look and sound the same wherever people meet it?", ...NOT_YET_FULLY, info: ["Your website, your posts, your packaging, your emails.", "Your rating shows whether Brand gave you clear standards."] },
+
+    // Business.
+    { number: 12, code: "BU1", part: "business", kind: "scale", words: "Can you explain why customers will choose you?", ...NOT_YET_FULLY, info: ["Think of the people who will buy, and what makes them choose you.", "Your rating shows whether Business helped you see it."] },
+    { number: 13, code: "BU2", part: "business", kind: "scale", words: "Do you know how you will win your customers?", ...NOT_YET_FULLY, info: ["How people will hear of you, choose you and buy.", "Your rating shows whether Business helped you plan it."] },
+    { number: 14, code: "BU3", part: "business", kind: "scale", words: "Do you know what you need to start and run the business?", ...NOT_YET_FULLY, info: ["The people, things, activities and partners the business needs.", "Your rating shows whether Business helped you list them."] },
+    { number: 15, code: "BU4", part: "business", kind: "scale", words: "Can you deliver everything you plan to sell?", ...NOT_YET_FULLY, info: ["Your time, your skills and the help you will need.", "Your rating shows whether Business helped you check it."] },
+    { number: 16, code: "BU5", part: "business", kind: "scale", words: "Do you know when your business will make money?", ...NOT_YET_FULLY, info: ["Your sales, costs, funding and when you break even.", "Your rating shows whether Business helped you work it out."] },
+
+    // Strategy.
+    { number: 17, code: "ST1", part: "strategy", kind: "scale", words: "Do you know your next steps?", ...NOT_YET_FULLY, info: ["What you will do in the coming months, and in what order.", "Your rating shows whether Strategy gave you a clear direction."] },
+    { number: 18, code: "ST2", part: "strategy", kind: "scale", words: "Can you tell whether your plan is on track?", ...NOT_YET_FULLY, info: ["The goals, dates and measures that show progress.", "Your rating shows whether Strategy helps you review your plan."] },
+
+    // The end, once all four Systems are complete.
+    {
+        number: 19, code: "E1", part: "end", kind: "group", heading: "What TILES did for you", words: "How well does each document present your business?",
+        rowsFrom: "documents", lowWords: "Poorly", highWords: "Very well",
+        info: ["How clearly and convincingly the document shows your business to a reader.", "It shows which document to improve first."]
+    },
+    {
+        number: 20, code: "E2", part: "end", kind: "group", words: "How much did TILES help you with each of these?",
+        rows: ["Seeing my business as a whole", "Knowing my customers", "Knowing whether the money works", "Having a plan to act on"], lowWords: "Not at all", highWords: "A great deal",
+        info: ["Rate each one for your plan.", "Strong ratings are what we keep; low ones show what to improve."]
+    },
+    {
+        number: 21, code: "E3", part: "end", kind: "group", words: "How useful was each tool you used?",
+        rowsFrom: "tools", lowWords: "Not useful", highWords: "Very useful",
+        info: ["Only the tools you opened are listed.", "Your ratings show which tools to keep and which to improve."]
+    },
+    {
+        number: 22, code: "E4", part: "end", kind: "multi", heading: "What it could do next", words: "Which features should TILES add next? Choose up to three.", max: 3,
+        options: ["An AI assistant that suggests and checks answers", "Working on a plan with your team", "Saving to the cloud", "Templates for your industry", "A one-page summary", "A pitch deck", "TILES in your language", "Answering by voice", "A link to your accounting software"],
+        info: ["Features TILES could add next.", "Your choices set the order in which they are built."]
+    },
+    {
+        number: 23, code: "E5", part: "end", kind: "group", heading: "How it felt", words: "How did you feel while planning with TILES?",
+        rows: ["Confused to Confident", "Stressed to Calm", "Lost to In control"], lowWords: "the first feeling", highWords: "the second",
+        info: ["Choose a point between the two feelings on each row.", "Your ratings show whether TILES feels clear and calm to use."]
+    },
+    {
+        number: 24, code: "E6", part: "end", kind: "group", words: "How easy and comfortable was TILES to use?",
+        rows: ["Using TILES overall: Hard to Easy", "Reading the text: Hard to Easy", "Understanding the words: Hard to Easy", "After a session: Tired to Fresh", "Contrast and colours: Hard to see to Clear", "Text size: Too small to Comfortable", "The reading mode you used: Uncomfortable to Comfortable"],
+        lowWords: "the first end", highWords: "the second",
+        info: ["Think of using TILES overall, then reading, the words, the colours and the text size.", "Your ratings show where TILES needs to be easier on the eyes and the mind."]
+    },
+    {
+        number: 25, code: "E7", part: "end", kind: "scale", words: "How much would you miss TILES if it were gone?", lowWords: "Not at all", highWords: "Very much",
+        info: ["Imagine TILES were gone tomorrow.", "Your rating shows how much TILES matters to the founders who use it."]
+    },
+    {
+        number: 26, code: "E8", part: "end", kind: "scale", heading: "How it compares, and what it is worth", words: "Was TILES more useful than what you used before?", lowWords: "Less useful", highWords: "Far more useful",
+        showIf: answers => typeof answers.B2 === "string" && answers.B2 !== "This is my first plan" && answers.B2 !== "With my own notes",
+        info: ["Compare with the app, template or help you used before.", "Your rating shows where TILES stands."]
+    },
+    {
+        number: 27, code: "E9", part: "end", kind: "slider", words: "What would you pay each month for TILES?",
+        showIf: answers => answers.B1 !== "A course or practice",
+        info: ["Think of what TILES does for your business each month.", "Your answer helps set a fair monthly price after the Beta."]
+    },
+
+];
+
+/** Every question of a part, in the order asked. */
+export function partQuestions(part: BetaPart): BetaQuestion[] {
+    return BETA_QUESTIONS.filter(question => question.part === part);
 }
-
-/** The ten statements of the System Usability Scale (Brooke, 1996), in their published order; "the app" for "this system". */
-export const SUS_STATEMENTS: string[] = [
-    "I think that I would like to use the app frequently.",
-    "I found the app unnecessarily complex.",
-    "I thought the app was easy to use.",
-    "I think that I would need the support of a technical person to be able to use the app.",
-    "I found the various functions in the app were well integrated.",
-    "I thought there was too much inconsistency in the app.",
-    "I would imagine that most people would learn to use the app very quickly.",
-    "I found the app very cumbersome to use.",
-    "I felt very confident using the app.",
-    "I needed to learn a lot of things before I could get going with the app.",
-];
-
-export const BETA_QUESTIONNAIRE: BetaSection[] = [
-    {
-        title: "Consent",
-        questions: [
-            { number: 1, words: "I agree that my answers are used to improve North Stardust.", kind: "consent" },
-            { number: 2, words: "You may contact me about my answers.", kind: "consent", optional: true, withEmail: true },
-        ],
-    },
-    {
-        title: "About you and your business",
-        questions: [
-            { number: 3, words: "Where is your business today?", kind: "single", options: ["An idea", "Planning to open", "Opened in the last 12 months", "Open for 1 to 3 years", "Open for longer"] },
-            { number: 4, words: "How many people run it, you included?", kind: "single", options: ["Just me", "2", "3 to 5", "6 or more"] },
-            { number: 5, words: "Who does it sell to?", kind: "multi", options: ["People", "Businesses", "Public bodies"] },
-            { number: 6, words: "In which country is it registered, or will it be?", kind: "country" },
-            { number: 7, words: "Have you written a business plan before?", kind: "single", options: ["Never", "Once", "Several times"] },
-        ],
-    },
-    {
-        title: "Getting started",
-        questions: [
-            { number: 8, words: "How easy was it to start your first Organisation?", kind: "scale", from: 1, to: 5, lowWords: "Very hard", highWords: "Very easy" },
-            { number: 9, words: "What did you expect the app to do for you?", kind: "text" },
-            { number: 10, words: "Which System did you start with?", kind: "single", options: ["Identity", "Brand", "Business", "Strategy"] },
-        ],
-    },
-    {
-        title: "The Systems",
-        questions: [
-            { number: 11, words: "How clear were the questions on this System?", kind: "scale", from: 1, to: 5, lowWords: "Unclear", highWords: "Very clear", when: "per-system" },
-            { number: 12, words: "How often did a question already know part of your answer from earlier pages?", kind: "single", options: ["Never", "Sometimes", "Often", "Almost always"], when: "per-system" },
-            { number: 13, words: "Which question took you longest, and why?", kind: "text", when: "per-system" },
-            { number: 14, words: "Which question would you add?", kind: "text", when: "per-system" },
-        ],
-    },
-    {
-        title: "The documents",
-        questions: [
-            { number: 15, words: "Which documents did you open?", kind: "multi", options: ["Business Plan", "Business Model Canvas", "Financial Forecast", "Funding Request", "Financial Plan"], when: "documents-opened" },
-            { number: 16, words: "How close was the Business Plan to one you could send to a bank or investor?", kind: "scale", from: 1, to: 5, lowWords: "Far", highWords: "Ready to send", when: "documents-opened" },
-            { number: 17, words: "Did any figure surprise you? Which one?", kind: "text", when: "documents-opened" },
-            { number: 18, words: "Which format did you export?", kind: "multi", options: ["PDF", "Markdown", "CSV", "None yet"], when: "documents-opened" },
-        ],
-    },
-    {
-        title: "Using the app",
-        questions: [
-            { number: 27, words: "How much do you agree with each of these?", kind: "sus", from: 1, to: 5, lowWords: "Strongly disagree", highWords: "Strongly agree" },
-        ],
-    },
-    {
-        title: "Reading and access",
-        questions: [
-            { number: 19, words: "Which Appearance did you use most?", kind: "single", options: ["Light", "Sepia", "Dark", "Auto"] },
-            { number: 20, words: "Did you use the keyboard, a screen reader or zoom to move around the app?", kind: "multi", options: ["Keyboard only", "Screen reader", "Zoom above 150%", "None of these"] },
-            { number: 21, words: "Was anything hard to read, reach or press?", kind: "text" },
-        ],
-    },
-    {
-        title: "What comes next",
-        questions: [
-            { number: 22, words: "Which of these would help you most? Choose up to three.", kind: "multi", max: 3, options: ["An AI assistant that suggests answers and checks the plan", "Working on one plan with your team", "Answering by voice", "The app in your language and country", "Saving to the cloud and on more devices", "Templates for your industry", "A pitch deck from your answers", "A link to your accounting software"] },
-            { number: 23, words: "What would an AI assistant need to do for you to trust its suggestions?", kind: "text" },
-            { number: 24, words: "Would you pay for North Stardust?", kind: "single", options: ["Yes, monthly", "Yes, once", "Only for some features", "No"] },
-            { number: 25, words: "How likely are you to recommend North Stardust to another founder?", kind: "scale", from: 0, to: 10, lowWords: "Not likely", highWords: "Very likely" },
-            { number: 26, words: "Anything else you would like to tell us?", kind: "text" },
-        ],
-    },
-];
 
 /** Every question, in the order asked. */
 export function allBetaQuestions(): BetaQuestion[] {
-    return BETA_QUESTIONNAIRE.flatMap(section => section.questions);
+    return BETA_QUESTIONS;
 }
 
-/** One answer: a choice's words, ticks' words, a number, a text, or the SUS's ten numbers; consent is true when ticked. */
-export type BetaAnswer = string | string[] | number | number[] | boolean;
+/** B2.1's answer: the known apps ticked, and Other's three cells. */
+export interface AppsUsedAnswer {
+    apps: string[];
+    other?: { name: string; monthly?: number; experience?: number };
+}
 
-/** Whether an answer counts as given for its question's kind. */
-export function isAnswered(question: BetaQuestion, answer: BetaAnswer | undefined): boolean {
+/** E9's answer: the amount a month and the currency's code. */
+export interface SliderAnswer {
+    amount: number;
+    currency: string;
+}
+
+/** One answer: a choice's words, ticks' words in the order ticked, a rating, rows' ratings, the apps used, an amount; consent is true when ticked. */
+export type BetaAnswer = string | string[] | number | boolean | Record<string, number> | AppsUsedAnswer | SliderAnswer;
+
+/** The rows of a rating group for this founder. */
+export function groupRows(question: BetaQuestion, context: BetaContext): string[] {
+    if (question.rowsFrom === "documents") {
+        return context.documentsOpened;
+    }
+    if (question.rowsFrom === "tools") {
+        return BETA_TOOLS.filter(tool => context.toolsUsed.includes(tool));
+    }
+    return question.rows ?? [];
+}
+
+/** Whether a question is asked of this founder: its condition, and a rating group with rows to rate (E1 with no document opened, E3 with no tool, are left out). */
+export function isAsked(question: BetaQuestion, answers: Readonly<Record<string, BetaAnswer>>, context: BetaContext): boolean {
+    if (question.showIf && !question.showIf(answers)) {
+        return false;
+    }
+    return question.kind !== "group" || groupRows(question, context).length > 0;
+}
+
+const rating = (value: unknown, top = 5): boolean => typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= top;
+
+/** Whether an answer counts as given for its question. */
+export function isAnswered(question: BetaQuestion, answer: BetaAnswer | undefined, context: BetaContext = { documentsOpened: [], toolsUsed: [] }): boolean {
     switch (question.kind) {
         case "consent":
             return answer === true;
         case "single":
-        case "country":
-            return typeof answer === "string" && answer.trim() !== "";
+            return typeof answer === "string" && (question.options ?? []).includes(answer);
         case "multi":
             return Array.isArray(answer) && answer.length > 0 && (question.max === undefined || answer.length <= question.max);
+        case "appsUsed": {
+            const apps = answer as AppsUsedAnswer | undefined;
+            if (!apps || typeof apps !== "object" || !Array.isArray(apps.apps)) {
+                return false;
+            }
+            const other = apps.other;
+            const otherDone = !other || (other.name.trim() !== "" && rating(other.experience, 10));
+            return (apps.apps.length > 0 || other !== undefined) && otherDone;
+        }
         case "scale":
-            return typeof answer === "number" && answer >= (question.from ?? 1) && answer <= (question.to ?? 5);
-        case "sus":
-            return Array.isArray(answer) && answer.length === SUS_STATEMENTS.length && answer.every(value => typeof value === "number" && value >= 1 && value <= 5);
-        case "text":
-            return typeof answer === "string" && answer.trim() !== "";
+            return rating(answer);
+        case "group": {
+            const rows = groupRows(question, context);
+            const values = answer as Record<string, number> | undefined;
+            return !!values && typeof values === "object" && rows.every(row => rating(values[row]));
+        }
+        case "slider": {
+            const price = answer as SliderAnswer | undefined;
+            return !!price && typeof price === "object" && typeof price.amount === "number" && typeof price.currency === "string";
+        }
     }
 }
 
-/** The System Usability Scale score out of 100, as published: odd statements score minus 1, even ones 5 minus, the sum times 2.5. */
-export function susScore(answers: number[]): number {
-    const sum = answers.reduce((total, value, index) => total + (index % 2 === 0 ? value - 1 : 5 - value), 0);
-    return sum * 2.5;
+/** E9's range in a currency, in whole units (Research 8, E9): pounds, euros, and 10 to 40 for the four dollars; any other currency in US dollars. */
+export function sliderRange(currency: string | undefined): { currency: string; symbol: string; name: string; low: number; high: number } {
+    switch (currency) {
+        case "GBP": return { currency: "GBP", symbol: "£", name: "pounds", low: 8, high: 30 };
+        case "EUR": return { currency: "EUR", symbol: "€", name: "euros", low: 9, high: 35 };
+        case "CAD": return { currency: "CAD", symbol: "CA$", name: "Canadian dollars", low: 10, high: 40 };
+        case "AUD": return { currency: "AUD", symbol: "A$", name: "Australian dollars", low: 10, high: 40 };
+        case "NZD": return { currency: "NZD", symbol: "NZ$", name: "New Zealand dollars", low: 10, high: 40 };
+        default: return { currency: "USD", symbol: "$", name: "US dollars", low: 10, high: 40 };
+    }
 }

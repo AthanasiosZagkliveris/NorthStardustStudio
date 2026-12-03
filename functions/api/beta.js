@@ -4,9 +4,17 @@
     the app's build). It keeps each sent questionnaire as one row of the D1 database bound as BETA_DB (Research 8,
     section 8.4) and replies with a receipt, which opens the document downloads on the founder's device.
 
-    What it keeps: the questionnaire's version, the answers, the email only where its permission was ticked, and the date.
-    No address, no device, no Organisation. With the secret TURNSTILE_SECRET set, a Cloudflare Turnstile token is required.
+    Version 2 (Research 8, section 8.3) comes part by part: the beginning, each System, the end, each with the device's random
+    number (so the parts of one founder join in the report), the consent (B4, given at the beginning), its notes and the facts from
+    the plan shown with it. Version 1 came whole, its consent as question 1.
+
+    What it keeps: the questionnaire's version, the answers (with the part, the device's random number, the notes and the facts),
+    the email only where its permission was ticked, and the date. No address, no Organisation. With the secret TURNSTILE_SECRET
+    set, a Cloudflare Turnstile token is required.
 */
+
+/** Version 2's parts. */
+const PARTS = ["beginning", "identity", "brand", "business", "strategy", "end"];
 
 /** The most a questionnaire's answers may weigh: well above a full one with long texts. */
 const MOST_BYTES = 64 * 1024;
@@ -52,19 +60,27 @@ export async function onRequestPost({ request, env }) {
     if (!sent || typeof sent !== "object" || !Number.isInteger(sent.version) || !sent.answers || typeof sent.answers !== "object" || Array.isArray(sent.answers)) {
         return reply(400, { error: "Not a questionnaire." });
     }
-    // (Question 1, the consent to use the answers, is required: without it nothing is kept.)
-    if (sent.answers["1"] !== true) {
+    const second = sent.version >= 2;
+    if (second && (!PARTS.includes(sent.part) || typeof sent.device !== "string" || sent.device === "" || sent.device.length > 64)) {
+        return reply(400, { error: "Not a questionnaire." });
+    }
+    // (The consent to use the answers is required: without it nothing is kept. Version 1: question 1; version 2: B4, sent with every part.)
+    if (second ? sent.consent !== true : sent.answers["1"] !== true) {
         return reply(400, { error: "No consent." });
     }
     if (!(await humanChecked(env, sent.token, request.headers.get("CF-Connecting-IP")))) {
         return reply(403, { error: "The check did not pass." });
     }
-    const email = typeof sent.email === "string" && sent.answers["2"] === true ? sent.email.slice(0, 254) : null;
+    const allowed = second ? sent.part === "beginning" && sent.answers.B5 === true : sent.answers["2"] === true;
+    const email = typeof sent.email === "string" && allowed ? sent.email.slice(0, 254) : null;
+    const kept = second
+        ? { part: sent.part, device: sent.device, answers: sent.answers, ...(typeof sent.notes === "string" ? { notes: sent.notes.slice(0, 4000) } : {}), facts: sent.facts && typeof sent.facts === "object" ? sent.facts : {} }
+        : sent.answers;
     const receipt = crypto.randomUUID();
     await env.BETA_DB.prepare("CREATE TABLE IF NOT EXISTS answers (receipt TEXT PRIMARY KEY, received TEXT NOT NULL, version INTEGER NOT NULL, answers TEXT NOT NULL, email TEXT)").run();
     await env.BETA_DB
         .prepare("INSERT INTO answers (receipt, received, version, answers, email) VALUES (?1, ?2, ?3, ?4, ?5)")
-        .bind(receipt, new Date().toISOString(), sent.version, JSON.stringify(sent.answers), email)
+        .bind(receipt, new Date().toISOString(), sent.version, JSON.stringify(kept), email)
         .run();
     return reply(200, { receipt });
 }
