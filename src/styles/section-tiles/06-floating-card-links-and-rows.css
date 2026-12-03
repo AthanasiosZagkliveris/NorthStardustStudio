@@ -42,24 +42,6 @@
 
 }
 
-/* THE HELP DROP-DOWN's colours (page 3): the ground of its card's inner level in the card's hue, a line of the hue's edge, the text in the page's default ink -- not the
-   plain cream / dark panel it was. */
-.answer-columns.business-capability .card-title-block > .card-title-help {
-
-    border: 1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
-
-    background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
-
-    color: var(--text-default);
-
-}
-
-.answer-columns.business-capability .card-title-block > .card-title-help .answer-question-line {
-
-    color: inherit;
-
-}
-
 /* A LINK TO A CONNECTED CARD under a Resource's Status (the activity it made, the partner or provider it uses): ONE line, cut by an ellipsis when it is too long (the full text is the tooltip). */
 .business-capability-card-link {
 

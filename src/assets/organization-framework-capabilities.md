@@ -7,9 +7,23 @@ The framework is built on six capabilities. Each covers a part of running an org
 ## 01. Foundation
 *Developing organizational alignment*
 
-Every organization runs on a handful of core decisions. Who we are, what we stand for, where we are heading, and how we create value. Most companies never write them down, so they live in the heads of two or three people. That works while the founders are in every conversation, and the team grows past that point. Then two people describe the company two different ways, priorities shift for reasons nobody can explain, and the work slowly drifts from the intent behind it.
+Every organization runs on a handful of core decisions:
+- Who we are
+- What we stand for
+- Where we are heading
+- How we create value
 
-Foundation is where those decisions get made on purpose and put in writing. It is built from four connected systems. Identity sets your core principles, Brand expresses them consistently, Business applies them to how you make money, and Strategy points your long-term direction at them. Together they give the team a shared reference to check decisions against, so people can act independently without pulling in different directions.
+Most companies never write them down, so they live in the heads of two or three people. That works while the founders are in every conversation, and the team grows past that point.
+
+Then two people describe the company two different ways, priorities shift for reasons nobody can explain, and the work slowly drifts from the intent behind it.
+
+Foundation is where those decisions get made on purpose and put in writing. It is built from four connected systems:
+- Identity sets your core principles.
+- Brand expresses them consistently.
+- Business applies them to how you make money.
+- Strategy points your long-term direction at them.
+
+Together they give the team a shared reference to check decisions against, so people can act independently without pulling in different directions.
 
 **Core principle:** Every organization has a foundation. The difference is whether it has been intentionally designed or unintentionally inherited.
 

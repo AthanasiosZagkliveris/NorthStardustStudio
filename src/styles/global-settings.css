@@ -145,7 +145,8 @@
 
 }
 
-.settings-page :is(.interview-input, .option-picker .option-picker-trigger.interview-input){
+/* (The page's drop-downs are already a card cell, 44px in the body size: option-picker.css.) */
+.settings-page .interview-input{
 
     min-height:var(--card-cell-height);
 
@@ -206,16 +207,7 @@
 
 }
 
-/* The pickers of the page (Plan Length, Amounts, Income Tax ...) are the size of its boxes. */
-.settings-page .settings-field .option-picker[data-size] > .option-picker-trigger.interview-input,
-.settings-page .settings-field .option-picker[data-size] .option-picker-trigger.interview-input.interview-input {
-
-    min-height:var(--card-cell-height);
-    height:auto;
-
-    font-size:var(--font-body);
-
-}
+/* (The pickers of the page (Plan Length, Amounts, Income Tax ...) are the size of its boxes: the drop-down's own cell, option-picker.css.) */
 
 /* ---- THE BUSINESS STYLE ----
    A label is a field label (the Business cards' own: small, muted, the "i" after it), a cell is a card cell (44px, body text), a section title the card heading size; two

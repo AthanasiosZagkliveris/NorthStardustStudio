@@ -484,7 +484,45 @@ function measureInfoEnabled() {
     return [...layer.querySelectorAll(".info-note-button")].filter(node => node.getClientRects().length && node.matches(":disabled")).map(node => ({ rule: "every \"i\" answers a tap", detail: (node.getAttribute("aria-label") ?? "").slice(0, 40) }));
 }
 
-export { measureInfoEnabled, measureLines, measureLayer, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints };
+/** An arrow beside a title opens a list only; a title's words open from its "i" (owner, 2026-12-03: "Next to titles folded arrows should exist only if they provide
+ *  a list like the segment. Existed arrows that provide information should change to i"; layout rules section 6, "The label arrow"). */
+function measureTitleArrows() {
+    const out = [];
+    for (const arrow of document.querySelectorAll(".interview-header .label-arrow, .card-title-row .label-arrow, .card-title-block .label-arrow")) {
+        if (!arrow.getClientRects().length) {
+            continue;
+        }
+        const opens = arrow.getAttribute("aria-controls");
+        const list = opens ? document.getElementById(opens) : null;
+        if (arrow.closest(".interview-header, .card-title-row") || (list && !list.matches("[role=menu], [role=listbox], ul, ol"))) {
+            out.push({ rule: "an arrow beside a title opens a list; a title's help is an \"i\"", detail: (arrow.getAttribute("aria-label") ?? "").slice(0, 60) });
+        }
+    }
+    return out;
+}
+
+/** A note reads as every note (Interface 10, section 5): 1.5 line spacing, paragraphs and lists 12px apart, upright, left-aligned. */
+function measureNoteType() {
+    const out = [];
+    for (const panel of document.querySelectorAll(".info-note-panel")) {
+        for (const text of panel.querySelectorAll("p, li")) {
+            const style = getComputedStyle(text);
+            const ratio = parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+            if (Math.abs(ratio - 1.5) > 0.02 || style.fontStyle !== "normal" || !/^(left|start)$/.test(style.textAlign)) {
+                out.push({ rule: "a note's text: 1.5 line spacing, upright, left-aligned", detail: ratio.toFixed(2) + " " + style.fontStyle + " " + style.textAlign + " " + text.textContent.slice(0, 30) });
+            }
+        }
+        for (const block of panel.querySelectorAll(".info-note-paragraph + .info-note-paragraph")) {
+            const gap = Math.round(block.getBoundingClientRect().top - block.previousElementSibling.getBoundingClientRect().bottom);
+            if (gap !== 12) {
+                out.push({ rule: "a note's paragraphs and lists stand 12px apart", detail: gap + "px before " + block.textContent.slice(0, 30) });
+            }
+        }
+    }
+    return out;
+}
+
+export { measureNoteType, measureTitleArrows, measureInfoEnabled, measureLines, measureLayer, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints };
 
 export async function checkPhoneRhythm(page, base, example) {
     const failures = [];
@@ -549,6 +587,40 @@ export async function checkPhoneRhythm(page, base, example) {
                 continue;
             }
             await phone.waitForTimeout(800);
+            for (const failure of await phone.evaluate(measureTitleArrows)) {
+                failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
+            }
+            // The first title's "i" (a chapter's, else the page's): its note reads as every note, and it closes once its "i" scrolls out of sight (owner,
+            // 2026-12-03: "if a folded arrow scrolls under the heading, the popped-up help information should close").
+            const chapterNote = phone.locator(".card-title-row .info-note-button").first();
+            const titleNote = await chapterNote.count() ? chapterNote : phone.locator(".interview-header .info-note-button").first();
+            if (await titleNote.count() && await titleNote.isVisible()) {
+                await titleNote.tap();
+                await phone.waitForTimeout(400);
+                for (const failure of await phone.evaluate(measureNoteType)) {
+                    failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
+                }
+                const hid = await titleNote.evaluate(node => {
+                    if (node.closest(".interview-header")) {
+                        return null;
+                    }
+                    for (let box = node.parentElement; box; box = box.parentElement) {
+                        if (box === document.body || box.scrollHeight > box.clientHeight + 100 && /auto|scroll/.test(getComputedStyle(box).overflowY)) {
+                            (box === document.body ? document.scrollingElement : box).scrollBy(0, node.getBoundingClientRect().top + 40);
+                            return true;
+                        }
+                    }
+                    return null;
+                });
+                await phone.waitForTimeout(400);
+                if (hid && await phone.evaluate(() => document.querySelectorAll(".info-note-panel").length)) {
+                    failures.push({ page: system + " › " + name, width: 412, height: 915, rule: "a pop-up closes when its control scrolls out of sight", detail: "the note stayed open" });
+                }
+                await phone.evaluate(() => { document.dispatchEvent(new MouseEvent("mousedown", { bubbles: true })); document.scrollingElement.scrollTo(0, 0); });
+                await phone.waitForTimeout(200);
+                await openPage(phone, base, system, name);
+                await phone.waitForTimeout(600);
+            }
             for (const failure of await phone.evaluate(measureTileLists)) {
                 failures.push({ page: system + " › " + name, width: 412, height: 915, ...failure });
             }

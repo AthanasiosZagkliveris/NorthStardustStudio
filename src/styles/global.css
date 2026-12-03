@@ -554,11 +554,11 @@ body {
    Previous, Hide Help, the add buttons, the Business Documents
    buttons on System Selection and on the documents page -- sets its
    label at --font-body, never smaller: a button is read before the
-   text around it. (The documents buttons were at --font-small.) */
+   text around it. (The documents buttons were at --font-small.)
+   The add buttons set it in their own stylesheet (accent-button.css). */
 .primary-button,
 .secondary-button,
-.interview-help-toggle,
-.strategy-add-button {
+.interview-help-toggle {
   font-size: var(--font-body);
 }
 

@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 
 import { FirstVisitBody, FirstVisitTitle } from "./FirstVisitCard.tsx";
 import {
-    CAPABILITIES_TOUR, FOLDED_HELP, INVITATION, ORGANISATIONS_TOUR, OWN_ORGANISATION, stopWords, type CardAsks, type CardSays, type StopWords
+    CAPABILITIES_TOUR, INVITATION, ORGANISATIONS_TOUR, OWN_ORGANISATION, stopWords, type CardAsks, type CardSays, type StopWords
 } from "../../data/firstVisit.ts";
 import { BETA_QUESTIONNAIRE_ON, EDITION } from "../../data/edition.ts";
 import { FIRST_VISIT_NEXT_EVENT, FIRST_VISIT_REPLAY_EVENT, WelcomeService } from "../../services/WelcomeService.ts";
@@ -60,6 +60,8 @@ const menuItem = (name: string) => shown("[role=menu] [aria-label=\"" + name + "
 const throughMenu = (name: string) => menuItem(name) ?? (menuOpen() ? null : shown(MENU_BUTTON));
 const calendarOpen = () => !!shown("[aria-label=\"Close calendar\"]");
 const notesOpen = () => !!shown("[aria-label=\"Close notes\"]");
+/** The "i" beside FOUNDATION (what it covers). */
+const FOUNDATION_INFO = "button[aria-label=\"What Foundation covers: what this means\"]";
 const searchOpen = () => !!document.querySelector(".search-dialog");
 
 /** A panel seen open, then closed. */
@@ -157,13 +159,12 @@ function capabilities(own: boolean): Stop[] {
         ...(EDITION === "foundation" ? [] : [{
             key: "capabilities", words: CAPABILITIES_TOUR.capabilities,
             target: () => shown("[aria-label^=\"Foundation\"]"),
-            done: () => !!shown("button[aria-label$=\"help for Foundation\"]")
+            done: () => !!shown(FOUNDATION_INFO)
         } as Stop]),
         {
-            key: "help", // (Until the ▷ beside FOUNDATION becomes an "i" (Interface 12, section 5), its earlier words.)
-            words: FOLDED_HELP,
-            target: () => shown("button[aria-label$=\"help for Foundation\"]"),
-            done: memo => openedThenClosed(memo, "help", !!shown("button[aria-label=\"Hide help for Foundation\"]"))
+            key: "help", words: CAPABILITIES_TOUR.help,
+            target: () => shown(FOUNDATION_INFO),
+            done: memo => openedThenClosed(memo, "help", !!shown(FOUNDATION_INFO + "[aria-expanded=\"true\"]"))
         },
         {
             key: "systems", words: own ? OWN_ORGANISATION.systems : CAPABILITIES_TOUR.systems,

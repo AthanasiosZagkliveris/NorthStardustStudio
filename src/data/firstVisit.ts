@@ -80,5 +80,3 @@ export const OWN_ORGANISATION = {
     systems: { title: "The Systems", says: ["Build your foundation one card at a time. Saved shows that each edit is kept."], asks: "Open Identity." } as StopWords
 };
 
-/** Until the "i" beside FOUNDATION is built (Interface 12, section 5): the ▷ with its earlier words. */
-export const FOLDED_HELP: StopWords = { title: "Folded help", says: ["Unfold a ▷ beside a title to see what it means."], asks: ["Click it.", "Click it again to fold it."] };

@@ -4,25 +4,37 @@
 
 Identity sets out who your business is and what it stands for; every other System builds on it.
 
-**Definition** records your organisation, its positioning, its founders and owners, and the registrations, taxes and legal costs it needs. **Purpose** turns what you stand for into your mission and vision, your values and principles, and your philosophy and manifesto.
+Its pages:
+- **Definition** records your organisation, its positioning, its founders and owners, and the registrations, taxes and legal costs it needs.
+- **Purpose** turns what you stand for into your mission and vision, your values and principles, and your philosophy and manifesto.
 
 ## 02. Brand System
 
 Brand makes your identity visible, so everyone who works with you presents the business the same way.
 
-**Ambassador** imagines your brand as a person: how it looks, comes across and speaks, and what people feel and remember, each text starting from your Values. **Style** sets your colours, typefaces and text sizes, your icon and logo, and your brand images.
+Its pages:
+- **Ambassador** imagines your brand as a person: how it looks, comes across and speaks, and what people feel and remember, each text starting from your Values.
+- **Style** sets your colours, typefaces and text sizes, your icon and logo, and your brand images.
 
 ## 03. Business System
 
 Business shows how your business makes money: who buys and why, how you reach them, what you need to deliver, and whether the money works.
 
-**Foundation & Engagement** takes one customer Segment at a time, from its Profiles, competitors, value proposition and offerings to its channels, relationship and sales forecast. **Infrastructure & Capability** lists the people, resources, activities and partners you need, and checks you have the hours and skills to deliver. **Financials** sets your revenue, costs and funding, and works out your break-even point and how long your money lasts. Your answers write the Business Plan, the Business Model Canvas and the Financial Documents.
+Its pages:
+- **Foundation & Engagement** takes one customer Segment at a time, from its Profiles, competitors, value proposition and offerings to its channels, relationship and sales forecast.
+- **Infrastructure & Capability** lists the people, resources, activities and partners you need, and checks you have the hours and skills to deliver.
+- **Financials** sets your revenue, costs and funding, and works out your break-even point and how long your money lasts.
+
+Your answers write the Business Plan, the Business Model Canvas and the Financial Documents.
 
 ## 04. Strategy System
 
 Strategy turns your plan into a direction you can follow and review.
 
-**Situation & Direction** drafts where your business stands today, suggests your strengths, weaknesses, opportunities and threats, and sets the way you will move towards your Vision. The **Strategic Period** turns each Theme into Goals and Objectives with dates, owners and measures, and the **Roadmap** shows what happens when.
+Its pages:
+- **Situation & Direction** drafts where your business stands today, suggests your strengths, weaknesses, opportunities and threats, and sets the way you will move towards your Vision.
+- The **Strategic Period** turns each Theme into Goals and Objectives with dates, owners and measures.
+- The **Roadmap** shows what happens when.
 
 ## 05. Client System
 

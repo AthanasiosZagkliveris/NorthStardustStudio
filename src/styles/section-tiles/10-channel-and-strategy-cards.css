@@ -565,20 +565,26 @@ table.business-relationship-table {
 
 }
 
-/* The add buttons take the tint of the card they add. */
+/* The add buttons take the tint of the card they add; a section's own add button keeps it under the pointer. */
 .strategy-theme-dialog .strategy-add-button,
+.strategy-goal-card .strategy-add-button {
+
+    --add-button-ground: var(--tint-objective);
+
+}
+
 .strategy-theme-dialog .strategy-subsection > .strategy-add-button,
-.strategy-goal-card .strategy-add-button,
 .strategy-goal-card .strategy-subsection > .strategy-add-button {
 
-    background: var(--tint-objective);
+    --add-button-ground-hover: var(--tint-objective);
 
 }
 
 .strategy-theme-dialog .strategy-goal-box > .strategy-box-body > .strategy-add-button,
 .strategy-goal-card .strategy-goal-box > .strategy-box-body > .strategy-add-button {
 
-    background: var(--tint-theme);
+    --add-button-ground: var(--tint-theme);
+    --add-button-ground-hover: var(--tint-theme);
 
 }
 

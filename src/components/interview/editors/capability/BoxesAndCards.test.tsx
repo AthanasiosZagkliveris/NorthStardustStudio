@@ -33,6 +33,8 @@ function openOfferingResource(name: string) {
 const css = stylesheet("section-tiles.css");
 const global = stylesheet("global.css");
 const edges = stylesheet("capability-edges.css");
+// (A drop-down's edges there are written with the drop-down: lint:controls, ai/02 13.1.)
+const picker = stylesheet("option-picker.css");
 const foldArrowCss = stylesheet("fold-arrow.css");
 const titleArrowCss = stylesheet("title-arrow.css");
 
@@ -68,7 +70,8 @@ describe("the opened cards, their cells and the Back button have no stroke eithe
         // The cards: founder, resource / partner / provider (business-capability-slot), activity.
         expect(edges).toMatch(/\.section-tile-overlay\.business-capability :is\(\.business-capability-slot, \.business-founder-open, \.business-capability-activity\):not\(\.delivery-card\) \{[^}]*border: 1px solid hsl\(var\(--strategy-theme-hue, 0\) var\(--theme-line-edge\)\);[^}]*box-shadow: var\(--card-drop, 0 0 0 0 transparent\);/);
         // The cells and the x, lighter; the Back button of a floating card.
-        expect(edges).toMatch(/:is\(\.interview-input, \.option-picker-trigger\):not\(:focus\)[^{]*\{[^}]*border-color: var\(--cell-edge\);[^}]*box-shadow: var\(--cell-inset\);/);
+        expect(edges).toMatch(/\.interview-input:not\(:focus\)[^{]*\{[^}]*border-color: var\(--cell-edge\);[^}]*box-shadow: var\(--cell-inset\);/);
+        expect(picker).toMatch(/\.section-tile-overlay\.business-capability \.option-picker-trigger:not\(:focus\)[^{]*\{[^}]*border-color: var\(--cell-edge\);[^}]*box-shadow: var\(--cell-inset\);/);
         // (The x is the app's one remove button and keeps its own look: no rule of the edges names it.)
         expect(edges).not.toMatch(/strategy-box-remove/);
         // (The Back button of a floating card is no longer one of the edges: it is the "+" box's swap of two colours, in section-tiles.css.)
@@ -76,13 +79,15 @@ describe("the opened cards, their cells and the Back button have no stroke eithe
         expect(css).toMatch(/\.floating-card-host \.floating-card-back\.floating-card-back \{[^}]*border: 2px solid var\(--plus-fill\);[^}]*background: var\(--plus-ground\);[^}]*color: var\(--plus-fill\);/);
         expect(css).toMatch(/\.floating-card-back\.floating-card-back:is\(:hover, :focus-visible\) \{[^}]*border-color: transparent;[^}]*background: var\(--plus-fill\);[^}]*color: var\(--plus-ground\);/);
         // The focus ring stays.
-        expect(edges).toMatch(/:is\(\.interview-input, \.option-picker-trigger\):focus[^{]*\{[^}]*box-shadow: var\(--cell-inset\), 0 0 0 3px/);
+        expect(edges).toMatch(/\.interview-input:focus[^{]*\{[^}]*box-shadow: var\(--cell-inset\), 0 0 0 3px/);
+        expect(picker).toMatch(/button\.option-picker-trigger:is\(:focus, :focus-visible, :active\)[^{]*\{[^}]*box-shadow: ?0 0 0 3px/);
         expect(global).toMatch(/--cell-inset: inset 2px 2px 3px var\(--cell-light\), inset -2px -2px 3px var\(--cell-shade\);/);
         expect(global).toMatch(/:root\[data-theme="dark"\] \{[^}]*--cell-light:[^}]*--cell-shade:/);
     });
 
     it("keeps the tick boxes' own box and takes no stroke from a disabled (frozen) cell", () => {
-        expect(edges).toMatch(/:is\(\.interview-input, \.option-picker-trigger\):disabled[^{]*\{[^}]*border-color: transparent;[^}]*box-shadow: none;/);
+        expect(edges).toMatch(/\.interview-input:disabled[^{]*\{[^}]*border-color: transparent;[^}]*box-shadow: none;/);
+        expect(picker).toMatch(/\.option-picker-trigger:disabled[^{]*\{[^}]*border-color: transparent;[^}]*box-shadow: none;/);
         expect(edges).not.toMatch(/brand-tick-box/);
     });
 
@@ -100,7 +105,8 @@ describe("the Delivery cards take the same edges, in one block that can be taken
         expect(at).toBeGreaterThan(0);
         const block = edges.slice(at, edges.indexOf("THE FOLD ARROWS"));
         expect(block).toMatch(/:is\(\.delivery-card\) \{[^}]*border: 1px solid hsl\(var\(--strategy-theme-hue, 0\) var\(--theme-line-edge\)\);[^}]*box-shadow: var\(--card-drop/);
-        expect(block).toMatch(/:is\(\.delivery-card\) :is\(\.interview-input, \.option-picker-trigger\):not\(:focus\) \{[^}]*border-color: var\(--cell-edge\);[^}]*box-shadow: var\(--cell-inset\);/);
+        expect(block).toMatch(/:is\(\.delivery-card\) \.interview-input:not\(:focus\) \{[^}]*border-color: var\(--cell-edge\);[^}]*box-shadow: var\(--cell-inset\);/);
+        expect(picker).toMatch(/:is\(\.delivery-card\) \.option-picker-trigger:not\(:focus\) \{[^}]*border-color: var\(--cell-edge\);[^}]*box-shadow: var\(--cell-inset\);/);
         // Nothing before the block names them except to leave them out.
         const general = edges.slice(0, at);
         expect(general.replace(/:not\(\.(workspace|delivery)-card[^)]*\)/g, "").replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\.(workspace|delivery)-card(?!\))/);
@@ -373,7 +379,8 @@ describe("the Activity card's rows", () => {
         expect(plus.getAttribute("aria-label")).toBe("Add to Team of Activity 1");
         // No old "+ Add Performer" rectangle.
         expect(within(card).queryByRole("button", { name: "+ Add Performer" })).toBeNull();
-        expect(css).toMatch(/\.card-box-open \.business-capability-performer > :is\(\.plus-box, \.strategy-box-remove, \.business-capability-performer-slot\) \{[^}]*width: 32px;[^}]*height: 32px;/);
+        expect(css).toMatch(/\.card-box-open \.business-capability-performer > :is\(\.plus-box, \.strategy-box-remove, \.business-capability-performer-slot\) \{[^}]*--plus-size: 32px;[^}]*width: 32px;/);
+        expect(css).toMatch(/\.card-box-open \.business-capability-performer > :is\(\.strategy-box-remove, \.business-capability-performer-slot\) \{[^}]*height: 32px;/);
         expect(css).toMatch(/\.card-box-open \.business-capability-performer > \.option-picker \{[^}]*flex: 1 1 auto;/);
         expect(css).toMatch(/\.business-capability-activity \.business-capability-done \{[^}]*align-self: flex-start;/);
         // Completed is the card's last row, outside the frozen fields.
@@ -411,7 +418,8 @@ describe("a finished activity is frozen", () => {
         expect(frozen.contains(done)).toBe(false);
         expect((done as HTMLInputElement).disabled).toBe(false);
         expect(css).toMatch(/\.business-capability-frozen \{[^}]*display: contents;/);
-        expect(css).toMatch(/\.business-capability-activity\[data-frozen\] \.business-capability-frozen :is\(\.interview-input, \.option-picker-trigger\):disabled \{[^}]*color: var\(--text-completed-ink\);/);
+        expect(css).toMatch(/\.business-capability-activity\[data-frozen\] \.business-capability-frozen \.interview-input:disabled \{[^}]*color: var\(--text-completed-ink\);/);
+        expect(picker).toMatch(/\.business-capability-activity\[data-frozen\] \.business-capability-frozen \.option-picker-trigger:disabled \{[^}]*color: var\(--text-completed-ink\);/);
     });
 
 });
@@ -449,7 +457,7 @@ describe("the text and number cells are recessed", () => {
         // The focus ring stays, drawn over the recess; a disabled (frozen) cell is flat (the rule it already had).
         expect(edges).toMatch(/:focus \{[^}]*box-shadow: var\(--cell-inset-recess\), 0 0 0 3px/);
         // A picker keeps the raised inset.
-        expect(edges).toMatch(/:is\(\.interview-input, \.option-picker-trigger\):not\(:focus\)[^{]*\{[^}]*box-shadow: var\(--cell-inset\);/);
+        expect(picker).toMatch(/\.option-picker-trigger:not\(:focus\)[^{]*\{[^}]*box-shadow: var\(--cell-inset\);/);
     });
 
 });
@@ -516,8 +524,8 @@ describe("the round of small controls: the x, the Back button, the lift, the rin
         expect(edges).toMatch(/input\.interview-input:is\(\[inputmode="decimal"\], \[inputmode="numeric"\], \[type="number"\]\) \{[^}]*padding-right: 12px;[^}]*text-align: right;/);
     });
 
-    it("makes the section's help drop-down 480px wide", () => {
-        expect(css).toMatch(/\.card-title-block > \.card-title-help \{[^}]*--help-width: 480px;[^}]*width: min\(var\(--help-width\), 100%\);/);
+    it("opens a section's guidance in its title's 'i', not a drop-down of its own (owner, 2026-12-03)", () => {
+        expect(css).not.toMatch(/\.business-capability \.card-title-block > \.card-title-help/);
     });
 
     it("gives titles and captions their own inks, softer than the theme's extremes", () => {

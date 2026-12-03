@@ -24,6 +24,12 @@
 
     white-space: nowrap;
 
+    /* (A menu of compact rows -- the orders in an Inventory's filter card -- sets their height, their room above and below, and their case: --menu-option-height,
+       --menu-option-padding-block, --menu-option-case. Otherwise a row is as tall as its words and the list's padding, in its menu's case.) */
+    height: var(--menu-option-height, auto);
+    padding-block: var(--menu-option-padding-block, 8px);
+    text-transform: var(--menu-option-case, inherit);
+
 }
 
 .menu-option:is(:hover, :focus-visible):not(:disabled) {

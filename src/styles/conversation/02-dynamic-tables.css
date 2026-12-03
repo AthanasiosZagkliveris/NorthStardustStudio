@@ -1206,7 +1206,7 @@
     margin:0;
 }
 
-.colour-popup-code .option-picker-trigger.interview-input,
+/* (The Code's drop-down is the card cell already: 44px, the body size, option-picker.css.) */
 .colour-popup-channel .interview-input,
 .colour-popup-hex{
     box-sizing:border-box;

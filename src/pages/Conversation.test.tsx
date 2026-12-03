@@ -364,17 +364,18 @@ describe("What a System does: the title's drop-down (owner, 2026-12-02 10:27 UTC
 
     });
 
-    it("drops what the System does from the arrow beside its name: its guiding question, then its purpose and its parts, the parts in bold", () => {
+    it("opens what the System does from the 'i' beside its name (owner, 2026-12-03): its guiding question, then its purpose and its parts, the parts in bold, as bullets", () => {
 
         renderOpening("identity");
 
-        expect(screen.queryByRole("region", { name: "What Identity System does" })).toBeNull();
-        fireEvent.click(screen.getByRole("button", { name: "Show what Identity System does" }));
-        const panel = screen.getByRole("region", { name: "What Identity System does" });
-        expect(panel.querySelector(".capability-description-tagline")?.textContent).toBe("Who are we, and why do we exist?");
-        expect(panel.querySelectorAll(".capability-description-body p")).toHaveLength(2);
+        expect(screen.queryByRole("dialog", { name: "What Identity System does" })).toBeNull();
+        expect(document.querySelector(".interview-header .label-arrow")).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "What Identity System does: what this means" }));
+        const panel = screen.getByRole("dialog", { name: "What Identity System does" });
+        expect(panel.classList.contains("info-note-panel")).toBe(true);
+        expect(panel.querySelector("p")?.textContent).toBe("Who are we, and why do we exist?");
         expect(panel.textContent).toContain("Identity sets out who your business is and what it stands for");
-        expect([...panel.querySelectorAll("strong")].map(name => name.textContent)).toEqual(["Definition", "Purpose"]);
+        expect([...panel.querySelectorAll("li strong")].map(name => name.textContent)).toEqual(["Definition", "Purpose"]);
 
     });
 
@@ -382,23 +383,23 @@ describe("What a System does: the title's drop-down (owner, 2026-12-02 10:27 UTC
 
         renderOpening("business");
 
-        fireEvent.click(screen.getByRole("button", { name: "Show what Business System does" }));
-        expect(screen.getByRole("region", { name: "What Business System does" })).toBeTruthy();
-        fireEvent.keyDown(window, { key: "Escape" });
-        expect(screen.queryByRole("region", { name: "What Business System does" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "What Business System does: what this means" }));
+        const panel = screen.getByRole("dialog", { name: "What Business System does" });
+        fireEvent.keyDown(panel, { key: "Escape" });
+        expect(screen.queryByRole("dialog", { name: "What Business System does" })).toBeNull();
         expect(screen.queryByText("Assistant")).toBeNull();
 
-        fireEvent.click(screen.getByRole("button", { name: "Show what Business System does" }));
+        fireEvent.click(screen.getByRole("button", { name: "What Business System does: what this means" }));
         fireEvent.mouseDown(document.body);
-        expect(screen.queryByRole("region", { name: "What Business System does" })).toBeNull();
+        expect(screen.queryByRole("dialog", { name: "What Business System does" })).toBeNull();
 
     });
 
 });
 
-describe("3. Infrastructure & Capability folds its guidance per title", () => {
+describe("3. Infrastructure & Capability: each title's guidance is its 'i'", () => {
 
-    it("has no Hide Help button: each column title has its own arrow, the guidance hidden to begin with; other pages keep their button", () => {
+    it("has no Hide Help button: each column title has its own 'i' (owner, 2026-12-03), the guidance closed to begin with", () => {
 
         const organization = OrganizationService.create("Quillfield");
         vi.spyOn(OrganizationService, "getSelected").mockReturnValue(organization.id);
@@ -415,12 +416,12 @@ describe("3. Infrastructure & Capability folds its guidance per title", () => {
         // Page 3 (a number per page: Foundation 1, Customer Engagement 2).
         const page = renderPage(3);
         expect(screen.queryByRole("button", { name: /Hide Help|Need Help/ })).toBeNull();
-        const arrow = screen.getByRole("button", { name: "Show help for Infrastructure" });
-        expect(arrow.getAttribute("aria-expanded")).toBe("false");
-        expect(screen.getByRole("button", { name: "Show help for Offering's Capability" })).toBeTruthy();
-        expect(document.querySelector(".answer-column-questions")).toBeNull();
-        fireEvent.click(arrow);
-        expect(document.querySelectorAll(".answer-column-questions")).toHaveLength(1);
+        const note = screen.getByRole("button", { name: "Infrastructure: what this means" });
+        expect(note.getAttribute("aria-expanded")).toBe("false");
+        expect(screen.getByRole("button", { name: "Offering's Capability: what this means" })).toBeTruthy();
+        expect(document.querySelector(".card-title-row .label-arrow")).toBeNull();
+        fireEvent.click(note);
+        expect(screen.getByRole("dialog", { name: "Infrastructure" }).querySelectorAll("li").length).toBeGreaterThan(0);
         page.unmount();
 
         // Page 2 (Customer Engagement) has none either: the guidance of each section title is its "i".
@@ -431,7 +432,7 @@ describe("3. Infrastructure & Capability folds its guidance per title", () => {
         // Page 1 (Foundation) is drawn as tiles too: no Hide Help button.
         renderPage(1);
         expect(screen.queryByRole("button", { name: /Hide Help|Need Help/ })).toBeNull();
-        expect(screen.queryByRole("button", { name: /^(Show|Hide) help for / })).toBeNull();
+        expect(document.querySelector(".card-title-row .info-note-button")).toBeNull();
 
     });
 

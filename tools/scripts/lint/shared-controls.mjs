@@ -73,10 +73,38 @@ function rules(text) {
     return found;
 }
 
-/** The class a part of a selector styles: the last compound's classes (what the rule is about, not what it stands under). */
+/** A selector cut at its top-level `sep` (commas, or the spaces and combinators between compounds), never inside brackets. */
+function splitTop(selector, isSep) {
+    const parts = [];
+    let depth = 0;
+    let from = 0;
+    for (let at = 0; at < selector.length; at += 1) {
+        const char = selector[at];
+        if (char === "(" || char === "[") {
+            depth += 1;
+        } else if (char === ")" || char === "]") {
+            depth -= 1;
+        } else if (depth === 0 && isSep(char)) {
+            parts.push(selector.slice(from, at));
+            from = at + 1;
+        }
+    }
+    parts.push(selector.slice(from));
+    return parts.map(part => part.trim()).filter(Boolean);
+}
+
+/** The classes a part of a selector styles: the last compound's (what the rule is about, not what it stands under), the alternatives of an :is() or :where() in it
+ *  counted, a class it only excludes (:not) or asks for inside (:has) not. */
 function targets(selectorPart) {
-    const last = selectorPart.trim().split(/[\s>+~]+/).filter(Boolean).pop() ?? "";
-    return [...last.matchAll(/\.([A-Za-z0-9_-]+)/g)].map(match => match[1]);
+    const last = splitTop(selectorPart, char => /[\s>+~]/.test(char)).pop() ?? "";
+    const kept = last.replace(/:(not|has)\((?:[^()]|\([^()]*\))*\)/g, "");
+    // (An alternative of an :is() or :where() is a selector of its own: what it styles is ITS last compound, not what it stands under.)
+    const alternatives = [];
+    const own = kept.replace(/:(is|where|matches)\(((?:[^()]|\([^()]*\))*)\)/g, (match, kind, inner) => {
+        splitTop(inner, char => char === ",").forEach(alternative => alternatives.push(...targets(alternative)));
+        return "";
+    });
+    return [...[...own.matchAll(/\.([A-Za-z0-9_-]+)/g)].map(match => match[1]), ...alternatives];
 }
 
 const findings = [];
@@ -88,7 +116,7 @@ for (const file of listCss(STYLES)) {
         if (properties.length === 0) {
             continue;
         }
-        for (const part of rule.selector.split(",")) {
+        for (const part of splitTop(rule.selector, char => char === ",")) {
             for (const target of targets(part)) {
                 const owners = CONTROLS[target];
                 if (owners && !owners.some(owner => name === owner)) {

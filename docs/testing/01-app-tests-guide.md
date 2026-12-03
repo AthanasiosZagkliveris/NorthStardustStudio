@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,373 tests in 216 files (2,371 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,376 tests in 217 files (2,374 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -1692,7 +1692,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (3 files, 14 tests): the header's save signal, the undo toast and the keyboard in a confirmation
+### src/components/shell/ (4 files, 18 tests): the header's save signal, the undo toast, the keyboard in a confirmation and the reload for a part from an older release
 
 #### SaveStatus.test.tsx (3)
 
@@ -1720,6 +1720,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - takes the focus, keeps Tab going round its buttons, and gives the focus back when it closes
   - keeps the button that asked for the focus first
   - leaves Tab alone while no confirmation is open
+
+#### staleChunk.test.tsx (4)
+
+- **a part of the app from an older release (a tab opened before a new release)** (4)
+  - is told by the browsers' words for a lazily loaded part that could not be fetched
+  - reloads the page once, and not again within the guard's time (no reload loop)
+  - shows no error screen for it: the page reloads itself; a second failure soon after shows the screen
+  - leaves any other error to the error screen
 
 ### src/components/systems/ (2 files, 3 tests)
 
