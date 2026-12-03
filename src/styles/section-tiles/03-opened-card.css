@@ -102,6 +102,9 @@
 
 .card-box-open .business-capability-performer > :is(.plus-box, .strategy-box-remove, .business-capability-performer-slot) {
 
+    /* (The "+" takes the size by its own measure, --plus-size: its height is drawn by its own stylesheet.) */
+    --plus-size: 32px;
+
     flex: none;
 
     /* (12px before the x or the "+", as under the name cell -- the row's own 8px and 4px more -- so whatever stands last in the row, a picker or a resource's units,
@@ -109,6 +112,11 @@
     margin-inline-start: 4px;
 
     width: 32px;
+
+}
+
+.card-box-open .business-capability-performer > :is(.strategy-box-remove, .business-capability-performer-slot) {
+
     height: 32px;
 
 }

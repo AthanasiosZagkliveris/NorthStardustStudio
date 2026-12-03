@@ -95,8 +95,9 @@ describe("the button colour family", () => {
         const add = rule(accent, ".strategy-add-button, .header-tool, .org-calendar-chip {");
         expect(add).toContain("color: var(--accent-ink);");
         expect(add).toContain("border: 1px solid var(--accent-line);");
-        expect(add).toContain("background: var(--accent-ground);");
-        expect(accent).toMatch(/:hover:not\(:disabled\)[^{]*\{[^}]*background: var\(--accent-ground-hover\);/);
+        // (A place's ground for its add buttons is the named hook, --add-button-ground; the family's ground is what it falls back to.)
+        expect(add).toContain("background: var(--add-button-ground, var(--accent-ground));");
+        expect(accent).toMatch(/:hover:not\(:disabled\)[^{]*\{[^}]*background: var\(--add-button-ground-hover, var\(--accent-ground-hover\)\);/);
         expect(rule(css, ".interview-help-toggle:hover{")).toContain("color:var(--accent-hover-ink);");
         expect(rule(stylesheet("workspace.css"), ".secondary-button:hover:not(:disabled) {")).toContain("background: var(--accent-ground-hover);");
     });

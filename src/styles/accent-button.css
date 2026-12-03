@@ -12,7 +12,8 @@
     border: 1px solid var(--accent-line);
     border-radius: var(--radius-md);
 
-    background: var(--accent-ground);
+    /* (A place that gives its add buttons the ground of what they add sets --add-button-ground, and --add-button-ground-hover where that ground stays under the pointer.) */
+    background: var(--add-button-ground, var(--accent-ground));
 
     font-family: inherit;
     font-size: var(--font-body);
@@ -37,13 +38,20 @@
 
     border-color: var(--accent-line);
 
-    background: var(--accent-ground-hover);
+    background: var(--add-button-ground-hover, var(--accent-ground-hover));
 
     /* (The add button's reaction, for all: its ground, its line thickened by 1px inside, its letters thickened.) */
     box-shadow: inset 0 0 0 1px var(--wired-ring, currentColor);
 
     /* (The thickened letters of every labelled button under the pointer: --hover-bold; the tracking stays, cell-focus.css.) */
     text-shadow: var(--hover-bold);
+
+}
+
+/* (The add button keeps its size under the pointer, on the focus and while pressed: its tracking stays the rest one, as the thickened letters take no room -- the rule of every labelled button, cell-focus.css.) */
+.strategy-add-button:is(:hover, :focus-visible, :active):not(:disabled) {
+
+    letter-spacing: var(--rest-tracking, 0.1em) !important;
 
 }
 

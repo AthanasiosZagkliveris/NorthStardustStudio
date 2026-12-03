@@ -13,18 +13,19 @@
 
     padding: 10px 18px;
 
-    border: 1px solid transparent;
+    /* (A place whose tabs stand on its own tint -- the Workbook's documents, in the card's hue -- sets --tab-edge, --tab-ground and --tab-ink, and --tab-ink-active for the chosen one.) */
+    border: 1px solid var(--tab-edge, transparent);
     border-bottom: none;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 
-    background: none;
+    background: var(--tab-ground, none);
 
     font-family: inherit;
     font-size: var(--font-body);
     font-weight: 600;
     letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
-    color: var(--text-muted);
+    color: var(--tab-ink, var(--text-muted));
 
     cursor: pointer;
 
@@ -42,7 +43,7 @@
 
     background: var(--bg-surface);
 
-    color: var(--text-default);
+    color: var(--tab-ink-active, var(--text-default));
 
     margin-bottom: -1px;
 
