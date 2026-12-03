@@ -55,19 +55,19 @@ Each of the three is drawn as section 8 sets out: the title on its title band, w
 
 ## 4. The Organisations tour
 
-Each card says first what the part gives the founder, in one idea of about 10 to 20 words (Research 18, section 6), and ends by asking them to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Says" is the information; "Asks" is the action, drawn apart from it (section 8). A list of things, or of steps, is a list of bullets (owner, 2026-12-03 07:02 UTC+2: "If a text has a list of orders or information, use bullet points"; the British Dyslexia Association's style guide, section 8). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their business and what can be done with it, and ends by opening an example.
+Each card says first what the part gives the founder, in one idea of about 10 to 20 words (Research 18, section 6), and ends by asking them to try the part or explore what it opens (owner, 2026-12-02 20:46 UTC+2: "encourage or direct the user to explore documents and try tools"), in a few plain words (owner, 2026-12-02 19:09 UTC+2: "Write simple and concise instructions"). The column "Says" is the information; "Asks" is the action, drawn apart from it (section 8). A list of things, or of steps, is a list of bullets (owner, 2026-12-03 07:02 UTC+2: "If a text has a list of orders or information, use bullet points"; the British Dyslexia Association's style guide, section 8). The column "Moves on when" is what the founder does. The tour starts with the header, which every screen shares, goes down the main page from the founder to their Organisations and what can be done with it, and ends by opening an example.
 
 | # | Stop (what is highlighted) | Title | Says | Asks | Moves on when |
 |---|---|---|---|---|---|
 | 1 | The header's Menu | Menu | Your Calendar and the reading modes are here. | Open the Menu. | the Menu opens |
-| 2 | The Menu's Calendar | Your Calendar | See the dates of all your businesses together, and add your own on any day. Each business also keeps a Calendar of its own. | • Open your Calendar.<br>• Close it with its ◀. | the Calendar closes |
-| 3 | The Menu, then its Appearance | Reading modes | Choose the look that suits your eyes:<br>• Light<br>• Sepia<br>• Dark<br>• Auto, which follows your device | • Open the Menu.<br>• Choose a reading mode. | a reading mode is chosen |
-| 4 | The header's Handbook | Handbook | Find help when you need it:<br>• the App Guide<br>• a Review of every business<br>• the Glossary, and more | • Open the Handbook.<br>• Turn a page with its arrows.<br>• Close it. | the Handbook closes |
+| 2 | The Menu's Calendar | Your Calendar | See the dates of all your Organisations in one place. Every Organisation has its own Calendar too. | • Open your Calendar.<br>• Close it with its ◀. | the Calendar closes |
+| 3 | The Menu, then its Appearance | Reading modes | Choose the look that is easiest on your eyes:<br>• Light<br>• Sepia<br>• Dark<br>• Auto, to match your device | • Open the Menu.<br>• Choose a reading mode. | a reading mode is chosen |
+| 4 | The header's Handbook | Handbook | The Handbook holds your help:<br>• the App Guide<br>• a Review of each Organisation<br>• the Glossary, and more | • Open the Handbook.<br>• Turn a page with its arrows.<br>• Close it. | the Handbook closes |
 | 5 | The name box at the top of the page | Your name | | Type your name. | they leave the box, with a name or without |
-| 6 | The first Organisation's name | Your first business | Each business you plan is an Organisation. | Type a name for this one. | they leave the name |
-| 7 | Add | Another business | Plan as many businesses as you like. Export and Import keep each one as a file. | Click Add. | a second Organisation appears |
-| 8 | The new Organisation's x | Removing a business | Hover over an icon to see its name. | • Click this x.<br>• Confirm, to remove the business. | it is removed |
-| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | See two finished plans before you start yours. Change anything: TILES resets them when it opens again, or now with Reload. | Open Lumen & Loom Studio. | the example opens |
+| 6 | The first Organisation's name | Your first Organisation | An Organisation is a business you plan. | Type its name. | they leave the name |
+| 7 | Add | Another Organisation | Plan as many Organisations as you like. Export saves each one as a file, and Import opens it again. | Click Add. | a second Organisation appears |
+| 8 | The new Organisation's x | Removing an Organisation | Hover over an icon to see its name. | • Click this x.<br>• Confirm to remove the Organisation. | it is removed |
+| 9 | Lumen & Loom Studio's arrow, with both example rows | The examples | These two example Organisations are finished plans. Change anything you like. TILES resets them when it opens again, or now with Reload. | Open Lumen & Loom Studio. | the example opens |
 
 ## 5. The Capabilities tour
 
@@ -75,20 +75,20 @@ It follows the Organisations tour inside Lumen & Loom Studio, in the same order:
 
 | # | Stop (what is highlighted) | Title | Says | Asks | Moves on when |
 |---|---|---|---|---|---|
-| 1 | The header's Menu | Menu | Your working tools are here:<br>• Search<br>• Notes<br>• this business's Calendar<br>• Settings<br>• the reading modes | Open the Menu. | the Menu opens |
-| 2 | The Menu's Search | Search | Find any page, field, term or answer in seconds. Ctrl+K opens it too. | • Click Search.<br>• Type a word.<br>• Close it. | Search closes |
+| 1 | The header's Menu | Menu | Your working tools are here:<br>• Search<br>• Notes<br>• this Organisation's Calendar<br>• Settings<br>• the reading modes | Open the Menu. | the Menu opens |
+| 2 | The Menu's Search | Search | Find any page, field, term or answer in seconds. Ctrl+K opens Search too. | • Click Search.<br>• Type a word.<br>• Close it. | Search closes |
 | 3 | The Menu, then its Notes | Notes | Keep your thoughts beside your work. A note can link to a page, a card or a field. | • Open the Menu, then Notes.<br>• Click Add note and type a note.<br>• Close the panel. | the Notes panel closes |
-| 4 | The Menu, then its Calendar | This business's Calendar | See every date this business holds, day by day, with your dated notes. | • Open the Menu, then Calendar.<br>• Click a day.<br>• Close it with its ◀. | the Calendar closes |
-| 5 | The header's Workbook | Workbook | Your answers become your documents here, and the Workbook shows what still waits. | • Open a document and read it.<br>• Close the Workbook. | the Workbook closes |
-| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | Six Capabilities, each with its Systems. Foundation comes first. | Click Foundation. | the Foundation page opens |
+| 4 | The Menu, then its Calendar | This Organisation's Calendar | See every date of this Organisation, day by day, with your dated notes. | • Open the Menu, then Calendar.<br>• Click a day.<br>• Close it with its ◀. | the Calendar closes |
+| 5 | The header's Workbook | Workbook | The Workbook turns your answers into documents and shows what is left to do. | • Open a document and read it.<br>• Close the Workbook. | the Workbook closes |
+| 6 | The Foundation tile's title (its System lines stay under the shade) | Capabilities | There are six Capabilities, each with its own Systems. Foundation comes first. | Click Foundation. | the Foundation page opens |
 | 7 | The "i" beside the title FOUNDATION | Help beside a title | An "i" beside a title or a label says what it means. | • Click the "i".<br>• Click it again to close it. | the help closes |
-| 8 | The Identity tile; Saved in the header | The Systems | Build your foundation one card at a time. Saved confirms each edit, and changes here last until TILES closes. | Open Identity and answer a question. | Identity opens; the tour is over |
+| 8 | The Identity tile; Saved in the header | The Systems | Build your foundation one card at a time. Saved shows that each edit is kept. In an example, changes last until TILES closes. | Open Identity and answer a question. | Identity opens; the tour is over |
 
 Stop 7 follows the change of 2026-12-03 (owner, 07:02 UTC+2: "Existed arrows that provide information should change to i"): the ▷ beside the title FOUNDATION becomes an "i", and a folded arrow stays only where it opens a list, as the Segments' does. Until that change is built, stop 7 shows the ▷ with its earlier words, "Unfold a ▷ beside a title to see what it means."
 
 In the web and store version (the Foundation edition, the Beta), an Organisation opens straight on its Foundation page, so stop 6 is left out and the tour has seven stops, "1 of 7" to "7 of 7" (checked in the running Beta build, 2026-12-02).
 
-In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 says "Build your foundation one card at a time. Saved confirms each edit." and asks "Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour says nothing before its action, since a phone has no pointer, and stop 2 drops "Ctrl+K opens it too", since a phone has no keyboard.
+In the founder's own Organisation: stop 5 adds "In the Beta, the documents open once all four Systems are complete", and stop 8 says "Build your foundation one card at a time. Saved shows that each edit is kept." and asks "Open Identity." When the Systems open in order (Records 2, Beta, not built yet), stop 8 adds: "They open in order, from Identity." On a phone, every Click reads Tap; stop 8 of the Organisations tour says nothing before its action, since a phone has no pointer, and stop 2 drops "Ctrl+K opens Search too", since a phone has no keyboard.
 
 ## 6. On the spot, outside the tours
 
@@ -121,7 +121,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **Readable for everyone** (owner, 07:02 UTC+2: "Consider also accessibility factors, like people with dyslexia or visibility problems"). The British Dyslexia Association's style guide [1] and WCAG 2.2 [2] ask for what the cards above do: text at the left with a ragged right edge, lines of about 60 to 70 characters or fewer, 1.5 line spacing, bullets and numbering in place of a run of prose, short direct sentences, clear instructions, bold for emphasis with no italics, no underlining but links and no words in capitals, a box or border to set a line apart, dark text on a light ground at 4.5:1 or more, and text that grows to 200% and reflows at 320px without loss. The cards keep the reading mode the founder chose (Sepia is the cream ground the guide prefers).
 - **Only the highlighted part answers.** A press anywhere else does nothing. Whatever the part opens (the Menu, the Calendar, the Handbook) works as always and stands above the shade.
 - **Keys and access:** the focus moves to the highlighted part, so Enter or Space uses it, as a press does. Escape closes what is open, as it does everywhere in TILES (the Menu, a panel, a pop-up), and ends the tour when nothing is open (the one way out, for the keyboard and for anyone who has seen enough). While the tour runs, Escape never goes Back to the page before. The card is named by its title, and each stop's text is read as it shows. There is no motion beyond the shade's fade, and none when reduced motion is set.
-- **Wording:** affirmative and in plain UK English. The proper term for each action (owner, 22:31 UTC+2: "The user does not write but type!"): **type** in a box, **click** on a laptop and **tap** on a phone, **hover** to see a name, **choose** an option. No stop repeats another's words or the welcome's.
+- **Wording:** affirmative, in plain UK English, in short sentences and in the app's own terms: an **Organisation**, its **Calendar**, the **Menu**, the **Handbook**, the **Workbook**, the **Capabilities** and their **Systems** (owner, 2026-12-03 10:08 UTC+2: "every organisation has its own calendar. Check the wording, keep it simple, easily readable, and understandable"). The proper term for each action (owner, 22:31 UTC+2: "The user does not write but type!"): **type** in a box, **click** on a laptop and **tap** on a phone, **hover** to see a name, **choose** an option. No stop repeats another's words or the welcome's.
 
 ## 9. What changes in the app
 
