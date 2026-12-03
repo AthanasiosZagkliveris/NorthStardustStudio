@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,364 tests in 215 files (2,362 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the speed round of 2026-11-28. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,367 tests in 216 files (2,365 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the welcome round of 2026-12-02. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -1413,7 +1413,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - does the same for a tile opened into its dialog
   - lets no tile grow under a resting pointer after the close, until the pointer really moves
 
-#### SectionTiles.test.tsx (48)
+#### SectionTiles.test.tsx (49)
 
 - **the section tiles of 3. Infrastructure & Capability** (5)
   - places Infrastructure's four tiles two by two, with no group headings
@@ -1475,6 +1475,8 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - slides a title cut by an ellipsis to its end while the pointer is over its tile, and back when it leaves
   - does not move a title that fits; one that is cut slides whatever the motion setting (it moves only under the pointer, and is the one way to read it)
   - keeps the title's box: the slide is a scroll, so its size and place are the same
+- **The first tile's hint (Interface 12, section 6)** (1)
+  - stands above the first tile's questions once on the device, and goes with the first answer
 
 #### capabilityFloor.test.ts (21): the Inventory's rows, filters and sorts
 
@@ -3283,6 +3285,13 @@ These files hold the interview's questions: which are asked, in what order, whic
   - asks again when the Terms change
   - never asks in the owner's full app
 
+#### WelcomeService.test.ts (3)
+
+- **WelcomeService (the welcome and the first-time hints, each once on a device: Interface 12)** (3)
+  - shows each in the web and store version until seen, then never again
+  - shows the welcome again once forgotten (the Handbook's Show the welcome again)
+  - never shows in the owner's full app
+
 #### TurnstileService.test.ts (3)
 
 - **the human check** (3)
@@ -3416,7 +3425,7 @@ Each heading is a change to how answers are saved; the tests check that an older
   - takes whole numbers only, keeps them, and resets one stage or all
   - highlights the stage the business is in today, from the Opening Date, and says the rest in the "i" of the title
 
-#### Landing.test.tsx (6): the Landing page
+#### Landing.test.tsx (9): the Landing page
 
 - **Landing import of an Organisation file** (2)
   - says plainly that a file from a newer version cannot be imported
@@ -3428,6 +3437,10 @@ Each heading is a change to how answers are saved; the tests check that an older
   - shows the Workbook, the one button of every header, and it opens the Review of every Organisation
 - **Landing user name** (1)
   - has no label above the box: the words inside it say what is asked and why, and name it for a screen reader
+- **Landing welcome (PR 206; Interface 12 replaces it)** (3)
+  - shows once: its title, three lines and two buttons; Start my business selects the Organisation's name box
+  - closes with Escape
+  - opens an example with Open an example, adding it when the device has none
 
 #### Review.test.tsx (6): the Review
 
@@ -3453,7 +3466,7 @@ Each heading is a change to how answers are saved; the tests check that an older
   - is hidden when nothing has been worked on
   - is hidden when the place no longer exists
 
-#### Workbook.test.tsx (19): the Workbook, Glossary and References
+#### Workbook.test.tsx (20): the Workbook, Glossary and References
 
 - **the Glossary** (5)
   - lists the app's terms and yours, each kind in its own colour, A to Z
@@ -3468,7 +3481,8 @@ Each heading is a change to how answers are saved; the tests check that an older
   - returns on Escape to where it was opened from
 - **the Glossary's titles** (1)
   - carry an i with what the page is and how to read it, at most three points of 160 characters
-- **the Workbook, a whole page (owner, 2026-11-09)** (9)
+- **the Workbook, a whole page (owner, 2026-11-09)** (10)
+  - says once on the device, over the first document, that the documents are written from the answers (Interface 12, section 6)
   - opens from the header's Workbook on the Business Documents, the tabs in a report's order, the Card Notes last (owner, 2026-11-10)
   - opens from the Landing page's Workbook (the same button) with the Landing's tabs: the total review, the Glossary and the References
   - leaves the Notes tool as it was: opening the Workbook does not close its side panel

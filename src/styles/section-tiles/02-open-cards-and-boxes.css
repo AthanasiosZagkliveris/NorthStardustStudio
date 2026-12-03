@@ -579,6 +579,13 @@
 
 }
 
+/* (A FIRST-TIME HINT (Research 18, 4.2): the empty note's words, centred over what follows, 12px above it.) */
+.first-time-hint {
+
+    margin-bottom: var(--gap-12);
+
+}
+
 .section-tile-dialog-body > div > .business-foundation-empty {
 
     box-sizing: border-box;

@@ -1,6 +1,6 @@
 # Index of the documents
 
-Status: **index**, written 2026-12-02, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
+Status: **index**, written 2026-12-03, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
 
 ## A
 
@@ -135,5 +135,5 @@ Status: **index**, written 2026-12-02, written by `npm run docs:index` (the subj
 - **Verification (what to run after a change)**: [toolchain playbook](ai/03-toolchain-and-verification-playbook.md)
 ## W
 
-- **Welcome and first visit (onboarding)**: [Research 18](design/research/18-welcoming-new-users.md)
+- **Welcome and first visit (onboarding)**: [Research 18](design/research/18-welcoming-new-users.md); [Interface 12](design/interface/12-first-visit-tour.md); [Research 19 (the tour videos)](design/research/19-app-tour-videos.md)
 - **Workbook (Business and Financial Documents, Review, References, Glossary, Card Notes)**: [specifications, the Workbook](specifications/06-workbook/README.md)

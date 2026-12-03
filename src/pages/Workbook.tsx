@@ -28,6 +28,9 @@ import { harvardReference, referenceList } from "../framework/engine/Sources";
 import { OrganizationService } from "../services/OrganizationService";
 import { APP_GUIDE, FUTURE_FEATURES, SPECS_AND_LIMITATIONS, type HandbookPart } from "../data/handbook";
 import { organizationReview } from "../services/ReviewService";
+import { WelcomeService } from "../services/WelcomeService.ts";
+import { EDITION } from "../data/edition";
+import TextLink from "../components/interview/fields/TextLink.tsx";
 
 /** An upright phone: the Handbook's and Workbook's title row takes the open page's name and its buttons. */
 // (ON EVERY PHONE, UPRIGHT OR TURNED SIDEWAYS: the page's buttons in one funnel beside the title -- owner, 2026-11-28, phone round 5, point 15: "the documents' filter button identical (look and place) upright and sideways".)
@@ -49,6 +52,7 @@ const HANDBOOK_TEXT: Partial<Record<WorkbookTab, readonly HandbookPart[]>> = { g
 
 /** A section of the Handbook's own text: its parts, each a heading over its paragraphs and lists. */
 function HandbookText({ parts, label }: { parts: readonly HandbookPart[]; label: string }) {
+    const navigate = useNavigate();
     return (
         <section className="glossary-section handbook-section" aria-label={label}>
             {parts.map(part => (
@@ -56,7 +60,10 @@ function HandbookText({ parts, label }: { parts: readonly HandbookPart[]; label:
                     <h3 className="handbook-heading">{part.heading}</h3>
                     {part.blocks.map((block, at) => "text" in block
                         ? <p key={at} className="handbook-text">{block.text}</p>
-                        : <ul key={at} className="handbook-points">{block.points.map(point => <li key={point}>{point}</li>)}</ul>)}
+                        : "welcome" in block
+                            // (The welcome shows on the Organisations screen once it is forgotten (WelcomeService); only the web and store version has it.)
+                            ? EDITION !== "foundation" ? null : <p key={at} className="handbook-text"><TextLink onClick={() => { WelcomeService.forget("welcome"); navigate("/"); }}>{block.welcome}</TextLink></p>
+                            : <ul key={at} className="handbook-points">{block.points.map(point => <li key={point}>{point}</li>)}</ul>)}
                 </div>
             ))}
         </section>
@@ -119,6 +126,16 @@ export default function Workbook() {
         .map(id => ({ id: id as WorkbookTab, label: TAB_LABELS[id] })), [landing]);
     const first = (wanted?: WorkbookTab): WorkbookTab => wanted && tabs.some(entry => entry.id === wanted) ? wanted : tabs[0].id;
     const [tab, setTab] = useState<WorkbookTab>(() => first(state.tab));
+
+    // (THE FIRST DOCUMENT'S HINT (Interface 12, section 6): once on a device, the first time a document tab shows; seen as it shows.)
+    const onDocuments = tab === "documents" || tab === "financial-documents";
+    const [documentHint, setDocumentHint] = useState(false);
+    useEffect(() => {
+        if (onDocuments && WelcomeService.mustShow("document-hint")) {
+            WelcomeService.markSeen("document-hint");
+            setDocumentHint(true);
+        }
+    }, [onDocuments]);
     const [lettersOff, setLettersOff] = useState<ReadonlySet<string>>(new Set());
     // The total review's funnel: the Organisations ticked off (by name; every one shows at first).
     const [organisationsOff, setOrganisationsOff] = useState<ReadonlySet<string>>(new Set());
@@ -441,6 +458,11 @@ export default function Workbook() {
                     </section>
                 )}
 
+                {onDocuments && documentHint && (
+                    <div className="first-time-hint">
+                        <p className="business-foundation-empty">These are written from your answers and change when an answer changes.</p>
+                    </div>
+                )}
                 {tab === "documents" && organizationId && <BusinessDocumentsView organizationId={organizationId} />}
                 {tab === "financial-documents" && organizationId && <BusinessDocumentsView key={state.document ?? "financial"} organizationId={organizationId} group="financial" start={state.document} />}
                 {tab === "beta" && <BetaQuestionnaire onDocuments={() => show("documents")} />}

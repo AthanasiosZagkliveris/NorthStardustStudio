@@ -7,7 +7,7 @@
  */
 
 /** One block of a Handbook section: a paragraph, or a list of short points. */
-type HandbookBlock = { text: string } | { points: readonly string[] };
+type HandbookBlock = { text: string } | { points: readonly string[] } | { welcome: string };
 
 /** A part of a Handbook tab: its heading and its blocks. */
 export interface HandbookPart {
@@ -26,7 +26,9 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "Your answers stay in this browser on this device. Export an Organisation to keep a copy or to move it to another device.",
                 "Every \"i\" is help: press it beside a title, a question or a tile to read what it means and how to answer it.",
                 "Back and Escape take you back to where you came from. Back stands at the bottom left; on an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
-            ] }
+            ] },
+            // (PR 206; Interface 12, section 2: the welcome of the first visit, shown again on the Organisations screen.)
+            { welcome: "Show the welcome again" }
         ]
     },
     {
