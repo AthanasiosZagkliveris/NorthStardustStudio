@@ -95,7 +95,9 @@
    half of what the line has over the 24px button, so its middle is
    the line's -- where the words' middle is, whatever the line height. */
 .info-note-glue > .info-note,
-.business-engagement-reference-name-row > span > .info-note{
+.business-engagement-reference-name-row > span > .info-note,
+/* (The "i" after a System's name in the page header: the 36px title's line on a laptop, where the text's middle stood 3px over the box's.) */
+.interview-header h1 > .info-note{
 
     vertical-align:top;
 
