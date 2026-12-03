@@ -1,0 +1,62 @@
+# THE SCREEN COMPARISON (Research 20, step 1): every page, dialog, floating card, the Landing page, the Notes panel, the Workbook and the Settings,
+# drawn from main and from the pull request at phone upright, phone sideways and laptop, compared element by element
+# (tools/scripts/layout-check/screens.mjs). The places that changed are listed in the job's summary by screen size. It fails when a size changes
+# that the pull request's description does not name in its "Screens:" line (for example "Screens: phone upright, phone sideways").
+# Its own workflow, so that editing the description runs it again without running the other checks.
+name: Screens
+
+"on":
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+
+concurrency:
+  group: screens-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      # Main, beside the change: its own copy of the code, with the same packages when the lock file is the same.
+      - name: Main beside the change
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
+          if cmp -s package-lock.json ../base/package-lock.json; then cp -al node_modules ../base/; else (cd ../base && npm ci); fi
+
+      - name: Start both
+        run: |
+          nohup npx vite --port 1420 --strictPort > /tmp/after.log 2>&1 &
+          (cd ../base && nohup npx vite --port 1421 --strictPort > /tmp/before.log 2>&1 &)
+          for port in 1420 1421; do
+            for i in $(seq 1 60); do curl -sf "http://localhost:$port/" > /dev/null && break; sleep 2; done
+          done
+
+      - name: Compare the screens
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420
+
+      - name: Keep the list and the snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: exports/screens/
+          retention-days: 7

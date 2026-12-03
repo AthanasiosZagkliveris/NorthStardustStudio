@@ -56,12 +56,12 @@ The 2,369 tests are not the problem and are not cut for the sake of a number: th
 
 | Step | What | Done when |
 |---|---|---|
-| 1 | **Screenshot baselines (P1)**: every page, every card and dialog opened, the Notes and the Workbook, at 412 × 915 (phone upright), 915 × 412 (sideways) and 1440 × 900 (laptop), light theme, the Quillfield example. Taken in CI on Linux so the pictures match. A change that moves pixels fails until it is meant: the PR then updates the pictures and names the change. | The check fails on a copy of the Notes regression of 2026-12-03 and passes on the fix. |
+| 1 | **Screen comparison (P1), built 2026-12-03**: every page, every card and dialog opened, the Landing page, the Notes panel, the Workbook and the Settings, at 412 × 915 (phone upright), 915 × 412 (sideways) and 1440 × 900 (laptop), the Quillfield example, main and the change side by side in CI (`.github/workflows/screens.yml`). Taken as the final style of every element (`style-snapshot.mjs`) rather than as pictures: two machines draw text a pixel apart, so pictures need baselines made on the CI machine, while styles are the same everywhere, compare against main with no stored baseline, and name the element and the property that changed. A pull request names the sizes it changes ("Screens: phone upright"); another size changing fails it. | A deliberate phone-only change to the Notes title (left to centre) was listed as the one change, on phone upright only, and failed a pull request that named only the laptop (2026-12-03). |
 | 2 | **One rule table (section 3)**: the 92 rules moved into it, then the AI 9 rows without a check added, one by one, each reported item first. | Every AI 9 row has a check id, or a note why a picture covers it. |
 | 3 | **Cascade layers (P4)**: the layer order declared once; the phone rules moved into a `screen` layer, and their `:root:root` and `!important` removed as each file moves, step 1's pictures showing nothing changed. | No `:root:root` and no `!important` left in moved files. |
 | 4 | **Merge `AllLinks` and `AllLinksFresh`.** | One file, the same 3 checks. |
 
-Steps 1 and 4 are small and come first; step 1 is what stops a fixed fault coming back unseen.
+Step 1 is built (section 4, row 1); step 4 is small and comes next. Step 1 is what stops a fixed fault coming back unseen.
 
 ## 5. Sources
 
