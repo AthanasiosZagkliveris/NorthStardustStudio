@@ -1,12 +1,16 @@
 import AddButton from "../controls/AddButton.tsx";
 import { Component, ErrorInfo, ReactNode } from "react";
 
+import { isStalePartError, reloadForStalePart } from "./staleChunk.ts";
+
 interface ErrorBoundaryProps {
     children: ReactNode;
 }
 
 interface ErrorBoundaryState {
     error: Error | null;
+    /** A part from an older release: the page is reloading itself (staleChunk.ts), so nothing is drawn meanwhile. */
+    reloading?: boolean;
 }
 
 /**
@@ -33,6 +37,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     componentDidCatch(error: Error, info: ErrorInfo): void {
+        // (A part of the app from an older release, after a new one went live: the page reloads itself once, as the new release, instead of the error screen.)
+        if (isStalePartError(error) && reloadForStalePart()) {
+            this.setState({ reloading: true });
+            return;
+        }
         console.error("North Stardust Studio crashed while rendering.", error, info);
     }
 
@@ -90,6 +99,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
         if (!this.state.error) {
             return this.props.children;
+        }
+
+        if (this.state.reloading) {
+            return null;
         }
 
         return (

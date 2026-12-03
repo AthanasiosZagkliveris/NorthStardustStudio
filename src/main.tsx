@@ -13,6 +13,7 @@ import { installTextLinkMarquee } from "./components/interview/fields/textLinks.
 import { installFocusClearOfStickyTitle } from "./components/interview/stickyFocus.ts";
 import { installConfirmationFocus } from "./components/shell/confirmationFocus.ts";
 import { ErrorBoundary } from "./components/shell/ErrorBoundary";
+import { isStalePartError, reloadForStalePart } from "./components/shell/staleChunk.ts";
 import { ThemeService } from "./services/ThemeService";
 import { AppInstallService } from "./services/AppInstallService";
 import { BetaQuestionnaireService } from "./services/BetaQuestionnaireService";
@@ -28,6 +29,20 @@ BetaQuestionnaireService.start();
 installTextLinkMarquee();
 installFocusClearOfStickyTitle();
 installConfirmationFocus();
+
+// A PART FROM AN OLDER RELEASE that Vite's preloader could not fetch (a tab opened before a new release): the page reloads itself once, as the new
+// release, before the part is needed (staleChunk.ts); a second failure soon after goes on to the error screen.
+window.addEventListener("vite:preloadError", event => {
+    if (reloadForStalePart()) {
+        event.preventDefault();
+    }
+});
+// (The same for a part loaded outside the drawing -- on a press, ahead of a page --, whose failure no error screen catches.)
+window.addEventListener("unhandledrejection", event => {
+    if (isStalePartError(event.reason) && reloadForStalePart()) {
+        event.preventDefault();
+    }
+});
 
 // THE ORGANIZATIONS live in IndexedDB (IndexedDbStorage.ts): opened, read into memory and, the first time, moved in from
 // localStorage, before the app draws, so every read after it sees them. Where IndexedDB cannot open, the app stays on localStorage.
