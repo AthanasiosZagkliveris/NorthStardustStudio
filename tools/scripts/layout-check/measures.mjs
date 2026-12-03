@@ -1079,4 +1079,90 @@ function measureHeaderTitle() {
     return found;
 }
 
-export { measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** A rail too long for the window (AI 9 s4): where the chapters stand side by side, a rail whose bullets would reach within 12px of the footer's band lies across
+ *  the band (data-across), its bullets in a row by the band's middle (the Pages rail ending 6px before it, the Sections rail starting 6px after it); a rail that
+ *  stands keeps clear of the band. */
+function measureRailAcross() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    if (!matchMedia("(min-width: 900.02px) and (orientation: landscape) and (min-height: 640px)").matches) {
+        return found;
+    }
+    const rule = "a rail too long for the window lies across the footer's band, by its middle";
+    const footer = document.querySelector(".workspace-footer");
+    const band = footer?.getBoundingClientRect();
+    const middle = innerWidth / 2;
+    for (const rail of [...document.querySelectorAll(".bullet-rails .bullet-rail")].filter(shown)) {
+        const name = rail.getAttribute("aria-label") ?? "a rail";
+        const dots = [...rail.querySelectorAll(".bullet-rail-list > li")].filter(shown).map(dot => dot.getBoundingClientRect());
+        if (dots.length < 2) {
+            continue;
+        }
+        if (!rail.hasAttribute("data-across")) {
+            const list = rail.querySelector(".bullet-rail-list")?.getBoundingClientRect();
+            if (list && list.bottom > innerHeight - (footer?.offsetHeight ?? 64) - 12 + 1) {
+                found.push({ rule, detail: name + ": standing, its bullets end " + Math.round(innerHeight - list.bottom) + "px above the window's foot" });
+            }
+            continue;
+        }
+        const box = rail.getBoundingClientRect();
+        const centres = dots.map(dot => dot.top + dot.height / 2);
+        if (Math.max(...centres) - Math.min(...centres) > 1.5) {
+            found.push({ rule, detail: name + ": across, its bullets not in one row" });
+        }
+        if (band && (box.top < band.top - 1 || box.bottom > band.bottom + 1)) {
+            found.push({ rule, detail: name + ": across, not in the footer's band (" + Math.round(box.top) + " to " + Math.round(box.bottom) + "px)" });
+        }
+        const left = rail.classList.contains("bullet-rail-left");
+        const gap = left ? middle - box.right : box.left - middle;
+        if (Math.abs(gap - 6) > 1.5) {
+            found.push({ rule, detail: name + ": across, " + Math.round(gap) + "px from the band's middle, not 6" });
+        }
+    }
+    return found;
+}
+
+/** A Resources tile short of room (AI 9 s4): its categories as symbols in a grid three across, as many whole rows as fit, each named in its tooltip, nothing drawn
+ *  under the tile's padding; 24px, or 32px where three rows of them fit, and on a page's master tiles larger with the tile (AI 9 s4, "Larger symbols where a tile
+ *  has the room"). */
+function measureResourceSymbols() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const rule = "a Resources tile short of room shows its categories as symbols, three a row, whole rows, each named";
+    for (const list of [...document.querySelectorAll(".section-tile-list[data-symbols]")].filter(shown)) {
+        const where = (list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getAttribute("aria-label") ?? "a tile").split(",")[0];
+        const items = [...list.children];
+        const on = items.filter(shown);
+        const rows = Number(list.getAttribute("data-symbol-rows") ?? "0");
+        // (Larger symbols where a tile has the room (AI 9 s4): on a page's master tiles, 24px under a 242px tile, 32 from it, 36 from 255px, 48 from 294px.)
+        const large = list.getAttribute("data-symbols") === "large";
+        const side = list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getBoundingClientRect().width ?? 0;
+        const size = !large ? 24 : !list.closest(".section-tiles-quad") || !side ? 32 : side >= 294 ? 48 : side >= 255 ? 36 : side >= 242 ? 32 : 24;
+        if (on.length !== Math.min(items.length, rows * 3)) {
+            found.push({ rule, detail: where + ": " + on.length + " symbols shown for " + rows + " rows" });
+        }
+        const lefts = new Set(on.map(item => Math.round(item.getBoundingClientRect().left)));
+        if (lefts.size > 3) {
+            found.push({ rule, detail: where + ": " + lefts.size + " columns" });
+        }
+        for (const item of on) {
+            const box = item.getBoundingClientRect();
+            if (Math.abs(box.width - size) > 0.5 || Math.abs(box.height - size) > 0.5) {
+                found.push({ rule, detail: where + ": a symbol " + Math.round(box.width) + "px, not " + size });
+                break;
+            }
+        }
+        const unnamed = on.filter(item => !((item.querySelector(".section-tile-link") ?? item).getAttribute("data-tip") ?? "").trim());
+        if (unnamed.length) {
+            found.push({ rule, detail: where + ": " + unnamed.length + " symbols with no name in their tooltip" });
+        }
+        const tile = list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getBoundingClientRect();
+        const lowest = Math.max(...on.map(item => item.getBoundingClientRect().bottom));
+        if (tile && on.length && lowest > tile.bottom - 12 + 0.5) {
+            found.push({ rule, detail: where + ": the symbols end " + Math.round(tile.bottom - lowest) + "px above the tile's foot, not 12 or more" });
+        }
+    }
+    return found;
+}
+
+export { measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
