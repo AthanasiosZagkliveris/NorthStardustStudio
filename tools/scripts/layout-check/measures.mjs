@@ -1028,4 +1028,55 @@ function measureDialogSymbols() {
     return found;
 }
 
-export { measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** One place per part per screen size (AI 9 s4, the owner's table of 2026-11-25): the page's rails at the sides wherever the chapters stand side by side, in the
+ *  footer's band where they stack (a phone turned sideways keeps its own place, Records 2 s5.14); on a tablet upright, the Back left of the page at its first
+ *  card's top. */
+function measurePartPlaces() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    if (matchMedia("(orientation: landscape) and (max-height: 479px)").matches) {
+        return found;
+    }
+    const stacked = matchMedia("(max-width: 900px), (orientation: portrait), (max-height: 639px)").matches;
+    const band = document.querySelector(".workspace-footer")?.getBoundingClientRect();
+    for (const rail of [...document.querySelectorAll(".bullet-rails .bullet-rail")].filter(shown)) {
+        const box = rail.getBoundingClientRect();
+        const inBand = !!band && band.height > 0 && box.top >= band.top - 1 && box.bottom <= band.bottom + 1;
+        if (stacked !== inBand) {
+            found.push({ rule: "the page's rails at the sides where the chapters stand side by side, in the footer's band where they stack", detail: (rail.getAttribute("aria-label") ?? "a rail") + (stacked ? ": not in the band" : ": in the band") + " (" + Math.round(box.top) + " to " + Math.round(box.bottom) + "px)" });
+        }
+    }
+    if (matchMedia("(min-width: 601px) and (orientation: portrait)").matches) {
+        const back = [...document.querySelectorAll(".back-button")].filter(shown)[0]?.getBoundingClientRect();
+        const card = [...document.querySelectorAll(".conversation-card")].filter(shown)[0]?.getBoundingClientRect();
+        if (back && card && (Math.abs(back.top - card.top) > 1.5 || back.right > card.left + 0.5)) {
+            found.push({ rule: "a tablet upright's Back stands left of the page, at its first card's top", detail: "the Back at " + Math.round(back.left) + "," + Math.round(back.top) + ", the card at " + Math.round(card.left) + "," + Math.round(card.top) });
+        }
+    }
+    return found;
+}
+
+/** The page title in the header (AI 9 s4): a window 601px wide or more that is 700px tall or less, 1100px wide or less, or a touch screen, holds the page's title
+ *  in the header's band, the Organisation's name hidden and its square mark before the header's buttons. */
+function measureHeaderTitle() {
+    const found = [];
+    const shown = node => !!node && node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    if (!matchMedia("(min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse)").matches || matchMedia("(orientation: landscape) and (max-height: 479px)").matches) {
+        return found;
+    }
+    const title = document.querySelector(".interview-header-title-row");
+    const header = document.querySelector(".app-header")?.getBoundingClientRect();
+    const rule = "the page title in the header, the Organisation's name hidden, its square mark before the buttons";
+    if (shown(title) && header && title.getBoundingClientRect().top >= header.bottom) {
+        found.push({ rule, detail: "the title " + Math.round(title.getBoundingClientRect().top - header.bottom) + "px under the header" });
+    }
+    if (shown(document.querySelector(".app-header-organization-name"))) {
+        found.push({ rule, detail: "the Organisation's name shows" });
+    }
+    if (document.querySelector(".app-brand-mark-end[data-square]") && !shown(document.querySelector(".app-brand-mark-end[data-square]"))) {
+        found.push({ rule, detail: "the square mark is not before the buttons" });
+    }
+    return found;
+}
+
+export { measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

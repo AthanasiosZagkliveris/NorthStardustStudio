@@ -35,7 +35,10 @@ export const SIZES = {
     "window-1366x640": { width: 1366, height: 640 },
     "window-1024x768": { width: 1024, height: 768 },
     "window-1870x1000": { width: 1870, height: 1000 },
-    "window-1366x768": { width: 1366, height: 768 }
+    "window-1366x768": { width: 1366, height: 768 },
+    // (A tablet, both ways (AI 9 s4, the touch and tablet rows): only the page rows that name them run there.)
+    "tablet": { width: 1024, height: 768, touch: true },
+    "tablet-upright": { width: 768, height: 1024, touch: true }
 };
 
 const PHONES = ["phone-narrow", "phone", "sideways"];
@@ -150,6 +153,9 @@ export const RULES = [
     { id: "one-tile-rule", rule: "where one tile is short of room, every tile there shows its title alone", doc: "AI 9 s4, \"One rule for a screen's tiles\"", sizes: ["phone", "phone-narrow", "sideways", "laptop", "laptop-small"], on: "page", by: measures.measureOneTileRule },
     { id: "one-tile-rule-layer", rule: "where one tile is short of room, every tile there shows its title alone", doc: "AI 9 s4, \"One rule for a screen's tiles\"", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureOneTileRule },
     { id: "dialog-symbol", rule: "a dialog tile's symbol is at most 48px, centred, 12px clear of its \"+\"", doc: "AI 9 s4, \"A dialog tile's symbol\"", sizes: ["phone", "sideways"], on: "layer", by: measures.measureDialogSymbols },
+    { id: "part-places", rule: "the page's rails at the sides where the chapters stand side by side, in the footer's band where they stack", doc: "AI 9 s4, \"One place per part per screen size\"", sizes: ["phone", "laptop", "tablet", "tablet-upright"], on: "page", by: measures.measurePartPlaces },
+    { id: "tablet-back", rule: "a tablet upright's Back stands left of the page, at its first card's top", doc: "AI 9 s4, \"One place per part per screen size\"", sizes: ["tablet-upright"], on: "page", by: measures.measurePartPlaces },
+    { id: "header-title", rule: "the page title in the header, the Organisation's name hidden, its square mark before the buttons", doc: "AI 9 s4, \"The page title in the header\"", sizes: ["laptop", "window-1366x640", "tablet", "tablet-upright"], on: "page", by: measures.measureHeaderTitle },
     { id: "landing-name", rule: "an Organisation's name ends before its arrow", doc: "AI 9 s4, \"The Landing page\"", sizes: ["phone", "laptop"], on: "place", by: acts.landingPage },
     { id: "landing-phone-buttons", rule: "a phone's Landing buttons are their symbols alone, in the header buttons' box", doc: "AI 9 s4, \"The Landing page\"", sizes: ["phone"], on: "place", by: acts.landingPage },
     { id: "capability-arrows", rule: "a Capability page's arrows stand between its rows of Systems", doc: "AI 9 s10, \"On a Capability's page the arrows stand between the Systems' rows\"", sizes: ["window-1870x1000", "window-1366x768"], on: "place", by: acts.capabilityArrows },
