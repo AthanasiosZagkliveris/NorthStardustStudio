@@ -8,7 +8,7 @@ import { BrowserRouter } from "react-router-dom";
 */
 import "./styles/stylesheets";
 
-import App from "./App";
+import App, { loadPageFor } from "./App";
 import { installTextLinkMarquee } from "./components/interview/fields/textLinks.ts";
 import { installFocusClearOfStickyTitle } from "./components/interview/stickyFocus.ts";
 import { installConfirmationFocus } from "./components/shell/confirmationFocus.ts";
@@ -31,13 +31,16 @@ installConfirmationFocus();
 
 // THE ORGANIZATIONS live in IndexedDB (IndexedDbStorage.ts): opened, read into memory and, the first time, moved in from
 // localStorage, before the app draws, so every read after it sees them. Where IndexedDB cannot open, the app stays on localStorage.
+// The opening address's page loads at the same time (App.tsx, loadPageFor), so it draws at once.
 async function start() {
+    const opening = loadPageFor(window.location.pathname).catch(() => undefined);
     try {
         keepOrganizationsIn(await IndexedDbStorage.open());
         void IndexedDbStorage.keep();
     } catch (error) {
         console.error("The Organizations stay in localStorage: IndexedDB did not open.", error);
     }
+    await opening;
     ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
         <React.StrictMode>
             <ErrorBoundary>
