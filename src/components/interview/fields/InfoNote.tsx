@@ -1,4 +1,4 @@
-import { Children, ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { Children, Fragment, ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import PopupPanel from "../../controls/PopupPanel.tsx";
 
@@ -100,6 +100,14 @@ interface InfoNoteProps {
      * reads as one sentence wrapping to the panel.
      */
     asReference?: boolean;
+
+    /**
+     * A WRITTEN TEXT instead of points: a System's or a Capability's description, opened from its title (owner, 2026-12-03: "Existed arrows that provide
+     * information should change to i ... All the help texts from i, should have the same style"). Paragraphs are parted by a blank line; a paragraph whose
+     * lines all start "- " (or "• ") is a bulleted list ("If a text has a list of orders or information, use bullet points"); **bold** runs are drawn bold. Drawn in the
+     * note's own type and spacing (Interface 10, section 5).
+     */
+    text?: string;
 
 }
 
@@ -208,8 +216,43 @@ function ReferencesLinkInRouter({ id, cite }: { id: SourceId; cite: boolean }) {
     );
 }
 
+/** A written text's **bold** runs, drawn bold. */
+function bolded(text: string): ReactNode[] {
+    return text.split(/(\*\*[^*]+\*\*)/).filter(part => part.length > 0).map((part, index) =>
+        /^\*\*[^*]+\*\*$/.test(part) ? <strong key={index} className="info-note-point-title">{part.slice(2, -2)}</strong> : <Fragment key={index}>{part}</Fragment>
+    );
+}
+
+/** A written text (`text`) as the note's paragraphs and bulleted lists. */
+function WrittenText({ text }: { text: string }) {
+    const blocks = text.split("\r\n").join("\n").split(/\n\s*\n/).map(block => block.trim()).filter(block => block !== "");
+    return (
+        <>
+            {blocks.map((block, index) => {
+                const lines = block.split("\n").map(line => line.trim()).filter(line => line !== "");
+                // (A list line starts "- " as written, or "• " as the framework's reader gives it.)
+                const isItem = (line: string) => line.startsWith("- ") || line.startsWith("• ");
+                const items = lines.filter(isItem);
+                // (A paragraph that ends in a colon may lead its list on the next lines: "It is built from four connected systems:" then the four.)
+                const leadLines = lines.slice(0, lines.length - items.length);
+                if (items.length > 0 && lines.slice(leadLines.length).every(isItem)) {
+                    return (
+                        <Fragment key={index}>
+                            {leadLines.length > 0 && <p className="info-note-single info-note-paragraph">{bolded(leadLines.join(" "))}</p>}
+                            <ul className="info-note-points info-note-paragraph">
+                                {items.map(item => <li key={item}>{bolded(item.slice(2))}</li>)}
+                            </ul>
+                        </Fragment>
+                    );
+                }
+                return <p key={index} className="info-note-single info-note-paragraph">{bolded(lines.join(" "))}</p>;
+            })}
+        </>
+    );
+}
+
 export default function InfoNote({
-    label, points, fullList, asReference, lead = false, size = "standard"
+    label, points, fullList, asReference, lead = false, size = "standard", text
 }: InfoNoteProps) {
 
     const [open, setOpen] = useState(false);
@@ -284,8 +327,12 @@ export default function InfoNote({
             <PopupPanel open={open} onClose={(reason) => reason === "escape" ? close() : setOpen(false)} anchorRef={buttonRef} insideRefs={[containerRef]} className={"info-note-panel" + (size === "wide" ? " info-note-panel-wide" : size === "double" ? " info-note-panel-double" : "")} ariaLabel={label} focusOnOpen>
                     {/* The lead: what the question asks, plain text over the list (`lead`). */}
                     {leadText !== undefined && <p className="info-note-single info-note-lead">{leadText}</p>}
+                    {/* A written text: its paragraphs and lists, in the note's type (`text`). */}
+                    {text !== undefined && <WrittenText text={text} />}
                     {/* One point is a sentence, not a list. */}
-                    {listed.length === 1 && typeof listed[0] === "string"
+                    {listed.length === 0
+                        ? null
+                        : listed.length === 1 && typeof listed[0] === "string"
                         ? (
                             <p
                                 className={"info-note-single" +

@@ -10,8 +10,8 @@ import { editionSystems as systems } from "../data/systems";
 import { FrameworkSystem } from "../types/system";
 import { Capability } from "../types/capability";
 
-import { getCapabilityDescription } from "../framework/engine/CapabilityDescriptions.ts";
-import FoldArrow from "../components/interview/fields/FoldArrow.tsx";
+import { capabilityHelpText, getCapabilityDescription } from "../framework/engine/CapabilityDescriptions.ts";
+import InfoNote from "../components/interview/fields/InfoNote.tsx";
 
 import AppHeader from "../components/shell/AppHeader";
 import AppFooter from "../components/shell/AppFooter";
@@ -48,6 +48,9 @@ function hueOf(hex: string): number {
 import { OrganizationService } from "../services/OrganizationService";
 import { continuePlace, systemPages, systemProgress, type ContinuePlace } from "../services/ProgressService";
 import type { PageStatus } from "../framework/engine/status/PageStatus";
+
+/** The sizes a symbol is drawn at (Interface 11, section 3: the ladder). */
+const SYMBOL_LADDER = [20, 24, 36, 48, 66, 84, 120];
 
 export default function SystemSelection() {
 
@@ -158,30 +161,6 @@ export default function SystemSelection() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [organizationId]);
 
-    // (THE CAPABILITY'S HELP UNDER ITS TITLE (owner, 2026-11-23 16:19 UTC+2: "Adjust the capabilities discription to fit the size of the other pop up help cells.
-    // instead of i use an arrow. Use the idea of the Infrastructure arrow, text size and position, but maintain its original design"): the title arrow drops the
-    // Capability's description -- its tagline, its paragraphs and its core principle, as the description had them -- in a help panel the size of a chapter's.)
-    const [helpOpen, setHelpOpen] = useState(false);
-    const helpOpenRef = useRef(helpOpen);
-    helpOpenRef.current = helpOpen;
-    const helpBlock = useRef<HTMLDivElement | null>(null);
-    useEffect(() => {
-        setHelpOpen(false);
-    }, [shownCapability]);
-    useEffect(() => {
-        if (!helpOpen) {
-            return;
-        }
-        const press = (event: MouseEvent) => {
-            const header = document.querySelector(".conversation-card .interview-header");
-            if (event.target instanceof Node && !helpBlock.current?.contains(event.target) && !header?.contains(event.target)) {
-                setHelpOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", press);
-        return () => document.removeEventListener("mousedown", press);
-    }, [helpOpen]);
-
     // Escape acts as "Back" everywhere in the app: close whichever
     // popup/sliding window is currently open first (the Capability
     // description, then the Navigator rail itself), and only once
@@ -206,11 +185,6 @@ export default function SystemSelection() {
             }
 
             if (event.key !== "Escape") {
-                return;
-            }
-
-            if (helpOpenRef.current) {
-                setHelpOpen(false);
                 return;
             }
 
@@ -252,7 +226,7 @@ export default function SystemSelection() {
     // (Where the chapters stack, the Systems stand in the page's row of master tiles: two, or four on a phone in landscape -- masterAcross.)
     const [stackedRow, setStackedRow] = useState<number | null>(null);
     // (The Systems grown into the room the laptop's window leaves: their gap and how far they move up from the page's first row of tiles.)
-    const [grown, setGrown] = useState<{ gap: number; lift: number } | null>(null);
+    const [grown, setGrown] = useState<{ gap: number; lift: number; mark: number } | null>(null);
     // (A SYSTEM'S TILE SHORT OF ROOM SHOWS ITS TITLE ALONE, CENTRED (owner, 2026-11-24 03:14 UTC+2: "When there is not enough space in the tiles, let only the
     // titles, and place them in the centre"), as a page's master tiles do (TileList, data-no-room): where what it holds would run past the tile's foot, less 12px,
     // it is not shown, and the title (its name and symbol) stands in the tile's middle.)
@@ -260,17 +234,6 @@ export default function SystemSelection() {
         const box = tilesBox.current;
         if (!box) {
             return;
-        }
-        // (THE CAPABILITY'S POP-UP OVER THE SYSTEMS' FRAME (owner, 2026-11-24 10:31 UTC+2: "And the pop up window's position"): its left edge and its width the
-        // frame's, so it opens exactly over the chapter it describes, never over the rail.)
-        const frame = box.querySelector<HTMLElement>(".capability-systems-frame")?.getBoundingClientRect();
-        const block = document.querySelector<HTMLElement>(".capability-help-block");
-        if (frame && block && frame.width > 0) {
-            block.style.setProperty("--help-left", Math.round(frame.left - block.getBoundingClientRect().left) + "px");
-            block.style.setProperty("--help-width", Math.round(frame.width) + "px");
-            // (No taller than the room down to 12px over the footer: what is longer scrolls inside it.)
-            const footer = footerBandHeight();
-            block.style.setProperty("--help-height", Math.max(200, Math.round(window.innerHeight - footer - 12 - frame.top)) + "px");
         }
         box.querySelectorAll<HTMLElement>(".capability-system-slot").forEach(slot => {
             const body = slot.querySelector<HTMLElement>(".capability-system-body");
@@ -358,7 +321,7 @@ export default function SystemSelection() {
                 // (12px at the page's master side). A laptop only: a mouse, the chapters side by side; a tablet, a phone and a stacked page keep their sizes.)
                 const laptop = !stacked && !sideways && typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches;
                 const level = laptop ? arrowLevel() : null;
-                let grow: { gap: number; lift: number } | null = null;
+                let grow: { gap: number; lift: number; mark: number } | null = null;
                 let grownSide = side;
                 if (laptop && level !== null && count >= 3 && count <= 4) {
                     const chapterTop = box.getBoundingClientRect().top;
@@ -371,10 +334,14 @@ export default function SystemSelection() {
                         grownSide = fits;
                         const gap = Math.round(12 * fits / side);
                         // (Where the page's first row of tiles starts -- the chapter's edge, padding and head, 61px under its line -- less where this one starts.)
-                        grow = { gap, lift: Math.round(chapterTop + 61 - (level - gap / 2 - fits)) };
+                        // (THE SYMBOL ON ITS OWN DRAWN SIZE (owner, 2026-12-03: "once you scaled that much the system tiles, check if you can use different size of the
+                        // icons"; Interface 11, section 3, the ladder): the drawn size nearest the 40% of the tile the symbol takes, so a grown tile shows the drawing made
+                        // for its size, never one scaled past it (2026-11-26 22:39: "Use the larger versions, do not scale up the existed icons!").)
+                        const mark = SYMBOL_LADDER.reduce((best, step) => Math.abs(step - fits * 0.4) < Math.abs(best - fits * 0.4) ? step : best);
+                        grow = { gap, lift: Math.round(chapterTop + 61 - (level - gap / 2 - fits)), mark };
                     }
                 }
-                setGrown(previous => previous && grow && previous.gap === grow.gap && previous.lift === grow.lift ? previous : grow);
+                setGrown(previous => previous && grow && previous.gap === grow.gap && previous.lift === grow.lift && previous.mark === grow.mark ? previous : grow);
                 setStackedRow(stacked ? row : null);
                 // (The page as wide as its tiles, as every page of tiles: tilesPageWidth; where the chapters stack, as wide as the frame, as a stacked chapter's page.)
                 if (stacked) {
@@ -628,42 +595,15 @@ export default function SystemSelection() {
                             icon={getCapabilityIcon(capabilities.indexOf(shown) + 1)}
                             iconFull
                             note={(
-                                <FoldArrow variant="label"
-                                    open={helpOpen}
-                                    name={(helpOpen ? "Hide help for " : "Show help for ") + shown.title}
-                                    controls="capability-help"
-                                    onToggle={() => setHelpOpen(current => !current)}
-                                />
+                                // (A TITLE'S HELP IS AN "i" (owner, 2026-12-03: "Existed arrows that provide information should change to i"; it replaces the arrow of
+                                // 2026-11-23 16:19): the Capability's description -- its tagline, its paragraphs and its core principle -- in the note every "i" opens.)
+                                <InfoNote label={"What " + shown.title + " covers"} points={[]} size="wide" text={capabilityHelpText(shown.title)} />
                             )}
                         />
                     ) : (
                         <InterviewHeader systemName="Capabilities" nameCapitals /* (In capitals, as a Capability's name: owner, 2026-11-24 10:33 UTC+2, "Change the Word Capabilities to capitals".) */ />
                     )}
 
-                    {/* (THE CAPABILITY'S DESCRIPTION, A POP-UP OF THE PAGE TITLE (owner, 2026-11-23 19:12 UTC+2: "This is a pop up window, not part of the chapter/systems!"):
-                        dropped by the title's arrow, floating over the page under the title's rule at the page's left; it moves nothing.) */}
-                    {shown && (() => {
-                        const description = getCapabilityDescription(shown.title);
-                        return (
-                            <div className="card-title-block capability-help-block" ref={helpBlock}>
-                                {helpOpen && (
-                                    <div className="answer-column-questions card-title-help capability-help" id="capability-help" role="region" aria-label={"Help for " + shown.title} style={{ "--capability-color": shown.color } as React.CSSProperties}>
-                                        {description?.tagline && <p className="capability-description-tagline">{description.tagline}</p>}
-                                        <div className="capability-description-body">
-                                            {(description?.paragraphs ?? []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                                            {!description && <p>A description of this Capability is on its way.</p>}
-                                        </div>
-                                        {description?.corePrinciple && (
-                                            <div className="capability-description-principle">
-                                                <span className="capability-description-principle-label">Core principle</span>
-                                                <p>{description.corePrinciple}</p>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })()}
 
                     {/* Back to the last place worked, when there is one. */}
                     {lastPlace && (
@@ -676,7 +616,7 @@ export default function SystemSelection() {
 
                     {/* (NO FRAME (owner, 2026-11-22 20:58 UTC+2: "the capability tiles do not need to be in a frame"): the six tiles, two rows of three, each the
                         master tiles' size (`--capability-side`, the side a page's 2 x 2 has in this window), centred under the title.) */}
-                    <div ref={tilesBox} className="capability-tiles" style={{ "--strategy-theme-hue": hueOf(getCapabilityColor(shown?.id ?? "foundation")), ...(tileSide ? { "--capability-side": tileSide + "px" } : {}), ...(grown ? { "--capability-gap": grown.gap + "px", "--capability-lift": grown.lift + "px" } : {}),
+                    <div ref={tilesBox} className="capability-tiles" style={{ "--strategy-theme-hue": hueOf(getCapabilityColor(shown?.id ?? "foundation")), ...(tileSide ? { "--capability-side": tileSide + "px" } : {}), ...(grown ? { "--capability-gap": grown.gap + "px", "--capability-lift": grown.lift + "px", "--capability-mark": grown.mark + "px" } : {}),
                         // (FOUR TILES STAND TWO BY TWO (owner, 2026-11-22 21:37 UTC+2: "If there are 4 tiles make the layout 2 x 2"), as a chapter's four; else three a row.)
                         // (And three, two by two, the fourth place empty: owner, 2026-11-23 17:28 UTC+2, "If there are 3 tiles the lay out should still be 2 x 2".)
                         ...(stackedRow ? { "--capability-across": stackedRow } : shown && shownSystems.length >= 3 && shownSystems.length <= 4 ? { "--capability-across": 2 } : {}) } as React.CSSProperties}>

@@ -524,8 +524,8 @@ describe("the round of small controls: the x, the Back button, the lift, the rin
         expect(edges).toMatch(/input\.interview-input:is\(\[inputmode="decimal"\], \[inputmode="numeric"\], \[type="number"\]\) \{[^}]*padding-right: 12px;[^}]*text-align: right;/);
     });
 
-    it("makes the section's help drop-down 480px wide", () => {
-        expect(css).toMatch(/\.card-title-block > \.card-title-help \{[^}]*--help-width: 480px;[^}]*width: min\(var\(--help-width\), 100%\);/);
+    it("opens a section's guidance in its title's 'i', not a drop-down of its own (owner, 2026-12-03)", () => {
+        expect(css).not.toMatch(/\.business-capability \.card-title-block > \.card-title-help/);
     });
 
     it("gives titles and captions their own inks, softer than the theme's extremes", () => {

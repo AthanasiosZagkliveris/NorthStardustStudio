@@ -95,7 +95,9 @@
    half of what the line has over the 24px button, so its middle is
    the line's -- where the words' middle is, whatever the line height. */
 .info-note-glue > .info-note,
-.business-engagement-reference-name-row > span > .info-note{
+.business-engagement-reference-name-row > span > .info-note,
+/* (The "i" after a System's name in the page header: the 36px title's line on a laptop, where the text's middle stood 3px over the box's.) */
+.interview-header h1 > .info-note{
 
     vertical-align:top;
 
@@ -299,7 +301,8 @@
     margin:0;
 
     font-size:var(--font-body);
-    line-height:1.45;
+    /* 1.5 in every note: the line spacing WCAG 1.4.8 and the British Dyslexia Association's style guide ask for (Interface 10, section 5). */
+    line-height:1.5;
 
     color:var(--text-secondary);
 
@@ -324,7 +327,7 @@
 .info-note-points li{
 
     font-size:var(--font-body);
-    line-height:1.45;
+    line-height:1.5;
 
     /* #374151 on white is 10.3:1. */
     color:var(--text-secondary);
@@ -382,7 +385,7 @@
     white-space:pre-line;
 
     font-size:var(--font-body);
-    line-height:1.45;
+    line-height:1.5;
 
     /* #374151 on white is 10.3:1. */
     color:var(--text-secondary);
@@ -647,6 +650,16 @@
 .harvard-reference-url{
 
     overflow-wrap:anywhere;
+
+}
+
+/* A WRITTEN TEXT IN A NOTE (InfoNote `text`; owner, 2026-12-03: "give them the proper spacing to keep them readable"): its paragraphs and lists 12px apart, half a
+   line more than the 1.5 line spacing inside them, so a paragraph's end is seen (WCAG 1.4.8: paragraphs at least 1.5 times the line spacing apart; Interface 10,
+   section 5). */
+.info-note-paragraph + .info-note-paragraph,
+.info-note-lead + .info-note-paragraph{
+
+    margin-top:12px;
 
 }
 
