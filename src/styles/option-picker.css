@@ -255,6 +255,13 @@
     outline:none;
     box-shadow:var(--cell-inset), 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 }
+/* Focused, or pressed and held: the ring of every cell (cell-focus.css, R2), the primary edge and the 3px ring over any place's own edge.
+   (Its selector weighs what the cells' one rule weighs, so it wins and loses where that rule does.) */
+button.option-picker-trigger:is(:focus, :focus-visible, :active):not(:disabled, .numbered-list-input, .date-cell-field > :is(input, textarea)){
+    outline:none;
+    border-color:var(--line-primary) !important;
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent) !important;
+}
 
 /* THE DROP-DOWN OF SEVERAL CHOICES (MultiPicker, OptionPicker.tsx): the same cell and list; its list is as wide as its words (at least the cell) with All and None above the ticks. */
 .multi-picker{
@@ -347,5 +354,99 @@
 .option-picker-option[data-short] > .option-picker-option-short {
 
     display: block;
+
+}
+
+/* THE DROP-DOWN IN AN INFRASTRUCTURE & CAPABILITY CARD takes the cells' edge there (capability-edges.css, docs/ai/09-layout-rules.md 5a "The edge of a box"): the edge painted in the cells' light and shade (--cell-edge) under its inset, the glow under the pointer, and no light or shade where it cannot be changed. (Its focus is the one ring above.) */
+.section-tile-overlay.business-capability .option-picker-trigger:not(:focus):not(.delivery-card *) {
+
+    border-color: var(--cell-edge);
+
+    box-shadow: var(--cell-inset);
+
+}
+
+.section-tile-overlay.business-capability .option-picker-trigger:hover:not(:focus):not(:disabled):not(.delivery-card *) {
+
+    border-color: var(--cell-edge);
+
+    box-shadow: var(--cell-inset), 0 0 0 4px color-mix(in srgb, var(--glow-color) calc(18% * var(--hover-lift)), transparent);
+
+}
+
+.section-tile-overlay.business-capability .option-picker-trigger:disabled:not(.delivery-card *) {
+
+    border-color: transparent;
+
+    box-shadow: none;
+
+}
+
+.section-tile-overlay.business-capability :is(.delivery-card) .option-picker-trigger:not(:focus) {
+
+    border-color: var(--cell-edge);
+
+    box-shadow: var(--cell-inset);
+
+}
+
+.section-tile-overlay.business-capability :is(.delivery-card) .option-picker-trigger:hover:not(:focus):not(:disabled) {
+
+    border-color: var(--cell-edge);
+
+    box-shadow: var(--cell-inset), 0 0 0 4px color-mix(in srgb, var(--glow-color) calc(18% * var(--hover-lift)), transparent);
+
+}
+
+.section-tile-overlay.business-capability :is(.delivery-card) .option-picker-trigger:disabled {
+
+    border-color: transparent;
+
+    box-shadow: none;
+
+}
+
+/* A FROZEN CARD'S DROP-DOWN (an activity frozen while its Capability is completed, 05-card-statuses-and-completed.css): the completed ground and ink. */
+.business-capability-activity[data-frozen] .business-capability-frozen .option-picker-trigger:disabled {
+
+    background-color: var(--bg-completed-ground);
+
+    color: var(--text-completed-ink);
+
+    -webkit-text-fill-color: var(--text-completed-ink);
+
+    opacity: 1;
+
+}
+
+/* A COMPLETED ACTIVITY'S DROP-DOWN keeps its shape (raised, with its chevron) in the completed card's greys (05-card-statuses-and-completed.css). */
+.business-capability-activity-completed .option-picker-trigger.interview-input:disabled {
+
+    background-color: var(--bg-completed-ground) !important;
+
+    /* (The disabled shorthand of the page rules wipes the chevron and its place: put back whole.) */
+    background-image: var(--select-chevron);
+    background-repeat: no-repeat;
+    background-position: right var(--select-chevron-inset) center;
+    background-size: 12px 8px;
+
+    box-shadow: var(--cell-inset) !important;
+
+    border-color: transparent;
+
+    cursor: default;
+
+}
+
+/* A DROP-DOWN AN INCOMPLETE CARD LACKS flashes the red of the card's tile (card-tile.css); steady where motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+
+    .business-field-missing .option-picker-trigger {
+
+        animation: none;
+
+        box-shadow: var(--box-inset), 0 0 0 2px var(--line-danger-strong);
+
+    }
 
 }

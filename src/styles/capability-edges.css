@@ -7,7 +7,7 @@
    boxes, name cells) and the Back button of a floating card take the same edge, the cells a lighter one (--cell-light, --cell-shade).
    The 1px border they have is kept in the box model (nothing moves) but painted in the light and the shade, side by side
    (--box-edge, --cell-edge: top, right, bottom, left), so the inset shadow continues into it: no stroke, and no hairline of plain ground
-   outside the shadow. Tick boxes keep their own box. A focus ring (:focus, :focus-visible) is kept.
+   outside the shadow. Tick boxes keep their own box. A focus ring (:focus, :focus-visible) is kept. (The drop-downs' edges are written with the drop-down, option-picker.css.)
 
    The Workspace form and the Delivery cards, which are otherwise kept as they were, were named in the same request: they take the same edges, in
    the ONE block at the foot of the edges ("THE WORKSPACE FORM AND THE DELIVERY CARDS"), with the same tokens; deleting that block gives them
@@ -40,7 +40,7 @@
 }
 
 /* THE CELLS. */
-.section-tile-overlay.business-capability :is(.interview-input, .option-picker-trigger):not(:focus):not(.delivery-card *) {
+.section-tile-overlay.business-capability .interview-input:not(:focus):not(.delivery-card *) {
 
     border-color: var(--cell-edge);
 
@@ -49,7 +49,7 @@
 }
 
 /* Pointed at: the soft glow the page has always given a cell, around it, over the inset edge -- no stroke. */
-.section-tile-overlay.business-capability :is(.interview-input, .option-picker-trigger):hover:not(:focus):not(:disabled):not(.delivery-card *) {
+.section-tile-overlay.business-capability .interview-input:hover:not(:focus):not(:disabled):not(.delivery-card *) {
 
     border-color: var(--cell-edge);
 
@@ -58,14 +58,14 @@
 }
 
 /* Focused: the ring the page has always drawn (accessibility), over the inset edge. */
-.section-tile-overlay.business-capability :is(.interview-input, .option-picker-trigger):focus:not(.delivery-card *) {
+.section-tile-overlay.business-capability .interview-input:focus:not(.delivery-card *) {
 
     box-shadow: var(--cell-inset), 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 
 }
 
 /* A cell that cannot be changed: the flat ground it has, no light or shade (it is not to be pressed). */
-.section-tile-overlay.business-capability :is(.interview-input, .option-picker-trigger):disabled:not(.delivery-card *) {
+.section-tile-overlay.business-capability .interview-input:disabled:not(.delivery-card *) {
 
     border-color: transparent;
 
@@ -86,7 +86,7 @@
 
 }
 
-.section-tile-overlay.business-capability :is(.delivery-card) :is(.interview-input, .option-picker-trigger):not(:focus) {
+.section-tile-overlay.business-capability :is(.delivery-card) .interview-input:not(:focus) {
 
     border-color: var(--cell-edge);
 
@@ -94,7 +94,7 @@
 
 }
 
-.section-tile-overlay.business-capability :is(.delivery-card) :is(.interview-input, .option-picker-trigger):hover:not(:focus):not(:disabled) {
+.section-tile-overlay.business-capability :is(.delivery-card) .interview-input:hover:not(:focus):not(:disabled) {
 
     border-color: var(--cell-edge);
 
@@ -102,13 +102,13 @@
 
 }
 
-.section-tile-overlay.business-capability :is(.delivery-card) :is(.interview-input, .option-picker-trigger):focus {
+.section-tile-overlay.business-capability :is(.delivery-card) .interview-input:focus {
 
     box-shadow: var(--cell-inset), 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 
 }
 
-.section-tile-overlay.business-capability :is(.delivery-card) :is(.interview-input, .option-picker-trigger):disabled {
+.section-tile-overlay.business-capability :is(.delivery-card) .interview-input:disabled {
 
     border-color: transparent;
 

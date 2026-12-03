@@ -490,11 +490,12 @@
 
 .workbook .workbook-section .tab-list-tab{
 
-    border-color:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent)) 30%, transparent);
+    --tab-edge:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent)) 30%, transparent);
 
-    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 70%, var(--bg-surface));
+    --tab-ground:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 70%, var(--bg-surface));
 
-    color:hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink));
+    --tab-ink:hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink));
+    --tab-ink-active:hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink));
 
 }
 

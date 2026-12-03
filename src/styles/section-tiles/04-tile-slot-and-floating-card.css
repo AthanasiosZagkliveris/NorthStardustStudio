@@ -360,6 +360,41 @@
 
 }
 
+/* THE "+" IN A STRATEGY CARD (a Strategic Theme's dialog, a Goal's card) keeps its own ground, never the card's generic "-box" ground: none at rest, the accent ink under the pointer or the keyboard. */
+:is(.strategy-theme-dialog, .strategy-goal-card) .plus-box {
+
+    background: transparent !important;
+
+}
+
+:is(.strategy-theme-dialog, .strategy-goal-card) .plus-box:is(:hover, :focus-visible):not(:disabled) {
+
+    background: var(--accent-ink, var(--text-default)) !important;
+
+    color: var(--x-ground, var(--bg-surface));
+
+}
+
+/* THE "+" OF A FROZEN CARD (an activity frozen while its Capability is completed): faded, in the completed ink. */
+.business-capability-activity[data-frozen] .business-capability-frozen .plus-box:disabled {
+
+    opacity: .55;
+
+    color: var(--text-completed-ink);
+
+}
+
+/* THE "+" OF A COMPLETED ACTIVITY'S CARD is the x and the calendar button's one component in the card's greys (05-card-statuses-and-completed.css): the same 2px stroke, ground and tone, whatever the pointer does. */
+.business-capability-activity-completed .plus-box:not(.business-capability-done *) {
+
+    opacity: 1 !important;
+
+    border: 2px solid var(--completed-dim) !important;
+
+    background: var(--bg-completed-ground) !important;
+
+}
+
 /* On a page tile: at the lower right, 12px from the edges. */
 .section-tile-plus {
 

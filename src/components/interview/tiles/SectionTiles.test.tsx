@@ -654,8 +654,10 @@ describe("a category with several groups opens on tiles", () => {
         // (Half of the page tile's size; no transform on hover, on hover the stroke goes and the ground is a dark tint, the + does not scale.)
         // (And never less than its words with 12px round them: owner, 2026-11-26.)
         expect(css).toMatch(/\.add-card-slot \{[^}]*width: max\(calc\(var\(--section-tile-size\) \/ 2\), var\(--add-card-room\)\);[^}]*height: max\(calc\(var\(--section-tile-size\) \/ 2\), var\(--add-card-room\)\);/);
-        expect(css).not.toMatch(/\.add-card-tile:focus-visible \{[^}]*transform/);
-        expect(css).toMatch(/\.add-card-tile:hover:not\(:disabled\),[^{]*\{[^}]*border-color: transparent;[^}]*background: color-mix/);
+        // (The tile's own look is the add buttons' stylesheet's.)
+        const look = stylesheet("add-button.css");
+        expect(look).not.toMatch(/\.add-card-tile:focus-visible \{[^}]*transform/);
+        expect(look).toMatch(/\.add-card-tile:hover:not\(:disabled\),[^{]*\{[^}]*border-color: transparent;[^}]*background: color-mix/);
 
         fireEvent.click(add);
         // The new card is opened at once, floating; Back takes the blank card away again while it has no name: no stray, unnamed tile is left behind.

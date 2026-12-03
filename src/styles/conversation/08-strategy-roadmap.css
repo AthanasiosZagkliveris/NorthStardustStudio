@@ -756,7 +756,6 @@
    These buttons were the ones still missing it.
 ========================================================== */
 
-.strategy-add-button:hover:not(:disabled),
 .strategy-box-action:hover:not(:disabled),
 .strategy-box-toggle:hover,
 .roadmap-bar:hover{
@@ -913,7 +912,7 @@
 
 .strategy-subsection > .strategy-add-button{
 
-    background:var(--bg-panel);
+    --add-button-ground:var(--bg-panel);
 
 }
 
