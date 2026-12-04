@@ -537,7 +537,9 @@ export const LAYER_REACTIONS = [
     { kind: "calendar button", selector: ".date-cell-calendar-button:not(:disabled)", property: "backgroundColor" },
     { kind: "text link", selector: ".text-link", property: "textDecorationLine" },
     { kind: "box in a dialog", selector: ".section-tile-dialog .section-tile:not(:disabled)", property: "boxShadow" },
-    { kind: "i", selector: ".info-note-button:not(:disabled)", property: "backgroundColor" }
+    { kind: "i", selector: ".info-note-button:not(:disabled)", property: "backgroundColor" },
+    { kind: "link symbol", selector: ".business-link-symbol:not(:disabled) .business-link-symbol-icon", property: "transform" },
+    { kind: "funnel", selector: ".funnel-box:not(:disabled)", property: "backgroundColor" }
 ];
 
 export async function layerHover(page) {

@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 94 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 10 have neither yet.**
+**119 rows: 96 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 8 have neither yet.**
 
 ## Checked
 
@@ -93,6 +93,8 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s6 | Date cell, month cell | `card-hover-date` |  |
 | s6 | Calendar button (inside a date or month cell) | `card-hover-calendar` |  |
 | s6 | Text link (every one: text-links.css) | `card-hover-text-link` |  |
+| s6 | Link symbol | `card-hover-link-symbol` |  |
+| s6 | Funnel (founder's Responsibilities) | `card-hover-funnel` |  |
 | s6 | Add button |  | rule table `hover-reacts` (the add button) |
 | s6 | x (remove) |  | rule table `hover-one`, `one-x` |
 | s6 | Fold arrow (FoldArrow, 36px) |  | probe: "a founder's fold arrow keeps the standard 36px size" |
@@ -136,6 +138,4 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Dialogs, cards and Settings on a wider screen (round 17) |
 | s4 | Settings on every screen (round 18) |
 | s6 | Calendar card, colour picker card |
-| s6 | Link symbol |
-| s6 | Funnel (founder's Responsibilities) |
 | s6 | The tile or box that opened the open card |
