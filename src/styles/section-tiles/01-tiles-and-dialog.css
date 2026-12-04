@@ -8,16 +8,6 @@
 
 }
 
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    :root {
-
-        --layer-foot: 0px;
-
-    }
-
-}
-
 /* ==========================================================
    Section tiles and their dialog (SectionTiles.tsx,
    docs/ai/09-layout-rules.md "Section tiles and dialog")
@@ -1124,15 +1114,6 @@
 
 /* (And the two columns' title bands meet under that line: each reaches half a pixel further, so no sliver of the ground shows between them at a fractional
    column edge.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
-
-    :root .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
-
-        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
-
-    }
-
-}
 
 /* (ONE BAND AND ONE GAP ON EVERY DIALOG TILE (owner, 2026-12-01 21:43 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"): a dialog
    tile's title band holds its words with 12px under their last line, whether a list or a symbol follows, and what follows stands 12px under the band -- a list
@@ -1160,6 +1141,16 @@
 
 }
 @layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+         {
+
+        --layer-foot: 0px;
+
+    }
+
+    }
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
@@ -1212,6 +1203,16 @@
         .section-tile-overlay .section-tile-list {
 
         overscroll-behavior: auto;
+
+    }
+
+    }
+
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
 
     }
 

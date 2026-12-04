@@ -1290,6 +1290,32 @@
    upper part, like the other cards"): turned sideways -- the phone turned, or the layer turned on an upright phone -- each Theme is a band of its colour from
    one side of the timeline to the other, no frame or round corners, a line between one Theme and the next; Back stands at the top left, over the timeline's
    empty corner, its arrow alone.) */
+@media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
+
+    :root .strategic-roadmap .roadmap-theme-box {
+
+        margin-block: 0;
+
+        border: 0;
+        border-bottom: 1px solid var(--band-divider);
+        /* (Its sides kept as the frame's width, unseen, so its timeline stands on the heading's columns to the pixel.) */
+        border-inline: 1px solid transparent;
+        border-radius: 0;
+
+        box-shadow: none;
+
+    }
+
+    :root .strategic-roadmap .roadmap-theme-box:has(+ .roadmap-theme-box),
+    :root .strategic-roadmap :has(> .roadmap-theme-box) {
+
+        row-gap: 0;
+
+        margin-bottom: 0;
+
+    }
+
+}
 
 @media (orientation: landscape) and (max-height: 479px) {
 
@@ -1417,29 +1443,6 @@
     }
 
     @media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
-
-        .strategic-roadmap .roadmap-theme-box {
-
-        margin-block: 0;
-
-        border: 0;
-        border-bottom: 1px solid var(--band-divider);
-        /* (Its sides kept as the frame's width, unseen, so its timeline stands on the heading's columns to the pixel.) */
-        border-inline: 1px solid transparent;
-        border-radius: 0;
-
-        box-shadow: none;
-
-    }
-
-        .strategic-roadmap .roadmap-theme-box:has(+ .roadmap-theme-box),
-    .strategic-roadmap :has(> .roadmap-theme-box) {
-
-        row-gap: 0;
-
-        margin-bottom: 0;
-
-    }
 
         .strategic-roadmap .roadmap-theme-box:first-of-type {
 

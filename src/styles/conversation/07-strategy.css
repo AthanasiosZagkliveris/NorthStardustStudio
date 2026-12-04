@@ -688,14 +688,6 @@
    OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (The Back's arrow on the head's first row, beside the kind's word.) */
-    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
-
-        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
-        padding-left: var(--gap-12);
-
-    }
-
     :root body [data-top-back]:has(.strategy-theme-dialog .strategy-box-head[data-top-title]) > .back-button.back-button.back-button.layer-top-back {
 
         height: var(--card-cell-height, 44px);
@@ -776,12 +768,6 @@
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :first-child {
-
-        order: 0;
-
-    }
-
     :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
 
         order: 1;
@@ -801,15 +787,20 @@
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :last-child {
-
-        order: 2;
-
-    }
-
     :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list > li {
 
         margin: 0 !important;
+
+    }
+
+    /* (An objective's Start and End, and its Responsible, on the card's label column: the label at the left, the cell from the controls' x; the list to the
+       card's right edge.) */
+    :root:root .strategy-theme-dialog .strategy-objective-when > .month-picker {
+
+        display: grid;
+        grid-template-columns: var(--card-label-col, 112px) max-content;
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
 
     }
 
@@ -910,6 +901,15 @@
         .strategy-theme-dialog .strategy-goal-box {
 
         --x-reserve: 56px;
+
+    }
+
+    /* (The Back's arrow on the head's first row, beside the kind's word.) */
+
+        body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
+
+        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
+        padding-left: var(--gap-12);
 
     }
 
@@ -1037,15 +1037,15 @@
 
     }
 
-    /* (An objective's Start and End, and its Responsible, on the card's label column: the label at the left, the cell from the controls' x; the list to the
-       card's right edge.) */
+        .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :first-child {
 
-        .strategy-theme-dialog .strategy-objective-when > .month-picker {
+        order: 0;
 
-        display: grid;
-        grid-template-columns: var(--card-label-col, 112px) max-content;
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
+    }
+
+        .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :last-child {
+
+        order: 2;
 
     }
 

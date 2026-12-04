@@ -1389,13 +1389,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    /* (A long rail (six dots or more) runs from the first dot at the start of that room to the last at its end, the rest evenly between.) */
-    :root .carousel-rail .bullet-rail-list.bullet-rail-list:has(> :nth-child(6)) {
-
-        justify-content: space-between;
-
-    }
-
 }
 
 /* (A CARD'S NAME WITHOUT A CELL STARTS ON THE LABELS' EDGE (owner, 2026-11-30 07:22 UTC+2, phone round 13, an expense made from a requirement, "2. ICO
@@ -1457,6 +1450,14 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     }
 
     @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A long rail (six dots or more) runs from the first dot at the start of that room to the last at its end, the rest evenly between.) */
+
+        .carousel-rail .bullet-rail-list:has(> :nth-child(6)) {
+
+        justify-content: space-between;
+
+    }
 
         .carousel-rail {
 

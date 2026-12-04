@@ -1752,16 +1752,6 @@
 
     }
 
-
-    /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
-    .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {
-
-        justify-content: flex-start;
-
-        text-align: left;
-
-    }
-
 }
 
 /* (PHONE ROUND 9 (owner, 2026-11-29, points 4 and 8: "Registration Date and Opening Date label-left and field-right"; "align Primary and SIC 13921"): on an upright
@@ -1784,6 +1774,16 @@
 /* (The ownership badge on an upright phone (owner, 2026-11-29, phone round 10, "Use the web's monitor layout as a guide"): its mark, "Total Ownership:" and the
    figure with its "i" on one line, as on the desktop, and what it says ("Fully allocated") on the next line, under the words; its corners rounded for two
    lines.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    /* (Its parts are spans, named so: a rule whose last part names no tag or class is tried on every element of the page -- owner, 2026-12-02, the speed round.) */
+    :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > span:not(.legal-entity-total-said) {
+
+        white-space: nowrap;
+
+    }
+
+}
 
 /* (AN ACTIVITY'S "Primary" AND ITS CODE ON ONE BASELINE (owner, 2026-11-29 21:14 UTC+2, round 12: "It is the 3rd time that I ask to align properly the Primary
    and the SIC number"): on every screen the arrow, "Primary" and "SIC 13921" are words of one line -- one line box, so their letters share its baseline
@@ -1868,15 +1868,6 @@
 /* (A SECTION'S DOUBLE LINE ON THE BAND BEFORE IT, ACROSS TWO GRIDS (2026-12-02, the phone rhythm check: Capacity & Delivery's last band, then 12px of the card's
    ground, then SKILLS' double line): where a grid ends on a band and the next grid opens with a section's double line, the line stands at once under the band, as it
    does inside one grid (PURCHASING). docs/ai/09-layout-rules.md, section 4, "One rhythm on a phone, checked"; phone-rhythm.mjs, "two bands meet on one line".) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root .legal-entity-audience:has(> .legal-entity-field:last-child > .business-segment-box:last-child > .legal-entity-org-section:last-child) + .legal-entity-audience:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
-
-        margin-top: calc(-1 * var(--gap-12));
-
-    }
-
-}
 
 /* (BANDS MEET, ONE LINE BETWEEN TWO FIELDS (owner, 2026-12-03 02:51 UTC+2, SWOT Analysis: "Why this gap?"): two groups of banded fields one after the other --
    SWOT's Strengths and Weaknesses, the Imprint's impressions, a Competitor's changes, Capacity's Skills -- meet with no gap, so one band ends where the next
@@ -1948,6 +1939,17 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
+
+    /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
+
+        .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {
+
+        justify-content: flex-start;
+
+        text-align: left;
+
+    }
+
         .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) {
 
         padding-right: var(--card-padding);
@@ -1991,14 +1993,6 @@
 
     }
 
-    /* (Its parts are spans, named so: a rule whose last part names no tag or class is tried on every element of the page -- owner, 2026-12-02, the speed round.) */
-
-        :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > span:not(.legal-entity-total-said) {
-
-        white-space: nowrap;
-
-    }
-
     /* (NO FRAMES ON A PHONE (layout rules section 4, round 5: "No frames on a phone"; owner, 2026-12-03 10:43 UTC+2, the Founders' Total Ownership marked): the
        badge draws no edge and no glow; its state is still said three ways, its mark, its ink and its words (SC 1.4.1). Its words start on the band's 12px,
        as the Total Capital line over it.) */
@@ -2033,6 +2027,16 @@
         .legal-entity-founders > .legal-entity-founder-row:nth-of-type(odd) {
 
         background: var(--tint-row-band);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .legal-entity-audience:has(> .legal-entity-field:last-child > .business-segment-box:last-child > .legal-entity-org-section:last-child) + .legal-entity-audience:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
+
+        margin-top: calc(-1 * var(--gap-12));
 
     }
 

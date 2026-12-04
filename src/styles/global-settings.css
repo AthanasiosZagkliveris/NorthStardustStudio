@@ -615,13 +615,6 @@
 
     }
 
-    :root .settings-page .settings-fee-table .settings-number,
-    :root .settings-page .settings-fee-table .settings-number.settings-percent{
-
-        width:72px;
-
-    }
-
     :root .settings-page .settings-fee-table td:first-child .interview-input,
     :root .settings-page .settings-fee-table .settings-fee-note{
 
@@ -889,14 +882,6 @@
    on its side) keeps the tables fitted as round 18 left them.) */
 @media (min-width: 900.02px) {
 
-    :root .settings-page > * {
-
-        --settings-label: clamp(160px, 100cqw - 740px, 340px);
-        --settings-first: calc(var(--settings-label) + 20px);
-        --settings-unit: calc((100cqw - var(--settings-first)) / 5);
-
-    }
-
     :root .settings-page .settings-table col:first-child {
 
         width: var(--settings-first);
@@ -938,6 +923,13 @@
     :root .settings-page .settings-fee-table td.settings-number-column > * {
 
         margin-left: 0;
+
+    }
+
+    /* (A stage's unit beside its figure, "3 months": the rows differ in months or years.) */
+    :root .settings-page .settings-stages-table td:has(> .settings-unit) {
+
+        white-space: nowrap;
 
     }
 
@@ -1129,6 +1121,13 @@
         grid-template-columns:minmax(0, 1fr) auto;
         align-items:center;
         column-gap:var(--gap-12);
+
+    }
+
+        .settings-page .settings-fee-table .settings-number,
+    .settings-page .settings-fee-table .settings-number.settings-percent {
+
+        width:72px;
 
     }
 
@@ -1335,6 +1334,14 @@
 
     }
 
+        .settings-page > * {
+
+        --settings-label: clamp(160px, 100cqw - 740px, 340px);
+        --settings-first: calc(var(--settings-label) + 20px);
+        --settings-unit: calc((100cqw - var(--settings-first)) / 5);
+
+    }
+
         .settings-page .settings-field {
 
         grid-template-columns: minmax(0, var(--settings-label)) auto;
@@ -1352,14 +1359,6 @@
         .settings-page .settings-fee-table :is(th, td).settings-number-column {
 
         text-align: left;
-
-    }
-
-    /* (A stage's unit beside its figure, "3 months": the rows differ in months or years.) */
-
-        .settings-page .settings-stages-table td:has(> .settings-unit) {
-
-        white-space: nowrap;
 
     }
 

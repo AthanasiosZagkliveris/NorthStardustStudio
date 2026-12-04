@@ -1277,6 +1277,17 @@
 }
 /* (THE INVENTORY'S HEAD ON ONE LINE ON A PHONE (owner, 2026-11-29 17:37 UTC+2, phone round 11: "Align the texts"): the count, the Tiles and Table choice and the
    filter centred on one line, the count in the body's size as the words beside it.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .capability-overview-bar .capability-overview-count {
+
+        font-size: var(--font-body);
+
+        align-self: center;
+
+    }
+
+}
 
 /* (THE JOURNEY TABLE ON AN UPRIGHT PHONE IN THE CARDS' BANDS (owner, 2026-12-01 21:59 and 22:00 UTC+2, round 24: "On the journey table, place lines, and
    coloured tint bands"; "Also check the text size, and the line thickness, and the gap between the double lines"): each subchannel a band, the tints
@@ -1446,14 +1457,6 @@
         .capability-overview-bar {
 
         align-items: center;
-
-    }
-
-        .capability-overview-bar .capability-overview-count {
-
-        font-size: var(--font-body);
-
-        align-self: center;
 
     }
 

@@ -377,13 +377,6 @@
    one chapter the page's whole width (--one-chapter-width, global.css). (The rules that hold only while chapters stand side by side say `and (orientation: landscape)`.) */
 @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
-    :root {
-
-        /* (The page's grid has 13px at each side, which the card takes back: the whole width is the grid plus 26px.) */
-        --one-chapter-width: calc(100% + 26px);
-
-    }
-
     .page-group {
 
         grid-template-columns: minmax(0, 1fr);
@@ -1769,12 +1762,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    with its last chapter, the footer's band under it, and scrolls no further. */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    /* (THE FIRST CHAPTER'S COLOUR UP TO THE TITLE'S RULE (owner, 2026-11-27 23:46 UTC+2, phone round 4, points 7 and 9: "a thin peach strip between the title
-       underline and the first chapter"): the 12px between the rule and the first chapter take the first chapter's colour, as the title's row does, never the last
-       chapter's under it; the top of the page is painted so, and every chapter draws its own ground over it.) */
-    main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
+    body:has(.conversation-page) {
 
-        background: linear-gradient(var(--phone-ground-top, var(--bg-page)), var(--phone-ground-top, var(--bg-page))) top / 100% 200px no-repeat;
+        background: var(--phone-ground-foot, var(--bg-page));
 
     }
 
@@ -2054,15 +2044,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (ONE CHAPTER TITLE STYLE ON EVERY PHONE PAGE (owner, 2026-11-28, phone round 5, point 13: "chapter titles vary"): a chapter's heading -- Infrastructure &
    Capability's, a Segment's name -- in the third heading size upright, the body's size sideways (two chapters' headings side by side, each on one line over its
    2 x 2), semi-bold, in capitals.) */
-@media (orientation: landscape) and (max-height: 479px) {
-
-    :root {
-
-        --phone-chapter-title: var(--font-body);
-
-    }
-
-}
 
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
@@ -2193,6 +2174,15 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
+
+        display: grid;
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
     :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
 
         grid-column: 2;
@@ -2293,6 +2283,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         width: auto !important;
         max-width: none !important;
+
+    }
+
+    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) {
+
+        display: contents;
 
     }
 
@@ -2442,13 +2438,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (The caption beside the Back's arrow: the arrow 12px in, the words 12px after it.) */
-    :root body .floating-card-host [data-top-title] {
-
-        padding-left: calc(var(--gap-12) * 3 + var(--top-back-shift, 0px));
-
-    }
-
 }
 
 /* (A FOUNDER'S PAIRS ON A PHONE (point 11, "fields intersect"): a label longer than its half of the card -- "Working Hours (i)" beside "Delivery Hours (i)" on a 360px
@@ -2485,6 +2474,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    :root .business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
+
+        align-self: center;
+
+    }
+
 }
 
 /* (A FOUNDER'S START DATE ON THE SECOND COLUMN (owner, 2026-11-30 16:47 UTC+2, round 14: "Align the cells"): its cell starts where Frequency's and Delivery
@@ -2510,17 +2505,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (AN EXPENSE'S DATE, COST AND FREQUENCY, ONE UNDER THE OTHER ON AN UPRIGHT PHONE, EACH A BAND (owner, 2026-12-01 21:48 UTC+2, round 24: "check the coloured
    tint bands, to switch every next field"): from side to side, 12px above and below, the light line between them, the tints alternating from the Date (tinted, under the head on the ground), so
    the card reads Date, Cost, Frequency, Responsible, Linked registration, Notes in turn.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
-
-        margin-left: calc(-1 * var(--card-padding));
-        margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
-        padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column, 0px)) var(--space-cell) var(--card-padding);
-
-    }
-
-}
 
 /* (A FOUNDER'S ALLOWANCE, COMMISSION AND BONUS ON AN UPRIGHT PHONE, TICKED (owner, 2026-12-01 22:03 UTC+2, round 24: "Fix the layout. Generally, turn on any
    ticked box, and check the layout"): each on the card's two columns, as its Start date and its Salary and Frequency -- the tick and its words in the first,
@@ -2633,6 +2617,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
+         {
+
+        /* (The page's grid has 13px at each side, which the card takes back: the whole width is the grid plus 26px.) */
+        --one-chapter-width: calc(100% + 26px);
+
+    }
+
         .segment-chapter-groups {
 
         grid-template-columns: minmax(0, 1fr);
@@ -2710,9 +2701,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-        body:has(.conversation-page) {
+    /* (THE FIRST CHAPTER'S COLOUR UP TO THE TITLE'S RULE (owner, 2026-11-27 23:46 UTC+2, phone round 4, points 7 and 9: "a thin peach strip between the title
+       underline and the first chapter"): the 12px between the rule and the first chapter take the first chapter's colour, as the title's row does, never the last
+       chapter's under it; the top of the page is painted so, and every chapter draws its own ground over it.) */
 
-        background: var(--phone-ground-foot, var(--bg-page));
+        main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
+
+        background: linear-gradient(var(--phone-ground-top, var(--bg-page)), var(--phone-ground-top, var(--bg-page))) top / 100% 200px no-repeat;
 
     }
 
@@ -3035,6 +3030,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+         {
+
+        --phone-chapter-title: var(--font-body);
+
+    }
+
     }
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
@@ -3109,15 +3110,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-        :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
-
-        display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
-
-    }
-
         :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .month-picker:last-child {
 
         justify-self: start;
@@ -3144,12 +3136,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         column-gap: var(--side-label-gap, 12px);
         row-gap: var(--space-field);
         align-items: center;
-
-    }
-
-        :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) {
-
-        display: contents;
 
     }
 
@@ -3388,6 +3374,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (The caption beside the Back's arrow: the arrow 12px in, the words 12px after it.) */
+
+        .floating-card-host [data-top-title] {
+
+        padding-left: calc(var(--gap-12) * 3 + var(--top-back-shift, 0px));
+
+    }
+
     /* (A card's Links row (owner, 07:39: "Fix the alignment"): its fold arrow, "Links", the "i" and the count "0/9" from one top, so their words share a line; the funnel at the row's
        end on its centre line.) */
 
@@ -3397,9 +3391,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-        .business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
 
-        align-self: center;
+        margin-left: calc(-1 * var(--card-padding));
+        margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
+        padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column, 0px)) var(--space-cell) var(--card-padding);
 
     }
 

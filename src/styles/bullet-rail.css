@@ -359,8 +359,6 @@
    outer side of the bullet, wrapping where the gutter ends. */
 @media (min-width: 1700px) {
 
-    :root { --rail-gutter: 220px; }
-
     /* Level with the name's text edge (the title's 24px, above). */
     /* (The arrow stands at the rail's own edge, as far from the frame as the bullets are.) */
     .bullet-rail-left .bullet-rail-head > .page-arrow { margin-right: 0; }
@@ -647,9 +645,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 /* (THE BAND WHERE THE CHAPTERS STACK ALONE: a laptop and a tablet in landscape keep the monitor's rails at the sides (owner, 2026-11-25: "Laptop NEVER gets rail at its button!"; "the rail system should be the same across all the app's pages, per screen size"; 2026-11-24 10:12: "On the tablet (landscape), the rail should be at the side").) */
 @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
-    /* (The side gutter: room for Back's arrow outside the page, 12px from it, on a tablet; a phone's is 16px, below.) */
-    :root { --rail-gutter: 48px; }
-
 
     body:has(.conversation-page[data-tiles-page]) .bullet-rails {
 
@@ -823,15 +818,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    the footer's band). */
 
 /* (A PHONE'S GUTTER: 16px -- a 390px phone keeps 358px for its card; its Back stays in the footer's band.) */
-@media (max-width: 600px) {
-
-    :root {
-
-        --rail-gutter: 16px;
-
-    }
-
-}
 
 /* (THE STACKED PAGE'S CARDS ON ITS EDGES: a page of cards with no page group round it -- Infrastructure & Capability -- gives its columns' 13px back, as .page-group
    does, so its chapter takes the page's edges; side by side its two columns already stand on them.) */
@@ -847,16 +833,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    card.css); the bullets of both rails spread evenly between them, 24px clear of each arrow -- each rail takes the share of the room its bullets hold (--rail-dots,
    BulletRail) -- so the dots stand in the middle and every one as far from the next (his rules of 2026-11-27 01:38: a set space, spread evenly, a least gap).) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root {
-
-        --band-height: 48px;
-
-        /* (THE ARROWS ON THE PAGE'S EDGES (owner, 2026-11-28, phone round 5, point 12: the footer's "◀" on Back's left edge, "▶" mirrored): 16px in, the page's
-           gutter, where Back's arrow starts in the title's row; a layer's arrows the same (12-page-tabs-and-channel-card.css).) */
-        --band-arrow-inset: var(--rail-gutter, 16px);
-
-    }
 
     :root:root .bullet-rails .bullet-rail-head {
 
@@ -910,6 +886,8 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 @layer screen {
 
     @media (min-width: 1700px) {
+
+         { --rail-gutter: 220px; }
 
         .bullet-rail-title { display: block; }
 
@@ -1010,6 +988,10 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
     @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+    /* (The side gutter: room for Back's arrow outside the page, 12px from it, on a tablet; a phone's is 16px, below.) */
+
+         { --rail-gutter: 48px; }
 
     /* (The page as wide as its chapter (SectionTiles: --tiles-page-width), centred; the footer's arrows just outside its edges, 12px from them, the bullets between --
        owner, 2026-11-24 00:56 UTC+2: "The arrows should start exactly after the page limits".) */
@@ -1194,6 +1176,16 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
+    @media (max-width: 600px) {
+
+         {
+
+        --rail-gutter: 16px;
+
+    }
+
+    }
+
     @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
         .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
@@ -1235,6 +1227,16 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
     @media (max-width: 600px) and (orientation: portrait) {
+
+         {
+
+        --band-height: 48px;
+
+        /* (THE ARROWS ON THE PAGE'S EDGES (owner, 2026-11-28, phone round 5, point 12: the footer's "◀" on Back's left edge, "▶" mirrored): 16px in, the page's
+           gutter, where Back's arrow starts in the title's row; a layer's arrows the same (12-page-tabs-and-channel-card.css).) */
+        --band-arrow-inset: var(--rail-gutter, 16px);
+
+    }
 
         .workspace-footer {
 

@@ -1616,6 +1616,29 @@
    width) and the second stands under the shared double rule, 12px under the first column's last line; the dialog's own name is its title beside Back.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        overflow: visible;
+        clip-path: none;
+
+        white-space: normal;
+
+        font-size: var(--font-h3);
+        font-weight: 700;
+        letter-spacing: var(--bold-tracking);
+        line-height: 1.3;
+
+        color: var(--title-ink, var(--text-default));
+
+        margin-bottom: var(--space-field);
+
+    }
+
     .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
         box-sizing: border-box;
@@ -1629,6 +1652,14 @@
 
         /* (Its first band follows it flush, as a section band's does.) */
         margin-bottom: calc(-1 * var(--space-field));
+
+    }
+
+    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
+       flush.) */
+    .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
+
+        margin-bottom: 0;
 
     }
 
@@ -1659,30 +1690,12 @@
 
     }
 
-    .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
-
-        border-top: 4px double var(--line-rule);
-
-        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
-           UTC+2, round 23: "Where is the double line").) */
-        background-clip: padding-box;
-
-    }
-
     /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
        layer title's size (round 24, "All should look the same!").) */
     :root body .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
 
         font-size: var(--font-body);
         letter-spacing: normal;
-
-    }
-
-    /* (Its first column's section band follows the title band at once, as every section under a title (layout rules section 4, round 16; owner, 2026-12-01
-       19:11 UTC+2, round 23: "Why is there this gap?"): the dialog's 12px between its title and its body are taken back.) */
-    :root body [data-top-back]:has(.purpose-pair) > .section-tile-dialog-name[data-top-title] + .section-tile-dialog-body {
-
-        margin-top: calc(-1 * var(--gap-12) - 6px);
 
     }
 
@@ -1816,41 +1829,19 @@
 
     }
 
-        .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
-
-        position: static;
-
-        width: auto;
-        height: auto;
-
-        overflow: visible;
-        clip-path: none;
-
-        white-space: normal;
-
-        font-size: var(--font-h3);
-        font-weight: 700;
-        letter-spacing: var(--bold-tracking);
-        line-height: 1.3;
-
-        color: var(--title-ink, var(--text-default));
-
-        margin-bottom: var(--space-field);
-
-    }
-
-    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
-       flush.) */
-
-        .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
-
-        margin-bottom: 0;
-
-    }
-
         .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
 
         margin-top: 0;
+
+    }
+
+        .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
+
+        border-top: 4px double var(--line-rule);
+
+        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
+           UTC+2, round 23: "Where is the double line").) */
+        background-clip: padding-box;
 
     }
 
@@ -1878,6 +1869,15 @@
         .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair > .field-page:not(:last-child) > .legal-entity-field:not(:has(> :last-child:is(.band-note, .legal-entity-org-section))) {
 
         padding-bottom: var(--space-field);
+
+    }
+
+    /* (Its first column's section band follows the title band at once, as every section under a title (layout rules section 4, round 16; owner, 2026-12-01
+       19:11 UTC+2, round 23: "Why is there this gap?"): the dialog's 12px between its title and its body are taken back.) */
+
+        [data-top-back]:has(.purpose-pair) > .section-tile-dialog-name[data-top-title] + .section-tile-dialog-body {
+
+        margin-top: calc(-1 * var(--gap-12) - 6px);
 
     }
 

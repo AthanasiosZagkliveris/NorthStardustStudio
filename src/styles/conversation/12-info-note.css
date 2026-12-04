@@ -708,12 +708,6 @@
    symbol and the words (owner, 2026-12-03 11:04: the "i" stood before "2. Infrastructure & C..."); the words are cut with "…", the "i" stays whole.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
 
-    .interview-header h1{
-
-        --interview-title-gap:var(--gap-8);
-
-    }
-
     :root .interview-header h1 > .info-note + .interview-header-page-title{
 
         margin-inline-start:0;
@@ -870,6 +864,12 @@
     }
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .interview-header h1 {
+
+        --interview-title-gap:var(--gap-8);
+
+    }
 
         .interview-header h1:has(> .interview-header-page-title) > .info-note {
 
