@@ -1789,20 +1789,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     /* (A chapter's heading on one line over its 2 x 2, in the body's size, so two chapters side by side start their tiles on one line.) */
-    :root .conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label,
-    :root .conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label > * {
-
-        font-size: var(--font-body);
-
-    }
 
     /* (THE PAGE RAIL UPRIGHT AT THE RIGHT (01:51, 03:15): from under the header to the window's foot, clear of the notch; "▲" the previous page, the bullets, "▼"
        the next; the page arrows turned a quarter, so they point up and down.) */
-    :root:root:root .bullet-rails {
-        /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
-        padding: calc(var(--phone-tiles-top, 69px) - var(--app-header-height, 56px)) 0 var(--phone-tiles-foot, 12px);
-
-    }
 
 }
 
@@ -1935,15 +1924,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         border-radius: 0;
 
         background: none;
-
-    }
-
-    :root .floating-card-host .floating-card-body > *,
-    :root .floating-card-host .floating-card-body :is(.legal-entity-card, .business-foundation-card) {
-
-        box-sizing: border-box;
-        width: 100%;
-        max-width: none;
 
     }
 
@@ -2105,23 +2085,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A card's section band (DESCRIPTION, MOTIVATIONS, NEEDS) from side to side of the screen, as every band of the card (point 17: it stood 12px in at each
        side); its subsections' title bands with no bar at the screen's edge -- the bar marked a box inside a card, and a phone's card is the screen.) */
-    :root:root .floating-card-host .business-foundation-card > .business-group-fold-head {
-        margin-inline: calc(-1 * var(--card-padding));
-
-    }
 
     /* (A Competitor's and an Offering's Type: its list from its label to the name cell's right edge (point 18: "Direct co..." in a short list beside empty room);
        a price range's From and To on one row, each cell sharing the room.) */
     :root:root .floating-card-host .business-field-run-compact > .business-field-inline {
 
         grid-template-columns: max-content minmax(0, 1fr) !important;
-
-    }
-
-    :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker,
-    :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker > .option-picker-trigger {
-
-        width: 100%;
 
     }
 
@@ -2150,12 +2119,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A CARD OR A DIALOG ENDS WITH ITS LAST LINE (point 14: "the big empty area under Recorded"): the quarter of the window a long scroller keeps under its end
        (useScrollRules, data-reserve) is not kept on a phone, as a phone's page keeps none; its last line, 12px and the footer's band end it.) */
-    :root:root .floating-card-host[data-reserve] .floating-card-stack,
-    :root:root .section-tile-dialog-body[data-reserve] {
-
-        padding-bottom: 0;
-
-    }
 
     /* (A date cell keeps its whole date: "03/30/2025" was cut in an End date's narrower cell.) */
     :root .floating-card-host .date-cell {
@@ -2266,16 +2229,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (NO END RESERVE ON A PHONE HELD SIDEWAYS EITHER (owner, 2026-12-02, his phone held sideways: the empty band under the Roadmap's last Theme circled): the quarter of
    the window a long scroller keeps under its end is not kept, as upright; a layer ends with its last line and 12px. wide-passes.mjs, checkSideways, "scrolled to
    its end, a layer ends with its last line".) */
-@media (orientation: landscape) and (max-height: 479px) {
-
-    :root:root .floating-card-host[data-reserve] .floating-card-stack,
-    :root:root .section-tile-dialog-body[data-reserve] {
-
-        padding-bottom: 0;
-
-    }
-
-}
 
 /* (12PX INSIDE EVERY BAND ON A PHONE, ROUND 25 (owner, 2026-12-03 04:27 and 04:30 UTC+2: "What have you done about it?"; "Check on phone also, if the coloured
    bands, lines, double lines, and their size and thickness are proper and follow the style's standards"; layout rules section 4, "One rhythm on a phone,
@@ -3853,4 +3806,108 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     }
+}
+
+@layer screen {
+
+@media (orientation: landscape) and (max-height: 479px) {
+
+.conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label,
+    .conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label > * {
+
+        font-size: var(--font-body);
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (orientation: landscape) and (max-height: 479px) {
+
+.bullet-rails {
+        /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
+        padding: calc(var(--phone-tiles-top, 69px) - var(--app-header-height, 56px)) 0 var(--phone-tiles-foot, 12px);
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+.floating-card-host .floating-card-body > *,
+    .floating-card-host .floating-card-body :is(.legal-entity-card, .business-foundation-card) {
+
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.floating-card-host .business-foundation-card > .business-group-fold-head {
+        margin-inline: calc(-1 * var(--card-padding));
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.floating-card-host .business-field-run-compact > .business-field-inline .option-picker,
+    .floating-card-host .business-field-run-compact > .business-field-inline .option-picker > .option-picker-trigger {
+
+        width: 100%;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.floating-card-host[data-reserve] .floating-card-stack,
+    .section-tile-dialog-body[data-reserve] {
+
+        padding-bottom: 0;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (orientation: landscape) and (max-height: 479px) {
+
+.floating-card-host[data-reserve] .floating-card-stack,
+    .section-tile-dialog-body[data-reserve] {
+
+        padding-bottom: 0;
+
+    }
+
+}
+
 }

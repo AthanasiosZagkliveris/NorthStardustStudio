@@ -208,16 +208,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (THE SAME 12px UNDER EVERY LAYER'S LAST LINE (owner, 2026-11-29 16:52 UTC+2, phone round 11: "Is the bottom gap (and generally the gaps) same on all the
    cards?" -- measured: 12px under a floating card's "Recorded", 25px under a dialog's last field): on an upright phone a dialog whose Back stands at its top keeps
    no foot of its own and no extra room under its body, so its last line stands 12px over the footer's band, as a card's "Recorded" does.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root body [data-top-back] > .section-tile-dialog-body {
-
-        padding-bottom: 0;
-        margin-bottom: 0;
-
-    }
-
-}
 
 /* (A floating card with no footer band under it (a card opened alone, its layer holding no rail): its "Recorded" 12px over the screen's foot, not over a band
    that is not there (round 11, the bottom gap).) */
@@ -654,4 +644,19 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+[data-top-back] > .section-tile-dialog-body {
+
+        padding-bottom: 0;
+        margin-bottom: 0;
+
+    }
+
+}
+
 }
