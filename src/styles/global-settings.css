@@ -569,8 +569,6 @@
 
     :root .settings-page .settings-fee-table thead{
 
-        position:absolute;
-
         width:1px;
         height:1px;
 
@@ -645,14 +643,6 @@
 
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    .back-button.settings-top-back {
-
-        /* (Room for its arrow at the page's 24px (back-button.css): the title keeps its 12px from the arrow.) */
-
-        translate: none;
-
-    }
-
     .settings-page {
 
         padding-bottom: var(--gap-12);
@@ -700,8 +690,6 @@
     :root .settings-page .settings-assets-table thead {
 
         display: block;
-
-        position: absolute;
 
         width: 1px;
         height: 1px;
@@ -765,16 +753,6 @@
        20:49 UTC+2, round 15: "check the settings page thoroughly; make sure it is consistent").) */
     :root .settings-page .settings-assets-table tbody td[data-label] .settings-number {
         width: 72px;
-
-        justify-self: end;
-
-    }
-
-    /* (A STAGE'S FIGURES IN ONE COLUMN (owner, 2026-12-02, preview: "Why 2 columns?"): its Duration box starts where its Start and End dates and the Opening
-       Date start, not at the column's far end, so a stage's three values read down one line.) */
-    :root .settings-page .settings-stages-table tbody td[data-label] .settings-number {
-
-        justify-self: start;
 
     }
 
@@ -945,13 +923,6 @@
     :root .settings-page .settings-fee-table td.settings-number-column > * {
 
         margin-left: 0;
-
-    }
-
-    /* (A stage's unit beside its figure, "3 months": the rows differ in months or years.) */
-    :root .settings-page .settings-stages-table td:has(> .settings-unit) {
-
-        white-space: nowrap;
 
     }
 
@@ -1523,6 +1494,68 @@
         /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
         margin: 0 9px 0 0;
         padding: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .settings-page .settings-fee-table thead {
+
+        position:absolute;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .back-button.settings-top-back {
+
+        /* (Room for its arrow at the page's 24px (back-button.css): the title keeps its 12px from the arrow.) */
+
+        translate: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-assets-table thead {
+
+        position: absolute;
+
+    }
+
+        .settings-page .settings-assets-table tbody td[data-label] .settings-number {
+
+        justify-self: end;
+
+    }
+
+    /* (A STAGE'S FIGURES IN ONE COLUMN (owner, 2026-12-02, preview: "Why 2 columns?"): its Duration box starts where its Start and End dates and the Opening
+       Date start, not at the column's far end, so a stage's three values read down one line.) */
+
+        .settings-page .settings-stages-table tbody td[data-label] .settings-number {
+
+        justify-self: start;
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) {
+
+    /* (A stage's unit beside its figure, "3 months": the rows differ in months or years.) */
+
+        .settings-page .settings-stages-table td:has(> .settings-unit) {
+
+        white-space: nowrap;
 
     }
 

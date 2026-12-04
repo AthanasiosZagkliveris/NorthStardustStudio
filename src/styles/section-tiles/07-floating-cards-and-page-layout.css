@@ -1698,7 +1698,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         border-color: transparent !important;
         border-radius: 0 !important;
-        box-shadow: none !important;
 
     }
 
@@ -1716,14 +1715,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (And the page under them: a dialog's layer takes the page's own ground instead of its shade, so a dialog or a card stands on a plain screen under the
-       header.) */
-    .section-tile-overlay:not(.floating-overlay) {
-
-        background: var(--bg-page);
-
-    }
-
 }
 
 /* A PHONE'S PAGE OF CHAPTERS (owner, 2026-11-27 14:09 to 14:14 UTC+2: "On mobile version, should not exist any chapter frame"; "remove the system title"; "Use the
@@ -1736,17 +1727,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     body:has(.conversation-page) {
 
         background: var(--phone-ground-foot, var(--bg-page));
-
-    }
-
-    /* (A CHAPTER'S HEADING 12PX FROM ITS EDGE AND ITS TILES (point 7: "big space around the chapter titles", Infrastructure & Capability): the heading's row is its
-       label arrow's 44px press area; its words stand 12px under the chapter's top and 12px over its tiles, as the tiles stand 12px from the chapter's edges on every
-       page.) */
-    .conversation-card .business-foundation-input:has(.section-tiles-quad) > .card-title-block {
-
-        /* (Since the heading's arrow became its "i" (2026-12-03), the row is the words' own line, no 44px press area to take back: the 12px stand as they are
-           (owner, 2026-12-03 11:04 UTC+2: "Check the gaps"; the words had stood 2px from the header and the tiles).) */
-        margin-block: 0;
 
     }
 
@@ -1850,40 +1830,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    .conversation-card .section-tiles-quad .section-tile {
-
-        padding-inline: 10px;
-
-    }
-
     /* (THE PAGE RAIL UPRIGHT AT THE RIGHT (01:51, 03:15): from under the header to the window's foot, clear of the notch; "▲" the previous page, the bullets, "▼"
        the next; the page arrows turned a quarter, so they point up and down.) */
     :root:root:root .bullet-rails {
-        bottom: 0;
-        left: auto;
-        right: max(var(--gap-12), env(safe-area-inset-right, 0px));
         /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
         padding: calc(var(--phone-tiles-top, 69px) - var(--app-header-height, 56px)) 0 var(--phone-tiles-foot, 12px);
-
-    }
-
-    /* (Each rail takes its share of the height, its bullets in the middle of it: the arrows at the ends, the bullets between.) */
-
-    :root:root:root .bullet-rails .bullet-rail .bullet-rail-list {
-
-        flex: 1 1 auto;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail .bullet-rail-list {
-
-        flex-direction: column;
-
-    }
-    .interview-header .interview-header-back.back-link {
-        /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
-
-        translate: none;
 
     }
 
@@ -1900,8 +1851,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 @media (max-width: 600px) and (orientation: portrait) {
 
     /* (A page of fields drawn as its contents -- the Strategy page, Infrastructure & Capability -- has no box of its own: its first box takes the margin.) */
-    .conversation-card:has(.section-tiles-quad, .capability-systems-frame) > .interview-header + :not(.field-page),
-    .conversation-card:has(.section-tiles-quad, .capability-systems-frame) > .interview-header + .field-page > :first-child {
+    .conversation-card:has(.section-tiles-quad, .capability-systems-frame) > .interview-header + :not(.field-page), .conversation-card:has(.section-tiles-quad, .capability-systems-frame) > .interview-header + .field-page > :first-child {
 
         margin-top: calc(-1 * var(--gap-12));
 
@@ -2079,8 +2029,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell:last-child {
-
-        justify-self: start;
 
         width: var(--control-code, 128px) !important;
 
@@ -2308,7 +2256,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A card's Links row (owner, 07:39: "Fix the alignment"): its fold arrow, "Links", the "i" and the count "0/9" from one top, so their words share a line; the funnel at the row's
        end on its centre line.) */
-    :root .business-capability-responsibilities-head {
+    .business-capability-responsibilities-head {
 
         align-items: flex-start;
 
@@ -3765,6 +3713,90 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         .bullet-rails .bullet-rail.bullet-rail-right {
 
         flex-direction: column-reverse;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad),
+    .conversation-card .segment-chapter,
+    .capability-tiles > .capability-systems-frame {
+        box-shadow: none;
+
+    }
+
+    /* (And the page under them: a dialog's layer takes the page's own ground instead of its shade, so a dialog or a card stands on a plain screen under the
+       header.) */
+
+        .section-tile-overlay:not(.floating-overlay) {
+
+        background: var(--bg-page);
+
+    }
+
+    /* (A CHAPTER'S HEADING 12PX FROM ITS EDGE AND ITS TILES (point 7: "big space around the chapter titles", Infrastructure & Capability): the heading's row is its
+       label arrow's 44px press area; its words stand 12px under the chapter's top and 12px over its tiles, as the tiles stand 12px from the chapter's edges on every
+       page.) */
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad) > .card-title-block {
+
+        /* (Since the heading's arrow became its "i" (2026-12-03), the row is the words' own line, no 44px press area to take back: the 12px stand as they are
+           (owner, 2026-12-03 11:04 UTC+2: "Check the gaps"; the words had stood 2px from the header and the tiles).) */
+        margin-block: 0;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card .section-tiles-quad .section-tile {
+
+        padding-inline: 10px;
+
+    }
+
+        .bullet-rails {
+        bottom: 0;
+        left: auto;
+        right: max(var(--gap-12), env(safe-area-inset-right, 0px));
+        /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
+
+    }
+
+    /* (Each rail takes its share of the height, its bullets in the middle of it: the arrows at the ends, the bullets between.) */
+
+        .bullet-rails .bullet-rail .bullet-rail-list {
+
+        flex: 1 1 auto;
+
+    }
+
+        .bullet-rails .bullet-rail .bullet-rail-list {
+
+        flex-direction: column;
+
+    }
+
+        .interview-header .interview-header-back.back-link {
+        /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
+
+        translate: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell:last-child {
+
+        justify-self: start;
 
     }
 

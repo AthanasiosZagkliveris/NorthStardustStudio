@@ -10,7 +10,7 @@
 @import "./section-tiles/06-floating-card-links-and-rows.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./section-tiles/07-floating-cards-and-page-layout.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./section-tiles/08-card-costs-and-payment-plans.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./section-tiles/09-segment-frame-and-dialogs.css" layer(app); /* 1106 lines */
+@import "./section-tiles/09-segment-frame-and-dialogs.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./section-tiles/10-channel-and-strategy-cards.css" layer(app); /* 1100 lines */
 @import "./section-tiles/11-carousel-rail-and-strategic-period.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./section-tiles/12-page-tabs-and-channel-card.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */

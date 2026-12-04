@@ -694,20 +694,6 @@
 /* (THE ROADMAP'S TILE ON A PHONE (owner, 2026-12-02 17:44 UTC+2, his phone's Strategic Period, the Roadmap's tile crossed out: "Too large gap!!!"; 21:03, the
    preview: "Text in centre"): the one word stood at the tile's top over 100px of empty tile. The tile runs beside the Start and the End, its word on its middle.
    wide-passes.mjs and phone-rhythm.mjs open it.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    :root .strategy-period-roadmap .section-tile.section-tile > .section-tile-title {
-        margin: 0;
-
-    }
-
-    .strategy-period-roadmap .section-tile > .section-tile-title {
-
-        padding: 0;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -746,6 +732,24 @@
 
         place-items: center;
         align-content: center;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .strategy-period-roadmap .section-tile > .section-tile-title {
+        margin: 0;
+
+    }
+
+        .strategy-period-roadmap .section-tile > .section-tile-title {
+
+        padding: 0;
 
     }
 

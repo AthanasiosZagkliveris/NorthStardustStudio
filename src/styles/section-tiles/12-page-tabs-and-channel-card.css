@@ -1290,9 +1290,15 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     .carousel-rail .bullet-rail-list,
     .carousel-rail.carousel-rail-tab .bullet-rail-list {
-        align-items: center;
         /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
         gap: var(--rail-dot-gap);
+
+    }
+
+    .carousel-rail .bullet-rail-list,
+    .carousel-rail.carousel-rail-tab .bullet-rail-list {
+        align-items: center;
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
 
     }
 
@@ -1318,18 +1324,12 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    .carousel-rail .carousel-rail-back {
-        translate: 0 -50%;
-
-    }
-
     /* (The arrows in the band, either side of the dots: "‹" after Back, "›" 12px from the right; centred on the band's height, level with the dots (owner,
        2026-11-29 09:07 UTC+2: "the footing's arrows ... Place them lower": the band is --band-height, 48px on a phone, and the arrows stood 10px up, as in the
        64px band).) */
     .page-arrow.carousel-arrow.carousel-arrow {
 
         top: auto !important;
-        bottom: calc((var(--band-height, 64px) - 44px) / 2);
 
     }
 
@@ -1355,19 +1355,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 /* (A LAYER'S BULLETS SPREAD EVENLY IN THE BAND (owner, 2026-11-27 16:35 UTC+2: "Bullets spread equally across the avaliable place"; his rules of 01:38: a set space
    inside the page's border, spread evenly, a least gap to the arrows): from 24px after the ◁ to 24px before the ▷ (the arrows 48 to 72px in from the window's
    sides), evenly, as the page's own bullets in the band.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    /* (EVERY LAYER'S RAIL, A TAB OR NOT (owner, 2026-11-28 19:27 UTC+2, phone round 6, point 8: the Resources dialog's ninth dot cut at the band's right): its dots
-       share the room between the arrows, no fixed gap between them, so a long list fits as a short one does.) */
-    :root .carousel-rail .bullet-rail-list.bullet-rail-list {
-
-        flex: none;
-        /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
-        gap: 0;
-
-    }
-
-}
 
 /* (A CARD'S NAME WITHOUT A CELL STARTS ON THE LABELS' EDGE (owner, 2026-11-30 07:22 UTC+2, phone round 13, an expense made from a requirement, "2. ICO
    registration": "Fix the alignment"): where the name is words, not a cell (a card made from an earlier answer), its number stands on the card's left edge,
@@ -1554,6 +1541,23 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         .bullet-rails .bullet-rail-head > .page-arrow {
         inset: auto;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .carousel-rail .carousel-rail-back {
+        translate: 0 -50%;
+
+    }
+
+        .page-arrow.carousel-arrow {
+        bottom: calc((var(--band-height, 64px) - 44px) / 2);
 
     }
 
