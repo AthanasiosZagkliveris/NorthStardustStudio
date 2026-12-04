@@ -582,7 +582,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-         {
+        :root {
 
         --top-back-shift: calc(16px - var(--gap-12));
 

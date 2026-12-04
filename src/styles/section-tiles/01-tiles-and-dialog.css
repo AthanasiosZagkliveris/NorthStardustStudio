@@ -1144,7 +1144,7 @@
 
     @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
 
-         {
+        :root {
 
         --layer-foot: 0px;
 

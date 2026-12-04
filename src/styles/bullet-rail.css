@@ -887,7 +887,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     @media (min-width: 1700px) {
 
-         { --rail-gutter: 220px; }
+        :root { --rail-gutter: 220px; }
 
         .bullet-rail-title { display: block; }
 
@@ -991,7 +991,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     /* (The side gutter: room for Back's arrow outside the page, 12px from it, on a tablet; a phone's is 16px, below.) */
 
-         { --rail-gutter: 48px; }
+        :root { --rail-gutter: 48px; }
 
     /* (The page as wide as its chapter (SectionTiles: --tiles-page-width), centred; the footer's arrows just outside its edges, 12px from them, the bullets between --
        owner, 2026-11-24 00:56 UTC+2: "The arrows should start exactly after the page limits".) */
@@ -1178,7 +1178,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     @media (max-width: 600px) {
 
-         {
+        :root {
 
         --rail-gutter: 16px;
 
@@ -1228,7 +1228,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-         {
+        :root {
 
         --band-height: 48px;
 

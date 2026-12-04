@@ -2617,7 +2617,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
-         {
+        :root {
 
         /* (The page's grid has 13px at each side, which the card takes back: the whole width is the grid plus 26px.) */
         --one-chapter-width: calc(100% + 26px);
@@ -3030,7 +3030,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-         {
+        :root {
 
         --phone-chapter-title: var(--font-body);
 

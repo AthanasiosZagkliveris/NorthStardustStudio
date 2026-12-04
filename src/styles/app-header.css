@@ -623,7 +623,7 @@ body:has(.app-brand-mark-end[data-square]) {
 
     @media (orientation: landscape) and (max-height: 479px) {
 
-         {
+        :root {
 
         --app-header-height: 56px;
 
