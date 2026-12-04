@@ -97,8 +97,6 @@
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
-        width: 100%;
-
     }
 
 }
@@ -455,6 +453,19 @@
         .business-capability-plan-stage > .business-capability-plan-order + .interview-input {
 
         padding-left: calc(var(--gap-12) + 2ch);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .section-tiles-completed .section-tiles {
+
+        width: 100%;
 
     }
 

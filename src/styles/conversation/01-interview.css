@@ -578,8 +578,6 @@
            the Workbook's buttons went Back; found 2026-11-27.) */
         inset:auto;
 
-        translate:none;
-
     }
 
     /* (THE BACK ARROW A PHONE APP DRAWS (owner, 2026-11-26 18:12 UTC+2: "Work on the mobile version ... This is how the other apps look like?"): the arrow at
@@ -846,6 +844,22 @@
         .conversation-card > .interview-header > .interview-header-title-row {
 
         margin-block: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .interview-header-title-row > .interview-header-back.back-link {
+
+        /* (In the row's flow, and the containing box of its own 44px press area: static, that area took the whole title row -- a press on the title, its arrow or
+           the Workbook's buttons went Back; found 2026-11-27.) */
+
+        translate:none;
 
     }
 

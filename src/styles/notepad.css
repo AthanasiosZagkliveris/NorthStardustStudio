@@ -619,15 +619,6 @@ html.notepad-picking [data-pick-hover] {
 
 /* (THE PANEL'S HEAD ON A PHONE TURNED SIDEWAYS (owner, 2026-11-27 23:5x UTC+2, phone round 4, point 12: the Calendar's title band far too tall): its title with
    12px above and below, the fold arrow's 44px press area standing over that room rather than widening it -- the Calendar's and the Notes' heads alike.) */
-@media (orientation: landscape) and (max-height: 479px) {
-
-    .notepad-head > .page-arrow {
-
-        margin-block: calc(var(--font-h3) * 0.62 - var(--press-area, 44px) / 2);
-
-    }
-
-}
 
 /* (THE NOTES' HEAD ON A PHONE, UPRIGHT OR SIDEWAYS, IS EVERY LAYER'S (owner, 2026-12-03 13:19 UTC+2, his phone's Notes: "Instead of fixing you break the existed!";
    layout rules section 4, "Phone Back = arrow only, title beside it"; section 8, the tint hierarchy's Title band): the Back arrow at the left, the title 12px after it,
@@ -718,6 +709,19 @@ html.notepad-picking [data-pick-hover] {
         .notepad-head {
 
         padding-block: var(--gap-12);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .notepad-head > .page-arrow {
+
+        margin-block: calc(var(--font-h3) * 0.62 - var(--press-area, 44px) / 2);
 
     }
 

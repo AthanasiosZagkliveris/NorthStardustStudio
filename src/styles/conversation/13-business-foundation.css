@@ -1648,14 +1648,6 @@
 
         padding-left: var(--space-cell);
 
-        border-left: 1px solid var(--line-divider);
-
-    }
-
-    :root .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
-
-        border-top: 0;
-
     }
 
     :root .business-proposition-needs + .business-proposition-items {
@@ -1702,14 +1694,6 @@
 
     }
 
-    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
-       flush.) */
-    .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
-
-        margin-bottom: 0;
-
-    }
-
     .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
 
         font-size: var(--font-body);
@@ -1717,13 +1701,6 @@
 
         text-transform: uppercase;
 
-        color: var(--text-on-fill);
-
-    }
-
-    .purpose-pair .legal-entity-field > .business-engagement-section-head .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
-
-        border-color: var(--text-on-fill);
         color: var(--text-on-fill);
 
     }
@@ -1738,16 +1715,6 @@
 }
 /* (The Social needs' head level with the Emotional's (owner, 2026-11-29, phone round 11: "Check the lines"): side by side the second column's first band draws no
    line over it -- that line is for two columns one under the other.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > :first-child > .legal-entity-org-section:first-child,
-    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-section:first-child {
-
-        border-top: 0;
-
-    }
-
-}
 
 /* ONE LINE UNDER A SECTION'S TITLE BAND (owner, 2026-11-30, round 14: "Read the documents, and review the cards, how the lines and bands are used"; layout
    rules section 8, "The light line is only between coloured bands"): the title band (DEMOGRAPHICS, Profiles, Differentiation) draws its own rule, and the
@@ -1936,6 +1903,48 @@
         .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head {
 
         justify-self:start;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
+
+        border-left: 1px solid var(--line-divider);
+
+    }
+
+        .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
+
+        border-top: 0;
+
+    }
+
+    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
+       flush.) */
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
+
+        margin-bottom: 0;
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
+
+        border-color: var(--text-on-fill);
+        color: var(--text-on-fill);
+
+    }
+
+        .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > :first-child > .legal-entity-org-section:first-child,
+    .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-section:first-child {
+
+        border-top: 0;
 
     }
 

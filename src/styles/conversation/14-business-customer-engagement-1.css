@@ -1383,6 +1383,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         padding-bottom: var(--space-label);
 
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="channel"] {
+
         font-weight: 600;
         letter-spacing: var(--bold-tracking);
 
@@ -1544,6 +1548,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"] {
         grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"] {
         column-gap: var(--gap-12);
 
     }

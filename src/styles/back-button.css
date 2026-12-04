@@ -230,12 +230,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    no foot of its own and no extra room under its body, so its last line stands 12px over the footer's band, as a card's "Recorded" does.) */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root body [data-top-back] > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))) {
-
-        display: none;
-
-    }
-
     :root body [data-top-back] > .section-tile-dialog-body {
 
         padding-bottom: 0;
@@ -271,16 +265,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 /* (THE SAME TITLE BAND ON A WIDER SCREEN (owner, 07:55: "The last change is a general change"): a dialog's first heading -- each column's, where the dialog has columns (Mission | Vision; owner, 2026-11-30 10:33 UTC+2: "I meant the top title part") -- takes the
    card's title band from its top to the end of the title, from one side to the other.) */
-@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
-
-    .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
-
-        margin-inline: calc(-1 * var(--gap-12));
-
-    }
-
-
-}
 
 /* (A FLOATING CARD'S TITLE BAND ON A WIDER SCREEN (owner, 2026-11-30 23:35 UTC+2: "This is how titles top coloured band should be", the Colours dialog): the
    card's head -- its numbered name, its x, and its Type where it has one -- on the card's title band, from the card's top edge to 12px under the head, from one
@@ -292,15 +276,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 /* (A CARD THE APP MAKES (a customer source, a delivery) ON AN UPRIGHT PHONE (owner, 2026-12-01 22:02 UTC+2, round 24: "Check the lines, and the design and
    style", the Sales funnel card): its head -- number, name and figure -- on the title band as every layer's title, and its first band at once under it.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] + .legal-entity-grid {
-
-        margin-top: calc(-1 * var(--gap-12));
-
-    }
-
-}
 
 /* (THE CARD'S BACK WHERE THE PAGE'S IS (owner, 2026-12-02 21:01 UTC+2, the preview on his phone, the Brand System page's title band and Revenue Streams' circled:
    "The top bands should be equal, and have similar style"): on an upright phone a layer's Back stands 16px in, under the logo's left edge, as the page's Back does,
@@ -631,6 +606,39 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
         [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content), [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
+
+        margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))) {
+
+        display: none;
+
+    }
+
+    }
+
+    @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+        .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] + .legal-entity-grid {
 
         margin-top: calc(-1 * var(--gap-12));
 

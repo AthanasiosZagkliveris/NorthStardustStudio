@@ -79,16 +79,6 @@
 
 }
 
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px){
-
-    .answer-columns.business-capability > .business-foundation-card{
-
-        min-height:0;
-
-    }
-
-}
-
 /* A heading row of a card of tiles keeps the height the fold arrow gave it
    (36px, --section-head-height), so the heading-to-tiles distance is the
    same with or without the arrow; Offering's Capability has the same row
@@ -691,6 +681,19 @@
         .answer-columns.business-capability > .business-foundation-card {
 
         max-height:none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .answer-columns.business-capability > .business-foundation-card {
+
+        min-height:0;
 
     }
 

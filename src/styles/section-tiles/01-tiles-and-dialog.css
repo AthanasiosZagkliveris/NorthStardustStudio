@@ -846,13 +846,6 @@
 
     }
 
-    /* (A master tile's sides 8px, not the card padding's 12: "COMMUNICATION & VOICE" in capitals needs 125px, a 360px phone's tile gives 129 so.) */
-    .section-tiles-quad .section-tile {
-
-        padding-inline: calc(var(--gap-8) + 1px);
-
-    }
-
     .answer-column-label,
     .tiles-frame-head {
 
@@ -1124,15 +1117,6 @@
 
 /* (And the two columns' title bands meet under that line: each reaches half a pixel further, so no sliver of the ground shows between them at a fractional
    column edge.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
-
-    :root .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
-
-        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
-
-    }
-
-}
 
 /* (ONE BAND AND ONE GAP ON EVERY DIALOG TILE (owner, 2026-12-01 21:43 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"): a dialog
    tile's title band holds its words with 12px under their last line, whether a list or a symbol follows, and what follows stands 12px under the band -- a list
@@ -1224,6 +1208,31 @@
 
         .section-tile-overlay .section-tile-title {
         text-wrap: balance;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    /* (A master tile's sides 8px, not the card padding's 12: "COMMUNICATION & VOICE" in capitals needs 125px, a 360px phone's tile gives 129 so.) */
+
+        .section-tiles-quad .section-tile {
+
+        padding-inline: calc(var(--gap-8) + 1px);
+
+    }
+
+    }
+
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
 
     }
 

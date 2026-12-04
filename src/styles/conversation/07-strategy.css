@@ -740,14 +740,6 @@
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
-        flex-direction: row;
-        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
-           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
-        /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
-
-    }
-
     :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list > li {
 
         margin: 0 !important;
@@ -1130,6 +1122,21 @@
 
         flex-basis: 100%;
         margin-right: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
+        flex-direction: row;
+        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
+           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
+        /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
 
     }
 

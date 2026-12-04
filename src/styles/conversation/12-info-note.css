@@ -515,8 +515,6 @@
     /* Each figure under its own label, from the left, at its step. */
     .legal-entity-founder-row > .interview-input[inputmode="decimal"]{
 
-        justify-self:start;
-
         width:var(--control-xs);
 
     }
@@ -916,6 +914,19 @@
         .interview-header h1 > .info-note + .interview-header-page-title {
 
         margin-inline-start:0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 700px) {
+
+        .legal-entity-founder-row > .interview-input[inputmode="decimal"] {
+
+        justify-self:start;
 
     }
 
