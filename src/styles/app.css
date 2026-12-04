@@ -29,7 +29,7 @@
 @import "./search.css" layer(app);
 @import "./option-picker.css" layer(app);
 @import "./menu-option.css" layer(app);
-@import "./conversation.css" layer(app);
+@import "./conversation.css"; /* an index: its sheets come in layer(app), or carry their own layers (Research 20, step 3) */
 @import "./tools-menu.css" layer(app);
 @import "./undo-toast.css" layer(app);
 @import "./app-header.css" layer(app);
