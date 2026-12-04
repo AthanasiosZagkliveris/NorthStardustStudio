@@ -1859,26 +1859,15 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (THE PAGE RAIL UPRIGHT AT THE RIGHT (01:51, 03:15): from under the header to the window's foot, clear of the notch; "▲" the previous page, the bullets, "▼"
        the next; the page arrows turned a quarter, so they point up and down.) */
     :root:root:root .bullet-rails {
-
-        top: var(--app-header-height, 56px);
         bottom: 0;
         left: auto;
         right: max(var(--gap-12), env(safe-area-inset-right, 0px));
         /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
         padding: calc(var(--phone-tiles-top, 69px) - var(--app-header-height, 56px)) 0 var(--phone-tiles-foot, 12px);
 
-        flex-direction: column;
-
     }
 
     /* (Each rail takes its share of the height, its bullets in the middle of it: the arrows at the ends, the bullets between.) */
-    :root:root:root .bullet-rails .bullet-rail {
-
-        flex: 1 1 0;
-
-        align-items: center;
-
-    }
 
     :root:root:root .bullet-rails .bullet-rail .bullet-rail-list {
 
@@ -1886,38 +1875,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A rail of no bullets -- its arrow alone -- takes no share; the arrow's drawing, 24px tall turned, stands on the line its 44px box would push past.) */
-    :root:root:root .bullet-rails .bullet-rail:not(:has(.bullet-rail-list)) {
-
-        flex: 0 0 auto;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail.bullet-rail-left,
-    :root:root .bullet-rails .bullet-rail.bullet-rail-right {
-
-        flex-direction: column;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail.bullet-rail-right {
-
-        flex-direction: column-reverse;
-
-    }
-
     :root:root .bullet-rails .bullet-rail .bullet-rail-list {
 
         flex-direction: column;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail-head > .page-arrow {
-
-        position: relative;
-        inset: auto;
-
-        margin: 0;
 
     }
     .interview-header .interview-header-back.back-link {
@@ -2106,9 +2066,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
+        grid-row: 1;
+
+    }
+
+    :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
 
         grid-column: 2;
-        grid-row: 1;
 
         min-width: 0;
 
@@ -3773,6 +3737,34 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
         min-height: var(--section-band-height, 48px);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+    /* (A rail of no bullets -- its arrow alone -- takes no share; the arrow's drawing, 24px tall turned, stands on the line its 44px box would push past.) */
+
+        .bullet-rails .bullet-rail:not(:has(.bullet-rail-list)) {
+
+        flex: 0 0 auto;
+
+    }
+
+        .bullet-rails .bullet-rail.bullet-rail-left,
+    .bullet-rails .bullet-rail.bullet-rail-right {
+
+        flex-direction: column;
+
+    }
+
+        .bullet-rails .bullet-rail.bullet-rail-right {
+
+        flex-direction: column-reverse;
 
     }
 

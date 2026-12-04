@@ -1534,6 +1534,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"] {
 
         display: grid !important;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"] {
         align-items: baseline;
 
     }

@@ -112,17 +112,6 @@
 
 /* THE STACKED LAYOUT -- a tablet, a phone, a short window (since 2026-11-23 23:21 UTC+2; before, the phone alone; layout rules section 23): the band holds Back and
    the page's rails (bullet-rail.css), so it is a surface: the header's ground and its soft shadow, as the app's top band has, so the page scrolls under it. */
-@media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
-
-    .workspace-footer {
-
-        background: var(--bg-surface);
-
-        box-shadow: var(--shadow-menu);
-
-    }
-
-}
 
 .workspace-footer > *,
 .workspace-footer-actions {
@@ -1092,6 +1081,36 @@
         left: 28px;
 
         translate: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .workspace-footer {
+
+        background: var(--bg-surface);
+
+        box-shadow: var(--shadow-menu);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .workspace-footer,
+    .bullet-rails {
+
+        background: none;
+        box-shadow: none;
 
     }
 

@@ -1284,6 +1284,12 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     .carousel-rail.carousel-rail-tab .bullet-rail-list {
 
         flex-direction: row;
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
+
+    }
+
+    .carousel-rail .bullet-rail-list,
+    .carousel-rail.carousel-rail-tab .bullet-rail-list {
         align-items: center;
         /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
         gap: var(--rail-dot-gap);
@@ -1325,8 +1331,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         top: auto !important;
         bottom: calc((var(--band-height, 64px) - 44px) / 2);
 
-        margin-top: 0;
-
     }
 
     .page-arrow.carousel-arrow[data-direction="previous"] {
@@ -1347,15 +1351,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 /* (THE WORKBOOK'S AND THE HANDBOOK'S BAND IS SLIMMER ON A PHONE (owner, 2026-11-27 19:09 UTC+2, phone round 3, point 2): 48px, its arrows' 44px press area and
    the dots in its middle; the pages' bands keep their 64px, where Back and the page's own buttons stand.) */
-@media (max-width: 600px) {
-
-    .workbook .page-arrow.carousel-arrow.carousel-arrow {
-
-        bottom: 2px;
-
-    }
-
-}
 
 /* (A LAYER'S BULLETS SPREAD EVENLY IN THE BAND (owner, 2026-11-27 16:35 UTC+2: "Bullets spread equally across the avaliable place"; his rules of 01:38: a set space
    inside the page's border, spread evenly, a least gap to the arrows): from 24px after the ◁ to 24px before the ▷ (the arrows 48 to 72px in from the window's
@@ -1368,8 +1363,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         flex: none;
         /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
-
-        justify-content: space-evenly;
         gap: 0;
 
     }
@@ -1516,6 +1509,51 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         position: absolute;
         left: var(--gap-12);
         top: 50%;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .workbook .page-arrow.carousel-arrow {
+
+        bottom: 2px;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
+        flex: 1 1 auto;
+        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
+           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
+        /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
+
+    }
+
+        .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
+        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
+           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
+        /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
+        gap: var(--gap-12);
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .bullet-rails .bullet-rail-head > .page-arrow {
+        inset: auto;
 
     }
 
