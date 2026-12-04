@@ -19,7 +19,7 @@
 @import "./accent-button.css" layer(app);
 @import "./text-links.css" layer(app);
 @import "./cell-focus.css" layer(app);
-@import "./back-button.css" layer(app);
+@import "./back-button.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./add-button.css" layer(app);
 @import "./fold-arrow.css" layer(app);
 @import "./label-arrow.css" layer(app);
@@ -30,25 +30,25 @@
 @import "./option-picker.css" layer(app);
 @import "./menu-option.css" layer(app);
 @import "./conversation.css"; /* an index: its sheets come in layer(app), or carry their own layers (Research 20, step 3) */
-@import "./tools-menu.css" layer(app);
+@import "./tools-menu.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./undo-toast.css" layer(app);
-@import "./app-header.css" layer(app);
-@import "./workspace.css" layer(app);
+@import "./app-header.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./workspace.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./day-button.css" layer(app);
 @import "./nav-arrow.css" layer(app);
 @import "./text-field.css" layer(app);
 @import "./radio-choice.css" layer(app);
-@import "./section-tiles.css" layer(app);
-@import "./capability-overview.css" layer(app);
+@import "./section-tiles.css"; /* an index: its sheets come in layer(app), or carry their own layers (Research 20, step 3) */
+@import "./capability-overview.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./notepad.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./organization-calendar.css" layer(app);
+@import "./organization-calendar.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./system-confirmation.css" layer(app);
 @import "./status-shape.css" layer(app);
 @import "./fold-head.css" layer(app);
 @import "./chip.css" layer(app);
 @import "./suggestion-option.css" layer(app);
 @import "./card-folding.css" layer(app);
-@import "./bullet-rail.css" layer(app);
+@import "./bullet-rail.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./conversation-layout.css" layer(app);
 @import "./choice-card.css" layer(app);
 @import "./rating-scale.css" layer(app);
@@ -57,14 +57,14 @@
 @import "./channel-resource-table.css" layer(app);
 @import "./delivery.css" layer(app);
 @import "./capability-edges.css" layer(app);
-@import "./demand.css" layer(app);
-@import "./review.css" layer(app);
-@import "./global-settings.css" layer(app);
-@import "./landing.css" layer(app);
-@import "./first-visit.css" layer(app);
+@import "./demand.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./review.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./global-settings.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./landing.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./first-visit.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./beta-questionnaire.css" layer(app);
 @import "./amount-slider.css" layer(app);
 @import "./business-documents.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./capability-generator.css" layer(app);
-@import "./glossary.css" layer(app);
-@import "./tab-list.css" layer(app);
+@import "./glossary.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */

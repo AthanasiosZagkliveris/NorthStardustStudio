@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Instructions toggle
 
@@ -810,16 +812,6 @@
 
 }
 
-@media (max-width: 900px){
-
-    .strategy-objective-columns{
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
-}
-
 /* ==========================================================
    Roadmap -- year dividers
 
@@ -1293,26 +1285,6 @@
         z-index: 5;
 
     }
-    :root[data-roadmap-sideways] .app-header {
-
-        visibility: hidden;
-
-    }
-
-    :root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) {
-
-        position: fixed;
-        inset: 0 auto auto 100vw;
-
-        width: 100dvh;
-        height: 100vw;
-
-        transform: rotate(90deg);
-        transform-origin: top left;
-
-        z-index: 1000;
-
-    }
 
     :root:root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
 
@@ -1351,12 +1323,6 @@
         row-gap: 0;
 
         margin-bottom: 0;
-
-    }
-
-    :root .strategic-roadmap .roadmap-theme-box:first-of-type {
-
-        border-top: 1px solid var(--band-divider);
 
     }
 
@@ -1415,15 +1381,6 @@
 }
 
 /* (Two fingers on the timeline zoom it (StrategicRoadmapEditor, the pinch), not the page; one finger still scrolls it either way.) */
-@media (hover: none) and (pointer: coarse) {
-
-    .roadmap {
-
-        touch-action: pan-x pan-y;
-
-    }
-
-}
 
 /* (THE COLUMNS' LINES UNBROKEN (owner, 2026-11-30 07:31 UTC+2, phone round 13: "fix the road map table. Alignments, no double intersecting, or broken lines
    and parts"): each quarter's (or month's) line is drawn once, on the layer that carries the year lines over a whole Theme, from the timeline down through
@@ -1456,15 +1413,74 @@
 /* (A BAR'S NAME WHOLE BESIDE IT ON A PHONE (owner, 2026-12-02, his phone's Roadmap held sideways: the names cut to "1. Clos...", "2. Publish s..."): a bar too short
    for its name (placeBarNames, StrategicRoadmapEditor.tsx, marks it) keeps its colour and its period, and its name stands whole beside it, 16px from its end
    or its start, in the bar's ink. Upright, turned and held sideways; wider screens keep the ellipsis.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .roadmap-bar[data-name-out] {
+}
+@layer screen {
+
+    @media (max-width: 900px) {
+
+        .strategy-objective-columns {
+
+        grid-template-columns:minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        [data-roadmap-sideways] .app-header {
+
+        visibility: hidden;
+
+    }
+
+        [data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) {
+
+        position: fixed;
+        inset: 0 auto auto 100vw;
+
+        width: 100dvh;
+        height: 100vw;
+
+        transform: rotate(90deg);
+        transform-origin: top left;
+
+        z-index: 1000;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
+
+        .strategic-roadmap .roadmap-theme-box:first-of-type {
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+
+        .roadmap {
+
+        touch-action: pan-x pan-y;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .roadmap-bar[data-name-out] {
 
         overflow: visible;
 
     }
 
-    :root .roadmap-bar[data-name-out] > .roadmap-bar-label {
+        .roadmap-bar[data-name-out] > .roadmap-bar-label {
 
         position: absolute;
 
@@ -1476,16 +1492,17 @@
 
     }
 
-    :root .roadmap-bar[data-name-out="after"] > .roadmap-bar-label {
+        .roadmap-bar[data-name-out="after"] > .roadmap-bar-label {
 
         left: calc(100% + 16px);
 
     }
 
-    :root .roadmap-bar[data-name-out="before"] > .roadmap-bar-label {
+        .roadmap-bar[data-name-out="before"] > .roadmap-bar-label {
 
         right: calc(100% + 16px);
 
     }
 
+    }
 }

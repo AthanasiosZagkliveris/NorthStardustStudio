@@ -1,3 +1,5 @@
+@layer app {
+
 /* THE FIRST VISIT (Interface 12, section 8): the welcome, the invitation, the beginning questionnaire's title and the tour's cards, all drawn from the app's own
    parts. The title on the title band (the card's hue at a box title's strength, --tint-box-title), in the middle; what it says in the band under it, body size,
    1.5 line spacing, at the left; what it asks in the Capability's core-principle box (capability-description-principle), in the body's size and ink; lists as the
@@ -239,22 +241,6 @@
 
 }
 
-@media (max-width: 600px) {
-
-    .confirmation-dialog.first-visit-card {
-
-        --first-visit-side: 20px;
-
-    }
-
-    .first-visit-tour-card {
-
-        width: calc(100vw - 32px);
-
-    }
-
-}
-
 /* (While a card shows, the app's tooltips stay hidden: the card already names the part.) */
 .first-visit-tour-on .app-tooltip {
 
@@ -277,4 +263,24 @@
 
     from { opacity: 0; }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .confirmation-dialog.first-visit-card {
+
+        --first-visit-side: 20px;
+
+    }
+
+        .first-visit-tour-card {
+
+        width: calc(100vw - 32px);
+
+    }
+
+    }
 }

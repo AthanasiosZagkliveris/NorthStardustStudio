@@ -1,3 +1,5 @@
+@layer app {
+
 /* (The icon and the images stand in the same box of their tiles, each in its middle: their centres are one line.) */
 
 /* AN IMAGE'S CARD (floating) is a card as the others: its head (number inside the name cell, the x) and under it the picture across the card and its words. */
@@ -375,28 +377,9 @@
    one chapter the page's whole width (--one-chapter-width, global.css). (The rules that hold only while chapters stand side by side say `and (orientation: landscape)`.) */
 @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
-    :root {
-
-        /* (The page's grid has 13px at each side, which the card takes back: the whole width is the grid plus 26px.) */
-        --one-chapter-width: calc(100% + 26px);
-
-    }
-
     .page-group {
 
         grid-template-columns: minmax(0, 1fr);
-
-    }
-
-    .segment-chapter-groups {
-
-        grid-template-columns: minmax(0, 1fr);
-
-    }
-
-    .segment-chapter-groups::before {
-
-        display: none;
 
     }
 
@@ -407,12 +390,6 @@
         grid-column: 1 / -1;
 
         margin-inline: -13px;
-
-    }
-
-    .answer-columns.business-capability > .section-tiles-completed {
-
-        grid-row: auto;
 
     }
 
@@ -1052,24 +1029,6 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
    footer, so the page fits the window as every tile page does and its chapters are their size. At the left edge of the page card; where the page card stacks or
    the window is short (under 640px, where the chapters reach the footer's band), it stays under the chapters. */
 @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    .business-foundation-segment-frames + .business-foundation-input-actions {
-
-        position: fixed;
-
-        z-index: 31;
-
-        left: calc((var(--view-width) - var(--card-width, min(1400px, calc(var(--view-width) - 2 * var(--rail-gutter, 56px))))) / 2);
-
-        bottom: 0;
-
-        height: 64px;
-
-        align-items: center;
-
-        margin-top: 0;
-
-    }
 
     /* (Its middle level with Back's.) */
     .business-foundation-segment-frames + .business-foundation-input-actions > * {
@@ -1792,35 +1751,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A PHONE SHOWS ONE LAYER AT A TIME (owner, 2026-11-26 18:12 UTC+2: "Work on the mobile version ... This is how the other apps look like?"): a phone app
-       opens a card over the screen alone, as Material's full-screen dialogs; the dialog under a floating card is not drawn, so its title and tiles no longer show
-       round the card and under its name. Closing the card shows the dialog again.) */
-    body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .section-tile-dialog {
-
-        visibility: hidden;
-
-    }
-
     /* (And the page under them: a dialog's layer takes the page's own ground instead of its shade, so a dialog or a card stands on a plain screen under the
        header.) */
     .section-tile-overlay:not(.floating-overlay) {
 
         background: var(--bg-page);
-
-    }
-
-    /* (The chapter's shade has nothing to shade there: it keeps taking the press that closes the card, unseen.) */
-    .floating-chapter-shade {
-
-        background: transparent;
-
-    }
-
-    /* (The colour runs out to the window's sides and stops there: a phone's browser widens its page to whatever stands past its edge, and the page then opened
-       at 1217px on a 390px phone, drawn at a third of its size -- found 2026-11-26 with a phone's own viewport. The page clips it across, never down.) */
-    .conversation-content {
-
-        overflow-x: clip;
 
     }
 
@@ -1836,15 +1771,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     body:has(.conversation-page) {
 
         background: var(--phone-ground-foot, var(--bg-page));
-
-    }
-
-    /* (THE FIRST CHAPTER'S COLOUR UP TO THE TITLE'S RULE (owner, 2026-11-27 23:46 UTC+2, phone round 4, points 7 and 9: "a thin peach strip between the title
-       underline and the first chapter"): the 12px between the rule and the first chapter take the first chapter's colour, as the title's row does, never the last
-       chapter's under it; the top of the page is painted so, and every chapter draws its own ground over it.) */
-    main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
-
-        background: linear-gradient(var(--phone-ground-top, var(--bg-page)), var(--phone-ground-top, var(--bg-page))) top / 100% 200px no-repeat;
 
     }
 
@@ -1870,35 +1796,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    .page-group {
-
-        gap: 0;
-
-    }
-
     .answer-columns.business-capability .tiles-frame-head:not(.business-foundation-frame-head),
     .answer-columns.business-capability .business-capability-heading-spacer,
     .capability-systems-frame > .tiles-frame-head {
 
         display: none;
-
-    }
-
-    /* (A TILE'S PICTURE ONLY WHERE IT FITS (owner, 2026-11-27 14:17 UTC+2: "Check if the colour, images, logo, in tiles input could fit properly, otherwise hide
-       them, and present only the titles"): on a phone the Brand tiles' colours, typefaces, icon and images stood over their titles (160px tiles upright, 171px turned),
-       so a master tile there shows its title alone; its dialog shows the rest.) */
-    .answer-columns.business-capability .section-tiles-quad .section-tile-picture {
-
-        display: none;
-
-    }
-
-    /* (The quarter of the window a long page may be scrolled past its end (useScrollRules) is not kept on a phone's page: the band's height and 12px. First a page
-       of tiles; then every page -- a System's Introduction scrolled its Start Interview button to the window's top, owner, 2026-11-27 19:09 UTC+2, phone round 3,
-       point 17: "Stop at the end of the content".) */
-    :root main.conversation-content[data-reserve] {
-
-        padding-bottom: calc(var(--band-height, 64px) + var(--space-card));
 
     }
 
@@ -1969,14 +1871,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    Back at the bottom left. */
 @media (orientation: landscape) and (max-height: 479px) {
 
-    /* (The chapters side by side: Identity's and Brand's pages of fields, Infrastructure & Capability's two cards, a Segment's two groups.) */
-    .conversation-card .page-group:not(.page-group-one-chapter):has(> .field-page + .field-page .section-tiles-quad) {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        justify-content: center;
-
-    }
-
     .conversation-card .answer-columns.business-capability:has(> .business-foundation-card + .business-foundation-card .section-tiles-quad) {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1984,31 +1878,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    .conversation-card .answer-columns.business-capability,
-    .conversation-card .segment-chapter-groups {
-
-        --chapter-gap: var(--gap-12);
-
-    }
-
     .conversation-card .answer-columns.business-capability > :not(.business-foundation-card) {
 
         grid-column: 1 / -1;
-
-    }
-
-    /* (Over the stacked layout's placing of the two cards one under the other, above in this file, which weighs eight classes.) */
-    :root:root:root:root:root .conversation-card .answer-columns.business-capability > .business-foundation-card {
-
-        grid-column: auto;
-
-    }
-
-    .conversation-card .segment-chapter-groups {
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        justify-content: center;
 
     }
 
@@ -2077,33 +1949,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (No footer band: the page ends 12px under its tiles.) */
-    .workspace-footer {
-
-        display: none;
-
-    }
-
-    /* (The chapters start under the header and end at the window's foot: no room above or below them but their own 12px; the page's ground is the chapters'.) */
-    :root main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
-
-        padding-top: var(--app-header-height, 56px);
-        padding-bottom: 0;
-
-        background: none;
-
-        /* (The chapters' grounds and the hairline run out to the page's edges and stop there: the page scrolls no further than its tiles.) */
-        overflow: clip;
-
-    }
-
-    .conversation-card .page-group,
-    .conversation-card .field-page {
-
-        margin-block: 0;
-
-    }
-
     /* (THE PAGE RAIL UPRIGHT AT THE RIGHT (01:51, 03:15): from under the header to the window's foot, clear of the notch; "▲" the previous page, the bullets, "▼"
        the next; the page arrows turned a quarter, so they point up and down.) */
     :root:root:root .bullet-rails {
@@ -2123,16 +1968,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         background: none;
         box-shadow: none;
-
-    }
-
-    :root .bullet-rails .bullet-rails-row {
-
-        flex-direction: column;
-        justify-content: space-between;
-        gap: var(--gap-12);
-
-        height: 100%;
 
     }
 
@@ -2160,12 +1995,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root:root .bullet-rails .bullet-rail-head {
-
-        margin-block: calc((24px - var(--press-area, 44px)) / 2);
-
-    }
-
     :root:root .bullet-rails .bullet-rail.bullet-rail-left,
     :root:root .bullet-rails .bullet-rail.bullet-rail-right {
 
@@ -2184,16 +2013,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         visibility: visible;
 
         flex-direction: column;
-
-    }
-
-    /* (Each arrow centred on the bullets' line: its head the rail's width, the arrow in its middle, no margin of the band's left or right.) */
-    :root:root .bullet-rails .bullet-rail-head {
-
-        display: flex;
-        justify-content: center;
-
-        width: 100%;
 
     }
 
@@ -2223,13 +2042,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (Under an open side panel -- the Calendar, the Notes -- the panel's own arrow closes it; the page's Back waits behind it.) */
-    body:has(.notepad-panel, .org-calendar-panel-open) .interview-header .interview-header-back.back-link {
-
-        visibility: hidden;
-
-    }
-
 }
 
 /* (THE SEGMENT'S NAME IN THE HEADER, SIDEWAYS (Records 2, section 5.14; owner, 2026-11-27 03:25 and 03:34 UTC+2: the page title and the Segment's name side by side
@@ -2237,23 +2049,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    label arrow where there are two Segments or more -- from the hairline to the header's buttons (their 240px), each 12px clear of the line; a long name ends in
    "…".) */
 @media (orientation: landscape) and (max-height: 479px) {
-
-    /* (THE TITLE ON THE FIRST TILE COLUMN (Records 2, section 5.14, 03:56; owner, 2026-11-28, phone round 5, point 20): the page's symbol and title start on the
-       first column of tiles -- the page's edge and its chapter's 13px --, on every page of master tiles; they end at the header's buttons (their 240px).) */
-    :root:root body:has(.section-tiles-quad, .capability-systems-frame) .interview-header {
-
-        left: calc((100vw - var(--tiles-page-width, 100vw)) / 2 + 13px);
-        right: 240px;
-
-        justify-content: flex-start;
-
-    }
-
-    :root:root body:has(.segment-chapter) .interview-header {
-
-        right: calc(50% + var(--gap-12));
-
-    }
 
     :root:root .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head {
 
@@ -2277,45 +2072,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head > .field-group-title {
-
-        display: flex;
-        align-items: center;
-
-        flex: 0 1 auto;
-        min-width: 0;
-        max-width: 100%;
-
-        justify-content: flex-start;
-
-    }
-
-    :root:root .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head .business-foundation-frame-name {
-
-        min-width: 0;
-
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-
-    }
-
-    /* (The line in the header, over the hairline between the Segment's groups.) */
-    body:has(.segment-chapter) .app-header::after {
-
-        content: "";
-
-        position: absolute;
-        top: var(--gap-12);
-        bottom: var(--gap-12);
-        left: 50%;
-
-        border-left: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
-
-        pointer-events: none;
-
-    }
-
 }
 
 /* (THE UPRIGHT PHONE'S GAPS, ONE 12PX (owner, 2026-11-28 01:33 UTC+2, phone round 5, point 5: "title underline to first tile row ~26px; all other vertical gaps
@@ -2336,30 +2092,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head {
 
         margin-block: calc(var(--phone-chapter-title, var(--font-h3)) * 0.78 - var(--press-area, 44px) / 2 - 4px);
-
-    }
-
-    /* (Point 11: a hairline over the Inventory and Completed row too, 12px above and below it, as between two chapters.) */
-    .conversation-card .answer-columns.business-capability > .section-tiles-completed {
-
-        position: relative;
-
-        padding-top: var(--gap-12);
-
-    }
-
-    .conversation-card .answer-columns.business-capability > .section-tiles-completed::before {
-
-        content: "";
-
-        position: absolute;
-        top: 0;
-        left: -100vmax;
-        right: -100vmax;
-
-        border-top: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
-
-        pointer-events: none;
 
     }
 
@@ -2419,15 +2151,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (ONE CHAPTER TITLE STYLE ON EVERY PHONE PAGE (owner, 2026-11-28, phone round 5, point 13: "chapter titles vary"): a chapter's heading -- Infrastructure &
    Capability's, a Segment's name -- in the third heading size upright, the body's size sideways (two chapters' headings side by side, each on one line over its
    2 x 2), semi-bold, in capitals.) */
-@media (orientation: landscape) and (max-height: 479px) {
-
-    :root {
-
-        --phone-chapter-title: var(--font-body);
-
-    }
-
-}
 
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
@@ -2446,15 +2169,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 /* (INVENTORY AND COMPLETED IN THE TILES' OWN TITLE STYLE ON A PHONE (owner, 2026-11-28, phone round 5, points 2 and 17: "The text size on the inventory and
    completed is not the same with the other tiles"; "COMPLETED cut"): the master tiles' size and tracking, so both words stand whole.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    :root .conversation-card .section-tiles-completed[data-squeezed] .section-tile-title {
-
-        letter-spacing: normal;
-
-    }
-
-}
 
 /* (A PHONE'S FLOATING CARD IS THE SCREEN, IN ITS CARD'S COLOUR (owner, 2026-11-28 19:27 UTC+2, phone round 6, point 8: "Visit the floated cards, and check to
    follow the current rules"): as a dialog (01-tiles-and-dialog.css), the card's layer runs from side to side and down to the window's foot on the card's own
@@ -2524,19 +2238,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (PHONE ROUND 8 (owner, 2026-11-28 23:33 to 23:59 UTC+2, points 10, 14, 15 and 22: "the coloured bands should cover the whole screen"; "use the empty side
-       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; every field
-       ends where the name cell ends, its + or x in the card's x column beside it (round 9: the fields had taken the x's column, and the buttons kept there ran past the
-       screen's edge).) */
-    :root .floating-card-host :is(.floating-card-stack, .floating-card-item, .floating-card-body) {
-
-        align-items: stretch;
-
-        width: 100%;
-        max-width: none;
-
-    }
-
     :root .floating-card-host .floating-card-body > *,
     :root .floating-card-host .floating-card-body :is(.legal-entity-card, .business-foundation-card) {
 
@@ -2560,55 +2261,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A SHORT CARD RUNS TO THE SCREEN'S FOOT (owner, 2026-11-29, points 9 and 13: "a big empty area below Recorded"; layout rules, "The card's end is its last
-       band's colour"): the card's body takes the height the screen leaves, so the colour of its last band runs down to the "Recorded" note at the foot
-       (cardEndGround paints it), with no stretch of bare ground under the card.) */
-    :root .floating-card-host {
-
-        display: flex;
-        flex-direction: column;
-
-    }
-
-    :root .floating-card-host > .floating-card-stack,
-    :root .floating-card-host .floating-card-item {
-
-        display: flex;
-        flex-direction: column;
-        flex: 1 0 auto;
-
-    }
-
-    :root .floating-card-host .floating-card-item > .floating-card-body {
-
-        flex: 1 0 auto;
-
-    }
-
     /* (A frameless card has no edge at all: its see-through 1px edge drew a light line over and under the card where the last band's colour runs on.) */
     :root .floating-card-host .floating-card-body :is(.business-foundation-card, .legal-entity-card) {
 
         border-width: 0 !important;
-
-    }
-
-    /* (THE DESKTOP'S LABEL COLUMN ON A PHONE (owner, 2026-11-29 05:28 UTC+2, phone round 10: "in some drop down fields, their label and cells could be placed
-       horizontally, next to each other. Use the web's monitor layout as a guide"): a card's side-label fields keep their two columns on an upright phone, as on the
-       desktop -- the label in one column 112px wide (it wraps, its "i" with its last word), the control from one x on every row to the name cell's right edge; a
-       figure or a date keeps its own width from that x. A field drawn as a label over its one list or figure takes the same two columns. A text, a tick list or a
-       row of several controls still stands under its label.) */
-    :root .floating-card-host,
-    :root .section-tile-overlay {
-
-        --card-label-col: 112px;
-        --side-label-short: var(--card-label-col);
-
-    }
-
-    :root:root .floating-card-host :is(.delivery-card, .business-demand-side) .business-field-side,
-    :root:root .section-tile-overlay :is(.delivery-card, .business-demand-side) .business-field-side {
-
-        --side-label-short: var(--card-label-col);
 
     }
 
@@ -2666,14 +2322,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .month-picker:last-child {
-
-        justify-self: start;
-
-        width: var(--control-date, 160px);
-
-    }
-
     :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .option-picker:last-child {
 
         justify-self: stretch;
@@ -2694,19 +2342,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :not(:first-child) {
 
         grid-column: 2;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :is(.business-foundation-label, .business-foundation-label-info) {
-
-        white-space: normal;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > .business-capability-price {
-
-        justify-self: start;
-        max-width: 100%;
 
     }
 
@@ -2752,19 +2387,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A cost's row, Qty, Price (£) and Frequency, on the card's label column as its other rows (round 11, "Fix properly the alignment"; owner,
-       2026-11-30 07:40 UTC+2, his phone: a Price too narrow for its figure beside a Qty of another width): each field one row, its label in the label
-       column and its box from the controls' x; the Qty and the Price one width, the Price's (`--control-code`), so a figure of seven digits and its pence
-       shows whole; the Frequency under them, its list as wide as the other lists. The currency is in the Price's label, Research 15.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid .business-capability-cost-row {
-
-        grid-template-columns: var(--card-label-col) minmax(0, var(--control-code, 128px)) minmax(0, 1fr);
-        column-gap: var(--side-label-gap, 12px);
-        row-gap: var(--space-field);
-        align-items: center;
-
-    }
-
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) {
 
         display: contents;
@@ -2786,55 +2408,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-capability-cost-frequency {
-
-        grid-column: 1 / -1;
-        justify-self: stretch;
-
-        display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
-
-    }
-
-    /* (A Delivery's person rows on the card's label column (owner, 2026-11-29 17:36 UTC+2, phone round 11: "Fix the alignment"): the name at the left, the hours
-       from the controls' x, as every other figure of the card.) */
-    :root:root .floating-card-host .delivery-person {
-
-        grid-template-columns: var(--card-label-col) var(--control-xs, 80px);
-        column-gap: var(--side-label-gap, 12px);
-
-    }
-
-    /* (A CARD OPENED FROM A LINK UNDER THE CARD THAT LINKS TO IT stands under the shared double rule, from one side of the screen to the other, 12px under
-       the first card's last line (owner, 2026-11-29 17:30 UTC+2, phone round 11: "between these cards should exist a distinguished dividing line").) */
-    :root:root .floating-card-host .floating-card-item + .floating-card-item {
-
-        margin-top: var(--gap-12);
-        padding-top: var(--gap-12);
-
-        border-top: 4px double var(--line-rule);
-
-    }
-
-    /* (A link symbol hangs out into the label's column, as on the desktop, so that a linked dropdown starts at the same x as every other control.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
-
-        margin-left: calc(-1 * var(--link-slot));
-
-    }
-
-    /* (A RESOURCE'S UNITS ON THE ROW UNDER ITS LIST (owner, 2026-11-29 17:32 UTC+2, phone round 11: "On this one a solution is to place the amount at the lower
-       row"): the list runs from the controls' x to the name cell's edge, its + or x in the x column, and the units it takes stand under it, from the same x; a
-       row with no units keeps no room for them.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row):has(> .business-capability-people) {
-
-        flex-wrap: wrap;
-        row-gap: var(--gap-12);
-
-    }
-
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row):has(> .business-capability-people) > .option-picker {
 
         flex: 0 0 calc(100% - var(--card-x-column, 44px));
@@ -2844,54 +2417,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row) > .business-capability-people {
-
-        order: 10;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row) > .business-capability-row-spacer-units {
-
-        display: none;
-
-    }
-
-    /* (Beside a label that carries its own tick (Resources) the label takes its column's room: the link symbol stands after it, before the list.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side:has(> .business-foundation-label-info > .business-foundation-tick-inline) .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
-
-        margin-left: 0;
-
-    }
-
-    /* (A colour's and a typeface's Role and Colour rows from the card's left edge (point 13: they stood centred, the colour's x pushed off the screen): the
-       label column then the cells, from the left; the colour's x 12px after its cell.) */
-    :root:root .floating-card-host .brand-side-rows {
-
-        justify-content: start;
-
-        /* (Round 11 (owner, 2026-11-29 17:05 UTC+2: "Align the cells properly"): the card's label column, the Role and the Colour cells from the controls' x to
-           the name cell's right edge, as the name; the colour's x in the card's x column, level with the name's x.) */
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-
-    }
-
     :root:root .floating-card-host .brand-side-rows .option-picker {
 
         width: auto;
-
-    }
-
-    :root:root .floating-card-host .brand-side-rows .brand-colour-row {
-
-        margin-right: calc(-1 * var(--card-x-column, 44px));
-
-        column-gap: var(--gap-12);
-
-    }
-
-    :root:root .floating-card-host .brand-side-rows .brand-colour-row > .brand-colour-cell {
-
-        flex: 1 1 auto;
 
     }
 
@@ -2914,34 +2442,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A brand asset's Notes under its picture in the asset's own band, no lighter box with round corners at the foot: on a phone the band runs on to the
-       dialog's end in one colour.) */
-    :root:root .section-tile-overlay .brand-asset-slot > .brand-slot-aside {
-
-        border-radius: 0;
-
-    }
-
-    /* (The Icon's Notes are the exception: their own band on the dialog's ground, the other tint from the Icon's band (owner, 2026-12-02, preview: "Different
-       colour tint"; Notes is its own band, 2026-12-01).) */
-    :root:root .section-tile-overlay .brand-asset-slot:not(.brand-asset-slot-icon) > .brand-slot-aside {
-
-        background: transparent;
-
-    }
-
     /* (An icon its desktop size, a square of 184px with its frame.) */
     :root:root :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
 
         flex: 0 0 auto;
 
         width: calc(184px + 2 * 8px);
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-slot-row:has(> .brand-holder-wrap > .strategy-box-remove) {
-
-        width: 100%;
 
     }
 
@@ -2989,24 +2495,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A Competitor's channels: the tick, its subchannel's list and its "+" inside the band, the "+" at the band's right end.) */
-    :root:root .floating-card-host .business-competitor-channels {
-
-        /* (The tick's column as wide as its longest word needs, up to 136px, so a channel's name breaks between words only.) */
-        grid-template-columns: fit-content(136px) minmax(0, 1fr) 32px;
-
-        /* (The "+" in the card's x column, as on the desktop and as every other "+" of the card, its list to the name cell's right edge.) */
-        margin-right: calc(-1 * var(--card-x-column, 44px));
-
-    }
-
-    :root:root .floating-card-host .business-demand-range {
-
-        flex-wrap: nowrap;
-        gap: var(--gap-12);
-
-    }
-
     :root:root .floating-card-host .business-demand-range > .business-field-inline {
 
         flex: 1 1 0;
@@ -3021,23 +2509,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         width: auto !important;
         min-width: 0;
-
-    }
-
-    :root:root .floating-card-host .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child {
-
-        box-shadow: none;
-
-    }
-
-
-
-    /* (An expense's Date, Cost and Frequency each a row, its label in the card's label column beside its cell, as the card's other rows (owner, 2026-11-29
-       16:54 UTC+2, phone round 11: "Check the alignment, the fields are broken" -- round 10's label column had squeezed the round 9 pair, the date to 42px and
-       the cost past the screen): the date its own width, the cost a figure's, the Frequency to the name cell's right edge.) */
-    :root:root .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card {
-
-        grid-template-columns: minmax(0, 1fr);
 
     }
 
@@ -3059,14 +2530,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .date-cell {
-
-        justify-self: start;
-
-        width: var(--control-date, 160px);
-
-    }
-
     :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .number-cell {
 
         justify-self: start;
@@ -3085,29 +2548,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A COMPLETED CARD IS GREY FROM SIDE TO SIDE (point 24: "At the completed floated cards, check the colours"): the screen under it takes the Completed card's
-       ground, its caption and its "Recorded" note stand on it as words (no box), and every "i" in it is the Completed grey.) */
-    :root .floating-card-host:has(.business-capability-activity-completed) {
-
-        background: var(--bg-completed-card);
-
-    }
-
-    :root .floating-card-host .floating-card-item:has(.business-capability-activity-completed) {
-
-        --info-ink: var(--text-completed-ink);
-        --info-fill: var(--bg-completed-card);
-
-    }
-
-    :root:root .floating-overlay .floating-card-host .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
-
-        border-color: transparent;
-
-        background: none;
-
-    }
-
     /* (A CARD OR A DIALOG ENDS WITH ITS LAST LINE (point 14: "the big empty area under Recorded"): the quarter of the window a long scroller keeps under its end
        (useScrollRules, data-reserve) is not kept on a phone, as a phone's page keeps none; its last line, 12px and the footer's band end it.) */
     :root:root .floating-card-host[data-reserve] .floating-card-stack,
@@ -3121,13 +2561,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .section-tile-overlay[data-reserve]::after {
 
         display: none;
-
-    }
-
-    /* (A Completed card's bands meet on the Completed line's own colour.) */
-    :root .floating-card-item:has(.business-capability-activity-completed) {
-
-        --band-divider: var(--line-completed);
 
     }
 
@@ -3236,25 +2669,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (The card's head stands on the ground, so its first band is tinted: Date, then every other row.) */
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:nth-child(odd of :not(.legal-entity-field-wide)) {
-
-        background: var(--tint-row-band);
-
-    }
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
-
-        background: none;
-
-    }
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
-
-        background: var(--tint-row-band);
-
-    }
-
 }
 
 /* (A FOUNDER'S ALLOWANCE, COMMISSION AND BONUS ON AN UPRIGHT PHONE, TICKED (owner, 2026-12-01 22:03 UTC+2, round 24: "Fix the layout. Generally, turn on any
@@ -3265,12 +2679,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .floating-card-host .business-founder-open .optional-field-inline {
 
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
-    }
-
-    :root:root .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row {
-
-        grid-template-columns: 84px max-content;
 
     }
 
@@ -3342,15 +2750,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    takes the tick's line.) */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root :is(.business-field-side, .business-foundation-field, .business-capability-cost-row) .business-capability-static-value {
-
-        height: auto;
-        min-height: 0;
-
-        line-height: var(--field-line);
-
-    }
-
     /* (A Section band one height on a phone (layout rules section 8, the tint hierarchy's Section band): a dialog's Section bands (a group's solid head in a
        dialog's grid: the Founders' PROFILES, a Segment's BUSINESS DATA and GEOGRAPHICS) stood 58 to 62px, their words 19px and 20px from their edges, beside the
        44px of every card's Section band (DESCRIPTION, SWOT ANALYSIS): they take its 8px above and below a 28px line.) */
@@ -3380,15 +2779,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A box title band whose words wrap (a Profile's SPECIFIC PERSONAL INFORMATION, INFORMATION & SHOPPING HABITS) keeps space round its words: one line
-       stands in the 48px, two lines grow the band with 10px above and below, not 4px and 2px (layout check, 2026-12-03).) */
-    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
-
-        box-sizing: border-box;
-        padding-block: 10px;
-
-    }
-
     /* (A card's fold-group Section band (a Profile's, a Competitor's and an Offering's DESCRIPTION, MOTIVATIONS, SWOT ANALYSIS) is the same 48px as every
        Section band on a phone; it stood 44px.) */
     :root .fold-group-head.business-group-fold-head {
@@ -3396,35 +2786,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         box-sizing: border-box;
         min-height: var(--section-band-height, 48px);
         padding-block: 10px;
-
-    }
-
-    /* (A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03 11:0x UTC+2, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look
-       randomly wrong!"; layout rules section 8, the tint hierarchy: "only it has a double line before it"): a Segment description's boxes stack into one column on a
-       phone, each title a Section band, so the single line between two boxes is the shared double rule, and the first box, under the Segment's name, has one too,
-       12px under the name's words.) */
-    :root .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field > .legal-entity-group-rule:has(+ .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child) {
-
-        box-sizing: border-box;
-        height: 4px;
-
-        border-top: 1px solid var(--line-rule);
-        border-bottom: 1px solid var(--line-rule);
-
-        background: none;
-
-    }
-
-    :root .business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field:first-child > .business-segment-box:first-child {
-
-        border-top: 4px double var(--line-rule);
-
-    }
-
-    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
-
-        min-height: 0;
-        padding-bottom: 0;
 
     }
 
@@ -3442,4 +2803,712 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        :root {
+
+        /* (The page's grid has 13px at each side, which the card takes back: the whole width is the grid plus 26px.) */
+        --one-chapter-width: calc(100% + 26px);
+
+    }
+
+        .segment-chapter-groups {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+        .segment-chapter-groups::before {
+
+        display: none;
+
+    }
+
+        .answer-columns.business-capability > .section-tiles-completed {
+
+        grid-row: auto;
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .business-foundation-segment-frames + .business-foundation-input-actions {
+
+        position: fixed;
+
+        z-index: 31;
+
+        left: calc((var(--view-width) - var(--card-width, min(1400px, calc(var(--view-width) - 2 * var(--rail-gutter, 56px))))) / 2);
+
+        bottom: 0;
+
+        height: 64px;
+
+        align-items: center;
+
+        margin-top: 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    /* (A PHONE SHOWS ONE LAYER AT A TIME (owner, 2026-11-26 18:12 UTC+2: "Work on the mobile version ... This is how the other apps look like?"): a phone app
+       opens a card over the screen alone, as Material's full-screen dialogs; the dialog under a floating card is not drawn, so its title and tiles no longer show
+       round the card and under its name. Closing the card shows the dialog again.) */
+
+        body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .section-tile-dialog {
+
+        visibility: hidden;
+
+    }
+
+    /* (The chapter's shade has nothing to shade there: it keeps taking the press that closes the card, unseen.) */
+
+        .floating-chapter-shade {
+
+        background: transparent;
+
+    }
+
+    /* (The colour runs out to the window's sides and stops there: a phone's browser widens its page to whatever stands past its edge, and the page then opened
+       at 1217px on a 390px phone, drawn at a third of its size -- found 2026-11-26 with a phone's own viewport. The page clips it across, never down.) */
+
+        .conversation-content {
+
+        overflow-x: clip;
+
+    }
+
+    /* (THE FIRST CHAPTER'S COLOUR UP TO THE TITLE'S RULE (owner, 2026-11-27 23:46 UTC+2, phone round 4, points 7 and 9: "a thin peach strip between the title
+       underline and the first chapter"): the 12px between the rule and the first chapter take the first chapter's colour, as the title's row does, never the last
+       chapter's under it; the top of the page is painted so, and every chapter draws its own ground over it.) */
+
+        main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
+
+        background: linear-gradient(var(--phone-ground-top, var(--bg-page)), var(--phone-ground-top, var(--bg-page))) top / 100% 200px no-repeat;
+
+    }
+
+        .page-group {
+
+        gap: 0;
+
+    }
+
+    /* (A TILE'S PICTURE ONLY WHERE IT FITS (owner, 2026-11-27 14:17 UTC+2: "Check if the colour, images, logo, in tiles input could fit properly, otherwise hide
+       them, and present only the titles"): on a phone the Brand tiles' colours, typefaces, icon and images stood over their titles (160px tiles upright, 171px turned),
+       so a master tile there shows its title alone; its dialog shows the rest.) */
+
+        .answer-columns.business-capability .section-tiles-quad .section-tile-picture {
+
+        display: none;
+
+    }
+
+    /* (The quarter of the window a long page may be scrolled past its end (useScrollRules) is not kept on a phone's page: the band's height and 12px. First a page
+       of tiles; then every page -- a System's Introduction scrolled its Start Interview button to the window's top, owner, 2026-11-27 19:09 UTC+2, phone round 3,
+       point 17: "Stop at the end of the content".) */
+
+        main.conversation-content[data-reserve] {
+
+        padding-bottom: calc(var(--band-height, 64px) + var(--space-card));
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+    /* (The chapters side by side: Identity's and Brand's pages of fields, Infrastructure & Capability's two cards, a Segment's two groups.) */
+
+        .conversation-card .page-group:not(.page-group-one-chapter):has(> .field-page + .field-page .section-tiles-quad) {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: center;
+
+    }
+
+        .conversation-card .answer-columns.business-capability,
+    .conversation-card .segment-chapter-groups {
+
+        --chapter-gap: var(--gap-12);
+
+    }
+
+    /* (Over the stacked layout's placing of the two cards one under the other, above in this file, which weighs eight classes.) */
+
+        .conversation-card .answer-columns.business-capability > .business-foundation-card {
+
+        grid-column: auto;
+
+    }
+
+        .conversation-card .segment-chapter-groups {
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: center;
+
+    }
+
+    /* (No footer band: the page ends 12px under its tiles.) */
+
+        .workspace-footer {
+
+        display: none;
+
+    }
+
+    /* (The chapters start under the header and end at the window's foot: no room above or below them but their own 12px; the page's ground is the chapters'.) */
+
+        main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
+
+        padding-top: var(--app-header-height, 56px);
+        padding-bottom: 0;
+
+        background: none;
+
+        /* (The chapters' grounds and the hairline run out to the page's edges and stop there: the page scrolls no further than its tiles.) */
+        overflow: clip;
+
+    }
+
+        .conversation-card .page-group,
+    .conversation-card .field-page {
+
+        margin-block: 0;
+
+    }
+
+        .bullet-rails .bullet-rails-row {
+
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--gap-12);
+
+        height: 100%;
+
+    }
+
+        .bullet-rails .bullet-rail-head {
+
+        margin-block: calc((24px - var(--press-area, 44px)) / 2);
+
+    }
+
+    /* (Each arrow centred on the bullets' line: its head the rail's width, the arrow in its middle, no margin of the band's left or right.) */
+
+        .bullet-rails .bullet-rail-head {
+
+        display: flex;
+        justify-content: center;
+
+        width: 100%;
+
+    }
+
+    /* (Under an open side panel -- the Calendar, the Notes -- the panel's own arrow closes it; the page's Back waits behind it.) */
+
+        body:has(.notepad-panel, .org-calendar-panel-open) .interview-header .interview-header-back.back-link {
+
+        visibility: hidden;
+
+    }
+
+    /* (THE TITLE ON THE FIRST TILE COLUMN (Records 2, section 5.14, 03:56; owner, 2026-11-28, phone round 5, point 20): the page's symbol and title start on the
+       first column of tiles -- the page's edge and its chapter's 13px --, on every page of master tiles; they end at the header's buttons (their 240px).) */
+
+        body:has(.section-tiles-quad, .capability-systems-frame) .interview-header {
+
+        left: calc((100vw - var(--tiles-page-width, 100vw)) / 2 + 13px);
+        right: 240px;
+
+        justify-content: flex-start;
+
+    }
+
+        body:has(.segment-chapter) .interview-header {
+
+        right: calc(50% + var(--gap-12));
+
+    }
+
+        .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head > .field-group-title {
+
+        display: flex;
+        align-items: center;
+
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
+
+        justify-content: flex-start;
+
+    }
+
+        .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head .business-foundation-frame-name {
+
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+    }
+
+    /* (The line in the header, over the hairline between the Segment's groups.) */
+
+        body:has(.segment-chapter) .app-header::after {
+
+        content: "";
+
+        position: absolute;
+        top: var(--gap-12);
+        bottom: var(--gap-12);
+        left: 50%;
+
+        border-left: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
+
+        pointer-events: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (Point 11: a hairline over the Inventory and Completed row too, 12px above and below it, as between two chapters.) */
+
+        .conversation-card .answer-columns.business-capability > .section-tiles-completed {
+
+        position: relative;
+
+        padding-top: var(--gap-12);
+
+    }
+
+        .conversation-card .answer-columns.business-capability > .section-tiles-completed::before {
+
+        content: "";
+
+        position: absolute;
+        top: 0;
+        left: -100vmax;
+        right: -100vmax;
+
+        border-top: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
+
+        pointer-events: none;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        :root {
+
+        --phone-chapter-title: var(--font-body);
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card .section-tiles-completed[data-squeezed] .section-tile-title {
+
+        letter-spacing: normal;
+
+    }
+
+    /* (PHONE ROUND 8 (owner, 2026-11-28 23:33 to 23:59 UTC+2, points 10, 14, 15 and 22: "the coloured bands should cover the whole screen"; "use the empty side
+       space"; "align the fields"): the card is the screen's width -- no margin beside it -- so its bands run from one side of the screen to the other; every field
+       ends where the name cell ends, its + or x in the card's x column beside it (round 9: the fields had taken the x's column, and the buttons kept there ran past the
+       screen's edge).) */
+
+        .floating-card-host :is(.floating-card-stack, .floating-card-item, .floating-card-body) {
+
+        align-items: stretch;
+
+        width: 100%;
+        max-width: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A SHORT CARD RUNS TO THE SCREEN'S FOOT (owner, 2026-11-29, points 9 and 13: "a big empty area below Recorded"; layout rules, "The card's end is its last
+       band's colour"): the card's body takes the height the screen leaves, so the colour of its last band runs down to the "Recorded" note at the foot
+       (cardEndGround paints it), with no stretch of bare ground under the card.) */
+
+        .floating-card-host {
+
+        display: flex;
+        flex-direction: column;
+
+    }
+
+        .floating-card-host > .floating-card-stack,
+    .floating-card-host .floating-card-item {
+
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+
+    }
+
+        .floating-card-host .floating-card-item > .floating-card-body {
+
+        flex: 1 0 auto;
+
+    }
+
+    /* (THE DESKTOP'S LABEL COLUMN ON A PHONE (owner, 2026-11-29 05:28 UTC+2, phone round 10: "in some drop down fields, their label and cells could be placed
+       horizontally, next to each other. Use the web's monitor layout as a guide"): a card's side-label fields keep their two columns on an upright phone, as on the
+       desktop -- the label in one column 112px wide (it wraps, its "i" with its last word), the control from one x on every row to the name cell's right edge; a
+       figure or a date keeps its own width from that x. A field drawn as a label over its one list or figure takes the same two columns. A text, a tick list or a
+       row of several controls still stands under its label.) */
+
+        .floating-card-host,
+    .section-tile-overlay {
+
+        --card-label-col: 112px;
+        --side-label-short: var(--card-label-col);
+
+    }
+
+        .floating-card-host :is(.delivery-card, .business-demand-side) .business-field-side, .section-tile-overlay :is(.delivery-card, .business-demand-side) .business-field-side {
+
+        --side-label-short: var(--card-label-col);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .month-picker:last-child {
+
+        justify-self: start;
+
+        width: var(--control-date, 160px);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :is(.business-foundation-label, .business-foundation-label-info) {
+
+        white-space: normal;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > .business-capability-price {
+
+        justify-self: start;
+        max-width: 100%;
+
+    }
+
+    /* (A cost's row, Qty, Price (£) and Frequency, on the card's label column as its other rows (round 11, "Fix properly the alignment"; owner,
+       2026-11-30 07:40 UTC+2, his phone: a Price too narrow for its figure beside a Qty of another width): each field one row, its label in the label
+       column and its box from the controls' x; the Qty and the Price one width, the Price's (`--control-code`), so a figure of seven digits and its pence
+       shows whole; the Frequency under them, its list as wide as the other lists. The currency is in the Price's label, Research 15.) */
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid .business-capability-cost-row {
+
+        grid-template-columns: var(--card-label-col) minmax(0, var(--control-code, 128px)) minmax(0, 1fr);
+        column-gap: var(--side-label-gap, 12px);
+        row-gap: var(--space-field);
+        align-items: center;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-capability-cost-frequency {
+
+        grid-column: 1 / -1;
+        justify-self: stretch;
+
+        display: grid;
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    /* (A Delivery's person rows on the card's label column (owner, 2026-11-29 17:36 UTC+2, phone round 11: "Fix the alignment"): the name at the left, the hours
+       from the controls' x, as every other figure of the card.) */
+
+        .floating-card-host .delivery-person {
+
+        grid-template-columns: var(--card-label-col) var(--control-xs, 80px);
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    /* (A CARD OPENED FROM A LINK UNDER THE CARD THAT LINKS TO IT stands under the shared double rule, from one side of the screen to the other, 12px under
+       the first card's last line (owner, 2026-11-29 17:30 UTC+2, phone round 11: "between these cards should exist a distinguished dividing line").) */
+
+        .floating-card-host .floating-card-item + .floating-card-item {
+
+        margin-top: var(--gap-12);
+        padding-top: var(--gap-12);
+
+        border-top: 4px double var(--line-rule);
+
+    }
+
+    /* (A link symbol hangs out into the label's column, as on the desktop, so that a linked dropdown starts at the same x as every other control.) */
+
+        :is(.floating-card-host, .section-tile-overlay) .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+
+        margin-left: calc(-1 * var(--link-slot));
+
+    }
+
+    /* (A RESOURCE'S UNITS ON THE ROW UNDER ITS LIST (owner, 2026-11-29 17:32 UTC+2, phone round 11: "On this one a solution is to place the amount at the lower
+       row"): the list runs from the controls' x to the name cell's edge, its + or x in the x column, and the units it takes stand under it, from the same x; a
+       row with no units keeps no room for them.) */
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row):has(> .business-capability-people) {
+
+        flex-wrap: wrap;
+        row-gap: var(--gap-12);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row) > .business-capability-people {
+
+        order: 10;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-performer:not(.business-capability-resource-row) > .business-capability-row-spacer-units {
+
+        display: none;
+
+    }
+
+    /* (Beside a label that carries its own tick (Resources) the label takes its column's room: the link symbol stands after it, before the list.) */
+
+        :is(.floating-card-host, .section-tile-overlay) .business-field-side:has(> .business-foundation-label-info > .business-foundation-tick-inline) .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+
+        margin-left: 0;
+
+    }
+
+    /* (A colour's and a typeface's Role and Colour rows from the card's left edge (point 13: they stood centred, the colour's x pushed off the screen): the
+       label column then the cells, from the left; the colour's x 12px after its cell.) */
+
+        .floating-card-host .brand-side-rows {
+
+        justify-content: start;
+
+        /* (Round 11 (owner, 2026-11-29 17:05 UTC+2: "Align the cells properly"): the card's label column, the Role and the Colour cells from the controls' x to
+           the name cell's right edge, as the name; the colour's x in the card's x column, level with the name's x.) */
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+
+    }
+
+        .floating-card-host .brand-side-rows .brand-colour-row {
+
+        margin-right: calc(-1 * var(--card-x-column, 44px));
+
+        column-gap: var(--gap-12);
+
+    }
+
+        .floating-card-host .brand-side-rows .brand-colour-row > .brand-colour-cell {
+
+        flex: 1 1 auto;
+
+    }
+
+    /* (A brand asset's Notes under its picture in the asset's own band, no lighter box with round corners at the foot: on a phone the band runs on to the
+       dialog's end in one colour.) */
+
+        .section-tile-overlay .brand-asset-slot > .brand-slot-aside {
+
+        border-radius: 0;
+
+    }
+
+    /* (The Icon's Notes are the exception: their own band on the dialog's ground, the other tint from the Icon's band (owner, 2026-12-02, preview: "Different
+       colour tint"; Notes is its own band, 2026-12-01).) */
+
+        .section-tile-overlay .brand-asset-slot:not(.brand-asset-slot-icon) > .brand-slot-aside {
+
+        background: transparent;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-slot-row:has(> .brand-holder-wrap > .strategy-box-remove) {
+
+        width: 100%;
+
+    }
+
+    /* (A Competitor's channels: the tick, its subchannel's list and its "+" inside the band, the "+" at the band's right end.) */
+
+        .floating-card-host .business-competitor-channels {
+
+        /* (The tick's column as wide as its longest word needs, up to 136px, so a channel's name breaks between words only.) */
+        grid-template-columns: fit-content(136px) minmax(0, 1fr) 32px;
+
+        /* (The "+" in the card's x column, as on the desktop and as every other "+" of the card, its list to the name cell's right edge.) */
+        margin-right: calc(-1 * var(--card-x-column, 44px));
+
+    }
+
+        .floating-card-host .business-demand-range {
+
+        flex-wrap: nowrap;
+        gap: var(--gap-12);
+
+    }
+
+        .floating-card-host .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child {
+
+        box-shadow: none;
+
+    }
+
+
+
+    /* (An expense's Date, Cost and Frequency each a row, its label in the card's label column beside its cell, as the card's other rows (owner, 2026-11-29
+       16:54 UTC+2, phone round 11: "Check the alignment, the fields are broken" -- round 10's label column had squeezed the round 9 pair, the date to 42px and
+       the cost past the screen): the date its own width, the cost a figure's, the Frequency to the name cell's right edge.) */
+
+        .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .date-cell {
+
+        justify-self: start;
+
+        width: var(--control-date, 160px);
+
+    }
+
+    /* (A COMPLETED CARD IS GREY FROM SIDE TO SIDE (point 24: "At the completed floated cards, check the colours"): the screen under it takes the Completed card's
+       ground, its caption and its "Recorded" note stand on it as words (no box), and every "i" in it is the Completed grey.) */
+
+        .floating-card-host:has(.business-capability-activity-completed) {
+
+        background: var(--bg-completed-card);
+
+    }
+
+        .floating-card-host .floating-card-item:has(.business-capability-activity-completed) {
+
+        --info-ink: var(--text-completed-ink);
+        --info-fill: var(--bg-completed-card);
+
+    }
+
+        .floating-overlay .floating-card-host .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
+
+        border-color: transparent;
+
+        background: none;
+
+    }
+
+    /* (A Completed card's bands meet on the Completed line's own colour.) */
+
+        .floating-card-item:has(.business-capability-activity-completed) {
+
+        --band-divider: var(--line-completed);
+
+    }
+
+    /* (The card's head stands on the ground, so its first band is tinted: Date, then every other row.) */
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:nth-child(odd of :not(.legal-entity-field-wide)) {
+
+        background: var(--tint-row-band);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
+
+        background: none;
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
+
+        background: var(--tint-row-band);
+
+    }
+
+        .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row {
+
+        grid-template-columns: 84px max-content;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        :is(.business-field-side, .business-foundation-field, .business-capability-cost-row) .business-capability-static-value {
+
+        height: auto;
+        min-height: 0;
+
+        line-height: var(--field-line);
+
+    }
+
+    /* (A box title band whose words wrap (a Profile's SPECIFIC PERSONAL INFORMATION, INFORMATION & SHOPPING HABITS) keeps space round its words: one line
+       stands in the 48px, two lines grow the band with 10px above and below, not 4px and 2px (layout check, 2026-12-03).) */
+
+        .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+
+        box-sizing: border-box;
+        padding-block: 10px;
+
+    }
+
+    /* (A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03 11:0x UTC+2, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look
+       randomly wrong!"; layout rules section 8, the tint hierarchy: "only it has a double line before it"): a Segment description's boxes stack into one column on a
+       phone, each title a Section band, so the single line between two boxes is the shared double rule, and the first box, under the Segment's name, has one too,
+       12px under the name's words.) */
+
+        .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field > .legal-entity-group-rule:has(+ .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child) {
+
+        box-sizing: border-box;
+        height: 4px;
+
+        border-top: 1px solid var(--line-rule);
+        border-bottom: 1px solid var(--line-rule);
+
+        background: none;
+
+    }
+
+        .business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field:first-child > .business-segment-box:first-child {
+
+        border-top: 4px double var(--line-rule);
+
+    }
+
+        .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
+
+        min-height: 0;
+        padding-bottom: 0;
+
+    }
+
+    }
 }

@@ -1,3 +1,5 @@
+@layer app {
+
 /* A cell holds one control, and that control takes the cell. */
 .business-channel-cell > .option-picker,
 .business-channel-cell .option-picker .option-picker-trigger.interview-input{
@@ -865,23 +867,28 @@ html.action-picking .business-channel-table textarea[data-pick-hover]{
 /* The three reference columns halve with the page, then stack.
    Three columns inside half a page is three columns nothing fits
    in. */
-@media (max-width: 1500px){
 
-    .business-engagement-reference-columns{
+}
+@layer screen {
+
+    @media (max-width: 1500px) {
+
+        .business-engagement-reference-columns {
 
         grid-template-columns:repeat(2, minmax(0, 1fr));
 
     }
 
-}
+    }
 
-@media (max-width: 900px){
+    @media (max-width: 900px) {
 
-    .business-engagement-reference-columns{
+        .business-engagement-reference-columns {
 
         grid-template-columns:minmax(0, 1fr);
 
     }
 
+    }
 }
 

@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { splitScreen, weightedLines } from "../../tools/scripts/lint/css-weight.ts";
+import weightBaseline from "../../tools/scripts/lint/styles-weight-baseline.json";
 
 /*
     ONE OWNER FOR THE ORDER OF THE STYLESHEETS (owner, 2026-11-30, phone round 12: "It looks a deeper root issue"; "do a clean up and update between the
@@ -111,13 +113,14 @@ describe("the stylesheets' one order", () => {
         expect(read(DEV_ONLY)).toMatch(/^@layer app \{/m);
     });
 
-    it("leaves no :root weight and no !important in a sheet whose screen-size rules moved into the layer screen", () => {
-        const moved = filesUnder("src/styles", /\.css$/).filter(sheet => /@layer screen\b/.test(read(sheet)));
-        // (An `!important` that beats a style the code writes on the element itself says so in a comment on its line, "over an inline style".)
-        const heavy = moved.flatMap(sheet => read(sheet).split("\n").filter(line => !/!important;\s*\/\* over an inline style/.test(line)).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((line, at) => ({ sheet, at, line })))
-            .filter(({ line }) => /:root\s*[.:#\[(*a-z]|:root:root|!important/i.test(line) && !/^\s*:root\s*\{/.test(line))
-            .map(({ sheet, line }) => sheet + ": " + line.trim());
-        expect(moved.length).toBeGreaterThan(0);
-        expect(heavy).toEqual([]);
+    it("holds no extra weight in the layer screen, and elsewhere no more than recorded (Research 20, step 3)", () => {
+        // (Extra weight: a `:root` before a selector, an `!important` not marked "over an inline style" -- tools/scripts/lint/css-weight.ts. Outside the
+        // layer `screen` the count per sheet may only go down: after taking weight out, npm run lint:weight:baseline records the lower count.)
+        const sheets = filesUnder("src/styles", /\.css$/).filter(sheet => !/\.generated\.css$/.test(sheet));
+        const inScreen = sheets.flatMap(sheet => weightedLines(splitScreen(read(sheet)).screen).map(line => sheet + ": " + line));
+        expect(inScreen).toEqual([]);
+        const counts = Object.fromEntries(sheets.map(sheet => [sheet.replace("src/styles/", ""), weightedLines(splitScreen(read(sheet)).outside).length]).filter(([, count]) => count));
+        expect(counts).toEqual(weightBaseline);
+        expect(sheets.filter(sheet => /@layer screen\b/.test(read(sheet))).length).toBeGreaterThan(30);
     });
 });

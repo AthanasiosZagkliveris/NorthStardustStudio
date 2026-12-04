@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Sales Forecast (Business System, Page 2)
 
@@ -340,18 +342,6 @@
 
 }
 
-@media (max-width:1000px){
-
-    .business-demand-fields{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-
-}
-
-@media (max-width:560px){
-
-    .business-demand-fields{ grid-template-columns:minmax(0, 1fr); }
-
-}
-
 /* THE ANSWER, set apart in the Segment's tint so it reads as what
    the figures above give rather than another thing to fill in. */
 .business-demand-result{
@@ -404,4 +394,20 @@
 
     gap:var(--gap-4);
 
+}
+
+}
+@layer screen {
+
+    @media (max-width:1000px) {
+
+        .business-demand-fields { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+
+    }
+
+    @media (max-width:560px) {
+
+        .business-demand-fields { grid-template-columns:minmax(0, 1fr); }
+
+    }
 }

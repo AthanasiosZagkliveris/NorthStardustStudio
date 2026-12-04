@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Legal Entity (see LegalEntityEditor)
 
@@ -1410,16 +1412,6 @@
 
 }
 
-@media (max-width: 1100px){
-
-    .legal-entity-row{
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
-}
-
 /* THE TWO-LINE TEXT BOX: the Main Activity (answered in sentences)
    and the Address (city, then street and postal code), side by side,
    one column wide each: room for two lines at their own line height,
@@ -1488,12 +1480,6 @@
 
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the Capital stands under the Name (a 14em column left the Name 96px). */
 @media (max-width: 600px) {
-
-    .founders-profile-sole-row {
-
-        grid-template-columns: minmax(0, 1fr);
-
-    }
 
     .founders-profile-sole-row > .optional-field:not(:has(> .optional-field-body)) > .optional-field-head {
 
@@ -1802,16 +1788,6 @@
 
     }
 
-
-    /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
-    .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {
-
-        justify-content: flex-start;
-
-        text-align: left;
-
-    }
-
 }
 
 /* (PHONE ROUND 9 (owner, 2026-11-29, points 4 and 8: "Registration Date and Opening Date label-left and field-right"; "align Primary and SIC 13921"): on an upright
@@ -1841,23 +1817,10 @@
 
     }
 
-    .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) .date-cell {
-
-        flex: none;
-
-    }
-
     :root:root .legal-entity-fold-cell > .legal-entity-sublabel {
 
         align-items: center;
         align-self: center;
-
-    }
-
-    :root .legal-entity-fold-code {
-
-        font-weight: 400;
-        line-height: var(--label-line);
 
     }
 
@@ -1868,42 +1831,10 @@
    lines.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    .legal-entity-total-short,
-    .legal-entity-total-met,
-    .legal-entity-total-over {
-
-        flex-wrap: wrap;
-        row-gap: var(--gap-4);
-
-        border-radius: calc(var(--card-cell-height, 44px) / 2);
-
-    }
-
     /* (Its parts are spans, named so: a rule whose last part names no tag or class is tried on every element of the page -- owner, 2026-12-02, the speed round.) */
     :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > span:not(.legal-entity-total-said) {
 
         white-space: nowrap;
-
-    }
-
-    /* (NO FRAMES ON A PHONE (layout rules section 4, round 5: "No frames on a phone"; owner, 2026-12-03 10:43 UTC+2, the Founders' Total Ownership marked): the
-       badge draws no edge and no glow; its state is still said three ways, its mark, its ink and its words (SC 1.4.1). Its words start on the band's 12px,
-       as the Total Capital line over it.) */
-    :root .legal-entity-total:is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) {
-
-        padding-inline: 0;
-
-        border-color: transparent;
-
-        box-shadow: none;
-
-    }
-
-    :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > .legal-entity-total-said {
-
-        flex-basis: 100%;
-
-        padding-left: calc(var(--total-badge-mark, 18px) + var(--gap-8));
 
     }
 
@@ -1955,21 +1886,6 @@
         padding-top: 0;
 
         background: none;
-
-    }
-
-    :root .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row {
-
-        margin-inline: calc(-1 * var(--gap-12));
-        padding: var(--space-cell) var(--gap-12);
-
-        border-bottom: 1px solid var(--band-divider);
-
-    }
-
-    :root .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row:nth-of-type(odd) {
-
-        background: var(--tint-row-band);
 
     }
 
@@ -2025,4 +1941,104 @@
 
     margin-top: calc(-1 * var(--space-field));
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 1100px) {
+
+        .legal-entity-row {
+
+        grid-template-columns:minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .founders-profile-sole-row {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+
+    /* (A row's label (UTR, VAT) from the left, as every label in the label column on a phone (round 11).) */
+
+        .legal-entity-bands .legal-entity-number-row > .legal-entity-label-info.legal-entity-row-label {
+
+        justify-content: flex-start;
+
+        text-align: left;
+
+    }
+
+        .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) .date-cell {
+
+        flex: none;
+
+    }
+
+        .legal-entity-fold-code {
+
+        font-weight: 400;
+        line-height: var(--label-line);
+
+    }
+
+        .legal-entity-total-short,
+    .legal-entity-total-met,
+    .legal-entity-total-over {
+
+        flex-wrap: wrap;
+        row-gap: var(--gap-4);
+
+        border-radius: calc(var(--card-cell-height, 44px) / 2);
+
+    }
+
+    /* (NO FRAMES ON A PHONE (layout rules section 4, round 5: "No frames on a phone"; owner, 2026-12-03 10:43 UTC+2, the Founders' Total Ownership marked): the
+       badge draws no edge and no glow; its state is still said three ways, its mark, its ink and its words (SC 1.4.1). Its words start on the band's 12px,
+       as the Total Capital line over it.) */
+
+        .legal-entity-total:is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) {
+
+        padding-inline: 0;
+
+        border-color: transparent;
+
+        box-shadow: none;
+
+    }
+
+        :is(.legal-entity-total-short, .legal-entity-total-met, .legal-entity-total-over) > .legal-entity-total-said {
+
+        flex-basis: 100%;
+
+        padding-left: calc(var(--total-badge-mark, 18px) + var(--gap-8));
+
+    }
+
+        .legal-entity-founders.legal-entity-founders > .legal-entity-founder-row.legal-entity-founder-row {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: var(--space-cell) var(--gap-12);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+        .legal-entity-founders > .legal-entity-founder-row:nth-of-type(odd) {
+
+        background: var(--tint-row-band);
+
+    }
+
+    }
 }

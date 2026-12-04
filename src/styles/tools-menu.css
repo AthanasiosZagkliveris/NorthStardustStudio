@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    The Menu (ToolsMenu.tsx), in the app header where the reading
    mode picker stood: one of the header's tools (.header-tool,
@@ -91,12 +93,17 @@
 /* (NO KEY HINTS WHERE THERE IS NO KEYBOARD (owner, 2026-11-29 17:39 UTC+2, phone round 11: "Remove the shortcuts from the drop down card"): on a touch screen with no
    fine pointer -- a phone, a tablet -- the menu's rows show their names alone; a desktop keeps "Ctrl+K" and "Ctrl+,", and the keys work wherever there is a
    keyboard.) */
-@media (hover: none) and (pointer: coarse) {
 
-    .tools-menu-hint {
+}
+@layer screen {
+
+    @media (hover: none) and (pointer: coarse) {
+
+        .tools-menu-hint {
 
         display: none;
 
     }
 
+    }
 }

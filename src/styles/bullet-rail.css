@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Bullet rails -- pages (left) and sections (right), fixed in
    the gutters beside the interview card, between the fixed
@@ -357,20 +359,6 @@
    outer side of the bullet, wrapping where the gutter ends. */
 @media (min-width: 1700px) {
 
-    :root { --rail-gutter: 220px; }
-
-    .bullet-rail-title { display: block; }
-
-    /* The right rail's labels are numbered, and the number stands
-       right-aligned in its column (.list-number, global.css), so its
-       ink starts a little in from the label's left edge: the blank
-       the column leaves before a one-digit "N." (tabular figures: the
-       same for every digit). The name lines up with the INK -- the
-       mirror of the left rail, whose name ends where its labels end --
-       so its padding is the dot and gap (24px): the label itself is
-       pulled left by that blank (below), putting the ink there. */
-    .bullet-rail-right .bullet-rail-title { padding-left: 24px; }
-
     /* Level with the name's text edge (the title's 24px, above). */
     /* (The arrow stands at the rail's own edge, as far from the frame as the bullets are.) */
     .bullet-rail-left .bullet-rail-head > .page-arrow { margin-right: 0; }
@@ -399,57 +387,6 @@
 
     .bullet-rail-right { padding-right: 16px; }
 
-    /* All the room between the screen margin and the bullet: half the
-       space beside the card, less the bullet's 20px offset, the dot
-       and its gap (24px) and the 16px margin. A label longer than
-       that wraps onto another line rather than being cut; the
-       bullet stays centred on the item. */
-    .bullet-rail-label {
-
-        display: inline;
-        position: static;
-
-        min-width: 0;
-        max-width: calc((var(--view-width) - var(--card-width)) / 2 - var(--rail-offset) - 24px - 16px);
-        padding: 0;
-
-        white-space: normal;
-        overflow-wrap: break-word;
-
-        border: 0;
-        background: none;
-        box-shadow: none;
-        color: inherit;
-        font-weight: inherit;
-
-        transform: none;
-        opacity: 1;
-
-    }
-
-    /* On the right rail the labels read left to right from the
-       bullet, so a numbered label hangs its text beside the number
-       (the list-number column, global.css): the text of every label
-       starts at one x, and a wrapped line starts under the text, not
-       under the number -- a hanging indent of the number's column
-       and the space after it (0.28em, at the rail's 0.1em tracking).
-       The space stays a real space, so the underline runs through
-       it. The left rail's labels are right-aligned to their bullets
-       and keep the number inline. */
-    .bullet-rail-right .bullet-rail-label {
-
-        --rail-hang: calc(var(--list-number-width) + 0.28em + 0.1em);
-
-        padding-left: var(--rail-hang);
-        text-indent: calc(-1 * var(--rail-hang));
-
-        /* Pulled in by the blank before the number's ink, so the INK
-           stands the dot-to-text gap (12px) from the dot, as the left
-           rail's text does; the name (24px, above) stands over it. */
-        margin-left: calc(-1 * var(--rail-number-lead));
-
-    }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -460,14 +397,6 @@
 }
 
 /* A RAIL WHOSE NAMES WRAP (set by BulletRail): its title and names are not drawn; the bullets stay, a name appears beside the bullet under the pointer, as in the narrow layout. */
-@media (min-width: 1700px) {
-
-    .bullet-rail.bullet-rail-compact .bullet-rail-title { display: none; }
-
-    /* (Its names are the app's tooltips: not drawn here.) */
-    .bullet-rail.bullet-rail-compact .bullet-rail-label { display: none; }
-
-}
 
 /* ==========================================================
    THE PAGE TAB: each rail (Pages at the left, Sections at the right) stands in a tab attached to the side of the page's frame -- hugging its bullets and their
@@ -616,17 +545,6 @@
 
 }
 
-@media (min-width: 1700px) {
-
-    /* (A name takes the width of its words, up to the room the window leaves it: the tab is as wide as the longest.) */
-    .bullet-rail .bullet-rail-label {
-
-        width: max-content;
-
-    }
-
-}
-
 /* The arrow is out of the tab's flow (no blank at its top): at the one arrow level, wherever the rail starts, 12px from the frame; where the rail stands under it, it
    takes one line's place in the list (useRailSlot). */
 .bullet-rail-head > .page-arrow {
@@ -707,22 +625,6 @@
 
     .bullet-rail.bullet-rail-right:not(.bullet-rail-compact) { padding-right: var(--gap-12); }
 
-    .bullet-rail:not(.bullet-rail-compact) .bullet-rail-label {
-
-        max-width: 100%;
-        overflow: hidden;
-
-        white-space: nowrap;
-
-        line-height: 16px;
-
-        /* (Within the item's 2px above and below, as the dot's: the name takes no more of the row than the 12px dot does; 4px of room under it, taken back
-           by its margin, so its descenders and the hover underline show and the row is no taller.) */
-        padding-bottom: 4px;
-        margin-block: -2px -6px;
-
-    }
-
 }
 
 /* THE PAGE IS A LAYER TOO (layout rules section 10, "One rail for every layer"; owner, 2026-11-19): while a dialog or a floating card is open, only the layer opened
@@ -742,23 +644,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 /* (A small laptop, 700px tall or less, too (owner, 2026-11-24 10:12 UTC+2: 'on small laptop ... the navigation arrow to the bottom part, and the rail in the middle').) */
 /* (THE BAND WHERE THE CHAPTERS STACK ALONE: a laptop and a tablet in landscape keep the monitor's rails at the sides (owner, 2026-11-25: "Laptop NEVER gets rail at its button!"; "the rail system should be the same across all the app's pages, per screen size"; 2026-11-24 10:12: "On the tablet (landscape), the rail should be at the side").) */
 @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
-
-    /* (The side gutter: room for Back's arrow outside the page, 12px from it, on a tablet; a phone's is 16px, below.) */
-    :root { --rail-gutter: 48px; }
-
-    /* (The page as wide as its chapter (SectionTiles: --tiles-page-width), centred; the footer's arrows just outside its edges, 12px from them, the bullets between --
-       owner, 2026-11-24 00:56 UTC+2: "The arrows should start exactly after the page limits".) */
-    .conversation-page[data-tiles-page] {
-
-        --card-width: var(--tiles-page-width);
-
-    }
-
-    .conversation-page[data-tiles-page] .conversation-card {
-
-        max-width: var(--tiles-page-width);
-
-    }
 
 
     body:has(.conversation-page[data-tiles-page]) .bullet-rails {
@@ -800,19 +685,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     .bullet-rails::before {
 
         display: none;
-
-    }
-
-    .bullet-rails-row {
-
-        flex: 1 1 auto;
-
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-
-        height: 100%;
 
     }
 
@@ -864,12 +736,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         right: auto;
 
         margin: 0;
-
-    }
-
-    .bullet-rail-head > .bullet-rail-title {
-
-        display: none;
 
     }
 
@@ -930,74 +796,11 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    /* (A page of chapters with no page group round it -- the Strategy System's one page --: its columns keep their own 13px reach out (as .page-group gives
-       them), so its chapter frame stands against the rail as every page's does: owner, 2026-11-23 19:41 UTC+2, "Fix the errors".) */
-    body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
-
-        margin-left: calc(var(--rail-inset) - 13px);
-
-    }
-
-    body:has(.bullet-rail-right .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
-
-        margin-right: calc(var(--rail-inset) - 13px);
-
-    }
-
-    /* (The rails on the page's ends: the left one's outer edge on the title rule's left end, the right one's on its right end.) */
-    .bullet-rails .bullet-rail.bullet-rail-left {
-
-        left: calc(50% - var(--card-width) / 2);
-        right: auto;
-
-    }
-
-    .bullet-rails .bullet-rail.bullet-rail-right {
-
-        /* (Against the chapter's right edge where the chapters end short of the rule's: --rail-frame-shift, SectionTiles' railsBesideFrames.) */
-        right: calc(50% - var(--card-width) / 2 + var(--rail-frame-shift, 0px));
-        left: auto;
-
-    }
-
     /* (THE PAGE'S SYMBOL, ITS RAIL'S BULLETS AND ITS ARROW ON ONE LINE (owner, 2026-11-23 18:16 UTC+2: "Page symbol, rail bullets, and navigation arrows, should
        align in the centre"): the centre of the rail's tab, --rail-inset / 2 in from the title rule's end; the symbol (36px) and the arrow (24px) centred on it.) */
     body:has(.bullet-rail-left .bullet-rail-dot) .interview-header-icon {
 
         margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
-
-    }
-
-    body:has(.bullet-rail-left .bullet-rail-dot) .bullet-rail-left .bullet-rail-head > .page-arrow {
-
-        left: calc(50% - var(--card-width) / 2 + var(--rail-inset) / 2 - 12px);
-        right: auto;
-
-    }
-
-    /* (THE RIGHT ARROW INSIDE THE PAGE, as the left one (owner, 2026-11-23 20:12 UTC+2: "If you hug the Master Tiles properly, maybe the right arrow, could fit in
-       the page"): centred in the rail's room at the title rule's right end, with a rail of bullets there or none; the chapters hug their tiles at the left.) */
-    .bullet-rails .bullet-rail-right .bullet-rail-head > .page-arrow {
-
-        right: calc(50% - var(--card-width) / 2 + var(--rail-inset) / 2 - 12px);
-        left: auto;
-
-    }
-
-    /* (ON ITS RAIL WHERE THE RAIL MOVES IN (owner, 2026-11-26 18:02 UTC+2, the screens catalogue at 1366 x 640: "Why the right navigation arrow does not follow the
-       rules?"; layout rules section 10, "Each arrow is centred on its rail"): where the chapters end short of the rule's end, the right tab stands against them
-       (--rail-frame-shift), and its arrow moves in with it, centred on its bullets -- or where they would stand, on a page with none.) */
-    .bullet-rails .bullet-rail.bullet-rail-right .bullet-rail-head > .page-arrow {
-
-        right: calc(50% - var(--card-width) / 2 + var(--rail-frame-shift, 0px) + var(--rail-inset) / 2 - 12px);
-
-    }
-
-    /* ("+ ADD SEGMENT" ON THE CHAPTER'S LEFT EDGE (owner, 2026-11-23 20:13 and 20:15 UTC+2: "align the add chapter button, with the chapter"; "I meant add segment"):
-       from the title rule's left end, past the rail's room, where the chapter frame starts.) */
-    body:has(.bullet-rail-left .bullet-rail-dot) .business-foundation-segment-frames + .business-foundation-input-actions {
-
-        left: calc((var(--view-width) - var(--card-width)) / 2 + var(--rail-inset));
 
     }
 
@@ -1008,42 +811,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    the phone's rails; its name in the tooltips; its arrow keeps its place. */
 @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
 
-    :root:root .bullet-rails .bullet-rail[data-across] {
-
-        position: fixed;
-        top: auto;
-        bottom: 0;
-        z-index: 31;
-
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-
-        width: auto;
-        height: 64px;
-        margin: 0;
-        padding: 0;
-
-        background: none;
-        border: 0;
-        box-shadow: none;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail-left[data-across] {
-
-        left: auto;
-        right: calc(50% + 6px);
-
-    }
-
-    :root:root .bullet-rails .bullet-rail-right[data-across] {
-
-        right: auto;
-        left: calc(50% + 6px);
-
-    }
-
     .bullet-rail[data-across] .bullet-rail-list {
 
         flex-direction: row;
@@ -1053,52 +820,12 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    .bullet-rail[data-across] .bullet-rail-head > .bullet-rail-title {
-
-        display: none;
-
-    }
-
 }
 
 /* THE PAGE OF TILES SIDE BY SIDE, A MOUSE'S OR A TOUCH SCREEN'S (moved out of the rails' block on 2026-11-24, which a touch screen does not take: its rails stand in
    the footer's band). */
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    /* (THE PAGE FOLLOWS ITS TILES (owner, 2026-11-23 21:05 UTC+2; layout rules section 4, "The page's sizes"): a page of tiles is as wide as its chapters and its
-       rails (--tiles-page-width, SectionTileGeometry's setTilesPage), centred in the window; the rails, the arrows and the footer's buttons are placed from it.) */
-    .conversation-page[data-tiles-page] {
-
-        --card-width: var(--tiles-page-width);
-
-    }
-
-    .conversation-page[data-tiles-page] .conversation-card {
-
-        max-width: var(--tiles-page-width);
-
-    }
-
-    /* (Its foot: the footer's band and the 12px above it, as the tile pages' (16-business-infrastructure.css), the Capability pages' too, so no page of tiles
-       scrolls.) */
-    .conversation-page[data-tiles-page] > .conversation-content {
-
-        padding-bottom: calc(var(--band-height, 64px) + var(--space-card));
-
-    }
-
-}
 
 /* (A PHONE'S GUTTER: 16px -- a 390px phone keeps 358px for its card; its Back stays in the footer's band.) */
-@media (max-width: 600px) {
-
-    :root {
-
-        --rail-gutter: 16px;
-
-    }
-
-}
 
 /* (THE STACKED PAGE'S CARDS ON ITS EDGES: a page of cards with no page group round it -- Infrastructure & Capability -- gives its columns' 13px back, as .page-group
    does, so its chapter takes the page's edges; side by side its two columns already stand on them.) */
@@ -1129,21 +856,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    /* (AND IT TAKES NO ROOM (owner, 2026-11-28 01:11 UTC+2, phone round 5: "the 3rd time I have asked to remove the footing here ... a deeper bug in the root"): the
-       band's height is 0 there, so nothing reserves it -- the page's foot (below), a title's help, the tiles' side (footerBandHeight, useVerticalLayout) --; a
-       page ends 12px under its content.) */
-    body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) {
-
-        --band-height: 0px;
-
-    }
-
-    :root main.conversation-content {
-
-        padding-bottom: calc(var(--band-height, 64px) + var(--space-card));
-
-    }
-
 }
 
 /* (THE UPRIGHT PHONE'S BAND (owner, 2026-11-27 23:4x UTC+2, phone round 4, point 5: the Identity and Brand pages' two dots stood right of the middle, and the band
@@ -1151,61 +863,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    card.css); the bullets of both rails spread evenly between them, 24px clear of each arrow -- each rail takes the share of the room its bullets hold (--rail-dots,
    BulletRail) -- so the dots stand in the middle and every one as far from the next (his rules of 2026-11-27 01:38: a set space, spread evenly, a least gap).) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root {
-
-        --band-height: 48px;
-
-        /* (THE ARROWS ON THE PAGE'S EDGES (owner, 2026-11-28, phone round 5, point 12: the footer's "◀" on Back's left edge, "▶" mirrored): 16px in, the page's
-           gutter, where Back's arrow starts in the title's row; a layer's arrows the same (12-page-tabs-and-channel-card.css).) */
-        --band-arrow-inset: var(--rail-gutter, 16px);
-
-    }
-
-    .workspace-footer {
-
-        height: var(--band-height);
-
-    }
-
-    :root:root:root .bullet-rails {
-
-        height: var(--band-height);
-
-        padding-inline: calc(var(--band-arrow-inset, 48px) + 24px + 24px);
-
-    }
-
-    :root .bullet-rails .bullet-rails-row {
-
-        position: static;
-
-        justify-content: stretch;
-
-        gap: 0;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail.bullet-rail-left,
-    :root:root .bullet-rails .bullet-rail.bullet-rail-right {
-
-        position: static;
-
-        flex: var(--rail-dots, 0) 1 0;
-
-        min-width: 0;
-
-    }
-
-    :root:root .bullet-rails .bullet-rail .bullet-rail-list {
-
-        flex: 1 1 auto;
-
-        justify-content: space-evenly;
-
-        gap: 0;
-
-    }
 
     :root:root .bullet-rails .bullet-rail-head {
 
@@ -1235,42 +892,415 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 /* (A SYSTEM PAGE'S LAST CHAPTER RUNS TO THE FOOTER'S BAND (owner, 2026-11-29 21:12 to 21:13 UTC+2, round 12: "Generally the bottom gap, should be 12 px", "Like
    this" -- the Organisation card, its last field 12px over the band, its colour to the band): on an upright phone the page keeps no strip of its own ground under
    its last chapter, whose 12px padding stands its tiles 12px over the band. A page that ends with the Inventory and Completed row keeps its 12px under that row.) */
-@media (max-width: 600px) and (orientation: portrait) {
 
-    :root main.conversation-content:has(.section-tiles-quad):not(:has(.section-tiles-completed)) {
+/* (THE CHAPTERS ON THE TITLE'S MIDDLE BESIDE A RAIL (owner, 2026-12-02 21:49 UTC+2: "align them in the center"; 21:48, "place the tile in the centre"): where a
+   page has its rail at the left, its chapters keep the rail's room on the right too, so they stand centred under the title rule, the rail beside them.) */
+
+/* (THE PAGE'S RAIL IN THE PAGE'S TINT ON A PHONE (owner, 2026-12-03 12:55 UTC+2, Business page 2: "Check gaps, arrow colour, gaps around titles" -- its footer's
+   arrows filled blue and its bullets black, where every layer's are outlined and dotted in its own colour): the System page's footer arrows are drawn as a layer's
+   (07-floating-cards-and-page-layout.css, "THE CAROUSEL ARROWS' COLOURS"): the page's ground outlined in the page's colour (its Capability's, the title band's,
+   Conversation.tsx); its bullets that colour at the layer's steps.) */
+
+}
+@layer screen {
+
+    @media (min-width: 1700px) {
+
+        :root { --rail-gutter: 220px; }
+
+        .bullet-rail-title { display: block; }
+
+    /* The right rail's labels are numbered, and the number stands
+       right-aligned in its column (.list-number, global.css), so its
+       ink starts a little in from the label's left edge: the blank
+       the column leaves before a one-digit "N." (tabular figures: the
+       same for every digit). The name lines up with the INK -- the
+       mirror of the left rail, whose name ends where its labels end --
+       so its padding is the dot and gap (24px): the label itself is
+       pulled left by that blank (below), putting the ink there. */
+
+        .bullet-rail-right .bullet-rail-title { padding-left: 24px; }
+
+    /* All the room between the screen margin and the bullet: half the
+       space beside the card, less the bullet's 20px offset, the dot
+       and its gap (24px) and the 16px margin. A label longer than
+       that wraps onto another line rather than being cut; the
+       bullet stays centred on the item. */
+
+        .bullet-rail-label {
+
+        display: inline;
+        position: static;
+
+        min-width: 0;
+        max-width: calc((var(--view-width) - var(--card-width)) / 2 - var(--rail-offset) - 24px - 16px);
+        padding: 0;
+
+        white-space: normal;
+        overflow-wrap: break-word;
+
+        border: 0;
+        background: none;
+        box-shadow: none;
+        color: inherit;
+        font-weight: inherit;
+
+        transform: none;
+        opacity: 1;
+
+    }
+
+    /* On the right rail the labels read left to right from the
+       bullet, so a numbered label hangs its text beside the number
+       (the list-number column, global.css): the text of every label
+       starts at one x, and a wrapped line starts under the text, not
+       under the number -- a hanging indent of the number's column
+       and the space after it (0.28em, at the rail's 0.1em tracking).
+       The space stays a real space, so the underline runs through
+       it. The left rail's labels are right-aligned to their bullets
+       and keep the number inline. */
+
+        .bullet-rail-right .bullet-rail-label {
+
+        --rail-hang: calc(var(--list-number-width) + 0.28em + 0.1em);
+
+        padding-left: var(--rail-hang);
+        text-indent: calc(-1 * var(--rail-hang));
+
+        /* Pulled in by the blank before the number's ink, so the INK
+           stands the dot-to-text gap (12px) from the dot, as the left
+           rail's text does; the name (24px, above) stands over it. */
+        margin-left: calc(-1 * var(--rail-number-lead));
+
+    }
+
+        .bullet-rail.bullet-rail-compact .bullet-rail-title { display: none; }
+
+    /* (Its names are the app's tooltips: not drawn here.) */
+
+        .bullet-rail.bullet-rail-compact .bullet-rail-label { display: none; }
+
+    /* (A name takes the width of its words, up to the room the window leaves it: the tab is as wide as the longest.) */
+
+        .bullet-rail .bullet-rail-label {
+
+        width: max-content;
+
+    }
+
+        .bullet-rail:not(.bullet-rail-compact) .bullet-rail-label {
+
+        max-width: 100%;
+        overflow: hidden;
+
+        white-space: nowrap;
+
+        line-height: 16px;
+
+        /* (Within the item's 2px above and below, as the dot's: the name takes no more of the row than the 12px dot does; 4px of room under it, taken back
+           by its margin, so its descenders and the hover underline show and the row is no taller.) */
+        padding-bottom: 4px;
+        margin-block: -2px -6px;
+
+    }
+
+    }
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+    /* (The side gutter: room for Back's arrow outside the page, 12px from it, on a tablet; a phone's is 16px, below.) */
+
+        :root { --rail-gutter: 48px; }
+
+    /* (The page as wide as its chapter (SectionTiles: --tiles-page-width), centred; the footer's arrows just outside its edges, 12px from them, the bullets between --
+       owner, 2026-11-24 00:56 UTC+2: "The arrows should start exactly after the page limits".) */
+
+        .conversation-page[data-tiles-page] {
+
+        --card-width: var(--tiles-page-width);
+
+    }
+
+        .conversation-page[data-tiles-page] .conversation-card {
+
+        max-width: var(--tiles-page-width);
+
+    }
+
+        .bullet-rails-row {
+
+        flex: 1 1 auto;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        height: 100%;
+
+    }
+
+        .bullet-rail-head > .bullet-rail-title {
+
+        display: none;
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+    /* (A page of chapters with no page group round it -- the Strategy System's one page --: its columns keep their own 13px reach out (as .page-group gives
+       them), so its chapter frame stands against the rail as every page's does: owner, 2026-11-23 19:41 UTC+2, "Fix the errors".) */
+
+        body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
+
+        margin-left: calc(var(--rail-inset) - 13px);
+
+    }
+
+        body:has(.bullet-rail-right .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
+
+        margin-right: calc(var(--rail-inset) - 13px);
+
+    }
+
+    /* (The rails on the page's ends: the left one's outer edge on the title rule's left end, the right one's on its right end.) */
+
+        .bullet-rails .bullet-rail.bullet-rail-left {
+
+        left: calc(50% - var(--card-width) / 2);
+        right: auto;
+
+    }
+
+        .bullet-rails .bullet-rail.bullet-rail-right {
+
+        /* (Against the chapter's right edge where the chapters end short of the rule's: --rail-frame-shift, SectionTiles' railsBesideFrames.) */
+        right: calc(50% - var(--card-width) / 2 + var(--rail-frame-shift, 0px));
+        left: auto;
+
+    }
+
+        body:has(.bullet-rail-left .bullet-rail-dot) .bullet-rail-left .bullet-rail-head > .page-arrow {
+
+        left: calc(50% - var(--card-width) / 2 + var(--rail-inset) / 2 - 12px);
+        right: auto;
+
+    }
+
+    /* (THE RIGHT ARROW INSIDE THE PAGE, as the left one (owner, 2026-11-23 20:12 UTC+2: "If you hug the Master Tiles properly, maybe the right arrow, could fit in
+       the page"): centred in the rail's room at the title rule's right end, with a rail of bullets there or none; the chapters hug their tiles at the left.) */
+
+        .bullet-rails .bullet-rail-right .bullet-rail-head > .page-arrow {
+
+        right: calc(50% - var(--card-width) / 2 + var(--rail-inset) / 2 - 12px);
+        left: auto;
+
+    }
+
+    /* (ON ITS RAIL WHERE THE RAIL MOVES IN (owner, 2026-11-26 18:02 UTC+2, the screens catalogue at 1366 x 640: "Why the right navigation arrow does not follow the
+       rules?"; layout rules section 10, "Each arrow is centred on its rail"): where the chapters end short of the rule's end, the right tab stands against them
+       (--rail-frame-shift), and its arrow moves in with it, centred on its bullets -- or where they would stand, on a page with none.) */
+
+        .bullet-rails .bullet-rail.bullet-rail-right .bullet-rail-head > .page-arrow {
+
+        right: calc(50% - var(--card-width) / 2 + var(--rail-frame-shift, 0px) + var(--rail-inset) / 2 - 12px);
+
+    }
+
+    /* ("+ ADD SEGMENT" ON THE CHAPTER'S LEFT EDGE (owner, 2026-11-23 20:13 and 20:15 UTC+2: "align the add chapter button, with the chapter"; "I meant add segment"):
+       from the title rule's left end, past the rail's room, where the chapter frame starts.) */
+
+        body:has(.bullet-rail-left .bullet-rail-dot) .business-foundation-segment-frames + .business-foundation-input-actions {
+
+        left: calc((var(--view-width) - var(--card-width)) / 2 + var(--rail-inset));
+
+    }
+
+        .bullet-rails .bullet-rail[data-across] {
+
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        z-index: 31;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: auto;
+        height: 64px;
+        margin: 0;
+        padding: 0;
+
+        background: none;
+        border: 0;
+        box-shadow: none;
+
+    }
+
+        .bullet-rails .bullet-rail-left[data-across] {
+
+        left: auto;
+        right: calc(50% + 6px);
+
+    }
+
+        .bullet-rails .bullet-rail-right[data-across] {
+
+        right: auto;
+        left: calc(50% + 6px);
+
+    }
+
+        .bullet-rail[data-across] .bullet-rail-head > .bullet-rail-title {
+
+        display: none;
+
+    }
+
+    /* (THE PAGE FOLLOWS ITS TILES (owner, 2026-11-23 21:05 UTC+2; layout rules section 4, "The page's sizes"): a page of tiles is as wide as its chapters and its
+       rails (--tiles-page-width, SectionTileGeometry's setTilesPage), centred in the window; the rails, the arrows and the footer's buttons are placed from it.) */
+
+        .conversation-page[data-tiles-page] {
+
+        --card-width: var(--tiles-page-width);
+
+    }
+
+        .conversation-page[data-tiles-page] .conversation-card {
+
+        max-width: var(--tiles-page-width);
+
+    }
+
+    /* (Its foot: the footer's band and the 12px above it, as the tile pages' (16-business-infrastructure.css), the Capability pages' too, so no page of tiles
+       scrolls.) */
+
+        .conversation-page[data-tiles-page] > .conversation-content {
+
+        padding-bottom: calc(var(--band-height, 64px) + var(--space-card));
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+        :root {
+
+        --rail-gutter: 16px;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    /* (AND IT TAKES NO ROOM (owner, 2026-11-28 01:11 UTC+2, phone round 5: "the 3rd time I have asked to remove the footing here ... a deeper bug in the root"): the
+       band's height is 0 there, so nothing reserves it -- the page's foot (below), a title's help, the tiles' side (footerBandHeight, useVerticalLayout) --; a
+       page ends 12px under its content.) */
+
+        body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) {
+
+        --band-height: 0px;
+
+    }
+
+        main.conversation-content {
+
+        padding-bottom: calc(var(--band-height, 64px) + var(--space-card));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        :root {
+
+        --band-height: 48px;
+
+        /* (THE ARROWS ON THE PAGE'S EDGES (owner, 2026-11-28, phone round 5, point 12: the footer's "◀" on Back's left edge, "▶" mirrored): 16px in, the page's
+           gutter, where Back's arrow starts in the title's row; a layer's arrows the same (12-page-tabs-and-channel-card.css).) */
+        --band-arrow-inset: var(--rail-gutter, 16px);
+
+    }
+
+        .workspace-footer {
+
+        height: var(--band-height);
+
+    }
+
+        .bullet-rails {
+
+        height: var(--band-height);
+
+        padding-inline: calc(var(--band-arrow-inset, 48px) + 24px + 24px);
+
+    }
+
+        .bullet-rails .bullet-rails-row {
+
+        position: static;
+
+        justify-content: stretch;
+
+        gap: 0;
+
+    }
+
+        .bullet-rails .bullet-rail.bullet-rail-left,
+    .bullet-rails .bullet-rail.bullet-rail-right {
+
+        position: static;
+
+        flex: var(--rail-dots, 0) 1 0;
+
+        min-width: 0;
+
+    }
+
+        .bullet-rails .bullet-rail .bullet-rail-list {
+
+        flex: 1 1 auto;
+
+        justify-content: space-evenly;
+
+        gap: 0;
+
+    }
+
+        main.conversation-content:has(.section-tiles-quad):not(:has(.section-tiles-completed)) {
 
         padding-bottom: var(--band-height, 48px);
 
     }
 
-}
+    }
 
-/* (THE CHAPTERS ON THE TITLE'S MIDDLE BESIDE A RAIL (owner, 2026-12-02 21:49 UTC+2: "align them in the center"; 21:48, "place the tile in the centre"): where a
-   page has its rail at the left, its chapters keep the rail's room on the right too, so they stand centred under the title rule, the rail beside them.) */
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
 
-    body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .page-group,
+        body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .page-group,
     body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns:not(.column-tiles-page) {
 
         margin-right: var(--rail-inset);
 
     }
 
-    body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
+        body:has(.bullet-rail-left .bullet-rail-dot) .conversation-card > .field-page > .answer-columns.column-tiles-page {
 
         margin-right: calc(var(--rail-inset) - 13px);
 
     }
 
-}
+    }
 
-/* (THE PAGE'S RAIL IN THE PAGE'S TINT ON A PHONE (owner, 2026-12-03 12:55 UTC+2, Business page 2: "Check gaps, arrow colour, gaps around titles" -- its footer's
-   arrows filled blue and its bullets black, where every layer's are outlined and dotted in its own colour): the System page's footer arrows are drawn as a layer's
-   (07-floating-cards-and-page-layout.css, "THE CAROUSEL ARROWS' COLOURS"): the page's ground outlined in the page's colour (its Capability's, the title band's,
-   Conversation.tsx); its bullets that colour at the layer's steps.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root .bullet-rails[style*="--capability-color"] .bullet-rail {
+        .bullet-rails[style*="--capability-color"] .bullet-rail {
 
         --rail-dot: color-mix(in srgb, var(--capability-color) 38%, transparent);
         --rail-dot-active: var(--capability-color);
@@ -1282,7 +1312,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    :root .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow) {
+        .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow) {
 
         color: var(--bg-page);
 
@@ -1290,4 +1320,5 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
+    }
 }

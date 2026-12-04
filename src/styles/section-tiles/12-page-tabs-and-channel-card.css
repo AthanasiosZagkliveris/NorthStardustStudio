@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    THE ORDER NUMBER STANDS INSIDE THE NAME CELL (every opened card, as the Strategy cards': NumberedName). The number is no longer a column of its own:
    it is drawn over the left of the name cell (10px in), and the name's text starts after it (38px). The marker column and its gap are gone, so the
@@ -1322,12 +1324,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    .carousel-rail .strategy-card-nav-tip {
-
-        display: none;
-
-    }
-
     /* (The arrows in the band, either side of the dots: "‹" after Back, "›" 12px from the right; centred on the band's height, level with the dots (owner,
        2026-11-29 09:07 UTC+2: "the footing's arrows ... Place them lower": the band is --band-height, 48px on a phone, and the arrows stood 10px up, as in the
        64px band).) */
@@ -1356,34 +1352,11 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    /* (The Workbook's and the Handbook's rail over the footer's band: they are a page's own layer, the band in it.) */
-    .workbook .carousel-rail.carousel-rail.carousel-rail {
-
-        z-index: 31;
-
-        background: none;
-        box-shadow: none;
-
-    }
-
-    .workbook .page-arrow.carousel-arrow.carousel-arrow {
-
-        z-index: 32;
-
-    }
-
 }
 
 /* (THE WORKBOOK'S AND THE HANDBOOK'S BAND IS SLIMMER ON A PHONE (owner, 2026-11-27 19:09 UTC+2, phone round 3, point 2): 48px, its arrows' 44px press area and
    the dots in its middle; the pages' bands keep their 64px, where Back and the page's own buttons stand.) */
 @media (max-width: 600px) {
-
-    body:has(.workbook) .workspace-footer,
-    .workbook .carousel-rail.carousel-rail.carousel-rail {
-
-        height: 48px;
-
-    }
 
     .workbook .page-arrow.carousel-arrow.carousel-arrow {
 
@@ -1416,19 +1389,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    /* (A long rail (six dots or more) runs from the first dot at the start of that room to the last at its end, the rest evenly between.) */
-    :root .carousel-rail .bullet-rail-list.bullet-rail-list:has(> :nth-child(6)) {
-
-        justify-content: space-between;
-
-    }
-
-    :root .carousel-rail.carousel-rail.carousel-rail {
-
-        padding-inline: 0;
-
-    }
-
 }
 
 /* (A CARD'S NAME WITHOUT A CELL STARTS ON THE LABELS' EDGE (owner, 2026-11-30 07:22 UTC+2, phone round 13, an expense made from a requirement, "2. ICO
@@ -1446,4 +1406,64 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     padding-left: 28px;
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .carousel-rail .strategy-card-nav-tip {
+
+        display: none;
+
+    }
+
+    /* (The Workbook's and the Handbook's rail over the footer's band: they are a page's own layer, the band in it.) */
+
+        .workbook .carousel-rail {
+
+        z-index: 31;
+
+        background: none;
+        box-shadow: none;
+
+    }
+
+        .workbook .page-arrow.carousel-arrow {
+
+        z-index: 32;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+        body:has(.workbook) .workspace-footer,
+    .workbook .carousel-rail {
+
+        height: 48px;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A long rail (six dots or more) runs from the first dot at the start of that room to the last at its end, the rest evenly between.) */
+
+        .carousel-rail .bullet-rail-list:has(> :nth-child(6)) {
+
+        justify-content: space-between;
+
+    }
+
+        .carousel-rail {
+
+        padding-inline: 0;
+
+    }
+
+    }
 }

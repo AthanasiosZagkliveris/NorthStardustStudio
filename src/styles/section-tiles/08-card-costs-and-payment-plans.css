@@ -1,3 +1,5 @@
+@layer app {
+
 .business-capability-cost-name {
 
     flex: 1 1 auto;
@@ -350,12 +352,6 @@
    the rest --, so a percent such as 33.3 reads whole and the date never covers it, whatever the card's label column.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage) {
-
-        grid-template-columns: 18px 74px 56px minmax(0, 1fr);
-
-    }
-
     :root:root .business-capability-plan-row .business-capability-plan-percent-cell > .interview-input {
 
         min-width: 0;
@@ -363,11 +359,37 @@
 
     }
 
+    :root:root .business-capability-plan-stage > .business-capability-plan-order + .interview-input {
+
+        padding-left: calc(var(--gap-12) + 2ch);
+
+    }
+
+    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(:has(> .business-capability-plan-order)) > span[aria-hidden="true"]:first-child {
+
+        display: none;
+
+    }
+
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage) {
+
+        grid-template-columns: 18px 74px 56px minmax(0, 1fr);
+
+    }
+
     /* (ONE LEFT EDGE AND ONE RIGHT EDGE FOR EVERY ROW (owner, 2026-12-02 21:20 UTC+2, the preview on his phone: "Fix the project options layout", his two lines at
        the labels' left edge and the dropdowns' right edge): a milestone's number stands inside its name's box, as a numbered list's does, so the box starts on
        the labels' edge; its payment row has no empty number column; the date gives way, never past the dropdowns' edge -- its box, 160px wide elsewhere, held
        the row wider than a phone's content. phone-rhythm.mjs, "a payment plan's rows between the labels' and the dropdowns' edges".) */
-    :root:root .business-capability-plan-row.business-capability-plan-stage.business-capability-plan-row-numbered {
+
+        .business-capability-plan-row.business-capability-plan-stage.business-capability-plan-row-numbered {
 
         position: relative;
 
@@ -375,7 +397,7 @@
 
     }
 
-    :root:root .business-capability-plan-stage > .business-capability-plan-order {
+        .business-capability-plan-stage > .business-capability-plan-order {
 
         position: absolute;
         top: 50%;
@@ -389,48 +411,38 @@
 
     }
 
-    :root:root .business-capability-plan-stage > .business-capability-plan-order + .interview-input {
-
-        padding-left: calc(var(--gap-12) + 2ch);
-
-    }
-
-    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage):not(:has(> .business-capability-plan-order)) {
+        .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage):not(:has(> .business-capability-plan-order)) {
 
         grid-template-columns: minmax(76px, 1fr) 56px minmax(0, var(--control-date));
 
     }
 
-    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(:has(> .business-capability-plan-order)) > span[aria-hidden="true"]:first-child {
-
-        display: none;
-
-    }
-
-    :root:root .business-capability-plan-row:not(.business-capability-plan-stage) {
+        .business-capability-plan-row:not(.business-capability-plan-stage) {
 
         grid-template-columns: minmax(76px, 1fr) 56px minmax(0, var(--control-date));
 
     }
 
-    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage):has(> .business-capability-plan-order) {
+        .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage):has(> .business-capability-plan-order) {
 
         grid-template-columns: 18px minmax(64px, 1fr) 56px minmax(0, var(--control-date));
 
     }
 
-    :root:root .business-capability-plan-row .date-cell {
+        .business-capability-plan-row .date-cell {
 
         min-width: 0;
 
     }
 
     /* (A payment's date whole beside its calendar on a 360px phone: the box's room for the calendar is the button's 32px and 4px, its words 8px in.) */
-    :root:root .business-capability-plan-row .date-cell .date-cell-input {
+
+        .business-capability-plan-row .date-cell .date-cell-input {
 
         padding-left: var(--gap-8);
         padding-right: calc(32px + var(--gap-4));
 
     }
 
+    }
 }

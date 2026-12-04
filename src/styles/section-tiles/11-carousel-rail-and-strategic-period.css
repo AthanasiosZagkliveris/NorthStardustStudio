@@ -1,3 +1,5 @@
+@layer app {
+
 /* (A page arrow is hidden while a carousel card is open; a card's own arrows are not page arrows.) */
 .strategy-card-nav .page-arrow {
 
@@ -694,12 +696,6 @@
    wide-passes.mjs and phone-rhythm.mjs open it.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .strategy-period-roadmap > .strategy-embedded-tiles {
-
-        position: static;
-
-    }
-
     :root .strategy-period-roadmap :is(.strategy-embedded-tiles, .section-tiles-box, .section-tiles, .section-tile-slot, .section-tile) {
 
         height: auto;
@@ -728,5 +724,19 @@
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .strategy-period-roadmap > .strategy-embedded-tiles {
+
+        position: static;
+
+    }
+
+    }
 }
 

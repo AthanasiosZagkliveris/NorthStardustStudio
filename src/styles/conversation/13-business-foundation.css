@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Business System -- Foundation (Page 1)
 
@@ -287,12 +289,6 @@
         min-width:100%;
 
         max-width:calc(200% + var(--space-column) - var(--card-body-indent));
-
-    }
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head > .strategy-name-input{
-
-        field-sizing:content;
 
     }
 
@@ -667,16 +663,6 @@
 }
 
 @media (max-width: 900px){
-
-    .business-foundation-description-split{
-
-        grid-template-columns:minmax(0, 1fr);
-
-        grid-auto-flow:row;
-
-        grid-template-rows:none;
-
-    }
 
     .business-foundation-description-column:last-child > :last-child{
 
@@ -1814,32 +1800,6 @@
 
     }
 
-    /* (A column that ends in words or a box, not a band -- Philosophy's text, Values' list --, keeps 12px under them before the next column's double rule
-       (owner, 2026-12-02 15:22 UTC+2: Values' list on the rule; layout rules section 6, the double rule 12px under the words above it). One that ends in a
-       band (Mission's Notes) meets the rule at once. checkPhoneRhythm, "a section band stands 12px under what is above it".) */
-    :root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair > .field-page:not(:last-child) > .legal-entity-field:not(:has(> :last-child:is(.band-note, .legal-entity-org-section))) {
-
-        padding-bottom: var(--space-field);
-
-    }
-
-    /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
-       layer title's size (round 24, "All should look the same!").) */
-    :root body .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
-
-        font-size: var(--font-body);
-        letter-spacing: normal;
-
-    }
-
-    /* (Its first column's section band follows the title band at once, as every section under a title (layout rules section 4, round 16; owner, 2026-12-01
-       19:11 UTC+2, round 23: "Why is there this gap?"): the dialog's 12px between its title and its body are taken back.) */
-    :root body [data-top-back]:has(.purpose-pair) > .section-tile-dialog-name[data-top-title] + .section-tile-dialog-body {
-
-        margin-top: calc(-1 * var(--gap-12) - 6px);
-
-    }
-
 }
 /* (The Social needs' head level with the Emotional's (owner, 2026-11-29, phone round 11: "Check the lines"): side by side the second column's first band draws no
    line over it -- that line is for two columns one under the other.) */
@@ -1861,4 +1821,65 @@
 
     border-top: 0;
 
+}
+
+}
+@layer screen {
+
+    @media (min-width: 1501px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head > .strategy-name-input {
+
+        field-sizing:content;
+
+    }
+
+    }
+
+    @media (max-width: 900px) {
+
+        .business-foundation-description-split {
+
+        grid-template-columns:minmax(0, 1fr);
+
+        grid-auto-flow:row;
+
+        grid-template-rows:none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A column that ends in words or a box, not a band -- Philosophy's text, Values' list --, keeps 12px under them before the next column's double rule
+       (owner, 2026-12-02 15:22 UTC+2: Values' list on the rule; layout rules section 6, the double rule 12px under the words above it). One that ends in a
+       band (Mission's Notes) meets the rule at once. checkPhoneRhythm, "a section band stands 12px under what is above it".) */
+
+        .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair > .field-page:not(:last-child) > .legal-entity-field:not(:has(> :last-child:is(.band-note, .legal-entity-org-section))) {
+
+        padding-bottom: var(--space-field);
+
+    }
+
+    /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
+       layer title's size (round 24, "All should look the same!").) */
+
+        .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
+
+        font-size: var(--font-body);
+        letter-spacing: normal;
+
+    }
+
+    /* (Its first column's section band follows the title band at once, as every section under a title (layout rules section 4, round 16; owner, 2026-12-01
+       19:11 UTC+2, round 23: "Why is there this gap?"): the dialog's 12px between its title and its body are taken back.) */
+
+        [data-top-back]:has(.purpose-pair) > .section-tile-dialog-name[data-top-title] + .section-tile-dialog-body {
+
+        margin-top: calc(-1 * var(--gap-12) - 6px);
+
+    }
+
+    }
 }

@@ -1,3 +1,5 @@
+@layer app {
+
 .app-header {
 
     height: var(--app-header-height, 64px);
@@ -221,30 +223,6 @@
 /* The same narrow window in which the header's tools drop their words
    (tools-menu.css): the glyph alone, the words kept for assistive
    technology. */
-@media (max-width: 1099px) {
-
-    .save-status-glyph {
-
-        display: inline;
-
-    }
-
-    .save-status-text {
-
-        position: absolute;
-
-        width: 1px;
-        height: 1px;
-
-        overflow: hidden;
-
-        clip-path: inset(50%);
-
-        white-space: nowrap;
-
-    }
-
-}
 
 /* THE HEADER'S TOOLS: Notes and the Workbook (Notepad.tsx), Search and
    Settings, side by side, each an icon and a word (the icon alone in a narrow
@@ -308,15 +286,6 @@
    and the Organisation's name about 200px more: below 1700px the
    words go, so nothing is pushed past the window's edge and the
    name keeps its room. */
-@media not all and (min-width: 1700px) {
-
-    .header-tool-word {
-
-        display: none;
-
-    }
-
-}
 
 /* THE HEADER IS NEVER AFFECTED BY THE PAGE'S LAYERS (docs/ai/09-layout-rules.md, "The header over the layers"): while a dialog, a floating card or Inventory is open
    it stands above their scrims (which dim only the page), so the reading version, Notes, Search, Review and Reload stay in view and work, and their menus
@@ -345,21 +314,6 @@ body:has(.section-tile-overlay) .app-header {
 
     }
 
-    /* (The logo gives way on the narrowest phones, drawn smaller rather than pushing the Workbook out of the window: 320px left 19px short.) */
-    .app-logo {
-
-        flex-shrink: 1;
-        min-width: 0;
-
-        /* (The buttons' height, as on every screen (owner, 2026-11-28 19:37 UTC+2, round 7, point 4: "The Tiles logo and the headers buttons should be same
-           size"); with the word hidden on a phone it has the room. It was 32px.) */
-        height: var(--add-button-height);
-
-        object-fit: contain;
-        object-position: left center;
-
-    }
-
     .app-header-organization-name {
 
         display: none;
@@ -376,59 +330,16 @@ body:has(.section-tile-overlay) .app-header {
 
 /* THE BUTTONS AT THE RIGHT END ON A PHONE TOO (owner, 2026-11-22 20:46 UTC+2: "The header button at the right side!"): the Organisation's name, which takes the push
    to the right elsewhere, is hidden there, so the saved signal after it takes the push. */
-@media (max-width: 600px) {
-
-    .app-header-organization-name + .save-status {
-
-        margin-left: auto;
-
-    }
-
-    .app-header-centre {
-
-        position: static;
-        translate: none;
-
-        margin-left: auto;
-
-    }
-
-    .app-header-centre > .save-status {
-
-        position: static;
-
-    }
-
-    .app-header-centre ~ .theme-switch {
-
-        margin-left: 16px;
-
-    }
-
-}
 
 /* A PHONE TURNED TO LANDSCAPE (under 480px tall; owner, 2026-11-23 23:14 and 23:21 UTC+2: "the user could rotate his mobile or tablet and the app both ways
    (portrait and landscape) should work and displayed properly"; the responsive layout, section 4.5): the bands give the page its height back -- the header 56px,
    its logo and buttons as they are; the footer's band and the rails' row 48px; the page title and the side panels under the shorter header. */
 @media (orientation: landscape) and (max-height: 479px) {
 
-    :root {
-
-        --app-header-height: 56px;
-
-    }
-
     .workspace-footer,
     .bullet-rails {
 
         height: 48px;
-
-    }
-
-    /* (On a phone in landscape the page's Back stands in the header too, before the page's symbol: AppFooter's portal.) */
-    .interview-header {
-
-        --header-back-room: calc(12px + var(--gap-12));
 
     }
 
@@ -498,33 +409,6 @@ body:has(.section-tile-overlay) .app-header {
 
     }
 
-    .app-header-organization-name + .save-status {
-
-        margin-left: auto;
-
-    }
-
-    .app-header-centre {
-
-        position: static;
-        translate: none;
-
-        margin-left: auto;
-
-    }
-
-    .app-header-centre > .save-status {
-
-        position: static;
-
-    }
-
-    .app-header-centre ~ .theme-switch {
-
-        margin-left: 16px;
-
-    }
-
     .interview-header {
 
         position: fixed;
@@ -561,13 +445,6 @@ body:has(.section-tile-overlay) .app-header {
 
     }
 
-    /* (The title stays in the header while a dialog, a floating card or the Inventory is open: above the header, as the header stands above their scrims.) */
-    body:has(.section-tile-overlay) .interview-header {
-
-        z-index: 1002;
-
-    }
-
     .interview-header .interview-divider {
 
         display: none;
@@ -580,30 +457,6 @@ body:has(.section-tile-overlay) .app-header {
     .interview-header .interview-header-dash {
 
         display: none;
-
-    }
-
-    /* (Beside the open tab's name the Handbook's or the Workbook's name is not drawn, and is still read: the heading's name.) */
-    .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
-
-        position: absolute;
-
-        width: 1px;
-        height: 1px;
-
-        overflow: hidden;
-
-        clip-path: inset(50%);
-
-        white-space: nowrap;
-
-    }
-
-    /* (12px between the symbol and the title (owner, 2026-11-25: "Why so large gap betwenn the icon and title?"): the symbol at its own width, no 36px column --
-       that column lines it up with the rail's bullets under the header only.) */
-    .interview-header .interview-header-title-row {
-
-        gap: var(--gap-12);
 
     }
 
@@ -639,14 +492,6 @@ body:has(.section-tile-overlay) .app-header {
     .interview-header .interview-header-icon {
 
         margin-inline: 0;
-
-    }
-
-    /* (The title on one line, the header's own size (--font-h2); a title longer than its room ends in an ellipsis, whole in its tooltip.) */
-    .interview-header .interview-header-title-row {
-
-        min-width: 0;
-        max-width: 100%;
 
     }
 
@@ -715,22 +560,6 @@ body:has(.section-tile-overlay) .app-header {
 
 }
 
-@media (max-width: 600px), (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse) {
-
-    .app-brand-mark-lead[data-square] {
-
-        display: none;
-
-    }
-
-    .app-brand-mark-end[data-square] {
-
-        display: block;
-
-    }
-
-}
-
 /* (The page title in the header keeps clear of it: its room at the right grows by the mark and its gap.) */
 body:has(.app-brand-mark-end[data-square]) {
 
@@ -740,9 +569,211 @@ body:has(.app-brand-mark-end[data-square]) {
 
 /* (ON A PHONE THE LOGO STANDS ALONE (owner, 2026-11-27 23:57 UTC+2, phone round 4, point 13: "On mobile, hide the TILES word, next to logo"): upright and turned
    to landscape, the word is not drawn; it is still read, so the logo keeps its name for a screen reader.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    .app-brand-name {
+/* (THE PAGE'S TITLE CLEAR OF THE ARROW BESIDE THE SYSTEM'S NAME (owner, 2026-12-03 02:54 UTC+2: the arrow moved next to the System's name, before the page's
+   title; InterviewHeader): the arrow hangs into its own margin as drawn, so the dash or, on a phone, the page's title stands 8px after it.) */
+.interview-header h1 > :not(.interview-header-system, .interview-header-page-title) + .interview-header-page-title {
+
+    margin-inline-start: var(--gap-8);
+
+}
+
+}
+@layer screen {
+
+    @media (max-width: 1099px) {
+
+        .save-status-glyph {
+
+        display: inline;
+
+    }
+
+        .save-status-text {
+
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+
+    }
+
+    }
+
+    @media not all and (min-width: 1700px) {
+
+        .header-tool-word {
+
+        display: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+    /* (The logo gives way on the narrowest phones, drawn smaller rather than pushing the Workbook out of the window: 320px left 19px short.) */
+
+        .app-logo {
+
+        flex-shrink: 1;
+        min-width: 0;
+
+        /* (The buttons' height, as on every screen (owner, 2026-11-28 19:37 UTC+2, round 7, point 4: "The Tiles logo and the headers buttons should be same
+           size"); with the word hidden on a phone it has the room. It was 32px.) */
+        height: var(--add-button-height);
+
+        object-fit: contain;
+        object-position: left center;
+
+    }
+
+        .app-header-organization-name + .save-status {
+
+        margin-left: auto;
+
+    }
+
+        .app-header-centre {
+
+        position: static;
+        translate: none;
+
+        margin-left: auto;
+
+    }
+
+        .app-header-centre > .save-status {
+
+        position: static;
+
+    }
+
+        .app-header-centre ~ .theme-switch {
+
+        margin-left: 16px;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        :root {
+
+        --app-header-height: 56px;
+
+    }
+
+    /* (On a phone in landscape the page's Back stands in the header too, before the page's symbol: AppFooter's portal.) */
+
+        .interview-header {
+
+        --header-back-room: calc(12px + var(--gap-12));
+
+    }
+
+    }
+
+    @media (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse) {
+
+        .app-header-organization-name + .save-status {
+
+        margin-left: auto;
+
+    }
+
+        .app-header-centre {
+
+        position: static;
+        translate: none;
+
+        margin-left: auto;
+
+    }
+
+        .app-header-centre > .save-status {
+
+        position: static;
+
+    }
+
+        .app-header-centre ~ .theme-switch {
+
+        margin-left: 16px;
+
+    }
+
+    /* (The title stays in the header while a dialog, a floating card or the Inventory is open: above the header, as the header stands above their scrims.) */
+
+        body:has(.section-tile-overlay) .interview-header {
+
+        z-index: 1002;
+
+    }
+
+    /* (Beside the open tab's name the Handbook's or the Workbook's name is not drawn, and is still read: the heading's name.) */
+
+        .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
+
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+
+    }
+
+    /* (12px between the symbol and the title (owner, 2026-11-25: "Why so large gap betwenn the icon and title?"): the symbol at its own width, no 36px column --
+       that column lines it up with the rail's bullets under the header only.) */
+
+        .interview-header .interview-header-title-row {
+
+        gap: var(--gap-12);
+
+    }
+
+    /* (The title on one line, the header's own size (--font-h2); a title longer than its room ends in an ellipsis, whole in its tooltip.) */
+
+        .interview-header .interview-header-title-row {
+
+        min-width: 0;
+        max-width: 100%;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse) {
+
+        .app-brand-mark-lead[data-square] {
+
+        display: none;
+
+    }
+
+        .app-brand-mark-end[data-square] {
+
+        display: block;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .app-brand-name {
 
         position: absolute;
 
@@ -755,12 +786,5 @@ body:has(.app-brand-mark-end[data-square]) {
 
     }
 
-}
-
-/* (THE PAGE'S TITLE CLEAR OF THE ARROW BESIDE THE SYSTEM'S NAME (owner, 2026-12-03 02:54 UTC+2: the arrow moved next to the System's name, before the page's
-   title; InterviewHeader): the arrow hangs into its own margin as drawn, so the dash or, on a phone, the page's title stands 8px after it.) */
-.interview-header h1 > :not(.interview-header-system, .interview-header-page-title) + .interview-header-page-title {
-
-    margin-inline-start: var(--gap-8);
-
+    }
 }

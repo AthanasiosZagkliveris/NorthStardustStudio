@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==================================================================
    Business System -- Infrastructure & Capability (Page 3)
 
@@ -78,33 +80,6 @@
 }
 
 @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px){
-
-    /* An area whose tiles do not fit GROWS DOWN: the page scrolls, nothing is clipped inside a card. */
-    .conversation-page:has(.answer-columns.business-capability){
-
-        min-height:100vh;
-
-        /* (The height the browser's own bars leave, as they show and hide: dvh, with vh where it is not known.) */
-        min-height:100dvh;
-
-    }
-
-    .conversation-page:has(.answer-columns.business-capability) > .conversation-content{
-
-        box-sizing:border-box;
-
-        min-height:0;
-
-        /* The fixed footer (64px) and a 12px gap above it. */
-        padding-bottom:calc(var(--band-height, 64px) + var(--space-card));
-
-    }
-
-    .conversation-page:has(.answer-columns.business-capability) .conversation-card{
-
-        min-height:100%;
-
-    }
 
     .conversation-card .answer-columns.business-capability{
 
@@ -665,5 +640,41 @@
    was folded: the panel took the width of its narrowest content). */
 .responsibility-filter-panel .capability-overview-menu-head > strong{
     white-space:nowrap;
+}
+
+}
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+    /* An area whose tiles do not fit GROWS DOWN: the page scrolls, nothing is clipped inside a card. */
+
+        .conversation-page:has(.answer-columns.business-capability) {
+
+        min-height:100vh;
+
+        /* (The height the browser's own bars leave, as they show and hide: dvh, with vh where it is not known.) */
+        min-height:100dvh;
+
+    }
+
+        .conversation-page:has(.answer-columns.business-capability) > .conversation-content {
+
+        box-sizing:border-box;
+
+        min-height:0;
+
+        /* The fixed footer (64px) and a 12px gap above it. */
+        padding-bottom:calc(var(--band-height, 64px) + var(--space-card));
+
+    }
+
+        .conversation-page:has(.answer-columns.business-capability) .conversation-card {
+
+        min-height:100%;
+
+    }
+
+    }
 }
 

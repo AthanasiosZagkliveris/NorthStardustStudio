@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Global Settings (GlobalSettings.tsx): one column on the Review
    page's frame, a section for each family of figures, and the
@@ -476,13 +478,6 @@
    phone's title sizes; 12px between one setting and the next.) */
 @media (max-width:600px), (orientation:landscape) and (max-height:479px){
 
-    :root .settings-page .settings-field{
-
-        column-gap:var(--gap-12);
-        row-gap:var(--gap-8);
-
-    }
-
     :root .settings-page .settings-label{
 
         display:block;
@@ -501,37 +496,10 @@
 
     }
 
-    /* (The control's column one width on every row -- the box, 8px, the unit's room -- so a box without a unit stands where the others do.) */
-    :root .settings-page .settings-field:not(:has(.option-picker)) .settings-control{
-
-        width:calc(72px + var(--gap-8) + 56px);
-
-        justify-content:flex-start;
-
-    }
-
     /* (The tables' rows as close as the page's fields: their cells 6px above and below the words.) */
     :root .settings-page .settings-table :is(th, td){
 
         padding-block:var(--gap-6);
-
-    }
-
-    :root .settings-page .settings-unit{
-
-        min-width:56px;
-
-    }
-
-    :root .settings-page .settings-section{
-
-        gap:var(--gap-12);
-
-    }
-
-    :root .settings-page .review-title{
-
-        font-size:var(--font-h2);
 
     }
 
@@ -577,40 +545,12 @@
 
     }
 
-    :root .settings-page .settings-section > .settings-field + .settings-field{
-
-        margin-top:0;
-
-    }
-
-
-    /* (PHONE ROUND 9 (owner, 2026-11-29, points 1 and 2: Plan Length, Amounts and Income Tax "label-left and field-right on one row, like Plan Start and Opening
-       Date"; the Channel Fee Table "each number with its label beside it", the notes read whole): every setting is one row, its label at the left and its control at
-       the right end -- a list 168px wide, the Income Tax's rate and its % under its list, from its left edge (round 10); the fee table one block a channel -- its name the
-       block's width, then each figure on a row of its own, its label at the left and its box at the right, then its note, the label over a box that grows with
-       the words; the column headings stay for screen readers.) */
-    :root .settings-page .settings-field:has(.option-picker) .settings-control{
-
-        flex-wrap:wrap;
-        justify-content:flex-start;
-        row-gap:var(--gap-8);
-
-        max-width:168px;
-
-    }
-
     :root .settings-page .settings-field .option-picker,
     :root .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
 
         flex:0 0 auto;
 
         width:168px;
-
-    }
-
-    :root .settings-page .settings-table-wrap:has(> .settings-fee-table){
-
-        overflow:visible;
 
     }
 
@@ -663,15 +603,6 @@
 
     }
 
-    :root .settings-page .settings-fee-table td.settings-number-column{
-
-        display:grid;
-        grid-template-columns:minmax(0, 1fr) auto;
-        align-items:center;
-        column-gap:var(--gap-12);
-
-    }
-
     :root .settings-page .settings-fee-table td[data-label]::before{
 
         content:attr(data-label);
@@ -706,30 +637,6 @@
 
     }
 
-
-    /* (One control column on every row: 168px at the right, a list, a box with its unit or a written value starting at its left edge; a label beside a
-       control of two rows stands on the first row's middle.) */
-    :root .settings-page .settings-field{
-
-        grid-template-columns:minmax(0, 1fr) 168px;
-
-    }
-
-    /* (A figure at the control column's right end, its unit in its label, as the Channel Fee Table's figures stand (owner, 2026-11-30 16:18 UTC+2, round 14: "Be
-       consistent how will present the information ... and set up the lay out (columns, cells)").) */
-    :root .settings-page .settings-field:has(.settings-number) .settings-control{
-
-        justify-content:flex-end;
-        justify-self:end;
-
-    }
-
-    :root .settings-page .settings-field:has(.option-picker){
-
-        align-items:start;
-
-    }
-
     :root .settings-page .settings-field:has(.option-picker) .settings-label{
 
         display:flex;
@@ -752,32 +659,6 @@
 
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root .settings-page > .review-title {
-
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: var(--gap-12);
-
-        text-align: left;
-
-        align-self: stretch;
-
-        width: auto;
-        max-width: none;
-        margin-inline: 0;
-
-    }
-
-    /* (Its line from the page's left edge to its right, under the arrow and the title.) */
-    :root .settings-page > .review-title::after {
-
-        left: 0;
-
-        width: 100%;
-
-    }
-
     :root body .back-button.back-button.settings-top-back {
 
         display: inline-flex;
@@ -796,21 +677,7 @@
 
     }
 
-    /* (Its arrow the page title's 24px, upright and sideways, as every Back on a phone.) */
-    :root body .back-button.back-button.settings-top-back > .back-arrow {
-
-        scale: 1.85;
-        transform-origin: left center;
-
-    }
-
     :root body .back-button.back-button.settings-top-back .back-button-word {
-
-        display: none;
-
-    }
-
-    body:has(.settings-page) .workspace-footer {
 
         display: none;
 
@@ -830,12 +697,6 @@
    x, as the Channel Fee Table's; a duration's unit after its box; the column headings kept for screen readers; an empty cell not drawn; a line under each
    block.) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root .settings-page .settings-table-wrap:has(> .settings-assets-table) {
-
-        overflow: visible;
-
-    }
 
     :root .settings-page .settings-assets-table,
     :root .settings-page .settings-assets-table tbody {
@@ -961,18 +822,6 @@
 
     }
 
-    /* (The stage the business is in today: its whole block on the selected ground, the words bold.) */
-    :root .settings-page .settings-assets-table tbody tr.settings-stage-current {
-
-        /* (As wide as the page and 12px each way more, so its figures stand on the others' column: owner, round 15.) */
-        width: calc(100% + 2 * var(--gap-12));
-        margin-inline: calc(-1 * var(--gap-12));
-        padding-inline: var(--gap-12);
-
-        background: var(--bg-primary-selected-hover);
-
-    }
-
     :root .settings-page .settings-assets-table tbody tr.settings-stage-current :is(th, td) {
 
         background: none;
@@ -1027,39 +876,6 @@
 
     }
 
-    :root .settings-page > .review-title {
-
-        align-self: stretch;
-
-        box-sizing: border-box;
-        margin-inline: calc(-1 * var(--card-padding));
-        padding: var(--card-padding);
-
-        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-
-        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        text-align: left;
-
-    }
-
-    :root .settings-page > .review-title::after {
-
-        content: none;
-
-    }
-
-}
-
-@media not ((max-width: 600px) and (orientation: portrait)) {
-
-    /* (The first section band at once under the title band, as in a dialog; a section band's "i" in the band's light ink.) */
-    :root .settings-page > .review-title {
-
-        margin-bottom: calc(-1 * var(--gap-24));
-
-    }
-
 }
 
 /* (THE SECTION BANDS AND THE ASSETS' SUBSECTIONS ON EVERY SCREEN (owner, 2026-12-01 10:32 UTC+2: "In Settings, Assets, in the subsection (Workstation,
@@ -1108,26 +924,9 @@
    its words and the line under them --; each section's name on the section band, from the screen's one edge to the other, its words at the page's 16px.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (A group of assets: its band on the row, carried out to the screen's edges.) */
-    :root .settings-page .settings-assets-table tbody tr.settings-assets-category {
-
-        --group-band: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) 12%, transparent);
-
-        background: var(--group-band);
-        box-shadow: calc(-1 * var(--gap-16)) 0 0 var(--group-band), var(--gap-16) 0 0 var(--group-band);
-
-    }
-
     :root .settings-page .settings-assets-table tbody tr.settings-assets-category > th {
 
         background: none;
-
-    }
-
-    :root .settings-page .review-group-title {
-
-        margin-inline: calc(-1 * var(--gap-16));
-        padding-inline: var(--gap-16);
 
     }
 
@@ -1139,34 +938,6 @@
    the others leave. The labels' column narrows on a smaller window so the five columns keep their room; a window 900px wide or less (a tablet upright, a phone
    on its side) keeps the tables fitted as round 18 left them.) */
 @media (min-width: 900.02px) {
-
-    :root .settings-page {
-
-        container-type: inline-size;
-
-    }
-
-    :root .settings-page > * {
-
-        --settings-label: clamp(160px, 100cqw - 740px, 340px);
-        --settings-first: calc(var(--settings-label) + 20px);
-        --settings-unit: calc((100cqw - var(--settings-first)) / 5);
-
-    }
-
-    :root .settings-page .settings-field {
-
-        grid-template-columns: minmax(0, var(--settings-label)) auto;
-
-    }
-
-    :root .settings-page :is(.settings-assets-table, .settings-stages-table, .settings-fee-table) {
-
-        width: 100%;
-
-        table-layout: fixed;
-
-    }
 
     :root .settings-page .settings-table col:first-child {
 
@@ -1206,12 +977,6 @@
 
     }
 
-    :root .settings-page .settings-fee-table :is(th, td).settings-number-column {
-
-        text-align: left;
-
-    }
-
     :root .settings-page .settings-fee-table td.settings-number-column > * {
 
         margin-left: 0;
@@ -1229,13 +994,6 @@
 
         display: inline-block;
         vertical-align: middle;
-
-    }
-
-    :root .settings-page .settings-stages-table td .settings-unit {
-
-        min-width: 0;
-        margin-left: var(--gap-8);
 
     }
 
@@ -1271,15 +1029,6 @@
 }
 
 /* (On a wider screen a setting's words stand 12px in from the sheet's edge, as a table's first cell's.) */
-@media not ((max-width: 600px) and (orientation: portrait)) {
-
-    :root .settings-page .settings-section > .settings-field {
-
-        padding-inline: var(--gap-12);
-
-    }
-
-}
 
 /* (A table's row name -- a stage, an asset group -- is a label, as a setting's: the field label's colour.) */
 .settings-page .settings-assets-table tbody tr:not(.settings-assets-category) > th {
@@ -1289,15 +1038,6 @@
 }
 
 /* (On an upright phone a stage's unit is in its row's label, "Duration (months)".) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .settings-page .settings-stages-table td .settings-unit {
-
-        display: none;
-
-    }
-
-}
 
 /* (A ROW'S RESET BESIDE ITS NAME (owner, 2026-12-01 18:55 UTC+2: "no more reset all button, but only next to each row ... next to the name, with a symbol button and
    a tooltip over hovering, only when a value has changed"): the "i"'s disc and ring, 6px after the name or its "i", on the name's line; its arrow in the ring's colour.) */
@@ -1332,55 +1072,12 @@
    The title band starts at the header's foot, as the panels' heads do, with their 16px over the words, so the words share the panels' titles' middle -- and every
    page title's (Identity System, Workbook) -- and the band ends on the panels' line. A wider screen only: on an upright phone the title is the header's.
    Checked by checkLaptop (wide-passes.mjs).) */
-@media (min-width: 601px) and (not (max-height: 479px)) {
-
-    :root .review-page.settings-page {
-
-        padding-top: var(--app-header-height, 64px);
-
-    }
-
-    /* (As tall as the panels' heads on every such screen -- their 16px, their fold arrow's 44px box, 12px and their line -- with the words on its middle:
-       on a tablet the title's smaller words left the band 4 to 8px short of the panels' line.) */
-    :root .settings-page > .review-title.review-title {
-
-        box-sizing: border-box;
-        min-height: calc(16px + 44px + var(--gap-12) + 1px);
-        padding-block: 0;
-        /* (Its words on the band's middle, the title staying a block: its "i" keeps its space after the words.) */
-        align-content: center;
-
-        border-radius: 0;
-
-    }
-
-}
 
 /* (SETTINGS' TITLE ON ITS TITLE BAND ON AN UPRIGHT PHONE TOO (owner, 2026-12-02 21:24 UTC+2, the preview on his phone: "No need to have underline and band.
    Remove the underline, and fix the gap"; and "The top bands should be equal, and have similar style"): no line under the title; the title on the band every
    page and card title has on a phone -- side to side, as tall, its Back at the left --, the FINANCIAL PLAN band at once on its foot. phone-rhythm.mjs,
    "Settings' title band".) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root .settings-page > .review-title.review-title {
-
-        box-sizing: border-box;
-        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
-        /* (Side to side and straight under the app's header: the page's 16px sides and its 24px over the title taken back.) */
-        margin: calc(-1 * var(--gap-24)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
-        padding: 2px var(--gap-16) 0;
-
-        border-bottom: 1px solid color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 34%, var(--bg-page));
-
-        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, var(--bg-page));
-
-    }
-
-    :root .settings-page > .review-title.review-title::after {
-
-        content: none;
-
-    }
 
     :root body .settings-page > .review-title .back-button.back-button.settings-top-back {
 
@@ -1396,4 +1093,350 @@
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .settings-page .settings-field {
+
+        column-gap:var(--gap-12);
+        row-gap:var(--gap-8);
+
+    }
+
+    /* (The control's column one width on every row -- the box, 8px, the unit's room -- so a box without a unit stands where the others do.) */
+
+        .settings-page .settings-field:not(:has(.option-picker)) .settings-control {
+
+        width:calc(72px + var(--gap-8) + 56px);
+
+        justify-content:flex-start;
+
+    }
+
+        .settings-page .settings-unit {
+
+        min-width:56px;
+
+    }
+
+        .settings-page .settings-section {
+
+        gap:var(--gap-12);
+
+    }
+
+        .settings-page .review-title {
+
+        font-size:var(--font-h2);
+
+    }
+
+        .settings-page .settings-section > .settings-field + .settings-field {
+
+        margin-top:0;
+
+    }
+
+
+    /* (PHONE ROUND 9 (owner, 2026-11-29, points 1 and 2: Plan Length, Amounts and Income Tax "label-left and field-right on one row, like Plan Start and Opening
+       Date"; the Channel Fee Table "each number with its label beside it", the notes read whole): every setting is one row, its label at the left and its control at
+       the right end -- a list 168px wide, the Income Tax's rate and its % under its list, from its left edge (round 10); the fee table one block a channel -- its name the
+       block's width, then each figure on a row of its own, its label at the left and its box at the right, then its note, the label over a box that grows with
+       the words; the column headings stay for screen readers.) */
+
+        .settings-page .settings-field:has(.option-picker) .settings-control {
+
+        flex-wrap:wrap;
+        justify-content:flex-start;
+        row-gap:var(--gap-8);
+
+        max-width:168px;
+
+    }
+
+        .settings-page .settings-table-wrap:has(> .settings-fee-table) {
+
+        overflow:visible;
+
+    }
+
+        .settings-page .settings-fee-table td.settings-number-column {
+
+        display:grid;
+        grid-template-columns:minmax(0, 1fr) auto;
+        align-items:center;
+        column-gap:var(--gap-12);
+
+    }
+
+
+    /* (One control column on every row: 168px at the right, a list, a box with its unit or a written value starting at its left edge; a label beside a
+       control of two rows stands on the first row's middle.) */
+
+        .settings-page .settings-field {
+
+        grid-template-columns:minmax(0, 1fr) 168px;
+
+    }
+
+    /* (A figure at the control column's right end, its unit in its label, as the Channel Fee Table's figures stand (owner, 2026-11-30 16:18 UTC+2, round 14: "Be
+       consistent how will present the information ... and set up the lay out (columns, cells)").) */
+
+        .settings-page .settings-field:has(.settings-number) .settings-control {
+
+        justify-content:flex-end;
+        justify-self:end;
+
+    }
+
+        .settings-page .settings-field:has(.option-picker) {
+
+        align-items:start;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .settings-page > .review-title {
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--gap-12);
+
+        text-align: left;
+
+        align-self: stretch;
+
+        width: auto;
+        max-width: none;
+        margin-inline: 0;
+
+    }
+
+    /* (Its line from the page's left edge to its right, under the arrow and the title.) */
+
+        .settings-page > .review-title::after {
+
+        left: 0;
+
+        width: 100%;
+
+    }
+
+    /* (Its arrow the page title's 24px, upright and sideways, as every Back on a phone.) */
+
+        body .back-button.back-button.settings-top-back > .back-arrow {
+
+        scale: 1.85;
+        transform-origin: left center;
+
+    }
+
+        body:has(.settings-page) .workspace-footer {
+
+        display: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-table-wrap:has(> .settings-assets-table) {
+
+        overflow: visible;
+
+    }
+
+    /* (The stage the business is in today: its whole block on the selected ground, the words bold.) */
+
+        .settings-page .settings-assets-table tbody tr.settings-stage-current {
+
+        /* (As wide as the page and 12px each way more, so its figures stand on the others' column: owner, round 15.) */
+        width: calc(100% + 2 * var(--gap-12));
+        margin-inline: calc(-1 * var(--gap-12));
+        padding-inline: var(--gap-12);
+
+        background: var(--bg-primary-selected-hover);
+
+    }
+
+    }
+
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .settings-page > .review-title {
+
+        align-self: stretch;
+
+        box-sizing: border-box;
+        margin-inline: calc(-1 * var(--card-padding));
+        padding: var(--card-padding);
+
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        text-align: left;
+
+    }
+
+        .settings-page > .review-title::after {
+
+        content: none;
+
+    }
+
+    /* (The first section band at once under the title band, as in a dialog; a section band's "i" in the band's light ink.) */
+
+        .settings-page > .review-title {
+
+        margin-bottom: calc(-1 * var(--gap-24));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A group of assets: its band on the row, carried out to the screen's edges.) */
+
+        .settings-page .settings-assets-table tbody tr.settings-assets-category {
+
+        --group-band: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) 12%, transparent);
+
+        background: var(--group-band);
+        box-shadow: calc(-1 * var(--gap-16)) 0 0 var(--group-band), var(--gap-16) 0 0 var(--group-band);
+
+    }
+
+        .settings-page .review-group-title {
+
+        margin-inline: calc(-1 * var(--gap-16));
+        padding-inline: var(--gap-16);
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) {
+
+        .settings-page {
+
+        container-type: inline-size;
+
+    }
+
+        .settings-page > * {
+
+        --settings-label: clamp(160px, 100cqw - 740px, 340px);
+        --settings-first: calc(var(--settings-label) + 20px);
+        --settings-unit: calc((100cqw - var(--settings-first)) / 5);
+
+    }
+
+        .settings-page .settings-field {
+
+        grid-template-columns: minmax(0, var(--settings-label)) auto;
+
+    }
+
+        .settings-page :is(.settings-assets-table, .settings-stages-table, .settings-fee-table) {
+
+        width: 100%;
+
+        table-layout: fixed;
+
+    }
+
+        .settings-page .settings-fee-table :is(th, td).settings-number-column {
+
+        text-align: left;
+
+    }
+
+        .settings-page .settings-stages-table td .settings-unit {
+
+        min-width: 0;
+        margin-left: var(--gap-8);
+
+    }
+
+    }
+
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .settings-page .settings-section > .settings-field {
+
+        padding-inline: var(--gap-12);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-stages-table td .settings-unit {
+
+        display: none;
+
+    }
+
+    }
+
+    @media (min-width: 601px) and (not (max-height: 479px)) {
+
+        .review-page.settings-page {
+
+        padding-top: var(--app-header-height, 64px);
+
+    }
+
+    /* (As tall as the panels' heads on every such screen -- their 16px, their fold arrow's 44px box, 12px and their line -- with the words on its middle:
+       on a tablet the title's smaller words left the band 4 to 8px short of the panels' line.) */
+
+        .settings-page > .review-title {
+
+        box-sizing: border-box;
+        min-height: calc(16px + 44px + var(--gap-12) + 1px);
+        padding-block: 0;
+        /* (Its words on the band's middle, the title staying a block: its "i" keeps its space after the words.) */
+        align-content: center;
+
+        border-radius: 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page > .review-title {
+
+        box-sizing: border-box;
+        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+        /* (Side to side and straight under the app's header: the page's 16px sides and its 24px over the title taken back.) */
+        margin: calc(-1 * var(--gap-24)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
+        padding: 2px var(--gap-16) 0;
+
+        border-bottom: 1px solid color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 34%, var(--bg-page));
+
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, var(--bg-page));
+
+    }
+
+        .settings-page > .review-title::after {
+
+        content: none;
+
+    }
+
+    }
 }
