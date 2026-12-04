@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,380 tests in 217 files (2,378 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,381 tests in 217 files (2,379 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -3532,7 +3532,7 @@ Each test draws one page of an example organisation and compares it with the sav
 
 ## Design system and docs: every test
 
-18 files, 117 tests. They hold the docs to the code (every name and number a doc gives must exist in the code), the design library to its own rules, the stylesheets to their tokens and contrast, and the house rules on the app's text.
+18 files, 118 tests. They hold the docs to the code (every name and number a doc gives must exist in the code), the design library to its own rules, the stylesheets to their tokens and contrast, and the house rules on the app's text.
 
 ### src/docs/ (4 files, 17 tests): the docs agree with the code
 
@@ -3649,7 +3649,7 @@ Each test draws one page of an example organisation and compares it with the sav
   - points from each table to an id that exists in the table above it
   - holds the four Foundation systems and the three parts of the app
 
-### src/styles/ with its subfolder (5 files, 51 tests): stylesheets and colour tokens
+### src/styles/ with its subfolder (5 files, 52 tests): stylesheets and colour tokens
 
 #### layers.test.ts (1)
 
@@ -3711,13 +3711,14 @@ The contrast tests run once for each reading mode: light, dark and sepia.
 - **a radio's reaction** (1)
   - reacts under the pointer as a tick box does: its words underlined and the round's glow ring
 
-#### stylesheets.test.ts (4)
+#### stylesheets.test.ts (5)
 
-- **the stylesheets' one order** (4)
+- **the stylesheets' one order** (5)
   - is imported first by main.tsx, and main.tsx imports no stylesheet of its own
   - is the only place a component imports a stylesheet from
   - holds every stylesheet, itself or through one that brings it in
   - brings every sheet into the cascade layer app, the layers declared once before any rule (Research 20, step 3)
+  - leaves no :root weight and no !important in a sheet whose screen-size rules moved into the layer screen
 
 #### tokens/tokens.test.ts (6)
 

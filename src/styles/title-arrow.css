@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    The title arrow (TitleHelpArrow.tsx, CardTitleHelp.tsx, docs/ai/09-layout-rules.md "The
    title arrow"): the arrow beside a column title that folds that
@@ -167,12 +169,18 @@
 
 }
 
+/* (THE SCREEN-SIZE RULES, IN THE LAYER `screen` (Research 20, step 3; app.css): they win over the rules above by their layer, so they need no `:root` to
+   outweigh them.) */
+
+}
+@layer screen {
+
 /* (A TITLE'S HELP ON A PHONE, WITHOUT A FRAME (owner, 2026-11-27 16:33 UTC+2: "Same here, remove the frame", the Foundation's description under its title): no edge,
    no round corners, no shadow; it keeps the page's own ground so the page under it does not show through, as the Handbook's text stands on its page. A chapter's
    help and a Capability's alike.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .card-title-block > .card-title-help {
+    .card-title-block > .card-title-help {
 
         border-color: transparent;
 
@@ -183,7 +191,7 @@
     /* (Only a page's own description stands frameless, as the page's text -- a Capability's under its title; a drop-down -- a chapter's help, the Segments'
        list -- keeps the drop-down card's shape, the Inventory filter's: round corners, the soft shadow, 12px inside (owner, 2026-11-28, phone round 5, points 6
        and 10: "now square, flat, 1px-outlined boxes"), in the chapter's colour.) */
-    :root .card-title-block > .card-title-help.capability {
+    .card-title-block > .card-title-help.capability {
 
         border-radius: 0;
 
@@ -191,7 +199,7 @@
 
     }
 
-    :root:root:root .card-title-block > .card-title-help:not(.capability) {
+    .card-title-block > .card-title-help:not(.capability) {
 
         border-color: transparent;
 
@@ -209,12 +217,14 @@
    scrolls no further than its tiles there, so a drop-down as long as the room under its title, less 12px, and scrolls inside.) */
 @media (orientation: landscape) and (max-height: 479px) {
 
-    :root .card-title-block > .card-title-help:not(.capability) {
+    .card-title-block > .card-title-help:not(.capability) {
 
         max-height: calc(100vh - var(--phone-tiles-top, 69px) - var(--gap-12));
 
         overflow-y: auto;
 
     }
+
+}
 
 }
