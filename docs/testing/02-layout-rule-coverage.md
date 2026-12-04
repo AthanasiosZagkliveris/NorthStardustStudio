@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 100 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 4 have neither yet.**
+**119 rows: 101 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 3 have neither yet.**
 
 ## Checked
 
@@ -70,6 +70,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A phone's lines, tiles and cards (round 14) | `phone-back-24` |  |
 | s4 | A phone's tiles, dialogs, Back and Settings (round 15) | `phone-back-24`, `card-top-band` |  |
 | s4 | Cards, dialogs and Settings (round 16) | `phone-only-control`, `figures-grouped`, `dates-day-first` |  |
+| s4 | Dialogs, cards and Settings on a wider screen (round 17) | `roadmap-month-lines`, `completed-band-grey` |  |
 | s4 | Settings on every screen (round 18) | `settings-section-band`, `settings-asset-band` |  |
 | s4 | Settings' columns (round 19) | `settings-one-set-of-columns`, `settings-cell-12-in` |  |
 | s4 | Settings as one sheet (round 20) | `settings-band-48`, `settings-order` |  |
@@ -138,4 +139,3 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A touch screen (a tablet) |
 | s4 | A phone's title row, band and scrolling |
 | s4 | A phone's Calendar and a card's stacked rows (round 13) |
-| s4 | Dialogs, cards and Settings on a wider screen (round 17) |
