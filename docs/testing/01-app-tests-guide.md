@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,376 tests in 216 files (2,374 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,379 tests in 217 files (2,377 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -129,7 +129,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - closes on Escape, and the key goes no further: the page never takes it as Back (the Notes panel's own Escape, useEscapeCloses)
   - closes on a press outside it
 
-### src/components/controls/ (4 files, 23 tests)
+### src/components/controls/ (5 files, 26 tests)
 
 #### keys.test.tsx (5)
 
@@ -139,6 +139,13 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - says a key in a tooltip as 'or press'
   - gives a control with words of its own a tip for the key it answers to
   - gives no tip where the words already show the key
+
+#### NumberCell.test.tsx (3)
+
+- **NumberCell** (3)
+  - groups a figure of four digits or more at rest, and leaves smaller figures and words alone
+  - shows what was typed while it has the focus, and the grouped figure once typing ends
+  - takes the commas out of a figure typed with them
 
 #### RatingScale.test.tsx (7)
 
