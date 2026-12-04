@@ -72,4 +72,13 @@ describe("the stylesheets' one order", () => {
         expect(text.slice(1).filter(line => !/^@import ["'][^"']+\.css["'] layer\(app\);$/.test(line))).toEqual([]);
         expect(read(DEV_ONLY)).toMatch(/^@layer app \{/m);
     });
+
+    it("leaves no :root weight and no !important in a sheet whose screen-size rules moved into the layer screen", () => {
+        const moved = filesUnder("src/styles", /\.css$/).filter(sheet => /@layer screen\b/.test(read(sheet)));
+        const heavy = moved.flatMap(sheet => read(sheet).replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((line, at) => ({ sheet, at, line })))
+            .filter(({ line }) => /:root\s*[.:#\[(*a-z]|:root:root|!important/i.test(line) && !/^\s*:root\s*\{/.test(line))
+            .map(({ sheet, line }) => sheet + ": " + line.trim());
+        expect(moved.length).toBeGreaterThan(0);
+        expect(heavy).toEqual([]);
+    });
 });
