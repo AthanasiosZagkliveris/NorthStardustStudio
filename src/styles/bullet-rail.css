@@ -359,12 +359,6 @@
    outer side of the bullet, wrapping where the gutter ends. */
 @media (min-width: 1700px) {
 
-    /* Level with the name's text edge (the title's 24px, above). */
-    /* (The arrow stands at the rail's own edge, as far from the frame as the bullets are.) */
-    .bullet-rail-left .bullet-rail-head > .page-arrow { margin-right: 0; }
-
-    .bullet-rail-right .bullet-rail-head > .page-arrow { margin-left: 0; }
-
     /* Many Themes on a short window scroll instead of clipping. Only
        here, where the labels sit inline: a scrolling list clips on
        both axes, which would cut off the narrow layout's tooltip
@@ -569,17 +563,6 @@
 
 }
 
-@media (min-width: 1700px) {
-
-    .bullet-rail-left .bullet-rail-head > .page-arrow,
-    .bullet-rail-right .bullet-rail-head > .page-arrow {
-
-        margin: 0;
-
-    }
-
-}
-
 /* A rail with no bullets (a page with no sections: only its page arrow) draws no tab: the empty tab stood beside the chapter as a pale patch, behind a
    floating card as well (owner, 2026-11-10: "a whitish shadow behind the floated card"). The arrow stays. */
 :root .bullet-rail:not(:has(.bullet-rail-list)),
@@ -680,27 +663,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         bottom: env(safe-area-inset-bottom, 0px);
         height: 64px;
 
-        flex-direction: row;
-
-    }
-
-    /* (:root:root: over the tab's colours, which :root[style*="--rail-left-bg"] sets.) */
-    :root:root .bullet-rail.bullet-rail-left,
-    :root:root .bullet-rail.bullet-rail-right {
-
-        flex-direction: row;
-
-    }
-    .bullet-rail.bullet-rail-left,
-    .bullet-rail.bullet-rail-right {
-        align-items: center;
-
-    }
-
-    .bullet-rail-right {
-
-        flex-direction: row-reverse;
-
     }
 
     .bullet-rail .bullet-rail-list,
@@ -724,16 +686,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    .bullet-rail-head > .page-arrow,
-    .bullet-rail-left .bullet-rail-head > .page-arrow,
-    .bullet-rail-right .bullet-rail-head > .page-arrow {
-
-        position: relative;
-
-        margin: 0;
-
-    }
-
     /* (Back stands at the band's left, 12px in: the row starts after it.) */
     .bullet-rails {
 
@@ -741,20 +693,9 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    /* (THE BAND'S BULLETS SPREAD EVENLY, THE SECTIONS' HIDDEN (owner, 2026-11-23 22:44 UTC+2: "In mobiles ... spread the bullets (footing) equally. Hide the bullets
-       of the segments; the user has to scroll down to visit the other segment"): the Pages bullets share the row between the two arrows, evenly; the right rail
-       keeps its arrow alone.) */
-    :root:root .bullet-rail.bullet-rail-left {
-
-        flex: 1 1 auto;
-
-    }
-
     .bullet-rail-left .bullet-rail-list {
 
         flex: 1 1 auto;
-
-        justify-content: space-evenly;
 
     }
 
@@ -1391,6 +1332,138 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         background: none;
 
         box-shadow: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 1700px) {
+
+    /* Level with the name's text edge (the title's 24px, above). */
+    /* (The arrow stands at the rail's own edge, as far from the frame as the bullets are.) */
+
+        .bullet-rail-left .bullet-rail-head > .page-arrow { margin-right: 0; }
+
+        .bullet-rail-right .bullet-rail-head > .page-arrow { margin-left: 0; }
+
+        .bullet-rail-left .bullet-rail-head > .page-arrow,
+    .bullet-rail-right .bullet-rail-head > .page-arrow {
+
+        margin: 0;
+
+    }
+
+    }
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .bullet-rails {
+        /* (Above the home indicator, clear of a landscape notch: the band's safe areas, as the footer's (workspace.css).) */
+
+        flex-direction: row;
+
+    }
+
+    /* (:root:root: over the tab's colours, which :root[style*="--rail-left-bg"] sets.) */
+
+        .bullet-rail.bullet-rail-left,
+    .bullet-rail.bullet-rail-right {
+
+        flex-direction: row;
+
+    }
+
+        .bullet-rail.bullet-rail-left,
+    .bullet-rail.bullet-rail-right {
+        align-items: center;
+
+    }
+
+        .bullet-rail-right {
+
+        flex-direction: row-reverse;
+
+    }
+
+        .bullet-rail-head > .page-arrow,
+    .bullet-rail-left .bullet-rail-head > .page-arrow,
+    .bullet-rail-right .bullet-rail-head > .page-arrow {
+
+        position: relative;
+
+        margin: 0;
+
+    }
+
+    /* (THE BAND'S BULLETS SPREAD EVENLY, THE SECTIONS' HIDDEN (owner, 2026-11-23 22:44 UTC+2: "In mobiles ... spread the bullets (footing) equally. Hide the bullets
+       of the segments; the user has to scroll down to visit the other segment"): the Pages bullets share the row between the two arrows, evenly; the right rail
+       keeps its arrow alone.) */
+
+        .bullet-rail.bullet-rail-left {
+
+        flex: 1 1 auto;
+
+    }
+
+        .bullet-rail-left .bullet-rail-list {
+
+        justify-content: space-evenly;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .page-arrow.carousel-arrow {
+
+        margin-top: 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .carousel-rail .bullet-rail-list {
+        /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
+
+        justify-content: space-evenly;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .bullet-rails {
+
+        top: var(--app-header-height, 56px);
+        /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
+
+        flex-direction: column;
+
+    }
+
+        .bullet-rails .bullet-rail {
+
+        flex: 1 1 0;
+
+        align-items: center;
+
+    }
+
+        .bullet-rails .bullet-rail-head > .page-arrow {
+
+        position: relative;
+
+        margin: 0;
 
     }
 
