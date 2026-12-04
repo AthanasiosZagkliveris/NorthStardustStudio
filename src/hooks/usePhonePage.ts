@@ -151,8 +151,15 @@ export function usePhonePage(): void {
                     }
                 });
             }
+            // (Only what scrolls in the topmost layer, or on the page when no layer is open, and only a box at least 200px tall: a tile's own short list, or the
+            // dialog under a floated card, scrolling under the finger does not take the marker.)
             const target = event.target;
-            scroller = target instanceof Element && target.scrollHeight > target.clientHeight + 1 ? target : document.scrollingElement ?? document.documentElement;
+            const layer = [...document.querySelectorAll<HTMLElement>(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length > 0).pop();
+            if (target instanceof Element && target.scrollHeight > target.clientHeight + 1 && target.clientHeight > 200 && (layer ? layer.contains(target) : target.closest(".floating-card-host, .section-tile-overlay") === null)) {
+                scroller = target;
+            } else if (!layer) {
+                scroller = document.scrollingElement ?? document.documentElement;
+            }
             place();
         };
         const replace = () => {

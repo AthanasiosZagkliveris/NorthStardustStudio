@@ -1365,9 +1365,10 @@ function measureScrollMarker() {
     // (What scrolls in the topmost layer -- a dialog's body, a floated card's -- the tallest box of it that scrolls on its own; with no layer, the page.)
     const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(shown).pop();
     const body = layer ? [layer, ...layer.querySelectorAll("*")].filter(node => node.clientHeight > 200 && node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)).sort((a, b) => b.clientHeight - a.clientHeight)[0] : undefined;
-    const scroller = body ?? document.scrollingElement;
+    // (Under a layer the page waits: a layer with nothing that scrolls fits.)
+    const scroller = body ?? layer ?? document.scrollingElement;
     const long = scroller.scrollHeight > scroller.clientHeight * 1.2;
-    const what = body ? "a layer" : "a page";
+    const what = layer ? "a layer" : "a page";
     if (long !== shown(marker)) {
         return [{ rule, detail: long ? what + " " + scroller.scrollHeight + "px long in " + scroller.clientHeight + "px shows no scroll marker" : what + " that fits shows a scroll marker" }];
     }
