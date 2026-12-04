@@ -318,24 +318,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (A CARD'S TITLE BAND ON A PHONE (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and
    for top till the end of the title"; "The last change is a general change"): the layer's top, to the line under its title row, a band of the card's own hue
    at a box title's strength, from one side to the other (LayerTopBack measures --top-band-h).) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
-    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
-    :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
-    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
-    :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
-    :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
-
-        /* (The band's 24% laid on the layer's ground as one solid colour: the row stays in place while the layer scrolls under it -- round 24.) */
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
-
-        background-color: var(--title-band);
-        box-shadow: 0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
-
-    }
-
-}
 
 /* (ON A PHONE TOO, THE FIRST SECTION AT ONCE UNDER THE TITLE BAND (owner, 2026-12-02, his phone's Funding: the strip and the double line under its title, round 16's
    report, fixed then on wider screens only): the first section band of a card under its title band starts on the title band's foot, with no rule of its own.
@@ -352,85 +334,10 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 /* (THE SAME TITLE BAND ON A WIDER SCREEN (owner, 07:55: "The last change is a general change"): a dialog's first heading -- each column's, where the dialog has columns (Mission | Vision; owner, 2026-11-30 10:33 UTC+2: "I meant the top title part") -- takes the
    card's title band from its top to the end of the title, from one side to the other.) */
-@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
-
-    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
-
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        background-color: var(--title-band);
-
-    }
-
-    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
-
-        margin-inline: calc(-1 * var(--gap-12));
-        padding: 0 var(--gap-12) var(--gap-12);
-
-        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
-
-    }
-
-    /* (The Inventory dialog has no title: its bar -- the count, the kinds, Tiles / Table and the funnel -- takes the title band, as every other dialog on the page
-       (owner, 2026-12-01, round 17: "The issue it seems to be in all the dialogue cards in that page").) */
-    :root .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child {
-
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        margin-inline: calc(-1 * var(--gap-12));
-        padding: 0 var(--gap-12) var(--gap-12);
-
-        background-color: var(--title-band);
-        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
-
-    }
-
-    /* (The Completed dialog's title band in the grey of everything completed, as its ground: owner, 2026-12-01, round 17.) */
-    :root .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child {
-
-        --title-band: color-mix(in srgb, var(--text-muted) 24%, transparent);
-
-    }
-
-    /* (Its first band at once under it, as on a phone: the 12px under the title are the band's own.) */
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .capability-overview-table, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
-
-        margin-top: calc(-1 * var(--gap-12));
-
-    }
-
-
-}
 
 /* (A FLOATING CARD'S TITLE BAND ON A WIDER SCREEN (owner, 2026-11-30 23:35 UTC+2: "This is how titles top coloured band should be", the Colours dialog): the
    card's head -- its numbered name, its x, and its Type where it has one -- on the card's title band, from the card's top edge to 12px under the head, from one
    side to the other, as a dialog's title; the first section band at once under it.) */
-@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
-
-    /* (EVERY FLOATED CARD (owner, 2026-12-03 02:59 UTC+2: "All the floating should follow the same style ... some floating cards of the Identity and Brand system
-       do not have a coulered tint band at their top, title part"): the Registrations' and Expenses' cards, the Brand cards (Colours, Typography, Images) and the
-       Resources' and Partners' cards take the same band. layout check, "a floated card has its top title band".) */
-    :root .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child,
-    :root .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
-
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) calc(-1 * var(--gap-12));
-        padding: var(--card-padding);
-
-        background-color: var(--title-band);
-
-    }
-
-    /* (Its first band at once under it (a Profile's, Competitor's, Offering's DESCRIPTION; a Founder's Start date); a channel card's Offerings, a label on the
-       card's ground, 12px under it (owner, 2026-12-01 03:41 UTC+2: "The gap above the offerings needs more space", "an issue to all channel floated cards").) */
-    :root .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head.business-subchannel-head:first-child {
-
-        margin-bottom: 0;
-
-    }
-
-}
 
 /* (A LAYER'S TITLE STAYS IN PLACE ON AN UPRIGHT PHONE (owner, 2026-12-01 21:58 UTC+2, round 24: "In all cards, their header, should stay in place"): the
    title row -- the Back, the title and its band -- stays under the app header while the layer scrolls under it, on its own ground (the layer's, with the band
@@ -530,6 +437,18 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
+
+        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+
+        /* (The band's 24% laid on the layer's ground as one solid colour: the row stays in place while the layer scrolls under it -- round 24.) */
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
+
+        background-color: var(--title-band);
+        box-shadow: 0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
+
+    }
+
         .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
 
         display: none;
@@ -539,6 +458,14 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+        .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-color: var(--title-band);
+
+    }
 
     /* (A section's double rule is a line between two sections: the first section under the title band starts at once under it, with no rule of its own (the
        Funding card's pale strip and double line under its title; owner, 2026-11-30 22:16 UTC+2, round 16). Fields under the title keep their 12px (the
@@ -550,6 +477,38 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+        .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
+    /* (The Inventory dialog has no title: its bar -- the count, the kinds, Tiles / Table and the funnel -- takes the title band, as every other dialog on the page
+       (owner, 2026-12-01, round 17: "The issue it seems to be in all the dialogue cards in that page").) */
+
+        .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        background-color: var(--title-band);
+        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
+    /* (The Completed dialog's title band in the grey of everything completed, as its ground: owner, 2026-12-01, round 17.) */
+
+        .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child {
+
+        --title-band: color-mix(in srgb, var(--text-muted) 24%, transparent);
+
+    }
+
     /* (The dialog's scrolling body reaches the dialog's top edge, so the band carried up over the 12px above the title is not cut off by it: a pale strip stood
        over the title (owner, 2026-11-30 20:31 UTC+2, round 15: "Check the colours, and gaps in the dialogue cards!").) */
 
@@ -557,6 +516,38 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         margin-top: calc(-1 * var(--gap-12));
         padding-top: var(--gap-12);
+
+    }
+
+    /* (Its first band at once under it, as on a phone: the 12px under the title are the band's own.) */
+
+        .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content, .capability-overview-table, .financial-page:has(> .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child)) {
+
+        margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+    /* (EVERY FLOATED CARD (owner, 2026-12-03 02:59 UTC+2: "All the floating should follow the same style ... some floating cards of the Identity and Brand system
+       do not have a coulered tint band at their top, title part"): the Registrations' and Expenses' cards, the Brand cards (Colours, Typography, Images) and the
+       Resources' and Partners' cards take the same band. layout check, "a floated card has its top title band".) */
+
+        .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child, .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) calc(-1 * var(--gap-12));
+        padding: var(--card-padding);
+
+        background-color: var(--title-band);
+
+    }
+
+    /* (Its first band at once under it (a Profile's, Competitor's, Offering's DESCRIPTION; a Founder's Start date); a channel card's Offerings, a label on the
+       card's ground, 12px under it (owner, 2026-12-01 03:41 UTC+2: "The gap above the offerings needs more space", "an issue to all channel floated cards").) */
+
+        .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head.business-subchannel-head:first-child {
+
+        margin-bottom: 0;
 
     }
 

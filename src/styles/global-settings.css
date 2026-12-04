@@ -874,6 +874,15 @@
    proper level; Divide the sections with coloured bands"): the title at the page's top, on its title band from side to side, its words at the left, with no
    line under it (the band is the title's frame); each section's name on the section band of a dialog -- the primary fill, its words in light capitals --,
    from one side of the page to the other.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .review-page.settings-page {
+
+        padding-top: calc(var(--app-header-height, 64px) + var(--gap-24));
+
+    }
+
+}
 
 /* (THE SECTION BANDS AND THE ASSETS' SUBSECTIONS ON EVERY SCREEN (owner, 2026-12-01 10:32 UTC+2: "In Settings, Assets, in the subsection (Workstation,
    Equipment, etc.), give them a different colour tint band like the cards"; "check if the app on mobile or tablet follows the style"): each section's name
@@ -1069,15 +1078,6 @@
    The title band starts at the header's foot, as the panels' heads do, with their 16px over the words, so the words share the panels' titles' middle -- and every
    page title's (Identity System, Workbook) -- and the band ends on the panels' line. A wider screen only: on an upright phone the title is the header's.
    Checked by checkLaptop (wide-passes.mjs).) */
-@media (min-width: 601px) and (not (max-height: 479px)) {
-
-    :root .review-page.settings-page {
-
-        padding-top: var(--app-header-height, 64px);
-
-    }
-
-}
 
 /* (SETTINGS' TITLE ON ITS TITLE BAND ON AN UPRIGHT PHONE TOO (owner, 2026-12-02 21:24 UTC+2, the preview on his phone: "No need to have underline and band.
    Remove the underline, and fix the gap"; and "The top bands should be equal, and have similar style"): no line under the title; the title on the band every
@@ -1272,12 +1272,6 @@
 
     @media not ((max-width: 600px) and (orientation: portrait)) {
 
-        .review-page.settings-page {
-
-        padding-top: calc(var(--app-header-height, 64px) + var(--gap-24));
-
-    }
-
         .settings-page > .review-title {
 
         align-self: stretch;
@@ -1398,6 +1392,12 @@
     }
 
     @media (min-width: 601px) and (not (max-height: 479px)) {
+
+        .review-page.settings-page {
+
+        padding-top: var(--app-header-height, 64px);
+
+    }
 
     /* (As tall as the panels' heads on every such screen -- their 16px, their fold arrow's 44px box, 12px and their line -- with the words on its middle:
        on a tablet the title's smaller words left the band 4 to 8px short of the panels' line.) */

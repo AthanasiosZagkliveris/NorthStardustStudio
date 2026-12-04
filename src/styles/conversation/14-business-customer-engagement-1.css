@@ -1749,15 +1749,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 /* (A STAGE'S TABLE ON ITS TITLE BAND'S FOOT (owner, 2026-12-02 21:15 UTC+2, the preview on his phone, Discover: "Why is there this gap?"): the card's 12px field
    gap stood as a strip of ground between the title band and the first channel's band; the first band starts on the title band's foot, as every card's first
    section (layout rules, "the first section band on the title band's foot"). phone-rhythm.mjs, "the first band on the title band's foot".) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head + .capability-overview-table[data-bare] {
-
-        margin-top: calc(-1 * var(--space-field));
-
-    }
-
-}
 
 /* (A STAGE'S PARTS TOLD APART AT A LOOK ON A PHONE (owner, 2026-12-03 12:58 UTC+2, a relationship's Journey Stage: "The user, should be able with a single look,
    to recieve as more information is possible. Use the app's style, to distinguish different part of the table"; layout rules section 8, the tint hierarchy):
@@ -1916,6 +1907,12 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         :is(.section-tile-overlay, .floating-card-host) table.capability-overview-table[data-record] .stage-record-action, .stage-record-action {
 
         align-items: start;
+
+    }
+
+        .section-tile-dialog .column-tile-content > .business-engagement-section-head + .capability-overview-table[data-bare] {
+
+        margin-top: calc(-1 * var(--space-field));
 
     }
 
