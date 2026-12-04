@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expandImports } from "../../tools/scripts/lint/css-imports.ts";
+import { readSheet } from "../../tools/scripts/lint/css-imports.ts";
 
 /**
  * One of the app's stylesheets (src/styles/<name>), as plain text
@@ -13,7 +13,7 @@ import { expandImports } from "../../tools/scripts/lint/css-imports.ts";
  */
 export function sheetSource(name: string): string {
     const read = (path: string) => readFileSync(new URL("../styles/" + path, import.meta.url), "utf8");
-    return expandImports(read(name).replace(/\r\n/g, "\n"), read);
+    return readSheet(name, read);
 }
 
 export function stylesheet(name: string): string {
