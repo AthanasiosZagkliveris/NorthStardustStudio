@@ -1469,15 +1469,6 @@
 }
 
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the Capital stands under the Name (a 14em column left the Name 96px). */
-@media (max-width: 600px) {
-
-    .founders-profile-sole-row > .optional-field:not(:has(> .optional-field-body)) > .optional-field-head {
-
-        margin-top: 0;
-
-    }
-
-}
 
 /* The sections of one relationship (its audience and its buyer's category; its buyer and user relationship and the user's life stage) stand one field gap (12px) apart, as every section of the card does. */
 .legal-entity-org-set{
@@ -1654,12 +1645,6 @@
    the Activities' codes), with no divider between them. */
 @media (max-width: 600px){
 
-    .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields{
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
     .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
 
         padding-left:0;
@@ -1781,6 +1766,10 @@
     :root .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) {
 
         padding-right: var(--card-padding);
+
+    }
+
+    .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) {
         align-items: center;
 
     }
@@ -1877,7 +1866,7 @@
     }
 
     /* (The founders' totals band over the Profiles' double rule and section band: the same strip, taken back the same way.) */
-    :root .legal-entity-body:has(.legal-entity-founders-totals-band) + .legal-entity-grid:has(> .legal-entity-field:first-child > .business-capability-card-rule-double:first-child) {
+    .legal-entity-body:has(.legal-entity-founders-totals-band) + .legal-entity-grid:has(> .legal-entity-field:first-child > .business-capability-card-rule-double:first-child) {
 
         margin-top: calc(-1 * var(--space-field));
 
@@ -2072,6 +2061,25 @@
 
         align-items: center;
         align-self: center;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .founders-profile-sole-row > .optional-field:not(:has(> .optional-field-body)) > .optional-field-head {
+
+        margin-top: 0;
+
+    }
+
+        .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields {
+
+        grid-template-columns:minmax(0, 1fr);
 
     }
 

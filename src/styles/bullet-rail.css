@@ -785,14 +785,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    /* (THE PAGE'S SYMBOL, ITS RAIL'S BULLETS AND ITS ARROW ON ONE LINE (owner, 2026-11-23 18:16 UTC+2: "Page symbol, rail bullets, and navigation arrows, should
-       align in the centre"): the centre of the rail's tab, --rail-inset / 2 in from the title rule's end; the symbol (36px) and the arrow (24px) centred on it.) */
-    body:has(.bullet-rail-left .bullet-rail-dot) .interview-header-icon {
-
-        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
-
-    }
-
 }
 
 /* A RAIL TOO LONG FOR THE WINDOW LIES ACROSS THE FOOTER (owner, 2026-11-23 21:49 UTC+2: "place them horizontally at the footing"; BulletRail, data-across): its
@@ -820,17 +812,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    under it, the band's height kept at the page's foot, so Back is always in view.) */
 /* (THE FOOTER BAND ONLY WITH BULLETS (owner, 2026-11-27 16:38 UTC+2: "The footing, should exists only when there are bullets"): on a phone, a screen with no
    bullet -- a list of one, the Landing, a page alone -- draws no band: no ground, no shadow, no edge; what it held, if anything, stands on the page.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) :is(.workspace-footer, .bullet-rails) {
-
-        background: none;
-
-        box-shadow: none;
-
-    }
-
-}
 
 /* (THE UPRIGHT PHONE'S BAND (owner, 2026-11-27 23:4x UTC+2, phone round 4, point 5: the Identity and Brand pages' two dots stood right of the middle, and the band
    was tall): 48px (--band-height), as the Workbook's and the Handbook's; the "‹" and "›" 48px in from the window's sides, as a layer's (12-page-tabs-and-channel-
@@ -1382,6 +1363,34 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
         display: flex;
         align-items: center;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+    /* (THE PAGE'S SYMBOL, ITS RAIL'S BULLETS AND ITS ARROW ON ONE LINE (owner, 2026-11-23 18:16 UTC+2: "Page symbol, rail bullets, and navigation arrows, should
+       align in the centre"): the centre of the rail's tab, --rail-inset / 2 in from the title rule's end; the symbol (36px) and the arrow (24px) centred on it.) */
+
+        body:has(.bullet-rail-left .bullet-rail-dot) .interview-header-icon {
+
+        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) :is(.workspace-footer, .bullet-rails) {
+
+        background: none;
+
+        box-shadow: none;
 
     }
 

@@ -276,8 +276,6 @@
 
         grid-template-columns:auto auto minmax(0, 1fr);
 
-        justify-self:start;
-
     }
 
     /* The later pages' Segment cards keep the name box running to the
@@ -1925,6 +1923,19 @@
         .purpose-pair .legal-entity-field > .business-engagement-section-head .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
 
         background: var(--card-band-ink, var(--bg-primary));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 1501px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head {
+
+        justify-self:start;
 
     }
 

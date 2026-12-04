@@ -591,29 +591,12 @@
 
     }
 
-    .workbook .glossary-page[data-tiles-page] .interview-header-icon {
-
-        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
-
-    }
-
 }
 
 /* THE WORKBOOK AND THE HANDBOOK IN LANDSCAPE WITH THE BAND (a tablet, a small laptop; owner, 2026-11-24 10:12 UTC+2: "On the tablet (landscape), the rail should be at
    the side, and there is no reason to have footing, and extend the cards"): their rail stays at the panel's side, the band is not drawn (the Back alone stands on
    the page's ground) and the panel runs down to 12px over the window's foot (Workbook.tsx). */
 /* (Since 2026-11-25 a tablet and a laptop in landscape have no band at all: a phone in landscape alone.) */
-@media (orientation: landscape) and (max-height: 479px) {
-
-    .workbook .workspace-footer {
-
-        background: none;
-
-        box-shadow: none;
-
-    }
-
-}
 
 /* THE HANDBOOK AND THE WORKBOOK ON AN UPRIGHT PHONE (owner, 2026-11-27 14:34 and 14:35 UTC+2: "keep only their icons on the title. Instead of their text titles, place
    the page title ... Place also the filter button next to the title, and include also the text size"; "there is no need for a frame"): the title row shows the symbol,
@@ -630,12 +613,6 @@
     .workbook .interview-header-title-row > h1 {
 
         min-width: 0;
-
-    }
-
-    .workbook .interview-header-title-row > .interview-header-icon {
-
-        margin-inline: 0;
 
     }
 
@@ -673,13 +650,13 @@
 
     }
 
-    :root .workbook .workbook-section[data-size="small"] .tab-list {
+    .workbook .workbook-section[data-size="small"] .tab-list {
 
         top: calc(-1 * var(--gap-12) * 18 / 14);
 
     }
 
-    :root .workbook .workbook-section[data-size="large"] .tab-list {
+    .workbook .workbook-section[data-size="large"] .tab-list {
 
         top: calc(-1 * var(--gap-12) * 18 / 24);
 
@@ -716,21 +693,6 @@
    ... layout"; layout rules section 8, the tint hierarchy's Title band; 01-interview.css, "THE PAGE'S TITLE BAND AS A CARD'S"): the title row is a band as every
    System page's -- from the header's foot, side to side, the Workbook's colour at a title band's 24%, the Back, symbol, title and funnel on its middle, the band's
    line under it in place of the page's rule.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    .workbook .glossary-page > .interview-header {
-
-        margin-inline: calc(-1 * var(--gap-16));
-
-    }
-
-    .workbook .glossary-page > .interview-header > .interview-header-title-row {
-
-        margin-block: 0;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -1017,6 +979,53 @@
 
         background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
         border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .workbook .glossary-page[data-tiles-page] .interview-header-icon {
+
+        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .workbook .workspace-footer {
+
+        background: none;
+
+        box-shadow: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .workbook .interview-header-title-row > .interview-header-icon {
+
+        margin-inline: 0;
+
+    }
+
+        .workbook .glossary-page > .interview-header {
+
+        margin-inline: calc(-1 * var(--gap-16));
+
+    }
+
+        .workbook .glossary-page > .interview-header > .interview-header-title-row {
+
+        margin-block: 0;
 
     }
 

@@ -260,16 +260,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (12PX FROM A CARD'S TITLE LINE TO WHAT FOLLOWS (owner, 2026-11-30 07:16 and 07:27 UTC+2, phone round 13: "Check this gap to all the cards"; "Check the
    gaps"): the title's line already stands 12px over its first band, whose own 12px hold its first label -- the column's gap between them doubled it (24px,
    and more on a floating card). The line, then the first band at once.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content),
-    :root body [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
-
-        margin-top: calc(-1 * var(--gap-12));
-
-    }
-
-}
 
 /* (A CARD'S TITLE BAND ON A PHONE (owner, 2026-11-30 07:54 and 07:55 UTC+2, round 13: "add coloured bands on tiles and card title parts, from side to side, and
    for top till the end of the title"; "The last change is a general change"): the layer's top, to the line under its title row, a band of the card's own hue
@@ -630,6 +620,19 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         padding: 0 var(--gap-12) var(--gap-12);
 
         box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content), [data-top-back] .floating-card-caption[data-top-title] + :is(.legal-entity-body, .brand-style-body:not(:has(> :is(.strategy-period-column, .field-label):first-child)), .floating-card-body, .business-foundation-description, .legal-entity-grid, .column-tile-content) {
+
+        margin-top: calc(-1 * var(--gap-12));
 
     }
 

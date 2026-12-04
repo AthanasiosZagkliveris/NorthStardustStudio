@@ -503,38 +503,6 @@
 
     }
 
-    .legal-entity-founder-row > :is(.legal-entity-founder-label, .interview-input):not(.legal-entity-founder-share, .legal-entity-founder-capital){
-
-        grid-column:1 / 4;
-
-    }
-
-    .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share{
-
-        grid-column:1;
-        grid-row:3;
-
-    }
-
-    .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input{
-
-        grid-row:4;
-
-    }
-
-    .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital{
-
-        grid-column:2;
-        grid-row:3;
-
-    }
-
-    .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input{
-
-        grid-row:4;
-
-    }
-
     /* The label and its field take the first column; the delete
        button keeps the second, beside the first label. */
     .legal-entity-founder-row .interview-input,
@@ -563,15 +531,6 @@
 
         grid-column:4;
         grid-row:1;
-
-    }
-
-    /* No columns left to centre in: here each number sits under a
-       label of its own at the left margin, and a centred value
-       would read as adrift from it. */
-    .legal-entity-founders .legal-entity-column-centre{
-
-        text-align:left;
 
     }
 
@@ -635,41 +594,10 @@
 
     }
 
-    :root .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital) {
-
-        grid-row: 2;
-
-    }
-
-    :root .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital).interview-input {
-
-        grid-row: 3;
-
-    }
-
 }
 /* (A FOUNDER'S OWNERSHIP AND CAPITAL BESIDE THEIR LABELS ON A PHONE (owner, 2026-11-29 17:49 UTC+2, phone round 11: "Check how the % cells should look like.
    Check if the fields could be horizontally aligned"; AI 9, "A field on one row, its cell at its step"): the name on the first row beside its x, then "Ownership %"
    in the label column with its cell at the percent's step (XS), then "Capital (£)" with its cell at the money's step, both from the controls' x.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input {
-
-        justify-self: start;
-
-        width: var(--control-xs, 80px);
-
-    }
-
-    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input {
-
-        justify-self: start;
-
-        width: var(--control-code, 128px);
-
-    }
-
-}
 
 /* (THE PAGE TITLE'S "i", ONE STYLE (owner, 2026-12-03 10:46 to 11:04 UTC+2, his phone: Identity System, FOUNDATION, Strategy System, Infrastructure &
    Capability: "the replaced arrows by i, do not follow the colour cards tint"; layout rules section 8, "Every tint has a reason": an "i" is drawn in its own
@@ -691,15 +619,6 @@
 
 /* (On a phone the System's name gives way to the page's (app-header.css): its "i" follows the page's title, as every title's "i" does, never between the
    symbol and the words (owner, 2026-12-03 11:04: the "i" stood before "2. Infrastructure & C..."); the words are cut with "…", the "i" stays whole.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
-
-    :root .interview-header h1 > .info-note + .interview-header-page-title{
-
-        margin-inline-start:0;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -906,6 +825,97 @@
 
         grid-column: 2;
         grid-row: 3;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 700px) {
+
+        .legal-entity-founder-row > :is(.legal-entity-founder-label, .interview-input):not(.legal-entity-founder-share, .legal-entity-founder-capital) {
+
+        grid-column:1 / 4;
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share {
+
+        grid-column:1;
+        grid-row:3;
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input {
+
+        grid-row:4;
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital {
+
+        grid-column:2;
+        grid-row:3;
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input {
+
+        grid-row:4;
+
+    }
+
+    /* No columns left to centre in: here each number sits under a
+       label of its own at the left margin, and a centred value
+       would read as adrift from it. */
+
+        .legal-entity-founders .legal-entity-column-centre {
+
+        text-align:left;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital) {
+
+        grid-row: 2;
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital).interview-input {
+
+        grid-row: 3;
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input {
+
+        justify-self: start;
+
+        width: var(--control-xs, 80px);
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input {
+
+        justify-self: start;
+
+        width: var(--control-code, 128px);
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .interview-header h1 > .info-note + .interview-header-page-title {
+
+        margin-inline-start:0;
 
     }
 

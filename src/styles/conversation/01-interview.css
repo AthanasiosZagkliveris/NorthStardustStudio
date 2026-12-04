@@ -576,7 +576,6 @@
 
         /* (In the row's flow, and the containing box of its own 44px press area: static, that area took the whole title row -- a press on the title, its arrow or
            the Workbook's buttons went Back; found 2026-11-27.) */
-        position:relative;
         inset:auto;
 
         translate:none;
@@ -592,31 +591,11 @@
 
     }
 
-    .interview-header-title-row > .interview-header-back.back-link{
-
-        min-width:calc(12px * 1.85);
-
-    }
-
-    .interview-header-title-row > .interview-header-icon{
-
-        margin-inline:0;
-
-    }
-
     /* (THE HEADER TO THE TITLE, ONE GAP ON EVERY PAGE (point 19): the button beside a title -- the Workbook's and the Handbook's funnel, 32px -- stands over the
        row's height, never taller than the title's line, so the capitals stand 24px under the header on every page.) */
     .interview-header-title-row > .workbook-tools{
 
         margin-block:-4px;
-
-    }
-
-    /* (WHAT SCROLLS IS CUT AT THE RULE (point 14, "cut right at the title's underline"): the title's band ends at its rule; the 12px under it is the page's own.) */
-    .interview-header{
-
-        margin-bottom:0;
-        padding-bottom:0;
 
     }
 
@@ -627,9 +606,12 @@
        clipping the whole title cut that arrow to a sliver -- owner, 2026-11-27 16:32 UTC+2, "Fix the folded arrow".) */
     .interview-header h1{
 
-        font-size:var(--font-h2);
-
         display:flex;
+
+    }
+    .interview-header h1{
+
+        font-size:var(--font-h2);
         align-items:center;
         gap:var(--gap-8);
 
@@ -648,36 +630,11 @@
 /* (THE PAGE'S SYMBOL AT ITS SIZE FROM THE FIRST FRAME (owner, 2026-11-28 19:46 UTC+2, round 7, point 8: "its page Title (icons, text) seems to change size from bigger
    to smaller. Use a fixed size"): before its drawing is measured (InterviewHeader, --icon-box) the symbol stood in the desktop's 36px square, so the row stood taller
    and the title lower, then both shrank; on a phone its square starts at the capitals' height it is measured to (about 0.95 of the title's size), so nothing moves.) */
-@media (max-width:600px), (orientation:landscape) and (max-height:479px){
-
-    .interview-header .interview-header-icon{
-
-        width:var(--icon-box, calc(var(--font-h2) * 0.95));
-
-    }
-
-}
 
 /* (THE PAGE'S TITLE BAND AS A CARD'S (owner, 2026-12-02 21:01 UTC+2, the preview on his phone, Brand System's title and Revenue Streams' circled: "The top bands
    should be equal, and have similar style"): on an upright phone the page's title row is a band as a card's title row is -- from the header's foot, side to side,
    the page's own colour at a title band's 24%, the title on its middle, one line under it -- and as tall: 12px, the title's line, 12px and the line. The line
    under the title (the System's colour, 2px, inset) gives way to the band's own. phone-rhythm.mjs, "the page's and a card's title bands match".) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .conversation-card > .interview-header {
-
-        margin-inline: calc(-1 * var(--gap-16));
-        /* (2px over: the words' middle on the card titles' middle.) */
-
-    }
-
-    :root .conversation-card > .interview-header > .interview-header-title-row {
-
-        margin-block: 0;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -826,6 +783,69 @@
 
         background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
         border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .interview-header-title-row > .interview-header-back.back-link {
+
+        /* (In the row's flow, and the containing box of its own 44px press area: static, that area took the whole title row -- a press on the title, its arrow or
+           the Workbook's buttons went Back; found 2026-11-27.) */
+        position:relative;
+
+    }
+
+        .interview-header-title-row > .interview-header-back.back-link {
+
+        min-width:calc(12px * 1.85);
+
+    }
+
+        .interview-header-title-row > .interview-header-icon {
+
+        margin-inline:0;
+
+    }
+
+    /* (WHAT SCROLLS IS CUT AT THE RULE (point 14, "cut right at the title's underline"): the title's band ends at its rule; the 12px under it is the page's own.) */
+
+        .interview-header {
+
+        margin-bottom:0;
+        padding-bottom:0;
+
+    }
+
+    }
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .interview-header .interview-header-icon {
+
+        width:var(--icon-box, calc(var(--font-h2) * 0.95));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .conversation-card > .interview-header {
+
+        margin-inline: calc(-1 * var(--gap-16));
+        /* (2px over: the words' middle on the card titles' middle.) */
+
+    }
+
+        .conversation-card > .interview-header > .interview-header-title-row {
+
+        margin-block: 0;
 
     }
 
