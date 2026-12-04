@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Business Documents -- the Business Plan and the Business
    Model Canvas, previewed (components/BusinessDocumentsView.tsx, the Workbook's Business Documents)
@@ -403,6 +405,8 @@
 .business-canvas-revenue{ border-radius:0 0 var(--radius-lg) 0; }
 
 /* Narrow windows: one box a row, in reading order. */
+
+}
 @layer screen {
 
     @media (max-width: 900px){
@@ -425,6 +429,8 @@
     }
 
 }
+
+@layer app {
 
 /* (A document's own padding on a narrow window stays in the layer app: a document straight on the documents' page keeps that page's padding, a heavier rule of
    this file, which the layer screen would override.) */
@@ -935,6 +941,8 @@
 }
 
 /* One picture to a row where two would be too narrow to read. */
+
+}
 @layer screen {
 
     @media (max-width: 600px){
