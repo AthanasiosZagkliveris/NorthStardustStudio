@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 101 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 3 have neither yet.**
+**119 rows: 102 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 2 have neither yet.**
 
 ## Checked
 
@@ -66,6 +66,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A phone's cards and dialogs after the desktop (round 10) | `payment-plan-rows`, `phone-words-on-screen`, `label-beside-clear` |  |
 | s4 | A phone's cards and dialogs (round 11) | `recorded-gap` |  |
 | s4 | A phone's bottom gap and an activity's line (round 12) | `phone-page-end` |  |
+| s4 | A phone's Calendar and a card's stacked rows (round 13) | `phone-calendar`, `stacked-rows`, `static-name-edge` |  |
 | s4 | A card's title, its foot and its rows (round 13, second batch) | `card-top-band` |  |
 | s4 | A phone's lines, tiles and cards (round 14) | `phone-back-24` |  |
 | s4 | A phone's tiles, dialogs, Back and Settings (round 15) | `phone-back-24`, `card-top-band` |  |
@@ -138,4 +139,3 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 |---|---|
 | s4 | A touch screen (a tablet) |
 | s4 | A phone's title row, band and scrolling |
-| s4 | A phone's Calendar and a card's stacked rows (round 13) |
