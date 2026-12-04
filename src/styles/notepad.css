@@ -653,57 +653,61 @@ html.notepad-picking [data-pick-hover] {
 
 }
 
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+@layer screen {
 
-    :root .notepad-panel > .notepad-head {
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-        display: flex;
-        align-items: center;
-        gap: var(--gap-12);
+        .notepad-panel > .notepad-head {
 
-        min-height: var(--band-height, 52px);
-        padding: var(--gap-12) var(--gap-12) var(--gap-12) 16px;
+            display: flex;
+            align-items: center;
+            gap: var(--gap-12);
 
-        background: color-mix(in srgb, var(--text-muted) 24%, var(--bg-surface));
+            min-height: var(--band-height, 52px);
+            padding: var(--gap-12) var(--gap-12) var(--gap-12) 16px;
 
-        border-bottom: 1px solid var(--band-divider, var(--line-rule));
+            background: color-mix(in srgb, var(--text-muted) 24%, var(--bg-surface));
 
-    }
+            border-bottom: 1px solid var(--band-divider, var(--line-rule));
 
-    :root .notepad-panel > .notepad-head > .notepad-close {
+        }
 
-        display: none;
+        .notepad-panel > .notepad-head > .notepad-close {
 
-    }
+            display: none;
 
-    :root body .notepad-panel > .notepad-head > .back-button.back-button.notepad-top-back {
+        }
 
-        display: inline-flex;
-        position: static;
+        .notepad-panel > .notepad-head > .back-button.notepad-top-back {
 
-        width: auto;
-        min-width: calc(12px * 1.85);
-        height: auto;
-        margin: 0;
-        padding: 0;
+            display: inline-flex;
+            position: static;
 
-        translate: none;
+            width: auto;
+            min-width: calc(12px * 1.85);
+            height: auto;
+            margin: 0;
+            padding: 0;
 
-    }
+            translate: none;
 
-    :root .notepad-panel > .notepad-head > .notepad-title {
+        }
 
-        font-size: var(--font-h2);
-        font-weight: 700;
-        text-align: left;
+        .notepad-panel > .notepad-head > .notepad-title {
 
-        color: var(--title-ink, var(--text-default));
+            font-size: var(--font-h2);
+            font-weight: 700;
+            text-align: left;
 
-    }
+            color: var(--title-ink, var(--text-default));
 
-    :root .notepad-panel > .notepad-list {
+        }
 
-        padding-top: var(--gap-12);
+        .notepad-panel > .notepad-list {
+
+            padding-top: var(--gap-12);
+
+        }
 
     }
 
