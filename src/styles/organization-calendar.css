@@ -1493,15 +1493,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
 /* (THE MONTH ON THE FILTER'S ROW ON A PHONE (owner, 2026-11-29 16:57 UTC+2, phone round 11: "Hide this information, and move there the month with its arrows"):
    the filter's summary is not written; the month and its arrows stand on its row, the filter at the row's right end.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .org-calendar-content-main > * {
-
-        grid-column: 1 / -1;
-
-    }
-
-}
 
 /* (THE CALENDAR'S HEAD ON AN UPRIGHT PHONE (owner, 2026-11-30 07:10 UTC+2, phone round 13: "Place the folding arrow of the calendar at the left side"; "Place
    the filter button, where the folded arrow is now"; "Fix the filter drop down card"; "Place the month in the centre"): the arrow that folds the Calendar at
@@ -1621,4 +1612,18 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.org-calendar-content-main > * {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
 }

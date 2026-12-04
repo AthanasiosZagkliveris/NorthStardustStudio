@@ -491,12 +491,6 @@
         height:1px;
 
     }
-
-    :root .settings-page .settings-fee-table td:first-child .interview-input,
-    :root .settings-page .settings-fee-table .settings-fee-note{
-        width:100%;
-
-    }
 }
 
 /* (SETTINGS' BACK ON ITS TITLE'S ROW ON A PHONE, UPRIGHT OR SIDEWAYS (owner, 2026-11-29 17:42 UTC+2, phone round 11; sideways too, round 17): the arrow at the page's left edge, the title after it, the line
@@ -1610,4 +1604,18 @@
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+.settings-page .settings-fee-table td:first-child .interview-input,
+    .settings-page .settings-fee-table .settings-fee-note{
+        width:100%;
+
+    }
+
+}
+
 }

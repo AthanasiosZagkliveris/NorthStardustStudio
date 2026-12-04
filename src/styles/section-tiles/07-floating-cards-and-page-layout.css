@@ -1770,12 +1770,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .conversation-card .segment-chapter-groups > .business-foundation-input ~ .business-foundation-input::after {
-
-        top: 0;
-
-    }
-
     /* (The hairline upright, the chapter's left edge, from the header to the window's foot; each chapter's ground runs out to its own side only.) */
     .conversation-card .business-foundation-input:has(.section-tiles-quad) ~ .business-foundation-input:has(.section-tiles-quad)::after,
     .conversation-card .field-page:has(.section-tiles-quad) ~ .field-page > .answer-columns > .business-foundation-input:has(.section-tiles-quad)::after {
@@ -1851,18 +1845,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (ONE CHAPTER TITLE STYLE ON EVERY PHONE PAGE (owner, 2026-11-28, phone round 5, point 13: "chapter titles vary"): a chapter's heading -- Infrastructure &
    Capability's, a Segment's name -- in the third heading size upright, the body's size sideways (two chapters' headings side by side, each on one line over its
    2 x 2), semi-bold, in capitals.) */
-
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    :root:root .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title),
-    :root:root .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title) > * {
-
-        font-size: var(--phone-chapter-title, var(--font-h3)) !important;
-        font-weight: 600;
-
-    }
-
-}
 
 /* (INVENTORY AND COMPLETED IN THE TILES' OWN TITLE STYLE ON A PHONE (owner, 2026-11-28, phone round 5, points 2 and 17: "The text size on the inventory and
    completed is not the same with the other tiles"; "COMPLETED cut"): the master tiles' size and tracking, so both words stand whole.) */
@@ -1940,19 +1922,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side {
-
-        grid-template-columns: var(--side-label-short, var(--card-label-col)) minmax(0, 1fr);
-        align-items: center;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side > :not(:first-child) {
-
-        grid-column: 2;
-
-    }
-
     :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
         grid-row: 1;
 
@@ -1990,24 +1959,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .option-picker:last-child {
-
-        width: auto;
-
-    }
-
     /* (A Revenue Stream's fields as on the desktop: every label in the label column, beside its answer, wrapping onto a second line where it is long.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline {
-
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :not(:first-child) {
-
-        grid-column: 2;
-
-    }
 
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
 
@@ -2035,33 +1987,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         width: auto !important;
         max-width: none !important;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) {
-
-        display: contents;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) > :first-child {
-
-        grid-column: 1;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) > :last-child {
-
-        grid-column: 2;
-
-        width: 100% !important;
-        min-width: 0;
-
-    }
-
-    :root:root .floating-card-host .brand-side-rows .option-picker {
-
-        width: auto;
 
     }
 
@@ -2097,12 +2022,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
 
         width: auto !important;
-
-    }
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > :last-child {
-
-        grid-column: 2;
 
     }
 
@@ -2160,12 +2079,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
 
         width: var(--control-code) !important;
-
-    }
-
-    :root .business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
-
-        align-self: center;
 
     }
 
@@ -3905,6 +3818,193 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     .section-tile-dialog-body[data-reserve] {
 
         padding-bottom: 0;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (orientation: landscape) and (max-height: 479px) {
+
+.conversation-card .segment-chapter-groups > .business-foundation-input ~ .business-foundation-input::after {
+
+        top: 0;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+.conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title) > * {
+
+        font-size: var(--phone-chapter-title, var(--font-h3));
+        font-weight: 600;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .business-field-side {
+
+        grid-template-columns: var(--side-label-short, var(--card-label-col)) minmax(0, 1fr);
+        align-items: center;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .business-field-side > :not(:first-child) {
+
+        grid-column: 2;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .option-picker:last-child {
+
+        width: auto;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline {
+
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :not(:first-child) {
+
+        grid-column: 2;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) {
+
+        display: contents;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) > :first-child {
+
+        grid-column: 1;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+:is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) > :last-child {
+
+        grid-column: 2;
+
+        width: 100%;
+        min-width: 0;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.floating-card-host .brand-side-rows .option-picker {
+
+        width: auto;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > :last-child {
+
+        grid-column: 2;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
+
+        align-self: center;
 
     }
 
