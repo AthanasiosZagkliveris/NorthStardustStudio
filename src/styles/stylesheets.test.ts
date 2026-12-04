@@ -32,7 +32,20 @@ function resolve(from: string, spec: string): string {
 
 const sheetImports = (file: string): string[] => [...read(file).matchAll(/^import ["']([^"']+\.css)["'];/gm)].map(match => match[1]);
 /** The sheets app.css brings in, in their order (each in the layer `app`). */
-const layered = (): string[] => [...read(ORDER).matchAll(/^@import ["']([^"']+\.css)["'] layer\(app\);/gm)].map(match => match[1]);
+const layered = (): string[] => [...read(ORDER).matchAll(/^@import ["']([^"']+\.css)["'](?: layer\(app\))?;/gm)].map(match => match[1]);
+
+/** A sheet's top-level statements, comments left out: each a rule, an at-rule with its block, or an at-rule statement. */
+function topLevel(sheet: string): string[] {
+    const text = read(sheet).replace(/\/\*[\s\S]*?\*\//g, "");
+    const out: string[] = [];
+    let depth = 0, start = 0;
+    for (let at = 0; at < text.length; at++) {
+        if (text[at] === "{") depth++;
+        else if (text[at] === "}" && --depth === 0) { out.push(text.slice(start, at + 1).trim()); start = at + 1; }
+        else if (text[at] === ";" && depth === 0) { out.push(text.slice(start, at + 1).trim()); start = at + 1; }
+    }
+    return out.filter(Boolean);
+}
 
 describe("the stylesheets' one order", () => {
     it("is imported first by main.tsx, and main.tsx imports no stylesheet of its own", () => {
@@ -67,9 +80,44 @@ describe("the stylesheets' one order", () => {
 
     it("brings every sheet into the cascade layer app, the layers declared once before any rule (Research 20, step 3)", () => {
         expect(sheetImports(LIST)).toEqual(["./app.css"]);
-        const text = read(ORDER).replace(/\/\*[\s\S]*?\*\//g, "").trim().split("\n").filter(Boolean);
-        expect(text[0]).toBe("@layer app, screen;");
-        expect(text.slice(1).filter(line => !/^@import ["'][^"']+\.css["'] layer\(app\);$/.test(line))).toEqual([]);
+        expect(topLevel(ORDER)[0]).toBe("@layer app, screen;");
+        // (A sheet comes in through layer(app), and then names no layer of its own -- inside app a `@layer screen` would be app.screen, under every app
+        // rule --, or it comes in plain and puts every rule of its own in a top-level `@layer app` or `@layer screen` block; an index of sheets comes in plain
+        // and brings its sheets in the same two ways.)
+        const wrong: string[] = [];
+        const visit = (sheet: string): void => {
+            for (const statement of topLevel(sheet).slice(sheet === ORDER ? 1 : 0)) {
+                const sheetImport = /^@import ["']([^"']+\.css)["']( layer\(app\))?;$/.exec(statement);
+                if (!sheetImport) {
+                    if (sheet === ORDER || !/^@layer (app|screen) \{/.test(statement)) wrong.push(sheet + ": " + statement.slice(0, 80));
+                    continue;
+                }
+                const spec = sheetImport[1];
+                if (!spec.startsWith(".")) {
+                    if (!sheetImport[2]) wrong.push(sheet + " brings " + spec + " in outside a layer");
+                    continue;
+                }
+                const child = resolve(sheet, spec);
+                if (sheetImport[2]) {
+                    const names = (path: string): boolean => /@layer\b/.test(read(path).replace(/\/\*[\s\S]*?\*\//g, "")) || [...read(path).matchAll(/@import\s+["']([^"']+\.css)["']/g)].some(match => names(resolve(path, match[1])));
+                    if (names(child)) wrong.push(child + " names a layer inside layer(app)");
+                } else {
+                    visit(child);
+                }
+            }
+        };
+        visit(ORDER);
+        expect(wrong).toEqual([]);
         expect(read(DEV_ONLY)).toMatch(/^@layer app \{/m);
+    });
+
+    it("leaves no :root weight and no !important in a sheet whose screen-size rules moved into the layer screen", () => {
+        const moved = filesUnder("src/styles", /\.css$/).filter(sheet => /@layer screen\b/.test(read(sheet)));
+        // (An `!important` that beats a style the code writes on the element itself says so in a comment on its line, "over an inline style".)
+        const heavy = moved.flatMap(sheet => read(sheet).split("\n").filter(line => !/!important;\s*\/\* over an inline style/.test(line)).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((line, at) => ({ sheet, at, line })))
+            .filter(({ line }) => /:root\s*[.:#\[(*a-z]|:root:root|!important/i.test(line) && !/^\s*:root\s*\{/.test(line))
+            .map(({ sheet, line }) => sheet + ": " + line.trim());
+        expect(moved.length).toBeGreaterThan(0);
+        expect(heavy).toEqual([]);
     });
 });
