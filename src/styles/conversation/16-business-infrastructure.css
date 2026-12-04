@@ -83,8 +83,6 @@
 
     .answer-columns.business-capability > .business-foundation-card{
 
-        max-height:none;
-
         min-height:0;
 
     }
@@ -680,6 +678,19 @@
         padding:6px;
 
         overflow:visible;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .answer-columns.business-capability > .business-foundation-card {
+
+        max-height:none;
 
     }
 

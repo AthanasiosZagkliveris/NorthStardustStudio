@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Overlay
 ========================================================== */
@@ -255,9 +257,6 @@
 
     /* (On a phone the two buttons stand one above the other, full width, the action on top, as a phone's own alerts do: two side by side cut a label.) */
     .confirmation-actions {
-        flex-direction: column-reverse;
-        align-items: stretch;
-        gap: var(--gap-12);
         margin-top: 20px;
     }
 
@@ -266,4 +265,18 @@
         max-width: none;
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .confirmation-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: var(--gap-12);
+    }
+
+    }
 }

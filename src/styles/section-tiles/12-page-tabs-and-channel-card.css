@@ -1264,32 +1264,25 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 @media (max-width: 600px), (orientation: portrait) {
 
     .carousel-rail.carousel-rail.carousel-rail {
-
-        position: fixed;
         top: auto !important;
-        bottom: 0;
         left: 0 !important;
         right: 0 !important;
-        z-index: 8;
-
-        box-sizing: border-box;
-        width: auto;
         /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
            upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
-        height: var(--band-height, 64px);
         max-height: none !important;
-
-        padding: 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12)) 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12));
-
-        display: flex;
-        flex-direction: row;
         align-items: center;
-        justify-content: center;
 
         border: 0;
         border-radius: 0;
-        background: var(--bg-surface);
         box-shadow: var(--shadow-menu);
+
+    }
+
+    .carousel-rail {
+        /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
+           upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
+
+        display: flex;
 
     }
 
@@ -1300,6 +1293,12 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         align-items: center;
         /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
         gap: var(--rail-dot-gap);
+
+    }
+
+    .carousel-rail .bullet-rail-list,
+    .carousel-rail.carousel-rail-tab .bullet-rail-list {
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
         padding: var(--rail-dot-overhang);
 
         overflow-x: auto;
@@ -1315,12 +1314,16 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     .carousel-rail .carousel-rail-back {
 
+        margin: 0 !important;
+
+    }
+
+    .carousel-rail .carousel-rail-back {
+
         position: absolute;
         left: var(--gap-12);
         top: 50%;
         translate: 0 -50%;
-
-        margin: 0 !important;
 
     }
 
@@ -1333,8 +1336,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         bottom: calc((var(--band-height, 64px) - 44px) / 2);
 
         margin-top: 0;
-
-        z-index: 9;
 
     }
 
@@ -1376,16 +1377,10 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     :root .carousel-rail .bullet-rail-list.bullet-rail-list {
 
         flex: none;
-
-        box-sizing: border-box;
         /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
-        width: calc(100vw - 2 * (var(--band-arrow-inset, 48px) + 24px + var(--gap-12)));
-        max-width: none;
 
         justify-content: space-evenly;
         gap: 0;
-
-        margin-inline: 0;
 
     }
 
@@ -1462,6 +1457,53 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         .carousel-rail {
 
         padding-inline: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .carousel-rail {
+
+        position: fixed;
+        bottom: 0;
+        z-index: 8;
+
+        box-sizing: border-box;
+        width: auto;
+        /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
+           upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
+        height: var(--band-height, 64px);
+
+        padding: 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12)) 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12));
+        flex-direction: row;
+        justify-content: center;
+        background: var(--bg-surface);
+
+    }
+
+        .page-arrow.carousel-arrow {
+
+        z-index: 9;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .carousel-rail .bullet-rail-list {
+
+        box-sizing: border-box;
+        /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
+        width: calc(100vw - 2 * (var(--band-arrow-inset, 48px) + 24px + var(--gap-12)));
+        max-width: none;
+
+        margin-inline: 0;
 
     }
 

@@ -175,13 +175,14 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         height: var(--top-title-h, var(--press-area, 44px));
         padding: 0;
         translate: none;
-        z-index: 4;
-        white-space: nowrap;
+    }
+
+    [data-top-back] {
+        padding-top: var(--gap-12) !important;
     }
 
     [data-top-back] {
         position: relative;
-        padding-top: var(--gap-12) !important;
     }
 
     /* (A card's head as the title (a card the app makes, with no caption): its number and name move past the arrow, the line under them stays.) */
@@ -218,7 +219,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     [data-top-back] .section-tile-dialog-foot .section-tile-back,
     body:has(.layer-top-back) .conversation-card > .page-top-back,
-    /* (The page's own Back under an open layer: held sideways it stood over the layer's fields -- the Strategic Period's End, 2026-12-02.) */
     body:has(.layer-top-back) .interview-header-back {
         display: none;
     }
@@ -283,12 +283,9 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    card's title band from its top to the end of the title, from one side to the other.) */
 @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
-    :root .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
+    .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
 
         margin-inline: calc(-1 * var(--gap-12));
-        padding: 0 var(--gap-12) var(--gap-12);
-
-        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
 
     }
 
@@ -605,6 +602,34 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         padding-bottom: var(--gap-12);
 
         border-bottom: 1px solid var(--band-divider);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .back-button.layer-top-back {
+        /* (Its box as wide as its drawn arrow, as the page's Back: the arrow is never cut at the box's edge.) */
+        white-space: nowrap;
+    }
+
+        body .back-button.back-button.back-button.layer-top-back {
+        /* (Its box as wide as its drawn arrow, as the page's Back: the arrow is never cut at the box's edge.) */
+        z-index: 4;
+    }
+
+    }
+
+    @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+        .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
 
     }
 

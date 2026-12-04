@@ -667,18 +667,20 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
     .bullet-rails {
+        /* (Above the home indicator, clear of a landscape notch: the band's safe areas, as the footer's (workspace.css).) */
+
+        padding-inline: calc(var(--gap-12) + env(safe-area-inset-left, 0px)) calc(var(--gap-12) + env(safe-area-inset-right, 0px));
+
+    }
+
+    .bullet-rails {
 
         top: auto;
         /* (Above the home indicator, clear of a landscape notch: the band's safe areas, as the footer's (workspace.css).) */
         bottom: env(safe-area-inset-bottom, 0px);
         height: 64px;
 
-        z-index: 31;
-
-        padding-inline: calc(var(--gap-12) + env(safe-area-inset-left, 0px)) calc(var(--gap-12) + env(safe-area-inset-right, 0px));
-
         flex-direction: row;
-        align-items: center;
 
     }
 
@@ -686,19 +688,12 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     :root:root .bullet-rail.bullet-rail-left,
     :root:root .bullet-rail.bullet-rail-right {
 
-        position: static;
-
         flex-direction: row;
+
+    }
+    .bullet-rail.bullet-rail-left,
+    .bullet-rail.bullet-rail-right {
         align-items: center;
-        gap: var(--gap-12);
-
-        width: auto;
-        margin: 0;
-        padding: 0;
-
-        background: none;
-        border: 0;
-        box-shadow: none;
 
     }
 
@@ -723,11 +718,17 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     .bullet-rail-head > .page-arrow,
     .bullet-rail-left .bullet-rail-head > .page-arrow,
     .bullet-rail-right .bullet-rail-head > .page-arrow {
-
-        position: relative;
         top: auto;
         left: auto;
         right: auto;
+
+    }
+
+    .bullet-rail-head > .page-arrow,
+    .bullet-rail-left .bullet-rail-head > .page-arrow,
+    .bullet-rail-right .bullet-rail-head > .page-arrow {
+
+        position: relative;
 
         margin: 0;
 
@@ -754,12 +755,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         flex: 1 1 auto;
 
         justify-content: space-evenly;
-
-    }
-
-    .bullet-rail-right .bullet-rail-list {
-
-        display: none;
 
     }
 
@@ -806,10 +801,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
 
     .bullet-rail[data-across] .bullet-rail-list {
-
-        flex-direction: row;
-        align-items: center;
-        gap: var(--rail-dot-gap);
         padding: var(--rail-dot-overhang);
 
     }
@@ -835,8 +826,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
         background: none;
 
-        border-color: transparent;
-
         box-shadow: none;
 
     }
@@ -850,13 +839,8 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 @media (max-width: 600px) and (orientation: portrait) {
 
     :root:root .bullet-rails .bullet-rail-head {
-
-        position: absolute;
         top: 0;
         bottom: 0;
-
-        display: flex;
-        align-items: center;
 
     }
 
@@ -1321,6 +1305,83 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
 
         margin-inline: -13px;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .bullet-rails {
+        /* (Above the home indicator, clear of a landscape notch: the band's safe areas, as the footer's (workspace.css).) */
+
+        z-index: 31;
+        align-items: center;
+
+    }
+
+        .bullet-rail.bullet-rail-left,
+    .bullet-rail.bullet-rail-right {
+
+        position: static;
+        gap: var(--gap-12);
+        margin: 0;
+
+        background: none;
+        border: 0;
+        box-shadow: none;
+
+    }
+
+        .bullet-rail.bullet-rail-left,
+    .bullet-rail.bullet-rail-right {
+
+        width: auto;
+        padding: 0;
+
+    }
+
+        .bullet-rail-right .bullet-rail-list {
+
+        display: none;
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .bullet-rail[data-across] .bullet-rail-list {
+
+        flex-direction: row;
+        align-items: center;
+        gap: var(--rail-dot-gap);
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) :is(.workspace-footer, .bullet-rails) {
+
+        border-color: transparent;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .bullet-rails .bullet-rail-head {
+
+        position: absolute;
+
+        display: flex;
+        align-items: center;
 
     }
 

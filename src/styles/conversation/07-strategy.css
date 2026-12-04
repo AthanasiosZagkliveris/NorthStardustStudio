@@ -688,7 +688,7 @@
    OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root .strategy-theme-dialog > .strategy-goal-card {
+    .strategy-theme-dialog > .strategy-goal-card {
 
         margin-right: 0;
 
@@ -702,15 +702,11 @@
 
     :root .strategy-theme-dialog .strategy-box-head {
 
-        flex-wrap: wrap;
-
         row-gap: var(--gap-8);
 
     }
 
     :root .strategy-theme-dialog .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        order: 2;
 
         flex: 1 0 100%;
 
@@ -731,6 +727,9 @@
     :root .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
 
         flex-basis: calc(100% - var(--x-reserve, 56px) + 12px);
+
+    }
+    .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
         margin-right: calc(var(--x-reserve, 56px) - 12px);
 
     }
@@ -738,6 +737,10 @@
     :root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
 
         flex-basis: calc(100% - 32px);
+
+    }
+
+    .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
         margin-right: 32px;
 
     }
@@ -759,7 +762,6 @@
         border-radius: 0 !important;
 
         background: transparent !important;
-        box-shadow: none !important;
 
     }
 
@@ -771,41 +773,24 @@
 
     :root:root .strategy-theme-dialog .strategy-box-body {
 
-        width: auto;
-
         padding-inline: 0 !important;
 
     }
 
     :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane {
 
-        position: static;
-
-        width: auto;
-        height: auto;
-
         margin-top: var(--gap-12) !important;
-
-        pointer-events: auto;
 
     }
 
     :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
-
-        order: 1;
-
-        display: flex;
         flex: 1 1 auto;
         flex-direction: row;
         align-items: center;
         /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
            supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
-        justify-content: space-evenly;
         /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
-        align-self: center;
         gap: var(--gap-12);
-
-        margin: 0 calc(24px - var(--gap-12));
 
     }
 
@@ -817,12 +802,8 @@
 
     /* (An objective's Start and End, and its Responsible, on the card's label column: the label at the left, the cell from the controls' x; the list to the
        card's right edge.) */
-    :root:root .strategy-theme-dialog .strategy-objective-when > .month-picker {
-
-        display: grid;
-        grid-template-columns: var(--card-label-col, 112px) max-content;
+    .strategy-theme-dialog .strategy-objective-when > .month-picker {
         align-items: center;
-        column-gap: var(--side-label-gap, 12px);
 
     }
 
@@ -837,13 +818,7 @@
 
     :root:root .strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
 
-        grid-column: 2;
-        grid-row: 1;
-
-        justify-self: stretch;
-
         width: auto;
-        max-width: none;
 
     }
 
@@ -1066,6 +1041,87 @@
 
         /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
         padding-left: var(--gap-12);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .strategy-theme-dialog .strategy-box-head {
+
+        flex-wrap: wrap;
+
+    }
+
+        .strategy-theme-dialog .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        order: 2;
+
+    }
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
+        box-shadow: none;
+
+    }
+
+        .strategy-theme-dialog .strategy-box-body {
+
+        width: auto;
+
+    }
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        pointer-events: auto;
+
+    }
+
+        .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
+
+        order: 1;
+
+        display: flex;
+        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
+           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
+        /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
+        align-self: center;
+
+        margin: 0 calc(24px - var(--gap-12));
+
+    }
+
+        .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list {
+        /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
+           supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
+        justify-content: space-evenly;
+        /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
+
+    }
+
+        .strategy-theme-dialog .strategy-objective-when > .month-picker {
+
+        display: grid;
+        grid-template-columns: var(--card-label-col, 112px) max-content;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+        .strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: stretch;
+        max-width: none;
 
     }
 

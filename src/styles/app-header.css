@@ -342,10 +342,7 @@ body:has(.section-tile-overlay) .app-header {
     :root .bullet-rails {
 
         background: none;
-        border: 0;
         box-shadow: none;
-
-        pointer-events: none;
 
     }
 
@@ -353,12 +350,6 @@ body:has(.section-tile-overlay) .app-header {
     .bullet-rails .page-arrow {
 
         pointer-events: auto;
-
-    }
-
-    .bullet-rails .bullet-rail-list {
-
-        visibility: hidden;
 
     }
 
@@ -404,32 +395,21 @@ body:has(.section-tile-overlay) .app-header {
     }
 
     .interview-header {
-
-        position: fixed;
         top: 0;
         /* (THE TITLE IN THE HEADER'S MIDDLE (owner, 2026-11-25 19:47 UTC+2: "I have said the titles in the middle"): its box as far from both edges -- the
            wider of what stands at its left (the logo and 12px; on a phone in landscape the Back too, --header-back-room) and at its right (the buttons) --, the
            symbol and the words centred in it.) */
         /* (At the left the logo, the TILES word (about 70px) and 12px, and on a phone in landscape the Back; at the right the saved signal, the Menu and the
            Workbook with their gaps, 146px, and 12px.) */
-        --header-title-inset: max(calc(max(28px, env(safe-area-inset-left, 0px)) + 44px + var(--gap-12) + 70px + var(--gap-12) + var(--header-back-room, 0px)), calc(146px + var(--header-mark-room, 0px) + var(--gap-12) + max(28px, env(safe-area-inset-right, 0px))));
         left: var(--header-title-inset);
         right: var(--header-title-inset);
-
-        z-index: 41;
-
-
-        height: var(--app-header-height);
         margin: 0;
         padding: 0;
 
         display: flex;
-        align-items: center;
         justify-content: center;
 
         background: none;
-
-        pointer-events: none;
 
     }
 
@@ -795,6 +775,51 @@ body:has(.app-brand-mark-end[data-square]) {
         clip-path: inset(50%);
 
         white-space: nowrap;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .workspace-footer,
+    .bullet-rails {
+        border: 0;
+
+        pointer-events: none;
+
+    }
+
+        .bullet-rails .bullet-rail-list {
+
+        visibility: hidden;
+
+    }
+
+    }
+
+    @media (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse) {
+
+        .interview-header {
+
+        position: fixed;
+        /* (THE TITLE IN THE HEADER'S MIDDLE (owner, 2026-11-25 19:47 UTC+2: "I have said the titles in the middle"): its box as far from both edges -- the
+           wider of what stands at its left (the logo and 12px; on a phone in landscape the Back too, --header-back-room) and at its right (the buttons) --, the
+           symbol and the words centred in it.) */
+        /* (At the left the logo, the TILES word (about 70px) and 12px, and on a phone in landscape the Back; at the right the saved signal, the Menu and the
+           Workbook with their gaps, 146px, and 12px.) */
+        --header-title-inset: max(calc(max(28px, env(safe-area-inset-left, 0px)) + 44px + var(--gap-12) + 70px + var(--gap-12) + var(--header-back-room, 0px)), calc(146px + var(--header-mark-room, 0px) + var(--gap-12) + max(28px, env(safe-area-inset-right, 0px))));
+
+        z-index: 41;
+
+
+        height: var(--app-header-height);
+        align-items: center;
+
+        pointer-events: none;
 
     }
 
