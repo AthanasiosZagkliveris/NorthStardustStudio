@@ -7,7 +7,7 @@
 @import "./conversation/03-profiles-and-export.css" layer(app); /* 603 lines */
 @import "./conversation/04-process-library.css" layer(app); /* 666 lines */
 @import "./conversation/05-operations-log-roles.css" layer(app); /* 662 lines */
-@import "./conversation/06-brand.css" layer(app); /* 1101 lines */
+@import "./conversation/06-brand.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./conversation/07-strategy.css" layer(app); /* 978 lines */
 @import "./conversation/08-strategy-roadmap.css" layer(app); /* 1332 lines */
 @import "./conversation/09-brand-style-cards.css" layer(app); /* 606 lines */
