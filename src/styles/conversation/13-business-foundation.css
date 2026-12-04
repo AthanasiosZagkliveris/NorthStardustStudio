@@ -1652,12 +1652,6 @@
    on an upright phone's dialog, their two bands one tinted band across, the divider between them, as on a wider screen; their lines are short words.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
     :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
 
         padding-right: var(--space-cell);
@@ -1761,42 +1755,10 @@
 
     }
 
-    .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
-
-        margin-top: 0;
-
-    }
-
     .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
 
         margin-top: 0;
         padding-top: 0;
-
-    }
-
-    .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
-
-        border-top: 4px double var(--line-rule);
-
-        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
-           UTC+2, round 23: "Where is the double line").) */
-        background-clip: padding-box;
-
-    }
-
-    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
-       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
-    :root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
-
-        grid-auto-rows: auto;
-
-        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
-           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
-        row-gap: 0;
-
-        /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
-           MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
-        align-content: start;
 
     }
 
@@ -1878,6 +1840,52 @@
         [data-top-back]:has(.purpose-pair) > .section-tile-dialog-name[data-top-title] + .section-tile-dialog-body {
 
         margin-top: calc(-1 * var(--gap-12) - 6px);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+        .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
+
+        margin-top: 0;
+
+    }
+
+        .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
+
+        border-top: 4px double var(--line-rule);
+
+        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
+           UTC+2, round 23: "Where is the double line").) */
+        background-clip: padding-box;
+
+    }
+
+    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
+       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
+
+        .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
+
+        grid-auto-rows: auto;
+
+        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
+           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
+        row-gap: 0;
+
+        /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
+           MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
+        align-content: start;
 
     }
 

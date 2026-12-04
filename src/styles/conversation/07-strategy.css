@@ -694,14 +694,6 @@
 
     }
 
-    /* (The Back's arrow on the head's first row, beside the kind's word.) */
-    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
-
-        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
-        padding-left: var(--gap-12);
-
-    }
-
     :root body [data-top-back]:has(.strategy-theme-dialog .strategy-box-head[data-top-title]) > .back-button.back-button.back-button.layer-top-back {
 
         height: var(--card-cell-height, 44px);
@@ -1058,6 +1050,22 @@
         .strategy-theme-dialog .strategy-theme-fields:has(> .strategy-box-head[data-top-title]) {
 
         display: contents;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The Back's arrow on the head's first row, beside the kind's word.) */
+
+        body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
+
+        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
+        padding-left: var(--gap-12);
 
     }
 

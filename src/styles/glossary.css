@@ -585,14 +585,6 @@
    rail's bullets, as on a System page: bullet-rail.css.) */
 @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
 
-    /* (Back 16px from the window's edge, so its word stands beside the full-length panel (owner, 2026-11-26: "The BACK word maybe could fit", option A).) */
-    :root body .workbook .workspace-footer .back-button.back-button {
-
-        left: 16px;
-        translate: none;
-
-    }
-
     .workbook .glossary-page[data-tiles-page] > .workbook-panel {
 
         margin-inline: var(--rail-inset);
@@ -628,21 +620,6 @@
    the open page's name (the heading keeps "Handbook" or "Workbook" for a screen reader) and the page's buttons (Workbook.tsx); the panel has no heading row and no
    frame, its text on the page's ground. Sideways and on larger screens nothing changes. */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    .workbook .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
-
-        display: none;
-
-    }
-
-    .workbook .interview-header .interview-header-tab-name {
-
-        display: inline;
-
-        overflow: hidden;
-        text-overflow: ellipsis;
-
-    }
 
     .workbook .interview-header-title-row > h1 {
 
@@ -986,6 +963,41 @@
     .workbook .glossary-page > .interview-header .interview-divider {
 
         display: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+    /* (Back 16px from the window's edge, so its word stands beside the full-length panel (owner, 2026-11-26: "The BACK word maybe could fit", option A).) */
+
+        .workbook .workspace-footer .back-button {
+
+        left: 16px;
+        translate: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .workbook .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
+
+        display: none;
+
+    }
+
+        .workbook .interview-header .interview-header-tab-name {
+
+        display: inline;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
 
     }
 

@@ -200,24 +200,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] {
-
-        margin-inline: calc(-1 * var(--gap-12));
-        padding: 0 var(--gap-12) var(--gap-12);
-
-        border-bottom: 1px solid var(--band-divider);
-
-    }
-
-    :root body [data-top-back] [data-top-title]:not(.strategy-box-head) {
-        padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
-        margin-left: 0;
-        text-align: left;
-        justify-content: flex-start;
-        justify-self: start;
-        align-self: flex-start;
-    }
-
     /* (ONE TITLE SIZE FOR EVERY TOP (owner, 2026-12-01 18:59 UTC+2, round 23: "Check the top part of each card to have equal size"): a layer's title -- a
        dialog's heading or own name, a floating card's caption, a card's head -- is the page title's size (--font-h2), so a card's top row stands as tall as the
        page's.) */
@@ -231,20 +213,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
            title the titles' ink and the bold 0.05em; every layer's title now takes the titles' ink and the bold tracking, as the page's title does.) */
         color: var(--title-ink, var(--text-default));
         letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
-
-    }
-
-    /* (A LINE UNDER THE TITLE (owner, 2026-11-29 16:47 UTC+2, phone round 11: "Place a dividing line under the card's title"): the title's row, Back and all,
-       ends with the band divider from one side of the screen to the other, 12px under the title and 12px over what follows -- a dialog's heading, a floating card's
-       caption, a dialog's own name, the Inventory's bar and a Theme's head.) */
-    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
-    :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title] {
-
-        margin-inline: calc(-1 * var(--gap-12));
-        padding-inline: var(--gap-12);
-        padding-bottom: var(--gap-12);
-
-        border-bottom: 1px solid var(--band-divider);
 
     }
 
@@ -598,6 +566,45 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         background-position: 0 0;
         background-size: 100% calc(var(--card-padding) + var(--card-cell-height) + var(--space-field));
         background-repeat: no-repeat;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding: 0 var(--gap-12) var(--gap-12);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+        [data-top-back] [data-top-title]:not(.strategy-box-head) {
+        padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
+        margin-left: 0;
+        text-align: left;
+        justify-content: flex-start;
+        justify-self: start;
+        align-self: flex-start;
+    }
+
+    /* (A LINE UNDER THE TITLE (owner, 2026-11-29 16:47 UTC+2, phone round 11: "Place a dividing line under the card's title"): the title's row, Back and all,
+       ends with the band divider from one side of the screen to the other, 12px under the title and 12px over what follows -- a dialog's heading, a floating card's
+       caption, a dialog's own name, the Inventory's bar and a Theme's head.) */
+
+        body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title] {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding-inline: var(--gap-12);
+        padding-bottom: var(--gap-12);
+
+        border-bottom: 1px solid var(--band-divider);
 
     }
 

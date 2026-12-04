@@ -320,12 +320,6 @@ body:has(.section-tile-overlay) .app-header {
 
     }
 
-    .app-header .header-tool {
-
-        margin-left: 4px;
-
-    }
-
 }
 
 /* THE BUTTONS AT THE RIGHT END ON A PHONE TOO (owner, 2026-11-22 20:46 UTC+2: "The header button at the right side!"): the Organisation's name, which takes the push
@@ -445,41 +439,12 @@ body:has(.section-tile-overlay) .app-header {
 
     }
 
-    .interview-header .interview-divider {
-
-        display: none;
-
-    }
-
     /* (THE SYSTEM'S SYMBOL, NOT ITS NAME (owner, 2026-11-25: "When the Page title is placed on the Header, do not place the System's Title. Its Icon is
        enough"): the page's own name beside the symbol, the System's name in the symbol's tooltip (InterviewHeader).) */
     .interview-header h1:has(.interview-header-page-title) .interview-header-system,
     .interview-header .interview-header-dash {
 
         display: none;
-
-    }
-
-    .interview-header .interview-header-tab-name {
-
-        display: inline;
-
-    }
-
-    /* (The tab's name stands in the header, so the panel's own heading is not drawn (owner, 2026-11-26: "The App guide is written on the header, so here could be
-       hidden"); it is still read, and the panel's tools keep their place at its right.) */
-    .workbook-head > .business-engagement-section-head {
-
-        position: absolute;
-
-        width: 1px;
-        height: 1px;
-
-        overflow: hidden;
-
-        clip-path: inset(50%);
-
-        white-space: nowrap;
 
     }
 
@@ -783,6 +748,53 @@ body:has(.app-brand-mark-end[data-square]) {
         overflow: hidden;
 
         clip-path: inset(50%);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .app-header .header-tool {
+
+        margin-left: 4px;
+
+    }
+
+    }
+
+    @media (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse) {
+
+        .interview-header .interview-divider {
+
+        display: none;
+
+    }
+
+        .interview-header .interview-header-tab-name {
+
+        display: inline;
+
+    }
+
+    /* (The tab's name stands in the header, so the panel's own heading is not drawn (owner, 2026-11-26: "The App guide is written on the header, so here could be
+       hidden"); it is still read, and the panel's tools keep their place at its right.) */
+
+        .workbook-head > .business-engagement-section-head {
+
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+        white-space: nowrap;
 
     }
 

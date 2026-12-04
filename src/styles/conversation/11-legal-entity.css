@@ -1670,12 +1670,6 @@
 
     }
 
-    .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before{
-
-        display:none;
-
-    }
-
     .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
 
         padding-left:0;
@@ -2037,6 +2031,19 @@
         .legal-entity-founders > .legal-entity-founder-row:nth-of-type(odd) {
 
         background: var(--tint-row-band);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before {
+
+        display:none;
 
     }
 

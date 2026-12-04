@@ -81,37 +81,11 @@
 
 @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px){
 
-    .conversation-card .answer-columns.business-capability{
-
-        flex:1 1 auto;
-
-        min-height:0;
-
-        grid-template-rows:auto;
-
-    }
-
     .answer-columns.business-capability > .business-foundation-card{
 
         max-height:none;
 
         min-height:0;
-
-    }
-
-    /* The card's own scroll: its padding and negative margin give the tiles' hover
-       glow (4px) and focus ring room inside the clip; the top edge is the clip line,
-       under the title row. */
-    .answer-columns.business-capability > .business-foundation-card > .card-scroll{
-
-        flex:1 1 auto;
-
-        min-height:0;
-
-        margin:-6px;
-        padding:6px;
-
-        overflow:visible;
 
     }
 
@@ -672,6 +646,40 @@
         .conversation-page:has(.answer-columns.business-capability) .conversation-card {
 
         min-height:100%;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .conversation-card .answer-columns.business-capability {
+
+        flex:1 1 auto;
+
+        min-height:0;
+
+        grid-template-rows:auto;
+
+    }
+
+    /* The card's own scroll: its padding and negative margin give the tiles' hover
+       glow (4px) and focus ring room inside the clip; the top edge is the clip line,
+       under the title row. */
+
+        .answer-columns.business-capability > .business-foundation-card > .card-scroll {
+
+        flex:1 1 auto;
+
+        min-height:0;
+
+        margin:-6px;
+        padding:6px;
+
+        overflow:visible;
 
     }
 
