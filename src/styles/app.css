@@ -40,7 +40,7 @@
 @import "./radio-choice.css" layer(app);
 @import "./section-tiles.css" layer(app);
 @import "./capability-overview.css" layer(app);
-@import "./notepad.css" layer(app);
+@import "./notepad.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./organization-calendar.css" layer(app);
 @import "./system-confirmation.css" layer(app);
 @import "./status-shape.css" layer(app);

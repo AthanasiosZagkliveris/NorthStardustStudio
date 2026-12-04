@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    The Notepad (Notepad.tsx): the header's Notes button, the panel
    on the right, the links as chips, and picking a field; and the
@@ -653,6 +655,7 @@ html.notepad-picking [data-pick-hover] {
 
 }
 
+}
 @layer screen {
 
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
