@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 const root = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, root), "utf8");
 const LIST = "src/styles/stylesheets.ts";
+const ORDER = "src/styles/app.css";
 const DEV_ONLY = "src/styles/library.css";
 
 function filesUnder(folder: string, pattern: RegExp): string[] {
@@ -30,6 +31,8 @@ function resolve(from: string, spec: string): string {
 }
 
 const sheetImports = (file: string): string[] => [...read(file).matchAll(/^import ["']([^"']+\.css)["'];/gm)].map(match => match[1]);
+/** The sheets app.css brings in, in their order (each in the layer `app`). */
+const layered = (): string[] => [...read(ORDER).matchAll(/^@import ["']([^"']+\.css)["'] layer\(app\);/gm)].map(match => match[1]);
 
 describe("the stylesheets' one order", () => {
     it("is imported first by main.tsx, and main.tsx imports no stylesheet of its own", () => {
@@ -48,7 +51,7 @@ describe("the stylesheets' one order", () => {
     });
 
     it("holds every stylesheet, itself or through one that brings it in", () => {
-        const listed = sheetImports(LIST).filter(spec => spec.startsWith(".")).map(spec => resolve(LIST, spec));
+        const listed = layered().filter(spec => spec.startsWith(".")).map(spec => resolve(ORDER, spec));
         const reached = new Set<string>();
         const visit = (sheet: string): void => {
             if (reached.has(sheet)) return;
@@ -58,7 +61,15 @@ describe("the stylesheets' one order", () => {
             }
         };
         listed.forEach(visit);
-        const left = filesUnder("src", /\.css$/).filter(sheet => !reached.has(sheet) && sheet !== DEV_ONLY);
+        const left = filesUnder("src", /\.css$/).filter(sheet => !reached.has(sheet) && sheet !== DEV_ONLY && sheet !== ORDER);
         expect(left).toEqual([]);
+    });
+
+    it("brings every sheet into the cascade layer app, the layers declared once before any rule (Research 20, step 3)", () => {
+        expect(sheetImports(LIST)).toEqual(["./app.css"]);
+        const text = read(ORDER).replace(/\/\*[\s\S]*?\*\//g, "").trim().split("\n").filter(Boolean);
+        expect(text[0]).toBe("@layer app, screen;");
+        expect(text.slice(1).filter(line => !/^@import ["'][^"']+\.css["'] layer\(app\);$/.test(line))).toEqual([]);
+        expect(read(DEV_ONLY)).toMatch(/^@layer app \{/m);
     });
 });

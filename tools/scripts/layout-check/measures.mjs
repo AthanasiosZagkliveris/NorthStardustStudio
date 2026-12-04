@@ -1364,7 +1364,9 @@ function measureScrollMarker() {
     const marker = document.querySelector(".phone-scroll-marker");
     // (What scrolls in the topmost layer -- a dialog's body, a floated card's -- the tallest box of it that scrolls on its own; with no layer, the page.)
     const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(shown).pop();
-    const body = layer ? [layer, ...layer.querySelectorAll("*")].filter(node => node.clientHeight > 200 && node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)).sort((a, b) => b.clientHeight - a.clientHeight)[0] : undefined;
+    const tallest = nodes => nodes.filter(node => node.clientHeight > 200 && node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)).sort((a, b) => b.clientHeight - a.clientHeight)[0];
+    // (With no layer, a page that keeps its text in a body of its own -- the Workbook's -- scrolls in that body.)
+    const body = layer ? tallest([layer, ...layer.querySelectorAll("*")]) : tallest([...document.querySelectorAll(".section-tile-dialog-body")]);
     // (Under a layer the page waits: a layer with nothing that scrolls fits.)
     const scroller = body ?? layer ?? document.scrollingElement;
     const long = scroller.scrollHeight > scroller.clientHeight * 1.2;
