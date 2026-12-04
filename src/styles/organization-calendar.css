@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Organization navigation rail -- a slide-in panel docked to the
    left edge of the window (see OrganizationCalendarPanel.tsx),
@@ -728,10 +730,11 @@
    `<input type="time">` too, since the input carries no class of its
    own to opt back out. Notes got a shared, reusable `.notes-field`
    class to hang its own override on; the time input has no such
-   class, so this overrides it directly by its parent + type instead. */
+   class, so this overrides it directly by its parent + type instead (its element type outweighs `.org-calendar-panel .interview-input`, so no
+   `!important`: Research 20, step 3). */
 .org-calendar-task-annotation-time input[type="time"]{
 
-    font-weight:400 !important;
+    font-weight:400;
 
 }
 
@@ -1327,17 +1330,25 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
 /* (ON A PHONE, THE WHOLE WIDTH, as the Notes panel (notepad.css; owner, 2026-11-27 14:27 UTC+2, the Calendar on a phone): it kept 32px of the page beside it, the
    Landing's arrows showing in the strip.) */
-@media (max-width: 600px){
 
-    .org-calendar-panel.org-calendar-side{
+}
+@layer screen {
 
-        width:100vw;
+    @media (max-width: 600px){
 
-        border-right:0;
+        .org-calendar-panel.org-calendar-side{
+
+            width:100vw;
+
+            border-right:0;
+
+        }
 
     }
 
 }
+
+@layer app {
 
 @keyframes org-calendar-slide-in{
 
@@ -1502,45 +1513,51 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
 /* (THE MONTH ON THE FILTER'S ROW ON A PHONE (owner, 2026-11-29 16:57 UTC+2, phone round 11: "Hide this information, and move there the month with its arrows"):
    the filter's summary is not written; the month and its arrows stand on its row, the filter at the row's right end.) */
-@media (max-width: 600px) and (orientation: portrait) {
 
-    :root .org-calendar-content-main {
+}
+@layer screen {
 
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        align-content: start;
-        column-gap: var(--gap-12);
+    @media (max-width: 600px) and (orientation: portrait) {
 
-    }
+        .org-calendar-content-main {
 
-    :root .org-calendar-content-main > * {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            align-content: start;
+            column-gap: var(--gap-12);
 
-        grid-column: 1 / -1;
+        }
 
-    }
+        .org-calendar-content-main > * {
 
-    :root .org-calendar-content-main > .org-calendar-funnel {
+            grid-column: 1 / -1;
 
-        grid-column: 2;
-        grid-row: 1;
+        }
 
-        align-self: center;
+        .org-calendar-content-main > .org-calendar-funnel {
 
-        margin: 0;
+            grid-column: 2;
+            grid-row: 1;
 
-    }
+            align-self: center;
 
-    :root .org-calendar-content-main > .org-calendar-month-nav {
-        grid-row: 1;
+            margin: 0;
 
-        margin: 0;
+        }
 
-    }
+        .org-calendar-content-main > .org-calendar-month-nav {
+            grid-row: 1;
 
-    :root .org-calendar-content-main .org-calendar-funnel-summary {
+            margin: 0;
 
-        display: none;
+        }
+
+        .org-calendar-content-main .org-calendar-funnel-summary {
+
+            display: none;
+
+        }
 
     }
 
@@ -1550,47 +1567,51 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
    the filter button, where the folded arrow is now"; "Fix the filter drop down card"; "Place the month in the centre"): the arrow that folds the Calendar at
    the head's left, the title in the middle, the funnel at the head's right on the title's line; the month and its arrows centred on the calendar's width; the
    funnel's card opens under the funnel, as wide as the screen leaves (16px each side), its words on their lines.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@layer screen {
 
-    :root .org-calendar-side > .notepad-head > .notepad-title {
+    @media (max-width: 600px) and (orientation: portrait) {
 
-        grid-column: 2;
-        grid-row: 1;
+        .org-calendar-side > .notepad-head > .notepad-title {
 
-    }
+            grid-column: 2;
+            grid-row: 1;
 
-    :root .org-calendar-side > .notepad-head > .notepad-close {
+        }
 
-        grid-column: 1;
-        grid-row: 1;
+        .org-calendar-side > .notepad-head > .notepad-close {
 
-        justify-self: start;
+            grid-column: 1;
+            grid-row: 1;
 
-    }
+            justify-self: start;
 
-    :root .org-calendar-content-main > .org-calendar-funnel {
+        }
 
-        position: absolute;
-        top: calc(16px + var(--press-area, 44px) / 2 - 16px);
-        right: 16px;
-        z-index: 30;
+        .org-calendar-content-main > .org-calendar-funnel {
 
-    }
+            position: absolute;
+            top: calc(16px + var(--press-area, 44px) / 2 - 16px);
+            right: 16px;
+            z-index: 30;
 
-    :root .org-calendar-content-main > .org-calendar-month-nav {
+        }
 
-        grid-column: 1 / -1;
+        .org-calendar-content-main > .org-calendar-month-nav {
 
-        justify-content: center;
+            grid-column: 1 / -1;
 
-    }
+            justify-content: center;
 
-    :root .org-calendar-content-main .org-calendar-funnel-panel {
+        }
 
-        left: auto;
-        right: 0;
+        .org-calendar-content-main .org-calendar-funnel-panel {
 
-        width: calc(100vw - 32px);
+            left: auto;
+            right: 0;
+
+            width: calc(100vw - 32px);
+
+        }
 
     }
 
@@ -1599,17 +1620,21 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 /* (ONE CALENDAR ON AN UPRIGHT PHONE (owner, 2026-11-30 07:13 UTC+2, phone round 13: "Check The calendar's lay out to be the same"): the Calendar opened over a
    System's page and "Your Calendar" over the Organisations are drawn alike -- the head at its own height (the page's title rule, which it meets on a wide
    screen, is under it here), and nothing of the page over it: the page's footer band, its rail of dots and its scroll marker wait while it is open.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@layer screen {
 
-    :root .org-calendar-side > .notepad-head {
+    @media (max-width: 600px) and (orientation: portrait) {
 
-        height: auto !important;
+        .org-calendar-side > .notepad-head {
 
-    }
+            height: auto !important; /* over an inline style: useRuleLevel sets the head's height on a wide screen */
 
-    body:has(.org-calendar-side) :is(.workspace-footer, .phone-scroll-marker, .bullet-rails) {
+        }
 
-        display: none;
+        body:has(.org-calendar-side) :is(.workspace-footer, .phone-scroll-marker, .bullet-rails) {
+
+            display: none;
+
+        }
 
     }
 
