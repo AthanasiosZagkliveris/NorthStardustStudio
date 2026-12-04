@@ -657,13 +657,13 @@ export async function calendarCard(page) {
     return found;
 }
 
-/** A control meant for a phone is drawn on a phone only (AI 9 s4, round 16): Settings' top Back shows on an upright phone and nowhere else. */
+/** A control meant for a phone is drawn on a phone only (AI 9 s4, round 16): Settings' top Back shows on a phone, upright or sideways (round 11 and 17), and nowhere else. */
 export async function settingsPhoneBack(page, ctx) {
     await page.goto(ctx.base + "/settings");
     await page.waitForTimeout(1200);
     const state = await page.evaluate(() => {
         const back = document.querySelector(".settings-page .settings-top-back");
-        return { phone: matchMedia("(max-width: 600px) and (orientation: portrait)").matches, shown: !!back && back.getClientRects().length > 0 && getComputedStyle(back).visibility !== "hidden", exists: !!back };
+        return { phone: matchMedia("(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)").matches, shown: !!back && back.getClientRects().length > 0 && getComputedStyle(back).visibility !== "hidden", exists: !!back };
     });
     if (!state.exists && !state.phone) {
         return [];
