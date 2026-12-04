@@ -777,22 +777,15 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-        .conversation-card > .interview-header .interview-divider {
+    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
+
+        .conversation-card > .interview-header::before {
 
         display: none;
 
     }
 
-    }
-}
-
-@layer screen {
-
-    @media (max-width: 600px) and (orientation: portrait) {
-
-    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
-
-        .conversation-card > .interview-header::before {
+        .conversation-card > .interview-header .interview-divider {
 
         display: none;
 

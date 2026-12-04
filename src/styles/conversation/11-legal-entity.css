@@ -2029,19 +2029,6 @@
 
 @layer screen {
 
-    @media (max-width: 600px) {
-
-        .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before {
-
-        display:none;
-
-    }
-
-    }
-}
-
-@layer screen {
-
     @media (max-width: 900px) {
 
     /* (THE DIVIDER GOES WITH THE SECOND COLUMN (owner, 2026-11-28 19:13 UTC+2, phone round 6, point 1: a line ran down the middle of the Philosophy and Manifesto
@@ -2050,6 +2037,16 @@
 
         .legal-entity-grid.legal-entity-grid-organization::before,
     .legal-entity-grid-organization.legal-entity-audience::before {
+
+        display:none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before {
 
         display:none;
 

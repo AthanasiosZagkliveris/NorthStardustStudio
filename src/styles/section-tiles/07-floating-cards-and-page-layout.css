@@ -2432,6 +2432,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (A date cell keeps its whole date: "03/30/2025" was cut in an End date's narrower cell.) */
+    :root .floating-card-host .date-cell {
+
+        min-width: var(--control-date);
+
+    }
+
 }
 
 /* (A FOUNDER'S PAIRS ON A PHONE (point 11, "fields intersect"): a label longer than its half of the card -- "Working Hours (i)" beside "Delivery Hours (i)" on a 360px
@@ -3352,9 +3359,47 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
+        .conversation-card .business-foundation-input:has(.section-tiles-quad)::before,
+    .conversation-card .segment-chapter::before,
+    .capability-tiles > .capability-systems-frame::before {
+
+        content: "";
+
+        position: absolute;
+        inset: -1px -100vmax;
+        z-index: -1;
+
+        background: inherit;
+
+        pointer-events: none;
+
+    }
+
         .conversation-card .answer-columns:has(.section-tiles-quad) {
 
         row-gap: 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+    /* (Drawn by a layer under the row, not a clip: the clip that held a spread shadow to the row's height also cut what drops from it -- the Workbook's panel, the
+       Review's filter -- owner, 2026-11-27 19:09 UTC+2, "the filter card hidden under the title row".) */
+
+        .interview-header::before {
+
+        content: "";
+
+        position: absolute;
+        /* (Out to the window's sides: the page's 16px gutters, never wider -- a wider layer widened the page and pushed the fixed header's buttons and band away.) */
+        inset: 0 calc(-1 * var(--rail-gutter, 16px));
+        z-index: -1;
+
+        background: var(--phone-ground-top, var(--bg-page));
+
+        pointer-events: none;
 
     }
 
@@ -3366,6 +3411,19 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
         justify-content: center;
+
+    }
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad)::before {
+
+        inset: -100vmax;
+
+    }
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad) ~ .business-foundation-input:has(.section-tiles-quad)::before,
+    .conversation-card .field-page:has(.section-tiles-quad) ~ .field-page > .answer-columns > .business-foundation-input:has(.section-tiles-quad)::before {
+
+        left: 0;
 
     }
 
@@ -3446,11 +3504,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A date cell keeps its whole date: "03/30/2025" was cut in an End date's narrower cell.) */
+    /* (A dialog's layer too (point 5: the Organisation's SIC and Notes ended over a white band above the footer).) */
 
-        .floating-card-host .date-cell {
+        .section-tile-overlay[data-reserve]::after {
 
-        min-width: var(--control-date);
+        display: none;
 
     }
 
@@ -3470,96 +3528,22 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .section-tile-overlay[data-reserve]::after {
+
+        display: none;
+
+    }
+
+    }
+
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
         .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
         align-items: center;
         justify-content: flex-start;
-
-    }
-
-    }
-}
-
-@layer screen {
-
-    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-        .conversation-card .business-foundation-input:has(.section-tiles-quad)::before,
-    .conversation-card .segment-chapter::before,
-    .capability-tiles > .capability-systems-frame::before {
-
-        content: "";
-
-        position: absolute;
-        inset: -1px -100vmax;
-        z-index: -1;
-
-        background: inherit;
-
-        pointer-events: none;
-
-    }
-
-    }
-
-    @media (max-width: 600px) {
-
-    /* (Drawn by a layer under the row, not a clip: the clip that held a spread shadow to the row's height also cut what drops from it -- the Workbook's panel, the
-       Review's filter -- owner, 2026-11-27 19:09 UTC+2, "the filter card hidden under the title row".) */
-
-        .interview-header::before {
-
-        content: "";
-
-        position: absolute;
-        /* (Out to the window's sides: the page's 16px gutters, never wider -- a wider layer widened the page and pushed the fixed header's buttons and band away.) */
-        inset: 0 calc(-1 * var(--rail-gutter, 16px));
-        z-index: -1;
-
-        background: var(--phone-ground-top, var(--bg-page));
-
-        pointer-events: none;
-
-    }
-
-    }
-
-    @media (orientation: landscape) and (max-height: 479px) {
-
-        .conversation-card .business-foundation-input:has(.section-tiles-quad)::before {
-
-        inset: -100vmax;
-
-    }
-
-        .conversation-card .business-foundation-input:has(.section-tiles-quad) ~ .business-foundation-input:has(.section-tiles-quad)::before,
-    .conversation-card .field-page:has(.section-tiles-quad) ~ .field-page > .answer-columns > .business-foundation-input:has(.section-tiles-quad)::before {
-
-        left: 0;
-
-    }
-
-    }
-
-    @media (max-width: 600px) and (orientation: portrait) {
-
-    /* (A dialog's layer too (point 5: the Organisation's SIC and Notes ended over a white band above the footer).) */
-
-        .section-tile-overlay[data-reserve]::after {
-
-        display: none;
-
-    }
-
-    }
-
-    @media (orientation: landscape) and (max-height: 479px) {
-
-        .section-tile-overlay[data-reserve]::after {
-
-        display: none;
 
     }
 

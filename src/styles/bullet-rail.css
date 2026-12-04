@@ -1312,22 +1312,15 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
-        .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
-
-        margin-inline: -13px;
-
-    }
-
-    }
-}
-
-@layer screen {
-
-    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
-
         .bullet-rails::before {
 
         display: none;
+
+    }
+
+        .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
+
+        margin-inline: -13px;
 
     }
 
