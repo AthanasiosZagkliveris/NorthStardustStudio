@@ -1254,4 +1254,66 @@ function measureCompletedBand() {
     return found;
 }
 
-export { measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** A card's stacked rows and a card name in words (AI 9 s4, "A phone's Calendar and a card's stacked rows (round 13)"), on an upright phone: a row whose label
+ *  carries its own tick (Responsible), a requirement's Type and a legal expense's Linked registration stand over their cell, the cell from the card's left edge
+ *  to the name cell's right edge; a card name that is words, not a cell, has its number on the labels' edge. */
+function measureStackedRows() {
+    const found = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(shown).pop();
+    if (!layer) {
+        return found;
+    }
+    const STACKED = ".business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline), .legal-entity-grid-requirement > .legal-entity-field.legal-entity-field-side, .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide:has(> .option-picker)";
+    for (const field of [...layer.querySelectorAll(STACKED)].filter(shown)) {
+        const label = field.firstElementChild;
+        const cell = [...field.children].slice(1).find(child => shown(child) && child.matches(".option-picker, input, select, textarea, .date-cell, .text-box, [class*=input]"));
+        if (!label || !cell) {
+            continue;
+        }
+        // (The name cell of the card holding the row: its nearest holder with one.)
+        let holder = field.parentElement, name = null;
+        while (holder && holder !== layer && !(name = [...holder.querySelectorAll(".card-name-input")].find(shown))) {
+            holder = holder.parentElement;
+        }
+        const words = (label.textContent ?? "").trim().slice(0, 30);
+        const l = label.getBoundingClientRect(), c = cell.getBoundingClientRect();
+        // (Beside its label is the card's usual row while the tick, the words and the "i" end before the cell: only a label wider than its column stands over.)
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const ends = [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => rect.right);
+        if (c.top < l.bottom - 1) {
+            if (ends.length && Math.max(...ends) > c.left - 4) {
+                found.push({ rule: "a stacked row stands over its cell, from the card's left edge to the name cell's right edge", detail: words + ": the label runs into the cell beside it" });
+            }
+        } else if (name) {
+            const n = name.getBoundingClientRect();
+            if (Math.abs(c.left - n.left) > 2 || Math.abs(c.right - n.right) > 2) {
+                found.push({ rule: "a stacked row stands over its cell, from the card's left edge to the name cell's right edge", detail: words + ": cell " + Math.round(c.left) + "-" + Math.round(c.right) + ", name cell " + Math.round(n.left) + "-" + Math.round(n.right) });
+            }
+        }
+    }
+    for (const words of [...layer.querySelectorAll(".strategy-name-static")].filter(shown)) {
+        const head = words.parentElement;
+        if (head.closest(".delivery-card")) {
+            continue;
+        }
+        const number = head.querySelector(":scope > .strategy-box-number, :scope > .legal-entity-card-number");
+        const label = [...head.parentElement.querySelectorAll(".field-label")].find(shown);
+        if (!number || !label || !number.textContent.trim()) {
+            continue;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(number);
+        const start = [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => rect.left);
+        const labelRange = document.createRange();
+        labelRange.selectNodeContents(label);
+        const labelStart = [...labelRange.getClientRects()].filter(rect => rect.width > 0).map(rect => rect.left);
+        if (start.length && labelStart.length && Math.abs(Math.min(...start) - Math.min(...labelStart)) > 2) {
+            found.push({ rule: "a card name in words starts on the labels' edge", detail: (words.textContent ?? "").trim().slice(0, 30) + ": number at " + Math.round(Math.min(...start)) + ", labels at " + Math.round(Math.min(...labelStart)) });
+        }
+    }
+    return found;
+}
+
+export { measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
