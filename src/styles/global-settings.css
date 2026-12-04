@@ -468,44 +468,15 @@
    phone's title sizes; 12px between one setting and the next.) */
 @media (max-width:600px), (orientation:landscape) and (max-height:479px){
 
-    :root .settings-page .settings-label > *{
-
-        vertical-align:middle;
-
-    }
-
     :root .settings-page .settings-number{
 
         width:72px;
 
     }
 
-    /* (The tables' rows as close as the page's fields: their cells 6px above and below the words.) */
-    :root .settings-page .settings-table :is(th, td){
-
-        padding-block:var(--gap-6);
-
-    }
-
     .settings-page .review-group-title{
 
         font-size:var(--font-h3);
-
-    }
-
-    :root .settings-page .settings-fee-table :is(th, td){
-
-        padding:0;
-
-        border:0;
-
-        text-align:left;
-
-    }
-
-    :root .settings-page .settings-fee-table tr{
-
-        border-bottom:1px solid var(--line-sheet);
 
     }
 
@@ -516,88 +487,8 @@
 
     }
 
-    :root .settings-page .settings-label > .label-tail > *{
-
-        vertical-align:middle;
-
-    }
-
-    :root .settings-page .settings-field .option-picker,
-    :root .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
-
-        width:168px;
-
-    }
-
-    :root .settings-page .settings-fee-table,
-    :root .settings-page .settings-fee-table tbody{
-
-        display:block;
-
-        width:100%;
-
-    }
-
-    :root .settings-page .settings-fee-table colgroup{
-
-        display:none;
-
-    }
-
-    :root .settings-page .settings-fee-table thead{
-
-        width:1px;
+    .settings-page .settings-fee-table thead{
         height:1px;
-
-        overflow:hidden;
-
-    }
-
-    :root .settings-page .settings-fee-table tbody tr{
-
-        display:flex;
-        flex-direction:column;
-        gap:var(--gap-12);
-
-        padding-block:var(--gap-12);
-
-        border-bottom:1px solid var(--line-sheet);
-
-    }
-
-    :root .settings-page .settings-fee-table td{
-
-        padding:0;
-
-        border:0;
-
-        text-align:left;
-
-    }
-
-    .settings-page .settings-fee-table td[data-label]::before{
-
-        content:attr(data-label);
-
-        font-size:var(--font-body);
-        line-height:var(--label-line);
-
-        color:var(--label-color);
-
-    }
-
-    :root .settings-page .settings-fee-table td[data-label="Note"]{
-
-        display:flex;
-        flex-direction:column;
-        gap:var(--gap-6);
-
-    }
-
-    :root .settings-page .settings-fee-table .settings-number,
-    :root .settings-page .settings-fee-table .settings-number.settings-percent{
-
-        width:72px;
 
     }
 
@@ -633,121 +524,6 @@
    row, its name the block's heading, then each figure on a row of its own, its column's name at the left in the label column and its value from the controls'
    x, as the Channel Fee Table's; a duration's unit after its box; the column headings kept for screen readers; an empty cell not drawn; a line under each
    block.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .settings-page .settings-assets-table,
-    :root .settings-page .settings-assets-table tbody {
-
-        display: block;
-
-        width: 100%;
-        min-width: 0;
-
-    }
-
-    :root .settings-page .settings-assets-table colgroup {
-
-        display: none;
-
-    }
-
-    :root .settings-page .settings-assets-table thead :is(tr, th) {
-
-        display: block;
-
-        width: 1px;
-
-        overflow: hidden;
-
-        white-space: nowrap;
-
-    }
-
-    :root .settings-page .settings-assets-table thead {
-
-        display: block;
-
-        width: 1px;
-        height: 1px;
-
-        overflow: hidden;
-
-    }
-
-    :root .settings-page .settings-assets-table tbody tr {
-
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-12);
-        width: 100%;
-        min-width: 0;
-
-        padding: var(--gap-12) 0;
-
-        border-bottom: 1px solid var(--line-sheet);
-
-    }
-
-    :root .settings-page .settings-assets-table tbody :is(th, td) {
-
-        padding: 0;
-
-        border: 0;
-
-        text-align: left;
-
-    }
-
-    :root .settings-page .settings-assets-table tbody td:not([data-label]):not(:has(*)) {
-
-        display: none;
-
-    }
-
-    /* (Each figure on the settings' one control column: its name at the left, its value 168px from the right, as every setting of the page.) */
-    :root .settings-page .settings-assets-table tbody td[data-label] {
-
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 168px;
-        align-items: center;
-        column-gap: var(--gap-12);
-
-    }
-
-    :root .settings-page .settings-assets-table tbody td[data-label]::before {
-
-        content: attr(data-label);
-
-        font-size: var(--font-body);
-        line-height: var(--label-line);
-
-        color: var(--label-color);
-
-    }
-
-    /* (Every figure at the control column's right end, as the page's other figures; a duration's unit in its label, "Duration (months)" (owner, 2026-11-30
-       20:49 UTC+2, round 15: "check the settings page thoroughly; make sure it is consistent").) */
-    :root .settings-page .settings-assets-table tbody td[data-label] .settings-number {
-        width: 72px;
-
-    }
-
-    /* (A reset under its block's figures, from the control column.) */
-    :root .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
-
-        align-self: flex-end;
-
-        width: 168px;
-
-    }
-
-    :root .settings-page .settings-assets-table tbody tr.settings-stage-current :is(th, td) {
-
-        background: none;
-
-    }
-
-}
 
 /* (A SETTING'S LABEL ON TWO LINES KEEPS ITS LAST WORD BESIDE THE ONE BEFORE IT (owner, 2026-11-30, round 16): its words flow as a line of text, the last word and
    its "i" (LabelWords' tail) after them on the same line -- as a flex row the tail stood at the label's far right, "(%)" apart from its words. Every screen.) */
@@ -841,15 +617,6 @@
 
 /* (ON A PHONE (owner, 2026-12-01 10:32 UTC+2: "check if the app on mobile or tablet follows the style"): the title as every page's on a phone -- its arrow,
    its words and the line under them --; each section's name on the section band, from the screen's one edge to the other, its words at the page's 16px.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .settings-page .settings-assets-table tbody tr.settings-assets-category > th {
-
-        background: none;
-
-    }
-
-}
 
 /* (ONE SET OF COLUMNS FOR THE WHOLE PAGE, ON A WIDER SCREEN (owner, 2026-12-01 13:42 UTC+2: "there is enough space not being used. Also, fix the alignment and make
    proper columns"): the labels' column, then columns of one width (a fifth of what the labels leave) that every table shares, so a field's box, a stage's Start,
@@ -858,51 +625,7 @@
    on its side) keeps the tables fitted as round 18 left them.) */
 @media (min-width: 900.02px) {
 
-    :root .settings-page .settings-table col:first-child {
-
-        width: var(--settings-first);
-
-    }
-
-    :root .settings-page .settings-table col:not(:first-child):not(:last-child) {
-
-        width: var(--settings-unit);
-
-    }
-
-    :root .settings-page .settings-table col:last-child {
-
-        width: auto;
-
-    }
-
-
-    /* (The Channel Fee Table as the other two: its headings in their small capitals on one line, every cell from its column's left edge, 12px in.) */
-    :root .settings-page .settings-fee-table :is(th, td) {
-
-        padding: 8px 12px;
-
-    }
-
-    :root .settings-page .settings-fee-table thead th {
-
-        font-size: var(--font-small);
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        white-space: normal;
-
-        color: var(--text-subtle);
-
-    }
-
-    :root .settings-page .settings-fee-table td.settings-number-column > * {
-
-        margin-left: 0;
-
-    }
-
-    :root .settings-page .settings-stages-table td:has(> .settings-unit) > * {
+    .settings-page .settings-stages-table td:has(> .settings-unit) > * {
 
         display: inline-block;
         vertical-align: middle;
@@ -1572,6 +1295,317 @@
 
         .settings-page .settings-assets-table thead :is(tr, th):where(:not(.capability-system-slot > .section-tile > .section-tile-title > .section-tile-title-mark)) {
         height: 1px;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .settings-page .settings-label > *:where(:not(:root, .settings-page .settings-label > .label-tail)) {
+
+        vertical-align:middle;
+
+    }
+
+    /* (The tables' rows as close as the page's fields: their cells 6px above and below the words.) */
+
+        .settings-page .settings-table :is(th, td):where(:not(.settings-page .settings-assets-table .settings-assets-category th)) {
+
+        padding-block:var(--gap-6);
+
+    }
+
+        .settings-page .settings-fee-table :is(th, td) {
+
+        padding:0;
+
+        border:0;
+
+        text-align:left;
+
+    }
+
+        .settings-page .settings-fee-table tr {
+
+        border-bottom:1px solid var(--line-sheet);
+
+    }
+
+        .settings-page .settings-label > .label-tail > *:where(:not(:root)) {
+
+        vertical-align:middle;
+
+    }
+
+        .settings-page .settings-field .option-picker,
+    .settings-page .settings-field .option-picker .option-picker-trigger.interview-input {
+
+        width:168px;
+
+    }
+
+        .settings-page .settings-fee-table,
+    .settings-page .settings-fee-table tbody:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        display:block;
+
+        width:100%;
+
+    }
+
+        .settings-page .settings-fee-table colgroup:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        display:none;
+
+    }
+
+        .settings-page .settings-fee-table thead:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        width:1px;
+
+    }
+
+        .settings-page .settings-fee-table thead {
+
+        overflow:hidden;
+
+    }
+
+        .settings-page .settings-fee-table tbody tr:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        display:flex;
+
+    }
+
+        .settings-page .settings-fee-table tbody tr {
+        flex-direction:column;
+        gap:var(--gap-12);
+
+        padding-block:var(--gap-12);
+
+        border-bottom:1px solid var(--line-sheet);
+
+    }
+
+        .settings-page .settings-fee-table td {
+
+        padding:0;
+
+        border:0;
+
+        text-align:left;
+
+    }
+
+        .settings-page .settings-fee-table td[data-label]::before {
+
+        content:attr(data-label);
+
+        font-size:var(--font-body);
+        line-height:var(--label-line);
+
+        color:var(--label-color);
+
+    }
+
+        .settings-page .settings-fee-table td[data-label="Note"]:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        display:flex;
+
+    }
+
+        .settings-page .settings-fee-table td[data-label="Note"] {
+        flex-direction:column;
+        gap:var(--gap-6);
+
+    }
+
+        .settings-page .settings-fee-table .settings-number:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)),
+    .settings-page .settings-fee-table .settings-number.settings-percent:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        width:72px;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-assets-table,
+    .settings-page .settings-assets-table tbody {
+
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+    }
+
+        .settings-page .settings-assets-table colgroup {
+
+        display: none;
+
+    }
+
+        .settings-page .settings-assets-table thead :is(tr, th) {
+
+        display: block;
+
+        width: 1px;
+
+        overflow: hidden;
+
+        white-space: nowrap;
+
+    }
+
+        .settings-page .settings-assets-table thead {
+
+        display: block;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+
+    }
+
+        .settings-page .settings-assets-table tbody tr {
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-12);
+        width: 100%;
+        min-width: 0;
+
+        padding: var(--gap-12) 0;
+
+        border-bottom: 1px solid var(--line-sheet);
+
+    }
+
+        .settings-page .settings-assets-table tbody :is(th, td) {
+
+        padding: 0;
+
+        border: 0;
+
+        text-align: left;
+
+    }
+
+        .settings-page .settings-assets-table tbody td:not([data-label]):not(:has(*)) {
+
+        display: none;
+
+    }
+
+    /* (Each figure on the settings' one control column: its name at the left, its value 168px from the right, as every setting of the page.) */
+
+        .settings-page .settings-assets-table tbody td[data-label] {
+
+        display: grid;
+        align-items: center;
+        column-gap: var(--gap-12);
+
+    }
+
+        .settings-page .settings-assets-table tbody td[data-label]:where(:not(:root)) {
+        grid-template-columns: minmax(0, 1fr) 168px;
+
+    }
+
+        .settings-page .settings-assets-table tbody td[data-label]::before {
+
+        content: attr(data-label);
+
+        font-size: var(--font-body);
+        line-height: var(--label-line);
+
+        color: var(--label-color);
+
+    }
+
+    /* (Every figure at the control column's right end, as the page's other figures; a duration's unit in its label, "Duration (months)" (owner, 2026-11-30
+       20:49 UTC+2, round 15: "check the settings page thoroughly; make sure it is consistent").) */
+
+        .settings-page .settings-assets-table tbody td[data-label] .settings-number {
+        width: 72px;
+
+    }
+
+    /* (A reset under its block's figures, from the control column.) */
+
+        .settings-page .settings-assets-table tbody td:not([data-label]):has(*) {
+
+        align-self: flex-end;
+
+        width: 168px;
+
+    }
+
+        .settings-page .settings-assets-table tbody tr.settings-stage-current :is(th, td) {
+
+        background: none;
+
+    }
+
+        .settings-page .settings-assets-table tbody tr.settings-assets-category > th {
+
+        background: none;
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) {
+
+        .settings-page .settings-table col:first-child:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        width: var(--settings-first);
+
+    }
+
+        .settings-page .settings-table col:not(:first-child):not(:last-child):where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        width: var(--settings-unit);
+
+    }
+
+        .settings-page .settings-table col:last-child:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
+
+        width: auto;
+
+    }
+
+
+    /* (The Channel Fee Table as the other two: its headings in their small capitals on one line, every cell from its column's left edge, 12px in.) */
+
+        .settings-page .settings-fee-table :is(th, td) {
+
+        padding: 8px 12px;
+
+    }
+
+        .settings-page .settings-fee-table thead th {
+
+        font-size: var(--font-small);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: normal;
+
+        color: var(--text-subtle);
+
+    }
+
+        .settings-page .settings-fee-table td.settings-number-column > * {
+
+        margin-left: 0;
 
     }
 

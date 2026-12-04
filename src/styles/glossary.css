@@ -601,12 +601,6 @@
 
     }
 
-    .workbook .interview-header-title-row > h1 {
-
-        min-width: 0;
-
-    }
-
 }
 
 /* (THE PAGE'S BUTTONS IN ONE PANEL ON AN UPRIGHT PHONE (owner, 2026-11-27 19:09 UTC+2): the funnel beside the title opens it under the title row, at the right, over
@@ -1035,6 +1029,19 @@
         .glossary-page .section-tile-dialog-body:where(:not(.section-tile-dialog:has(.capability-overview-table[data-bare]) .section-tile-dialog-body)) {
 
         padding-bottom: var(--gap-12);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .workbook .interview-header-title-row > h1:where(:not(.business-capability-card-link > .business-capability-link)) {
+
+        min-width: 0;
 
     }
 

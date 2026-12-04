@@ -1720,7 +1720,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         border-color: transparent;
         border-radius: 0;
-        box-shadow: none;
 
     }
 
@@ -1974,7 +1973,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
+    :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
         grid-row: 1;
 
     }
@@ -2126,12 +2125,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .floating-card-host .business-demand-range > .business-field-inline {
-
-        flex: 1 1 0;
-
-    }
-
     :root:root .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
 
         width: auto !important;
@@ -2141,6 +2134,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > :last-child {
 
         grid-column: 2;
+
+    }
+
+    .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > :last-child {
         grid-row: 1;
 
     }
@@ -2203,14 +2200,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A card's Links row (owner, 07:39: "Fix the alignment"): its fold arrow, "Links", the "i" and the count "0/9" from one top, so their words share a line; the funnel at the row's
-       end on its centre line.) */
-    .business-capability-responsibilities-head {
-
-        align-items: flex-start;
-
-    }
-
     :root .business-capability-responsibilities-head > :not(.field-label, .field-label-muted) {
 
         align-self: center;
@@ -2251,12 +2240,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .floating-card-host .business-founder-open .optional-field-inline {
 
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
-    }
-
-    :root:root .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row > .number-cell {
-
-        width: 100%;
 
     }
 
@@ -3826,6 +3809,46 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
 
         justify-content: center;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .answer-columns.business-capability > .business-foundation-card:where(:not(.conversation-card .business-foundation-input:has(.section-tiles-quad))),
+    .page-group > .business-foundation-card,
+    .segment-chapter,
+    .capability-systems-frame {
+        box-shadow: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .floating-card-host .business-demand-range > .business-field-inline {
+
+        flex: 1 1 0;
+
+    }
+
+    /* (A card's Links row (owner, 07:39: "Fix the alignment"): its fold arrow, "Links", the "i" and the count "0/9" from one top, so their words share a line; the funnel at the row's
+       end on its centre line.) */
+
+        .business-capability-responsibilities-head {
+
+        align-items: flex-start;
+
+    }
+
+        .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row > .number-cell {
+
+        width: 100%;
 
     }
 

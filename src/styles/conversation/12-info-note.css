@@ -519,13 +519,6 @@
 
     }
 
-    .legal-entity-founder-row .strategy-box-remove{
-
-        grid-column:4;
-        grid-row:1;
-
-    }
-
 }
 
 
@@ -572,15 +565,6 @@
    lines between founders"): the Name's cell on the first row beside its x (its placeholder and its name say "Name"; the label above it is not drawn), the
    Ownership and Capital labels on the second, their cells on the third; no frame, ground or round corners -- the founders stand on the band, a line between one
    and the next.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end > .card-remove {
-
-        grid-row: 1;
-
-    }
-
-}
 /* (A FOUNDER'S OWNERSHIP AND CAPITAL BESIDE THEIR LABELS ON A PHONE (owner, 2026-11-29 17:49 UTC+2, phone round 11: "Check how the % cells should look like.
    Check if the fields could be horizontally aligned"; AI 9, "A field on one row, its cell at its step"): the name on the first row beside its x, then "Ownership %"
    in the label column with its cell at the percent's step (XS), then "Capital (£)" with its cell at the money's step, both from the controls' x.) */
@@ -928,6 +912,28 @@
         .legal-entity-founders:where(:not(.legal-entity-founders-no-ownership.legal-entity-founders-capital)) {
 
         grid-template-columns:minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 700px) {
+
+        .legal-entity-founder-row .strategy-box-remove:where(:not(.business-channel-category > .strategy-box-remove, .business-channel-name > .strategy-box-remove)) {
+
+        grid-column:4;
+
+    }
+
+        .legal-entity-founder-row .strategy-box-remove {
+        grid-row:1;
 
     }
 
