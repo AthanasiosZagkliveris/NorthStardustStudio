@@ -1277,4 +1277,70 @@ function measureStackedRows() {
     return found;
 }
 
-export { measureStackedRows, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** A phone's title row and its scroll marker (AI 9 s4, "A phone's title row, band and scrolling"), read on an upright phone at the page's top: the Back arrow,
+ *  the page's symbol and the title's words 12px apart; a button beside the title no taller than the title's line; where the title's words stand under the
+ *  header (one place on every page). */
+function readPhoneTitleRow() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.hidden;
+    const head = [...document.querySelectorAll(".interview-header")].find(shown);
+    const out = { gaps: [], tall: [], under: null };
+    if (!head) {
+        return out;
+    }
+    const title = head.querySelector("h1");
+    const back = [...head.querySelectorAll(".back-button")].find(shown);
+    const symbol = [...head.querySelectorAll(".interview-header-icon")].find(shown);
+    if (title) {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const lines = [...range.getClientRects()].filter(rect => rect.width > 0);
+        const words = { left: Math.min(...lines.map(rect => rect.left)), top: Math.min(...lines.map(rect => rect.top)) };
+        const header = document.querySelector(".app-header")?.getBoundingClientRect().bottom ?? 0;
+        out.under = Math.round(words.top - header);
+        const row = [back, symbol].filter(shown).map(node => node.getBoundingClientRect());
+        const stops = [...row, { left: words.left }];
+        const names = [back && "the Back arrow", symbol && "the symbol"].filter(Boolean).concat("the title");
+        for (let at = 1; at < stops.length; at++) {
+            const gap = Math.round(stops[at].left - stops[at - 1].right);
+            if (Math.abs(gap - 12) > 1) {
+                out.gaps.push(names[at - 1] + " to " + names[at] + ": " + gap + "px");
+            }
+        }
+        const line = parseFloat(getComputedStyle(title).lineHeight) || title.getBoundingClientRect().height;
+        for (const button of [...title.querySelectorAll("button")].filter(shown)) {
+            const height = button.getBoundingClientRect().height;
+            if (height > line + 1) {
+                out.tall.push((button.getAttribute("aria-label") ?? button.className.split(" ")[0]).slice(0, 30) + ": " + Math.round(height) + "px on a " + Math.round(line) + "px line");
+            }
+        }
+    }
+    return out;
+}
+
+/** The scroll marker (AI 9 s4, "A phone's title row, band and scrolling"): a page, or a layer's body, more than a screen and a fifth long shows a thin marker at
+ *  the window's right edge between the title's rule and the footer's band; what fits shows none. */
+function measureScrollMarker() {
+    const shown = node => Boolean(node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.hidden);
+    const rule = "a page or layer more than a screen and a fifth long shows a scroll marker at the right edge";
+    const marker = document.querySelector(".phone-scroll-marker");
+    // (What scrolls in the topmost layer -- a dialog's body, a floated card's -- the tallest box of it that scrolls on its own; with no layer, the page.)
+    const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(shown).pop();
+    const body = layer ? [layer, ...layer.querySelectorAll("*")].filter(node => node.clientHeight > 200 && node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)).sort((a, b) => b.clientHeight - a.clientHeight)[0] : undefined;
+    const scroller = body ?? document.scrollingElement;
+    const long = scroller.scrollHeight > scroller.clientHeight * 1.2;
+    const what = body ? "a layer" : "a page";
+    if (long !== shown(marker)) {
+        return [{ rule, detail: long ? what + " " + scroller.scrollHeight + "px long in " + scroller.clientHeight + "px shows no scroll marker" : what + " that fits shows a scroll marker" }];
+    }
+    if (long) {
+        const box = marker.getBoundingClientRect();
+        const line = document.querySelector(".interview-divider")?.getBoundingClientRect().bottom ?? 0;
+        const band = [...document.querySelectorAll(".workspace-footer, .carousel-rail")].map(node => node.getBoundingClientRect()).filter(edge => edge.height > 0).reduce((top, edge) => Math.min(top, edge.top), innerHeight);
+        if (innerWidth - box.right > 4 || box.right > innerWidth || box.top < line - 1 || box.bottom > band + 1) {
+            return [{ rule, detail: "the marker stands " + Math.round(box.top) + "-" + Math.round(box.bottom) + ", right " + Math.round(box.right) + ", not at the right edge between the rule (" + Math.round(line) + ") and the band (" + Math.round(band) + ")" }];
+        }
+    }
+    return [];
+}
+
+export { measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

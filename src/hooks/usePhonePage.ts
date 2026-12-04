@@ -159,9 +159,12 @@ export function usePhonePage(): void {
             if (!scroller.isConnected || scroller.getBoundingClientRect().height === 0) {
                 scroller = document.scrollingElement ?? document.documentElement;
             }
-            const layer = [...document.querySelectorAll(".section-tile-dialog-body")].filter(body => body.getBoundingClientRect().height > 0 && body.scrollHeight > body.clientHeight + 1).pop();
+            // (The topmost layer's own scroller -- a dialog's body, a floated card's, or the layer itself: its tallest box that scrolls --, so a long layer
+            // shows the marker as it opens and one that fits hides it, whatever scrolled under it before (Research 20, the row phone-layer-scroll-marker).)
+            const layer = [...document.querySelectorAll<HTMLElement>(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length > 0).pop();
             if (layer) {
-                scroller = layer;
+                const own = [layer, ...layer.querySelectorAll<HTMLElement>("*")].filter(node => node.clientHeight > 200 && node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)).sort((a, b) => b.clientHeight - a.clientHeight)[0];
+                scroller = own ?? layer;
             }
             place();
         };

@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 101 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 3 have neither yet.**
+**119 rows: 102 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 2 have neither yet.**
 
 ## Checked
 
@@ -57,6 +57,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A phone | `phone-layer-under-header` |  |
 | s4 | A phone's page of chapters | `phone-only-tiles-coloured` |  |
 | s4 | A phone's band, arrows and Back | `phone-rail-even`, `phone-one-no-arrows`, `phone-page-rail-even`, `phone-page-one-no-arrows` |  |
+| s4 | A phone's title row, band and scrolling | `phone-title-gaps`, `phone-title-button`, `phone-scroll-marker`, `phone-layer-scroll-marker`, `phone-title-place` |  |
 | s4 | A phone's band and pages, upright (round 4) | `phone-band-48` |  |
 | s4 | A phone's pages (round 5) | `phone-layer-no-frame`, `no-empty-band`, `empty-band-no-room`, `first-row-gap`, `chapter-titles-one` |  |
 | s4 | A phone's colours, dialogs and cards (round 6) | `phone-layer-side-to-side`, `phone-layer-under-header`, `phone-dialog-two-a-row`, `phone-open-answer-two-lines`, `phone-only-tiles-coloured` |  |
@@ -137,5 +138,4 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | AI 9 | Rule |
 |---|---|
 | s4 | A touch screen (a tablet) |
-| s4 | A phone's title row, band and scrolling |
 | s4 | Dialogs, cards and Settings on a wider screen (round 17) |
