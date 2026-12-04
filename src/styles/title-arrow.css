@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    The title arrow (TitleHelpArrow.tsx, CardTitleHelp.tsx, docs/ai/09-layout-rules.md "The
    title arrow"): the arrow beside a column title that folds that
@@ -169,6 +171,8 @@
 
 /* (THE SCREEN-SIZE RULES, IN THE LAYER `screen` (Research 20, step 3; app.css): they win over the rules above by their layer, so they need no `:root` to
    outweigh them.) */
+
+}
 @layer screen {
 
 /* (A TITLE'S HELP ON A PHONE, WITHOUT A FRAME (owner, 2026-11-27 16:33 UTC+2: "Same here, remove the frame", the Foundation's description under its title): no edge,
