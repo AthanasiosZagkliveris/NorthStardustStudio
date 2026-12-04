@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Brand System -- Style and Inventory pages
    (AnswerType.BrandStyle / AnswerType.BrandInventory)
@@ -1178,6 +1180,8 @@
 
 /* (On a phone the Notes band of the Icon & Logo runs on under the footer's band, so its last line stands 12px over it and the card scrolls to its end (owner,
    2026-11-30 07:26 UTC+2, phone round 13: "Fix the card's bottom part. It has stuck there!").) */
+
+}
 @layer screen {
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {

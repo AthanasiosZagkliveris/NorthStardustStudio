@@ -671,6 +671,81 @@ export async function settingsPhoneBack(page, ctx) {
     return state.phone === state.shown ? [] : [{ page: "Settings", rule: "a control meant for a phone is drawn on a phone only", detail: "Settings' top Back " + (state.shown ? "shows" : "is hidden") + (state.phone ? " on a phone" : " off a phone") }];
 }
 
+/** The Calendar on an upright phone is one layout wherever it opens (AI 9 s4, "A phone's Calendar and a card's stacked rows (round 13)"): opened from the Menu
+ *  on the Landing page, System Selection and Settings, its folding arrow stands at the head's left, the title in the middle, the funnel at the head's right on
+ *  the title's line, the funnel's card 16px in from each side, the month and its arrows centred; the page's footer, dots and scroll marker hidden. */
+export async function phoneCalendar(page, ctx) {
+    const found = [];
+    const rule = "the phone's Calendar is one layout wherever it opens";
+    for (const [where, path] of [["Landing", "/"], ["System Selection", "/assistant"], ["Settings", "/settings"]]) {
+        await page.goto(ctx.base + path);
+        await page.waitForTimeout(1000);
+        const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+            .then(() => page.waitForTimeout(300))
+            .then(() => page.getByRole("menuitem", { name: /^Calendar/ }).first().click({ timeout: 3000 }))
+            .then(() => true, () => false);
+        if (!opened) {
+            found.push({ page: where, rule, detail: "no Calendar in the Menu" });
+            continue;
+        }
+        await page.waitForTimeout(900);
+        await page.locator(".org-calendar-side .org-calendar-funnel button[aria-haspopup]").first().click({ timeout: 3000 }).catch(() => {});
+        await page.waitForTimeout(500);
+        const read = await page.evaluate(() => {
+            const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+            const box = selector => { const node = [...document.querySelectorAll(selector)].find(shown); return node ? node.getBoundingClientRect() : null; };
+            const middle = rect => rect && (rect.top + rect.bottom) / 2;
+            const centre = rect => rect && (rect.left + rect.right) / 2;
+            const panel = box(".org-calendar-side");
+            const title = box(".org-calendar-side .notepad-title");
+            const close = box(".org-calendar-side .notepad-close");
+            const funnel = box(".org-calendar-side .org-calendar-funnel button[aria-haspopup]");
+            const card = box(".org-calendar-side .org-calendar-funnel-panel");
+            const label = box(".org-calendar-side .org-calendar-month-label");
+            const arrows = [...document.querySelectorAll(".org-calendar-side .org-calendar-month-arrow")].filter(shown).map(node => node.getBoundingClientRect());
+            const out = [];
+            if (!panel || !title || !close) {
+                return ["the Calendar's head is not drawn"];
+            }
+            if (close.right > title.left || close.left - panel.left > 24) {
+                out.push("the folding arrow is not at the head's left (" + Math.round(close.left - panel.left) + "px in)");
+            }
+            // (The title's words, not its box: the words stand in the middle.)
+            const words = document.createRange();
+            words.selectNodeContents(document.querySelector(".org-calendar-side .notepad-title"));
+            const text = words.getBoundingClientRect();
+            if (Math.abs(centre(text) - centre(panel)) > 2) {
+                out.push("the title stands " + Math.round(centre(text) - centre(panel)) + "px from the middle");
+            }
+            if (!funnel) {
+                out.push("no funnel in the head");
+            } else {
+                if (funnel.left < centre(panel) || Math.abs(middle(funnel) - middle(title)) > 2) {
+                    out.push("the funnel is not at the head's right on the title's line (" + Math.round(middle(funnel) - middle(title)) + "px off the line)");
+                }
+                if (!card) {
+                    out.push("the funnel's card did not open");
+                } else if (Math.abs(card.left - panel.left - 16) > 1 || Math.abs(panel.right - card.right - 16) > 1) {
+                    out.push("the funnel's card stands " + Math.round(card.left - panel.left) + "px and " + Math.round(panel.right - card.right) + "px from the sides, not 16px");
+                }
+            }
+            if (label && Math.abs(centre(label) - centre(panel)) > 2) {
+                out.push("the month stands " + Math.round(centre(label) - centre(panel)) + "px from the middle");
+            }
+            if (arrows.length === 2 && Math.abs((arrows[0].left - panel.left) - (panel.right - arrows[1].right)) > 2) {
+                out.push("the month's arrows are not centred (" + Math.round(arrows[0].left - panel.left) + "px and " + Math.round(panel.right - arrows[1].right) + "px from the sides)");
+            }
+            const over = [...document.querySelectorAll(".workspace-footer, .phone-scroll-marker, .bullet-rails")].filter(shown).map(node => node.className.split(" ")[0]);
+            if (over.length) {
+                out.push("shown while it is open: " + [...new Set(over)].join(", "));
+            }
+            return out;
+        });
+        found.push(...read.map(detail => ({ page: where + " › Calendar", rule, detail })));
+    }
+    return found;
+}
+
 /** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [

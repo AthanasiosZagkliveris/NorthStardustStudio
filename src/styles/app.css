@@ -23,13 +23,13 @@
 @import "./add-button.css" layer(app);
 @import "./fold-arrow.css" layer(app);
 @import "./label-arrow.css" layer(app);
-@import "./title-arrow.css" layer(app);
+@import "./title-arrow.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./capability-description.css" layer(app);
 @import "./focus-mode.css" layer(app);
 @import "./search.css" layer(app);
 @import "./option-picker.css" layer(app);
 @import "./menu-option.css" layer(app);
-@import "./conversation.css" layer(app);
+@import "./conversation.css"; /* an index: its sheets come in layer(app), or carry their own layers (Research 20, step 3) */
 @import "./tools-menu.css" layer(app);
 @import "./undo-toast.css" layer(app);
 @import "./app-header.css" layer(app);
@@ -64,7 +64,7 @@
 @import "./first-visit.css" layer(app);
 @import "./beta-questionnaire.css" layer(app);
 @import "./amount-slider.css" layer(app);
-@import "./business-documents.css" layer(app);
+@import "./business-documents.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./capability-generator.css" layer(app);
 @import "./glossary.css" layer(app);
 @import "./tab-list.css" layer(app);
