@@ -1256,15 +1256,6 @@
 
 /* (THE INVENTORY ON AN UPRIGHT PHONE (owner, 2026-11-28, phone round 8, point 23: the header took too much room; "the tiles should be 2 in a row"): one row holds
    the count (beside the Back's arrow), Tiles / Table and the funnel; the kinds' key the rows under it, close together; the cards two a row, as wide as the dialog allows.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root:root .capability-overview-bar > .capability-overview-legend > * {
-
-        flex: none;
-
-    }
-
-}
 /* (THE INVENTORY'S HEAD ON ONE LINE ON A PHONE (owner, 2026-11-29 17:37 UTC+2, phone round 11: "Align the texts"): the count, the Tiles and Table choice and the
    filter centred on one line, the count in the body's size as the words beside it.) */
 @media (max-width: 600px) and (orientation: portrait) {
@@ -1482,4 +1473,18 @@
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.capability-overview-bar > .capability-overview-legend > * {
+
+        flex: none;
+
+    }
+
+}
+
 }
