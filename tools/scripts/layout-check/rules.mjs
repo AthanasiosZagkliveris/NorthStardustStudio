@@ -174,6 +174,8 @@ export const RULES = [
     { id: "settings-level", rule: "Settings' title stands level with its panels' titles", doc: LAPTOP_ROUND + " (item 3)", sizes: LAPTOPS, on: "place", by: acts.settingsLevel },
     { id: "settings-stages", rule: "a stage's values stand in one column", doc: "AI 9 s4, \"Settings' tables, one structure (round 21)\"; owner 2026-12-02", sizes: ["phone"], on: "place", by: acts.settingsStages },
 
+    { id: "settings-section-band", rule: "each Settings section's name stands on the section band", doc: "AI 9 s4, \"Settings on every screen (round 18)\"", sizes: ["phone", "sideways", "laptop", "tablet"], on: "place", by: acts.settingsBands },
+    { id: "settings-asset-band", rule: "an asset group stands on a card's question band, its name 12px under the band's top", doc: "AI 9 s4, \"Settings on every screen (round 18)\"", sizes: ["phone", "sideways", "laptop", "tablet"], on: "place", by: acts.settingsBands },
     { id: "settings-band-48", rule: "every Settings section band is 48px", doc: "AI 9 s4, \"Settings as one sheet (round 20)\"", sizes: ["phone", "sideways", "laptop"], on: "place", by: acts.settingsSheet },
     { id: "settings-order", rule: "Settings' sections stand in the order of the work", doc: "AI 9 s4, \"Settings as one sheet (round 20)\"", sizes: ["laptop"], on: "place", by: acts.settingsSheet },
     { id: "settings-no-table-reset", rule: "no table-wide Reset in a Settings table", doc: "AI 9 s4, \"Settings' row Resets (round 22)\"", sizes: ["phone", "laptop"], on: "place", by: acts.settingsSheet },
