@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Business Documents -- the Business Plan and the Business
    Model Canvas, previewed (components/BusinessDocumentsView.tsx, the Workbook's Business Documents)
@@ -403,22 +405,36 @@
 .business-canvas-revenue{ border-radius:0 0 var(--radius-lg) 0; }
 
 /* Narrow windows: one box a row, in reading order. */
+
+}
+@layer screen {
+
+    @media (max-width: 900px){
+
+        .business-canvas{
+
+            grid-template-columns:minmax(0, 1fr);
+            grid-template-areas:
+                "segments" "propositions" "channels" "relationships"
+                "revenue" "resources" "activities" "partners" "costs";
+
+        }
+
+        .business-canvas-box{
+
+            border-radius:0;
+
+        }
+
+    }
+
+}
+
+@layer app {
+
+/* (A document's own padding on a narrow window stays in the layer app: a document straight on the documents' page keeps that page's padding, a heavier rule of
+   this file, which the layer screen would override.) */
 @media (max-width: 900px){
-
-    .business-canvas{
-
-        grid-template-columns:minmax(0, 1fr);
-        grid-template-areas:
-            "segments" "propositions" "channels" "relationships"
-            "revenue" "resources" "activities" "partners" "costs";
-
-    }
-
-    .business-canvas-box{
-
-        border-radius:0 !important;
-
-    }
 
     .business-document{
 
@@ -925,11 +941,17 @@
 }
 
 /* One picture to a row where two would be too narrow to read. */
-@media (max-width: 600px){
 
-    .business-document .export-images{
+}
+@layer screen {
 
-        grid-template-columns:minmax(0, 1fr);
+    @media (max-width: 600px){
+
+        .business-document .export-images{
+
+            grid-template-columns:minmax(0, 1fr);
+
+        }
 
     }
 
@@ -939,22 +961,26 @@
 
 /* (THE FORECAST'S PERIOD AND FORECAST ON A PHONE (owner, 2026-11-29, phone round 10: "Use the web's monitor layout as a guide"): the two rows share one label
    column, so both pickers start at one x, each label beside its picker as on the desktop.) */
-@media (max-width: 600px){
+@layer screen {
 
-    .business-forecast-options{
+    @media (max-width: 600px){
 
-        display:grid;
+        .business-forecast-options{
 
-        grid-template-columns:max-content minmax(0, max-content);
+            display:grid;
 
-        row-gap:var(--gap-12);
-        column-gap:var(--gap-8);
+            grid-template-columns:max-content minmax(0, max-content);
 
-    }
+            row-gap:var(--gap-12);
+            column-gap:var(--gap-8);
 
-    .business-forecast-options .business-documents-option{
+        }
 
-        display:contents;
+        .business-forecast-options .business-documents-option{
+
+            display:contents;
+
+        }
 
     }
 
@@ -963,17 +989,21 @@
 /* (THE CANVAS ON A PHONE, ONE EDGE FOR ITS WORDS (owner, 2026-11-30 07:43 UTC+2, phone round 13: "Fix the gaps"): each block a band from the page's one side to
    the other, its words 12px in -- on the page's own edge for words, as the title's -- so the shaded Value Propositions keeps no strip of white beside it and every
    block's words start where the page's start.) */
-@media (max-width: 600px) and (orientation: portrait) {
+@layer screen {
 
-    :root .business-documents-page .business-canvas {
+    @media (max-width: 600px) and (orientation: portrait) {
 
-        margin-inline: calc(-1 * var(--gap-12));
+        .business-documents-page .business-canvas {
 
-    }
+            margin-inline: calc(-1 * var(--gap-12));
 
-    :root .business-documents-page .business-canvas-box {
+        }
 
-        padding: var(--gap-12);
+        .business-documents-page .business-canvas-box {
+
+            padding: var(--gap-12);
+
+        }
 
     }
 
