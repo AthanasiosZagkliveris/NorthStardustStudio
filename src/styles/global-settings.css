@@ -503,7 +503,7 @@
 
     }
 
-    :root .settings-page .review-group-title{
+    .settings-page .review-group-title{
 
         font-size:var(--font-h3);
 
@@ -533,7 +533,7 @@
     }
 
     /* (The label's last word on the line's baseline, its "i" on the line's middle.) */
-    :root .settings-page .settings-label > .label-tail{
+    .settings-page .settings-label > .label-tail{
 
         vertical-align:baseline;
 
@@ -577,7 +577,6 @@
         height:1px;
 
         overflow:hidden;
-        clip-path:inset(50%);
 
     }
 
@@ -603,7 +602,7 @@
 
     }
 
-    :root .settings-page .settings-fee-table td[data-label]::before{
+    .settings-page .settings-fee-table td[data-label]::before{
 
         content:attr(data-label);
 
@@ -631,8 +630,6 @@
 
     :root .settings-page .settings-fee-table td:first-child .interview-input,
     :root .settings-page .settings-fee-table .settings-fee-note{
-
-        box-sizing:border-box;
         width:100%;
 
     }
@@ -640,9 +637,6 @@
     :root .settings-page .settings-field:has(.option-picker) .settings-label{
 
         display:flex;
-        align-items:center;
-
-        min-height:var(--card-cell-height, 44px);
 
     }
 }
@@ -660,10 +654,6 @@
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     :root body .back-button.back-button.settings-top-back {
-
-        display: inline-flex;
-
-        order: -1;
 
         position: static;
 
@@ -731,7 +721,6 @@
         height: 1px;
 
         overflow: hidden;
-        clip-path: inset(50%);
 
     }
 
@@ -740,8 +729,6 @@
         display: flex;
         flex-direction: column;
         gap: var(--gap-12);
-
-        box-sizing: border-box;
         width: 100%;
         min-width: 0;
 
@@ -791,8 +778,6 @@
     /* (Every figure at the control column's right end, as the page's other figures; a duration's unit in its label, "Duration (months)" (owner, 2026-11-30
        20:49 UTC+2, round 15: "check the settings page thoroughly; make sure it is consistent").) */
     :root .settings-page .settings-assets-table tbody td[data-label] .settings-number {
-
-        box-sizing: border-box;
         width: 72px;
 
         justify-self: end;
@@ -1075,15 +1060,9 @@
 
     :root body .settings-page > .review-title .back-button.back-button.settings-top-back {
 
-        align-self: center;
-
         /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
         margin: 0 9px 0 0;
         padding: 0;
-
-        border-radius: 0;
-
-        background: none;
 
     }
 
@@ -1442,6 +1421,85 @@
         .back-button.settings-top-back .back-button-word {
 
         display: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .settings-page .settings-fee-table thead {
+        clip-path:inset(50%);
+
+    }
+
+        .settings-page .settings-fee-table td:first-child .interview-input,
+    .settings-page .settings-fee-table .settings-fee-note {
+
+        box-sizing:border-box;
+
+    }
+
+        .settings-page .settings-field:has(.option-picker) .settings-label {
+        align-items:center;
+
+        min-height:var(--card-cell-height, 44px);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .back-button.settings-top-back {
+
+        display: inline-flex;
+
+        /* (Room for its arrow at the page's 24px (back-button.css): the title keeps its 12px from the arrow.) */
+
+    }
+
+        body .back-button.back-button.settings-top-back {
+
+        order: -1;
+
+        /* (Room for its arrow at the page's 24px (back-button.css): the title keeps its 12px from the arrow.) */
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-assets-table thead {
+        clip-path: inset(50%);
+
+    }
+
+        .settings-page .settings-assets-table tbody tr {
+
+        box-sizing: border-box;
+
+    }
+
+        .settings-page .settings-assets-table tbody td[data-label] .settings-number {
+
+        box-sizing: border-box;
+
+    }
+
+        .settings-page > .review-title .back-button.settings-top-back {
+
+        align-self: center;
+
+        /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
+
+        border-radius: 0;
+
+        background: none;
 
     }
 

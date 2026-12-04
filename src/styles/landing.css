@@ -302,8 +302,6 @@
        app lists its items from the top, under its bar, not in the middle of an empty screen; 24px under the header.) */
     .landing {
 
-        justify-content: flex-start;
-
         padding-top: calc(var(--app-header-height, 64px) + var(--gap-24, 24px));
 
     }
@@ -311,8 +309,6 @@
     .organization-actions > .strategy-add-button {
 
         width: auto;
-
-        --add-button-padding: 4px 10px;
 
     }
 
@@ -511,6 +507,25 @@
         .organization-name-input {
 
         padding-inline: var(--gap-4);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .landing {
+
+        justify-content: flex-start;
+
+    }
+
+        .organization-actions > .strategy-add-button {
+
+        --add-button-padding: 4px 10px;
 
     }
 

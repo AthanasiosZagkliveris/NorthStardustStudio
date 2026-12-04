@@ -1282,8 +1282,6 @@
         top: var(--gap-12);
         left: var(--gap-12);
 
-        z-index: 5;
-
     }
 
     :root:root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
@@ -1303,17 +1301,10 @@
    empty corner, its arrow alone.) */
 @media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
 
-    :root .strategic-roadmap .roadmap-theme-box {
+    .strategic-roadmap .roadmap-theme-box {
 
         margin-block: 0;
-
-        border: 0;
-        border-bottom: 1px solid var(--band-divider);
         /* (Its sides kept as the frame's width, unseen, so its timeline stands on the heading's columns to the pixel.) */
-        border-inline: 1px solid transparent;
-        border-radius: 0;
-
-        box-shadow: none;
 
     }
 
@@ -1330,14 +1321,12 @@
 
 @media (orientation: landscape) and (max-height: 479px) {
 
-    :root .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+    .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
 
         position: fixed;
         top: calc(var(--app-header-height, 64px) + var(--gap-12));
         bottom: auto;
         left: var(--gap-12);
-
-        z-index: 5;
 
     }
 
@@ -1501,6 +1490,45 @@
         .roadmap-bar[data-name-out="before"] > .roadmap-bar-label {
 
         right: calc(100% + 16px);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        [data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+
+        z-index: 5;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
+
+        .strategic-roadmap .roadmap-theme-box {
+
+        border: 0;
+        border-bottom: 1px solid var(--band-divider);
+        /* (Its sides kept as the frame's width, unseen, so its timeline stands on the heading's columns to the pixel.) */
+        border-inline: 1px solid transparent;
+        border-radius: 0;
+
+        box-shadow: none;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+
+        z-index: 5;
 
     }
 

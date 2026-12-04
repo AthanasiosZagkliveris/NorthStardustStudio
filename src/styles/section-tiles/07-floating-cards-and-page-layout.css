@@ -389,8 +389,6 @@
 
         grid-column: 1 / -1;
 
-        margin-inline: -13px;
-
     }
 
     /* (A dialog's tiles two a row, each half the dialog's tile box less the gap (owner, 2026-11-22 09:58 UTC+2: "Two a row on tablet, one on phone"; layout rules
@@ -1698,8 +1696,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     .conversation-card .segment-chapter,
     .capability-tiles > .capability-systems-frame {
 
-        position: relative;
-
         border-color: transparent !important;
         border-radius: 0 !important;
         box-shadow: none !important;
@@ -1714,18 +1710,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     .conversation-card .business-foundation-input:has(.section-tiles-quad) ~ .business-foundation-input:has(.section-tiles-quad)::after,
     .conversation-card .field-page:has(.section-tiles-quad) ~ .field-page > .answer-columns > .business-foundation-input:has(.section-tiles-quad)::after,
     .conversation-card .segment-chapter:not([hidden]) ~ .segment-chapter:not([hidden])::after {
-
-        content: "";
-
-        position: absolute;
         top: -1px;
         left: -100vmax;
         right: -100vmax;
-        z-index: 1;
-
-        border-top: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
-
-        pointer-events: none;
 
     }
 
@@ -1816,15 +1803,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 /* (UPRIGHT, the page's title stands in its own row under the header: that row runs to the window's sides in the first chapter's colour, past the 16px gutters.
    Turned to landscape the title stands in the header itself, which keeps its own ground.) */
-@media (max-width: 600px) {
-
-    .interview-header {
-
-        background: var(--phone-ground-top, var(--bg-page));
-
-    }
-
-}
 
 /* A PHONE TURNED SIDEWAYS (Records 2, section 5.14: the owner's decisions of 2026-11-27 01:48 to 04:31 UTC+2; built on his word of 23:54, "why the sideways follow
    this layout", and 23:58, "fix everything that I have spotted"): a page's chapters side by side, each its 2 x 2 (SectionTiles: the side from the window's height),
@@ -1863,9 +1841,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         left: calc(-1px - var(--chapter-gap, 0px) / 2);
         right: auto;
 
-        border-top: 0;
-        border-left: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
-
     }
 
     /* (A chapter's heading on one line over its 2 x 2, in the body's size, so two chapters side by side start their tiles on one line.) */
@@ -1878,7 +1853,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (Tile titles 12px, 10px clear of each side: every Foundation title stands whole in a 138px tile -- owner, 02:52: "Perfect the 12 px is done!".) */
     .conversation-card .section-tiles-quad .section-tile .section-tile-title,
-    :root .conversation-card .section-tiles-completed .section-tile .section-tile-title {
+    .conversation-card .section-tiles-completed .section-tile .section-tile-title {
 
         font-size: 12px;
 
@@ -1898,14 +1873,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         bottom: 0;
         left: auto;
         right: max(var(--gap-12), env(safe-area-inset-right, 0px));
-
-        width: 44px;
         height: auto;
         /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
         padding: calc(var(--phone-tiles-top, 69px) - var(--app-header-height, 56px)) 0 var(--phone-tiles-foot, 12px);
 
         flex-direction: column;
-        justify-content: center;
 
         background: none;
         box-shadow: none;
@@ -1924,8 +1896,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root:root .bullet-rails .bullet-rail .bullet-rail-list {
 
         flex: 1 1 auto;
-
-        justify-content: center;
 
     }
 
@@ -1951,8 +1921,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :root:root .bullet-rails .bullet-rail .bullet-rail-list {
 
-        visibility: visible;
-
         flex-direction: column;
 
     }
@@ -1964,20 +1932,21 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         margin: 0;
 
-        rotate: 90deg;
-        transform-origin: center;
-
     }
 
     /* (Back at the bottom left, under the logo, level with the foot of the last row of tiles: 12px above the window's foot.) */
     :root .interview-header .interview-header-back.back-link {
-
-        position: fixed;
         top: auto;
         /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
         bottom: calc(var(--phone-tiles-foot, 12px) + 4px);
         left: max(28px, env(safe-area-inset-left, 0px));
         right: auto;
+
+    }
+    .interview-header .interview-header-back.back-link {
+
+        position: fixed;
+        /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
 
         translate: none;
 
@@ -2052,9 +2021,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         font-size: var(--phone-chapter-title, var(--font-h3)) !important;
         font-weight: 600;
-        letter-spacing: var(--bold-tracking);
-
-        text-transform: uppercase;
 
     }
 
@@ -2074,14 +2040,8 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
         top: 0 !important;
         left: 0 !important;
-
-        box-sizing: border-box;
         width: 100vw;
         max-width: none !important;
-        min-height: calc(100vh - var(--app-header-height, 64px));
-        padding-bottom: calc(var(--band-height, 48px) + var(--gap-12));
-
-        background: color-mix(in srgb, hsl(var(--floating-hue, var(--strategy-theme-hue, 0)) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
 
     }
 
@@ -2121,13 +2081,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    date's label stands beside its date, on one row.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .floating-card-host :is(.floating-card-caption, .floating-card-recorded) {
+    .floating-card-host :is(.floating-card-caption, .floating-card-recorded) {
 
         border-color: transparent;
         border-radius: 0;
 
         background: none;
-        box-shadow: none;
 
     }
 
@@ -2148,7 +2107,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A CARD'S BODY FROM THE CARD'S EDGE (owner, 2026-11-29, phone round 9, point 20: "content is indented"): the 44px a card keeps for its fold arrow's column
        is not kept on an upright phone -- a floating card has no fold arrow -- so its sections, labels and cells start 12px in, as its head does.) */
-    :root .floating-card-host {
+    .floating-card-host {
 
         --card-body-indent: 0px;
 
@@ -2175,11 +2134,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
-
-        display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
         align-items: center;
-        column-gap: var(--side-label-gap, 12px);
 
     }
 
@@ -2197,7 +2152,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         justify-self: start;
 
         width: var(--control-code, 128px) !important;
-        max-width: 100%;
 
     }
 
@@ -2217,10 +2171,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .option-picker:last-child {
 
-        justify-self: stretch;
-
         width: auto;
-        max-width: none;
 
     }
 
@@ -2238,16 +2189,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A row whose label carries its own tick (Responsible): the tick, the words and the "i" on one line, its picker under them from the card's left edge to the
-       name cell's right edge, as a Notes' box under its tick -- the tick and the words are wider than the label column, so beside them the picker started 12px
-       after the other controls (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment").) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
-
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: var(--gap-6);
-
-    }
-
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
 
         grid-column: 1 !important;
@@ -2260,7 +2201,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide:has(> .option-picker) {
 
         grid-template-columns: minmax(0, 1fr) !important;
-        row-gap: var(--gap-6);
 
     }
 
@@ -2272,8 +2212,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide > .option-picker {
-
-        justify-self: stretch;
 
         width: auto !important;
         max-width: none !important;
@@ -2313,31 +2251,19 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
        stand from the card's left edge, their frame as tall as the picture needs (a wide logo no taller than itself, as on the desktop), and the x in the card's x
        column, level with the head's x.) */
     :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) {
-
-        box-sizing: border-box;
         width: 100% !important;
         max-width: none !important;
-
-        flex: 1 1 auto !important;
-
-        justify-content: space-between;
-        align-items: flex-start;
-        column-gap: var(--gap-12);
 
     }
 
     /* (An icon its desktop size, a square of 184px with its frame.) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
-
-        flex: 0 0 auto;
+    :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
 
         width: calc(184px + 2 * 8px);
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview {
-
-        flex: 0 1 auto;
+    :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview {
 
         max-width: calc(100% - var(--card-x-column, 44px));
 
@@ -2347,19 +2273,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         height: auto !important;
         min-height: 0 !important;
-        aspect-ratio: auto !important;
 
     }
 
     /* (A card's section band (DESCRIPTION, MOTIVATIONS, NEEDS) from side to side of the screen, as every band of the card (point 17: it stood 12px in at each
        side); its subsections' title bands with no bar at the screen's edge -- the bar marked a box inside a card, and a phone's card is the screen.) */
     :root:root .floating-card-host .business-foundation-card > .business-group-fold-head {
-
-        box-sizing: border-box;
-        width: auto;
-        max-width: none;
         margin-inline: calc(-1 * var(--card-padding));
-        padding-inline: var(--card-padding);
 
     }
 
@@ -2375,15 +2295,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root .floating-card-host .business-field-run-compact > .business-field-inline .option-picker > .option-picker-trigger {
 
         width: 100%;
-        max-width: none;
 
     }
 
     :root:root .floating-card-host .business-demand-range > .business-field-inline {
 
         flex: 1 1 0;
-
-        min-width: 0;
 
     }
 
@@ -2392,18 +2309,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         flex: 1 1 auto;
 
         width: auto !important;
-        min-width: 0;
 
     }
 
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
-
-        grid-column: 1 / -1;
-
-        display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+    .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
         align-items: center;
-        column-gap: var(--side-label-gap, 12px);
 
     }
 
@@ -2416,10 +2326,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .number-cell {
 
-        justify-self: start;
-
         width: var(--control-code, 128px) !important;
-        min-height: var(--card-cell-height, 44px);
 
     }
 
@@ -2516,11 +2423,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    the card reads Date, Cost, Frequency, Responsible, Linked registration, Notes in turn.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+    .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
 
         margin-left: calc(-1 * var(--card-padding));
         margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
-        padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column, 0px)) var(--space-cell) var(--card-padding);
 
     }
 
@@ -2549,9 +2455,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    OFFERINGS floating cards", the End date under its tick): ticked, its date stands in the controls' column on the tick's row, under the Start date's.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root .floating-card-host .business-foundation-field.business-foundation-field.business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) {
-
-        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
+    .floating-card-host .business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) {
         align-items: center;
 
     }
@@ -2624,22 +2528,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (A card's fold-group Section band (a Profile's, a Competitor's and an Offering's DESCRIPTION, MOTIVATIONS, SWOT ANALYSIS) is the same 48px as every
        Section band on a phone; it stood 44px.) */
     :root .fold-group-head.business-group-fold-head {
-
-        box-sizing: border-box;
-        min-height: var(--section-band-height, 48px);
         padding-block: 10px;
 
     }
 
-    :root .optional-field-inline:not(:has(textarea, select, input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)) > .optional-field-head {
-
-        height: auto;
-        min-height: 0;
-
-    }
-
-    :root .rating-scale-group-label:nth-last-child(2),
-    :root .rating-scale:last-child {
+    .rating-scale-group-label:nth-last-child(2),
+    .rating-scale:last-child {
 
         padding-bottom: 0;
 
@@ -3544,6 +3438,275 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         align-items: center;
         justify-content: flex-start;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .answer-columns.business-foundation.business-engagement.business-capability:not(.page-group .answer-columns) > .business-foundation-card:is(:nth-child(1), :nth-child(2)) {
+
+        margin-inline: -13px;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad),
+    .conversation-card .segment-chapter,
+    .capability-tiles > .capability-systems-frame {
+
+        position: relative;
+
+    }
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad) ~ .business-foundation-input:has(.section-tiles-quad)::after,
+    .conversation-card .field-page:has(.section-tiles-quad) ~ .field-page > .answer-columns > .business-foundation-input:has(.section-tiles-quad)::after,
+    .conversation-card .segment-chapter:not([hidden]) ~ .segment-chapter:not([hidden])::after {
+
+        content: "";
+
+        position: absolute;
+        z-index: 1;
+
+        border-top: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
+
+        pointer-events: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .interview-header {
+
+        background: var(--phone-ground-top, var(--bg-page));
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card .business-foundation-input:has(.section-tiles-quad) ~ .business-foundation-input:has(.section-tiles-quad)::after,
+    .conversation-card .field-page:has(.section-tiles-quad) ~ .field-page > .answer-columns > .business-foundation-input:has(.section-tiles-quad)::after {
+        /* (In the middle of the gap between the two columns where the chapters are a grid's items -- the line on neither chapter's edge.) */
+
+        border-top: 0;
+        border-left: 1px solid color-mix(in srgb, var(--text-strong, currentColor) 40%, transparent);
+
+    }
+
+        .bullet-rails {
+
+        width: 44px;
+        /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
+        justify-content: center;
+
+    }
+
+        .bullet-rails .bullet-rail .bullet-rail-list {
+
+        justify-content: center;
+
+    }
+
+        .bullet-rails .bullet-rail .bullet-rail-list {
+
+        visibility: visible;
+
+    }
+
+        .bullet-rails .bullet-rail-head > .page-arrow {
+
+        rotate: 90deg;
+        transform-origin: center;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title) > * {
+        letter-spacing: var(--bold-tracking);
+
+        text-transform: uppercase;
+
+    }
+
+        .floating-card-host {
+
+        /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
+
+        box-sizing: border-box;
+        min-height: calc(100vh - var(--app-header-height, 64px));
+        padding-bottom: calc(var(--band-height, 48px) + var(--gap-12));
+
+        background: color-mix(in srgb, hsl(var(--floating-hue, var(--strategy-theme-hue, 0)) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+    }
+
+        .floating-card-host :is(.floating-card-caption, .floating-card-recorded) {
+        box-shadow: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
+
+        display: grid;
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell:last-child {
+        max-width: 100%;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .option-picker:last-child {
+
+        justify-self: stretch;
+        max-width: none;
+
+    }
+
+    /* (A row whose label carries its own tick (Responsible): the tick, the words and the "i" on one line, its picker under them from the card's left edge to the
+       name cell's right edge, as a Notes' box under its tick -- the tick and the words are wider than the label column, so beside them the picker started 12px
+       after the other controls (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment").) */
+
+        :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
+
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--gap-6);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide:has(> .option-picker) {
+        row-gap: var(--gap-6);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field.legal-entity-field-wide > .option-picker {
+
+        justify-self: stretch;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) {
+
+        box-sizing: border-box;
+
+        flex: 1 1 auto;
+
+        justify-content: space-between;
+        align-items: flex-start;
+        column-gap: var(--gap-12);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
+
+        flex: 0 0 auto;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview {
+
+        flex: 0 1 auto;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview:has(img) {
+        aspect-ratio: auto;
+
+    }
+
+        .floating-card-host .business-foundation-card > .business-group-fold-head {
+
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        padding-inline: var(--card-padding);
+
+    }
+
+        .floating-card-host .business-field-run-compact > .business-field-inline .option-picker,
+    .floating-card-host .business-field-run-compact > .business-field-inline .option-picker > .option-picker-trigger {
+        max-width: none;
+
+    }
+
+        .floating-card-host .business-demand-range > .business-field-inline {
+
+        min-width: 0;
+
+    }
+
+        .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
+        min-width: 0;
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+
+        grid-column: 1 / -1;
+
+        display: grid;
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .number-cell {
+
+        justify-self: start;
+        min-height: var(--card-cell-height, 44px);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+        padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column, 0px)) var(--space-cell) var(--card-padding);
+
+    }
+
+        .floating-card-host .business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) {
+
+        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .fold-group-head.business-group-fold-head {
+        min-height: var(--section-band-height, 48px);
+
+    }
+
+        .fold-group-head.business-group-fold-head {
+
+        box-sizing: border-box;
+
+    }
+
+        .optional-field-inline:not(:has(textarea, select, input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)) > .optional-field-head {
+
+        height: auto;
+        min-height: 0;
 
     }
 

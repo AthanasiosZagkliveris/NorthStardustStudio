@@ -857,7 +857,6 @@
     .tiles-frame-head {
 
         overflow-wrap: normal;
-        word-break: normal;
 
     }
 
@@ -1008,6 +1007,10 @@
         min-height: calc(100vh - var(--app-header-height, 64px)) !important;
         margin: var(--app-header-height, 64px) 0 0 !important;
 
+    }
+
+    .section-tile-overlay.business-foundation > .section-tile-dialog.business-foundation-card {
+
         padding-top: calc(var(--card-padding) + var(--gap-12));
         padding-bottom: calc(var(--band-height, 48px) + var(--card-padding));
 
@@ -1023,7 +1026,6 @@
 
         white-space: normal;
         text-overflow: clip;
-        text-wrap: balance;
 
     }
 
@@ -1204,6 +1206,24 @@
         .section-tile-overlay .section-tile-list {
 
         overscroll-behavior: auto;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .answer-column-label,
+    .tiles-frame-head {
+        word-break: normal;
+
+    }
+
+        .section-tile-overlay .section-tile-title {
+        text-wrap: balance;
 
     }
 

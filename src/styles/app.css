@@ -42,7 +42,7 @@
 @import "./capability-overview.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./notepad.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./organization-calendar.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./system-confirmation.css" layer(app);
+@import "./system-confirmation.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./status-shape.css" layer(app);
 @import "./fold-head.css" layer(app);
 @import "./chip.css" layer(app);

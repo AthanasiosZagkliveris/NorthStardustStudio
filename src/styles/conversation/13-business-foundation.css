@@ -263,12 +263,6 @@
    keeping its place in the head, after the name. */
 @media (min-width: 1501px){
 
-    .business-foundation > .business-foundation-input{
-
-        position:relative;
-
-    }
-
     .business-foundation:not(.business-engagement) > .business-foundation-input{
 
         grid-template-areas:
@@ -283,12 +277,6 @@
         grid-template-columns:auto auto minmax(0, 1fr);
 
         justify-self:start;
-
-        width:max-content;
-
-        min-width:100%;
-
-        max-width:calc(200% + var(--space-column) - var(--card-body-indent));
 
     }
 
@@ -1652,13 +1640,13 @@
    on an upright phone's dialog, their two bands one tinted band across, the divider between them, as on a wider screen; their lines are short words.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
+    .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
 
         padding-right: var(--space-cell);
 
     }
 
-    :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
+    .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
 
         padding-left: var(--space-cell);
 
@@ -1669,8 +1657,6 @@
     :root .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
 
         border-top: 0;
-
-        background: var(--tint-row-band);
 
     }
 
@@ -1690,16 +1676,6 @@
 
     .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
 
-        position: static;
-
-        width: auto;
-        height: auto;
-
-        overflow: visible;
-        clip-path: none;
-
-        white-space: normal;
-
         font-size: var(--font-h3);
         font-weight: 700;
         letter-spacing: var(--bold-tracking);
@@ -1712,15 +1688,16 @@
     }
 
     .purpose-pair .legal-entity-field > .business-engagement-section-head {
+        padding: var(--space-cell) var(--card-padding);
+
+        /* (Its first band follows it flush, as a section band's does.) */
+
+    }
+
+    .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
         box-sizing: border-box;
         margin-inline: calc(-1 * var(--card-padding));
-        padding: var(--space-cell) var(--card-padding);
-
-        background: var(--card-band-ink, var(--bg-primary));
-
-        --info-fill: var(--card-band-ink, var(--bg-primary));
-        --info-ink: var(--text-on-fill);
 
         /* (Its first band follows it flush, as a section band's does.) */
         margin-bottom: calc(-1 * var(--space-field));
@@ -1749,8 +1726,6 @@
     .purpose-pair .legal-entity-field > .business-engagement-section-head .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
 
         border-color: var(--text-on-fill);
-
-        background: var(--card-band-ink, var(--bg-primary));
         color: var(--text-on-fill);
 
     }
@@ -1886,6 +1861,70 @@
         /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
            MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
         align-content: start;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 1501px) {
+
+        .business-foundation > .business-foundation-input {
+
+        position:relative;
+
+    }
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head {
+
+        width:max-content;
+
+        min-width:100%;
+
+        max-width:calc(200% + var(--space-column) - var(--card-body-indent));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
+
+        background: var(--tint-row-band);
+
+    }
+
+        .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        overflow: visible;
+        clip-path: none;
+
+        white-space: normal;
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head {
+
+        background: var(--card-band-ink, var(--bg-primary));
+
+        --info-fill: var(--card-band-ink, var(--bg-primary));
+        --info-ink: var(--text-on-fill);
+
+        /* (Its first band follows it flush, as a section band's does.) */
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
+
+        background: var(--card-band-ink, var(--bg-primary));
 
     }
 

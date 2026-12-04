@@ -1331,23 +1331,38 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         position: absolute;
 
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] thead {
+
         width: 1px;
         height: 1px;
 
         overflow: hidden;
-        clip-path: inset(50%);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tr {
+        flex-direction: column;
+
+        padding: var(--space-cell) var(--card-padding);
 
     }
 
     .section-tile-overlay table.capability-overview-table[data-record] tr {
 
         display: flex;
-        flex-direction: column;
         gap: var(--space-label);
 
-        padding: var(--space-cell) var(--card-padding);
-
         border-bottom: 1px solid var(--band-divider);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] :is(td, th) {
+        padding: 0;
+
+        border: 0 !important;
+        box-shadow: none !important;
 
     }
 
@@ -1357,10 +1372,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         width: auto;
         max-width: none;
-        padding: 0;
-
-        border: 0 !important;
-        box-shadow: none !important;
 
         background: none;
 
@@ -1378,10 +1389,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
     .section-tile-overlay table.capability-overview-table[data-record] :is(td[data-col="offerings"], td[data-col="actions"])::before {
-
-        display: block;
-
-        margin-bottom: var(--space-label);
 
         font-size: var(--font-small);
 
@@ -1442,8 +1449,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     :root .business-relationship-stage-row {
 
-        grid-template-columns: minmax(0, 1fr) auto;
-
         /* (The columns' lines drawn on the row are not kept: its parts stand one under the other.) */
         background-image: none !important;
 
@@ -1470,23 +1475,9 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
    "i".) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .business-relationship-stage-row:not([data-head]) {
-
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: var(--gap-12);
-
-    }
-
     :root .business-relationship-stage-row:not([data-head]) > * {
 
         grid-column: 1 !important;
-
-    }
-
-    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-head :is(.business-foundation-field, .business-foundation-label-info, .field-label) {
-
-        height: auto;
-        min-height: 0;
 
     }
 
@@ -1494,17 +1485,11 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         grid-row: 4;
 
-        margin-top: calc(var(--gap-6, 6px) - var(--gap-12));
-
     }
 
-    :root .business-relationship-stage-row[data-head] {
+    .business-relationship-stage-row:not([data-head]) > .interview-input {
 
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        column-gap: var(--gap-12);
-        row-gap: var(--gap-6, 6px);
+        margin-top: calc(var(--gap-6, 6px) - var(--gap-12));
 
     }
 
@@ -1547,8 +1532,12 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"] {
 
         display: grid !important;
-        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
         align-items: baseline;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"] {
+        grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
         column-gap: var(--gap-12);
 
     }
@@ -1578,6 +1567,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         left: 0 !important;
 
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"] li::before {
+
         font-size: inherit;
         line-height: inherit;
 
@@ -1599,10 +1592,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 @media (max-width: 600px) and (orientation: portrait) {
 
     :root:root .business-relationship-stage-row:not([data-head]) {
-
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: var(--gap-6, 6px);
 
         background-image: none !important;
 
@@ -1693,32 +1682,17 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
    under it, the band divider between one channel and the next.) */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root .business-relationship-stage-head .fold-list-group > .business-capability-card-link:not(.fold-list-line-bullet):first-child {
-
-        align-self: stretch;
+    .business-relationship-stage-head .fold-list-group > .business-capability-card-link:not(.fold-list-line-bullet):first-child {
         max-width: none;
 
         margin-inline: calc(-1 * var(--space-cell));
         padding: var(--gap-12) var(--space-cell);
-
-        background: var(--tint-part);
 
     }
 
     :root .business-relationship-stage-head .fold-list-group + .fold-list-group {
 
         padding-top: 0;
-
-        border-top: 1px solid var(--band-divider, var(--line-divider));
-
-    }
-
-
-    /* (A stage's channels arrow on its words' middle (owner, 2026-12-03 11:00 UTC+2, "why the arrow is not proper aligned with the text?"): the label is a
-       flex row that set its items at its top, so the 16px triangle stood 2px over the middle of the 20px words.) */
-    :root .business-relationship-stage-head .field-label.business-foundation-label:has(> .label-arrow) {
-
-        align-items: center;
 
     }
 
@@ -1907,6 +1881,87 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         height: 1px;
 
         background: var(--band-divider);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .section-tile-overlay table.capability-overview-table[data-record] thead {
+        clip-path: inset(50%);
+
+    }
+
+        .section-tile-overlay table.capability-overview-table[data-record] :is(td[data-col="offerings"], td[data-col="actions"])::before {
+
+        display: block;
+
+        margin-bottom: var(--space-label);
+
+    }
+
+        .business-relationship-stage-row {
+
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        /* (The columns' lines drawn on the row are not kept: its parts stand one under the other.) */
+
+    }
+
+        .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-head :is(.business-foundation-field, .business-foundation-label-info, .field-label) {
+
+        height: auto;
+        min-height: 0;
+
+    }
+
+        .business-relationship-stage-row[data-head] {
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: var(--gap-12);
+        row-gap: var(--gap-6, 6px);
+
+    }
+
+        .business-relationship-stage-row:not([data-head]) {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--gap-6, 6px);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .business-relationship-stage-head .fold-list-group > .business-capability-card-link:not(.fold-list-line-bullet):first-child {
+
+        align-self: stretch;
+
+        background: var(--tint-part);
+
+    }
+
+        .business-relationship-stage-head .fold-list-group + .fold-list-group {
+
+        border-top: 1px solid var(--band-divider, var(--line-divider));
+
+    }
+
+
+    /* (A stage's channels arrow on its words' middle (owner, 2026-12-03 11:00 UTC+2, "why the arrow is not proper aligned with the text?"): the label is a
+       flex row that set its items at its top, so the 16px triangle stood 2px over the middle of the 20px words.) */
+
+        .business-relationship-stage-head .field-label.business-foundation-label:has(> .label-arrow) {
+
+        align-items: center;
 
     }
 

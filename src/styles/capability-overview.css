@@ -1269,11 +1269,9 @@
    filter centred on one line, the count in the body's size as the words beside it.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .capability-overview-bar .capability-overview-count {
+    .capability-overview-bar .capability-overview-count {
 
         font-size: var(--font-body);
-
-        align-self: center;
 
     }
 
@@ -1467,6 +1465,19 @@
         .section-tile-overlay[data-carousel] .capability-overview-scroll {
 
         padding-inline: calc(4px + 24px + var(--gap-12) - var(--gap-12));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .capability-overview-bar .capability-overview-count {
+
+        align-self: center;
 
     }
 
