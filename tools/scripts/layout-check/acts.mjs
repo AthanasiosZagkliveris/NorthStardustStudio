@@ -657,6 +657,20 @@ export async function calendarCard(page) {
     return found;
 }
 
+/** A control meant for a phone is drawn on a phone only (AI 9 s4, round 16): Settings' top Back shows on a phone, upright or sideways (round 11 and 17), and nowhere else. */
+export async function settingsPhoneBack(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(1200);
+    const state = await page.evaluate(() => {
+        const back = document.querySelector(".settings-page .settings-top-back");
+        return { phone: matchMedia("(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)").matches, shown: !!back && back.getClientRects().length > 0 && getComputedStyle(back).visibility !== "hidden", exists: !!back };
+    });
+    if (!state.exists && !state.phone) {
+        return [];
+    }
+    return state.phone === state.shown ? [] : [{ page: "Settings", rule: "a control meant for a phone is drawn on a phone only", detail: "Settings' top Back " + (state.shown ? "shows" : "is hidden") + (state.phone ? " on a phone" : " off a phone") }];
+}
+
 /** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [

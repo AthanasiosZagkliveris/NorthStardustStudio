@@ -1192,4 +1192,27 @@ function measureOpener() {
     return found;
 }
 
-export { measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** Round 16's figures and dates (AI 9 s4, "Cards, dialogs and Settings (round 16)"): a money figure at rest is grouped (13,000), and a date reads day first
+ *  (the app's default order). */
+function measureFiguresAndDates() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(shown).pop() ?? document;
+    for (const input of [...layer.querySelectorAll("input:not([type]), input[type=text]")].filter(shown)) {
+        const value = input.value.trim();
+        const money = /\((£|€|\$|[A-Z]{3})\)/.test(input.getAttribute("aria-label") ?? "");
+        if (money && document.activeElement !== input && /^-?\d{4,}(\.\d+)?$/.test(value)) {
+            found.push({ rule: "a money figure is grouped (13,000)", detail: (input.getAttribute("aria-label") ?? "a figure").slice(0, 40) + ": " + value });
+        }
+    }
+    for (const input of [...layer.querySelectorAll(".date-cell input")].filter(shown)) {
+        // (A month named first, or a second number over 12 -- 04/13/2026 -- reads month first.)
+        const parts = /^(\d{1,2})\/(\d{1,2})\//.exec(input.value.trim());
+        if (/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d/.test(input.value.trim()) || (parts && Number(parts[2]) > 12)) {
+            found.push({ rule: "a date reads day first", detail: (input.getAttribute("aria-label") ?? "a date").slice(0, 40) + ": " + input.value });
+        }
+    }
+    return found;
+}
+
+export { measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
