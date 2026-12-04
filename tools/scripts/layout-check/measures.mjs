@@ -1165,4 +1165,31 @@ function measureResourceSymbols() {
     return found;
 }
 
-export { measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** The tile or box that opened the open card (AI 9 s6): a steady halo in the card's tint -- a 2px ring and its glow, nothing flashing (a tile holding an incomplete
+ *  card keeps its own red flash); a link that opened it bold and underlined. */
+function measureOpener() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const rule = "the tile that opened the open card keeps a steady halo in its tint; a link that opened it is bold";
+    for (const tile of [...document.querySelectorAll(".section-tile[data-opener-tile]")].filter(shown)) {
+        if (tile.closest(".card-tile-incomplete")) {
+            continue;
+        }
+        const name = (tile.getAttribute("aria-label") ?? "a tile").split(",")[0];
+        if (!/0px 0px 0px 2px/.test(getComputedStyle(tile).boxShadow)) {
+            found.push({ rule, detail: name + ": no 2px halo (" + getComputedStyle(tile).boxShadow.slice(0, 60) + ")" });
+        }
+        if (tile.getAnimations().some(animation => animation.playState === "running")) {
+            found.push({ rule, detail: name + ": its halo moves" });
+        }
+    }
+    for (const link of [...document.querySelectorAll(".section-tile-link[data-opener], [data-opener].section-tile-link")].filter(shown)) {
+        const style = getComputedStyle(link);
+        if (!style.textDecorationLine.includes("underline") || style.textShadow === "none") {
+            found.push({ rule, detail: (link.textContent ?? "a link").trim().slice(0, 40) + ": not bold and underlined" });
+        }
+    }
+    return found;
+}
+
+export { measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
