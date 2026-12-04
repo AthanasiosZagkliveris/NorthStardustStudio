@@ -530,6 +530,58 @@ export async function settingsSheet(page, ctx) {
     return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
+/** Settings on every screen (AI 9 s4, round 18): each section's name on the section band, on an upright phone from the screen's one edge to the other; each
+ *  asset group (Workstation, Equipment, Intangible assets) on a card's question band, its name 12px under the band's top, the band carried to the screen's edges
+ *  on an upright phone. */
+export async function settingsBands(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(1200);
+    const found = await page.evaluate(() => {
+        const out = [];
+        const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+        const clear = colour => colour === "transparent" || /rgba\(0, 0, 0, 0\)/.test(colour);
+        const phone = matchMedia("(max-width: 600px) and (orientation: portrait)").matches;
+        for (const title of [...document.querySelectorAll(".settings-page .settings-section .review-group-title")].filter(shown)) {
+            const name = title.textContent.trim().replace(/i$/, "");
+            const box = title.getBoundingClientRect();
+            if (clear(getComputedStyle(title).backgroundColor)) {
+                out.push({ rule: "each Settings section's name stands on the section band", detail: name + ": no band" });
+            } else if (phone && (box.left > 0.5 || box.right < innerWidth - 0.5)) {
+                out.push({ rule: "each Settings section's name stands on the section band", detail: name + ": the band runs " + Math.round(box.left) + " to " + Math.round(box.right) + "px, not the screen's edges" });
+            }
+        }
+        for (const row of [...document.querySelectorAll(".settings-page .settings-assets-table tr.settings-assets-category")].filter(shown)) {
+            const head = row.querySelector("th");
+            if (!head) {
+                continue;
+            }
+            const name = head.textContent.trim().replace(/i$/, "");
+            const band = phone ? row : head;
+            const box = band.getBoundingClientRect();
+            const rule = "an asset group stands on a card's question band, its name 12px under the band's top";
+            if (clear(getComputedStyle(band).backgroundColor)) {
+                out.push({ rule, detail: name + ": no band" });
+                continue;
+            }
+            if (phone) {
+                const shadow = getComputedStyle(row).boxShadow;
+                const reach = shadow.includes("-16px 0px") && shadow.includes(" 16px 0px");
+                if (!reach || box.left - 16 > 0.5 || box.right + 16 < innerWidth - 0.5) {
+                    out.push({ rule, detail: name + ": the band does not reach the screen's edges" });
+                }
+            }
+            const range = document.createRange();
+            range.selectNodeContents(head.firstChild?.nodeType === 3 ? head.firstChild : head);
+            const words = [...range.getClientRects()].filter(rect => rect.width > 0);
+            if (words.length && Math.abs(words[0].top - box.top - 12) > 1.5) {
+                out.push({ rule, detail: name + ": its name " + Math.round(words[0].top - box.top) + "px under the band's top" });
+            }
+        }
+        return out;
+    });
+    return found.map(finding => ({ page: "Settings", ...finding }));
+}
+
 /** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [
