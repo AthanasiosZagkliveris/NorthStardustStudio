@@ -213,8 +213,6 @@
 
     .business-foundation:not(.business-engagement) > .business-foundation-input{
 
-        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) repeat(2, minmax(0, 1fr));
-
         grid-template-areas:
             "head head        head"
             ".    description description"
@@ -224,13 +222,17 @@
 
     }
 
+    .business-foundation:not(.business-engagement) > .business-foundation-input{
+
+        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) repeat(2, minmax(0, 1fr));
+
+    }
+
 }
 
 @media (max-width: 900px){
 
     .business-foundation:not(.business-engagement) > .business-foundation-input{
-
-        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) minmax(0, 1fr);
 
         grid-template-areas:
             "head head"
@@ -1650,12 +1652,6 @@
 
     }
 
-    :root .business-proposition-needs + .business-proposition-items {
-
-        background: none;
-
-    }
-
 }
 
 /* (TWO COLUMNS OF SECTIONS, ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-29, phone round 9, point 12: "Fix the sections. Vision's label is below its text cell.
@@ -1678,19 +1674,9 @@
     }
 
     .purpose-pair .legal-entity-field > .business-engagement-section-head {
-        padding: var(--space-cell) var(--card-padding);
-
-        /* (Its first band follows it flush, as a section band's does.) */
-
-    }
-
-    .purpose-pair .legal-entity-field > .business-engagement-section-head {
-
-        box-sizing: border-box;
         margin-inline: calc(-1 * var(--card-padding));
 
         /* (Its first band follows it flush, as a section band's does.) */
-        margin-bottom: calc(-1 * var(--space-field));
 
     }
 
@@ -1698,8 +1684,6 @@
 
         font-size: var(--font-body);
         font-weight: 400;
-
-        text-transform: uppercase;
 
         color: var(--text-on-fill);
 
@@ -1945,6 +1929,57 @@
     .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-section:first-child {
 
         border-top: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input:where(:not(.floating-card-body .column-tile-content > .business-foundation-card)) {
+
+        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-proposition-needs + .business-proposition-items:where(:not(.legal-entity-org-section:has(> .business-relationship-stage-row[data-head]))) {
+
+        background: none;
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head {
+        padding: var(--space-cell) var(--card-padding);
+
+        /* (Its first band follows it flush, as a section band's does.) */
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head {
+
+        box-sizing: border-box;
+
+        /* (Its first band follows it flush, as a section band's does.) */
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head:where(:not(.capability-tiles > .capability-systems-frame > .tiles-frame-head)) {
+
+        /* (Its first band follows it flush, as a section band's does.) */
+        margin-bottom: calc(-1 * var(--space-field));
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead):where(:not(.business-engagement:not(.business-capability) .business-engagement-section > .business-engagement-section-head > .business-foundation-subhead)) {
+
+        text-transform: uppercase;
 
     }
 

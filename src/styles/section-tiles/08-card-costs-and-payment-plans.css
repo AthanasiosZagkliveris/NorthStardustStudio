@@ -91,15 +91,6 @@
 
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the two rectangles share the card's width, half each less the 12px between them, so neither
    stands past the window (two of 215px ran to 416px on a 390px phone). */
-@media (max-width: 600px) {
-
-    .section-tiles-completed .section-tiles {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
-}
 
 .section-tiles-completed[data-squeezed] .section-tile-slot > .section-tile {
 
@@ -344,8 +335,6 @@
 @media (max-width: 600px) and (orientation: portrait) {
 
     :root:root .business-capability-plan-row .business-capability-plan-percent-cell > .interview-input {
-
-        min-width: 0;
         width: 44px;
 
     }
@@ -466,6 +455,29 @@
         .section-tiles-completed .section-tiles {
 
         width: 100%;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .section-tiles-completed .section-tiles:where(:not(.business-engagement-section .section-tiles-box .section-tiles, .capability-tiles > .capability-systems-frame > .section-tiles)) {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-capability-plan-row .business-capability-plan-percent-cell > .interview-input:where(:not(:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-box:not(.strategy-initiatives-box) .strategy-metric-field > .interview-input)) {
+
+        min-width: 0;
 
     }
 

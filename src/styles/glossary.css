@@ -633,39 +633,9 @@
 /* (THE DOCUMENTS' TABS ON THE RULE ON A PHONE (owner, 2026-11-28 19:39 UTC+2, phone round 7, point 5: "The text, should not appear behind the tags"): the body keeps
    12px above its document there, so the tabs stick 12px higher -- on the title's rule, nothing scrolling between them and it; the section's text size zooms the
    tabs too, so the step is set for each size.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    .workbook .workbook-section .tab-list {
-
-        top: calc(-1 * var(--gap-12));
-
-    }
-
-    .workbook .workbook-section[data-size="small"] .tab-list {
-
-        top: calc(-1 * var(--gap-12) * 18 / 14);
-
-    }
-
-    .workbook .workbook-section[data-size="large"] .tab-list {
-
-        top: calc(-1 * var(--gap-12) * 18 / 24);
-
-    }
-
-}
 
 /* (THE SAME 12px UNDER A HANDBOOK'S OR A WORKBOOK'S LAST LINE (owner, 2026-11-29 21:12 UTC+2, round 12: "The gap between the text and the footing should be 12
    px"; "Generally the bottom gap, should be 12 px"): scrolled to its end, the page's last line stands 12px over the footer's band.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .glossary-page .section-tile-dialog-body {
-
-        padding-bottom: var(--gap-12);
-
-    }
-
-}
 
 /* (THE TABS STAY IN PLACE, 12PX UNDER THE TITLE'S LINE (owner, 2026-11-30 07:41 UTC+2, round 13: "Fix the tabs, the should stay in place"; 16:54, round 14:
    "There should be a gap between the line and the cards"): they stick where they start, 12px under the title's rule, and the page's own ground fills those 12px over
@@ -1030,6 +1000,41 @@
         .workbook .glossary-page[data-tiles-page] > .workbook-panel {
 
         margin-inline: var(--rail-inset);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+         {
+
+        top: calc(-1 * var(--gap-12));
+
+    }
+
+        .workbook .workbook-section[data-size="small"] .tab-list:where(:not(.workbook .workbook-section .tab-list)) {
+
+        top: calc(-1 * var(--gap-12) * 18 / 14);
+
+    }
+
+        .workbook .workbook-section[data-size="large"] .tab-list:where(:not(.workbook .workbook-section .tab-list)) {
+
+        top: calc(-1 * var(--gap-12) * 18 / 24);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .glossary-page .section-tile-dialog-body:where(:not(.section-tile-dialog:has(.capability-overview-table[data-bare]) .section-tile-dialog-body)) {
+
+        padding-bottom: var(--gap-12);
 
     }
 

@@ -497,12 +497,6 @@
 
 @media (max-width: 700px){
 
-    .legal-entity-founders{
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
     /* The label and its field take the first column; the delete
        button keeps the second, beside the first label. */
     .legal-entity-founder-row .interview-input,
@@ -579,12 +573,6 @@
    Ownership and Capital labels on the second, their cells on the third; no frame, ground or round corners -- the founders stand on the band, a line between one
    and the next.) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root .legal-entity-founders .legal-entity-founder-row > .interview-input:not(.legal-entity-founder-share, .legal-entity-founder-capital) {
-
-        grid-row: 1;
-
-    }
 
     :root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end > .card-remove {
 
@@ -927,6 +915,29 @@
         .legal-entity-founder-row > .interview-input[inputmode="decimal"] {
 
         justify-self:start;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 700px) {
+
+        .legal-entity-founders:where(:not(.legal-entity-founders-no-ownership.legal-entity-founders-capital)) {
+
+        grid-template-columns:minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+         {
+
+        grid-row: 1;
 
     }
 

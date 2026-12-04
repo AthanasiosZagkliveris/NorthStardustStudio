@@ -251,18 +251,9 @@
 
 @media (max-width: 600px) {
 
-    .confirmation-dialog {
-        padding: 20px;
-    }
-
     /* (On a phone the two buttons stand one above the other, full width, the action on top, as a phone's own alerts do: two side by side cut a label.) */
     .confirmation-actions {
         margin-top: 20px;
-    }
-
-    .confirmation-button {
-        flex: none;
-        max-width: none;
     }
 
 }
@@ -276,6 +267,22 @@
         flex-direction: column-reverse;
         align-items: stretch;
         gap: var(--gap-12);
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .confirmation-dialog:where(:not(.confirmation-dialog.first-visit-card)) {
+        padding: 20px;
+    }
+
+        .confirmation-button:where(:not(.beta-popup-actions .confirmation-button)) {
+        flex: none;
+        max-width: none;
     }
 
     }

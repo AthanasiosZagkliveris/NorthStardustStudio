@@ -1320,12 +1320,6 @@
 
     }
 
-    :root .section-tile-overlay:has(.strategic-roadmap) .section-tile-back .back-button-word {
-
-        display: none;
-
-    }
-
     /* (THE ROADMAP HELD SIDEWAYS IN ITS CARD, ENDING WITH ITS LAST THEME (owner, 2026-12-02, his phone held sideways: the empty band under the last Theme circled,
        and "Back outside the card"): the card the screen's width, as when it is turned on an upright phone, so its Back, at its top left, stands inside it, over the timeline's empty corner; the card ends 12px under its last Theme and the layer
        with the card. checkRoadmapSideways (phone-rhythm.mjs).) */
@@ -1537,6 +1531,19 @@
         top: calc(var(--app-header-height, 64px) + var(--gap-12));
         bottom: auto;
         left: var(--gap-12);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .section-tile-overlay:has(.strategic-roadmap) .section-tile-back .back-button-word:where(:not(.back-button.settings-top-back .back-button-word, .back-button.page-top-back-short .back-button-word)) {
+
+        display: none;
 
     }
 

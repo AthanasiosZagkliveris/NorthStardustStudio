@@ -758,18 +758,6 @@
 
 }
 
-@media (max-width:1000px){
-
-    .financial-stream-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
-
-}
-
-@media (max-width:560px){
-
-    .financial-stream-grid{ grid-template-columns:minmax(0, 1fr); }
-
-}
-
 /* A REVENUE STREAM'S FLOATING CARD (owner, 2026-11-18 10:38: "fix the style of the dialogue and the floated cards to fit the other"): one side-label row a field,
    as the Delivery and Customer Source cards: the label in the one label column, its answer filling the rest; under 396px the labels go above. Its
    groups are the shared boxes of bands (EngagementBox), drawn by their own rules. */
@@ -971,6 +959,21 @@
         grid-template-columns:repeat(2, minmax(0, 1fr));
 
     }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width:1000px) {
+
+        .financial-stream-grid:where(:not(.financial-stream-floating .financial-stream-grid)) { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+
+    }
+
+    @media (max-width:560px) {
+
+        .financial-stream-grid:where(:not(.financial-stream-floating .financial-stream-grid)) { grid-template-columns:minmax(0, 1fr); }
 
     }
 }

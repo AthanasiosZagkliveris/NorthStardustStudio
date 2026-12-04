@@ -618,16 +618,6 @@
 
 }
 
-@media (max-width: 900px){
-
-    .strategy-metric-fields{
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
-}
-
 /* A Theme box is selectable -- it takes focus so the arrow keys
    can move it and Delete can remove it (see useMovableBox) -- so
    it shows the same glow every other selectable thing on these
@@ -1137,6 +1127,19 @@
         /* (THE BULLETS SPREAD EVENLY BETWEEN THE ARROWS, 24px CLEAR OF EACH, as the footer's rail (owner, 2026-12-03 12:5x UTC+2, a Theme's Objective rail: "It is
            supposted the bullets to spread equally"; layout rules section 4): they stood bunched in the middle.) */
         /* (The dots on the arrows' middle line: they stood 7px under it -- owner, 2026-12-01 21:56 UTC+2, round 24, "Align the rows (texts, symbols, etc.)".) */
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px) {
+
+         {
+
+        grid-template-columns:minmax(0, 1fr);
 
     }
 

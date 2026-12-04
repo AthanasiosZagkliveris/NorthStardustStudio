@@ -481,15 +481,6 @@
 /* The indents give back at the narrow end: four levels of 16px
    inside a card that is already indented 44px leaves a field the
    width of a word. */
-@media (max-width: 900px){
-
-    .business-capability-subsection{
-
-        padding-left:8px;
-
-    }
-
-}
 
 
 /* THE FUNNEL of a founder's Responsibilities (ResponsibilityFilter.tsx): a "+"-style box at the right of the row, and the short list of ticks under it. */
@@ -694,6 +685,19 @@
         .answer-columns.business-capability > .business-foundation-card {
 
         min-height:0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px) {
+
+        .business-capability-subsection:where(:not(.section-tile-dialog .business-capability-subsection)) {
+
+        padding-left:8px;
 
     }
 

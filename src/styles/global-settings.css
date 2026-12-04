@@ -114,16 +114,6 @@
 
 }
 
-@media (max-width:760px){
-
-    .settings-field{
-
-        grid-template-columns:1fr;
-
-    }
-
-}
-
 /* What a setting says is wrong with itself (the Opening Date before the Plan Start): the app's danger red. */
 .settings-alarm{
 
@@ -478,12 +468,6 @@
    phone's title sizes; 12px between one setting and the next.) */
 @media (max-width:600px), (orientation:landscape) and (max-height:479px){
 
-    :root .settings-page .settings-label{
-
-        display:block;
-
-    }
-
     :root .settings-page .settings-label > *{
 
         vertical-align:middle;
@@ -529,13 +513,6 @@
     .review-page.settings-page{
 
         padding-top:calc(var(--app-header-height, 64px) + var(--gap-24));
-
-    }
-
-    /* (The label's last word on the line's baseline, its "i" on the line's middle.) */
-    .settings-page .settings-label > .label-tail{
-
-        vertical-align:baseline;
 
     }
 
@@ -679,7 +656,6 @@
         display: block;
 
         width: 1px;
-        height: 1px;
 
         overflow: hidden;
 
@@ -1556,6 +1532,46 @@
         .settings-page .settings-stages-table td:has(> .settings-unit) {
 
         white-space: nowrap;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width:760px) {
+
+        .settings-field:where(:not(.settings-page .settings-field)) {
+
+        grid-template-columns:1fr;
+
+    }
+
+    }
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .settings-page .settings-label:where(:not(.settings-page .settings-label:has(> .label-tail))) {
+
+        display:block;
+
+    }
+
+    /* (The label's last word on the line's baseline, its "i" on the line's middle.) */
+
+         {
+
+        vertical-align:baseline;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-assets-table thead :is(tr, th):where(:not(.capability-system-slot > .section-tile > .section-tile-title > .section-tile-title-mark)) {
+        height: 1px;
 
     }
 
