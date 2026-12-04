@@ -1332,6 +1332,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         width: 1px;
         height: 1px;
 
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] thead {
+
         overflow: hidden;
 
     }
@@ -1350,6 +1354,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     .section-tile-overlay table.capability-overview-table[data-record] tr {
 
         display: flex;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tr {
         gap: var(--space-label);
 
         border-bottom: 1px solid var(--band-divider);
@@ -1375,6 +1383,10 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         width: auto;
         max-width: none;
 
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] :is(td, th) {
+
         background: none;
 
     }
@@ -1387,10 +1399,14 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="channel"] {
 
+        text-transform: uppercase;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="channel"] {
+
         font-weight: 600;
         letter-spacing: var(--bold-tracking);
-
-        text-transform: uppercase;
 
     }
 
@@ -1484,12 +1500,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     :root .business-relationship-stage-row:not([data-head]) > * {
 
         grid-column: 1 !important;
-
-    }
-
-    .business-relationship-stage-row:not([data-head]) > .interview-input {
-
-        grid-row: 4;
 
     }
 
@@ -1990,6 +2000,19 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         .business-relationship-stage-head .fold-list-group + .fold-list-group {
 
         padding-top: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-relationship-stage-row:not([data-head]) > .interview-input {
+
+        grid-row: 4;
 
     }
 

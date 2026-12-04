@@ -434,15 +434,6 @@
 
 /* (A document's own padding on a narrow window stays in the layer app: a document straight on the documents' page keeps that page's padding, a heavier rule of
    this file, which the layer screen would override.) */
-@media (max-width: 900px){
-
-    .business-document{
-
-        padding:20px 16px;
-
-    }
-
-}
 
 /* ---------- The financial forecast ---------- */
 
@@ -1007,4 +998,17 @@
 
     }
 
+}
+
+@layer screen {
+
+    @media (max-width: 900px) {
+
+        .business-document:where(:not(.business-documents-page > .business-document)) {
+
+        padding:20px 16px;
+
+    }
+
+    }
 }

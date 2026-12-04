@@ -1137,8 +1137,6 @@
     :root .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
     :root .strategy-period-themes .section-tiles {
 
-        --section-tile-size: calc((100cqw - var(--space-card)) / 2 - 0.01px);
-
         grid-template-columns: repeat(2, var(--section-tile-size)) !important;
 
     }
@@ -1148,19 +1146,6 @@
 /* (ONE TILE WIDTH ON EVERY PAGE AND DIALOG (owner, 2026-11-30 16:37 and 16:39 UTC+2, round 14: "On tiles, use the same width, and align the titles to the lower
    row"; "Tiles on each page"): on a phone a dialog's tiles, two a row, are no wider than the page's master tiles (SectionTiles sets --page-tile-side); the pair
    stands centred.) */
-@media (max-width: 600px) {
-
-    :root .section-tile-dialog .section-tiles-box > .section-tiles,
-    :root .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
-    :root .strategy-period-themes .section-tiles {
-
-        --section-tile-size: min(calc((100cqw - var(--space-card)) / 2 - 0.01px), var(--page-tile-side, 9999px));
-
-        justify-content: center;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -1178,6 +1163,36 @@
         .business-foundation-frame-head:not(:has(> .strategy-box-remove)) {
 
         padding-right: var(--gap-4);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
+    .strategy-period-themes .section-tiles:where(:not(.column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles)) {
+
+        --section-tile-size: calc((100cqw - var(--space-card)) / 2 - 0.01px);
+
+    }
+
+        .section-tile-dialog .section-tiles-box > .section-tiles:where(:not(.strategy-period-themes .strategy-embedded-tiles .section-tiles-box.section-tiles-small > .section-tiles)),
+    .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
+    .strategy-period-themes .section-tiles:where(:not(.strategy-period-themes .strategy-embedded-tiles .section-tiles-box.section-tiles-small > .section-tiles)) {
+
+        justify-content: center;
+
+    }
+
+        .section-tile-dialog .section-tiles-box > .section-tiles:where(:not(.column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles)),
+    .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
+    .strategy-period-themes .section-tiles:where(:not(.column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles)) {
+
+        --section-tile-size: min(calc((100cqw - var(--space-card)) / 2 - 0.01px), var(--page-tile-side, 9999px));
 
     }
 

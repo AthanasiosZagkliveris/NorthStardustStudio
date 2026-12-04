@@ -681,15 +681,6 @@
 
 /* (THE ROADMAP'S NAME IN THE TILES' OWN SIZE ON A PHONE (owner, 2026-11-28 19:19 UTC+2, phone round 6, point 4: "check the text size on the roadmap tile" -- a first
    heading's size in a 137px tile read "RO..."): there it is a tile like the Themes under it, its title in their size, whole.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    .strategy-period-roadmap .section-tile-title {
-
-        font-size: var(--font-small);
-
-    }
-
-}
 
 /* (THE ROADMAP'S TILE ON A PHONE (owner, 2026-12-02 17:44 UTC+2, his phone's Strategic Period, the Roadmap's tile crossed out: "Too large gap!!!"; 21:03, the
    preview: "Text in centre"): the one word stood at the tile's top over 100px of empty tile. The tile runs beside the Start and the End, its word on its middle.
@@ -750,6 +741,19 @@
         .strategy-period-roadmap .section-tile > .section-tile-title {
 
         padding: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .strategy-period-roadmap .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)) {
+
+        font-size: var(--font-small);
 
     }
 

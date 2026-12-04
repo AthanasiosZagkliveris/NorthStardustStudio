@@ -1272,11 +1272,9 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         max-height: none !important;
 
         padding: 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12)) 0 calc(var(--gap-12) + 24px + var(--gap-12) + 24px + var(--gap-12));
-        align-items: center;
 
         border: 0;
         border-radius: 0;
-        box-shadow: var(--shadow-menu);
 
     }
 
@@ -1297,17 +1295,15 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     .carousel-rail .bullet-rail-list,
     .carousel-rail.carousel-rail-tab .bullet-rail-list {
-        align-items: center;
         /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
+
+        overflow-x: auto;
 
     }
 
     .carousel-rail .bullet-rail-list,
     .carousel-rail.carousel-rail-tab .bullet-rail-list {
         /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
-        padding: var(--rail-dot-overhang);
-
-        overflow-x: auto;
         overflow-y: visible;
 
     }
@@ -1558,6 +1554,35 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         .page-arrow.carousel-arrow {
         bottom: calc((var(--band-height, 64px) - 44px) / 2);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .carousel-rail:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-tab-left)) {
+        /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
+           upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
+        align-items: center;
+        box-shadow: var(--shadow-menu);
+
+    }
+
+        .carousel-rail .bullet-rail-list:where(:not(.bullet-rail-right .bullet-rail-list, .carousel-rail.carousel-rail-tab .bullet-rail-list, .carousel-rail.carousel-rail-tab-left .bullet-rail-list)),
+    .carousel-rail.carousel-rail-tab .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab-left .bullet-rail-list)) {
+        align-items: center;
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
+
+    }
+
+        .carousel-rail .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)),
+    .carousel-rail.carousel-rail-tab .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)) {
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept inside the scrolling row, so its bloom is never cut.) */
+        padding: var(--rail-dot-overhang);
 
     }
 

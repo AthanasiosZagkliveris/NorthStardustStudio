@@ -367,12 +367,8 @@
     .bullet-rail-list {
 
         flex: 0 1 auto;
-        min-height: 0;
         max-width: calc(100% + 56px);
         overflow-y: auto;
-
-        margin: -28px;
-        padding: 28px;
 
     }
 
@@ -657,11 +653,16 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     }
 
     .bullet-rails {
+        /* (Above the home indicator, clear of a landscape notch: the band's safe areas, as the footer's (workspace.css).) */
+        height: 64px;
+
+    }
+
+    .bullet-rails {
 
         top: auto;
         /* (Above the home indicator, clear of a landscape notch: the band's safe areas, as the footer's (workspace.css).) */
         bottom: env(safe-area-inset-bottom, 0px);
-        height: 64px;
 
     }
 
@@ -670,10 +671,15 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
     .bullet-rail-right .bullet-rail-list {
 
         flex-direction: row;
-        align-items: center;
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept round the row, so the lit bullet and its bloom touch nothing.) */
+
+    }
+
+    .bullet-rail .bullet-rail-list,
+    .bullet-rail-left .bullet-rail-list,
+    .bullet-rail-right .bullet-rail-list {
         /* (The tab's 18px between dots, and the grown bullet's overhang kept round the row, so the lit bullet and its bloom touch nothing.) */
         gap: var(--rail-dot-gap);
-        padding: var(--rail-dot-overhang);
 
     }
 
@@ -724,14 +730,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 /* A RAIL TOO LONG FOR THE WINDOW LIES ACROSS THE FOOTER (owner, 2026-11-23 21:49 UTC+2: "place them horizontally at the footing"; BulletRail, data-across): its
    bullets in a row in the footer's band, by the band's middle -- the Pages rail ending 6px before it, the Sections rail starting 6px after it --, without a tab, as
    the phone's rails; its name in the tooltips; its arrow keeps its place. */
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    .bullet-rail[data-across] .bullet-rail-list {
-        padding: var(--rail-dot-overhang);
-
-    }
-
-}
 
 /* THE PAGE OF TILES SIDE BY SIDE, A MOUSE'S OR A TOUCH SCREEN'S (moved out of the rails' block on 2026-11-24, which a touch screen does not take: its rails stand in
    the footer's band). */
@@ -1485,6 +1483,54 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         flex: none;
         /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
         gap: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 1700px) {
+
+        .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab .bullet-rail-list)) {
+        min-height: 0;
+
+    }
+
+        .bullet-rail-list:where(:not(.carousel-rail .bullet-rail-list, .carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list, .strategy-card-nav .bullet-rail-list)) {
+
+        margin: -28px;
+        padding: 28px;
+
+    }
+
+    }
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .bullet-rail .bullet-rail-list,
+    .bullet-rail-left .bullet-rail-list,
+    .bullet-rail-right .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab .bullet-rail-list, .carousel-rail.carousel-rail-tab-left .bullet-rail-list)) {
+        align-items: center;
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept round the row, so the lit bullet and its bloom touch nothing.) */
+
+    }
+
+        .bullet-rail .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)),
+    .bullet-rail-left .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)),
+    .bullet-rail-right .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)) {
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept round the row, so the lit bullet and its bloom touch nothing.) */
+        padding: var(--rail-dot-overhang);
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .bullet-rail[data-across] .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)) {
+        padding: var(--rail-dot-overhang);
 
     }
 

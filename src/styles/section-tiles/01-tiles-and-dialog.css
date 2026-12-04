@@ -828,21 +828,11 @@
    page at 390 and 360 wide: every master tile's title fits. The chapter's heading keeps its words whole too. */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    /* (Its list the same small step, never larger than its title: owner, 2026-11-24 10:12 UTC+2, "Check the text (titles) size on mobiles".) */
-    .section-tiles-quad .section-tile-list {
-
-        font-size: var(--font-small);
-
-    }
-
     .section-tile-title {
 
         font-size: var(--font-small);
 
-        letter-spacing: 0;
-
         overflow-wrap: normal;
-        word-break: normal;
 
     }
 
@@ -1018,7 +1008,6 @@
     .section-tile-overlay .section-tile-title {
 
         white-space: normal;
-        text-overflow: clip;
 
     }
 
@@ -1233,6 +1222,37 @@
         .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
 
         margin-inline: calc(-1 * var(--gap-12) - 0.5px);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    /* (Its list the same small step, never larger than its title: owner, 2026-11-24 10:12 UTC+2, "Check the text (titles) size on mobiles".) */
+
+        .section-tiles-quad .section-tile-list:where(:not(.conversation-card[data-titles-small] .section-tiles-quad .section-tile-list)) {
+
+        font-size: var(--font-small);
+
+    }
+
+        .section-tile-title:where(:not(.section-tile[data-title-small] .section-tile-title, .section-tiles-completed[data-squeezed] .section-tile-title)) {
+
+        letter-spacing: 0;
+
+    }
+
+        .section-tile-title:where(:not(.capability-tiles .section-tile-slot > .section-tile .section-tile-title)) {
+        word-break: normal;
+
+    }
+
+        .section-tile-overlay .section-tile-title:where(:not(.capability-tiles .section-tile-slot > .section-tile .section-tile-title, .section-tile-slot.capability-system-slot > .section-tile .section-tile-title)) {
+        text-overflow: clip;
 
     }
 

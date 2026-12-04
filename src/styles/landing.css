@@ -306,12 +306,6 @@
 
     }
 
-    .organization-actions > .strategy-add-button {
-
-        width: auto;
-
-    }
-
 }
 
 .organization-hint {
@@ -526,6 +520,19 @@
         .organization-actions > .strategy-add-button {
 
         --add-button-padding: 4px 10px;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .organization-actions > .strategy-add-button:where(:not(:is(td, th) > .strategy-add-button:only-child)) {
+
+        width: auto;
 
     }
 

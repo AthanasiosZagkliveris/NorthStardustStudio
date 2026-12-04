@@ -1648,6 +1648,10 @@
     .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
 
         padding-left:0;
+
+    }
+
+    .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
         padding-right:0;
 
     }
@@ -1728,15 +1732,6 @@
 /* (THE POSITIONING'S TWO COLUMNS ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-28, phone round 8, point 6: "even the gaps"; the extra space above Audience
    Specialisation & Scale, the double line at the foot): the second column's first band follows the first column's last with no gap, a band's line between them,
    as every band of the card.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    .legal-entity-grid-organization.legal-entity-audience {
-
-        row-gap: 0;
-
-    }
-
-}
 
 /* (PHONE ROUND 9 (owner, 2026-11-29, points 4 and 8: "Registration Date and Opening Date label-left and field-right"; "align Primary and SIC 13921"): on an upright
    phone a section that holds a label and one date cell is one row -- the label at the left, its cell at the right end of the band, the label centred on it (layout
@@ -2089,6 +2084,19 @@
         .legal-entity-audience:has(> .legal-entity-field:last-child > .business-segment-box:last-child > .legal-entity-org-section:last-child) + .legal-entity-audience:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
 
         margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .legal-entity-grid-organization.legal-entity-audience:where(:not(.legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs)) {
+
+        row-gap: 0;
 
     }
 

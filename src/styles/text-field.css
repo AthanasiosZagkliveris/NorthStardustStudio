@@ -56,9 +56,13 @@ textarea:focus{
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
 
     textarea:not([rows="1"]){
+        height:calc(2 * 1.6em + 2 * 15px + 2px);
+
+    }
+
+    textarea:not([rows="1"]){
 
         min-height:0;
-        height:calc(2 * 1.6em + 2 * 15px + 2px);
 
     }
 

@@ -377,12 +377,6 @@
    one chapter the page's whole width (--one-chapter-width, global.css). (The rules that hold only while chapters stand side by side say `and (orientation: landscape)`.) */
 @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
 
-    .page-group {
-
-        grid-template-columns: minmax(0, 1fr);
-
-    }
-
     /* (Infrastructure & Capability: its two cards one under the other, each the page's width, as a page's frames; its Inventory and Completed row follows them.
        Not in a page of several sections: its columns already give the 13px back (.page-group .answer-columns); 2026-11-20.) */
     .answer-columns.business-foundation.business-engagement.business-capability:not(.page-group .answer-columns) > .business-foundation-card:is(:nth-child(1), :nth-child(2)) {
@@ -1032,17 +1026,6 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
     .business-foundation-segment-frames + .business-foundation-input-actions > * {
 
         align-self: center;
-
-    }
-
-}
-
-
-@media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
-
-    .business-foundation-segment-frames {
-
-        grid-template-columns: minmax(0, 1fr);
 
     }
 
@@ -1741,14 +1724,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    .answer-columns.business-capability .tiles-frame-head:not(.business-foundation-frame-head),
-    .answer-columns.business-capability .business-capability-heading-spacer,
-    .capability-systems-frame > .tiles-frame-head {
-
-        display: none;
-
-    }
-
 }
 
 /* (THE SCROLL MARKER (usePhonePage; owner, 2026-11-27 19:09 UTC+2, phone round 3, point 12): 3px at the window's right edge, 2px in, between the title's rule and
@@ -1819,14 +1794,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root .conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label > * {
 
         font-size: var(--font-body);
-
-    }
-
-    /* (Tile titles 12px, 10px clear of each side: every Foundation title stands whole in a 138px tile -- owner, 02:52: "Perfect the 12 px is done!".) */
-    .conversation-card .section-tiles-quad .section-tile .section-tile-title,
-    .conversation-card .section-tiles-completed .section-tile .section-tile-title {
-
-        font-size: 12px;
 
     }
 
@@ -1987,14 +1954,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (Upright only: turned sideways the card has the room for its own rows, and its Back stands in the footer.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (A CARD'S BODY FROM THE CARD'S EDGE (owner, 2026-11-29, phone round 9, point 20: "content is indented"): the 44px a card keeps for its fold arrow's column
-       is not kept on an upright phone -- a floating card has no fold arrow -- so its sections, labels and cells start 12px in, as its head does.) */
-    .floating-card-host {
-
-        --card-body-indent: 0px;
-
-    }
-
     /* (A frameless card has no edge at all: its see-through 1px edge drew a light line over and under the card where the last band's colour runs on.) */
     :root .floating-card-host .floating-card-body :is(.business-foundation-card, .legal-entity-card) {
 
@@ -2022,9 +1981,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
 
-        grid-column: 2;
-
         min-width: 0;
+
+    }
+
+    :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) > :last-child {
+
+        grid-column: 2;
 
     }
 
@@ -2058,7 +2021,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline {
 
         grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-        align-items: center;
 
     }
 
@@ -2132,19 +2094,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) {
         width: 100% !important;
         max-width: none !important;
-
-    }
-
-    /* (An icon its desktop size, a square of 184px with its frame.) */
-    :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
-
-        width: calc(184px + 2 * 8px);
-
-    }
-
-    :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview {
-
-        max-width: calc(100% - var(--card-x-column, 44px));
 
     }
 
@@ -2356,34 +2305,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    a tick alone on its row, with no box after it (a done Activity's unticked "Resources"): its row a cell's 44px, the tick 22px over the band's foot -- it
    takes the tick's line.) */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    /* (A Section band one height on a phone (layout rules section 8, the tint hierarchy's Section band): a dialog's Section bands (a group's solid head in a
-       dialog's grid: the Founders' PROFILES, a Segment's BUSINESS DATA and GEOGRAPHICS) stood 58 to 62px, their words 19px and 20px from their edges, beside the
-       44px of every card's Section band (DESCRIPTION, SWOT ANALYSIS): they take its 8px above and below a 28px line.) */
-    /* (EVERY SECTION BAND 48px (owner, 2026-12-01 21:51 UTC+2, round 24: "Check the differencies between the section bands (double line, gaps). All shoyld look
-       the same!"; 2026-12-03 10:43 to 10:48, PROFILES, ADDITIONAL LEGAL REQUIREMENTS, PRINCIPLES, MANIFESTO, THEMES; layout rules section 4, Settings' "every
-       section band 48px tall" taken for every layer): a dialog's group head stood 45px, a purpose dialog's 52 to 56px, with or without an "i": each is now 48px,
-       its words on its middle; a band whose words wrap grows with them.) */
-    /* (A card's box title band too (owner, 2026-12-03 13:13 and 13:17 UTC+2, the Delivery card's WHAT IS DELIVERED, the Funding card's SOURCE & AMOUNT,
-       a Revenue Stream's PRICE: "Check the bands, they are broken"): it stood 58px, its words 15px from its edges; now the one 48px, its words on its middle.) */
-    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
-    :root .legal-entity-org-section.legal-entity-org-section.business-section-band,
-    :root .purpose-pair .legal-entity-field > .business-engagement-section-head {
-
-        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
-        box-sizing: content-box;
-        padding-block: 0;
-
-    }
-    .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
-    .legal-entity-org-section.business-section-band,
-    .purpose-pair .legal-entity-field > .business-engagement-section-head {
-
-        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
-
-        justify-content: center;
-
-    }
 
     /* (A card's fold-group Section band (a Profile's, a Competitor's and an Offering's DESCRIPTION, MOTIVATIONS, SWOT ANALYSIS) is the same 48px as every
        Section band on a phone; it stood 44px.) */
@@ -3797,6 +3718,114 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell:last-child {
 
         justify-self: start;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .page-group:where(:not(.page-group.page-group-one-chapter)) {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+        .business-foundation-segment-frames:where(:not(.page-group .business-foundation-segment-frames)) {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .answer-columns.business-capability .tiles-frame-head:not(.business-foundation-frame-head),
+    .answer-columns.business-capability .business-capability-heading-spacer,
+    .capability-systems-frame > .tiles-frame-head:where(:not(.column-tile-content .business-engagement-section-head:has(.strategy-plan-dates))) {
+
+        display: none;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+    /* (Tile titles 12px, 10px clear of each side: every Foundation title stands whole in a 138px tile -- owner, 02:52: "Perfect the 12 px is done!".) */
+
+        .conversation-card .section-tiles-quad .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)),
+    .conversation-card .section-tiles-completed .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)) {
+
+        font-size: 12px;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (A CARD'S BODY FROM THE CARD'S EDGE (owner, 2026-11-29, phone round 9, point 20: "content is indented"): the 44px a card keeps for its fold arrow's column
+       is not kept on an upright phone -- a floating card has no fold arrow -- so its sections, labels and cells start 12px in, as its head does.) */
+
+         {
+
+        --card-body-indent: 0px;
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline:where(:not(.floating-card-host .business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell))) {
+        align-items: center;
+
+    }
+
+    /* (An icon its desktop size, a square of 184px with its frame.) */
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview:where(:not(.brand-asset-slot-image .brand-holder-wrap > .brand-holder-button)) {
+
+        width: calc(184px + 2 * 8px);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview:where(:not(.brand-asset-slot-image .brand-holder-wrap > .brand-holder-button)) {
+
+        max-width: calc(100% - var(--card-x-column, 44px));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    /* (A Section band one height on a phone (layout rules section 8, the tint hierarchy's Section band): a dialog's Section bands (a group's solid head in a
+       dialog's grid: the Founders' PROFILES, a Segment's BUSINESS DATA and GEOGRAPHICS) stood 58 to 62px, their words 19px and 20px from their edges, beside the
+       44px of every card's Section band (DESCRIPTION, SWOT ANALYSIS): they take its 8px above and below a 28px line.) */
+    /* (EVERY SECTION BAND 48px (owner, 2026-12-01 21:51 UTC+2, round 24: "Check the differencies between the section bands (double line, gaps). All shoyld look
+       the same!"; 2026-12-03 10:43 to 10:48, PROFILES, ADDITIONAL LEGAL REQUIREMENTS, PRINCIPLES, MANIFESTO, THEMES; layout rules section 4, Settings' "every
+       section band 48px tall" taken for every layer): a dialog's group head stood 45px, a purpose dialog's 52 to 56px, with or without an "i": each is now 48px,
+       its words on its middle; a band whose words wrap grows with them.) */
+    /* (A card's box title band too (owner, 2026-12-03 13:13 and 13:17 UTC+2, the Delivery card's WHAT IS DELIVERED, the Funding card's SOURCE & AMOUNT,
+       a Revenue Stream's PRICE: "Check the bands, they are broken"): it stood 58px, its words 15px from its edges; now the one 48px, its words on its middle.) */
+
+        .legal-entity-org-section.business-section-band,
+    .purpose-pair .legal-entity-field > .business-engagement-section-head {
+
+        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
+        box-sizing: content-box;
+        padding-block: 0;
+
+    }
+
+        .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
+    .legal-entity-org-section.business-section-band {
+
+        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
+
+        justify-content: center;
 
     }
 

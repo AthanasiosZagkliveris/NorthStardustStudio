@@ -306,15 +306,6 @@ body:has(.section-tile-overlay) .app-header {
 /* THE PHONE (600px and under; layout rules section 23, "The phone"; owner, 2026-11-22 09:52 UTC+2): the header holds the logo, the save signal's glyph, the Menu
    (which holds the reading mode, Search, Notes, Calendar, Focus and Settings) and the Workbook, in one row 16px in from the window's sides; the logo is drawn
    32px high (60px elsewhere) and the Organisation's name, shown on every page's title, gives way. */
-@media (max-width: 600px) {
-
-    .app-header {
-
-        padding: 0 16px;
-
-    }
-
-}
 
 /* THE BUTTONS AT THE RIGHT END ON A PHONE TOO (owner, 2026-11-22 20:46 UTC+2: "The header button at the right side!"): the Organisation's name, which takes the push
    to the right elsewhere, is hidden there, so the saved signal after it takes the push. */
@@ -324,25 +315,12 @@ body:has(.section-tile-overlay) .app-header {
    its logo and buttons as they are; the footer's band and the rails' row 48px; the page title and the side panels under the shorter header. */
 @media (orientation: landscape) and (max-height: 479px) {
 
-    .workspace-footer,
-    .bullet-rails {
-
-        height: 48px;
-
-    }
-
     /* (The footer's band goes: its bullets hide, its two arrows stay at the window's bottom corners, on the page's ground.) */
 
     .workspace-footer > *,
     .bullet-rails .page-arrow {
 
         pointer-events: auto;
-
-    }
-
-    .workbook .carousel-rail-tab .page-arrow {
-
-        visibility: visible;
 
     }
 
@@ -364,7 +342,6 @@ body:has(.section-tile-overlay) .app-header {
     }
 
     .interview-header {
-        top: 0;
         /* (THE TITLE IN THE HEADER'S MIDDLE (owner, 2026-11-25 19:47 UTC+2: "I have said the titles in the middle"): its box as far from both edges -- the
            wider of what stands at its left (the logo and 12px; on a phone in landscape the Back too, --header-back-room) and at its right (the buttons) --, the
            symbol and the words centred in it.) */
@@ -378,21 +355,6 @@ body:has(.section-tile-overlay) .app-header {
     .interview-header > * {
 
         pointer-events: auto;
-
-    }
-
-    /* (THE SYSTEM'S SYMBOL, NOT ITS NAME (owner, 2026-11-25: "When the Page title is placed on the Header, do not place the System's Title. Its Icon is
-       enough"): the page's own name beside the symbol, the System's name in the symbol's tooltip (InterviewHeader).) */
-    .interview-header h1:has(.interview-header-page-title) .interview-header-system,
-    .interview-header .interview-header-dash {
-
-        display: none;
-
-    }
-
-    .workbook-head > .workbook-tools {
-
-        margin-left: auto;
 
     }
 
@@ -839,6 +801,65 @@ body:has(.app-brand-mark-end[data-square]) {
         .interview-header .interview-header-icon {
 
         margin-inline: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .app-header:where(:not(html.focus-mode .app-header)) {
+
+        padding: 0 16px;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+         {
+
+        height: 48px;
+
+    }
+
+        .workbook .carousel-rail-tab .page-arrow:where(:not(body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close))) {
+
+        visibility: visible;
+
+    }
+
+    }
+
+    @media (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse) {
+
+        .interview-header:where(:not(html.focus-mode .interview-header)) {
+        top: 0;
+        /* (THE TITLE IN THE HEADER'S MIDDLE (owner, 2026-11-25 19:47 UTC+2: "I have said the titles in the middle"): its box as far from both edges -- the
+           wider of what stands at its left (the logo and 12px; on a phone in landscape the Back too, --header-back-room) and at its right (the buttons) --, the
+           symbol and the words centred in it.) */
+        /* (At the left the logo, the TILES word (about 70px) and 12px, and on a phone in landscape the Back; at the right the saved signal, the Menu and the
+           Workbook with their gaps, 146px, and 12px.) */
+
+    }
+
+    /* (THE SYSTEM'S SYMBOL, NOT ITS NAME (owner, 2026-11-25: "When the Page title is placed on the Header, do not place the System's Title. Its Icon is
+       enough"): the page's own name beside the symbol, the System's name in the symbol's tooltip (InterviewHeader).) */
+
+        .interview-header h1:has(.interview-header-page-title) .interview-header-system,
+    .interview-header .interview-header-dash:where(:not(.interview-header h1.interview-header-page-only .interview-header-dash)) {
+
+        display: none;
+
+    }
+
+        .workbook-head > .workbook-tools:where(:not(.workbook .workbook-tools)) {
+
+        margin-left: auto;
 
     }
 
