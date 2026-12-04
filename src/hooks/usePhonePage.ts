@@ -151,17 +151,30 @@ export function usePhonePage(): void {
                     }
                 });
             }
+            // (Only what scrolls in the topmost layer, or on the page when no layer is open, and only a box at least 200px tall: a tile's own short list, or the
+            // dialog under a floated card, scrolling under the finger does not take the marker.)
             const target = event.target;
-            scroller = target instanceof Element && target.scrollHeight > target.clientHeight + 1 ? target : document.scrollingElement ?? document.documentElement;
+            const layer = [...document.querySelectorAll<HTMLElement>(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length > 0).pop();
+            if (target instanceof Element && target.scrollHeight > target.clientHeight + 1 && target.clientHeight > 200 && (layer ? layer.contains(target) : target.closest(".floating-card-host, .section-tile-overlay") === null)) {
+                scroller = target;
+            } else if (!layer) {
+                scroller = document.scrollingElement ?? document.documentElement;
+            }
             place();
         };
         const replace = () => {
             if (!scroller.isConnected || scroller.getBoundingClientRect().height === 0) {
                 scroller = document.scrollingElement ?? document.documentElement;
             }
-            const layer = [...document.querySelectorAll(".section-tile-dialog-body")].filter(body => body.getBoundingClientRect().height > 0 && body.scrollHeight > body.clientHeight + 1).pop();
+            // (The topmost layer's own scroller -- a dialog's body, a floated card's, or the layer itself: its tallest box that scrolls --, so a long layer
+            // shows the marker as it opens and one that fits hides it, whatever scrolled under it before (Research 20, the row phone-layer-scroll-marker).)
+            const layer = [...document.querySelectorAll<HTMLElement>(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length > 0).pop();
+            // (With none open, a page that keeps its text in a body of its own -- the Workbook's -- takes the marker from that body.)
+            const tallest = (nodes: HTMLElement[]) => nodes.filter(node => node.clientHeight > 200 && node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)).sort((a, b) => b.clientHeight - a.clientHeight)[0];
             if (layer) {
-                scroller = layer;
+                scroller = tallest([layer, ...layer.querySelectorAll<HTMLElement>("*")]) ?? layer;
+            } else if (scroller === (document.scrollingElement ?? document.documentElement)) {
+                scroller = tallest([...document.querySelectorAll<HTMLElement>(".section-tile-dialog-body")]) ?? scroller;
             }
             place();
         };
