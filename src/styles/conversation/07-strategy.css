@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Strategy System
 
@@ -686,55 +688,11 @@
    OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (The theme's fields and its goals take the card's whole width, as an objective's fields take its box's; only a goal keeps its side column, where its
-       objectives' arrows, dots and fold button stand.) */
-    :root .strategy-theme-dialog,
-    :root .strategy-theme-dialog .strategy-goal-card,
-    :root .strategy-theme-dialog .strategy-objective-box {
-
-        --x-reserve: 12px;
-
-    }
-
-    :root:root .strategy-theme-dialog > .strategy-goal-card {
-
-        margin-right: 0;
-
-    }
-
-    :root .strategy-theme-dialog .strategy-goal-box {
-
-        --x-reserve: 56px;
-
-    }
-
     /* (The Back's arrow on the head's first row, beside the kind's word.) */
     :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
 
         /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
         padding-left: var(--gap-12);
-
-    }
-
-    /* (THE THEME'S TITLE AS EVERY LAYER'S TITLE (owner, 2026-12-02, his phone's Theme card: "THEME" in small capitals with the Back's arrow against it): its word
-       12px after the arrow (the arrow 23px wide, round 14), at the layer title's size, weight, tracking and ink, in its own case -- the Strategic Period's
-       title beside its Back. checkPhoneRhythm, "a layer's title 12px after its Back".) */
-    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind {
-
-        margin-left: calc(23px + var(--gap-12));
-
-    }
-
-    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind .strategy-head-kind-name {
-
-        font-size: var(--font-h2);
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        line-height: 28px;
-
-        text-transform: none;
-
-        color: var(--title-ink);
 
     }
 
@@ -752,20 +710,6 @@
 
     }
 
-    :root .strategy-theme-dialog .strategy-box-head > .strategy-head-kind {
-
-        order: 0;
-
-        margin-right: auto;
-
-    }
-
-    :root .strategy-theme-dialog .strategy-box-head > .strategy-box-actions {
-
-        order: 1;
-
-    }
-
     :root .strategy-theme-dialog .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
 
         order: 2;
@@ -773,13 +717,6 @@
         flex: 1 0 100%;
 
         min-width: 0;
-
-    }
-
-    /* (The Initiatives head keeps its one row, as on the desktop: its title, then its "i" (phone round 10: the "i" stood alone above the title).) */
-    :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head {
-
-        flex-wrap: nowrap;
 
     }
 
@@ -791,48 +728,12 @@
 
     }
 
-    /* (A metric's fields two on a row: Frequency beside Unit (its currency's sign after its list, inside its column), Baseline beside Target (owner,
-       2026-11-30 07:32 UTC+2, phone round 13: "Place Frequency and Unit next to each other, fix their fields, and cells sizes").) */
-    :root .strategy-theme-dialog .strategy-metric-fields {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
-    /* (A goal's name ends where its description ends, before the goal's side column, as on the desktop (phone round 10); an objective's name ends before the
-       objective's left arrow, which stands on the name's row at the box's edge.) */
-    :root .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        flex-basis: calc(100% - var(--x-reserve, 56px) + 12px);
-        margin-right: calc(var(--x-reserve, 56px) - 12px);
-
-    }
-
-    :root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        flex-basis: calc(100% - 32px);
-        margin-right: 32px;
-
-    }
-
 }
 /* (A THEME ON A PHONE WITHOUT FRAMES (owner, 2026-11-29 17:16 UTC+2, phone round 11: "Too many errors!! Check carefully the Theme cards"; 17:14: "instead of
    frames place dividing lines"): a goal, an objective, a metric and the initiatives are not boxes inside boxes on an upright phone -- each starts under a
    dividing line from one side of the screen to the other, 12px over and under it, its head and fields on the card's one left edge; an objective's arrows and
    dots stand in a row under its head (◀ dots ▶), its fold symbol at the head's right end, beside its + and x.) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    :root:root .strategy-theme-dialog {
-
-        --x-reserve: 12px;
-
-    }
-
-    :root:root .strategy-theme-dialog :is(.strategy-goal-card, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
-
-        --x-reserve: 0px;
-
-    }
 
     :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
 
@@ -862,23 +763,6 @@
 
     }
 
-    /* (An objective's and a Metric's fold symbol at its head's right end, on the kind's row beside its + and x; its name under them as wide as its description, as a
-       Metric's (owner, 2026-11-30 07:33 UTC+2, phone round 13: "Fix alignments").) */
-    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):has(> .strategy-box-tiles) > .strategy-box-head > .strategy-box-actions {
-
-        margin-right: calc(32px + var(--gap-12));
-
-    }
-
-    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-tiles {
-
-        top: calc(var(--gap-12) + 6px);
-        right: var(--gap-12);
-        /* (Its desktop place, past the card's right edge, set the box wider than the screen and the dialog slid sideways: owner, 2026-11-30 07:33 UTC+2, round 13.) */
-        left: auto;
-
-    }
-
     :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane {
 
         position: static;
@@ -889,29 +773,6 @@
         margin-top: var(--gap-12) !important;
 
         pointer-events: auto;
-
-    }
-
-    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane > .strategy-card-nav {
-
-        position: static;
-
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        /* (AS THE PAGE'S RAIL AT THE FOOT (owner, 2026-12-02 21:05 UTC+2, the preview: "The arrows and rail system, should work as the page rail at the footing.
-           Move further the arrows, and align them to the boarders (do not forget the gaps), centered."): the arrows at the card's two sides, 12px in from its
-           edges, the dots centred between them. phone-rhythm.mjs, "an in-card rail's arrows at the card's sides".) */
-        justify-content: space-between;
-        gap: var(--gap-12);
-
-        width: 100%;
-
-    }
-
-    :root:root .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows {
-
-        display: contents;
 
     }
 
@@ -952,17 +813,6 @@
 
     }
 
-    /* (An objective's Start and End, and its Responsible, on the card's label column: the label at the left, the cell from the controls' x; the list to the
-       card's right edge.) */
-    :root:root .strategy-theme-dialog .strategy-objective-when > .month-picker {
-
-        display: grid;
-        grid-template-columns: var(--card-label-col, 112px) max-content;
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
-
-    }
-
     :root:root .strategy-theme-dialog .strategy-objective-when > .business-field-side {
 
         display: grid !important;
@@ -981,14 +831,6 @@
 
         width: auto;
         max-width: none;
-
-    }
-
-    /* (Every name cell of the Theme to the card's right edge, its + and x above it on the head's first row.) */
-    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        flex-basis: 100%;
-        margin-right: 0;
 
     }
 
@@ -1042,12 +884,185 @@
 /* (A THEME CARD'S TITLE STAYS IN PLACE ON AN UPRIGHT PHONE (owner, 2026-12-01 21:58 UTC+2, round 24: "In all cards, their header, should stay in place"; and
    21:56: "All the buttons should be in the cards (mobile)" -- a Goal's rail and fold stood past the card's edge, as an Objective's did before round 13): the
    Theme's fields give their head to the card's own column, so the head stays at the top while the Goals scroll under it.) */
-@media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root .strategy-theme-dialog .strategy-theme-fields:has(> .strategy-box-head[data-top-title]) {
+}
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The theme's fields and its goals take the card's whole width, as an objective's fields take its box's; only a goal keeps its side column, where its
+       objectives' arrows, dots and fold button stand.) */
+
+        .strategy-theme-dialog,
+    .strategy-theme-dialog .strategy-goal-card,
+    .strategy-theme-dialog .strategy-objective-box {
+
+        --x-reserve: 12px;
+
+    }
+
+        .strategy-theme-dialog > .strategy-goal-card {
+
+        margin-right: 0;
+
+    }
+
+        .strategy-theme-dialog .strategy-goal-box {
+
+        --x-reserve: 56px;
+
+    }
+
+    /* (THE THEME'S TITLE AS EVERY LAYER'S TITLE (owner, 2026-12-02, his phone's Theme card: "THEME" in small capitals with the Back's arrow against it): its word
+       12px after the arrow (the arrow 23px wide, round 14), at the layer title's size, weight, tracking and ink, in its own case -- the Strategic Period's
+       title beside its Back. checkPhoneRhythm, "a layer's title 12px after its Back".) */
+
+        [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind {
+
+        margin-left: calc(23px + var(--gap-12));
+
+    }
+
+        [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] > .strategy-head-kind .strategy-head-kind-name {
+
+        font-size: var(--font-h2);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        line-height: 28px;
+
+        text-transform: none;
+
+        color: var(--title-ink);
+
+    }
+
+        .strategy-theme-dialog .strategy-box-head > .strategy-head-kind {
+
+        order: 0;
+
+        margin-right: auto;
+
+    }
+
+        .strategy-theme-dialog .strategy-box-head > .strategy-box-actions {
+
+        order: 1;
+
+    }
+
+    /* (The Initiatives head keeps its one row, as on the desktop: its title, then its "i" (phone round 10: the "i" stood alone above the title).) */
+
+        .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head {
+
+        flex-wrap: nowrap;
+
+    }
+
+    /* (A metric's fields two on a row: Frequency beside Unit (its currency's sign after its list, inside its column), Baseline beside Target (owner,
+       2026-11-30 07:32 UTC+2, phone round 13: "Place Frequency and Unit next to each other, fix their fields, and cells sizes").) */
+
+        .strategy-theme-dialog .strategy-metric-fields {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    /* (A goal's name ends where its description ends, before the goal's side column, as on the desktop (phone round 10); an objective's name ends before the
+       objective's left arrow, which stands on the name's row at the box's edge.) */
+
+        .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: calc(100% - var(--x-reserve, 56px) + 12px);
+        margin-right: calc(var(--x-reserve, 56px) - 12px);
+
+    }
+
+        .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: calc(100% - 32px);
+        margin-right: 32px;
+
+    }
+
+        .strategy-theme-dialog {
+
+        --x-reserve: 12px;
+
+    }
+
+        .strategy-theme-dialog :is(.strategy-goal-card, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
+
+        --x-reserve: 0px;
+
+    }
+
+    /* (An objective's and a Metric's fold symbol at its head's right end, on the kind's row beside its + and x; its name under them as wide as its description, as a
+       Metric's (owner, 2026-11-30 07:33 UTC+2, phone round 13: "Fix alignments").) */
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):has(> .strategy-box-tiles) > .strategy-box-head > .strategy-box-actions {
+
+        margin-right: calc(32px + var(--gap-12));
+
+    }
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-tiles {
+
+        top: calc(var(--gap-12) + 6px);
+        right: var(--gap-12);
+        /* (Its desktop place, past the card's right edge, set the box wider than the screen and the dialog slid sideways: owner, 2026-11-30 07:33 UTC+2, round 13.) */
+        left: auto;
+
+    }
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane > .strategy-card-nav {
+
+        position: static;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        /* (AS THE PAGE'S RAIL AT THE FOOT (owner, 2026-12-02 21:05 UTC+2, the preview: "The arrows and rail system, should work as the page rail at the footing.
+           Move further the arrows, and align them to the boarders (do not forget the gaps), centered."): the arrows at the card's two sides, 12px in from its
+           edges, the dots centred between them. phone-rhythm.mjs, "an in-card rail's arrows at the card's sides".) */
+        justify-content: space-between;
+        gap: var(--gap-12);
+
+        width: 100%;
+
+    }
+
+        .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows {
 
         display: contents;
 
     }
 
+    /* (An objective's Start and End, and its Responsible, on the card's label column: the label at the left, the cell from the controls' x; the list to the
+       card's right edge.) */
+
+        .strategy-theme-dialog .strategy-objective-when > .month-picker {
+
+        display: grid;
+        grid-template-columns: var(--card-label-col, 112px) max-content;
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+    /* (Every name cell of the Theme to the card's right edge, its + and x above it on the head's first row.) */
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: 100%;
+        margin-right: 0;
+
+    }
+
+        .strategy-theme-dialog .strategy-theme-fields:has(> .strategy-box-head[data-top-title]) {
+
+        display: contents;
+
+    }
+
+    }
 }

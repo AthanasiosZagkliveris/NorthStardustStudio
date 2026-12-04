@@ -41,6 +41,7 @@
     "icons": "node tools/scripts/icons/build.mjs",
     "lint:controls:baseline": "node tools/scripts/lint/shared-controls.mjs --write-baseline",
     "lint:styles:baseline": "node tools/scripts/lint/lint-styles.mjs --write-baseline",
+    "lint:weight:baseline": "node tools/scripts/lint/weight-baseline.mjs",
     "tauri": "tauri",
     "export:app": "node tools/scripts/export/app.mjs",
     "check:console": "node tools/scripts/layout-check/console-walk.mjs",

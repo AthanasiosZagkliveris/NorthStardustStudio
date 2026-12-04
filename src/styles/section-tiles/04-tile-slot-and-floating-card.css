@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    A PAGE TILE'S SLOT (SectionTiles.tsx, TileSlot; layout-rules 5a "Tile anatomy", 6 "Reactions"): the grid item that holds
    the tile's button (the square: title, rule, the "+" of an empty section), the list of what it includes laid over the
@@ -218,15 +220,6 @@
 /* (A TILE IS ONE TARGET ON A TOUCH SCREEN (owner, 2026-11-26 17:04 UTC+2, the touch proposal: "check how the other apps work ... and do it!"): as a card in
    Material and a widget in Apple's guidance, a tap anywhere on a tile opens it -- its dialog --, and its list lines are read there; with a mouse each line still
    opens its card. A line 24px tall is under a finger's 44px.) */
-@media (pointer: coarse) {
-
-    .section-tile-link {
-
-        pointer-events: none;
-
-    }
-
-}
 
 .section-tile-link:hover,
 .section-tile-link:focus-visible {
@@ -552,5 +545,19 @@
     outline: 2px solid var(--focus-ring-ink);
     outline-offset: 2px;
 
+}
+
+}
+@layer screen {
+
+    @media (pointer: coarse) {
+
+        .section-tile-link {
+
+        pointer-events: none;
+
+    }
+
+    }
 }
 

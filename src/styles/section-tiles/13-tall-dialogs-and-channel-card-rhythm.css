@@ -1,3 +1,5 @@
+@layer app {
+
 /* A DIALOG TALLER THAN THE WINDOW is scrolled by its layer: the scroll runs on to a quarter of the window past the dialog's end (useScrollRules.ts sets where). */
 .section-tile-overlay[data-reserve]::after {
 
@@ -54,16 +56,6 @@
 /* (IN THE FOOTER'S BAND (a phone, a tablet in portrait: 12-page-tabs-and-channel-card.css) the tab is the band: no side edges or corners, its bullets on the
    band's middle line, as the page's are; owner, 2026-11-25 15:51 UTC+2, the Handbook's and the Workbook's bullets stood low and their band had a corner.) */
 @media (max-width: 600px), (orientation: portrait) {
-
-    .carousel-rail.carousel-rail-tab.carousel-rail-tab-left {
-
-        border-left: 0;
-        border-right: 0;
-        border-radius: 0;
-
-        align-items: center;
-
-    }
 
     .carousel-rail.carousel-rail-tab-left .bullet-rail-list {
 
@@ -757,4 +749,22 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     white-space: normal;
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .carousel-rail.carousel-rail-tab.carousel-rail-tab-left {
+
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+
+        align-items: center;
+
+    }
+
+    }
 }

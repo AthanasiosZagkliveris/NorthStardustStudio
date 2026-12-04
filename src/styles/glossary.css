@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    The Workbook (Workbook.tsx): one page, its tabs Card Notes, Review,
    Glossary and References, in the System pages' shape: the title at
@@ -578,101 +580,20 @@
 
 /* THE WORKBOOK AND THE HANDBOOK FOLLOW THE APP'S PAGES (owner, 2026-11-24 03:14 UTC+2: "It needs more space at the sides ... the workbook/handbook does not follow
    the app's pages"): side by side the page is as wide as a page of tiles at this window (--tiles-page-width, Workbook.tsx), its title rule as long. */
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    .workbook .glossary-page[data-tiles-page] {
-
-        max-width: var(--tiles-page-width);
-
-    }
-
-}
 
 /* (With a mouse, the rail's tab inside the rule's left end and the panel clear of the rail's room at both ends, as a page's chapters; the symbol centred over the
    rail's bullets, as on a System page: bullet-rail.css.) */
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    /* (Back 16px from the window's edge, so its word stands beside the full-length panel (owner, 2026-11-26: "The BACK word maybe could fit", option A).) */
-    :root body .workbook .workspace-footer .back-button.back-button {
-
-        left: 16px;
-        translate: none;
-
-    }
-
-    .workbook .glossary-page[data-tiles-page] > .workbook-panel {
-
-        margin-inline: var(--rail-inset);
-
-    }
-
-    .workbook .glossary-page[data-tiles-page] .interview-header-icon {
-
-        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
-
-    }
-
-}
 
 /* THE WORKBOOK AND THE HANDBOOK IN LANDSCAPE WITH THE BAND (a tablet, a small laptop; owner, 2026-11-24 10:12 UTC+2: "On the tablet (landscape), the rail should be at
    the side, and there is no reason to have footing, and extend the cards"): their rail stays at the panel's side, the band is not drawn (the Back alone stands on
    the page's ground) and the panel runs down to 12px over the window's foot (Workbook.tsx). */
 /* (Since 2026-11-25 a tablet and a laptop in landscape have no band at all: a phone in landscape alone.) */
-@media (orientation: landscape) and (max-height: 479px) {
-
-    .workbook .workspace-footer {
-
-        background: none;
-
-        box-shadow: none;
-
-    }
-
-}
 
 /* THE HANDBOOK AND THE WORKBOOK ON AN UPRIGHT PHONE (owner, 2026-11-27 14:34 and 14:35 UTC+2: "keep only their icons on the title. Instead of their text titles, place
    the page title ... Place also the filter button next to the title, and include also the text size"; "there is no need for a frame"): the title row shows the symbol,
    the open page's name (the heading keeps "Handbook" or "Workbook" for a screen reader) and the page's buttons (Workbook.tsx); the panel has no heading row and no
    frame, its text on the page's ground. Sideways and on larger screens nothing changes. */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    .workbook .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
-
-        display: none;
-
-    }
-
-    .workbook .interview-header .interview-header-tab-name {
-
-        display: inline;
-
-        overflow: hidden;
-        text-overflow: ellipsis;
-
-    }
-
-    .workbook .interview-header .workbook-tools {
-
-        display: flex;
-        align-items: center;
-        gap: var(--gap-8);
-
-        flex: none;
-
-    }
-
-    .workbook .workbook-head {
-
-        display: none;
-
-    }
-
-    /* (The row's room for the page's name: its items 12px apart, the symbol without its own margins, the text-size choices close.) */
-    .workbook .interview-header-title-row {
-
-        column-gap: var(--gap-12);
-
-    }
 
     .workbook .interview-header-title-row > h1 {
 
@@ -682,137 +603,20 @@
 
     }
 
-    .workbook .interview-header-title-row > .interview-header-icon {
-
-        margin-inline: 0;
-
-    }
-
-    .workbook .interview-header .capability-overview-sizes {
-
-        gap: var(--gap-4);
-
-    }
-
-    :root .workbook .glossary-page > .workbook-panel.workbook-panel {
-
-        border-color: transparent;
-        border-radius: 0;
-
-        background: transparent;
-        box-shadow: none;
-
-    }
-
 }
 
 /* (THE PAGE'S BUTTONS IN ONE PANEL ON AN UPRIGHT PHONE (owner, 2026-11-27 19:09 UTC+2): the funnel beside the title opens it under the title row, at the right, over
    the page: the text size on its first line, the page's own buttons (its filter, its download) under it; the surface's ground, the menus' shadow, 12px inside.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    .workbook .interview-header .workbook-tools-phone {
-
-        position: relative;
-
-    }
-
-    .workbook .workbook-tools-panel {
-
-        position: absolute;
-        top: calc(100% + var(--gap-8));
-        right: 0;
-
-        z-index: 60;
-
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: var(--gap-12);
-
-        box-sizing: border-box;
-        max-width: calc(100vw - 32px);
-        padding: var(--gap-12);
-
-        border: 1px solid var(--line-rule);
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-menu);
-
-    }
-
-    /* (IN THE PAGE'S CARDS' COLOUR (owner, 2026-11-27 22:42 UTC+2, phone round 4, point 4: "Make sure drop down cards to match with the cards colour"): the
-       panel on the light step of the card's own hue, as the rows of the Workbook's lists it opens over.) */
-    .workbook .workbook-tools-panel {
-
-        background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 35%, var(--bg-surface));
-
-    }
-
-    .workbook .workbook-tools-panel[hidden] {
-
-        display: none;
-
-    }
-
-    .workbook .workbook-tools-slot:empty {
-
-        display: none;
-
-    }
-
-    .workbook .workbook-tools-slot {
-
-        display: flex;
-        align-items: center;
-        gap: var(--gap-8);
-
-    }
-
-}
 
 /* (THE WORKBOOK'S DOCUMENTS ON AN UPRIGHT PHONE (owner, 2026-11-27 19:09 UTC+2, points 7, 9, 10, 11 and 13): the tabs 12px under the title's rule; the document as
    wide as the page's gutters allow (the panel's and the sheet's insets taken back to 12px); the tabs' row on the page's own ground, so no tint shows between them;
    every tab on the screen, sharing the row, their words wrapping; the Canvas without its outer frame, its dividing lines kept.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (The 12px under the rule is the scrolling body's own, so what scrolls is cut at the rule itself -- owner, 2026-11-27 19:09 UTC+2, point 14: "cut right at
-       the title's underline".) */
-    .workbook .glossary-page {
-
-        row-gap: 0;
-
-    }
-
-    :root .workbook .glossary-page > .workbook-panel.workbook-panel {
-
-        padding: 0;
-
-    }
-
     .workbook .workbook-panel > .section-tile-dialog-body {
 
         margin: 0;
         padding: var(--gap-12) 0 0;
-
-    }
-
-    .workbook .business-documents-page {
-
-        padding: var(--gap-12);
-
-    }
-
-    .workbook .workbook-section .business-documents .tab-list {
-
-        background: var(--bg-page);
-
-    }
-
-
-    .workbook .business-canvas {
-
-        padding: 0;
-
-        border-radius: 0;
 
     }
 
@@ -858,9 +662,236 @@
 /* (THE TABS STAY IN PLACE, 12PX UNDER THE TITLE'S LINE (owner, 2026-11-30 07:41 UTC+2, round 13: "Fix the tabs, the should stay in place"; 16:54, round 14:
    "There should be a gap between the line and the cards"): they stick where they start, 12px under the title's rule, and the page's own ground fills those 12px over
    them, so nothing scrolls between the rule and the tabs.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root:root .workbook .workbook-section .tab-list {
+/* (THE FILTER'S CARD FROM ONE LEFT EDGE (owner, 2026-11-30 07:42 UTC+2, phone round 13: "Fix the alignment"): the text sizes and the ticks from the card's
+   left edge (the ticks stood centred, 19px in), the card as wide as its widest row (it was held to the funnel's box and the sizes ran out of it), and the line between the two sets of ticks across
+   the card's content, as the funnel's other cards draw it.) */
+
+/* (THE WORKBOOK'S AND THE HANDBOOK'S TITLE BAND (owner, 2026-12-02 17:39 UTC+2, the Business Documents and App Guide cards: "The top coloured tint band on the
+   cards"; round 13's rule, "add coloured bands on tiles and card title parts, from side to side, and for top till the end of the title"): the head row -- the
+   title and its tools -- takes a dialog's title band (back-button.css), from the card's top to 12px under the row, from one side to the other. On an upright
+   phone, a phone turned sideways and a tablet the header holds the title and the head is not drawn (app-header.css), so the band is drawn only where the head is.) */
+
+/* (THE WORKBOOK'S AND HANDBOOK'S TITLE ON THE PAGE'S TITLE BAND ON AN UPRIGHT PHONE (owner, 2026-12-03 13:18 UTC+2, his phone's Business Documents: "Just fix the
+   ... layout"; layout rules section 8, the tint hierarchy's Title band; 01-interview.css, "THE PAGE'S TITLE BAND AS A CARD'S"): the title row is a band as every
+   System page's -- from the header's foot, side to side, the Workbook's colour at a title band's 24%, the Back, symbol, title and funnel on its middle, the band's
+   line under it in place of the page's rule.) */
+
+}
+@layer screen {
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .workbook .glossary-page[data-tiles-page] {
+
+        max-width: var(--tiles-page-width);
+
+    }
+
+    /* (Back 16px from the window's edge, so its word stands beside the full-length panel (owner, 2026-11-26: "The BACK word maybe could fit", option A).) */
+
+        body .workbook .workspace-footer .back-button.back-button {
+
+        left: 16px;
+        translate: none;
+
+    }
+
+        .workbook .glossary-page[data-tiles-page] > .workbook-panel {
+
+        margin-inline: var(--rail-inset);
+
+    }
+
+        .workbook .glossary-page[data-tiles-page] .interview-header-icon {
+
+        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .workbook .workspace-footer {
+
+        background: none;
+
+        box-shadow: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .workbook .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
+
+        display: none;
+
+    }
+
+        .workbook .interview-header .interview-header-tab-name {
+
+        display: inline;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+    }
+
+        .workbook .interview-header .workbook-tools {
+
+        display: flex;
+        align-items: center;
+        gap: var(--gap-8);
+
+        flex: none;
+
+    }
+
+        .workbook .workbook-head {
+
+        display: none;
+
+    }
+
+    /* (The row's room for the page's name: its items 12px apart, the symbol without its own margins, the text-size choices close.) */
+
+        .workbook .interview-header-title-row {
+
+        column-gap: var(--gap-12);
+
+    }
+
+        .workbook .interview-header-title-row > .interview-header-icon {
+
+        margin-inline: 0;
+
+    }
+
+        .workbook .interview-header .capability-overview-sizes {
+
+        gap: var(--gap-4);
+
+    }
+
+        .workbook .glossary-page > .workbook-panel {
+
+        border-color: transparent;
+        border-radius: 0;
+
+        background: transparent;
+        box-shadow: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .workbook .interview-header .workbook-tools-phone {
+
+        position: relative;
+
+    }
+
+        .workbook .workbook-tools-panel {
+
+        position: absolute;
+        top: calc(100% + var(--gap-8));
+        right: 0;
+
+        z-index: 60;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--gap-12);
+
+        box-sizing: border-box;
+        max-width: calc(100vw - 32px);
+        padding: var(--gap-12);
+
+        border: 1px solid var(--line-rule);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-menu);
+
+    }
+
+    /* (IN THE PAGE'S CARDS' COLOUR (owner, 2026-11-27 22:42 UTC+2, phone round 4, point 4: "Make sure drop down cards to match with the cards colour"): the
+       panel on the light step of the card's own hue, as the rows of the Workbook's lists it opens over.) */
+
+        .workbook .workbook-tools-panel {
+
+        background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) 35%, var(--bg-surface));
+
+    }
+
+        .workbook .workbook-tools-panel[hidden] {
+
+        display: none;
+
+    }
+
+        .workbook .workbook-tools-slot:empty {
+
+        display: none;
+
+    }
+
+        .workbook .workbook-tools-slot {
+
+        display: flex;
+        align-items: center;
+        gap: var(--gap-8);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The 12px under the rule is the scrolling body's own, so what scrolls is cut at the rule itself -- owner, 2026-11-27 19:09 UTC+2, point 14: "cut right at
+       the title's underline".) */
+
+        .workbook .glossary-page {
+
+        row-gap: 0;
+
+    }
+
+        .workbook .glossary-page > .workbook-panel {
+
+        padding: 0;
+
+    }
+
+        .workbook .business-documents-page {
+
+        padding: var(--gap-12);
+
+    }
+
+        .workbook .workbook-section .business-documents .tab-list {
+
+        background: var(--bg-page);
+
+    }
+
+        .workbook .business-canvas {
+
+        padding: 0;
+
+        border-radius: 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .workbook .workbook-section .tab-list {
 
         top: 0;
 
@@ -868,14 +899,7 @@
 
     }
 
-}
-
-/* (THE FILTER'S CARD FROM ONE LEFT EDGE (owner, 2026-11-30 07:42 UTC+2, phone round 13: "Fix the alignment"): the text sizes and the ticks from the card's
-   left edge (the ticks stood centred, 19px in), the card as wide as its widest row (it was held to the funnel's box and the sizes ran out of it), and the line between the two sets of ticks across
-   the card's content, as the funnel's other cards draw it.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-    :root .workbook .workbook-tools-panel {
+        .workbook .workbook-tools-panel {
 
         align-items: stretch;
 
@@ -884,13 +908,13 @@
 
     }
 
-    :root .workbook .workbook-tools-panel .workbook-tools-slot > .responsibility-filter-inline {
+        .workbook .workbook-tools-panel .workbook-tools-slot > .responsibility-filter-inline {
 
         flex: 1 1 auto;
 
     }
 
-    :root .workbook .workbook-tools-panel .responsibility-filter-inline > .responsibility-filter-rule {
+        .workbook .workbook-tools-panel .responsibility-filter-inline > .responsibility-filter-rule {
 
         align-self: stretch;
 
@@ -904,15 +928,11 @@
 
     }
 
-}
+    }
 
-/* (THE WORKBOOK'S AND THE HANDBOOK'S TITLE BAND (owner, 2026-12-02 17:39 UTC+2, the Business Documents and App Guide cards: "The top coloured tint band on the
-   cards"; round 13's rule, "add coloured bands on tiles and card title parts, from side to side, and for top till the end of the title"): the head row -- the
-   title and its tools -- takes a dialog's title band (back-button.css), from the card's top to 12px under the row, from one side to the other. On an upright
-   phone, a phone turned sideways and a tablet the header holds the title and the head is not drawn (app-header.css), so the band is drawn only where the head is.) */
-@media (min-width: 1100px) and (not (max-height: 700px)) and (pointer: fine) {
+    @media (min-width: 1100px) and (not (max-height: 700px)) and (pointer: fine) {
 
-    :root .workbook .workbook-panel > .workbook-head {
+        .workbook .workbook-panel > .workbook-head {
 
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
@@ -930,15 +950,11 @@
 
     }
 
-}
+    }
 
-/* (THE WORKBOOK'S AND HANDBOOK'S TITLE ON THE PAGE'S TITLE BAND ON AN UPRIGHT PHONE (owner, 2026-12-03 13:18 UTC+2, his phone's Business Documents: "Just fix the
-   ... layout"; layout rules section 8, the tint hierarchy's Title band; 01-interview.css, "THE PAGE'S TITLE BAND AS A CARD'S"): the title row is a band as every
-   System page's -- from the header's foot, side to side, the Workbook's colour at a title band's 24%, the Back, symbol, title and funnel on its middle, the band's
-   line under it in place of the page's rule.) */
-@media (max-width: 600px) and (orientation: portrait) {
+    @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .workbook .glossary-page > .interview-header {
+        .workbook .glossary-page > .interview-header {
 
         --page-band-ink: hsl(var(--workbook-hue, 270) var(--theme-bg-ink));
 
@@ -956,17 +972,18 @@
 
     }
 
-    :root .workbook .glossary-page > .interview-header::before,
-    :root .workbook .glossary-page > .interview-header .interview-divider {
+        .workbook .glossary-page > .interview-header::before,
+    .workbook .glossary-page > .interview-header .interview-divider {
 
         display: none;
 
     }
 
-    :root .workbook .glossary-page > .interview-header > .interview-header-title-row {
+        .workbook .glossary-page > .interview-header > .interview-header-title-row {
 
         margin-block: 0;
 
     }
 
+    }
 }

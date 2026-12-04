@@ -1,3 +1,5 @@
+@layer app {
+
 /* (A page arrow is hidden while a carousel card is open; a card's own arrows are not page arrows.) */
 .strategy-card-nav .page-arrow {
 
@@ -694,30 +696,11 @@
    wide-passes.mjs and phone-rhythm.mjs open it.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .strategy-period-roadmap > .strategy-embedded-tiles {
-
-        position: static;
-
-    }
-
     :root .strategy-period-roadmap :is(.strategy-embedded-tiles, .section-tiles-box, .section-tiles, .section-tile-slot, .section-tile) {
 
         height: auto;
         flex: 1 1 auto;
         align-self: stretch;
-
-    }
-
-    /* (ITS NAME ON THE TILE'S MIDDLE (owner, 2026-12-02 21:03 UTC+2, the preview on his phone: "Text in centre"): the tile runs from the Start's top to the End's
-       foot, as the circle he drew, and its one word stands on its middle, both ways, with no empty part under it.) */
-    :root .strategy-period-roadmap .section-tile.section-tile {
-
-        min-height: var(--press-area, 44px);
-
-        padding: var(--gap-12);
-
-        place-items: center;
-        align-content: center;
 
     }
 
@@ -728,5 +711,33 @@
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .strategy-period-roadmap > .strategy-embedded-tiles {
+
+        position: static;
+
+    }
+
+    /* (ITS NAME ON THE TILE'S MIDDLE (owner, 2026-12-02 21:03 UTC+2, the preview on his phone: "Text in centre"): the tile runs from the Start's top to the End's
+       foot, as the circle he drew, and its one word stands on its middle, both ways, with no empty part under it.) */
+
+        .strategy-period-roadmap .section-tile.section-tile {
+
+        min-height: var(--press-area, 44px);
+
+        padding: var(--gap-12);
+
+        place-items: center;
+        align-content: center;
+
+    }
+
+    }
 }
 

@@ -1,3 +1,5 @@
+@layer app {
+
 .landing {
 
     width: 100vw;
@@ -306,49 +308,11 @@
 
     }
 
-    .organization-actions {
-
-        display: flex;
-        flex-wrap: wrap;
-
-        /* (One group, 12px apart, centred under the cells (owner, 2026-11-25: "Bring closer the buttons. keep 12 px gap"; 2026-11-26: "Place them in the
-           centre").) */
-        justify-content: center;
-        gap: var(--gap-12);
-
-    }
-
     .organization-actions > .strategy-add-button {
 
         width: auto;
 
         --add-button-padding: 4px 10px;
-
-    }
-
-    .organization-actions .organization-action-icon {
-
-        width: var(--icon-size);
-        height: var(--icon-size);
-
-    }
-
-    .organization-action-word {
-
-        display: none;
-
-    }
-
-    /* (The cell 12px in from its edges, as every phone cell, so its name keeps its room beside the x.) */
-    .organization-row-main {
-
-        padding-inline: var(--gap-12);
-
-    }
-
-    .organization-name-input {
-
-        padding-inline: var(--gap-4);
 
     }
 
@@ -504,4 +468,51 @@
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .organization-actions {
+
+        display: flex;
+        flex-wrap: wrap;
+
+        /* (One group, 12px apart, centred under the cells (owner, 2026-11-25: "Bring closer the buttons. keep 12 px gap"; 2026-11-26: "Place them in the
+           centre").) */
+        justify-content: center;
+        gap: var(--gap-12);
+
+    }
+
+        .organization-actions .organization-action-icon {
+
+        width: var(--icon-size);
+        height: var(--icon-size);
+
+    }
+
+        .organization-action-word {
+
+        display: none;
+
+    }
+
+    /* (The cell 12px in from its edges, as every phone cell, so its name keeps its room beside the x.) */
+
+        .organization-row-main {
+
+        padding-inline: var(--gap-12);
+
+    }
+
+        .organization-name-input {
+
+        padding-inline: var(--gap-4);
+
+    }
+
+    }
 }

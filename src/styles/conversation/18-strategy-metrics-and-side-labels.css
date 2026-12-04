@@ -1,3 +1,5 @@
+@layer app {
+
 /* ---------- Colour: each section in its own hue ----------
 
    The earlier Business pages tell their cards apart by colour --
@@ -560,13 +562,6 @@
 
     }
 
-    /* (A link symbol, drawn in the label's column beside the label, stands in its field's row instead, before the dropdown: the label above has no column.) */
-    .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)){
-
-        margin-left:0;
-
-    }
-
 }
 
 @container cost-fields (max-width: 339.98px){
@@ -883,39 +878,6 @@
 /* Paired: one band under one rule, each group in two of the card's
    four columns, its own grid two columns of the same width and gap,
    so each field sits in the column of the field above it. */
-@media (min-width:1001px){
-
-    .financial-stream-band-paired{
-
-        display:grid;
-
-        grid-template-columns:repeat(4, minmax(0, 1fr));
-
-        column-gap:20px;
-
-        padding-top:12px;
-
-        border-top:1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-rule-light));
-
-    }
-
-    .financial-stream-band-paired > .financial-stream-group{
-
-        grid-column:span 2;
-
-        padding-top:0;
-
-        border-top:0;
-
-    }
-
-    .financial-stream-band-paired .financial-stream-grid{
-
-        grid-template-columns:repeat(2, minmax(0, 1fr));
-
-    }
-
-}
 
 .financial-stream-subhead-row{
 
@@ -961,6 +923,56 @@
 
     min-height:44px;
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) {
+
+    /* (A link symbol, drawn in the label's column beside the label, stands in its field's row instead, before the dropdown: the label above has no column.) */
+
+        .business-field-side .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+
+        margin-left:0;
+
+    }
+
+    }
+
+    @media (min-width:1001px) {
+
+        .financial-stream-band-paired {
+
+        display:grid;
+
+        grid-template-columns:repeat(4, minmax(0, 1fr));
+
+        column-gap:20px;
+
+        padding-top:12px;
+
+        border-top:1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-rule-light));
+
+    }
+
+        .financial-stream-band-paired > .financial-stream-group {
+
+        grid-column:span 2;
+
+        padding-top:0;
+
+        border-top:0;
+
+    }
+
+        .financial-stream-band-paired .financial-stream-grid {
+
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+
+    }
+
+    }
 }
 
 

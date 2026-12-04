@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Workspace Layout
 ========================================================== */
@@ -206,17 +208,6 @@
 /* (ON A LAPTOP, THE BACK'S ARROW UNDER THE LOGO'S LEFT EDGE (owner, 2026-12-02 17:41 UTC+2, his laptop's Identity, Workbook and Settings: "The arrow's left side,
    should align with the Tiles' Icon left side"): the footer's Back stands at the header's own 28px (app-header.css), on every page -- the Workbook's 16px and the
    pages' 48px gave three places, one cut at the window's edge. Phones and tablets keep their own places. Checked by checkBackUnderLogo (phone-rhythm.mjs).) */
-@media (min-width: 900.02px) and (pointer: fine) {
-
-    :root:root body:not(:has(.org-calendar-panel)) .workspace-footer .back-link.back-link.back-link {
-
-        left: 28px;
-
-        translate: none;
-
-    }
-
-}
 
 /* (A TAPPED BACK KEEPS ITS OWN COLOUR (owner, 2026-12-02 15:20 UTC+2, his phone: the Back blue again after a tap, the third report after round 24): a tap leaves
    the button focused (":focus", not ":focus-visible") and, on phones that say they have a hover (some Samsung phones with a pen), ":hover" too, so the Back took
@@ -847,19 +838,6 @@
 
 @media (max-width: 600px) {
 
-    .capability-tiles {
-
-        --capability-across: 2;
-
-    }
-
-    /* (A phone tile is small: its title row takes more of it, so two lines of words and the symbol stand above the rule.) */
-    .capability-tiles .section-tile-slot {
-
-        --tile-title-top: 0.62;
-
-    }
-
     .section-tile-title-mark {
 
         width: 32px;
@@ -882,12 +860,6 @@
    tiles'layout"): its name and its 32px symbol above the rule, the rule low in the tile (its title row is most of a 116 to 131px tile), the list hidden. The tablet's
    title row stood half above a 150px tile there. Three across stay.) */
 @media (orientation: landscape) and (max-height: 479px) {
-
-    .capability-tiles .section-tile-slot {
-
-        --tile-title-top: 0.84;
-
-    }
 
     /* (The phone's tile titles in landscape, 12px (Records 2, 5.14; owner, 2026-11-27 02:52 UTC+2): COMMUNICATION and PERFORMANCE ran to the tile's edges.) */
     .capability-tiles .section-tile-slot > .section-tile .section-tile-title {
@@ -1020,20 +992,6 @@
 
 /* (And a Capability's symbol on the Capabilities page: from the logo's 44px it grows with its tile, into the room its list of Systems leaves -- the list, five
    lines at the most, and the title take 256px of a tile --, up to 40% of the tile, as a System's symbol on its Capability's page.) */
-@media (min-width: 601px) {
-
-    .capability-tiles .section-tile-slot:not(.capability-system-slot) > .section-tile > .section-tile-title > .section-tile-title-mark {
-
-        /* (Its drawn sizes only: 44px (the 48 drawing), then 66, 84 and 120 as the room under the list allows -- never a drawing stretched.) */
-        --capability-symbol: calc(var(--add-button-height) + 22 * clamp(0px, (var(--section-tile-size) - 321.99px) * 1000, 1px) + 18 * clamp(0px, (var(--section-tile-size) - 339.99px) * 1000, 1px) + 36 * clamp(0px, (var(--section-tile-size) - 375.99px) * 1000, 1px));
-
-        width: var(--capability-symbol);
-        height: var(--capability-symbol);
-
-    }
-
-
-}
 
 /* (NO FRAME ROUND A CAPABILITY'S SYSTEMS, THE TILES CENTRED (owner, 2026-12-02 21:48 UTC+2: "Remove the systems title and frame., place the tile in the centre";
    SystemSelection): no edge, no ground, no corners round the tiles; the tiles' block on the page's middle on every screen. layout check, "a Capability's Systems
@@ -1077,4 +1035,62 @@
 
     margin-top: calc(-1 * var(--capability-lift, 0px));
 
+}
+
+}
+@layer screen {
+
+    @media (min-width: 900.02px) and (pointer: fine) {
+
+        body:not(:has(.org-calendar-panel)) .workspace-footer .back-link {
+
+        left: 28px;
+
+        translate: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .capability-tiles {
+
+        --capability-across: 2;
+
+    }
+
+    /* (A phone tile is small: its title row takes more of it, so two lines of words and the symbol stand above the rule.) */
+
+        .capability-tiles .section-tile-slot {
+
+        --tile-title-top: 0.62;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .capability-tiles .section-tile-slot {
+
+        --tile-title-top: 0.84;
+
+    }
+
+    }
+
+    @media (min-width: 601px) {
+
+        .capability-tiles .section-tile-slot:not(.capability-system-slot) > .section-tile > .section-tile-title > .section-tile-title-mark {
+
+        /* (Its drawn sizes only: 44px (the 48 drawing), then 66, 84 and 120 as the room under the list allows -- never a drawing stretched.) */
+        --capability-symbol: calc(var(--add-button-height) + 22 * clamp(0px, (var(--section-tile-size) - 321.99px) * 1000, 1px) + 18 * clamp(0px, (var(--section-tile-size) - 339.99px) * 1000, 1px) + 36 * clamp(0px, (var(--section-tile-size) - 375.99px) * 1000, 1px));
+
+        width: var(--capability-symbol);
+        height: var(--capability-symbol);
+
+    }
+
+    }
 }

@@ -1,3 +1,5 @@
+@layer app {
+
 /* A DIALOG'S FOOT (owner, 2026-11-26: "the floated and dialoge cards, should be full size long"): 12px above the window's foot where the chapters stand side by
    side (no band there), 12px above the footer's band where they stack. */
 :root {
@@ -861,14 +863,6 @@
 
     }
 
-    .answer-column-label,
-    .tiles-frame-head {
-
-        overflow-wrap: normal;
-        word-break: normal;
-
-    }
-
 }
 
 /* A DIALOG'S TITLES AS THEIR SYMBOLS (owner, 2026-11-24 10:12 UTC+2, the Resources dialog at 1366 x 640: "place 2 columns, instead of 3, and also replace their
@@ -1003,18 +997,6 @@
 
 /* (WHERE THE CHAPTERS STAND SIDE BY SIDE, A DIALOG IS NO TALLER THAN ITS ROOM (owner, 2026-11-24 10:12 UTC+2: "Do not forget the margin is 12 px"): it ends 12px above
    the footer and its body scrolls; where the chapters stack, the page scrolls and the dialog keeps its tiles' height.) */
-@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
-
-    .section-tile-overlay.business-foundation > .section-tile-dialog.business-foundation-card {
-
-        /* (It grows down past its card's area as its tiles need, to 12px above the 64px footer; beyond that its body scrolls.) */
-        /* (Its whole length, past the window where its tiles need it, the layer scrolling it (owner, 2026-11-26 12:35 UTC+2: "The dialogue cards should get
-           their full length (beyond the screen size), like the floated cards"); never shorter than 12px above the footer.) */
-        max-height: none;
-
-    }
-
-}
 
 /* (A PHONE'S DIALOG IS THE SCREEN, IN ITS CARD'S COLOUR (owner, 2026-11-28 19:13 and 19:15 UTC+2, phone round 6, points 1 and 2: "They do not scroll up or down,
    and their layout is broken. Fix the page to the card's colour, and place the fields properly"; "fix that on the root of the component"): upright and turned
@@ -1030,31 +1012,6 @@
 
         padding-top: calc(var(--card-padding) + var(--gap-12));
         padding-bottom: calc(var(--band-height, 48px) + var(--card-padding));
-
-    }
-
-    /* (Its scroll is its own: at its end the page behind does not move.) */
-    .section-tile-overlay {
-
-        overscroll-behavior: contain;
-
-    }
-
-    /* (A FINGER SCROLLS THE LAYER WHEREVER IT STARTS (owner, 2026-11-28 19:47 and 19:50 UTC+2, phone round 7, point 9: "Dialogue cards do not scroll!!!"): a
-       dialog's body and a tile's list were scrollers of their own that keep a gesture to themselves (overscroll-behavior: contain) -- a finger set down on
-       them moved nothing, though the mouse's wheel was handed on (useScrollRules). On a phone the body is no scroller -- the dialog grows with it and the layer
-       scrolls it -- and a list hands the gesture on at its ends.) */
-    .section-tile-overlay .section-tile-dialog-body {
-
-        overflow-y: visible;
-
-        overscroll-behavior: auto;
-
-    }
-
-    .section-tile-overlay .section-tile-list {
-
-        overscroll-behavior: auto;
 
     }
 
@@ -1199,4 +1156,64 @@
 
     padding-top: var(--tile-title-push, 0px);
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .answer-column-label,
+    .tiles-frame-head {
+
+        overflow-wrap: normal;
+        word-break: normal;
+
+    }
+
+    }
+
+    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+        .section-tile-overlay.business-foundation > .section-tile-dialog.business-foundation-card {
+
+        /* (It grows down past its card's area as its tiles need, to 12px above the 64px footer; beyond that its body scrolls.) */
+        /* (Its whole length, past the window where its tiles need it, the layer scrolling it (owner, 2026-11-26 12:35 UTC+2: "The dialogue cards should get
+           their full length (beyond the screen size), like the floated cards"); never shorter than 12px above the footer.) */
+        max-height: none;
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    /* (Its scroll is its own: at its end the page behind does not move.) */
+
+        .section-tile-overlay {
+
+        overscroll-behavior: contain;
+
+    }
+
+    /* (A FINGER SCROLLS THE LAYER WHEREVER IT STARTS (owner, 2026-11-28 19:47 and 19:50 UTC+2, phone round 7, point 9: "Dialogue cards do not scroll!!!"): a
+       dialog's body and a tile's list were scrollers of their own that keep a gesture to themselves (overscroll-behavior: contain) -- a finger set down on
+       them moved nothing, though the mouse's wheel was handed on (useScrollRules). On a phone the body is no scroller -- the dialog grows with it and the layer
+       scrolls it -- and a list hands the gesture on at its ends.) */
+
+        .section-tile-overlay .section-tile-dialog-body {
+
+        overflow-y: visible;
+
+        overscroll-behavior: auto;
+
+    }
+
+        .section-tile-overlay .section-tile-list {
+
+        overscroll-behavior: auto;
+
+    }
+
+    }
 }

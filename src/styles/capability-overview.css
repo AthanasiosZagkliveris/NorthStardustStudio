@@ -1,3 +1,5 @@
+@layer app {
+
 /* ALL THE TILES IN ONE GRID (Page 3, the "Inventory" tile): the tiles are the page's own (section-tiles.css); only their arrangement, the bar and the funnel's filters are here. */
 
 .capability-overview {
@@ -1136,37 +1138,6 @@
 
     }
 
-
-    .capability-overview-rotate {
-
-        display: flex;
-        align-items: center;
-        gap: var(--gap-12);
-
-        margin: 0 0 var(--gap-12);
-        padding: var(--gap-12);
-
-        border: 1px solid var(--line-primary);
-        border-radius: var(--radius-md);
-
-        background: var(--bg-primary-tint);
-
-        font-size: var(--font-small);
-        color: var(--text-default);
-
-    }
-
-    .capability-overview-rotate-icon {
-
-        flex: none;
-
-        width: var(--icon-size);
-        height: var(--icon-size);
-
-        color: var(--text-primary);
-
-    }
-
 }
 
 /* (A TABLE TAKES THE ROOM (owner, 2026-11-25: "When there are tables and documents and the screen is wide enough, use the available space to present them
@@ -1287,58 +1258,6 @@
    the count (beside the Back's arrow), Tiles / Table and the funnel; the kinds' key the rows under it, close together; the cards two a row, as wide as the dialog allows.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .capability-overview-bar {
-
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: var(--gap-8) var(--gap-12);
-
-    }
-
-    :root .capability-overview-bar::before {
-
-        display: none;
-
-    }
-
-    :root .capability-overview-bar > .capability-overview-count {
-
-        grid-area: 1 / 1;
-
-    }
-
-    :root .capability-overview-bar > .capability-overview-views {
-
-        grid-area: 1 / 2;
-
-        gap: var(--gap-12);
-
-    }
-
-    :root .capability-overview-bar > .strategy-box-actions {
-
-        grid-area: 1 / 3;
-
-        margin-left: 0;
-
-    }
-
-    :root .capability-overview-bar > .capability-overview-legend {
-
-        grid-area: 2 / 1 / 3 / -1;
-
-        flex-wrap: wrap;
-        gap: var(--gap-6) var(--gap-12);
-
-    }
-
-    :root:root .capability-overview-scroll > .card-tile-grid.section-tiles {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: auto;
-
-    }
-
     :root:root .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot {
 
         width: auto;
@@ -1346,13 +1265,6 @@
         min-height: 0;
 
         aspect-ratio: 1;
-
-    }
-
-    :root:root .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot > .section-tile {
-
-        width: 100%;
-        height: 100%;
 
     }
 
@@ -1365,23 +1277,6 @@
 }
 /* (THE INVENTORY'S HEAD ON ONE LINE ON A PHONE (owner, 2026-11-29 17:37 UTC+2, phone round 11: "Align the texts"): the count, the Tiles and Table choice and the
    filter centred on one line, the count in the body's size as the words beside it.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .capability-overview-bar {
-
-        align-items: center;
-
-    }
-
-    :root .capability-overview-bar .capability-overview-count {
-
-        font-size: var(--font-body);
-
-        align-self: center;
-
-    }
-
-}
 
 /* (THE JOURNEY TABLE ON AN UPRIGHT PHONE IN THE CARDS' BANDS (owner, 2026-12-01 21:59 and 22:00 UTC+2, round 24: "On the journey table, place lines, and
    coloured tint bands"; "Also check the text size, and the line thickness, and the gap between the double lines"): each subchannel a band, the tints
@@ -1453,12 +1348,124 @@
 
 /* (A PHONE HELD SIDEWAYS: THE REPORT CLEAR OF THE LAYER'S ARROWS (owner, 2026-12-02 21:23 UTC+2, his Inventory sideways: the page arrows stood over the table's
    header row): the arrows stand 4px from the window's sides, 24px wide; the tiles and the table start 12px after them.) */
-@media (orientation: landscape) and (max-height: 479px) {
 
-    :root .section-tile-overlay[data-carousel] .capability-overview-scroll {
+}
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .capability-overview-rotate {
+
+        display: flex;
+        align-items: center;
+        gap: var(--gap-12);
+
+        margin: 0 0 var(--gap-12);
+        padding: var(--gap-12);
+
+        border: 1px solid var(--line-primary);
+        border-radius: var(--radius-md);
+
+        background: var(--bg-primary-tint);
+
+        font-size: var(--font-small);
+        color: var(--text-default);
+
+    }
+
+        .capability-overview-rotate-icon {
+
+        flex: none;
+
+        width: var(--icon-size);
+        height: var(--icon-size);
+
+        color: var(--text-primary);
+
+    }
+
+        .capability-overview-bar {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: var(--gap-8) var(--gap-12);
+
+    }
+
+        .capability-overview-bar::before {
+
+        display: none;
+
+    }
+
+        .capability-overview-bar > .capability-overview-count {
+
+        grid-area: 1 / 1;
+
+    }
+
+        .capability-overview-bar > .capability-overview-views {
+
+        grid-area: 1 / 2;
+
+        gap: var(--gap-12);
+
+    }
+
+        .capability-overview-bar > .strategy-box-actions {
+
+        grid-area: 1 / 3;
+
+        margin-left: 0;
+
+    }
+
+        .capability-overview-bar > .capability-overview-legend {
+
+        grid-area: 2 / 1 / 3 / -1;
+
+        flex-wrap: wrap;
+        gap: var(--gap-6) var(--gap-12);
+
+    }
+
+        .capability-overview-scroll > .card-tile-grid.section-tiles {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+
+    }
+
+        .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot > .section-tile {
+
+        width: 100%;
+        height: 100%;
+
+    }
+
+        .capability-overview-bar {
+
+        align-items: center;
+
+    }
+
+        .capability-overview-bar .capability-overview-count {
+
+        font-size: var(--font-body);
+
+        align-self: center;
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .section-tile-overlay[data-carousel] .capability-overview-scroll {
 
         padding-inline: calc(4px + 24px + var(--gap-12) - var(--gap-12));
 
     }
 
+    }
 }

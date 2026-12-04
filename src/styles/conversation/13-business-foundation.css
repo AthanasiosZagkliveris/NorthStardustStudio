@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Business System -- Foundation (Page 1)
 
@@ -207,41 +209,6 @@
 
 }
 
-@media (max-width: 1500px){
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input{
-
-        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) repeat(2, minmax(0, 1fr));
-
-        grid-template-areas:
-            "head head        head"
-            ".    description description"
-            ".    profiles    competitors"
-            ".    offerings   offerings"
-            ".    proposition proposition";
-
-    }
-
-}
-
-@media (max-width: 900px){
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input{
-
-        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) minmax(0, 1fr);
-
-        grid-template-areas:
-            "head head"
-            ".    description"
-            ".    profiles"
-            ".    competitors"
-            ".    offerings"
-            ".    proposition";
-
-    }
-
-}
-
 /* The Segment's name and number, across the top of its card. */
 .business-foundation-input-head{
 
@@ -264,35 +231,6 @@
     .business-foundation > .business-foundation-input{
 
         position:relative;
-
-    }
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input{
-
-        grid-template-areas:
-            "head        head        .           ."
-            ".           description description proposition"
-            ".           profiles    competitors offerings";
-
-    }
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head{
-
-        grid-template-columns:auto auto minmax(0, 1fr);
-
-        justify-self:start;
-
-        width:max-content;
-
-        min-width:100%;
-
-        max-width:calc(200% + var(--space-column) - var(--card-body-indent));
-
-    }
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head > .strategy-name-input{
-
-        field-sizing:content;
 
     }
 
@@ -667,16 +605,6 @@
 }
 
 @media (max-width: 900px){
-
-    .business-foundation-description-split{
-
-        grid-template-columns:minmax(0, 1fr);
-
-        grid-auto-flow:row;
-
-        grid-template-rows:none;
-
-    }
 
     .business-foundation-description-column:last-child > :last-child{
 
@@ -1666,12 +1594,6 @@
    on an upright phone's dialog, their two bands one tinted band across, the divider between them, as on a wider screen; their lines are short words.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
     :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
 
         padding-right: var(--space-cell);
@@ -1686,20 +1608,6 @@
 
     }
 
-    :root .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
-
-        border-top: 0;
-
-        background: var(--tint-row-band);
-
-    }
-
-    :root .business-proposition-needs + .business-proposition-items {
-
-        background: none;
-
-    }
-
 }
 
 /* (TWO COLUMNS OF SECTIONS, ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-29, phone round 9, point 12: "Fix the sections. Vision's label is below its text cell.
@@ -1707,29 +1615,6 @@
    stand one under the other, so each column's title is a section title band (the Profile's DESCRIPTION: light capitals on the card's band ink, the dialog's whole
    width) and the second stands under the shared double rule, 12px under the first column's last line; the dialog's own name is its title beside Back.) */
 @media (max-width: 600px) and (orientation: portrait) {
-
-    .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
-
-        position: static;
-
-        width: auto;
-        height: auto;
-
-        overflow: visible;
-        clip-path: none;
-
-        white-space: normal;
-
-        font-size: var(--font-h3);
-        font-weight: 700;
-        letter-spacing: var(--bold-tracking);
-        line-height: 1.3;
-
-        color: var(--title-ink, var(--text-default));
-
-        margin-bottom: var(--space-field);
-
-    }
 
     .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
@@ -1744,14 +1629,6 @@
 
         /* (Its first band follows it flush, as a section band's does.) */
         margin-bottom: calc(-1 * var(--space-field));
-
-    }
-
-    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
-       flush.) */
-    .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
-
-        margin-bottom: 0;
 
     }
 
@@ -1775,12 +1652,6 @@
 
     }
 
-    .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
-
-        margin-top: 0;
-
-    }
-
     .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
 
         margin-top: 0;
@@ -1795,31 +1666,6 @@
         /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
            UTC+2, round 23: "Where is the double line").) */
         background-clip: padding-box;
-
-    }
-
-    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
-       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
-    :root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
-
-        grid-auto-rows: auto;
-
-        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
-           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
-        row-gap: 0;
-
-        /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
-           MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
-        align-content: start;
-
-    }
-
-    /* (A column that ends in words or a box, not a band -- Philosophy's text, Values' list --, keeps 12px under them before the next column's double rule
-       (owner, 2026-12-02 15:22 UTC+2: Values' list on the rule; layout rules section 6, the double rule 12px under the words above it). One that ends in a
-       band (Mission's Notes) meets the rule at once. checkPhoneRhythm, "a section band stands 12px under what is above it".) */
-    :root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair > .field-page:not(:last-child) > .legal-entity-field:not(:has(> :last-child:is(.band-note, .legal-entity-org-section))) {
-
-        padding-bottom: var(--space-field);
 
     }
 
@@ -1861,4 +1707,179 @@
 
     border-top: 0;
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 1500px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input {
+
+        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) repeat(2, minmax(0, 1fr));
+
+        grid-template-areas:
+            "head head        head"
+            ".    description description"
+            ".    profiles    competitors"
+            ".    offerings   offerings"
+            ".    proposition proposition";
+
+    }
+
+    }
+
+    @media (max-width: 900px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input {
+
+        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) minmax(0, 1fr);
+
+        grid-template-areas:
+            "head head"
+            ".    description"
+            ".    profiles"
+            ".    competitors"
+            ".    offerings"
+            ".    proposition";
+
+    }
+
+    }
+
+    @media (min-width: 1501px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input {
+
+        grid-template-areas:
+            "head        head        .           ."
+            ".           description description proposition"
+            ".           profiles    competitors offerings";
+
+    }
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head {
+
+        grid-template-columns:auto auto minmax(0, 1fr);
+
+        justify-self:start;
+
+        width:max-content;
+
+        min-width:100%;
+
+        max-width:calc(200% + var(--space-column) - var(--card-body-indent));
+
+    }
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head > .strategy-name-input {
+
+        field-sizing:content;
+
+    }
+
+    }
+
+    @media (max-width: 900px) {
+
+        .business-foundation-description-split {
+
+        grid-template-columns:minmax(0, 1fr);
+
+        grid-auto-flow:row;
+
+        grid-template-rows:none;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+        .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
+
+        border-top: 0;
+
+        background: var(--tint-row-band);
+
+    }
+
+        .business-proposition-needs + .business-proposition-items {
+
+        background: none;
+
+    }
+
+        .section-tile-dialog:has(.purpose-pair) > .section-tile-dialog-name {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        overflow: visible;
+        clip-path: none;
+
+        white-space: normal;
+
+        font-size: var(--font-h3);
+        font-weight: 700;
+        letter-spacing: var(--bold-tracking);
+        line-height: 1.3;
+
+        color: var(--title-ink, var(--text-default));
+
+        margin-bottom: var(--space-field);
+
+    }
+
+    /* (A text box under a section band stands 12px under it, as every cell under a band (owner, 2026-11-29, phone round 11: "Check the gaps"); only a band follows
+       flush.) */
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head:has(+ :is(textarea, input, .numbered-list)) {
+
+        margin-bottom: 0;
+
+    }
+
+        .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
+
+        margin-top: 0;
+
+    }
+
+    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
+       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
+
+        .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
+
+        grid-auto-rows: auto;
+
+        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
+           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
+        row-gap: 0;
+
+        /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
+           MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
+        align-content: start;
+
+    }
+
+    /* (A column that ends in words or a box, not a band -- Philosophy's text, Values' list --, keeps 12px under them before the next column's double rule
+       (owner, 2026-12-02 15:22 UTC+2: Values' list on the rule; layout rules section 6, the double rule 12px under the words above it). One that ends in a
+       band (Mission's Notes) meets the rule at once. checkPhoneRhythm, "a section band stands 12px under what is above it".) */
+
+        .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair > .field-page:not(:last-child) > .legal-entity-field:not(:has(> :last-child:is(.band-note, .legal-entity-org-section))) {
+
+        padding-bottom: var(--space-field);
+
+    }
+
+    }
 }

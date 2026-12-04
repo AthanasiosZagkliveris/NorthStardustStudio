@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    THE BACK BUTTON OF A FLOATING CARD IS THE "+" BOX'S SWAP OF TWO COLOURS, in the colour of its card: at rest the card's ground, a 2px stroke, and the arrow
    and "Back" in the darker tone of the card's hue (--plus-fill: Infrastructure rose, Capability terracotta, channel teal; the grey of the finished ones);
@@ -1212,24 +1214,6 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
    the card's left edge, as Responsible's dropdown stands under its label. */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .card-box-open .business-capability-activity-fields > .optional-field-inline > .optional-field-body:has(> .business-capability-resource-rows) {
-
-        grid-column: 1 / -1;
-
-    }
-
-    :root .business-capability-resource-rows > .business-capability-resource-row {
-
-        flex-wrap: nowrap;
-
-    }
-
-    :root .business-capability-resource-rows > .business-capability-resource-row > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
-
-        margin-left: 0;
-
-    }
-
     :root .business-capability-resource-rows > .business-capability-resource-row > .option-picker {
 
         flex: 1 1 0;
@@ -1237,4 +1221,30 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .card-box-open .business-capability-activity-fields > .optional-field-inline > .optional-field-body:has(> .business-capability-resource-rows) {
+
+        grid-column: 1 / -1;
+
+    }
+
+        .business-capability-resource-rows > .business-capability-resource-row {
+
+        flex-wrap: nowrap;
+
+    }
+
+        .business-capability-resource-rows > .business-capability-resource-row > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+
+        margin-left: 0;
+
+    }
+
+    }
 }

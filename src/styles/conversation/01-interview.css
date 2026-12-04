@@ -1,3 +1,5 @@
+@layer app {
+
 .interview-progress{
 
     width:100%;
@@ -313,28 +315,6 @@
 
 }
 
-@media (min-width: 1100px){
-
-    .intro-guiding-question,
-    .intro-covers-label{
-
-        align-self:last baseline;
-
-    }
-
-    .intro-covers-label{
-
-        margin-top:0;
-
-    }
-
-    /* A rule down the facts' side sets them apart from the text, as
-       tall as the taller column: drawn by the layout itself, down
-       the whole of the second column, rather than by the facts' own
-       box (which ends where they do). */
-
-}
-
 /* The question the System answers: the lead, at the subheading
    size, in italics and the ink of the text rather than bold, after
    a dialogue dash (U+2015) the layout draws, never the content. */
@@ -625,27 +605,6 @@
 
     }
 
-    /* (THE TITLE ROW'S GAPS ON A PHONE (owner, 2026-11-27 19:09 UTC+2, phone round 3, point 24: "◀, icon, then a big gap before the title"): 12px between the
-       Back arrow, the page's symbol and the title, as the Workbook's row and a phone in landscape have (app-header.css); the Back's box as wide as its drawn
-       arrow (12px grown 1.85 times), so the 12px counts from what is seen; the symbol without its 36px column, which lines it up with a rail beside the page.) */
-    .interview-header-title-row{
-
-        column-gap:var(--gap-12);
-
-    }
-
-    .interview-header-title-row > .interview-header-back.back-link{
-
-        min-width:calc(12px * 1.85);
-
-    }
-
-    .interview-header-title-row > .interview-header-icon{
-
-        margin-inline:0;
-
-    }
-
     /* (THE HEADER TO THE TITLE, ONE GAP ON EVERY PAGE (point 19): the button beside a title -- the Workbook's and the Handbook's funnel, 32px -- stands over the
        row's height, never taller than the title's line, so the capitals stand 24px under the header on every page.) */
     .interview-header-title-row > .workbook-tools{
@@ -681,52 +640,15 @@
 
     }
 
-    .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name){
-
-        min-width:0;
-
-        overflow:hidden;
-        text-overflow:ellipsis;
-
-    }
-
-    /* (THE FOLD ARROW 12PX AFTER THE TITLE (owner, 2026-11-28, phone round 5, point 2: "Put it next to the title, 12px gap. Asked before"): the title's row
-       here is a flex row 8px apart, so 12px from the words to the drawn arrow (9px wide in its 44px press area) is the row's 8px and this.) */
-    :root .interview-header h1 > .label-arrow{
-
-        margin-left:calc(var(--gap-12) - var(--gap-8) + (9px - var(--label-arrow-hit, 44px)) / 2);
-
-    }
-
 }
 
 /* (ONE TITLE STYLE ON EVERY PHONE PAGE (owner, 2026-11-28, phone round 5, point 13: "INTRODUCTION/FOUNDATION in lighter capitals vs bold 'Identity System'"):
    the page's title, whatever part of it stands in the row -- a System's name, a page's, a Capability's, a tab's -- in the header's size and the System name's
    weight; a Capability's and the Introduction's stay in capitals, as the owner set them.) */
-@media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
-
-    .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name){
-
-        font-size:var(--font-h2);
-        font-weight:700;
-
-    }
-
-}
 
 /* (THE PAGE'S SYMBOL AT ITS SIZE FROM THE FIRST FRAME (owner, 2026-11-28 19:46 UTC+2, round 7, point 8: "its page Title (icons, text) seems to change size from bigger
    to smaller. Use a fixed size"): before its drawing is measured (InterviewHeader, --icon-box) the symbol stood in the desktop's 36px square, so the row stood taller
    and the title lower, then both shrank; on a phone its square starts at the capitals' height it is measured to (about 0.95 of the title's size), so nothing moves.) */
-@media (max-width:600px), (orientation:landscape) and (max-height:479px){
-
-    .interview-header .interview-header-icon{
-
-        width:var(--icon-box, calc(var(--font-h2) * 0.95));
-        height:var(--icon-box, calc(var(--font-h2) * 0.95));
-
-    }
-
-}
 
 /* (THE PAGE'S TITLE BAND AS A CARD'S (owner, 2026-12-02 21:01 UTC+2, the preview on his phone, Brand System's title and Revenue Streams' circled: "The top bands
    should be equal, and have similar style"): on an upright phone the page's title row is a band as a card's title row is -- from the header's foot, side to side,
@@ -753,23 +675,115 @@
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (min-width: 1100px) {
+
+        .intro-guiding-question,
+    .intro-covers-label {
+
+        align-self:last baseline;
+
+    }
+
+        .intro-covers-label {
+
+        margin-top:0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) {
+
+    /* (THE TITLE ROW'S GAPS ON A PHONE (owner, 2026-11-27 19:09 UTC+2, phone round 3, point 24: "◀, icon, then a big gap before the title"): 12px between the
+       Back arrow, the page's symbol and the title, as the Workbook's row and a phone in landscape have (app-header.css); the Back's box as wide as its drawn
+       arrow (12px grown 1.85 times), so the 12px counts from what is seen; the symbol without its 36px column, which lines it up with a rail beside the page.) */
+
+        .interview-header-title-row {
+
+        column-gap:var(--gap-12);
+
+    }
+
+        .interview-header-title-row > .interview-header-back.back-link {
+
+        min-width:calc(12px * 1.85);
+
+    }
+
+        .interview-header-title-row > .interview-header-icon {
+
+        margin-inline:0;
+
+    }
+
+        .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
+
+        min-width:0;
+
+        overflow:hidden;
+        text-overflow:ellipsis;
+
+    }
+
+    /* (THE FOLD ARROW 12PX AFTER THE TITLE (owner, 2026-11-28, phone round 5, point 2: "Put it next to the title, 12px gap. Asked before"): the title's row
+       here is a flex row 8px apart, so 12px from the words to the drawn arrow (9px wide in its 44px press area) is the row's 8px and this.) */
+
+        .interview-header h1 > .label-arrow {
+
+        margin-left:calc(var(--gap-12) - var(--gap-8) + (9px - var(--label-arrow-hit, 44px)) / 2);
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
+
+        font-size:var(--font-h2);
+        font-weight:700;
+
+    }
+
+    }
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .interview-header .interview-header-icon {
+
+        width:var(--icon-box, calc(var(--font-h2) * 0.95));
+        height:var(--icon-box, calc(var(--font-h2) * 0.95));
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
     /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
-    :root .conversation-card > .interview-header::before {
+
+        .conversation-card > .interview-header::before {
 
         display: none;
 
     }
 
-    :root .conversation-card > .interview-header .interview-divider {
+        .conversation-card > .interview-header .interview-divider {
 
         display: none;
 
     }
 
-    :root .conversation-card > .interview-header > .interview-header-title-row {
+        .conversation-card > .interview-header > .interview-header-title-row {
 
         margin-block: 0;
 
     }
 
+    }
 }

@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    THE BACK BUTTON (src/components/controls/BackButton.tsx): one look wherever it stands -- the tab's: the solid arrow, then the word in capitals, in the card's mid tone;
    under the pointer or the keyboard, bold and the colour of the "+" box, the arrow growing 20% forward. Loaded after every other stylesheet, so no older rule of a
@@ -163,13 +165,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         display: none;
     }
 
-    /* (THE SAME BACK ARROW AS THE PAGE'S (owner, 2026-11-30 16:27 UTC+2, round 14: "Check the back arrow to be the same"): every Back's arrow (a layer's, a dialog's own, Settings', the Roadmap's; round 15: "Check that all back arrows on mobile are the same size") grows to the page title's
-       24px (scale 1.85 from its left edge, 01-interview.css), and every title beside it stands 11px further in, keeping its 12px from the arrow.) */
-    :root body .back-button.back-button.back-button > .back-arrow {
-        scale: 1.85;
-        transform-origin: left center;
-    }
-
     /* (Fixed where it stands, under the app header, so it stays with its title while the layer scrolls -- round 24, "their header, should stay in place".) */
     :root body .back-button.back-button.back-button.layer-top-back {
         position: fixed;
@@ -187,14 +182,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     [data-top-back] {
         position: relative;
         padding-top: var(--gap-12) !important;
-    }
-
-    /* (THE LAYER'S OWN NAME ALONE BESIDE THE ARROW (owner, 2026-11-28, phone round 8, point 8: "Founders & Ownership ...AYA CHEN"; keep "1. Maya Chen" below): the
-       trail after the slash -- the founder, the category a dialog stands in -- is not written on a phone; the view under the title names it.) */
-    :root body [data-top-back] .dialog-heading-trail {
-
-        display: none;
-
     }
 
     /* (A card's head as the title (a card the app makes, with no caption): its number and name move past the arrow, the line under them stays.) */
@@ -228,23 +215,9 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] > .strategy-box-number {
-
-        padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
-
-    }
-
     :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] > .strategy-name-static {
 
         padding-left: calc(23px + var(--gap-12) + 28px + var(--top-back-shift, 0px));
-
-    }
-
-    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] .business-demand-pill {
-
-        padding-inline: 0;
-
-        background: none;
 
     }
 
@@ -273,18 +246,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    /* (A floating card's caption stands at the card's edge: its words 12px after the arrow, 36px in.) */
-    /* (Its row as tall as a dialog's title row: no room above its words, the title's line height -- owner, 2026-12-01 22:08 UTC+2, round 24, "Same text, symbol,
-       but different band size!".) */
-    :root body [data-top-back] .floating-card-caption[data-top-title] {
-
-        padding-top: 0;
-        padding-left: calc(var(--gap-12) * 3 + 11px + var(--top-back-shift, 0px));
-
-        line-height: 28px;
-
-    }
-
     /* (A LINE UNDER THE TITLE (owner, 2026-11-29 16:47 UTC+2, phone round 11: "Place a dividing line under the card's title"): the title's row, Back and all,
        ends with the band divider from one side of the screen to the other, 12px under the title and 12px over what follows -- a dialog's heading, a floating card's
        caption, a dialog's own name, the Inventory's bar and a Theme's head.) */
@@ -296,31 +257,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         padding-bottom: var(--gap-12);
 
         border-bottom: 1px solid var(--band-divider);
-
-    }
-
-    :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
-    :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
-
-        align-self: stretch;
-        justify-self: stretch;
-
-        max-width: none;
-
-        padding-bottom: var(--gap-12);
-
-        border-bottom: 1px solid var(--band-divider);
-
-    }
-
-    :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
-
-        margin-inline: calc(-1 * var(--gap-12));
-        padding-left: calc(var(--gap-12) * 3 + 11px + var(--top-back-shift, 0px));
-        padding-right: var(--gap-12);
-
-        /* (The line, then 12px to the dialog's first line.) */
-        margin-bottom: 0;
 
     }
 
@@ -412,12 +348,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
-
-        display: none;
-
-    }
-
 }
 
 /* (THE SAME TITLE BAND ON A WIDER SCREEN (owner, 07:55: "The last change is a general change"): a dialog's first heading -- each column's, where the dialog has columns (Mission | Vision; owner, 2026-11-30 10:33 UTC+2: "I meant the top title part") -- takes the
@@ -429,15 +359,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
 
         background-color: var(--title-band);
-
-    }
-
-    /* (A section's double rule is a line between two sections: the first section under the title band starts at once under it, with no rule of its own (the
-       Funding card's pale strip and double line under its title; owner, 2026-11-30 22:16 UTC+2, round 16). Fields under the title keep their 12px (the
-       Strategic Period's Start, End and Roadmap).) */
-    :root .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
-
-        display: none;
 
     }
 
@@ -495,21 +416,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    side to the other, as a dialog's title; the first section band at once under it.) */
 @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
-    /* (EVERY FLOATED CARD (owner, 2026-12-03 02:59 UTC+2: "All the floating should follow the same style ... some floating cards of the Identity and Brand system
-       do not have a coulered tint band at their top, title part"): the Registrations' and Expenses' cards, the Brand cards (Colours, Typography, Images) and the
-       Resources' and Partners' cards take the same band. layout check, "a floated card has its top title band".) */
-    :root .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child,
-    :root .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
-
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) calc(-1 * var(--gap-12));
-        padding: var(--card-padding);
-
-        background-color: var(--title-band);
-
-    }
-
     /* (Its first band at once under it (a Profile's, Competitor's, Offering's DESCRIPTION; a Founder's Start date); a channel card's Offerings, a label on the
        card's ground, 12px under it (owner, 2026-12-01 03:41 UTC+2: "The gap above the offerings needs more space", "an issue to all channel floated cards").) */
     :root .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head.business-subchannel-head:first-child {
@@ -523,32 +429,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 /* (A LAYER'S TITLE STAYS IN PLACE ON AN UPRIGHT PHONE (owner, 2026-12-01 21:58 UTC+2, round 24: "In all cards, their header, should stay in place"): the
    title row -- the Back, the title and its band -- stays under the app header while the layer scrolls under it, on its own ground (the layer's, with the band
    over it), so nothing shows through it.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root body [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
-    :root body [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
-    :root body [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
-    :root body [data-top-back] .floating-card-caption[data-top-title][data-top-title],
-    :root body [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
-
-        position: sticky;
-        top: calc(var(--app-header-height, 64px) + var(--gap-12) + 1px);
-        z-index: 3;
-
-
-    }
-
-    /* (A floating card's scroller starts under the app header: its caption stays 12px under the scroller's top, where it stands at rest.) */
-    :root body .floating-card-host [data-top-back] .floating-card-caption[data-top-title][data-top-title],
-    :root body .floating-overlay .floating-card-caption[data-top-title][data-top-title],
-    :root body .floating-overlay [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title][data-top-title],
-    :root body .floating-overlay [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) {
-
-        top: var(--gap-12);
-
-    }
-
-}
 
 /* (A CARD THE APP MAKES (a customer source, a delivery) ON AN UPRIGHT PHONE (owner, 2026-12-01 22:02 UTC+2, round 24: "Check the lines, and the design and
    style", the Sales funnel card): its head -- number, name and figure -- on the title band as every layer's title, and its first band at once under it.) */
@@ -591,4 +471,140 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    /* (THE SAME BACK ARROW AS THE PAGE'S (owner, 2026-11-30 16:27 UTC+2, round 14: "Check the back arrow to be the same"): every Back's arrow (a layer's, a dialog's own, Settings', the Roadmap's; round 15: "Check that all back arrows on mobile are the same size") grows to the page title's
+       24px (scale 1.85 from its left edge, 01-interview.css), and every title beside it stands 11px further in, keeping its 12px from the arrow.) */
+
+        body .back-button.back-button.back-button > .back-arrow {
+        scale: 1.85;
+        transform-origin: left center;
+    }
+
+    /* (THE LAYER'S OWN NAME ALONE BESIDE THE ARROW (owner, 2026-11-28, phone round 8, point 8: "Founders & Ownership ...AYA CHEN"; keep "1. Maya Chen" below): the
+       trail after the slash -- the founder, the category a dialog stands in -- is not written on a phone; the view under the title names it.) */
+
+        [data-top-back] .dialog-heading-trail {
+
+        display: none;
+
+    }
+
+        [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] > .strategy-box-number {
+
+        padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
+
+    }
+
+        [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] .business-demand-pill {
+
+        padding-inline: 0;
+
+        background: none;
+
+    }
+
+    /* (A floating card's caption stands at the card's edge: its words 12px after the arrow, 36px in.) */
+    /* (Its row as tall as a dialog's title row: no room above its words, the title's line height -- owner, 2026-12-01 22:08 UTC+2, round 24, "Same text, symbol,
+       but different band size!".) */
+
+        [data-top-back] .floating-card-caption[data-top-title] {
+
+        padding-top: 0;
+        padding-left: calc(var(--gap-12) * 3 + 11px + var(--top-back-shift, 0px));
+
+        line-height: 28px;
+
+    }
+
+        [data-top-back] .floating-card-caption[data-top-title][data-top-title],
+    [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+
+        align-self: stretch;
+        justify-self: stretch;
+
+        max-width: none;
+
+        padding-bottom: var(--gap-12);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+        [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+
+        margin-inline: calc(-1 * var(--gap-12));
+        padding-left: calc(var(--gap-12) * 3 + 11px + var(--top-back-shift, 0px));
+        padding-right: var(--gap-12);
+
+        /* (The line, then 12px to the dialog's first line.) */
+        margin-bottom: 0;
+
+    }
+
+        .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
+
+        display: none;
+
+    }
+
+    }
+
+    @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    /* (A section's double rule is a line between two sections: the first section under the title band starts at once under it, with no rule of its own (the
+       Funding card's pale strip and double line under its title; owner, 2026-11-30 22:16 UTC+2, round 16). Fields under the title keep their 12px (the
+       Strategic Period's Start, End and Roadmap).) */
+
+        .section-tile-dialog .column-tile-content > .business-engagement-section-head:first-child + .financial-page > .financial-section-body:first-child > :first-child > .legal-entity-grid:first-child > .legal-entity-field:first-child > .business-capability-card-rule:first-child {
+
+        display: none;
+
+    }
+
+    /* (EVERY FLOATED CARD (owner, 2026-12-03 02:59 UTC+2: "All the floating should follow the same style ... some floating cards of the Identity and Brand system
+       do not have a coulered tint band at their top, title part"): the Registrations' and Expenses' cards, the Brand cards (Colours, Typography, Images) and the
+       Resources' and Partners' cards take the same band. layout check, "a floated card has its top title band".) */
+
+        .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child, .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
+
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) calc(-1 * var(--gap-12));
+        padding: var(--card-padding);
+
+        background-color: var(--title-band);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+
+        position: sticky;
+        top: calc(var(--app-header-height, 64px) + var(--gap-12) + 1px);
+        z-index: 3;
+
+
+    }
+
+    /* (A floating card's scroller starts under the app header: its caption stays 12px under the scroller's top, where it stands at rest.) */
+
+        .floating-card-host [data-top-back] .floating-card-caption[data-top-title][data-top-title],
+    .floating-overlay .floating-card-caption[data-top-title][data-top-title],
+    .floating-overlay [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title][data-top-title],
+    .floating-overlay [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar):has([data-top-title], :scope[data-top-title]) {
+
+        top: var(--gap-12);
+
+    }
+
+    }
 }

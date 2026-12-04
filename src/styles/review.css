@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Review (OrganizationReview.tsx, the Workbook page's Review tab):
    what is left to look at across the Foundation, in four groups,
@@ -163,27 +165,31 @@
 
 }
 
-@media (max-width: 700px){
+/* A key date that is behind: quieter than the ones to come. */
+.review-item-past .review-item-text {
 
-    .review-page{
+    color: var(--text-subtle);
+
+}
+
+}
+@layer screen {
+
+    @media (max-width: 700px) {
+
+        .review-page {
 
         padding-left:var(--gap-16);
         padding-right:var(--gap-16);
 
     }
 
-    .review-item{
+        .review-item {
 
         flex-direction:column;
         align-items:flex-start;
 
     }
 
-}
-
-/* A key date that is behind: quieter than the ones to come. */
-.review-item-past .review-item-text {
-
-    color: var(--text-subtle);
-
+    }
 }

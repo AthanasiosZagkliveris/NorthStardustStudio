@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    Organization navigation rail -- a slide-in panel docked to the
    left edge of the window (see OrganizationCalendarPanel.tsx),
@@ -1327,17 +1329,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
 /* (ON A PHONE, THE WHOLE WIDTH, as the Notes panel (notepad.css; owner, 2026-11-27 14:27 UTC+2, the Calendar on a phone): it kept 32px of the page beside it, the
    Landing's arrows showing in the strip.) */
-@media (max-width: 600px){
-
-    .org-calendar-panel.org-calendar-side{
-
-        width:100vw;
-
-        border-right:0;
-
-    }
-
-}
 
 @keyframes org-calendar-slide-in{
 
@@ -1504,43 +1495,9 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
    the filter's summary is not written; the month and its arrows stand on its row, the filter at the row's right end.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .org-calendar-content-main {
-
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        align-content: start;
-        column-gap: var(--gap-12);
-
-    }
-
     :root .org-calendar-content-main > * {
 
         grid-column: 1 / -1;
-
-    }
-
-    :root .org-calendar-content-main > .org-calendar-funnel {
-
-        grid-column: 2;
-        grid-row: 1;
-
-        align-self: center;
-
-        margin: 0;
-
-    }
-
-    :root .org-calendar-content-main > .org-calendar-month-nav {
-        grid-row: 1;
-
-        margin: 0;
-
-    }
-
-    :root .org-calendar-content-main .org-calendar-funnel-summary {
-
-        display: none;
 
     }
 
@@ -1550,51 +1507,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
    the filter button, where the folded arrow is now"; "Fix the filter drop down card"; "Place the month in the centre"): the arrow that folds the Calendar at
    the head's left, the title in the middle, the funnel at the head's right on the title's line; the month and its arrows centred on the calendar's width; the
    funnel's card opens under the funnel, as wide as the screen leaves (16px each side), its words on their lines.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .org-calendar-side > .notepad-head > .notepad-title {
-
-        grid-column: 2;
-        grid-row: 1;
-
-    }
-
-    :root .org-calendar-side > .notepad-head > .notepad-close {
-
-        grid-column: 1;
-        grid-row: 1;
-
-        justify-self: start;
-
-    }
-
-    :root .org-calendar-content-main > .org-calendar-funnel {
-
-        position: absolute;
-        top: calc(16px + var(--press-area, 44px) / 2 - 16px);
-        right: 16px;
-        z-index: 30;
-
-    }
-
-    :root .org-calendar-content-main > .org-calendar-month-nav {
-
-        grid-column: 1 / -1;
-
-        justify-content: center;
-
-    }
-
-    :root .org-calendar-content-main .org-calendar-funnel-panel {
-
-        left: auto;
-        right: 0;
-
-        width: calc(100vw - 32px);
-
-    }
-
-}
 
 /* (ONE CALENDAR ON AN UPRIGHT PHONE (owner, 2026-11-30 07:13 UTC+2, phone round 13: "Check The calendar's lay out to be the same"): the Calendar opened over a
    System's page and "Your Calendar" over the Organisations are drawn alike -- the head at its own height (the page's title rule, which it meets on a wide
@@ -1613,4 +1525,100 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
     }
 
+}
+
+}
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .org-calendar-panel.org-calendar-side {
+
+        width:100vw;
+
+        border-right:0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .org-calendar-content-main {
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        align-content: start;
+        column-gap: var(--gap-12);
+
+    }
+
+        .org-calendar-content-main > .org-calendar-funnel {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        align-self: center;
+
+        margin: 0;
+
+    }
+
+        .org-calendar-content-main > .org-calendar-month-nav {
+        grid-row: 1;
+
+        margin: 0;
+
+    }
+
+        .org-calendar-content-main .org-calendar-funnel-summary {
+
+        display: none;
+
+    }
+
+        .org-calendar-side > .notepad-head > .notepad-title {
+
+        grid-column: 2;
+        grid-row: 1;
+
+    }
+
+        .org-calendar-side > .notepad-head > .notepad-close {
+
+        grid-column: 1;
+        grid-row: 1;
+
+        justify-self: start;
+
+    }
+
+        .org-calendar-content-main > .org-calendar-funnel {
+
+        position: absolute;
+        top: calc(16px + var(--press-area, 44px) / 2 - 16px);
+        right: 16px;
+        z-index: 30;
+
+    }
+
+        .org-calendar-content-main > .org-calendar-month-nav {
+
+        grid-column: 1 / -1;
+
+        justify-content: center;
+
+    }
+
+        .org-calendar-content-main .org-calendar-funnel-panel {
+
+        left: auto;
+        right: 0;
+
+        width: calc(100vw - 32px);
+
+    }
+
+    }
 }
