@@ -582,6 +582,81 @@ export async function settingsBands(page, ctx) {
     return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
+/** The Calendar card and the colour picker card (AI 9 s6): opened from the topmost layer's first calendar button, its day, month and arrow buttons share one
+ *  2px frame and one size, never bold; a day under the pointer takes the "+" box's swap (its ground changes) and keeps its size; a refused day is dimmed; Escape
+ *  closes the card and leaves the layer open. The colour picker card closes on Escape too. */
+export async function calendarCard(page) {
+    const found = [];
+    const layers = () => page.evaluate(() => document.querySelectorAll(".floating-card-host, .section-tile-overlay").length);
+    for (const [kind, trigger] of [["Calendar", ".date-cell-calendar-button:not(:disabled)"], ["colour picker", ".brand-colour-picker:not(:disabled)"]]) {
+        const handle = await page.evaluateHandle(selector => {
+            const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length).pop();
+            return layer ? [...layer.querySelectorAll(selector)].find(node => { const box = node.getBoundingClientRect(); return box.width > 0 && box.top >= 60 && box.bottom <= innerHeight - 80; }) ?? null : null;
+        }, trigger);
+        if (!(await handle.evaluate(node => !!node))) {
+            continue;
+        }
+        const before = await layers();
+        await handle.evaluate(node => node.click());
+        await page.waitForTimeout(400);
+        if (!(await page.evaluate(() => !!document.querySelector(".date-cell-popup")))) {
+            continue;
+        }
+        const rule = kind === "Calendar" ? "the Calendar card's buttons: one 2px frame and one size, the \"+\" box's swap, no bold; a refused day dimmed; Escape closes it" : "the colour picker card closes on Escape, the layer staying open";
+        if (kind === "Calendar") {
+            const look = await page.evaluate(() => {
+                const out = [];
+                const buttons = [...document.querySelectorAll(".date-cell-popup button")].filter(node => node.getClientRects().length && !node.closest(".date-cell-popup-head-title"));
+                const days = buttons.filter(node => node.classList.contains("date-cell-popup-day"));
+                for (const button of buttons) {
+                    const style = getComputedStyle(button);
+                    if (style.borderTopWidth !== "2px" || style.boxSizing !== "border-box" || (Number(style.fontWeight) > 400 && !button.classList.contains("day-button-today"))) {
+                        out.push((button.getAttribute("aria-label") ?? button.textContent.trim()) + ": frame " + style.borderTopWidth + ", weight " + style.fontWeight);
+                        break;
+                    }
+                }
+                const sizes = new Set(days.map(node => Math.round(node.getBoundingClientRect().width) + "x" + Math.round(node.getBoundingClientRect().height)));
+                if (sizes.size > 1) {
+                    out.push("days of " + [...sizes].join(", ") + "px");
+                }
+                const open = days.find(node => !node.disabled && !node.classList.contains("day-button-selected") && !node.classList.contains("day-button-today"));
+                const shut = days.find(node => node.disabled);
+                if (open && shut && getComputedStyle(open).color === getComputedStyle(shut).color && getComputedStyle(open).opacity === getComputedStyle(shut).opacity) {
+                    out.push("a refused day looks as an open one");
+                }
+                return out;
+            });
+            look.forEach(detail => found.push({ rule, detail }));
+            const day = await page.evaluateHandle(() => [...document.querySelectorAll(".date-cell-popup .date-cell-popup-day")].find(node => !node.disabled && !node.classList.contains("day-button-selected") && !node.classList.contains("day-button-today") && node.getClientRects().length) ?? null);
+            if (await day.evaluate(node => !!node)) {
+                const read = () => day.evaluate(node => { const box = node.getBoundingClientRect(); return { ground: getComputedStyle(node).backgroundColor, size: Math.round(box.width) + "x" + Math.round(box.height) }; });
+                const rest = await read();
+                const box = await day.evaluate(node => { const rect = node.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; });
+                await page.mouse.move(box.x, box.y);
+                await page.waitForTimeout(300);
+                const hover = await read();
+                await page.mouse.move(1, 1);
+                if (hover.ground === rest.ground) {
+                    found.push({ rule, detail: "a day under the pointer keeps its ground" });
+                }
+                if (hover.size !== rest.size) {
+                    found.push({ rule, detail: "a day under the pointer grows from " + rest.size + " to " + hover.size });
+                }
+            }
+        }
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(400);
+        if (await page.evaluate(() => !!document.querySelector(".date-cell-popup"))) {
+            found.push({ rule, detail: "Escape leaves the " + kind + " card open" });
+            await page.mouse.click(2, 2);
+            await page.waitForTimeout(300);
+        } else if ((await layers()) < before) {
+            found.push({ rule, detail: "Escape closed the layer under the " + kind + " card too" });
+        }
+    }
+    return found;
+}
+
 /** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [
