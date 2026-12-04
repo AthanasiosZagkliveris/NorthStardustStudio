@@ -1,0 +1,41 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
+import { afterEach, describe, expect, it } from "vitest";
+import NumberCell, { groupedFigure } from "./NumberCell.tsx";
+
+function Box({ start }: { start: string }) {
+    const [value, setValue] = useState(start);
+    return <NumberCell aria-label="Price (GBP)" value={value} onChange={event => setValue(event.target.value)} />;
+}
+
+afterEach(cleanup);
+
+describe("NumberCell", () => {
+    it("groups a figure of four digits or more at rest, and leaves smaller figures and words alone", () => {
+        expect(groupedFigure("5000")).toBe("5,000");
+        expect(groupedFigure("1234567.5")).toBe("1,234,567.5");
+        expect(groupedFigure("999")).toBe("999");
+        expect(groupedFigure("12.")).toBe("12.");
+        expect(groupedFigure("")).toBe("");
+    });
+
+    it("shows what was typed while it has the focus, and the grouped figure once typing ends", () => {
+        render(<Box start="13000" />);
+        const box = screen.getByLabelText("Price (GBP)") as HTMLInputElement;
+        expect(box.value).toBe("13,000");
+        fireEvent.focus(box);
+        expect(box.value).toBe("13000");
+        fireEvent.change(box, { target: { value: "5000" } });
+        expect(box.value).toBe("5000");
+        fireEvent.blur(box);
+        expect(box.value).toBe("5,000");
+    });
+
+    it("takes the commas out of a figure typed with them", () => {
+        render(<Box start="" />);
+        const box = screen.getByLabelText("Price (GBP)") as HTMLInputElement;
+        fireEvent.focus(box);
+        fireEvent.change(box, { target: { value: "2,500" } });
+        expect(box.value).toBe("2500");
+    });
+});

@@ -337,7 +337,7 @@ exports[`Lumen & Loom Studio > Business System › 5. Costs, Funding & Position 
 
 exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile legal-entity-founders 1`] = `
 "Founders & OwnershipFounders & Ownershipi2.Founders & OwnershipFounders invest capitaliNameOwnership %Capital (£)NameMaya ChenOwnership %Capital (£)×NameOliver GrantOwnership %Capital (£)×NamePriya ShahOwnership %Capital (£)×+ Add founderTotal Capital (£): 13,000Total Ownership: 100%iProfilesMaya ChenCreative DirectorLead WeaverBA (Hons) Textile DesignHandweaving and jacquard designColour and yarn development with British millsLevel 3 Award in Education and Training (workshop teaching)Oliver GrantCommercial DirectorSales & PartnershipsBA (Hons) Business ManagementWholesale and trade salesRelationships with retail buyers and interior designersPricing and trade terms negotiationPriya ShahOperations & Finance DirectorCompany SecretaryACCA-qualified accountantManagement accounts, cash-flow forecasting and budgetingPayroll, VAT and Companies House filingsSupplier management and stock controlBack‹›Back
-[fields] Maya Chen | 40 | 5000 | Oliver Grant | 30 | 4000 | Priya Shah | 30 | 4000"
+[fields] Maya Chen | 40 | 5,000 | Oliver Grant | 30 | 4,000 | Priya Shah | 30 | 4,000"
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 1. Definition > tile legal-entity-registrations 1`] = `
@@ -379,7 +379,7 @@ exports[`Lumen & Loom Studio > Identity System › 1. Definition 1`] = `
 
 exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile legal-entity-founders 1`] = `
 "Founders & OwnershipFounders & Ownershipi2.Founders & OwnershipFounders invest capitaliNameOwnership %Capital (£)NameMaya ChenOwnership %Capital (£)×NameOliver GrantOwnership %Capital (£)×NamePriya ShahOwnership %Capital (£)×+ Add founderTotal Capital (£): 13,000Total Ownership: 100%iProfilesMaya ChenCreative DirectorLead WeaverBA (Hons) Textile DesignHandweaving and jacquard designColour and yarn development with British millsLevel 3 Award in Education and Training (workshop teaching)Oliver GrantCommercial DirectorSales & PartnershipsBA (Hons) Business ManagementWholesale and trade salesRelationships with retail buyers and interior designersPricing and trade terms negotiationPriya ShahOperations & Finance DirectorCompany SecretaryACCA-qualified accountantManagement accounts, cash-flow forecasting and budgetingPayroll, VAT and Companies House filingsSupplier management and stock controlBack‹›Back
-[fields] Maya Chen | 40 | 5000 | Oliver Grant | 30 | 4000 | Priya Shah | 30 | 4000"
+[fields] Maya Chen | 40 | 5,000 | Oliver Grant | 30 | 4,000 | Priya Shah | 30 | 4,000"
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 2. Purpose > tile legal-entity-registrations 1`] = `
@@ -421,7 +421,7 @@ exports[`Lumen & Loom Studio > Identity System › 2. Purpose 1`] = `
 
 exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile legal-entity-founders 1`] = `
 "Founders & OwnershipFounders & Ownershipi2.Founders & OwnershipFounders invest capitaliNameOwnership %Capital (£)NameMaya ChenOwnership %Capital (£)×NameOliver GrantOwnership %Capital (£)×NamePriya ShahOwnership %Capital (£)×+ Add founderTotal Capital (£): 13,000Total Ownership: 100%iProfilesMaya ChenCreative DirectorLead WeaverBA (Hons) Textile DesignHandweaving and jacquard designColour and yarn development with British millsLevel 3 Award in Education and Training (workshop teaching)Oliver GrantCommercial DirectorSales & PartnershipsBA (Hons) Business ManagementWholesale and trade salesRelationships with retail buyers and interior designersPricing and trade terms negotiationPriya ShahOperations & Finance DirectorCompany SecretaryACCA-qualified accountantManagement accounts, cash-flow forecasting and budgetingPayroll, VAT and Companies House filingsSupplier management and stock controlBack‹›Back
-[fields] Maya Chen | 40 | 5000 | Oliver Grant | 30 | 4000 | Priya Shah | 30 | 4000"
+[fields] Maya Chen | 40 | 5,000 | Oliver Grant | 30 | 4,000 | Priya Shah | 30 | 4,000"
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity > tile legal-entity-registrations 1`] = `
@@ -463,7 +463,7 @@ exports[`Lumen & Loom Studio > Identity System › 3. Legal Entity 1`] = `
 
 exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile legal-entity-founders 1`] = `
 "Founders & OwnershipFounders & Ownershipi2.Founders & OwnershipFounders invest capitaliNameOwnership %Capital (£)NameMaya ChenOwnership %Capital (£)×NameOliver GrantOwnership %Capital (£)×NamePriya ShahOwnership %Capital (£)×+ Add founderTotal Capital (£): 13,000Total Ownership: 100%iProfilesMaya ChenCreative DirectorLead WeaverBA (Hons) Textile DesignHandweaving and jacquard designColour and yarn development with British millsLevel 3 Award in Education and Training (workshop teaching)Oliver GrantCommercial DirectorSales & PartnershipsBA (Hons) Business ManagementWholesale and trade salesRelationships with retail buyers and interior designersPricing and trade terms negotiationPriya ShahOperations & Finance DirectorCompany SecretaryACCA-qualified accountantManagement accounts, cash-flow forecasting and budgetingPayroll, VAT and Companies House filingsSupplier management and stock controlBack‹›Back
-[fields] Maya Chen | 40 | 5000 | Oliver Grant | 30 | 4000 | Priya Shah | 30 | 4000"
+[fields] Maya Chen | 40 | 5,000 | Oliver Grant | 30 | 4,000 | Priya Shah | 30 | 4,000"
 `;
 
 exports[`Lumen & Loom Studio > Identity System › 4. Founders Profile > tile legal-entity-registrations 1`] = `

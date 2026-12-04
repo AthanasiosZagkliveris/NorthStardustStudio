@@ -69,7 +69,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A card's title, its foot and its rows (round 13, second batch) | `card-top-band` |  |
 | s4 | A phone's lines, tiles and cards (round 14) | `phone-back-24` |  |
 | s4 | A phone's tiles, dialogs, Back and Settings (round 15) | `phone-back-24`, `card-top-band` |  |
-| s4 | Cards, dialogs and Settings (round 16) | `phone-only-control`, `dates-day-first` |  |
+| s4 | Cards, dialogs and Settings (round 16) | `phone-only-control`, `figures-grouped`, `dates-day-first` |  |
 | s4 | Settings on every screen (round 18) | `settings-section-band`, `settings-asset-band` |  |
 | s4 | Settings' columns (round 19) | `settings-one-set-of-columns`, `settings-cell-12-in` |  |
 | s4 | Settings as one sheet (round 20) | `settings-band-48`, `settings-order` |  |

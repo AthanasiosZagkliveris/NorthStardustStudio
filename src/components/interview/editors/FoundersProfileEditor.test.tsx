@@ -286,7 +286,8 @@ describe("FoundersProfileEditor founders", () => {
         open(/Founder 1$/);
         open(/Founder 2$/);
 
-        expect((screen.getByLabelText("Founder 1 household costs a month") as HTMLInputElement).value).toBe("2100");
+        // (At rest a figure shows grouped: NumberCell, AI 9 s4 round 16.)
+        expect((screen.getByLabelText("Founder 1 household costs a month") as HTMLInputElement).value).toBe("2,100");
         expect(screen.getByText("You need about £1,200 a month from the business.")).toBeTruthy();
         expect(screen.queryByLabelText("Founder 2 household costs a month")).toBeNull();
 

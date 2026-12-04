@@ -1192,11 +1192,19 @@ function measureOpener() {
     return found;
 }
 
-/** Round 16's dates (AI 9 s4, "Cards, dialogs and Settings (round 16)"): a date reads day first (the app's default order). */
+/** Round 16's figures and dates (AI 9 s4, "Cards, dialogs and Settings (round 16)"): a money figure at rest is grouped (13,000), and a date reads day first
+ *  (the app's default order). */
 function measureFiguresAndDates() {
     const found = [];
     const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
     const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(shown).pop() ?? document;
+    for (const input of [...layer.querySelectorAll("input:not([type]), input[type=text]")].filter(shown)) {
+        const value = input.value.trim();
+        const money = /\((£|€|\$|[A-Z]{3})\)/.test(input.getAttribute("aria-label") ?? "");
+        if (money && document.activeElement !== input && /^-?\d{4,}(\.\d+)?$/.test(value)) {
+            found.push({ rule: "a money figure is grouped (13,000)", detail: (input.getAttribute("aria-label") ?? "a figure").slice(0, 40) + ": " + value });
+        }
+    }
     for (const input of [...layer.querySelectorAll(".date-cell input")].filter(shown)) {
         // (A month named first, or a second number over 12 -- 04/13/2026 -- reads month first.)
         const parts = /^(\d{1,2})\/(\d{1,2})\//.exec(input.value.trim());
