@@ -1519,12 +1519,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
     }
 
-    body:has(.org-calendar-side) :is(.workspace-footer, .phone-scroll-marker, .bullet-rails) {
-
-        display: none;
-
-    }
-
 }
 
 }
@@ -1617,6 +1611,12 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         right: 0;
 
         width: calc(100vw - 32px);
+
+    }
+
+        body:has(.org-calendar-side) :is(.workspace-footer, .phone-scroll-marker, .bullet-rails) {
+
+        display: none;
 
     }
 

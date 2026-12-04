@@ -652,6 +652,15 @@
 
     }
 
+    .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name){
+
+        min-width:0;
+
+        overflow:hidden;
+        text-overflow:ellipsis;
+
+    }
+
 }
 
 /* (ONE TITLE STYLE ON EVERY PHONE PAGE (owner, 2026-11-28, phone round 5, point 13: "INTRODUCTION/FOUNDATION in lighter capitals vs bold 'Identity System'"):
@@ -747,15 +756,6 @@
         .interview-header-title-row {
 
         column-gap:var(--gap-12);
-
-    }
-
-        .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
-
-        min-width:0;
-
-        overflow:hidden;
-        text-overflow:ellipsis;
 
     }
 

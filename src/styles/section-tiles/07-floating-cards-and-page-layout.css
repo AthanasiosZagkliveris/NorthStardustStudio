@@ -1949,13 +1949,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (No footer band: the page ends 12px under its tiles.) */
-    .workspace-footer {
-
-        display: none;
-
-    }
-
     /* (THE PAGE RAIL UPRIGHT AT THE RIGHT (01:51, 03:15): from under the header to the window's foot, clear of the notch; "▲" the previous page, the bullets, "▼"
        the next; the page arrows turned a quarter, so they point up and down.) */
     :root:root:root .bullet-rails {
@@ -1992,6 +1985,26 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         flex: 1 1 auto;
 
         justify-content: center;
+
+    }
+
+    /* (A rail of no bullets -- its arrow alone -- takes no share; the arrow's drawing, 24px tall turned, stands on the line its 44px box would push past.) */
+    :root:root:root .bullet-rails .bullet-rail:not(:has(.bullet-rail-list)) {
+
+        flex: 0 0 auto;
+
+    }
+
+    :root:root .bullet-rails .bullet-rail.bullet-rail-left,
+    :root:root .bullet-rails .bullet-rail.bullet-rail-right {
+
+        flex-direction: column;
+
+    }
+
+    :root:root .bullet-rails .bullet-rail.bullet-rail-right {
+
+        flex-direction: column-reverse;
 
     }
 
@@ -2332,12 +2345,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :is(.business-foundation-label, .business-foundation-label-info) {
-
-        white-space: normal;
-
-    }
-
     /* (A row whose label carries its own tick (Responsible): the tick, the words and the "i" on one line, its picker under them from the card's left edge to the
        name cell's right edge, as a Notes' box under its tick -- the tick and the words are wider than the label column, so beside them the picker started 12px
        after the other controls (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment").) */
@@ -2662,25 +2669,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (The card's head stands on the ground, so its first band is tinted: Date, then every other row.) */
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:nth-child(odd of :not(.legal-entity-field-wide)) {
-
-        background: var(--tint-row-band);
-
-    }
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
-
-        background: none;
-
-    }
-
-    :root:root .floating-card-host .legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
-
-        background: var(--tint-row-band);
-
-    }
-
 }
 
 /* (A FOUNDER'S ALLOWANCE, COMMISSION AND BONUS ON AN UPRIGHT PHONE, TICKED (owner, 2026-12-01 22:03 UTC+2, round 24: "Fix the layout. Generally, turn on any
@@ -2791,15 +2779,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A box title band whose words wrap (a Profile's SPECIFIC PERSONAL INFORMATION, INFORMATION & SHOPPING HABITS) keeps space round its words: one line
-       stands in the 48px, two lines grow the band with 10px above and below, not 4px and 2px (layout check, 2026-12-03).) */
-    :root .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
-
-        box-sizing: border-box;
-        padding-block: 10px;
-
-    }
-
     /* (A card's fold-group Section band (a Profile's, a Competitor's and an Offering's DESCRIPTION, MOTIVATIONS, SWOT ANALYSIS) is the same 48px as every
        Section band on a phone; it stood 44px.) */
     :root .fold-group-head.business-group-fold-head {
@@ -2807,6 +2786,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         box-sizing: border-box;
         min-height: var(--section-band-height, 48px);
         padding-block: 10px;
+
+    }
+
+    :root .optional-field-inline:not(:has(textarea, select, input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)) > .optional-field-head {
+
+        height: auto;
+        min-height: 0;
 
     }
 
@@ -2974,6 +2960,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (No footer band: the page ends 12px under its tiles.) */
+
+        .workspace-footer {
+
+        display: none;
+
+    }
+
     /* (The chapters start under the header and end at the window's foot: no room above or below them but their own 12px; the page's ground is the chapters'.) */
 
         main.conversation-content:has(.section-tiles-quad, .capability-systems-frame) {
@@ -3005,30 +2999,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A rail of no bullets -- its arrow alone -- takes no share; the arrow's drawing, 24px tall turned, stands on the line its 44px box would push past.) */
-
-        .bullet-rails .bullet-rail:not(:has(.bullet-rail-list)) {
-
-        flex: 0 0 auto;
-
-    }
-
         .bullet-rails .bullet-rail-head {
 
         margin-block: calc((24px - var(--press-area, 44px)) / 2);
-
-    }
-
-        .bullet-rails .bullet-rail.bullet-rail-left,
-    .bullet-rails .bullet-rail.bullet-rail-right {
-
-        flex-direction: column;
-
-    }
-
-        .bullet-rails .bullet-rail.bullet-rail-right {
-
-        flex-direction: column-reverse;
 
     }
 
@@ -3227,6 +3200,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         justify-self: start;
 
         width: var(--control-date, 160px);
+
+    }
+
+        :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline > :is(.business-foundation-label, .business-foundation-label-info) {
+
+        white-space: normal;
 
     }
 
@@ -3452,6 +3431,26 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (The card's head stands on the ground, so its first band is tinted: Date, then every other row.) */
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:nth-child(odd of :not(.legal-entity-field-wide)) {
+
+        background: var(--tint-row-band);
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
+
+        background: none;
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
+
+        background: var(--tint-row-band);
+
+    }
+
         .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row {
 
         grid-template-columns: 84px max-content;
@@ -3468,6 +3467,16 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         min-height: 0;
 
         line-height: var(--field-line);
+
+    }
+
+    /* (A box title band whose words wrap (a Profile's SPECIFIC PERSONAL INFORMATION, INFORMATION & SHOPPING HABITS) keeps space round its words: one line
+       stands in the 48px, two lines grow the band with 10px above and below, not 4px and 2px (layout check, 2026-12-03).) */
+
+        .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+
+        box-sizing: border-box;
+        padding-block: 10px;
 
     }
 
@@ -3498,13 +3507,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         min-height: 0;
         padding-bottom: 0;
-
-    }
-
-        .optional-field-inline:not(:has(textarea, select, input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)) > .optional-field-head {
-
-        height: auto;
-        min-height: 0;
 
     }
 

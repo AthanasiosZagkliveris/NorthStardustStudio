@@ -855,6 +855,14 @@
 
     }
 
+    /* (Every name cell of the Theme to the card's right edge, its + and x above it on the head's first row.) */
+    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: 100%;
+        margin-right: 0;
+
+    }
+
     :root:root .strategy-theme-dialog .strategy-metric-box {
 
         width: auto !important;
@@ -1044,15 +1052,6 @@
         .strategy-theme-dialog .strategy-card-nav-lane .strategy-card-nav-arrows > :last-child {
 
         order: 2;
-
-    }
-
-    /* (Every name cell of the Theme to the card's right edge, its + and x above it on the head's first row.) */
-
-        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        flex-basis: 100%;
-        margin-right: 0;
 
     }
 

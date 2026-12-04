@@ -1761,6 +1761,12 @@
 
     }
 
+    .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
+
+        margin-top: 0;
+
+    }
+
     .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
 
         margin-top: 0;
@@ -1791,15 +1797,6 @@
         /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
            MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
         align-content: start;
-
-    }
-
-    /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
-       layer title's size (round 24, "All should look the same!").) */
-    :root body .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
-
-        font-size: var(--font-body);
-        letter-spacing: normal;
 
     }
 
@@ -1855,12 +1852,6 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-        .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
-
-        margin-top: 0;
-
-    }
-
     /* (A column that ends in words or a box, not a band -- Philosophy's text, Values' list --, keeps 12px under them before the next column's double rule
        (owner, 2026-12-02 15:22 UTC+2: Values' list on the rule; layout rules section 6, the double rule 12px under the words above it). One that ends in a
        band (Mission's Notes) meets the rule at once. checkPhoneRhythm, "a section band stands 12px under what is above it".) */
@@ -1868,6 +1859,16 @@
         .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair > .field-page:not(:last-child) > .legal-entity-field:not(:has(> :last-child:is(.band-note, .legal-entity-org-section))) {
 
         padding-bottom: var(--space-field);
+
+    }
+
+    /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
+       layer title's size (round 24, "All should look the same!").) */
+
+        .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
+
+        font-size: var(--font-body);
+        letter-spacing: normal;
 
     }
 

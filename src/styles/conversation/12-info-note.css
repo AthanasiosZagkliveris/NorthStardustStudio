@@ -664,14 +664,6 @@
 
     }
 
-    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end,
-    :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end > .card-remove {
-
-        grid-column: 3;
-        grid-row: 1;
-
-    }
-
     :root:root .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share:not(.interview-input) {
 
         grid-column: 1;
@@ -857,6 +849,14 @@
         align-items: center;
         column-gap: var(--gap-12);
         row-gap: var(--gap-12);
+
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end,
+    .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-end > .card-remove {
+
+        grid-column: 3;
+        grid-row: 1;
 
     }
 

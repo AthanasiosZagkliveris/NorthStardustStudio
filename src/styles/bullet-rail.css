@@ -844,6 +844,19 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    under it, the band's height kept at the page's foot, so Back is always in view.) */
 /* (THE FOOTER BAND ONLY WITH BULLETS (owner, 2026-11-27 16:38 UTC+2: "The footing, should exists only when there are bullets"): on a phone, a screen with no
    bullet -- a list of one, the Landing, a page alone -- draws no band: no ground, no shadow, no edge; what it held, if anything, stands on the page.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) :is(.workspace-footer, .bullet-rails) {
+
+        background: none;
+
+        border-color: transparent;
+
+        box-shadow: none;
+
+    }
+
+}
 
 /* (THE UPRIGHT PHONE'S BAND (owner, 2026-11-27 23:4x UTC+2, phone round 4, point 5: the Identity and Brand pages' two dots stood right of the middle, and the band
    was tall): 48px (--band-height), as the Workbook's and the Handbook's; the "‹" and "›" 48px in from the window's sides, as a layer's (12-page-tabs-and-channel-
@@ -887,17 +900,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
    arrows filled blue and its bullets black, where every layer's are outlined and dotted in its own colour): the System page's footer arrows are drawn as a layer's
    (07-floating-cards-and-page-layout.css, "THE CAROUSEL ARROWS' COLOURS"): the page's ground outlined in the page's colour (its Capability's, the title band's,
    Conversation.tsx); its bullets that colour at the layer's steps.) */
-@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-    :root .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow) {
-
-        color: var(--bg-page);
-
-        filter: drop-shadow(1px 0 0 var(--capability-color)) drop-shadow(-1px 0 0 var(--capability-color)) drop-shadow(0 1px 0 var(--capability-color)) drop-shadow(0 -1px 0 var(--capability-color));
-
-    }
-
-}
 
 }
 @layer screen {
@@ -1196,16 +1198,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-        body:not(:has(.bullet-rail-dot, .bullet-rail-item, .workspace-footer .back-button)) :is(.workspace-footer, .bullet-rails) {
-
-        background: none;
-
-        border-color: transparent;
-
-        box-shadow: none;
-
-    }
-
     /* (AND IT TAKES NO ROOM (owner, 2026-11-28 01:11 UTC+2, phone round 5: "the 3rd time I have asked to remove the footing here ... a deeper bug in the root"): the
        band's height is 0 there, so nothing reserves it -- the page's foot (below), a title's help, the tiles' side (footerBandHeight, useVerticalLayout) --; a
        page ends 12px under its content.) */
@@ -1317,6 +1309,14 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         --rail-hover-ring: color-mix(in srgb, var(--capability-color) 40%, transparent);
         --rail-status: var(--capability-color);
         --rail-status-hover: color-mix(in srgb, var(--capability-color) 65%, var(--text-strong));
+
+    }
+
+        .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow) {
+
+        color: var(--bg-page);
+
+        filter: drop-shadow(1px 0 0 var(--capability-color)) drop-shadow(-1px 0 0 var(--capability-color)) drop-shadow(0 1px 0 var(--capability-color)) drop-shadow(0 -1px 0 var(--capability-color));
 
     }
 

@@ -683,12 +683,6 @@
 
     }
 
-    body:has(.settings-page) .workspace-footer {
-
-        display: none;
-
-    }
-
     :root .settings-page {
 
         padding-bottom: var(--gap-12);
@@ -1242,6 +1236,12 @@
 
         scale: 1.85;
         transform-origin: left center;
+
+    }
+
+        body:has(.settings-page) .workspace-footer {
+
+        display: none;
 
     }
 
