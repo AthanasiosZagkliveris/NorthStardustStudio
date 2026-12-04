@@ -194,6 +194,22 @@ export async function phonePage(page, ctx) {
     return found;
 }
 
+/** A phone's title row, band and scrolling (AI 9 s4), on an upright phone at the page's top: see readPhoneTitleRow. Where the title's words stand under the
+ *  header is kept as a fact, one place on every page. */
+export async function phoneTitleRow(page, ctx) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    const { readPhoneTitleRow } = await import("./measures.mjs");
+    const read = await page.evaluate(readPhoneTitleRow);
+    if (read.under !== null) {
+        ctx.fact("title under the header", ctx.where, read.under);
+    }
+    return [
+        ...read.gaps.map(detail => ({ rule: "the Back arrow, the page's symbol and the title stand 12px apart", detail })),
+        ...read.tall.map(detail => ({ rule: "a button beside the title is never taller than the title's line", detail }))
+    ];
+}
+
 /** No page of tiles scrolls on a landscape screen; its master tiles square and one size (layout rules section 4, "The page's sizes"). */
 export async function landscapePage(page) {
     await page.waitForTimeout(400);
