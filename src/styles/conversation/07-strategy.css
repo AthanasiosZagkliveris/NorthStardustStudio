@@ -688,6 +688,20 @@
    OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    :root:root .strategy-theme-dialog > .strategy-goal-card {
+
+        margin-right: 0;
+
+    }
+
+    /* (The Back's arrow on the head's first row, beside the kind's word.) */
+    :root body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
+
+        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
+        padding-left: var(--gap-12);
+
+    }
+
     :root body [data-top-back]:has(.strategy-theme-dialog .strategy-box-head[data-top-title]) > .back-button.back-button.back-button.layer-top-back {
 
         height: var(--card-cell-height, 44px);
@@ -717,6 +731,22 @@
         order: 0;
 
         flex: 0 1 auto;
+
+    }
+
+    /* (A goal's name ends where its description ends, before the goal's side column, as on the desktop (phone round 10); an objective's name ends before the
+       objective's left arrow, which stands on the name's row at the box's edge.) */
+    :root .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: calc(100% - var(--x-reserve, 56px) + 12px);
+        margin-right: calc(var(--x-reserve, 56px) - 12px);
+
+    }
+
+    :root .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+
+        flex-basis: calc(100% - 32px);
+        margin-right: 32px;
 
     }
 
@@ -892,24 +922,9 @@
 
     }
 
-        .strategy-theme-dialog > .strategy-goal-card {
-
-        margin-right: 0;
-
-    }
-
         .strategy-theme-dialog .strategy-goal-box {
 
         --x-reserve: 56px;
-
-    }
-
-    /* (The Back's arrow on the head's first row, beside the kind's word.) */
-
-        body [data-top-back] .strategy-theme-dialog .strategy-box-head[data-top-title] {
-
-        /* (Round 11: the head runs from side to side over its dividing line, its words 12px in.) */
-        padding-left: var(--gap-12);
 
     }
 
@@ -964,23 +979,6 @@
         .strategy-theme-dialog .strategy-metric-fields {
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
-    /* (A goal's name ends where its description ends, before the goal's side column, as on the desktop (phone round 10); an objective's name ends before the
-       objective's left arrow, which stands on the name's row at the box's edge.) */
-
-        .strategy-theme-dialog .strategy-goal-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        flex-basis: calc(100% - var(--x-reserve, 56px) + 12px);
-        margin-right: calc(var(--x-reserve, 56px) - 12px);
-
-    }
-
-        .strategy-theme-dialog .strategy-objective-box > .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
-
-        flex-basis: calc(100% - 32px);
-        margin-right: 32px;
 
     }
 

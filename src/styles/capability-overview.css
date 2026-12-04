@@ -1268,6 +1268,13 @@
 
     }
 
+    :root:root .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot > .section-tile {
+
+        width: 100%;
+        height: 100%;
+
+    }
+
     :root:root .capability-overview-bar > .capability-overview-legend > * {
 
         flex: none;
@@ -1444,13 +1451,6 @@
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: auto;
-
-    }
-
-        .capability-overview-scroll > .card-tile-grid.section-tiles > .section-tile-slot > .section-tile {
-
-        width: 100%;
-        height: 100%;
 
     }
 

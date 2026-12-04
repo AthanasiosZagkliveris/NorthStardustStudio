@@ -209,6 +209,41 @@
 
 }
 
+@media (max-width: 1500px){
+
+    .business-foundation:not(.business-engagement) > .business-foundation-input{
+
+        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) repeat(2, minmax(0, 1fr));
+
+        grid-template-areas:
+            "head head        head"
+            ".    description description"
+            ".    profiles    competitors"
+            ".    offerings   offerings"
+            ".    proposition proposition";
+
+    }
+
+}
+
+@media (max-width: 900px){
+
+    .business-foundation:not(.business-engagement) > .business-foundation-input{
+
+        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) minmax(0, 1fr);
+
+        grid-template-areas:
+            "head head"
+            ".    description"
+            ".    profiles"
+            ".    competitors"
+            ".    offerings"
+            ".    proposition";
+
+    }
+
+}
+
 /* The Segment's name and number, across the top of its card. */
 .business-foundation-input-head{
 
@@ -231,6 +266,29 @@
     .business-foundation > .business-foundation-input{
 
         position:relative;
+
+    }
+
+    .business-foundation:not(.business-engagement) > .business-foundation-input{
+
+        grid-template-areas:
+            "head        head        .           ."
+            ".           description description proposition"
+            ".           profiles    competitors offerings";
+
+    }
+
+    .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head{
+
+        grid-template-columns:auto auto minmax(0, 1fr);
+
+        justify-self:start;
+
+        width:max-content;
+
+        min-width:100%;
+
+        max-width:calc(200% + var(--space-column) - var(--card-body-indent));
 
     }
 
@@ -1594,6 +1652,12 @@
    on an upright phone's dialog, their two bands one tinted band across, the divider between them, as on a wider screen; their lines are short words.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    :root .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
     :root .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
 
         padding-right: var(--space-cell);
@@ -1605,6 +1669,20 @@
         padding-left: var(--space-cell);
 
         border-left: 1px solid var(--line-divider);
+
+    }
+
+    :root .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
+
+        border-top: 0;
+
+        background: var(--tint-row-band);
+
+    }
+
+    :root .business-proposition-needs + .business-proposition-items {
+
+        background: none;
 
     }
 
@@ -1690,6 +1768,32 @@
 
     }
 
+    .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
+
+        border-top: 4px double var(--line-rule);
+
+        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
+           UTC+2, round 23: "Where is the double line").) */
+        background-clip: padding-box;
+
+    }
+
+    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
+       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
+    :root .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
+
+        grid-auto-rows: auto;
+
+        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
+           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
+        row-gap: 0;
+
+        /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
+           MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
+        align-content: start;
+
+    }
+
     /* (A purpose dialog's section names in the section band's words, as the Segment's PROFILES: the body size, regular, no extra tracking -- they stood at the
        layer title's size (round 24, "All should look the same!").) */
     :root body .section-tile-dialog .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead) {
@@ -1725,65 +1829,7 @@
 }
 @layer screen {
 
-    @media (max-width: 1500px) {
-
-        .business-foundation:not(.business-engagement) > .business-foundation-input {
-
-        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) repeat(2, minmax(0, 1fr));
-
-        grid-template-areas:
-            "head head        head"
-            ".    description description"
-            ".    profiles    competitors"
-            ".    offerings   offerings"
-            ".    proposition proposition";
-
-    }
-
-    }
-
-    @media (max-width: 900px) {
-
-        .business-foundation:not(.business-engagement) > .business-foundation-input {
-
-        grid-template-columns:calc(var(--card-body-indent) - var(--space-column)) minmax(0, 1fr);
-
-        grid-template-areas:
-            "head head"
-            ".    description"
-            ".    profiles"
-            ".    competitors"
-            ".    offerings"
-            ".    proposition";
-
-    }
-
-    }
-
     @media (min-width: 1501px) {
-
-        .business-foundation:not(.business-engagement) > .business-foundation-input {
-
-        grid-template-areas:
-            "head        head        .           ."
-            ".           description description proposition"
-            ".           profiles    competitors offerings";
-
-    }
-
-        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head {
-
-        grid-template-columns:auto auto minmax(0, 1fr);
-
-        justify-self:start;
-
-        width:max-content;
-
-        min-width:100%;
-
-        max-width:calc(200% + var(--space-column) - var(--card-body-indent));
-
-    }
 
         .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head > .strategy-name-input {
 
@@ -1809,56 +1855,9 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-        .legal-entity-grid-organization.legal-entity-audience.business-segment-grid.business-proposition-needs {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    }
-
-        .business-proposition-needs > .legal-entity-field + .legal-entity-field > .legal-entity-org-band {
-
-        border-top: 0;
-
-        background: var(--tint-row-band);
-
-    }
-
-        .business-proposition-needs + .business-proposition-items {
-
-        background: none;
-
-    }
-
         .purpose-pair > * > .legal-entity-field > :is(textarea, .numbered-list) {
 
         margin-top: 0;
-
-    }
-
-        .purpose-pair > :nth-child(n + 2) > .legal-entity-field > .business-engagement-section-head {
-
-        border-top: 4px double var(--line-rule);
-
-        /* (The band's fill stops at its padding, so the double rule's two lines show the ground between them, not the band's ink (owner, 2026-12-01 19:11
-           UTC+2, round 23: "Where is the double line").) */
-        background-clip: padding-box;
-
-    }
-
-    /* (The columns one under the other take their own heights: the equal rows that keep the side-by-side columns level left a gap under the shorter one
-       (owner, 2026-12-01 19:11 UTC+2, round 23: "Why is there that large gap").) */
-
-        .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
-
-        grid-auto-rows: auto;
-
-        /* (The second column's double rule at once under the first column's last band, as every titled section's (the Segment's PROFILES): owner, 2026-12-01
-           21:51 UTC+2, round 24, "Check the differencies between the section bands (double line, gaps). All shoyld look the same!".) */
-        row-gap: 0;
-
-        /* (The rows stand from the top, their own heights: the grid filled the screen-tall dialog and shared the room left between its rows, 130px over
-           MANIFESTO (owner, 2026-12-02 15:22 UTC+2, his phone, the third report of this gap after round 23).) */
-        align-content: start;
 
     }
 

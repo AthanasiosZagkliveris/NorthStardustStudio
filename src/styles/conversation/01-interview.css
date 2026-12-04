@@ -605,6 +605,18 @@
 
     }
 
+    .interview-header-title-row > .interview-header-back.back-link{
+
+        min-width:calc(12px * 1.85);
+
+    }
+
+    .interview-header-title-row > .interview-header-icon{
+
+        margin-inline:0;
+
+    }
+
     /* (THE HEADER TO THE TITLE, ONE GAP ON EVERY PAGE (point 19): the button beside a title -- the Workbook's and the Handbook's funnel, 32px -- stands over the
        row's height, never taller than the title's line, so the capitals stand 24px under the header on every page.) */
     .interview-header-title-row > .workbook-tools{
@@ -649,6 +661,16 @@
 /* (THE PAGE'S SYMBOL AT ITS SIZE FROM THE FIRST FRAME (owner, 2026-11-28 19:46 UTC+2, round 7, point 8: "its page Title (icons, text) seems to change size from bigger
    to smaller. Use a fixed size"): before its drawing is measured (InterviewHeader, --icon-box) the symbol stood in the desktop's 36px square, so the row stood taller
    and the title lower, then both shrank; on a phone its square starts at the capitals' height it is measured to (about 0.95 of the title's size), so nothing moves.) */
+@media (max-width:600px), (orientation:landscape) and (max-height:479px){
+
+    .interview-header .interview-header-icon{
+
+        width:var(--icon-box, calc(var(--font-h2) * 0.95));
+        height:var(--icon-box, calc(var(--font-h2) * 0.95));
+
+    }
+
+}
 
 /* (THE PAGE'S TITLE BAND AS A CARD'S (owner, 2026-12-02 21:01 UTC+2, the preview on his phone, Brand System's title and Revenue Streams' circled: "The top bands
    should be equal, and have similar style"): on an upright phone the page's title row is a band as a card's title row is -- from the header's foot, side to side,
@@ -672,6 +694,25 @@
 
         background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
         border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
+
+    }
+
+    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
+    :root .conversation-card > .interview-header::before {
+
+        display: none;
+
+    }
+
+    :root .conversation-card > .interview-header .interview-divider {
+
+        display: none;
+
+    }
+
+    :root .conversation-card > .interview-header > .interview-header-title-row {
+
+        margin-block: 0;
 
     }
 
@@ -709,18 +750,6 @@
 
     }
 
-        .interview-header-title-row > .interview-header-back.back-link {
-
-        min-width:calc(12px * 1.85);
-
-    }
-
-        .interview-header-title-row > .interview-header-icon {
-
-        margin-inline:0;
-
-    }
-
         .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
 
         min-width:0;
@@ -747,41 +776,6 @@
 
         font-size:var(--font-h2);
         font-weight:700;
-
-    }
-
-    }
-
-    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
-
-        .interview-header .interview-header-icon {
-
-        width:var(--icon-box, calc(var(--font-h2) * 0.95));
-        height:var(--icon-box, calc(var(--font-h2) * 0.95));
-
-    }
-
-    }
-
-    @media (max-width: 600px) and (orientation: portrait) {
-
-    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
-
-        .conversation-card > .interview-header::before {
-
-        display: none;
-
-    }
-
-        .conversation-card > .interview-header .interview-divider {
-
-        display: none;
-
-    }
-
-        .conversation-card > .interview-header > .interview-header-title-row {
-
-        margin-block: 0;
 
     }
 

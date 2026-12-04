@@ -853,6 +853,14 @@
 
     }
 
+    .answer-column-label,
+    .tiles-frame-head {
+
+        overflow-wrap: normal;
+        word-break: normal;
+
+    }
+
 }
 
 /* A DIALOG'S TITLES AS THEIR SYMBOLS (owner, 2026-11-24 10:12 UTC+2, the Resources dialog at 1366 x 640: "place 2 columns, instead of 3, and also replace their
@@ -1114,6 +1122,15 @@
 
 /* (And the two columns' title bands meet under that line: each reaches half a pixel further, so no sliver of the ground shows between them at a fractional
    column edge.) */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :root .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
+
+        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
+
+    }
+
+}
 
 /* (ONE BAND AND ONE GAP ON EVERY DIALOG TILE (owner, 2026-12-01 21:43 UTC+2, round 24: "Make sure the bands and gaps are the same across all tiles"): a dialog
    tile's title band holds its words with 12px under their last line, whether a list or a symbol follows, and what follows stands 12px under the band -- a list
@@ -1149,22 +1166,6 @@
         --layer-foot: 0px;
 
     }
-
-    }
-
-    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
-
-        .answer-column-label,
-    .tiles-frame-head {
-
-        overflow-wrap: normal;
-        word-break: normal;
-
-    }
-
-    }
-
-    @media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
 
         .section-tile-overlay.business-foundation > .section-tile-dialog.business-foundation-card {
 
@@ -1203,16 +1204,6 @@
         .section-tile-overlay .section-tile-list {
 
         overscroll-behavior: auto;
-
-    }
-
-    }
-
-    @media not ((max-width: 600px) and (orientation: portrait)) {
-
-        .section-tile-dialog .purpose-pair .column-tile-content > .business-engagement-section-head:first-child {
-
-        margin-inline: calc(-1 * var(--gap-12) - 0.5px);
 
     }
 

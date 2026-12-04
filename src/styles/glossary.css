@@ -583,6 +583,29 @@
 
 /* (With a mouse, the rail's tab inside the rule's left end and the panel clear of the rail's room at both ends, as a page's chapters; the symbol centred over the
    rail's bullets, as on a System page: bullet-rail.css.) */
+@media (min-width: 900.02px) and (orientation: landscape) and (min-height: 640px) {
+
+    /* (Back 16px from the window's edge, so its word stands beside the full-length panel (owner, 2026-11-26: "The BACK word maybe could fit", option A).) */
+    :root body .workbook .workspace-footer .back-button.back-button {
+
+        left: 16px;
+        translate: none;
+
+    }
+
+    .workbook .glossary-page[data-tiles-page] > .workbook-panel {
+
+        margin-inline: var(--rail-inset);
+
+    }
+
+    .workbook .glossary-page[data-tiles-page] .interview-header-icon {
+
+        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
+
+    }
+
+}
 
 /* THE WORKBOOK AND THE HANDBOOK IN LANDSCAPE WITH THE BAND (a tablet, a small laptop; owner, 2026-11-24 10:12 UTC+2: "On the tablet (landscape), the rail should be at
    the side, and there is no reason to have footing, and extend the cards"): their rail stays at the panel's side, the band is not drawn (the Back alone stands on
@@ -595,11 +618,32 @@
    frame, its text on the page's ground. Sideways and on larger screens nothing changes. */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    .workbook .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
+
+        display: none;
+
+    }
+
+    .workbook .interview-header .interview-header-tab-name {
+
+        display: inline;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+    }
+
     .workbook .interview-header-title-row > h1 {
 
         flex: 1 1 auto;
 
         min-width: 0;
+
+    }
+
+    .workbook .interview-header-title-row > .interview-header-icon {
+
+        margin-inline: 0;
 
     }
 
@@ -676,6 +720,33 @@
    ... layout"; layout rules section 8, the tint hierarchy's Title band; 01-interview.css, "THE PAGE'S TITLE BAND AS A CARD'S"): the title row is a band as every
    System page's -- from the header's foot, side to side, the Workbook's colour at a title band's 24%, the Back, symbol, title and funnel on its middle, the band's
    line under it in place of the page's rule.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    :root .workbook .glossary-page > .interview-header {
+
+        --page-band-ink: hsl(var(--workbook-hue, 270) var(--theme-bg-ink));
+
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+
+        margin-inline: calc(-1 * var(--gap-16));
+        padding: 2px var(--gap-16) 0;
+
+        background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
+        border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
+
+    }
+
+    :root .workbook .glossary-page > .interview-header > .interview-header-title-row {
+
+        margin-block: 0;
+
+    }
+
+}
 
 }
 @layer screen {
@@ -685,27 +756,6 @@
         .workbook .glossary-page[data-tiles-page] {
 
         max-width: var(--tiles-page-width);
-
-    }
-
-    /* (Back 16px from the window's edge, so its word stands beside the full-length panel (owner, 2026-11-26: "The BACK word maybe could fit", option A).) */
-
-        body .workbook .workspace-footer .back-button.back-button {
-
-        left: 16px;
-        translate: none;
-
-    }
-
-        .workbook .glossary-page[data-tiles-page] > .workbook-panel {
-
-        margin-inline: var(--rail-inset);
-
-    }
-
-        .workbook .glossary-page[data-tiles-page] .interview-header-icon {
-
-        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
 
     }
 
@@ -724,21 +774,6 @@
     }
 
     @media (max-width: 600px) and (orientation: portrait) {
-
-        .workbook .interview-header h1:has(.interview-header-tab-name) .interview-header-system {
-
-        display: none;
-
-    }
-
-        .workbook .interview-header .interview-header-tab-name {
-
-        display: inline;
-
-        overflow: hidden;
-        text-overflow: ellipsis;
-
-    }
 
         .workbook .interview-header .workbook-tools {
 
@@ -761,12 +796,6 @@
         .workbook .interview-header-title-row {
 
         column-gap: var(--gap-12);
-
-    }
-
-        .workbook .interview-header-title-row > .interview-header-icon {
-
-        margin-inline: 0;
 
     }
 
@@ -954,34 +983,10 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-        .workbook .glossary-page > .interview-header {
-
-        --page-band-ink: hsl(var(--workbook-hue, 270) var(--theme-bg-ink));
-
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
-
-        margin-inline: calc(-1 * var(--gap-16));
-        padding: 2px var(--gap-16) 0;
-
-        background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
-        border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
-
-    }
-
         .workbook .glossary-page > .interview-header::before,
     .workbook .glossary-page > .interview-header .interview-divider {
 
         display: none;
-
-    }
-
-        .workbook .glossary-page > .interview-header > .interview-header-title-row {
-
-        margin-block: 0;
 
     }
 

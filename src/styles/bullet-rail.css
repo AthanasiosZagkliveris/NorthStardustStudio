@@ -796,6 +796,14 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
+    /* (THE PAGE'S SYMBOL, ITS RAIL'S BULLETS AND ITS ARROW ON ONE LINE (owner, 2026-11-23 18:16 UTC+2: "Page symbol, rail bullets, and navigation arrows, should
+       align in the centre"): the centre of the rail's tab, --rail-inset / 2 in from the title rule's end; the symbol (36px) and the arrow (24px) centred on it.) */
+    body:has(.bullet-rail-left .bullet-rail-dot) .interview-header-icon {
+
+        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
+
+    }
+
 }
 
 /* A RAIL TOO LONG FOR THE WINDOW LIES ACROSS THE FOOTER (owner, 2026-11-23 21:49 UTC+2: "place them horizontally at the footing"; BulletRail, data-across): its
@@ -821,6 +829,15 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
 /* (THE STACKED PAGE'S CARDS ON ITS EDGES: a page of cards with no page group round it -- Infrastructure & Capability -- gives its columns' 13px back, as .page-group
    does, so its chapter takes the page's edges; side by side its two columns already stand on them.) */
+@media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+    .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
+
+        margin-inline: -13px;
+
+    }
+
+}
 
 /* (A BACK IN THE FOOTER KEEPS ITS BAND (owner, 2026-11-28 19:42 UTC+2, phone round 7, point 6: "Settings need a footing, to place the BACK buttom properly,
    right now it is not visible"): a page whose Back stands in the footer -- Settings, and every page without a title row of its own -- keeps the band's ground
@@ -1063,15 +1080,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    /* (THE PAGE'S SYMBOL, ITS RAIL'S BULLETS AND ITS ARROW ON ONE LINE (owner, 2026-11-23 18:16 UTC+2: "Page symbol, rail bullets, and navigation arrows, should
-       align in the centre"): the centre of the rail's tab, --rail-inset / 2 in from the title rule's end; the symbol (36px) and the arrow (24px) centred on it.) */
-
-        body:has(.bullet-rail-left .bullet-rail-dot) .interview-header-icon {
-
-        margin-left: calc(var(--rail-inset) / 2 - var(--icon-box, 36px) / 2);
-
-    }
-
         body:has(.bullet-rail-left .bullet-rail-dot) .bullet-rail-left .bullet-rail-head > .page-arrow {
 
         left: calc(50% - var(--card-width) / 2 + var(--rail-inset) / 2 - 12px);
@@ -1181,16 +1189,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         :root {
 
         --rail-gutter: 16px;
-
-    }
-
-    }
-
-    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
-
-        .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
-
-        margin-inline: -13px;
 
     }
 

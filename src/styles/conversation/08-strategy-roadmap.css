@@ -1275,6 +1275,17 @@
    the whole screen -- its top along the screen's right edge -- so the timeline reads across the long side; turn the phone and it reads level.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    /* (The app's header steps aside while the Roadmap stands turned: the layer's own Back, at its top left -- over the timeline's empty corner -- leads back.) */
+    :root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+
+        position: fixed;
+        top: var(--gap-12);
+        left: var(--gap-12);
+
+        z-index: 5;
+
+    }
+
     :root:root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
 
         width: 100% !important;
@@ -1318,6 +1329,17 @@
 }
 
 @media (orientation: landscape) and (max-height: 479px) {
+
+    :root .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
+
+        position: fixed;
+        top: calc(var(--app-header-height, 64px) + var(--gap-12));
+        bottom: auto;
+        left: var(--gap-12);
+
+        z-index: 5;
+
+    }
 
     /* (The layer's own page arrows are not drawn over the timeline: Back at the top left leads back. The Roadmap is its own part of the Strategic Period, with no rail (owner, 2026-11-30 20:31 UTC+2, round 15).) */
     :root .section-tile-overlay:has(.strategic-roadmap) > .page-arrow.carousel-arrow,
@@ -1407,18 +1429,6 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (The app's header steps aside while the Roadmap stands turned: the layer's own Back, at its top left -- over the timeline's empty corner -- leads back.) */
-
-        [data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
-
-        position: fixed;
-        top: var(--gap-12);
-        left: var(--gap-12);
-
-        z-index: 5;
-
-    }
-
         [data-roadmap-sideways] .app-header {
 
         visibility: hidden;
@@ -1447,21 +1457,6 @@
         .strategic-roadmap .roadmap-theme-box:first-of-type {
 
         border-top: 1px solid var(--band-divider);
-
-    }
-
-    }
-
-    @media (orientation: landscape) and (max-height: 479px) {
-
-        .section-tile-overlay:has(.strategic-roadmap) .section-tile-back {
-
-        position: fixed;
-        top: calc(var(--app-header-height, 64px) + var(--gap-12));
-        bottom: auto;
-        left: var(--gap-12);
-
-        z-index: 5;
 
     }
 

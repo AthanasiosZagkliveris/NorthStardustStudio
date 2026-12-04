@@ -164,6 +164,16 @@
 
     }
 
+    /* (THE DIVIDER GOES WITH THE SECOND COLUMN (owner, 2026-11-28 19:13 UTC+2, phone round 6, point 1: a line ran down the middle of the Philosophy and Manifesto
+       dialog): where the grid's columns stand one under the other, nothing stands either side of the line, so it is not drawn -- every grid of this kind, not
+       the Organisation's alone.) */
+    .legal-entity-grid.legal-entity-grid-organization::before,
+    .legal-entity-grid-organization.legal-entity-audience::before{
+
+        display:none;
+
+    }
+
 }
 
 .legal-entity-field{
@@ -1390,6 +1400,17 @@
 
 /* The same 900px floor the grid outside a row uses -- half of a
    half is no longer a field, it is a sliver. */
+@media (max-width: 900px){
+
+    .legal-entity-row .legal-entity-grid-pairs,
+    .legal-entity-row .legal-entity-grid-formation,
+    .legal-entity-row .legal-entity-grid-expense{
+
+        grid-template-columns:minmax(0, 1fr);
+
+    }
+
+}
 
 /* THE TWO-LINE TEXT BOX: the Main Activity (answered in sentences)
    and the Address (city, then street and postal code), side by side,
@@ -1458,6 +1479,15 @@
 }
 
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the Capital stands under the Name (a 14em column left the Name 96px). */
+@media (max-width: 600px) {
+
+    .founders-profile-sole-row > .optional-field:not(:has(> .optional-field-body)) > .optional-field-head {
+
+        margin-top: 0;
+
+    }
+
+}
 
 /* The sections of one relationship (its audience and its buyer's category; its buyer and user relationship and the user's life stage) stand one field gap (12px) apart, as every section of the card does. */
 .legal-entity-org-set{
@@ -1640,6 +1670,12 @@
 
     }
 
+    .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before{
+
+        display:none;
+
+    }
+
     .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
 
         padding-left:0;
@@ -1760,12 +1796,31 @@
    level with each other.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
+    :root .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) {
+
+        padding-right: var(--card-padding);
+
+
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+
+    }
+
     .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) .legal-entity-label-info {
 
         flex: 1 1 auto;
 
         width: auto;
         min-width: 0;
+
+    }
+
+    :root:root .legal-entity-fold-cell > .legal-entity-sublabel {
+
+        align-items: center;
+        align-self: center;
 
     }
 
@@ -1868,6 +1923,15 @@
 /* (A SECTION'S DOUBLE LINE ON THE BAND BEFORE IT, ACROSS TWO GRIDS (2026-12-02, the phone rhythm check: Capacity & Delivery's last band, then 12px of the card's
    ground, then SKILLS' double line): where a grid ends on a band and the next grid opens with a section's double line, the line stands at once under the band, as it
    does inside one grid (PURCHASING). docs/ai/09-layout-rules.md, section 4, "One rhythm on a phone, checked"; phone-rhythm.mjs, "two bands meet on one line".) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    :root .legal-entity-audience:has(> .legal-entity-field:last-child > .business-segment-box:last-child > .legal-entity-org-section:last-child) + .legal-entity-audience:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
+
+        margin-top: calc(-1 * var(--gap-12));
+
+    }
+
+}
 
 /* (BANDS MEET, ONE LINE BETWEEN TWO FIELDS (owner, 2026-12-03 02:51 UTC+2, SWOT Analysis: "Why this gap?"): two groups of banded fields one after the other --
    SWOT's Strengths and Weaknesses, the Imprint's impressions, a Competitor's changes, Capacity's Skills -- meet with no gap, so one band ends where the next
@@ -1881,29 +1945,6 @@
 
 }
 @layer screen {
-
-    @media (max-width: 900px) {
-
-    /* (THE DIVIDER GOES WITH THE SECOND COLUMN (owner, 2026-11-28 19:13 UTC+2, phone round 6, point 1: a line ran down the middle of the Philosophy and Manifesto
-       dialog): where the grid's columns stand one under the other, nothing stands either side of the line, so it is not drawn -- every grid of this kind, not
-       the Organisation's alone.) */
-
-        .legal-entity-grid.legal-entity-grid-organization::before,
-    .legal-entity-grid-organization.legal-entity-audience::before {
-
-        display:none;
-
-    }
-
-        .legal-entity-row .legal-entity-grid-pairs,
-    .legal-entity-row .legal-entity-grid-formation,
-    .legal-entity-row .legal-entity-grid-expense {
-
-        grid-template-columns:minmax(0, 1fr);
-
-    }
-
-    }
 
     @media (max-width: 1100px) {
 
@@ -1923,18 +1964,6 @@
 
     }
 
-        .founders-profile-sole-row > .optional-field:not(:has(> .optional-field-body)) > .optional-field-head {
-
-        margin-top: 0;
-
-    }
-
-        .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before {
-
-        display:none;
-
-    }
-
     }
 
     @media (max-width: 600px) and (orientation: portrait) {
@@ -1950,28 +1979,9 @@
 
     }
 
-        .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) {
-
-        padding-right: var(--card-padding);
-
-
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-
-    }
-
         .legal-entity-org-section:has(> .legal-entity-pair > .date-cell):not(:has(textarea, .option-picker, input:not(.date-cell-input))) .date-cell {
 
         flex: none;
-
-    }
-
-        .legal-entity-fold-cell > .legal-entity-sublabel {
-
-        align-items: center;
-        align-self: center;
 
     }
 
@@ -2027,16 +2037,6 @@
         .legal-entity-founders > .legal-entity-founder-row:nth-of-type(odd) {
 
         background: var(--tint-row-band);
-
-    }
-
-    }
-
-    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-        .legal-entity-audience:has(> .legal-entity-field:last-child > .business-segment-box:last-child > .legal-entity-org-section:last-child) + .legal-entity-audience:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
-
-        margin-top: calc(-1 * var(--gap-12));
 
     }
 

@@ -208,6 +208,17 @@
 /* (ON A LAPTOP, THE BACK'S ARROW UNDER THE LOGO'S LEFT EDGE (owner, 2026-12-02 17:41 UTC+2, his laptop's Identity, Workbook and Settings: "The arrow's left side,
    should align with the Tiles' Icon left side"): the footer's Back stands at the header's own 28px (app-header.css), on every page -- the Workbook's 16px and the
    pages' 48px gave three places, one cut at the window's edge. Phones and tablets keep their own places. Checked by checkBackUnderLogo (phone-rhythm.mjs).) */
+@media (min-width: 900.02px) and (pointer: fine) {
+
+    :root:root body:not(:has(.org-calendar-panel)) .workspace-footer .back-link.back-link.back-link {
+
+        left: 28px;
+
+        translate: none;
+
+    }
+
+}
 
 /* (A TAPPED BACK KEEPS ITS OWN COLOUR (owner, 2026-12-02 15:20 UTC+2, his phone: the Back blue again after a tap, the third report after round 24): a tap leaves
    the button focused (":focus", not ":focus-visible") and, on phones that say they have a hover (some Samsung phones with a pen), ":hover" too, so the Back took
@@ -1039,18 +1050,6 @@
 
 }
 @layer screen {
-
-    @media (min-width: 900.02px) and (pointer: fine) {
-
-        body:not(:has(.org-calendar-panel)) .workspace-footer .back-link {
-
-        left: 28px;
-
-        translate: none;
-
-    }
-
-    }
 
     @media (max-width: 600px) {
 
