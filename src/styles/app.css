@@ -23,7 +23,7 @@
 @import "./add-button.css" layer(app);
 @import "./fold-arrow.css" layer(app);
 @import "./label-arrow.css" layer(app);
-@import "./title-arrow.css" layer(app);
+@import "./title-arrow.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./capability-description.css" layer(app);
 @import "./focus-mode.css" layer(app);
 @import "./search.css" layer(app);
