@@ -265,21 +265,6 @@
    keeping its place in the head, after the name. */
 @media (min-width: 1501px){
 
-    .business-foundation:not(.business-engagement) > .business-foundation-input{
-
-        grid-template-areas:
-            "head        head        .           ."
-            ".           description description proposition"
-            ".           profiles    competitors offerings";
-
-    }
-
-    .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head{
-
-        grid-template-columns:auto auto minmax(0, 1fr);
-
-    }
-
     /* The later pages' Segment cards keep the name box running to the
        head's right edge, the x's column included. */
     .business-engagement .business-foundation-input-head > .strategy-name-input{
@@ -1638,21 +1623,6 @@
 
 /* (THE NEEDS SIDE BY SIDE ON A PHONE TOO (owner, 2026-11-28, phone round 8, point 18: "Needs in 2 columns next to each other"): Emotional and Social stay two columns
    on an upright phone's dialog, their two bands one tinted band across, the divider between them, as on a wider screen; their lines are short words.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
-
-        padding-right: var(--space-cell);
-
-    }
-
-    .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
-
-        padding-left: var(--space-cell);
-
-    }
-
-}
 
 /* (TWO COLUMNS OF SECTIONS, ONE UNDER THE OTHER ON A PHONE (owner, 2026-11-29, phone round 9, point 12: "Fix the sections. Vision's label is below its text cell.
    Also, generally, section Titles require specific style"): a purpose dialog's two columns (Mission & Vision, Values & Principles, Philosophy & Manifesto)
@@ -1685,14 +1655,11 @@
         font-size: var(--font-body);
         font-weight: 400;
 
-        color: var(--text-on-fill);
-
     }
 
     .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
 
         margin-top: 0;
-        padding-top: 0;
 
     }
 
@@ -1980,6 +1947,55 @@
         .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead):where(:not(.business-engagement:not(.business-capability) .business-engagement-section > .business-engagement-section-head > .business-foundation-subhead)) {
 
         text-transform: uppercase;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (min-width: 1501px) {
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input {
+
+        grid-template-areas:
+            "head        head        .           ."
+            ".           description description proposition"
+            ".           profiles    competitors offerings";
+
+    }
+
+        .business-foundation:not(.business-engagement) > .business-foundation-input > .business-foundation-input-head {
+
+        grid-template-columns:auto auto minmax(0, 1fr);
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field:first-child {
+
+        padding-right: var(--space-cell);
+
+    }
+
+        .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
+
+        padding-left: var(--space-cell);
+
+    }
+
+        .purpose-pair .legal-entity-field > .business-engagement-section-head :is(.field-group-title, .business-foundation-subhead):where(:not(.business-engagement:not(.business-capability) .business-engagement-section > .business-engagement-section-head > .business-foundation-subhead)) {
+
+        color: var(--text-on-fill);
+
+    }
+
+        .purpose-pair > :nth-child(n + 2) > .legal-entity-field {
+        padding-top: 0;
 
     }
 

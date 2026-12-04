@@ -675,14 +675,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    .bullet-rail .bullet-rail-list,
-    .bullet-rail-left .bullet-rail-list,
-    .bullet-rail-right .bullet-rail-list {
-        /* (The tab's 18px between dots, and the grown bullet's overhang kept round the row, so the lit bullet and its bloom touch nothing.) */
-        gap: var(--rail-dot-gap);
-
-    }
-
     .bullet-rail-head > .page-arrow,
     .bullet-rail-left .bullet-rail-head > .page-arrow,
     .bullet-rail-right .bullet-rail-head > .page-arrow {
@@ -718,8 +710,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    body:has(.bullet-rail-right .bullet-rail-dot) .conversation-card > :not(.interview-header, .workspace-continue, .field-page),
-    body:has(.bullet-rail-right .bullet-rail-dot) .conversation-card > .field-page > * {
+    body:has(.bullet-rail-right .bullet-rail-dot) .conversation-card > :not(.interview-header, .workspace-continue, .field-page), body:has(.bullet-rail-right .bullet-rail-dot) .conversation-card > .field-page > * {
 
         margin-right: var(--rail-inset);
 
@@ -1531,6 +1522,21 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
         .bullet-rail[data-across] .bullet-rail-list:where(:not(.carousel-rail.carousel-rail-tab.carousel-rail-capped .bullet-rail-list)) {
         padding: var(--rail-dot-overhang);
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .bullet-rail .bullet-rail-list,
+    .bullet-rail-left .bullet-rail-list,
+    .bullet-rail-right .bullet-rail-list {
+        /* (The tab's 18px between dots, and the grown bullet's overhang kept round the row, so the lit bullet and its bloom touch nothing.) */
+        gap: var(--rail-dot-gap);
 
     }
 
