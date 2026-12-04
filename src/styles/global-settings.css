@@ -677,12 +677,6 @@
 
     }
 
-    :root body .back-button.back-button.settings-top-back .back-button-word {
-
-        display: none;
-
-    }
-
     :root .settings-page {
 
         padding-bottom: var(--gap-12);
@@ -1435,6 +1429,19 @@
         .settings-page > .review-title::after {
 
         content: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .back-button.settings-top-back .back-button-word {
+
+        display: none;
 
     }
 

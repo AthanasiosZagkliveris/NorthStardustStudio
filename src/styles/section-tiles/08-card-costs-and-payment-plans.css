@@ -101,13 +101,6 @@
 
     }
 
-    .answer-columns .section-tiles-completed .section-tile-slot,
-    .answer-columns .section-tiles-completed .section-tile-slot > .section-tile {
-
-        width: 100%;
-
-    }
-
 }
 
 .section-tiles-completed[data-squeezed] .section-tile-slot > .section-tile {
@@ -441,6 +434,20 @@
 
         padding-left: var(--gap-8);
         padding-right: calc(32px + var(--gap-4));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .answer-columns .section-tiles-completed .section-tile-slot,
+    .answer-columns .section-tiles-completed .section-tile-slot > .section-tile {
+
+        width: 100%;
 
     }
 

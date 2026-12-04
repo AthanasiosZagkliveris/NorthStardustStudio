@@ -652,15 +652,6 @@
 
     }
 
-    .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name){
-
-        min-width:0;
-
-        overflow:hidden;
-        text-overflow:ellipsis;
-
-    }
-
 }
 
 /* (ONE TITLE STYLE ON EVERY PHONE PAGE (owner, 2026-11-28, phone round 5, point 13: "INTRODUCTION/FOUNDATION in lighter capitals vs bold 'Identity System'"):
@@ -703,19 +694,6 @@
 
         background: color-mix(in srgb, var(--page-band-ink) 24%, var(--bg-page));
         border-bottom: 1px solid var(--band-divider, color-mix(in srgb, var(--page-band-ink) 34%, var(--bg-page)));
-
-    }
-
-    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
-    :root .conversation-card > .interview-header::before {
-
-        display: none;
-
-    }
-
-    :root .conversation-card > .interview-header .interview-divider {
-
-        display: none;
 
     }
 
@@ -776,6 +754,40 @@
 
         font-size:var(--font-h2);
         font-weight:700;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+
+        .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
+
+        min-width:0;
+
+        overflow:hidden;
+        text-overflow:ellipsis;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
+
+        .conversation-card > .interview-header::before {
+
+        display: none;
+
+    }
+
+        .conversation-card > .interview-header .interview-divider {
+
+        display: none;
 
     }
 
