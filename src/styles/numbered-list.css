@@ -1,3 +1,5 @@
+@layer app {
+
 /* ==========================================================
    The numbered list's own additions (see NumberedListInput.tsx).
    Its base styles -- the box, the rows, the numbers, the lines --
@@ -600,41 +602,47 @@
 /* (A LINE'S PICKER OVER ITS WORDS ON A PHONE (owner, 2026-11-28, phone round 8, point 9: Skills, Expertise & Qualifications -- the skill's words broke mid-word in a
    narrow column beside its type): where a numbered line ends with a picker, the picker takes the line's first row, the number and the words the row under it,
    both the line's whole width.) */
-@media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end {
+}
+@layer screen {
 
-        grid-column: 1 / -1;
-        justify-self: stretch;
-        justify-content: stretch;
+    @media (max-width: 600px) and (orientation: portrait) {
 
-        width: auto;
-        margin-left: 0;
-        grid-row: 1;
+        .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end {
 
-    }
+            grid-column: 1 / -1;
+            justify-self: stretch;
+            justify-content: stretch;
 
-    :root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end .option-picker,
-    :root:root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end .option-picker > .option-picker-trigger {
+            width: auto;
+            margin-left: 0;
+            grid-row: 1;
 
-        flex: 1 1 auto;
+        }
 
-        width: 100%;
-        max-width: none;
+        .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end .option-picker,
+        .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-line-end .option-picker > .option-picker-trigger {
 
-    }
+            flex: 1 1 auto;
 
-    :root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-input {
+            width: 100%;
+            max-width: none;
 
-        grid-column: 2 / -1;
-        grid-row: 2;
+        }
 
-    }
+        .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-input {
 
-    /* (The number beside its words, under the picker: owner, 2026-11-29, phone round 9, point 7.) */
-    :root .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-number {
+            grid-column: 2 / -1;
+            grid-row: 2;
 
-        grid-row: 2;
+        }
+
+        /* (The number beside its words, under the picker: owner, 2026-11-29, phone round 9, point 7.) */
+        .numbered-list-row:has(> .numbered-list-line-end .option-picker) > .numbered-list-number {
+
+            grid-row: 2;
+
+        }
 
     }
 

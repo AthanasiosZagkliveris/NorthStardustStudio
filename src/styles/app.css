@@ -52,7 +52,7 @@
 @import "./conversation-layout.css" layer(app);
 @import "./choice-card.css" layer(app);
 @import "./rating-scale.css" layer(app);
-@import "./numbered-list.css" layer(app);
+@import "./numbered-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./card-tile.css" layer(app);
 @import "./channel-resource-table.css" layer(app);
 @import "./delivery.css" layer(app);
