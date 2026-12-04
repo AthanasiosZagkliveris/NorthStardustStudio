@@ -1816,15 +1816,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A Segment's two groups level, their tiles' tops on one line; the hairline between them from their top down, under the Segment's name.) */
-    :root:root:root .conversation-card .segment-chapter-groups > .business-foundation-input {
-
-        padding-top: 0;
-
-        border-top-width: 0;
-
-    }
-
     :root:root .conversation-card .segment-chapter-groups > .business-foundation-input ~ .business-foundation-input::after {
 
         top: 0;
@@ -1873,14 +1864,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         bottom: 0;
         left: auto;
         right: max(var(--gap-12), env(safe-area-inset-right, 0px));
-        height: auto;
         /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
         padding: calc(var(--phone-tiles-top, 69px) - var(--app-header-height, 56px)) 0 var(--phone-tiles-foot, 12px);
 
         flex-direction: column;
-
-        background: none;
-        box-shadow: none;
 
     }
 
@@ -1933,19 +1920,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         margin: 0;
 
     }
-
-    /* (Back at the bottom left, under the logo, level with the foot of the last row of tiles: 12px above the window's foot.) */
-    :root .interview-header .interview-header-back.back-link {
-        top: auto;
-        /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
-        bottom: calc(var(--phone-tiles-foot, 12px) + 4px);
-        left: max(28px, env(safe-area-inset-left, 0px));
-        right: auto;
-
-    }
     .interview-header .interview-header-back.back-link {
-
-        position: fixed;
         /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
 
         translate: none;
@@ -2004,8 +1979,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         border-color: transparent !important;
         border-radius: 0 !important;
 
-        box-shadow: none !important;
-
     }
 
 }
@@ -2040,7 +2013,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
         top: 0 !important;
         left: 0 !important;
-        width: 100vw;
         max-width: none !important;
 
     }
@@ -2130,11 +2102,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root:root :is(.floating-card-host, .section-tile-overlay) .business-field-side > :not(:first-child) {
 
         grid-column: 2;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
-        align-items: center;
 
     }
 
@@ -2306,14 +2273,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     :root:root .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
 
-        flex: 1 1 auto;
-
         width: auto !important;
-
-    }
-
-    .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
-        align-items: center;
 
     }
 
@@ -2421,16 +2381,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 /* (AN EXPENSE'S DATE, COST AND FREQUENCY, ONE UNDER THE OTHER ON AN UPRIGHT PHONE, EACH A BAND (owner, 2026-12-01 21:48 UTC+2, round 24: "check the coloured
    tint bands, to switch every next field"): from side to side, 12px above and below, the light line between them, the tints alternating from the Date (tinted, under the head on the ground), so
    the card reads Date, Cost, Frequency, Responsible, Linked registration, Notes in turn.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
-
-        margin-left: calc(-1 * var(--card-padding));
-        margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
-
-    }
-
-}
 
 /* (A FOUNDER'S ALLOWANCE, COMMISSION AND BONUS ON AN UPRIGHT PHONE, TICKED (owner, 2026-12-01 22:03 UTC+2, round 24: "Fix the layout. Generally, turn on any
    ticked box, and check the layout"): each on the card's two columns, as its Start date and its Salary and Frequency -- the tick and its words in the first,
@@ -2481,14 +2431,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (The Inventory and Completed, wider than the window's measured square: their overlay kept the desk's 16px round the dialog, so its title stood 16px under
-       its Back and 16px of the page showed under its end; as every other layer held sideways, none.) */
-    :root:root .section-tile-overlay.business-foundation {
-
-        padding: 0;
-
-    }
-
 }
 
 /* (12PX INSIDE EVERY BAND ON A PHONE, ROUND 25 (owner, 2026-12-03 04:27 and 04:30 UTC+2: "What have you done about it?"; "Check on phone also, if the coloured
@@ -2518,8 +2460,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
         box-sizing: content-box;
-        min-height: var(--section-band-height, 48px);
         padding-block: 0;
+
+    }
+    .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
+    .legal-entity-org-section.business-section-band,
+    .purpose-pair .legal-entity-field > .business-engagement-section-head {
+
+        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
 
         justify-content: center;
 
@@ -2527,7 +2475,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A card's fold-group Section band (a Profile's, a Competitor's and an Offering's DESCRIPTION, MOTIVATIONS, SWOT ANALYSIS) is the same 48px as every
        Section band on a phone; it stood 44px.) */
-    :root .fold-group-head.business-group-fold-head {
+    .fold-group-head.business-group-fold-head {
         padding-block: 10px;
 
     }
@@ -3707,6 +3655,124 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         height: auto;
         min-height: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+    /* (A Segment's two groups level, their tiles' tops on one line; the hairline between them from their top down, under the Segment's name.) */
+
+        .conversation-card .segment-chapter-groups > .business-foundation-input {
+
+        padding-top: 0;
+
+    }
+
+        .conversation-card .segment-chapter-groups > .business-foundation-input {
+
+        border-top-width: 0;
+
+    }
+
+        .bullet-rails {
+        height: auto;
+        /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
+
+        background: none;
+        box-shadow: none;
+
+    }
+
+    /* (Back at the bottom left, under the logo, level with the foot of the last row of tiles: 12px above the window's foot.) */
+
+        .interview-header .interview-header-back.back-link {
+        top: auto;
+        /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
+        bottom: calc(var(--phone-tiles-foot, 12px) + 4px);
+        left: max(28px, env(safe-area-inset-left, 0px));
+        right: auto;
+
+    }
+
+        .interview-header .interview-header-back.back-link {
+
+        position: fixed;
+        /* (Its drawn arrow's foot on the foot of the last row of tiles: the arrow is drawn 1.85 times its box, 3px past it below.) */
+
+    }
+
+    }
+
+    @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+        :is(.section-tile-dialog, .floating-card-body, .floating-card-item, .workbook-panel, .legal-entity-card) {
+
+        box-shadow: none;
+
+    }
+
+        .floating-card-host {
+
+        /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
+        width: 100vw;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        :is(.floating-card-host, .section-tile-overlay) :is(.business-foundation-field, .legal-entity-field):not(.business-field-side, .optional-field, .business-capability-cost-row > *, .brand-side-rows > *, .business-demand-range > *):has(> :first-child + :is(input.number-cell, .option-picker, .date-cell, .month-picker, .business-capability-price:has(> input.number-cell:only-child)):last-child) {
+        align-items: center;
+
+    }
+
+        .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
+
+        flex: 1 1 auto;
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+        align-items: center;
+
+    }
+
+        .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) {
+
+        margin-left: calc(-1 * var(--card-padding));
+        margin-right: calc(-1 * (var(--card-padding) + var(--card-x-column, 0px)));
+
+    }
+
+    }
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+    /* (The Inventory and Completed, wider than the window's measured square: their overlay kept the desk's 16px round the dialog, so its title stood 16px under
+       its Back and 16px of the page showed under its end; as every other layer held sideways, none.) */
+
+        .section-tile-overlay.business-foundation {
+
+        padding: 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
+    .legal-entity-org-section.business-section-band,
+    .purpose-pair .legal-entity-field > .business-engagement-section-head {
+
+        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
+        min-height: var(--section-band-height, 48px);
 
     }
 

@@ -352,12 +352,6 @@
 
     }
 
-    :root:root .business-capability-plan-stage > .business-capability-plan-order + .interview-input {
-
-        padding-left: calc(var(--gap-12) + 2ch);
-
-    }
-
     :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(:has(> .business-capability-plan-order)) > span[aria-hidden="true"]:first-child {
 
         display: none;
@@ -448,6 +442,19 @@
     .answer-columns .section-tiles-completed .section-tile-slot > .section-tile {
 
         width: 100%;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-capability-plan-stage > .business-capability-plan-order + .interview-input {
+
+        padding-left: calc(var(--gap-12) + 2ch);
 
     }
 

@@ -1212,15 +1212,6 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 /* AN ACTIVITY'S RESOURCES ON A PHONE (owner, 2026-11-30, round 14: "Place the field in a single row as it was before, but in a line under the resources"): the
    tick and "Resources" on their own line, and under it each resource on one row -- its link symbol, its dropdown, the units it takes and the + or x -- from
    the card's left edge, as Responsible's dropdown stands under its label. */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .business-capability-resource-rows > .business-capability-resource-row > .option-picker {
-
-        flex: 1 1 0;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -1254,6 +1245,19 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
         .business-capability-resource-rows > .business-capability-resource-row > .option-picker {
         min-width: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-capability-resource-rows > .business-capability-resource-row > .option-picker {
+
+        flex: 1 1 0;
 
     }
 

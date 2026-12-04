@@ -526,7 +526,7 @@
     }
 
     /* (The title 24px under the header, as every page's on a phone; the page's sections 24px apart.) */
-    :root .review-page.settings-page{
+    .review-page.settings-page{
 
         padding-top:calc(var(--app-header-height, 64px) + var(--gap-24));
 
@@ -547,8 +547,6 @@
 
     :root .settings-page .settings-field .option-picker,
     :root .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
-
-        flex:0 0 auto;
 
         width:168px;
 
@@ -633,12 +631,6 @@
         width:100%;
 
     }
-
-    :root .settings-page .settings-field:has(.option-picker) .settings-label{
-
-        display:flex;
-
-    }
 }
 
 /* (SETTINGS' BACK ON ITS TITLE'S ROW ON A PHONE, UPRIGHT OR SIDEWAYS (owner, 2026-11-29 17:42 UTC+2, phone round 11; sideways too, round 17): the arrow at the page's left edge, the title after it, the line
@@ -653,21 +645,15 @@
 
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root body .back-button.back-button.settings-top-back {
-
-        position: static;
-
-        width: auto;
-        height: auto;
+    .back-button.settings-top-back {
 
         /* (Room for its arrow at the page's 24px (back-button.css): the title keeps its 12px from the arrow.) */
-        margin: 0 9px 0 0;
 
         translate: none;
 
     }
 
-    :root .settings-page {
+    .settings-page {
 
         padding-bottom: var(--gap-12);
 
@@ -1056,17 +1042,6 @@
    Remove the underline, and fix the gap"; and "The top bands should be equal, and have similar style"): no line under the title; the title on the band every
    page and card title has on a phone -- side to side, as tall, its Back at the left --, the FINANCIAL PLAN band at once on its foot. phone-rhythm.mjs,
    "Settings' title band".) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root body .settings-page > .review-title .back-button.back-button.settings-top-back {
-
-        /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
-        margin: 0 9px 0 0;
-        padding: 0;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -1500,6 +1475,54 @@
         border-radius: 0;
 
         background: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width:600px), (orientation:landscape) and (max-height:479px) {
+
+        .settings-page .settings-field .option-picker,
+    .settings-page .settings-field .option-picker .option-picker-trigger.interview-input {
+
+        flex:0 0 auto;
+
+    }
+
+        .settings-page .settings-field:has(.option-picker) .settings-label {
+
+        display:flex;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .back-button.settings-top-back {
+
+        position: static;
+
+        width: auto;
+        height: auto;
+
+        /* (Room for its arrow at the page's 24px (back-button.css): the title keeps its 12px from the arrow.) */
+        margin: 0 9px 0 0;
+
+    }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page > .review-title .back-button.settings-top-back {
+
+        /* (Its 9px after it kept: the arrow is wider than the button's box, and the title stands 12px after the arrow.) */
+        margin: 0 9px 0 0;
+        padding: 0;
 
     }
 

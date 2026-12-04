@@ -1280,14 +1280,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    .carousel-rail {
-        /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
-           upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
-
-        display: flex;
-
-    }
-
     .carousel-rail .bullet-rail-list,
     .carousel-rail.carousel-rail-tab .bullet-rail-list {
 
@@ -1321,10 +1313,6 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     }
 
     .carousel-rail .carousel-rail-back {
-
-        position: absolute;
-        left: var(--gap-12);
-        top: 50%;
         translate: 0 -50%;
 
     }
@@ -1505,6 +1493,29 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         max-width: none;
 
         margin-inline: 0;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px), (orientation: portrait) {
+
+        .carousel-rail {
+        /* (THE PAGE'S BAND'S HEIGHT (owner, 2026-11-29, phone round 9, point 3: "the footing's band"): a layer's band is the page's band, --band-height (48px on an
+           upright phone), so the 12px a layer keeps over it is measured from the band drawn; it stood 64px, 16px over the layer's last line.) */
+
+        display: flex;
+
+    }
+
+        .carousel-rail .carousel-rail-back {
+
+        position: absolute;
+        left: var(--gap-12);
+        top: 50%;
 
     }
 
