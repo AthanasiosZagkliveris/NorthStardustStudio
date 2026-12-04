@@ -2517,7 +2517,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :root .purpose-pair .legal-entity-field > .business-engagement-section-head {
 
         /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
+        box-sizing: content-box;
+        min-height: var(--section-band-height, 48px);
         padding-block: 0;
+
+        justify-content: center;
 
     }
 
@@ -3687,18 +3691,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-        .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child),
-    .legal-entity-org-section.business-section-band,
-    .purpose-pair .legal-entity-field > .business-engagement-section-head {
-
-        /* (Its double rule, where it carries one, stands over the 48px, not in them.) */
-        box-sizing: content-box;
-        min-height: var(--section-band-height, 48px);
-
-        justify-content: center;
-
-    }
 
         .fold-group-head.business-group-fold-head {
         min-height: var(--section-band-height, 48px);
