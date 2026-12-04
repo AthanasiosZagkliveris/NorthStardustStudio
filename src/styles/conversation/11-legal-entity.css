@@ -164,16 +164,6 @@
 
     }
 
-    /* (THE DIVIDER GOES WITH THE SECOND COLUMN (owner, 2026-11-28 19:13 UTC+2, phone round 6, point 1: a line ran down the middle of the Philosophy and Manifesto
-       dialog): where the grid's columns stand one under the other, nothing stands either side of the line, so it is not drawn -- every grid of this kind, not
-       the Organisation's alone.) */
-    .legal-entity-grid.legal-entity-grid-organization::before,
-    .legal-entity-grid-organization.legal-entity-audience::before{
-
-        display:none;
-
-    }
-
 }
 
 .legal-entity-field{
@@ -2042,6 +2032,24 @@
     @media (max-width: 600px) {
 
         .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields::before {
+
+        display:none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px) {
+
+    /* (THE DIVIDER GOES WITH THE SECOND COLUMN (owner, 2026-11-28 19:13 UTC+2, phone round 6, point 1: a line ran down the middle of the Philosophy and Manifesto
+       dialog): where the grid's columns stand one under the other, nothing stands either side of the line, so it is not drawn -- every grid of this kind, not
+       the Organisation's alone.) */
+
+        .legal-entity-grid.legal-entity-grid-organization::before,
+    .legal-entity-grid-organization.legal-entity-audience::before {
 
         display:none;
 

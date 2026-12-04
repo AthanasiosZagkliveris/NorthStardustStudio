@@ -682,12 +682,6 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
-    .bullet-rails::before {
-
-        display: none;
-
-    }
-
     /* (:root:root: over the tab's colours, which :root[style*="--rail-left-bg"] sets.) */
     :root:root .bullet-rail.bullet-rail-left,
     :root:root .bullet-rail.bullet-rail-right {
@@ -1321,6 +1315,19 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
         .conversation-page[data-tiles-page] .conversation-card > .field-page > .answer-columns {
 
         margin-inline: -13px;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+        .bullet-rails::before {
+
+        display: none;
 
     }
 

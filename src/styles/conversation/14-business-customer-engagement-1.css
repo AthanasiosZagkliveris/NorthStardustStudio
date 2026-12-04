@@ -1434,14 +1434,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     }
 
-    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="actions"]::before {
-
-        padding-bottom: var(--space-label);
-
-        border-bottom: 1px solid var(--band-divider);
-
-    }
-
 }
 
 /* (A RELATIONSHIP TYPE'S STAGES ON AN UPRIGHT PHONE (round 9 audit: the Journey Stage | Goals | Approach rows ran 30px past the screen and the Approach broke a
@@ -1495,31 +1487,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         height: auto;
         min-height: 0;
-
-    }
-
-    :root .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack {
-
-        grid-row: 2;
-
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--gap-24);
-
-    }
-
-    :root .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack::before {
-
-        content: "Goals";
-
-        flex: 0 0 calc(var(--card-label-col, 112px) - var(--gap-12));
-
-        font-size: var(--font-body);
-        line-height: var(--label-line);
-
-        color: var(--label-color);
 
     }
 
@@ -1583,12 +1550,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         grid-template-columns: var(--card-label-col, 112px) minmax(0, 1fr);
         align-items: baseline;
         column-gap: var(--gap-12);
-
-    }
-
-    .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"]::before {
-
-        grid-column: 1;
 
     }
 
@@ -1717,30 +1678,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
 /* (A STAGE'S PARTS WITH THE BAND LINE BETWEEN THEM ON AN UPRIGHT PHONE (owner, 2026-12-01 22:01 UTC+2, round 24: "Place lines"): its name, its Goals and its
    Approach one under the other, the light band line from side to side of the band in the middle of the 12px between them.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
-
-        position: relative;
-
-    }
-
-    :root .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label::before {
-
-        content: "";
-
-        position: absolute;
-        top: calc(-1 * var(--gap-12) / 2);
-        left: calc(-1 * var(--gap-12));
-        right: calc(-1 * var(--gap-12));
-
-        height: 1px;
-
-        background: var(--band-divider);
-
-    }
-
-}
 
 /* (AN ACTION'S NUMBER ON ITS WORDS' FIRST LINE (owner, 2026-12-02 21:08 UTC+2, the preview on his phone, a Journey stage's table: "Fix the labels' text"): an action
    with a link beside it stood its words on the link symbol's baseline, lower than its "1." by up to 8px; the words, the "#" and the symbols stand from the row's
@@ -1873,16 +1810,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     }
 
-        .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack {
-
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--gap-24);
-
-    }
-
         .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack::before,
     .business-relationship-stage-row:not([data-head])::after {
 
@@ -1913,6 +1840,73 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         .section-tile-dialog .column-tile-content > .business-engagement-section-head + .capability-overview-table[data-bare] {
 
         margin-top: calc(-1 * var(--space-field));
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="actions"]::before {
+
+        padding-bottom: var(--space-label);
+
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+        .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack {
+
+        grid-row: 2;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--gap-24);
+
+    }
+
+        .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack::before {
+
+        content: "Goals";
+
+        flex: 0 0 calc(var(--card-label-col, 112px) - var(--gap-12));
+
+        font-size: var(--font-body);
+        line-height: var(--label-line);
+
+        color: var(--label-color);
+
+    }
+
+        .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"]::before {
+
+        grid-column: 1;
+
+    }
+
+        .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
+
+        position: relative;
+
+    }
+
+        .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label::before {
+
+        content: "";
+
+        position: absolute;
+        top: calc(-1 * var(--gap-12) / 2);
+        left: calc(-1 * var(--gap-12));
+        right: calc(-1 * var(--gap-12));
+
+        height: 1px;
+
+        background: var(--band-divider);
 
     }
 

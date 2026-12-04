@@ -697,13 +697,6 @@
 
     }
 
-    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
-    :root .conversation-card > .interview-header::before {
-
-        display: none;
-
-    }
-
     :root .conversation-card > .interview-header > .interview-header-title-row {
 
         margin-block: 0;
@@ -785,6 +778,21 @@
     @media (max-width: 600px) and (orientation: portrait) {
 
         .conversation-card > .interview-header .interview-divider {
+
+        display: none;
+
+    }
+
+    }
+}
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+    /* (The page's own ground carried past its sides (::before) would lie over the band: the band is side to side itself.) */
+
+        .conversation-card > .interview-header::before {
 
         display: none;
 
