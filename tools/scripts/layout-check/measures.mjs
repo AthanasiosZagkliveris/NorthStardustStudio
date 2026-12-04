@@ -1343,4 +1343,30 @@ function measureScrollMarker() {
     return [];
 }
 
-export { measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** Inventory and Completed (AI 9 s4, "One place per part per screen size"; "A touch screen (a tablet)"; owner, 2026-11-27 13:46 UTC+2): each one master tile
+ *  wide, under one of the two middle columns of tiles, its edges on theirs, on every screen. */
+function measureCompletedRow() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const row = [...document.querySelectorAll(".section-tiles-completed")].find(node => shown(node) && !node.closest(".section-tile-overlay"));
+    if (!row) {
+        return [];
+    }
+    const own = [...row.querySelectorAll(".section-tile")].filter(shown).map(tile => tile.getBoundingClientRect());
+    const masters = [...document.querySelectorAll(".section-tile-slot .section-tile")].filter(tile => shown(tile) && !tile.closest(".section-tiles-completed") && !tile.closest(".section-tile-overlay")).map(tile => tile.getBoundingClientRect());
+    const columns = [...new Map(masters.map(rect => [Math.round(rect.left), rect])).values()].sort((a, b) => a.left - b.left);
+    if (!own.length || columns.length < 2) {
+        return [];
+    }
+    const middle = columns.slice(columns.length / 2 - 1, columns.length / 2 + 1);
+    const names = ["Inventory", "Completed"];
+    const found = [];
+    own.sort((a, b) => a.left - b.left).forEach((rect, at) => {
+        const column = own.length === 1 ? middle.find(edge => Math.abs(edge.left - rect.left) <= 1) ?? middle[0] : middle[at];
+        if (column && (Math.abs(rect.left - column.left) > 1 || Math.abs(rect.right - column.right) > 1)) {
+            found.push({ rule: "Inventory and Completed stand under the two middle columns of tiles, their edges on theirs", detail: (own.length === 1 ? "the tile" : names[at]) + " " + Math.round(rect.left) + "-" + Math.round(rect.right) + ", its column " + Math.round(column.left) + "-" + Math.round(column.right) });
+        }
+    });
+    return found;
+}
+
+export { measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
