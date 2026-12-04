@@ -1215,4 +1215,43 @@ function measureFiguresAndDates() {
     return found;
 }
 
-export { measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** Round 17's Roadmap (AI 9 s4, "Dialogs, cards and Settings on a wider screen (round 17)"): inside the Themes every month's (or quarter's) line is the one
+ *  column line -- one grey, one thickness -- and no cell draws a line of its own beside it. */
+function measureRoadmapLines() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const rule = "inside a Roadmap's Themes every month's line is the one column line, one grey, one thickness";
+    for (const roadmap of [...document.querySelectorAll(".roadmap")].filter(shown)) {
+        const looks = new Set([...roadmap.querySelectorAll(".roadmap-column-line")].filter(shown).map(line => { const style = getComputedStyle(line); return style.borderLeftWidth + " " + style.borderLeftStyle + " " + style.borderLeftColor; }));
+        if (looks.size > 1) {
+            found.push({ rule, detail: "column lines of " + looks.size + " looks: " + [...looks].join("; ") });
+        }
+        const drawn = [...roadmap.querySelectorAll(".roadmap-theme-box .roadmap-cell")].filter(shown).find(cell => { const style = getComputedStyle(cell); return parseFloat(style.borderLeftWidth) > 0 && style.borderLeftStyle !== "none" && !/rgba\(0, 0, 0, 0\)|transparent/.test(style.borderLeftColor); });
+        if (drawn) {
+            found.push({ rule, detail: "a Theme's cell draws its own line (" + getComputedStyle(drawn).borderLeftColor + ")" });
+        }
+    }
+    return found;
+}
+
+/** Round 17's Completed dialog (AI 9 s4, "Dialogs, cards and Settings on a wider screen (round 17)"): its title band is grey, the grey of everything completed. */
+function measureCompletedBand() {
+    const found = [];
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    for (const dialog of [...document.querySelectorAll(".section-tile-dialog.section-tile-dialog-completed")].filter(shown)) {
+        const head = dialog.querySelector(".business-capability-column > .business-engagement-section-head:first-child");
+        if (!head || !shown(head)) {
+            continue;
+        }
+        const colour = getComputedStyle(head).backgroundColor;
+        const numbers = (colour.match(/[\d.]+/g) ?? []).map(Number);
+        const channels = colour.startsWith("color(") ? numbers.slice(0, 3) : numbers.slice(0, 3).map(value => value / 255);
+        // (The app's grey is the muted ink's slate, its channels within 0.1 of each other; a page's tint differs by far more.)
+        if (channels.length === 3 && Math.max(...channels) - Math.min(...channels) > 0.2) {
+            found.push({ rule: "the Completed dialog's title band is grey", detail: colour });
+        }
+    }
+    return found;
+}
+
+export { measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
