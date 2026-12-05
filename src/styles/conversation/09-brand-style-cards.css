@@ -134,11 +134,8 @@
 
 }
 
-/* A NAMED EXCEPTION (docs/ai/09-layout-rules.md): a colour or typeface
-   card's body stands under its NAME BOX, from the box's left edge to
-   its right edge, not from the number's x to the card's edge. The card
-   is a grid whose head shares its columns (arrow, number, name, x):
-   everything under the head takes the name's column. */
+/* A colour or typeface card is a grid whose head shares its columns (arrow, number, name, x); its body runs from the number's x to the card's edge, as every
+   card's (owner, 2026-12-05: "Make them all to follow the rules"; it stood under the name box before). */
 .brand-style-columns .business-foundation-card.brand-style-card:has(> .fold-card-head){
 
     display:grid;
@@ -161,7 +158,7 @@
 
 .brand-style-card > .fold-card-head ~ *{
 
-    grid-column:3;
+    grid-column:1 / -1;
 
     margin-left:0;
 
@@ -539,12 +536,26 @@
 
 }
 
-/* The ROLE AND COLOUR ROWS stand at the RIGHT, whole (label and cell together): the label column is as wide as its longest label, the cells are one width, and the pair ends where the name cell ends. */
+/* The ROLE AND COLOUR ROWS as every card's side-label rows (owner, 2026-12-05: "Make them all to follow the rules"; they stood at the right before): the label
+   in the card's label column, the cells after it, one width, from the left. */
 .brand-side-rows{
 
-    grid-template-columns:max-content var(--control-date);
+    grid-template-columns:var(--card-label-col) minmax(0, 1fr);
 
-    justify-content:end;
+    justify-content:start;
+
+}
+
+/* (A colour's x in the card's x column, level with the name's x, as every field's + or x: its row runs on over that column.) */
+.brand-side-rows .brand-colour-row{
+
+    margin-right:calc(-1 * var(--card-x-column, 44px));
+
+}
+
+.brand-side-rows .brand-colour-row > :last-child:not(:first-child){
+
+    margin-left:auto;
 
 }
 
@@ -558,5 +569,19 @@
 .brand-side-rows .brand-colour-row{
 
     justify-content:flex-start;
+
+}
+
+
+/* (ITS FIRST ROW 12PX UNDER ITS TITLE BAND (AI 9 s8, "A band has room"; owner, 2026-12-05: "Make them all to follow the rules"): on a wider screen a Brand
+   card's title band is drawn on its ground down to 12px under the name cell (title-band.css), and the head's cells stand in the card's grid, so the first row
+   takes another 12px over it, as every floating card's first band.) */
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    .floating-card-body .brand-style-card > .strategy-box-head:first-child + *{
+
+        margin-top:var(--space-field);
+
+    }
 
 }
