@@ -1,6 +1,9 @@
 # THE NIGHTLY WIDE RUN (owner, 2026-12-03: long runs on GitHub; Research 20): every night, the layout check in full -- both examples and the check-only
 # fixture, every desktop width (1920, 1536, 1366, 768 and the short laptop) in light and dark, and the rule table's walk at every size -- on main. Too long for
 # every pull request; a finding opens an issue, so it is there for the next day's work. Started by hand too.
+# ITS OWN RECORD (owner, 2026-12-04, issue 247: the first night reported 172,502 "new" findings, because the full run was compared with baseline.json,
+# which only the quick run -- 1920, light, Quillfield -- writes): each night keeps the findings it saw in a cache, and the next night reports only what is
+# new since then. The first night, with no record yet, writes it and opens no issue; the whole list is kept with the run (layout-full) to read.
 name: Nightly
 
 "on":
@@ -29,9 +32,34 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
+      # (Last night's record, if there is one: the newest cache under this name.)
+      - name: Last night's record
+        uses: actions/cache/restore@v6
+        with:
+          path: nightly-record.json
+          key: nightly-record-${{ github.run_id }}
+          restore-keys: nightly-record-
+
       - name: Layout check, full
         id: full
-        run: node tools/scripts/layout-check/run.mjs > layout-full.txt 2>&1 || (cat layout-full.txt && exit 1)
+        env:
+          CHECK_BASELINE: nightly-record.json
+        run: node tools/scripts/layout-check/run.mjs --keep-record > layout-full.txt 2>&1 || (tail -n 40 layout-full.txt && exit 1)
+
+      - name: Keep tonight's record
+        if: always() && hashFiles('nightly-record.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: nightly-record.json
+          key: nightly-record-${{ github.run_id }}
+
+      - name: Keep the whole list
+        if: always() && hashFiles('layout-full.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-full
+          path: layout-full.txt
+          retention-days: 14
 
       - name: Open an issue with the findings
         if: failure() && steps.full.outcome == 'failure'
@@ -39,10 +67,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "The nightly full layout check found what the pull request checks did not (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo "The nightly full layout check found what was not there the night before (run, with the whole list: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo "New findings by rule:"
+            echo
+            grep '^{' layout-full.txt | node -e 'const n = {}; require("readline").createInterface({ input: process.stdin }).on("line", line => { try { const f = JSON.parse(line); n[f.rule] = (n[f.rule] ?? 0) + 1; } catch {} }).on("close", () => Object.entries(n).sort((a, b) => b[1] - a[1]).forEach(([rule, count]) => console.log("- " + count + " x " + rule)));'
             echo
             echo '```'
-            tail -n 80 layout-full.txt
+            grep -v '^{' layout-full.txt | tail -n 20
             echo '```'
           } > body.md
           gh issue create --title "Nightly layout check: findings on $(date -u +%Y-%m-%d)" --body-file body.md
