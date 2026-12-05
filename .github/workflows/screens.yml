@@ -1,4 +1,4 @@
-# THE SCREEN COMPARISON (Research 20, step 1): every page, dialog, floating card, the Landing page, the Notes panel, the Workbook and the Settings,
+# THE SCREEN COMPARISON (Research 20, step 1): every page, dialog, floating card, the dialogs one level down (Strategy Roadmap and Themes, Relationship offerings, Journey Stage tables), the Landing page, the Notes panel, the Workbook and the Settings,
 # drawn from main and from the pull request at phone upright, phone sideways and laptop, compared element by element
 # (tools/scripts/layout-check/screens.mjs). The places that changed are listed in the job's summary by screen size. It fails when a size changes
 # that the pull request's description does not name in its "Screens:" line (for example "Screens: phone upright, phone sideways").

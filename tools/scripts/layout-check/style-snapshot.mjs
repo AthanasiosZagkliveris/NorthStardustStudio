@@ -195,11 +195,91 @@ async function shootApp(page, exampleName) {
         snapshot[exampleName + " | Notes over " + names[0] + " | light"] = await take(page, "body");
     }
 }
+/** THE DIALOGS ONE LEVEL DOWN (Research 20, step 3: rules only these draw went untested): the Strategic Period's Roadmap and each Theme, each Segment's
+    Relationship offerings, and its Channels & Journey by Journey Stage with each stage's table; the light page. */
+async function shootDeep(page, exampleName) {
+    const click = async selector => {
+        const target = page.locator(selector).first();
+        if (!(await target.count())) return false;
+        await target.evaluate(node => node.click());
+        await page.waitForTimeout(600);
+        await page.mouse.move(1, 1);
+        return true;
+    };
+    const grab = async name => {
+        await page.evaluate(() => document.fonts?.ready).catch(() => {});
+        if (await page.locator(".section-tile-overlay").count()) {
+            snapshot[exampleName + " | " + name + " | light"] = await take(page, "body");
+        } else {
+            console.error("\nnot opened: " + exampleName + " " + name);
+        }
+    };
+    const escape = async () => { await page.keyboard.press("Escape"); await page.waitForTimeout(350); };
+    const nested = async () => {
+        await page.locator(".section-tile-overlay button.section-tile[data-tile]").first().waitFor({ timeout: 5000 }).catch(() => {});
+        return page.locator(".section-tile-overlay button.section-tile[data-tile]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-tile")));
+    };
+    // (Once more where the first try finds no page or no tiles: the first page after a cold start can still be drawing.)
+    const open = async (system, pageName) => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+            if (await openPage(page, base, system, pageName) && await page.locator("button.section-tile[data-tile]").first().waitFor({ timeout: 8000 }).then(() => true, () => false)) {
+                await page.waitForTimeout(1000);
+                return true;
+            }
+        }
+        console.error("\nnot opened: " + exampleName + " " + pageName);
+        return false;
+    };
+    // The Strategic Period: the Roadmap and each Theme.
+    const period = "button.section-tile[data-tile='strategy-foundation-3']";
+    if (await open("Strategy System", "Strategy System")) {
+        await click(period);
+        for (const id of await nested()) {
+            if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
+            await grab("Strategic Period > " + id);
+            await escape();
+            if (!(await page.locator(".section-tile-overlay").count())) await click(period);
+        }
+    }
+    // Foundation & Engagement, for each Segment.
+    if (!(await open("Business System", "Foundation & Engagement"))) return;
+    const segments = await page.locator("button.section-tile[data-tile$=':relationships']").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-tile")));
+    for (const relationships of segments) {
+        const reopen = () => click("button.section-tile[data-tile='" + relationships + "']");
+        await reopen();
+        for (const id of await nested()) {
+            // (The page opened afresh for each offering: an offering left open keeps the next one from opening.)
+            await open("Business System", "Foundation & Engagement");
+            await reopen();
+            if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
+            await grab("Relationship > " + id);
+        }
+        const channels = relationships.replace(":relationships", ":channels");
+        const byStage = async () => {
+            await click("button.section-tile[data-tile='" + channels + "']");
+            await page.locator(".section-tile-overlay label:has-text('Journey Stages')").first().click().catch(() => {});
+            await page.waitForTimeout(600);
+        };
+        await open("Business System", "Foundation & Engagement");
+        await byStage();
+        await grab("Channels by stage " + channels);
+        for (const id of await nested()) {
+            if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
+            await grab("Stage > " + id);
+            await escape();
+            if (!(await page.locator(".section-tile-overlay").count())) await byStage();
+        }
+    }
+}
 // THE JOBS: every Foundation page (three reading modes, its tiles' dialogs and floating cards), then every page of every other System (the light page), for
 // both examples; checked side by side (SNAPSHOT_WORKERS, 4 by default), each in a page of its own with its example seeded afresh.
 const foundationOnly = process.argv.includes("--foundation");
+// (--deep takes the dialogs one level down only.)
+const deepOnly = process.argv.includes("--deep");
 const jobs = [];
 for (const example of EXAMPLES.slice(0, 2).filter(entry => !EXAMPLE_FILTER || EXAMPLE_FILTER.some(text => entry.name.includes(text)))) {
+    jobs.push({ example, deep: true });
+    if (deepOnly) continue;
     for (const [system, names] of PAGES) {
         for (const pageName of names) {
             jobs.push({ example, capability: "Foundation", system, pageName, themes: THEMES, cards: true });
@@ -223,6 +303,11 @@ const worker = async () => {
         job.tries = (job.tries ?? 0) + 1;
         try {
             await seedExample(page, base, readFileSync(job.example.file, "utf8"));
+            if (job.deep) {
+                await shootDeep(page, job.example.name);
+                process.stdout.write(".");
+                continue;
+            }
             if (job.app) {
                 await shootApp(page, job.example.name);
                 process.stdout.write(".");
