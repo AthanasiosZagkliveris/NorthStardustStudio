@@ -171,10 +171,10 @@
 
 }
 
-.strategy-box-remove.strategy-box-remove:focus-visible:not(:disabled),
-.profile-card-remove.profile-card-remove:focus-visible:not(:disabled),
-.brand-holder-clear.brand-holder-clear:focus-visible:not(:disabled),
-.legal-entity-field-remove.legal-entity-field-remove:focus-visible:not(:disabled){
+.strategy-box-remove:focus-visible:not(:disabled),
+.profile-card-remove:focus-visible:not(:disabled),
+.brand-holder-clear:focus-visible:not(:disabled),
+.legal-entity-field-remove:focus-visible:not(:disabled){
 
     outline:2px solid var(--focus-ring-ink, var(--line-primary));
     outline-offset:2px;

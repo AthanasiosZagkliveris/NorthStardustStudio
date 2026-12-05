@@ -12,13 +12,13 @@
 
 /* A box with no edge of its own (a date cell, the colour cell): the edge is drawn with the ring, round the box. */
 .date-cell-field:focus-within:not(:has(:disabled)) {
-    outline: none !important;
-    box-shadow: 0 0 0 1px var(--line-primary), 0 0 0 4px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent) !important;
+    outline: none;
+    box-shadow: 0 0 0 1px var(--line-primary), 0 0 0 4px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 }
 
 /* A box with an edge of its own (a numbered list). */
 .numbered-list:focus-within:not(:has(:disabled)) {
-    outline: none !important;
+    outline: none;
     border-color: var(--line-primary) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent) !important;
 }

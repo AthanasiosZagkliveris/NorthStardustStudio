@@ -834,7 +834,7 @@
 
     .section-tile-overlay .section-tile-dialog:has(.capability-overview-table[data-bare]) {
 
-        padding-bottom: calc(var(--band-height, 48px) + var(--card-padding)) !important;
+        padding-bottom: calc(var(--band-height, 48px) + var(--card-padding));
 
     }
 

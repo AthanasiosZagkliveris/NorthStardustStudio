@@ -241,11 +241,11 @@
 .business-subchannel-card .business-channel-table td.business-channel-td-action,
 .business-subchannel-card .business-channel-table td.business-channel-td-name {
 
-    padding: 0 !important;
+    padding: 0;
 
-    border: 0 !important;
+    border: 0;
 
-    border-radius: 0 !important;
+    border-radius: 0;
 
     background: none;
 
@@ -260,16 +260,16 @@
 .business-subchannel-card .business-channel-table th.business-channel-th-offerings,
 .business-subchannel-card .business-channel-table th.business-channel-th-action {
 
-    padding: 0 !important;
+    padding: 0;
 
-    border: 0 !important;
+    border: 0;
 
 }
 
 /* A Journey Stage's picker and its Actions are one part: 6px between them; the parts stand 12px apart. */
 .business-subchannel-card .business-channel-table td.business-channel-td-action {
 
-    margin-top: -6px !important;
+    margin-top: -6px;
 
 }
 
@@ -529,7 +529,7 @@ main.conversation-content[data-reserve],
 
 .business-subchannel-card .business-channel-table th.business-channel-th-action {
 
-    margin-top: 0 !important;
+    margin-top: 0;
 
     padding: 12px 56px 6px 12px !important;
 
@@ -553,7 +553,7 @@ main.conversation-content[data-reserve],
 .business-subchannel-card .business-channel-table td.business-channel-td-action + td.business-channel-td-stage,
 .business-subchannel-card .business-channel-table tr + tr > td.business-channel-td-stage {
 
-    padding-top: 12px !important;
+    padding-top: 12px;
 
 }
 
@@ -693,7 +693,7 @@ main.conversation-content[data-reserve],
 
 .business-subchannel-card .business-channel-table {
 
-    gap: 0 !important;
+    gap: 0;
 
 }
 
@@ -708,7 +708,7 @@ main.conversation-content[data-reserve],
 .business-subchannel-card .business-channel-table td.business-channel-td-action + td.business-channel-td-stage,
 .business-subchannel-card .business-channel-table tr + tr > td.business-channel-td-stage {
 
-    margin-top: 0 !important;
+    margin-top: 0;
 
 }
 
@@ -725,9 +725,9 @@ main.conversation-content[data-reserve],
 
     grid-column: 1 / -1;
 
-    margin: 0 -12px -12px !important;
+    margin: 0 -12px -12px;
 
-    max-width: none !important;
+    max-width: none;
 
     width: auto;
 
@@ -952,7 +952,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     margin: -44px 0 44px !important;
 
-    padding: 0 12px 0 0 !important;
+    padding: 0 12px 0 0;
 
     display: flex;
 
@@ -960,9 +960,9 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     align-items: flex-start;
 
-    background: none !important;
+    background: none;
 
-    border: 0 !important;
+    border: 0;
 
     position: relative;
 
@@ -981,7 +981,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 /* The Expenses: a band of the stages' tint at the card's foot, edge to edge, over the cell's own padding. */
 .business-subchannel-card .business-channel-td-name {
 
-    background: none !important;
+    background: none;
 
 }
 
@@ -1062,7 +1062,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 .business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resource-row {
 
-    margin-right: -44px !important;
+    margin-right: -44px;
 
 }
 

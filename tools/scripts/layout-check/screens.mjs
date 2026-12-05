@@ -1,7 +1,7 @@
 /*
     THE SCREEN COMPARISON (Research 20, step 1; owner, 2026-12-03: "Already you pass every time more than 2000 tests!"): every element the app draws, on
     every page, dialog and floating card, the dialogs one level down (since 2026-12-05: the Strategy Roadmap and Themes, the Relationship offerings, the
-    Journey Stage tables), the Landing page, the Notes panel, the Workbook and the Settings, taken by style-snapshot.mjs from main and from
+    Journey Stage tables, each channel's first subchannel card), the Landing page, the Notes panel, the Workbook and the Settings, taken by style-snapshot.mjs from main and from
     the change, at the three screen sizes, and compared. Every place whose look changed is listed by screen size, so a change that reaches a place it was
     not aimed at (a phone fix that moves the laptop, a band fix that breaks the Notes header) is seen before the owner sees it.
 

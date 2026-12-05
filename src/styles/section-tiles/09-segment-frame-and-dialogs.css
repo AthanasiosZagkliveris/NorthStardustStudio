@@ -966,7 +966,7 @@
 
 .business-subchannel-card .business-channel-table {
 
-    display: flex !important;
+    display: flex;
     flex-direction: column;
 
     width: 100%;
@@ -980,7 +980,7 @@
 .business-subchannel-card .business-channel-table > thead > tr,
 .business-subchannel-card .business-channel-table > tbody > tr {
 
-    display: contents !important;
+    display: contents;
 
 }
 
@@ -995,7 +995,7 @@
 
     display: block;
 
-    width: auto !important;
+    width: auto;
 
     border: 0;
 
@@ -1132,7 +1132,7 @@
     .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
     .strategy-period-themes .section-tiles {
 
-        grid-template-columns: repeat(2, var(--section-tile-size)) !important;
+        grid-template-columns: repeat(2, var(--section-tile-size));
 
     }
 

@@ -102,7 +102,7 @@ label:has(> input[type="checkbox"]) {
 /* THE CHANNEL CARD'S VERTICAL RHYTHM: the head stands 12px over the Offerings (the grid's gap; the section has no tint, so no padding of its own on top), its label 6px over the first tick box, the tick boxes 12px apart, 12px under the last; every tinted band has 12px over and under what it holds. */
 .business-subchannel-card .business-channel-table th.business-channel-th-offerings {
 
-    margin: 0 0 6px !important;
+    margin: 0 0 6px;
 
 }
 
@@ -114,7 +114,7 @@ label:has(> input[type="checkbox"]) {
 
 .business-subchannel-card .business-channel-td-offerings .business-foundation-tick {
 
-    margin: 0 0 12px !important;
+    margin: 0 0 12px;
 
 }
 
@@ -126,13 +126,13 @@ label:has(> input[type="checkbox"]) {
 
 .business-subchannel-card .business-channel-table td.business-channel-td-stage {
 
-    padding-bottom: 12px !important;
+    padding-bottom: 12px;
 
 }
 
 .business-subchannel-card .business-channel-table td.business-channel-td-action {
 
-    padding-bottom: 0 !important;
+    padding-bottom: 0;
 
 }
 
@@ -161,21 +161,21 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 .business-subchannel-card .business-channel-expenses .business-channel-resources > * {
 
-    margin-top: 0 !important;
+    margin-top: 0;
 
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
 
 }
 
 .business-subchannel-card .business-channel-expenses .business-channel-resources > .business-channel-resources-head {
 
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
 
 }
 
 .business-subchannel-card .business-channel-expenses .business-channel-resource-row {
 
-    margin-right: -44px !important;
+    margin-right: -44px;
 
 }
 
@@ -193,7 +193,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 .business-subchannel-card .business-channel-table td.business-channel-td-action + td.business-channel-td-stage,
 .business-subchannel-card .business-channel-table tr + tr > td.business-channel-td-stage {
 
-    border-top: 0 !important;
+    border-top: 0;
 
     background-image: linear-gradient(var(--part-line), var(--part-line));
 
@@ -206,9 +206,9 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     padding-bottom: 12px !important;
 
-    background-size: 100% 1px !important;
+    background-size: 100% 1px;
 
-    background-position: 0 100% !important;
+    background-position: 0 100%;
 
 }
 
@@ -221,9 +221,9 @@ label:has(> input[type="checkbox"]) > :not(input) {
 .business-subchannel-card .business-channel-table td.business-channel-td-action + td.business-channel-td-stage,
 .business-subchannel-card .business-channel-table tr + tr > td.business-channel-td-stage {
 
-    background-size: 100% 1px !important;
+    background-size: 100% 1px;
 
-    background-position: 0 0 !important;
+    background-position: 0 0;
 
 }
 
@@ -235,9 +235,9 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 .business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resources-head {
 
-    margin: 0 -56px 0 -12px !important;
+    margin: 0 -56px 0 -12px;
 
-    padding: 0 12px 12px !important;
+    padding: 0 12px 12px;
 
     border-bottom: 1px solid var(--part-line) !important;
 
@@ -271,9 +271,9 @@ label:has(> input[type="checkbox"]) > :not(input) {
 /* Under the Expenses label, a divider only where there is something under it. */
 .business-subchannel-card .business-channel-resources-head:last-child {
 
-    border-bottom: 0 !important;
+    border-bottom: 0;
 
-    padding-bottom: 0 !important;
+    padding-bottom: 0;
 
 }
 
@@ -286,9 +286,9 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 .business-subchannel-card .business-channel-resources-head:not(:has(~ .business-channel-resource-row, ~ .business-channel-resources-shared)) {
 
-    border-bottom: 0 !important;
+    border-bottom: 0;
 
-    padding-bottom: 0 !important;
+    padding-bottom: 0;
 
 }
 
@@ -351,7 +351,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 /* The expense's x is centred on its name cell. */
 .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource-x {
 
-    margin-top: 22px !important;
+    margin-top: 22px;
 
 }
 
@@ -360,7 +360,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     padding-left: 0 !important;
 
-    line-height: 32px !important;
+    line-height: 32px;
 
 }
 
@@ -472,7 +472,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     border-color: var(--line-primary) !important;
 
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 
 }
 
@@ -563,7 +563,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     outline: 2px solid var(--line-primary) !important;
 
-    outline-offset: -2px !important;
+    outline-offset: -2px;
 
 }
 
