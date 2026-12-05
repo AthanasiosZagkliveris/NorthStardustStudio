@@ -253,6 +253,17 @@ async function shootDeep(page, exampleName) {
             await reopen();
             if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
             await grab("Relationship > " + id);
+            // (Its relationship types' cards, opened from the dialog's links.)
+            const typeLinks = await page.locator(".section-tile-overlay .section-tile-link").count();
+            for (let l = 0; l < Math.min(typeLinks, 3); l++) {
+                await page.locator(".section-tile-overlay .section-tile-link").nth(l).evaluate(node => node.click()).catch(() => {});
+                await page.waitForTimeout(600);
+                await page.mouse.move(1, 1);
+                if (await page.locator(".floating-card-host .business-relationship-stage-row").count()) {
+                    await grab("Relationship > " + id + " | type " + l);
+                    await escape();
+                }
+            }
         }
         const channels = relationships.replace(":relationships", ":channels");
         const byStage = async () => {
@@ -286,6 +297,42 @@ async function shootDeep(page, exampleName) {
         }
     }
 }
+/** FIELDS IN THE NOTES (the orange outline a field linked from the Notepad carries, notepad.css): every field of the first Foundation page and of its tiles'
+    dialogs linked from one note, the page and each dialog taken again; the light page. */
+async function shootNoted(page, exampleName) {
+    const [system, names] = PAGES[0];
+    if (!(await openPage(page, base, system, names[0]))) return;
+    await page.waitForTimeout(1200);
+    const tiles = await page.locator("button.section-tile[data-tile]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-tile")));
+    const keys = new Set(await page.evaluate(() => [...document.querySelectorAll("[data-field-key]")].map(e => e.dataset.fieldKey)));
+    for (const id of tiles) {
+        await page.locator("button.section-tile[data-tile='" + id + "']").evaluate(node => node.click());
+        await page.waitForTimeout(450);
+        (await page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay [data-field-key]")].map(e => e.dataset.fieldKey))).forEach(key => keys.add(key));
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(300);
+    }
+    // (The Organization the example opens: the one its first page was drawn for.)
+    const organizationId = await page.evaluate(() => Object.keys(localStorage).map(key => /^northstardust-intro-seen-(.+)-\d+$/.exec(key)?.[1]).find(Boolean) ?? "");
+    await page.evaluate(([org, list]) => localStorage.setItem("northstardust-notepad-default", JSON.stringify({ version: 1, notes: [{ id: "note-snapshot", organizationId: org, text: "Snapshot", createdAt: 0,
+        links: list.map(key => ({ organizationId: org, kind: "field", systemNumber: Number(key.split(".")[0]) || 1, key, label: key, place: key })) }] })), [organizationId, [...keys]]);
+    await openPage(page, base, system, names[0]);
+    await page.waitForTimeout(1500);
+    await page.mouse.move(1, 1);
+    if (!(await page.locator(".is-noted").count())) {
+        console.error("\nno field drawn as noted: " + exampleName);
+        return;
+    }
+    snapshot[exampleName + " | Noted " + names[0] + " | light"] = await take(page, "body");
+    for (const id of tiles) {
+        await page.locator("button.section-tile[data-tile='" + id + "']").evaluate(node => node.click());
+        await page.waitForTimeout(600);
+        await page.mouse.move(1, 1);
+        if (await page.locator(".section-tile-overlay").count()) snapshot[exampleName + " | Noted " + names[0] + " | tile " + id + " | light"] = await take(page, ".section-tile-overlay");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(300);
+    }
+}
 // THE JOBS: every Foundation page (three reading modes, its tiles' dialogs and floating cards), then every page of every other System (the light page), for
 // both examples; checked side by side (SNAPSHOT_WORKERS, 4 by default), each in a page of its own with its example seeded afresh.
 const foundationOnly = process.argv.includes("--foundation");
@@ -294,6 +341,7 @@ const deepOnly = process.argv.includes("--deep");
 const jobs = [];
 for (const example of EXAMPLES.slice(0, 2).filter(entry => !EXAMPLE_FILTER || EXAMPLE_FILTER.some(text => entry.name.includes(text)))) {
     jobs.push({ example, deep: true });
+    jobs.push({ example, noted: true });
     if (deepOnly) continue;
     for (const [system, names] of PAGES) {
         for (const pageName of names) {
@@ -318,6 +366,11 @@ const worker = async () => {
         job.tries = (job.tries ?? 0) + 1;
         try {
             await seedExample(page, base, readFileSync(job.example.file, "utf8"));
+            if (job.noted) {
+                await shootNoted(page, job.example.name);
+                process.stdout.write(".");
+                continue;
+            }
             if (job.deep) {
                 await shootDeep(page, job.example.name);
                 process.stdout.write(".");

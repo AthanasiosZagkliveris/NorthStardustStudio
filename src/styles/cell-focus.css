@@ -20,7 +20,7 @@
 .numbered-list:focus-within:not(:has(:disabled)) {
     outline: none;
     border-color: var(--line-primary) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow-color) var(--focus-ring-mix), transparent);
 }
 
 /* What is inside a box that draws the ring draws no edge and no outline: a date or colour cell's text keeps its recess, a list's line has none. */
