@@ -341,7 +341,7 @@ html.notepad-picking [data-pick-hover] {
 
 /* On the tint, a placeholder takes the muted text ink, so it keeps
    4.5:1 in every theme. */
-.is-noted.is-noted.is-noted::placeholder {
+.is-noted::placeholder {
 
     color: var(--text-muted);
 

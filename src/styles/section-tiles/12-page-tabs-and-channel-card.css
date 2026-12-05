@@ -509,7 +509,7 @@ main.conversation-content[data-reserve],
 
     box-sizing: border-box;
 
-    padding: 12px 56px 12px 12px !important;
+    padding: 12px 56px 12px 12px;
 
     border-radius: var(--radius-lg) !important;
 
@@ -545,7 +545,7 @@ main.conversation-content[data-reserve],
 
 .business-subchannel-card .business-channel-table td.business-channel-td-action {
 
-    padding: 0 56px 12px 12px !important;
+    padding: 0 56px 12px 12px;
 
 }
 
@@ -1054,7 +1054,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 /* (A cell's old rule gives everything inside the last cell no left margin; the Expenses' band and its rows need theirs.) */
 .business-subchannel-card .business-channel-td-name .business-channel-name > .business-channel-expenses {
 
-    margin: 12px -56px -24px -12px !important;
+    margin: 12px -56px -24px -12px;
 
     width: auto;
 

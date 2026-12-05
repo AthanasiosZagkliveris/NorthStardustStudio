@@ -1964,7 +1964,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
 
         grid-column: 1 !important;
-        grid-row: auto !important;
+        grid-row: auto;
 
     }
 
