@@ -1864,9 +1864,9 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root .floating-card-host .floating-card-body > *,
-    :root .floating-card-host .floating-card-body .business-foundation-card,
-    :root .floating-card-host .floating-card-body .legal-entity-card {
+    .floating-card-host .floating-card-body > *,
+    .floating-card-host .floating-card-body .business-foundation-card,
+    .floating-card-host .floating-card-body .legal-entity-card {
 
         border-color: transparent !important;
         border-radius: 0 !important;
@@ -2130,7 +2130,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .floating-card-host .business-foundation-field.business-foundation-field.business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) > .date-cell {
+    .floating-card-host .business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell) > .date-cell {
 
         grid-column: 2 !important;
         grid-row: 1 !important;

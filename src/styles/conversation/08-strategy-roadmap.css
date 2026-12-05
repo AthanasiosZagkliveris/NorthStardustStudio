@@ -1275,9 +1275,9 @@
    the whole screen -- its top along the screen's right edge -- so the timeline reads across the long side; turn the phone and it reads level.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root:root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
+    :root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
 
-        width: 100% !important;
+        width: 100%;
         max-width: none;
         min-height: 100% !important;
 
@@ -1316,7 +1316,7 @@
        with the card. checkRoadmapSideways (phone-rhythm.mjs).) */
     :root:root .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
 
-        width: 100% !important;
+        width: 100%;
         max-width: none;
 
         margin-inline: 0;

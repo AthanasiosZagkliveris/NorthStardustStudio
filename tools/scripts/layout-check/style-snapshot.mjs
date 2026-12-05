@@ -196,7 +196,7 @@ async function shootApp(page, exampleName) {
     }
 }
 /** THE DIALOGS ONE LEVEL DOWN (Research 20, step 3: rules only these draw went untested): the Strategic Period's Roadmap and each Theme, each Segment's
-    Relationship offerings, and its Channels & Journey by Journey Stage with each stage's table; the light page. */
+    Relationship offerings, its Channels & Journey by Journey Stage with each stage's table, and each channel's first subchannel card; the light page. */
 async function shootDeep(page, exampleName) {
     const click = async selector => {
         const target = page.locator(selector).first();
@@ -268,6 +268,21 @@ async function shootDeep(page, exampleName) {
             await grab("Stage > " + id);
             await escape();
             if (!(await page.locator(".section-tile-overlay").count())) await byStage();
+        }
+        // Each channel's first subchannel card, from the dialog by channel.
+        await open("Business System", "Foundation & Engagement");
+        const byChannel = () => click("button.section-tile[data-tile='" + channels + "']");
+        await byChannel();
+        for (const id of await nested()) {
+            // (The page opened afresh for each: a card's Escape leaves its channel's own dialog open.)
+            await open("Business System", "Foundation & Engagement");
+            await byChannel();
+            const link = page.locator(".section-tile-overlay .section-tile-slot:has(button.section-tile[data-tile='" + id + "']) .section-tile-link").first();
+            if (!(await link.count())) continue;
+            await link.evaluate(node => node.click());
+            await page.waitForTimeout(600);
+            await page.mouse.move(1, 1);
+            if (await page.locator(".business-subchannel-card").count()) await grab("Subchannel card > " + id);
         }
     }
 }

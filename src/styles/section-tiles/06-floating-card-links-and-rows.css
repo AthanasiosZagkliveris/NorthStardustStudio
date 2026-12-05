@@ -98,7 +98,7 @@
 /* The Inventory tile, the first of the row, grows outwards: upwards and to the left, about its bottom-right corner. */
 .section-tiles-completed .section-tile-slot:first-child {
 
-    transform-origin: 100% 100% !important;
+    transform-origin: 100% 100%;
 
 }
 

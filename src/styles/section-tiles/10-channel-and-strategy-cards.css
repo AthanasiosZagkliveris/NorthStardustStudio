@@ -110,7 +110,7 @@
 .business-subchannel-card .business-channel-td-name > * ,
 .business-subchannel-card .business-channel-td-name .business-channel-name > * {
 
-    margin-left: 0 !important;
+    margin-left: 0;
     padding-left: 0;
 
     width: 100%;
@@ -170,7 +170,7 @@
 
 .business-subchannel-card .business-channel-td-name .business-channel-name {
 
-    display: block !important;
+    display: block;
 
 }
 
@@ -187,7 +187,7 @@
 
     gap: var(--gap-8);
 
-    grid-column: 1 / -1 !important;
+    grid-column: 1 / -1;
 
 }
 
@@ -328,7 +328,7 @@ table.business-relationship-table {
 /* THE CHANNEL CARD, fourth pass: its content uses the card's whole width; one frame for each section, the subsections told apart by a tint, not by lines; every label one size and style; Links beside its label. */
 .business-subchannel-card > .business-channel-table-wrap {
 
-    grid-column: 1 / -1 !important;
+    grid-column: 1 / -1;
 
 }
 
@@ -372,9 +372,9 @@ table.business-relationship-table {
 /* (Only the extra frame around the list goes; the actions' own cells keep their ground.) */
 .business-subchannel-card .business-channel-td-action > * {
 
-    border: 0 !important;
+    border: 0;
 
-    box-shadow: none !important;
+    box-shadow: none;
 
 }
 
