@@ -43,6 +43,18 @@
 
 }
 
+/* The card's first band under its title band (a Competitor's or an Offering's Type) holds its field 12px under the band, as every field under a title band (docs/ai/09-layout-rules.md, round 16). */
+/* (A wider screen's: a phone's caption stands above the card, its first band already 12px under it.) */
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head + .business-card-first-band {
+
+        padding-top: var(--space-field);
+
+    }
+
+}
+
 .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head > .strategy-box-number {
 
     grid-column: 1;

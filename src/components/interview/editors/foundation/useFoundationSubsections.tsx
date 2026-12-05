@@ -186,8 +186,10 @@ export function useFoundationSubsections(earlier: Earlier) {
                 actions={actions}
                 disabled={disabled}
                 summary={summary}
-                headRow={headRow}
             >
+                {/* (THE TYPE IS THE CARD'S FIRST BAND, not a row of its head (owner, 2026-12-05: "Make them all to follow the rules"): the head holds the number,
+                    the name and the x, as every floating card's; the Type is a question band under the title band, its label in the card's label column.) */}
+                {headRow && <div className="legal-entity-org-section business-card-first-band">{headRow}</div>}
                 {children}
             </BusinessCard>
         );
