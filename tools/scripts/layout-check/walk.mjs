@@ -59,16 +59,23 @@ async function foundationPages(page, base) {
     return out;
 }
 
-export async function walkRules(browser, base, example, { sizes = sizesUsed(), pages: pageFilter, slow = 1 } = {}) {
+export async function walkRules(browser, base, example, { sizes = sizesUsed(), pages: pageFilter, slow = 1, only = null, inject = null } = {}) {
     const failures = [];
     for (const sizeName of sizes.filter(name => SIZES[name])) {
         const size = SIZES[sizeName];
-        const rowsOf = on => RULES.filter(row => row.on === on && row.sizes.includes(sizeName));
+        const rowsOf = on => RULES.filter(row => row.on === on && row.sizes.includes(sizeName) && (!only || only.includes(row.id)));
         const pageRows = [...rowsOf("page"), ...rowsOf("set")];
         const layerRows = rowsOf("layer");
         const placeRows = rowsOf("place");
         const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.touch ? { isMobile: true, hasTouch: true } : {}) });
         await context.addInitScript(agreed);
+        // (A fault put in on purpose (prove.mjs): its style sheet, last in the page, on every page the walk opens.)
+        if (inject) {
+            await context.addInitScript(css => {
+                const add = () => { const style = document.createElement("style"); style.dataset.prove = ""; style.textContent = css; document.head.append(style); };
+                document.head ? add() : document.addEventListener("DOMContentLoaded", add);
+            }, inject);
+        }
         const page = await context.newPage();
         const waitOnce = page.waitForTimeout.bind(page);
         page.waitForTimeout = async milliseconds => {
@@ -204,7 +211,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const pages = process.env.CHECK_PAGES?.split(",").map(entry => entry.trim()).filter(Boolean);
     const failures = [];
     for (const example of EXAMPLES.filter(entry => !entry.pages && wanted.some(word => entry.name.includes(word)))) {
-        const found = await walkRules(browser, base, readFileSync(example.file, "utf8"), { ...(sizes ? { sizes } : {}), pages, slow: Number(process.env.CHECK_SLOW ?? 1) });
+        const only = process.env.CHECK_RULES?.split(",").map(entry => entry.trim()).filter(Boolean) ?? null;
+        const found = await walkRules(browser, base, readFileSync(example.file, "utf8"), { ...(sizes ? { sizes } : {}), pages, slow: Number(process.env.CHECK_SLOW ?? 1), only });
         failures.push(...found.map(failure => ({ example: example.name, ...failure })));
     }
     await browser.close();
