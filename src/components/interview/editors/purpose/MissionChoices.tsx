@@ -7,6 +7,7 @@ import {
     asMissionGains, asMissionOffers, asMissionServes, missionDraft, missionGainOptions, missionOfferOptions, missionServeOptions
 } from "../../../../framework/engine/choices/MissionChoices.ts";
 import { useAutoDraft } from "../../fields/useAutoDraft.ts";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 /**
  * THE MISSION'S THREE CHOICES, PB10 TO PB12, ABOVE ITS TEXT (Questions 9, section 8; the owner's approval of 2026-11-20 22:08 UTC+2, "All, Values A"): who the
@@ -32,7 +33,7 @@ export default function MissionChoices({ value, onChange, foundation, disabled =
         return null;
     }
     const question = (label: string, info: string[], max: number, options: { id: string; label: string }[], chosen: string[], key: string, band: boolean) => (
-        <div className={"legal-entity-org-section" + (band ? " legal-entity-org-band" : "")}>
+        <FieldBand tint={band}>
             <FieldRow pair fullList label={label} info={info} labelNote={<span className="business-foundation-tick-note">{max + " max"}</span>}>
                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>
                     <BusinessTicks
@@ -45,7 +46,7 @@ export default function MissionChoices({ value, onChange, foundation, disabled =
                     />
                 </div>
             </FieldRow>
-        </div>
+        </FieldBand>
     );
     // (The bands alternate, the last one tinted as the Vision's last one is, so the Mission's text stands a band's gap under it in both columns.)
     return (

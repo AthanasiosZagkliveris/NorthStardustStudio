@@ -1,3 +1,4 @@
+import FieldBand from "../../tiles/FieldBand.tsx";
 import type { ReactNode } from "react";
 
 import FieldRow from "../../fields/FieldRow.tsx";
@@ -40,7 +41,7 @@ export default function AmbassadorChoices({ part, value, onChange, context, stag
     const shown = ambassadorShown(asAmbassadorChoices(value), context);
     const set = (key: string, next: unknown) => onChange({ ...value, ambassador: { ...raw, [key]: next } });
     const band = (content: ReactNode, at: number, key: string) => (
-        <div key={key} className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")}>{content}</div>
+        <FieldBand key={key} tint={at % 2 === 1}>{content}</FieldBand>
     );
     const ticks = (label: string, options: readonly { id: string; label: string; info?: string[] }[], chosen: readonly string[], max: number, save: (next: string[]) => void) => (
         <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>

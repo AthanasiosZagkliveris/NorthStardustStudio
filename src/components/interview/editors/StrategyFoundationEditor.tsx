@@ -1,3 +1,4 @@
+import FieldBand from "../tiles/FieldBand.tsx";
 import { CSSProperties, Fragment, ReactNode, useEffect, useRef } from "react";
 import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 
@@ -197,7 +198,7 @@ export default function StrategyFoundationEditor({
     const saveEffects = (ticked: readonly string[], ratings: Readonly<Record<string, number>>) => update({ changeEffects: Object.fromEntries(ticked.map(id => [id, ratings[id] ?? 0])) });
     const compassShown = choices ? compassChoicesShown(foundation, swotShown, choices) : undefined;
     const draft = choices && compassShown ? compassDraft(isRangeSet(foundation.period) ? formatRangeAbbrev(foundation.period) : "", compassShown, choices) : "";
-    const band = (content: ReactNode, at: number) => <div key={at} className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")}>{content}</div>;
+    const band = (content: ReactNode, at: number) => <FieldBand key={at} tint={at % 2 === 1}>{content}</FieldBand>;
 
     /* The answer as it is now, for a Theme left blank and taken away later. */
     const latest = useRef({ foundation, onChange });

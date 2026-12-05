@@ -63,7 +63,7 @@ function measureLayer() {
         }
     }
     // (A band: a block from side to side of the layer with a ground of its own or a line over it; the layer's title row is its head, not a band.)
-    const isTitle = node => node.matches("[data-top-title], [data-part], .section-tile-dialog-name") || !!node.querySelector(":scope > [data-top-title], :scope > * > [data-top-title]") || node.matches(":has([data-top-title])") && node.getBoundingClientRect().top <= L.top + 30;
+    const isTitle = node => node.matches("[data-top-title], [data-part~=\"dialog-title\"], [data-part~=\"card-title\"], [data-part~=\"layer-title\"], .section-tile-dialog-name") || !!node.querySelector(":scope > [data-top-title], :scope > * > [data-top-title]") || node.matches(":has([data-top-title])") && node.getBoundingClientRect().top <= L.top + 30;
     const bands = [];
     for (const node of layer.querySelectorAll(".legal-entity-org-section, .band-note, .business-engagement-section-head, .business-section-band")) {
         // (A tile's own title band is the tile's, measured with the tiles.)
@@ -1597,4 +1597,51 @@ function measurePartTints() {
     return found;
 }
 
-export { measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * THE FIELD BAND HAS ONE OWNER (owner, 2026-12-05: "define the parts from the existing tiles, dialogs and floating cards, each kind owned by one component"):
+ * every row of a layer's band run -- a `.legal-entity-org-section` that is not a Section band or a box's title, or anything else painted from side to side in a
+ * field or part step of its card's ink -- is drawn by `FieldBand` (`data-part="field-band"`). A look-alike built by hand fails, by what it looks like, not by
+ * its class. The Notes (`OptionalNote`, `data-part="note"`) are the run's next band (AI 9 s8) and own their band.
+ */
+function measureFieldBandOwner() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const RULE = "every field band in a layer is drawn by FieldBand";
+    const root = getComputedStyle(document.documentElement);
+    const step = name => root.getPropertyValue("--tint-step-" + name).trim();
+    const resolve = (place, expression) => {
+        const probe = document.createElement("i");
+        probe.style.cssText = "position:absolute;width:0;height:0;background:" + expression;
+        place.appendChild(probe);
+        const colour = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return colour;
+    };
+    const ink = "var(--card-band-ink, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)))";
+    const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child, .business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child)";
+    const NOT_A_FIELD = ".section-band, .section-band-stacked, .business-section-band, [data-part~=\"dialog-title\"], [data-part~=\"card-title\"], [data-part~=\"layer-title\"], " + BOX;
+    const L = layer.getBoundingClientRect();
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.innerText ?? "").trim().split("\n")[0].slice(0, 28) + "\"";
+    const found = [];
+    for (const node of layer.querySelectorAll("*")) {
+        if (!shown(node) || node.matches(NOT_A_FIELD) || node.closest(".section-tile, button, .option-picker-list, .app-tooltip, .info-note-panel")) {
+            continue;
+        }
+        const box = node.getBoundingClientRect();
+        if (box.width < L.width - 40 || box.height < 8) {
+            continue;
+        }
+        const colour = getComputedStyle(node).backgroundColor;
+        const looks = node.matches(".legal-entity-org-section") || [step("field"), step("part")].some(strength => colour === resolve(node, "color-mix(in srgb, " + ink + " " + strength + ", transparent)"));
+        if (!looks || node.matches('[data-part~="field-band"], [data-part~="note"]') || node.parentElement?.closest('[data-part~="field-band"], [data-part~="note"]')) {
+            continue;
+        }
+        found.push({ rule: RULE, detail: name(node) });
+    }
+    return found;
+}
+
+export { measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

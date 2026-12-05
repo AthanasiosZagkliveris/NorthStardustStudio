@@ -34,6 +34,7 @@ import { OrganizationService } from "../../services/OrganizationService.ts";
 import { foundationCompleted } from "../../services/ProgressService.ts";
 import { isExampleOrganization } from "../../services/ExampleOrganizations.ts";
 import { ThemeService } from "../../services/ThemeService.ts";
+import FieldBand from "../interview/tiles/FieldBand.tsx";
 
 /*
     THE BETA QUESTIONNAIRE'S POP-UPS (Research 8, section 2; version 2). Each part is one long card under the app's header, which it never covers: the beginning
@@ -251,16 +252,16 @@ function BetaPopup({ part, onClose }: { part: BetaPart; onClose: () => void }) {
             at = 0;
         }
         bands.push(
-            <div key={question.code} className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")} data-beta-code={question.code}>
+            <FieldBand key={question.code} tint={at % 2 === 1} data-beta-code={question.code}>
                 <Question question={question} record={record} currency={currency} />
-            </div>
+            </FieldBand>
         );
         at += 1;
     }
     bands.push(
-        <div key="notes" className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")}>
+        <FieldBand key="notes" tint={at % 2 === 1}>
             <OptionalNote label="Notes" value={record.notes[part] ?? ""} onChange={text => BetaQuestionnaireService.notes(part, text)} />
-        </div>
+        </FieldBand>
     );
 
     return (

@@ -30,6 +30,7 @@ import DateCellInput from "../../fields/DateCellInput.tsx";
 import { todayIsoDate } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { AUDIENCE_SCALES, BUYER_CATEGORIES, BUYER_USER_RELATIONS, FIRST_VERSION_CUSTOMER_TYPES, INFO, LIFE_STAGES, PURPOSES, RELATIONS_NOT_OFFERED, USER_LIFE_STAGES, choiceLimit, stageLimitLine, withStageLine, LEGAL_FORM_OTHER, activitiesInfo, formationIssues, MAX_OTHER_NUMBER_LENGTH, OTHER_OPTION, TOTAL_OWNERSHIP_HELP, savedOther, shownOther } from "./shared.tsx";
 import type { useLegalState } from "./useLegalState.tsx";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useLegalState>;
 
@@ -264,7 +265,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     // A double rule stands between one group and the next in a column. (Before any relationship is chosen the business's scale stands frozen under the first question.)
     type AudienceSet = (typeof audienceSets)[number];
     const audienceQuestion = (set: AudienceSet, column: "left" | "right") => (
-        <div key={set.group} className={"legal-entity-org-section legal-entity-org-audience" + band(column)}>
+        <FieldBand key={set.group} className="legal-entity-org-audience" tint={band(column) !== ""}>
         {choice(
             set.label,
             set.group,
@@ -275,10 +276,10 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             set.info,
             { answered: modelChosen, hint: "Choose a seller and buyer relationship first." }
         )}
-        </div>
+        </FieldBand>
     );
     const categoryQuestion = (set: AudienceSet, column: "left" | "right") => (
-        <div key={set.group + "-category"} className={"legal-entity-org-section legal-entity-org-audience" + band(column)}>
+        <FieldBand key={set.group + "-category"} className="legal-entity-org-audience" tint={band(column) !== ""}>
         {choice(
             "Buyer's category" + suffix(set.model),
             "legal-entity-buyer-category-" + set.model,
@@ -297,10 +298,10 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             },
             INFO.buyerCategory
         )}
-        </div>
+        </FieldBand>
     );
     const relationQuestion = (set: AudienceSet, column: "left" | "right") => (
-        <div key={set.group + "-relation"} className={"legal-entity-org-section legal-entity-org-audience legal-entity-org-enduser" + band(column)}>
+        <FieldBand key={set.group + "-relation"} className="legal-entity-org-audience legal-entity-org-enduser" tint={band(column) !== ""}>
         {choice(
             "Buyer & End User relationship" + suffix(set.model),
             "legal-entity-enduser-relation-" + set.model,
@@ -314,11 +315,11 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             },
             INFO.buyerUserRelation
         )}
-        </div>
+        </FieldBand>
     );
     const userStages = USER_LIFE_STAGES.filter(option => userStageFits(entity.organisation.endUser, option.id, entity.organisation.audience));
     const userStageQuestion = (column: "left" | "right") => (
-        <div key="legal-entity-enduser-life" className={"legal-entity-org-section legal-entity-org-audience legal-entity-org-enduser" + band(column)}>
+        <FieldBand key="legal-entity-enduser-life" className="legal-entity-org-audience legal-entity-org-enduser" tint={band(column) !== ""}>
         {choice(
             "End User's Life-Stage",
             "legal-entity-enduser-life",
@@ -328,7 +329,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             (next) => updateOrganisation({ endUser: [...entity.organisation.endUser.filter(id => !idsOf(USER_LIFE_STAGES).includes(id)), ...next] }),
             INFO.userLifeStage
         )}
-        </div>
+        </FieldBand>
     );
     /** One relationship's questions, in their order: its audience, its buyer's category and, for a Proxy or Dual-Intent buyer, the buyer and user relationship and (consumer) the user's life stage. */
     const groupOf = (set: AudienceSet, column: "left" | "right") => (
@@ -349,7 +350,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     // (The left column's groups: the consumer's with both; else the one relationship's -- or, before any is chosen, the business's frozen scale.)
     const leftSets = both ? [consumerSet] : audienceSets.filter(set => audienceShown(set, models));
     const relationshipQuestion = (
-        <div className={"legal-entity-org-section legal-entity-org-customer" + band("left")}>
+        <FieldBand  className="legal-entity-org-customer" tint={band("left") !== ""}>
         {choice(
             "Seller & Buyer Relationship",
             "legal-entity-customer-type",
@@ -365,12 +366,12 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             }),
             INFO.customerType
         )}
-        </div>
+        </FieldBand>
     );
     const leftColumn = leftSets.flatMap(set => [doubleRule("rule-" + set.model), groupOf(set, "left")]);
     const rightGroup = both ? [groupOf(businessSet, "right"), doubleRule("rule-purpose")] : [];
     const purposeQuestion = (
-        <div className={"legal-entity-org-section legal-entity-org-outcome" + band("right")}>
+        <FieldBand  className="legal-entity-org-outcome" tint={band("right") !== ""}>
         {choice(
             "Purpose",
             "legal-entity-purpose",
@@ -380,7 +381,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             (next) => updateOrganisation({ purpose: next }),
             INFO.purpose
         )}
-        </div>
+        </FieldBand>
     );
     const audience = (
         <div className={"legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience" + (both ? " legal-entity-audience-both" : "")}>
@@ -422,7 +423,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             {/* ---- Information ---- */}
             <div className="legal-entity-field">
 
-                <div className="legal-entity-org-section legal-entity-org-name">
+                <FieldBand className="legal-entity-org-name">
                 {labelled(
                     "Organisation Name",
                     textControl(
@@ -432,9 +433,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                         "The legal name of the organisation"
                     )
                 )}
-                </div>
+                </FieldBand>
 
-                <div className="legal-entity-org-section legal-entity-org-country legal-entity-org-band">
+                <FieldBand tint className="legal-entity-org-country">
                 {/* The country first: it decides the registry, the tax, the
                     legal forms and the classification of the activities. */}
                 {labelled(
@@ -508,9 +509,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     true
                 )}
                 </FrozenUntil>
-                </div>
+                </FieldBand>
 
-                <div className="legal-entity-org-section legal-entity-org-address">
+                <FieldBand className="legal-entity-org-address">
                 <FrozenUntil answered={placeChosen} hint={placeHint}>
 
                 {/* THE WHOLE ADDRESS, ONE BOX: free text, as many lines as it
@@ -531,13 +532,13 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     false
                 )}
                 </FrozenUntil>
-                </div>
+                </FieldBand>
             </div>
 
             {/* ---- Questions ---- */}
             <div className="legal-entity-field legal-entity-questions">
 
-                <div className="legal-entity-org-section legal-entity-org-form">
+                <FieldBand className="legal-entity-org-form">
                 {/* What it is legally: the Legal Form (its note, and its
                     name when Other), frozen until a country is
                     chosen. The picker takes the column's width. */}
@@ -584,12 +585,12 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     )}
                 </FrozenUntil>
                 </div>
-                </div>
+                </FieldBand>
 
                 {/* The two dates of the opening, side by side: when the organization was registered (its own date, whether or not a registration number is given), and the day the business opens. */}
                 <div className="legal-entity-org-dates">
                 {registrationDateShown && (
-                <div className="legal-entity-org-section legal-entity-org-registration legal-entity-org-band">
+                <FieldBand tint className="legal-entity-org-registration">
                     {labelled(
                         "Registration Date",
                         <DateCellInput
@@ -604,9 +605,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                         undefined,
                         INFO.registrationDate
                     )}
-                </div>
+                </FieldBand>
                 )}
-                <div className="legal-entity-org-section legal-entity-org-opening">
+                <FieldBand className="legal-entity-org-opening">
                 {labelled(
                     "Opening Date",
                     <DateCellInput ariaLabel="Opening Date" value={openingDate} onChange={(iso) => onChangeOpeningDate?.(iso)} />,
@@ -614,7 +615,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     undefined,
                     INFO.openingDate
                 )}
-                </div>
+                </FieldBand>
                 </div>
 
                 {/* What cannot be: a registered company whose date has not come, and a company formed after the day the business opens. */}
@@ -623,7 +624,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                 ))}
 
                 {/* Remounted when the country changes: a change of country empties every activity. */}
-                <div className="legal-entity-org-section legal-entity-org-activities legal-entity-org-band">
+                <FieldBand tint className="legal-entity-org-activities">
                 {/* Frozen until a country is chosen: the classification the cascade follows is the country's. */}
                 <FrozenUntil answered={countryChosen} hint={waitingHint("country")}>
                 {labelled(
@@ -653,7 +654,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     ["Work that a professional body registers or licenses, such as an accountant, a solicitor, an architect, a financial adviser or a health professional.", "Your activity code answers it where you give one."]
                 )}
                 </FrozenUntil>
-                </div>
+                </FieldBand>
 
 
             </div>
@@ -673,7 +674,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
         {/* Below both columns, across the dialog: a divider line, then the Description over the whole width. */}
         <div className="business-capability-card-rule legal-entity-org-rule" role="separator" />
 
-        <div className="legal-entity-org-section legal-entity-org-description">
+        <FieldBand className="legal-entity-org-description">
         {/* The shared optional note: its tick box and the word, the box opening on ticking (as every card's Notes do). */}
         <OptionalNote
             label="Notes"
@@ -684,7 +685,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             value={description ?? entity.organisation.mainActivity}
             onChange={(next) => onDescriptionChange ? onDescriptionChange(next) : updateOrganisation({ mainActivity: next })}
         />
-        </div>
+        </FieldBand>
 
         </div>
     ))
@@ -724,7 +725,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             */}
             {/* ONE STYLE FOR EVERY CARD OF THE FOUNDATION (owner, 2026-11-09): the dialog's parts in bands, as the Organisation's fields: the capital's tick untinted, the owners' table tinted, the totals untinted. */}
             <div className="legal-entity-audience legal-entity-bands">
-            <div className="legal-entity-org-section">
+            <FieldBand>
             <div className="legal-entity-switch-row">
 
                 <TickField className="legal-entity-switch" disabled={disabled} checked={entity.capitalApplies} onChange={(event) => update({
@@ -740,9 +741,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
 
             </div>
 
-            </div>
+            </FieldBand>
             {/* (The owners' table and its "+ Add founder": the next band, tinted.) */}
-            <div className="legal-entity-org-section legal-entity-org-band legal-entity-founders-band">
+            <FieldBand tint className="legal-entity-founders-band">
             <div
                 className={
                     "legal-entity-founders" +
@@ -895,9 +896,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                 </AddButton>
             )}
 
-            </div>
+            </FieldBand>
             {/* (The totals: the next band, untinted.) */}
-            <div className="legal-entity-org-section legal-entity-founders-totals-band">
+            <FieldBand className="legal-entity-founders-totals-band">
             {/* Nothing to total where neither is asked. */}
             {(!soleFounderSettled || entity.capitalApplies) && (
                 <div className="legal-entity-totals">
@@ -977,7 +978,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
 
                 </div>
             )}
-            </div>
+            </FieldBand>
             </div>
 
         </>

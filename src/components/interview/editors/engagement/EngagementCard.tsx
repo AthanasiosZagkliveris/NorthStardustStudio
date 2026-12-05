@@ -9,6 +9,7 @@ import { BusinessCard, BusinessGroup } from "../../cards/BusinessCardFields.tsx"
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { SingleColumn } from "../foundation/shared.tsx";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 /** The card: the Offering's number and name (its name a link to the Foundation's Offering, where it is named), always open. */
 export function EngagementCard({ kind, number, name, anchor, ariaPrefix, onOpenName, headRow, actions, emptyName = "Unnamed Offering", children, headless = false, madeByApp = false }: {
@@ -126,7 +127,9 @@ export function EngagementBox({ title, info, extra, bands, anchor, sections, hea
     const bandsOf = shown.map((band, at) => (
         <Fragment key={at}>
             {headings?.[at] && at > 0 && <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />}
-            <div className={"legal-entity-org-section" + (headings?.[at] ? " business-section-band" : at % 2 === (title === undefined ? 0 : 1) ? " legal-entity-org-band" : "")} data-section={sections?.[at]}>{band}</div>
+            {headings?.[at]
+                ? <div className="legal-entity-org-section business-section-band" data-section={sections?.[at]}>{band}</div>
+                : <FieldBand tint={at % 2 === (title === undefined ? 0 : 1)} data-section={sections?.[at]}>{band}</FieldBand>}
         </Fragment>
     ));
     // (With no title, its bands stand straight in the card under its head, the first tinted, so it parts from the head as a title band would.)
@@ -137,7 +140,7 @@ export function EngagementBox({ title, info, extra, bands, anchor, sections, hea
         <div className="business-segment-box" data-anchor={anchor}>
             <div className="legal-entity-org-section">{label}</div>
             {shown.map((band, at) => (
-                <div className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")} key={at}>{band}</div>
+                <FieldBand tint={at % 2 === 1} key={at}>{band}</FieldBand>
             ))}
         </div>
     );

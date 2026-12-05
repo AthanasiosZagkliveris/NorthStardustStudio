@@ -33,6 +33,7 @@ import { effectiveOfferingAnswers } from "../../../../framework/engine/answers/E
 const PRICE_PER: Readonly<Record<string, string>> = { once: "sale", session: "session", rent: "hire", commission: "sale", project: "project", subscription: "month", retainer: "month", payg: "month", licence: "year" };
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 /** Which of the card's questions each box of its Description asks (Questions 14): K1 in Offerings, K2 to K4 in Market, K5 in Customer Acquisition, K6 and K7 in Customer Experience. */
 const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k1", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
@@ -347,8 +348,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
      */
     const band = (content: ReactNode | null, note?: ReactNode) => (
         <SingleColumn>
-            {content && <div className="legal-entity-org-section">{content}</div>}
-            {note && <div className={"legal-entity-org-section business-note-band" + (content ? " legal-entity-org-band" : "")}>{note}</div>}
+            {content && <FieldBand>{content}</FieldBand>}
+            {note && <FieldBand note tint={!!content}>{note}</FieldBand>}
         </SingleColumn>
     );
 

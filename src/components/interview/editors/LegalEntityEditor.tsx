@@ -20,6 +20,7 @@ export { formationIssues } from "./legal/shared.tsx";
 import { useLegalState } from "./legal/useLegalState.tsx";
 import { useLegalFieldsAndSections } from "./legal/useLegalFieldsAndSections.tsx";
 import { useLegalCardsAndSections } from "./legal/useLegalCardsAndSections.tsx";
+import FieldBand from "../tiles/FieldBand.tsx";
 
 /**
  * The Identity System's Legal Entity section (see
@@ -317,8 +318,8 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                                         <div className="legal-entity-body legal-entity-subview">
                                             {/* In bands (owner, 2026-11-09: one style for every card of the Foundation): the registry's numbers, then the tax's, tinted. */}
                                             <div className="legal-entity-audience legal-entity-bands">
-                                                <div className="legal-entity-org-section">{section2}</div>
-                                                <div className="legal-entity-org-section legal-entity-org-band">{section3}</div>
+                                                <FieldBand>{section2}</FieldBand>
+                                                <FieldBand tint>{section3}</FieldBand>
                                             </div>
                                             <DialogSectionBand title="Additional Legal Requirements" tiles>
                                                 <CardBoxes items={requirementBoxes} label="Legal requirements" what="Requirement" add={addOf("requirement")} autoStart={false} />

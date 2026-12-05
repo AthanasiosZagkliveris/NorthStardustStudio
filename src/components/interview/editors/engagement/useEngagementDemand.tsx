@@ -31,6 +31,7 @@ import type { useEngagementRelationships } from "./useEngagementRelationships.ts
 import { demandFieldShown, marketShareLine, NOT_READY_NOTES } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
 
@@ -683,11 +684,11 @@ export function useEngagementDemand(earlier: Earlier) {
                     </EngagementSection>
                     <EngagementSection title="Expected Sales" fold={sectionFold(offeringId + " expected", whose + " → Expected Sales")}>
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}
-                        {[cancelField, resultBlock].filter(Boolean).map((band, at) => <div key={at} className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")}>{band}</div>)}
-                        <div className={"legal-entity-org-section business-note-band" + ([cancelField, resultBlock].filter(Boolean).length % 2 === 1 ? " legal-entity-org-band" : "")}>{assumptions}</div>
+                        {[cancelField, resultBlock].filter(Boolean).map((band, at) => <FieldBand key={at} tint={at % 2 === 1}>{band}</FieldBand>)}
+                        <FieldBand note tint={[cancelField, resultBlock].filter(Boolean).length % 2 === 1}>{assumptions}</FieldBand>
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
-                        <div className="legal-entity-org-section">{channelsBringing}</div>
+                        <FieldBand>{channelsBringing}</FieldBand>
                     </EngagementSection>
                 </EngagementCard>
             );

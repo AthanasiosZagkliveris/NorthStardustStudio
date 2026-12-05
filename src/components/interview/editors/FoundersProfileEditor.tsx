@@ -1,3 +1,4 @@
+import FieldBand from "../tiles/FieldBand.tsx";
 import { BusinessCard, OptionalField } from "../cards/BusinessCardFields.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 import { CSSProperties, ReactNode, useEffect } from "react";
@@ -309,10 +310,10 @@ export default function FoundersProfileEditor({
     /** `tint`: in the founder's card in its dialog, the field is a tinted band (the bands alternate: owner, 2026-11-10). */
     function field(text: string, info: string[], control: ReactNode, wide = false, tint = false) {
         return (
-            <div className={(wide ? "legal-entity-field-wide" : "legal-entity-field") + " founder-band" + (tint ? " founder-band-tint" : "")}>
+            <FieldBand bare className={(wide ? "legal-entity-field-wide" : "legal-entity-field") + " founder-band" + (tint ? " founder-band-tint" : "")}>
                 {label(text, info)}
                 {control}
-            </div>
+            </FieldBand>
         );
     }
 

@@ -17,6 +17,7 @@ import { createBusinessCustomerSegment, segmentHue } from "../../../../framework
 import { bothPeopleAndBusinesses } from "../../../../framework/engine/businessFoundation/foundationPage.ts";
 import { segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { segmentContextFor } from "../../../../framework/engine/SegmentContext.ts";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 export function useFoundationState(props: BusinessFoundationEditorProps) {
 
@@ -326,11 +327,11 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                     <div className="business-segment-box" key={part.id}>
                         <div className={"legal-entity-org-section" + (split && !oneColumn ? " section-band" : "")}>{labelRow}</div>
                         {asked && (part.body ?? part.questions.map((question, at) => (
-                            <div className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")} key={at}>{question}</div>
+                            <FieldBand tint={at % 2 === 1} key={at}>{question}</FieldBand>
                         )))}
                         {/* The box ends with the shared Note (the tick and the word, as every card has), ticked where it holds words. */}
                         {part.note && (
-                            <div className={"legal-entity-org-section business-note-band" + (part.questions.length % 2 === 1 ? " legal-entity-org-band" : "")}>
+                            <FieldBand note tint={part.questions.length % 2 === 1}>
                                 <OptionalNote
                                     label="Notes"
                                     fieldId={part.noteId ?? part.title + " notes"}
@@ -339,7 +340,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                                     value={part.noteValue ?? current[part.id] ?? ""}
                                     onChange={(next) => part.onNote ? part.onNote(next) : onNext({ ...current, [part.id]: next })}
                                 />
-                            </div>
+                            </FieldBand>
                         )}
                     </div>
                 );

@@ -1,3 +1,4 @@
+import FieldBand from "../tiles/FieldBand.tsx";
 import { CSSProperties, DragEvent, ReactNode, useRef, useState } from "react";
 import TextBox from "../../controls/TextBox.tsx";
 import CardShell from "../cards/CardShell.tsx";
@@ -911,7 +912,7 @@ function DropZone({
 
     return (
 
-        <div className={"brand-asset-slot brand-asset-slot-" + shape}>
+        <FieldBand bare className={"brand-asset-slot brand-asset-slot-" + shape}>
 
             {!bare && (
                 <div className="brand-slot-label-row">
@@ -995,7 +996,7 @@ function DropZone({
                 <div className="brand-slot-aside">{aside}</div>
             )}
 
-        </div>
+        </FieldBand>
 
     );
 
