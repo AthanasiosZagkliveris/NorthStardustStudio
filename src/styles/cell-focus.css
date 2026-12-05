@@ -103,10 +103,11 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow-color) 18%, transparent);
 }
 
-/* IMAGE, ICON AND LOGO are image holders and have ONE layout: the label row (the label on the centre line of its x), the holder, the file's name under it, and where it has words, a Notes field. */
+/* IMAGE, ICON AND LOGO are image holders and have ONE layout: the label row, the holder, the file's name under it, and where it has words, a Notes field. The
+   label row holds only the label (the x stands beside the holder), so it is the label's own height on every screen, 12px under what is above it, as a phone's
+   (round 9) -- it kept a button's height and stood the label 26px under the field above (the layout check's row gap, once the label became a FieldLabel). */
 .brand-slot-label-row.brand-slot-label-row {
     align-items: center;
-    min-height: var(--size-box-button);
 }
 
 .brand-slot-aside > .optional-field > .optional-field-head {
