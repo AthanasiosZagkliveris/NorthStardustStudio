@@ -68,4 +68,5 @@
 @import "./capability-generator.css" layer(app);
 @import "./glossary.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./title-band.css" layer(parts); /* one part, drawn here only (2026-12-05) */
 @import "./section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */

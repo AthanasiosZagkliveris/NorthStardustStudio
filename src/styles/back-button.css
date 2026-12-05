@@ -334,11 +334,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
-        /* (The band's 24% laid on the layer's ground as one solid colour: the row stays in place while the layer scrolls under it -- round 24.) */
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
-
-        background-color: var(--title-band);
-        box-shadow: 0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
+        /* (Its band: title-band.css.) */
 
     }
 
@@ -358,14 +354,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
-        .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
-
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        background-color: var(--title-band);
-
-    }
-
     /* (A section's double rule is a line between two sections: the first section under the title band starts at once under it, with no rule of its own (the
        Funding card's pale strip and double line under its title; owner, 2026-11-30 22:16 UTC+2, round 16). Fields under the title keep their 12px (the
        Strategic Period's Start, End and Roadmap).) */
@@ -381,21 +369,8 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child {
 
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
         margin-inline: calc(-1 * var(--gap-12));
         padding: 0 var(--gap-12) var(--gap-12);
-
-        background-color: var(--title-band);
-        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
-
-    }
-
-    /* (The Completed dialog's title band in the grey of everything completed, as its ground: owner, 2026-12-01, round 17.) */
-
-        .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child {
-
-        --title-band: color-mix(in srgb, var(--text-muted) 24%, transparent);
 
     }
 
@@ -423,12 +398,8 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child, .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
 
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
         margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) calc(-1 * var(--gap-12));
         padding: var(--card-padding);
-
-        background-color: var(--title-band);
 
     }
 
@@ -477,20 +448,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
-    @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
-
-        .floating-card-body .brand-style-card:has(> .strategy-box-head:first-child) {
-
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
-
-        background-image: linear-gradient(var(--title-band), var(--title-band));
-        background-position: 0 0;
-        background-size: 100% calc(var(--card-padding) + var(--card-cell-height) + var(--space-field));
-        background-repeat: no-repeat;
-
-    }
-
-    }
 }
 
 @layer screen {
@@ -552,8 +509,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child {
         padding: 0 var(--gap-12) var(--gap-12);
-
-        box-shadow: 0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
 
     }
 
