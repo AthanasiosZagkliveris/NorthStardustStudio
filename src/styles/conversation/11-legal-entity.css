@@ -1623,6 +1623,35 @@
 
 }
 
+/* A SEGMENT DESCRIPTION'S SECTIONS ONE UNDER THE OTHER, at full width, on every screen (2026-12-05, after the owner's test of the section rule: in two columns
+   of a dialog, MARKET SIZE & INDUSTRY OUTLOOK and PURCHASING POWER & BEHAVIOUR wrapped to two lines and their bands stood 72px against 50px; the names are
+   kept as written and every band keeps one line). The second column's first box then stands under the first column's last, so it opens on the double rule. */
+.business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single){
+
+    grid-template-columns:minmax(0, 1fr);
+    row-gap:0;
+
+}
+
+.business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field:first-child{
+
+    padding-right:0;
+
+}
+
+.business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field + .legal-entity-field{
+
+    padding-left:0;
+    border-left:0;
+
+}
+
+.business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field + .legal-entity-field > .business-segment-box:first-child > .legal-entity-org-section:first-child{
+
+    border-top:4px double var(--line-rule);
+
+}
+
 /* A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look randomly wrong!";
    2026-12-05, the laptop's MARKET SIZE & INDUSTRY OUTLOOK and PURCHASING POWER & BEHAVIOUR; AI 9 s8, the tint hierarchy: "only it has a double line before it"):
    a Segment description's box opens on a Section band, so the line between two boxes of a column is the shared double rule, on every screen. */
