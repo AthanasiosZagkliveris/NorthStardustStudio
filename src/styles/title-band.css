@@ -23,8 +23,29 @@
 
         --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
 
-        background-color:var(--title-band);
         box-shadow:0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
+
+    }
+
+    /* (The row itself on the band -- but a purpose dialog's column head held sideways, which is a Section band (section-band.css).) */
+    [data-top-back] :is(.business-engagement-section-head:not(.section-band-stacked), .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
+    [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
+    [data-top-back] .floating-card-caption[data-top-title],
+    [data-top-back] > .section-tile-dialog-name[data-top-title]{
+
+        background-color:var(--title-band);
+
+    }
+
+}
+
+/* THE COMPLETED VARIANT on an upright phone: a Completed card's caption shows the Completed card's grey under it (round 17; 06-floating-card-links-and-rows.css). */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    [data-top-back] .floating-card-item:has(.business-capability-activity-completed) .floating-card-caption[data-top-title]{
+
+        background:none;
 
     }
 
