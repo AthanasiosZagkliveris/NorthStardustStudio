@@ -1,3 +1,4 @@
+import FieldBand from "../../components/interview/tiles/FieldBand.tsx";
 import { useState } from "react";
 
 import RatingScale, { type Rating } from "../../components/controls/RatingScale";
@@ -39,7 +40,7 @@ function Scale({ variant, columns, name }: { variant: string; columns: 1 | 2; na
         <div className={"business-foundation answer-columns business-capability library-page-3 library-rating library-rating-" + columns}>
             <div className="business-foundation-card">
                 {/* Two columns stand for the Segment card's: the sample shows one of them, half the card. */}
-                <div className="legal-entity-org-section legal-entity-org-band">{body}</div>
+                <FieldBand tint>{body}</FieldBand>
             </div>
         </div>
     );

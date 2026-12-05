@@ -1,6 +1,7 @@
 import { Children, ReactNode } from "react";
 import FieldLabel from "../../controls/FieldLabel.tsx";
 import InfoNote, { type InfoPoint } from "../fields/InfoNote.tsx";
+import FieldBand from "./FieldBand.tsx";
 
 /**
  * A TITLED SECTION OF A DIALOG, under what stands above it: split from it by the shared double rule, its title a band on the primary fill, what it holds in a
@@ -27,11 +28,11 @@ export default function DialogSectionBand({ title, tiles = false, fields = false
                     </div>
                     {/* (`fields`: each part its own band, the tints alternating band by band (orderBands) -- the layout rules' one band pattern, section 8.) */}
                     {fields
-                        ? Children.toArray(children).map((child, at) => <div className="legal-entity-org-section" key={at}>{child}</div>)
+                        ? Children.toArray(children).map((child, at) => <FieldBand  key={at}>{child}</FieldBand>)
                         : (
-                            <div className={"legal-entity-org-section" + (tiles ? " business-profiles-band" : "")}>
+                            <FieldBand className={tiles ? "business-profiles-band" : undefined}>
                                 {children}
-                            </div>
+                            </FieldBand>
                         )}
                 </div>
             </div>

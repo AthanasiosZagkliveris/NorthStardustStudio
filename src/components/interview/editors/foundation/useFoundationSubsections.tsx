@@ -33,6 +33,7 @@ import { BUSINESS_AUDIENCE, PEOPLE_AUDIENCE, audienceLine, segmentContextFor, se
 import type { useFoundationState } from "./useFoundationState.tsx";
 import { competitorCard } from "./CompetitorCard.tsx";
 import { offeringCard } from "./OfferingCard.tsx";
+import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useFoundationState>;
 
@@ -189,7 +190,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             >
                 {/* (THE TYPE IS THE CARD'S FIRST BAND, not a row of its head (owner, 2026-12-05: "Make them all to follow the rules"): the head holds the number,
                     the name and the x, as every floating card's; the Type is a question band under the title band, its label in the card's label column.) */}
-                {headRow && <div className="legal-entity-org-section business-card-first-band">{headRow}</div>}
+                {headRow && <FieldBand className="business-card-first-band">{headRow}</FieldBand>}
                 {children}
             </BusinessCard>
         );
@@ -625,11 +626,11 @@ export function useFoundationSubsections(earlier: Earlier) {
                                         </span>
                                     </div>
                                     {profileQuestionsOf(entry.box, shownAnswers, asked).map((question, position) => (
-                                        <div className={"legal-entity-org-section" + (position % 2 === 1 ? " legal-entity-org-band" : "")} key={question.id}>
+                                        <FieldBand tint={position % 2 === 1} key={question.id}>
                                             {profileQuestionOf(profile, profileIndex, shown, question)}
-                                        </div>
+                                        </FieldBand>
                                     ))}
-                                    <div className={"legal-entity-org-section business-note-band" + (profileQuestionsOf(entry.box, shownAnswers, asked).length % 2 === 1 ? " legal-entity-org-band" : "")}>
+                                    <FieldBand note tint={profileQuestionsOf(entry.box, shownAnswers, asked).length % 2 === 1}>
                                         <OptionalNote
                                             label="Notes"
                                             fieldId={entry.title + " notes"}
@@ -638,7 +639,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                                             value={entry.text}
                                             onChange={(next) => updateProfile(segmentIndex, profileIndex, { [entry.field]: next })}
                                         />
-                                    </div>
+                                    </FieldBand>
                                 </div>
                             </Fragment>
                         ))}
@@ -663,13 +664,13 @@ export function useFoundationSubsections(earlier: Earlier) {
             choices ? (
                 <Fragment key={kind.id}>
                     {/* The tints run on across every band (Functional, then each kind's ticks and its Notes), one rule everywhere: under a title band the ticks untinted, their Notes (or own tasks) the next tint. */}
-                    <div className="legal-entity-org-section">
+                    <FieldBand>
                         {profileQuestionOf(profile, profileIndex, shown, choices, inBox ? "user" : "buyer")}
-                    </div>
+                    </FieldBand>
                     {kind.id === "functional" ? (
                         // Functional (owner, 2026-11-07): the jobs ticked and rated above, the customer's own tasks in the numbered list below,
                         // as built; each line keeps its id, so an Offering's tick follows the line through edits.
-                        <div className="legal-entity-org-section legal-entity-org-band">
+                        <FieldBand tint>
                             {/* (The list's label and its "i", owner, 2026-11-10: "I was talking about the list text": the practical tasks of the Value Proposition
                                 Canvas's customer jobs, in the person's words; tried on a person, a business buyer and a parent buying for a child.) */}
                             <FieldRow pair fullList label={inBox ? profileUserWho("What does {s} want to achieve?", asked.dual ? DUAL_USER : profileUserName(asked)) : profileWho("What does {s} want to achieve?", shown.a2?.[0])} info={OWN_TASKS_INFO}>
@@ -682,9 +683,9 @@ export function useFoundationSubsections(earlier: Earlier) {
                                     onChange={(items) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, functional: items, functionalIds: reconcileLineIds(profile.needs.functional, functionalNeedIds(profile.needs), items, () => randomId("need")) } })}
                                 />
                             </FieldRow>
-                        </div>
+                        </FieldBand>
                     ) : (
-                    <div className="legal-entity-org-section business-note-band legal-entity-org-band">
+                    <FieldBand tint note>
                         <OptionalNote
                             label="Notes"
                             fieldId={kind.title + " notes"}
@@ -693,11 +694,11 @@ export function useFoundationSubsections(earlier: Earlier) {
                             value={profile.needs[kind.id as BusinessNeedKind].join("\n").replace(/^\n+|\n+$/g, "")}
                             onChange={(next) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, [kind.id]: next.split("\n") } })}
                         />
-                    </div>
+                    </FieldBand>
                     )}
                 </Fragment>
             ) : (
-            <div className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")} key={kind.id}>
+            <FieldBand tint={at % 2 === 1} key={kind.id}>
                 <FieldRow pair fullList label={kind.title} info={[kind.text]}>
                     <NumberedListInput
                         label={kind.title + " needs for " + segmentPath + ", Profile " + (profileIndex + 1)}
@@ -709,7 +710,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                         onChange={(items) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, [kind.id]: items } })}
                     />
                 </FieldRow>
-            </div>
+            </FieldBand>
             )
             );
         });
@@ -938,7 +939,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             "Value Proposition",
             <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-full">
             <div className="legal-entity-field">
-            <div className="legal-entity-org-section business-foundation-field">
+            <FieldBand className="business-foundation-field">
 
                 {/* (THE DRAFT, WRITTEN IN BY ITSELF (Questions 15, 1; owner, 2026-11-20 18:35 UTC+2): each Offering's sentence, one under the other, while the text is empty or
                     still the app's; the details go in its Notes, under it.) */}
@@ -960,7 +961,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                     })}
                 />
 
-            </div>
+            </FieldBand>
 
                 {/* The two kinds of need this answer is the one
                     answer for: "Identify how the Value Proposition
@@ -1029,18 +1030,18 @@ export function useFoundationSubsections(earlier: Earlier) {
                     return (
                         <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-proposition-needs">
                             <div className="legal-entity-field">
-                                <div className="legal-entity-org-section legal-entity-org-band">
+                                <FieldBand tint>
                                     <FieldRow pair fullList label="Emotional Needs">
                                         {entriesOf(segmentNeedTicks(shownAnswers, "emotional"), notesOf("emotional"))}
                                     </FieldRow>
-                                </div>
+                                </FieldBand>
                             </div>
                             <div className="legal-entity-field">
-                                <div className="legal-entity-org-section legal-entity-org-band">
+                                <FieldBand tint>
                                     <FieldRow pair fullList label="Social Needs">
                                         {entriesOf(segmentNeedTicks(shownAnswers, "social"), notesOf("social"))}
                                     </FieldRow>
-                                </div>
+                                </FieldBand>
                             </div>
                         </div>
                     );
@@ -1049,11 +1050,11 @@ export function useFoundationSubsections(earlier: Earlier) {
 
                 {/* The open items (Questions 15, 2): read-only, under the needs; untinted after the needs' band (tinted where the needs stand one under the other, 13-business-foundation.css). */}
                 {openItems.length > 0 && (
-                    <div className="legal-entity-org-section business-proposition-items">
+                    <FieldBand className="business-proposition-items">
                         <FieldRow pair fullList label="Open items" info={["Gaps between what your customers want and what your Offerings give. Each one is a reminder to look at."]}>
                             <ListStatic marker="bullet" lines={openItems.map((item, at) => ({ key: item.kind + at, text: item.kind + ": " + item.text }))} />
                         </FieldRow>
-                    </div>
+                    </FieldBand>
                 )}
 
             </div>

@@ -1,6 +1,7 @@
 import NumberedListInput from "./NumberedListInput.tsx";
 import FieldLabel from "../../controls/FieldLabel.tsx";
 import StrategyTextArea from "./StrategyTextArea.tsx";
+import FieldBand from "../tiles/FieldBand.tsx";
 
 /** A line of a list as written, without the number or bullet it may start with. */
 function bare(line: string): string {
@@ -50,7 +51,7 @@ export function ImprintFields({ value, onChange, disabled }: { value: unknown; o
         // (The one column of bands, as SingleColumn draws it (foundation/shared.tsx), each band holding its label and its text.)
         <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-single">
         <div className="legal-entity-field">
-            <div className="legal-entity-org-section column-fields">
+            <FieldBand className="column-fields">
                 <FieldLabel as="label">First impression</FieldLabel>
                 <StrategyTextArea
                     className="interview-input"
@@ -60,8 +61,8 @@ export function ImprintFields({ value, onChange, disabled }: { value: unknown; o
                     value={first}
                     onChange={(next) => onChange(joinImprint(next, lasting))}
                 />
-            </div>
-            <div className="legal-entity-org-section column-fields">
+            </FieldBand>
+            <FieldBand className="column-fields">
                 <FieldLabel as="label">Lasting impression</FieldLabel>
                 <StrategyTextArea
                     className="interview-input"
@@ -71,7 +72,7 @@ export function ImprintFields({ value, onChange, disabled }: { value: unknown; o
                     value={lasting}
                     onChange={(next) => onChange(joinImprint(first, next))}
                 />
-            </div>
+            </FieldBand>
         </div>
         </div>
     );

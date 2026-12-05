@@ -399,6 +399,8 @@ export function OptionalField({
 
     inline = false,
 
+    part,
+
     children
 
 }: {
@@ -409,6 +411,8 @@ export function OptionalField({
     fieldId?: string;
     /** The control beside the label (on the same line, in the next column) rather than under it. */
     inline?: boolean;
+    /** The part it is (`data-part`): "note" for the Notes, which stand as the next field band of the run (AI 9 s8; OptionalNote). */
+    part?: string;
     /** Whether the field holds anything: it then loads ticked. */
     filled: boolean;
     /** Empties the field (as it is unticked). */
@@ -439,7 +443,7 @@ export function OptionalField({
     }
 
     return (
-        <div className={"business-foundation-field optional-field" + (inline ? " optional-field-inline" : "")} data-field-kind="optional">
+        <div className={"business-foundation-field optional-field" + (inline ? " optional-field-inline" : "")} data-field-kind="optional" data-part={part}>
 
             {/*
                 The tick and its name are one label, so the name is
@@ -518,7 +522,7 @@ export function OptionalNote({
 }) {
 
     return (
-        <OptionalField label={label} info={label === "Notes" ? NOTES_INFO : info} filled={value.trim() !== ""} onClear={() => onChange("")} disabled={disabled} fieldId={fieldId}>
+        <OptionalField label={label} info={label === "Notes" ? NOTES_INFO : info} filled={value.trim() !== ""} onClear={() => onChange("")} disabled={disabled} fieldId={fieldId} part="note">
             <StrategyTextArea
                 className={className}
                 ariaLabel={ariaLabel ?? label}
