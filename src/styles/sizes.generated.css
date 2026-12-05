@@ -24,4 +24,12 @@
     --tint-step-field: 12%;
     --tint-step-meaning: 12%;
 
+    /* The rhythm table: what stands between one part of a card or dialog and the next (AI 9 section 3, "Card body"). */
+    --rhythm-label-to-cell: 6px;
+    --rhythm-field-to-next: 12px;
+    --rhythm-band-inset: 12px;
+    --rhythm-divider: 1px;
+    --rhythm-double-line: 4px;
+    --rhythm-section-band: 48px;
+
 }

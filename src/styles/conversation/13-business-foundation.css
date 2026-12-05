@@ -1785,6 +1785,23 @@
 
 @layer screen {
 
+    /* (Wherever a two-column purpose dialog stands its columns one under the other (900px and narrower, a tablet held upright too), each column takes its
+       own height: the equal rows that keep the side-by-side columns level stretched Mission's Notes band 175px past its text at 768px. The rhythm table,
+       "a band's content stands 12px over its foot" (AI 9 s3, "Card body").) */
+    @media (max-width: 900px) {
+
+        .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
+
+        grid-auto-rows: auto;
+        align-content: start;
+
+    }
+
+    }
+}
+
+@layer screen {
+
     @media (min-width: 1501px) {
 
         .business-foundation > .business-foundation-input {

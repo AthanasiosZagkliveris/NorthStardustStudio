@@ -337,6 +337,12 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
     display: flex;
     align-items: center;
 
+}
+
+/* (Only once ticked, with its dropdown beside it: unticked, the row is as tall as its tick box (AI 9 s3, "Card body"), so its band keeps 12px under the tick --
+   it stood 22px under it on a laptop and a tablet, a Completed activity's Resources. The rhythm table, "a band's content stands 12px over its foot".) */
+.card-box-open .business-capability-activity-fields > .optional-field-inline:has(select, .option-picker, .date-cell, textarea, input:not([type="checkbox"], [type="radio"])) > .optional-field-head {
+
     min-height: var(--control-square);
 
 }

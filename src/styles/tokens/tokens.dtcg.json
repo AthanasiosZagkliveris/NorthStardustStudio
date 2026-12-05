@@ -14636,6 +14636,46 @@
       "$value": 0.12
     }
   },
+  "rhythm": {
+    "$type": "dimension",
+    "$description": "What stands between one part of a card or dialog and the next (AI 9 section 3, \"Card body\", the one vertical rhythm).",
+    "label-to-cell": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "field-to-next": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "band-inset": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "divider": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "double-line": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "section-band": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
   "$extensions": {
     "com.northstardust": {
       "cssOnly": {
