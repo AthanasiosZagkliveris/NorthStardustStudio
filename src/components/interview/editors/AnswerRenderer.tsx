@@ -312,7 +312,7 @@ function MultiPartAnswerRenderer({
                     {texts.map((text) => {
                         const block = (
                             <div className="column-tile-content legal-entity-field" data-rail={text.part.id} role="group" aria-label={text.part.label}>
-                                <div className="business-engagement-section-head">
+                                <div className="business-engagement-section-head section-band">
                                     <DialogHeading title={text.part.label} info={guidance(text.part)} />
                                 </div>
                                 {/* (The Vision's two choices above its text, PB8 then PB7, and its draft written in: Questions 9, 3.8; Questions 21, section 9, P1 and P2.) */}

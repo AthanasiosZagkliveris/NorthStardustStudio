@@ -19,7 +19,7 @@ export default function DialogSectionBand({ title, tiles = false, fields = false
             <div className="legal-entity-field">
                 <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />
                 <div className="business-segment-box">
-                    <div className="legal-entity-org-section">
+                    <div className="legal-entity-org-section section-band">
                         <span className="business-foundation-label-info legal-entity-label-info">
                             <FieldLabel className="business-foundation-label" role="heading" aria-level={3}>{title}</FieldLabel>
                             {info && info.length > 0 && <InfoNote label={title} points={info} fullList size={infoSize} />}

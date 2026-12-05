@@ -225,7 +225,7 @@ export function paintCardEnd(card: HTMLElement): void {
  */
 // (A card's head (strategy-box-head) is no title band here: the head of a card stands on the ground and its first band is tinted, as the layout rules say.)
 // (A head that is a layer's title on a phone -- a card the app makes -- stands on the title band, so it is one: round 24.)
-const BAND_TITLES = ".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title]";
+const BAND_TITLES = ".section-band, .business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title]";
 
 export function orderBands(card: HTMLElement): void {
     const own = (node: HTMLElement) => node.closest(".section-tile-dialog, .floating-card-body") === card && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0;
@@ -235,13 +235,20 @@ export function orderBands(card: HTMLElement): void {
     const all = [...new Set([...titles, ...bands])].map(node => ({ node, box: node.getBoundingClientRect(), title: titles.includes(node) }))
         .sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left);
     const tinted = (node: HTMLElement) => isTinted(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
-    const placed: { box: DOMRect; title: boolean; tint: boolean }[] = [];
+    const placed: { box: DOMRect; title: boolean; tint: boolean; section?: boolean }[] = [];
     for (const entry of all) {
         // (What stands right above it, in its column: the lowest earlier entry that overlaps it across and ends within 30px over its top.)
         const above = placed.filter(prev => prev.box.left < entry.box.right - 2 && prev.box.right > entry.box.left + 2 && entry.box.top - prev.box.bottom <= 30 && entry.box.top >= prev.box.bottom - 2)
             .sort((a, b) => b.box.bottom - a.box.bottom)[0];
         if (entry.title) {
-            placed.push({ box: entry.box, title: true, tint: true });
+            // (A Section band with nothing but its layer's title over it is the first section: no double line on it (section-band.css).)
+            if (entry.node.matches(".section-band")) {
+                const first = !above || above.title && !above.section;
+                if (first !== entry.node.hasAttribute("data-band-first")) {
+                    entry.node.toggleAttribute("data-band-first", first);
+                }
+            }
+            placed.push({ box: entry.box, title: true, tint: true, section: entry.node.matches(".section-band") });
             continue;
         }
         const want = !above ? tinted(entry.node) : above.title ? false : !above.tint;

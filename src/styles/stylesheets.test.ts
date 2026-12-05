@@ -34,7 +34,7 @@ function resolve(from: string, spec: string): string {
 
 const sheetImports = (file: string): string[] => [...read(file).matchAll(/^import ["']([^"']+\.css)["'];/gm)].map(match => match[1]);
 /** The sheets app.css brings in, in their order (each in the layer `app`). */
-const layered = (): string[] => [...read(ORDER).matchAll(/^@import ["']([^"']+\.css)["'](?: layer\(app\))?;/gm)].map(match => match[1]);
+const layered = (): string[] => [...read(ORDER).matchAll(/^@import ["']([^"']+\.css)["'](?: layer\((?:app|parts)\))?;/gm)].map(match => match[1]);
 
 /** A sheet's top-level statements, comments left out: each a rule, an at-rule with its block, or an at-rule statement. */
 function topLevel(sheet: string): string[] {
@@ -82,14 +82,14 @@ describe("the stylesheets' one order", () => {
 
     it("brings every sheet into the cascade layer app, the layers declared once before any rule (Research 20, step 3)", () => {
         expect(sheetImports(LIST)).toEqual(["./app.css"]);
-        expect(topLevel(ORDER)[0]).toBe("@layer app, screen;");
+        expect(topLevel(ORDER)[0]).toBe("@layer app, screen, parts;");
         // (A sheet comes in through layer(app), and then names no layer of its own -- inside app a `@layer screen` would be app.screen, under every app
         // rule --, or it comes in plain and puts every rule of its own in a top-level `@layer app` or `@layer screen` block; an index of sheets comes in plain
         // and brings its sheets in the same two ways.)
         const wrong: string[] = [];
         const visit = (sheet: string): void => {
             for (const statement of topLevel(sheet).slice(sheet === ORDER ? 1 : 0)) {
-                const sheetImport = /^@import ["']([^"']+\.css)["']( layer\(app\))?;$/.exec(statement);
+                const sheetImport = /^@import ["']([^"']+\.css)["']( layer\((?:app|parts)\))?;$/.exec(statement);
                 if (!sheetImport) {
                     if (sheet === ORDER || !/^@layer (app|screen) \{/.test(statement)) wrong.push(sheet + ": " + statement.slice(0, 80));
                     continue;
