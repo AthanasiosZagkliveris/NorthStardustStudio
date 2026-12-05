@@ -3247,6 +3247,11 @@
             if (!earlier) {
                 continue;
             }
+            // (The Section band part draws the double line as its own top edge (section-band.css), and the separate line before it is hidden.)
+            const own = getComputedStyle(head);
+            if (own.borderTopStyle === "double" && Math.round(parseFloat(own.borderTopWidth)) === 4) {
+                continue;
+            }
             const before = head.previousElementSibling;
             if (!before || !before.matches(".business-capability-card-rule-double") || !visible(before)) {
                 fail("a card's section after the first is split from the one before it by the double rule", head, { before: before ? before.className : null });
