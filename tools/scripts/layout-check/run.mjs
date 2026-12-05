@@ -1080,7 +1080,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     // THE BASELINE: the findings known today (BASELINE_FILE). The check fails only on a finding that is NOT in it, so it can run after every change; a finding that is gone is said, and the baseline is rewritten with --write-baseline.
     // (A card made by a "+" gets a random id each run: an id -- eight letters and digits after a hyphen -- is not part of a finding's key.)
     const plain = text => text.replace(/(?<=-)[a-z0-9]{8}(?![a-z0-9])/g, "~");
-    const BASELINE_FILE = wide ? fileURLToPath(new URL("./baseline-wide.json", import.meta.url)) : STANDARD_BASELINE_FILE;
+    // (CHECK_BASELINE: a record of its own, kept outside the repository: the nightly run's, last night's findings; see .github/workflows/nightly.yml.)
+    const BASELINE_FILE = process.env.CHECK_BASELINE || (wide ? fileURLToPath(new URL("./baseline-wide.json", import.meta.url)) : STANDARD_BASELINE_FILE);
     const keyOf = failure => plain([failure.example, failure.page, failure.theme, failure.width, ...(failure.height ? [failure.height] : []), failure.rule, failure.where, failure.tile].join("|"));
     // WHAT THIS RUN COVERED (2026-11-22): the pages it opened, not the pages it found something on. A page checked with no findings had kept its old
     // entries, so the wide baseline held 2,709 entries no run found any more (all 397 under the 24px rule, and two pages since renamed). A full run
@@ -1111,6 +1112,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
         console.log("Layout check: " + shown.length + " NEW findings (" + (failures.length - shown.length) + " known in the baseline" + (gone > 0 ? ", " + gone + " of the baseline gone: rewrite it with --write-baseline" : "") + ").");
     } else {
         console.log(failures.length === 0 ? "Layout check: 0 failures." : "Layout check: " + failures.length + " failures.");
+    }
+    // --keep-record (the nightly run): tonight's findings become the record the next night is compared with, so a night reports only what is new since
+    // the night before; the first night (no record yet) writes it and reports nothing.
+    if (process.argv.includes("--keep-record")) {
+        writeFileSync(BASELINE_FILE, JSON.stringify(failures.map(failure => ({ key: keyOf(failure), example: failure.example, page: failure.page, rule: failure.rule })), null, 1) + "\n");
+        console.log("Record kept: " + failures.length + " findings, for the next run.");
+        if (!known) {
+            process.exit(0);
+        }
     }
     process.exit(shown.length === 0 ? 0 : 1);
 })().catch(error => {
