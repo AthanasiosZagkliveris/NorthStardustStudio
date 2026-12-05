@@ -11,6 +11,12 @@ function measureLayer() {
         return [];
     }
     const found = [];
+    // (The rhythm table, as the tokens wrote it on the page (sizes.generated.css): the check reads the same gaps the layout does.)
+    const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rhythm-" + name)) || NaN;
+    const INSET = px("band-inset"), NEXT = px("field-to-next");
+    if (Number.isNaN(INSET) || Number.isNaN(NEXT)) {
+        return [{ rule: "a band's content stands 12px under its top", detail: "the rhythm table is not on the page (sizes.generated.css)" }];
+    }
     const L = layer.getBoundingClientRect();
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
     const transparent = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
@@ -57,7 +63,7 @@ function measureLayer() {
         }
     }
     // (A band: a block from side to side of the layer with a ground of its own or a line over it; the layer's title row is its head, not a band.)
-    const isTitle = node => node.matches("[data-top-title], .section-tile-dialog-name") || !!node.querySelector(":scope > [data-top-title], :scope > * > [data-top-title]") || node.matches(":has([data-top-title])") && node.getBoundingClientRect().top <= L.top + 30;
+    const isTitle = node => node.matches("[data-top-title], [data-part], .section-tile-dialog-name") || !!node.querySelector(":scope > [data-top-title], :scope > * > [data-top-title]") || node.matches(":has([data-top-title])") && node.getBoundingClientRect().top <= L.top + 30;
     const bands = [];
     for (const node of layer.querySelectorAll(".legal-entity-org-section, .band-note, .business-engagement-section-head, .business-section-band")) {
         // (A tile's own title band is the tile's, measured with the tiles.)
@@ -83,11 +89,11 @@ function measureLayer() {
         const top = Math.round(Math.min(...inside.map(item => item.top)) - band.box.top - band.rule);
         const foot = Math.round(band.box.bottom - Math.max(...inside.map(item => item.bottom)));
         // (Words sit in their line's height: a line of 20px words in a 24px row stands 2px lower than its row. 8 to 16px reads as the 12px.)
-        if (top < 8 || top > 20) {
+        if (top < INSET - 4 || top > INSET + 8) {
             found.push({ rule: "a band's content stands 12px under its top", detail: name(band) + ": " + top + "px" });
         }
         // (The same reading over the foot as under the top: words in a line's height stand up to 8px further in than the line's edge, both ways.)
-        if (foot < 8 || foot > 20 || Math.abs(foot - top) > 8) {
+        if (foot < INSET - 4 || foot > INSET + 8 || Math.abs(foot - top) > 8) {
             found.push({ rule: "a band's content stands 12px over its foot", detail: name(band) + ": " + foot + "px" });
         }
     }
@@ -109,7 +115,7 @@ function measureLayer() {
         }
         if (band.section) {
             const gap = Math.round(band.box.top - Math.max(...loose.map(item => item.bottom)));
-            if (gap < 10 || gap > 16) {
+            if (gap < NEXT - 2 || gap > NEXT + 4) {
                 found.push({ rule: "a section band stands 12px under what is above it", detail: name(band) + ": " + gap + "px" });
             }
         }

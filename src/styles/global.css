@@ -183,10 +183,10 @@ body {
 }
 
 :root {
-  --space-label: 6px;
-  --space-field: 12px;
+  --space-label: var(--rhythm-label-to-cell);
+  --space-field: var(--rhythm-field-to-next);
   --space-card: 12px;
-  --card-padding: 12px;
+  --card-padding: var(--rhythm-band-inset);
   --space-row: 6px;
   --space-cell: 12px;
   /* One column of cards, or of a card's field stacks, to the next (a

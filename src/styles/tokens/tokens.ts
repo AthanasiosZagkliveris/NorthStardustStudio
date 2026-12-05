@@ -1043,6 +1043,27 @@ export const tintSteps = {
     meaning: 12
 } as const;
 
+/**
+ * THE RHYTHM TABLE (AI 9 s3, "Card body", the one vertical rhythm; owner, 2026-12-05: "think how the app could use its systems to auto generate its design,
+ * using rules, modular parts, and components"): what stands between one part of a card or dialog and the next, in px. One owner: `npm run tokens`
+ * writes each as --rhythm-<name>, the stylesheets' by-use names (--space-label, --space-field, --card-padding, --section-band-height) take them from
+ * there, and the layout check reads the same custom properties, so a gap is written once.
+ */
+export const rhythm = {
+    /** A label over its cell, and every vertically connected pair (a name over its page over its text). */
+    "label-to-cell": 6,
+    /** A cell, a list row or an add button over what follows it; a head over its first label or cell. */
+    "field-to-next": 12,
+    /** A band's content under its top and over its foot (12px, 1px line, 12px between two bands); a card's side margin. */
+    "band-inset": 12,
+    /** The light line between two bands of different colour. */
+    "divider": 1,
+    /** The double line that stands before a Section band, its own top edge. */
+    "double-line": 4,
+    /** A Section band, on every screen. */
+    "section-band": 48
+} as const;
+
 /** The gap scale, in px: --gap-<n> is n px. Named by value on purpose; the by-use names (--space-label, --space-field ...) stay as they are. */
 export const gaps = [2, 4, 6, 8, 12, 16, 24] as const;
 

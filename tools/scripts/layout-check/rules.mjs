@@ -41,6 +41,9 @@ export const SIZES = {
     "tablet-upright": { width: 768, height: 1024, touch: true }
 };
 
+// (The rhythm table's rows (tokens.ts `rhythm`, read by measureLayer from --rhythm-*) hold on every screen a layer opens on, tablets too.)
+const RHYTHM_SIZES = ["phone", "sideways", "tablet-upright", "tablet", "laptop"];
+const RHYTHM_DOC = "AI 9 s3, \"Card body\", the rhythm table";
 const PHONES = ["phone-narrow", "phone", "sideways"];
 const LANDSCAPE = ["window-1920x950", "window-1536x730", "window-1440x770", "window-1366x640", "window-1024x768"];
 const LAPTOPS = ["laptop", "laptop-small"];
@@ -52,18 +55,18 @@ const SIDEWAYS = "AI 9 s4, \"A phone in landscape\" (Records 2 s5.14)";
 
 export const RULES = [
     // ---- The parts, each drawn by its one component (owner, 2026-12-05: "define the modular parts from the existed ... components"). ----
-    { id: "title-band-owner", rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", doc: "AI 9 s8, the tint hierarchy's Title band; s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureTitleBandOwner },
-    { id: "title-band-lookalike", rule: "nothing else in a layer is painted as a title band", doc: "AI 9 s8, the tint hierarchy's Title band", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureTitleBandOwner },
-    { id: "part-tints", rule: "every part is drawn in its card's ink at its kind's tint step", doc: "AI 9 s8, \"Every tint has a reason\"; owner 2026-12-05: \"apply the proper colour tint on each part of the tile or card\"", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measurePartTints },
+    { id: "title-band-owner", rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", doc: "AI 9 s8, the tint hierarchy's Title band; s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
+    { id: "title-band-lookalike", rule: "nothing else in a layer is painted as a title band", doc: "AI 9 s8, the tint hierarchy's Title band", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
+    { id: "part-tints", rule: "every part is drawn in its card's ink at its kind's tint step", doc: "AI 9 s8, \"Every tint has a reason\"; owner 2026-12-05: \"apply the proper colour tint on each part of the tile or card\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measurePartTints },
     // ---- Every layer upright on his phone (was phone-rhythm.mjs, items 1 to 12). ----
-    { id: "band-content-top", rule: "a band's content stands 12px under its top", doc: PHONE_RHYTHM + ", item 1", sizes: ["phone"], on: "layer", by: measures.measureLayer },
-    { id: "band-content-foot", rule: "a band's content stands 12px over its foot", doc: PHONE_RHYTHM + ", item 1", sizes: ["phone"], on: "layer", by: measures.measureLayer },
-    { id: "bands-meet", rule: "two bands meet on one line, no strip between them", doc: PHONE_RHYTHM + ", item 2", sizes: ["phone"], on: "layer", by: measures.measureLayer },
-    { id: "section-band-gap", rule: "a section band stands 12px under what is above it", doc: PHONE_RHYTHM + ", item 3", sizes: ["phone"], on: "layer", by: measures.measureLayer },
-    { id: "section-band-double", rule: "a section band keeps its double line over it", doc: PHONE_RHYTHM + ", item 7", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "band-content-top", rule: "a band's content stands 12px under its top", doc: RHYTHM_DOC + "; " + PHONE_RHYTHM + ", item 1", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
+    { id: "band-content-foot", rule: "a band's content stands 12px over its foot", doc: RHYTHM_DOC + "; " + PHONE_RHYTHM + ", item 1", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
+    { id: "bands-meet", rule: "two bands meet on one line, no strip between them", doc: RHYTHM_DOC + "; " + PHONE_RHYTHM + ", item 2", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
+    { id: "section-band-gap", rule: "a section band stands 12px under what is above it", doc: RHYTHM_DOC + "; " + PHONE_RHYTHM + ", item 3", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
+    { id: "section-band-double", rule: "a section band keeps its double line over it", doc: RHYTHM_DOC + "; " + PHONE_RHYTHM + ", item 7", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
     { id: "title-after-back", rule: "a layer's title stands 12px after its Back", doc: PHONE_RHYTHM + ", item 8", sizes: ["phone"], on: "layer", by: measures.measureLayer },
-    { id: "first-band-on-title", rule: "the first section band starts on the title band's foot", doc: "AI 9 s4, \"Cards on a phone (round 24)\"", sizes: ["phone"], on: "layer", by: measures.measureLayer },
-    { id: "notes-own-band", rule: "Notes is its own band, in the other tint", doc: TINTS + "; owner 2026-12-01", sizes: ["phone"], on: "layer", by: measures.measureLayer },
+    { id: "first-band-on-title", rule: "the first section band starts on the title band's foot", doc: RHYTHM_DOC + "; AI 9 s4, \"Cards on a phone (round 24)\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
+    { id: "notes-own-band", rule: "Notes is its own band, in the other tint", doc: TINTS + "; owner 2026-12-01", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayer },
     { id: "rail-arrows-in-card", rule: "an in-card rail's arrows at the card's sides, 12px in", doc: "AI 9 s10, a card's own rail", sizes: ["phone"], on: "layer", by: measures.measureLayer },
     { id: "payment-plan-rows", rule: "a payment plan's rows between the labels' and the dropdowns' edges", doc: "AI 9 s4, \"A phone's cards and dialogs after the desktop (round 10)\"", sizes: ["phone"], on: "layer", by: measures.measureLayer },
     { id: "layer-end", rule: "scrolled to its end, a layer's last line stands over the footer's band", doc: PHONE_RHYTHM + ", item 4", sizes: ["phone", "sideways"], on: "layer", by: measures.measureEnd },
