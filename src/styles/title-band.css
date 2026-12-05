@@ -1,0 +1,71 @@
+/*
+    THE TITLE BAND, ONE PART (owner, 2026-12-05: "Why do not we use a modular way?"; AI 9 s8, the tint hierarchy's Title band; s4, "A card's title, its foot and
+    its rows (round 13, second batch)"): the top of every dialog and floating card -- its own hue at 24%, from the layer's top edge down to the end of its title
+    row, from side to side -- is coloured by this sheet alone. It comes in layer(parts), after `screen` (app.css), so no page's or screen's rule changes it; each
+    kind's room (its margins and padding) stays with the kind (back-button.css).
+
+    Which element is a layer's title band, by screen:
+      - an upright or sideways phone: the title row LayerTopBack marks ([data-top-title]): a dialog's first heading, the Inventory's bar, a Theme's head, a
+        floating card's caption, a purpose dialog's own name. Its 24% is laid on the layer's ground as one solid colour, as the row stays in place while the layer
+        scrolls under it (round 24), and carried up over the room above it to the layer's top (--top-head-y);
+      - a wider screen: a dialog's first heading (in a section or a column of the dialog too), carried up over the 12px above it; the Inventory's bar (a dialog
+        with no title, round 17); the Completed dialog's in the grey of everything completed (round 17); a floating card's head (a Brand card draws it on its own
+        ground, as tall as its head row).
+*/
+
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
+    [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
+    [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
+    [data-top-back] .floating-card-caption[data-top-title],
+    [data-top-back] > .section-tile-dialog-name[data-top-title]{
+
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
+
+        background-color:var(--title-band);
+        box-shadow:0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
+
+    }
+
+}
+
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child,
+    .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child{
+
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-color:var(--title-band);
+        box-shadow:0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
+
+    }
+
+    .section-tile-dialog.section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child{
+
+        --title-band:color-mix(in srgb, var(--text-muted) 24%, transparent);
+
+    }
+
+    .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child,
+    .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child{
+
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-color:var(--title-band);
+
+    }
+
+    .floating-card-body .brand-style-card:has(> .strategy-box-head:first-child){
+
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+
+        background-image:linear-gradient(var(--title-band), var(--title-band));
+        background-position:0 0;
+        background-size:100% calc(var(--card-padding) + var(--card-cell-height) + var(--space-field));
+        background-repeat:no-repeat;
+
+    }
+
+}
