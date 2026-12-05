@@ -201,7 +201,7 @@ describe("the Responsible tick row is one row at every width", () => {
 
     it("sets the tick, its words and the dropdown on one grid row that the narrow-card rules do not stack", () => {
         const conversation = stylesheet("conversation.css");
-        expect(conversation).toMatch(/\.business-foundation-field\.business-foundation-field\.business-foundation-field:not\(\.optional-field\):has\(> \.business-foundation-label-info > \.business-foundation-tick-inline\)\{[^}]*display:grid;[^}]*grid-template-columns:minmax\(min-content, var\(--side-label-short\)\) minmax\(0, 1fr\);/);
+        expect(conversation).toMatch(/\.business-foundation-field:not\(\.optional-field\):has\(> \.business-foundation-label-info > \.business-foundation-tick-inline\)\{[^}]*display:grid;[^}]*grid-template-columns:minmax\(min-content, var\(--side-label-short\)\) minmax\(0, 1fr\);/);
         // The optional notes (Description, Deposit) are not this field: the Workspace's Deposit row stays as it was.
         expect(conversation).toMatch(/:not\(\.optional-field\):has/);
     });
@@ -346,7 +346,7 @@ describe("the + box", () => {
 describe("the 'i' of a coloured card", () => {
 
     it("is the ground of its surface with a 1.5px stroke and its letter in the darker tint; under the pointer they swap and the stroke goes", () => {
-        expect(edges).toMatch(/\.business-capability\.business-capability \.info-note > \.info-note-button \{[^}]*border: 1\.5px solid var\(--info-ink\);[^}]*background: var\(--info-fill\);[^}]*color: var\(--info-ink\);/);
+        expect(edges).toMatch(/\.business-capability \.info-note > \.info-note-button \{[^}]*border: 1\.5px solid var\(--info-ink\);[^}]*background: var\(--info-fill\);[^}]*color: var\(--info-ink\);/);
         expect(edges).toMatch(/\.info-note-button:hover,[^{]*\{[^}]*border-color: transparent;[^}]*background: var\(--info-ink\);[^}]*color: var\(--info-fill\);/);
         // The tint is the card's hue's; the ground is the surface's own.
         expect(edges).toMatch(/--info-ink: hsl\(var\(--strategy-theme-hue, 0\) var\(--theme-text-ink\)\);/);
