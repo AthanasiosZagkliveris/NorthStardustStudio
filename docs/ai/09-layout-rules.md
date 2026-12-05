@@ -497,6 +497,8 @@ The owner's rules on the components every card shares, then the reactions of eac
 
 ### The shared components (rules 6 to 20)
 
+**Labels have one owner** (owner, 2026-12-05: "each kind owned by one component"): every field's words are `FieldLabel` (`data-part="label"`), a tick's words `TickField` (`data-part="tick"`), a line saying where a figure comes from `SourceNote` (`data-part="source-note"`). The layout check `label-owner` fails words drawn in the field label's look (its size, weight, colour, tracking and case, read from a `FieldLabel` in the same layer) that none of these drew.
+
 The rule numbers start at 6 and are kept: other places cite them.
 
 Rules 6 and 7 are about a dropdown alone in a row and fields that pair; 8 to 20 about what every kind of field, card and tile has in common.

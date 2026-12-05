@@ -20,5 +20,5 @@ export function LabelWords({ text, children }: { text: string; children?: ReactN
  */
 export default function FieldLabel({ as = "span", className, ...rest }: (HTMLAttributes<HTMLSpanElement> & LabelHTMLAttributes<HTMLLabelElement>) & { as?: "span" | "label" }) {
     const classes = "field-label" + (className ? " " + className : "");
-    return as === "label" ? <label {...rest} className={classes} /> : <span {...rest} className={classes} />;
+    return as === "label" ? <label {...rest} className={classes} data-part="label" /> : <span {...rest} className={classes} data-part="label" />;
 }

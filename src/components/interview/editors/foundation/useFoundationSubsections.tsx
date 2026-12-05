@@ -1014,7 +1014,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                                 {ticks.length > 0 && <ListStatic lines={ticks.map(tick => ({ key: tick, text: tick }))} />}
                                 {notes.length > 0 && (
                                     <>
-                                        <span className="field-label business-proposition-notes-label">From the Profiles' Notes</span>
+                                        <FieldLabel className="business-proposition-notes-label">From the Profiles' Notes</FieldLabel>
                                         <ListStatic marker="bullet" label="From the Profiles' Notes" lines={notes.map(note => ({ key: note.text, text: <>{note.text}<span className="business-proposition-note-profile">{note.names.join(", ")}</span></> }))} />
                                     </>
                                 )}

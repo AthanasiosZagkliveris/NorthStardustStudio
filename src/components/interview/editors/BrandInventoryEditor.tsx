@@ -1,3 +1,4 @@
+import FieldLabel from "../../controls/FieldLabel.tsx";
 import FieldBand from "../tiles/FieldBand.tsx";
 import { CSSProperties, DragEvent, ReactNode, useRef, useState } from "react";
 import TextBox from "../../controls/TextBox.tsx";
@@ -916,7 +917,7 @@ function DropZone({
 
             {!bare && (
                 <div className="brand-slot-label-row">
-                    <span className="brand-slot-label">{label}</span>
+                    <FieldLabel className="brand-slot-label">{label}</FieldLabel>
                 </div>
             )}
 
