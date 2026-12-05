@@ -17,4 +17,11 @@
     --gap-16: 16px;
     --gap-24: 24px;
 
+    /* The tint steps: how much of its card's ink each kind of part is drawn in (AI 9 section 8, "Every tint has a reason"). */
+    --tint-step-section: 100%;
+    --tint-step-title: 24%;
+    --tint-step-part: 18%;
+    --tint-step-field: 12%;
+    --tint-step-meaning: 12%;
+
 }

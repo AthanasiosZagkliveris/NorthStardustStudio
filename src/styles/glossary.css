@@ -852,7 +852,7 @@
 
         .workbook .workbook-panel > .workbook-head {
 
-        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+        --title-band: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
 
         margin-inline: calc(-1 * var(--card-padding));
         padding: 0 var(--card-padding) var(--gap-12);
