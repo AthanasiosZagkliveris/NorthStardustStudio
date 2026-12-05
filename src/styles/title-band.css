@@ -15,13 +15,21 @@
 
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
+    /* (The solid title row is its 24% laid on the ground of the layer it heads: a dialog's ground, or a floating card's inner ground,
+       so it reads as the laptop's 24% band on that layer; AI 9 s8, the card's ground.) */
+    .floating-card-host{
+
+        --layer-ground:color-mix(in srgb, hsl(var(--floating-hue, var(--strategy-theme-hue, 0)) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+    }
+
     [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
     [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
     [data-top-back] .floating-card-caption[data-top-title],
     [data-top-back] > .section-tile-dialog-name[data-top-title]{
 
-        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper)));
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), var(--layer-ground, color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-ground)) var(--theme-ground-weight), var(--theme-ground-paper))));
 
         box-shadow:0 calc(-1 * var(--top-head-y, 0px)) 0 0 var(--title-band);
 
@@ -56,7 +64,7 @@
     .section-tile-dialog :is(.column-tile-content, .section-tile-dialog-body > :is(.business-capability-section, .business-capability-column)) > .business-engagement-section-head:first-child,
     .section-tile-dialog > .section-tile-dialog-body > .capability-overview > .capability-overview-bar:first-child{
 
-        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
 
         background-color:var(--title-band);
         box-shadow:0 calc(-1 * var(--gap-12)) 0 0 var(--title-band);
@@ -72,7 +80,7 @@
     .floating-card-body :is(.column-tile-content > .business-foundation-card, .business-capability-slot > .business-capability-frozen, .business-foundation-card.business-capability-slot, .brand-style-card) > .strategy-box-head:first-child,
     .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child{
 
-        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
 
         background-color:var(--title-band);
 
@@ -80,7 +88,7 @@
 
     .floating-card-body .brand-style-card:has(> .strategy-box-head:first-child){
 
-        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
 
         background-image:linear-gradient(var(--title-band), var(--title-band));
         background-position:0 0;

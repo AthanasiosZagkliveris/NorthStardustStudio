@@ -14617,6 +14617,25 @@
       }
     }
   },
+  "tint-step": {
+    "$type": "number",
+    "$description": "How much of its card's ink each kind of part is drawn in, 0 to 1 (AI 9 section 8, \"Every tint has a reason\").",
+    "section": {
+      "$value": 1
+    },
+    "title": {
+      "$value": 0.24
+    },
+    "part": {
+      "$value": 0.18
+    },
+    "field": {
+      "$value": 0.12
+    },
+    "meaning": {
+      "$value": 0.12
+    }
+  },
   "$extensions": {
     "com.northstardust": {
       "cssOnly": {

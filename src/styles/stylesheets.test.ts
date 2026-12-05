@@ -124,3 +124,19 @@ describe("the stylesheets' one order", () => {
         expect(sheets.filter(sheet => /@layer screen\b/.test(read(sheet))).length).toBeGreaterThan(30);
     });
 });
+
+/*
+    EVERY PART'S TINT IS A STEP OF THE TINT HIERARCHY, WRITTEN AS ITS TOKEN (owner, 2026-12-05: "Do not forget to apply the proper colour tint on each part of
+    the tile or card"; AI 9 section 8, "Every tint has a reason"): a part drawn in its card's or dialog's ink -- var(--card-band-ink), or the hue's
+    hsl(... var(--theme-bg-ink)) -- takes its strength from var(--tint-step-<kind>) (tokens.ts, tintSteps), never a number written in the sheet, so the
+    steps have one owner and the layout check measures the same ones.
+*/
+describe("the tint steps", () => {
+    it("are taken from their tokens wherever a part is drawn in its card's ink at a step's strength", () => {
+        const steps = ["12", "18", "24"];
+        const literal = new RegExp("(?:var\\(--card-band-ink\\)|var\\(--theme-bg-ink\\)\\))\\s+(" + steps.join("|") + ")%", "g");
+        const found = filesUnder("src/styles", /\.css$/).filter(file => !file.endsWith(".generated.css"))
+            .flatMap(file => [...read(file).matchAll(literal)].map(match => file + ": " + match[0]));
+        expect(found).toEqual([]);
+    });
+});

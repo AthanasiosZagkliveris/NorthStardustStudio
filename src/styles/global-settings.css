@@ -894,7 +894,7 @@
 
         border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 
-        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, transparent);
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
 
         text-align: left;
 
@@ -1040,7 +1040,7 @@
 
         border-bottom: 1px solid color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 34%, var(--bg-page));
 
-        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) 24%, var(--bg-page));
+        background-color: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), var(--bg-page));
 
     }
 

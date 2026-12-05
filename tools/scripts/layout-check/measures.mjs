@@ -1483,4 +1483,112 @@ function measureTitleBandOwner() {
     return found;
 }
 
-export { measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * EVERY PART IN ITS PROPER TINT (owner, 2026-12-05: "Do not forget to apply the proper colour tint on each part of the tile or card"; AI 9 section 8, "Every
+ * tint has a reason"): on the top layer, each part painted from side to side is drawn in its card's own ink at its kind's step, the steps read from the
+ * tokens on screen (--tint-step-*, tokens.ts): a title part and a box title (its bar at the left) at the title step, a Section band the ink itself, every
+ * other band at the field, part or meaning step (the Completed band in its own hue). A colour off those -- another strength, or another card's hue -- fails.
+ */
+function measurePartTints() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const transparent = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
+    // (A colour as the page draws it, worked out in the place it is drawn: a probe in that element takes the expression as its ground.)
+    const resolve = (place, expression) => {
+        const probe = document.createElement("i");
+        probe.style.cssText = "position:absolute;width:0;height:0;background:" + expression;
+        place.appendChild(probe);
+        const colour = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return colour;
+    };
+    const rgba = colour => {
+        const canvas = rgba.canvas ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+        const pen = canvas.getContext("2d", { willReadFrequently: true });
+        pen.clearRect(0, 0, 1, 1);
+        pen.fillStyle = colour;
+        pen.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data;
+        return [r, g, b, a];
+    };
+    // (A solid ground stands for the step laid on what is under it: a phone's title row is its 24% laid on the layer's ground as one colour.)
+    // (What lies under a part: its ancestors' grounds laid one on another, from the first opaque one up to the part.)
+    const under = node => {
+        const stack = [];
+        for (let up = node.parentElement; up; up = up.parentElement) {
+            const colour = getComputedStyle(up).backgroundColor;
+            if (transparent(colour)) continue;
+            stack.push(colour);
+            if (rgba(colour)[3] === 255) break;
+        }
+        let ground = [255, 255, 255];
+        for (const colour of stack.reverse()) ground = flat(colour, ground);
+        return ground;
+    };
+    const flat = (colour, ground) => {
+        const [r, g, b, a] = rgba(colour);
+        const k = a / 255;
+        return [r * k + ground[0] * (1 - k), g * k + ground[1] * (1 - k), b * k + ground[2] * (1 - k)];
+    };
+    const same = (drawn, expected, node) => {
+        const ground = under(node);
+        const one = flat(drawn, ground), two = flat(expected, ground);
+        return one.every((value, at) => Math.abs(value - two[at]) <= 3);
+    };
+    const root = getComputedStyle(document.documentElement);
+    const step = name => root.getPropertyValue("--tint-step-" + name).trim();
+    if (!step("title")) {
+        return [{ rule: "every part is drawn in its card's ink at its kind's tint step", detail: "the tint steps are not on the page (sizes.generated.css)" }];
+    }
+    const L = layer.getBoundingClientRect();
+    const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]';
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.textContent ?? "").trim().slice(0, 24) + "\"";
+    // (A card in a card, a theme box, a notes aside, a list, the Sales Forecast's answer box and a table's column-head row are grounds, not bands (AI 9 s8, the card's ground): a card takes the other of its hue's two tints, AI 9 s8 "Nested cards swap two tints"; the card part's own check measures them.)
+    const GROUND = ".business-foundation-card, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
+    // (A box's title in a one-column card keeps its 24% on a phone, where its bar goes with the frames, owner 2026-11-28.)
+    const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child";
+    const found = [];
+    for (const node of layer.querySelectorAll("*")) {
+        if (!shown(node) || node.closest(".section-tile, .info-note-panel, .option-picker-list, button, input, select, textarea, .app-tooltip, [data-tint], .picture-box, .brand-colour-swatch, .delivery-budget-bar") || node.matches(GROUND)) {
+            continue;
+        }
+        const style = getComputedStyle(node);
+        const colour = style.backgroundColor;
+        const box = node.getBoundingClientRect();
+        if (transparent(colour) || box.width < L.width - 40 || box.height < 8) {
+            continue;
+        }
+        const ink = "var(--card-band-ink, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)))";
+        const mix = strength => resolve(node, "color-mix(in srgb, " + ink + " " + strength + ", transparent)");
+        const bar = parseFloat(style.borderLeftWidth) >= 3 || /([3-9]|\d\d)(?:\.\d+)?px\s+0px\s+0px\s+0px\s+inset/.test(style.boxShadow);
+        const completedGrey = node.closest(".section-tile-dialog-completed, .business-capability-activity-completed");
+        let kind, allowed;
+        if (node.matches(PART)) {
+            kind = "title part";
+            // (A purpose pair's head on a phone is a Section band: section-band.css.)
+            allowed = node.matches(".section-band-stacked") ? [mix(step("title")), resolve(node, ink)] : [mix(step("title"))];
+        } else if (node.matches(".section-band, .section-band-stacked")) {
+            kind = "Section band";
+            allowed = [resolve(node, ink), resolve(node, "var(--card-band-ink, var(--bg-primary))")];
+        } else if (bar || node.matches(BOX)) {
+            kind = "box title";
+            allowed = [mix(step("title"))];
+        } else {
+            kind = "band";
+            allowed = [mix(step("field")), mix(step("part")), resolve(node, "color-mix(in srgb, hsl(var(--completed-band-hue, 150) var(--theme-bg-ink)) " + step("meaning") + ", transparent)")];
+        }
+        if (completedGrey) {
+            // (Everything completed is grey: its own colours, round 17.)
+            continue;
+        }
+        if (!allowed.some(expected => same(colour, expected, node))) {
+            found.push({ rule: "every part is drawn in its card's ink at its kind's tint step", detail: kind + " " + name(node) + ": " + colour + ", not " + allowed.join(" / ") });
+        }
+    }
+    return found;
+}
+
+export { measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

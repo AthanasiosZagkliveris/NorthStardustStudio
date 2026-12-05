@@ -1024,6 +1024,25 @@ export const tintPairs: readonly TintPair[] = [
 /** The corner steps, in px. A corner that is not one of these (a circle, a pill, 0, or 1, 2, 3, 10, 12px) keeps its literal until the owner decides. */
 export const corners = { "radius-sm": 4, "radius-md": 6, "radius-lg": 8 } as const;
 
+/**
+ * THE TINT STEPS (owner, 2026-12-03: "Every colour tint should exist for a reason, and define the app's style, and the part in a card"; 2026-12-05: "Do not
+ * forget to apply the proper colour tint on each part of the tile or card"; AI 9 section 8, "Every tint has a reason"): how much of its card's or dialog's
+ * ink each kind of part is drawn in, as a percentage. Every part's tint is one of these, written var(--tint-step-<kind>) in the stylesheets (a test
+ * fails a literal), and the layout check reads the same steps from here to measure every part on screen.
+ */
+export const tintSteps = {
+    /** A Section band: the ink itself. */
+    section: 100,
+    /** A title band (tile, card, floating card, dialog, panel) and a box's title with its bar. */
+    title: 24,
+    /** A part a choice opens inside a card (a Resource's Status part). */
+    part: 18,
+    /** A field band, alternating with the card's ground question by question (the first under a title band untinted); the Notes the next step of the run. */
+    field: 12,
+    /** A band that means something in its own hue (the Completed band, hue 150). */
+    meaning: 12
+} as const;
+
 /** The gap scale, in px: --gap-<n> is n px. Named by value on purpose; the by-use names (--space-label, --space-field ...) stay as they are. */
 export const gaps = [2, 4, 6, 8, 12, 16, 24] as const;
 

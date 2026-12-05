@@ -1518,15 +1518,15 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 .floating-card-body,
 .first-visit-card {
   --card-band-ink: hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink));
-  --tint-row-band: color-mix(in srgb, var(--card-band-ink) 12%, transparent);
-  --tint-box-title: color-mix(in srgb, var(--card-band-ink) 24%, transparent);
+  --tint-row-band: color-mix(in srgb, var(--card-band-ink) var(--tint-step-field), transparent);
+  --tint-box-title: color-mix(in srgb, var(--card-band-ink) var(--tint-step-title), transparent);
   /* (A PART A CHOICE OPENS INSIDE A CARD -- a Resource's Status part -- its own step between a field band and a title band (owner, 2026-12-03: "Every colour tint
      should exist for a reason, and define the app's style, and the part in a card"; layout rules section 8, "Every tint has a reason"): never the title's 24%.) */
-  --tint-part: color-mix(in srgb, var(--card-band-ink) 18%, transparent);
+  --tint-part: color-mix(in srgb, var(--card-band-ink) var(--tint-step-part), transparent);
   /* THE COMPLETED BAND (owner, 2026-11-19 00:20 and 01:08 UTC+2): the bands' own saturation and lightness, a hue of its own -- 150, a green no page-3 card is drawn
      in (Foundation 1, "The band hues inside a card") -- at a band's strength. */
   --completed-band-hue: 150;
-  --tint-completed-band: color-mix(in srgb, hsl(var(--completed-band-hue) var(--theme-bg-ink)) 12%, transparent);
+  --tint-completed-band: color-mix(in srgb, hsl(var(--completed-band-hue) var(--theme-bg-ink)) var(--tint-step-meaning), transparent);
   /* (The line between two bands is a tint of the card's colour (owner, 2026-11-10: "I did not say white, but a light card's colour tint!"), strong enough to be
      seen (2026-12-03): --band-divider-weight of the card's ink in the card's light tone.) */
   --band-divider: color-mix(in srgb, var(--card-band-ink) var(--band-divider-weight, 70%), hsl(var(--strategy-theme-hue, 217) var(--theme-bg-inner)));
