@@ -356,7 +356,7 @@
 /* THE "+" IN A STRATEGY CARD (a Strategic Theme's dialog, a Goal's card) keeps its own ground, never the card's generic "-box" ground: none at rest, the accent ink under the pointer or the keyboard. */
 :is(.strategy-theme-dialog, .strategy-goal-card) .plus-box {
 
-    background: transparent !important;
+    background: transparent;
 
 }
 

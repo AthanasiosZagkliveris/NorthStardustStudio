@@ -171,7 +171,7 @@
 
 }
 
-:is(.answer-columns, .section-tile-overlay).business-capability.business-capability .info-note > .info-note-button {
+:is(.answer-columns, .section-tile-overlay).business-capability .info-note > .info-note-button {
 
     border: 1.5px solid var(--info-ink);
 
@@ -248,7 +248,7 @@
 
 }
 
-.floating-overlay .floating-card-caption .info-note > .info-note-button.info-note-button {
+.floating-overlay .floating-card-caption .info-note > .info-note-button {
 
     --info-ink: hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink));
 

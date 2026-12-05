@@ -924,12 +924,12 @@
 
     /* (12px under the title's rule, as every tile's list (21:04: "why there is so large gap between the icons and the tile's title?"): not set down to the
        middle of the tile; centred across.) */
-    translate: none !important;
+    translate: none;
 
-    margin-top: calc(var(--space-card) - var(--tile-lift, 0px)) !important;
+    margin-top: calc(var(--space-card) - var(--tile-lift, 0px));
 
     height: auto !important;
-    max-height: none !important;
+    max-height: none;
 
     overflow: visible;
 

@@ -35,7 +35,7 @@
 
 /* The Responsible's row (a tick, its words, then the dropdown) shares the stack's two columns with the Performer's, so the two dropdowns start at one x
    (it had its own two columns, set for the narrow rows of the other cards; the rule it answers is the long one in conversation.css). */
-.card-box-open .business-capability-activity-fields > .business-foundation-field.business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
+.card-box-open .business-capability-activity-fields > .business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
 
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
@@ -342,7 +342,7 @@
    ABOVE it as a plain title -- on the backdrop, outside the card, not in a cell -- 12px over it; a pair (a parent and its child) is two such
    items one above the other, the PARENT first, 12px apart, on one centre line.
 ========================================================== */
-.floating-card-host.floating-card-host {
+.floating-card-host {
 
     width: fit-content;
 
@@ -561,8 +561,8 @@
 
 /* (ITS "i" IN THE COMPLETED GREY TOO (owner, 2026-11-28 23:59 UTC+2, phone round 8, point 24: "At the completed floated cards, check the colours"): it still opens,
    its ring and letter in the Completed line's ink (4.5:1 on the card's ground), on the card's ground; it kept the page's brown.) */
-:root .business-capability-activity-completed .info-note-button,
-:root .floating-card-item:has(.business-capability-activity-completed) .info-note-button {
+.business-capability-activity-completed .info-note-button,
+.floating-card-item:has(.business-capability-activity-completed) .info-note-button {
 
     --info-ink: var(--text-completed-ink);
     --info-fill: var(--bg-completed-card);
@@ -689,7 +689,7 @@ body :is(.floating-overlay, .section-tile-overlay) .page-arrow.carousel-arrow[da
 }
 
 /* THE WIREFRAME OF A COMPLETED CARD is the Completed line (grey), as its ground is: never the hue of the page it stands over. */
-body .business-capability-activity-completed.business-capability-activity-completed {
+.business-capability-activity-completed {
 
     border-color: var(--line-completed) !important;
 
@@ -704,7 +704,7 @@ body .business-capability-activity-completed.business-capability-activity-comple
 
 }
 
-.card-box-open > .business-capability-slot > .business-capability-done.business-capability-done {
+.card-box-open > .business-capability-slot > .business-capability-done {
 
     grid-column: 1 / -1;
 

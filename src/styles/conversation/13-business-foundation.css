@@ -762,7 +762,7 @@
    words and "i" in a column as wide as the short side label (--side-label-short) at most -- never wider than they need when the card is
    narrow -- then the dropdown, which hugs and is cut to what is left. It never goes under the tick row, in a 480px card or in one
    as narrow as 342px: the narrow-card rules that put a label above its field do not apply to it. */
-.business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline){
+.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline){
 
     display:grid;
 
@@ -777,7 +777,7 @@
 /* (Its tick, words and "i" stand on the control's centre line: the label row centres them, and the tick row puts its words in the middle of its 24px -- as a line of
    text it stood 1.5px under the control, the "i" 2px; layout rules section 4, "Text beside a control", and "the i on its words' centre line"; the Lumen check,
    2026-11-19.) */
-.business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > .business-foundation-label-info{
+.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > .business-foundation-label-info{
 
     display:flex;
 
@@ -785,20 +785,20 @@
 
 }
 
-.business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field) > .business-foundation-label-info > .business-foundation-tick-inline{
+.business-foundation-field:not(.optional-field) > .business-foundation-label-info > .business-foundation-tick-inline{
 
     padding-top:calc((var(--size-mark) - 1lh) / 2);
 
 }
 
-.business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > .business-capability-automatic{
+.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > .business-capability-automatic{
 
     /* (The founder the rule names is text on the tick's own line, not a control-high box.) */
     min-height:0;
 
 }
 
-.business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > :not(:first-child){
+.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > :not(:first-child){
 
     grid-column:2;
 
@@ -925,7 +925,7 @@
 }
 
 /* (On a coloured card the "i" draws itself from the pair set on the button, capability-edges.css: the dark band sets that pair here, so its letter and ring stay the light ink, 3:1 and more.) */
-.business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child .info-note > .info-note-button.info-note-button{
+.business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child .info-note > .info-note-button{
 
     /* (Under the pointer: the light disc with its letter in the band's own colour, owner, 2026-11-10, 18:41: "Check the i in the Business system, at the
        section parts. on Hovering they get total white". The light ring and letter are the rest state's only, so the hover rule draws the letter.) */
@@ -935,7 +935,7 @@
 
 }
 
-.business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child .info-note > .info-note-button.info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+.business-segment-grid:not(.business-segment-grid-single) .business-segment-box > .legal-entity-org-section:first-child .info-note > .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
 
     border-color:var(--text-on-fill);
 
@@ -1190,7 +1190,7 @@
 
 }
 
-.floating-card-body .column-tile-content > .business-foundation-card > .business-group-fold-head .info-note > .info-note-button.info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+.floating-card-body .column-tile-content > .business-foundation-card > .business-group-fold-head .info-note > .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
 
     border-color:var(--text-on-fill);
 

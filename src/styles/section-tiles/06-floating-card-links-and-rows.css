@@ -91,7 +91,7 @@
 /* The Completed tile grows upwards and to the right: about its bottom-left corner (over the inline origin every other tile gets from its place). */
 .section-tiles-completed .section-tile-slot {
 
-    transform-origin: 0 100% !important;
+    transform-origin: 0 100%;
 
 }
 
@@ -316,7 +316,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 /* THE RESOURCES ROW of an activity: its tick and label, then (once ticked) its dropdown on the same line, in the column the Performer's and the Responsible's
    dropdowns start in -- the label column is shared (subgrid), as theirs is. What goes with the list (the cost of each, the total) stands under the dropdown. */
-.card-box-open .business-capability-activity-fields > .business-foundation-field.optional-field-inline.optional-field-inline {
+.card-box-open .business-capability-activity-fields > .business-foundation-field.optional-field-inline {
 
     display: grid;
 
@@ -490,7 +490,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 /* (ITS ROW KEEPS THE LINE'S ROOM UNDER IT (owner, 2026-11-28, phone round 8, point 21: on a phone the ADD CARD box stood over "FROM 04/01/2025"): a grid whose tiles
    carry their dates keeps, under each row, the line's 6px, its height and the grid's own gap, so the next row starts under the dates.) */
-:root .card-tile-grid.section-tiles:has(> .section-tile-slot-period) {
+.card-tile-grid.section-tiles:has(> .section-tile-slot-period) {
 
     row-gap: calc(var(--space-card, 12px) + var(--gap-6) + var(--font-small) * 1.5);
 

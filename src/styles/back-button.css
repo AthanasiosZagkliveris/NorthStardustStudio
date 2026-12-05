@@ -38,7 +38,7 @@
 
 /* (Every Back: the page's link and the rail's arrow alone, 12px wide beside a card at 768px -- the layout check, 2026-11-14; at least --press-area, 44px on a
    touch screen -- owner, 2026-11-26 17:04 UTC+2.) */
-.back-button.back-button::after {
+.back-button::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -48,7 +48,7 @@
     translate: -50% -50%;
 }
 
-.back-button.back-button > .back-arrow {
+.back-button > .back-arrow {
     flex: none;
     margin: 0 calc((12px - 0.8em * 22 / 28) / 2);
     transform-origin: right center;
@@ -108,14 +108,14 @@
 
     /* The arrow alone stands on the line of the rail's dots, under them (owner, 2026-11-11: "The Back arrow, Should Align with the rail dots"): the dots' middle is 18px
        outside the page card's left edge (the gutter, or half of what the 1400px card leaves); the arrow's middle is 54px from the window's left as the footer places it. Only on a page with the rail. */
-    body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button.back-button {
+    body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button {
         translate: calc(max(var(--rail-gutter, 56px), (var(--view-width) - 1400px) / 2) - 18px - 54px) 0;
     }
 }
 
 /* (BACK AT THE PAGE'S TOP ON A TABLET IN PORTRAIT (owner, 2026-11-25: "Place it on the top part of the page to align to the top card's edge"): left of the page,
    12px from its edge, its top level with the first card's top (AppFooter, .page-top-back).) */
-:root body .back-button.back-button.page-top-back {
+.back-button.page-top-back {
     position: absolute;
     inset: 0 calc(100% + var(--gap-12)) auto auto;
     width: auto;
@@ -124,7 +124,7 @@
     white-space: nowrap;
 }
 
-:root body .back-button.back-button.page-top-back-short .back-button-word {
+.back-button.page-top-back-short .back-button-word {
     display: none;
 }
 
@@ -153,7 +153,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     /* (Fixed where it stands, under the app header, so it stays with its title while the layer scrolls -- round 24, "their header, should stay in place".) */
-    :root body .back-button.back-button.back-button.layer-top-back {
+    .back-button.layer-top-back {
         position: fixed;
         inset: calc(var(--app-header-height, 64px) + var(--top-title-y, var(--gap-12))) auto auto calc(var(--gap-12) + var(--top-back-shift, 0px));
         width: auto;
@@ -202,7 +202,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
    that is not there (round 11, the bottom gap).) */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-    :root .section-tile-overlay.floating-overlay:not(:has(> .carousel-rail)) > .floating-card-host {
+    .section-tile-overlay.floating-overlay:not(:has(> .carousel-rail)) > .floating-card-host {
 
         padding-bottom: var(--gap-12) !important;
 

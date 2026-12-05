@@ -181,10 +181,10 @@
 
 }
 
-.strategy-box-remove.strategy-box-remove:disabled,
-.profile-card-remove.profile-card-remove:disabled,
-.brand-holder-clear.brand-holder-clear:disabled,
-.legal-entity-field-remove.legal-entity-field-remove:disabled{
+.strategy-box-remove:disabled,
+.profile-card-remove:disabled,
+.brand-holder-clear:disabled,
+.legal-entity-field-remove:disabled{
 
     color:var(--text-faint);
 

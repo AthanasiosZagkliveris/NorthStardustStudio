@@ -579,7 +579,7 @@
 
 }
 
-:root:root:root .interview-header h1 .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+.interview-header h1 .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
 
     border-color:color-mix(in srgb, var(--capability-color, var(--text-default)) var(--capability-title-weight), var(--capability-title-base));
 

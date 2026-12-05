@@ -497,7 +497,7 @@
    under them from side to side; no footer band under the page. Elsewhere the footer's Back stays, and this one is not drawn.) */
 /* (On every screen but a phone it is not drawn (the phone's rules below, upright and sideways, weigh more): the shared Back's own "display: inline-flex" (.back-button.back-button) outweighed this, and the word
    "BACK" stood behind the page's title on a monitor -- owner, 2026-11-30 23:31 UTC+2.) */
-.settings-page .back-button.back-button.settings-top-back {
+.settings-page .back-button.settings-top-back {
 
     display: none;
 
@@ -521,13 +521,13 @@
 
 /* (A SETTING'S LABEL ON TWO LINES KEEPS ITS LAST WORD BESIDE THE ONE BEFORE IT (owner, 2026-11-30, round 16): its words flow as a line of text, the last word and
    its "i" (LabelWords' tail) after them on the same line -- as a flex row the tail stood at the label's far right, "(%)" apart from its words. Every screen.) */
-:root .settings-page .settings-label:has(> .label-tail) {
+.settings-page .settings-label:has(> .label-tail) {
 
     display: block;
 
 }
 
-:root .settings-page .settings-label > .label-tail {
+.settings-page .settings-label > .label-tail {
 
     display: inline-flex;
     align-items: center;
@@ -559,7 +559,7 @@
    from one side of the page to the other.) */
 @media not ((max-width: 600px) and (orientation: portrait)) {
 
-    :root .review-page.settings-page {
+    .review-page.settings-page {
 
         padding-top: calc(var(--app-header-height, 64px) + var(--gap-24));
 
@@ -570,7 +570,7 @@
 /* (THE SECTION BANDS AND THE ASSETS' SUBSECTIONS ON EVERY SCREEN (owner, 2026-12-01 10:32 UTC+2: "In Settings, Assets, in the subsection (Workstation,
    Equipment, etc.), give them a different colour tint band like the cards"; "check if the app on mobile or tablet follows the style"): each section's name
    on the section band, as a dialog's; each group of assets (Workstation, Equipment, Intangible Assets) on the question band of a card, 12% of the band's ink.) */
-:root .settings-page .review-group-title {
+.settings-page .review-group-title {
 
     box-sizing: border-box;
     margin-inline: calc(-1 * var(--card-padding));
@@ -588,7 +588,7 @@
 
 }
 
-:root .settings-page .review-group-title .info-note-button.info-note-button {
+.settings-page .review-group-title .info-note-button {
 
     border-color: var(--text-on-fill);
 

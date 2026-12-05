@@ -124,7 +124,7 @@
 
 .floating-card-body .column-tile-content > .business-foundation-card > .strategy-box-head > .fold-card-head-row .option-picker[data-size] {
 
-    width: 100% !important;
+    width: 100%;
 
 }
 
@@ -812,7 +812,7 @@
 /* THE ROADMAP'S DIALOG covers the page, as the Roadmap page's own does (the widest dialog: 92vw, 1400px at most), wherever its tile stands. */
 .section-tile-overlay.section-tile-overlay-wide.business-foundation > .section-tile-dialog.business-foundation-card {
 
-    width: min(92vw, 1400px) !important;
+    width: min(92vw, 1400px);
 
     margin-inline: auto !important;
 
@@ -823,7 +823,7 @@
 /* The Themes' tiles stand three across, from the dialog's left edge to its right: the Roadmap's tile above them ends on the same edge. */
 .strategy-period-themes .section-tiles {
 
-    grid-template-columns: repeat(3, var(--section-tile-size)) !important;
+    grid-template-columns: repeat(3, var(--section-tile-size));
 
     justify-content: space-between;
 
@@ -1129,8 +1129,8 @@
    dialog's tiles there (TileGrid), each half the dialog less the 12px between them, so their titles and lines read whole.) */
 @media (max-width: 600px) {
 
-    :root .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
-    :root .strategy-period-themes .section-tiles {
+    .column-tile-content .strategy-period-themes .section-tiles-box.section-tiles-small > .section-tiles,
+    .strategy-period-themes .section-tiles {
 
         grid-template-columns: repeat(2, var(--section-tile-size)) !important;
 

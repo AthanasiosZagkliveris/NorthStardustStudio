@@ -124,7 +124,7 @@
 }
 
 /* ONE LABEL: the label of an image holder (Logo, Icon, Image) is the field label every cell has (regular, the card's label colour, the body size, no extra tracking). */
-.brand-slot-label-row.brand-slot-label-row > .brand-slot-label {
+.brand-slot-label-row > .brand-slot-label {
     font-size: var(--font-body);
     font-weight: 400;
     letter-spacing: normal;
@@ -133,7 +133,7 @@
 
 /* THE IMAGE HOLDERS' STRUCTURE (Logo, Icon, Image): the holder, and its x BESIDE it, 12px after its right edge, the x's top level with the holder's top. The holder takes the room the x leaves, so a wide picture (the Logo) is scaled down in proportion
    (it is contained, never cropped). The label stands over them, the file's name under, and a Notes field, as every card's, last. */
-.brand-holder-wrap.brand-holder-wrap {
+.brand-holder-wrap {
     gap: var(--gap-12);
     align-items: flex-start;
 }
@@ -143,7 +143,7 @@
     min-width: 0;
 }
 
-.brand-holder-wrap.brand-holder-wrap > .strategy-box-remove {
+.brand-holder-wrap > .strategy-box-remove {
     position: relative;
     flex: none;
     margin: 0;
@@ -155,7 +155,7 @@
     max-width: none;
 }
 
-.brand-asset-slot-icon .brand-holder-wrap.brand-holder-wrap > .brand-asset-preview {
+.brand-asset-slot-icon .brand-holder-wrap > .brand-asset-preview {
     flex: 0 1 265px;
     aspect-ratio: 1 / 1;
     min-height: 0;

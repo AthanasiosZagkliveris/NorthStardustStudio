@@ -10,7 +10,7 @@
    cells, the currency with none, on the cells' line. The currency's left edge is the side-label pickers' (Status's, Responsible's: the label column, 164px, and
    its 12px), the Frequency (hugging its longest option) ends at the name cell's right edge, the Price takes what is left: 12px from the Qty, 12px from the
    currency. The Qty is as wide as its label allows, not under --qty-w (56px: three digits and the cell's padding). Under 358px of content the Frequency goes under. */
-.card-box-open .business-capability-cost-grid.business-capability-cost-grid {
+.card-box-open .business-capability-cost-grid {
 
     grid-template-columns: minmax(0, 1fr);
 
