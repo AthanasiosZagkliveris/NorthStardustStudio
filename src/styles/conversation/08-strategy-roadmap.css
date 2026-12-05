@@ -1558,18 +1558,3 @@
 
 }
 
-/* THE ROADMAP'S TITLE: on the title band on a wider screen, as every dialog's (AI 9 round 17); on a phone, upright or sideways, the Roadmap is the diagram
-   alone, its Back at its top left (AI 9 rounds 11 and 15), so its title is not drawn there. */
-@layer screen {
-
-    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-        .column-tile-content:has(> .strategic-roadmap) > [data-part~="dialog-title"]{
-
-            display:none;
-
-        }
-
-    }
-
-}

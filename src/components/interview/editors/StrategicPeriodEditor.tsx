@@ -39,6 +39,7 @@ import InfoNote from "../fields/InfoNote.tsx";
 import CardNameInput from "../cards/CardNameInput.tsx";
 import CardNav from "../cards/CardNav.tsx";
 import { sameAsNew, useDiscardBlank, useGroupView } from "./groupView.ts";
+import { usePhoneLayer } from "../../../hooks/useVerticalLayout.ts";
 import SectionTiles, { DialogHeading, type SectionTile } from "../tiles/SectionTiles.tsx";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
@@ -129,6 +130,11 @@ function HeadKind({ kind, help }: { kind: string; help: string }) {
 }
 
 /** THE HEAD of a Strategy box (Theme, Goal, Objective, Metric): the number with the name, the kind with its "i", the box's actions. */
+/** The Roadmap dialog's title band: drawn on a wider screen only (a phone's Roadmap is the diagram alone). */
+function RoadmapTitle() {
+    return usePhoneLayer() ? null : <DialogHeading title="Roadmap" band />;
+}
+
 function StrategyHead({ className, number, kind, help, name, actions }: { className: string; number: number; kind: string; help: string; name: ReactNode; actions: ReactNode }) {
     return (
         <div className={className} data-part="card-title">
@@ -323,8 +329,9 @@ export default function StrategicPeriodEditor({
         view: true,
         // (Its name alone: the Roadmap is drawn in its dialog, and its tile has no list.)
         items: [],
-        // (Its dialog's title on the title band, as every dialog's: AI 9 round 17, "Every dialog's first heading takes the title band".)
-        content: () => <div className="column-tile-content"><DialogHeading title="Roadmap" band />{roadmap()}</div>
+        // (Its dialog's title on the title band on a wider screen, as every dialog's: AI 9 round 17, "Every dialog's first heading takes the title band"; a
+        // phone's Roadmap is the diagram alone, its Back at its top left: rounds 11 and 15.)
+        content: () => <div className="column-tile-content"><RoadmapTitle />{roadmap()}</div>
     }] : [];
 
     if (embedded) {
