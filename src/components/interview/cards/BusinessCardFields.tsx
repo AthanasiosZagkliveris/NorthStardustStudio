@@ -242,7 +242,7 @@ export function BusinessGroup({
                     head, has none (13-business-foundation.css). */}
                 <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double business-profile-section-rule" role="separator" />
 
-                <div className="fold-group-head business-group-fold-head">
+                <div className="fold-group-head business-group-fold-head section-band">
                     <FoldArrow open={fold.open} label={fold.label} onToggle={fold.onToggle} />
                     {heading}
                     {titleExtra}

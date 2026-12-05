@@ -5,7 +5,7 @@
     by the Screens comparison), so a phone's rule wins over a component's by its layer, without `:root:root` or `!important`. A rule left outside a layer
     would win over both, so every sheet comes in through this list (stylesheets.test.ts). The Library pages' sheet (development only) stays with them.
 */
-@layer app, screen;
+@layer app, screen, parts;
 
 @import "@fontsource/inter/400.css" layer(app);
 @import "@fontsource/inter/500.css" layer(app);
@@ -68,3 +68,4 @@
 @import "./capability-generator.css" layer(app);
 @import "./glossary.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */

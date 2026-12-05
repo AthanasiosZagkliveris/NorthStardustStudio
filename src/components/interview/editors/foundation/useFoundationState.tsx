@@ -324,7 +324,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
             if (part.questions) {
                 return (
                     <div className="business-segment-box" key={part.id}>
-                        <div className="legal-entity-org-section">{labelRow}</div>
+                        <div className={"legal-entity-org-section" + (split && !oneColumn ? " section-band" : "")}>{labelRow}</div>
                         {asked && (part.body ?? part.questions.map((question, at) => (
                             <div className={"legal-entity-org-section" + (at % 2 === 1 ? " legal-entity-org-band" : "")} key={at}>{question}</div>
                         )))}

@@ -1,0 +1,182 @@
+/*
+    THE SECTION BAND, ONE PART (owner, 2026-12-05: "Why do not we use a modular way?"; AI 9 s8, the tint hierarchy's Section band): every band that opens a
+    Section of a card or dialog carries `.section-band`, whichever editor builds it, and this sheet alone draws it. It comes in layer(parts), after `screen`
+    (app.css), so no page's or screen's rule changes it: a fix here is a fix everywhere, and a place that needs it otherwise is a part of its own, not a rule
+    over this one.
+
+    The band: the card's ink, side to side as its place lays it; its words white, light capitals, on its middle, 12px from its left; 48px tall (50px was
+    the wider screens' and 44px the fold heads' before 2026-12-05); 18px words, 16px on a phone. Its double line (two 1px lines, 4px) is its own top edge,
+    so no place draws one by hand; the first section, with nothing but its layer's title above it, has none (orderBands marks it `data-band-first`).
+*/
+
+.section-band{
+
+    --section-band-height:48px;
+    --section-band-size:18px;
+
+    box-sizing:content-box;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:var(--space-label);
+    min-height:var(--section-band-height);
+    padding-block:0;
+
+    border-top:4px double var(--line-rule);
+    border-bottom:0;
+
+    background:var(--card-band-ink, var(--bg-primary));
+    background-clip:padding-box;
+    color:var(--text-on-fill);
+
+    --info-fill:var(--card-band-ink, var(--bg-primary));
+    --info-ink:var(--text-on-fill);
+
+}
+
+.section-band[data-band-first]{
+
+    border-top:0;
+
+}
+
+/* Its words: whatever element an editor puts them in (a label, a heading, a field-group title). */
+.section-band :not(button, button *, svg, svg *, .info-note, .info-note *){
+
+    min-height:0;
+    margin-block:0;
+    padding-block:0;
+    border:0;
+
+    color:var(--text-on-fill);
+    font-size:var(--section-band-size);
+    font-weight:400;
+    line-height:calc(var(--section-band-size) * 1.3);
+    letter-spacing:normal;
+    text-transform:uppercase;
+
+}
+
+/* Its "i": on its words' centre line. Glued to the last word, 12-info-note.css's rule centres it on the line; beside the words in a row, it stands on their
+   middle (not the tick rows' 1.5px nudge). */
+.section-band .info-note{
+
+    top:0;
+    align-self:center;
+
+}
+
+/* ... a ring and a letter in the light ink on the band's fill; under the pointer, a light disc with the letter in the band's colour. */
+.section-band .info-note > .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+
+    border-color:var(--text-on-fill);
+    background:transparent;
+    color:var(--text-on-fill);
+
+}
+
+.section-band .info-note > .info-note-button:is(:hover, [aria-expanded="true"]){
+
+    border-color:var(--text-on-fill);
+    background:var(--text-on-fill);
+    color:var(--card-band-ink, var(--bg-primary));
+
+}
+
+/* (A separate line an editor still places right before the band: the band draws its own.) */
+.business-capability-card-rule:has(+ .section-band),
+.business-capability-card-rule:has(+ .business-segment-box > .section-band:first-child){
+
+    display:none;
+
+}
+
+/* (A PURPOSE PAIR'S COLUMN TITLES (Mission & Vision, Values & Principles, Philosophy & Manifesto; owner, 2026-11-29, phone round 9, point 12): side by side
+   on a wider screen they are the dialog's two title bands; one under the other on a phone they are its two Sections, so `.section-band-stacked` is this part
+   on a phone only.) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px){
+
+    .section-band{
+
+        --section-band-size:16px;
+
+    }
+
+    .section-band-stacked{
+
+        --section-band-height:48px;
+        --section-band-size:16px;
+
+        box-sizing:content-box;
+        display:flex;
+        flex-direction:row;
+        flex-wrap:nowrap;
+        align-items:center;
+        justify-content:flex-start;
+        gap:var(--space-label);
+        min-height:var(--section-band-height);
+        padding-block:0;
+
+        border-top:4px double var(--line-rule);
+        border-bottom:0;
+
+        background:var(--card-band-ink, var(--bg-primary));
+        background-clip:padding-box;
+        color:var(--text-on-fill);
+
+        --info-fill:var(--card-band-ink, var(--bg-primary));
+        --info-ink:var(--text-on-fill);
+
+    }
+
+    .section-band-stacked[data-band-first]{
+
+        border-top:0;
+
+    }
+
+    /* Its words: whatever element an editor puts them in (a label, a heading, a field-group title). */
+    .section-band-stacked :not(button, button *, svg, svg *, .info-note, .info-note *){
+
+        min-height:0;
+        margin-block:0;
+        padding-block:0;
+        border:0;
+
+        color:var(--text-on-fill);
+        font-size:var(--section-band-size);
+        font-weight:400;
+        line-height:calc(var(--section-band-size) * 1.3);
+        letter-spacing:normal;
+        text-transform:uppercase;
+
+    }
+
+    /* Its "i": on its words' centre line. */
+    .section-band-stacked .info-note{
+
+        top:0;
+        align-self:center;
+
+    }
+
+    /* ... a ring and a letter in the light ink on the band's fill; under the pointer, a light disc with the letter in the band's colour. */
+    .section-band-stacked .info-note > .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+
+        border-color:var(--text-on-fill);
+        background:transparent;
+        color:var(--text-on-fill);
+
+    }
+
+    .section-band-stacked .info-note > .info-note-button:is(:hover, [aria-expanded="true"]){
+
+        border-color:var(--text-on-fill);
+        background:var(--text-on-fill);
+        color:var(--card-band-ink, var(--bg-primary));
+
+    }
+
+}
