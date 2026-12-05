@@ -143,12 +143,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the rails stand in the footer's band, so Back stands at its left, its arrow's middle 24px from
    the window's left (12px in), the rails' row after it (bullet-rail.css). */
-@media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
-    :root body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button.back-button.back-button,
-    :root body .workspace-footer .back-button.back-button.back-button {
-        translate: calc(24px - 54px) 0;
-    }
-}
 
 /* (A PHONE HELD SIDEWAYS TOO (owner, 2026-12-02, his phone's Roadmap held sideways: "Back outside the card"; the Strategic Period's Back stood over its End
    label): every block of this file that places a layer's Back on its title's line reads the upright phone and the phone held sideways alike (`LAYER_TOP_BACK_QUERY`,
@@ -181,11 +175,6 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     /* (A card the app makes (a customer source, a delivery): its head is the title, side to side over the title's line, from the header's foot as a caption is;
        its number 12px after the arrow, its name after the number, its figure from the card's edge with no ground of its own (owner, 2026-11-29 17:27 UTC+2,
        phone round 11: "Check the gaps").) */
-    :root body [data-top-back] .business-foundation-card:has(> .fold-card-fixed[data-top-title]) {
-
-        padding-top: 0;
-
-    }
 
     /* (ONE TITLE SIZE FOR EVERY TOP (owner, 2026-12-01 18:59 UTC+2, round 23: "Check the top part of each card to have equal size"): a layer's title -- a
        dialog's heading or own name, a floating card's caption, a card's head -- is the page title's size (--font-h2), so a card's top row stands as tall as the
@@ -654,6 +643,33 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         padding-bottom: 0;
         margin-bottom: 0;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 900px), (orientation: portrait), (max-height: 639px) {
+
+body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
+    .workspace-footer .back-button {
+        translate: calc(24px - 54px) 0;
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+[data-top-back] .business-foundation-card:has(> .fold-card-fixed[data-top-title]) {
+
+        padding-top: 0;
 
     }
 

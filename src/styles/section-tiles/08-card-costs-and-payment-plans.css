@@ -332,20 +332,6 @@
 /* (A PAYMENT PLAN'S ROWS ON AN UPRIGHT PHONE (owner, 2026-12-01 22:07 UTC+2, round 24: "Check the per project options alignment"): the amount, the percent with
    its sign and the date on one row, in columns every row shares -- the amount 96px (74px after an instalment's number), the percent and its sign 56px, the date
    the rest --, so a percent such as 33.3 reads whole and the date never covers it, whatever the card's label column.) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root:root .business-capability-plan-row .business-capability-plan-percent-cell > .interview-input {
-        width: 44px;
-
-    }
-
-    :root:root .business-capability-plan-row.business-capability-plan-row-numbered:not(:has(> .business-capability-plan-order)) > span[aria-hidden="true"]:first-child {
-
-        display: none;
-
-    }
-
-}
 
 }
 @layer screen {
@@ -482,4 +468,31 @@
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.business-capability-plan-row .business-capability-plan-percent-cell > .interview-input {
+        width: 44px;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.business-capability-plan-row-numbered:not(:has(> .business-capability-plan-order)) > span[aria-hidden="true"]:first-child {
+
+        display: none;
+
+    }
+
+}
+
 }
