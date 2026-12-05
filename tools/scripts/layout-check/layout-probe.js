@@ -434,19 +434,7 @@
                 continue;
             }
             const body = bodyLeft(head);
-            // THE NAMED EXCEPTION: a colour or typeface card's body stands under its
-            // name box, from its left edge to its right edge.
-            if (head.parentElement && head.parentElement.matches(".brand-style-card")) {
-                const name = nameBox(head);
-                const next = head.nextElementSibling;
-                if (name && next && visible(next)) {
-                    const box = rect(next);
-                    if (!rules.near(box.left, name.left, tolerance) || !rules.near(box.right, name.right, tolerance)) {
-                        fail("body under the name box", head, { body: [box.left, box.right], name: [name.left, name.right] });
-                    }
-                }
-                continue;
-            }
+            // (A colour or typeface card's body is no exception any more: it starts where the number does, as every card's; owner, 2026-12-05.)
             const name = nameBox(head);
             // THE NUMBER INSIDE THE NAME CELL (layout rules, "Order number inside the name cell"): the number is drawn over the left of the name cell, spec.numberInName in; the cell starts where the body does.
             if (name && number.column.left >= name.left - tolerance && number.column.right <= name.right + tolerance) {
@@ -974,7 +962,12 @@
                         continue;
                     }
                     // DECLARED: a side label (Billing type) is centred on a row as tall as its control, so what stands under it is up to 8px lower than under a one-line label.
-                    if (above.kind === "label" && item.kind === "label" && above.element.closest(".business-field-side") && gap > expected && gap <= expected + 8.5) {
+                    if (above.kind === "label" && item.kind === "label" && above.element.closest(".business-field-side, .brand-side-rows") && gap > expected && gap <= expected + 8.5) {
+                        continue;
+                    }
+                    // DECLARED: a Brand card's title band is drawn on its ground down to 12px under the name cell, so its first row stands 12px under that (owner,
+                    // 2026-12-05: "Make them all to follow the rules").
+                    if (above.element.closest(".brand-style-card > .strategy-box-head") && rules.near(gap, 2 * spec.fieldGap, 1)) {
                         continue;
                     }
                     if (!rules.near(gap, expected, 1)) {
