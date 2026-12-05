@@ -17,7 +17,9 @@ export function splitScreen(text: string): { outside: string; screen: string } {
     return { outside: outside + plain.slice(cursor), screen };
 }
 
-/** The lines of a text that carry extra weight: a `:root` before a selector, or an `!important` not marked as beating an inline style. */
+/** The lines of a text that carry extra weight: a `:root` before a selector (`:root .x`) or doubled (`:root:root`), or an `!important` not marked as
+ *  beating an inline style. A single `:root` with a condition of its own (`:root[data-theme="dark"] .x`, `:root:not([data-pointer-still]) .x`) is a
+ *  condition on the page, not extra weight, and is not counted (2026-12-05). */
 export function weightedLines(text: string): string[] {
-    return text.split("\n").filter((line) => !/^\s*:root\s*[{,]/.test(line) && (/(^|[\s,(]):root\s*[.:#[(*a-z]|:root:root/i.test(line) || (/!important/i.test(line) && !/\/\*inline\*\//.test(line)))).map((line) => line.trim());
+    return text.split("\n").filter((line) => !/^\s*:root\s*[{,]/.test(line) && (/(^|[\s,(]):root\s+[.:#[(*a-z]|:root:root/i.test(line) || (/!important/i.test(line) && !/\/\*inline\*\//.test(line)))).map((line) => line.trim());
 }
