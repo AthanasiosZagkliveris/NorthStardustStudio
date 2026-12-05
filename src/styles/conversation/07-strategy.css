@@ -678,12 +678,6 @@
    OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .strategy-theme-dialog .strategy-box-head {
-
-        row-gap: var(--gap-8);
-
-    }
-
     :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head > * {
 
         order: 0;
@@ -736,21 +730,6 @@
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-objective-when > .business-field-side {
-
-        display: grid !important;
-        grid-template-columns: minmax(max-content, var(--card-label-col, 112px)) minmax(0, 1fr);
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
-
-    }
-
-    :root:root .strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
-
-        width: auto;
-
-    }
-
     :root:root .strategy-theme-dialog .strategy-metric-box {
 
         width: auto !important;
@@ -758,11 +737,6 @@
     }
 
     /* (The Initiatives' fold arrow 8px before its title, as every label arrow.) */
-    :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head {
-
-        column-gap: var(--gap-8);
-
-    }
 
 }
 
@@ -1144,4 +1118,63 @@
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.strategy-theme-dialog .strategy-box-head {
+
+        row-gap: var(--gap-8);
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.strategy-theme-dialog .strategy-objective-when > .business-field-side {
+
+        display: grid;
+        grid-template-columns: minmax(max-content, var(--card-label-col, 112px)) minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--side-label-gap, 12px);
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
+
+        width: auto;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head {
+
+        column-gap: var(--gap-8);
+
+    }
+
+}
+
 }

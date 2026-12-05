@@ -1299,15 +1299,6 @@
 
     }
 
-    :root .strategic-roadmap .roadmap-theme-box:has(+ .roadmap-theme-box),
-    :root .strategic-roadmap :has(> .roadmap-theme-box) {
-
-        row-gap: 0;
-
-        margin-bottom: 0;
-
-    }
-
 }
 
 @media (orientation: landscape) and (max-height: 479px) {
@@ -1548,4 +1539,21 @@
     }
 
     }
+}
+
+@layer screen {
+
+@media (orientation: landscape) and (max-height: 479px), (max-width: 600px) and (orientation: portrait) {
+
+.strategic-roadmap .roadmap-theme-box:has(+ .roadmap-theme-box),
+    .strategic-roadmap :has(> .roadmap-theme-box) {
+
+        row-gap: 0;
+
+        margin-bottom: 0;
+
+    }
+
+}
+
 }
