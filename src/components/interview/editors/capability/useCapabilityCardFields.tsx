@@ -1,3 +1,4 @@
+import Line from "../../tiles/Line.tsx";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
@@ -768,7 +769,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     }
     /** A dividing line across the card: above its Completed row and above the links at its foot. */
     function cardRule() {
-        return <div className="business-capability-card-rule" role="separator" />;
+        return <Line />;
     }
     /**
      * THE ONE LINE THAT LEADS TO A RELATED CARD, the same on every card (a resource's to its provider, a provider's to the resources and activities that use

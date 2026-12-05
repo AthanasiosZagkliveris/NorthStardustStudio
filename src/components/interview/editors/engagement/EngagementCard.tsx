@@ -1,3 +1,4 @@
+import Line from "../../tiles/Line.tsx";
 /**
  * A CUSTOMER ENGAGEMENT FLOATING CARD, in the default floating card layout (owner, 2026-11-12 18:41: "does not follow the default floated card's lay out ... Compare it
  * with a Profile, Competitor or offering floated card"): the shared BusinessCard head (the number, the Offering's name, a link to its card on the Foundation page),
@@ -88,7 +89,7 @@ export function EngagementBoxes({ children }: { children: ReactNode[] }) {
         <>
             {boxes.map((box, at) => (
                 <Fragment key={at}>
-                    {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />}
+                    {at > 0 && <Line className="legal-entity-org-rule legal-entity-group-rule" />}
                     {box}
                 </Fragment>
             ))}
@@ -126,7 +127,7 @@ export function EngagementBox({ title, info, extra, bands, anchor, sections, hea
     // are a section under the boxes: the shared double rule, a title band"; owner, 2026-11-20 19:45 UTC+2: "is missing a double line above the section").)
     const bandsOf = shown.map((band, at) => (
         <Fragment key={at}>
-            {headings?.[at] && at > 0 && <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />}
+            {headings?.[at] && at > 0 && <Line double className="legal-entity-org-rule" />}
             {headings?.[at]
                 ? <div className="legal-entity-org-section business-section-band" data-section={sections?.[at]}>{band}</div>
                 : <FieldBand tint={at % 2 === (title === undefined ? 0 : 1)} data-section={sections?.[at]}>{band}</FieldBand>}
@@ -189,7 +190,7 @@ export function EngagementBands({ children }: { children: ReactNode }) {
                 // (THE OPTIONS SECTION DRAWS NO LINES (owner, 2026-11-19 21:44 UTC+2: "Remove the dividing lines in the Allowance, Commission and Bonus section"): its
                 // optional choices stand one under the other, 12px apart, on every card.)
                 if (!says && band.questions > 0 && name !== "options") {
-                    band.items.push(<div className="business-capability-card-rule" role="separator" key={"rule-" + band.items.length} />);
+                    band.items.push(<Line key={"rule-" + band.items.length} />);
                 }
                 band.items.push(part);
                 band.questions += says ? 0 : 1;

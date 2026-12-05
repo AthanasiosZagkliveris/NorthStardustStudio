@@ -1644,4 +1644,34 @@ function measureFieldBandOwner() {
     return found;
 }
 
-export { measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * THE LINE HAS ONE OWNER (owner, 2026-12-05: "each kind owned by one component"): an element in a layer drawn as a line from side to side -- at most 6px tall,
+ * with a ground or an edge of its own -- is the `Line` part (`data-part="line"` or `"double-line"`). A band's own edge is its band's, not a line element.
+ */
+function measureLineOwner() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const transparent = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
+    const L = layer.getBoundingClientRect();
+    const found = [];
+    for (const node of layer.querySelectorAll("*")) {
+        if (!shown(node) || node.matches('[data-part~="line"], [data-part~="double-line"]') || node.closest(".section-tile, button, .option-picker-list, .app-tooltip, .info-note-panel, input, select, textarea, svg")) {
+            continue;
+        }
+        const box = node.getBoundingClientRect();
+        if (box.width < L.width - 40 || box.height > 6 || box.height < 0.5 || node.children.length > 0 || (node.textContent ?? "").trim()) {
+            continue;
+        }
+        const style = getComputedStyle(node);
+        const drawn = !transparent(style.backgroundColor) || style.backgroundImage !== "none" || parseFloat(style.borderTopWidth) > 0 && !transparent(style.borderTopColor) || parseFloat(style.borderBottomWidth) > 0 && !transparent(style.borderBottomColor);
+        if (drawn) {
+            found.push({ rule: "every line in a layer is drawn by Line", detail: node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " " + Math.round(box.width) + "x" + box.height.toFixed(1) });
+        }
+    }
+    return found;
+}
+
+export { measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

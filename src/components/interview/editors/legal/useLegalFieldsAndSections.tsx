@@ -1,3 +1,4 @@
+import Line from "../../tiles/Line.tsx";
 /**
  * THE FIELDS and the first two sections (Organization, Founders & Ownership).
  * One part of LegalEntityEditor (see LegalEntityEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -343,7 +344,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     );
     // (ONE LINE BETWEEN TWO GROUPS OF FIELDS (owner, 2026-12-03 02:48 UTC+2: "The double line is placed only above the section part"): the groups have no
     // Section band, so the line between them is the band divider, one line; the double rule stands only before a Section's band (DialogSectionBand).)
-    const doubleRule = (key: string) => <div key={key} className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />;
+    const doubleRule = (key: string) => <Line key={key} className="legal-entity-org-rule legal-entity-group-rule" />;
     const consumerSet = audienceSets.find(set => set.model === "b2c")!;
     const businessSet = audienceSets.find(set => set.model === "b2b")!;
     const both = models.includes("b2c") && models.includes("b2b");
@@ -672,7 +673,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
         </div>
 
         {/* Below both columns, across the dialog: a divider line, then the Description over the whole width. */}
-        <div className="business-capability-card-rule legal-entity-org-rule" role="separator" />
+        <Line className="legal-entity-org-rule" />
 
         <FieldBand className="legal-entity-org-description">
         {/* The shared optional note: its tick box and the word, the box opening on ticking (as every card's Notes do). */}
