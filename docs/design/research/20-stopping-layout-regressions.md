@@ -58,10 +58,37 @@ The 2,369 tests are not the problem and are not cut for the sake of a number: th
 |---|---|---|
 | 1 | **Screen comparison (P1), built 2026-12-03**: every page, every card and dialog opened, the Landing page, the Notes panel, the Workbook and the Settings, at 412 × 915 (phone upright), 915 × 412 (sideways) and 1440 × 900 (laptop), the Quillfield example, main and the change side by side in CI (`.github/workflows/screens.yml`). Taken as the final style of every element (`style-snapshot.mjs`) rather than as pictures: two machines draw text a pixel apart, so pictures need baselines made on the CI machine, while styles are the same everywhere, compare against main with no stored baseline, and name the element and the property that changed. A pull request names the sizes it changes ("Screens: phone upright"); another size changing fails it. | A deliberate phone-only change to the Notes title (left to centre) was listed as the one change, on phone upright only, and failed a pull request that named only the laptop (2026-12-03). |
 | 2 | **One rule table (section 3), built 2026-12-03**: the rules moved into `tools/scripts/layout-check/rules.mjs`, one walker (`walk.mjs`), then the AI 9 rows without a check added, each reported item first; what is checked and what is not yet is generated in `docs/testing/02-layout-rule-coverage.md`. | Every AI 9 row has a check id, or a note why a picture covers it. |
-| 3 | **Cascade layers (P4)**: the layer order declared once; the phone rules moved into a `screen` layer, and their `:root:root` and `!important` removed as each file moves, step 1's pictures showing nothing changed. | No `:root:root` and no `!important` left in moved files. |
+| 3 | **Cascade layers (P4), done 2026-12-05**: the layer order declared once; the phone rules moved into a `screen` layer, and their `:root:root` and `!important` removed as each file moves, step 1's pictures showing nothing changed. | No `:root:root` and no `!important` left in moved files. |
 | 4 | **Merge `AllLinks` and `AllLinksFresh`, done 2026-12-03**: one file, `AllLinks.test.tsx`. | One file, the same 3 checks. |
 
 Step 1 is built (section 4, row 1); step 4 is small and comes next. Step 1 is what stops a fixed fault coming back unseen.
+
+**Step 3's result (2026-12-05).** `app.css` declares `@layer app, screen;`; every sheet's screen-size rules sit in `@layer screen` with no `:root`, `body`, doubled class or `!important` (`stylesheets.test.ts` fails on any). Each move was proved by comparing the computed style of every element against main at 412 × 915, 915 × 412, 768 × 1024 and 1440 × 900, and by the Screens check on GitHub; the Strategy Themes, the Roadmap, the Relationship offerings and the Journey Stage tables, which the comparison does not open, were opened and compared for the last batch. The extra weight in the sheets went from 979 lines to 500; `tools/scripts/lint/styles-weight-baseline.json` holds the count per sheet, and it can only go down (`npm run lint:weight:baseline` lowers it).
+
+18 screen-size rules keep their weight, each because moving it changed an element:
+
+| Sheet | Rule | What changed when it moved |
+|---|---|---|
+| section-tiles/07 | the floating card date cell | a Completed card's date width |
+| section-tiles/07 | caption and recorded line | their colours |
+| section-tiles/07 | side-label field with a tick (date) | the field's grid |
+| section-tiles/07 | founder optional field inline | the founder card's layout, phone |
+| section-tiles/07 | founder grid alignment | pay and hours alignment, phone |
+| section-tiles/07 | floated cards' borders | card borders, phone and sideways |
+| section-tiles/07 | founder labels' wrapping | label wrapping, phone and sideways |
+| section-tiles/04 | floating card width, phone | one customer card 32px narrower |
+| back-button | layer title font | the layer title's size |
+| back-button | layer Back | the Back's place |
+| conversation/13 | purpose pair dialogue name | the dialogue name |
+| capability-overview | overview count | the count's place |
+| capability-overview | overview bar wrapping, upright phone | the bar stopped wrapping |
+| global-settings | stage table duration width | the duration cells' width |
+| global-settings | Settings page top | the page's top padding |
+| conversation/07 | Theme box head order | the head's order and widths, phone |
+| conversation/14 | relationship stage third column | the stage rows' order, phone |
+| conversation/14 | relationship stage cell widths | the stage labels' widths, phone |
+
+The rest of the 500 lines is general rules (not screen-size) outweighing each other; it is outside step 3 and held by the same count.
 
 ## 5. Sources
 

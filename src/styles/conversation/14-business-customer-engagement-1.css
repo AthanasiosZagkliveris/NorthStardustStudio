@@ -1365,13 +1365,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
     .section-tile-overlay table.capability-overview-table[data-record] :is(td, th) {
-
-        border: 0 !important;
-        box-shadow: none !important;
-
-    }
-
-    .section-tile-overlay table.capability-overview-table[data-record] :is(td, th) {
         padding: 0;
 
     }
@@ -1452,18 +1445,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 /* (A LINE BETWEEN A SUBCHANNEL'S PARTS ON AN UPRIGHT PHONE (owner, 2026-12-02, his phone's Discover: lines drawn under Pinterest, under its Offerings and under
    "Actions"): the subchannel's name, its Offerings and its Actions each stand over the band's 1px line, as its actions already stand one over the next; 6px
    on either side of each line. checkPhoneRhythm, "a journey record's parts stand over a line".) */
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root .section-tile-overlay table.capability-overview-table[data-record] tbody tr > :is(td[data-col="offerings"], td[data-col="actions"]) {
-
-        margin-top: var(--space-label);
-        padding-top: var(--space-label) !important;
-
-        border-top: 1px solid var(--band-divider) !important;
-
-    }
-
-}
 
 /* (A RELATIONSHIP TYPE'S STAGES ON AN UPRIGHT PHONE (round 9 audit: the Journey Stage | Goals | Approach rows ran 30px past the screen and the Approach broke a
    word a line): each row's stage at the left and its goals at the right, the approach under them the row's whole width; the heads' row the same.) */
@@ -1506,12 +1487,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     .business-relationship-stage-row:not([data-head]) > .interview-input {
 
         margin-top: calc(var(--gap-6, 6px) - var(--gap-12));
-
-    }
-
-    :root .business-relationship-stage-row[data-head] > * {
-
-        width: auto;
 
     }
 
@@ -1632,18 +1607,6 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         border-inline: 0 !important;
 
         background-image: none !important;
-
-    }
-
-    :root:root .business-relationship-stage-row:not([data-head]) > .interview-input {
-
-        margin-top: 0;
-
-    }
-
-    :root:root .business-relationship-stage-row[data-head] > :not(:first-child) {
-
-        display: none;
 
     }
 
@@ -2017,4 +1980,78 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     }
 
     }
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.section-tile-overlay table.capability-overview-table[data-record] :is(td, th) {
+
+        border: 0;
+        box-shadow: none;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.section-tile-overlay table.capability-overview-table[data-record] tbody tr > :is(td[data-col="offerings"], td[data-col="actions"]) {
+
+        margin-top: var(--space-label);
+        padding-top: var(--space-label);
+
+        border-top: 1px solid var(--band-divider);
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.business-relationship-stage-row[data-head] > * {
+
+        width: auto;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.business-relationship-stage-row:not([data-head]) > .interview-input {
+
+        margin-top: 0;
+
+    }
+
+}
+
+}
+
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+.business-relationship-stage-row[data-head] > :not(:first-child) {
+
+        display: none;
+
+    }
+
+}
+
 }
