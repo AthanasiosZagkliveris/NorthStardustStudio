@@ -1623,6 +1623,19 @@
 
 }
 
+/* A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look randomly wrong!";
+   2026-12-05, the laptop's MARKET SIZE & INDUSTRY OUTLOOK and PURCHASING POWER & BEHAVIOUR; AI 9 s8, the tint hierarchy: "only it has a double line before it"):
+   a Segment description's box opens on a Section band, so the line between two boxes of a column is the shared double rule, on every screen. */
+.business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field > .legal-entity-group-rule:has(+ .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child){
+
+    box-sizing:border-box;
+    height:4px;
+    border-top:1px solid var(--line-rule);
+    border-bottom:1px solid var(--line-rule);
+    background:none;
+
+}
+
 .legal-entity-audience :is(.business-capability-card-rule-double, .legal-entity-group-rule) + .legal-entity-org-section,
 .legal-entity-audience :is(.business-capability-card-rule-double, .legal-entity-group-rule) + .legal-entity-org-set > .legal-entity-org-section:first-child{
 

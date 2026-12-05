@@ -65,6 +65,7 @@ export const RULES = [
     { id: "layer-end", rule: "scrolled to its end, a layer's last line stands over the footer's band", doc: PHONE_RHYTHM + ", item 4", sizes: ["phone", "sideways"], on: "layer", by: measures.measureEnd },
     { id: "name-middle", rule: "a card's name stands in the middle of its row", doc: "AI 9 s5, \"The mid-line rule\"; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureNameRows },
     { id: "double-before-section", rule: "the double line stands only before a Section band", doc: "AI 9 s8, the tint hierarchy; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureDoubleLines },
+    { id: "section-double-every-screen", rule: "a Section band has the double line before it", doc: "AI 9 s8, the tint hierarchy; owner 2026-12-05", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureDoubleLines },
     { id: "fields-meet", rule: "two fields meet on one line", doc: "AI 9 s8, the tint hierarchy; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureDoubleLines },
     { id: "line-1px", rule: "a line is 1px", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },
     { id: "double-4px", rule: "a double line is two 1px lines, 4px in all", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },

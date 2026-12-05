@@ -318,6 +318,24 @@ function measureDoubleLines() {
             found.push({ rule: "the double line stands only before a Section band", detail: "before " + words });
         }
     }
+    // (And the other way round (owner, 2026-12-05, a Segment's MARKET SIZE & INDUSTRY OUTLOOK on a laptop): a line that opens a Section band is the double rule.)
+    for (const rule of layer.querySelectorAll(".business-capability-card-rule")) {
+        const box = rule.getBoundingClientRect();
+        if (!rule.getClientRects().length || box.height < 0.5) {
+            continue;
+        }
+        const next = rule.nextElementSibling;
+        const band = next && (next.matches(".legal-entity-org-section, .fold-group-head") ? next : next.querySelector(":scope > .legal-entity-org-section:first-child, :scope > .fold-group-head:first-child"));
+        const ground = band ? getComputedStyle(band).backgroundColor : "";
+        if (!band || !(/^rgb\(/.test(ground) || /\/\s*1\)$/.test(ground))) {
+            continue;
+        }
+        const style = getComputedStyle(rule);
+        const double = Math.abs(box.height - 4) <= 0.5 && parseFloat(style.borderTopWidth) === 1 && parseFloat(style.borderBottomWidth) === 1;
+        if (!double) {
+            found.push({ rule: "a Section band has the double line before it", detail: "before " + band.textContent.trim().slice(0, 30) + ": " + box.height + "px line" });
+        }
+    }
     for (const grid of layer.querySelectorAll(".legal-entity-grid + .legal-entity-grid")) {
         const above = grid.previousElementSibling;
         if (!grid.getClientRects().length || !above.getClientRects().length || !above.querySelector(".legal-entity-org-band")) {

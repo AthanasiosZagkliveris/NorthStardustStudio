@@ -2846,22 +2846,8 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03 11:0x UTC+2, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look
-       randomly wrong!"; layout rules section 8, the tint hierarchy: "only it has a double line before it"): a Segment description's boxes stack into one column on a
-       phone, each title a Section band, so the single line between two boxes is the shared double rule, and the first box, under the Segment's name, has one too,
-       12px under the name's words.) */
-
-        .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field > .legal-entity-group-rule:has(+ .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child) {
-
-        box-sizing: border-box;
-        height: 4px;
-
-        border-top: 1px solid var(--line-rule);
-        border-bottom: 1px solid var(--line-rule);
-
-        background: none;
-
-    }
+    /* (The first box, under the Segment's name, on a phone, where the boxes stack into one column: a double rule 12px under the name's words. The double rule
+       between two boxes is every screen's: 11-legal-entity.css.) */
 
         .business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field:first-child > .business-segment-box:first-child {
 
