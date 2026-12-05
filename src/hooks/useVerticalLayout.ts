@@ -106,3 +106,24 @@ export function footerBandHeight(): number {
         || [...document.querySelectorAll(".bullet-rails .bullet-rail-dot, .bullet-rails .bullet-rail-item, .bullet-rails .page-arrow")].some(shown);
     return holds ? footer.offsetHeight : 0;
 }
+
+
+/** A PHONE, UPRIGHT OR SIDEWAYS: the query the parts' sheets use for a phone's layers (title-band.css, section-band.css). */
+export const ANY_PHONE_LAYER_QUERY = "(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)";
+
+/** Whether the window is a phone's, upright or sideways (ANY_PHONE_LAYER_QUERY), following the window as it turns. */
+export function usePhoneLayer(): boolean {
+    const read = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(ANY_PHONE_LAYER_QUERY).matches;
+    const [phone, setPhone] = useState(read);
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+            return;
+        }
+        const query = window.matchMedia(ANY_PHONE_LAYER_QUERY);
+        const update = () => setPhone(query.matches);
+        update();
+        query.addEventListener("change", update);
+        return () => query.removeEventListener("change", update);
+    }, []);
+    return phone;
+}

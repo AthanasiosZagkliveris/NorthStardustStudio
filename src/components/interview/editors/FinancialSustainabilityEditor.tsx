@@ -854,10 +854,9 @@ export default function FinancialSustainabilityEditor({
             items: stackedFace(entry.face),
             content: () => (
                 <div className="column-tile-content" data-anchor={prefix + "-" + entry.id} data-rail={railId(entry.title)} role="group" aria-label={entry.title}>
-                    <div className="business-engagement-section-head">
-                        <DialogHeading title={entry.title} info={entry.info ?? [...section.instructions, ...section.info]} />
+                    <DialogHeading title={entry.title} info={entry.info ?? [...section.instructions, ...section.info]} band>
                         {entry.extra}
-                    </div>
+                    </DialogHeading>
                     {/* (The page's chart colours, which the Financial pages define, hold in the dialog too.) */}
                     <div className="financial-page"><div className="financial-section-body">{entry.body}</div></div>
                 </div>

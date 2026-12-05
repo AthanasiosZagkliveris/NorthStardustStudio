@@ -69,7 +69,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A phone's cards and dialogs (round 11) | `recorded-gap` |  |
 | s4 | A phone's bottom gap and an activity's line (round 12) | `phone-page-end` |  |
 | s4 | A phone's Calendar and a card's stacked rows (round 13) | `phone-calendar`, `stacked-rows`, `static-name-edge` |  |
-| s4 | A card's title, its foot and its rows (round 13, second batch) | `card-top-band` |  |
+| s4 | A card's title, its foot and its rows (round 13, second batch) | `title-band-owner`, `card-top-band` |  |
 | s4 | A phone's lines, tiles and cards (round 14) | `phone-back-24` |  |
 | s4 | A phone's tiles, dialogs, Back and Settings (round 15) | `phone-back-24`, `card-top-band` |  |
 | s4 | Cards, dialogs and Settings (round 16) | `phone-only-control`, `figures-grouped`, `dates-day-first` |  |

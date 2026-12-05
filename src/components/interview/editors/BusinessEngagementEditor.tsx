@@ -56,9 +56,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             const hue = segmentHue(segment);
             const dialog = (title: string, info: readonly string[] | undefined, body: ReactNode, extra?: ReactNode) => (
                 <div className="column-tile-content" style={{ "--strategy-theme-hue": hue } as CSSProperties}>
-                    <div className="business-engagement-section-head">
-                        <DialogHeading title={title} info={info ? [...info] : undefined} />
-                    </div>
+                    <DialogHeading title={title} info={info ? [...info] : undefined} band />
                     {/* (Its choices under the heading, in a row: the Inventory's bar, its radios.) */}
                     {extra && <div className="capability-overview-bar">{extra}</div>}
                     {body}

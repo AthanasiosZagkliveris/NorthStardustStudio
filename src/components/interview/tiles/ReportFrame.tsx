@@ -72,7 +72,7 @@ export default function ReportFrame({ count, extra, legend, chip, label, menu, c
     const body = typeof menu === "function" ? menu(view) : menu;
     return (
         <div className={"capability-overview" + (view === "table" ? " capability-overview-table-mode" : "")}>
-            <div className="capability-overview-bar">
+            <div className="capability-overview-bar" data-part="dialog-title">
                 <span className="capability-overview-count">{count}</span>
                 {extra}
                 {!phone && legend}

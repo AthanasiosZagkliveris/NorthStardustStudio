@@ -51,6 +51,9 @@ const LAPTOP_ROUND = "AI 9 s4, \"A Capability's Systems on a laptop\"; owner 202
 const SIDEWAYS = "AI 9 s4, \"A phone in landscape\" (Records 2 s5.14)";
 
 export const RULES = [
+    // ---- The parts, each drawn by its one component (owner, 2026-12-05: "define the modular parts from the existed ... components"). ----
+    { id: "title-band-owner", rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", doc: "AI 9 s8, the tint hierarchy's Title band; s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureTitleBandOwner },
+    { id: "title-band-lookalike", rule: "nothing else in a layer is painted as a title band", doc: "AI 9 s8, the tint hierarchy's Title band", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureTitleBandOwner },
     // ---- Every layer upright on his phone (was phone-rhythm.mjs, items 1 to 12). ----
     { id: "band-content-top", rule: "a band's content stands 12px under its top", doc: PHONE_RHYTHM + ", item 1", sizes: ["phone"], on: "layer", by: measures.measureLayer },
     { id: "band-content-foot", rule: "a band's content stands 12px over its foot", doc: PHONE_RHYTHM + ", item 1", sizes: ["phone"], on: "layer", by: measures.measureLayer },

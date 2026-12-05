@@ -1429,4 +1429,58 @@ function measureCompletedRow() {
     return found;
 }
 
-export { measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * THE TITLE BAND PART (owner, 2026-12-05: "define the modular parts from the existed ... dialogue and floated cards", "a check per part"): read by its look,
+ * not its class. On the top layer (a dialog, a floating card), the band painted from the layer's top edge must be drawn by a title part -- an element the
+ * owner components mark (`DialogHeading`, `CardHead`, `StrategyHead`, the floating card's caption, the dialog's own name, the report's bar:
+ * `data-part="dialog-title" | "card-title" | "layer-title"`), and nothing else in the layer may be painted in a title part's colour from side to side
+ * (a box title, with its bar at the left, is its own kind).
+ */
+function measureTitleBandOwner() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    // (A phone's Roadmap is the diagram alone, its Back at its top left: AI 9 rounds 11 and 15.)
+    const phone = matchMedia("(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)").matches;
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways") || phone && layer.querySelector(".strategic-roadmap")) {
+        return [];
+    }
+    const transparent = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
+    const L = layer.getBoundingClientRect();
+    const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]';
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".");
+    const found = [];
+    // (The band's reach upwards: a head carried up over the room above it by its own shadow.)
+    const reach = node => {
+        const r = node.getBoundingClientRect();
+        const shadow = getComputedStyle(node).boxShadow;
+        const lift = shadow && shadow !== "none" ? Math.min(0, parseFloat((shadow.match(/(-?[\d.]+)px\s+(-?[\d.]+)px/) ?? [0, 0, 0])[2])) : 0;
+        return { top: r.top + lift, left: r.left, right: r.right, bottom: r.bottom };
+    };
+    const painted = [...layer.querySelectorAll("*")].filter(node => shown(node) && !transparent(getComputedStyle(node).backgroundColor));
+    const wide = node => { const r = reach(node); return r.right - r.left >= L.width - 26; };
+    // (The first thing painted from side to side, from the top: on a wider screen a floating card's caption is a tab above it, not its band.)
+    const atTop = painted.filter(wide).sort((a, b) => reach(a).top - reach(b).top);
+    const first = atTop.length ? reach(atTop[0]).top : 0;
+    const band = atTop.filter(node => reach(node).top <= first + 1).find(node => node.matches(PART) || node.closest(PART) || node.querySelector(PART)) ?? atTop[0];
+    const parts = [...layer.querySelectorAll(PART)].filter(shown);
+    if (parts.length === 0) {
+        found.push({ rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", detail: "the layer has no title part: its title band is not drawn by DialogHeading, CardHead or the caption" });
+    } else if (band && !(band.matches(PART) || band.closest(PART) || band.querySelector(PART))) {
+        found.push({ rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", detail: "the band at the layer's top is drawn by " + name(band) + ", not by a title part" });
+    }
+    const colours = new Set(parts.map(node => getComputedStyle(node).backgroundColor).filter(colour => !transparent(colour)));
+    for (const node of painted) {
+        if (node.matches(PART) || node.closest(PART) || node.querySelector(PART) || !wide(node)) {
+            continue;
+        }
+        const style = getComputedStyle(node);
+        // (A box title's bar: its left border, or a 3px-or-wider inset shadow on the left.)
+        const bar = parseFloat(style.borderLeftWidth) >= 3 || /(\d+(?:\.\d+)?)px\s+0px\s+0px\s+0px\s+inset/.test(style.boxShadow) && parseFloat(style.boxShadow.match(/(\d+(?:\.\d+)?)px\s+0px\s+0px\s+0px\s+inset/)[1]) >= 3;
+        if (colours.has(style.backgroundColor) && !bar) {
+            found.push({ rule: "nothing else in a layer is painted as a title band", detail: name(node) + " is painted as a title band but is not a title part" });
+        }
+    }
+    return found;
+}
+
+export { measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

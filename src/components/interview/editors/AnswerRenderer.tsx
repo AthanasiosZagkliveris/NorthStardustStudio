@@ -312,9 +312,7 @@ function MultiPartAnswerRenderer({
                     {texts.map((text) => {
                         const block = (
                             <div className="column-tile-content legal-entity-field" data-rail={text.part.id} role="group" aria-label={text.part.label}>
-                                <div className="business-engagement-section-head section-band-stacked">
-                                    <DialogHeading title={text.part.label} info={guidance(text.part)} />
-                                </div>
+                                <DialogHeading title={text.part.label} info={guidance(text.part)} band stacked />
                                 {/* (The Vision's two choices above its text, PB8 then PB7, and its draft written in: Questions 9, 3.8; Questions 21, section 9, P1 and P2.) */}
                                 {/* (The Mission's three choices above its text, PB10 to PB12, and its draft written in: Questions 9, section 8.) */}
                                 {text.part.id === "mission" && <MissionChoices value={text.from} onChange={text.save} foundation={businessFoundation} disabled={disabled} />}
@@ -356,9 +354,7 @@ function MultiPartAnswerRenderer({
             content: () => (
                 <div className="column-tile-content" data-rail={part.id} role="group" aria-label={part.label}>
                     {/* The dialog's title, as every tile's dialog has one. */}
-                    <div className="business-engagement-section-head">
-                        <DialogHeading title={part.id === "positioning" ? positioningName(businessStage) : part.label} info={guidance(part)} />
-                    </div>
+                    <DialogHeading title={part.id === "positioning" ? positioningName(businessStage) : part.label} info={guidance(part)} band />
                     {/* The Positioning tile opens with who the business sells to and the kind of market (design Questions 2, 8.2), saved in the Legal Entity answer, above its own text. */}
                     {part.id === "positioning" && onChangeLegalEntity && (
                         <LegalEntityEditor

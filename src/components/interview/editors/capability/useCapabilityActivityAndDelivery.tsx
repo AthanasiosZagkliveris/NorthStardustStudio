@@ -569,18 +569,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
         return (
             <div className={className} key={key} data-anchor={anchor}>
 
-                <div className={"business-engagement-section-head" + (titleExtra ? " fold-group-head" : "")}>
-
-                    {foldable && (
-                        <FoldArrow open={open} label={path} onToggle={() => toggle(key)} />
-                    )}
-
-                    {/* (In a dialog the views opened inside it follow the title on this line, after a slash.) */}
-                    <DialogHeading title={title} info={info} />
-
+                {/* (In a dialog the views opened inside it follow the title on this line, after a slash.) */}
+                <DialogHeading
+                    title={title}
+                    info={info}
+                    band
+                    fold={Boolean(titleExtra)}
+                    lead={foldable ? <FoldArrow open={open} label={path} onToggle={() => toggle(key)} /> : undefined}
+                >
                     {titleExtra}
-
-                </div>
+                </DialogHeading>
 
                 {open && body()}
 

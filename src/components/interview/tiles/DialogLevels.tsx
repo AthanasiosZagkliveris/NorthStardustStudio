@@ -181,7 +181,45 @@ export const InitialBoxContext = createContext<string | null>(null);
  * muted; the "i" note stands after the last name (the nearest one that has a note), and a long header cuts the names with an
  * ellipsis (the full name is the tooltip). Outside a dialog, or with nothing opened in it, it is the plain heading.
  */
-export function DialogHeading({ title, info, noteSize }: { title: string; info?: InfoPoint[]; noteSize?: "standard" | "wide" | "double" }) {
+export function DialogHeading({ title, info, noteSize, band, stacked, fold, lead, rail, level, children }: {
+    title: string;
+    info?: InfoPoint[];
+    noteSize?: "standard" | "wide" | "double";
+    /** THE TITLE BAND PART (owner, 2026-12-05: "define the modular parts from the existed ... dialogue and floated cards"): the heading draws its own head row,
+        the one element a dialog's title band (src/styles/title-band.css) is laid on (`data-part="dialog-title"`); `stacked`: a purpose pair's column head,
+        a Section band on a phone (section-band.css); `children`: what stands on the title's row after it (a view's choice). */
+    band?: boolean;
+    stacked?: boolean;
+    /** A head that folds its group (its fold arrow, `lead`, before the words). */
+    fold?: boolean;
+    lead?: ReactNode;
+    /** The dialog rail's stop this head is (`data-rail`), and its heading level where the row is the page's heading (the Workbook). */
+    rail?: string;
+    level?: number;
+    children?: ReactNode;
+}) {
+    const words = <HeadingWords title={title} info={info} noteSize={noteSize} />;
+    if (!band) {
+        return words;
+    }
+    return (
+        <div
+            className={"business-engagement-section-head" + (stacked ? " section-band-stacked" : "") + (fold ? " fold-group-head" : "")}
+            data-part="dialog-title"
+            data-rail={rail}
+            role={level ? "heading" : undefined}
+            aria-level={level}
+        >
+            {lead}
+            {words}
+            {children}
+        </div>
+    );
+}
+
+
+/** The heading's words: the title, the views opened after it, its "i". */
+function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoint[]; noteSize?: "standard" | "wide" | "double" }) {
     const crumbs = useContext(CrumbsContext);
     if (!crumbs || crumbs.length === 0) {
         return info

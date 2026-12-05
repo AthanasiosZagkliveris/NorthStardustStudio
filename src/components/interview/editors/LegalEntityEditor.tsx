@@ -103,7 +103,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
     if (organizationOnly) {
         return (
             <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={railId(LEGAL_ENTITY_SECTIONS[0])}>
-                <div className="business-engagement-section-head"><DialogHeading title="Organisation" info={["Choose the country first: the legal forms, the registry and the activity codes follow it."]} /></div>
+                <DialogHeading title="Organisation" info={["Choose the country first: the legal forms, the registry and the activity codes follow it."]} band />
                 <div className="legal-entity-body">{section0}</div>
             </div>
         );
@@ -117,7 +117,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
         };
         const plain = (section: number, body: ReactNode) => (
             <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={rail(section)}>
-                <div className="business-engagement-section-head"><DialogHeading title={LEGAL_ENTITY_SECTIONS[section]} info={SECTION_INFO[section]} /></div>
+                <DialogHeading title={LEGAL_ENTITY_SECTIONS[section]} info={SECTION_INFO[section]} band />
                 <div className="legal-entity-body">{body}</div>
             </div>
         );
@@ -229,7 +229,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                 content: () => holdsFounders && onChangeFoundersProfile
                     ? (
                         <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={rail(1)}>
-                            <div className="business-engagement-section-head"><DialogHeading title="Founders & Ownership" info={SECTION_INFO[1]} /></div>
+                            <DialogHeading title="Founders & Ownership" info={SECTION_INFO[1]} band />
                             <FoundersProfileEditor
                                 value={foundersProfile}
                                 onChange={onChangeFoundersProfile}
@@ -295,7 +295,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                 content: () => (
                     <div className="column-tile-content legal-entity legal-entity-unframed" data-rail={rail(2)}>
                         {/* (The Expenses' help, which their own tile's "i" carried, is the dialog's: a sub tile has no "i" of its own.) */}
-                        <div className="business-engagement-section-head"><DialogHeading title="Registrations & Expenses" info={INFO.expenses} /></div>
+                        <DialogHeading title="Registrations & Expenses" info={INFO.expenses} band />
                         <SubTiles
                             label="Registrations & Expenses"
                             tiles={[

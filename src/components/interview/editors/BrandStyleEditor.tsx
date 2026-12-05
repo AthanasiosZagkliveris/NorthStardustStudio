@@ -967,7 +967,7 @@ export default function BrandStyleEditor({
                 : <span className="section-tile-picture-colour section-tile-picture-colour-empty">No colours yet</span>,
             content: () => (
                 <div className="column-tile-content brand-style" data-rail={rail(0)}>
-                    <div className="business-engagement-section-head"><DialogHeading title={BRAND_STYLE_SECTIONS[0]} info={info[0]} noteSize="double" /></div>
+                    <DialogHeading title={BRAND_STYLE_SECTIONS[0]} info={info[0]} noteSize="double" band />
                     <PictureBoxes label="Colours" items={colourBoxes} add={addOf("colours", "colour", "colour")} columns={3} addCell={(() => { const at = nextFree(BRAND_COLOUR_SLOTS, style.colours); return at === null ? undefined : cellOf(at); })()} />
                 </div>
             )
@@ -998,9 +998,9 @@ export default function BrandStyleEditor({
             ),
             content: () => (
                 <div className="column-tile-content brand-style" data-rail={rail(1)}>
-                    <div className="business-engagement-section-head"><DialogHeading title={BRAND_STYLE_SECTIONS[1]} info={info[1]} noteSize="double" /></div>
+                    <DialogHeading title={BRAND_STYLE_SECTIONS[1]} info={info[1]} noteSize="double" band />
                     <PictureBoxes label="Typefaces" items={typefaceBoxes} add={addOf("typefaces", "typeface", "typeface")} />
-                    <div className="business-engagement-section-head" data-rail={rail(2)}><DialogHeading title={BRAND_STYLE_SECTIONS[2]} info={info[2]} noteSize="double" /></div>
+                    <DialogHeading title={BRAND_STYLE_SECTIONS[2]} info={info[2]} noteSize="double" rail={rail(2)} band />
                     <div className="brand-style-columns" style={{ "--answer-column-count": 1 } as CSSProperties}>
                         <div className="brand-style-body brand-style-cards">{hierarchyTable()}</div>
                     </div>

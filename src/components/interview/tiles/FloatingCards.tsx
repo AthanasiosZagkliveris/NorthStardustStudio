@@ -405,7 +405,7 @@ export function FloatingCards({
                     {cards.map(card => (
                         <div className="floating-card-item" key={card.key} data-kind={card.kind} style={card.hue !== undefined ? { "--strategy-theme-hue": card.hue, "--floating-hue": card.hue } as CSSProperties : undefined}>
                             {card.caption !== "" && (
-                                <div className="floating-card-caption">
+                                <div className="floating-card-caption" data-part="layer-title">
                                     <InfoText text={card.caption}>
                                         {card.note && card.note.length > 0 && <InfoNote label={card.caption} points={card.note} fullList />}
                                     </InfoText>
@@ -649,7 +649,7 @@ export function TileDialog({
                 style={{ "--strategy-theme-hue": hue } as CSSProperties}
             >
 
-                <span id={nameId} className="section-tile-dialog-name">{subtitle ? tile.title + ", " + subtitle : tile.title}</span>
+                <span id={nameId} className="section-tile-dialog-name" data-part="layer-title">{subtitle ? tile.title + ", " + subtitle : tile.title}</span>
 
                 <div className="section-tile-dialog-body">
                     {firstHint && (

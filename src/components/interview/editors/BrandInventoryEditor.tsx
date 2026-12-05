@@ -603,7 +603,7 @@ export default function BrandInventoryEditor({
                 : <span className="section-tile-picture-colour section-tile-picture-colour-empty">No icon yet</span>,
             content: () => (
                 <div className="column-tile-content brand-inventory" data-rail={railId(BRAND_INVENTORY_SECTIONS[0])}>
-                    <div className="business-engagement-section-head"><DialogHeading title={BRAND_INVENTORY_SECTIONS[0]} info={guidance[0]} noteSize="double" /></div>
+                    <DialogHeading title={BRAND_INVENTORY_SECTIONS[0]} info={guidance[0]} noteSize="double" band />
                     {error && <p className="brand-inventory-error" role="alert">{error}</p>}
                     <div className="brand-style-body brand-inventory-rows" style={rowsStyle}>{columnBodies[0]}</div>
                 </div>
@@ -667,7 +667,7 @@ export default function BrandInventoryEditor({
                 : <span className="section-tile-picture-colour section-tile-picture-colour-empty">No images yet</span>,
             content: () => (
                 <div className="column-tile-content brand-inventory" data-rail={railId(BRAND_INVENTORY_SECTIONS[1])}>
-                    <div className="business-engagement-section-head"><DialogHeading title={BRAND_INVENTORY_SECTIONS[1]} info={guidance[1]} noteSize="double" /></div>
+                    <DialogHeading title={BRAND_INVENTORY_SECTIONS[1]} info={guidance[1]} noteSize="double" band />
                     {error && <p className="brand-inventory-error" role="alert">{error}</p>}
                     <PictureBoxes label="Images" items={imageBoxes} add={imageAdd} />
                 </div>
