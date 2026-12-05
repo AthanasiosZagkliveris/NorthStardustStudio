@@ -139,7 +139,7 @@ export default function BusinessFoundationEditor(props: BusinessFoundationEditor
         }));
         const dialog = (section: number, title: string, body: ReactNode) => (
             <div className="column-tile-content" data-rail={rail(section)}>
-                <div className="business-engagement-section-head"><DialogHeading title={title} info={info(section)} /></div>
+                <DialogHeading title={title} info={info(section)} band />
                 {body}
             </div>
         );

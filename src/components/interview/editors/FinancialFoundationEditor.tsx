@@ -1133,9 +1133,7 @@ export default function FinancialFoundationEditor({
         } : {}),
         content: () => (
             <div className="column-tile-content" data-anchor={entry.id} data-rail={railId(FINANCIAL_FOUNDATION_SECTIONS[index])} role="group" aria-label={entry.title ?? entry.section.title}>
-                <div className="business-engagement-section-head">
-                    <DialogHeading title={entry.title ?? entry.section.title} info={[...entry.section.instructions, ...entry.section.info]} />
-                </div>
+                <DialogHeading title={entry.title ?? entry.section.title} info={[...entry.section.instructions, ...entry.section.info]} band />
                 {/* (The page's chart colours, which the Financial pages define, hold in the dialog too.) */}
                 <div className="financial-page">{entry.body()}</div>
             </div>

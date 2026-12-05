@@ -131,7 +131,7 @@ function HeadKind({ kind, help }: { kind: string; help: string }) {
 /** THE HEAD of a Strategy box (Theme, Goal, Objective, Metric): the number with the name, the kind with its "i", the box's actions. */
 function StrategyHead({ className, number, kind, help, name, actions }: { className: string; number: number; kind: string; help: string; name: ReactNode; actions: ReactNode }) {
     return (
-        <div className={className}>
+        <div className={className} data-part="card-title">
             <NumberedName number={number}>{name}</NumberedName>
             <HeadKind kind={kind} help={help} />
             {actions}
@@ -306,9 +306,7 @@ export default function StrategicPeriodEditor({
                             </div>
                         )
                         : (
-                            <div className="business-engagement-section-head">
-                                <DialogHeading title={(themeIndex + 1) + ". " + strategyThemeName(theme)} info={theme.description.trim() ? [theme.description.trim()] : undefined} />
-                            </div>
+                            <DialogHeading title={(themeIndex + 1) + ". " + strategyThemeName(theme)} info={theme.description.trim() ? [theme.description.trim()] : undefined} band />
                         )}
                     {goalsView(theme.id)}
                 </div>
@@ -325,7 +323,8 @@ export default function StrategicPeriodEditor({
         view: true,
         // (Its name alone: the Roadmap is drawn in its dialog, and its tile has no list.)
         items: [],
-        content: () => <div className="column-tile-content">{roadmap()}</div>
+        // (Its dialog's title on the title band, as every dialog's: AI 9 round 17, "Every dialog's first heading takes the title band".)
+        content: () => <div className="column-tile-content"><DialogHeading title="Roadmap" band />{roadmap()}</div>
     }] : [];
 
     if (embedded) {

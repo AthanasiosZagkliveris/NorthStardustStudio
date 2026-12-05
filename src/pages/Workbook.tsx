@@ -377,9 +377,7 @@ export default function Workbook() {
                 {/* The section's heading and its buttons in one row at the panel's top (owner, 2026-11-10: "The buttons should be in the same row as the Card's
                     Title"; "should stay in place, not move on scrolling down"): outside the body that scrolls. */}
                 <div className="workbook-head">
-                    <div className="business-engagement-section-head" role="heading" aria-level={2}>
-                        <DialogHeading key={tab} title={title} info={tab === "glossary" || tab === "references" || tab === "documents" || tab === "financial-documents" ? GLOSSARY_INFO[tab] : undefined} />
-                    </div>
+                    <DialogHeading key={tab} title={title} info={tab === "glossary" || tab === "references" || tab === "documents" || tab === "financial-documents" ? GLOSSARY_INFO[tab] : undefined} level={2} band />
                     {!phoneUpright && tools}
                 </div>
 

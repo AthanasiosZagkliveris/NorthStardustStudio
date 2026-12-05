@@ -240,7 +240,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                         .filter(entry => entry.lines !== undefined);
                     return (
                         <div className="column-tile-content">
-                            <div className="business-engagement-section-head"><DialogHeading title={group.label.trim() || "New channel"} info={channelCategoryHelp(group.label)} /></div>
+                            <DialogHeading title={group.label.trim() || "New channel"} info={channelCategoryHelp(group.label)} band />
                             <CardBoxes
                                 label={"Subchannels of " + (group.label.trim() || "this channel")}
                                 className="subchannel-tiles"
@@ -355,8 +355,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                     return (
                         <div className="column-tile-content">
                             {/* (The view's choice on the title's row; owner, 2026-11-13 11:44: "Place the buttons to the top row".) */}
-                            <div className="business-engagement-section-head">
-                                <DialogHeading title={stage.label} />
+                            <DialogHeading title={stage.label} band>
                                 <RadioChoice
                                     className="capability-overview-views"
                                     label="View"
@@ -365,7 +364,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                     value={view}
                                     onChange={(next) => setStageViews(current => ({ ...current, [segment.id]: next as "tiles" | "table" }))}
                                 />
-                            </div>
+                            </DialogHeading>
                             {used.length === 0
                                 ? <BusinessEmpty>Tick this stage on a subchannel's card to list it here.</BusinessEmpty>
                                 : view === "tiles"

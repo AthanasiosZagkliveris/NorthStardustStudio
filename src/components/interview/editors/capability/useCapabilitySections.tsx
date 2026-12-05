@@ -19,7 +19,7 @@ import SectionView, { CATEGORY_TILE_MIN_CARDS, SubcategoryBox, SubcategoryBoxes,
 import { InfoPoint } from "../../fields/InfoNote.tsx";
 import { floorRows, tileLines, tileMarks } from "../../tiles/capabilityFloor.ts";
 import CardNameInput from "../../cards/CardNameInput.tsx";
-import CardNumber from "../../cards/CardNumber.tsx";
+import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { formatHours, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
@@ -411,11 +411,13 @@ export function useCapabilitySections(earlier: Earlier) {
             : undefined;
 
         const head = (
-            <div className="business-capability-activity-head strategy-box-head">
-
-                <CardNumber number={number} />
-
-                {madeFrom
+            <CardHead
+                className="business-capability-activity-head strategy-box-head"
+                open
+                foldLabel={"Activity " + number}
+                number={number}
+                name={<>
+                    {madeFrom
                     ? (
                         /* Made by a card's Activity status: its name is written on that card, and here it is a link to it (as a Customer Channel's card is). */
                         <TextLink
@@ -436,16 +438,17 @@ export function useCapabilitySections(earlier: Earlier) {
                             onChange={(name) => onActivity({ name })}
                         />
                     )}
-
-                {!madeFrom && (
+                </>}
+                actions={<>
+                    {!madeFrom && (
                     <BusinessRemove
                         what={"Activity " + number}
                         disabled={disabled}
                         onRemove={onRemove}
                     />
                 )}
-
-            </div>
+                </>}
+            />
         );
 
         return (

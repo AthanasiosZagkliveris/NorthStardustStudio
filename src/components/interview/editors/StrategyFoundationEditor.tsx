@@ -679,13 +679,13 @@ export default function StrategyFoundationEditor({
         } : {}),
         content: () => (
             <div className="column-tile-content strategy-foundation" data-rail={railId(title)} role="group" aria-label={title}>
-                <div className="business-engagement-section-head">
-                    <DialogHeading
-                        title={column === 0 ? "Current Situation" : title}
-                        info={columnInfo[column]}
-                    />
+                <DialogHeading
+                    title={column === 0 ? "Current Situation" : title}
+                    info={columnInfo[column]}
+                    band
+                >
                     {column === 3 && planNote}
-                </div>
+                </DialogHeading>
                 {/* (Each column's guidance is the "i" beside its title.) */}
                 <div className="brand-style-body">{columnBodies[column]}</div>
             </div>

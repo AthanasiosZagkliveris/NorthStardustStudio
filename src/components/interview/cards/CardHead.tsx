@@ -22,7 +22,7 @@ export default function CardHead({ className, onToggle, open, foldLabel, number,
     children?: ReactNode;
 }) {
     return (
-        <div className={className}>
+        <div className={className} data-part="card-title">
             {onToggle && <FoldArrow open={open} label={foldLabel} onToggle={onToggle} />}
             <CardNumber number={number} kind={kind} legal={legal} />
             {mark}
