@@ -1,3 +1,4 @@
+import Line from "../tiles/Line.tsx";
 import { CSSProperties, ReactNode, useLayoutEffect } from "react";
 import { HANDED_TILES_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import CardShell from "../cards/CardShell.tsx";
@@ -97,7 +98,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
             <div className="legal-entity legal-entity-unframed legal-entity-body legal-entity-org-body">
                 {audience}
                 {/* A divider line across, then the tile's own text under it. */}
-                <div className="business-capability-card-rule legal-entity-org-rule" role="separator" />
+                <Line className="legal-entity-org-rule" />
             </div>
         );
     }

@@ -1,3 +1,4 @@
+import Line from "../../tiles/Line.tsx";
 /**
  * THE EDITOR'S STATE: the folds, the writes and the small cells (label, text, note, group, description).
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -372,7 +373,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
         /** The boxes of a column, a double rule between one box and the next (as between the Positioning card's groups). */
         const column = (list: DescriptionPart[]) => list.map((part, at) => (
             <Fragment key={part.id}>
-                {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />}
+                {at > 0 && <Line className="legal-entity-org-rule legal-entity-group-rule" />}
                 {box(part)}
             </Fragment>
         ));

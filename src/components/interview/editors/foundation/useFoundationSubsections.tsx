@@ -1,3 +1,4 @@
+import Line from "../../tiles/Line.tsx";
 /**
  * THE CARDS AND SUBSECTIONS: the remove and add buttons, the target-audience note and the four subsections.
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -614,7 +615,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 <SingleColumn>
                         {boxes.map((entry, at) => (
                             <Fragment key={entry.box}>
-                                {at > 0 && <div className="business-capability-card-rule legal-entity-org-rule legal-entity-group-rule" role="separator" />}
+                                {at > 0 && <Line className="legal-entity-org-rule legal-entity-group-rule" />}
                                 <div className="business-segment-box">
                                     <div className="legal-entity-org-section">
                                         <span className="business-foundation-label-info legal-entity-label-info">

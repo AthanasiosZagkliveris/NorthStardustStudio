@@ -1,3 +1,4 @@
+import Line from "./Line.tsx";
 import { ReactNode, useContext, useState } from "react";
 import DialogSectionBand from "./DialogSectionBand.tsx";
 
@@ -71,7 +72,7 @@ export default function SubTiles({ tiles, label, header, tilesTitle }: { tiles: 
         <>
         {header}
         {/* A divider line between the dialog's own content and its tiles, 12px either side of it. */}
-        {header && tiles.length > 0 && !tilesTitle && <div className="business-capability-card-rule sub-tiles-rule" role="separator" />}
+        {header && tiles.length > 0 && !tilesTitle && <Line className="sub-tiles-rule" />}
         {(() => { const grid = (
         <TileGrid label={label}>
             {({ across }) => (

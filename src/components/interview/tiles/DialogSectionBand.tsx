@@ -1,3 +1,4 @@
+import Line from "./Line.tsx";
 import { Children, ReactNode } from "react";
 import FieldLabel from "../../controls/FieldLabel.tsx";
 import InfoNote, { type InfoPoint } from "../fields/InfoNote.tsx";
@@ -18,7 +19,7 @@ export default function DialogSectionBand({ title, tiles = false, fields = false
     return (
         <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-full">
             <div className="legal-entity-field">
-                <div className="business-capability-card-rule legal-entity-org-rule business-capability-card-rule-double" role="separator" />
+                <Line double className="legal-entity-org-rule" />
                 <div className="business-segment-box">
                     <div className="legal-entity-org-section section-band">
                         <span className="business-foundation-label-info legal-entity-label-info">

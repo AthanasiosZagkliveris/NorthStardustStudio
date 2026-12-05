@@ -57,6 +57,7 @@ export const RULES = [
     // ---- The parts, each drawn by its one component (owner, 2026-12-05: "define the modular parts from the existed ... components"). ----
     { id: "title-band-owner", rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", doc: "AI 9 s8, the tint hierarchy's Title band; s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
     { id: "title-band-lookalike", rule: "nothing else in a layer is painted as a title band", doc: "AI 9 s8, the tint hierarchy's Title band", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
+    { id: "line-owner", rule: "every line in a layer is drawn by Line", doc: "AI 9 s8, \"Divider lines\"; owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLineOwner },
     { id: "field-band-owner", rule: "every field band in a layer is drawn by FieldBand", doc: "AI 9 s8, the tint hierarchy's Field band; owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureFieldBandOwner },
     { id: "part-tints", rule: "every part is drawn in its card's ink at its kind's tint step", doc: "AI 9 s8, \"Every tint has a reason\"; owner 2026-12-05: \"apply the proper colour tint on each part of the tile or card\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measurePartTints },
     // ---- Every layer upright on his phone (was phone-rhythm.mjs, items 1 to 12). ----
