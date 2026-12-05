@@ -212,11 +212,11 @@
 
 .floating-card-host .floating-card-body > .column-tile-content:has(> .business-foundation-card) {
 
-    background: none !important;
+    background: none;
 
-    border: 0 !important;
+    border: 0;
 
-    box-shadow: none !important;
+    box-shadow: none;
 
 }
 
@@ -455,7 +455,7 @@ table.business-relationship-table {
 /* An Objective written inside its Goal (the narrow case) has its Metrics under its Initiatives, one column; the Objective's own wide card keeps them side by side. */
 .strategy-goal-box .strategy-objective-columns.strategy-objective-stacked {
 
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
 
 }
 
@@ -511,7 +511,7 @@ table.business-relationship-table {
 .strategy-goal-box,
 .strategy-objective-box {
 
-    padding-inline: 0 !important;
+    padding-inline: 0;
 
     border-radius: var(--radius-lg);
 
@@ -781,7 +781,7 @@ table.business-relationship-table {
 /* THE OBJECTIVE'S TOP: its Description over the whole available width, the Start and the End side by side under it (the Responsible, where there are several founders, on a row of its own). */
 .strategy-objective-box .strategy-objective-columns.strategy-objective-top {
 
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
 
 }
 
@@ -980,10 +980,10 @@ table.business-relationship-table {
 }
 
 /* The x and the "i" of the strategy cards take no fill of their own at rest: they stand on whatever tint their card has (the x is filled red under the pointer). */
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-box-remove.strategy-box-remove:not(:hover):not(:focus-visible):not(:disabled),
+:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-box-remove:not(:hover):not(:focus-visible):not(:disabled),
 :is(.strategy-theme-dialog, .strategy-goal-card) .info-note-button:not(:hover):not(:focus-visible):not([aria-expanded="true"]) {
 
-    background: transparent !important;
+    background: transparent;
 
 }
 

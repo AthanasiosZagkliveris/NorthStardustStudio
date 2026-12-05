@@ -823,7 +823,7 @@
    runs edge to edge -- the dialog and its scroller keep no room below it. */
 .section-tile-overlay .section-tile-dialog:has(.capability-overview-table[data-bare]) {
 
-    padding-bottom: 0 !important;
+    padding-bottom: 0;
 
 }
 
@@ -832,7 +832,7 @@
    last row, as under every phone dialog (01-tiles-and-dialog.css, "A phone's dialog is the screen"); checkBandRhythm (run.mjs) scrolls every layer to its end.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .section-tile-overlay .section-tile-dialog:has(.capability-overview-table[data-bare]) {
+    .section-tile-overlay .section-tile-dialog:has(.capability-overview-table[data-bare]) {
 
         padding-bottom: calc(var(--band-height, 48px) + var(--card-padding)) !important;
 

@@ -952,7 +952,7 @@ h3 {
   resize: none;
   overflow: hidden;
   min-height: 38px;
-  font-weight: 400 !important;
+  font-weight: 400;
 }
 /* ==========================================================
    Button tracking

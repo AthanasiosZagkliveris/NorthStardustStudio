@@ -1278,7 +1278,7 @@
     :root:root[data-roadmap-sideways] .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
 
         width: 100% !important;
-        max-width: none !important;
+        max-width: none;
         min-height: 100% !important;
 
         margin: 0 !important;
@@ -1304,10 +1304,10 @@
 @media (orientation: landscape) and (max-height: 479px) {
 
     /* (The layer's own page arrows are not drawn over the timeline: Back at the top left leads back. The Roadmap is its own part of the Strategic Period, with no rail (owner, 2026-11-30 20:31 UTC+2, round 15).) */
-    :root .section-tile-overlay:has(.strategic-roadmap) > .page-arrow.carousel-arrow,
-    :root body:has(.section-tile-overlay .strategic-roadmap) .interview-header-back {
+    .section-tile-overlay:has(.strategic-roadmap) > .page-arrow.carousel-arrow,
+    body:has(.section-tile-overlay .strategic-roadmap) .interview-header-back {
 
-        display: none !important;
+        display: none;
 
     }
 
@@ -1317,18 +1317,18 @@
     :root:root .section-tile-overlay:has(.strategic-roadmap) > .section-tile-dialog.business-foundation-card {
 
         width: 100% !important;
-        max-width: none !important;
+        max-width: none;
 
-        margin-inline: 0 !important;
-        margin-bottom: 0 !important;
+        margin-inline: 0;
+        margin-bottom: 0;
 
-        padding-bottom: var(--gap-12) !important;
+        padding-bottom: var(--gap-12);
 
     }
 
-    :root:root .section-tile-overlay:has(.strategic-roadmap) {
+    .section-tile-overlay:has(.strategic-roadmap) {
 
-        padding-bottom: 0 !important;
+        padding-bottom: 0;
 
     }
 

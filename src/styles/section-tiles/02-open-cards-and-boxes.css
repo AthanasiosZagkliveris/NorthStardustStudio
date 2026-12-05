@@ -255,7 +255,7 @@
 
 }
 
-.business-founder-open .business-founder-grid .interview-input.interview-input,
+.business-founder-open .business-founder-grid .interview-input,
 .business-founder-open .business-founder-grid .option-picker {
 
     width: var(--founder-cell);

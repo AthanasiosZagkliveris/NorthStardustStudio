@@ -1027,11 +1027,11 @@
 
 .dynamic-table-row-actions-cell{
 
-    border:none !important;
+    border:none;
 
-    background:transparent !important;
+    background:transparent;
 
-    padding:10px 0 10px 10px !important;
+    padding:10px 0 10px 10px;
 
     vertical-align:middle;
 

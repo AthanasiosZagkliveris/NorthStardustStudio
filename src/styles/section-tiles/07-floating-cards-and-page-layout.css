@@ -1680,7 +1680,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     .capability-tiles > .capability-systems-frame {
 
         border-color: transparent !important;
-        border-radius: 0 !important;
+        border-radius: 0;
 
     }
 
@@ -1815,13 +1815,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     .conversation-card .page-group:not(.page-group-one-chapter) > .field-page:first-of-type .business-foundation-input:has(.section-tiles-quad) {
 
-        margin-inline: auto 0 !important;
+        margin-inline: auto 0;
 
     }
 
     .conversation-card .page-group:not(.page-group-one-chapter) > .field-page:first-of-type ~ .field-page .business-foundation-input:has(.section-tiles-quad) {
 
-        margin-inline: 0 auto !important;
+        margin-inline: 0 auto;
 
     }
 
@@ -1855,12 +1855,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    keeps its 12px and the footer's band under it.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    :root .floating-card-host {
+    .floating-card-host {
 
         /* (From the header's foot, with no strip of the page between them: owner, 2026-11-29, phone round 9, point 10.) */
         top: 0 !important;
         left: 0 !important;
-        max-width: none !important;
+        max-width: none;
 
     }
 
@@ -1947,7 +1947,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (Each figure at its own step (AI 9, "A floating card's number cells at their width step"): a percent, hours, weeks, months or a count XS, a volume Code,
        money S (round 11: a week's box had taken the Code step).) */
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="xs"]:not(.business-demand-number):last-child {
+    :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="xs"]:not(.business-demand-number):last-child {
 
         width: var(--control-xs, 80px) !important;
 
@@ -1961,7 +1961,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A Revenue Stream's fields as on the desktop: every label in the label column, beside its answer, wrapping onto a second line where it is long.) */
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .business-foundation-field.business-foundation-field.business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
+    :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
 
         grid-column: 1 !important;
         grid-row: auto !important;
@@ -2001,10 +2001,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview:has(img) {
+    :is(.floating-card-host, .section-tile-overlay) .brand-holder-wrap:has(> .strategy-box-remove) > .brand-asset-preview:has(img) {
 
-        height: auto !important;
-        min-height: 0 !important;
+        height: auto;
+        min-height: 0;
 
     }
 
@@ -2013,15 +2013,15 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A Competitor's and an Offering's Type: its list from its label to the name cell's right edge (point 18: "Direct co..." in a short list beside empty room);
        a price range's From and To on one row, each cell sharing the room.) */
-    :root:root .floating-card-host .business-field-run-compact > .business-field-inline {
+    .floating-card-host .business-field-run-compact > .business-field-inline {
 
         grid-template-columns: max-content minmax(0, 1fr) !important;
 
     }
 
-    :root:root .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
+    .floating-card-host .business-demand-range > .business-field-inline > input.number-cell {
 
-        width: auto !important;
+        width: auto;
 
     }
 
@@ -2040,7 +2040,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
        (useScrollRules, data-reserve) is not kept on a phone, as a phone's page keeps none; its last line, 12px and the footer's band end it.) */
 
     /* (A date cell keeps its whole date: "03/30/2025" was cut in an End date's narrower cell.) */
-    :root .floating-card-host .date-cell {
+    .floating-card-host .date-cell {
 
         min-width: var(--control-date);
 
@@ -2066,7 +2066,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    over its cell, and the cells stood in from the edge.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .business-founder-open .business-founder-grid > .business-foundation-field {
+    .business-founder-open .business-founder-grid > .business-foundation-field {
 
         align-items: flex-start !important;
 
@@ -2088,17 +2088,17 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
    Hours' cells start, the card's two columns read from the top.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .floating-card-host .business-founder-open .legal-entity-org-band > .business-foundation-field.business-field-side:has(.date-cell) {
+    .floating-card-host .business-founder-open .legal-entity-org-band > .business-foundation-field.business-field-side:has(.date-cell) {
 
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        column-gap: var(--space-cell) !important;
+        column-gap: var(--space-cell);
 
     }
 
     :root .floating-card-host .business-founder-open .business-founder-grid {
 
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        column-gap: var(--space-cell) !important;
+        column-gap: var(--space-cell);
 
     }
 

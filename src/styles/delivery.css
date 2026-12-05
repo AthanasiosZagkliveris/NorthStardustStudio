@@ -232,7 +232,7 @@
 
 }
 
-.delivery-card .delivery-person-hours.interview-input.interview-input{
+.delivery-card .delivery-person-hours.interview-input{
 
     width:100%;
 
@@ -329,7 +329,7 @@
 
 }
 
-.delivery-card .legal-entity-org-section .business-foundation-field:not(.business-field-side) > .delivery-number.interview-input.interview-input{
+.delivery-card .legal-entity-org-section .business-foundation-field:not(.business-field-side) > .delivery-number.interview-input{
 
     align-self:flex-start;
 

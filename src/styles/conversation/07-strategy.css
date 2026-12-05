@@ -678,7 +678,7 @@
    OBJECTIVE): the kind's word, its "i" and the buttons on the head's first row, the name the card's whole width under them.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
-    :root .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head > * {
+    .strategy-theme-dialog .strategy-initiatives-box > .strategy-box-head > * {
 
         order: 0;
 
@@ -712,25 +712,25 @@
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-box-body {
+    .strategy-theme-dialog .strategy-box-body {
 
-        padding-inline: 0 !important;
+        padding-inline: 0;
 
     }
 
-    :root:root .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane {
+    .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-card-nav-lane {
 
         margin-top: var(--gap-12) !important;
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list > li {
+    .strategy-theme-dialog .strategy-card-nav-lane .bullet-rail-list > li {
 
-        margin: 0 !important;
+        margin: 0;
 
     }
 
-    :root:root .strategy-theme-dialog .strategy-metric-box {
+    .strategy-theme-dialog .strategy-metric-box {
 
         width: auto !important;
 

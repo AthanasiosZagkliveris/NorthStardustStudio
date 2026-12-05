@@ -79,7 +79,7 @@
    (The "+"'s: its own stylesheet, 04-tile-slot-and-floating-card.css.) */
 :is(.strategy-theme-dialog, .strategy-goal-card) .strategy-box-tiles {
 
-    background: transparent !important;
+    background: transparent;
 
 }
 
@@ -656,14 +656,14 @@
 /* A page of ONE frame (Strategy System): the frame stands at the left, where a two-frame page's first frame does (the heading's underline starts there), and the rails keep their place beside it. */
 .answer-columns.strategy-single-frame > .business-foundation-card {
 
-    justify-self: start !important;
+    justify-self: start;
 
 }
 
 /* (The one frame of Strategy System is as wide as each of a two-frame page's: half the card area less half the gap between them.) */
 .answer-columns.strategy-single-frame > .business-foundation-card {
 
-    width: var(--one-chapter-width) !important;
+    width: var(--one-chapter-width);
 
 }
 

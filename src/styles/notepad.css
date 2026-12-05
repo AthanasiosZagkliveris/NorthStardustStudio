@@ -623,7 +623,7 @@ html.notepad-picking [data-pick-hover] {
 /* (THE NOTES' HEAD ON A PHONE, UPRIGHT OR SIDEWAYS, IS EVERY LAYER'S (owner, 2026-12-03 13:19 UTC+2, his phone's Notes: "Instead of fixing you break the existed!";
    layout rules section 4, "Phone Back = arrow only, title beside it"; section 8, the tint hierarchy's Title band): the Back arrow at the left, the title 12px after it,
    on the title band from side to side, "+ Add note" 12px under the band. Elsewhere the fold arrow and the centred title stay, and this Back is not drawn.) */
-.notepad-head > .back-button.back-button.notepad-top-back {
+.notepad-head > .back-button.notepad-top-back {
 
     display: none;
 
