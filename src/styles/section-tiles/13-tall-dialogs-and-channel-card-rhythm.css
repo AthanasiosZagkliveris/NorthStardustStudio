@@ -120,7 +120,7 @@ label:has(> input[type="checkbox"]) {
 
 .business-subchannel-card .business-channel-td-offerings .business-foundation-tick:last-child {
 
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
 
 }
 
@@ -229,7 +229,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 .business-subchannel-card .business-channel-table td.business-channel-td-action:has(.numbered-list-row) {
 
-    padding-bottom: 12px !important;
+    padding-bottom: 12px;
 
 }
 
@@ -338,7 +338,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     border-bottom: 0 !important;
 
-    padding-bottom: 0 !important;
+    padding-bottom: 0;
 
 }
 
@@ -382,7 +382,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 /* The expense's x is centred on its name cell (the same chain as the rule it replaces, so it wins). */
 .business-subchannel-card .business-channel-td-name .business-channel-expenses .business-channel-resource-row > .business-channel-resource-x {
 
-    margin: 14.5px 0 0 0 !important;
+    margin: 14.5px 0 0 0;
 
 }
 
@@ -455,7 +455,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 /* A Journey Stage cell and its Action cells are one part, top down: 6px between them. */
 .business-subchannel-card .business-channel-table td.business-channel-td-stage:has(+ td.business-channel-td-action .numbered-list-row) {
 
-    padding-bottom: 6px !important;
+    padding-bottom: 6px;
 
 }
 
@@ -464,7 +464,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     border-color: var(--line-primary) !important;
 
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow-color) 18%, transparent) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow-color) 18%, transparent);
 
 }
 
