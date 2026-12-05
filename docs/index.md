@@ -1,6 +1,6 @@
 # Index of the documents
 
-Status: **index**, written 2026-12-03, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
+Status: **index**, written 2026-12-05, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
 
 ## A
 
@@ -119,7 +119,7 @@ Status: **index**, written 2026-12-03, written by `npm run docs:index` (the subj
 ## T
 
 - **Tables and touch zoom on phones**: [Research 14](design/research/14-tables-and-touch-zoom-on-phones.md)
-- **Tests (what each one checks)**: [testing/app-tests-guide](testing/01-app-tests-guide.md)
+- **Tests (what each one checks)**: [testing/app-tests-guide](testing/01-app-tests-guide.md); [Research 20 (stopping layout regressions)](design/research/20-stopping-layout-regressions.md)
 - **Text holders**: [Interface 2](design/interface/02-text-holders.md)
 - **Text links**: [Interface 6](design/interface/06-text-links.md)
 - **Tile and card pattern**: [layout-rules sections 6, 8 to 10](ai/09-layout-rules.md)
