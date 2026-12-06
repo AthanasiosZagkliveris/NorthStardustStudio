@@ -3173,7 +3173,9 @@
         //      that follows other bands stands right under one.
         for (const heading of [...document.querySelectorAll(".legal-entity-org-section.business-section-band")].filter(visible)) {
             const before = heading.previousElementSibling;
-            if (before && visible(before) && !before.matches(".business-capability-card-rule-double")) {
+            // (A shared section band (section-band.css) draws its own double rule as its top edge: no line before it.)
+            const ownRule = getComputedStyle(heading).borderTopStyle === "double" && parseFloat(getComputedStyle(heading).borderTopWidth) >= 3;
+            if (before && visible(before) && !before.matches(".business-capability-card-rule-double") && !ownRule) {
                 fail("a titled section has the double rule above it", heading, { title: heading.textContent.trim().slice(0, 30) });
             }
         }

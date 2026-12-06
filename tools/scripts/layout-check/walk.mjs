@@ -64,8 +64,9 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
     for (const sizeName of sizes.filter(name => SIZES[name])) {
         const size = SIZES[sizeName];
         const rowsOf = on => RULES.filter(row => row.on === on && row.sizes.includes(sizeName) && (!only || only.includes(row.id)));
-        const pageRows = [...rowsOf("page"), ...rowsOf("set")];
-        const layerRows = rowsOf("layer");
+        // (A set row with `layer` reads its looks in each layer the walk opens; the others on each page.)
+        const pageRows = [...rowsOf("page"), ...rowsOf("set").filter(row => !row.layer)];
+        const layerRows = [...rowsOf("layer"), ...rowsOf("set").filter(row => row.layer)];
         const placeRows = rowsOf("place");
         const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.touch ? { isMobile: true, hasTouch: true } : {}) });
         await context.addInitScript(agreed);
