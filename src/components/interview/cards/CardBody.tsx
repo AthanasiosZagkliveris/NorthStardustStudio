@@ -60,12 +60,15 @@ export interface CardGroup {
     parts: readonly CardPart[];
 }
 
+/** One box of `CardBoxes`: its key, then what `EngagementBox` takes. */
+export type CardBox = ComponentProps<typeof EngagementBox> & { key: string };
+
 /**
  * The card's boxes, drawn by `EngagementBoxes` and `EngagementBox` (a Customer Engagement card, a Funding Source's): each box its title band, then a band per
- * question, a line between two boxes; `column` stands them in the one column of bands (`SingleColumn`).
+ * question, a line between two boxes (a box left out where its condition is false); `column` stands them in the one column of bands (`SingleColumn`).
  */
 export interface CardBoxes {
-    boxes: readonly (ComponentProps<typeof EngagementBox> & { key: string })[];
+    boxes: readonly (CardBox | null | false | undefined)[];
     column?: boolean;
 }
 
@@ -110,7 +113,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         return <Line key={"line-" + at} double={part.double} />;
     }
     if ("boxes" in part) {
-        const boxes = <EngagementBoxes>{part.boxes.map(({ key, ...box }) => <EngagementBox key={key} {...box} />)}</EngagementBoxes>;
+        const boxes = <EngagementBoxes>{part.boxes.filter((box): box is CardBox => !!box).map(({ key, ...box }) => <EngagementBox key={key} {...box} />)}</EngagementBoxes>;
         return part.column ? <SingleColumn key={"boxes-" + at}>{boxes}</SingleColumn> : <Fragment key={"boxes-" + at}>{boxes}</Fragment>;
     }
     if ("group" in part) {

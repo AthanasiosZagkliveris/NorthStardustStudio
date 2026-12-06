@@ -21,8 +21,7 @@ import { asFinancialFoundationValue, moneyFormatter } from "../../../../framewor
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import DialogSectionBand from "../../tiles/DialogSectionBand.tsx";
-import { SingleColumn } from "../foundation/shared.tsx";
-import { EngagementBox, EngagementBoxes } from "../engagement/EngagementCard.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import { CrumbNote, DialogHeading, TileAdd } from "../../tiles/SectionTiles.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
@@ -993,9 +992,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     components only: SingleColumn, EngagementBoxes, EngagementBox.) */}
                 {/* (THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered, who does it and how long, how many at once, what can hold it up,
                     then the results -- while one runs and at the expected sales -- once every answer they read is given.) */}
-                <SingleColumn>
-                    <EngagementBoxes>{[
-                        <EngagementBox key="what" title="What Is Delivered" bands={[
+                <CardBody parts={[{ column: true, boxes: [
+                        { key: "what", title: "What Is Delivered", bands: [
                             <Fragment key="delivered">
                 {/* A side-label row: the label beside its control, on one
                     centre line, the picker as wide as its longest option. */}
@@ -1026,8 +1024,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         />
                     </BusinessField>
                 )
-                        ]} />,
-                        <EngagementBox key="who" title="Who Does It & How Long" bands={[
+                        ]},
+                        { key: "who", title: "Who Does It & How Long", bands: [
                             <Fragment key="hours">
                 <BusinessField
                     label={recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per Session, by person" : "Working Hours per Unit, by person"}
@@ -1131,8 +1129,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         </p>
                     );
                 })()
-                        ]} />,
-                        (sessions || batches) && <EngagementBox key="at-once" title="How Many at Once" bands={[
+                        ]},
+                        (sessions || batches) && { key: "at-once", title: "How Many at Once", bands: [
                             /* DV6, customers in one session: a class, a workshop, an event (Questions 19; owner, 2026-11-17). */
                             /* (Under its label, its cell as wide as its content: a label longer than the side column sits off the box's centre line beside it;
                                 owner, 2026-11-18 12:41, "Fix the fields and their cells properly", and the layout check.) */
@@ -1176,8 +1174,8 @@ batches && (
                         </BusinessField>
                     </>
                 )
-                        ]} />,
-                        <EngagementBox key="hold-ups" title="What Can Hold It Up" bands={[
+                        ]},
+                        { key: "hold-ups", title: "What Can Hold It Up", bands: [
                             <Fragment key="hold-ups">
                 {/* DV12, WHAT CAN HOLD UP DELIVERY (replaces DV5, Constraints; owner, 2026-11-17): equipment or a workspace (DV7, DV8), materials from a supplier
                     (DV13), Other. Partners' time, seasons, skills, licences and money are read elsewhere: the bars, Busy times, Skills, Registrations, Financial Position. */}
@@ -1260,10 +1258,9 @@ batches && (
                         onChange={(items) => changeDelivery(offering.id, { holdUpsOther: items })}
                     />
                 )
-                        ]} />,
-                        rows.length > 0 && <EngagementBox key="results" title="Results" bands={[deliveryPace(offering.id, rows, shownHours, recurring)]} />
-                    ]}</EngagementBoxes>
-                </SingleColumn>
+                        ]},
+                        rows.length > 0 && { key: "results", title: "Results", bands: [deliveryPace(offering.id, rows, shownHours, recurring)] }
+                ]}]} />
 
             </BusinessCard>
         );
