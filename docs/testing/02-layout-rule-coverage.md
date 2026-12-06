@@ -119,21 +119,21 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 | AI 9 | Rule | Why a measure is not needed, or what is still to write |
 |---|---|---|
-| s4 | Page width (the title rule) | a computed width; every change shows at the three sizes |
+| s4 | Page width (the title rule) | a computed width; every change shows at the five Screens sizes |
 | s4 | A frame's head (its title) | one token (--section-head-height), checked by tokens:check |
 | s4 | The type | the fluid scale is tokens (tokens:check); every computed size is compared |
 | s4 | The page's symbol | a drawn size from the ink; every change shows |
-| s4 | Phone 390 x 844 (upright) | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Phone 412 x 915 (upright) | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Phone 844 x 390 (sideways) | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Tablet 768 x 1024 (upright) | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Tablet 820 x 1180 (upright) | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Tablet or laptop 1024 x 768 | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Tablet 1180 x 820 (sideways) | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Laptop 1280 x 800 | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Laptop 1366 x 768 | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Monitor 1536 x 864 | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
-| s4 | Monitor 1920 x 1080 and wider | a record of the sizes measured on that screen, not a rule of its own; the three Screens sizes are compared on every pull request |
+| s4 | Phone 390 x 844 (upright) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Phone 412 x 915 (upright) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Phone 844 x 390 (sideways) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Tablet 768 x 1024 (upright) | compared at this very size on every pull request (since 2026-12-06); the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Tablet 820 x 1180 (upright) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Tablet or laptop 1024 x 768 | compared at this very size on every pull request (since 2026-12-06); the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Tablet 1180 x 820 (sideways) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Laptop 1280 x 800 | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Laptop 1366 x 768 | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Monitor 1536 x 864 | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
+| s4 | Monitor 1920 x 1080 and wider | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
 
 ## No check yet
 

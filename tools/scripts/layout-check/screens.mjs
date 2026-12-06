@@ -2,14 +2,14 @@
     THE SCREEN COMPARISON (Research 20, step 1; owner, 2026-12-03: "Already you pass every time more than 2000 tests!"): every element the app draws, on
     every page, dialog and floating card, the dialogs one level down (since 2026-12-05: the Strategy Roadmap and Themes, the Relationship offerings, the
     Journey Stage tables, each channel's first subchannel card), the Landing page, the Notes panel, the Workbook and the Settings, taken by style-snapshot.mjs from main and from
-    the change, at the three screen sizes, and compared. Every place whose look changed is listed by screen size, so a change that reaches a place it was
+    the change, at the screen sizes below, and compared. Every place whose look changed is listed by screen size, so a change that reaches a place it was
     not aimed at (a phone fix that moves the laptop, a band fix that breaks the Notes header) is seen before the owner sees it.
 
         node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420
 
     THE SCOPE a pull request declares, in its description, one line:
 
-        Screens: phone upright, phone sideways, laptop        (the sizes it means to change; or "Screens: none")
+        Screens: phone upright, phone sideways, laptop        (the sizes it means to change, tablet upright and tablet sideways too; or "Screens: none")
 
     The run fails when a size changes that the line does not name, or when anything changes and there is no such line. The list is written to
     exports/screens/report.md (and to the job's summary in CI); the snapshots stay in exports/screens/.
@@ -25,10 +25,13 @@ const after = arg("after") ?? "http://localhost:1420";
 const out = fileURLToPath(new URL("../../../exports/screens/", import.meta.url));
 const snapshotScript = fileURLToPath(new URL("./style-snapshot.mjs", import.meta.url));
 
-/** The three screen sizes of the layout rules (AI 9, section 4): their name in the scope line, the window, the reading modes taken. */
+/** The screen sizes of the layout rules (AI 9, section 4): their name in the scope line, the window, the reading modes taken. The tablets (2026-12-06,
+ *  Research 20): 768 x 1024 upright and 1024 x 768 sideways, the sizes between a phone and a laptop where a change aimed at either can land unseen. */
 const SIZES = [
     { name: "phone upright", size: "412x915", themes: "light" },
     { name: "phone sideways", size: "915x412", themes: "light" },
+    { name: "tablet upright", size: "768x1024", themes: "light" },
+    { name: "tablet sideways", size: "1024x768", themes: "light" },
     { name: "laptop", size: "1440x900", themes: "light,dark,sepia" }
 ];
 const only = arg("sizes")?.split(",").map(text => text.trim());
