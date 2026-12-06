@@ -95,7 +95,7 @@ export type CardBox = ComponentProps<typeof EngagementBox> & { key: string };
  * question, a line between two boxes (a box left out where its condition is false); `column` stands them in the one column of bands (`SingleColumn`).
  */
 export interface CardBoxes {
-    boxes: readonly (CardBox | null | false | undefined)[];
+    boxes: readonly (CardBox | CardShared | null | false | undefined)[];
     column?: boolean;
 }
 
@@ -120,12 +120,21 @@ export interface CardSingle {
     single: readonly CardPart[];
 }
 
+/** One box on its own, drawn by `EngagementBox`, where a list of boxes (`boxes`) holds it as a shared part (a Customer Source's box in its Offering's card). */
+export interface CardOneBox {
+    box: CardBox;
+}
+
 /** A part a shared component draws whole (a Responsible field, an optional field, a source note): put in its place in the order. */
 export interface CardShared {
     shared: ReactNode;
 }
 
-export type CardPart = CardField | CardNote | CardLine | CardBand | CardGroup | CardBoxes | CardSection | CardBands | CardSingle | CardShared | null | false | undefined;
+export type CardPart = CardField | CardNote | CardLine | CardBand | CardGroup | CardBoxes | CardSection | CardBands | CardSingle | CardOneBox | CardShared | null | false | undefined;
+
+function boxDrawn({ key, ...box }: CardBox): ReactNode {
+    return <EngagementBox key={key} {...box} />;
+}
 
 function drawn(part: CardPart, at: number): ReactNode {
     if (!part) {
@@ -164,8 +173,11 @@ function drawn(part: CardPart, at: number): ReactNode {
         return <Line key={"line-" + at} double={part.double} className={part.className} />;
     }
     if ("boxes" in part) {
-        const boxes = <EngagementBoxes>{part.boxes.filter((box): box is CardBox => !!box).map(({ key, ...box }) => <EngagementBox key={key} {...box} />)}</EngagementBoxes>;
+        const boxes = <EngagementBoxes>{part.boxes.filter((box): box is CardBox | CardShared => !!box).map((box, place) => "shared" in box ? <Fragment key={"shared-" + place}>{box.shared}</Fragment> : boxDrawn(box))}</EngagementBoxes>;
         return part.column ? <SingleColumn key={"boxes-" + at}>{boxes}</SingleColumn> : <Fragment key={"boxes-" + at}>{boxes}</Fragment>;
+    }
+    if ("box" in part) {
+        return boxDrawn(part.box);
     }
     if ("single" in part) {
         return <SingleColumn key={"single-" + at}>{part.single.map(drawn)}</SingleColumn>;

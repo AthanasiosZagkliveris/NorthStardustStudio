@@ -568,7 +568,8 @@ export function useCapabilitySections(earlier: Earlier) {
                         </p>
                     ) : null;
                 })}
-                {scope === "offering" && offeringsField(
+                </> },
+                scope === "offering" && offeringsField(
                     activity.offeringIds,
                     (next) => onActivity(next),
                     "Activity " + number + " linked Offerings",
@@ -578,9 +579,7 @@ export function useCapabilitySections(earlier: Earlier) {
                     activity.madeBy !== "" ? connectedOfferings(capability, activity).ids : [],
                     // (An activity carries no cost: nothing to share, the ticks alone.)
                     true
-                )}
-
-                </> },
+                )
                 ] }]} />
                 </fieldset>
 
@@ -596,9 +595,9 @@ export function useCapabilitySections(earlier: Earlier) {
                 </TickField>
 
                 {/* THE CARDS THAT CHOOSE THIS ACTIVITY (a resource whose status is Activity or Needs Activity): a link each, unless the name already is the link to the one that made it. */}
-                {linksSection(activity.id, [...Object.values(capability.resources).flat().flatMap(entry => entry.slots), ...capability.offering.resources]
+                <CardBody parts={[linksSection(activity.id, [...Object.values(capability.resources).flat().flatMap(entry => entry.slots), ...capability.offering.resources]
                     .filter(slot => slot.id !== madeFrom?.id && (slot.activityId === activity.id || (slot.extraStatuses ?? []).some(row => row.activityId === activity.id)))
-                    .map(slot => ({ key: slot.id + ":chooses", noun: "Resource", name: slot.name.trim() || "Unnamed Resource", onOpen: () => openPair(activity.id, slot.id) })))}
+                    .map(slot => ({ key: slot.id + ":chooses", noun: "Resource", name: slot.name.trim() || "Unnamed Resource", onOpen: () => openPair(activity.id, slot.id) })))]} />
 
             </div>
             )}</MissingScope>

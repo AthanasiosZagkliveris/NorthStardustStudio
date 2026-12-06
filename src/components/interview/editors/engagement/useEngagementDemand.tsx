@@ -25,8 +25,7 @@ import { demandSourceKey, demandSourceOf, demandSuggestions, funnelIsTrial, mont
 import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
 import { BusinessStep } from "../../cards/BusinessCardFields.tsx";
 import { DEMAND_BLOCK_HELP } from "./shared.tsx";
-import { EngagementBox, EngagementBoxes, EngagementCard, EngagementSection, useSectionFolds } from "./EngagementCard.tsx";
-import { SingleColumn } from "../foundation/shared.tsx";
+import { EngagementCard, EngagementSection, useSectionFolds } from "./EngagementCard.tsx";
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
@@ -399,21 +398,21 @@ export function useEngagementDemand(earlier: Earlier) {
             }
             if (asBox) {
                 return (
-                    <EngagementBox
-                        key={source.id}
-                        anchor={"demand-source-" + source.id}
-                        title={"Source " + (index + 1)}
-                        extra={<>{figure}{remove}</>}
+                    <CardBody key={source.id} parts={[{ box: {
+                        key: source.id,
+                        anchor: "demand-source-" + source.id,
+                        title: "Source " + (index + 1),
+                        extra: <>{figure}{remove}</>,
                         // (Short fields side by side, each as narrow as its content -- the source and its channel; how it is estimated and its figures --, as the
                         // page's source rows; the Basis at the card's width: owner, 2026-11-13 00:27, "their cells are by far too wide".)
-                        bands={[
+                        bands: [
                             <div key="source" className="business-demand-fields">{sourcePicker}{channelPicker}</div>,
                             // (How it is estimated and its figures on one row where they fit: owner, 2026-11-13 13:56, "check if more than one field could fit in the same row".)
                             (estimatedPicker || figures) && <div key="figures" className="business-demand-fields">{estimatedPicker}{figures}</div>,
                             noteLine,
                             basis
-                        ]}
-                    />
+                        ]
+                    } }]} />
                 );
             }
 
@@ -640,12 +639,8 @@ export function useEngagementDemand(earlier: Earlier) {
         // then how its customers buy, the share cancelling a month, the result and the Assumptions --, and the Channels That Bring Them; the sources' tiles under it.
         if (asCard && part === "expected") {
             const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
-            return (
-                <SingleColumn>
-                    {/* (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.) */}
-                    <EngagementBox key="expected" title="Expected Sales" anchor={"demand-" + offeringId} bands={bands} />
-                </SingleColumn>
-            );
+            // (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.)
+            return <CardBody parts={[{ column: true, boxes: [{ key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands }] }]} />;
         }
         if (asCard) {
             const number = segment.offerings.findIndex(offering => offering.id === offeringId) + 1;
@@ -661,7 +656,7 @@ export function useEngagementDemand(earlier: Earlier) {
                     headRow={<div className="business-field-run business-field-run-compact"><CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} /></div>}
                 >
                     <EngagementSection title="Customer Sources" info={DEMAND_BLOCK_HELP} fold={sectionFold(offeringId + " sources", whose + " → Customer Sources")}>
-                        <EngagementBoxes>{demand.sources.map((source, index) => sourceCard(source, index, true))}</EngagementBoxes>
+                        <CardBody parts={[{ boxes: demand.sources.map((source, index) => ({ shared: sourceCard(source, index, true) })) }]} />
                     </EngagementSection>
                     <EngagementSection title="Expected Sales" fold={sectionFold(offeringId + " expected", whose + " → Expected Sales")}>
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}

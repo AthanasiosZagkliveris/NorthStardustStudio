@@ -952,8 +952,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 </> }] },
 
                 /* The links last, under the Description. */
-                { shared: <>
-                {scope === "offering" && offeringsField(
+                scope === "offering" && offeringsField(
                     partner.offeringIds,
                     (next) => change(next),
                     (partner.name.trim() || "Entry " + number) + " linked Offerings",
@@ -962,12 +961,10 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     channelMade(scope, partner.id),
                     partner.madeBy !== "" ? connectedOfferings(capability, partner).ids : [],
                     !costIsShared(partner.cost.frequency)
-                )}
+                ),
 
-                {/* THE CARDS THAT USE IT (the resources that name it, the activities it performs): at the end of the card, a link each (above this one when opened). */}
-                {linksSection(partner.id, users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })))}
-
-                </> },
+                // THE CARDS THAT USE IT (the resources that name it, the activities it performs): at the end of the card, a link each (above this one when opened).
+                linksSection(partner.id, users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })))
                 ] }]} />
             </BusinessCard>
         );

@@ -26,8 +26,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
-import CardBody from "../../cards/CardBody.tsx";
-import { BandSection } from "../engagement/EngagementCard.tsx";
+import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
@@ -486,10 +485,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
             />
         );
 
-        return (
-            <>
+        return [
 
-                <BandSection name="type">
+                { section: "type", parts: [{ shared: <>
                 <CardBody parts={[{ field: "Status", info: options.map(status => ({ title: status.label, text: status.explanation })), inline: false, side: true, by: "business", control: <>
                     {/* The picker, and beside it the "+" that adds another status row (the Team's place for its "+"). */}
                     <div className="business-capability-performers">
@@ -504,13 +502,13 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         </div>
                     </div>
                 </> }]} />
-                </BandSection>
+                </> }] },
 
-                {/* WHAT A STATUS BRINGS, A SECTION OF ITS OWN (owner, 2026-11-19 16:52 UTC+2, 3.2: "whenever the Status is Activity or Partner & Supplier, the next
+                /* WHAT A STATUS BRINGS, A SECTION OF ITS OWN (owner, 2026-11-19 16:52 UTC+2, 3.2: "whenever the Status is Activity or Partner & Supplier, the next
                     auto-generated fields should have a different colour-tinted section"): the rows a Status opens -- a Rent's landlord, a Partner's or Supplier's
                     Category, Group and Name, an Activity and its category, and the further Status rows the "+" adds -- stand in one band of their own, under the
-                    Status, its tint the next one (BandSection "status", EngagementBands). A Status that opens nothing draws no band. */}
-                <BandSection name="status">
+                    Status, its tint the next one (BandSection "status", EngagementBands). A Status that opens nothing draws no band. */
+                { section: "status", parts: [{ shared: <>
                 {/* A space's or vehicle's Rent: the supplier of the one group (the place's landlords and lessors), whose card holds the rent or lease and its extras;
                     the link symbol beside the name opens it. */}
                 {slot.status === "rent" && rentRow(
@@ -573,8 +571,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     );
                 })}
 
-                </BandSection>
-                <BandSection name="costs">
+                </> }] },
+                { section: "costs", parts: [{ shared: <>
                 {isCostingStatus(slot.status) && costOptionRows(what, scope, groupId, slot.costOption, (option) => onSlot({ costOption: option, cost: withDefaultRate(costWithOption(slot.cost, scope, groupId, option), scope, groupId, option) }), channelMade(scope, slot.id))}
 
                 {isCostingStatus(slot.status) && costFields(
@@ -589,10 +587,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 )}
 
                 {isCostingStatus(slot.status) && slot.cost.frequency === "per-project" && paymentPlanFields(what, slot.startDate, slot.endDate, slot.paymentPlan, (next, dates) => onSlot({ paymentPlan: next, ...dates }), planTotalOf(slot.cost.price, slot.quantity))}
-                </BandSection>
+                </> }] },
 
-            </>
-        );
+        ] as CardPart[];
 
     }
     /* ---------- 2. Deposit ---------- */
@@ -753,11 +750,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     ) {
         // (OFFERINGS, A SECTION WITH ITS TITLE (owner, 2026-11-19 00:16 and 01:08 UTC+2, the Profile's DESCRIPTION band; again 16:52, 3.4: "I said to make the Offerings a
         // section Title"): the section stands straight in the card's body, where the bands read it; inside the field it was never seen, so no title band showed.)
-        return (
-            <BandSection name="offerings" title="Offerings">
-                <OfferingsField current={current} onNext={onNext} name={name} empty={empty} shares={shares} choices={offeringChoices} shareWeights={shareWeights} disabled={disabled} locked={locked} kept={kept} whole={whole} />
-            </BandSection>
-        );
+        return { section: "offerings", title: "Offerings", parts: [{ shared: <OfferingsField current={current} onNext={onNext} name={name} empty={empty} shares={shares} choices={offeringChoices} shareWeights={shareWeights} disabled={disabled} locked={locked} kept={kept} whole={whole} /> }] } as CardPart;
     }
     /** A dividing line across the card: above its Completed row and above the links at its foot. */
     function cardRule() {
@@ -789,20 +782,18 @@ export function useCapabilityCardFields(earlier: Earlier) {
             return null;
         }
         if (links.length === 1) {
-            return <BandSection name="links">{cardRule()}{cardLink(links[0].key, links[0].noun, links[0].name, links[0].onOpen)}</BandSection>;
+            return { section: "links", parts: [{ shared: <>{cardRule()}{cardLink(links[0].key, links[0].noun, links[0].name, links[0].onOpen)}</> }] } as CardPart;
         }
         const open = linksOpen.has(id);
         // (THE LINKS ARE A BAND OF THEIR OWN COLOUR on a card in bands (owner, 2026-11-18 23:56 UTC+2: "Links should be have a different coloured band"): BandSection
         // "links", drawn in the links' blue; on a card kept as it is, its line and the lines as before.)
-        return (
-            <BandSection name="links">
+        return { section: "links", parts: [{ shared: <>
             {cardRule()}
             {/* The same row as a founder's Responsibilities: the fold arrow, the label, how many (the shared FoldList). */}
             <FoldList label="Links" name="Links of this card" count={links.length} open={open} onToggle={() => setLinksOpen(current => toggledIn(current, id))}>
                 {links.map(link => cardLink(link.key, link.noun, link.name, link.onOpen))}
             </FoldList>
-            </BandSection>
-        );
+            </> }] } as CardPart;
     }
     /** The cards a resource's card links to, apart from its supplier and its activity (those have their symbol beside their picker): the resource a generated Insurances card insures, and the activities that list it. */
     function resourceLinks(slot: BusinessResourceSlotValue): { key: string; noun: string; name: string; onOpen: () => void }[] {
@@ -877,7 +868,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 ] },
 
                 // Status first; the Quantity only at Costs, where it is what the cost is counted by (see statusFields). A Quantity kept from another status is kept, hidden.
-                { shared: statusFields(
+                ...statusFields(
                     "Resource " + number, scope, slot,
                     resourceStatusIds(groupId),
                     applySlot,
@@ -910,7 +901,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     },
                     isPurchaseGroup(groupId),
                     groupId
-                ) },
+                ),
 
                 // Technical Support services that install this asset are part of its value (rule C2).
                 { section: "costs", parts: [{ shared: (() => {
@@ -982,7 +973,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 ) }] },
 
                 // The links last, under the Description (the one card order).
-                scope === "offering" && { shared: offeringsField(
+                scope === "offering" && offeringsField(
                     slot.offeringIds,
                     (next) => onSlot(next),
                     "Resource " + number + " linked Offerings",
@@ -1006,10 +997,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     channelMade(scope, slot.id),
                     [],
                     !costIsShared(slot.cost.frequency, isPurchaseGroup(slot.group))
-                ) },
+                ),
 
                 // THE CARDS THIS ONE LEADS TO OR IS USED BY (the resource it insures, the activities that list it): at the end of the card.
-                { shared: linksSection(slot.id, resourceLinks(slot)) }
+                linksSection(slot.id, resourceLinks(slot))
 
                 ] }]} />
             </BusinessCard>
