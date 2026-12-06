@@ -1,4 +1,5 @@
 import FieldLabel from "../../controls/FieldLabel.tsx";
+import CardBody from "../cards/CardBody.tsx";
 import FieldBand from "../tiles/FieldBand.tsx";
 import { CSSProperties, DragEvent, ReactNode, useRef, useState } from "react";
 import TextBox from "../../controls/TextBox.tsx";
@@ -475,27 +476,32 @@ export default function BrandInventoryEditor({
                 disabled={disabled}
                 actions={<BusinessRemove what={what} disabled={disabled} onRemove={() => removeWholeImage(index)} />}
             >
-                <div className="brand-inventory brand-image-card-body">
-                    <DropZone
-                        label="Image"
-                        hint={image.fileName || undefined}
-                        onClear={() => removeImage(index)}
-                        shape="image"
-                        accept="image/*"
-                        disabled={disabled}
-                        asset={image.dataUrl ? image : undefined}
-                        onFile={(file) => acceptFile(file, "any", (asset) => updateImage(index, asset))}
-                    />
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description"
-                        ariaLabel={what + " usage"}
-                        placeholder="What the image is used for"
-                        disabled={disabled}
-                        value={image.description}
-                        onChange={(next) => updateImage(index, { description: next })}
-                    />
-                </div>
+                <CardBody className="brand-inventory brand-image-card-body" parts={[
+                    {
+                        shared: (
+                            <DropZone
+                                label="Image"
+                                hint={image.fileName || undefined}
+                                onClear={() => removeImage(index)}
+                                shape="image"
+                                accept="image/*"
+                                disabled={disabled}
+                                asset={image.dataUrl ? image : undefined}
+                                onFile={(file) => acceptFile(file, "any", (asset) => updateImage(index, asset))}
+                            />
+                        )
+                    },
+                    {
+                        note: "Notes",
+                        bare: true,
+                        fieldId: "Description",
+                        ariaLabel: what + " usage",
+                        placeholder: "What the image is used for",
+                        disabled,
+                        value: image.description,
+                        onChange: (next: string) => updateImage(index, { description: next })
+                    }
+                ]} />
             </BusinessCard>
         );
     }
