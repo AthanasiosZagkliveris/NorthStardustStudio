@@ -23,7 +23,6 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorChannelOptions, competitorPriceRange } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
-import { BusinessField } from "../../cards/BusinessCardFields.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { labelWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
@@ -159,7 +158,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         const terms = segment.offerings.map(offering => effectiveOfferingAnswers(offering, segment, identity).o3?.[0]).find(Boolean) ?? "";
         const per = PRICE_PER[terms] ?? "";
         const amount = (key: "from" | "to", label: string) => (
-            <BusinessField key={key} label={labelWithCurrency(label, currency)} inline>
+            <CardBody key={key} parts={[{ field: labelWithCurrency(label, currency), inline: true, by: "business", control: <>
                 <NumberCell
                     className="business-demand-number"
                     // (The Code step: a price range's two figures and their labels on one row.)
@@ -174,7 +173,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                         write({ ...answers, k15: key === "from" ? [next, range.to] : [range.from, next] });
                     }}
                 />
-            </BusinessField>
+            
+            </> }]} />
         );
         return (
             <>

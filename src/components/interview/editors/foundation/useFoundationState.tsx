@@ -7,7 +7,7 @@ import TickField from "../../../controls/TickField.tsx";
 import { CSSProperties, Fragment, ReactNode, useEffect, useRef, useState } from "react";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessDescriptionValue, BusinessFoundationValue, asBusinessFoundationValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessField, BusinessGroup, BusinessNote, BusinessText } from "../../cards/BusinessCardFields.tsx";
+import { BusinessGroup, BusinessNote, BusinessText } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { FieldMark, FieldStatus } from "../../fields/fieldMarks.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
@@ -140,9 +140,10 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                line -- a compact run of its own, so the card's labels above
                do not pull it on top (.business-field-run-compact). */
             <div className="business-field-run business-field-run-compact">
-                <BusinessField label={label} info={info} inline>
+                <CardBody parts={[{ field: label, info: info, inline: true, by: "business", control: <>
                     {control}
-                </BusinessField>
+                
+                </> }]} />
             </div>
         );
     }
