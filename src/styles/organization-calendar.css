@@ -1538,6 +1538,21 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         column-gap: var(--gap-12);
         /* (The month row 12px under the head's rule, the app's gap (AI 9 s4); it stood 20px; owner, 2026-12-06, "Gaps on the calendar".) */
         padding-top: var(--gap-12);
+        /* (The days on the page's 16px gutter, the Back's and the funnel's edges; they stood 20px in.) */
+        padding-inline: var(--gap-16);
+
+    }
+
+        /* (12px from the month row to the day names, a field gap; the day names a label's 6px over the days. They stood 0 and 4px apart.) */
+        .org-calendar-content-main > .org-calendar-month-nav.org-calendar-month-nav {
+
+        margin-bottom: var(--gap-12);
+
+    }
+
+        .org-calendar-content-main > .org-calendar-weekday-row {
+
+        margin-bottom: var(--gap-6);
 
     }
 
