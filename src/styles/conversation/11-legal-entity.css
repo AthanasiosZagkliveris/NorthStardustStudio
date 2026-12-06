@@ -1441,6 +1441,10 @@
 
     align-items: start;
 
+    /* (12px over the Name and under the Capital, as every field's room in its band: the Name stood flush under the title band and the Capital's cell touched the
+       Roles band; owner, 2026-12-06, "check the space/gaps".) */
+    padding-block: var(--gap-12);
+
 }
 
 /* The optional Capital's tick and word stand on a label's own line (the Name's label, --label-line), so the two cells under them start on one line. */

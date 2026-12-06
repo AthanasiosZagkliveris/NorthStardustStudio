@@ -1770,6 +1770,31 @@ function measureTickBoxOwner() {
 }
 
 /**
+ * A LAYER NEVER SCROLLS SIDEWAYS (AI 9 s4, the phone: nothing reaches past the screen's side; owner 2026-12-06, the Theme card slid sideways): the open layer's
+ * own scroller is no wider than its box, and the part reaching past its right edge is named.
+ */
+function measureLayerSideScroll() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.getAttribute("aria-label") ?? node.textContent ?? "").trim().slice(0, 30) + "\"";
+    const scrollers = [layer, layer.closest(".section-tile-overlay, .floating-card-scroller"), ...layer.querySelectorAll(".section-tile-dialog-body, .floating-card-body")].filter(Boolean);
+    const found = [];
+    for (const box of new Set(scrollers)) {
+        const s = getComputedStyle(box);
+        if (box.scrollWidth <= box.clientWidth + 1 || s.overflowX === "hidden" || s.overflowX === "clip" || s.overflowX === "visible") {
+            continue;
+        }
+        const edge = box.getBoundingClientRect().left + box.clientWidth;
+        const far = [...box.querySelectorAll("*")].filter(shown).filter(node => node.getBoundingClientRect().right > edge + 1).pop();
+        found.push({ rule: "a layer never scrolls sideways", detail: name(box) + " " + box.scrollWidth + ">" + box.clientWidth + (far ? " by " + name(far) : "") });
+    }
+    return found;
+}
+
+/**
  * A TILE'S LIST STANDS UNDER ITS TITLE (AI 9 s6, the tile: the title on top, what it includes under it): on every screen, no line of a tile's list is drawn over its
  * title's words.
  */
@@ -1832,4 +1857,4 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureLayerSideScroll, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
