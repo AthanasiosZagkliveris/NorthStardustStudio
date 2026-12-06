@@ -234,6 +234,7 @@ export function orderBands(card: HTMLElement): void {
         .filter(band => !band.matches(BAND_TITLES) && !band.hasAttribute("data-section") && !band.parentElement?.closest(".legal-entity-org-section"));
     const all = [...new Set([...titles, ...bands])].map(node => ({ node, box: node.getBoundingClientRect(), title: titles.includes(node) }))
         .sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left);
+    const sectionBands = [...card.querySelectorAll<HTMLElement>(".legal-entity-org-section[data-section]")].filter(own).filter(band => !band.matches(BAND_TITLES)).map(node => ({ node, box: node.getBoundingClientRect() }));
     const tinted = (node: HTMLElement) => isTinted(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
     const placed: { box: DOMRect; title: boolean; tint: boolean; section?: boolean }[] = [];
     for (const entry of all) {
@@ -245,7 +246,11 @@ export function orderBands(card: HTMLElement): void {
             // above it, it is the first only when no band stands anywhere above it in its column: the second of two columns one under the other is not.)
             if (entry.node.matches(".section-band, .section-band-stacked")) {
                 const higher = placed.some(prev => prev.box.left < entry.box.right - 2 && prev.box.right > entry.box.left + 2 && prev.box.bottom <= entry.box.top + 2);
-                const first = above ? above.title && !above.section : !higher;
+                // (A section's own bands (data-section, left out of the order above) between the title and this band make it a later section, not the first: a
+                // Partner's Offerings band under its fields, 2026-12-06.)
+                const over = above?.box.bottom ?? -Infinity;
+                const fields = sectionBands.some(({ node, box }) => node !== entry.node && box.left < entry.box.right - 2 && box.right > entry.box.left + 2 && box.bottom <= entry.box.top + 2 && box.bottom > over + 2);
+                const first = !fields && (above ? above.title && !above.section : !higher);
                 if (first !== entry.node.hasAttribute("data-band-first")) {
                     entry.node.toggleAttribute("data-band-first", first);
                 }

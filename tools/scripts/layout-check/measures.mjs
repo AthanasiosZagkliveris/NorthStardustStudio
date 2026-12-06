@@ -382,6 +382,8 @@ function measureSectionBands() {
             continue;
         }
         seen.add(node);
+        // (The bands as the eye reads them, for the one-look rows: acts.layerLooks.)
+        globalThis.__bandNodes?.push(node);
         const name = (node.innerText || "").trim().split("\n")[0].slice(0, 36);
         if (globalThis.__bandSignatures) {
             const ws = getComputedStyle(words);

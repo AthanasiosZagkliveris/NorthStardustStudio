@@ -161,6 +161,15 @@ export const RULES = [
     { id: "no-empty-band", rule: "no footer band is drawn with nothing in it", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "page", by: acts.phonePage },
     { id: "empty-band-no-room", rule: "an empty band takes no room: the page ends 12px under its content", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "page", by: acts.phonePage },
     { id: "first-row-gap", rule: "the first row of tiles stands 12px under the title's rule", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "page", by: acts.phonePage },
+    // (One look for each kind in every layer of a size (owner, 2026-12-03: "Every section exactly one style on every page"): size, weight, case, spacing and
+    // height, never colour, which is the System's own hue.)
+    { id: "section-bands-one-look", rule: "every section band has one look", doc: "AI 9 s4, \"One section band, one header on a phone (2026-12-03)\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "section band look", by: acts.layerLooks },
+    { id: "dialog-titles-one-look", rule: "every dialog title has one look", doc: "AI 9 s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "dialog-title look", by: acts.layerLooks },
+    { id: "card-titles-one-look", rule: "every card title has one look", doc: "AI 9 s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "card-title look", by: acts.layerLooks },
+    { id: "layer-titles-one-look", rule: "every layer title has one look", doc: "AI 9 s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "layer-title look", by: acts.layerLooks },
+    { id: "title-i-one-place", rule: "every title's \"i\" stands one gap after its words", doc: "AI 9 s6, \"A card's title\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "i after a title", by: acts.layerLooks },
+    { id: "box-titles-one-look", rule: "every box title has one look", doc: "AI 9 s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "box title look", by: acts.layerLooks },
+    { id: "labels-one-look", rule: "every label has one look", doc: "AI 9 s6, \"One label look, for every label\"", sizes: RHYTHM_SIZES, on: "set", layer: true, fact: "label look", by: acts.layerLooks },
     { id: "page-titles-one", rule: "every page title is one size and weight", doc: "AI 9 s4, \"A phone's page title\"", sizes: PHONES, on: "set", fact: "page title look", by: acts.phonePage },
     { id: "chapter-titles-one", rule: "every chapter title is one size", doc: "AI 9 s4, \"A phone's pages (round 5)\"", sizes: PHONES, on: "set", fact: "chapter title size", by: acts.phonePage },
 
