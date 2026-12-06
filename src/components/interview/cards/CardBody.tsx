@@ -1,18 +1,20 @@
 import { Fragment, ReactNode } from "react";
 
-import FieldRow from "../fields/FieldRow.tsx";
+import FieldRow, { FieldHead } from "../fields/FieldRow.tsx";
 import type { InfoPoint } from "../fields/InfoNote.tsx";
+import FieldBand from "../tiles/FieldBand.tsx";
 import Line from "../tiles/Line.tsx";
 import { BusinessField, OptionalNote } from "./BusinessCardFields.tsx";
 
 /**
- * A field: its label and its control. `by` names the field part that draws it: `row` (`FieldRow`, the Legal Entity's cards, the default) or `business` (`BusinessField`,
- * the other cards). One description serves both, so the two field parts can become one in this file alone.
+ * A field: its label and its control. `by` names the field part that draws it: `row` (`FieldRow`, the Legal Entity's cards, the default), `business` (`BusinessField`,
+ * the other cards) or `band` (a `FieldBand` of its own holding the label (`FieldHead`) and the control: a founder's fields, `className` its classes). One description
+ * serves all three, so the field parts can become one in this file alone.
  */
 export interface CardField {
     field: string;
     control: ReactNode;
-    by?: "row" | "business";
+    by?: "row" | "business" | "band";
     info?: InfoPoint[];
     /** The "i" lists all its points (an optional field's). */
     fullList?: boolean;
@@ -28,7 +30,7 @@ export interface CardField {
     wide?: boolean;
     /** The × at the label's line end of an optional field the user opened (`row`). */
     remove?: ReactNode;
-    /** The field's own class (`business`). */
+    /** The field's own class (`business`; `band`: the band's classes). */
     className?: string;
 }
 
@@ -68,6 +70,14 @@ function drawn(part: CardPart, at: number): ReactNode {
         return null;
     }
     if ("field" in part) {
+        if (part.by === "band") {
+            return (
+                <FieldBand key={"field-" + part.field} bare className={part.className}>
+                    <FieldHead label={part.field} info={part.info} keyLabel={part.keyLabel} labelClass="legal-entity-label" infoClass="legal-entity-label-info" statusAfter />
+                    {part.control}
+                </FieldBand>
+            );
+        }
         if (part.by === "business") {
             return (
                 <BusinessField key={"field-" + part.field} label={part.field} info={part.info} inline={part.inline} side={part.side} fieldId={part.keyLabel} className={part.className}>
