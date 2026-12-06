@@ -1362,10 +1362,17 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 }
 
-:root:root .strategy-box-head:not(.delivery-card *) > .strategy-name-static,
-:root:root .legal-entity-card > .legal-entity-card-head > .strategy-name-static {
+:root:root .strategy-box-head:not(.delivery-card *) > .strategy-name-static {
 
     padding-left: 28px;
+
+}
+
+/* (A Registration's or Expense's name made from a requirement stood 38px after its number, the name link's inset, 10px further than an editable name's
+   words; the link takes this card's inset instead (text-links.css); owner, 2026-12-06, "Check the alignment and gaps on the card's names".) */
+.legal-entity-card > .legal-entity-card-head > .strategy-name-static {
+
+    --name-link-inset: 28px;
 
 }
 

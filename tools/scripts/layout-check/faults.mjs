@@ -54,6 +54,7 @@ export const FAULTS = [
     { rules: ["tick-box-owner"], size: "laptop", pages: INFRASTRUCTURE, js: unmark("tick-box") },
     { rules: ["cell-owner"], size: "phone", pages: IDENTITY, js: unmark("cell") },
     { rules: ["layer-no-side-scroll"], size: "phone", pages: IDENTITY, css: ":is(" + LAYER + ") [data-part~=\"label\"] { min-width: 600px !important; }" },
+    { rules: ["row-x-column"], size: "phone", pages: FINANCIALS, js: force(".financial-milestone, .business-capability-plan-stage", { "margin-right": "0px" }) },
     { rules: ["tile-list-clear"], size: "laptop", pages: IDENTITY, css: ".section-tile-list { margin-top: -48px !important; }" },
     { rules: ["label-owner"], size: "phone", pages: IDENTITY, js: unmark("label", 1) },
     { rules: ["line-owner"], size: "phone", pages: IDENTITY, js: unmark("line") + unmark("double-line") },

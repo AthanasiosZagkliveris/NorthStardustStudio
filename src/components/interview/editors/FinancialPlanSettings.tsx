@@ -42,8 +42,10 @@ export default function FinancialPlanSettings({
     const years = planYears(value);
     const registered = legalEntity.tax.consumptionTaxStatus === "yes";
 
+    // (The field bands' run, every second row at the field step, as every Global Settings section draws it: GlobalSettings.tsx, "THE FIELD BANDS' RUN".)
+    let bandAt = 0;
     const row = (label: string, hint: string[], control: React.ReactNode, alarm = "") => (
-        <div className="settings-field">
+        <div className="settings-field" data-band={bandAt++ % 2 === 1 ? "on" : undefined}>
             <FieldLabel className="settings-label">
                 <LabelWords text={label}><InfoNote label={label} points={hint} /></LabelWords>
             </FieldLabel>

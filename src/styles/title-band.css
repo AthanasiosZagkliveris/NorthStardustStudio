@@ -26,6 +26,7 @@
     [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
     [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
+    [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title],
     [data-top-back] .floating-card-caption[data-top-title],
     [data-top-back] > .section-tile-dialog-name[data-top-title]{
 
@@ -39,6 +40,7 @@
     [data-top-back] :is(.business-engagement-section-head:not(.section-band-stacked), .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]),
     [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title],
     [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
+    [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title],
     [data-top-back] .floating-card-caption[data-top-title],
     [data-top-back] > .section-tile-dialog-name[data-top-title]{
 

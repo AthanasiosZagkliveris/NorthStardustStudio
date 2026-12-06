@@ -621,10 +621,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
             </OptionalField>
         );
     }
-    /** A warranty (information only, it locks nothing): its tick, and when it ticked, the day it lasts until in a Calendar beside it. Optional. */
+    /** A warranty (information only, it locks nothing): its tick, and when it ticked, the day it lasts until in a Calendar beside it, drawn like the End date (a side field: the tick and label in the label column, the date in the cell column). Optional. */
     function warrantyField(what: string, on: boolean, until: string, onNext: (patch: Partial<BusinessResourceSlotValue>) => void, from = "") {
         return (
-            <CardBody parts={[{ field: "Warranty", inline: true, tick: { on, onChange: (next) => onNext(next ? { warranty: true } : { warranty: false, warrantyUntil: "" }), disabled, ariaLabel: what + " warranty" }, by: "business", control: <>
+            <CardBody parts={[{ field: "Warranty", side: true, tick: { on, onChange: (next) => onNext(next ? { warranty: true } : { warranty: false, warrantyUntil: "" }), disabled, ariaLabel: what + " warranty" }, by: "business", control: <>
                 {on && (
                     <DateCellInput
                         ariaLabel={what + " warranty until"}

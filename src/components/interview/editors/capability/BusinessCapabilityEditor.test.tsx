@@ -359,8 +359,8 @@ describe("BusinessCapabilityEditor Frequency and Responsibility side labels", ()
     function expectLabelThenHuggingDropdown() {
         for (const field of document.querySelectorAll(".business-field-side")) {
             expect(field.children[0].classList.contains("field-label") || field.children[0].classList.contains("business-foundation-label-info")).toBe(true);
-            // (The Start and End dates are Calendars, not dropdowns; a one-option dropdown is text; the hours they can give and a lead time are number cells.)
-            if (/^(Start|End) date|^Useful life|^Rate override|^Hours a month they can give|^Lead time/.test(field.querySelector(".field-label")?.textContent ?? "") || field.querySelector(".business-capability-static-value")) {
+            // (The Start and End dates and a Warranty are Calendars, not dropdowns; a one-option dropdown is text; the hours they can give and a lead time are number cells.)
+            if (/^(Start|End) date|^Warranty|^Useful life|^Rate override|^Hours a month they can give|^Lead time/.test(field.querySelector(".field-label")?.textContent ?? "") || field.querySelector(".business-capability-static-value")) {
                 continue;
             }
             // (A sole founder has no Responsible field at all: see "a Partnership / Provider's Responsible".)
@@ -371,11 +371,11 @@ describe("BusinessCapabilityEditor Frequency and Responsibility side labels", ()
         }
     }
 
-    it("sets the label beside its dropdown: Status on a Resource, Responsible on a partner (whose Frequency, like a Resource's, keeps its label above, in the cost row)", () => {
+    it("sets the label beside its dropdown: Status on a Resource (its Warranty a side row too, as its End date), Responsible on a partner (whose Frequency, like a Resource's, keeps its label above, in the cost row)", () => {
         renderCards();
         openOfferingResources();
         openCard("Resource 1");
-        expect(sideLabels()).toEqual(["Start date", "End date", "Category", "Group", "Status"]);
+        expect(sideLabels()).toEqual(["Start date", "End date", "Category", "Group", "Status", "Warranty"]);
         expectLabelThenHuggingDropdown();
         closeTile();
         openCards("Partners & Suppliers", "Partner 1", "Partners");

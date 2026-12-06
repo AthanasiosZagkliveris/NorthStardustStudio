@@ -541,6 +541,19 @@ export default function OptionPicker({
      */
     const rows = matches.map(option => ({ value: option, text: option }));
 
+    // (The chosen option in the box: its short words where the full ones do not fit the box.)
+    useLayoutEffect(() => {
+        const shown = triggerRef.current?.querySelector<HTMLElement>(".option-picker-value");
+        if (!shortOption || !shown) {
+            return;
+        }
+        shown.removeAttribute("data-short");
+        const full = shown.querySelector<HTMLElement>(".option-picker-option-full");
+        if (full && full.scrollWidth > full.clientWidth + 0.5) {
+            shown.setAttribute("data-short", "");
+        }
+    });
+
     // (Each option too long for the list's width shows its short words: shortOption.)
     useLayoutEffect(() => {
         const list = listRef.current;
@@ -588,7 +601,13 @@ export default function OptionPicker({
                 onClick={() => open ? close() : start()}
                 onKeyDown={onTriggerKeyDown}
             >
-                <span className="option-picker-value" data-empty={tight && value.trim().length === 0 ? "" : undefined}>{display}</span>
+                <span className="option-picker-value" data-empty={tight && value.trim().length === 0 ? "" : undefined}>
+                    {shortOption && value.trim() !== ""
+                        // (The chosen option in the box as in the list: its short words where its full ones do not fit, never the full words cut after ": ";
+                        // owner, 2026-12-06, a Linked registration's "UK Trade Mark (LUMEN & LOOM): …", "Why is there the colon and dots?".)
+                        ? <><span className="option-picker-option-full">{display}</span><span className="option-picker-option-short" aria-hidden="true">{shortOption(display)}</span></>
+                        : display}
+                </span>
 
                 {/*
                     Every choice, laid in the same grid cell as the

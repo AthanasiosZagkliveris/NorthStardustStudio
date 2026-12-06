@@ -345,13 +345,13 @@ button.option-picker-trigger:is(:focus, :focus-visible, :active):not(:disabled, 
 }
 
 .option-picker-option-short,
-.option-picker-option[data-short] > .option-picker-option-full {
+:is(.option-picker-option, .option-picker-value)[data-short] > .option-picker-option-full {
 
     display: none;
 
 }
 
-.option-picker-option[data-short] > .option-picker-option-short {
+:is(.option-picker-option, .option-picker-value)[data-short] > .option-picker-option-short {
 
     display: block;
 

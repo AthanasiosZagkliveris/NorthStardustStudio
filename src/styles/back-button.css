@@ -268,7 +268,8 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         [data-top-back] .strategy-box-head[data-top-title] > .strategy-name-static {
 
-        padding-left: calc(38px + 23px + var(--gap-12) + var(--top-back-shift, 0px));
+        /* (28px after the number, as on every card's head: owner, 2026-12-06, "Check the alignment and gaps on the card's names"; it stood 38px after it.) */
+        padding-left: calc(28px + 23px + var(--gap-12) + var(--top-back-shift, 0px));
 
     }
 
@@ -332,7 +333,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     /* (The title row's ground, and its shade carried up over the room above it to the layer's top (LayerTopBack measures --top-head-y).) */
 
-        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
         /* (Its band: title-band.css.) */
 
@@ -416,12 +417,21 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
+        [data-top-back] :is(.business-engagement-section-head, .capability-overview-bar, .strategy-theme-fields > .strategy-box-head):has([data-top-title], :scope[data-top-title]), [data-top-back] .strategy-box-head.strategy-theme-head[data-top-title], [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title], [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title], [data-top-back] .floating-card-caption[data-top-title][data-top-title], [data-top-back] > .section-tile-dialog-name[data-top-title][data-top-title] {
 
         position: sticky;
         top: calc(var(--app-header-height, 64px) + var(--gap-12) + 1px);
         z-index: 3;
 
+
+    }
+
+    /* (A card's own head as a floating card's title (a Customer Source, a channel card: no caption on a phone) rests under the card's 12px and the scroller's 12px:
+       it stays there, the Back on its line; owner, 2026-12-06, "Check this card titles, it does not stay in place".) */
+
+        .floating-overlay [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title][data-top-title] {
+
+        top: calc(2 * var(--gap-12));
 
     }
 
@@ -454,7 +464,8 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-        [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title] {
+        [data-top-back] .strategy-box-head.fold-card-fixed[data-top-title],
+        [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title] {
 
         margin-inline: calc(-1 * var(--gap-12));
         padding: 0 var(--gap-12) var(--gap-12);
@@ -686,43 +697,42 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
 }
 
-/* (A REGISTRATION'S OR EXPENSE'S HEAD ON A PHONE (owner, 2026-12-06, "check the space/gaps"): its first field stands 12px under the name, the 12px inside the
-   field's own band as under every card head (AI 9 s8, Flush); it stood 24px under it, the card's gap and the band's room one after the other. The caption
-   above is the layer's title on a phone, so this head has no band of its own.) */
-@layer screen {
-
-    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
-
-        .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
-
-            margin-bottom: calc(-1 * var(--gap-12));
-
-        }
-
-    }
-
-}
-
-/* (THE ROADMAP'S BACK ROW ON A PHONE HELD SIDEWAYS (owner, 2026-12-06, the Roadmap held sideways, "check for intersecting texts, buttons"): the Roadmap has no title on a phone
-   (the diagram alone), so nothing gave its Back a row (upright, the diagram is turned to the phone's length and has its own room) and the Themes scrolled under the arrow. A row of the dialog's own ground, the Back's height and 12px,
-   stays under the app header; the diagram starts under it and scrolls under it.) */
+/* (THE ROADMAP'S YEARS HOLD ITS BACK ON A PHONE HELD SIDEWAYS (owner, 2026-12-06: "At the roadtrip, place the arrow at the same row / level with the years. The
+   years and the Q (quarters) should stay in place."): the Roadmap has no title on a phone, so its head (the years over the quarters) is the layer's top row: it
+   starts 12px under the app header, on the Back's line (the Back's middle on the years' middle), and stays there as the Themes scroll under it, on the dialog's
+   own ground carried over the dialog's 12px sides and the 12px above. It replaces an empty row of the Back's height kept over the diagram.) */
 @layer screen {
 
     @media (orientation: landscape) and (max-height: 479px) {
 
-        .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .strategic-roadmap)::before {
+        .section-tile-overlay > .section-tile-dialog > .section-tile-dialog-body > .column-tile-content > .strategic-roadmap .roadmap-head {
+
+            --roadmap-head-ground: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-ground)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+            position: sticky;
+            top: calc(var(--app-header-height, 64px) + var(--gap-12));
+            z-index: 3;
+
+            /* (Up by the dialog body's 6px and the diagram's own 7px over its head, so it rests where it sticks: 12px under the header.) */
+            margin-top: -13px;
+
+            isolation: isolate;
+
+        }
+
+        /* (The ground the bars pass under, behind the row on a layer of its own: the row itself stays unpainted, as every row of the diagram, and its ground
+           reaches 12px past its sides and top, to the dialog's edges and the header.) */
+        .section-tile-overlay > .section-tile-dialog > .section-tile-dialog-body > .column-tile-content > .strategic-roadmap .roadmap-head::before {
 
             content: "";
 
-            display: block;
-            position: sticky;
-            top: var(--app-header-height, 64px);
-            z-index: 3;
+            position: absolute;
+            inset: calc(-1 * var(--gap-12)) calc(-1 * var(--gap-12)) 0;
+            z-index: -1;
 
-            height: calc(var(--card-cell-height, 44px) + var(--gap-12));
-            margin: calc(-1 * 24px) calc(-1 * var(--gap-12)) 0;
+            background: var(--roadmap-head-ground);
 
-            background: inherit;
+            pointer-events: none;
 
         }
 
