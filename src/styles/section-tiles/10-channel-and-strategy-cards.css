@@ -1136,7 +1136,7 @@ table.business-relationship-table {
 }
 
 /* A NARROW NESTED CARD'S HEAD (owner, 2026-12-06, "Check the gaps, text, etc."; the same answer as phone round 8, point 17): where a Goal or an Objective is too
-   narrow for its name beside its kind word and buttons (a name of three words was cut), the kind word, its "i" and the buttons take the head's first row and
+   narrow for its name beside its kind word and buttons (a name of three words was cut), the kind word and its "i" take the head's first row, the buttons at its right end, and
    the name the card's whole width under them. Each card measures its own width (its pop-ups open in the page's top layer, so the container does not hold
    them). An upright phone has its own head (07-strategy.css). */
 @media not ((max-width: 600px) and (orientation: portrait)) {
@@ -1160,6 +1160,12 @@ table.business-relationship-table {
             order: 2;
 
             flex: 1 1 100%;
+
+        }
+
+        .strategy-box-head.strategy-card-head-flat > .strategy-box-actions {
+
+            margin-left: auto;
 
         }
 
