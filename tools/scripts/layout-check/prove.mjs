@@ -16,7 +16,8 @@ import { walkRules } from "./walk.mjs";
 
 /** Proves one fault: its rows run with it put in; each row it names must find something. */
 export async function proveFault(browser, base, example, fault) {
-    const found = await walkRules(browser, base, example, { sizes: [fault.size], pages: fault.pages, only: fault.rules, inject: { css: fault.css ?? "", js: typeof fault.js === "function" ? "(" + fault.js + ")()" : fault.js ?? "" } });
+    // (A fault may need the example to hold what it breaks: a payment plan switched on.)
+    const found = await walkRules(browser, base, fault.seed ? fault.seed(example) : example, { sizes: [fault.size], pages: fault.pages, only: fault.rules, inject: { css: fault.css ?? "", js: typeof fault.js === "function" ? "(" + fault.js + ")()" : fault.js ?? "" } });
     return fault.rules.map(id => ({ id, size: fault.size, caught: found.filter(finding => finding.id === id).length, first: found.find(finding => finding.id === id) }));
 }
 

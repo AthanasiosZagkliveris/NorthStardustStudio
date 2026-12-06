@@ -721,8 +721,10 @@ function measurePhoneLayer() {
         return [];
     }
     const found = [];
+    // (A box that scrolls sideways on purpose -- a table, a strip of tiles -- keeps what it scrolls; the layer itself never does: a layer that scrolls sideways
+    // has something past the screen's side (prove.mjs found the layer's own sideways scroll hid it).)
     const scrollsX = (element) => {
-        for (let node = element.parentElement; node && node !== layer.parentElement; node = node.parentElement) {
+        for (let node = element.parentElement; node && node !== layer && node !== layer.parentElement && !node.matches(".section-tile-overlay, .floating-card-host, .floating-overlay"); node = node.parentElement) {
             if (/(auto|scroll)/.test(getComputedStyle(node).overflowX) && node.scrollWidth > node.clientWidth + 1) {
                 return true;
             }
