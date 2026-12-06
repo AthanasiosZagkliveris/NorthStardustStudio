@@ -27,7 +27,8 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
-import { BandSection, CardBody } from "../engagement/EngagementCard.tsx";
+import CardBody from "../../cards/CardBody.tsx";
+import { BandSection } from "../engagement/EngagementCard.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
@@ -873,23 +874,19 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {/* (EVERY RESOURCE CARD IN BANDS, the Workspace's too (owner, 2026-11-22 18:58 UTC+2, his screenshots of three Workspace cards: "The floating cards for
                     Workspace"): one layout for every Workspace card -- its dates, its type, its Status, its Offerings under their title, its Notes --, as every other
                     resource card has; until then a Workspace card was kept unbanded, "never change its interface again".) */}
-                <CardBody banded>
+                <CardBody parts={[{ bands: [
 
-                <BandSection name="dates">
-                {cardDates("Resource " + number, slot.startDate, slot.endDate, onSlot, false, latestPaymentOf(slot.cost.frequency, slot.paymentPlan), slot.cost.frequency === "per-project" && slot.paymentPlan.on)}
-                </BandSection>
+                { section: "dates", parts: [{ shared: cardDates("Resource " + number, slot.startDate, slot.endDate, onSlot, false, latestPaymentOf(slot.cost.frequency, slot.paymentPlan), slot.cost.frequency === "per-project" && slot.paymentPlan.on) }] },
 
-                {/* Its category and group (Infrastructure's resources): the group it is filed in and its subsection. */}
-                <BandSection name="type">
-                {scope === "infrastructure" && resourceCategoryCells(slot)}
-                {scope === "offering" && !channelMade(scope, slot.id) && offeringCategoryCells(slot, onSlot)}
-                {scope === "offering" && channelMade(scope, slot.id) && channelCategoryText(slot)}
-                </BandSection>
+                // Its category and group (Infrastructure's resources): the group it is filed in and its subsection.
+                { section: "type", parts: [
+                    scope === "infrastructure" && { shared: resourceCategoryCells(slot) },
+                    scope === "offering" && !channelMade(scope, slot.id) && { shared: offeringCategoryCells(slot, onSlot) },
+                    scope === "offering" && channelMade(scope, slot.id) && { shared: channelCategoryText(slot) }
+                ] },
 
-                {/* Status first; the Quantity only at Costs, where it
-                    is what the cost is counted by (see statusFields). A
-                    Quantity kept from another status is kept, hidden. */}
-                {statusFields(
+                // Status first; the Quantity only at Costs, where it is what the cost is counted by (see statusFields). A Quantity kept from another status is kept, hidden.
+                { shared: statusFields(
                     "Resource " + number, scope, slot,
                     resourceStatusIds(groupId),
                     applySlot,
@@ -922,11 +919,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     },
                     isPurchaseGroup(groupId),
                     groupId
-                )}
+                ) },
 
-                <BandSection name="costs">
-                {/* Technical Support services that install this asset are part of its value (rule C2). */}
-                {(() => {
+                // Technical Support services that install this asset are part of its value (rule C2).
+                { section: "costs", parts: [{ shared: (() => {
                     const services = servicesOfAsset(capability, slot.id)
                         .filter(partner => parseAmount(partner.cost.price) !== null);
                     const own = parseAmount(slot.cost.price);
@@ -940,72 +936,70 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             {"Value with its services: " + moneyFormatter(organisationCurrency)(Math.round(value * 100) / 100)}
                         </p>
                     );
-                })()}
+                })() }] },
 
-                </BandSection>
+                /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
+                   that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
+                   one band of its own (section "options", EngagementBands), on every card that has them. */
+                { section: "options", parts: [
+                    // A Deposit is the landlord's extra now; one an earlier answer left on a Premises card with no supplier stays here, to be moved or cleared.
+                    groupId === PREMISES_GROUP_ID && slot.deposit.trim() !== "" && { shared: depositField(slot, onSlot) },
+                    // The lower rows of the groups that need them: how long an asset stays useful (an asset bought), a warranty (equipment), a contract's own rate.
+                    // (A card's useful life is not asked here: it is the group's, on Global Settings > Useful Life, where each asset's own years are set under its group.)
+                    WARRANTY_GROUPS.includes(groupId) && { shared: warrantyField("Resource " + number, slot.warranty, slot.warrantyUntil, (patch) => onSlot(patch), slot.startDate) },
+                    isCostingStatus(slot.status) && billingOf(scope, groupId, slot.costOption) === "percentage" && { shared: rateOverrideField("Resource " + number, slot.rateOverride, (next) => onSlot({ rateOverride: next }), defaultRateOf(slot.costOption)) },
+                    isCostingStatus(slot.status) && groupId === "royalties" && billingOf(scope, groupId, slot.costOption) === "lump-sum" && { shared: amortisationField("Resource " + number, slot.amortisationYears, (next) => onSlot({ amortisationYears: next })) },
+                    // The extras this card offers: a bought space's tax and charge, a bought vehicle's road tax, a person's Allowance, Commission and Bonus.
+                    { shared: extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next })) }
+                ] },
 
-                {/* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
-                    that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
-                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */}
-                <BandSection name="options">
-                {/* A Deposit is the landlord's extra now; one an earlier answer left on a Premises card with no supplier stays here, to be moved or cleared. */}
-                {groupId === PREMISES_GROUP_ID && slot.deposit.trim() !== "" && depositField(slot, onSlot)}
+                /* (A Staff card's hours a month they can give: their own row and bar in Capacity & Delivery; Questions 19, 14; owner, 2026-11-17. In the Team section, before the Notes:
+                   owner, 2026-11-19 16:52, 3.5.) */
+                { section: "team", parts: [
+                    /* (LF3, A CLOSE RELATIVE (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only what no earlier answer says): on a paid Staff card of a business that is not
+                       a company -- HSE40: the close relatives' exemption from employers' liability insurance "does not apply to family businesses which are incorporated as
+                       limited companies"; never on a Partner's or Supplier's card, a contractor not being employed.) */
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (parseAmount(slot.cost.price) ?? 0) > 0 && !COMPANY_FORM.test(asLegalEntityValue(legalEntity).organisation.legalForm) && {
+                        field: "Is this person part of your family?", by: "business", info: FAMILY_INFO, side: true,
+                        control: (
+                            <RadioChoice
+                                label={"Resource " + number + " part of your family"}
+                                group={"family-" + slot.id}
+                                disabled={disabled}
+                                value={slot.family ?? ""}
+                                onChange={(next) => onSlot({ family: next as "yes" | "no" })}
+                                options={[{ id: "yes", label: "Yes" }, { id: "no", label: "No" }]}
+                            />
+                        )
+                    },
+                    scope === "offering" && slot.category === "hr" && {
+                        field: "Hours a month they can give", by: "business", keyLabel: "Hours a month they can give", side: true,
+                        control: (
+                            <NumberCell kind="decimal"
+                                data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
+                                aria-label={"Resource " + number + " hours a month they can give"}
+                                placeholder="h"
+                                disabled={disabled}
+                                value={slot.hoursAvailable}
+                                onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
+                            />
+                        )
+                    }
+                ] },
+                { section: "notes", parts: [{ shared: (
+                    <OptionalNote
+                        label="Notes"
+                        fieldId="Description / Relevant Information"
+                        ariaLabel={"Resource " + number + " description"}
+                        placeholder={noteHint(groupId)}
+                        disabled={disabled}
+                        value={slot.description}
+                        onChange={(next) => onSlot({ description: next })}
+                    />
+                ) }] },
 
-                {/* The lower rows of the groups that need them: how long an asset stays useful (an asset bought), a warranty (equipment), a contract's own rate. */}
-                {/* (A card's useful life is not asked here: it is the group's, on Global Settings > Useful Life, where each asset's own years are set under its group.) */}
-                {WARRANTY_GROUPS.includes(groupId) && warrantyField("Resource " + number, slot.warranty, slot.warrantyUntil, (patch) => onSlot(patch), slot.startDate)}
-                {isCostingStatus(slot.status) && billingOf(scope, groupId, slot.costOption) === "percentage" && rateOverrideField("Resource " + number, slot.rateOverride, (next) => onSlot({ rateOverride: next }), defaultRateOf(slot.costOption))}
-                {isCostingStatus(slot.status) && groupId === "royalties" && billingOf(scope, groupId, slot.costOption) === "lump-sum" && amortisationField("Resource " + number, slot.amortisationYears, (next) => onSlot({ amortisationYears: next }))}
-
-                {/* The extras this card offers: a bought space's tax and charge, a bought vehicle's road tax, a person's Allowance, Commission and Bonus. */}
-                {extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next }))}
-                </BandSection>
-
-                {/* (A Staff card's hours a month they can give: their own row and bar in Capacity & Delivery; Questions 19, 14; owner, 2026-11-17. In the Team section, before the Notes:
-                    owner, 2026-11-19 16:52, 3.5.) */}
-                <BandSection name="team">
-                {/* (LF3, A CLOSE RELATIVE (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only what no earlier answer says): on a paid Staff card of a business that is not
-                    a company -- HSE40: the close relatives' exemption from employers' liability insurance "does not apply to family businesses which are incorporated as
-                    limited companies"; never on a Partner's or Supplier's card, a contractor not being employed.) */}
-                {BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (parseAmount(slot.cost.price) ?? 0) > 0 && !COMPANY_FORM.test(asLegalEntityValue(legalEntity).organisation.legalForm) && (
-                    <BusinessField label="Is this person part of your family?" info={FAMILY_INFO} side>
-                        <RadioChoice
-                            label={"Resource " + number + " part of your family"}
-                            group={"family-" + slot.id}
-                            disabled={disabled}
-                            value={slot.family ?? ""}
-                            onChange={(next) => onSlot({ family: next as "yes" | "no" })}
-                            options={[{ id: "yes", label: "Yes" }, { id: "no", label: "No" }]}
-                        />
-                    </BusinessField>
-                )}
-                {scope === "offering" && slot.category === "hr" && (
-                    <BusinessField label="Hours a month they can give" fieldId="Hours a month they can give" side>
-                        <NumberCell kind="decimal"
-                            data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
-                            aria-label={"Resource " + number + " hours a month they can give"}
-                            placeholder="h"
-                            disabled={disabled}
-                            value={slot.hoursAvailable}
-                            onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
-                        />
-                    </BusinessField>
-                )}
-                </BandSection>
-                <BandSection name="notes">
-                <OptionalNote
-                    label="Notes"
-                    fieldId="Description / Relevant Information"
-                    ariaLabel={"Resource " + number + " description"}
-                    placeholder={noteHint(groupId)}
-                    disabled={disabled}
-                    value={slot.description}
-                    onChange={(next) => onSlot({ description: next })}
-                />
-                </BandSection>
-
-                {/* The links last, under the Description (the one card order). */}
-                {scope === "offering" && offeringsField(
+                // The links last, under the Description (the one card order).
+                scope === "offering" && { shared: offeringsField(
                     slot.offeringIds,
                     (next) => onSlot(next),
                     "Resource " + number + " linked Offerings",
@@ -1029,12 +1023,12 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     channelMade(scope, slot.id),
                     [],
                     !costIsShared(slot.cost.frequency, isPurchaseGroup(slot.group))
-                )}
+                ) },
 
-                {/* THE CARDS THIS ONE LEADS TO OR IS USED BY (the resource it insures, the activities that list it): at the end of the card. */}
-                {linksSection(slot.id, resourceLinks(slot))}
+                // THE CARDS THIS ONE LEADS TO OR IS USED BY (the resource it insures, the activities that list it): at the end of the card.
+                { shared: linksSection(slot.id, resourceLinks(slot)) }
 
-                </CardBody>
+                ] }]} />
             </BusinessCard>
         );
     }

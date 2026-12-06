@@ -4,7 +4,7 @@ import FieldRow, { FieldHead } from "../fields/FieldRow.tsx";
 import type { InfoPoint } from "../fields/InfoNote.tsx";
 import FieldBand from "../tiles/FieldBand.tsx";
 import Line from "../tiles/Line.tsx";
-import { EngagementBox, EngagementBoxes } from "../editors/engagement/EngagementCard.tsx";
+import { BandSection, EngagementBands, EngagementBox, EngagementBoxes } from "../editors/engagement/EngagementCard.tsx";
 import { SingleColumn } from "../editors/foundation/shared.tsx";
 import { BusinessField, OptionalNote } from "./BusinessCardFields.tsx";
 
@@ -72,12 +72,28 @@ export interface CardBoxes {
     column?: boolean;
 }
 
+/**
+ * A section of a card in bands (`BandSection`: dates, type, status, costs, options, team, notes, links, offerings): its parts stand in one band, under a section band
+ * of its `title` where it has one (a Resource's, a person's or an Activity's card).
+ */
+export interface CardSection {
+    section: ComponentProps<typeof BandSection>["name"];
+    title?: string;
+    parts: readonly CardPart[];
+}
+
+/** A card's questions as bands (`EngagementBands`: each section or question a band, the tints alternating); `banded: false` stands them as they are (the Workspace form). */
+export interface CardBands {
+    bands: readonly CardPart[];
+    banded?: boolean;
+}
+
 /** A part a shared component draws whole (a Responsible field, an optional field, a source note): put in its place in the order. */
 export interface CardShared {
     shared: ReactNode;
 }
 
-export type CardPart = CardField | CardNote | CardLine | CardGroup | CardBoxes | CardShared | null | false | undefined;
+export type CardPart = CardField | CardNote | CardLine | CardGroup | CardBoxes | CardSection | CardBands | CardShared | null | false | undefined;
 
 function drawn(part: CardPart, at: number): ReactNode {
     if (!part) {
@@ -116,6 +132,13 @@ function drawn(part: CardPart, at: number): ReactNode {
         const boxes = <EngagementBoxes>{part.boxes.filter((box): box is CardBox => !!box).map(({ key, ...box }) => <EngagementBox key={key} {...box} />)}</EngagementBoxes>;
         return part.column ? <SingleColumn key={"boxes-" + at}>{boxes}</SingleColumn> : <Fragment key={"boxes-" + at}>{boxes}</Fragment>;
     }
+    if ("section" in part) {
+        return <BandSection key={"section-" + part.section + "-" + at} name={part.section} title={part.title}>{part.parts.map(drawn)}</BandSection>;
+    }
+    if ("bands" in part) {
+        const bands = part.bands.map(drawn);
+        return part.banded === false ? <Fragment key={"bands-" + at}>{bands}</Fragment> : <EngagementBands key={"bands-" + at}>{bands}</EngagementBands>;
+    }
     if ("group" in part) {
         return <div key={"group-" + at} className={part.group}>{part.parts.map(drawn)}</div>;
     }
@@ -123,8 +146,8 @@ function drawn(part: CardPart, at: number): ReactNode {
 }
 
 /**
- * THE CARD'S BODY, DESCRIBED AS DATA (Research 20, the Figma way, step 5; owner, 2026-12-05): a card says what it holds, in order -- fields, its Notes, lines, groups
- * and the shared parts -- and this one body draws each by its one part (`FieldRow` or `BusinessField`, `OptionalNote`, `Line`), in the card's grid (`className`; none
+ * THE CARD'S BODY, DESCRIBED AS DATA (Research 20, the Figma way, step 5; owner, 2026-12-05): a card says what it holds, in order -- fields, its Notes, lines, groups,
+ * boxes, sections in bands and the shared parts -- and this one body draws each by its one part (`FieldRow` or `BusinessField`, `OptionalNote`, `Line`), in the card's grid (`className`; none
  * where the parts stand straight in the card). The bands' tints are set on screen by their order (`orderBands`), their gaps by the rhythm table (tokens.ts `rhythm`), so
  * a card written this way follows every rule without a rule of its own. `data-part="card-body"` on the grid.
  */
