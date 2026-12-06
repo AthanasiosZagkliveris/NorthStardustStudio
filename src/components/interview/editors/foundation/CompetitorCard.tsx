@@ -1,3 +1,4 @@
+import SourceNote from "../../fields/SourceNote.tsx";
 /**
  * ONE COMPETITOR CARD (Questions 14): its Type, its Description boxes with K1 to K7, the SWOT with K8 and K9, and the Insights with K10.
  * One part of useFoundationSubsections (moved out whole on 2026-11-09, no change of behaviour): what it reads of the Segment and of the page comes in as `scope`.
@@ -184,7 +185,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     {amount("from", "From")}
                     {amount("to", "To")}
                 </div>
-                {per && <p className="business-demand-source-note">{"Per " + per + ", as your Offerings are sold."}</p>}
+                {per && <SourceNote>{"Per " + per + ", as your Offerings are sold."}</SourceNote>}
                 <TickField className="business-foundation-tick" disabled={disabled} checked={range.unknown}
                     onChange={(event) => write(event.currentTarget.checked
                         ? { ...Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "k15")), "k15-unknown": ["yes"] }

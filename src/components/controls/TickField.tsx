@@ -12,7 +12,7 @@ export default function TickField({ className, title, children, ...tick }: Omit<
     children?: ReactNode;
 }) {
     return (
-        <label className={"tick-field" + (className ? " " + className : "")} title={title}>
+        <label className={"tick-field" + (className ? " " + className : "")} title={title} data-part="tick">
             <TickBox {...tick} />
             {children}
         </label>

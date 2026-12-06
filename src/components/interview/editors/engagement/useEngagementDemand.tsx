@@ -1,3 +1,4 @@
+import SourceNote from "../../fields/SourceNote.tsx";
 /**
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -253,7 +254,7 @@ export function useEngagementDemand(earlier: Earlier) {
             const groupChannels = (source.channelIds ?? []).map(id => channelOf(id)?.name.trim() ?? "").filter(Boolean);
             const channelPicker = source.group ? (
                 <BusinessField key="channel" label="Channels" info={DEMAND_SOURCE_CHANNEL_HELP}>
-                    <p className="business-demand-source-note">{groupChannels.join(", ")}</p>
+                    <SourceNote>{groupChannels.join(", ")}</SourceNote>
                 </BusinessField>
             ) : (
                 <BusinessField key="channel" label="Channel" info={DEMAND_SOURCE_CHANNEL_HELP} side={own}>
@@ -332,8 +333,8 @@ export function useEngagementDemand(earlier: Earlier) {
                 : "";
             const noteLine = (note || closeText) && (
                 <>
-                    {note && <p className="business-demand-source-note">{note}</p>}
-                    {closeText && <p className="business-demand-source-note business-demand-close">{closeText}</p>}
+                    {note && <SourceNote>{note}</SourceNote>}
+                    {closeText && <SourceNote className="business-demand-close">{closeText}</SourceNote>}
                 </>
             );
             const basis = type && !excluded && (
@@ -394,10 +395,10 @@ export function useEngagementDemand(earlier: Earlier) {
                                     title="Channels That Bring Them"
                                     bands={sourceChannels.length > 0
                                         ? sourceChannels.map(channel => (
-                                            <p className="business-demand-source-note" key={channel.id}>
+                                            <SourceNote key={channel.id}>
                                                 <TextLink className="business-engagement-link" onClick={() => openChannel(segment, channel.id)}>{channel.name.trim() || "Unnamed channel"}</TextLink>
                                                 {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
-                                            </p>
+                                            </SourceNote>
                                         ))
                                         : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]}
                                 />
@@ -541,7 +542,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         />
                     </BusinessField>
                 )}
-                {notReady && <p className="business-demand-source-note">{NOT_READY_NOTES[notReady]}</p>}
+                {notReady && <SourceNote>{NOT_READY_NOTES[notReady]}</SourceNote>}
             </div>
         );
         const resultBlock = demand.sources.length > 0 && (
@@ -582,7 +583,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                 {/* (WHAT THE FOUNDERS' HOURS ALLOW (P2; owner, 2026-11-18 03:01): a ceiling to check against, read from Capacity & Delivery, never a start.) */}
                                 {(() => {
                                     const ceiling = result.recurring ? null : capacityCeiling(capabilityValue.founders, capabilityValue.delivery[offeringId]);
-                                    return ceiling !== null ? <p className="business-demand-source-note">{"The founders' delivery hours allow about " + ceiling + " a month of this Offering alone (Capacity & Delivery)."}</p> : null;
+                                    return ceiling !== null ? <SourceNote>{"The founders' delivery hours allow about " + ceiling + " a month of this Offering alone (Capacity & Delivery)."}</SourceNote> : null;
                                 })()}
                                 <ul className="business-demand-working">
                                     {result.sources.filter(part => part.expected !== null).map(part => (
@@ -597,7 +598,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                 {/* (THE MARKET-SIZE CHECK, against How many potential customers are there? -- a check, never a cap: marketShareLine; owner, 2026-11-17.) */}
                                 {(() => {
                                     const line = marketShareLine(result, effectiveSegmentAnswers(segment, identity).tam?.[0]);
-                                    return line ? <p className="business-demand-source-note">{line}</p> : null;
+                                    return line ? <SourceNote>{line}</SourceNote> : null;
                                 })()}
                             </>
                         )}
