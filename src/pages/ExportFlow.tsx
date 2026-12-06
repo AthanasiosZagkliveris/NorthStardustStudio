@@ -6,6 +6,7 @@
 */
 import { useState } from "react";
 import AddButton from "../components/controls/AddButton.tsx";
+import TickBox from "../components/controls/TickBox.tsx";
 import TextBox from "../components/controls/TextBox.tsx";
 import { InterviewSession } from "../framework/interview";
 import { businessModelCanvas } from "../framework/engine/BusinessDocuments.ts";
@@ -473,8 +474,7 @@ export default function ExportFlow({ step, onStep, onContinue, openCount, valida
                                                 key={processIndex}
                                                 className="export-options-checkbox export-options-picker-row"
                                             >
-                                                <input
-                                                    type="checkbox"
+                                                <TickBox
                                                     checked={selectedProcessIndexes.has(processIndex)}
                                                     onChange={() => toggleSelectedProcess(processIndex)}
                                                 />
@@ -505,8 +505,7 @@ export default function ExportFlow({ step, onStep, onContinue, openCount, valida
                                                         key={sopIndex}
                                                         className="export-options-checkbox export-options-picker-row export-options-picker-row-nested"
                                                     >
-                                                        <input
-                                                            type="checkbox"
+                                                        <TickBox
                                                             checked={selectedSopKeys.has(`${processIndex}:${sopIndex}`)}
                                                             onChange={() => toggleSelectedSop(processIndex, sopIndex)}
                                                         />
@@ -585,8 +584,7 @@ export default function ExportFlow({ step, onStep, onContinue, openCount, valida
                             <div className="export-options-label">Format</div>
 
                             <label className="export-options-checkbox">
-                                <input
-                                    type="checkbox"
+                                <TickBox
                                     checked={includeMd}
                                     onChange={(event) => setIncludeMd(event.target.checked)}
                                 />
@@ -594,8 +592,7 @@ export default function ExportFlow({ step, onStep, onContinue, openCount, valida
                             </label>
 
                             <label className="export-options-checkbox">
-                                <input
-                                    type="checkbox"
+                                <TickBox
                                     checked={includePdf}
                                     onChange={(event) => setIncludePdf(event.target.checked)}
                                 />

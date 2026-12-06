@@ -1,7 +1,7 @@
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
-import { useAutoGrow } from "../../../hooks/useAutoGrow.ts";
+import TextField from "../../controls/TextField.tsx";
 import { useFloatingPanel } from "../../../hooks/useFloatingPanel.ts";
 
 import { consumeKey } from "./consumeKey.ts";
@@ -81,7 +81,6 @@ export default function SuggestedInput({
     // A name can be a long one ("SumUp card reader & online checkout"):
     // it wraps and the box grows, as a card's name does (CardNameInput),
     // rather than being cut off at the box's edge.
-    useAutoGrow(inputRef, value);
 
     useEffect(() => {
         if (autoFocus) {
@@ -199,11 +198,12 @@ export default function SuggestedInput({
 
             {/* One line of data that wraps: Enter adds no line, and a
                 pasted line break becomes a space (as CardNameInput). */}
-            <textarea
-                ref={inputRef}
+            <TextField
+                elementRef={(element) => { inputRef.current = element; }}
                 rows={1}
+                list={false}
                 className="interview-input suggested-input-field card-name-input"
-                aria-label={label}
+                ariaLabel={label}
                 placeholder={placeholder}
                 disabled={disabled}
                 value={value}
@@ -212,7 +212,7 @@ export default function SuggestedInput({
                         event.preventDefault();
                     }
                 }}
-                onChange={(event) => onChange(event.target.value.replace(/\r?\n/g, " "))}
+                onChange={(next) => onChange(next.replace(/\r?\n/g, " "))}
             />
 
             {options.length > 0 && (

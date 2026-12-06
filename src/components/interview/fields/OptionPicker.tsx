@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, Fragment } from "react";
 
+import TextBox from "../../controls/TextBox.tsx";
 import TickField from "../../controls/TickField.tsx";
 import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
 import { useFloatingPanel } from "../../../hooks/useFloatingPanel.ts";
@@ -634,8 +635,7 @@ export default function OptionPicker({
                 >
 
                     {searchable && (
-                        <input
-                            type="text"
+                        <TextBox
                             className="interview-input option-picker-search"
                             ref={searchRef}
                             aria-label={label + ": type to narrow the list"}
