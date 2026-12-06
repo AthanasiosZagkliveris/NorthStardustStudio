@@ -595,9 +595,11 @@ export async function settingsBands(page, ctx) {
                 continue;
             }
             if (phone) {
+                // (The row runs side to side itself, as every Settings row since the page's band system (2026-12-06), or reaches the edges by its shadow.)
                 const shadow = getComputedStyle(row).boxShadow;
                 const reach = shadow.includes("-16px 0px") && shadow.includes(" 16px 0px");
-                if (!reach || box.left - 16 > 0.5 || box.right + 16 < innerWidth - 0.5) {
+                const itself = box.left <= 0.5 && box.right >= innerWidth - 0.5;
+                if (!itself && (!reach || box.left - 16 > 0.5 || box.right + 16 < innerWidth - 0.5)) {
                     out.push({ rule, detail: name + ": the band does not reach the screen's edges" });
                 }
             }
