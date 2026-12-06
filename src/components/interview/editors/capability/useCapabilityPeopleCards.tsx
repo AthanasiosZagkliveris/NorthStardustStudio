@@ -12,7 +12,7 @@ import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntity
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
 import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessDecimalText, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, OptionalNote, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { founderDeliveryHours, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
@@ -962,15 +962,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 )}
                 </> }] },
                 { section: "notes", parts: [{ shared: <>
-                <OptionalNote
-                    label="Notes"
-                    fieldId="Description / Relevant Information"
-                    ariaLabel={"Entry " + number + " description"}
-                    placeholder={noteHint(partner.group)}
-                    disabled={disabled}
-                    value={partner.description}
-                    onChange={(next) => change({ description: next })}
-                />
+                <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Entry " + number + " description", placeholder: noteHint(partner.group), disabled: disabled, value: partner.description, onChange: (next) => change({ description: next }), bare: true }]} />
                 </> }] },
 
                 /* The links last, under the Description. */

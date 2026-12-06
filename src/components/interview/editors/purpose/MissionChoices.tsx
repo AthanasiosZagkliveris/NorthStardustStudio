@@ -1,4 +1,4 @@
-import FieldRow from "../../fields/FieldRow.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import { SingleColumn } from "../foundation/shared.tsx";
 import { BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import { businessFoundationSegments } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -34,7 +34,7 @@ export default function MissionChoices({ value, onChange, foundation, disabled =
     }
     const question = (label: string, info: string[], max: number, options: { id: string; label: string }[], chosen: string[], key: string, band: boolean) => (
         <FieldBand tint={band}>
-            <FieldRow pair fullList label={label} info={info} labelNote={<span className="business-foundation-tick-note">{max + " max"}</span>}>
+            <CardBody parts={[{ pair: true, fullList: true, field: label, info: info, labelNote: <span className="business-foundation-tick-note">{max + " max"}</span>, control: <>
                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>
                     <BusinessTicks
                         name={label}
@@ -45,7 +45,8 @@ export default function MissionChoices({ value, onChange, foundation, disabled =
                         onChange={(next) => onChange({ ...value, [key]: next })}
                     />
                 </div>
-            </FieldRow>
+            
+            </> }]} />
         </FieldBand>
     );
     // (The bands alternate, the last one tinted as the Vision's last one is, so the Mission's text stands a band's gap under it in both columns.)

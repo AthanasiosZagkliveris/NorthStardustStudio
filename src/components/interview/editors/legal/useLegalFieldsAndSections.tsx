@@ -12,7 +12,7 @@ import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
 import { type OpenRequest } from "../../tiles/SectionTiles.tsx";
-import { BusinessTicks, LinkSymbol, OptionalNote } from "../../cards/BusinessCardFields.tsx";
+import { BusinessTicks, LinkSymbol } from "../../cards/BusinessCardFields.tsx";
 import { LEGAL_ENTITY_SECTIONS, LegalEntityNumberValue, createLegalEntityFounder } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { COUNTRIES, FIRST_VERSION_COUNTRIES, countrySearchAliases, subdivisionSearchAliases } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import InfoNote, { InfoText, type InfoPoint } from "../../fields/InfoNote.tsx";
@@ -617,15 +617,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
 
         { band: [{ shared: <>
         {/* The shared optional note: its tick box and the word, the box opening on ticking (as every card's Notes do). */}
-        <OptionalNote
-            label="Notes"
-            fieldId="Description"
-            ariaLabel="Notes"
-            info={INFO.mainActivity}
-            disabled={disabled}
-            value={description ?? entity.organisation.mainActivity}
-            onChange={(next) => onDescriptionChange ? onDescriptionChange(next) : updateOrganisation({ mainActivity: next })}
-        />
+        <CardBody parts={[{ note: "Notes", fieldId: "Description", ariaLabel: "Notes", info: INFO.mainActivity, disabled: disabled, value: description ?? entity.organisation.mainActivity, onChange: (next) => onDescriptionChange ? onDescriptionChange(next) : updateOrganisation({ mainActivity: next }), bare: true }]} />
         </> }], key: "legal-entity-org-description", className: "legal-entity-org-description" },
 
         ]} />

@@ -9,7 +9,7 @@ import { connectedOfferings } from "../../../../framework/engine/cards/Generated
 import { ReactNode } from "react";
 import { activityGroupsOf, activityCategoryLabel, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, soleGroupOf, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP, BUSINESS_RESOURCE_STATUSES, activityPeriod, activityDateIssues, BusinessActivityValue, PARTNER_CATEGORIES, partnerCategoryLabel, partnerNoun, BusinessCapabilityValue, BusinessPartnerValue, BusinessResourceSlotValue, businessAutoResponsibleId, responsibleIsOff, createBusinessActivity, UNASSIGNED_CATEGORY, createBusinessResourceSlot, stableCardHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { costText } from "../../../../framework/engine/export/ExportRenderers.ts";
-import { MissingScope, OptionalNote, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
+import { MissingScope, BusinessRemove } from "../../cards/BusinessCardFields.tsx";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { isoToDisplay } from "../../fields/DateCellInput.tsx";
 import { summaryText } from "../../cards/cardSummary.ts";
@@ -551,14 +551,7 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 </> }] },
                 { section: "notes", parts: [{ shared: <>
-                <OptionalNote
-                    label="Notes"
-                    fieldId="description"
-                    ariaLabel={"Activity " + number + " description"}
-                    disabled={disabled}
-                    value={activity.description}
-                    onChange={(next) => onActivity({ description: next })}
-                />
+                <CardBody parts={[{ note: "Notes", fieldId: "description", ariaLabel: "Activity " + number + " description", disabled: disabled, value: activity.description, onChange: (next) => onActivity({ description: next }), bare: true }]} />
                 </> }] },
 
                 /* The links last, under the Description. */

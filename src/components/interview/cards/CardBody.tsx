@@ -36,6 +36,8 @@ export interface CardField {
     infoLead?: boolean;
     /** A short note after the label, such as "3 max" (`row`). */
     labelNote?: ReactNode;
+    /** A field inside another field's band (`row`, FieldRow's `nested`). */
+    nested?: boolean;
     /** The × at the label's line end of an optional field the user opened (`row`). */
     remove?: ReactNode;
     /** The field's own class (`business`; `band`: the band's classes). */
@@ -54,6 +56,10 @@ export interface CardNote {
     fieldId?: string;
     placeholder?: string;
     bare?: boolean;
+    /** Its "i" (a Notes field has the shared one). */
+    info?: InfoPoint[];
+    /** The note box's own classes, where they differ from the shared Notes box. */
+    className?: string;
 }
 
 /** A line between two groups of fields, drawn by `Line`. */
@@ -145,13 +151,13 @@ function drawn(part: CardPart, at: number): ReactNode {
             );
         }
         return (
-            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} infoLead={part.infoLead} labelNote={part.labelNote} remove={part.remove}>
+            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} infoLead={part.infoLead} labelNote={part.labelNote} nested={part.nested} remove={part.remove}>
                 {part.control}
             </FieldRow>
         );
     }
     if ("note" in part) {
-        const note = <OptionalNote key={"note-" + part.note} label={part.note} fieldId={part.fieldId} className="interview-input business-foundation-note" ariaLabel={part.ariaLabel} placeholder={part.placeholder} disabled={part.disabled} value={part.value} onChange={part.onChange} />;
+        const note = <OptionalNote key={"note-" + part.note} label={part.note} fieldId={part.fieldId} className={part.className} info={part.info} ariaLabel={part.ariaLabel} placeholder={part.placeholder} disabled={part.disabled} value={part.value} onChange={part.onChange} />;
         return part.bare ? note : <div key={"note-" + part.note} className="legal-entity-field-wide">{note}</div>;
     }
     if ("line" in part) {

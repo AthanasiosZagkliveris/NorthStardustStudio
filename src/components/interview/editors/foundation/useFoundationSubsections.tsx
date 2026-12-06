@@ -8,7 +8,6 @@ import { Fragment, ReactNode, useState } from "react";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue, businessSegmentFunctionalItems, functionalNeedIds, reconcileLineIds, createBusinessCompetitor, createBusinessCustomerProfile, createBusinessOffering } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
-import FieldRow from "../../fields/FieldRow.tsx";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import RatingScale, { type Rating } from "../../../controls/RatingScale.tsx";
@@ -310,15 +309,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 : question.fromPositioning ? withStageLine(question.id === "differentiation" ? [DIFFERENTIATION_SHARED[0], DIFFERENTIATION_FROM_OPENINGS, ...DIFFERENTIATION_SHARED.slice(1)] : question.info, stageLimitLine(asked.stage, stageLimit))
                     : [...question.info];
             return (
-                <FieldRow
-                    key={question.id}
-                    pair
-                    fullList
-                    infoLead={!!question.rating}
-                    label={label}
-                    info={info}
-                    labelNote={max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined}
-                >
+                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined, control: <>
                     {question.rating
                         // A degree is a rating from 1 to 5 (Questions 12): its end words over its rounds; pressing the chosen round again clears it.
                         ? (
@@ -374,7 +365,8 @@ export function useFoundationSubsections(earlier: Earlier) {
                                     />
                                 )
                         )}
-                </FieldRow>
+                
+                </> }]} />
             );
         };
         const settledNotes = (box: SegmentBox) => segmentSettledNotes(box, shownAnswers, asked);
@@ -412,13 +404,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             const isBusiness = segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined;
             const kindOptions = [{ id: "people", label: "People (B2C)" }, { id: "business", label: "Businesses (B2B)" }];
             const kindQuestion = (
-                <FieldRow
-                    key="kind"
-                    pair
-                    fullList
-                    label="Who is this Segment's customer?"
-                    info={["The Segment is one group: people, or businesses.", "Choosing one changes the questions asked and removes the answers to questions that drop away."]}
-                >
+                <CardBody key="kind" parts={[{ pair: true, fullList: true, field: "Who is this Segment's customer?", info: ["The Segment is one group: people, or businesses.", "Choosing one changes the questions asked and removes the answers to questions that drop away."], control: <>
                     <FittingRadioChoice
                         label="Who is this Segment's customer?"
                         group={segment.id + "-kind"}
@@ -435,7 +421,8 @@ export function useFoundationSubsections(earlier: Earlier) {
                         }}
                         options={kindOptions}
                     />
-                </FieldRow>
+                
+                </> }]} />
             );
             segmentParts[0] = { ...segmentParts[0], questions: [kindQuestion, ...(segmentParts[0].questions ?? [])], weight: (segmentParts[0].weight ?? 0) + 3 };
         }
@@ -497,15 +484,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 : outcome ? withStageLine(question.info, stageLimitLine(asked.stage, stageMax ?? null))
                     : [...question.info];
             return (
-                <FieldRow
-                    key={question.id}
-                    pair
-                    fullList
-                    infoLead={!!question.rating}
-                    label={label}
-                    info={info}
-                    labelNote={max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined}
-                >
+                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined, control: <>
                     {question.number
                         // (A number stands beside its label, on the label's line, at the right end of the band: see .business-profile-age.)
                         ? (
@@ -581,7 +560,8 @@ export function useFoundationSubsections(earlier: Earlier) {
                             : segmentRowChoice({ ...question, box: "demographics" } as unknown as SegmentQuestion, options)
                                 ? <FittingRadioChoice label={label} group={group} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => choose([next])} options={options} />
                                 : <RadioChoice label={label} group={group} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => choose([next])} options={options} />}
-                </FieldRow>
+                
+                </> }]} />
             );
         };
         /** The boxes of a Profile's Description, each with its questions and its note, and the ones the Segment leaves no question in are plain notes. */

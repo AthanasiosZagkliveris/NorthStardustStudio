@@ -19,7 +19,7 @@ import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettin
 import { chargeOf, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createRevenueStream, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
-import { BusinessAddButton, BusinessCard, BusinessEmpty, OptionalNote, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { type FinancialSection, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
@@ -719,13 +719,7 @@ export default function FinancialSustainabilityEditor({
                     </p>
         );
         const notes = (
-            <OptionalNote
-                label="Assumptions"
-                ariaLabel={what + " assumptions"}
-                disabled={disabled}
-                value={stream.description}
-                onChange={(next) => changeStream(stream.id, { description: next })}
-            />
+            <CardBody parts={[{ note: "Assumptions", ariaLabel: what + " assumptions", disabled: disabled, value: stream.description, onChange: (next) => changeStream(stream.id, { description: next }), bare: true }]} />
         );
 
         return (

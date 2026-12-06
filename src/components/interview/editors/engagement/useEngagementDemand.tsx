@@ -13,7 +13,7 @@ import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "..
 import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCeiling, demandBasisDraft } from "../../../../framework/engine/DemandCapacity.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
-import { BusinessAddButton, BusinessEmpty, OptionalNote, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberInputMode } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
@@ -604,17 +604,9 @@ export function useEngagementDemand(earlier: Earlier) {
                 </div>
             );
         const assumptions = (
-            <OptionalNote
-                label="Assumptions"
-                info={["Anything else the figures rest on, beyond each source's basis."]}
-                ariaLabel={"Demand assumptions for " + offeringLabel}
-                placeholder={DEMAND_ASSUMPTIONS_PLACEHOLDER}
-                disabled={disabled}
-                value={demand.assumptions}
-                onChange={(next) => updateDemand(offeringId, {
+            <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
-                })}
-            />
+                }), bare: true }]} />
         );
         /*
             CHANNELS THAT BRING THEM, WORKED OUT FROM THE SOURCES (owner, 2026-11-12: "Fill it from the sources"): each source's channel, once, a link that opens it;

@@ -16,7 +16,7 @@ import FoldList from "../../fields/FoldList.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { Fragment, ReactNode, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, OptionalField, OptionalNote, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessCard, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -987,15 +987,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     }
                 ] },
                 { section: "notes", parts: [{ shared: (
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description / Relevant Information"
-                        ariaLabel={"Resource " + number + " description"}
-                        placeholder={noteHint(groupId)}
-                        disabled={disabled}
-                        value={slot.description}
-                        onChange={(next) => onSlot({ description: next })}
-                    />
+                    <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Resource " + number + " description", placeholder: noteHint(groupId), disabled: disabled, value: slot.description, onChange: (next) => onSlot({ description: next }), bare: true }]} />
                 ) }] },
 
                 // The links last, under the Description (the one card order).

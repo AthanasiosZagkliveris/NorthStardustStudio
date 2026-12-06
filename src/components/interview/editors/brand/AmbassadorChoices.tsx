@@ -1,7 +1,7 @@
+import CardBody from "../../cards/CardBody.tsx";
 import FieldBand from "../../tiles/FieldBand.tsx";
 import type { ReactNode } from "react";
 
-import FieldRow from "../../fields/FieldRow.tsx";
 import { SingleColumn } from "../foundation/shared.tsx";
 import InfoNote, { InfoText } from "../../fields/InfoNote.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
@@ -49,9 +49,10 @@ export default function AmbassadorChoices({ part, value, onChange, context, stag
         </div>
     );
     const question = (id: keyof typeof BA_LABELS, control: ReactNode, max?: number) => (
-        <FieldRow pair fullList label={BA_LABELS[id]} info={[...BA_INFO[id]]} labelNote={max !== undefined ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined}>
+        <CardBody parts={[{ pair: true, fullList: true, field: BA_LABELS[id], info: [...BA_INFO[id]], labelNote: max !== undefined ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined, control: <>
             {control}
-        </FieldRow>
+        
+        </> }]} />
     );
     /** Rated rows, each with its row name and its own "i" (what 1 and 5 mean first: Questions 11, 1.3). */
     const rated = (label: string, group: string, rows: readonly { id: string; label: string; low: string; high: string; info?: string }[], values: Readonly<Partial<Record<string, number>>>, save: (row: string, next: Rating | undefined) => void) => (

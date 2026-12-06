@@ -1,10 +1,10 @@
+import CardBody from "../../cards/CardBody.tsx";
 /**
  * ONE OFFERING CARD (Questions 16): its Type, then its six boxes in two sections (Description; Terms & Service), each box asking its questions in bands over its Notes.
  * One part of useFoundationSubsections (moved out whole on 2026-11-09, no change of behaviour): what it reads of the Segment and of the page comes in as `scope`.
  */
 import { Fragment, ReactNode } from "react";
 import { BUSINESS_OFFERING_CATEGORIES, BusinessOfferingValue, businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import FieldRow from "../../fields/FieldRow.tsx";
 import { BusinessEmpty, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FittingRadioChoice from "./FittingRadioChoice.tsx";
@@ -89,7 +89,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                    Offering is the practical thing that gets a job done; how the customer wants to feel about it, and to be seen for it, is what the Value Proposition
                    answers, and those two are shown there. Its band opens the Customer Benefit box, before O8 and O4 (owner, 2026-11-08, P6). */
                 const needsBand = (
-                    <FieldRow pair fullList label="Functional Needs Addressed">
+                    <CardBody parts={[{ pair: true, fullList: true, field: "Functional Needs Addressed", control: <>
                         {needs.length === 0 ? (
                             <BusinessEmpty>
                                 Add Functional Needs to a Customer
@@ -115,7 +115,8 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                                 />
                             </div>
                         )}
-                    </FieldRow>
+                    
+                    </> }]} />
                 );
                 const shown = offeringAnswers[index];
                 const whose = segmentPath + ", Offering " + (index + 1);
@@ -129,8 +130,7 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                     // (Of the end user or the buyer where the buyer is Proxy: offeringWho, 2026-11-09.)
                     const label = offeringWho(id, question.label, context);
                     return (
-                        <FieldRow key={id} pair fullList label={label} info={[...offeringInfo(id, context)]}
-                            labelNote={question.max !== undefined ? <span className="business-foundation-tick-note">{question.max + " max"}</span> : undefined}>
+                        <CardBody key={id} parts={[{ pair: true, fullList: true, field: label, info: [...offeringInfo(id, context)], labelNote: question.max !== undefined ? <span className="business-foundation-tick-note">{question.max + " max"}</span> : undefined, control: <>
                             {question.many
                                 ? (
                                     <>
@@ -153,7 +153,8 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                                 : segmentRowChoice({ ...question, box: "demographics" } as unknown as SegmentQuestion, options)
                                     ? <FittingRadioChoice label={label} group={offering.id + "-" + id} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => write(id, [next])} options={options} />
                                     : <RadioChoice label={label} group={offering.id + "-" + id} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => write(id, [next])} options={options} />}
-                        </FieldRow>
+                        
+                        </> }]} />
                     );
                 };
                 // The boxes of one section, each asking its questions (one question per band), then its Notes, the box's saved text.

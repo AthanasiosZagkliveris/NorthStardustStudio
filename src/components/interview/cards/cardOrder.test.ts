@@ -19,13 +19,14 @@ describe("the one card order: fields, the Description, the tick-box link lists, 
         for (const card of ["\"Resource \" + number + \" linked Offerings\"", "\"Activity \" + number + \" linked Offerings\"", "\" linked Offerings\","]) {
             const links = text.indexOf(card);
             expect(links).toBeGreaterThan(0);
-            const description = text.lastIndexOf("<OptionalNote", links);
+            // (A Notes is said as data, `note: "..."`, and CardBody draws it: CardBody.tsx.)
+            const description = Math.max(text.lastIndexOf("<OptionalNote", links), text.lastIndexOf("note: \"Notes\"", links));
             const cardStart = text.lastIndexOf("<BusinessCard", links);
             // Its Description comes before it, inside the same card ...
             expect(description).toBeGreaterThan(cardStart);
             // ... and nothing but the links follows it: the card ends, or the activity's row does.
             const after = text.slice(links, links + 400);
-            expect(after).not.toMatch(/<OptionalNote|<BusinessField/);
+            expect(after).not.toMatch(/<OptionalNote|<BusinessField|note: "|by: "business"/);
         }
     });
 
@@ -50,9 +51,11 @@ describe("the one card order: fields, the Description, the tick-box link lists, 
 
     it("keeps a funding source's Linked Funding Need last, under its optional texts", () => {
         const text = source("FinancialFoundationEditor.tsx");
-        const links = text.indexOf("label=\"Linked Funding Need\"");
-        expect(text.lastIndexOf("label=\"Conditions\"", links)).toBeGreaterThan(text.lastIndexOf("<BusinessCard", links));
-        expect(text.slice(links, text.indexOf("</BusinessCard>", links))).not.toMatch(/<OptionalNote/);
+        // (The card says its parts as data: a field is `field: "..."`, a Notes `note: "..."`, CardBody.tsx.)
+        const links = text.indexOf("field: \"Linked Funding Need\"");
+        expect(links).toBeGreaterThan(0);
+        expect(text.lastIndexOf("note: \"Conditions\"", links)).toBeGreaterThan(text.lastIndexOf("<BusinessCard", links));
+        expect(text.slice(links, text.indexOf("</BusinessCard>", links))).not.toMatch(/<OptionalNote|note: "/);
     });
 
 });

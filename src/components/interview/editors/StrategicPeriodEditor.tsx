@@ -1,3 +1,4 @@
+import CardBody from "../cards/CardBody.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { CSSProperties, ReactNode, useState } from "react";
 
@@ -32,7 +33,7 @@ import {
 import BoxActions, { useMovableBox } from "../fields/ReorderControls.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
-import { OptionalNote, ResponsibleField } from "../cards/BusinessCardFields.tsx";
+import { ResponsibleField } from "../cards/BusinessCardFields.tsx";
 import { FieldMark, FieldStatus } from "../fields/fieldMarks.tsx";
 import NumberedListInput from "../fields/NumberedListInput.tsx";
 import InfoNote from "../fields/InfoNote.tsx";
@@ -301,14 +302,7 @@ export default function StrategicPeriodEditor({
                                     )}
                                     actions={<BoxActions label={"Strategic Theme " + (themeIndex + 1)} disabled={disabled} onAdd={onAddTheme} addLabel="Theme" onRemove={onRemoveTheme ? () => onRemoveTheme(theme.id) : undefined} />}
                                 />
-                                <OptionalNote
-                                    label="Description"
-                                    ariaLabel={"Strategic Theme " + (themeIndex + 1) + " description"}
-                                    placeholder="What it represents and why it matters"
-                                    disabled={disabled}
-                                    value={theme.description}
-                                    onChange={(next) => onEditTheme(theme.id, { description: next })}
-                                />
+                                <CardBody parts={[{ note: "Description", ariaLabel: "Strategic Theme " + (themeIndex + 1) + " description", placeholder: "What it represents and why it matters", disabled: disabled, value: theme.description, onChange: (next) => onEditTheme(theme.id, { description: next }), bare: true }]} />
                             </div>
                         )
                         : (
@@ -529,14 +523,7 @@ function GoalList({
 
                         <div className="strategy-box-body">
 
-                            <OptionalNote
-                                label="Description"
-                                className="interview-input strategy-note"
-                                ariaLabel={`Goal ${goalIndex + 1} description`}
-                                disabled={disabled}
-                                value={goal.description}
-                                onChange={(next) => updateGoal(goalIndex, { description: next })}
-                            />
+                            <CardBody parts={[{ note: "Description", className: "interview-input strategy-note", ariaLabel: `Goal ${goalIndex + 1} description`, disabled: disabled, value: goal.description, onChange: (next) => updateGoal(goalIndex, { description: next }), bare: true }]} />
 
                             <ObjectiveList
                                 groupId={goal.id}
@@ -782,16 +769,9 @@ function ObjectiveList({
                                     start at one x. One column when narrow. */}
                                 <div className="strategy-objective-columns strategy-objective-top">
 
-                                <OptionalNote
-                                    label="Description"
-                                    className="interview-input strategy-note"
-                                    ariaLabel={`Objective ${objectiveIndex + 1} description`}
-                                    disabled={disabled}
-                                    value={objective.description}
-                                    onChange={(next) => updateObjective(objectiveIndex, {
+                                <CardBody parts={[{ note: "Description", className: "interview-input strategy-note", ariaLabel: `Objective ${objectiveIndex + 1} description`, disabled: disabled, value: objective.description, onChange: (next) => updateObjective(objectiveIndex, {
                                         description: next
-                                    })}
-                                />
+                                    }), bare: true }]} />
 
                                 {/* THE PERIOD AND WHO SEES IT THROUGH, beside the
                                     Description: "Start [month]" over "End [month]"
@@ -1076,14 +1056,7 @@ function MetricList({
 
                         <CardNav kind="Metric" ids={ids} names={metrics.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} />
 
-                        <OptionalNote
-                            label="Description"
-                            className="interview-input strategy-note"
-                            ariaLabel={`Metric ${metricIndex + 1} description`}
-                            disabled={disabled}
-                            value={metric.description}
-                            onChange={(next) => updateMetric(metricIndex, { description: next })}
-                        />
+                        <CardBody parts={[{ note: "Description", className: "interview-input strategy-note", ariaLabel: `Metric ${metricIndex + 1} description`, disabled: disabled, value: metric.description, onChange: (next) => updateMetric(metricIndex, { description: next }), bare: true }]} />
 
                         {/*
                             Two rows in the same two columns, tops

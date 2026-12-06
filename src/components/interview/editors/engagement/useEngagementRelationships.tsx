@@ -29,7 +29,6 @@ import { actionResourceLinks, costCardAmountText, costCardName } from "../../../
 import { TABLE_SIZES } from "../../tiles/CapabilityOverview.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessNote, BusinessRemove, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
-import FieldRow from "../../fields/FieldRow.tsx";
 import { EngagementCard } from "./EngagementCard.tsx";
 import { autoRelationshipTypes, channelKey, journeySuggestions, startGoals, suggestionCovered, type ChannelSuggestion } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BUSINESS_JOURNEY_STAGES } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -678,7 +677,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                     // (Its x while the Offering has another type: an Offering keeps at least one; owner, 2026-11-13 00:29. On its own card, the head's.)
                                     extra: ownCard ? undefined : removeType(typeId),
                                     bands: [
-                                        <FieldRow key="purpose" pair label="Purpose" info={SECTIONS.relationships.purpose}>
+                                        <CardBody key="purpose" parts={[{ pair: true, field: "Purpose", info: SECTIONS.relationships.purpose, control: <>
                                             {/* (THE DRAFTS, WRITTEN IN BY THEMSELVES (2.14; owner, 2026-11-18 00:46 and 2026-11-20 18:35 UTC+2): the Purpose from the type and the Offering's
                                                 answers while it is empty or still the app's, and each Approach from its stage's channels (below); the details go in the Notes.) */}
                                             <AutoDraft text={type.purpose} draft={relationshipPurposeDraft(typeId, offeringName(offeringId), offeringAnswersById([segment], offeringId, identity))} write={(next) => updateType(segment.id, offeringId, typeId, { purpose: next })} disabled={disabled} />
@@ -689,7 +688,8 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                 value={type.purpose}
                                                 onChange={(next) => updateType(segment.id, offeringId, typeId, { purpose: next })}
                                             />
-                                        </FieldRow>,
+                                        
+                                        </> }]} />,
                                         // THE STAGES IN THREE COLUMNS (owner, 2026-11-13 00:27): a heading row -- Journey Stage, Goals, Approach, each with its "i" --, then a row
                                         // per stage: its name (its channels in its "i"), its Goals one under another, its Approach.
                                         <div key="heads" className="business-relationship-stage-row" data-head="" role="row">

@@ -1,4 +1,4 @@
-import FieldRow from "../../fields/FieldRow.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import { SingleColumn } from "../foundation/shared.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { BusinessTicks } from "../../cards/BusinessCardFields.tsx";
@@ -37,7 +37,7 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
         <SingleColumn>
             {/* (The Vision's shades step with the Mission's beside it: its first question tinted, as the Mission's is -- owner, 2026-11-30, round 16.) */}
             <FieldBand tint>
-                <FieldRow pair fullList label="Where will your customers be?" info={PB8_INFO}>
+                <CardBody parts={[{ pair: true, fullList: true, field: "Where will your customers be?", info: PB8_INFO, control: <>
                     <RadioChoice
                         label="Where will your customers be?"
                         group="vision-reach"
@@ -55,10 +55,11 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
                             </InfoText>
                         </p>
                     )}
-                </FieldRow>
+                
+                </> }]} />
             </FieldBand>
             <FieldBand>
-                <FieldRow pair fullList label="What will your business be when your Vision comes true?" info={PB7_INFO} labelNote={<span className="business-foundation-tick-note">{VISION_AMBITIONS_MAX + " max"}</span>}>
+                <CardBody parts={[{ pair: true, fullList: true, field: "What will your business be when your Vision comes true?", info: PB7_INFO, labelNote: <span className="business-foundation-tick-note">{VISION_AMBITIONS_MAX + " max"}</span>, control: <>
                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label="What will your business be when your Vision comes true?">
                         <BusinessTicks
                             name="What will your business be when your Vision comes true?"
@@ -69,7 +70,8 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
                             onChange={(next) => onChange({ ...value, visionAmbitions: asVisionAmbitions(next) })}
                         />
                     </div>
-                </FieldRow>
+                
+                </> }]} />
             </FieldBand>
         </SingleColumn>
     );

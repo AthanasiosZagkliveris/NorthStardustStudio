@@ -14,7 +14,7 @@ import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import AssetPreviewImage from "./AssetPreviewImage.tsx";
 import { ColumnHeading, GuidanceBullets } from "../fields/ColumnHeads.tsx";
 import StrategyTextArea from "../fields/StrategyTextArea.tsx";
-import { BusinessCard, BusinessRemove, OptionalNote } from "../cards/BusinessCardFields.tsx";
+import { BusinessCard, BusinessRemove } from "../cards/BusinessCardFields.tsx";
 
 import {
     BRAND_IMAGE_MAX,
@@ -534,15 +534,7 @@ export default function BrandInventoryEditor({
                     how they are used -- its top and bottom level with
                     the Icon's box. */}
                 {renderMarkSlot("icon", (
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description"
-                        ariaLabel="Icon and logo description"
-                        placeholder="What the logo and icon show, what they mean, and how they should be used"
-                        disabled={disabled}
-                        value={inventory.markDescription}
-                        onChange={(next) => onChange({ ...inventory, markDescription: next })}
-                    />
+                    <CardBody parts={[{ note: "Notes", fieldId: "Description", ariaLabel: "Icon and logo description", placeholder: "What the logo and icon show, what they mean, and how they should be used", disabled: disabled, value: inventory.markDescription, onChange: (next) => onChange({ ...inventory, markDescription: next }), bare: true }]} />
                 ))}
 
             </>
@@ -770,15 +762,7 @@ export default function BrandInventoryEditor({
                     how they are used -- its top and bottom level with
                     the Icon's box. */}
                 {renderMarkSlot("icon", (
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description"
-                        ariaLabel="Icon and logo description"
-                        placeholder="What the logo and icon show, what they mean, and how they should be used"
-                        disabled={disabled}
-                        value={inventory.markDescription}
-                        onChange={(next) => onChange({ ...inventory, markDescription: next })}
-                    />
+                    <CardBody parts={[{ note: "Notes", fieldId: "Description", ariaLabel: "Icon and logo description", placeholder: "What the logo and icon show, what they mean, and how they should be used", disabled: disabled, value: inventory.markDescription, onChange: (next) => onChange({ ...inventory, markDescription: next }), bare: true }]} />
                 ))}
 
             </div>

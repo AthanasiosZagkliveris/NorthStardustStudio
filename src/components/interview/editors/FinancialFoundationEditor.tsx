@@ -14,7 +14,7 @@ import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts"
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, type FundingSourceValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
-import { BusinessAddButton, BusinessCard, BusinessEmpty, OptionalNote, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import CardShell from "../cards/CardShell.tsx";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
@@ -901,22 +901,9 @@ export default function FinancialFoundationEditor({
                             nature === "debt" && loanSummary(source)
                         ] },
                         { key: "for", title: "What It Is For", bands: [
-                                        <OptionalNote
-                                            label="Purpose"
-                                            ariaLabel={what + " purpose"}
-                                            placeholder="What it supports"
-                                            disabled={disabled}
-                                            value={source.purpose}
-                                            onChange={(next) => changeSource(source.id, { purpose: next })}
-                                        />
+                                        <CardBody parts={[{ note: "Purpose", ariaLabel: what + " purpose", placeholder: "What it supports", disabled: disabled, value: source.purpose, onChange: (next) => changeSource(source.id, { purpose: next }), bare: true }]} />
                         ,
-                                        <OptionalNote
-                                            label="Conditions"
-                                            ariaLabel={what + " conditions"}
-                                            disabled={disabled}
-                                            value={source.conditions}
-                                            onChange={(next) => changeSource(source.id, { conditions: next })}
-                                        />
+                                        <CardBody parts={[{ note: "Conditions", ariaLabel: what + " conditions", disabled: disabled, value: source.conditions, onChange: (next) => changeSource(source.id, { conditions: next }), bare: true }]} />
                         ,
                                         <CardBody parts={[{ field: "Linked Funding Need", by: "business", control: <>
                                             {calculatedNeeds.every(need => need.amount <= 0.005)
