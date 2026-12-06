@@ -69,12 +69,25 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
         const placeRows = rowsOf("place");
         const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.touch ? { isMobile: true, hasTouch: true } : {}) });
         await context.addInitScript(agreed);
-        // (A fault put in on purpose (prove.mjs): its style sheet, last in the page, on every page the walk opens.)
+        // (A fault put in on purpose (prove.mjs): a style sheet, last in the page, and a script that keeps changing what the app draws, on every page the
+        // walk opens. A string is a style sheet alone.)
         if (inject) {
-            await context.addInitScript(css => {
-                const add = () => { const style = document.createElement("style"); style.dataset.prove = ""; style.textContent = css; document.head.append(style); };
+            const { css = "", js = "" } = typeof inject === "string" ? { css: inject } : inject;
+            await context.addInitScript(({ css, js }) => {
+                const add = () => {
+                    if (css) {
+                        const style = document.createElement("style");
+                        style.dataset.prove = "";
+                        style.textContent = css;
+                        document.head.append(style);
+                    }
+                    if (js) {
+                        const fault = new Function(js);
+                        setInterval(() => { try { fault(); } catch { /* (the fault's page is not open yet) */ } }, 100);
+                    }
+                };
                 document.head ? add() : document.addEventListener("DOMContentLoaded", add);
-            }, inject);
+            }, { css, js });
         }
         const page = await context.newPage();
         const waitOnce = page.waitForTimeout.bind(page);
@@ -212,7 +225,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const failures = [];
     for (const example of EXAMPLES.filter(entry => !entry.pages && wanted.some(word => entry.name.includes(word)))) {
         const only = process.env.CHECK_RULES?.split(",").map(entry => entry.trim()).filter(Boolean) ?? null;
-        const found = await walkRules(browser, base, readFileSync(example.file, "utf8"), { ...(sizes ? { sizes } : {}), pages, slow: Number(process.env.CHECK_SLOW ?? 1), only });
+        const found = await walkRules(browser, base, readFileSync(example.file, "utf8"), { ...(sizes ? { sizes } : {}), pages, slow: Number(process.env.CHECK_SLOW ?? 1), only, inject: process.env.CHECK_INJECT ?? null });
         failures.push(...found.map(failure => ({ example: example.name, ...failure })));
     }
     await browser.close();
