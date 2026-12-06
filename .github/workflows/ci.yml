@@ -50,6 +50,8 @@ jobs:
         run: npm run lint:styles
       - name: Shared-control lint
         run: npm run lint:controls
+      - name: Card-body lint
+        run: npm run lint:cards
       - name: Boundaries
         run: npm run lint:boundaries
       - name: CSS lint
