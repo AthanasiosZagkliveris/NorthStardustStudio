@@ -716,8 +716,23 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
             /* (Up by the dialog body's 6px and the diagram's own 7px over its head, so it rests where it sticks: 12px under the header.) */
             margin-top: -13px;
 
+            isolation: isolate;
+
+        }
+
+        /* (The ground the bars pass under, behind the row on a layer of its own: the row itself stays unpainted, as every row of the diagram, and its ground
+           reaches 12px past its sides and top, to the dialog's edges and the header.) */
+        .section-tile-overlay > .section-tile-dialog > .section-tile-dialog-body > .column-tile-content > .strategic-roadmap .roadmap-head::before {
+
+            content: "";
+
+            position: absolute;
+            inset: calc(-1 * var(--gap-12)) calc(-1 * var(--gap-12)) 0;
+            z-index: -1;
+
             background: var(--roadmap-head-ground);
-            box-shadow: calc(-1 * var(--gap-12)) 0 0 var(--roadmap-head-ground), var(--gap-12) 0 0 var(--roadmap-head-ground), 0 calc(-1 * var(--gap-12)) 0 var(--roadmap-head-ground), calc(-1 * var(--gap-12)) calc(-1 * var(--gap-12)) 0 var(--roadmap-head-ground), var(--gap-12) calc(-1 * var(--gap-12)) 0 var(--roadmap-head-ground);
+
+            pointer-events: none;
 
         }
 
