@@ -11,6 +11,7 @@ import FieldLabel from "../../../controls/FieldLabel.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
 import { BusinessCard, LinkSymbol, ResponsibleField } from "../../cards/BusinessCardFields.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import DateCellInput from "../../fields/DateCellInput.tsx";
 import { LegalEntityTaxStatus, LegalEntityValue, createLegalEntityExpense, createLegalEntityNumber, createLegalEntityRequirement } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { LEGAL_ENTITY_EXPENSE_FREQUENCIES, LEGAL_REQUIREMENT_TYPES, limitedRegistrationNumber, registrationNumberRule, registrationAuthorityFor, sharesTaxAndRegistrationNumber } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
@@ -31,7 +32,7 @@ type Earlier = ReturnType<typeof useLegalState> & ReturnType<typeof useLegalFiel
 
 export function useLegalCardsAndSections(earlier: Earlier) {
 
-    const { amountLabel, changeRegistrationNumber, chosenSubdivision, commonRequirementsNote, consumptionTaxNote, countryChosen, currency, disabled, entity, expenseSymbol, field, folds, linkTargets, namedFounders, numberList, offerInExpenses, openOnPage, optionalNote, placeChosen, placeHint, profile, profiled, registrationRequest, subsection, update, updateFormation, updateTax } = earlier;
+    const { amountLabel, changeRegistrationNumber, chosenSubdivision, commonRequirementsNote, consumptionTaxNote, countryChosen, currency, disabled, entity, expenseSymbol, folds, linkTargets, namedFounders, numberList, offerInExpenses, openOnPage, placeChosen, placeHint, profile, profiled, registrationRequest, subsection, update, updateFormation, updateTax } = earlier;
 
     // The registry of the country (or of its state or canton): known, it is filled in and shown as text.
     const ownAuthority = registrationAuthorityFor(entity.organisation.country, entity.organisation.subdivision);
@@ -309,94 +310,91 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                 >
 
                     {open && (
-                    <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-card legal-entity-grid-requirement">
-
-                        {/* Reference or Number | Type, one row on the card's
-                            two columns: the reference free text that wraps
-                            and grows, the Type at the width its longest
-                            option needs. */}
-                        {/* Optional, so a tick box: ticked it asks for the reference; unticked it is empty. */}
-                        <OptionalField
-                            label="Reference or Number"
-                            filled={requirement.reference.trim() !== ""}
-                            disabled={disabled}
-                            onClear={() => update({
-                                requirements: entity.requirements.map((candidate, position) => position === index ? { ...candidate, reference: "" } : candidate)
-                            })}
-                        >
-                            <CardNameInput
-                                ariaLabel={"Legal requirement " + (index + 1) + " reference or number"}
-                                placeholder=""
-                                disabled={disabled}
-                                value={requirement.reference}
-                                onChange={(next) => update({
-                                    requirements: entity.requirements.map(
-                                        (candidate, position) => position === index
-                                            ? { ...candidate, reference: next }
-                                            : candidate
-                                    )
-                                })}
-                            />
-                        </OptionalField>
-
-                        {/* The kinds this country usually asks for are said
-                            in the Type's "i", not in its options. */}
-                        {field(
-                            "Type",
-                            <OptionPicker
-                                label={"Legal requirement " + (index + 1) + " type"}
-                                options={LEGAL_REQUIREMENT_TYPES.map(type => type.label)}
-                                disabled={disabled}
-                                hug
-                                value={LEGAL_REQUIREMENT_TYPES.find(
-                                    candidate => candidate.id === requirement.type
-                                )?.label ?? ""}
-                                onChange={(next) => update({
-                                    requirements: entity.requirements.map(
-                                        (candidate, position) => position === index
-                                            ? {
-                                                ...candidate,
-                                                type: LEGAL_REQUIREMENT_TYPES.find(
-                                                    type => type.label === next
-                                                )?.id ?? ""
-                                            }
-                                            : candidate
-                                    )
-                                })}
-                            />,
-                            false,
-                            undefined,
-                            commonRequirementsNote,
-                            undefined,
-                            true
-                        )}
-
-                        {/* Under the reference (the next row's first column): whether 6.'s expenses are
-                            offered this requirement in their Links. */}
-                        <div className="legal-entity-offer-line">
-                        <TickField className="legal-entity-switch legal-entity-offer" disabled={disabled} checked={requirement.offerInExpenses} onChange={(event) => offerInExpenses(index, event.target.checked)}>
-                            <span className="legal-entity-switch-label">Add to Legal Entity Expenses</span>
-                        </TickField>
-                        {expenseSymbol(requirement.id)}
-                        </div>
-
-                        {/* Named as 6.'s expenses name theirs; its key
-                            stays "Relevant Information". */}
-                        {optionalNote(
-                            "Notes",
-                            "Legal requirement " + (index + 1) + " notes",
-                            requirement.notes,
-                            (next) => update({
+                    <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-card legal-entity-grid-requirement" parts={[
+                        // (Reference or Number | Type, one row on the card's two columns: the reference free text that wraps and grows, the Type at the width its longest
+                        // option needs. Optional, so a tick box: ticked it asks for the reference; unticked it is empty.)
+                        {
+                            shared: (
+                                <OptionalField
+                                    label="Reference or Number"
+                                    filled={requirement.reference.trim() !== ""}
+                                    disabled={disabled}
+                                    onClear={() => update({
+                                        requirements: entity.requirements.map((candidate, position) => position === index ? { ...candidate, reference: "" } : candidate)
+                                    })}
+                                >
+                                    <CardNameInput
+                                        ariaLabel={"Legal requirement " + (index + 1) + " reference or number"}
+                                        placeholder=""
+                                        disabled={disabled}
+                                        value={requirement.reference}
+                                        onChange={(next) => update({
+                                            requirements: entity.requirements.map(
+                                                (candidate, position) => position === index
+                                                    ? { ...candidate, reference: next }
+                                                    : candidate
+                                            )
+                                        })}
+                                    />
+                                </OptionalField>
+                            )
+                        },
+                        // (The kinds this country usually asks for are said in the Type's "i", not in its options.)
+                        {
+                            field: "Type",
+                            info: commonRequirementsNote,
+                            side: true,
+                            control: (
+                                <OptionPicker
+                                    label={"Legal requirement " + (index + 1) + " type"}
+                                    options={LEGAL_REQUIREMENT_TYPES.map(type => type.label)}
+                                    disabled={disabled}
+                                    hug
+                                    value={LEGAL_REQUIREMENT_TYPES.find(
+                                        candidate => candidate.id === requirement.type
+                                    )?.label ?? ""}
+                                    onChange={(next) => update({
+                                        requirements: entity.requirements.map(
+                                            (candidate, position) => position === index
+                                                ? {
+                                                    ...candidate,
+                                                    type: LEGAL_REQUIREMENT_TYPES.find(
+                                                        type => type.label === next
+                                                    )?.id ?? ""
+                                                }
+                                                : candidate
+                                        )
+                                    })}
+                                />
+                            )
+                        },
+                        // (Under the reference (the next row's first column): whether 6.'s expenses are offered this requirement in their Links.)
+                        {
+                            shared: (
+                                <div className="legal-entity-offer-line">
+                                <TickField className="legal-entity-switch legal-entity-offer" disabled={disabled} checked={requirement.offerInExpenses} onChange={(event) => offerInExpenses(index, event.target.checked)}>
+                                    <span className="legal-entity-switch-label">Add to Legal Entity Expenses</span>
+                                </TickField>
+                                {expenseSymbol(requirement.id)}
+                                </div>
+                            )
+                        },
+                        // (Named as 6.'s expenses name theirs; its key stays "Relevant Information".)
+                        {
+                            note: "Notes",
+                            ariaLabel: "Legal requirement " + (index + 1) + " notes",
+                            value: requirement.notes,
+                            disabled,
+                            fieldId: "Relevant Information",
+                            onChange: (next: string) => update({
                                 requirements: entity.requirements.map(
                                     (candidate, position) => position === index
                                         ? { ...candidate, notes: next }
                                         : candidate
                                 )
-                            }),
-                            "Relevant Information"
-                        )}
-
-                    </div>
+                            })
+                        }
+                    ]} />
                     )}
 
                 </BusinessCard>
@@ -456,177 +454,157 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                 >
 
                     {open && (
-                    <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-expense legal-entity-grid-card legal-entity-grid-expense-card">
-
-                        {/* The Date straight after the name: it places the cost in a month of the cash flow. Its label over its cell, one row with the Cost and the Frequency (owner, 2026-11-09). */}
-                        {field(
-                            "Date",
-                            <DateCellInput
-                                ariaLabel={"Expense " + (index + 1) + " date"}
-                                max={yearsAhead(5)}
-                                disabled={disabled}
-                                value={expense.date}
-                                onChange={(next) => update({
-                                    expenses: entity.expenses.map(
-                                        (candidate, position) => position === index
-                                            ? { ...candidate, date: next }
-                                            : candidate
-                                    )
-                                })}
-                            />
-                        )}
-
-                        {field(
-                            amountLabel("Cost"),
-                            <NumberCell
-                                inputMode={numberInputMode(NUMBER_LIMITS.money)}
-                                aria-label={"Expense " + (index + 1) + " cost"}
-                                placeholder="Amount"
-                                disabled={disabled}
-                                value={expense.cost}
-                                onChange={(event) => update({
-                                    expenses: entity.expenses.map(
-                                        (candidate, position) => position === index
-                                            ? { ...candidate, cost: limitedNumberText(event.target.value, expense.cost, NUMBER_LIMITS.money) }
-                                            : candidate
-                                    )
-                                })}
-                            />,
-                            false,
-                            undefined,
-                            undefined,
-                            undefined,
-                            false
-                        )}
-
-                        {field(
-                            "Frequency",
-                            <OptionPicker
-                                label={"Expense " + (index + 1) + " frequency"}
-                                options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]}
-                                /* As wide as its longest option: the row's third cell, after the Date and the Cost. */
-                                hug
-                                keepWidth
-                                disabled={disabled}
-                                value={expense.frequency}
-                                onChange={(next) => update({
-                                    expenses: entity.expenses.map(
-                                        (candidate, position) => position === index
-                                            ? { ...candidate, frequency: next }
-                                            : candidate
-                                    )
-                                })}
-                            />,
-                            false,
-                            undefined,
-                            undefined,
-                            undefined,
-                            false
-                        )}
-
-                        {/* (AN OFFICIAL FEE THE APP FILLED IN, its source under it (Questions 10, decision 5): "Official fee, checked 19 Nov 2026", a link to the official page; shown
-                            while the cost is still the official one -- once the founder changes it, it is theirs, and the line goes.) */}
-                        {(() => {
-                            const start = expense.rule ? legalStartOf(entity, expense.rule) : undefined;
-                            return start?.fee && start.fee.amount === expense.cost.trim() ? (
-                                <div className="legal-entity-field legal-entity-field-wide">
-                                    <p className="legal-entity-empty-note">
-                                        {"Official fee, checked " + shownDay(LEGAL_FEES_CHECKED) + ": "}
-                                        <TextLink as="a" href={start.source} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(start.source); }}>
-                                            {new URL(start.source).hostname.replace(/^www\./, "")}
-                                        </TextLink>
-                                    </p>
-                                </div>
-                            ) : null;
-                        })()}
-
-                        {/*
-                            The founders named in 2. Founders & Ownership, by
-                            id -- so renaming a founder
-                            renames them here too, and an
-                            expense can never name someone
-                            who has been removed.
-
-                            Asked only where there is a
-                            choice to be made. One founder
-                            answers this by being the only
-                            one there is, and none leaves
-                            nothing to answer it with, so
-                            neither is shown the question.
-                        */}
-                        {/* "Responsible", as on every other card: a tick, and the picker beside it while it is ticked (unticked, the choice goes). */}
-                        {namedFounders.length > 1 && (
-                            <ResponsibleField
-                                what={"Expense " + (index + 1)}
-                                layout="inline"
-                                className="legal-entity-field-wide"
-                                founders={namedFounders.map(founder => ({ id: founder.id, label: founder.name }))}
-                                value={expense.responsibility}
-                                off={expense.responsibleOff === true}
-                                disabled={disabled}
-                                onChange={(id) => update({ expenses: entity.expenses.map((candidate, position) => position === index ? { ...candidate, responsibility: id } : candidate) })}
-                                onOff={(off) => update({ expenses: entity.expenses.map((candidate, position) => position === index ? (off ? { ...candidate, responsibleOff: true, responsibility: "" } : { ...candidate, responsibleOff: undefined }) : candidate) })}
-                            />
-                        )}
-
-                        {/*
-                            Exactly one registration or requirement, chosen from what has
-                            actually been recorded on this page, so none can go stale.
-                        */}
-                        {expense.fromRequirement !== ""
-                            ? null
-                            : linkTargets.length === 0
-                            ? (
-                                <p className="legal-entity-empty-note legal-entity-field-wide">
-                                    Record a registration number or a legal requirement
-                                    above, and you can link it here.
-                                </p>
-                            )
-                            : field(
-                                "Linked registration",
-                                <OptionPicker
-                                    label={"Expense " + (index + 1) + " linked registration"}
-                                    // (An optional link: none is an answer too, so one registration stays a choice; owner, 2026-11-14 14:26.)
-                                    keepChoice
-                                    // (Where a registration's name and number do not fit in the list, its name alone: owner, 2026-11-30, phone round 13.)
-                                    shortOption={(option) => option.split(": ")[0]}
-                                    placeholder="Select"
-                                    options={linkTargets.filter(target => !entity.requirements.some(requirement => requirement.id === target.id && requirement.offerInExpenses)).map(target => target.label)}
+                    <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-expense legal-entity-grid-card legal-entity-grid-expense-card" parts={[
+                        // (The Date straight after the name: it places the cost in a month of the cash flow. Its label over its cell, one row with the Cost and the Frequency (owner, 2026-11-09).)
+                        {
+                            field: "Date",
+                            control: (
+                                <DateCellInput
+                                    ariaLabel={"Expense " + (index + 1) + " date"}
+                                    max={yearsAhead(5)}
                                     disabled={disabled}
-                                    value={linkTargets.find(target => expense.links.includes(target.id))?.label ?? ""}
+                                    value={expense.date}
                                     onChange={(next) => update({
                                         expenses: entity.expenses.map(
                                             (candidate, position) => position === index
-                                                ? { ...candidate, links: [linkTargets.find(target => target.label === next)?.id ?? ""].filter(Boolean) }
+                                                ? { ...candidate, date: next }
                                                 : candidate
                                         )
                                     })}
-                                />,
-                                true,
-                                undefined,
-                                INFO.links,
-                                undefined,
-                                false,
-                                (() => {
+                                />
+                            )
+                        },
+                        {
+                            field: amountLabel("Cost"),
+                            control: (
+                                <NumberCell
+                                    inputMode={numberInputMode(NUMBER_LIMITS.money)}
+                                    aria-label={"Expense " + (index + 1) + " cost"}
+                                    placeholder="Amount"
+                                    disabled={disabled}
+                                    value={expense.cost}
+                                    onChange={(event) => update({
+                                        expenses: entity.expenses.map(
+                                            (candidate, position) => position === index
+                                                ? { ...candidate, cost: limitedNumberText(event.target.value, expense.cost, NUMBER_LIMITS.money) }
+                                                : candidate
+                                        )
+                                    })}
+                                />
+                            )
+                        },
+                        {
+                            field: "Frequency",
+                            control: (
+                                <OptionPicker
+                                    label={"Expense " + (index + 1) + " frequency"}
+                                    options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]}
+                                    /* As wide as its longest option: the row's third cell, after the Date and the Cost. */
+                                    hug
+                                    keepWidth
+                                    disabled={disabled}
+                                    value={expense.frequency}
+                                    onChange={(next) => update({
+                                        expenses: entity.expenses.map(
+                                            (candidate, position) => position === index
+                                                ? { ...candidate, frequency: next }
+                                                : candidate
+                                        )
+                                    })}
+                                />
+                            )
+                        },
+                        // (AN OFFICIAL FEE THE APP FILLED IN, its source under it (Questions 10, decision 5): "Official fee, checked 19 Nov 2026", a link to the official page; shown
+                        // while the cost is still the official one -- once the founder changes it, it is theirs, and the line goes.)
+                        (() => {
+                            const start = expense.rule ? legalStartOf(entity, expense.rule) : undefined;
+                            return start?.fee && start.fee.amount === expense.cost.trim() ? {
+                                shared: (
+                                    <div className="legal-entity-field legal-entity-field-wide">
+                                        <p className="legal-entity-empty-note">
+                                            {"Official fee, checked " + shownDay(LEGAL_FEES_CHECKED) + ": "}
+                                            <TextLink as="a" href={start.source} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(start.source); }}>
+                                                {new URL(start.source).hostname.replace(/^www\./, "")}
+                                            </TextLink>
+                                        </p>
+                                    </div>
+                                )
+                            } : null;
+                        })(),
+                        // (The founders named in 2. Founders & Ownership, by id -- so renaming a founder renames them here too, and an expense can never name someone who has
+                        // been removed. Asked only where there is a choice to be made: one founder answers it by being the only one, none leaves nothing to answer it with.
+                        // "Responsible", as on every other card: a tick, and the picker beside it while it is ticked (unticked, the choice goes).)
+                        namedFounders.length > 1 && {
+                            shared: (
+                                <ResponsibleField
+                                    what={"Expense " + (index + 1)}
+                                    layout="inline"
+                                    className="legal-entity-field-wide"
+                                    founders={namedFounders.map(founder => ({ id: founder.id, label: founder.name }))}
+                                    value={expense.responsibility}
+                                    off={expense.responsibleOff === true}
+                                    disabled={disabled}
+                                    onChange={(id) => update({ expenses: entity.expenses.map((candidate, position) => position === index ? { ...candidate, responsibility: id } : candidate) })}
+                                    onOff={(off) => update({ expenses: entity.expenses.map((candidate, position) => position === index ? (off ? { ...candidate, responsibleOff: true, responsibility: "" } : { ...candidate, responsibleOff: undefined }) : candidate) })}
+                                />
+                            )
+                        },
+                        // (Exactly one registration or requirement, chosen from what has actually been recorded on this page, so none can go stale.)
+                        expense.fromRequirement !== ""
+                            ? null
+                            : linkTargets.length === 0
+                            ? {
+                                shared: (
+                                    <p className="legal-entity-empty-note legal-entity-field-wide">
+                                        Record a registration number or a legal requirement
+                                        above, and you can link it here.
+                                    </p>
+                                )
+                            }
+                            : {
+                                field: "Linked registration",
+                                wide: true,
+                                info: INFO.links,
+                                fullList: false,
+                                labelExtra: (() => {
                                     const target = linkTargets.find(entry => expense.links.includes(entry.id));
                                     return target ? <LinkSymbol noun="Registration" name={target.label} onOpen={() => openOnPage(registrationRequest(target.id))} /> : null;
-                                })()
-                            )}
-
-                        {optionalNote(
-                            "Notes",
-                            "Expense " + (index + 1) + " description",
-                            expense.description,
-                            (next) => update({
+                                })(),
+                                control: (
+                                    <OptionPicker
+                                        label={"Expense " + (index + 1) + " linked registration"}
+                                        // (An optional link: none is an answer too, so one registration stays a choice; owner, 2026-11-14 14:26.)
+                                        keepChoice
+                                        // (Where a registration's name and number do not fit in the list, its name alone: owner, 2026-11-30, phone round 13.)
+                                        shortOption={(option) => option.split(": ")[0]}
+                                        placeholder="Select"
+                                        options={linkTargets.filter(target => !entity.requirements.some(requirement => requirement.id === target.id && requirement.offerInExpenses)).map(target => target.label)}
+                                        disabled={disabled}
+                                        value={linkTargets.find(target => expense.links.includes(target.id))?.label ?? ""}
+                                        onChange={(next) => update({
+                                            expenses: entity.expenses.map(
+                                                (candidate, position) => position === index
+                                                    ? { ...candidate, links: [linkTargets.find(target => target.label === next)?.id ?? ""].filter(Boolean) }
+                                                    : candidate
+                                            )
+                                        })}
+                                    />
+                                )
+                            },
+                        {
+                            note: "Notes",
+                            ariaLabel: "Expense " + (index + 1) + " description",
+                            value: expense.description,
+                            disabled,
+                            onChange: (next: string) => update({
                                 expenses: entity.expenses.map(
                                     (candidate, position) => position === index
                                         ? { ...candidate, description: next }
                                         : candidate
                                 )
                             })
-                        )}
-
-                    </div>
+                        }
+                    ]} />
                     )}
 
                 </BusinessCard>
