@@ -7,23 +7,19 @@
 
 }
 
-/* The rail stands under the right arrow, centred on the tiles symbol above it. */
+/* The rail stands on the tag's middle line, under the previous arrow. */
 .strategy-card-nav .bullet-rail-list {
 
-    align-self: flex-end;
+    align-self: center;
 
     width: 32px;
 
 }
 
-/* THE "MAKE THESE CARDS TILES" SYMBOL (four diagonal arrows pointing at the centre), beside a card's x and OUTSIDE the card, at the x's level: it shows where cards stand one beside the other (two or more under one parent). The same square as the "+", and its reaction. */
+/* THE "MAKE THESE CARDS TILES" SYMBOL (four diagonal arrows pointing at the centre), at the top of the card's rail tag: it shows where cards stand one beside the other (two or more under one parent). The same square as the "+", and its reaction. */
 .strategy-box-tiles {
 
-    position: absolute;
-
-    top: 19px;
-
-    left: calc(100% + 13px);
+    flex: none;
 
     width: 32px;
 

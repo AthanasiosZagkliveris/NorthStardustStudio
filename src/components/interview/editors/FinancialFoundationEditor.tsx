@@ -330,11 +330,13 @@ export default function FinancialFoundationEditor({
         return lines.length === 0 ? "" : lines.length === 1 ? lines[0].share + " of revenue" : lines.map(line => line.name + " " + line.share).join(" · ");
     }
     /** The cost of each sale: the prices per unit added up, and the costs that are a share of revenue instead (the Costs section's third total, and its tile's). */
-    function saleTextOf(rows: CostRow[]): string {
+    /** What each sale costs: its figure, and the fees taken as a share of each sale under it (owner, 2026-12-06, "Text hierarchy": the fees ran on in the figure's
+     *  size, seven lines down the tile). */
+    function saleTextOf(rows: CostRow[]): { value: string; detail: string } {
         const sales = rows.filter(row => row.bucket === "sale");
         const perSale = sales.filter(row => row.line.frequency !== "usage-based").reduce((sum, row) => sum + (row.line.variablePerUnit ?? row.amount), 0);
         const shares = revenueSharesOf(rows);
-        return sales.length === 0 ? format(0) : format(perSale) + (shares ? " + " + shares : "");
+        return sales.length === 0 ? { value: format(0), detail: "" } : { value: format(perSale), detail: shares ? "+ " + shares : "" };
     }
 
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
@@ -441,7 +443,8 @@ export default function FinancialFoundationEditor({
                     },
                     {
                         label: "Cost of each sale",
-                        value: saleText,
+                        value: saleText.value,
+                        detail: saleText.detail || undefined,
                         info: ["The variable costs that move with sales (COGS): prices per unit, and costs that are a percent of revenue. They decide the break-even."]
                     }
                 ]} />

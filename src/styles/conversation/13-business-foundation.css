@@ -1211,22 +1211,25 @@
 
     background:var(--tint-box-title, color-mix(in srgb, var(--bg-primary) 14%, transparent));
 
-    box-shadow:inset 4px 0 0 var(--card-band-ink, var(--bg-primary));
+    /* (Its bar, and the light line at its foot where its 24% gives way to the field band under it: AI 9 s8, "A light line between two bands".) */
+    box-shadow:inset 4px 0 0 var(--card-band-ink, var(--bg-primary)), inset 0 -1px 0 var(--band-divider, var(--line-rule));
 
     --info-fill:transparent;
 
 }
 
-/* A subsection title (a box in a one-column card: the Profile's and the Competitor's) in the size of its section's title, the body size (owner, 2026-11-04). */
+/* A subsection title (a box in a one-column card: the Profile's and the Competitor's) in the size of its section's title, the body size (owner, 2026-11-04);
+   in a card title's weight and tracking (600, 0.05em; AI 9 s11, "Title sizes": 600 on tiles and boxes), under its Section band's words, never heavier
+   (owner, 2026-12-06, an Offering's Purchase & Delivery under Terms & Service: "Text hierarchy"). */
 .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child .business-foundation-label{
 
     color:var(--title-ink);
 
     font-size:var(--font-body);
 
-    font-weight:700;
+    font-weight:600;
 
-    letter-spacing:0.1em;
+    letter-spacing:0.05em;
 
     text-transform:uppercase;
 
@@ -1278,11 +1281,9 @@
 
 }
 
-.floating-card-body .column-tile-content > .business-foundation-card > .business-group-fold-head ~ .business-profile-section-rule + .business-group-fold-head{
-
-    margin-top:calc(-1 * var(--space-field));
-
-}
+/* (The section's head itself takes back no gap: the rule before it is never drawn (section-band.css: the band's double line is its own top edge), so the box
+   above taking the gap back (just above) is the whole join; the head's own -12px drew it 12px over the Notes band above it, eating that band's room under its
+   box (owner, 2026-12-06, an Offering's Notes over Terms & Service: "Gap").) */
 
 .floating-card-body .column-tile-content > .business-foundation-card > .business-group-fold-head + .business-segment-grid-single{
 

@@ -650,3 +650,19 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
     }
 
 }
+
+/* (A THEME'S HEAD AS THE TITLE, HELD SIDEWAYS (owner, 2026-12-06, "Check the gaps, text, etc."): its name cell is on the arrow's line, so it starts past the arrow
+   like every title beside it (an upright phone puts the name under the arrow's row).) */
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] .strategy-box-head[data-top-title] > .strategy-numbered-name {
+
+            margin-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
+
+        }
+
+    }
+
+}

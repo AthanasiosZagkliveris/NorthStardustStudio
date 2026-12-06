@@ -58,8 +58,10 @@ const menuOpen = () => !!document.querySelector("[role=menu]");
 const menuItem = (name: string) => shown("[role=menu] [aria-label=\"" + name + "\"], [role=menu] [aria-label^=\"" + name + " \"]");
 /** A Menu option, or the Menu itself while it is closed. */
 const throughMenu = (name: string) => menuItem(name) ?? (menuOpen() ? null : shown(MENU_BUTTON));
-const calendarOpen = () => !!shown("[aria-label=\"Close calendar\"]");
-const notesOpen = () => !!shown("[aria-label=\"Close notes\"]");
+// (A side panel is open while it is drawn, read by the panel itself: on a phone its head shows the Back arrow, not the closing arrow, so the Notes stop
+// waited for a "Close notes" arrow that is never drawn there; owner's phone, 2026-12-06.)
+const calendarOpen = () => !!shown(".org-calendar-panel-open");
+const notesOpen = () => !!shown(".notepad-panel");
 /** The "i" beside FOUNDATION (what it covers). */
 const FOUNDATION_INFO = "button[aria-label=\"What Foundation covers: what this means\"]";
 const searchOpen = () => !!document.querySelector(".search-dialog");

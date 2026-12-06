@@ -31,6 +31,10 @@
     background-clip:padding-box;
     color:var(--text-on-fill);
 
+    /* (Its foot: the light line where its colour gives way to the band under it (AI 9 s8, "A light line between two bands"; owner, 2026-12-06, an Offering's
+       Terms & Service over its Purchase & Delivery title: "Divider between different coloured bands"), drawn inside it so nothing moves.) */
+    box-shadow:inset 0 -1px 0 var(--band-divider, var(--line-rule));
+
     --info-fill:var(--card-band-ink, var(--bg-primary));
     --info-ink:var(--text-on-fill);
 
@@ -125,6 +129,8 @@
         background:var(--card-band-ink, var(--bg-primary));
         background-clip:padding-box;
         color:var(--text-on-fill);
+
+        box-shadow:inset 0 -1px 0 var(--band-divider, var(--line-rule));
 
         --info-fill:var(--card-band-ink, var(--bg-primary));
         --info-ink:var(--text-on-fill);
