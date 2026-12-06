@@ -7,8 +7,8 @@ import TickField from "../../../controls/TickField.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import { Fragment, ReactNode } from "react";
 import { BUSINESS_COMPETITOR_TYPES, BusinessCompetitorValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import FieldRow from "../../fields/FieldRow.tsx";
-import { BusinessEmpty, BusinessStep, BusinessTicks, OptionalNote } from "../../cards/BusinessCardFields.tsx";
+import CardBody, { type CardField, type CardNote } from "../../cards/CardBody.tsx";
+import { BusinessEmpty, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import { businessSegmentFunctionalItems } from "../../../../framework/engine/answers/AnswerBusinessFoundation.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import RatingScale, { type Rating } from "../../../controls/RatingScale.tsx";
@@ -20,7 +20,7 @@ import { type SegmentQuestion, segmentRowChoice, writtenInRows } from "../../../
 import NumberedListInput from "../../fields/NumberedListInput.tsx";
 import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
-import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, SingleColumn, competitorParts } from "./shared.tsx";
+import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorChannelOptions, competitorPriceRange } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import { BusinessField } from "../../cards/BusinessCardFields.tsx";
@@ -34,7 +34,6 @@ import { effectiveOfferingAnswers } from "../../../../framework/engine/answers/E
 const PRICE_PER: Readonly<Record<string, string>> = { once: "sale", session: "session", rent: "hire", commission: "sale", project: "project", subscription: "month", retainer: "month", payg: "month", licence: "year" };
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 /** Which of the card's questions each box of its Description asks (Questions 14): K1 in Offerings, K2 to K4 in Market, K5 in Customer Acquisition, K6 and K7 in Customer Experience. */
 const PART_QUESTIONS: Record<string, CompetitorQuestionId[]> = { offerings: ["k1", "k15", "k16"], market: ["k2", "k3", "k4"], acquisition: ["k5"], experience: ["k6", "k7"] };
@@ -330,28 +329,24 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     k10: [...competitorK10Info(segment.questions.competition?.[0]), ...hardToBeat(competitor.name, answers, context)]
     };
     /** One question: its words (by type) with its "i" (and its limit) over its control. */
-    const question = (id: CompetitorQuestionId) => (
-    <FieldRow
-        key={id}
-        pair
-        fullList
-        label={words(id)}
-        info={id in COMPETITOR_RATINGS ? withRatingMeaning(INFO[id] ?? COMPETITOR_INFO[id], COMPETITOR_RATINGS[id as keyof typeof COMPETITOR_RATINGS]) : [...(INFO[id] ?? COMPETITOR_INFO[id])]}
-        infoLead={id in COMPETITOR_RATINGS}
-        labelNote={id === "k10" ? <span className="business-foundation-tick-note">3 max</span> : undefined}
-    >
-        {controls[id]()}
-    </FieldRow>
-    );
+    const question = (id: CompetitorQuestionId): CardField => ({
+        field: words(id),
+        pair: true,
+        fullList: true,
+        info: id in COMPETITOR_RATINGS ? withRatingMeaning(INFO[id] ?? COMPETITOR_INFO[id], COMPETITOR_RATINGS[id as keyof typeof COMPETITOR_RATINGS]) : [...(INFO[id] ?? COMPETITOR_INFO[id])],
+        infoLead: id in COMPETITOR_RATINGS,
+        labelNote: id === "k10" ? <span className="business-foundation-tick-note">3 max</span> : undefined,
+        control: controls[id]()
+    });
     /**
      * A question standing alone in a group (K8 to K10): its bands straight under the group's title band, as the Profile's Needs are (one band pattern on every card: the first
      * band untinted, the next tinted, the Notes the next tint). Not in a box: a box's first band is its own title band.
      */
-    const band = (content: ReactNode | null, note?: ReactNode) => (
-        <SingleColumn>
-            {content && <FieldBand>{content}</FieldBand>}
-            {note && <FieldBand note tint={!!content}>{note}</FieldBand>}
-        </SingleColumn>
+    const band = (content: CardField | null, note: CardNote) => (
+        <CardBody parts={[{ single: [
+            content && { band: [content], key: "question" },
+            { band: [note], key: "notes", note: true, tint: !!content }
+        ] }]} />
     );
 
     return card(
@@ -401,7 +396,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
         {description(
             whose,
             competitorParts(competitor.type).map(part => {
-                const questions = (PART_QUESTIONS[part.id] ?? []).filter(id => competitorAsks(competitor.type, id, { stage: identity?.stage })).map(question);
+                const questions = (PART_QUESTIONS[part.id] ?? []).filter(id => competitorAsks(competitor.type, id, { stage: identity?.stage })).map(id => <CardBody key={id} parts={[question(id)]} />);
                 return {
                     ...part,
                     extra: part.id === "experience" ? [COMPETITOR_EXPERIENCE_HOW] : part.extra,
@@ -424,27 +419,25 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
 
         {/* K8, one band over Strengths and Weaknesses; K9, one over Opportunities and Threats (Questions 14): the built boxes stay as the notes. */}
         {/* One Notes under each rating (owner, 2026-11-05): what no rating says, kept under `strengths` and `opportunities`. */}
-        {band(question("k8"), (
-            <OptionalNote
-                label="Notes"
-                fieldId="strengths and weaknesses notes"
-                ariaLabel={whose + " strengths and weaknesses notes"}
-                disabled={disabled}
-                value={competitor.strengths}
-                onChange={(next) => change({ strengths: next })}
-            />
-        ))}
+        {band(question("k8"), {
+            note: "Notes",
+            bare: true,
+            fieldId: "strengths and weaknesses notes",
+            ariaLabel: whose + " strengths and weaknesses notes",
+            disabled,
+            value: competitor.strengths,
+            onChange: (next: string) => change({ strengths: next })
+        })}
 
-        {band(question("k9"), (
-            <OptionalNote
-                label="Notes"
-                fieldId="opportunities and threats notes"
-                ariaLabel={whose + " opportunities and threats notes"}
-                disabled={disabled}
-                value={competitor.opportunities}
-                onChange={(next) => change({ opportunities: next })}
-            />
-        ))}
+        {band(question("k9"), {
+            note: "Notes",
+            bare: true,
+            fieldId: "opportunities and threats notes",
+            ariaLabel: whose + " opportunities and threats notes",
+            disabled,
+            value: competitor.opportunities,
+            onChange: (next: string) => change({ opportunities: next })
+        })}
 
         </>, undefined, groupFold(competitor.id, "SWOT Analysis", whose))}
 
@@ -458,16 +451,15 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
             "Insights",
             // K10 untinted under the title band, then the Insights in a Notes field, the note band, the next tint (owner, 2026-11-10: "replace the free text
             // to a Note field. It does not need Add to text option").
-            band(openings.length > 0 ? question("k10") : null, (
-                <OptionalNote
-                    label="Notes"
-                    fieldId="insights notes"
-                    ariaLabel={whose + " insights"}
-                    disabled={disabled}
-                    value={competitor.insights}
-                    onChange={(next) => change({ insights: next })}
-                />
-            )),
+            band(openings.length > 0 ? question("k10") : null, {
+                note: "Notes",
+                bare: true,
+                fieldId: "insights notes",
+                ariaLabel: whose + " insights",
+                disabled,
+                value: competitor.insights,
+                onChange: (next: string) => change({ insights: next })
+            }),
             asked.insights === undefined
                 ? SUBSECTIONS.competitors.insights
                 : [asked.insights],

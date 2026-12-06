@@ -32,6 +32,10 @@ export interface CardField {
     wide?: boolean;
     /** The label over its control as a pair in the band (`row`, FieldRow's `pair`). */
     pair?: boolean;
+    /** The "i" opens with its first point as a lead (`row`, a rating's meaning). */
+    infoLead?: boolean;
+    /** A short note after the label, such as "3 max" (`row`). */
+    labelNote?: ReactNode;
     /** The × at the label's line end of an optional field the user opened (`row`). */
     remove?: ReactNode;
     /** The field's own class (`business`; `band`: the band's classes). */
@@ -136,7 +140,7 @@ function drawn(part: CardPart, at: number): ReactNode {
             );
         }
         return (
-            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} remove={part.remove}>
+            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} infoLead={part.infoLead} labelNote={part.labelNote} remove={part.remove}>
                 {part.control}
             </FieldRow>
         );
