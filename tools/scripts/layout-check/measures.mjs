@@ -1707,4 +1707,32 @@ function measureLabelOwner() {
     return found;
 }
 
-export { measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * A TILE'S LIST STANDS UNDER ITS TITLE (AI 9 s6, the tile: the title on top, what it includes under it): on every screen, no line of a tile's list is drawn over its
+ * title's words.
+ */
+function measureTileListClear() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    const scope = layer ?? document;
+    const found = [];
+    for (const tile of scope.querySelectorAll(".section-tile-slot")) {
+        if (!shown(tile) || (!layer && tile.closest(".section-tile-dialog, .floating-card-item"))) {
+            continue;
+        }
+        const title = tile.querySelector(".section-tile-title");
+        const list = tile.querySelector(".section-tile-list");
+        if (!title || !list || !shown(title) || !shown(list)) {
+            continue;
+        }
+        const words = [...title.getClientRects()].reduce((bottom, box) => Math.max(bottom, box.bottom), 0);
+        const first = [...list.querySelectorAll("li")].find(shown);
+        const top = (first ?? list).getBoundingClientRect().top;
+        if (top < words - 1) {
+            found.push({ rule: "a tile's list stands under its title", detail: (title.textContent ?? "").trim().slice(0, 40) + ": list " + Math.round(words - top) + "px over the title" });
+        }
+    }
+    return found;
+}
+
+export { measureTileListClear, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
