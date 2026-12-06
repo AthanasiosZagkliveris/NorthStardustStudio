@@ -124,12 +124,13 @@ export function EngagementBox({ title, info, extra, bands, anchor, sections, hea
         </span>
     );
     // (A TITLED SECTION HAS THE SHARED DOUBLE RULE ABOVE ITS TITLE BAND, as every titled section of a card or a dialog (layout rules section 9, the Segment card: "Profiles
-    // are a section under the boxes: the shared double rule, a title band"; owner, 2026-11-20 19:45 UTC+2: "is missing a double line above the section").)
+    // are a section under the boxes: the shared double rule, a title band"; owner, 2026-11-20 19:45 UTC+2: "is missing a double line above the section"). The band
+    // is the shared section band (section-band.css), which draws that rule as its own top edge and its words at the one size: a Partner's Offerings band had stood
+    // at 16px where every other band stood at 18px on a tablet and a laptop (the layout check's "every section band has one look", 2026-12-06).)
     const bandsOf = shown.map((band, at) => (
         <Fragment key={at}>
-            {headings?.[at] && at > 0 && <Line double className="legal-entity-org-rule" />}
             {headings?.[at]
-                ? <div className="legal-entity-org-section business-section-band" data-section={sections?.[at]}>{band}</div>
+                ? <div className="legal-entity-org-section business-section-band section-band" data-section={sections?.[at]}>{band}</div>
                 : <FieldBand tint={at % 2 === (title === undefined ? 0 : 1)} data-section={sections?.[at]}>{band}</FieldBand>}
         </Fragment>
     ));

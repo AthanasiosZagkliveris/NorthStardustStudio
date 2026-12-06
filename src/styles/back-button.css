@@ -631,3 +631,22 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 }
 
 }
+
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        /* (A dialog of two parts (Typography & Text Hierarchy): its second part's title is a dialog title as the first's is, not a smaller heading -- it stood at
+           --font-h3 and its tracking beside the first's --font-h2 (the layout check's "every dialog title has one look", 2026-12-06). A pair whose parts are
+           section bands on a phone (Mission & Vision, .purpose-pair) keeps its bands.) */
+        [data-top-back] .column-tile-content > [data-part~="dialog-title"]:not(.purpose-pair *) :is(.field-group-title, .business-foundation-subhead) {
+
+            font-size: var(--font-h2);
+            color: var(--title-ink, var(--text-default));
+            letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+        }
+
+    }
+
+}
