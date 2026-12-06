@@ -7,7 +7,6 @@ import { currentBrowserCountryHint } from "../../../../framework/engine/BrowserR
 import { professionFromCode } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { registrationDateApplies } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { ReactNode, useState } from "react";
-import FieldRow from "../../fields/FieldRow.tsx";
 import TickField from "../../../controls/TickField.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
@@ -31,7 +30,6 @@ import DateCellInput from "../../fields/DateCellInput.tsx";
 import { todayIsoDate } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { AUDIENCE_SCALES, BUYER_CATEGORIES, BUYER_USER_RELATIONS, FIRST_VERSION_CUSTOMER_TYPES, INFO, LIFE_STAGES, PURPOSES, RELATIONS_NOT_OFFERED, USER_LIFE_STAGES, choiceLimit, stageLimitLine, withStageLine, LEGAL_FORM_OTHER, activitiesInfo, formationIssues, MAX_OTHER_NUMBER_LENGTH, OTHER_OPTION, TOTAL_OWNERSHIP_HELP, savedOther, shownOther } from "./shared.tsx";
 import type { useLegalState } from "./useLegalState.tsx";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useLegalState>;
 
@@ -80,20 +78,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
         /** A link symbol after the label's words. */
         labelExtra?: ReactNode
     ) {
-        return (
-            <FieldRow
-                label={label}
-                info={info}
-                fullList={!!onRemove}
-                keyLabel={keyLabel}
-                labelExtra={labelExtra}
-                wide={wide}
-                side={side}
-                remove={onRemove ? removeFieldButton(label, onRemove) : undefined}
-            >
-                {control}
-            </FieldRow>
-        );
+        return <CardBody parts={[{ field: label, info, fullList: !!onRemove, keyLabel, labelExtra, wide, side, remove: onRemove ? removeFieldButton(label, onRemove) : undefined, control }]} />;
     }
     /** The "+ Add …" lists of extra numbers, shared by subsections 3 and 4. */
     function numberList(
@@ -237,11 +222,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     />
                 </div>
             );
-        const row = (
-            <FieldRow pair fullList label={label} info={info} labelNote={note ? <span className="business-foundation-tick-note">{note}</span> : undefined}>
-                {control}
-            </FieldRow>
-        );
+        const row = <CardBody parts={[{ field: label, pair: true, fullList: true, info, labelNote: note ? <span className="business-foundation-tick-note">{note}</span> : undefined, control }]} />;
         return frozen ? <FrozenUntil answered={frozen.answered} hint={frozen.hint}>{row}</FrozenUntil> : row;
     }
 
@@ -684,8 +665,8 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                 asked what capital means.
             */}
             {/* ONE STYLE FOR EVERY CARD OF THE FOUNDATION (owner, 2026-11-09): the dialog's parts in bands, as the Organisation's fields: the capital's tick untinted, the owners' table tinted, the totals untinted. */}
-            <div className="legal-entity-audience legal-entity-bands">
-            <FieldBand>
+            <CardBody className="legal-entity-audience legal-entity-bands" parts={[
+            { band: [{ shared: <>
             <div className="legal-entity-switch-row">
 
                 <TickField className="legal-entity-switch" disabled={disabled} checked={entity.capitalApplies} onChange={(event) => update({
@@ -701,9 +682,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
 
             </div>
 
-            </FieldBand>
-            {/* (The owners' table and its "+ Add founder": the next band, tinted.) */}
-            <FieldBand tint className="legal-entity-founders-band">
+            </> }], key: "switch" },
+            // (The owners' table and its "+ Add founder": the next band, tinted.)
+            { band: [{ shared: <>
             <div
                 className={
                     "legal-entity-founders" +
@@ -856,9 +837,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                 </AddButton>
             )}
 
-            </FieldBand>
-            {/* (The totals: the next band, untinted.) */}
-            <FieldBand className="legal-entity-founders-totals-band">
+            </> }], key: "founders", className: "legal-entity-founders-band", tint: true },
+            // (The totals: the next band, untinted.)
+            { band: [{ shared: <>
             {/* Nothing to total where neither is asked. */}
             {(!soleFounderSettled || entity.capitalApplies) && (
                 <div className="legal-entity-totals">
@@ -938,8 +919,8 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
 
                 </div>
             )}
-            </FieldBand>
-            </div>
+            </> }], key: "totals", className: "legal-entity-founders-totals-band" }
+            ]} />
 
         </>
     ),

@@ -16,7 +16,7 @@
     "foundation/OfferingCard.tsx": 2,
     "foundation/useFoundationState.tsx": 2,
     "foundation/useFoundationSubsections.tsx": 3,
-    "legal/useLegalFieldsAndSections.tsx": 22,
+    "legal/useLegalFieldsAndSections.tsx": 1,
     "legal/useLegalState.tsx": 2,
     "LegalEntityEditor.tsx": 3,
     "purpose/MissionChoices.tsx": 2,
