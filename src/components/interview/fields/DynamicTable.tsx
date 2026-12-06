@@ -3,6 +3,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "rea
 import NavArrow from "../../controls/NavArrow.tsx";
 import AddButton from "../../controls/AddButton.tsx";
 import RemoveButton from "../../controls/RemoveButton.tsx";
+import NumberCell from "../../controls/NumberCell.tsx";
 import TextBox from "../../controls/TextBox.tsx";
 import TextField from "../../controls/TextField.tsx";
 import FieldRenderer from "./FieldRenderer";
@@ -378,11 +379,7 @@ function DynamicTable({
 
                 return (
 
-                    <input
-
-                        type="number"
-
-                        className="interview-input"
+                    <NumberCell
                         aria-label={cellLabel}
 
                         disabled={disabled}
