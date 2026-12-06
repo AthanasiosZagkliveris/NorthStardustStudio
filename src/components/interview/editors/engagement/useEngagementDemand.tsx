@@ -215,6 +215,16 @@ export function useEngagementDemand(earlier: Earlier) {
                     )}
                 </span>
             );
+            // (On the source's own card, the result as a row: its words alone as the value, its formula's "i" beside its label like every row's; owner, 2026-12-06,
+            // the "i" stood after the value.)
+            const resultValue = type && (
+                <span className="business-demand-figure">
+                    <span className={"business-demand-pill" + (counted ? "" : " business-demand-pill-pending")}>
+                        {counted ? "About " + part!.expected + perMonth : "Not counted yet"}
+                    </span>
+                </span>
+            );
+            const resultHelp = type && counted && calculated ? DEMAND_SOURCE_FORMULA_HELP[type.id] : undefined;
             const remove = (
                 <BusinessRemove
                     what={capitalized(what)}
@@ -373,7 +383,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                     <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
                                     // (ITS RESULT, a row of the figures' band like every other figure, not a second line in the title band: owner, 2026-12-06, a
                                     // Visitors card's "About 10 a month" under its title: "Text hierarchy".)
-                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{figure && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: figure }]} />}</div>,
+                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
                                     noteLine,
                                     basis
                                 ]

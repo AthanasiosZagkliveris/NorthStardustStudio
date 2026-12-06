@@ -651,8 +651,9 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
 }
 
-/* (A THEME'S HEAD AS THE TITLE, HELD SIDEWAYS (owner, 2026-12-06, "Check the gaps, text, etc."): its name cell is on the arrow's line, so it starts past the arrow
-   like every title beside it (an upright phone puts the name under the arrow's row).) */
+/* (A NUMBERED HEAD AS THE TITLE (owner, 2026-12-06: a Theme's head held sideways, then a customer source's card upright, its "1." under the arrow): a card the app
+   makes with no caption whose head is a numbered name cell (the number inside the cell) starts past the arrow like every title beside it. Upright, a Theme's
+   head puts its name under the arrow's row (07-strategy.css), so it keeps its place there.) */
 @layer screen {
 
     @media (orientation: landscape) and (max-height: 479px) {
@@ -660,6 +661,68 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
         [data-top-back] .strategy-box-head[data-top-title] > .strategy-numbered-name {
 
             margin-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
+
+        }
+
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        /* (A head whose number and static name share one cell, the name already indented past the arrow and the number's room: the number moves past the
+           arrow too, into that room.) */
+        [data-top-back] .strategy-box-head[data-top-title]:has(> .strategy-name-static):not(.delivery-card *) > .strategy-box-number {
+
+            padding-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
+
+        }
+
+        [data-top-back] .strategy-box-head[data-top-title]:not(.strategy-theme-head) > .strategy-numbered-name:first-child {
+
+            margin-left: calc(23px + var(--gap-12) + var(--top-back-shift, 0px));
+
+        }
+
+    }
+
+}
+
+/* (A REGISTRATION'S OR EXPENSE'S HEAD ON A PHONE (owner, 2026-12-06, "check the space/gaps"): its first field stands 12px under the name, the 12px inside the
+   field's own band as under every card head (AI 9 s8, Flush); it stood 24px under it, the card's gap and the band's room one after the other. The caption
+   above is the layer's title on a phone, so this head has no band of its own.) */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        .floating-card-body .column-tile-content .legal-entity-card > .fold-card-head:first-child {
+
+            margin-bottom: calc(-1 * var(--gap-12));
+
+        }
+
+    }
+
+}
+
+/* (THE ROADMAP'S BACK ROW ON A PHONE HELD SIDEWAYS (owner, 2026-12-06, the Roadmap held sideways, "check for intersecting texts, buttons"): the Roadmap has no title on a phone
+   (the diagram alone), so nothing gave its Back a row (upright, the diagram is turned to the phone's length and has its own room) and the Themes scrolled under the arrow. A row of the dialog's own ground, the Back's height and 12px,
+   stays under the app header; the diagram starts under it and scrolls under it.) */
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .strategic-roadmap)::before {
+
+            content: "";
+
+            display: block;
+            position: sticky;
+            top: var(--app-header-height, 64px);
+            z-index: 3;
+
+            height: calc(var(--card-cell-height, 44px) + var(--gap-12));
+            margin: calc(-1 * 24px) calc(-1 * var(--gap-12)) 0;
+
+            background: inherit;
 
         }
 

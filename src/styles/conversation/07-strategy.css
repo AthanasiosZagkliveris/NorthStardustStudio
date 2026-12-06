@@ -972,7 +972,9 @@
 
     }
 
-        .strategy-theme-dialog .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+        /* (Not the Initiatives' head, which has no name cell: its arrow, its word and its "i" stay on one row in that order; owner, 2026-12-06, "check the proper
+           order of each field (... i of the initiatives on Theme card)".) */
+        .strategy-theme-dialog .strategy-box-head:not(.strategy-initiatives-box > *) > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
 
         order: 2;
 
@@ -1030,10 +1032,9 @@
 
     }
 
+        /* (Under its ticked label, as every ticked field on a phone: it stood above "Responsible"; owner, 2026-12-06, "check the proper order of each field
+           (responsibilities ...)".) */
         .strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
-
-        grid-column: 2;
-        grid-row: 1;
 
         justify-self: stretch;
         max-width: none;
@@ -1059,7 +1060,7 @@
 
     }
 
-        .strategy-theme-dialog .strategy-box-head > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
+        .strategy-theme-dialog .strategy-box-head:not(.strategy-initiatives-box > *) > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
 
         flex: 1 0 100%;
 

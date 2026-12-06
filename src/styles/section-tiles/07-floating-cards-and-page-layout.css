@@ -2846,14 +2846,17 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (The first box, under the Segment's name, on a phone, where the boxes stack into one column: a double rule 12px under the name's words. The double rule
-       between two boxes is every screen's: 11-legal-entity.css.) */
+    /* (A box title's words run to 12px from the card's side, as a Section band's: nothing stands in the x's column on its row, and the words kept out of it wrapped
+       on a phone (SPECIFIC PERSONAL INFORMATION); owner, 2026-12-06, "check the space/gaps and the alignement".) */
 
-        .business-foundation-description > .field-group-title + .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field:first-child > .business-segment-box:first-child {
+        .floating-card-body .column-tile-content > .business-foundation-card > .business-segment-grid-single .legal-entity-org-section > .legal-entity-label-info.business-foundation-label-info:only-child {
 
-        border-top: 4px double var(--line-rule);
+        padding-right: var(--space-cell);
 
     }
+
+    /* (The first box under the Segment's name, on a phone, has no double rule of its own: its Section band draws its double line as its own top edge
+       (section-band.css); the two stood one over the other; owner, 2026-12-06, "check for ... doublicated information/labels".) */
 
         .business-segment-grid .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
 

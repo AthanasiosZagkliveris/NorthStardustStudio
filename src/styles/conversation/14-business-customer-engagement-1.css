@@ -1802,18 +1802,8 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     }
 
-        .business-relationship-stage-row:not([data-head]) > .legal-entity-radio-stack::before {
-
-        content: "Goals";
-
-        flex: 0 0 calc(var(--card-label-col, 112px) - var(--gap-12));
-
-        font-size: var(--font-body);
-        line-height: var(--label-line);
-
-        color: var(--label-color);
-
-    }
+        /* (No second "Goals" written before the ticks: the stage's own "Goals" label with its "i" stands over them since round 13; owner, 2026-12-06, "check for
+           ... doublicated information/labels".) */
 
         .section-tile-overlay table.capability-overview-table[data-record] td[data-col="offerings"]::before {
 
