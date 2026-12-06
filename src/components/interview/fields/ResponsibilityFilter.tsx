@@ -6,6 +6,7 @@ import MenuHead from "../tiles/MenuHead.tsx";
 import { BusinessTicks } from "../cards/BusinessCardFields.tsx";
 import FunnelButton from "../../controls/FunnelButton.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
+import { useFloatingPanel } from "../../../hooks/useFloatingPanel.ts";
 
 /** What a founder's Responsibilities can be told apart by: where they stand (Infrastructure, Offerings) and what they are (Activities, Partners & Suppliers, Legal). */
 export const RESPONSIBILITY_FILTER_OPTIONS = ["Infrastructure", "Offerings", "Activities", "Partners & Suppliers", "Legal"] as const;
@@ -54,6 +55,10 @@ export default function ResponsibilityFilter({
     const box = useRef<HTMLDivElement | null>(null);
 
     usePopupDismiss(open, [box], () => setOpen(false), { capture: true });
+
+    // (THE PANEL OPENS WHERE IT FITS (owner, 2026-12-06: "Check the drop down cards, where it should appear"): under the funnel, above it where the room under
+    // it, down to the page's footer, is too short -- as every list's (useFloatingPanel).)
+    const { panelRef, panelStyle } = useFloatingPanel(open, box, undefined, false, true);
 
     // THE FUNNEL ENDS WHERE THE CALENDAR BOX ENDS: its right edge on the right edge of the founder's Start date box (moved by a transform: the row it stands in does not change).
     useLayoutEffect(() => {
@@ -170,7 +175,7 @@ export default function ResponsibilityFilter({
             />
 
             {open && (
-                <div className="responsibility-filter-panel" role="group" aria-label={label}>
+                <div className="responsibility-filter-panel" role="group" aria-label={label} ref={panelRef} style={panelStyle}>
                     {choices}
                 </div>
             )}

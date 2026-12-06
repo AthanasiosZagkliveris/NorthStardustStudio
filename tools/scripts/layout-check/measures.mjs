@@ -1857,4 +1857,31 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureLayerSideScroll, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+
+/**
+ * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
+ * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
+ * the card's x's.
+ */
+function measureRowXColumn() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const found = [];
+    for (const row of document.querySelectorAll(".financial-milestone, .business-capability-plan-stage")) {
+        if (!shown(row)) {
+            continue;
+        }
+        const card = row.closest(".floating-card-item, .section-tile-dialog");
+        const own = card ? [...card.querySelectorAll(".card-remove")].filter(shown).find(x => x.closest(".floating-card-item, .section-tile-dialog") === card) : null;
+        const end = [...row.children].filter(shown).find(child => child.matches(".strategy-box-remove, .plus-box, button"));
+        if (!own || !end) {
+            continue;
+        }
+        const off = Math.round(end.getBoundingClientRect().right - own.getBoundingClientRect().right);
+        if (Math.abs(off) > 1) {
+            found.push({ rule: "a row's + and x stand in the card's x column", detail: (end.getAttribute("aria-label") ?? "the row's button") + " " + off + "px from the card's x" });
+        }
+    }
+    return found;
+}
+

@@ -1011,8 +1011,9 @@ table.business-relationship-table {
 
     width: var(--rail-tab-dots-width);
 
-    /* (The card's ground and edge, handed down to the tag.) */
-    background: inherit;
+    /* (The card's edge, handed down to the tag. The lane itself paints no ground: it runs the card's height for the tag to slide in, and its ground showed
+       as a strip of the card's colour down the card's right side, past the tag (owner, 2026-12-06, the laptop Theme card: "colour leaking").) */
+    background: none;
     border-color: inherit;
 
     pointer-events: none;
@@ -1047,7 +1048,8 @@ table.business-relationship-table {
 
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 
-    background: inherit;
+    /* (The tag in its card's own ground: --nest-ground, the ground of the box it is attached to.) */
+    background: var(--nest-ground, var(--bg-panel));
 
     pointer-events: auto;
 

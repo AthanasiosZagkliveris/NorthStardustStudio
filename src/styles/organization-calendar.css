@@ -1536,6 +1536,8 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         align-items: center;
         align-content: start;
         column-gap: var(--gap-12);
+        /* (The month row 12px under the head's rule, the app's gap (AI 9 s4); it stood 20px; owner, 2026-12-06, "Gaps on the calendar".) */
+        padding-top: var(--gap-12);
 
     }
 

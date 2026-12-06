@@ -27,6 +27,28 @@ function horizontalBounds(panel: HTMLElement): { left: number; right: number } {
     return { left, right };
 }
 
+/**
+ * THE WINDOW'S OPEN BAND (owner, 2026-12-06, phone round: "Check the drop down cards, where it should appear", a founder's Links filter ran under the page's
+ * footer): what is left of the window between the app's header and a footer fixed at its foot (the page arrows and rail of a phone). A panel is placed in
+ * this band, so no option stands under either.
+ */
+function openBand(): { top: number; bottom: number } {
+    let top = EDGE_MARGIN;
+    let bottom = window.innerHeight - EDGE_MARGIN;
+    const header = document.querySelector<HTMLElement>(".app-header");
+    if (header && header.getClientRects().length > 0) {
+        top = Math.max(top, header.getBoundingClientRect().bottom + ANCHOR_GAP);
+    }
+    const footer = document.querySelector<HTMLElement>(".workspace-footer");
+    if (footer && footer.getClientRects().length > 0 && /fixed|sticky/.test(getComputedStyle(footer).position)) {
+        const edge = footer.getBoundingClientRect().top;
+        if (edge > 0 && edge < window.innerHeight) {
+            bottom = Math.min(bottom, edge - ANCHOR_GAP);
+        }
+    }
+    return { top, bottom };
+}
+
 interface FloatingPanelPlacement {
 
     /** Attach to the panel that floats. */
@@ -130,8 +152,9 @@ export function useFloatingPanel(
         // at however much content it holds.
         const needed = Math.min(panel.scrollHeight, ceiling ?? Infinity);
 
-        const roomBelow = window.innerHeight - anchorRect.bottom - ANCHOR_GAP - EDGE_MARGIN;
-        const roomAbove = anchorRect.top - ANCHOR_GAP - EDGE_MARGIN;
+        const band = openBand();
+        const roomBelow = band.bottom - anchorRect.bottom - ANCHOR_GAP;
+        const roomAbove = anchorRect.top - ANCHOR_GAP - band.top;
 
         if (needed <= roomBelow) {
             setAbove(false);
@@ -236,8 +259,9 @@ function placeFree(panel: HTMLElement, anchor: DOMRect, ceiling?: number, belowF
     const needed = Math.min(panel.scrollHeight, ceiling ?? Infinity);
     const width = panel.getBoundingClientRect().width;
 
-    const roomBelow = window.innerHeight - anchor.bottom - ANCHOR_GAP - EDGE_MARGIN;
-    const roomAbove = anchor.top - ANCHOR_GAP - EDGE_MARGIN;
+    const band = openBand();
+    const roomBelow = band.bottom - anchor.bottom - ANCHOR_GAP;
+    const roomAbove = anchor.top - ANCHOR_GAP - band.top;
 
     // (Above the control when it fits there: a note over its "i" leaves what the "i" explains in view; below only where there is no room above.)
     // (Under the "i" where the note would run under the app's header: a note is never half hidden.)

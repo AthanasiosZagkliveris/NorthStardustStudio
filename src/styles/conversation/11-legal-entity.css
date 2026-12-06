@@ -1578,6 +1578,15 @@
 
 }
 
+/* (ONE LINE, NOT TWO (owner, 2026-12-06, Core Market Positioning on his phone: "It seems it is used different thickness lines"): where a rule stands at once over
+   the Notes, the rule is their line; the Notes' own top edge stood under it, a 2px line among 1px ones.) */
+:is(.legal-entity-org-rule, .business-capability-card-rule) + .business-foundation-field.optional-field.band-note,
+:has(> :is(.legal-entity-org-rule, .business-capability-card-rule):last-child) + .business-foundation-field.optional-field.band-note{
+
+    border-top:0;
+
+}
+
 .business-foundation-field.optional-field.band-note-tint{
 
     background:var(--tint-row-band);

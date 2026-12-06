@@ -1436,7 +1436,9 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
     .section-tile-overlay table.capability-overview-table[data-record] td[data-col="channel"] {
 
-        padding: 0 0 var(--space-label) !important;
+        /* (Its 12px sides inside the cell, as every cell of the row: the row's own sides went to its cells so its lines run to the dialog's sides; owner,
+           2026-12-06, "Check the tables"; capability-overview.css.) */
+        padding: 0 var(--gap-12) var(--space-label) !important;
 
     }
 

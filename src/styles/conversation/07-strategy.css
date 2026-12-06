@@ -1199,3 +1199,22 @@
 }
 
 }
+
+/* (THE INITIATIVES' FOLD ARROW ON ITS WORDS' LINE (owner, 2026-12-06, a Theme's Initiatives: "Align the symbols, controls, labels properly"): the box title's row is
+   taller than its words' line (the "i" and the press areas), and the arrow was set from the row's top for a 28px line, 4px over the words' middle; the arrow and
+   the words now stand on the row's middle, the arrow's 44px press area kept.) */
+@layer app {
+
+    .strategy-initiatives-box > .strategy-box-head > .strategy-box-number {
+
+        align-items: center;
+
+    }
+
+    .strategy-initiatives-box > .strategy-box-head > .strategy-box-number > .label-arrow {
+
+        margin-block: calc((var(--label-line) - var(--label-arrow-hit)) / 2);
+
+    }
+
+}

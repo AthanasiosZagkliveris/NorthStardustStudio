@@ -70,8 +70,9 @@
 /* A NAME THAT IS A LINK IN A CARD'S HEAD (a card made by another card: its name opens its parent) is a name cell like any other: the order number stands over its left
    edge and the text starts after it (38px); a text longer than its place slides, and goes behind the number (clipped at the number's right edge), never over it. */
 :is(.strategy-box-head, .legal-entity-card-head) > :is(.business-capability-child-name, .legal-entity-name-link) {
-    padding-left: 38px !important;
-    clip-path: inset(0 0 0 38px);
+    /* (A made name's words stand where its card sets them, --name-link-inset: a Registration's or Expense's 28px, as an editable name's.) */
+    padding-left: var(--name-link-inset, 38px) !important;
+    clip-path: inset(0 0 0 var(--name-link-inset, 38px));
 }
 
 /* A LINK IN A TABLE WHOSE EVERY CELL WRAPS (data-wrap; owner, 2026-11-13 11:44: "The texts in the table, should be wrapped, not cut using dots") wraps as its cell

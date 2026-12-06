@@ -200,8 +200,16 @@ export default function GlobalSettings() {
         }
     }
 
+    /* THE FIELD BANDS' RUN (AI 9 s8, "Every tint has a reason": a field band at 12%, alternating with the ground question by question, the first under any title
+       untinted; owner, 2026-12-06, "On Settings, the lines and coloured bands system, needs improvement, and a logic!"): every row of the page takes the next step
+       of the run as it is drawn (`data-band="on"` every second row), and a section's title or a group of assets starts the run again. The upright phone paints it
+       (global-settings.css); the wider screens' tables keep their rows. */
+    let bandAt = 0;
+    const band = () => (bandAt++ % 2 === 1 ? "on" : undefined);
+    const restartBands = () => { bandAt = 0; return null; };
+
     /** A section's title with its details in an "i" (nothing is written under it). */
-    const sectionTitle = (title: string, details?: string) => (
+    const sectionTitle = (title: string, details?: string) => restartBands() ?? (
         <h2 className="review-group-title">
             {title}
             {details && <InfoNote label={title} points={[details]} />}
@@ -211,7 +219,7 @@ export default function GlobalSettings() {
     /** One labelled number box; what it means is in the "i" beside its label. (ITS UNIT IN ITS LABEL, as the Channel Fee Table's columns name theirs -- "Commission (%)" --: owner, 2026-11-30 16:18 UTC+2, round 14, "Be consistent how will present the information (symbols, %, time period, months, etc.)".) */
     function figureField(label: string, hint: string, value: string, onNext: (next: string) => void, limits: NumberLimit, unit = "", note?: React.ReactNode) {
         return (
-            <div className="settings-field">
+            <div className="settings-field" data-band={band()}>
                 <span className="field-label settings-label">
                     <LabelWords text={unit ? label + " (" + unit + ")" : label}>
                         {hint && <InfoNote label={label} points={[hint]} />}
@@ -315,6 +323,7 @@ export default function GlobalSettings() {
 
                 {/* THE BUSINESS STAGES (owner, 2026-10-24): the stage is the Opening Date's; how long each lasts is set here, as the Assets' useful lives are. What else there is to say stands in the "i" beside the title. */}
                 <section className="settings-section" aria-label="Business stages">
+                    {restartBands()}
                     <h2 className="review-group-title">
                         Business stages
                         <InfoNote
@@ -327,7 +336,7 @@ export default function GlobalSettings() {
                             ]}
                         />
                     </h2>
-                    <div className="settings-field">
+                    <div className="settings-field" data-band={band()}>
                         <FieldLabel className="settings-label">
                             <LabelWords text="Opening Date"><InfoNote label="Opening Date" points={LEGAL_INFO.openingDate} /></LabelWords>
                         </FieldLabel>
@@ -363,7 +372,7 @@ export default function GlobalSettings() {
                                         : row.stage === "manage" ? [addMonthsIso(opening, ends.launching), addMonthsIso(opening, ends.managing)]
                                         : [addMonthsIso(opening, ends.managing), addMonthsIso(opening, ends.growing)];
                                     return (
-                                        <tr className={"settings-assets-group" + (row.stage === todayStage ? " settings-stage-current" : "")} key={row.field} aria-current={row.stage === todayStage ? "true" : undefined}>
+                                        <tr className={"settings-assets-group" + (row.stage === todayStage ? " settings-stage-current" : "")} data-band={band()} key={row.field} aria-current={row.stage === todayStage ? "true" : undefined}>
                                             <th scope="row">
                                                 {row.label}
                                                 <InfoNote label={row.label + " duration"} points={[row.meaning]} />
@@ -420,7 +429,7 @@ export default function GlobalSettings() {
                             </thead>
                             <tbody>
                                 {shownFees.map((row, index) => (
-                                    <tr key={row.id} data-anchor={"channel-fee-" + row.id}>
+                                    <tr key={row.id} data-anchor={"channel-fee-" + row.id} data-band={band()}>
                                         <td>
                                             <TextBox
                                                 className="interview-input"
@@ -501,7 +510,7 @@ export default function GlobalSettings() {
                             <tbody>
                                 {USEFUL_LIFE_CATEGORIES.filter(category => category.groups.some(groupId => assetsOf(groupId).length > 0)).map(category => (
                                     <Fragment key={category.id}>
-                                        <tr className="settings-assets-category">
+                                        <tr className="settings-assets-category">{restartBands()}
                                             <th scope="rowgroup" colSpan={4}>
                                                 {category.label}
                                             </th>
@@ -511,7 +520,7 @@ export default function GlobalSettings() {
                                             const groupYears = settings.usefulLife[group.id] ?? "";
                                             return (
                                                 <Fragment key={group.id}>
-                                                    <tr className="settings-assets-group">
+                                                    <tr className="settings-assets-group" data-band={band()}>
                                                         <th scope="row">
                                                             {group.label}
                                                             <InfoNote
@@ -538,7 +547,7 @@ export default function GlobalSettings() {
                                                         </td>
                                                     </tr>
                                                     {assetsOf(group.id).map((slot, at) => (
-                                                        <tr className="settings-assets-card" key={slot.id}>
+                                                        <tr className="settings-assets-card" key={slot.id} data-band={band()}>
                                                             <th scope="row">
                                                                 <TextLink className="settings-asset-name" title="Open the Infrastructure & Capability page" onClick={openCardsPage}>
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
@@ -576,7 +585,7 @@ export default function GlobalSettings() {
                                 ))}
                                 {/* THE INTANGIBLE ASSETS, as the physical ones: only the groups that hold a card, each card numbered under its group with its own years. */}
                                 {AMORTISATION_GROUPS.some(group => intangiblesOf(group.usedBy).length > 0) && (
-                                    <tr className="settings-assets-category">
+                                    <tr className="settings-assets-category">{restartBands()}
                                         <th scope="rowgroup" colSpan={4}>
                                             Intangible assets
                                             <InfoNote label="Amortisation" fullList points={[...AMORTISATION_POINTS, ...AMORTISATION_SOURCES.map(source => ({ title: "Source", source }))]} />
@@ -587,7 +596,7 @@ export default function GlobalSettings() {
                                     const years = settings.amortisation[group.id] ?? "";
                                     return (
                                         <Fragment key={group.id}>
-                                            <tr className="settings-assets-group">
+                                            <tr className="settings-assets-group" data-band={band()}>
                                                 <th scope="row">
                                                     {group.label}
                                                     <InfoNote label={group.label + " amortisation"} points={[group.note]} />
@@ -611,7 +620,7 @@ export default function GlobalSettings() {
                                             {intangiblesOf(group.usedBy).map((slot, at) => {
                                                 const [amount = "", ...rest] = costText(slot.cost, orgCurrency).split(" ");
                                                 return (
-                                                    <tr className="settings-assets-card" key={slot.id}>
+                                                    <tr className="settings-assets-card" key={slot.id} data-band={band()}>
                                                         <th scope="row">
                                                             <TextLink className="settings-asset-name" title="Open the Infrastructure & Capability page" onClick={openCardsPage}>
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
@@ -650,7 +659,8 @@ export default function GlobalSettings() {
                     {figureField("Operational Contingency Fund", "A share of a month's OpEx, 3 to 5%, set aside each month after the launch until the target is reached. A cash set-aside, held as savings.", settings.operationalContingencyRate, (next) => change({ operationalContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Target operating reserve", "Months of OpEx the Operational Contingency Fund builds up to. 3 by default; an investor may ask for 6.", settings.targetReserveMonths, (next) => change({ targetReserveMonths: next }), NUMBER_LIMITS.months, "months")}
                 </section>
-            </main>
+
+            </main>
 
             <AppFooter onBack={back} />
 

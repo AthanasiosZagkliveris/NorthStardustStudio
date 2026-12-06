@@ -1517,3 +1517,45 @@
 }
 
 }
+
+/* (THE JOURNEY TABLE'S LINES ON AN UPRIGHT PHONE, ONE KIND FROM SIDE TO SIDE (AI 9 s8, "Divider lines": a line runs from side to side of its card; owner, 2026-12-06,
+   a Discover table on his phone: "Check the tables", "It seems it is used different thickness lines"): a subchannel's rows hold their 12px inside each cell, so
+   the light line over its Offerings and Actions runs to the sides as the line between two subchannels does; the line over a subchannel's expenses is that 1px
+   light line too (it stood 2px in the table's darker ink), and the lines between its expenses and between its actions take the same light line.) */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .section-tile-overlay table.capability-overview-table[data-record] tbody tr {
+
+            padding-inline: 0;
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] tbody tr > :is(td, th) {
+
+            padding-inline: var(--gap-12);
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] tbody th[data-col] > .stage-record-expenses {
+
+            margin-inline: calc(-1 * var(--gap-12));
+            padding-inline: var(--gap-12);
+
+            border-top: 1px solid var(--band-divider);
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] :is(.channel-resource-lined, .channel-resource-numbered) > li + li {
+
+            margin-inline: calc(-1 * var(--gap-12));
+            padding-inline: var(--gap-12);
+
+            border-top-color: var(--band-divider);
+
+        }
+
+    }
+
+}

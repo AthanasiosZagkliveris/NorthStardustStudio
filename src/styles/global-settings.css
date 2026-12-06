@@ -871,11 +871,7 @@
 
         .settings-page .settings-assets-table tbody tr.settings-stage-current {
 
-        /* (As wide as the page and 12px each way more, so its figures stand on the others' column: owner, round 15.) */
-        width: calc(100% + 2 * var(--gap-12));
-        margin-inline: calc(-1 * var(--gap-12));
-        padding-inline: var(--gap-12);
-
+        /* (Its width and room: THE BANDS AND LINES OF THE PAGE, below, where every row runs side to side.) */
         background: var(--bg-primary-selected-hover);
 
     }
@@ -918,14 +914,79 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (A group of assets: its band on the row, carried out to the screen's edges.) */
+    /* THE BANDS AND LINES OF THE PAGE (AI 9 s8, "Every tint has a reason" and "Divider lines"; owner, 2026-12-06, "On Settings, the lines and coloured bands
+       system, needs improvement, and a logic!"): a section opens with its solid band, its double line its own top edge (none on the first), flush under the
+       section above; every row is a band from side to side with 12px over and under its content, every second one at the field step (`data-band`,
+       GlobalSettings.tsx), one light line (--band-divider) between two rows; a group of assets is a box title at the title step, the run starting again under
+       it. The rows' lines stood 16px in from the sides, in the sheet's grey, the groups at a field's 12%, and 24px of bare page between two sections. */
+
+        .settings-page > .settings-section + .settings-section {
+
+        margin-top: calc(-1 * var(--gap-24));
+
+    }
+
+        .settings-page > .settings-section + .settings-section > .review-group-title {
+
+        border-top: 4px double var(--line-rule);
+
+    }
+
+        .settings-page .settings-section {
+
+        gap: 0;
+
+    }
+
+        .settings-page .settings-section > :is(.settings-field, .settings-table-wrap) {
+
+        box-sizing: border-box;
+        margin-inline: calc(-1 * var(--gap-16));
+
+    }
+
+        .settings-page .settings-section > .settings-field,
+        .settings-page .settings-section > .settings-table-wrap > .settings-table > tbody > tr {
+
+        box-sizing: border-box;
+        margin-block: 0;
+        padding: var(--gap-12) var(--gap-16);
+        border-bottom: 1px solid var(--band-divider);
+
+    }
+
+        .settings-page .settings-section > .settings-table-wrap > .settings-table {
+
+        width: 100%;
+
+    }
+
+        .settings-page .settings-assets-table tbody tr.settings-stage-current {
+
+        width: auto;
+        margin-inline: 0;
+        padding-inline: var(--gap-16);
+
+    }
+
+        .settings-page .settings-section > .settings-field[data-band="on"],
+        .settings-page .settings-section > .settings-table-wrap > .settings-table > tbody > tr[data-band="on"]:not(.settings-stage-current) {
+
+        background-color: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) var(--tint-step-field), var(--bg-page));
+
+    }
 
         .settings-page .settings-assets-table tbody tr.settings-assets-category {
 
-        --group-band: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) 12%, transparent);
+        background-color: color-mix(in srgb, var(--card-band-ink, var(--bg-primary)) var(--tint-step-title), var(--bg-page));
+        box-shadow: none;
 
-        background: var(--group-band);
-        box-shadow: calc(-1 * var(--gap-16)) 0 0 var(--group-band), var(--gap-16) 0 0 var(--group-band);
+    }
+
+        .settings-page .settings-section > :is(.settings-field, .settings-table-wrap):last-child,
+        .settings-page .settings-section > .settings-table-wrap:last-child > .settings-table > tbody > tr:last-child {
+
+        border-bottom: 0;
 
     }
 

@@ -4,6 +4,7 @@ import { labelWithCurrency } from "../../../framework/engine/financial/Currencie
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import { numberStep } from "./BusinessEngagementModel.ts";
 import TextBox from "../../controls/TextBox.tsx";
+import AddButton from "../../controls/AddButton.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
@@ -622,9 +623,12 @@ export default function FinancialFoundationEditor({
                 {schedule.kind === "milestone" && (
                     <div className="financial-funding-wide">
                         <CardBody parts={[{ field: "Milestones", by: "business", control: <>
+                            {/* Each milestone as a Payment Plan's milestone: its order number, the condition and, in the card's x column, the "+" (the first)
+                                or the x (any other); under them its amount and when. (No milestone yet: the add button alone.) */}
                             <div className="financial-schedule">
                                 {schedule.milestones.map((milestone, position) => (
                                     <div className="financial-milestone" key={milestone.id}>
+                                        <span className="financial-milestone-order">{(position + 1) + "."}</span>
                                         <TextBox
                                             className="interview-input"
                                             aria-label={what + " milestone " + (position + 1) + " condition"}
@@ -636,6 +640,25 @@ export default function FinancialFoundationEditor({
                                                     ? { ...entry, condition: event.target.value } : entry)
                                             })}
                                         />
+                                        {position === 0
+                                            ? (
+                                                <AddButton shape="box" small
+                                                    aria-label={"Add milestone to " + what}
+                                                    title="Add milestone"
+                                                    disabled={disabled}
+                                                    onClick={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
+                                                />
+                                            )
+                                            : (
+                                                <BusinessRemove
+                                                    cell
+                                                    what={what + " milestone " + (position + 1)}
+                                                    disabled={disabled}
+                                                    onRemove={() => setSchedule({
+                                                        milestones: schedule.milestones.filter(entry => entry.id !== milestone.id)
+                                                    })}
+                                                />
+                                            )}
                                         <NumberCell
                                             aria-label={what + " milestone " + (position + 1) + " amount"}
                                             placeholder={amountPlaceholder}
@@ -658,21 +681,15 @@ export default function FinancialFoundationEditor({
                                                     ? { ...entry, month: next } : entry)
                                             })}
                                         />
-                                        <BusinessRemove
-                                            cell
-                                            what={what + " milestone " + (position + 1)}
-                                            disabled={disabled}
-                                            onRemove={() => setSchedule({
-                                                milestones: schedule.milestones.filter(entry => entry.id !== milestone.id)
-                                            })}
-                                        />
                                     </div>
                                 ))}
-                                <BusinessAddButton
-                                    label="Milestone"
-                                    disabled={disabled}
-                                    onAdd={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
-                                />
+                                {schedule.milestones.length === 0 && (
+                                    <BusinessAddButton
+                                        label="Milestone"
+                                        disabled={disabled}
+                                        onAdd={() => setSchedule({ milestones: [createMilestone()] })}
+                                    />
+                                )}
                             </div>
                         </> }]} />
                     </div>

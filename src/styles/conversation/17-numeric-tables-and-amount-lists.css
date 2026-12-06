@@ -255,22 +255,34 @@
 
 }
 
-/* A milestone on two lines: what releases the money across the top,
-   then how much, when, and its ×. Four columns side by side did not
-   fit a card a third of the page wide, and the month ran out of it. */
+/* A MILESTONE on two lines, as a Payment Plan's milestone (owner, 2026-12-06, "The x and + button should be aligned with the x card's button. Check the
+   other's similar fields layout"): its order number, what releases the money and, in the card's x column (12px after the cells, level with the head's x),
+   the "+" (the first) or the x (any other); under them how much and when, the order column left empty. */
 .financial-milestone{
 
-    grid-template-columns:minmax(80px, 1fr) minmax(150px, 1.4fr) 32px;
+    grid-template-columns:18px minmax(80px, 1fr) minmax(150px, 1.4fr) var(--size-box-button);
     grid-template-areas:
-        "condition condition condition"
-        "amount    month     remove";
+        "order condition condition action"
+        ".     amount    month     .";
+    column-gap:var(--gap-12);
+
+    margin-right:calc(-1 * (var(--gap-12) + var(--size-box-button)));
 
 }
 
-.financial-milestone > :nth-child(1){ grid-area:condition; }
-.financial-milestone > :nth-child(2){ grid-area:amount; }
-.financial-milestone > :nth-child(3){ grid-area:month; }
-.financial-milestone > :nth-child(4){ grid-area:remove; }
+.financial-milestone > :nth-child(1){ grid-area:order; }
+.financial-milestone > :nth-child(2){ grid-area:condition; }
+.financial-milestone > :nth-child(3){ grid-area:action; }
+.financial-milestone > :nth-child(4){ grid-area:amount; }
+.financial-milestone > :nth-child(5){ grid-area:month; }
+
+.financial-milestone-order{
+
+    color:var(--text-muted, var(--text-default));
+
+    font-size:var(--font-body);
+
+}
 
 /* Each milestone apart from the next. */
 .financial-milestone + .financial-milestone{
@@ -879,6 +891,44 @@
         .financial-section-body > :not(.legal-entity-grid):has(> .legal-entity-grid:only-child .legal-entity-org-section) + .legal-entity-grid:has(> .legal-entity-field:first-child > .business-capability-card-rule:first-child) {
 
             margin-top: calc(-1 * var(--gap-12));
+
+        }
+
+    }
+
+}
+
+@layer screen {
+
+    /* (An upright phone: the number stands inside the condition's box, as a Payment Plan milestone's, so every row starts on the labels' edge.) */
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .financial-milestone{
+
+            grid-template-columns:minmax(80px, 1fr) minmax(150px, 1.4fr) var(--size-box-button);
+            grid-template-areas:
+                "condition condition action"
+                "amount    month     .";
+
+        }
+
+        .financial-milestone > .financial-milestone-order{
+
+            grid-area:condition;
+            align-self:center;
+            justify-self:start;
+
+            padding-left:var(--gap-12);
+
+            pointer-events:none;
+
+            z-index:1;
+
+        }
+
+        .financial-milestone > .financial-milestone-order + .interview-input{
+
+            padding-left:calc(var(--gap-12) + 2ch);
 
         }
 
