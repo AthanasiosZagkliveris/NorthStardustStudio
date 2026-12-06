@@ -75,6 +75,8 @@ export interface CardBand {
     key: string;
     tint?: boolean;
     note?: boolean;
+    /** A band that keeps the look of its own grid cell (a Brand asset slot): its own classes only (FieldBand's `bare`). */
+    bare?: boolean;
     className?: string;
 }
 
@@ -141,7 +143,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         return null;
     }
     if ("band" in part) {
-        return <FieldBand key={"band-" + part.key} tint={part.tint} note={part.note} className={part.className}>{part.band.map(drawn)}</FieldBand>;
+        return <FieldBand key={"band-" + part.key} tint={part.tint} note={part.note} bare={part.bare} className={part.className}>{part.band.map(drawn)}</FieldBand>;
     }
     if ("field" in part) {
         if (part.by === "band") {
