@@ -753,15 +753,22 @@
 
 }
 
+/* (Its lines: a list of records, as a founder's lists are (owner, 2026-12-06: "Proper spacing in listed items", "Text colour"): line height 1.45, 6px
+   (--space-row) from one item to the next, in the text colour, as every value the app writes in a row.) */
 .strategy-compass-differences-list {
+
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-row);
 
     margin: 0;
 
     font-size: var(--font-body);
+    line-height: var(--section-tile-line-height);
 
     padding-left: var(--gap-24);
 
-    color: var(--text-muted);
+    color: var(--text-default);
 
 }
 
