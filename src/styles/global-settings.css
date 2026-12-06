@@ -922,13 +922,33 @@
 
         .settings-page > .settings-section + .settings-section {
 
-        margin-top: calc(-1 * var(--gap-24));
+        /* (The double line's 4px stands over the band, never in it: the band stays 48px.) */
+        margin-top: calc(4px - var(--gap-24));
 
     }
 
         .settings-page > .settings-section + .settings-section > .review-group-title {
 
-        border-top: 4px double var(--line-rule);
+        position: relative;
+
+    }
+
+        .settings-page > .settings-section + .settings-section > .review-group-title::before {
+
+        content: "";
+
+        position: absolute;
+        top: -4px;
+        left: 0;
+        right: 0;
+
+        box-sizing: border-box;
+        height: 4px;
+
+        border-top: 1px solid var(--line-rule);
+        border-bottom: 1px solid var(--line-rule);
+
+        pointer-events: none;
 
     }
 
