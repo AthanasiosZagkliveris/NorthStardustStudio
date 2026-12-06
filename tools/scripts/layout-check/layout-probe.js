@@ -1026,6 +1026,12 @@
             if (!headParts.length || !under.length) {
                 continue;
             }
+            // (A body that starts with a field band flush under the head (AI 9 s8, "Flush"; a founder's Roles): the band's own 12px inside it is the gap, checked by the
+            // walk's band-content-top row, so no gap stands between the head and the band.)
+            const firstBand = [...card.querySelectorAll('[data-part~="field-band"]')].find(visible);
+            if (firstBand && rules.near(rect(firstBand).top, Math.max(...headParts.map(part => part.bottom)), 1)) {
+                continue;
+            }
             const gap = Math.min(...under.map(part => part.top)) - Math.max(...headParts.map(part => part.bottom));
             if (!rules.near(gap, spec.fieldGap, 1)) {
                 fail("head → body gap", head, { gap, expected: spec.fieldGap });
@@ -1733,7 +1739,10 @@
                     // (A title moved down to end on its row's line (round 14, --tile-title-shift) is measured where it stands of itself.)
                     const firstFromTop = titleBox.top - box.top - (parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-shift")) || 0);
                     const wantedTop = tile.closest(".section-tile-dialog") ? 13 : 25;
-                    if (Math.abs(firstFromTop - wantedTop) > 2.5) {
+                    // (A tile too small for any line of its list shows none, and its title stands alone on the tile's middle (AI 9 s4, round 14: "a title standing alone
+                    // on its tile's middle keeps its own place and band"): the 1366 x 768 window's dialog tiles. The list's checks then have nothing drawn to measure.)
+                    const listHidden = !!listOfTile && getComputedStyle(listOfTile).visibility === "hidden";
+                    if (!listHidden && Math.abs(firstFromTop - wantedTop) > 2.5) {
                         fail("a tile's title has its first line 24px from the top of the square (12px on a dialog's small tile), whatever the number of lines", tile, { firstFromTop, wanted: wantedTop, tile: box.height });
                     }
                     if (titleBox.top - box.top < 12 - tolerance - 1) {
@@ -1757,7 +1766,7 @@
                             fail("a tile's title is underlined by a hairline of its own", tile, { width: rule.borderBottomWidth, style: rule.borderBottomStyle });
                         }
                     }
-                    const list = listOfTile;
+                    const list = listHidden ? null : listOfTile;
                     if (list) {
                         const listBox = rect(list);
                         const small = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-small")) || 14;
@@ -2752,8 +2761,9 @@
                 }
                 for (const picker of card.querySelectorAll(".option-picker")) {
                     if (!visible(picker)) continue;
-                    // A dropdown that is the ONLY control in its row takes the row (OptionPicker `alone`, data-size "full"): not stretched, filled on purpose.
-                    const alone = picker.getAttribute("data-size") === "full" && picker.parentElement && ![...picker.parentElement.querySelectorAll("input:not([type=checkbox]):not([type=file]), textarea, select, .date-cell, .month-picker, .option-picker")].some(other => other !== picker && !picker.contains(other));
+                    // A dropdown that is the ONLY control in its row takes the row (OptionPicker `alone`, data-size "full"; or `fill="fit"`, which fills its column by
+                    // design, as the Responsible founder's): not stretched, filled on purpose.
+                    const alone = ["full", "fit"].includes(picker.getAttribute("data-size")) && picker.parentElement && ![...picker.parentElement.querySelectorAll("input:not([type=checkbox]):not([type=file]), textarea, select, .date-cell, .month-picker, .option-picker")].some(other => other !== picker && !picker.contains(other));
                     if (alone) continue;
                     if (picker.getAttribute("data-size") === "full" || (picker.getAttribute("data-size") !== "hug" && rect(picker).width > 0.9 * content)) {
                         fail("a picker in an opened card is not stretched across it", picker, { width: rect(picker).width, size: picker.getAttribute("data-size") });
