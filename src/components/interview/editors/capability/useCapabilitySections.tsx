@@ -27,7 +27,7 @@ import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import type { useCapabilityActivityAndDelivery } from "./useCapabilityActivityAndDelivery.tsx";
 import { deliveryEffort } from "../../../../framework/engine/DemandCapacity.ts";
-import { BandSection, CardBody } from "../engagement/EngagementCard.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards> & ReturnType<typeof useCapabilityActivityAndDelivery>;
@@ -466,8 +466,8 @@ export function useCapabilitySections(earlier: Earlier) {
 
                 {head}
 
-                <CardBody banded>
-                <BandSection name="dates">
+                <CardBody parts={[{ bands: [
+                { section: "dates", parts: [{ shared: <>
                 {cardDates("Activity " + number, activity.startDate, activity.endDate, onActivity)}
 
                 {/* The period its group runs in, and what is wrong where the dates leave it. */}
@@ -483,12 +483,12 @@ export function useCapabilitySections(earlier: Earlier) {
                     );
                 })()}
 
-                </BandSection>
-                <BandSection name="type">
+                </> }] },
+                { section: "type", parts: [{ shared: <>
                 {categoryCell}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="team">
+                { section: "team", parts: [{ shared: <>
                 {/* Team and Responsibility, one under the other, their dropdowns at one x
                     (business-capability-activity-fields). */}
                 <div className="business-capability-stack business-capability-activity-fields">
@@ -517,18 +517,18 @@ export function useCapabilitySections(earlier: Earlier) {
                     costs.) */}
                 {performerCosts(scope, activity)}
 
-                </BandSection>
-                {/* (The Resources stand in the Team & Responsibilities section, one band with the Team and the Responsible: owner, 2026-11-19 00:20
-                    UTC+2, "Team, Resources and Responsible should be a section".) */}
-                <BandSection name="team">
+                </> }] },
+                /* (The Resources stand in the Team & Responsibilities section, one band with the Team and the Responsible: owner, 2026-11-19 00:20
+                    UTC+2, "Team, Resources and Responsible should be a section".) */
+                { section: "team", parts: [{ shared: <>
                 <div className="business-capability-stack business-capability-activity-fields">
 
                     {activityResources(scope, activity, number, onActivity)}
 
                 </div>
 
-                </BandSection>
-                <BandSection name="team">
+                </> }] },
+                { section: "team", parts: [{ shared: <>
                 {/* Responsible after the Resources and their Cost, its dropdown at the Team's x. (Drawn only where there is a Responsible to ask: an empty
                     wrapper would be an empty band of the card; owner, 2026-11-18 20:20 UTC+2, the bands of page 3's cards.) */}
                 {(() => {
@@ -549,8 +549,8 @@ export function useCapabilitySections(earlier: Earlier) {
                     return responsible ? <div className="business-capability-stack business-capability-activity-fields">{responsible}</div> : null;
                 })()}
 
-                </BandSection>
-                <BandSection name="notes">
+                </> }] },
+                { section: "notes", parts: [{ shared: <>
                 <OptionalNote
                     label="Notes"
                     fieldId="description"
@@ -559,10 +559,11 @@ export function useCapabilitySections(earlier: Earlier) {
                     value={activity.description}
                     onChange={(next) => onActivity({ description: next })}
                 />
-                </BandSection>
+                </> }] },
 
-                {/* The links last, under the Description. */}
-                {/* (A PRODUCTION ACTIVITY'S DELIVERY HOURS, as a record: each linked Offering's Delivery card, its hours a unit, a link that opens it; owner, 2026-11-17.) */}
+                /* The links last, under the Description. */
+                /* (A PRODUCTION ACTIVITY'S DELIVERY HOURS, as a record: each linked Offering's Delivery card, its hours a unit, a link that opens it; owner, 2026-11-17.) */
+                { shared: <>
                 {scope === "offering" && activity.category === "production" && activity.offeringIds.map(offeringId => {
                     const effort = deliveryEffort(capability.delivery[offeringId]);
                     const name = offeringChoices.find(choice => choice.id === offeringId)?.label;
@@ -586,7 +587,8 @@ export function useCapabilitySections(earlier: Earlier) {
                     true
                 )}
 
-                </CardBody>
+                </> },
+                ] }]} />
                 </fieldset>
 
                 {/* A line, then the card's state (Completed), then its links under it. */}

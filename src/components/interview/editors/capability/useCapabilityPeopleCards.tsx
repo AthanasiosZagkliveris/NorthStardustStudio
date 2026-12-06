@@ -27,7 +27,7 @@ import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, formatHours, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
-import { BandSection, CardBody } from "../engagement/EngagementCard.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
@@ -201,16 +201,16 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 summary={summaryText(founder.roles[0])}
             >
 
-                <CardBody banded>
+                <CardBody parts={[{ bands: [
 
-                <BandSection name="dates">
+                { section: "dates", parts: [{ shared: <>
                 {cardDates(founderLabel, founder.startDate, "", change, true)}
-                </BandSection>
+                </> }] },
 
-                {/* Answered on the Founders Profile page, on the founder's own card --
+                /* Answered on the Founders Profile page, on the founder's own card --
                     shown here, not asked. No label: the roles are a BULLET list of their own
-                    (named "Roles" for assistive technology), at the card's content edge. */}
-                <BandSection name="team">
+                    (named "Roles" for assistive technology), at the card's content edge. */
+                { section: "team", parts: [{ shared: <>
                 <div className="business-capability-stack business-founder-roles">
 
                     {founder.roles.length === 0
@@ -232,8 +232,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 </div>
 
-                </BandSection>
-                {/* Pay and time, in the card's two columns (labels
+                </> }] },
+                /* Pay and time, in the card's two columns (labels
                     above, tops level): Salary | Frequency, then
                     Working Hours | Delivery Hours. The one Frequency is the
                     period of all three -- a salary and hours a week, a
@@ -241,8 +241,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     into a month. The delivery hours are what 4.
                     Capacity & Delivery under Offering's Capability adds up as the
                     capacity. A salary is paid in the organization's own
-                    currency, so it is named in the label, not asked. */}
-                <BandSection name="costs">
+                    currency, so it is named in the label, not asked. */
+                { section: "costs", parts: [{ shared: <>
                 <div className="business-founder-fields">
                 <div className="business-founder-grid">
 
@@ -346,17 +346,17 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     </p>
                 )}
 
-                </BandSection>
+                </> }] },
 
-                {/* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
+                /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
                     that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
-                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */}
-                <BandSection name="options">
+                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */
+                { section: "options", parts: [{ shared: <>
                 {/* The founder's optional Allowance, Commission and Bonus. */}
                 {extrasFields(founderLabel, PEOPLE_EXTRA_KEYS, founder.extras, organisationCurrency, (next) => change({ extras: next }))}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="team">
+                { section: "team", parts: [{ shared: <>
                 {/* Written by the activities that name this founder
                     as responsible, never typed here -- one fact, one
                     place. It folds, with the cards' own arrow, and
@@ -470,10 +470,10 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 </div>
 
-                </BandSection>
-                {/* (No Links section: the activities the founder works on are in the one Responsibilities list above; owner, 2026-11-19 00:04 UTC+2.) */}
+                </> }] },
+                /* (No Links section: the activities the founder works on are in the one Responsibilities list above; owner, 2026-11-19 00:04 UTC+2.) */
 
-                </CardBody>
+                ] }]} />
             </BusinessCard>
         );
 
@@ -835,20 +835,20 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 )}
             >
 
-                <CardBody banded>
+                <CardBody parts={[{ bands: [
 
-                <BandSection name="dates">
+                { section: "dates", parts: [{ shared: <>
                 {cardDates(partner.name.trim() || "Entry " + number, partner.startDate, partner.endDate, change, false, latestPaymentOf(partner.cost.frequency, partner.paymentPlan), partner.cost.frequency === "per-project" && partner.paymentPlan.on)}
-                </BandSection>
+                </> }] },
 
-                {/* (No Category row: the tile says whether it is a Partner or a Supplier. A card with no type yet, from an earlier answer, keeps the row so it can be given one.) */}
-                <BandSection name="type">
+                /* (No Category row: the tile says whether it is a Partner or a Supplier. A card with no type yet, from an earlier answer, keeps the row so it can be given one.) */
+                { section: "type", parts: [{ shared: <>
                 {capability.partnerCategories.some(entry => entry.id === partner.category) && partnerCategoryCell(partner, partner.name.trim() || "Entry " + number)}
 
                 {partnerGroupCell(scope, partner, partner.name.trim() || "Entry " + number)}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="costs">
+                { section: "costs", parts: [{ shared: <>
                 {/* Price | Frequency first (the Frequency's label above it, as it was), then
                     Responsible on a row of its own: its label beside its picker, in the
                     short side-label column. */}
@@ -884,12 +884,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 {partner.cost.frequency === "per-project" && paymentPlanFields(partner.name.trim() || "Entry " + number, partner.startDate, partner.endDate, partner.paymentPlan, (next, dates) => change({ paymentPlan: next, ...dates }), planTotalOf(partner.cost.price, partnerHasQuantity(supplierConnections(capability, partner.id), partner.cost) ? partner.quantity : ""))}
 
-                </BandSection>
+                </> }] },
 
-                {/* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
+                /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
                     that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
-                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */}
-                <BandSection name="options">
+                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */
+                { section: "options", parts: [{ shared: <>
                 {/* The extras by what is connected: a landlord's deposit, service charge and property tax, a lessor's road tax; a producer's duties. */}
                 {extrasFields(
                     partner.name.trim() || "Entry " + number,
@@ -900,9 +900,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 {billingOf(scope, partner.group, partner.costOption) === "percentage" && rateOverrideField(
                     partner.name.trim() || "Entry " + number, partner.rateOverride, (next) => change({ rateOverride: next }), defaultRateOf(partner.costOption)
                 )}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="team">
+                { section: "team", parts: [{ shared: <>
                 {/* Responsible after the payment plan, the extras and the rate override, before the Description (the card structure's order). */}
                 {responsibilityField(
                     // One founder: he is responsible (businessPartnerResponsibleId), nothing to choose.
@@ -948,8 +948,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         />
                     </BusinessField>
                 )}
-                </BandSection>
-                <BandSection name="notes">
+                </> }] },
+                { section: "notes", parts: [{ shared: <>
                 <OptionalNote
                     label="Notes"
                     fieldId="Description / Relevant Information"
@@ -959,9 +959,10 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     value={partner.description}
                     onChange={(next) => change({ description: next })}
                 />
-                </BandSection>
+                </> }] },
 
-                {/* The links last, under the Description. */}
+                /* The links last, under the Description. */
+                { shared: <>
                 {scope === "offering" && offeringsField(
                     partner.offeringIds,
                     (next) => change(next),
@@ -976,7 +977,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 {/* THE CARDS THAT USE IT (the resources that name it, the activities it performs): at the end of the card, a link each (above this one when opened). */}
                 {linksSection(partner.id, users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })))}
 
-                </CardBody>
+                </> },
+                ] }]} />
             </BusinessCard>
         );
 
