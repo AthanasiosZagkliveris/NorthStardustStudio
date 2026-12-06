@@ -132,7 +132,8 @@ Open **Menu** and press **Calendar**: the calendar of the open Organisation open
 
 1. Press a day to see what falls on it; press an item to open the page it comes from, or your note.
 2. The funnel chooses the period, the kinds of date, the cards they come from and how dates are written; each list starts with All, and a tick on one choice shows that one alone. **Other** sets a period of your own, from a start date to an end date. The funnel is filled only while something differs from its defaults. Your own Calendar, on the Organisations screen, offers Month, Today, This week, This month and Next 30 days, opens on **User** (your own notes), and chooses Calendars in place of the cards.
-3. To add a time or a few words to a date, point at it and press its note button; the app makes a note only when you ask for one. "Expand all" shows every note of the day.
+3. To add a time or a few words to an item of a day, press its **Add Note**: on a laptop it shows when you point at the item, on a phone or tablet it always shows. The app makes a note only when you ask for one. "Expand all" shows every note of the day.
+4. To write a note of your own on a day, empty or not, press **+ Add note** under what the day holds: the Notes panel opens on a new note with its Date ticked on that day. A note left empty goes when the Notes panel closes.
 
 ### 4.8 Keyboard shortcuts
 

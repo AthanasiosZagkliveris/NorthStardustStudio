@@ -1275,6 +1275,13 @@
 
 }
 
+/* The day's own "+ Add note", under what the day holds (as the Notes panel's). */
+.org-calendar-day-add{
+
+    margin-top:var(--gap-12);
+
+}
+
 
 
 /* ==========================================================
@@ -1391,19 +1398,9 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 .org-calendar-funnel-row{
 
     flex-wrap:nowrap;
-    justify-content:space-between;
+    justify-content:flex-end;
 
     gap:var(--gap-12);
-
-}
-
-.org-calendar-funnel-summary{
-
-    min-width:0;
-
-    font-size:var(--font-small);
-
-    color:var(--text-subtle);
 
 }
 
@@ -1582,12 +1579,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         grid-row: 1;
 
         margin: 0;
-
-    }
-
-        .org-calendar-content-main .org-calendar-funnel-summary {
-
-        display: none;
 
     }
 

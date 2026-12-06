@@ -405,6 +405,42 @@ export default function OrganizationCalendarPanel({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [organizationId, activeTab === "calendar"]);
 
+    // (A NOTE ON ANY DAY (owner, 2026-12-06 21:17 UTC+2): the day's Add Note makes a note in the Notes panel, its Date ticked on that day. The Calendar redraws
+    // whenever the notes change, and a note made here and left empty goes when the panel closes, as every empty new card.)
+    const calendarShown = useRef(false);
+    calendarShown.current = activeTab === "calendar";
+    const dayNote = useRef<string | null>(null);
+    useEffect(() => NotepadService.subscribe(() => {
+        if (dayNote.current && !NotepadService.view().open && dropEmptyDayNote()) {
+            return;
+        }
+        if (calendarShown.current) {
+            reloadTasks();
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }), [organizationId]);
+
+    // (The note made from a day, while it holds no words and no link: taken away; whether it was.)
+    function dropEmptyDayNote(): boolean {
+        const made = dayNote.current;
+        dayNote.current = null;
+        const note = NotepadService.notes().find(entry => entry.id === made);
+        if (made && note && note.text.trim() === "" && note.links.length === 0) {
+            NotepadService.removeNote(made);
+            return true;
+        }
+        return false;
+    }
+
+    function addDayNote(date: string): void {
+        dropEmptyDayNote();
+        const made = NotepadService.addNote(userCalendar || !organizationId ? "" : organizationId);
+        NotepadService.setDate(made, date);
+        dayNote.current = made;
+        NotepadService.open([made]);
+        window.setTimeout(() => document.querySelector<HTMLTextAreaElement>(".notepad-note-focus .notepad-note-text")?.focus(), 60);
+    }
+
     function updateAnnotation(taskId: string, patch: { time?: string; notes?: string }): void {
 
         if (!organizationId) {
@@ -799,6 +835,9 @@ export default function OrganizationCalendarPanel({
                                 );
 
                             })}
+
+                            {/* (A note of the user's own on this day, after what it holds: the Notes panel's "+ Add note".) */}
+                            <AddButton className="org-calendar-day-add" onClick={() => addDayNote(selectedDate)}>+ Add note</AddButton>
 
                         </div>
 
