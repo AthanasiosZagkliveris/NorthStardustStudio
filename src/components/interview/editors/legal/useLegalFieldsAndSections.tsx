@@ -1,3 +1,4 @@
+import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import Line from "../../tiles/Line.tsx";
 /**
  * THE FIELDS and the first two sections (Organization, Founders & Ownership).
@@ -265,63 +266,49 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     // and the business's on the right above the purpose, so the two columns hold about as much; with one, its group is on the left and the purpose alone on the right.
     // A double rule stands between one group and the next in a column. (Before any relationship is chosen the business's scale stands frozen under the first question.)
     type AudienceSet = (typeof audienceSets)[number];
-    const audienceQuestion = (set: AudienceSet, column: "left" | "right") => (
-        <FieldBand key={set.group} className="legal-entity-org-audience" tint={band(column) !== ""}>
-        {choice(
-            set.label,
-            set.group,
-            set.options,
-            chosenOf(entity.organisation.audience, set.options),
-            choiceLimit(stage, "audience"),
-            (next) => updateOrganisation({ audience: [...entity.organisation.audience.filter(id => !idsOf(set.options).includes(id)), ...next] }),
-            set.info,
-            { answered: modelChosen, hint: "Choose a seller and buyer relationship first." }
-        )}
-        </FieldBand>
-    );
-    const categoryQuestion = (set: AudienceSet, column: "left" | "right") => (
-        <FieldBand key={set.group + "-category"} className="legal-entity-org-audience" tint={band(column) !== ""}>
-        {choice(
-            "Buyer's category" + suffix(set.model),
-            "legal-entity-buyer-category-" + set.model,
-            categoryOptions(set.model),
-            categoryOf(set.model) ? [categoryOf(set.model)] : [],
-            1,
-            (next) => {
-                const categories = [...entity.organisation.buyerCategory.filter(id => !id.startsWith(set.model + ":")), ...next];
-                // (The End User is asked for Proxy and Dual-Intent Buyers only: its answers go with that choice.)
-                // (A relationship that cannot be the new category goes with it. The end user's outcome saved here before 2026-11-08 stays: it starts the Segment's own.)
-                const category = categoryOfModel(categories, set.model);
-                updateOrganisation({
-                    buyerCategory: categories,
-                    endUser: entity.organisation.endUser.filter(id => !endUserIdsOf(set.model).includes(id) || (category !== "" && relationshipFits(id, category)))
-                });
-            },
-            INFO.buyerCategory
-        )}
-        </FieldBand>
-    );
-    const relationQuestion = (set: AudienceSet, column: "left" | "right") => (
-        <FieldBand key={set.group + "-relation"} className="legal-entity-org-audience legal-entity-org-enduser" tint={band(column) !== ""}>
-        {choice(
-            "Buyer & End User relationship" + suffix(set.model),
-            "legal-entity-enduser-relation-" + set.model,
-            relationOptions(set.model),
-            chosenOf(entity.organisation.endUser, BUYER_USER_RELATIONS[set.model]),
-            choiceLimit(stage, "audience"),
-            (next) => {
-                // (A parent or legal guardian has a minor or a young adult as the user: an adult or a senior already chosen goes.)
-                const endUser = [...entity.organisation.endUser.filter(id => !idsOf(BUYER_USER_RELATIONS[set.model]).includes(id)), ...next];
-                updateOrganisation({ endUser: endUser.filter(id => userStageFits(endUser, id, entity.organisation.audience)) });
-            },
-            INFO.buyerUserRelation
-        )}
-        </FieldBand>
-    );
+    const audienceQuestion = (set: AudienceSet, column: "left" | "right") => ({ band: [{ shared: choice(
+                set.label,
+                set.group,
+                set.options,
+                chosenOf(entity.organisation.audience, set.options),
+                choiceLimit(stage, "audience"),
+                (next) => updateOrganisation({ audience: [...entity.organisation.audience.filter(id => !idsOf(set.options).includes(id)), ...next] }),
+                set.info,
+                { answered: modelChosen, hint: "Choose a seller and buyer relationship first." }
+        ) }], key: set.group, className: "legal-entity-org-audience", tint: band(column) !== "" } as CardPart);
+    const categoryQuestion = (set: AudienceSet, column: "left" | "right") => ({ band: [{ shared: choice(
+                "Buyer's category" + suffix(set.model),
+                "legal-entity-buyer-category-" + set.model,
+                categoryOptions(set.model),
+                categoryOf(set.model) ? [categoryOf(set.model)] : [],
+                1,
+                (next) => {
+                    const categories = [...entity.organisation.buyerCategory.filter(id => !id.startsWith(set.model + ":")), ...next];
+                    // (The End User is asked for Proxy and Dual-Intent Buyers only: its answers go with that choice.)
+                    // (A relationship that cannot be the new category goes with it. The end user's outcome saved here before 2026-11-08 stays: it starts the Segment's own.)
+                    const category = categoryOfModel(categories, set.model);
+                    updateOrganisation({
+                        buyerCategory: categories,
+                        endUser: entity.organisation.endUser.filter(id => !endUserIdsOf(set.model).includes(id) || (category !== "" && relationshipFits(id, category)))
+                    });
+                },
+                INFO.buyerCategory
+        ) }], key: set.group + "-category", className: "legal-entity-org-audience", tint: band(column) !== "" } as CardPart);
+    const relationQuestion = (set: AudienceSet, column: "left" | "right") => ({ band: [{ shared: choice(
+                "Buyer & End User relationship" + suffix(set.model),
+                "legal-entity-enduser-relation-" + set.model,
+                relationOptions(set.model),
+                chosenOf(entity.organisation.endUser, BUYER_USER_RELATIONS[set.model]),
+                choiceLimit(stage, "audience"),
+                (next) => {
+                    // (A parent or legal guardian has a minor or a young adult as the user: an adult or a senior already chosen goes.)
+                    const endUser = [...entity.organisation.endUser.filter(id => !idsOf(BUYER_USER_RELATIONS[set.model]).includes(id)), ...next];
+                    updateOrganisation({ endUser: endUser.filter(id => userStageFits(endUser, id, entity.organisation.audience)) });
+                },
+                INFO.buyerUserRelation
+        ) }], key: set.group + "-relation", className: "legal-entity-org-audience legal-entity-org-enduser", tint: band(column) !== "" } as CardPart);
     const userStages = USER_LIFE_STAGES.filter(option => userStageFits(entity.organisation.endUser, option.id, entity.organisation.audience));
-    const userStageQuestion = (column: "left" | "right") => (
-        <FieldBand key="legal-entity-enduser-life" className="legal-entity-org-audience legal-entity-org-enduser" tint={band(column) !== ""}>
-        {choice(
+    const userStageQuestion = (column: "left" | "right"): CardPart => ({ band: [{ shared: choice(
             "End User's Life-Stage",
             "legal-entity-enduser-life",
             userStages,
@@ -329,30 +316,24 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             choiceLimit(stage, "audience"),
             (next) => updateOrganisation({ endUser: [...entity.organisation.endUser.filter(id => !idsOf(USER_LIFE_STAGES).includes(id)), ...next] }),
             INFO.userLifeStage
-        )}
-        </FieldBand>
-    );
+        ) }], key: "legal-entity-enduser-life", className: "legal-entity-org-audience legal-entity-org-enduser", tint: band(column) !== "" });
     /** One relationship's questions, in their order: its audience, its buyer's category and, for a Proxy or Dual-Intent buyer, the buyer and user relationship and (consumer) the user's life stage. */
-    const groupOf = (set: AudienceSet, column: "left" | "right") => (
-        <div key={set.group} className="legal-entity-org-set" data-relationship={set.model}>
-            {audienceQuestion(set, column)}
-            {models.includes(set.model) && categoryQuestion(set, column)}
-            {models.includes(set.model) && endsUser(set.model) && relationQuestion(set, column)}
-            {/* (Where only one life stage fits, it is set and the question is not drawn.) */}
-            {set.model === "b2c" && models.includes("b2c") && endsUser("b2c") && userStages.length !== 1 && userStageQuestion(column)}
-        </div>
-    );
+    const groupOf = (set: AudienceSet, column: "left" | "right"): CardPart => ({ group: "legal-entity-org-set", key: set.group, data: { relationship: set.model }, parts: [
+        audienceQuestion(set, column),
+        models.includes(set.model) && categoryQuestion(set, column),
+        models.includes(set.model) && endsUser(set.model) && relationQuestion(set, column),
+        // (Where only one life stage fits, it is set and the question is not drawn.)
+        set.model === "b2c" && models.includes("b2c") && endsUser("b2c") && userStages.length !== 1 && userStageQuestion(column)
+    ] });
     // (ONE LINE BETWEEN TWO GROUPS OF FIELDS (owner, 2026-12-03 02:48 UTC+2: "The double line is placed only above the section part"): the groups have no
     // Section band, so the line between them is the band divider, one line; the double rule stands only before a Section's band (DialogSectionBand).)
-    const doubleRule = (key: string) => <Line key={key} className="legal-entity-org-rule legal-entity-group-rule" />;
+    const doubleRule = (_key: string): CardPart => ({ line: true, className: "legal-entity-org-rule legal-entity-group-rule" });
     const consumerSet = audienceSets.find(set => set.model === "b2c")!;
     const businessSet = audienceSets.find(set => set.model === "b2b")!;
     const both = models.includes("b2c") && models.includes("b2b");
     // (The left column's groups: the consumer's with both; else the one relationship's -- or, before any is chosen, the business's frozen scale.)
     const leftSets = both ? [consumerSet] : audienceSets.filter(set => audienceShown(set, models));
-    const relationshipQuestion = (
-        <FieldBand  className="legal-entity-org-customer" tint={band("left") !== ""}>
-        {choice(
+    const relationshipQuestion: CardPart = { band: [{ shared: choice(
             "Seller & Buyer Relationship",
             "legal-entity-customer-type",
             FIRST_VERSION_CUSTOMER_TYPES,
@@ -366,14 +347,10 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                 endUser: entity.organisation.endUser.filter(id => ["b2c", "b2b"].every(model => next.includes(model) || !endUserIdsOf(model).includes(id)))
             }),
             INFO.customerType
-        )}
-        </FieldBand>
-    );
+        ) }], key: "relationshipQuestion", className: "legal-entity-org-customer", tint: band("left") !== "" };
     const leftColumn = leftSets.flatMap(set => [doubleRule("rule-" + set.model), groupOf(set, "left")]);
     const rightGroup = both ? [groupOf(businessSet, "right"), doubleRule("rule-purpose")] : [];
-    const purposeQuestion = (
-        <FieldBand  className="legal-entity-org-outcome" tint={band("right") !== ""}>
-        {choice(
+    const purposeQuestion: CardPart = { band: [{ shared: choice(
             "Purpose",
             "legal-entity-purpose",
             purposeOptions,
@@ -381,30 +358,13 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             choiceLimit(stage, "outcome"),
             (next) => updateOrganisation({ purpose: next }),
             INFO.purpose
-        )}
-        </FieldBand>
-    );
+        ) }], key: "purposeQuestion", className: "legal-entity-org-outcome", tint: band("right") !== "" };
     const audience = (
-        <div className={"legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience" + (both ? " legal-entity-audience-both" : "")}>
-
-            <div className="legal-entity-field">
-
-                {relationshipQuestion}
-
-                {leftColumn}
-
-            </div>
-
-            <div className="legal-entity-field legal-entity-questions">
-
-                {rightGroup}
-
-                {/* THE OFFERING: its purpose. (The Differentiation and the Outcomes are asked on the Business System since 2026-11-08: Questions 14 and 16 and 35.) */}
-                {purposeQuestion}
-
-            </div>
-
-        </div>
+        <CardBody className={"legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience" + (both ? " legal-entity-audience-both" : "")} parts={[
+            { group: "legal-entity-field", parts: [relationshipQuestion, ...leftColumn] },
+            // THE OFFERING: its purpose. (The Differentiation and the Outcomes are asked on the Business System since 2026-11-08: Questions 14 and 16 and 35.)
+            { group: "legal-entity-field legal-entity-questions", parts: [...rightGroup, purposeQuestion] }
+        ]} />
     );
     const section0 = (
     subsection(0, (

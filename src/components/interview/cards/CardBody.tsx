@@ -74,6 +74,9 @@ export interface CardBand {
 export interface CardGroup {
     group: string;
     parts: readonly CardPart[];
+    /** The holder's `data-` attributes (without the prefix), such as the relationship a Positioning group asks about. */
+    data?: Record<string, string>;
+    key?: string;
 }
 
 /** One box of `CardBoxes`: its key, then what `EngagementBox` takes. */
@@ -167,7 +170,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         return part.banded === false ? <Fragment key={"bands-" + at}>{bands}</Fragment> : <EngagementBands key={"bands-" + at}>{bands}</EngagementBands>;
     }
     if ("group" in part) {
-        return <div key={"group-" + at} className={part.group}>{part.parts.map(drawn)}</div>;
+        return <div key={part.key ?? "group-" + at} className={part.group} {...Object.fromEntries(Object.entries(part.data ?? {}).map(([name, value]) => ["data-" + name, value]))}>{part.parts.map(drawn)}</div>;
     }
     return <Fragment key={"shared-" + at}>{part.shared}</Fragment>;
 }
