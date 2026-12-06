@@ -1,3 +1,4 @@
+import CardBody from "../../cards/CardBody.tsx";
 /**
  * THE EDITOR'S STATE: the writes, the folds, the reads of the other pages and the numbers worked out from them.
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
@@ -6,7 +7,7 @@ import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerU
 import { orphanedCards, withInheritedOfferings, type GeneratedCard , withoutGoneOfferings } from "../../../../framework/engine/cards/GeneratedCards.ts";
 import { useEffect, useRef, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_RESOURCE_GROUPS, BUSINESS_OFFERING_RESOURCE_GROUPS, PHYSICAL_PARTNER_GROUP_IDS, PHYSICAL_RESOURCE_CATEGORY_IDS, businessFoundationSegments, offeringGroupsOf, soleGroupOf, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, statusInGroup, RENT_SUPPLIER_GROUP, type BusinessPaymentPlan, BILLING_TYPES, billingOf, costOptionsOf, withNewInsurances, BUSINESS_WORKSPACE_KINDS, BusinessCategoryValue, partnerNoun, BusinessCapabilityValue, BusinessCostValue, BusinessPartnerValue, BusinessResourceSlotValue, asBusinessCapabilityValue, asBusinessEngagementValue, createBusinessPartner, orderedByDate, todayIsoDate, workspacesOf, withLegalEntityFounders } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { LinkSymbol, BusinessField, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { LinkSymbol, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter, asFinancialFoundationValue, costStartDates, derivedPlanStart, legalExpenseDates, salesCapacity, withDemand, withPlanStart } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { PreferencesService } from "../../../../services/PreferencesService.ts";
 import { parseAmount } from "../../../../framework/engine/financial/Amounts.ts";
@@ -277,7 +278,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         }
         return (
             <>
-                <BusinessField label="Start date" side>
+                <CardBody parts={[{ field: "Start date", side: true, by: "business", control: <>
                     <DateCellInput
                         ariaLabel={what + " start date"}
                         disabled={disabled}
@@ -285,13 +286,11 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                         // (A Start after the End takes the End along with it: the End is never before the Start.)
                         onChange={(next) => onDates(next !== "" && endDate !== "" && next > endDate ? { startDate: next, endDate: next } : { startDate: next })}
                     />
-                </BusinessField>
+                
+                </> }]} />
                 {!startOnly && (
                     /* The End date is optional: a tick, and the date once it is ticked (unticking takes the date away). */
-                    <BusinessField
-                        label="End date"
-                        side
-                        tick={{
+                    <CardBody parts={[{ field: "End date", side: true, tick: {
                             on: endDate !== "" || endTicked.has(what),
                             onChange: (on) => {
                                 setEndTicked(current => {
@@ -314,8 +313,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             },
                             disabled,
                             ariaLabel: what + " has an end date"
-                        }}
-                    >
+                        }, by: "business", control: <>
                         {(endDate !== "" || endTicked.has(what)) && (
                             <DateCellInput
                                 ariaLabel={what + " end date"}
@@ -332,7 +330,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                                 }}
                             />
                         )}
-                    </BusinessField>
+                    
+                    </> }]} />
                 )}
             </>
         );
@@ -373,7 +372,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         const onlyOne = args.allowNew === false && args.options.length === 1;
         return (
             <>
-                <BusinessField label={args.label ?? "Category"} side info={args.info ? [args.info] : undefined}>
+                <CardBody parts={[{ field: args.label ?? "Category", side: true, info: args.info ? [args.info] : undefined, by: "business", control: <>
                     <OptionPicker
                         label={args.owner + " " + (args.label ?? "Category").toLowerCase()}
                         placeholder="Select"
@@ -396,7 +395,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             args.onPick(args.options.find(entry => entry.label === next)?.id ?? "");
                         }}
                     />
-                </BusinessField>
+                
+                </> }]} />
 
                 {args.custom && (naming.has(args.key) || !args.custom.name.trim()) && (
                     <BusinessText
@@ -571,14 +571,16 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return (
             <>
                 {category && (
-                    <BusinessField label="Category" side>
+                    <CardBody parts={[{ field: "Category", side: true, by: "business", control: <>
                         <span className="business-capability-static-value" title={category.label}>{category.label}</span>
-                    </BusinessField>
+                    
+                    </> }]} />
                 )}
                 {group && (
-                    <BusinessField label="Group" side>
+                    <CardBody parts={[{ field: "Group", side: true, by: "business", control: <>
                         <span className="business-capability-static-value" title={group.label}>{group.label}</span>
-                    </BusinessField>
+                    
+                    </> }]} />
                 )}
             </>
         );
@@ -641,7 +643,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return (
             <>
 
-                <BusinessField label="Rent" side>
+                <CardBody parts={[{ field: "Rent", side: true, by: "business", control: <>
                     <div className="business-capability-performers">
                         <div className="business-capability-performer">
                             <OptionPicker
@@ -684,7 +686,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             )}
                         </div>
                     </div>
-                </BusinessField>
+                
+                </> }]} />
 
                 {chosen && naming.has(key) && (
                     <BusinessText
@@ -795,7 +798,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                 })}
 
                 {((type && group) || viaWorkspace) && (
-                    <BusinessField label={noun} side>
+                    <CardBody parts={[{ field: noun, side: true, by: "business", control: <>
                         <div className="business-capability-performers">
                             <div className="business-capability-performer">
                                 <OptionPicker
@@ -852,7 +855,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                                 )}
                             </div>
                         </div>
-                    </BusinessField>
+                    
+                    </> }]} />
                 )}
 
                 {chosen && naming.has(key) && (
@@ -899,7 +903,7 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
         return (
             <>
 
-                <BusinessField label="Activity" side>
+                <CardBody parts={[{ field: "Activity", side: true, by: "business", control: <>
                     <div className="business-capability-performers">
                         <div className="business-capability-performer">
                             <OptionPicker
@@ -934,7 +938,8 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             )}
                         </div>
                     </div>
-                </BusinessField>
+                
+                </> }]} />
 
                 {/* (The name of an activity made here is written here, always: its own card shows it as a link back to this card.) */}
                 {chosen && (naming.has(key) || chosen.madeBy === ownerId) && (
@@ -969,11 +974,12 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                 {/* A card a Customer Channel made files itself: its cost option is text where it is known. */}
                 {fixed && chosen !== ""
                     ? (
-                        <BusinessField label="Cost option" side>
+                        <CardBody parts={[{ field: "Cost option", side: true, by: "business", control: <>
                             <span className="business-capability-static-value" title={chosen}>{chosen}</span>
-                        </BusinessField>
+                        
+                        </> }]} />
                     )
-                    : <BusinessField label="Cost option" side>
+                    : <CardBody parts={[{ field: "Cost option", side: true, by: "business", control: <>
                     <OptionPicker
                         label={what + " cost option"}
                         placeholder="Select"
@@ -983,11 +989,13 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                         value={options.find(option => option.id === optionId)?.label ?? ""}
                         onChange={(next) => onPick(options.find(option => option.label === next)?.id ?? "")}
                     />
-                </BusinessField>}
+                
+                    </> }]} />}
                 {billing !== "" && (
-                    <BusinessField label="Billing type" side>
+                    <CardBody parts={[{ field: "Billing type", side: true, by: "business", control: <>
                         <span className="business-capability-static-value" title={BILLING_TYPES.find(entry => entry.id === billing)?.label}>{BILLING_TYPES.find(entry => entry.id === billing)?.label}</span>
-                    </BusinessField>
+                    
+                    </> }]} />
                 )}
             </>
         );

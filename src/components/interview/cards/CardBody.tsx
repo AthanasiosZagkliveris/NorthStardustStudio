@@ -40,6 +40,8 @@ export interface CardField {
     remove?: ReactNode;
     /** The field's own class (`business`; `band`: the band's classes). */
     className?: string;
+    /** A tick box next to the label that turns the field off for this card (`business`: a Responsible field, a Strategy Objective's). */
+    tick?: ComponentProps<typeof BusinessField>["tick"];
 }
 
 /** The card's Notes, drawn by `OptionalNote`: the next band of the run. `bare` stands it straight in the card, with no cell of the card's grid round it. */
@@ -137,7 +139,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         }
         if (part.by === "business") {
             return (
-                <BusinessField key={"field-" + part.field} label={part.field} info={part.info} inline={part.inline} side={part.side} fieldId={part.keyLabel} className={part.className}>
+                <BusinessField key={"field-" + part.field} label={part.field} info={part.info} inline={part.inline} side={part.side} fieldId={part.keyLabel} tick={part.tick} className={part.className}>
                     {part.control}
                 </BusinessField>
             );

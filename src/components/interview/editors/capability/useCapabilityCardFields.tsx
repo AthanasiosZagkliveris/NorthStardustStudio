@@ -16,7 +16,7 @@ import FoldList from "../../fields/FoldList.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { Fragment, ReactNode, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, BusinessField, OptionalField, OptionalNote, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessCard, OptionalField, OptionalNote, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -126,7 +126,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                     {quantityField?.field}
 
-                    <BusinessField label={labelWithCurrency("Price", organisationCurrency)}>
+                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", control: <>
                         {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
                         <NumberCell
                             
@@ -137,10 +137,11 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 ...cost, price: limitedNumberText(event.target.value, cost.price, NUMBER_LIMITS.money)
                             })}
                         />
-                    </BusinessField>
+                    
+                    </> }]} />
 
                     {!(soleFrequency && soleFrequency.id === "one-time") && (
-                        <BusinessField label="Frequency" className="business-capability-cost-frequency">
+                        <CardBody parts={[{ field: "Frequency", className: "business-capability-cost-frequency", by: "business", control: <>
                             {(() => {
                                 const picker = soleFrequency
                                     ? <span className="business-capability-static-value" title={soleFrequency.label}>{soleFrequency.label}</span>
@@ -166,7 +167,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                     ? <div className="business-capability-frequency-unit">{picker}{unitControl}</div>
                                     : picker;
                             })()}
-                        </BusinessField>
+                        
+                        </> }]} />
                     )}
 
                 </div>
@@ -307,10 +309,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         return (
             <>
 
-                <BusinessField
-                    label="Payment Plan"
-                    inline
-                    tick={{
+                <CardBody parts={[{ field: "Payment Plan", inline: true, tick: {
                         on: plan.on,
                         // (A plan has dates to fall between: the card is given a Start and an End date -- today -- where it has none.)
                         onChange: (on) => {
@@ -320,8 +319,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         },
                         disabled,
                         ariaLabel: what + " payment plan"
-                    }}
-                >
+                    }, by: "business", control: <>
                     {plan.on && (
                         <div className="business-capability-plan-type">
                             {/* INSTALMENTS: how many (two digits, 1 to 99) stands beside the type; a number makes that many rows, and a new number makes them again. */}
@@ -360,7 +358,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         </div>
                     )}
-                </BusinessField>
+                
+                </> }]} />
 
                 {/* DEPOSIT & BALANCE: two rows, each an amount, a percent and a date; the balance is what the deposit leaves. */}
                 {plan.on && plan.type === "deposit-balance" && plan.lines.slice(0, 2).map((line, at) => valueRow(line, what + " " + (at === 0 ? "deposit" : "balance"), "", at === 0 ? "deposit" : "balance"))}
@@ -495,7 +494,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
             <>
 
                 <BandSection name="type">
-                <BusinessField label="Status" info={options.map(status => ({ title: status.label, text: status.explanation }))} inline={false} side>
+                <CardBody parts={[{ field: "Status", info: options.map(status => ({ title: status.label, text: status.explanation })), inline: false, side: true, by: "business", control: <>
                     {/* The picker, and beside it the "+" that adds another status row (the Team's place for its "+"). */}
                     <div className="business-capability-performers">
                         <div className="business-capability-performer">
@@ -508,7 +507,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         </div>
                     </div>
-                </BusinessField>
+                
+                </> }]} />
                 </BandSection>
 
                 {/* WHAT A STATUS BRINGS, A SECTION OF ITS OWN (owner, 2026-11-19 16:52 UTC+2, 3.2: "whenever the Status is Activity or Partner & Supplier, the next
@@ -545,7 +545,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     });
                     return (
                         <Fragment key={row.id}>
-                            <BusinessField label="Status" side>
+                            <CardBody parts={[{ field: "Status", side: true, by: "business", control: <>
                                 <div className="business-capability-performers">
                                     <div className="business-capability-performer">
                                         <OptionPicker
@@ -565,7 +565,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                         />
                                     </div>
                                 </div>
-                            </BusinessField>
+                            
+                            </> }]} />
                             {row.status === "partners-suppliers" && supplierRows(
                                 rowLabel, scope, row.id, slot.id, row.providerId, slot.offeringIds,
                                 (base, providerId) => patchRow(base, { providerId })
@@ -632,11 +633,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /** A warranty (information only, it locks nothing): its tick, and when it ticked, the day it lasts until in a Calendar beside it. Optional. */
     function warrantyField(what: string, on: boolean, until: string, onNext: (patch: Partial<BusinessResourceSlotValue>) => void, from = "") {
         return (
-            <BusinessField
-                label="Warranty"
-                inline
-                tick={{ on, onChange: (next) => onNext(next ? { warranty: true } : { warranty: false, warrantyUntil: "" }), disabled, ariaLabel: what + " warranty" }}
-            >
+            <CardBody parts={[{ field: "Warranty", inline: true, tick: { on, onChange: (next) => onNext(next ? { warranty: true } : { warranty: false, warrantyUntil: "" }), disabled, ariaLabel: what + " warranty" }, by: "business", control: <>
                 {on && (
                     <DateCellInput
                         ariaLabel={what + " warranty until"}
@@ -646,7 +643,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         onChange={(next) => onNext({ warrantyUntil: next })}
                     />
                 )}
-            </BusinessField>
+            
+            </> }]} />
         );
     }
     function rateOverrideField(what: string, value: string, onNext: (next: string) => void, defaultRate = "") {
@@ -666,7 +664,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /** A contract's own rate, in place of the default one (a percent). Optional. */
     function amortisationField(what: string, value: string, onNext: (next: string) => void) {
         return (
-            <BusinessField label="Amortisation period" side>
+            <CardBody parts={[{ field: "Amortisation period", side: true, by: "business", control: <>
                 <NumberCell kind="int"
                     className="business-capability-years"
                     aria-label={what + " amortisation period in years"}
@@ -675,7 +673,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     value={value}
                     onChange={(event) => onNext(event.target.value.replace(/\D/g, "").slice(0, 3))}
                 />
-            </BusinessField>
+            
+            </> }]} />
         );
     }
     /* ---------- 2. Extras ---------- */
@@ -898,7 +897,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                            as typed, so the box does not change under
                            the caret, but counts as 1 and says so. */
                         field: (
-                            <BusinessField label="Qty">
+                            <CardBody parts={[{ field: "Qty", by: "business", control: <>
                                 <NumberCell
                                     
                                     aria-label={"Resource " + number + " quantity"}
@@ -909,7 +908,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                         quantity: limitedNumberText(businessQuantityText(event.target.value, slot.cost.unit), slot.quantity, NUMBER_LIMITS.quantity)
                                     })}
                                 />
-                            </BusinessField>
+                            
+                            </> }]} />
                         ),
                         note: parseDecimal(slot.quantity) === 0 ? (
                             <p className="business-capability-total">
