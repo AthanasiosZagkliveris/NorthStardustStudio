@@ -5,6 +5,7 @@ import ChoiceCard from "../../../controls/ChoiceCard.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import NavArrow from "../../../controls/NavArrow.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
+import TickBox from "../../../controls/TickBox.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import TextField from "../../../controls/TextField.tsx";
 import { CardListAnswerValue, CardListItemValue, ChecklistItemValue, ProfileCardValue, ProfileCardsAnswerValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -78,8 +79,7 @@ export function renderChecklist(scope: AnswerScope) {
 
                 <div key={item.id} className="answer-checklist-row">
 
-                    <input
-                        type="checkbox"
+                    <TickBox
                         className="answer-checklist-checkbox"
                         checked={item.checked}
                         disabled={disabled}

@@ -1727,4 +1727,71 @@ function measureCellOwner() {
     return found;
 }
 
-export { measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * THE TICK BOX HAS ONE OWNER (owner, 2026-12-05: "each kind owned by one component"): every tick box in a layer is `TickBox` (`data-part="tick-box"`). A checkbox,
+ * a role="checkbox" or anything else drawn in the tick box's look (its size, edge and corner, read from a `TickBox` in the same layer) that it did not draw fails.
+ */
+function measureTickBoxOwner() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.getAttribute("aria-label") ?? node.textContent ?? "").trim().slice(0, 30) + "\"";
+    const found = [];
+    const OWNED = '[data-part~="tick-box"]';
+    for (const node of layer.querySelectorAll('input[type="checkbox"], [role="checkbox"], [role="switch"]')) {
+        if (shown(node) && !node.matches(OWNED)) {
+            found.push({ rule: "every tick box is drawn by TickBox", detail: name(node) });
+        }
+    }
+    const sample = [...layer.querySelectorAll(OWNED)].find(shown);
+    if (sample) {
+        const look = node => { const s = getComputedStyle(node); const box = node.getBoundingClientRect(); return [Math.round(box.width), Math.round(box.height), s.borderTopWidth, s.borderTopStyle, s.borderTopLeftRadius].join("|"); };
+        const TICK = look(sample);
+        for (const node of layer.querySelectorAll("span, div, i, button, label")) {
+            if (!shown(node) || node.matches(OWNED) || node.querySelector(OWNED) || look(node) !== TICK || getComputedStyle(node).borderTopStyle === "none") {
+                continue;
+            }
+            found.push({ rule: "every tick box is drawn by TickBox", detail: name(node) });
+        }
+    }
+    return found;
+}
+
+/**
+ * THE TILE HAS ONE OWNER (owner, 2026-12-05: "each kind owned by one component"): every tile in a layer is drawn by `Tile` (its slot is `data-part="tile"`), its
+ * add tile by `AddButton` (`data-part="add-tile"`). A `.section-tile`, or anything else drawn in the tile's look (square, its corner, edge and shadow, read from a
+ * `Tile` in the same layer) that neither drew, fails.
+ */
+function measureTileOwner() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.getAttribute("aria-label") ?? node.textContent ?? "").trim().slice(0, 30) + "\"";
+    const OWNED = '[data-part~="tile"], [data-part~="add-tile"]';
+    const found = [];
+    for (const node of layer.querySelectorAll(".section-tile")) {
+        if (shown(node) && !node.closest(OWNED)) {
+            found.push({ rule: "every tile is drawn by Tile", detail: name(node) });
+        }
+    }
+    const sample = [...layer.querySelectorAll('[data-part~="tile"] > .section-tile')].find(shown);
+    if (sample) {
+        const look = node => { const s = getComputedStyle(node); return [s.borderTopLeftRadius, s.borderTopWidth, s.borderTopStyle, s.boxShadow].join("|"); };
+        const TILE = look(sample);
+        const side = sample.getBoundingClientRect().width;
+        for (const node of layer.querySelectorAll("div, button, a, section, li")) {
+            const box = node.getBoundingClientRect();
+            if (!shown(node) || node.closest(OWNED) || node.querySelector(OWNED) || Math.abs(box.width - box.height) > 2 || box.width < side * 0.6 || look(node) !== TILE || getComputedStyle(node).boxShadow === "none") {
+                continue;
+            }
+            found.push({ rule: "every tile is drawn by Tile", detail: name(node) });
+        }
+    }
+    return found;
+}
+
+export { measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
