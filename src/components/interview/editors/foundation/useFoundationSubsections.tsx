@@ -34,7 +34,6 @@ import { BUSINESS_AUDIENCE, PEOPLE_AUDIENCE, audienceLine, segmentContextFor, se
 import type { useFoundationState } from "./useFoundationState.tsx";
 import { competitorCard } from "./CompetitorCard.tsx";
 import { offeringCard } from "./OfferingCard.tsx";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useFoundationState>;
 
@@ -191,8 +190,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             >
                 {/* (THE TYPE IS THE CARD'S FIRST BAND, not a row of its head (owner, 2026-12-05: "Make them all to follow the rules"): the head holds the number,
                     the name and the x, as every floating card's; the Type is a question band under the title band, its label in the card's label column.) */}
-                {headRow && <FieldBand className="business-card-first-band">{headRow}</FieldBand>}
-                {children}
+                <CardBody parts={[!!headRow && { band: [{ shared: headRow }], key: "type", className: "business-card-first-band" }, { shared: children }]} />
             </BusinessCard>
         );
         built.set(key, node);
@@ -932,9 +930,8 @@ export function useFoundationSubsections(earlier: Earlier) {
         // one tinted band across, then Open items untinted. Where the needs stand one under the other (a dialog under 600px) the run goes on band by band: Social untinted, Open items tinted.
         const valueProposition = group(
             "Value Proposition",
-            <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-full">
-            <div className="legal-entity-field">
-            <FieldBand className="business-foundation-field">
+            <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-full" parts={[{ group: "legal-entity-field", parts: [
+            { band: [{ shared: <>
 
                 {/* (THE DRAFT, WRITTEN IN BY ITSELF (Questions 15, 1; owner, 2026-11-20 18:35 UTC+2): each Offering's sentence, one under the other, while the text is empty or
                     still the app's; the details go in its Notes, under it.) */}
@@ -956,16 +953,16 @@ export function useFoundationSubsections(earlier: Earlier) {
                     })}
                 />
 
-            </FieldBand>
+            </> }], key: "statement", className: "business-foundation-field" },
 
-                {/* The two kinds of need this answer is the one
+                /* The two kinds of need this answer is the one
                     answer for: "Identify how the Value Proposition
                     addresses each Customer Profile's emotional and
                     social needs." They are read here and written in
                     the Profile, so this is a reminder of what has to
                     be addressed, not a second place to answer it --
-                    nothing here can be typed in or ticked. */}
-                {(() => {
+                    nothing here can be typed in or ticked. */
+                { shared: (() => {
 
 
                     /* Both headings stand whether or not anything
@@ -1023,37 +1020,24 @@ export function useFoundationSubsections(earlier: Earlier) {
                     // The needs side by side (owner, 2026-11-09: "Place needs next to each other."), in the two columns of the Segment's Description (its grid, its 1px divider; one
                     // under the other only in a dialog under 600px, 13-business-foundation.css): each list a field row in its own band, as "Open items" below, both bands the next tint after the text.
                     return (
-                        <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-proposition-needs">
-                            <div className="legal-entity-field">
-                                <FieldBand tint>
-                                    <FieldRow pair fullList label="Emotional Needs">
-                                        {entriesOf(segmentNeedTicks(shownAnswers, "emotional"), notesOf("emotional"))}
-                                    </FieldRow>
-                                </FieldBand>
-                            </div>
-                            <div className="legal-entity-field">
-                                <FieldBand tint>
-                                    <FieldRow pair fullList label="Social Needs">
-                                        {entriesOf(segmentNeedTicks(shownAnswers, "social"), notesOf("social"))}
-                                    </FieldRow>
-                                </FieldBand>
-                            </div>
-                        </div>
+                        <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-proposition-needs" parts={[
+                            { group: "legal-entity-field", parts: [{ band: [{ field: "Emotional Needs", pair: true, fullList: true, control: entriesOf(segmentNeedTicks(shownAnswers, "emotional"), notesOf("emotional")) }], key: "emotional", tint: true }] },
+                            { group: "legal-entity-field", parts: [{ band: [{ field: "Social Needs", pair: true, fullList: true, control: entriesOf(segmentNeedTicks(shownAnswers, "social"), notesOf("social")) }], key: "social", tint: true }] }
+                        ]} />
                     );
 
-                })()}
+                })() },
 
-                {/* The open items (Questions 15, 2): read-only, under the needs; untinted after the needs' band (tinted where the needs stand one under the other, 13-business-foundation.css). */}
-                {openItems.length > 0 && (
-                    <FieldBand className="business-proposition-items">
-                        <FieldRow pair fullList label="Open items" info={["Gaps between what your customers want and what your Offerings give. Each one is a reminder to look at."]}>
-                            <ListStatic marker="bullet" lines={openItems.map((item, at) => ({ key: item.kind + at, text: item.kind + ": " + item.text }))} />
-                        </FieldRow>
-                    </FieldBand>
-                )}
+                // The open items (Questions 15, 2): read-only, under the needs; untinted after the needs' band (tinted where the needs stand one under the other, 13-business-foundation.css).
+                openItems.length > 0 && { band: [{
+                    field: "Open items",
+                    pair: true,
+                    fullList: true,
+                    info: ["Gaps between what your customers want and what your Offerings give. Each one is a reminder to look at."],
+                    control: <ListStatic marker="bullet" lines={openItems.map((item, at) => ({ key: item.kind + at, text: item.kind + ": " + item.text }))} />
+                }], key: "open-items", className: "business-proposition-items" }
 
-            </div>
-            </div>,
+            ] }]} />,
             [...SUBSECTIONS.valueProposition.note, "A starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.", "Based on: Moore's positioning template, and the pains and gains of the Value Proposition Canvas."]
         );
 

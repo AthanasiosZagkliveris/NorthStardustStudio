@@ -20,7 +20,7 @@ const BASELINE = fileURLToPath(new URL("./card-bodies-baseline.json", import.met
 
 /** The parts CardBody draws: an editor that writes one of these tags draws a card's part by hand. */
 const PARTS = ["FieldRow", "BusinessField", "FieldBand", "OptionalNote", "Line", "EngagementBoxes", "EngagementBox", "BandSection", "EngagementBands"];
-const TAG = new RegExp("<(" + PARTS.join("|") + ")(?=[\\s/>])", "g");
+const TAG = new RegExp("<(" + PARTS.join("|") + ")(?=[\\s/>]|$)", "g");
 
 /** The files that are the parts themselves (their own markup), not cards. */
 const OWNERS = new Set(["engagement/EngagementCard.tsx"]);
