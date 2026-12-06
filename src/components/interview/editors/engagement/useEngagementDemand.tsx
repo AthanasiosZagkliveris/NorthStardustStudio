@@ -3,6 +3,7 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
 import type { ReactNode } from "react";
@@ -373,37 +374,35 @@ export function useEngagementDemand(earlier: Earlier) {
                         // Owner, 2026-11-20 18:35 UTC+2.)
                         madeByApp={source.fromAnswers === true || source.channelId !== "" || (source.channelIds?.length ?? 0) > 0}
                     >
-                        <SingleColumn>
-                            <EngagementBoxes>{[
-                                <EngagementBox
-                                    key="source"
-                                    // (A SIDE-LABEL ROW EACH, as the Delivery card's (owner, 2026-11-18 02:31: "there are fields with gaps"): the label in the one label
-                                    // column, its control beside it, so no row is left half empty however many figures a source has. A group's channels are listed
-                                    // in the box below, so it asks for none.)
-                                    bands={[
-                                        <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
-                                        (estimatedPicker || figures) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}</div>,
-                                        noteLine,
-                                        basis
-                                    ]}
-                                />,
-                                // (THE CHANNELS THAT BRING THEM, THIS SOURCE'S (owner, 2026-11-18 12:41: "Channels That Bring Them in their floated cards"; 18:01: "I do not want
-                                // the Channels that bring them as Tiles"): a list, one band a channel -- its name a link that opens it, its group beside it --, the bands'
-                                // lines running edge to edge.)
-                                <EngagementBox
-                                    key="channels"
-                                    title="Channels That Bring Them"
-                                    bands={sourceChannels.length > 0
-                                        ? sourceChannels.map(channel => (
-                                            <SourceNote key={channel.id}>
-                                                <TextLink className="business-engagement-link" onClick={() => openChannel(segment, channel.id)}>{channel.name.trim() || "Unnamed channel"}</TextLink>
-                                                {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
-                                            </SourceNote>
-                                        ))
-                                        : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]}
-                                />
-                            ]}</EngagementBoxes>
-                        </SingleColumn>
+                        <CardBody parts={[{ column: true, boxes: [
+                            {
+                                key: "source",
+                                // (A SIDE-LABEL ROW EACH, as the Delivery card's (owner, 2026-11-18 02:31: "there are fields with gaps"): the label in the one label
+                                // column, its control beside it, so no row is left half empty however many figures a source has. A group's channels are listed
+                                // in the box below, so it asks for none.)
+                                bands: [
+                                    <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
+                                    (estimatedPicker || figures) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}</div>,
+                                    noteLine,
+                                    basis
+                                ]
+                            },
+                            // (THE CHANNELS THAT BRING THEM, THIS SOURCE'S (owner, 2026-11-18 12:41: "Channels That Bring Them in their floated cards"; 18:01: "I do not want
+                            // the Channels that bring them as Tiles"): a list, one band a channel -- its name a link that opens it, its group beside it --, the bands'
+                            // lines running edge to edge.)
+                            {
+                                key: "channels",
+                                title: "Channels That Bring Them",
+                                bands: sourceChannels.length > 0
+                                    ? sourceChannels.map(channel => (
+                                        <SourceNote key={channel.id}>
+                                            <TextLink className="business-engagement-link" onClick={() => openChannel(segment, channel.id)}>{channel.name.trim() || "Unnamed channel"}</TextLink>
+                                            {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
+                                        </SourceNote>
+                                    ))
+                                    : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]
+                            }
+                        ] }]} />
                     </EngagementCard>
                 );
             }
