@@ -635,6 +635,12 @@ describe("the point a page tile scales from", () => {
         expect(scaleOrigin(box, { left: 0, right: 202, top: 0, bottom: 400 }, { row: 0, column: 1 }, 3, 2)).toBe("80% 0%");
     });
 
+    it("never scales from a point outside the tile, even where the tile stands outside its room (the Inventory tile jumped under the pointer)", () => {
+        // A 44px-tall tile 88px under the bottom of its room: the point stays on the tile's own edge.
+        const low = { left: 0, right: 300, top: 488, bottom: 532, width: 300, height: 44 };
+        expect(scaleOrigin(low, { left: 0, right: 1000, top: 0, bottom: 444 }, { row: 0, column: 0 }, 2, 1)).toBe("0% 100%");
+    });
+
 });
 
 describe("the stylesheet of the page tiles, the floating cards and the dialog ground", () => {
@@ -698,9 +704,9 @@ describe("the point a page tile scales from is set once while the pointer stays"
         fireEvent.focus(within(slot).getByRole("button", { name: "Operational" }));
         fireEvent.pointerMove(slot);
         expect(slot.style.transformOrigin).toBe(first);
-        // Once the pointer has left, the next stay is measured afresh.
+        // Once the pointer has left, the next stay is measured afresh (the tile now reaching above its card's top, so it grows downward).
         fireEvent.pointerLeave(slot);
-        slot.getBoundingClientRect = () => rectOf(0, 100, 100, 200);
+        slot.getBoundingClientRect = () => rectOf(0, -50, 100, 200);
         fireEvent.pointerEnter(slot);
         expect(slot.style.transformOrigin).not.toBe(first);
     });

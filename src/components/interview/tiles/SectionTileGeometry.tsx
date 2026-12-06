@@ -540,6 +540,9 @@ export function scaleOrigin(
             const most = grow > 0 ? Math.min(1, (near - low) / grow) : 1;
             const least = grow > 0 ? Math.max(0, 1 - (high - far) / grow) : 0;
             fraction = least > most ? (least + most) / 2 : Math.min(most, Math.max(least, fraction));
+            // (Never past its own edges: a tile that stands outside its room -- the Inventory tile under the cards, held to no card -- took a point 21 heights away
+            // and slid up and down under a resting pointer; owner, 2026-12-06: "The Inventory tile, on monitor, over hovering, is jumping?".)
+            fraction = Math.min(1, Math.max(0, fraction));
         }
         return Math.round(fraction * 1000) / 10 + "%";
     };
