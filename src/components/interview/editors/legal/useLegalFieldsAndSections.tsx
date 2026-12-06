@@ -1,5 +1,4 @@
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
-import Line from "../../tiles/Line.tsx";
 /**
  * THE FIELDS and the first two sections (Organization, Founders & Ownership).
  * One part of LegalEntityEditor (see LegalEntityEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -368,23 +367,23 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
     );
     const section0 = (
     subsection(0, (
-        <div className="legal-entity-org-body">
-        {/* ONE STYLE FOR EVERY CARD OF THE FOUNDATION (owner, 2026-11-09): the fields stand in bands, as the Positioning's questions do (`legal-entity-audience`):
-            the first band of each column untinted, then they alternate with the 6% tint (tile and card pattern, "One band pattern"). */}
-        <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience legal-entity-org-fields">
+        <CardBody className="legal-entity-org-body" parts={[
+        /* ONE STYLE FOR EVERY CARD OF THE FOUNDATION (owner, 2026-11-09): the fields stand in bands, as the Positioning's questions do (`legal-entity-audience`):
+            the first band of each column untinted, then they alternate with the 6% tint (tile and card pattern, "One band pattern"). */
+        { group: "legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience legal-entity-org-fields", parts: [
 
-            {/*
+            /*
                 Two columns on the card's two-column grid (design
                 Questions 2, 8.5): the left one is where the organization
                 is (its name, country, address); the right one is what it
                 is and does (its legal form, its stage, its activities). The
                 description stands below both, across the dialog.
-            */}
+            */
 
-            {/* ---- Information ---- */}
-            <div className="legal-entity-field">
+            // ---- Information ----
+            { group: "legal-entity-field", parts: [
 
-                <FieldBand className="legal-entity-org-name">
+                { band: [{ shared: <>
                 {labelled(
                     "Organisation Name",
                     textControl(
@@ -394,9 +393,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                         "The legal name of the organisation"
                     )
                 )}
-                </FieldBand>
+                </> }], key: "legal-entity-org-name", className: "legal-entity-org-name" },
 
-                <FieldBand tint className="legal-entity-org-country">
+                { band: [{ shared: <>
                 {/* The country first: it decides the registry, the tax, the
                     legal forms and the classification of the activities. */}
                 {labelled(
@@ -470,9 +469,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     true
                 )}
                 </FrozenUntil>
-                </FieldBand>
+                </> }], key: "legal-entity-org-country", className: "legal-entity-org-country", tint: true },
 
-                <FieldBand className="legal-entity-org-address">
+                { band: [{ shared: <>
                 <FrozenUntil answered={placeChosen} hint={placeHint}>
 
                 {/* THE WHOLE ADDRESS, ONE BOX: free text, as many lines as it
@@ -493,13 +492,13 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     false
                 )}
                 </FrozenUntil>
-                </FieldBand>
-            </div>
+                </> }], key: "legal-entity-org-address", className: "legal-entity-org-address" },
+            ] },
 
-            {/* ---- Questions ---- */}
-            <div className="legal-entity-field legal-entity-questions">
+            // ---- Questions ----
+            { group: "legal-entity-field legal-entity-questions", parts: [
 
-                <FieldBand className="legal-entity-org-form">
+                { band: [{ shared: <>
                 {/* What it is legally: the Legal Form (its note, and its
                     name when Other), frozen until a country is
                     chosen. The picker takes the column's width. */}
@@ -546,12 +545,12 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     )}
                 </FrozenUntil>
                 </div>
-                </FieldBand>
+                </> }], key: "legal-entity-org-form", className: "legal-entity-org-form" },
 
-                {/* The two dates of the opening, side by side: when the organization was registered (its own date, whether or not a registration number is given), and the day the business opens. */}
-                <div className="legal-entity-org-dates">
-                {registrationDateShown && (
-                <FieldBand tint className="legal-entity-org-registration">
+                /* The two dates of the opening, side by side: when the organization was registered (its own date, whether or not a registration number is given), and the day the business opens. */
+                { group: "legal-entity-org-dates", parts: [
+                registrationDateShown && (
+                { band: [{ shared: <>
                     {labelled(
                         "Registration Date",
                         <DateCellInput
@@ -566,9 +565,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                         undefined,
                         INFO.registrationDate
                     )}
-                </FieldBand>
-                )}
-                <FieldBand className="legal-entity-org-opening">
+                </> }], key: "legal-entity-org-registration", className: "legal-entity-org-registration", tint: true }
+                ),
+                { band: [{ shared: <>
                 {labelled(
                     "Opening Date",
                     <DateCellInput ariaLabel="Opening Date" value={openingDate} onChange={(iso) => onChangeOpeningDate?.(iso)} />,
@@ -576,16 +575,16 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     undefined,
                     INFO.openingDate
                 )}
-                </FieldBand>
-                </div>
+                </> }], key: "legal-entity-org-opening", className: "legal-entity-org-opening" },
+                ] },
 
-                {/* What cannot be: a registered company whose date has not come, and a company formed after the day the business opens. */}
-                {formationIssues(registrationDateShown ? entity.formation : { date: "" }, openingDate).map(issue => (
+                /* What cannot be: a registered company whose date has not come, and a company formed after the day the business opens. */
+                { shared: <>{formationIssues(registrationDateShown ? entity.formation : { date: "" }, openingDate).map(issue => (
                     <p key={issue} className="legal-entity-note-line settings-alarm" role="alert">{issue}</p>
-                ))}
+                ))}</> },
 
-                {/* Remounted when the country changes: a change of country empties every activity. */}
-                <FieldBand tint className="legal-entity-org-activities">
+                /* Remounted when the country changes: a change of country empties every activity. */
+                { band: [{ shared: <>
                 {/* Frozen until a country is chosen: the classification the cascade follows is the country's. */}
                 <FrozenUntil answered={countryChosen} hint={waitingHint("country")}>
                 {labelled(
@@ -615,12 +614,12 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     ["Work that a professional body registers or licenses, such as an accountant, a solicitor, an architect, a financial adviser or a health professional.", "Your activity code answers it where you give one."]
                 )}
                 </FrozenUntil>
-                </FieldBand>
+                </> }], key: "legal-entity-org-activities", className: "legal-entity-org-activities", tint: true },
 
 
-            </div>
+            ] },
 
-            {entity.organisation.country.trim().length > 0 && !profiled && (
+            { shared: <>{entity.organisation.country.trim().length > 0 && !profiled && (
                 <p className="legal-entity-note-line legal-entity-field-wide">
                     This app holds no tax detail for the country you chose, and
                     offers its four general legal forms, so the questions below
@@ -628,14 +627,14 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     require something different, so check with someone who knows
                     it.
                 </p>
-            )}
+            )}</> },
 
-        </div>
+        ] },
 
-        {/* Below both columns, across the dialog: a divider line, then the Description over the whole width. */}
-        <Line className="legal-entity-org-rule" />
+        /* Below both columns, across the dialog: a divider line, then the Description over the whole width. */
+        { line: true, className: "legal-entity-org-rule" },
 
-        <FieldBand className="legal-entity-org-description">
+        { band: [{ shared: <>
         {/* The shared optional note: its tick box and the word, the box opening on ticking (as every card's Notes do). */}
         <OptionalNote
             label="Notes"
@@ -646,9 +645,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
             value={description ?? entity.organisation.mainActivity}
             onChange={(next) => onDescriptionChange ? onDescriptionChange(next) : updateOrganisation({ mainActivity: next })}
         />
-        </FieldBand>
+        </> }], key: "legal-entity-org-description", className: "legal-entity-org-description" },
 
-        </div>
+        ]} />
     ))
     );
     const section1 = (
