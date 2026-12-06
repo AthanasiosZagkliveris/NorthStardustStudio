@@ -18,6 +18,7 @@ function StageViewFromLink({ prefix, onStages }: { prefix: string; onStages: () 
     return null;
 }
 import CardShell from "../../cards/CardShell.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -29,8 +30,7 @@ import { TABLE_SIZES } from "../../tiles/CapabilityOverview.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER, BUSINESS_RELATIONSHIP_TYPES, relationshipTypeLabel, BusinessChannelValue, BusinessCustomerSegmentValue, channelCategoryHelp, channelCategoryHidden, businessProfileOfferings, businessRelationshipInteractions, createBusinessChannel, segmentHue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessEmpty, BusinessNote, BusinessRemove, BusinessStep, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import FieldRow from "../../fields/FieldRow.tsx";
-import { SingleColumn } from "../foundation/shared.tsx";
-import { EngagementBox, EngagementBoxes, EngagementCard } from "./EngagementCard.tsx";
+import { EngagementCard } from "./EngagementCard.tsx";
 import { autoRelationshipTypes, channelKey, journeySuggestions, startGoals, suggestionCovered, type ChannelSuggestion } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BUSINESS_JOURNEY_STAGES } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
@@ -668,18 +668,16 @@ export function useEngagementRelationships(earlier: Earlier) {
                     {/* EACH RELATIONSHIP TYPE A BOX (owner, 2026-11-12 23:16: "Rearrange the colour tints ... to see the x button is not possible"): its name, its "i" and its
                         x on the box's title band, as a Customer Source's on the Demand card; then a band for its Purpose and a band for each stage, its Goals in one row
                         and its Approach under them, the tints alternating. The double rule stands between one type and the next. */}
-                    <SingleColumn>
-                        <EngagementBoxes>{kept.types.filter(typeId => !typeOnly || typeId === typeOnly).map(typeId => {
+                    <CardBody parts={[{ column: true, boxes: kept.types.filter(typeId => !typeOnly || typeId === typeOnly).map(typeId => {
                             const type = typeOf(segment.id, offeringId, typeId);
                             const label = relationshipTypeLabel(typeId) ?? "Relationship Type";
-                            return (
-                                <EngagementBox
-                                    key={typeId}
-                                    title={ownCard ? undefined : label}
-                                    info={SECTIONS.relationships.types}
+                            return {
+                                    key: typeId,
+                                    title: ownCard ? undefined : label,
+                                    info: SECTIONS.relationships.types,
                                     // (Its x while the Offering has another type: an Offering keeps at least one; owner, 2026-11-13 00:29. On its own card, the head's.)
-                                    extra={ownCard ? undefined : removeType(typeId)}
-                                    bands={[
+                                    extra: ownCard ? undefined : removeType(typeId),
+                                    bands: [
                                         <FieldRow key="purpose" pair label="Purpose" info={SECTIONS.relationships.purpose}>
                                             {/* (THE DRAFTS, WRITTEN IN BY THEMSELVES (2.14; owner, 2026-11-18 00:46 and 2026-11-20 18:35 UTC+2): the Purpose from the type and the Offering's
                                                 answers while it is empty or still the app's, and each Approach from its stage's channels (below); the details go in the Notes.) */}
@@ -752,11 +750,9 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                 </div>
                                             );
                                         })
-                                    ]}
-                                />
-                            );
-                        })}</EngagementBoxes>
-                    </SingleColumn>
+                                    ]
+                            };
+                        }) }]} />
                 </EngagementCard>
             );
         }
