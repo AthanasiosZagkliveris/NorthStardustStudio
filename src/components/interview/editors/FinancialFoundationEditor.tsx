@@ -1,4 +1,5 @@
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import CardBody from "../cards/CardBody.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import { numberStep } from "./BusinessEngagementModel.ts";
@@ -18,8 +19,6 @@ import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import CardShell from "../cards/CardShell.tsx";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
-import { SingleColumn } from "./foundation/shared.tsx";
-import { EngagementBox, EngagementBoxes } from "./engagement/EngagementCard.tsx";
 import SectionTiles, { DialogHeading, stackedFace, type FaceRow, type SectionTile } from "../tiles/SectionTiles.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
 import { summaryText } from "../cards/cardSummary.ts";
@@ -369,6 +368,7 @@ export default function FinancialFoundationEditor({
                     open
                     disabled={disabled}
                 >
+                    <CardBody parts={[{ shared: (
                     <FigureTiles tiles={[
                                         { label: "Price", value: row.price === null ? "\u2014" : format(row.price) },
                                         { label: "Direct cost", value: format(row.direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] },
@@ -396,6 +396,7 @@ export default function FinancialFoundationEditor({
                                             info: ["The price less the full cost, as a share of the price. A sale with a margin below nothing and a contribution above it still helps cover the running costs; the full cost is for planning and long-run pricing."]
                                         }
                                     ]} />
+                    ) }]} />
                 </BusinessCard>
             </div>
         );
@@ -857,9 +858,8 @@ export default function FinancialFoundationEditor({
 
                 {/* (A FUNDING SOURCE'S CARD, floating from its tile (owner, 2026-11-18 12:41: "make the Funding Sources into tiles"): three boxes of the shared bands,
                     as a Customer Engagement card -- the source and its amount, when it arrives (or a loan's terms), and what it is for.) */}
-                <SingleColumn>
-                    <EngagementBoxes>{[
-                        <EngagementBox key="source" title="Source & Amount" bands={[
+                <CardBody parts={[{ column: true, boxes: [
+                        { key: "source", title: "Source & Amount", bands: [
                                         <div className="business-capability-row">
                                             {picker("Funding Type", what + " type", types, source.type,
                                                 (next) => changeSource(source.id, { type: next }), "Select a type", undefined, typeHeadings)}
@@ -886,8 +886,8 @@ export default function FinancialFoundationEditor({
                                         </div>
                         ,
                             standingLine(source)
-                        ]} />,
-                        <EngagementBox key="when" title={nature === "debt" ? "Loan Terms" : "When It Arrives"} bands={[
+                        ] },
+                        { key: "when", title: nature === "debt" ? "Loan Terms" : "When It Arrives", bands: [
                             nature === "debt" ? loanTermFields(source, what) : scheduleFields(source, what),
                             nature === "equity" && textInput(
                     "Ownership / Equity (%)", what + " equity", source.equity,
@@ -896,8 +896,8 @@ export default function FinancialFoundationEditor({
                     NUMBER_LIMITS.percent
                 ),
                             nature === "debt" && loanSummary(source)
-                        ]} />,
-                        <EngagementBox key="for" title="What It Is For" bands={[
+                        ] },
+                        { key: "for", title: "What It Is For", bands: [
                                         <OptionalNote
                                             label="Purpose"
                                             ariaLabel={what + " purpose"}
@@ -931,9 +931,8 @@ export default function FinancialFoundationEditor({
                                                 )}
                                         </BusinessField>
                         
-                        ]} />
-                    ]}</EngagementBoxes>
-                </SingleColumn>
+                        ] }
+                    ] }]} />
 
             </BusinessCard>
         );
@@ -950,11 +949,7 @@ export default function FinancialFoundationEditor({
     function founderCapitalCard() {
         return (
             <BusinessCard key="founders-capital" kind="Source" anchor="founders-capital" number={1} name="Founders' Capital" open disabled={disabled}>
-                <SingleColumn>
-                    <EngagementBoxes>{[
-                        <EngagementBox key="capital" title="Each Founder" bands={founderCapitalBands()} />
-                    ]}</EngagementBoxes>
-                </SingleColumn>
+                <CardBody parts={[{ column: true, boxes: [{ key: "capital", title: "Each Founder", bands: founderCapitalBands() }] }]} />
             </BusinessCard>
         );
     }

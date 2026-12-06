@@ -1,9 +1,11 @@
-import { Fragment, ReactNode } from "react";
+import { ComponentProps, Fragment, ReactNode } from "react";
 
 import FieldRow, { FieldHead } from "../fields/FieldRow.tsx";
 import type { InfoPoint } from "../fields/InfoNote.tsx";
 import FieldBand from "../tiles/FieldBand.tsx";
 import Line from "../tiles/Line.tsx";
+import { EngagementBox, EngagementBoxes } from "../editors/engagement/EngagementCard.tsx";
+import { SingleColumn } from "../editors/foundation/shared.tsx";
 import { BusinessField, OptionalNote } from "./BusinessCardFields.tsx";
 
 /**
@@ -58,12 +60,21 @@ export interface CardGroup {
     parts: readonly CardPart[];
 }
 
+/**
+ * The card's boxes, drawn by `EngagementBoxes` and `EngagementBox` (a Customer Engagement card, a Funding Source's): each box its title band, then a band per
+ * question, a line between two boxes; `column` stands them in the one column of bands (`SingleColumn`).
+ */
+export interface CardBoxes {
+    boxes: readonly (ComponentProps<typeof EngagementBox> & { key: string })[];
+    column?: boolean;
+}
+
 /** A part a shared component draws whole (a Responsible field, an optional field, a source note): put in its place in the order. */
 export interface CardShared {
     shared: ReactNode;
 }
 
-export type CardPart = CardField | CardNote | CardLine | CardGroup | CardShared | null | false | undefined;
+export type CardPart = CardField | CardNote | CardLine | CardGroup | CardBoxes | CardShared | null | false | undefined;
 
 function drawn(part: CardPart, at: number): ReactNode {
     if (!part) {
@@ -97,6 +108,10 @@ function drawn(part: CardPart, at: number): ReactNode {
     }
     if ("line" in part) {
         return <Line key={"line-" + at} double={part.double} />;
+    }
+    if ("boxes" in part) {
+        const boxes = <EngagementBoxes>{part.boxes.map(({ key, ...box }) => <EngagementBox key={key} {...box} />)}</EngagementBoxes>;
+        return part.column ? <SingleColumn key={"boxes-" + at}>{boxes}</SingleColumn> : <Fragment key={"boxes-" + at}>{boxes}</Fragment>;
     }
     if ("group" in part) {
         return <div key={"group-" + at} className={part.group}>{part.parts.map(drawn)}</div>;
