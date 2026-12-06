@@ -386,9 +386,15 @@ export async function workbookBand(page, ctx) {
 /** One title band height on every card of the Handbook (the Landing's) and the Workbook ("One bands size on the workbook." "and handbook", 2026-12-03). */
 export async function bandHeights(page, ctx) {
     const found = [];
-    for (const [where, open] of [["Handbook", ctx.base + "/"], ["Workbook", ctx.base + "/workbook"]]) {
+    for (const [where, open] of [["Workbook", ctx.base + "/workbook"], ["Handbook", ctx.base + "/"]]) {
         await page.goto(open);
         await page.waitForTimeout(1500);
+        // (The Handbook is the Landing's: it opens from its button, not from an address.)
+        if (where === "Handbook" && !(await page.getByRole("button", { name: /^Handbook/ }).first().click({ timeout: 3000 }).then(() => true, () => false))) {
+            found.push({ page: where, rule: "the Workbook's and Handbook's title bands are one height", detail: "no Handbook button on the Landing to open it" });
+            continue;
+        }
+        await page.waitForTimeout(900);
         const heights = {};
         const dots = await page.locator(".workbook .bullet-rail-dot").count();
         for (let at = 0; at < dots; at += 1) {
@@ -801,7 +807,14 @@ export async function layerHover(page) {
             await page.waitForTimeout(80);
             const read = () => element.evaluate((node, { property, on }) => getComputedStyle(on === "parent" ? node.parentElement : node)[property], reaction);
             const rest = await read();
-            const box = await element.evaluate(node => { const rect = node.getBoundingClientRect(); return { x: rect.left + Math.min(rect.width / 2, 20), y: rect.top + rect.height / 2 }; });
+            // (Pointed at a spot the element itself takes: a card tile's list lies over its middle, and the list is not the tile.)
+            const box = await element.evaluate(node => {
+                const rect = node.getBoundingClientRect();
+                const spots = [[Math.min(rect.width / 2, 20), rect.height / 2], [Math.min(rect.width / 2, 20), Math.min(rect.height / 2, 16)], [rect.width / 2, Math.min(rect.height / 2, 8)], [rect.width - Math.min(rect.width / 2, 12), rect.height - Math.min(rect.height / 2, 8)]];
+                const inside = ([x, y]) => { const hit = document.elementFromPoint(rect.left + x, rect.top + y); return hit && (node === hit || node.contains(hit) || hit.contains(node)); };
+                const [x, y] = spots.find(inside) ?? spots[0];
+                return { x: rect.left + x, y: rect.top + y };
+            });
             await page.mouse.move(box.x, box.y);
             await page.waitForTimeout(450);
             const hovered = await read();

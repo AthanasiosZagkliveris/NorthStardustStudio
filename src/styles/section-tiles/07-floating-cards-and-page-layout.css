@@ -2970,6 +2970,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         margin-block: calc(var(--phone-chapter-title, var(--font-h3)) * 0.78 - var(--press-area, 44px) / 2 - 4px);
 
+        /* (The row the press area's height with or without the arrow, the name on its middle line: a lone Segment's row was the words' own line, its name 1px
+           under the header (the layout check's "first row 12px under the title's rule", 2026-12-06). On the row, not the title: a title taller than a line and a
+           half steps its words down, fitHeading.) */
+        display: grid;
+        align-content: center;
+        min-height: var(--press-area, 44px);
+
     }
 
     }

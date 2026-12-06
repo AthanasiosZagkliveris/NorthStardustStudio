@@ -191,10 +191,6 @@
 
     width: 100%;
 
-    /* (One row's height with or without the Segments' arrow (its --label-arrow-hit): a lone Segment's name stood 1px under the title's rule, its row the words' height, where two
-       Segments stand theirs on the arrow's middle line -- the layout check's "first row 12px under the title's rule", 2026-12-06.) */
-    min-height: max(var(--press-area), 1em);
-
 }
 
 .business-foundation-frame-name {

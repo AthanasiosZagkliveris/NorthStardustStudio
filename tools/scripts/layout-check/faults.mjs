@@ -171,16 +171,16 @@ export const FAULTS = [
     { rules: ["colour-card"], size: "laptop", pages: BRAND, js: "if (!window.proveEscape) { window.proveEscape = true; addEventListener('keydown', event => { if (event.key === 'Escape' && document.querySelector('.date-cell-popup')) event.stopImmediatePropagation(); }, true); }" },
     // ---- The places outside the System pages. ----
     { rules: ["landing-name"], size: "phone", css: ".organization-name { width: 2000px !important; max-width: none !important; flex: none !important; }" },
-    { rules: ["landing-phone-buttons"], size: "phone", js: force(".landing button.strategy-add-button", { width: "64px", "min-width": "64px", "max-width": "none", flex: "none" }) },
+    { rules: ["landing-phone-buttons"], size: "phone", js: force(".landing button.strategy-add-button:not(header *)", { width: "64px", "min-width": "64px", "max-width": "none", flex: "none" }) },
     { rules: ["capability-arrows"], size: "window-1870x1000", css: ".bullet-rail-head > .page-arrow { transform: translateY(32px) !important; }" },
     { rules: ["systems-centred"], size: "laptop", css: ".capability-systems-frame { border: 1px solid rgb(255, 0, 0) !important; }" },
     { rules: ["systems-fill"], size: "laptop", css: ".capability-systems-frame .section-tile { height: 100px !important; }" },
     { rules: ["system-symbol"], size: "laptop", css: ".section-tile-title-mark { width: 10px !important; }" },
     { rules: ["workbook-back"], size: "laptop", js: force(".workspace-footer .back-link", { "margin-left": "32px" }) },
     { rules: ["workbook-top-band"], size: "laptop", css: ".workbook-panel *, .workbook-panel::before, .workbook-panel::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; } .workbook-panel { box-shadow: none !important; background-image: none !important; }" },
-    { rules: ["band-heights"], size: "laptop", js: "const head = document.querySelector('.workbook-panel > .workbook-head'); if (head) head.style.setProperty('padding-bottom', head.textContent.length % 2 ? '24px' : '0px', 'important');" },
+    { rules: ["band-heights"], size: "laptop", js: "const head = document.querySelector('.workbook-panel > .workbook-head'); if (head) for (const name of ['height', 'min-height']) head.style.setProperty(name, head.textContent.length % 2 ? '80px' : '56px', 'important');" },
     { rules: ["settings-level"], size: "laptop", css: ".settings-page > .review-title { padding-top: 24px !important; }" },
-    { rules: ["settings-stages"], size: "phone", js: force(".settings-stages-table tbody td[data-label]:nth-of-type(2)", { "padding-left": "32px" }) },
+    { rules: ["settings-stages"], size: "phone", js: force(".settings-stages-table tbody td[data-label]:nth-of-type(2)", { "grid-template-columns": "minmax(0, 1fr) 136px" }) },
     { rules: ["settings-section-band"], size: "phone", css: ".settings-page .settings-section .review-group-title { background-color: transparent !important; }" },
     { rules: ["settings-asset-band"], size: "phone", css: ".settings-assets-table tr.settings-assets-category, .settings-assets-table tr.settings-assets-category th { background-color: transparent !important; }" },
     { rules: ["phone-only-control"], size: "laptop", css: ".settings-page .settings-top-back { display: inline-flex !important; visibility: visible !important; }" },
@@ -189,6 +189,6 @@ export const FAULTS = [
     { rules: ["settings-order"], size: "laptop", js: "const sheet = document.querySelector('.settings-page'); const first = sheet?.querySelector('.settings-section'); if (first && !sheet.dataset.prove) { sheet.dataset.prove = ''; sheet.append(first); }" },
     { rules: ["settings-no-table-reset"], size: "phone", js: "const head = document.querySelector('.settings-page thead th'); if (head && !head.querySelector('[data-prove]')) head.insertAdjacentHTML('beforeend', '<button data-prove aria-label=\"Reset the table\">Reset</button>');" },
     { rules: ["settings-row-reset-gap"], size: "phone", css: ".settings-page button[aria-label^=\"Reset \"] { margin-left: 24px !important; }" },
-    { rules: ["settings-one-set-of-columns"], size: "laptop", js: force(".settings-page table:first-of-type", { "table-layout": "auto" }) + force(".settings-page table:first-of-type tr > :first-child", { width: "40%" }) },
+    { rules: ["settings-one-set-of-columns"], size: "laptop", js: force(".settings-page .settings-stages-table col:first-child, .settings-page .settings-stages-table tr > :first-child", { width: "480px" }) },
     { rules: ["settings-cell-12-in"], size: "laptop", css: ".settings-page td { padding-left: 28px !important; }" }
 ];
