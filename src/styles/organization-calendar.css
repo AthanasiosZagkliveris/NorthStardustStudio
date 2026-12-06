@@ -1256,11 +1256,29 @@
 
 }
 
+/* (A screen with no pointer to hover with -- a phone, a tablet -- shows the date's Add Note at rest: shown only under the pointer, a finger never found it.) */
+@media (hover: none){
+
+    .org-calendar-task-add{
+
+        opacity:1;
+
+    }
+
+}
+
 .org-calendar-expand{
 
     margin-left:12px;
 
     font-weight:400;
+
+}
+
+/* The day's own "+ Add note", under what the day holds (as the Notes panel's). */
+.org-calendar-day-add{
+
+    margin-top:var(--gap-12);
 
 }
 
@@ -1380,19 +1398,9 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 .org-calendar-funnel-row{
 
     flex-wrap:nowrap;
-    justify-content:space-between;
+    justify-content:flex-end;
 
     gap:var(--gap-12);
-
-}
-
-.org-calendar-funnel-summary{
-
-    min-width:0;
-
-    font-size:var(--font-small);
-
-    color:var(--text-subtle);
 
 }
 
@@ -1538,6 +1546,21 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         column-gap: var(--gap-12);
         /* (The month row 12px under the head's rule, the app's gap (AI 9 s4); it stood 20px; owner, 2026-12-06, "Gaps on the calendar".) */
         padding-top: var(--gap-12);
+        /* (The days on the page's 16px gutter, the Back's and the funnel's edges; they stood 20px in.) */
+        padding-inline: var(--gap-16);
+
+    }
+
+        /* (12px from the month row to the day names, a field gap; the day names a label's 6px over the days. They stood 0 and 4px apart.) */
+        .org-calendar-content-main > .org-calendar-month-nav.org-calendar-month-nav {
+
+        margin-bottom: var(--gap-12);
+
+    }
+
+        .org-calendar-content-main > .org-calendar-weekday-row {
+
+        margin-bottom: var(--gap-6);
 
     }
 
@@ -1556,12 +1579,6 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         grid-row: 1;
 
         margin: 0;
-
-    }
-
-        .org-calendar-content-main .org-calendar-funnel-summary {
-
-        display: none;
 
     }
 

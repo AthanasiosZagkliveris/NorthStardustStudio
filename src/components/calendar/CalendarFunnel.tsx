@@ -99,8 +99,6 @@ export default function CalendarFunnel({
     const sourcesShown = calendars ? calendars.shown : includes;
     const onSources = calendars ? calendars.onChange : onIncludes;
     const sourcesName = calendars ? "Calendars" : "Include";
-    const count = (shown: ReadonlySet<string>, all: readonly { id: string; label: string }[]) =>
-        all.every(option => shown.has(option.id)) ? "All" : shown.size === 1 ? all.find(option => shown.has(option.id))?.label ?? "" : shown.size + " of " + all.length;
 
     function save() {
         const made = newCustomPeriod(name, from, to);
@@ -133,11 +131,8 @@ export default function CalendarFunnel({
     return (
         <div className="org-calendar-funnel" ref={box}>
 
-            {/* (What it shows now, in words, and the one funnel.) */}
+            {/* (The one funnel; no summary line beside it, owner 2026-12-06.) */}
             <div className="org-calendar-funnel-row">
-                <span className="org-calendar-funnel-summary">
-                    {(chosen?.label ?? "Month") + " · Dates: " + count(kinds, CARD_DATE_KINDS) + " · " + sourcesName + ": " + count(sourcesShown, sources) + " · " + (dateFormat === "EU" ? "DD/MM" : "MM/DD")}
-                </span>
                 <FunnelButton
                     aria-label="Choose what the Calendar shows"
                     aria-expanded={open}
