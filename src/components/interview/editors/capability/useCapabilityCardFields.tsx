@@ -1,4 +1,3 @@
-import Line from "../../tiles/Line.tsx";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
@@ -16,7 +15,7 @@ import FoldList from "../../fields/FoldList.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { Fragment, ReactNode, useState } from "react";
 import { BUSINESS_COST_FREQUENCIES, BUSINESS_EXTRA_STATUS_IDS, PREMISES_GROUP_ID, BUSINESS_RESOURCE_STATUSES, resourceStatusIds, isSpaceOnlyGroup, buyCostOf, BUSINESS_PAYMENT_PLANS, type BusinessPaymentPlan, type BusinessPaymentLine, instalmentLines, paymentPlanLines, paymentPlanTotal, BUSINESS_EXTRAS, type BusinessExtraKey, type BusinessExtrasValue, servicesOfAsset, billingOf, costWithOption, optionFrequenciesOf, noteHint, slotExtraKeys, frequencyIdsOf, unitsOf, normalCostOf, isPurchaseGroup, isCostingStatus, businessQuantityText, isPartnered, BusinessCapabilityValue, BusinessStatusRow, BusinessCostValue, BusinessResourceSlotValue, businessFoundationSegments, todayIsoDate, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, BusinessField, OptionalField, OptionalNote, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessCard, OptionalField, BusinessRemove, BusinessText, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
@@ -27,7 +26,7 @@ import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
-import { BandSection, CardBody } from "../engagement/EngagementCard.tsx";
+import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
@@ -125,7 +124,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                     {quantityField?.field}
 
-                    <BusinessField label={labelWithCurrency("Price", organisationCurrency)}>
+                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", control: <>
                         {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
                         <NumberCell
                             
@@ -136,10 +135,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 ...cost, price: limitedNumberText(event.target.value, cost.price, NUMBER_LIMITS.money)
                             })}
                         />
-                    </BusinessField>
+                    </> }]} />
 
                     {!(soleFrequency && soleFrequency.id === "one-time") && (
-                        <BusinessField label="Frequency" className="business-capability-cost-frequency">
+                        <CardBody parts={[{ field: "Frequency", className: "business-capability-cost-frequency", by: "business", control: <>
                             {(() => {
                                 const picker = soleFrequency
                                     ? <span className="business-capability-static-value" title={soleFrequency.label}>{soleFrequency.label}</span>
@@ -165,7 +164,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                     ? <div className="business-capability-frequency-unit">{picker}{unitControl}</div>
                                     : picker;
                             })()}
-                        </BusinessField>
+                        </> }]} />
                     )}
 
                 </div>
@@ -306,10 +305,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         return (
             <>
 
-                <BusinessField
-                    label="Payment Plan"
-                    inline
-                    tick={{
+                <CardBody parts={[{ field: "Payment Plan", inline: true, tick: {
                         on: plan.on,
                         // (A plan has dates to fall between: the card is given a Start and an End date -- today -- where it has none.)
                         onChange: (on) => {
@@ -319,8 +315,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         },
                         disabled,
                         ariaLabel: what + " payment plan"
-                    }}
-                >
+                    }, by: "business", control: <>
                     {plan.on && (
                         <div className="business-capability-plan-type">
                             {/* INSTALMENTS: how many (two digits, 1 to 99) stands beside the type; a number makes that many rows, and a new number makes them again. */}
@@ -359,7 +354,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         </div>
                     )}
-                </BusinessField>
+                </> }]} />
 
                 {/* DEPOSIT & BALANCE: two rows, each an amount, a percent and a date; the balance is what the deposit leaves. */}
                 {plan.on && plan.type === "deposit-balance" && plan.lines.slice(0, 2).map((line, at) => valueRow(line, what + " " + (at === 0 ? "deposit" : "balance"), "", at === 0 ? "deposit" : "balance"))}
@@ -490,11 +485,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
             />
         );
 
-        return (
-            <>
+        return [
 
-                <BandSection name="type">
-                <BusinessField label="Status" info={options.map(status => ({ title: status.label, text: status.explanation }))} inline={false} side>
+                { section: "type", parts: [{ shared: <>
+                <CardBody parts={[{ field: "Status", info: options.map(status => ({ title: status.label, text: status.explanation })), inline: false, side: true, by: "business", control: <>
                     {/* The picker, and beside it the "+" that adds another status row (the Team's place for its "+"). */}
                     <div className="business-capability-performers">
                         <div className="business-capability-performer">
@@ -507,14 +501,14 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         </div>
                     </div>
-                </BusinessField>
-                </BandSection>
+                </> }]} />
+                </> }] },
 
-                {/* WHAT A STATUS BRINGS, A SECTION OF ITS OWN (owner, 2026-11-19 16:52 UTC+2, 3.2: "whenever the Status is Activity or Partner & Supplier, the next
+                /* WHAT A STATUS BRINGS, A SECTION OF ITS OWN (owner, 2026-11-19 16:52 UTC+2, 3.2: "whenever the Status is Activity or Partner & Supplier, the next
                     auto-generated fields should have a different colour-tinted section"): the rows a Status opens -- a Rent's landlord, a Partner's or Supplier's
                     Category, Group and Name, an Activity and its category, and the further Status rows the "+" adds -- stand in one band of their own, under the
-                    Status, its tint the next one (BandSection "status", EngagementBands). A Status that opens nothing draws no band. */}
-                <BandSection name="status">
+                    Status, its tint the next one (BandSection "status", EngagementBands). A Status that opens nothing draws no band. */
+                { section: "status", parts: [{ shared: <>
                 {/* A space's or vehicle's Rent: the supplier of the one group (the place's landlords and lessors), whose card holds the rent or lease and its extras;
                     the link symbol beside the name opens it. */}
                 {slot.status === "rent" && rentRow(
@@ -544,7 +538,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     });
                     return (
                         <Fragment key={row.id}>
-                            <BusinessField label="Status" side>
+                            <CardBody parts={[{ field: "Status", side: true, by: "business", control: <>
                                 <div className="business-capability-performers">
                                     <div className="business-capability-performer">
                                         <OptionPicker
@@ -564,7 +558,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                         />
                                     </div>
                                 </div>
-                            </BusinessField>
+                            </> }]} />
                             {row.status === "partners-suppliers" && supplierRows(
                                 rowLabel, scope, row.id, slot.id, row.providerId, slot.offeringIds,
                                 (base, providerId) => patchRow(base, { providerId })
@@ -577,8 +571,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     );
                 })}
 
-                </BandSection>
-                <BandSection name="costs">
+                </> }] },
+                { section: "costs", parts: [{ shared: <>
                 {isCostingStatus(slot.status) && costOptionRows(what, scope, groupId, slot.costOption, (option) => onSlot({ costOption: option, cost: withDefaultRate(costWithOption(slot.cost, scope, groupId, option), scope, groupId, option) }), channelMade(scope, slot.id))}
 
                 {isCostingStatus(slot.status) && costFields(
@@ -593,10 +587,9 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 )}
 
                 {isCostingStatus(slot.status) && slot.cost.frequency === "per-project" && paymentPlanFields(what, slot.startDate, slot.endDate, slot.paymentPlan, (next, dates) => onSlot({ paymentPlan: next, ...dates }), planTotalOf(slot.cost.price, slot.quantity))}
-                </BandSection>
+                </> }] },
 
-            </>
-        );
+        ] as CardPart[];
 
     }
     /* ---------- 2. Deposit ---------- */
@@ -631,11 +624,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /** A warranty (information only, it locks nothing): its tick, and when it ticked, the day it lasts until in a Calendar beside it. Optional. */
     function warrantyField(what: string, on: boolean, until: string, onNext: (patch: Partial<BusinessResourceSlotValue>) => void, from = "") {
         return (
-            <BusinessField
-                label="Warranty"
-                inline
-                tick={{ on, onChange: (next) => onNext(next ? { warranty: true } : { warranty: false, warrantyUntil: "" }), disabled, ariaLabel: what + " warranty" }}
-            >
+            <CardBody parts={[{ field: "Warranty", inline: true, tick: { on, onChange: (next) => onNext(next ? { warranty: true } : { warranty: false, warrantyUntil: "" }), disabled, ariaLabel: what + " warranty" }, by: "business", control: <>
                 {on && (
                     <DateCellInput
                         ariaLabel={what + " warranty until"}
@@ -645,7 +634,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         onChange={(next) => onNext({ warrantyUntil: next })}
                     />
                 )}
-            </BusinessField>
+            </> }]} />
         );
     }
     function rateOverrideField(what: string, value: string, onNext: (next: string) => void, defaultRate = "") {
@@ -665,7 +654,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     /** A contract's own rate, in place of the default one (a percent). Optional. */
     function amortisationField(what: string, value: string, onNext: (next: string) => void) {
         return (
-            <BusinessField label="Amortisation period" side>
+            <CardBody parts={[{ field: "Amortisation period", side: true, by: "business", control: <>
                 <NumberCell kind="int"
                     className="business-capability-years"
                     aria-label={what + " amortisation period in years"}
@@ -674,7 +663,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     value={value}
                     onChange={(event) => onNext(event.target.value.replace(/\D/g, "").slice(0, 3))}
                 />
-            </BusinessField>
+            </> }]} />
         );
     }
     /* ---------- 2. Extras ---------- */
@@ -761,15 +750,11 @@ export function useCapabilityCardFields(earlier: Earlier) {
     ) {
         // (OFFERINGS, A SECTION WITH ITS TITLE (owner, 2026-11-19 00:16 and 01:08 UTC+2, the Profile's DESCRIPTION band; again 16:52, 3.4: "I said to make the Offerings a
         // section Title"): the section stands straight in the card's body, where the bands read it; inside the field it was never seen, so no title band showed.)
-        return (
-            <BandSection name="offerings" title="Offerings">
-                <OfferingsField current={current} onNext={onNext} name={name} empty={empty} shares={shares} choices={offeringChoices} shareWeights={shareWeights} disabled={disabled} locked={locked} kept={kept} whole={whole} />
-            </BandSection>
-        );
+        return { section: "offerings", title: "Offerings", parts: [{ shared: <OfferingsField current={current} onNext={onNext} name={name} empty={empty} shares={shares} choices={offeringChoices} shareWeights={shareWeights} disabled={disabled} locked={locked} kept={kept} whole={whole} /> }] } as CardPart;
     }
     /** A dividing line across the card: above its Completed row and above the links at its foot. */
     function cardRule() {
-        return <Line />;
+        return <CardBody parts={[{ line: true }]} />;
     }
     /**
      * THE ONE LINE THAT LEADS TO A RELATED CARD, the same on every card (a resource's to its provider, a provider's to the resources and activities that use
@@ -797,20 +782,18 @@ export function useCapabilityCardFields(earlier: Earlier) {
             return null;
         }
         if (links.length === 1) {
-            return <BandSection name="links">{cardRule()}{cardLink(links[0].key, links[0].noun, links[0].name, links[0].onOpen)}</BandSection>;
+            return { section: "links", parts: [{ shared: <>{cardRule()}{cardLink(links[0].key, links[0].noun, links[0].name, links[0].onOpen)}</> }] } as CardPart;
         }
         const open = linksOpen.has(id);
         // (THE LINKS ARE A BAND OF THEIR OWN COLOUR on a card in bands (owner, 2026-11-18 23:56 UTC+2: "Links should be have a different coloured band"): BandSection
         // "links", drawn in the links' blue; on a card kept as it is, its line and the lines as before.)
-        return (
-            <BandSection name="links">
+        return { section: "links", parts: [{ shared: <>
             {cardRule()}
             {/* The same row as a founder's Responsibilities: the fold arrow, the label, how many (the shared FoldList). */}
             <FoldList label="Links" name="Links of this card" count={links.length} open={open} onToggle={() => setLinksOpen(current => toggledIn(current, id))}>
                 {links.map(link => cardLink(link.key, link.noun, link.name, link.onOpen))}
             </FoldList>
-            </BandSection>
-        );
+            </> }] } as CardPart;
     }
     /** The cards a resource's card links to, apart from its supplier and its activity (those have their symbol beside their picker): the resource a generated Insurances card insures, and the activities that list it. */
     function resourceLinks(slot: BusinessResourceSlotValue): { key: string; noun: string; name: string; onOpen: () => void }[] {
@@ -873,23 +856,19 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {/* (EVERY RESOURCE CARD IN BANDS, the Workspace's too (owner, 2026-11-22 18:58 UTC+2, his screenshots of three Workspace cards: "The floating cards for
                     Workspace"): one layout for every Workspace card -- its dates, its type, its Status, its Offerings under their title, its Notes --, as every other
                     resource card has; until then a Workspace card was kept unbanded, "never change its interface again".) */}
-                <CardBody banded>
+                <CardBody parts={[{ bands: [
 
-                <BandSection name="dates">
-                {cardDates("Resource " + number, slot.startDate, slot.endDate, onSlot, false, latestPaymentOf(slot.cost.frequency, slot.paymentPlan), slot.cost.frequency === "per-project" && slot.paymentPlan.on)}
-                </BandSection>
+                { section: "dates", parts: [{ shared: cardDates("Resource " + number, slot.startDate, slot.endDate, onSlot, false, latestPaymentOf(slot.cost.frequency, slot.paymentPlan), slot.cost.frequency === "per-project" && slot.paymentPlan.on) }] },
 
-                {/* Its category and group (Infrastructure's resources): the group it is filed in and its subsection. */}
-                <BandSection name="type">
-                {scope === "infrastructure" && resourceCategoryCells(slot)}
-                {scope === "offering" && !channelMade(scope, slot.id) && offeringCategoryCells(slot, onSlot)}
-                {scope === "offering" && channelMade(scope, slot.id) && channelCategoryText(slot)}
-                </BandSection>
+                // Its category and group (Infrastructure's resources): the group it is filed in and its subsection.
+                { section: "type", parts: [
+                    scope === "infrastructure" && { shared: resourceCategoryCells(slot) },
+                    scope === "offering" && !channelMade(scope, slot.id) && { shared: offeringCategoryCells(slot, onSlot) },
+                    scope === "offering" && channelMade(scope, slot.id) && { shared: channelCategoryText(slot) }
+                ] },
 
-                {/* Status first; the Quantity only at Costs, where it
-                    is what the cost is counted by (see statusFields). A
-                    Quantity kept from another status is kept, hidden. */}
-                {statusFields(
+                // Status first; the Quantity only at Costs, where it is what the cost is counted by (see statusFields). A Quantity kept from another status is kept, hidden.
+                ...statusFields(
                     "Resource " + number, scope, slot,
                     resourceStatusIds(groupId),
                     applySlot,
@@ -901,7 +880,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                            as typed, so the box does not change under
                            the caret, but counts as 1 and says so. */
                         field: (
-                            <BusinessField label="Qty">
+                            <CardBody parts={[{ field: "Qty", by: "business", control: <>
                                 <NumberCell
                                     
                                     aria-label={"Resource " + number + " quantity"}
@@ -912,7 +891,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                         quantity: limitedNumberText(businessQuantityText(event.target.value, slot.cost.unit), slot.quantity, NUMBER_LIMITS.quantity)
                                     })}
                                 />
-                            </BusinessField>
+                            </> }]} />
                         ),
                         note: parseDecimal(slot.quantity) === 0 ? (
                             <p className="business-capability-total">
@@ -922,11 +901,10 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     },
                     isPurchaseGroup(groupId),
                     groupId
-                )}
+                ),
 
-                <BandSection name="costs">
-                {/* Technical Support services that install this asset are part of its value (rule C2). */}
-                {(() => {
+                // Technical Support services that install this asset are part of its value (rule C2).
+                { section: "costs", parts: [{ shared: (() => {
                     const services = servicesOfAsset(capability, slot.id)
                         .filter(partner => parseAmount(partner.cost.price) !== null);
                     const own = parseAmount(slot.cost.price);
@@ -940,72 +918,62 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             {"Value with its services: " + moneyFormatter(organisationCurrency)(Math.round(value * 100) / 100)}
                         </p>
                     );
-                })()}
+                })() }] },
 
-                </BandSection>
+                /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
+                   that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
+                   one band of its own (section "options", EngagementBands), on every card that has them. */
+                { section: "options", parts: [
+                    // A Deposit is the landlord's extra now; one an earlier answer left on a Premises card with no supplier stays here, to be moved or cleared.
+                    groupId === PREMISES_GROUP_ID && slot.deposit.trim() !== "" && { shared: depositField(slot, onSlot) },
+                    // The lower rows of the groups that need them: how long an asset stays useful (an asset bought), a warranty (equipment), a contract's own rate.
+                    // (A card's useful life is not asked here: it is the group's, on Global Settings > Useful Life, where each asset's own years are set under its group.)
+                    WARRANTY_GROUPS.includes(groupId) && { shared: warrantyField("Resource " + number, slot.warranty, slot.warrantyUntil, (patch) => onSlot(patch), slot.startDate) },
+                    isCostingStatus(slot.status) && billingOf(scope, groupId, slot.costOption) === "percentage" && { shared: rateOverrideField("Resource " + number, slot.rateOverride, (next) => onSlot({ rateOverride: next }), defaultRateOf(slot.costOption)) },
+                    isCostingStatus(slot.status) && groupId === "royalties" && billingOf(scope, groupId, slot.costOption) === "lump-sum" && { shared: amortisationField("Resource " + number, slot.amortisationYears, (next) => onSlot({ amortisationYears: next })) },
+                    // The extras this card offers: a bought space's tax and charge, a bought vehicle's road tax, a person's Allowance, Commission and Bonus.
+                    { shared: extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next })) }
+                ] },
 
-                {/* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
-                    that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
-                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */}
-                <BandSection name="options">
-                {/* A Deposit is the landlord's extra now; one an earlier answer left on a Premises card with no supplier stays here, to be moved or cleared. */}
-                {groupId === PREMISES_GROUP_ID && slot.deposit.trim() !== "" && depositField(slot, onSlot)}
+                /* (A Staff card's hours a month they can give: their own row and bar in Capacity & Delivery; Questions 19, 14; owner, 2026-11-17. In the Team section, before the Notes:
+                   owner, 2026-11-19 16:52, 3.5.) */
+                { section: "team", parts: [
+                    /* (LF3, A CLOSE RELATIVE (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only what no earlier answer says): on a paid Staff card of a business that is not
+                       a company -- HSE40: the close relatives' exemption from employers' liability insurance "does not apply to family businesses which are incorporated as
+                       limited companies"; never on a Partner's or Supplier's card, a contractor not being employed.) */
+                    BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (parseAmount(slot.cost.price) ?? 0) > 0 && !COMPANY_FORM.test(asLegalEntityValue(legalEntity).organisation.legalForm) && {
+                        field: "Is this person part of your family?", by: "business", info: FAMILY_INFO, side: true,
+                        control: (
+                            <RadioChoice
+                                label={"Resource " + number + " part of your family"}
+                                group={"family-" + slot.id}
+                                disabled={disabled}
+                                value={slot.family ?? ""}
+                                onChange={(next) => onSlot({ family: next as "yes" | "no" })}
+                                options={[{ id: "yes", label: "Yes" }, { id: "no", label: "No" }]}
+                            />
+                        )
+                    },
+                    scope === "offering" && slot.category === "hr" && {
+                        field: "Hours a month they can give", by: "business", keyLabel: "Hours a month they can give", side: true,
+                        control: (
+                            <NumberCell kind="decimal"
+                                data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
+                                aria-label={"Resource " + number + " hours a month they can give"}
+                                placeholder="h"
+                                disabled={disabled}
+                                value={slot.hoursAvailable}
+                                onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
+                            />
+                        )
+                    }
+                ] },
+                { section: "notes", parts: [{ shared: (
+                    <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Resource " + number + " description", placeholder: noteHint(groupId), disabled: disabled, value: slot.description, onChange: (next) => onSlot({ description: next }), bare: true }]} />
+                ) }] },
 
-                {/* The lower rows of the groups that need them: how long an asset stays useful (an asset bought), a warranty (equipment), a contract's own rate. */}
-                {/* (A card's useful life is not asked here: it is the group's, on Global Settings > Useful Life, where each asset's own years are set under its group.) */}
-                {WARRANTY_GROUPS.includes(groupId) && warrantyField("Resource " + number, slot.warranty, slot.warrantyUntil, (patch) => onSlot(patch), slot.startDate)}
-                {isCostingStatus(slot.status) && billingOf(scope, groupId, slot.costOption) === "percentage" && rateOverrideField("Resource " + number, slot.rateOverride, (next) => onSlot({ rateOverride: next }), defaultRateOf(slot.costOption))}
-                {isCostingStatus(slot.status) && groupId === "royalties" && billingOf(scope, groupId, slot.costOption) === "lump-sum" && amortisationField("Resource " + number, slot.amortisationYears, (next) => onSlot({ amortisationYears: next }))}
-
-                {/* The extras this card offers: a bought space's tax and charge, a bought vehicle's road tax, a person's Allowance, Commission and Bonus. */}
-                {extrasFields("Resource " + number, slotExtraKeys(groupId, slot.status), slot.extras, organisationCurrency, (next) => onSlot({ extras: next }))}
-                </BandSection>
-
-                {/* (A Staff card's hours a month they can give: their own row and bar in Capacity & Delivery; Questions 19, 14; owner, 2026-11-17. In the Team section, before the Notes:
-                    owner, 2026-11-19 16:52, 3.5.) */}
-                <BandSection name="team">
-                {/* (LF3, A CLOSE RELATIVE (Questions 10, stage 4; owner, 2026-11-19 20:59 UTC+2: only what no earlier answer says): on a paid Staff card of a business that is not
-                    a company -- HSE40: the close relatives' exemption from employers' liability insurance "does not apply to family businesses which are incorporated as
-                    limited companies"; never on a Partner's or Supplier's card, a contractor not being employed.) */}
-                {BUSINESS_PEOPLE_GROUP_IDS.includes(groupId as never) && isCostingStatus(slot.status) && (parseAmount(slot.cost.price) ?? 0) > 0 && !COMPANY_FORM.test(asLegalEntityValue(legalEntity).organisation.legalForm) && (
-                    <BusinessField label="Is this person part of your family?" info={FAMILY_INFO} side>
-                        <RadioChoice
-                            label={"Resource " + number + " part of your family"}
-                            group={"family-" + slot.id}
-                            disabled={disabled}
-                            value={slot.family ?? ""}
-                            onChange={(next) => onSlot({ family: next as "yes" | "no" })}
-                            options={[{ id: "yes", label: "Yes" }, { id: "no", label: "No" }]}
-                        />
-                    </BusinessField>
-                )}
-                {scope === "offering" && slot.category === "hr" && (
-                    <BusinessField label="Hours a month they can give" fieldId="Hours a month they can give" side>
-                        <NumberCell kind="decimal"
-                            data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
-                            aria-label={"Resource " + number + " hours a month they can give"}
-                            placeholder="h"
-                            disabled={disabled}
-                            value={slot.hoursAvailable}
-                            onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
-                        />
-                    </BusinessField>
-                )}
-                </BandSection>
-                <BandSection name="notes">
-                <OptionalNote
-                    label="Notes"
-                    fieldId="Description / Relevant Information"
-                    ariaLabel={"Resource " + number + " description"}
-                    placeholder={noteHint(groupId)}
-                    disabled={disabled}
-                    value={slot.description}
-                    onChange={(next) => onSlot({ description: next })}
-                />
-                </BandSection>
-
-                {/* The links last, under the Description (the one card order). */}
-                {scope === "offering" && offeringsField(
+                // The links last, under the Description (the one card order).
+                scope === "offering" && offeringsField(
                     slot.offeringIds,
                     (next) => onSlot(next),
                     "Resource " + number + " linked Offerings",
@@ -1029,12 +997,12 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     channelMade(scope, slot.id),
                     [],
                     !costIsShared(slot.cost.frequency, isPurchaseGroup(slot.group))
-                )}
+                ),
 
-                {/* THE CARDS THIS ONE LEADS TO OR IS USED BY (the resource it insures, the activities that list it): at the end of the card. */}
-                {linksSection(slot.id, resourceLinks(slot))}
+                // THE CARDS THIS ONE LEADS TO OR IS USED BY (the resource it insures, the activities that list it): at the end of the card.
+                linksSection(slot.id, resourceLinks(slot))
 
-                </CardBody>
+                ] }]} />
             </BusinessCard>
         );
     }

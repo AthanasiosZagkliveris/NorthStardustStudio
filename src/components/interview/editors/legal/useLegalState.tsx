@@ -1,10 +1,10 @@
+import CardBody from "../../cards/CardBody.tsx";
 /**
  * THE EDITOR'S STATE: the entity, its writes, the country and the registration work out and what the other pages give.
  * One part of LegalEntityEditor (see LegalEntityEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
 import { withOnlyUserStage } from "../../../../framework/engine/RelationshipFit.ts";
 import { ReactNode, useEffect, useRef } from "react";
-import FieldRow from "../../fields/FieldRow.tsx";
 import TextBox from "../../../controls/TextBox.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -16,7 +16,6 @@ import { FieldMark, FieldStatus } from "../../fields/fieldMarks.tsx";
 import { waitingHint } from "../../../../framework/engine/fields/FieldDependencies.ts";
 import { SOURCES } from "../../../../framework/engine/Sources.ts";
 import { UndoService } from "../../../../services/UndoService";
-import { OptionalNote } from "../../cards/BusinessCardFields.tsx";
 import { useItemFolds } from "../../fields/useItemFolds.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { LEGAL_FORM_OTHER, LegalEntityEditorProps, withAutoExpenses, withExpensesInOrder } from "./shared.tsx";
@@ -671,9 +670,7 @@ export function useLegalState(props: LegalEntityEditorProps) {
     ) {
         return (
             /* One field of several in a column: its own holder (for its key, FieldKeys.ts), which adds no box of its own. */
-            <FieldRow pair nested={nested} label={label} info={info} remove={onRemove ? removeFieldButton(label, onRemove) : undefined}>
-                {control}
-            </FieldRow>
+            <CardBody parts={[{ pair: true, nested: nested, field: label, info: info, remove: onRemove ? removeFieldButton(label, onRemove) : undefined, control: control }]} />
         );
     }
     /**
@@ -693,15 +690,7 @@ export function useLegalState(props: LegalEntityEditorProps) {
 
         return (
             <div className="legal-entity-field-wide">
-                <OptionalNote
-                    label={label}
-                    fieldId={fieldId}
-                    className="interview-input business-foundation-note"
-                    ariaLabel={ariaLabel}
-                    disabled={disabled}
-                    value={current}
-                    onChange={onNext}
-                />
+                <CardBody parts={[{ note: label, fieldId: fieldId, className: "interview-input business-foundation-note", ariaLabel: ariaLabel, disabled: disabled, value: current, onChange: onNext, bare: true }]} />
             </div>
         );
 

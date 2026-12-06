@@ -1,4 +1,3 @@
-import Line from "../../tiles/Line.tsx";
 /**
  * THE EDITOR'S STATE: the folds, the writes and the small cells (label, text, note, group, description).
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -7,7 +6,7 @@ import TickField from "../../../controls/TickField.tsx";
 import { CSSProperties, Fragment, ReactNode, useEffect, useRef, useState } from "react";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessDescriptionValue, BusinessFoundationValue, asBusinessFoundationValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessField, BusinessGroup, BusinessNote, BusinessText, OptionalNote } from "../../cards/BusinessCardFields.tsx";
+import { BusinessGroup, BusinessNote, BusinessText } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { FieldMark, FieldStatus } from "../../fields/fieldMarks.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
@@ -18,7 +17,7 @@ import { createBusinessCustomerSegment, segmentHue } from "../../../../framework
 import { bothPeopleAndBusinesses } from "../../../../framework/engine/businessFoundation/foundationPage.ts";
 import { segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { segmentContextFor } from "../../../../framework/engine/SegmentContext.ts";
-import FieldBand from "../../tiles/FieldBand.tsx";
+import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 
 export function useFoundationState(props: BusinessFoundationEditorProps) {
 
@@ -140,9 +139,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                line -- a compact run of its own, so the card's labels above
                do not pull it on top (.business-field-run-compact). */
             <div className="business-field-run business-field-run-compact">
-                <BusinessField label={label} info={info} inline>
-                    {control}
-                </BusinessField>
+                <CardBody parts={[{ field: label, info: info, inline: true, by: "business", control: control }]} />
             </div>
         );
     }
@@ -324,26 +321,22 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
 
             // A box with questions (the Segment's) is laid out as the Positioning card is: its title over a divider line, then each question a band (see below).
             if (part.questions) {
+                const questions = part.questions;
                 return (
-                    <div className="business-segment-box" key={part.id}>
-                        <div className={"legal-entity-org-section" + (split && !oneColumn ? " section-band" : "")}>{labelRow}</div>
-                        {asked && (part.body ?? part.questions.map((question, at) => (
-                            <FieldBand tint={at % 2 === 1} key={at}>{question}</FieldBand>
-                        )))}
-                        {/* The box ends with the shared Note (the tick and the word, as every card has), ticked where it holds words. */}
-                        {part.note && (
-                            <FieldBand note tint={part.questions.length % 2 === 1}>
-                                <OptionalNote
-                                    label="Notes"
-                                    fieldId={part.noteId ?? part.title + " notes"}
-                                    ariaLabel={kind + " description: " + part.title + " notes"}
-                                    disabled={disabled}
-                                    value={part.noteValue ?? current[part.id] ?? ""}
-                                    onChange={(next) => part.onNote ? part.onNote(next) : onNext({ ...current, [part.id]: next })}
-                                />
-                            </FieldBand>
-                        )}
-                    </div>
+                    <CardBody key={part.id} parts={[{ group: "business-segment-box", parts: [
+                        { shared: <div className={"legal-entity-org-section" + (split && !oneColumn ? " section-band" : "")}>{labelRow}</div> },
+                        ...(!asked ? [] : part.body ? [{ shared: part.body }] : questions.map((question, at): CardPart => ({ band: [{ shared: question }], key: String(at), tint: at % 2 === 1 }))),
+                        // The box ends with the shared Note (the tick and the word, as every card has), ticked where it holds words.
+                        part.note && { band: [{
+                            note: "Notes",
+                            bare: true,
+                            fieldId: part.noteId ?? part.title + " notes",
+                            ariaLabel: kind + " description: " + part.title + " notes",
+                            disabled,
+                            value: part.noteValue ?? current[part.id] ?? "",
+                            onChange: (next: string) => part.onNote ? part.onNote(next) : onNext({ ...current, [part.id]: next })
+                        }], key: "notes", note: true, tint: questions.length % 2 === 1 }
+                    ] }]} />
                 );
             }
 
@@ -373,7 +366,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
         /** The boxes of a column, a double rule between one box and the next (as between the Positioning card's groups). */
         const column = (list: DescriptionPart[]) => list.map((part, at) => (
             <Fragment key={part.id}>
-                {at > 0 && <Line className="legal-entity-org-rule legal-entity-group-rule" />}
+                {at > 0 && <CardBody parts={[{ line: true, className: "legal-entity-org-rule legal-entity-group-rule" }]} />}
                 {box(part)}
             </Fragment>
         ));

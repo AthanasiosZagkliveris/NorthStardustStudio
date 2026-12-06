@@ -1,4 +1,4 @@
-import FieldBand from "../tiles/FieldBand.tsx";
+import CardBody from "../cards/CardBody.tsx";
 import { CSSProperties, Fragment, ReactNode, useEffect, useRef } from "react";
 import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 
@@ -29,7 +29,6 @@ import { AnswerType } from "../../../framework/enums/AnswerType.ts";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import StrategyTextArea from "../fields/StrategyTextArea.tsx";
 import NumberedListInput from "../fields/NumberedListInput.tsx";
-import FieldRow from "../fields/FieldRow.tsx";
 import { AutoDraft } from "../fields/useAutoDraft.ts";
 import RadioChoice from "../../controls/RadioChoice.tsx";
 import RatingScaleGroup from "../../controls/RatingScaleGroup.tsx";
@@ -198,7 +197,7 @@ export default function StrategyFoundationEditor({
     const saveEffects = (ticked: readonly string[], ratings: Readonly<Record<string, number>>) => update({ changeEffects: Object.fromEntries(ticked.map(id => [id, ratings[id] ?? 0])) });
     const compassShown = choices ? compassChoicesShown(foundation, swotShown, choices) : undefined;
     const draft = choices && compassShown ? compassDraft(isRangeSet(foundation.period) ? formatRangeAbbrev(foundation.period) : "", compassShown, choices) : "";
-    const band = (content: ReactNode, at: number) => <FieldBand key={at} tint={at % 2 === 1}>{content}</FieldBand>;
+    const band = (content: ReactNode, at: number) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: content }], key: String(at) }]} />;
 
     /* The answer as it is now, for a Theme left blank and taken away later. */
     const latest = useRef({ foundation, onChange });
@@ -380,9 +379,10 @@ export default function StrategyFoundationEditor({
                     Identity System's Definition, shown, never edited here.) */}
                 <SingleColumn>
                     {band(
-                        <FieldRow pair fullList label="Your Vision" info={["The aim the SWOT is read against: what helps you reach it, and what stands in the way."]}>
+                        <CardBody parts={[{ pair: true, fullList: true, field: "Your Vision", info: ["The aim the SWOT is read against: what helps you reach it, and what stands in the way."], control: <>
                             <p className="legal-entity-empty-note">{vision.trim() ? vision.trim() : "Write your Vision on Definition & Purpose, Mission & Vision."}</p>
-                        </FieldRow>,
+                        
+                        </> }]} />,
                         0
                     )}
                 </SingleColumn>
@@ -395,7 +395,7 @@ export default function StrategyFoundationEditor({
                     {quadrant.id === "opportunities" && choices && (
                         <SingleColumn>
                             {band(
-                                <FieldRow pair fullList infoLead label={SW1_LABEL} info={[...SW1_INFO]}>
+                                <CardBody parts={[{ pair: true, fullList: true, infoLead: true, field: SW1_LABEL, info: [...SW1_INFO], control: <>
                                     <RatingScaleGroup
                                         label={SW1_LABEL}
                                         name="strategy-change-effects"
@@ -409,7 +409,8 @@ export default function StrategyFoundationEditor({
                                         highLabel="Opportunity"
                                         disabled={disabled}
                                     />
-                                </FieldRow>,
+                                
+                                </> }]} />,
                                 1
                             )}
                         </SingleColumn>
@@ -420,7 +421,7 @@ export default function StrategyFoundationEditor({
                         alternating from the Vision's -- Vision, Strengths, Weaknesses, the changes, Opportunities, Threats.) */}
                     <SingleColumn>
                     {band(
-                    <FieldRow pair fullList label={quadrant.label}>
+                    <CardBody parts={[{ pair: true, fullList: true, field: quadrant.label, control: <>
                     <div className="strategy-swot-quadrant" data-field-holder="">
 
                         <NumberedListInput
@@ -437,7 +438,7 @@ export default function StrategyFoundationEditor({
                         {/* SW2, "WHICH OF THESE FIT YOU?" (Questions 21, sections 2.3 and 10; the owner's approval of 2026-11-20 22:08 UTC+2): the quadrant's suggestions as ticks,
                             a ticked one a line of the list (the list is the one owner: a line written there is ticked here), the founder's own lines kept. */}
                         {suggestedFor(quadrant.id).length > 0 && ((
-                            <FieldRow pair fullList label={SW2_LABEL} info={[...SW2_INFO]}>
+                            <CardBody parts={[{ pair: true, fullList: true, field: SW2_LABEL, info: [...SW2_INFO], control: <>
                                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={SW2_LABEL + " " + quadrant.label}>
                                     <BusinessTicks
                                         name={SW2_LABEL + " " + quadrant.label}
@@ -454,11 +455,13 @@ export default function StrategyFoundationEditor({
                                         }}
                                     />
                                 </div>
-                            </FieldRow>
+                            
+                            </> }]} />
                         ))}
 
                     </div>
-                    </FieldRow>,
+                    
+                    </> }]} />,
                     quadrant.id === "strengths" || quadrant.id === "threats" ? 1 : 0
                     )}
                     </SingleColumn>
@@ -480,18 +483,20 @@ export default function StrategyFoundationEditor({
                         // what the strategy mainly does.)
                             // (SC3 is asked with two Segments or more; with one, that Segment is the answer.)
                             ...(choices.segments.length >= 2 ? [
-                                <FieldRow key="sc3" pair fullList label={SC_LABELS.sc3} info={[...SC_INFO.sc3]}>
+                                <CardBody key="sc3" parts={[{ pair: true, fullList: true, field: SC_LABELS.sc3, info: [...SC_INFO.sc3], control: <>
                                     <RadioChoice label={SC_LABELS.sc3} group="strategy-first-segment" className="legal-entity-radio-stack" disabled={disabled} value={compassShown.firstSegmentId}
                                         onChange={(next) => update({ firstSegmentId: next })}
                                         options={choices.segments.map((segment, at) => ({ id: segment.id, label: segment.name || "Segment " + (at + 1) }))} />
-                                </FieldRow>
+                                
+                                </> }]} />
                             ] : []),
-                            <FieldRow key="sc2" pair fullList label={SC_LABELS.sc2} info={[...SC_INFO.sc2]} labelNote={<span className="business-foundation-tick-note">{SC2_MAX + " max"}</span>}>
+                            <CardBody key="sc2" parts={[{ pair: true, fullList: true, field: SC_LABELS.sc2, info: [...SC_INFO.sc2], labelNote: <span className="business-foundation-tick-note">{SC2_MAX + " max"}</span>, control: <>
                                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={SC_LABELS.sc2}>
                                     <BusinessTicks name={SC_LABELS.sc2} disabled={disabled} options={growthOptions(choices.stage)} chosen={compassShown.growth} max={SC2_MAX} onChange={(next) => update({ growth: next })} />
                                 </div>
-                            </FieldRow>,
-                            <FieldRow key="sc1" pair fullList label={SC_LABELS.sc1} info={[...SC_INFO.sc1]}>
+                            
+                            </> }]} />,
+                            <CardBody key="sc1" parts={[{ pair: true, fullList: true, field: SC_LABELS.sc1, info: [...SC_INFO.sc1], control: <>
                                 <RadioChoice label={SC_LABELS.sc1} group="strategy-stance" className="legal-entity-radio-stack" disabled={disabled} value={compassShown.stance}
                                     onChange={(next) => update({ stance: next })}
                                     options={SC1_STANCES.filter(stance => !(choices.stage === "plan" || choices.stage === "launch") || stance.id === "so" || stance.id === "wo" || stance.id === compassShown.stance).map(stance => ({ id: stance.id, label: stance.label }))} />
@@ -499,7 +504,8 @@ export default function StrategyFoundationEditor({
                                     the Competitors' Differentiation, in the Compass draft's words; nothing is asked here.) */}
                                 {/* (Round 11 (owner, 2026-11-29 17:11 UTC+2: "Check what I have said for the autogenerated texts ... how it could be improved as a note"): the lines
                                     the app writes stand under their own label, one bullet a Segment, in the card's left edge, nothing to type.) */}
-                            </FieldRow>,
+                            
+                            </> }]} />,
                             // (THE POINTS OF DIFFERENCE A BAND OF THEIR OWN (owner, 2026-12-02, his phone's Strategic Compass: the list, the Points of difference and the
                             // Direction in one block, no line between them; layout rules, section 8, "One band pattern").)
                             ...(choices.segments.some(segment => segment.differentiation.length > 0) ? [

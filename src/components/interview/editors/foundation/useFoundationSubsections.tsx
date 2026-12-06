@@ -1,4 +1,4 @@
-import Line from "../../tiles/Line.tsx";
+import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 /**
  * THE CARDS AND SUBSECTIONS: the remove and add buttons, the target-audience note and the four subsections.
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -8,8 +8,7 @@ import { Fragment, ReactNode, useState } from "react";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessOfferingValue, businessSegmentFunctionalItems, functionalNeedIds, reconcileLineIds, createBusinessCompetitor, createBusinessCustomerProfile, createBusinessOffering } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
-import FieldRow from "../../fields/FieldRow.tsx";
-import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, OptionalNote } from "../../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import RatingScale, { type Rating } from "../../../controls/RatingScale.tsx";
 import { withRatingMeaning } from "../../../controls/RatingScaleEnds.tsx";
@@ -34,7 +33,6 @@ import { BUSINESS_AUDIENCE, PEOPLE_AUDIENCE, audienceLine, segmentContextFor, se
 import type { useFoundationState } from "./useFoundationState.tsx";
 import { competitorCard } from "./CompetitorCard.tsx";
 import { offeringCard } from "./OfferingCard.tsx";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useFoundationState>;
 
@@ -191,8 +189,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             >
                 {/* (THE TYPE IS THE CARD'S FIRST BAND, not a row of its head (owner, 2026-12-05: "Make them all to follow the rules"): the head holds the number,
                     the name and the x, as every floating card's; the Type is a question band under the title band, its label in the card's label column.) */}
-                {headRow && <FieldBand className="business-card-first-band">{headRow}</FieldBand>}
-                {children}
+                <CardBody parts={[!!headRow && { band: [{ shared: headRow }], key: "type", className: "business-card-first-band" }, { shared: children }]} />
             </BusinessCard>
         );
         built.set(key, node);
@@ -312,15 +309,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 : question.fromPositioning ? withStageLine(question.id === "differentiation" ? [DIFFERENTIATION_SHARED[0], DIFFERENTIATION_FROM_OPENINGS, ...DIFFERENTIATION_SHARED.slice(1)] : question.info, stageLimitLine(asked.stage, stageLimit))
                     : [...question.info];
             return (
-                <FieldRow
-                    key={question.id}
-                    pair
-                    fullList
-                    infoLead={!!question.rating}
-                    label={label}
-                    info={info}
-                    labelNote={max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined}
-                >
+                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined, control: <>
                     {question.rating
                         // A degree is a rating from 1 to 5 (Questions 12): its end words over its rounds; pressing the chosen round again clears it.
                         ? (
@@ -376,7 +365,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                                     />
                                 )
                         )}
-                </FieldRow>
+                </> }]} />
             );
         };
         const settledNotes = (box: SegmentBox) => segmentSettledNotes(box, shownAnswers, asked);
@@ -414,13 +403,7 @@ export function useFoundationSubsections(earlier: Earlier) {
             const isBusiness = segment.description[OPTIONAL_DESCRIPTION_PART] !== undefined;
             const kindOptions = [{ id: "people", label: "People (B2C)" }, { id: "business", label: "Businesses (B2B)" }];
             const kindQuestion = (
-                <FieldRow
-                    key="kind"
-                    pair
-                    fullList
-                    label="Who is this Segment's customer?"
-                    info={["The Segment is one group: people, or businesses.", "Choosing one changes the questions asked and removes the answers to questions that drop away."]}
-                >
+                <CardBody key="kind" parts={[{ pair: true, fullList: true, field: "Who is this Segment's customer?", info: ["The Segment is one group: people, or businesses.", "Choosing one changes the questions asked and removes the answers to questions that drop away."], control: <>
                     <FittingRadioChoice
                         label="Who is this Segment's customer?"
                         group={segment.id + "-kind"}
@@ -437,7 +420,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                         }}
                         options={kindOptions}
                     />
-                </FieldRow>
+                </> }]} />
             );
             segmentParts[0] = { ...segmentParts[0], questions: [kindQuestion, ...(segmentParts[0].questions ?? [])], weight: (segmentParts[0].weight ?? 0) + 3 };
         }
@@ -499,15 +482,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 : outcome ? withStageLine(question.info, stageLimitLine(asked.stage, stageMax ?? null))
                     : [...question.info];
             return (
-                <FieldRow
-                    key={question.id}
-                    pair
-                    fullList
-                    infoLead={!!question.rating}
-                    label={label}
-                    info={info}
-                    labelNote={max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined}
-                >
+                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined, control: <>
                     {question.number
                         // (A number stands beside its label, on the label's line, at the right end of the band: see .business-profile-age.)
                         ? (
@@ -583,7 +558,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                             : segmentRowChoice({ ...question, box: "demographics" } as unknown as SegmentQuestion, options)
                                 ? <FittingRadioChoice label={label} group={group} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => choose([next])} options={options} />
                                 : <RadioChoice label={label} group={group} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => choose([next])} options={options} />}
-                </FieldRow>
+                </> }]} />
             );
         };
         /** The boxes of a Profile's Description, each with its questions and its note, and the ones the Segment leaves no question in are plain notes. */
@@ -612,39 +587,32 @@ export function useFoundationSubsections(earlier: Earlier) {
             ];
             const shown = effectiveProfileAnswers(profile, segment, identity);
             return (
-                <SingleColumn>
-                        {boxes.map((entry, at) => (
-                            <Fragment key={entry.box}>
-                                {at > 0 && <Line className="legal-entity-org-rule legal-entity-group-rule" />}
-                                <div className="business-segment-box">
-                                    <div className="legal-entity-org-section">
-                                        <span className="business-foundation-label-info legal-entity-label-info">
-                                            <FieldLabel className="business-foundation-label" role="heading" aria-level={4}>
-                                                <InfoText text={entry.title}>
-                                                    <InfoNote label={entry.title} points={entry.info} fullList />
-                                                </InfoText>
-                                            </FieldLabel>
-                                        </span>
-                                    </div>
-                                    {profileQuestionsOf(entry.box, shownAnswers, asked).map((question, position) => (
-                                        <FieldBand tint={position % 2 === 1} key={question.id}>
-                                            {profileQuestionOf(profile, profileIndex, shown, question)}
-                                        </FieldBand>
-                                    ))}
-                                    <FieldBand note tint={profileQuestionsOf(entry.box, shownAnswers, asked).length % 2 === 1}>
-                                        <OptionalNote
-                                            label="Notes"
-                                            fieldId={entry.title + " notes"}
-                                            ariaLabel={segmentPath + ", Profile " + (profileIndex + 1) + " " + entry.title + " notes"}
-                                            disabled={disabled}
-                                            value={entry.text}
-                                            onChange={(next) => updateProfile(segmentIndex, profileIndex, { [entry.field]: next })}
-                                        />
-                                    </FieldBand>
-                                </div>
-                            </Fragment>
-                        ))}
-                </SingleColumn>
+                <CardBody parts={[{ single: boxes.flatMap((entry, at) => [
+                    at > 0 && { line: true, className: "legal-entity-org-rule legal-entity-group-rule" },
+                    { group: "business-segment-box", parts: [
+                        { shared: (
+                            <div className="legal-entity-org-section">
+                                <span className="business-foundation-label-info legal-entity-label-info">
+                                    <FieldLabel className="business-foundation-label" role="heading" aria-level={4}>
+                                        <InfoText text={entry.title}>
+                                            <InfoNote label={entry.title} points={entry.info} fullList />
+                                        </InfoText>
+                                    </FieldLabel>
+                                </span>
+                            </div>
+                        ) },
+                        ...profileQuestionsOf(entry.box, shownAnswers, asked).map((question, position): CardPart => ({ band: [{ shared: profileQuestionOf(profile, profileIndex, shown, question) }], key: question.id, tint: position % 2 === 1 })),
+                        { band: [{
+                            note: "Notes",
+                            bare: true,
+                            fieldId: entry.title + " notes",
+                            ariaLabel: segmentPath + ", Profile " + (profileIndex + 1) + " " + entry.title + " notes",
+                            disabled,
+                            value: entry.text,
+                            onChange: (next: string) => updateProfile(segmentIndex, profileIndex, { [entry.field]: next })
+                        }], key: "notes", note: true, tint: profileQuestionsOf(entry.box, shownAnswers, asked).length % 2 === 1 }
+                    ] }
+                ]) }]} />
             );
         };
 
@@ -658,23 +626,24 @@ export function useFoundationSubsections(earlier: Earlier) {
             // Emotional and Social are ticked and rated (Questions 13, section 10), their numbered list kept as the note; Functional stays the list.
             const choices = profileQuestionsOf("needs", shownAnswers, asked).find(question => question.id.split("-")[0] === kind.id);
             const shown = effectiveProfileAnswers(profile, segment, identity);
-            return (
             // Emotional and Social: the ticks in their band, then the shared Notes in a band of its own, as every box's Notes
             // (owner, 2026-11-05), one line a need, kept as the list the Value Proposition reads. Functional stays the numbered list
             // the Offerings pick from.
-            choices ? (
-                <Fragment key={kind.id}>
-                    {/* The tints run on across every band (Functional, then each kind's ticks and its Notes), one rule everywhere: under a title band the ticks untinted, their Notes (or own tasks) the next tint. */}
-                    <FieldBand>
-                        {profileQuestionOf(profile, profileIndex, shown, choices, inBox ? "user" : "buyer")}
-                    </FieldBand>
-                    {kind.id === "functional" ? (
+            return (
+                <CardBody key={kind.id} parts={choices ? [
+                    // The tints run on across every band (Functional, then each kind's ticks and its Notes), one rule everywhere: under a title band the ticks untinted, their Notes (or own tasks) the next tint.
+                    { band: [{ shared: profileQuestionOf(profile, profileIndex, shown, choices, inBox ? "user" : "buyer") }], key: "choices" },
+                    kind.id === "functional"
                         // Functional (owner, 2026-11-07): the jobs ticked and rated above, the customer's own tasks in the numbered list below,
                         // as built; each line keeps its id, so an Offering's tick follows the line through edits.
-                        <FieldBand tint>
-                            {/* (The list's label and its "i", owner, 2026-11-10: "I was talking about the list text": the practical tasks of the Value Proposition
-                                Canvas's customer jobs, in the person's words; tried on a person, a business buyer and a parent buying for a child.) */}
-                            <FieldRow pair fullList label={inBox ? profileUserWho("What does {s} want to achieve?", asked.dual ? DUAL_USER : profileUserName(asked)) : profileWho("What does {s} want to achieve?", shown.a2?.[0])} info={OWN_TASKS_INFO}>
+                        // (The list's label and its "i", owner, 2026-11-10: "I was talking about the list text": the practical tasks of the Value Proposition
+                        // Canvas's customer jobs, in the person's words; tried on a person, a business buyer and a parent buying for a child.)
+                        ? { band: [{
+                            field: inBox ? profileUserWho("What does {s} want to achieve?", asked.dual ? DUAL_USER : profileUserName(asked)) : profileWho("What does {s} want to achieve?", shown.a2?.[0]),
+                            pair: true,
+                            fullList: true,
+                            info: OWN_TASKS_INFO,
+                            control: (
                                 <NumberedListInput
                                     label={kind.title + " needs for " + segmentPath + ", Profile " + (profileIndex + 1)}
                                     items={profile.needs.functional}
@@ -683,36 +652,36 @@ export function useFoundationSubsections(earlier: Earlier) {
                                     suggestions={otherProfileNeeds(segment, profileIndex, "functional")}
                                     onChange={(items) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, functional: items, functionalIds: reconcileLineIds(profile.needs.functional, functionalNeedIds(profile.needs), items, () => randomId("need")) } })}
                                 />
-                            </FieldRow>
-                        </FieldBand>
-                    ) : (
-                    <FieldBand tint note>
-                        <OptionalNote
-                            label="Notes"
-                            fieldId={kind.title + " notes"}
-                            ariaLabel={kind.title + " needs notes for " + segmentPath + ", Profile " + (profileIndex + 1)}
-                            disabled={disabled}
-                            value={profile.needs[kind.id as BusinessNeedKind].join("\n").replace(/^\n+|\n+$/g, "")}
-                            onChange={(next) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, [kind.id]: next.split("\n") } })}
-                        />
-                    </FieldBand>
-                    )}
-                </Fragment>
-            ) : (
-            <FieldBand tint={at % 2 === 1} key={kind.id}>
-                <FieldRow pair fullList label={kind.title} info={[kind.text]}>
-                    <NumberedListInput
-                        label={kind.title + " needs for " + segmentPath + ", Profile " + (profileIndex + 1)}
-                        items={profile.needs[kind.id as BusinessNeedKind]}
-                        disabled={disabled}
-                        /* What the OTHER Profiles of this Segment have called this need, offered as it is typed: they share
-                           their needs, so the second Profile to want the same thing says so in the same words. */
-                        suggestions={otherProfileNeeds(segment, profileIndex, kind.id as BusinessNeedKind)}
-                        onChange={(items) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, [kind.id]: items } })}
-                    />
-                </FieldRow>
-            </FieldBand>
-            )
+                            )
+                        }], key: "own-tasks", tint: true }
+                        : { band: [{
+                            note: "Notes",
+                            bare: true,
+                            fieldId: kind.title + " notes",
+                            ariaLabel: kind.title + " needs notes for " + segmentPath + ", Profile " + (profileIndex + 1),
+                            disabled,
+                            value: profile.needs[kind.id as BusinessNeedKind].join("\n").replace(/^\n+|\n+$/g, ""),
+                            onChange: (next: string) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, [kind.id]: next.split("\n") } })
+                        }], key: "notes", tint: true, note: true }
+                ] : [
+                    { band: [{
+                        field: kind.title,
+                        pair: true,
+                        fullList: true,
+                        info: [kind.text],
+                        control: (
+                            <NumberedListInput
+                                label={kind.title + " needs for " + segmentPath + ", Profile " + (profileIndex + 1)}
+                                items={profile.needs[kind.id as BusinessNeedKind]}
+                                disabled={disabled}
+                                /* What the OTHER Profiles of this Segment have called this need, offered as it is typed: they share
+                                   their needs, so the second Profile to want the same thing says so in the same words. */
+                                suggestions={otherProfileNeeds(segment, profileIndex, kind.id as BusinessNeedKind)}
+                                onChange={(items) => updateProfile(segmentIndex, profileIndex, { needs: { ...profile.needs, [kind.id]: items } })}
+                            />
+                        )
+                    }], key: kind.id, tint: at % 2 === 1 }
+                ]} />
             );
         });
 
@@ -938,9 +907,8 @@ export function useFoundationSubsections(earlier: Earlier) {
         // one tinted band across, then Open items untinted. Where the needs stand one under the other (a dialog under 600px) the run goes on band by band: Social untinted, Open items tinted.
         const valueProposition = group(
             "Value Proposition",
-            <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-full">
-            <div className="legal-entity-field">
-            <FieldBand className="business-foundation-field">
+            <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-segment-grid-full" parts={[{ group: "legal-entity-field", parts: [
+            { band: [{ shared: <>
 
                 {/* (THE DRAFT, WRITTEN IN BY ITSELF (Questions 15, 1; owner, 2026-11-20 18:35 UTC+2): each Offering's sentence, one under the other, while the text is empty or
                     still the app's; the details go in its Notes, under it.) */}
@@ -962,16 +930,16 @@ export function useFoundationSubsections(earlier: Earlier) {
                     })}
                 />
 
-            </FieldBand>
+            </> }], key: "statement", className: "business-foundation-field" },
 
-                {/* The two kinds of need this answer is the one
+                /* The two kinds of need this answer is the one
                     answer for: "Identify how the Value Proposition
                     addresses each Customer Profile's emotional and
                     social needs." They are read here and written in
                     the Profile, so this is a reminder of what has to
                     be addressed, not a second place to answer it --
-                    nothing here can be typed in or ticked. */}
-                {(() => {
+                    nothing here can be typed in or ticked. */
+                { shared: (() => {
 
 
                     /* Both headings stand whether or not anything
@@ -1029,37 +997,24 @@ export function useFoundationSubsections(earlier: Earlier) {
                     // The needs side by side (owner, 2026-11-09: "Place needs next to each other."), in the two columns of the Segment's Description (its grid, its 1px divider; one
                     // under the other only in a dialog under 600px, 13-business-foundation.css): each list a field row in its own band, as "Open items" below, both bands the next tint after the text.
                     return (
-                        <div className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-proposition-needs">
-                            <div className="legal-entity-field">
-                                <FieldBand tint>
-                                    <FieldRow pair fullList label="Emotional Needs">
-                                        {entriesOf(segmentNeedTicks(shownAnswers, "emotional"), notesOf("emotional"))}
-                                    </FieldRow>
-                                </FieldBand>
-                            </div>
-                            <div className="legal-entity-field">
-                                <FieldBand tint>
-                                    <FieldRow pair fullList label="Social Needs">
-                                        {entriesOf(segmentNeedTicks(shownAnswers, "social"), notesOf("social"))}
-                                    </FieldRow>
-                                </FieldBand>
-                            </div>
-                        </div>
+                        <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-organization legal-entity-audience business-segment-grid business-proposition-needs" parts={[
+                            { group: "legal-entity-field", parts: [{ band: [{ field: "Emotional Needs", pair: true, fullList: true, control: entriesOf(segmentNeedTicks(shownAnswers, "emotional"), notesOf("emotional")) }], key: "emotional", tint: true }] },
+                            { group: "legal-entity-field", parts: [{ band: [{ field: "Social Needs", pair: true, fullList: true, control: entriesOf(segmentNeedTicks(shownAnswers, "social"), notesOf("social")) }], key: "social", tint: true }] }
+                        ]} />
                     );
 
-                })()}
+                })() },
 
-                {/* The open items (Questions 15, 2): read-only, under the needs; untinted after the needs' band (tinted where the needs stand one under the other, 13-business-foundation.css). */}
-                {openItems.length > 0 && (
-                    <FieldBand className="business-proposition-items">
-                        <FieldRow pair fullList label="Open items" info={["Gaps between what your customers want and what your Offerings give. Each one is a reminder to look at."]}>
-                            <ListStatic marker="bullet" lines={openItems.map((item, at) => ({ key: item.kind + at, text: item.kind + ": " + item.text }))} />
-                        </FieldRow>
-                    </FieldBand>
-                )}
+                // The open items (Questions 15, 2): read-only, under the needs; untinted after the needs' band (tinted where the needs stand one under the other, 13-business-foundation.css).
+                openItems.length > 0 && { band: [{
+                    field: "Open items",
+                    pair: true,
+                    fullList: true,
+                    info: ["Gaps between what your customers want and what your Offerings give. Each one is a reminder to look at."],
+                    control: <ListStatic marker="bullet" lines={openItems.map((item, at) => ({ key: item.kind + at, text: item.kind + ": " + item.text }))} />
+                }], key: "open-items", className: "business-proposition-items" }
 
-            </div>
-            </div>,
+            ] }]} />,
             [...SUBSECTIONS.valueProposition.note, "A starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.", "Based on: Moore's positioning template, and the pains and gains of the Value Proposition Canvas."]
         );
 

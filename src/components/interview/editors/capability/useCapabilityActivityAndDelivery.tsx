@@ -15,14 +15,13 @@ import { writtenInNames, writtenInRows } from "../../../../framework/engine/choi
 import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } from "../../../../framework/engine/capability/skills.ts";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, LinkSymbol, BusinessEmpty, BusinessField, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import DialogSectionBand from "../../tiles/DialogSectionBand.tsx";
-import { SingleColumn } from "../foundation/shared.tsx";
-import { EngagementBox, EngagementBoxes } from "../engagement/EngagementCard.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import { CrumbNote, DialogHeading, TileAdd } from "../../tiles/SectionTiles.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
@@ -81,7 +80,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
     /** THE SKILLS BAND of Capacity & Delivery: LC1's ticks, each ticked one's cover beside it; Other as a numbered list; one shared Notes. */
     const skillsBand = () => [
         <div className="delivery-capacity delivery-skills" key="skills">
-            <BusinessField label="Which skills does the business still need?" info={SKILLS_HELP}>
+            <CardBody parts={[{ field: "Which skills does the business still need?", info: SKILLS_HELP, by: "business", control: <>
                 <div className="radio-choice legal-entity-radio-stack" role="group" aria-label="Which skills does the business still need?">
                     {SKILLS.map(skill => {
                         const on = skills.ticked.includes(skill.id);
@@ -107,12 +106,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         {writtenInNames(skills.other).length > 0 && coverLine("other")}
                     </>
                 )}
-            </BusinessField>
+            </> }]} />
         </div>,
         // (The Notes a band of their own, the next tint in the run.)
-        <BusinessField label="Notes" key="notes">
+        <CardBody key="notes" parts={[{ field: "Notes", by: "business", control: <>
             <NotesField ariaLabel="Skills notes" disabled={disabled} value={skills.notes} onChange={(next) => saveSkills({ skillsNotes: next })} />
-        </BusinessField>
+        </> }]} />
     ];
 
     /**
@@ -205,7 +204,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
            this one away (every row after the first). A further performer's row repeats the picker and that place. */
         return (
             <>
-            <BusinessField label="Team" info={TEAM_HELP} inline className="business-capability-performer-field">
+            <CardBody parts={[{ field: "Team", info: TEAM_HELP, inline: true, className: "business-capability-performer-field", by: "business", control: <>
                 {who.length === 0 && !onNew
                     ? (
                         <BusinessEmpty>
@@ -291,7 +290,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                         </div>
                     )}
-            </BusinessField>
+            </> }]} />
             </>
         );
 
@@ -993,13 +992,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     components only: SingleColumn, EngagementBoxes, EngagementBox.) */}
                 {/* (THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered, who does it and how long, how many at once, what can hold it up,
                     then the results -- while one runs and at the expected sales -- once every answer they read is given.) */}
-                <SingleColumn>
-                    <EngagementBoxes>{[
-                        <EngagementBox key="what" title="What Is Delivered" bands={[
+                <CardBody parts={[{ column: true, boxes: [
+                        { key: "what", title: "What Is Delivered", bands: [
                             <Fragment key="delivered">
                 {/* A side-label row: the label beside its control, on one
                     centre line, the picker as wide as its longest option. */}
-                <BusinessField label="Delivered" info={DELIVERY_HELP.mode} side>
+                <CardBody parts={[{ field: "Delivered", info: DELIVERY_HELP.mode, side: true, by: "business", control: <>
                     <OptionPicker
                         label={offering.label + " delivered per unit or every month"}
                         placeholder="Per unit"
@@ -1011,10 +1009,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             ? { mode: "monthly", duration: "" }
                             : { mode: "unit" })}
                     />
-                </BusinessField>
+                </> }]} />
 </Fragment>,
                             recurring && (
-                    <BusinessField label="Hours Given" info={DELIVERY_HELP.recurring} side>
+                    <CardBody parts={[{ field: "Hours Given", info: DELIVERY_HELP.recurring, side: true, by: "business", control: <>
                         <OptionPicker
                             label={offering.label + " hours given per week or per month"}
                             placeholder="Per month"
@@ -1024,15 +1022,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             value={weekly ? "Per week" : "Per month"}
                             onChange={(next) => changeDelivery(offering.id, { period: next === "Per week" ? "week" : "month" })}
                         />
-                    </BusinessField>
+                    </> }]} />
                 )
-                        ]} />,
-                        <EngagementBox key="who" title="Who Does It & How Long" bands={[
+                        ]},
+                        { key: "who", title: "Who Does It & How Long", bands: [
                             <Fragment key="hours">
-                <BusinessField
-                    label={recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per Session, by person" : "Working Hours per Unit, by person"}
-                    info={DELIVERY_HELP.effort}
-                >
+                <CardBody parts={[{ field: recurring ? "Working Hours per Client (" + (weekly ? "a week" : "a month") + "), by person" : sessions ? "Working Hours per Session, by person" : "Working Hours per Unit, by person", info: DELIVERY_HELP.effort, by: "business", control: <>
                     {rows.length === 0
                         ? (
                             <BusinessEmpty>
@@ -1097,10 +1092,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                             </div>
                         )}
-                </BusinessField>
+                </> }]} />
 </Fragment>,
                             !recurring && (
-                    <BusinessField label="Calendar Time (weeks)" info={DELIVERY_HELP.duration} side>
+                    <CardBody parts={[{ field: "Calendar Time (weeks)", info: DELIVERY_HELP.duration, side: true, by: "business", control: <>
                         <NumberCell
                             data-size={numberStep(NUMBER_LIMITS.weeks)}
                             className="delivery-number"
@@ -1112,7 +1107,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 duration: limitedNumberText(event.target.value, delivery.duration, NUMBER_LIMITS.weeks)
                             })}
                         />
-                    </BusinessField>
+                    </> }]} />
                 ),
                             /* (WHEN MAKING AND SENDING TAKE LONGER THAN CUSTOMERS EXPECT (owner, 2026-11-17): the Calendar Time, a supplier's lead time and the sending (O20) against O15.) */
 !recurring && (() => {
@@ -1131,13 +1126,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         </p>
                     );
                 })()
-                        ]} />,
-                        (sessions || batches) && <EngagementBox key="at-once" title="How Many at Once" bands={[
+                        ]},
+                        (sessions || batches) && { key: "at-once", title: "How Many at Once", bands: [
                             /* DV6, customers in one session: a class, a workshop, an event (Questions 19; owner, 2026-11-17). */
                             /* (Under its label, its cell as wide as its content: a label longer than the side column sits off the box's centre line beside it;
                                 owner, 2026-11-18 12:41, "Fix the fields and their cells properly", and the layout check.) */
                             sessions && (
-                    <BusinessField label="Customers in one session" info={DELIVERY_HELP.perSession}>
+                    <CardBody parts={[{ field: "Customers in one session", info: DELIVERY_HELP.perSession, by: "business", control: <>
                         <NumberCell kind="int"
                             data-size={numberStep(NUMBER_LIMITS.quantity)}
                             className="delivery-number"
@@ -1147,12 +1142,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             value={delivery.perSession}
                             onChange={(event) => changeDelivery(offering.id, { perSession: limitedNumberText(event.target.value, delivery.perSession, NUMBER_LIMITS.quantity) })}
                         />
-                    </BusinessField>
+                    </> }]} />
                 ),
                             /* DV9 and DV10, a batch's set-up and its units: a Product or Hybrid, not made to order. */
 batches && (
                     <>
-                        <BusinessField label="Set-up for a batch (hours)" info={DELIVERY_HELP.batch} side>
+                        <CardBody parts={[{ field: "Set-up for a batch (hours)", info: DELIVERY_HELP.batch, side: true, by: "business", control: <>
                             <NumberCell
                                 data-size={numberStep(NUMBER_LIMITS.unitHours)}
                                 className="delivery-number"
@@ -1162,8 +1157,8 @@ batches && (
                                 value={delivery.batchSetup}
                                 onChange={(event) => changeDelivery(offering.id, { batchSetup: limitedNumberText(event.target.value, delivery.batchSetup, NUMBER_LIMITS.unitHours) })}
                             />
-                        </BusinessField>
-                        <BusinessField label="Units in a batch" side>
+                        </> }]} />
+                        <CardBody parts={[{ field: "Units in a batch", side: true, by: "business", control: <>
                             <NumberCell kind="int"
                                 data-size={numberStep(NUMBER_LIMITS.quantity)}
                                 className="delivery-number"
@@ -1173,15 +1168,15 @@ batches && (
                                 value={delivery.batchUnits}
                                 onChange={(event) => changeDelivery(offering.id, { batchUnits: limitedNumberText(event.target.value, delivery.batchUnits, NUMBER_LIMITS.quantity) })}
                             />
-                        </BusinessField>
+                        </> }]} />
                     </>
                 )
-                        ]} />,
-                        <EngagementBox key="hold-ups" title="What Can Hold It Up" bands={[
+                        ]},
+                        { key: "hold-ups", title: "What Can Hold It Up", bands: [
                             <Fragment key="hold-ups">
                 {/* DV12, WHAT CAN HOLD UP DELIVERY (replaces DV5, Constraints; owner, 2026-11-17): equipment or a workspace (DV7, DV8), materials from a supplier
                     (DV13), Other. Partners' time, seasons, skills, licences and money are read elsewhere: the bars, Busy times, Skills, Registrations, Financial Position. */}
-                <BusinessField label="What can hold up delivery?" info={DELIVERY_HELP.holdUps}>
+                <CardBody parts={[{ field: "What can hold up delivery?", info: DELIVERY_HELP.holdUps, by: "business", control: <>
                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={offering.label + " what can hold up delivery"}>
                         {HOLD_UPS.map(option => (
                             <TickField key={option.id} className="business-foundation-tick" disabled={disabled} checked={delivery.holdUps.includes(option.id)}
@@ -1193,7 +1188,7 @@ batches && (
                             </TickField>
                         ))}
                     </div>
-                </BusinessField>
+                </> }]} />
 </Fragment>,
                             delivery.holdUps.includes("equipment") && (() => {
                     const owned = uniqueChoices(capability.offering.resources.filter(card => card.offeringIds.includes(offering.id)), "Unnamed resource");
@@ -1202,7 +1197,7 @@ batches && (
                             {/* (Under their labels, each cell as wide as its content -- the picker its longest option, the number a short one: a resource's own name
                                 needs more than the side column, and the question its own line; owner, 2026-11-18 12:41, "Fix the fields and their cells properly", and the
                                 layout check. "Which supplier?" below the same.) */}
-                            <BusinessField label="Which one?" info={DELIVERY_HELP.equipment}>
+                            <CardBody parts={[{ field: "Which one?", info: DELIVERY_HELP.equipment, by: "business", control: <>
                                 {owned.length === 0
                                     ? <span className="delivery-muted">Add this Offering's equipment or workspace under Resources.</span>
                                     : (
@@ -1216,8 +1211,8 @@ batches && (
                                             onChange={(next) => changeDelivery(offering.id, { equipmentId: owned.find(choice => choice.label === next)?.id ?? "" })}
                                         />
                                     )}
-                            </BusinessField>
-                            <BusinessField label="How many units can it hold at once?">
+                            </> }]} />
+                            <CardBody parts={[{ field: "How many units can it hold at once?", by: "business", control: <>
                                 <NumberCell kind="int"
                                     data-size={numberStep(NUMBER_LIMITS.quantity)}
                                     className="delivery-number"
@@ -1227,14 +1222,14 @@ batches && (
                                     value={delivery.holdsAtOnce}
                                     onChange={(event) => changeDelivery(offering.id, { holdsAtOnce: limitedNumberText(event.target.value, delivery.holdsAtOnce, NUMBER_LIMITS.quantity) })}
                                 />
-                            </BusinessField>
+                            </> }]} />
                         </>
                     );
                 })(),
                             delivery.holdUps.includes("materials") && (() => {
                     const suppliers = uniqueChoices(capability.offering.providers.filter(card => card.offeringIds.includes(offering.id)), "Unnamed supplier");
                     return (
-                        <BusinessField label="Which supplier?">
+                        <CardBody parts={[{ field: "Which supplier?", by: "business", control: <>
                             {suppliers.length === 0
                                 ? <span className="delivery-muted">Add this Offering's supplier under Partners &amp; Suppliers.</span>
                                 : (
@@ -1248,7 +1243,7 @@ batches && (
                                         onChange={(next) => changeDelivery(offering.id, { supplierId: suppliers.find(choice => choice.label === next)?.id ?? "" })}
                                     />
                                 )}
-                        </BusinessField>
+                        </> }]} />
                     );
                 })(),
                             delivery.holdUps.includes("other") && (
@@ -1260,10 +1255,9 @@ batches && (
                         onChange={(items) => changeDelivery(offering.id, { holdUpsOther: items })}
                     />
                 )
-                        ]} />,
-                        rows.length > 0 && <EngagementBox key="results" title="Results" bands={[deliveryPace(offering.id, rows, shownHours, recurring)]} />
-                    ]}</EngagementBoxes>
-                </SingleColumn>
+                        ]},
+                        rows.length > 0 && { key: "results", title: "Results", bands: [deliveryPace(offering.id, rows, shownHours, recurring)] }
+                ]}]} />
 
             </BusinessCard>
         );

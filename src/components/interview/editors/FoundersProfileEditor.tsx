@@ -1,4 +1,4 @@
-import FieldBand from "../tiles/FieldBand.tsx";
+import CardBody, { type CardField, type CardPart } from "../cards/CardBody.tsx";
 import { BusinessCard, OptionalField } from "../cards/BusinessCardFields.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 import { CSSProperties, ReactNode, useEffect } from "react";
@@ -293,28 +293,10 @@ export default function FoundersProfileEditor({
     }
 
     /** A label with its "i", as the Legal Entity section draws one. */
-    function label(text: string, info: string[]) {
-        return (
-            <span className="legal-entity-label-info">
-                <FieldLabel className="legal-entity-label">
-                    <InfoText text={text}>
-                        <InfoNote label={text} points={info} />
-                    </InfoText>
-                    <FieldMark label={text} />
-                </FieldLabel>
-                <FieldStatus label={text} />
-            </span>
-        );
-    }
 
     /** `tint`: in the founder's card in its dialog, the field is a tinted band (the bands alternate: owner, 2026-11-10). */
-    function field(text: string, info: string[], control: ReactNode, wide = false, tint = false) {
-        return (
-            <FieldBand bare className={(wide ? "legal-entity-field-wide" : "legal-entity-field") + " founder-band" + (tint ? " founder-band-tint" : "")}>
-                {label(text, info)}
-                {control}
-            </FieldBand>
-        );
+    function field(text: string, info: string[], control: ReactNode, wide = false, tint = false): CardField {
+        return { field: text, by: "band", info, control, className: (wide ? "legal-entity-field-wide" : "legal-entity-field") + " founder-band" + (tint ? " founder-band-tint" : "") };
     }
 
     /**
@@ -365,7 +347,7 @@ export default function FoundersProfileEditor({
      * ROW 3, THE PERSONAL SURVIVAL BUDGET (Questions 20, section 13), TWO EQUAL COLUMNS: the household's income a month | its costs a month, then, in the costs'
      * band, the least the founder needs from the business (the costs less the income, never below nothing).
      */
-    function survivalRow(founder: FounderProfileValue & { name: string }, who: string) {
+    function survivalRow(founder: FounderProfileValue & { name: string }, who: string): CardPart {
         if (!survival) {
             return null;
         }
@@ -385,17 +367,18 @@ export default function FoundersProfileEditor({
                 }}
             />
         );
-        return (
-            <div className="legal-entity-field-wide founders-profile-row founders-profile-row-two">
-                {field(survival.label("Household Income a Month"), INFO.survival, cell("Household income a month", budget.income, "householdIncome"))}
-                {field(survival.label("Household Costs a Month"), INFO.survival, (
+        return {
+            group: "legal-entity-field-wide founders-profile-row founders-profile-row-two",
+            parts: [
+                field(survival.label("Household Income a Month"), INFO.survival, cell("Household income a month", budget.income, "householdIncome")),
+                field(survival.label("Household Costs a Month"), INFO.survival, (
                     <>
                         {cell("Household costs a month", budget.costs, "householdCosts")}
                         {minimum !== null && <p className="financial-muted financial-inline-note">{minimum > 0 ? "You need about " + survival.money(minimum) + " a month from the business." : "Your household is covered without pay from the business."}</p>}
                     </>
-                ), false, true)}
-            </div>
-        );
+                ), false, true)
+            ]
+        };
     }
 
     /* ---------- A founder ---------- */
@@ -430,99 +413,92 @@ export default function FoundersProfileEditor({
             >
 
                 {open && (
-                    <div className="legal-entity-grid">
-
-                        {/* A ONE-OWNER FORM: the name a cell, and beside it the capital the founder puts in, optional (the tick box of every optional field): the two stand on
-                            the card's columns, the capital over the same column as a skill's kind. */}
-                        {sole && soleFounder && (
-                            <div className="legal-entity-field-wide founders-profile-sole-row">
-                                <div className="legal-entity-field">
-                                    <FieldLabel className="legal-entity-label">Name</FieldLabel>
-                                    <CardNameInput ariaLabel={who + " name"} placeholder="Name" disabled={disabled} value={founder.name} onChange={soleFounder.onName} />
-                                </div>
-                                <OptionalField
-                                    label={soleFounder.label}
-                                    filled={soleFounder.capital.trim() !== ""}
-                                    disabled={disabled}
-                                    onClear={() => soleFounder.onCapital("")}
-                                >
-                                    <NumberCell
-                                        aria-label={who + " " + soleFounder.label}
-                                        placeholder={soleFounder.placeholder}
+                    <CardBody className="legal-entity-grid" parts={[
+                        // (A ONE-OWNER FORM: the name a cell, and beside it the capital the founder puts in, optional (the tick box of every optional field): the two stand on
+                        // the card's columns, the capital over the same column as a skill's kind.)
+                        sole && soleFounder && {
+                            shared: (
+                                <div className="legal-entity-field-wide founders-profile-sole-row">
+                                    <div className="legal-entity-field">
+                                        <FieldLabel className="legal-entity-label">Name</FieldLabel>
+                                        <CardNameInput ariaLabel={who + " name"} placeholder="Name" disabled={disabled} value={founder.name} onChange={soleFounder.onName} />
+                                    </div>
+                                    <OptionalField
+                                        label={soleFounder.label}
+                                        filled={soleFounder.capital.trim() !== ""}
                                         disabled={disabled}
-                                        value={soleFounder.capital}
-                                        onChange={(event) => soleFounder.onCapital(limitedNumberText(event.target.value, soleFounder.capital, NUMBER_LIMITS.money))}
+                                        onClear={() => soleFounder.onCapital("")}
+                                    >
+                                        <NumberCell
+                                            aria-label={who + " " + soleFounder.label}
+                                            placeholder={soleFounder.placeholder}
+                                            disabled={disabled}
+                                            value={soleFounder.capital}
+                                            onChange={(event) => soleFounder.onCapital(limitedNumberText(event.target.value, soleFounder.capital, NUMBER_LIMITS.money))}
+                                        />
+                                    </OptionalField>
+                                </div>
+                            )
+                        },
+                        // (ROW 0: the Roles, one column of the card's two (as wide as each box below it), the second column left empty.)
+                        {
+                            group: "legal-entity-field-wide founders-profile-row founders-profile-row-two",
+                            parts: [
+                                field("Roles", INFO.roles, (
+                                    <NumberedListInput
+                                        label={who + " roles"}
+                                        placeholder="A role, e.g. Head of Sales"
+                                        items={founder.roles}
+                                        disabled={disabled}
+                                        onChange={(items) => updateFounder(founder.id, { roles: items })}
                                     />
-                                </OptionalField>
-                            </div>
-                        )}
-
-                        {/* ROW 0: the Roles, one column of the card's two
-                            (as wide as each box below it), the second
-                            column left empty. */}
-                        <div className="legal-entity-field-wide founders-profile-row founders-profile-row-two">
-                        {field("Roles", INFO.roles, (
-                            <NumberedListInput
-                                label={who + " roles"}
-                                placeholder="A role, e.g. Head of Sales"
-                                items={founder.roles}
-                                disabled={disabled}
-                                onChange={(items) => updateFounder(founder.id, { roles: items })}
-                            />
-                        ), false, true)}
-                        </div>
-
-                        {/* ROW 1, TWO EQUAL COLUMNS: Relevant Industry
-                            Experience | Management Experience, tops level,
-                            each growing with its text. One column in a
-                            narrow card. */}
-                        <div className="legal-entity-field-wide founders-profile-row founders-profile-row-two">
-
-                        {field("Relevant Industry Experience", INFO.industryExperience, (
-                            <StrategyTextArea
-                                className="interview-input business-foundation-note"
-                                ariaLabel={who + " relevant industry experience"}
-                                placeholder="Relevant companies, sectors, positions, projects, markets or professional experience"
-                                disabled={disabled}
-                                value={founder.industryExperience}
-                                onChange={(next) => updateFounder(founder.id, { industryExperience: next })}
-                            />
-                        ))}
-
-                        {field("Management Experience", INFO.managementExperience, (
-                            <StrategyTextArea
-                                className="interview-input business-foundation-note"
-                                ariaLabel={who + " management experience"}
-                                placeholder="Leading people, projects, budgets, businesses or operations"
-                                disabled={disabled}
-                                value={founder.managementExperience}
-                                onChange={(next) => updateFounder(founder.id, { managementExperience: next })}
-                            />
-                        ), false, true)}
-
-                        </div>
-
-                        {/* ROW 2, TWO EQUAL COLUMNS: Key Achievements | Skills,
-                            Expertise & Qualifications. */}
-                        <div className="legal-entity-field-wide founders-profile-row founders-profile-row-two">
-
-                        {field("Key Achievements", INFO.achievements, (
-                            <NumberedListInput
-                                label={who + " key achievements"}
-                                placeholder="What was achieved, your contribution, the measurable result"
-                                items={founder.achievements}
-                                disabled={disabled}
-                                onChange={(items) => updateFounder(founder.id, { achievements: items })}
-                            />
-                        ))}
-
-                        {field("Skills, Expertise & Qualifications", INFO.skills, skillList(founder, who), false, true)}
-
-                        </div>
-
-                        {survival && survival.asked(founder.id) && survivalRow(founder, who)}
-
-                    </div>
+                                ), false, true)
+                            ]
+                        },
+                        // (ROW 1, TWO EQUAL COLUMNS: Relevant Industry Experience | Management Experience, tops level, each growing with its text. One column in a narrow card.)
+                        {
+                            group: "legal-entity-field-wide founders-profile-row founders-profile-row-two",
+                            parts: [
+                                field("Relevant Industry Experience", INFO.industryExperience, (
+                                    <StrategyTextArea
+                                        className="interview-input business-foundation-note"
+                                        ariaLabel={who + " relevant industry experience"}
+                                        placeholder="Relevant companies, sectors, positions, projects, markets or professional experience"
+                                        disabled={disabled}
+                                        value={founder.industryExperience}
+                                        onChange={(next) => updateFounder(founder.id, { industryExperience: next })}
+                                    />
+                                )),
+                                field("Management Experience", INFO.managementExperience, (
+                                    <StrategyTextArea
+                                        className="interview-input business-foundation-note"
+                                        ariaLabel={who + " management experience"}
+                                        placeholder="Leading people, projects, budgets, businesses or operations"
+                                        disabled={disabled}
+                                        value={founder.managementExperience}
+                                        onChange={(next) => updateFounder(founder.id, { managementExperience: next })}
+                                    />
+                                ), false, true)
+                            ]
+                        },
+                        // (ROW 2, TWO EQUAL COLUMNS: Key Achievements | Skills, Expertise & Qualifications.)
+                        {
+                            group: "legal-entity-field-wide founders-profile-row founders-profile-row-two",
+                            parts: [
+                                field("Key Achievements", INFO.achievements, (
+                                    <NumberedListInput
+                                        label={who + " key achievements"}
+                                        placeholder="What was achieved, your contribution, the measurable result"
+                                        items={founder.achievements}
+                                        disabled={disabled}
+                                        onChange={(items) => updateFounder(founder.id, { achievements: items })}
+                                    />
+                                )),
+                                field("Skills, Expertise & Qualifications", INFO.skills, skillList(founder, who), false, true)
+                            ]
+                        },
+                        survival && survival.asked(founder.id) && survivalRow(founder, who)
+                    ]} />
                 )}
 
             </BusinessCard>

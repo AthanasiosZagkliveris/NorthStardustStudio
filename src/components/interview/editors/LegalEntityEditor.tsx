@@ -1,4 +1,4 @@
-import Line from "../tiles/Line.tsx";
+import CardBody from "../cards/CardBody.tsx";
 import { CSSProperties, ReactNode, useLayoutEffect } from "react";
 import { HANDED_TILES_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import CardShell from "../cards/CardShell.tsx";
@@ -21,7 +21,6 @@ export { formationIssues } from "./legal/shared.tsx";
 import { useLegalState } from "./legal/useLegalState.tsx";
 import { useLegalFieldsAndSections } from "./legal/useLegalFieldsAndSections.tsx";
 import { useLegalCardsAndSections } from "./legal/useLegalCardsAndSections.tsx";
-import FieldBand from "../tiles/FieldBand.tsx";
 
 /**
  * The Identity System's Legal Entity section (see
@@ -98,7 +97,7 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
             <div className="legal-entity legal-entity-unframed legal-entity-body legal-entity-org-body">
                 {audience}
                 {/* A divider line across, then the tile's own text under it. */}
-                <Line className="legal-entity-org-rule" />
+                <CardBody parts={[{ line: true, className: "legal-entity-org-rule" }]} />
             </div>
         );
     }
@@ -319,8 +318,8 @@ export default function LegalEntityEditor(props: LegalEntityEditorProps) {
                                         <div className="legal-entity-body legal-entity-subview">
                                             {/* In bands (owner, 2026-11-09: one style for every card of the Foundation): the registry's numbers, then the tax's, tinted. */}
                                             <div className="legal-entity-audience legal-entity-bands">
-                                                <FieldBand>{section2}</FieldBand>
-                                                <FieldBand tint>{section3}</FieldBand>
+                                                <CardBody parts={[{ band: [{ shared: section2 }], key: "band" }]} />
+                                                <CardBody parts={[{ tint: true, band: [{ shared: section3 }], key: "band" }]} />
                                             </div>
                                             <DialogSectionBand title="Additional Legal Requirements" tiles>
                                                 <CardBoxes items={requirementBoxes} label="Legal requirements" what="Requirement" add={addOf("requirement")} autoStart={false} />

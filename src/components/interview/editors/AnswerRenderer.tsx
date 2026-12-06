@@ -1,3 +1,4 @@
+import CardBody from "../cards/CardBody.tsx";
 import ChoiceCard from "../../controls/ChoiceCard.tsx";
 import { salariedFounderIds } from "../../../framework/engine/legal/LegalStarts.ts";
 import VisionChoices from "./purpose/VisionChoices.tsx";
@@ -11,7 +12,6 @@ import { withValuesText } from "../../../framework/engine/ValueIds.ts";
 import { CSSProperties, Fragment, type ReactElement, type ReactNode, cloneElement, isValidElement, useState, useSyncExternalStore } from "react";
 import { HANDED_TILES_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import CardShell from "../cards/CardShell.tsx";
-import { OptionalNote } from "../cards/BusinessCardFields.tsx";
 import { BUYER_CATEGORIES, BUYER_USER_RELATIONS, USER_LIFE_STAGES, positioningName } from "./legal/shared.tsx";
 import { AUDIENCE_WORDS, CUSTOMER_TYPE_WORDS, PURPOSE_WORDS } from "../../../framework/engine/ActivityClassification.ts";
 import { AnswerType } from "../../../framework/enums/AnswerType.ts";
@@ -249,11 +249,11 @@ function MultiPartAnswerRenderer({
                 ? <ImprintFields value={from[part.id]} onChange={(next) => save({ ...from, [part.id]: next })} disabled={disabled} />
                 : part.id === "positioning" && onChangeLegalEntity
                     // The Early Positioning text under its questions is the shared optional note (the Notes of every card).
-                    ? <OptionalNote label="Notes" fieldId={part.label} ariaLabel="Notes" value={typeof from[part.id] === "string" ? from[part.id] as string : ""} onChange={(next) => save({ ...from, [part.id]: next })} disabled={disabled} />
+                    ? <CardBody parts={[{ note: "Notes", fieldId: part.label, ariaLabel: "Notes", value: typeof from[part.id] === "string" ? from[part.id] as string : "", onChange: (next) => save({ ...from, [part.id]: next }), disabled: disabled, bare: true }]} />
                 // (EVERY CELL HAS A LABEL (owner, 2026-11-29 17:02 UTC+2, phone round 11: "General! Cells need labels! Replace it with a Notes field"): the
                 // text under the Ambassador's choices and under the Mission's and the Vision's is the shared Notes, as the Positioning's.)
                 : ((AMBASSADOR_PARTS as readonly string[]).includes(part.id) && ambassadorHere && part.id !== "imprint") || part.id === "mission" || part.id === "vision"
-                    ? <OptionalNote label="Notes" fieldId={part.label} ariaLabel={part.label} value={typeof from[part.id] === "string" ? from[part.id] as string : ""} onChange={(next) => save({ ...from, [part.id]: next })} disabled={disabled} />
+                    ? <CardBody parts={[{ note: "Notes", fieldId: part.label, ariaLabel: part.label, value: typeof from[part.id] === "string" ? from[part.id] as string : "", onChange: (next) => save({ ...from, [part.id]: next }), disabled: disabled, bare: true }]} />
                 : part.id === "values" || part.id === "principles"
                     // (The Values keep an id for each line, beside their text: withValuesText, Questions 11, section 5.)
                     ? <NumberedTextList label={part.label} value={from[part.id]} onChange={(next) => save(part.id === "values" ? withValuesText(from, next) : { ...from, [part.id]: next })} disabled={disabled} />

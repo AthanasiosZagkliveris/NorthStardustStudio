@@ -12,7 +12,7 @@ import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntity
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
 import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessDecimalText, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
-import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessField, BusinessFieldTick, OptionalNote, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
+import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { founderDeliveryHours, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
@@ -27,7 +27,7 @@ import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, formatHours, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
-import { BandSection, CardBody } from "../engagement/EngagementCard.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
@@ -201,16 +201,16 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 summary={summaryText(founder.roles[0])}
             >
 
-                <CardBody banded>
+                <CardBody parts={[{ bands: [
 
-                <BandSection name="dates">
+                { section: "dates", parts: [{ shared: <>
                 {cardDates(founderLabel, founder.startDate, "", change, true)}
-                </BandSection>
+                </> }] },
 
-                {/* Answered on the Founders Profile page, on the founder's own card --
+                /* Answered on the Founders Profile page, on the founder's own card --
                     shown here, not asked. No label: the roles are a BULLET list of their own
-                    (named "Roles" for assistive technology), at the card's content edge. */}
-                <BandSection name="team">
+                    (named "Roles" for assistive technology), at the card's content edge. */
+                { section: "team", parts: [{ shared: <>
                 <div className="business-capability-stack business-founder-roles">
 
                     {founder.roles.length === 0
@@ -232,8 +232,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 </div>
 
-                </BandSection>
-                {/* Pay and time, in the card's two columns (labels
+                </> }] },
+                /* Pay and time, in the card's two columns (labels
                     above, tops level): Salary | Frequency, then
                     Working Hours | Delivery Hours. The one Frequency is the
                     period of all three -- a salary and hours a week, a
@@ -241,12 +241,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     into a month. The delivery hours are what 4.
                     Capacity & Delivery under Offering's Capability adds up as the
                     capacity. A salary is paid in the organization's own
-                    currency, so it is named in the label, not asked. */}
-                <BandSection name="costs">
+                    currency, so it is named in the label, not asked. */
+                { section: "costs", parts: [{ shared: <>
                 <div className="business-founder-fields">
                 <div className="business-founder-grid">
 
-                    <BusinessField label={labelWithCurrency("Salary", organisationCurrency)} fieldId="salary">
+                    <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", control: <>
                         <NumberCell
                             
                             aria-label={nameWithCurrency(founderLabel + " salary " + per, organisationCurrency)}
@@ -257,9 +257,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 salary: limitedNumberText(event.target.value, founder.salary, NUMBER_LIMITS.money)
                             })}
                         />
-                    </BusinessField>
+                    </> }]} />
 
-                    <BusinessField label="Frequency" info={DELIVERY_HELP.period} fieldId="frequency">
+                    <CardBody parts={[{ field: "Frequency", info: DELIVERY_HELP.period, keyLabel: "frequency", by: "business", control: <>
                         <OptionPicker
                             label={founderLabel + " frequency of salary and hours"}
                             placeholder="Monthly"
@@ -270,9 +270,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 period: FOUNDER_FREQUENCIES.find(frequency => frequency.label === next)?.id ?? "month"
                             })}
                         />
-                    </BusinessField>
+                    </> }]} />
 
-                    <BusinessField label="Working Hours" info={DELIVERY_HELP.hours} fieldId="working-hours">
+                    <CardBody parts={[{ field: "Working Hours", info: DELIVERY_HELP.hours, keyLabel: "working-hours", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
                             aria-label={founderLabel + " working hours " + per}
@@ -283,9 +283,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 hours: limitedNumberText(event.target.value, founder.hours, hoursLimit)
                             })}
                         />
-                    </BusinessField>
+                    </> }]} />
 
-                    <BusinessField label="Delivery Hours" info={DELIVERY_HELP.deliveryHours} fieldId="delivery-hours">
+                    <CardBody parts={[{ field: "Delivery Hours", info: DELIVERY_HELP.deliveryHours, keyLabel: "delivery-hours", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
                             aria-label={founderLabel + " delivery hours " + per}
@@ -301,13 +301,13 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                     : { deliveryHours: next });
                             }}
                         />
-                    </BusinessField>
+                    </> }]} />
 
                     {/* The older answer, a percent of working hours:
                         shown only while it is the one there is, so it
                         can still be read and converted. */}
                     {legacyShare && (
-                        <BusinessField label="Delivering (%)" info={DELIVERY_HELP.share}>
+                        <CardBody parts={[{ field: "Delivering (%)", info: DELIVERY_HELP.share, by: "business", control: <>
                             <NumberCell
                                 className="delivery-number"
                                 aria-label={founderLabel + " share of working hours spent delivering, percent"}
@@ -318,7 +318,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                     deliveryShare: businessDecimalText(event.target.value)
                                 })}
                             />
-                        </BusinessField>
+                        </> }]} />
                     )}
 
                 </div>
@@ -346,17 +346,17 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     </p>
                 )}
 
-                </BandSection>
+                </> }] },
 
-                {/* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
+                /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
                     that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
-                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */}
-                <BandSection name="options">
+                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */
+                { section: "options", parts: [{ shared: <>
                 {/* The founder's optional Allowance, Commission and Bonus. */}
                 {extrasFields(founderLabel, PEOPLE_EXTRA_KEYS, founder.extras, organisationCurrency, (next) => change({ extras: next }))}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="team">
+                { section: "team", parts: [{ shared: <>
                 {/* Written by the activities that name this founder
                     as responsible, never typed here -- one fact, one
                     place. It folds, with the cards' own arrow, and
@@ -470,10 +470,10 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 </div>
 
-                </BandSection>
-                {/* (No Links section: the activities the founder works on are in the one Responsibilities list above; owner, 2026-11-19 00:04 UTC+2.) */}
+                </> }] },
+                /* (No Links section: the activities the founder works on are in the one Responsibilities list above; owner, 2026-11-19 00:04 UTC+2.) */
 
-                </CardBody>
+                ] }]} />
             </BusinessCard>
         );
 
@@ -598,9 +598,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         // A card a Customer Channel made files itself: its Group is text where it is known.
         if (channelMade(scope, partner.id) && current) {
             return (
-                <BusinessField label="Group" side info={partnerGroupHelp(scope, partner.category, partner.group) ? [partnerGroupHelp(scope, partner.category, partner.group)] : undefined}>
+                <CardBody parts={[{ field: "Group", side: true, info: partnerGroupHelp(scope, partner.category, partner.group) ? [partnerGroupHelp(scope, partner.category, partner.group)] : undefined, by: "business", control: <>
                     <span className="business-capability-static-value" title={current.label}>{current.label}</span>
-                </BusinessField>
+                </> }]} />
             );
         }
         return categoryRow({
@@ -654,7 +654,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         fill = false
     ) {
         return (
-            <BusinessField label={label} info={info} inline={inline} side={side} fieldId={keyLabel} tick={tick}>
+            <CardBody parts={[{ field: label, info: info, inline: inline, side: side, keyLabel: keyLabel, tick: tick, by: "business", control: <>
                 {choices.length === 0
                     ? <BusinessEmpty>{empty}</BusinessEmpty>
                     : (
@@ -673,7 +673,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             )}
                         />
                     )}
-            </BusinessField>
+            </> }]} />
         );
     }
     /**
@@ -740,19 +740,17 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
         if (tick && !tick.on) {
             return (
-                <BusinessField label={label} info={info} inline={!side} side={side} fieldId={keyLabel} tick={tick}>
-                    {null}
-                </BusinessField>
+                <CardBody parts={[{ field: label, info: info, inline: !side, side: side, keyLabel: keyLabel, tick: tick, by: "business", control: null }]} />
             );
         }
 
         if (automatic.length > 0) {
             return (
-                <BusinessField label={label} info={info} inline={!side} side={side} fieldId={keyLabel} tick={tick}>
+                <CardBody parts={[{ field: label, info: info, inline: !side, side: side, keyLabel: keyLabel, tick: tick, by: "business", control: <>
                     <span className="business-capability-automatic">
                         {founderChoices.find(choice => choice.id === automatic)?.label ?? ""}
                     </span>
-                </BusinessField>
+                </> }]} />
             );
         }
 
@@ -835,20 +833,20 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 )}
             >
 
-                <CardBody banded>
+                <CardBody parts={[{ bands: [
 
-                <BandSection name="dates">
+                { section: "dates", parts: [{ shared: <>
                 {cardDates(partner.name.trim() || "Entry " + number, partner.startDate, partner.endDate, change, false, latestPaymentOf(partner.cost.frequency, partner.paymentPlan), partner.cost.frequency === "per-project" && partner.paymentPlan.on)}
-                </BandSection>
+                </> }] },
 
-                {/* (No Category row: the tile says whether it is a Partner or a Supplier. A card with no type yet, from an earlier answer, keeps the row so it can be given one.) */}
-                <BandSection name="type">
+                /* (No Category row: the tile says whether it is a Partner or a Supplier. A card with no type yet, from an earlier answer, keeps the row so it can be given one.) */
+                { section: "type", parts: [{ shared: <>
                 {capability.partnerCategories.some(entry => entry.id === partner.category) && partnerCategoryCell(partner, partner.name.trim() || "Entry " + number)}
 
                 {partnerGroupCell(scope, partner, partner.name.trim() || "Entry " + number)}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="costs">
+                { section: "costs", parts: [{ shared: <>
                 {/* Price | Frequency first (the Frequency's label above it, as it was), then
                     Responsible on a row of its own: its label beside its picker, in the
                     short side-label column. */}
@@ -863,7 +861,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     partnerHasQuantity(supplierConnections(capability, partner.id), partner.cost)
                         ? {
                             field: (
-                                <BusinessField label="Qty">
+                                <CardBody parts={[{ field: "Qty", by: "business", control: <>
                                     <NumberCell kind="int"
                                         
                                         aria-label={(partner.name.trim() || "Entry " + number) + " quantity"}
@@ -872,7 +870,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                         value={partner.quantity}
                                         onChange={(event) => change({ quantity: businessQuantityText(event.target.value, partner.cost.unit) })}
                                     />
-                                </BusinessField>
+                                </> }]} />
                             )
                         }
                         : undefined,
@@ -884,12 +882,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                 {partner.cost.frequency === "per-project" && paymentPlanFields(partner.name.trim() || "Entry " + number, partner.startDate, partner.endDate, partner.paymentPlan, (next, dates) => change({ paymentPlan: next, ...dates }), planTotalOf(partner.cost.price, partnerHasQuantity(supplierConnections(capability, partner.id), partner.cost) ? partner.quantity : ""))}
 
-                </BandSection>
+                </> }] },
 
-                {/* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
+                /* THE OPTIONS, ONE SECTION (owner, 2026-11-19 16:52 UTC+2, 3.1 and 3.3: "place the Allowance, Commission, and Bonus in a common section", "Any information
                     that exists between the Price and the Responsibility as optional choices should be in a common section"): every optional choice after the price,
-                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */}
-                <BandSection name="options">
+                    one band of its own (BandSection "options", EngagementBands), on every card that has them. */
+                { section: "options", parts: [{ shared: <>
                 {/* The extras by what is connected: a landlord's deposit, service charge and property tax, a lessor's road tax; a producer's duties. */}
                 {extrasFields(
                     partner.name.trim() || "Entry " + number,
@@ -900,9 +898,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 {billingOf(scope, partner.group, partner.costOption) === "percentage" && rateOverrideField(
                     partner.name.trim() || "Entry " + number, partner.rateOverride, (next) => change({ rateOverride: next }), defaultRateOf(partner.costOption)
                 )}
-                </BandSection>
+                </> }] },
 
-                <BandSection name="team">
+                { section: "team", parts: [{ shared: <>
                 {/* Responsible after the payment plan, the extras and the rate override, before the Description (the card structure's order). */}
                 {responsibilityField(
                     // One founder: he is responsible (businessPartnerResponsibleId), nothing to choose.
@@ -926,7 +924,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     hours on a card whose people do part of the job (givesWorkingHours), the weeks on a producer's, a wholesaler's or a contractor's card; a card that
                     holds an answer keeps showing it.) */}
                 {scope === "offering" && (givesWorkingHours(partner) || partner.hoursAvailable.trim() !== "") && (
-                    <BusinessField label="Hours a month they can give" fieldId="Hours a month they can give" side>
+                    <CardBody parts={[{ field: "Hours a month they can give", keyLabel: "Hours a month they can give", side: true, by: "business", control: <>
                         <NumberCell kind="decimal"
                             data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
                             aria-label={(partner.name.trim() || "Entry " + number) + " hours a month they can give"}
@@ -935,10 +933,10 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             value={partner.hoursAvailable}
                             onChange={(event) => change({ hoursAvailable: limitedNumberText(event.target.value, partner.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
                         />
-                    </BusinessField>
+                    </> }]} />
                 )}
                 {scope === "offering" && partner.category === "suppliers" && (LEAD_TIME_GROUPS.includes(partner.group) || partner.leadWeeks.trim() !== "") && (
-                    <BusinessField label="Weeks to deliver" fieldId="Lead time (weeks)" info={["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead."]} side>
+                    <CardBody parts={[{ field: "Weeks to deliver", keyLabel: "Lead time (weeks)", info: ["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead."], side: true, by: "business", control: <>
                         <NumberCell kind="decimal"
                             aria-label={(partner.name.trim() || "Entry " + number) + " weeks to deliver"}
                             placeholder="e.g. 3"
@@ -946,23 +944,15 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             value={partner.leadWeeks}
                             onChange={(event) => change({ leadWeeks: limitedNumberText(event.target.value, partner.leadWeeks, NUMBER_LIMITS.weeks) })}
                         />
-                    </BusinessField>
+                    </> }]} />
                 )}
-                </BandSection>
-                <BandSection name="notes">
-                <OptionalNote
-                    label="Notes"
-                    fieldId="Description / Relevant Information"
-                    ariaLabel={"Entry " + number + " description"}
-                    placeholder={noteHint(partner.group)}
-                    disabled={disabled}
-                    value={partner.description}
-                    onChange={(next) => change({ description: next })}
-                />
-                </BandSection>
+                </> }] },
+                { section: "notes", parts: [{ shared: <>
+                <CardBody parts={[{ note: "Notes", fieldId: "Description / Relevant Information", ariaLabel: "Entry " + number + " description", placeholder: noteHint(partner.group), disabled: disabled, value: partner.description, onChange: (next) => change({ description: next }), bare: true }]} />
+                </> }] },
 
-                {/* The links last, under the Description. */}
-                {scope === "offering" && offeringsField(
+                /* The links last, under the Description. */
+                scope === "offering" && offeringsField(
                     partner.offeringIds,
                     (next) => change(next),
                     (partner.name.trim() || "Entry " + number) + " linked Offerings",
@@ -971,12 +961,11 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     channelMade(scope, partner.id),
                     partner.madeBy !== "" ? connectedOfferings(capability, partner).ids : [],
                     !costIsShared(partner.cost.frequency)
-                )}
+                ),
 
-                {/* THE CARDS THAT USE IT (the resources that name it, the activities it performs): at the end of the card, a link each (above this one when opened). */}
-                {linksSection(partner.id, users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })))}
-
-                </CardBody>
+                // THE CARDS THAT USE IT (the resources that name it, the activities it performs): at the end of the card, a link each (above this one when opened).
+                linksSection(partner.id, users.map(user => ({ key: user.id, noun: user.noun, name: user.name, onOpen: () => openPair(user.id, partner.id) })))
+                ] }]} />
             </BusinessCard>
         );
 

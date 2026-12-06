@@ -1,10 +1,9 @@
-import FieldRow from "../../fields/FieldRow.tsx";
+import CardBody from "../../cards/CardBody.tsx";
 import { SingleColumn } from "../foundation/shared.tsx";
 import { BusinessTicks } from "../../cards/BusinessCardFields.tsx";
 import { PB13_INFO, PB13_LABEL, VALUE_KINDS, VALUE_KINDS_MAX, asValueKinds, manifestoDraft, principlesDraft, valuesDraft } from "../../../../framework/engine/choices/MissionChoices.ts";
 import { valueLines, withValuesText } from "../../../../framework/engine/ValueIds.ts";
 import { AutoDraft, useAutoDraft } from "../../fields/useAutoDraft.ts";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 const text = (value: unknown) => (typeof value === "string" ? value : "");
 
@@ -24,8 +23,8 @@ export default function ValuesChoices({ value, onChange, disabled = false }: {
     useAutoDraft(text(value.values), valuesDraft(kinds), (next) => onChange(withValuesText(value, next)), disabled);
     return (
         <SingleColumn>
-            <FieldBand tint>
-                <FieldRow pair fullList label={PB13_LABEL} info={PB13_INFO} labelNote={<span className="business-foundation-tick-note">{VALUE_KINDS_MAX + " max"}</span>}>
+            <CardBody parts={[{ tint: true, band: [{ shared: <>
+                <CardBody parts={[{ pair: true, fullList: true, field: PB13_LABEL, info: PB13_INFO, labelNote: <span className="business-foundation-tick-note">{VALUE_KINDS_MAX + " max"}</span>, control: <>
                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={PB13_LABEL}>
                         <BusinessTicks
                             name={PB13_LABEL}
@@ -36,8 +35,8 @@ export default function ValuesChoices({ value, onChange, disabled = false }: {
                             onChange={(next) => onChange({ ...value, valueKinds: asValueKinds(next) })}
                         />
                     </div>
-                </FieldRow>
-            </FieldBand>
+                </> }]} />
+            </> }], key: "band" }]} />
         </SingleColumn>
     );
 }
