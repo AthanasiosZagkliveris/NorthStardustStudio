@@ -1,5 +1,5 @@
 import FieldLabel from "../../controls/FieldLabel.tsx";
-import FieldBand from "../tiles/FieldBand.tsx";
+import CardBody from "../cards/CardBody.tsx";
 import { CSSProperties, DragEvent, ReactNode, useRef, useState } from "react";
 import TextBox from "../../controls/TextBox.tsx";
 import CardShell from "../cards/CardShell.tsx";
@@ -13,7 +13,7 @@ import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import AssetPreviewImage from "./AssetPreviewImage.tsx";
 import { ColumnHeading, GuidanceBullets } from "../fields/ColumnHeads.tsx";
 import StrategyTextArea from "../fields/StrategyTextArea.tsx";
-import { BusinessCard, BusinessRemove, OptionalNote } from "../cards/BusinessCardFields.tsx";
+import { BusinessCard, BusinessRemove } from "../cards/BusinessCardFields.tsx";
 
 import {
     BRAND_IMAGE_MAX,
@@ -475,27 +475,32 @@ export default function BrandInventoryEditor({
                 disabled={disabled}
                 actions={<BusinessRemove what={what} disabled={disabled} onRemove={() => removeWholeImage(index)} />}
             >
-                <div className="brand-inventory brand-image-card-body">
-                    <DropZone
-                        label="Image"
-                        hint={image.fileName || undefined}
-                        onClear={() => removeImage(index)}
-                        shape="image"
-                        accept="image/*"
-                        disabled={disabled}
-                        asset={image.dataUrl ? image : undefined}
-                        onFile={(file) => acceptFile(file, "any", (asset) => updateImage(index, asset))}
-                    />
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description"
-                        ariaLabel={what + " usage"}
-                        placeholder="What the image is used for"
-                        disabled={disabled}
-                        value={image.description}
-                        onChange={(next) => updateImage(index, { description: next })}
-                    />
-                </div>
+                <CardBody className="brand-inventory brand-image-card-body" parts={[
+                    {
+                        shared: (
+                            <DropZone
+                                label="Image"
+                                hint={image.fileName || undefined}
+                                onClear={() => removeImage(index)}
+                                shape="image"
+                                accept="image/*"
+                                disabled={disabled}
+                                asset={image.dataUrl ? image : undefined}
+                                onFile={(file) => acceptFile(file, "any", (asset) => updateImage(index, asset))}
+                            />
+                        )
+                    },
+                    {
+                        note: "Notes",
+                        bare: true,
+                        fieldId: "Description",
+                        ariaLabel: what + " usage",
+                        placeholder: "What the image is used for",
+                        disabled,
+                        value: image.description,
+                        onChange: (next: string) => updateImage(index, { description: next })
+                    }
+                ]} />
             </BusinessCard>
         );
     }
@@ -528,15 +533,7 @@ export default function BrandInventoryEditor({
                     how they are used -- its top and bottom level with
                     the Icon's box. */}
                 {renderMarkSlot("icon", (
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description"
-                        ariaLabel="Icon and logo description"
-                        placeholder="What the logo and icon show, what they mean, and how they should be used"
-                        disabled={disabled}
-                        value={inventory.markDescription}
-                        onChange={(next) => onChange({ ...inventory, markDescription: next })}
-                    />
+                    <CardBody parts={[{ note: "Notes", fieldId: "Description", ariaLabel: "Icon and logo description", placeholder: "What the logo and icon show, what they mean, and how they should be used", disabled: disabled, value: inventory.markDescription, onChange: (next) => onChange({ ...inventory, markDescription: next }), bare: true }]} />
                 ))}
 
             </>
@@ -764,15 +761,7 @@ export default function BrandInventoryEditor({
                     how they are used -- its top and bottom level with
                     the Icon's box. */}
                 {renderMarkSlot("icon", (
-                    <OptionalNote
-                        label="Notes"
-                        fieldId="Description"
-                        ariaLabel="Icon and logo description"
-                        placeholder="What the logo and icon show, what they mean, and how they should be used"
-                        disabled={disabled}
-                        value={inventory.markDescription}
-                        onChange={(next) => onChange({ ...inventory, markDescription: next })}
-                    />
+                    <CardBody parts={[{ note: "Notes", fieldId: "Description", ariaLabel: "Icon and logo description", placeholder: "What the logo and icon show, what they mean, and how they should be used", disabled: disabled, value: inventory.markDescription, onChange: (next) => onChange({ ...inventory, markDescription: next }), bare: true }]} />
                 ))}
 
             </div>
@@ -913,8 +902,7 @@ function DropZone({
 
     return (
 
-        <FieldBand bare className={"brand-asset-slot brand-asset-slot-" + shape}>
-
+        <CardBody parts={[{ bare: true, className: "brand-asset-slot brand-asset-slot-" + shape, band: [{ shared: <>
             {!bare && (
                 <div className="brand-slot-label-row">
                     <FieldLabel className="brand-slot-label">{label}</FieldLabel>
@@ -997,7 +985,7 @@ function DropZone({
                 <div className="brand-slot-aside">{aside}</div>
             )}
 
-        </FieldBand>
+        </> }], key: "band" }]} />
 
     );
 

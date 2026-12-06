@@ -225,7 +225,3 @@ export function BandSection({ children }: { name: "dates" | "type" | "status" | 
     return <>{children}</>;
 }
 
-/** A card's body: in bands, or as it stands (a card kept as it is: the Workspace form, owner's rule). */
-export function CardBody({ banded, children }: { banded: boolean; children: ReactNode }) {
-    return banded ? <EngagementBands>{children}</EngagementBands> : <>{children}</>;
-}

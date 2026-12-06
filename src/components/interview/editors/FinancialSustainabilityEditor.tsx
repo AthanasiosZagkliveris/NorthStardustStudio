@@ -1,4 +1,5 @@
 import { competitorsPriceRange } from "../../../framework/engine/choices/CompetitorQuestions.ts";
+import CardBody from "../cards/CardBody.tsx";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { numberStep } from "./BusinessEngagementModel.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
@@ -18,12 +19,10 @@ import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettin
 import { chargeOf, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createRevenueStream, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
-import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessField, OptionalNote, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { type FinancialSection, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
-import { SingleColumn } from "./foundation/shared.tsx";
-import { EngagementBox, EngagementBoxes } from "./engagement/EngagementCard.tsx";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import { NUMBER_LIMITS, type NumberLimit, limitedNumberText, numberInputMode } from "../fields/numberInput.ts";
@@ -208,7 +207,7 @@ export default function FinancialSustainabilityEditor({
         inline = false
     ) {
         return (
-            <BusinessField label={label} info={info} inline={inline}>
+            <CardBody parts={[{ field: label, info: info, inline: inline, by: "business", control: <>
                 <OptionPicker
                     label={ariaLabel}
                     placeholder={placeholder}
@@ -217,7 +216,7 @@ export default function FinancialSustainabilityEditor({
                     value={current}
                     onChange={onNext}
                 />
-            </BusinessField>
+            </> }]} />
         );
     }
 
@@ -233,7 +232,7 @@ export default function FinancialSustainabilityEditor({
         limits?: NumberLimit
     ) {
         return (
-            <BusinessField label={label} info={info} inline={inline}>
+            <CardBody parts={[{ field: label, info: info, inline: inline, by: "business", control: <>
                 {limits
                     ? (
                         <NumberCell
@@ -260,7 +259,7 @@ export default function FinancialSustainabilityEditor({
                                 : event.target.value)}
                         />
                     )}
-            </BusinessField>
+            </> }]} />
         );
     }
 
@@ -274,7 +273,7 @@ export default function FinancialSustainabilityEditor({
         info?: InfoPoint[]
     ) {
         return (
-            <BusinessField label={labelWithCurrency(label, currency)} info={info} inline>
+            <CardBody parts={[{ field: labelWithCurrency(label, currency), info: info, inline: true, by: "business", control: <>
                 <div className="business-capability-price">
                     <NumberCell
                         data-size={numberStep(NUMBER_LIMITS.money)}
@@ -285,7 +284,7 @@ export default function FinancialSustainabilityEditor({
                         onChange={(event) => onNext(limitedNumberText(event.target.value, current, NUMBER_LIMITS.money))}
                     />
                 </div>
-            </BusinessField>
+            </> }]} />
         );
     }
 
@@ -468,11 +467,7 @@ export default function FinancialSustainabilityEditor({
                         ? (
                             /* Taken from Sales Forecast: shown, and
                                changed there, never entered twice. */
-                            <BusinessField
-                                label={recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales"}
-                                info={["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working]}
-                                inline
-                            >
+                            <CardBody parts={[{ field: recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working], inline: true, by: "business", control: <>
                                 <span className="financial-derived">
                                     <strong className="business-demand-pill">{formatUnits(fromDemand.expected)}</strong>
                                     {recurring ? "" : " a month"}
@@ -486,7 +481,7 @@ export default function FinancialSustainabilityEditor({
                                         </TextLink>
                                     )}
                                 </span>
-                            </BusinessField>
+                            </> }]} />
                         )
                         : textInput(
                             recurring ? "Active " + capitalized(plural(unit, 2)) : "Expected Sales",
@@ -505,11 +500,7 @@ export default function FinancialSustainabilityEditor({
                     {/* (ONE OWNER FOR THE BUILD-UP (Questions 20, 15.1): where Sales Forecast works it out -- a recurring Offering's clients joining and
                         cancelling --, it is shown here and changed there; the stream's own Build-up is asked only where it is silent.) */}
                     {fromDemand.monthsToNormal !== null && fromDemand.joining !== null && fromDemand.expected !== null && stream.development !== "detailed" ? (
-                        <BusinessField
-                            label="Build-up"
-                            info={["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working]}
-                            inline
-                        >
+                        <CardBody parts={[{ field: "Build-up", info: ["From this Offering's Sales Forecast on Foundation & Engagement: " + fromDemand.working], inline: true, by: "business", control: <>
                             <span className="financial-derived">
                                 From <strong className="business-demand-pill">{formatUnits(Math.min(fromDemand.joining, fromDemand.expected))}</strong> in the first month
                                 to <strong className="business-demand-pill">{formatUnits(fromDemand.expected)}</strong> in about {fromDemand.monthsToNormal} months
@@ -523,7 +514,7 @@ export default function FinancialSustainabilityEditor({
                                     </TextLink>
                                 )}
                             </span>
-                        </BusinessField>
+                        </> }]} />
                     ) : (<>
                     {listPicker("Build-up", what + " revenue development",
                         REVENUE_DEVELOPMENTS.map(item => item.label),
@@ -723,13 +714,7 @@ export default function FinancialSustainabilityEditor({
                     </p>
         );
         const notes = (
-            <OptionalNote
-                label="Assumptions"
-                ariaLabel={what + " assumptions"}
-                disabled={disabled}
-                value={stream.description}
-                onChange={(next) => changeStream(stream.id, { description: next })}
-            />
+            <CardBody parts={[{ note: "Assumptions", ariaLabel: what + " assumptions", disabled: disabled, value: stream.description, onChange: (next) => changeStream(stream.id, { description: next }), bare: true }]} />
         );
 
         return (
@@ -761,15 +746,10 @@ export default function FinancialSustainabilityEditor({
                     group a box of the shared bands -- its title band, its questions --, then the results and the Assumptions. Shared components only. */}
                 {floating
                     ? (
-                        <SingleColumn>
-                            <EngagementBoxes>{[
-                                ...groups.map((group, at) => (
-                                    <EngagementBox key={group.key} title={group.title} info={group.info}
-                                        bands={[group.body, ...(!outcome && at === groups.length - 1 ? [notes] : [])]} />
-                                )),
-                                outcome && <EngagementBox key="results" title="Results" bands={[outcome, notes]} />
-                            ]}</EngagementBoxes>
-                        </SingleColumn>
+                        <CardBody parts={[{ column: true, boxes: [
+                            ...groups.map((group, at) => ({ key: group.key, title: group.title, info: group.info, bands: [group.body, ...(!outcome && at === groups.length - 1 ? [notes] : [])] })),
+                            ...(outcome ? [{ key: "results", title: "Results", bands: [outcome, notes] }] : [])
+                        ] }]} />
                     )
                     : (
                         <>

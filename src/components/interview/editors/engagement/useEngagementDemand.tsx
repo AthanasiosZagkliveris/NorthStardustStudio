@@ -3,6 +3,7 @@ import SourceNote from "../../fields/SourceNote.tsx";
  * THE DEMAND AND CONVERSION of each Offering.
  * One part of BusinessEngagementEditor (see BusinessEngagementEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
+import CardBody from "../../cards/CardBody.tsx";
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import { AutoDraft } from "../../fields/useAutoDraft.ts";
 import type { ReactNode } from "react";
@@ -12,7 +13,7 @@ import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessCustomerSegmentValue } from "..
 import { DEMAND_SOURCES, DemandSource, DemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCeiling, demandBasisDraft } from "../../../../framework/engine/DemandCapacity.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
-import { BusinessAddButton, BusinessEmpty, BusinessField, OptionalNote, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberInputMode } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
@@ -24,15 +25,13 @@ import { demandSourceKey, demandSourceOf, demandSuggestions, funnelIsTrial, mont
 import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
 import { BusinessStep } from "../../cards/BusinessCardFields.tsx";
 import { DEMAND_BLOCK_HELP } from "./shared.tsx";
-import { EngagementBox, EngagementBoxes, EngagementCard, EngagementSection, useSectionFolds } from "./EngagementCard.tsx";
-import { SingleColumn } from "../foundation/shared.tsx";
+import { EngagementCard, EngagementSection, useSectionFolds } from "./EngagementCard.tsx";
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
 import { demandFieldShown, marketShareLine, NOT_READY_NOTES } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
 
@@ -169,7 +168,7 @@ export function useEngagementDemand(earlier: Earlier) {
             side = false
         ) {
             return (
-                <BusinessField key={label} label={label} info={typeof help === "string" ? [help] : [...help]} side={side}>
+                <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? [help] : [...help], side: side, by: "business", control: <>
                     <NumberCell
                         inputMode={numberInputMode(limits)}
                         className="business-demand-number"
@@ -180,7 +179,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         value={value}
                         onChange={(event) => onValue(limitedNumberText(event.target.value, value, limits))}
                     />
-                </BusinessField>
+                </> }]} />
             );
         }
 
@@ -228,12 +227,7 @@ export function useEngagementDemand(earlier: Earlier) {
                 />
             );
             const sourcePicker = (
-                <BusinessField
-                    key="source"
-                    side={own}
-                    label="Customer Source"
-                    info={availableFor(source).map(entry => ({ title: entry.label, text: entry.explanation }))}
-                >
+                <CardBody key="source" parts={[{ side: own, field: "Customer Source", info: availableFor(source).map(entry => ({ title: entry.label, text: entry.explanation })), by: "business", control: <>
                     <OptionPicker
                         label={capitalized(what)}
                         placeholder="Select"
@@ -246,18 +240,18 @@ export function useEngagementDemand(earlier: Earlier) {
                             type: available.find(entry => entry.label === next)?.id ?? ""
                         })}
                     />
-                </BusinessField>
+                </> }]} />
             );
             // ITS CHANNEL (owner, 2026-11-12: "Fill it from the sources"): the Segment's channel its customers come through; the Offering's Channels That Bring Them are
             // read from these.
             // (A group's source lists its channels, the category's Discover channels that serve the Offering: owner, 2026-11-16 20:11.)
             const groupChannels = (source.channelIds ?? []).map(id => channelOf(id)?.name.trim() ?? "").filter(Boolean);
             const channelPicker = source.group ? (
-                <BusinessField key="channel" label="Channels" info={DEMAND_SOURCE_CHANNEL_HELP}>
+                <CardBody key="channel" parts={[{ field: "Channels", info: DEMAND_SOURCE_CHANNEL_HELP, by: "business", control: <>
                     <SourceNote>{groupChannels.join(", ")}</SourceNote>
-                </BusinessField>
+                </> }]} />
             ) : (
-                <BusinessField key="channel" label="Channel" info={DEMAND_SOURCE_CHANNEL_HELP} side={own}>
+                <CardBody key="channel" parts={[{ field: "Channel", info: DEMAND_SOURCE_CHANNEL_HELP, side: own, by: "business", control: <>
                     <OptionPicker
                         label={"Channel, " + what}
                         placeholder="Select"
@@ -272,10 +266,10 @@ export function useEngagementDemand(earlier: Earlier) {
                             changeSource(source.id, { channelId, ...(source.type === "" && available.some(entry => entry.id === kind) ? { type: kind } : {}) });
                         }}
                     />
-                </BusinessField>
+                </> }]} />
             );
             const estimatedPicker = type && type.fields.length > 0 && (
-                <BusinessField key="estimated" label="Estimated" info={DEMAND_CALCULATION_HELP} side={own}>
+                <CardBody key="estimated" parts={[{ field: "Estimated", info: DEMAND_CALCULATION_HELP, side: own, by: "business", control: <>
                     <OptionPicker
                         label={"How the sales are estimated, " + what}
                         placeholder={DEMAND_BY_FIGURE}
@@ -287,7 +281,7 @@ export function useEngagementDemand(earlier: Earlier) {
                             calculate: next === DEMAND_BY_CALCULATION
                         })}
                     />
-                </BusinessField>
+                </> }]} />
             );
             // (THE FUNNEL'S MIDDLE STEP, a trial where a Profile compares options by a demo, trial or sample (D1): "Tried it (%)"; Questions 18, section 2.5.)
             // (Or the source comes through a Samples & Trials channel: owner, 2026-11-16 19:18.)
@@ -338,10 +332,7 @@ export function useEngagementDemand(earlier: Earlier) {
                 </>
             );
             const basis = type && !excluded && (
-                <BusinessField
-                    label="Basis"
-                    info={["What this source's figure rests on: a test, an enquiry, a promise, past sales."]}
-                >
+                <CardBody parts={[{ field: "Basis", info: ["What this source's figure rests on: a test, an enquiry, a promise, past sales."], by: "business", control: <>
                     {/* (THE DRAFT, WRITTEN IN BY ITSELF (P1; owner, 2026-11-18 03:01 and 2026-11-20 18:35 UTC+2): the source's own working as a sentence while the Basis is
                         empty or still the app's; the details go in its Notes, under it.) */}
                     <AutoDraft text={source.basis} draft={demandBasisDraft(demand, source.id)} write={(next) => changeSource(source.id, { basis: next })} disabled={disabled} />
@@ -353,7 +344,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         value={source.basis}
                         onChange={(next) => changeSource(source.id, { basis: next })}
                     />
-                </BusinessField>
+                </> }]} />
             );
 
             // ON THE FLOATING CARD: a box, "Source 1" its title band with its figure and its x at the end; a band for the source, how it is estimated, each figure, the basis.
@@ -373,57 +364,55 @@ export function useEngagementDemand(earlier: Earlier) {
                         // Owner, 2026-11-20 18:35 UTC+2.)
                         madeByApp={source.fromAnswers === true || source.channelId !== "" || (source.channelIds?.length ?? 0) > 0}
                     >
-                        <SingleColumn>
-                            <EngagementBoxes>{[
-                                <EngagementBox
-                                    key="source"
-                                    // (A SIDE-LABEL ROW EACH, as the Delivery card's (owner, 2026-11-18 02:31: "there are fields with gaps"): the label in the one label
-                                    // column, its control beside it, so no row is left half empty however many figures a source has. A group's channels are listed
-                                    // in the box below, so it asks for none.)
-                                    bands={[
-                                        <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
-                                        (estimatedPicker || figures) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}</div>,
-                                        noteLine,
-                                        basis
-                                    ]}
-                                />,
-                                // (THE CHANNELS THAT BRING THEM, THIS SOURCE'S (owner, 2026-11-18 12:41: "Channels That Bring Them in their floated cards"; 18:01: "I do not want
-                                // the Channels that bring them as Tiles"): a list, one band a channel -- its name a link that opens it, its group beside it --, the bands'
-                                // lines running edge to edge.)
-                                <EngagementBox
-                                    key="channels"
-                                    title="Channels That Bring Them"
-                                    bands={sourceChannels.length > 0
-                                        ? sourceChannels.map(channel => (
-                                            <SourceNote key={channel.id}>
-                                                <TextLink className="business-engagement-link" onClick={() => openChannel(segment, channel.id)}>{channel.name.trim() || "Unnamed channel"}</TextLink>
-                                                {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
-                                            </SourceNote>
-                                        ))
-                                        : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]}
-                                />
-                            ]}</EngagementBoxes>
-                        </SingleColumn>
+                        <CardBody parts={[{ column: true, boxes: [
+                            {
+                                key: "source",
+                                // (A SIDE-LABEL ROW EACH, as the Delivery card's (owner, 2026-11-18 02:31: "there are fields with gaps"): the label in the one label
+                                // column, its control beside it, so no row is left half empty however many figures a source has. A group's channels are listed
+                                // in the box below, so it asks for none.)
+                                bands: [
+                                    <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
+                                    (estimatedPicker || figures) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}</div>,
+                                    noteLine,
+                                    basis
+                                ]
+                            },
+                            // (THE CHANNELS THAT BRING THEM, THIS SOURCE'S (owner, 2026-11-18 12:41: "Channels That Bring Them in their floated cards"; 18:01: "I do not want
+                            // the Channels that bring them as Tiles"): a list, one band a channel -- its name a link that opens it, its group beside it --, the bands'
+                            // lines running edge to edge.)
+                            {
+                                key: "channels",
+                                title: "Channels That Bring Them",
+                                bands: sourceChannels.length > 0
+                                    ? sourceChannels.map(channel => (
+                                        <SourceNote key={channel.id}>
+                                            <TextLink className="business-engagement-link" onClick={() => openChannel(segment, channel.id)}>{channel.name.trim() || "Unnamed channel"}</TextLink>
+                                            {channel.category.trim() && <span className="field-label-muted">{" · " + channel.category.trim()}</span>}
+                                        </SourceNote>
+                                    ))
+                                    : [<BusinessEmpty key="none">Choose the source's channel to list it here.</BusinessEmpty>]
+                            }
+                        ] }]} />
                     </EngagementCard>
                 );
             }
             if (asBox) {
                 return (
-                    <EngagementBox
-                        key={source.id}
-                        anchor={"demand-source-" + source.id}
-                        title={"Source " + (index + 1)}
-                        extra={<>{figure}{remove}</>}
+                    <CardBody key={source.id} parts={[{ box: {
+                        key: source.id,
+                        anchor: "demand-source-" + source.id,
+                        title: "Source " + (index + 1),
+                        extra: <>{figure}{remove}</>,
                         // (Short fields side by side, each as narrow as its content -- the source and its channel; how it is estimated and its figures --, as the
                         // page's source rows; the Basis at the card's width: owner, 2026-11-13 00:27, "their cells are by far too wide".)
-                        bands={[
+                        bands: [
                             <div key="source" className="business-demand-fields">{sourcePicker}{channelPicker}</div>,
                             // (How it is estimated and its figures on one row where they fit: owner, 2026-11-13 13:56, "check if more than one field could fit in the same row".)
                             (estimatedPicker || figures) && <div key="figures" className="business-demand-fields">{estimatedPicker}{figures}</div>,
                             noteLine,
                             basis
-                        ]}
-                    />
+                        ]
+                    } }]} />
                 );
             }
 
@@ -524,12 +513,10 @@ export function useEngagementDemand(earlier: Earlier) {
         const notReady = offeringStartsById(segments, offeringId, identity).notReady;
         const buying = (
             <div className="business-demand-fields business-demand-buying">
-                <BusinessField label="Customers Buy" info={DEMAND_BUYING_HELP}>
-                    {buyPicker}
-                </BusinessField>
+                <CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, by: "business", control: buyPicker }]} />
                 {cancelField}
                 {notReady && (
-                    <BusinessField label="Ready From" info={["The month it is ready to sell. Its revenue on Financials begins no earlier."]}>
+                    <CardBody parts={[{ field: "Ready From", info: ["The month it is ready to sell. Its revenue on Financials begins no earlier."], by: "business", control: <>
                         <MonthYearPicker
                             hideLabel
                             label={"Ready from, " + offeringLabel}
@@ -540,7 +527,7 @@ export function useEngagementDemand(earlier: Earlier) {
                             isAllowed={() => true}
                             onChange={(next) => updateDemand(offeringId, { readyFrom: next })}
                         />
-                    </BusinessField>
+                    </> }]} />
                 )}
                 {notReady && <SourceNote>{NOT_READY_NOTES[notReady]}</SourceNote>}
             </div>
@@ -605,17 +592,9 @@ export function useEngagementDemand(earlier: Earlier) {
                 </div>
             );
         const assumptions = (
-            <OptionalNote
-                label="Assumptions"
-                info={["Anything else the figures rest on, beyond each source's basis."]}
-                ariaLabel={"Demand assumptions for " + offeringLabel}
-                placeholder={DEMAND_ASSUMPTIONS_PLACEHOLDER}
-                disabled={disabled}
-                value={demand.assumptions}
-                onChange={(next) => updateDemand(offeringId, {
+            <CardBody parts={[{ note: "Assumptions", info: ["Anything else the figures rest on, beyond each source's basis."], ariaLabel: "Demand assumptions for " + offeringLabel, placeholder: DEMAND_ASSUMPTIONS_PLACEHOLDER, disabled: disabled, value: demand.assumptions, onChange: (next) => updateDemand(offeringId, {
                     assumptions: next
-                })}
-            />
+                }), bare: true }]} />
         );
         /*
             CHANNELS THAT BRING THEM, WORKED OUT FROM THE SOURCES (owner, 2026-11-12: "Fill it from the sources"): each source's channel, once, a link that opens it;
@@ -659,13 +638,9 @@ export function useEngagementDemand(earlier: Earlier) {
         // EXPECTED SALES AS A SECTION OF THE OFFERING'S DIALOG (owner, 2026-11-13 16:35): a box of the dialog's own bands, as a Foundation dialog's -- its title band,
         // then how its customers buy, the share cancelling a month, the result and the Assumptions --, and the Channels That Bring Them; the sources' tiles under it.
         if (asCard && part === "expected") {
-            const bands = [<BusinessField key="buy" label="Customers Buy" info={DEMAND_BUYING_HELP} inline>{buyPicker}</BusinessField>, cancelField, resultBlock, assumptions].filter(Boolean);
-            return (
-                <SingleColumn>
-                    {/* (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.) */}
-                    <EngagementBox key="expected" title="Expected Sales" anchor={"demand-" + offeringId} bands={bands} />
-                </SingleColumn>
-            );
+            const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
+            // (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.)
+            return <CardBody parts={[{ column: true, boxes: [{ key: "expected", title: "Expected Sales", anchor: "demand-" + offeringId, bands }] }]} />;
         }
         if (asCard) {
             const number = segment.offerings.findIndex(offering => offering.id === offeringId) + 1;
@@ -678,18 +653,18 @@ export function useEngagementDemand(earlier: Earlier) {
                     anchor={"demand-" + offeringId}
                     onOpenName={openFoundationAt ? () => openFoundationAt(offeringId) : undefined}
                     // (How its customers buy under the name, as the Offering card's Type: its label beside its dropdown.)
-                    headRow={<div className="business-field-run business-field-run-compact"><BusinessField label="Customers Buy" info={DEMAND_BUYING_HELP} inline>{buyPicker}</BusinessField></div>}
+                    headRow={<div className="business-field-run business-field-run-compact"><CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} /></div>}
                 >
                     <EngagementSection title="Customer Sources" info={DEMAND_BLOCK_HELP} fold={sectionFold(offeringId + " sources", whose + " → Customer Sources")}>
-                        <EngagementBoxes>{demand.sources.map((source, index) => sourceCard(source, index, true))}</EngagementBoxes>
+                        <CardBody parts={[{ boxes: demand.sources.map((source, index) => ({ shared: sourceCard(source, index, true) })) }]} />
                     </EngagementSection>
                     <EngagementSection title="Expected Sales" fold={sectionFold(offeringId + " expected", whose + " → Expected Sales")}>
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}
-                        {[cancelField, resultBlock].filter(Boolean).map((band, at) => <FieldBand key={at} tint={at % 2 === 1}>{band}</FieldBand>)}
-                        <FieldBand note tint={[cancelField, resultBlock].filter(Boolean).length % 2 === 1}>{assumptions}</FieldBand>
+                        {[cancelField, resultBlock].filter(Boolean).map((band, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: band }], key: String(at) }]} />)}
+                        <CardBody parts={[{ note: true, tint: [cancelField, resultBlock].filter(Boolean).length % 2 === 1, band: [{ shared: assumptions }], key: "band" }]} />
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
-                        <FieldBand>{channelsBringing}</FieldBand>
+                        <CardBody parts={[{ band: [{ shared: channelsBringing }], key: "band" }]} />
                     </EngagementSection>
                 </EngagementCard>
             );

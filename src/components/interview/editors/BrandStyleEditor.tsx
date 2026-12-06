@@ -25,7 +25,8 @@ import PictureBoxes, { type PictureBox } from "../tiles/PictureBoxes.tsx";
 import BrandInventoryEditor from "./BrandInventoryEditor.tsx";
 import type { CardBoxAdd } from "../cards/CardBoxes.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
-import { BusinessAddButton, BusinessCard, BusinessField, BusinessRemove, OptionalNote } from "../cards/BusinessCardFields.tsx";
+import { BusinessAddButton, BusinessCard, BusinessRemove } from "../cards/BusinessCardFields.tsx";
+import CardBody, { type CardField } from "../cards/CardBody.tsx";
 import { LevelSize, cardTint, clampedSize, pixelRange, useCardInk } from "./brandStyleParts.tsx";
 import FoldAllToggle from "../fields/FoldAllToggle.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
@@ -347,30 +348,33 @@ export default function BrandStyleEditor({
         onMoved: (to: number) => void,
         /** The label beside the picker, on its first line. */
         inline = false
-    ) {
+    ): CardField {
         const needed = slots.some((slot, position) => slot.dependsOn === slots[index].id && entries[position].enabled);
         const choices = slots
             .map((slot, position) => ({ slot, position }))
             .filter(({ position }) => position === index || (!needed && !entries[position].enabled &&
                 slots[position].dependsOn !== slots[index].id && prerequisiteOn(slots, entries, position)));
-        const field = (
-                <BusinessField label="Role" info={[slots[index].help]} inline={inline}>
-                    <OptionPicker
-                        label={what + " role"}
-                        options={choices.map(({ slot }) => slot.label)}
-                        disabled={disabled}
-                        value={slots[index].label}
-                        onChange={(next) => {
-                            const to = slots.findIndex(slot => slot.label === next);
-                            if (to >= 0 && to !== index) {
-                                onMove(to);
-                                onMoved(to);
-                            }
-                        }}
-                    />
-                </BusinessField>
-            );
-        return field;
+        return {
+            field: "Role",
+            by: "business",
+            info: [slots[index].help],
+            inline,
+            control: (
+                <OptionPicker
+                    label={what + " role"}
+                    options={choices.map(({ slot }) => slot.label)}
+                    disabled={disabled}
+                    value={slots[index].label}
+                    onChange={(next) => {
+                        const to = slots.findIndex(slot => slot.label === next);
+                        if (to >= 0 && to !== index) {
+                            onMove(to);
+                            onMoved(to);
+                        }
+                    }}
+                />
+            )
+        };
     }
 
     /**
@@ -638,74 +642,74 @@ export default function BrandStyleEditor({
                             }
                         >
 
-                            {/* Role and Colour, each label BESIDE its control
-                                on the control's centre line, the labels in one
-                                column and the controls from one x to the name
-                                box's right edge (.brand-side-rows). */}
-                            <div className="brand-side-rows business-field-run">
+                            <CardBody parts={[
+                                // (Role and Colour, each label BESIDE its control on the control's centre line, the labels in one column and the controls from one x to the
+                                // name box's right edge (.brand-side-rows).)
+                                {
+                                    group: "brand-side-rows business-field-run",
+                                    parts: [
+                                        roleField(
+                                            what,
+                                            BRAND_COLOUR_SLOTS,
+                                            style.colours,
+                                            index,
+                                            (to) => onChange({ ...style, colours: movedSlot(style.colours, index, to) }),
+                                            (to) => folds.expand(cardId("colour", BRAND_COLOUR_SLOTS[to].id)),
+                                            true
+                                        ),
+                                        // (The contrast is the first point of the Colour's "i", worked out live from the colour chosen.)
+                                        {
+                                            field: "Colour",
+                                            by: "business",
+                                            inline: true,
+                                            info: [...(swatch ? [contrastNote(swatch)] : []), ...CONTRAST_HELP],
+                                            control: (
+                                                <div className="brand-colour-row">
 
-                            {roleField(
-                                what,
-                                BRAND_COLOUR_SLOTS,
-                                style.colours,
-                                index,
-                                (to) => onChange({ ...style, colours: movedSlot(style.colours, index, to) }),
-                                (to) => folds.expand(cardId("colour", BRAND_COLOUR_SLOTS[to].id)),
-                                true
-                            )}
+                                                    {/* The colour is a 32px box INSIDE the cell, at its right end, 6px from its top, bottom and right, as the date cell's calendar button is. */}
+                                                    <div className="date-cell-field brand-colour-cell">
 
-                            {/* The contrast is the first point of the Colour's
-                                "i", worked out live from the colour chosen. */}
-                            <BusinessField
-                                label="Colour"
-                                inline
-                                info={[...(swatch ? [contrastNote(swatch)] : []), ...CONTRAST_HELP]}
-                            >
-                                <div className="brand-colour-row">
+                                                        <TextBox
+                                                            className="interview-input brand-hex-input"
+                                                            aria-label={`${slot.label} HEX`}
+                                                            placeholder="#000000"
+                                                            disabled={disabled}
+                                                            value={colour.hex}
+                                                            onChange={(event) => updateColour(index, { hex: limitedHexText(event.target.value, colour.hex) })}
+                                                        />
 
-                                    {/* The colour is a 32px box INSIDE the cell, at its right end, 6px from its top, bottom and right, as the date cell's calendar button is. */}
-                                    <div className="date-cell-field brand-colour-cell">
+                                                        <ColourPicker
+                                                            ariaLabel={`${slot.label} colour picker`}
+                                                            disabled={disabled}
+                                                            value={swatch ?? ""}
+                                                            onChange={(hex) => updateColour(index, { hex })}
+                                                        />
 
-                                        <TextBox
-                                            className="interview-input brand-hex-input"
-                                            aria-label={`${slot.label} HEX`}
-                                            placeholder="#000000"
-                                            disabled={disabled}
-                                            value={colour.hex}
-                                            onChange={(event) => updateColour(index, { hex: limitedHexText(event.target.value, colour.hex) })}
-                                        />
+                                                    </div>
 
-                                        <ColourPicker
-                                            ariaLabel={`${slot.label} colour picker`}
-                                            disabled={disabled}
-                                            value={swatch ?? ""}
-                                            onChange={(hex) => updateColour(index, { hex })}
-                                        />
+                                                    <BusinessRemove
+                                                        what={slot.label + " colour"}
+                                                        disabled={disabled || !colour.hex}
+                                                        onRemove={() => updateColour(index, { hex: "" })}
+                                                    />
 
-                                    </div>
-
-                                    <BusinessRemove
-                                        what={slot.label + " colour"}
-                                        disabled={disabled || !colour.hex}
-                                        onRemove={() => updateColour(index, { hex: "" })}
-                                    />
-
-                                </div>
-
-                            </BusinessField>
-
-                            </div>
-
-                            {/* A growing box behind its tick, as every optional field. */}
-                            <OptionalNote
-                                label="Notes"
-                                fieldId="Usage"
-                                ariaLabel={`${slot.label} usage`}
-                                placeholder="Where the colour is used"
-                                disabled={disabled}
-                                value={colour.usage}
-                                onChange={(usage) => updateColour(index, { usage })}
-                            />
+                                                </div>
+                                            )
+                                        }
+                                    ]
+                                },
+                                // (A growing box behind its tick, as every optional field.)
+                                {
+                                    note: "Notes",
+                                    bare: true,
+                                    fieldId: "Usage",
+                                    ariaLabel: `${slot.label} usage`,
+                                    placeholder: "Where the colour is used",
+                                    disabled,
+                                    value: colour.usage,
+                                    onChange: (usage: string) => updateColour(index, { usage })
+                                }
+                            ]} />
 
                         </BusinessCard>
                     );
@@ -741,30 +745,33 @@ export default function BrandStyleEditor({
                             }
                         >
 
-                            <div className="brand-side-rows business-field-run">
-                            {roleField(
-                                what,
-                                BRAND_TYPEFACE_SLOTS,
-                                style.typefaces,
-                                index,
-                                (to) => onChange({ ...style, typefaces: movedSlot(style.typefaces, index, to) }),
-                                (to) => folds.expand(cardId("typeface", BRAND_TYPEFACE_SLOTS[to].id)),
-                                true
-                            )}
-                            </div>
-
-                            {/* A growing box behind its tick, as every optional
-                                field: "Usage", as a colour's; its key stays
-                                "Purpose". */}
-                            <OptionalNote
-                                label="Notes"
-                                fieldId="Purpose"
-                                ariaLabel={`${slot.label} usage`}
-                                placeholder="What the typeface is used for"
-                                disabled={disabled}
-                                value={typeface.purpose}
-                                onChange={(purpose) => updateTypeface(index, { purpose })}
-                            />
+                            <CardBody parts={[
+                                {
+                                    group: "brand-side-rows business-field-run",
+                                    parts: [
+                                        roleField(
+                                            what,
+                                            BRAND_TYPEFACE_SLOTS,
+                                            style.typefaces,
+                                            index,
+                                            (to) => onChange({ ...style, typefaces: movedSlot(style.typefaces, index, to) }),
+                                            (to) => folds.expand(cardId("typeface", BRAND_TYPEFACE_SLOTS[to].id)),
+                                            true
+                                        )
+                                    ]
+                                },
+                                // (A growing box behind its tick, as every optional field: "Usage", as a colour's; its key stays "Purpose".)
+                                {
+                                    note: "Notes",
+                                    bare: true,
+                                    fieldId: "Purpose",
+                                    ariaLabel: `${slot.label} usage`,
+                                    placeholder: "What the typeface is used for",
+                                    disabled,
+                                    value: typeface.purpose,
+                                    onChange: (purpose: string) => updateTypeface(index, { purpose })
+                                }
+                            ]} />
 
                         </BusinessCard>
                     );
