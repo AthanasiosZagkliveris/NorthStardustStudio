@@ -1707,4 +1707,24 @@ function measureLabelOwner() {
     return found;
 }
 
-export { measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/**
+ * THE CELL HAS ONE OWNER PER KIND (owner, 2026-12-05: "each kind owned by one component"): every box a user types into in a layer is a `TextField` (text), a
+ * `TextBox` (one line), a `NumberCell` (a figure) or a `DateCellInput` (a date) -- `data-part="cell ..."`.
+ */
+function measureCellOwner() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const found = [];
+    for (const node of layer.querySelectorAll('textarea, [contenteditable="true"], [contenteditable=""], input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="hidden"], [type="color"])')) {
+        if (!shown(node) || node.matches('[data-part~="cell"]')) {
+            continue;
+        }
+        found.push({ rule: "every box to type in is drawn by its cell component", detail: node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.getAttribute("aria-label") ?? "").slice(0, 30) + "\"" });
+    }
+    return found;
+}
+
+export { measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };

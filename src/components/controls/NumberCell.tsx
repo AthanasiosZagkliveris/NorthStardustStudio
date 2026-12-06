@@ -21,6 +21,7 @@ const NumberCell = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInp
         <input
             ref={ref}
             type="text"
+            data-part="cell figure"
             inputMode={inputMode ?? (kind === "int" ? "numeric" : "decimal")}
             {...rest}
             value={typing ? value : groupedFigure(value)}

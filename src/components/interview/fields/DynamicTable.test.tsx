@@ -30,12 +30,12 @@ describe("DynamicTable, as it behaves today", () => {
         expect(screen.getByRole("columnheader", { name: /Name/ })).toBeTruthy();
         expect(screen.getByRole("columnheader", { name: /Amount/ })).toBeTruthy();
         expect(screen.getAllByRole("textbox", { name: "Name" })).toHaveLength(2);
-        expect(screen.getAllByRole("spinbutton", { name: "Amount" })).toHaveLength(2);
+        expect(screen.getAllByRole("textbox", { name: "Amount" })).toHaveLength(2);
     });
 
     it("writes what is typed into its row and column", () => {
         render(<Held start={[{ name: "A", amount: "1" }]} />);
-        fireEvent.change(screen.getByRole("spinbutton", { name: "Amount" }), { target: { value: "42" } });
+        fireEvent.change(screen.getByRole("textbox", { name: "Amount" }), { target: { value: "42" } });
         expect(latest[0].amount).toBe("42");
         expect(latest[0].name).toBe("A");
     });

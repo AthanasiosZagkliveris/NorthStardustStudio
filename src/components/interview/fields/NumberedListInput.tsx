@@ -1,5 +1,6 @@
 import { FocusEvent, HTMLAttributes, KeyboardEvent, ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
+import TextField from "../../controls/TextField.tsx";
 import { consumeKey } from "./consumeKey.ts";
 import { useListDrag } from "./ReorderControls.tsx";
 
@@ -103,8 +104,8 @@ function ListLine({
 
     return (
 
-        <textarea
-            ref={(element) => {
+        <TextField
+            elementRef={(element) => {
                 ref.current = element;
                 if (element && autoFocus) {
                     onFocused();
@@ -112,13 +113,15 @@ function ListLine({
                 }
             }}
             rows={1}
+            list={false}
+            grow={false}
             className="numbered-list-input"
-            data-field-id={fieldId}
-            aria-label={ariaLabel}
+            fieldId={fieldId}
+            ariaLabel={ariaLabel}
             placeholder={placeholder}
             disabled={disabled}
             value={value}
-            onChange={(event) => onChange(event.target.value)}
+            onChange={onChange}
             onKeyDown={onKeyDown}
             onBlur={onBlur}
         />
