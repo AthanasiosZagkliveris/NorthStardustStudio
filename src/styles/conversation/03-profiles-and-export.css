@@ -159,8 +159,8 @@
 
 }
 
-.export-options-radio input,
-.export-options-checkbox input{
+/* (A tick is the one TickBox: its size and look come from global.css.) */
+.export-options-radio input{
 
     width:18px;
 

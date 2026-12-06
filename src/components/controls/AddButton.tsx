@@ -13,7 +13,7 @@ type AddShape = "wide" | "box" | "tile";
 const AddButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { shape?: AddShape; small?: boolean; look?: string }>(function AddButton({ shape = "wide", small = false, look, className, children, ...rest }, ref) {
     if (shape === "tile") {
         return (
-            <button ref={ref} type="button" {...rest} className={"add-card-tile" + (className ? " " + className : "")}>
+            <button ref={ref} type="button" data-part="add-tile" {...rest} className={"add-card-tile" + (className ? " " + className : "")}>
                 <span className="add-card-plus" aria-hidden="true">+</span>
                 <span className="add-card-words">{children ?? "Add Card"}</span>
             </button>

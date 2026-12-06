@@ -14,7 +14,7 @@ const Tile = forwardRef<HTMLDivElement, {
     children?: ReactNode;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "children"> & DataAttributes>(function Tile({ frame, as = "button", face, picture, children, ...primary }, ref) {
     return (
-        <div ref={ref} {...frame}>
+        <div ref={ref} data-part="tile" {...frame}>
             {as === "button"
                 ? <button type="button" {...primary}>{face}{picture}</button>
                 : <div {...(primary as HTMLAttributes<HTMLDivElement>)}>{face}</div>}

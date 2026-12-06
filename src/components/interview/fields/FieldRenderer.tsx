@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import NumberCell from "../../controls/NumberCell.tsx";
 import InterviewInput from "./InterviewInput.tsx";
 import DateCellInput from "./DateCellInput.tsx";
 
@@ -264,11 +265,7 @@ export default function FieldRenderer({
 
             return (
 
-                <input
-
-                    type="number"
-
-                    className="interview-input"
+                <NumberCell
 
                     value={String(value ?? "")}
 

@@ -253,6 +253,8 @@ export default function DateCellInput({
 
                     className="date-cell-input"
 
+                    data-part="cell date"
+
                     aria-label={ariaLabel}
 
                     placeholder={format === "US" ? "MM/DD/YYYY" : "DD/MM/YYYY"}

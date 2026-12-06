@@ -1,4 +1,4 @@
-import { KeyboardEvent, useCallback, useLayoutEffect, useRef } from "react";
+import { FocusEvent, KeyboardEvent, useCallback, useLayoutEffect, useRef } from "react";
 
 import { useAutoGrow } from "../../hooks/useAutoGrow.ts";
 import { useListAutoFormat } from "../../hooks/useListAutoFormat.ts";
@@ -6,7 +6,7 @@ import { useListAutoFormat } from "../../hooks/useListAutoFormat.ts";
 /**
  * THE TEXT FIELD: every free-text cell (a note, a description, a table cell, an answer) is this one component -- a text area that grows with its words (never scrolls inside itself) and carries the app's list writing ("- " or "1. " at the start of a line becomes a bullet or a number; Enter continues the list). What a place adds is only its class (width, font) and its wording; `grow={false}` keeps a fixed height; `maxLines` caps the growth; `list={false}` is for a name or a one-line purpose, where lists do not apply.
  */
-export default function TextField({ value, onChange, className, ariaLabel, placeholder, disabled = false, rows = 1, list = true, grow = true, maxLines, onKeyDown, elementRef }: {
+export default function TextField({ value, onChange, className, ariaLabel, placeholder, disabled = false, rows = 1, list = true, grow = true, maxLines, onKeyDown, onBlur, fieldId, elementRef }: {
     value: string;
     onChange: (value: string) => void;
     className?: string;
@@ -20,6 +20,9 @@ export default function TextField({ value, onChange, className, ariaLabel, place
     maxLines?: number;
     /** The place's own key handling (for example linking with #); it replaces the list writing. */
     onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
+    onBlur?: (event: FocusEvent<HTMLTextAreaElement>) => void;
+    /** The cell's stable id in its field key (FieldKeys.ts), where it has one. */
+    fieldId?: string;
     /** The box itself, for a place that moves the cursor or the focus. */
     elementRef?: (element: HTMLTextAreaElement | null) => void;
 }) {
@@ -47,6 +50,8 @@ export default function TextField({ value, onChange, className, ariaLabel, place
         <textarea
             ref={setRefs}
             className={className}
+            data-part="cell text"
+            data-field-id={fieldId}
             aria-label={ariaLabel}
             rows={rows}
             placeholder={placeholder}
@@ -54,6 +59,7 @@ export default function TextField({ value, onChange, className, ariaLabel, place
             value={value}
             onChange={list ? listAutoFormat.onChange : (event) => onChange(event.target.value)}
             onKeyDown={onKeyDown ?? (list ? listAutoFormat.onKeyDown : undefined)}
+            onBlur={onBlur}
         />
     );
 }
