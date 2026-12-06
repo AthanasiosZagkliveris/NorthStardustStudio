@@ -505,6 +505,8 @@ The owner's rules on the components every card shares, then the reactions of eac
 
 **The tile has one owner** (owner, 2026-12-05): every tile is `Tile` (its slot `data-part="tile"`), its add tile `AddButton` shape tile (`data-part="add-tile"`); the Brand's picture boxes (colours, typefaces, images) now stand on `Tile`. The layout check `tile-owner` fails any other `.section-tile` or square drawn in the tile's corner, edge and shadow, at five sizes.
 
+**A card says what it holds; one body draws it** (Research 20, the Figma way, step 5; owner, 2026-12-05): a card's body is `CardBody` (`src/components/interview/cards/CardBody.tsx`, `data-part="card-body"`), given its parts in order as data: a field (`field`, drawn by `FieldRow`), its Notes (`note`, by `OptionalNote`), a line (`line`, by `Line`) or a part a shared component draws whole (`shared`, such as `ResponsibleField` or `OptionalField`). The bands' tints follow their order (`orderBands`) and their gaps the rhythm table, so a card written this way needs no rule of its own. Moved so far: the Legal Entity's Expense and Legal requirement cards (same screen). The others follow page by page; once all are moved, the layout check `card-body-owner` fails a body drawn by hand.
+
 The rule numbers start at 6 and are kept: other places cite them.
 
 Rules 6 and 7 are about a dropdown alone in a row and fields that pair; 8 to 20 about what every kind of field, card and tile has in common.
