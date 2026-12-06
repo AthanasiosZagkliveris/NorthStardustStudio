@@ -30,6 +30,8 @@ export interface CardField {
     inline?: boolean;
     /** The field as wide as the card (`row`). */
     wide?: boolean;
+    /** The label over its control as a pair in the band (`row`, FieldRow's `pair`). */
+    pair?: boolean;
     /** The × at the label's line end of an optional field the user opened (`row`). */
     remove?: ReactNode;
     /** The field's own class (`business`; `band`: the band's classes). */
@@ -52,6 +54,16 @@ export interface CardNote {
 export interface CardLine {
     line: true;
     double?: boolean;
+    className?: string;
+}
+
+/** A field band of its own (`FieldBand`: `tint` the next tint, `note` a Notes band) holding its parts. `key` names it among its neighbours. */
+export interface CardBand {
+    band: readonly CardPart[];
+    key: string;
+    tint?: boolean;
+    note?: boolean;
+    className?: string;
 }
 
 /** A run of parts in one holder of the card's layout (`group`: its class), such as the Brand cards' rows of labels beside their controls. */
@@ -88,16 +100,24 @@ export interface CardBands {
     banded?: boolean;
 }
 
+/** Parts in the card's one column of bands (`SingleColumn`), such as a Profile's Motivations boxes. */
+export interface CardSingle {
+    single: readonly CardPart[];
+}
+
 /** A part a shared component draws whole (a Responsible field, an optional field, a source note): put in its place in the order. */
 export interface CardShared {
     shared: ReactNode;
 }
 
-export type CardPart = CardField | CardNote | CardLine | CardGroup | CardBoxes | CardSection | CardBands | CardShared | null | false | undefined;
+export type CardPart = CardField | CardNote | CardLine | CardBand | CardGroup | CardBoxes | CardSection | CardBands | CardSingle | CardShared | null | false | undefined;
 
 function drawn(part: CardPart, at: number): ReactNode {
     if (!part) {
         return null;
+    }
+    if ("band" in part) {
+        return <FieldBand key={"band-" + part.key} tint={part.tint} note={part.note} className={part.className}>{part.band.map(drawn)}</FieldBand>;
     }
     if ("field" in part) {
         if (part.by === "band") {
@@ -116,7 +136,7 @@ function drawn(part: CardPart, at: number): ReactNode {
             );
         }
         return (
-            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} remove={part.remove}>
+            <FieldRow key={"field-" + part.field} label={part.field} info={part.info} fullList={part.fullList ?? part.remove !== undefined} keyLabel={part.keyLabel} labelExtra={part.labelExtra} wide={part.wide} side={part.side} pair={part.pair} remove={part.remove}>
                 {part.control}
             </FieldRow>
         );
@@ -126,11 +146,14 @@ function drawn(part: CardPart, at: number): ReactNode {
         return part.bare ? note : <div key={"note-" + part.note} className="legal-entity-field-wide">{note}</div>;
     }
     if ("line" in part) {
-        return <Line key={"line-" + at} double={part.double} />;
+        return <Line key={"line-" + at} double={part.double} className={part.className} />;
     }
     if ("boxes" in part) {
         const boxes = <EngagementBoxes>{part.boxes.filter((box): box is CardBox => !!box).map(({ key, ...box }) => <EngagementBox key={key} {...box} />)}</EngagementBoxes>;
         return part.column ? <SingleColumn key={"boxes-" + at}>{boxes}</SingleColumn> : <Fragment key={"boxes-" + at}>{boxes}</Fragment>;
+    }
+    if ("single" in part) {
+        return <SingleColumn key={"single-" + at}>{part.single.map(drawn)}</SingleColumn>;
     }
     if ("section" in part) {
         return <BandSection key={"section-" + part.section + "-" + at} name={part.section} title={part.title}>{part.parts.map(drawn)}</BandSection>;
