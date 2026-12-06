@@ -1,5 +1,6 @@
 import { CSSProperties, ReactNode, useContext, useSyncExternalStore } from "react";
 
+import Tile from "./Tile.tsx";
 import TileGrid from "./TileGrid.tsx";
 import { freshCards } from "../cards/freshCards.ts";
 import { OpenCardContext } from "./SectionTiles.tsx";
@@ -48,18 +49,16 @@ export default function PictureBoxes({ items, label, add, columns, addCell }: { 
             {({ across, placed }) => (
             <>
                 {items.map((item, index) => (
-                    <div key={item.id} className={"section-tile-slot" + (item.missing && item.missing.length > 0 && !freshCards.has(item.id) ? " card-tile-incomplete" : "")} style={{ transformOrigin: placed && item.cell ? inwardOrigin((item.cell.row - 1) * across + item.cell.column - 1, rows * across, across) : inwardOrigin(index, items.length, across), ...(placed && item.cell ? { gridColumn: item.cell.column, gridRow: item.cell.row } : {}) }}>
-                        <button
-                            type="button"
-                            className={"section-tile picture-box" + (item.className ? " " + item.className : "")}
-                            aria-label={item.label}
-                            data-card-box={item.id}
-                            style={item.style}
-                            onClick={(event) => openCard?.(item.id, undefined, undefined, event.detail > 0, false)}
-                        >
-                            {item.children}
-                        </button>
-                    </div>
+                    <Tile
+                        key={item.id}
+                        frame={{ className: "section-tile-slot" + (item.missing && item.missing.length > 0 && !freshCards.has(item.id) ? " card-tile-incomplete" : ""), style: { transformOrigin: placed && item.cell ? inwardOrigin((item.cell.row - 1) * across + item.cell.column - 1, rows * across, across) : inwardOrigin(index, items.length, across), ...(placed && item.cell ? { gridColumn: item.cell.column, gridRow: item.cell.row } : {}) } }}
+                        face={item.children}
+                        className={"section-tile picture-box" + (item.className ? " " + item.className : "")}
+                        aria-label={item.label}
+                        data-card-box={item.id}
+                        style={item.style}
+                        onClick={(event) => openCard?.(item.id, undefined, undefined, event.detail > 0, false)}
+                    />
                 ))}
                 {add && (
                     <AddTile
