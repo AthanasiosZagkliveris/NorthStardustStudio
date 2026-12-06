@@ -559,14 +559,34 @@ export function fitHeading(heading: HTMLElement): void {
     heading.style.removeProperty("line-height");
     const line = parseFloat(getComputedStyle(heading).lineHeight) || 0;
     let size = parseFloat(getComputedStyle(heading).fontSize) || 0;
-    if (line <= 0 || heading.getBoundingClientRect().height <= line * 1.5) {
+    if (line <= 0 || !wraps(heading, line)) {
         return;
     }
     heading.style.lineHeight = line + "px";
-    while (size > 18 && heading.getBoundingClientRect().height > line * 1.5) {
+    while (size - 2 >= 18 && wraps(heading, line)) {
         size -= 2;
         heading.style.fontSize = size + "px";
     }
+}
+
+/** Whether a heading's words run onto a second line: its text's own lines, not its box -- a Segment's 44px arrow made the box taller than a line and a half, and
+ *  the name stepped down to 16px where every other chapter title stood at 18px (the layout check's "every chapter title is one size", 2026-12-06). */
+function wraps(heading: HTMLElement, line: number): boolean {
+    const tops: number[] = [];
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent?.trim()) {
+            continue;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const rect of Array.from(range.getClientRects())) {
+            if (rect.width > 0) {
+                tops.push(rect.top);
+            }
+        }
+    }
+    return tops.length > 1 && Math.max(...tops) - Math.min(...tops) > line / 2;
 }
 
 /**

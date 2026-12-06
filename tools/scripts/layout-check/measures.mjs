@@ -206,10 +206,12 @@ function measureLayer() {
 
 /** On the page: the lists of the card tiles in a row start on one edge (Utility, 2026-12-02). */
 function measureTileLists() {
-    const lists = [...document.querySelectorAll(".section-tile.card-tile > .section-tile-list")].filter(node => node.getClientRects().length && !node.closest(".section-tile-overlay"));
+    // (Card tiles stand in the open layer, and a card tile's list lies in its slot's links layer, over the tile, not inside it: the page's own tiles centre theirs.)
+    const layer = [...document.querySelectorAll(".section-tile-overlay, .floating-card-host")].filter(node => node.getClientRects().length).pop();
+    const lists = layer ? [...layer.querySelectorAll(".card-tile-slot > :is(.section-tile, .section-tile-links-layer) > .section-tile-list")].filter(node => node.getClientRects().length && node.closest(".card-tile-slot").querySelector(":scope > .section-tile")) : [];
     const rows = new Map();
     for (const list of lists) {
-        const tile = list.closest(".section-tile").getBoundingClientRect();
+        const tile = list.closest(".card-tile-slot").querySelector(":scope > .section-tile").getBoundingClientRect();
         const key = Math.round(tile.top);
         rows.set(key, [...(rows.get(key) ?? []), Math.round(list.getBoundingClientRect().left - tile.left)]);
     }
@@ -388,7 +390,7 @@ function measureSectionBands() {
             const prev = node.previousElementSibling ?? node.parentElement?.previousElementSibling;
             const rule = [node, prev].filter(Boolean).map(el => { const c = getComputedStyle(el); return c.borderTopStyle === "double" ? "double " + c.borderTopWidth + " " + c.borderTopColor : el.matches(".business-capability-card-rule-double") ? "rule-el " + Math.round(el.getBoundingClientRect().height) + " " + c.borderTopColor : ""; }).join("");
             // (What the eye reads as the thing above or below: a box with an edge or a ground, a cell, or a line of words.)
-            const transparentC = c => c === "transparent" || /,\s*0\)$|\/\s*0\)$/.test(c);
+            const transparentC = c => c === "transparent" || /rgba\([^)]*,\s*0\)$|\/\s*0\)$/.test(c);
             const seenBoxes = [];
             for (const el of layer.querySelectorAll("*")) {
                 if (el === node || node.contains(el) || el.contains(node) || !el.getClientRects().length || el.closest(".sr-only, .visually-hidden, [hidden]")) {
@@ -434,7 +436,7 @@ function measureSectionBands() {
                 continue;
             }
             for (const side of ["Top", "Bottom"]) {
-                if (parseFloat(cs["border" + side + "Width"]) > 0 && cs["border" + side + "Style"] !== "none" && cs["border" + side + "Color"] !== style.backgroundColor && !/,\s*0\)$|\/\s*0\)$/.test(cs["border" + side + "Color"])) {
+                if (parseFloat(cs["border" + side + "Width"]) > 0 && cs["border" + side + "Style"] !== "none" && cs["border" + side + "Color"] !== style.backgroundColor && !/rgba\([^)]*,\s*0\)$|\/\s*0\)$/.test(cs["border" + side + "Color"])) {
                     found.push({ rule: "no line runs across a section band", detail: name + ": a line at the " + side.toLowerCase() + " of " + child.className.toString().split(" ")[0] });
                 }
             }
@@ -721,8 +723,10 @@ function measurePhoneLayer() {
         return [];
     }
     const found = [];
+    // (A box that scrolls sideways on purpose -- a table, a strip of tiles -- keeps what it scrolls; the layer itself never does: a layer that scrolls sideways
+    // has something past the screen's side (prove.mjs found the layer's own sideways scroll hid it).)
     const scrollsX = (element) => {
-        for (let node = element.parentElement; node && node !== layer.parentElement; node = node.parentElement) {
+        for (let node = element.parentElement; node && node !== layer && node !== layer.parentElement && !node.matches(".section-tile-overlay, .floating-card-host, .floating-overlay"); node = node.parentElement) {
             if (/(auto|scroll)/.test(getComputedStyle(node).overflowX) && node.scrollWidth > node.clientWidth + 1) {
                 return true;
             }
@@ -815,7 +819,11 @@ function readPhonePage() {
     const holds = [...document.querySelectorAll(".workspace-footer button, .workspace-footer a, .bullet-rails .bullet-rail-dot, .bullet-rails .page-arrow")].some(shown);
     const main = document.querySelector("main.conversation-content");
     const reserve = main ? parseFloat(getComputedStyle(main).paddingBottom) : 0;
-    const rule = document.querySelector(".interview-divider");
+    // (The title's rule: the divider where it is drawn, else the title row's own bottom edge -- on a phone the divider is hidden and the header's edge is the
+    // rule, so the gap was never measured there until prove.mjs found it.)
+    const divider = document.querySelector(".interview-divider");
+    const header = document.querySelector(".interview-header");
+    const rule = divider && divider.offsetWidth > 0 ? divider : header && parseFloat(getComputedStyle(header).borderBottomWidth) > 0 ? header : null;
     const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
     const span = [...document.querySelectorAll(".interview-header h1 > span")].find(node => node.getClientRects().length > 0 && node.textContent.trim());
     const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);

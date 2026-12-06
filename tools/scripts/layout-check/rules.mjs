@@ -151,7 +151,7 @@ export const RULES = [
     { id: "chapters-centred", rule: "a page's chapters centred under its title", doc: "AI 9 s4, \"Titles on a page\"; owner 2026-12-02 (centred on wide screens)", sizes: LAPTOPS, on: "page", by: acts.titleAndCentre },
 
     // ---- On the page, upright (was phone-rhythm.mjs, items 9 and the title's "i"). ----
-    { id: "tile-lists-edge", rule: "the lists of card tiles in a row start on one edge", doc: PHONE_RHYTHM + ", item 9", sizes: ["phone"], on: "page", by: measures.measureTileLists },
+    { id: "tile-lists-edge", rule: "the lists of card tiles in a row start on one edge", doc: PHONE_RHYTHM + ", item 9", sizes: ["phone"], on: "layer", by: measures.measureTileLists },
     { id: "title-arrow-list", rule: "an arrow beside a title opens a list; a title's help is an \"i\"", doc: "AI 9 s6, \"The label arrow\"; owner 2026-12-03", sizes: ["phone"], on: "page", by: measures.measureTitleArrows },
     { id: "note-type", rule: "a note's text: 1.5 line spacing, upright, left-aligned", doc: "Interface 10 s5", sizes: ["phone"], on: "page", by: acts.titleNote },
     { id: "note-gaps", rule: "a note's paragraphs and lists stand 12px apart", doc: "Interface 10 s5", sizes: ["phone"], on: "page", by: acts.titleNote },

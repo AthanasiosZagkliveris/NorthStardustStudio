@@ -110,7 +110,14 @@ export async function topBand(page, ctx) {
             return null;
         }
         const box = layer.getBoundingClientRect();
-        return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + 5), left: Math.round(box.left + 6), ground: getComputedStyle(layer).backgroundColor };
+        // (The ground as the screen draws it, in 0-255 channels: a colour the page gives as color(srgb 0.95 ...) read as rgb() numbers never matched any
+        // pixel, so the check passed on every such card -- prove.mjs found it.)
+        const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const ground = getComputedStyle(layer).backgroundColor;
+        pen.fillStyle = ground;
+        pen.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data;
+        return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + 5), left: Math.round(box.left + 6), ground: a === 255 ? "rgb(" + r + ", " + g + ", " + b + ")" : "" };
     });
     if (!card || !/\d/.test(card.ground)) {
         return [];
@@ -363,12 +370,14 @@ export async function foundationSystems(page, ctx) {
     return found;
 }
 
-/** The Workbook from the Landing: its Back under the logo, its card's top title band. */
+/** The Workbook from the Landing: its Back under the logo, its card's top title band. The Landing names it the Handbook (the Workbook's button shows inside an
+ *  Organisation); with neither button the check says so rather than pass on nothing (prove.mjs found it had opened nothing since the button was renamed). */
 export async function workbookBand(page, ctx) {
     await page.goto(ctx.base + "/");
     await page.waitForTimeout(800);
-    if (!(await page.getByRole("button", { name: /Workbook/i }).first().click({ timeout: 3000 }).then(() => true, () => false))) {
-        return [];
+    const open = name => page.getByRole("button", { name }).first().click({ timeout: 3000 }).then(() => true, () => false);
+    if (!(await open(/^Workbook/i)) && !(await open(/^Handbook/i))) {
+        return [{ page: "Workbook", rule: "the page's Back arrow starts on the logo's left edge", detail: "no Workbook or Handbook button on the Landing to open it" }];
     }
     await page.waitForTimeout(1000);
     return [...(await backUnderLogo(page)), ...(await topBand(page, ctx))].map(found => ({ page: "Workbook", ...found }));
@@ -377,9 +386,15 @@ export async function workbookBand(page, ctx) {
 /** One title band height on every card of the Handbook (the Landing's) and the Workbook ("One bands size on the workbook." "and handbook", 2026-12-03). */
 export async function bandHeights(page, ctx) {
     const found = [];
-    for (const [where, open] of [["Handbook", ctx.base + "/"], ["Workbook", ctx.base + "/workbook"]]) {
+    for (const [where, open] of [["Workbook", ctx.base + "/workbook"], ["Handbook", ctx.base + "/"]]) {
         await page.goto(open);
         await page.waitForTimeout(1500);
+        // (The Handbook is the Landing's: it opens from its button, not from an address.)
+        if (where === "Handbook" && !(await page.getByRole("button", { name: /^Handbook/ }).first().click({ timeout: 3000 }).then(() => true, () => false))) {
+            found.push({ page: where, rule: "the Workbook's and Handbook's title bands are one height", detail: "no Handbook button on the Landing to open it" });
+            continue;
+        }
+        await page.waitForTimeout(900);
         const heights = {};
         const dots = await page.locator(".workbook .bullet-rail-dot").count();
         for (let at = 0; at < dots; at += 1) {
@@ -792,7 +807,14 @@ export async function layerHover(page) {
             await page.waitForTimeout(80);
             const read = () => element.evaluate((node, { property, on }) => getComputedStyle(on === "parent" ? node.parentElement : node)[property], reaction);
             const rest = await read();
-            const box = await element.evaluate(node => { const rect = node.getBoundingClientRect(); return { x: rect.left + Math.min(rect.width / 2, 20), y: rect.top + rect.height / 2 }; });
+            // (Pointed at a spot the element itself takes: a card tile's list lies over its middle, and the list is not the tile.)
+            const box = await element.evaluate(node => {
+                const rect = node.getBoundingClientRect();
+                const spots = [[Math.min(rect.width / 2, 20), rect.height / 2], [Math.min(rect.width / 2, 20), Math.min(rect.height / 2, 16)], [rect.width / 2, Math.min(rect.height / 2, 8)], [rect.width - Math.min(rect.width / 2, 12), rect.height - Math.min(rect.height / 2, 8)]];
+                const inside = ([x, y]) => { const hit = document.elementFromPoint(rect.left + x, rect.top + y); return hit && (node === hit || node.contains(hit) || hit.contains(node)); };
+                const [x, y] = spots.find(inside) ?? spots[0];
+                return { x: rect.left + x, y: rect.top + y };
+            });
             await page.mouse.move(box.x, box.y);
             await page.waitForTimeout(450);
             const hovered = await read();
