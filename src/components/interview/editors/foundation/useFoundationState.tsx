@@ -1,4 +1,3 @@
-import Line from "../../tiles/Line.tsx";
 /**
  * THE EDITOR'S STATE: the folds, the writes and the small cells (label, text, note, group, description).
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
@@ -140,10 +139,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                line -- a compact run of its own, so the card's labels above
                do not pull it on top (.business-field-run-compact). */
             <div className="business-field-run business-field-run-compact">
-                <CardBody parts={[{ field: label, info: info, inline: true, by: "business", control: <>
-                    {control}
-                
-                </> }]} />
+                <CardBody parts={[{ field: label, info: info, inline: true, by: "business", control: control }]} />
             </div>
         );
     }
@@ -370,7 +366,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
         /** The boxes of a column, a double rule between one box and the next (as between the Positioning card's groups). */
         const column = (list: DescriptionPart[]) => list.map((part, at) => (
             <Fragment key={part.id}>
-                {at > 0 && <Line className="legal-entity-org-rule legal-entity-group-rule" />}
+                {at > 0 && <CardBody parts={[{ line: true, className: "legal-entity-org-rule legal-entity-group-rule" }]} />}
                 {box(part)}
             </Fragment>
         ));

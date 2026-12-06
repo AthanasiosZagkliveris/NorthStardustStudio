@@ -213,7 +213,6 @@ export default function FinancialFoundationEditor({
                     value={options.find(option => option.id === current)?.label ?? ""}
                     onChange={(next) => onNext(options.find(option => option.label === next)?.id ?? "")}
                 />
-            
             </> }]} />
         );
     }
@@ -256,7 +255,6 @@ export default function FinancialFoundationEditor({
                                 : event.target.value)}
                         />
                     )}
-            
             </> }]} />
         );
     }
@@ -673,7 +671,6 @@ export default function FinancialFoundationEditor({
                                     onAdd={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
                                 />
                             </div>
-                        
                         </> }]} />
                     </div>
                 )}
@@ -919,7 +916,6 @@ export default function FinancialFoundationEditor({
                                                         onChange={(next) => changeSource(source.id, { needIds: next })}
                                                     />
                                                 )}
-                                        
                                         </> }]} />
                         
                         ] }

@@ -173,7 +173,6 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                         write({ ...answers, k15: key === "from" ? [next, range.to] : [range.from, next] });
                     }}
                 />
-            
             </> }]} />
         );
         return (

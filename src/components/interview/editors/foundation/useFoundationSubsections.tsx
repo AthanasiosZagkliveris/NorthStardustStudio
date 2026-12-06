@@ -365,7 +365,6 @@ export function useFoundationSubsections(earlier: Earlier) {
                                     />
                                 )
                         )}
-                
                 </> }]} />
             );
         };
@@ -421,7 +420,6 @@ export function useFoundationSubsections(earlier: Earlier) {
                         }}
                         options={kindOptions}
                     />
-                
                 </> }]} />
             );
             segmentParts[0] = { ...segmentParts[0], questions: [kindQuestion, ...(segmentParts[0].questions ?? [])], weight: (segmentParts[0].weight ?? 0) + 3 };
@@ -560,7 +558,6 @@ export function useFoundationSubsections(earlier: Earlier) {
                             : segmentRowChoice({ ...question, box: "demographics" } as unknown as SegmentQuestion, options)
                                 ? <FittingRadioChoice label={label} group={group} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => choose([next])} options={options} />
                                 : <RadioChoice label={label} group={group} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => choose([next])} options={options} />}
-                
                 </> }]} />
             );
         };

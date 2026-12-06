@@ -33,7 +33,6 @@ import type { useEngagementRelationships } from "./useEngagementRelationships.ts
 import { demandFieldShown, marketShareLine, NOT_READY_NOTES } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
 
@@ -181,7 +180,6 @@ export function useEngagementDemand(earlier: Earlier) {
                         value={value}
                         onChange={(event) => onValue(limitedNumberText(event.target.value, value, limits))}
                     />
-                
                 </> }]} />
             );
         }
@@ -243,7 +241,6 @@ export function useEngagementDemand(earlier: Earlier) {
                             type: available.find(entry => entry.label === next)?.id ?? ""
                         })}
                     />
-                
                 </> }]} />
             );
             // ITS CHANNEL (owner, 2026-11-12: "Fill it from the sources"): the Segment's channel its customers come through; the Offering's Channels That Bring Them are
@@ -253,7 +250,6 @@ export function useEngagementDemand(earlier: Earlier) {
             const channelPicker = source.group ? (
                 <CardBody key="channel" parts={[{ field: "Channels", info: DEMAND_SOURCE_CHANNEL_HELP, by: "business", control: <>
                     <SourceNote>{groupChannels.join(", ")}</SourceNote>
-                
                 </> }]} />
             ) : (
                 <CardBody key="channel" parts={[{ field: "Channel", info: DEMAND_SOURCE_CHANNEL_HELP, side: own, by: "business", control: <>
@@ -271,7 +267,6 @@ export function useEngagementDemand(earlier: Earlier) {
                             changeSource(source.id, { channelId, ...(source.type === "" && available.some(entry => entry.id === kind) ? { type: kind } : {}) });
                         }}
                     />
-                
                 </> }]} />
             );
             const estimatedPicker = type && type.fields.length > 0 && (
@@ -287,7 +282,6 @@ export function useEngagementDemand(earlier: Earlier) {
                             calculate: next === DEMAND_BY_CALCULATION
                         })}
                     />
-                
                 </> }]} />
             );
             // (THE FUNNEL'S MIDDLE STEP, a trial where a Profile compares options by a demo, trial or sample (D1): "Tried it (%)"; Questions 18, section 2.5.)
@@ -351,7 +345,6 @@ export function useEngagementDemand(earlier: Earlier) {
                         value={source.basis}
                         onChange={(next) => changeSource(source.id, { basis: next })}
                     />
-                
                 </> }]} />
             );
 
@@ -521,10 +514,7 @@ export function useEngagementDemand(earlier: Earlier) {
         const notReady = offeringStartsById(segments, offeringId, identity).notReady;
         const buying = (
             <div className="business-demand-fields business-demand-buying">
-                <CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, by: "business", control: <>
-                    {buyPicker}
-                
-                </> }]} />
+                <CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, by: "business", control: buyPicker }]} />
                 {cancelField}
                 {notReady && (
                     <CardBody parts={[{ field: "Ready From", info: ["The month it is ready to sell. Its revenue on Financials begins no earlier."], by: "business", control: <>
@@ -538,7 +528,6 @@ export function useEngagementDemand(earlier: Earlier) {
                             isAllowed={() => true}
                             onChange={(next) => updateDemand(offeringId, { readyFrom: next })}
                         />
-                    
                     </> }]} />
                 )}
                 {notReady && <SourceNote>{NOT_READY_NOTES[notReady]}</SourceNote>}
@@ -650,9 +639,7 @@ export function useEngagementDemand(earlier: Earlier) {
         // EXPECTED SALES AS A SECTION OF THE OFFERING'S DIALOG (owner, 2026-11-13 16:35): a box of the dialog's own bands, as a Foundation dialog's -- its title band,
         // then how its customers buy, the share cancelling a month, the result and the Assumptions --, and the Channels That Bring Them; the sources' tiles under it.
         if (asCard && part === "expected") {
-            const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: <>
-{buyPicker}
-            </> }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
+            const bands = [<CardBody key="buy" parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} />, cancelField, resultBlock, assumptions].filter(Boolean);
             return (
                 <SingleColumn>
                     {/* (No Channels That Bring Them here: each source's are on its tile and in its card; owner, 2026-11-18 12:41.) */}
@@ -671,20 +658,18 @@ export function useEngagementDemand(earlier: Earlier) {
                     anchor={"demand-" + offeringId}
                     onOpenName={openFoundationAt ? () => openFoundationAt(offeringId) : undefined}
                     // (How its customers buy under the name, as the Offering card's Type: its label beside its dropdown.)
-                    headRow={<div className="business-field-run business-field-run-compact"><CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: <>
-{buyPicker}
-                    </> }]} /></div>}
+                    headRow={<div className="business-field-run business-field-run-compact"><CardBody parts={[{ field: "Customers Buy", info: DEMAND_BUYING_HELP, inline: true, by: "business", control: buyPicker }]} /></div>}
                 >
                     <EngagementSection title="Customer Sources" info={DEMAND_BLOCK_HELP} fold={sectionFold(offeringId + " sources", whose + " → Customer Sources")}>
                         <EngagementBoxes>{demand.sources.map((source, index) => sourceCard(source, index, true))}</EngagementBoxes>
                     </EngagementSection>
                     <EngagementSection title="Expected Sales" fold={sectionFold(offeringId + " expected", whose + " → Expected Sales")}>
                         {/* (Its bands, the tints alternating: the share cancelling a month where it applies, the result, then the Assumptions, the note band.) */}
-                        {[cancelField, resultBlock].filter(Boolean).map((band, at) => <FieldBand key={at} tint={at % 2 === 1}>{band}</FieldBand>)}
-                        <FieldBand note tint={[cancelField, resultBlock].filter(Boolean).length % 2 === 1}>{assumptions}</FieldBand>
+                        {[cancelField, resultBlock].filter(Boolean).map((band, at) => <CardBody key={at} parts={[{ tint: at % 2 === 1, band: [{ shared: band }], key: String(at) }]} />)}
+                        <CardBody parts={[{ note: true, tint: [cancelField, resultBlock].filter(Boolean).length % 2 === 1, band: [{ shared: assumptions }], key: "band" }]} />
                     </EngagementSection>
                     <EngagementSection title="Channels That Bring Them" fold={sectionFold(offeringId + " channels", whose + " → Channels That Bring Them")}>
-                        <FieldBand>{channelsBringing}</FieldBand>
+                        <CardBody parts={[{ band: [{ shared: channelsBringing }], key: "band" }]} />
                     </EngagementSection>
                 </EngagementCard>
             );

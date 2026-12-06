@@ -1,3 +1,4 @@
+import CardBody from "../cards/CardBody.tsx";
 import { ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import type { StrategyMonthValue } from "../../../framework/engine/answers/AnswerUtils.ts";
@@ -7,7 +8,6 @@ import {
 } from "../../../framework/engine/financial/FinancialModel.ts";
 import { SOURCES } from "../../../framework/engine/Sources.ts";
 
-import { BusinessField } from "../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import TextLink from "../fields/TextLink.tsx";
@@ -57,7 +57,7 @@ export function PlanMonthField({
 }) {
 
     return (
-        <BusinessField label={label} info={info} inline={inline}>
+        <CardBody parts={[{ field: label, info: info, inline: inline, by: "business", control: <>
             <MonthYearPicker
                 hideLabel
                 label={label}
@@ -67,7 +67,8 @@ export function PlanMonthField({
                 isAllowed={(month, year) => withinPlan(planStart, month, year, planMonths)}
                 onChange={onChange}
             />
-        </BusinessField>
+        
+        </> }]} />
     );
 
 }

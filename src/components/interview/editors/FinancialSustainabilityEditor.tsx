@@ -216,7 +216,6 @@ export default function FinancialSustainabilityEditor({
                     value={current}
                     onChange={onNext}
                 />
-            
             </> }]} />
         );
     }
@@ -260,7 +259,6 @@ export default function FinancialSustainabilityEditor({
                                 : event.target.value)}
                         />
                     )}
-            
             </> }]} />
         );
     }
@@ -286,7 +284,6 @@ export default function FinancialSustainabilityEditor({
                         onChange={(event) => onNext(limitedNumberText(event.target.value, current, NUMBER_LIMITS.money))}
                     />
                 </div>
-            
             </> }]} />
         );
     }
@@ -484,7 +481,6 @@ export default function FinancialSustainabilityEditor({
                                         </TextLink>
                                     )}
                                 </span>
-                            
                             </> }]} />
                         )
                         : textInput(
@@ -518,7 +514,6 @@ export default function FinancialSustainabilityEditor({
                                     </TextLink>
                                 )}
                             </span>
-                        
                         </> }]} />
                     ) : (<>
                     {listPicker("Build-up", what + " revenue development",

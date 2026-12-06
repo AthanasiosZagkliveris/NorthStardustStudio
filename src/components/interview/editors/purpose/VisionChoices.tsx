@@ -6,7 +6,6 @@ import { businessFoundationSegments } from "../../../../framework/engine/answers
 import { PB7_INFO, PB8_INFO, VISION_AMBITIONS, VISION_AMBITIONS_MAX, VISION_REACH, asVisionAmbitions, asVisionReach, visionChoicesSentence, widestSegmentReach } from "../../../../framework/engine/choices/VisionChoices.ts";
 import { useAutoDraft } from "../../fields/useAutoDraft.ts";
 import InfoNote, { InfoText } from "../../fields/InfoNote.tsx";
-import FieldBand from "../../tiles/FieldBand.tsx";
 
 /**
  * THE VISION'S TWO CHOICES, PB8 THEN PB7, ABOVE ITS TEXT, AND "ADD A DRAFT" (Questions 9, section 3.8; Questions 21, section 9, P1 and P2; owner, 2026-11-20 12:49 UTC+2,
@@ -36,7 +35,7 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
         // (One column of bands, the shared helper the Positioning's and the cards' questions stand in.)
         <SingleColumn>
             {/* (The Vision's shades step with the Mission's beside it: its first question tinted, as the Mission's is -- owner, 2026-11-30, round 16.) */}
-            <FieldBand tint>
+            <CardBody parts={[{ tint: true, band: [{ shared: <>
                 <CardBody parts={[{ pair: true, fullList: true, field: "Where will your customers be?", info: PB8_INFO, control: <>
                     <RadioChoice
                         label="Where will your customers be?"
@@ -55,10 +54,9 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
                             </InfoText>
                         </p>
                     )}
-                
                 </> }]} />
-            </FieldBand>
-            <FieldBand>
+            </> }], key: "band" }]} />
+            <CardBody parts={[{ band: [{ shared: <>
                 <CardBody parts={[{ pair: true, fullList: true, field: "What will your business be when your Vision comes true?", info: PB7_INFO, labelNote: <span className="business-foundation-tick-note">{VISION_AMBITIONS_MAX + " max"}</span>, control: <>
                     <div className="radio-choice legal-entity-radio-stack" role="group" aria-label="What will your business be when your Vision comes true?">
                         <BusinessTicks
@@ -70,9 +68,8 @@ export default function VisionChoices({ value, onChange, foundation, disabled = 
                             onChange={(next) => onChange({ ...value, visionAmbitions: asVisionAmbitions(next) })}
                         />
                     </div>
-                
                 </> }]} />
-            </FieldBand>
+            </> }], key: "band" }]} />
         </SingleColumn>
     );
 }

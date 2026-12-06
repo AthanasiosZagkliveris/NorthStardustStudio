@@ -1,4 +1,3 @@
-import Line from "../../tiles/Line.tsx";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 /**
  * THE FIELDS OF A CARD: cost, payment plan, deposit, warranty, rate, links and the resource card.
@@ -137,7 +136,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                 ...cost, price: limitedNumberText(event.target.value, cost.price, NUMBER_LIMITS.money)
                             })}
                         />
-                    
                     </> }]} />
 
                     {!(soleFrequency && soleFrequency.id === "one-time") && (
@@ -167,7 +165,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                     ? <div className="business-capability-frequency-unit">{picker}{unitControl}</div>
                                     : picker;
                             })()}
-                        
                         </> }]} />
                     )}
 
@@ -358,7 +355,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         </div>
                     )}
-                
                 </> }]} />
 
                 {/* DEPOSIT & BALANCE: two rows, each an amount, a percent and a date; the balance is what the deposit leaves. */}
@@ -507,7 +503,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             />
                         </div>
                     </div>
-                
                 </> }]} />
                 </BandSection>
 
@@ -565,7 +560,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                         />
                                     </div>
                                 </div>
-                            
                             </> }]} />
                             {row.status === "partners-suppliers" && supplierRows(
                                 rowLabel, scope, row.id, slot.id, row.providerId, slot.offeringIds,
@@ -643,7 +637,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         onChange={(next) => onNext({ warrantyUntil: next })}
                     />
                 )}
-            
             </> }]} />
         );
     }
@@ -673,7 +666,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     value={value}
                     onChange={(event) => onNext(event.target.value.replace(/\D/g, "").slice(0, 3))}
                 />
-            
             </> }]} />
         );
     }
@@ -769,7 +761,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
     }
     /** A dividing line across the card: above its Completed row and above the links at its foot. */
     function cardRule() {
-        return <Line />;
+        return <CardBody parts={[{ line: true }]} />;
     }
     /**
      * THE ONE LINE THAT LEADS TO A RELATED CARD, the same on every card (a resource's to its provider, a provider's to the resources and activities that use
@@ -908,7 +900,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                                         quantity: limitedNumberText(businessQuantityText(event.target.value, slot.cost.unit), slot.quantity, NUMBER_LIMITS.quantity)
                                     })}
                                 />
-                            
                             </> }]} />
                         ),
                         note: parseDecimal(slot.quantity) === 0 ? (

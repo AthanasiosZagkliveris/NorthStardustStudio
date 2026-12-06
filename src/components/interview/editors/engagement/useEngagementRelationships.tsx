@@ -688,7 +688,6 @@ export function useEngagementRelationships(earlier: Earlier) {
                                                 value={type.purpose}
                                                 onChange={(next) => updateType(segment.id, offeringId, typeId, { purpose: next })}
                                             />
-                                        
                                         </> }]} />,
                                         // THE STAGES IN THREE COLUMNS (owner, 2026-11-13 00:27): a heading row -- Journey Stage, Goals, Approach, each with its "i" --, then a row
                                         // per stage: its name (its channels in its "i"), its Goals one under another, its Approach.

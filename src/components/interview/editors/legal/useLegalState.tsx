@@ -670,10 +670,7 @@ export function useLegalState(props: LegalEntityEditorProps) {
     ) {
         return (
             /* One field of several in a column: its own holder (for its key, FieldKeys.ts), which adds no box of its own. */
-            <CardBody parts={[{ pair: true, nested: nested, field: label, info: info, remove: onRemove ? removeFieldButton(label, onRemove) : undefined, control: <>
-                {control}
-            
-            </> }]} />
+            <CardBody parts={[{ pair: true, nested: nested, field: label, info: info, remove: onRemove ? removeFieldButton(label, onRemove) : undefined, control: control }]} />
         );
     }
     /**

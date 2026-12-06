@@ -286,7 +286,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                         // (A Start after the End takes the End along with it: the End is never before the Start.)
                         onChange={(next) => onDates(next !== "" && endDate !== "" && next > endDate ? { startDate: next, endDate: next } : { startDate: next })}
                     />
-                
                 </> }]} />
                 {!startOnly && (
                     /* The End date is optional: a tick, and the date once it is ticked (unticking takes the date away). */
@@ -330,7 +329,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                                 }}
                             />
                         )}
-                    
                     </> }]} />
                 )}
             </>
@@ -395,7 +393,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             args.onPick(args.options.find(entry => entry.label === next)?.id ?? "");
                         }}
                     />
-                
                 </> }]} />
 
                 {args.custom && (naming.has(args.key) || !args.custom.name.trim()) && (
@@ -573,13 +570,11 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                 {category && (
                     <CardBody parts={[{ field: "Category", side: true, by: "business", control: <>
                         <span className="business-capability-static-value" title={category.label}>{category.label}</span>
-                    
                     </> }]} />
                 )}
                 {group && (
                     <CardBody parts={[{ field: "Group", side: true, by: "business", control: <>
                         <span className="business-capability-static-value" title={group.label}>{group.label}</span>
-                    
                     </> }]} />
                 )}
             </>
@@ -686,7 +681,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             )}
                         </div>
                     </div>
-                
                 </> }]} />
 
                 {chosen && naming.has(key) && (
@@ -855,7 +849,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                                 )}
                             </div>
                         </div>
-                    
                     </> }]} />
                 )}
 
@@ -938,7 +931,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                             )}
                         </div>
                     </div>
-                
                 </> }]} />
 
                 {/* (The name of an activity made here is written here, always: its own card shows it as a link back to this card.) */}
@@ -976,7 +968,6 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                     ? (
                         <CardBody parts={[{ field: "Cost option", side: true, by: "business", control: <>
                             <span className="business-capability-static-value" title={chosen}>{chosen}</span>
-                        
                         </> }]} />
                     )
                     : <CardBody parts={[{ field: "Cost option", side: true, by: "business", control: <>
@@ -989,12 +980,10 @@ export function useCapabilityState(props: BusinessCapabilityEditorProps) {
                         value={options.find(option => option.id === optionId)?.label ?? ""}
                         onChange={(next) => onPick(options.find(option => option.label === next)?.id ?? "")}
                     />
-                
                     </> }]} />}
                 {billing !== "" && (
                     <CardBody parts={[{ field: "Billing type", side: true, by: "business", control: <>
                         <span className="business-capability-static-value" title={BILLING_TYPES.find(entry => entry.id === billing)?.label}>{BILLING_TYPES.find(entry => entry.id === billing)?.label}</span>
-                    
                     </> }]} />
                 )}
             </>

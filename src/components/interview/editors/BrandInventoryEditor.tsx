@@ -1,6 +1,5 @@
 import FieldLabel from "../../controls/FieldLabel.tsx";
 import CardBody from "../cards/CardBody.tsx";
-import FieldBand from "../tiles/FieldBand.tsx";
 import { CSSProperties, DragEvent, ReactNode, useRef, useState } from "react";
 import TextBox from "../../controls/TextBox.tsx";
 import CardShell from "../cards/CardShell.tsx";
@@ -903,8 +902,7 @@ function DropZone({
 
     return (
 
-        <FieldBand bare className={"brand-asset-slot brand-asset-slot-" + shape}>
-
+        <CardBody parts={[{ bare: true, className: "brand-asset-slot brand-asset-slot-" + shape, band: [{ shared: <>
             {!bare && (
                 <div className="brand-slot-label-row">
                     <FieldLabel className="brand-slot-label">{label}</FieldLabel>
@@ -987,7 +985,7 @@ function DropZone({
                 <div className="brand-slot-aside">{aside}</div>
             )}
 
-        </FieldBand>
+        </> }], key: "band" }]} />
 
     );
 

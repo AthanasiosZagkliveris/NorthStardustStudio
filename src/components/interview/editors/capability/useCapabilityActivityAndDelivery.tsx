@@ -106,13 +106,11 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         {writtenInNames(skills.other).length > 0 && coverLine("other")}
                     </>
                 )}
-            
             </> }]} />
         </div>,
         // (The Notes a band of their own, the next tint in the run.)
         <CardBody key="notes" parts={[{ field: "Notes", by: "business", control: <>
             <NotesField ariaLabel="Skills notes" disabled={disabled} value={skills.notes} onChange={(next) => saveSkills({ skillsNotes: next })} />
-        
         </> }]} />
     ];
 
@@ -292,7 +290,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                         </div>
                     )}
-            
             </> }]} />
             </>
         );
@@ -1012,7 +1009,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             ? { mode: "monthly", duration: "" }
                             : { mode: "unit" })}
                     />
-                
                 </> }]} />
 </Fragment>,
                             recurring && (
@@ -1026,7 +1022,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             value={weekly ? "Per week" : "Per month"}
                             onChange={(next) => changeDelivery(offering.id, { period: next === "Per week" ? "week" : "month" })}
                         />
-                    
                     </> }]} />
                 )
                         ]},
@@ -1097,7 +1092,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                             </div>
                         )}
-                
                 </> }]} />
 </Fragment>,
                             !recurring && (
@@ -1113,7 +1107,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 duration: limitedNumberText(event.target.value, delivery.duration, NUMBER_LIMITS.weeks)
                             })}
                         />
-                    
                     </> }]} />
                 ),
                             /* (WHEN MAKING AND SENDING TAKE LONGER THAN CUSTOMERS EXPECT (owner, 2026-11-17): the Calendar Time, a supplier's lead time and the sending (O20) against O15.) */
@@ -1149,7 +1142,6 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             value={delivery.perSession}
                             onChange={(event) => changeDelivery(offering.id, { perSession: limitedNumberText(event.target.value, delivery.perSession, NUMBER_LIMITS.quantity) })}
                         />
-                    
                     </> }]} />
                 ),
                             /* DV9 and DV10, a batch's set-up and its units: a Product or Hybrid, not made to order. */
@@ -1165,7 +1157,6 @@ batches && (
                                 value={delivery.batchSetup}
                                 onChange={(event) => changeDelivery(offering.id, { batchSetup: limitedNumberText(event.target.value, delivery.batchSetup, NUMBER_LIMITS.unitHours) })}
                             />
-                        
                         </> }]} />
                         <CardBody parts={[{ field: "Units in a batch", side: true, by: "business", control: <>
                             <NumberCell kind="int"
@@ -1177,7 +1168,6 @@ batches && (
                                 value={delivery.batchUnits}
                                 onChange={(event) => changeDelivery(offering.id, { batchUnits: limitedNumberText(event.target.value, delivery.batchUnits, NUMBER_LIMITS.quantity) })}
                             />
-                        
                         </> }]} />
                     </>
                 )
@@ -1198,7 +1188,6 @@ batches && (
                             </TickField>
                         ))}
                     </div>
-                
                 </> }]} />
 </Fragment>,
                             delivery.holdUps.includes("equipment") && (() => {
@@ -1222,7 +1211,6 @@ batches && (
                                             onChange={(next) => changeDelivery(offering.id, { equipmentId: owned.find(choice => choice.label === next)?.id ?? "" })}
                                         />
                                     )}
-                            
                             </> }]} />
                             <CardBody parts={[{ field: "How many units can it hold at once?", by: "business", control: <>
                                 <NumberCell kind="int"
@@ -1234,7 +1222,6 @@ batches && (
                                     value={delivery.holdsAtOnce}
                                     onChange={(event) => changeDelivery(offering.id, { holdsAtOnce: limitedNumberText(event.target.value, delivery.holdsAtOnce, NUMBER_LIMITS.quantity) })}
                                 />
-                            
                             </> }]} />
                         </>
                     );
@@ -1256,7 +1243,6 @@ batches && (
                                         onChange={(next) => changeDelivery(offering.id, { supplierId: suppliers.find(choice => choice.label === next)?.id ?? "" })}
                                     />
                                 )}
-                        
                         </> }]} />
                     );
                 })(),

@@ -1,5 +1,4 @@
 import CardBody from "../../cards/CardBody.tsx";
-import FieldBand from "../../tiles/FieldBand.tsx";
 import type { ReactNode } from "react";
 
 import { SingleColumn } from "../foundation/shared.tsx";
@@ -41,7 +40,7 @@ export default function AmbassadorChoices({ part, value, onChange, context, stag
     const shown = ambassadorShown(asAmbassadorChoices(value), context);
     const set = (key: string, next: unknown) => onChange({ ...value, ambassador: { ...raw, [key]: next } });
     const band = (content: ReactNode, at: number, key: string) => (
-        <FieldBand key={key} tint={at % 2 === 1}>{content}</FieldBand>
+        <CardBody key={key} parts={[{ tint: at % 2 === 1, band: [{ shared: content }], key: key }]} />
     );
     const ticks = (label: string, options: readonly { id: string; label: string; info?: string[] }[], chosen: readonly string[], max: number, save: (next: string[]) => void) => (
         <div className="radio-choice legal-entity-radio-stack" role="group" aria-label={label}>
@@ -49,10 +48,7 @@ export default function AmbassadorChoices({ part, value, onChange, context, stag
         </div>
     );
     const question = (id: keyof typeof BA_LABELS, control: ReactNode, max?: number) => (
-        <CardBody parts={[{ pair: true, fullList: true, field: BA_LABELS[id], info: [...BA_INFO[id]], labelNote: max !== undefined ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined, control: <>
-            {control}
-        
-        </> }]} />
+        <CardBody parts={[{ pair: true, fullList: true, field: BA_LABELS[id], info: [...BA_INFO[id]], labelNote: max !== undefined ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined, control: control }]} />
     );
     /** Rated rows, each with its row name and its own "i" (what 1 and 5 mean first: Questions 11, 1.3). */
     const rated = (label: string, group: string, rows: readonly { id: string; label: string; low: string; high: string; info?: string }[], values: Readonly<Partial<Record<string, number>>>, save: (row: string, next: Rating | undefined) => void) => (

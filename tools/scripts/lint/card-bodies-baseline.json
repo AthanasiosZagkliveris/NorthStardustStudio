@@ -1,13 +1,4 @@
 {
-    "brand/AmbassadorChoices.tsx": 1,
-    "BrandInventoryEditor.tsx": 1,
-    "capability/useCapabilityCardFields.tsx": 7,
-    "engagement/useEngagementDemand.tsx": 6,
-    "FinancialParts.tsx": 1,
-    "foundation/useFoundationState.tsx": 1,
-    "LegalEntityEditor.tsx": 3,
-    "purpose/MissionChoices.tsx": 1,
-    "purpose/ValuesChoices.tsx": 1,
-    "purpose/VisionChoices.tsx": 2,
-    "StrategyFoundationEditor.tsx": 8
+    "capability/useCapabilityCardFields.tsx": 6,
+    "engagement/useEngagementDemand.tsx": 3
 }

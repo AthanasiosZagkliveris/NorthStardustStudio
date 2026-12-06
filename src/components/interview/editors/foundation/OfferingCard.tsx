@@ -115,7 +115,6 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                                 />
                             </div>
                         )}
-                    
                     </> }]} />
                 );
                 const shown = offeringAnswers[index];
@@ -153,7 +152,6 @@ export function offeringCard(scope: FoundationCardScope, offering: BusinessOffer
                                 : segmentRowChoice({ ...question, box: "demographics" } as unknown as SegmentQuestion, options)
                                     ? <FittingRadioChoice label={label} group={offering.id + "-" + id} disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => write(id, [next])} options={options} />
                                     : <RadioChoice label={label} group={offering.id + "-" + id} className="legal-entity-radio-stack" disabled={disabled} value={chosen[0] ?? ""} onChange={(next) => write(id, [next])} options={options} />}
-                        
                         </> }]} />
                     );
                 };

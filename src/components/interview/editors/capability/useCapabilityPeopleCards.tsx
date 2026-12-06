@@ -257,7 +257,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 salary: limitedNumberText(event.target.value, founder.salary, NUMBER_LIMITS.money)
                             })}
                         />
-                    
                     </> }]} />
 
                     <CardBody parts={[{ field: "Frequency", info: DELIVERY_HELP.period, keyLabel: "frequency", by: "business", control: <>
@@ -271,7 +270,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 period: FOUNDER_FREQUENCIES.find(frequency => frequency.label === next)?.id ?? "month"
                             })}
                         />
-                    
                     </> }]} />
 
                     <CardBody parts={[{ field: "Working Hours", info: DELIVERY_HELP.hours, keyLabel: "working-hours", by: "business", control: <>
@@ -285,7 +283,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 hours: limitedNumberText(event.target.value, founder.hours, hoursLimit)
                             })}
                         />
-                    
                     </> }]} />
 
                     <CardBody parts={[{ field: "Delivery Hours", info: DELIVERY_HELP.deliveryHours, keyLabel: "delivery-hours", by: "business", control: <>
@@ -304,7 +301,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                     : { deliveryHours: next });
                             }}
                         />
-                    
                     </> }]} />
 
                     {/* The older answer, a percent of working hours:
@@ -322,7 +318,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                     deliveryShare: businessDecimalText(event.target.value)
                                 })}
                             />
-                        
                         </> }]} />
                     )}
 
@@ -605,7 +600,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
             return (
                 <CardBody parts={[{ field: "Group", side: true, info: partnerGroupHelp(scope, partner.category, partner.group) ? [partnerGroupHelp(scope, partner.category, partner.group)] : undefined, by: "business", control: <>
                     <span className="business-capability-static-value" title={current.label}>{current.label}</span>
-                
                 </> }]} />
             );
         }
@@ -679,7 +673,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             )}
                         />
                     )}
-            
             </> }]} />
         );
     }
@@ -747,10 +740,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
         if (tick && !tick.on) {
             return (
-                <CardBody parts={[{ field: label, info: info, inline: !side, side: side, keyLabel: keyLabel, tick: tick, by: "business", control: <>
-                    {null}
-                
-                </> }]} />
+                <CardBody parts={[{ field: label, info: info, inline: !side, side: side, keyLabel: keyLabel, tick: tick, by: "business", control: null }]} />
             );
         }
 
@@ -760,7 +750,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     <span className="business-capability-automatic">
                         {founderChoices.find(choice => choice.id === automatic)?.label ?? ""}
                     </span>
-                
                 </> }]} />
             );
         }
@@ -881,7 +870,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                         value={partner.quantity}
                                         onChange={(event) => change({ quantity: businessQuantityText(event.target.value, partner.cost.unit) })}
                                     />
-                                
                                 </> }]} />
                             )
                         }
@@ -945,7 +933,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             value={partner.hoursAvailable}
                             onChange={(event) => change({ hoursAvailable: limitedNumberText(event.target.value, partner.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
                         />
-                    
                     </> }]} />
                 )}
                 {scope === "offering" && partner.category === "suppliers" && (LEAD_TIME_GROUPS.includes(partner.group) || partner.leadWeeks.trim() !== "") && (
@@ -957,7 +944,6 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             value={partner.leadWeeks}
                             onChange={(event) => change({ leadWeeks: limitedNumberText(event.target.value, partner.leadWeeks, NUMBER_LIMITS.weeks) })}
                         />
-                    
                     </> }]} />
                 )}
                 </> }] },
