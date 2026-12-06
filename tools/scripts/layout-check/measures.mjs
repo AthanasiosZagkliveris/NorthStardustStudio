@@ -817,7 +817,11 @@ function readPhonePage() {
     const holds = [...document.querySelectorAll(".workspace-footer button, .workspace-footer a, .bullet-rails .bullet-rail-dot, .bullet-rails .page-arrow")].some(shown);
     const main = document.querySelector("main.conversation-content");
     const reserve = main ? parseFloat(getComputedStyle(main).paddingBottom) : 0;
-    const rule = document.querySelector(".interview-divider");
+    // (The title's rule: the divider where it is drawn, else the title row's own bottom edge -- on a phone the divider is hidden and the header's edge is the
+    // rule, so the gap was never measured there until prove.mjs found it.)
+    const divider = document.querySelector(".interview-divider");
+    const header = document.querySelector(".interview-header");
+    const rule = divider && divider.offsetWidth > 0 ? divider : header && parseFloat(getComputedStyle(header).borderBottomWidth) > 0 ? header : null;
     const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
     const span = [...document.querySelectorAll(".interview-header h1 > span")].find(node => node.getClientRects().length > 0 && node.textContent.trim());
     const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
