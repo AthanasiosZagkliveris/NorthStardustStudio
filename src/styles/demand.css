@@ -396,22 +396,6 @@
 
 }
 
-}
-@layer screen {
-
-    @media (max-width:1000px) {
-
-        .business-demand-fields { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-
-    }
-
-    @media (max-width:560px) {
-
-        .business-demand-fields { grid-template-columns:minmax(0, 1fr); }
-
-    }
-}
-
 /* A SOURCE'S RESULT IN ITS OWN CARD (owner, 2026-12-06, "Text hierarchy"): a row of the figures' band, its value in the body text as every read-only value in a row
    is, not the pill the folded block keeps; its "i" (the formula) after it. */
 .business-demand-side .business-demand-figure{
@@ -433,4 +417,20 @@
     font-weight:400;
     letter-spacing:normal;
 
+}
+
+}
+@layer screen {
+
+    @media (max-width:1000px) {
+
+        .business-demand-fields { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+
+    }
+
+    @media (max-width:560px) {
+
+        .business-demand-fields { grid-template-columns:minmax(0, 1fr); }
+
+    }
 }

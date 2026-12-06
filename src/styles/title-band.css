@@ -98,3 +98,42 @@
     }
 
 }
+
+/* A NESTED STRATEGY CARD'S TITLE BAND (owner, 2026-12-06, "Check wherever the cards need coloured bands"; AI 9 s8, Title band): a Goal's and an Objective's
+   head is its card's top title part, so it takes the 24% band from the card's top edge (over the card's 12px top room) to 12px under its title row, side to
+   side, its corners following the card's. The head's own room keeps its content where it was. Every screen where they are cards (an upright phone draws them
+   with no frame, under a dividing line: 07-strategy.css). */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head.strategy-card-head-flat{
+
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
+
+        margin:-12px 0 0;
+        padding:12px;
+
+        border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+
+        background-color:var(--title-band);
+
+    }
+
+}
+
+/* The Theme's head on a wider screen: its dialog's top title part, from the layer's top edge over its 12px room, side to side (a phone bands it above). */
+@media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+    .section-tile-dialog .strategy-theme-dialog > .strategy-theme-fields > .strategy-box-head.strategy-theme-head:first-child{
+
+        --title-band:color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink)) var(--tint-step-title), transparent);
+
+        margin:-12px -12px 0;
+        padding:12px;
+
+        border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+
+        background-color:var(--title-band);
+
+    }
+
+}

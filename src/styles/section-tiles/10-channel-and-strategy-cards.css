@@ -756,8 +756,9 @@ table.business-relationship-table {
 }
 
 /* A head and its buttons stand on the card, never on a band of their own (the generic "-box" ground of a floating card must not paint them), and the x keeps the app's one reaction: filled red, the x in the card's ground. */
-/* (But the layer's title head on a phone, which takes the title band: owner, 2026-12-01 21:56 UTC+2, round 24, "There are gaps without reason (top)".) */
-:is(.strategy-theme-dialog, .strategy-goal-card) :is(.strategy-box-head:not([data-top-title]), .strategy-box-actions) {
+/* (But the layer's title head on a phone, which takes the title band: owner, 2026-12-01 21:56 UTC+2, round 24, "There are gaps without reason (top)"; and a
+   Theme's, a Goal's and an Objective's head, which take their card's title band: owner, 2026-12-06, title-band.css.) */
+:is(.strategy-theme-dialog, .strategy-goal-card) :is(.strategy-box-head:not([data-top-title], .strategy-card-head-flat, .strategy-theme-head), .strategy-box-actions) {
 
     background: transparent !important;
 
@@ -994,19 +995,25 @@ table.business-relationship-table {
 
 }
 
+/* (THE CARD'S RAIL TAG (owner, 2026-12-06: "Create rail tags per nested card ... check how the other rail tags work and follow the common rules"): as every layer's page
+   tab (12-page-tabs-and-channel-card.css), attached to the card's right edge 12px under its top, in the card's own ground and edge, the dots-only tab's width;
+   the side against the card is open, so the card's own edge shows where the two meet. Top to bottom: the symbol of four arrows, the previous arrow, the bullets,
+   the next arrow, 12px apart. It stays in view as the card scrolls (sticky).) */
 .strategy-card-nav-lane {
 
     position: absolute;
 
-    /* (The arrows stand on the Description label's centre line: 6px lower than the head's foot gap alone would put them.) */
-    top: 63px;
+    top: var(--gap-12);
 
-    /* (The rail and the tiles symbol stand 12px from the card's edge, its 1px border counted.) */
-    right: -45px;
+    left: 100%;
 
-    bottom: 12px;
+    bottom: var(--gap-12);
 
-    width: 88px;
+    width: var(--rail-tab-dots-width);
+
+    /* (The card's ground and edge, handed down to the tag.) */
+    background: inherit;
+    border-color: inherit;
 
     pointer-events: none;
 
@@ -1018,7 +1025,7 @@ table.business-relationship-table {
 
     position: sticky;
 
-    top: 12px;
+    top: var(--gap-12);
 
     display: flex;
 
@@ -1028,25 +1035,27 @@ table.business-relationship-table {
 
     gap: var(--gap-12);
 
-}
-
-.strategy-card-nav-arrows {
-
-    display: flex;
-
-    justify-content: space-between;
+    box-sizing: border-box;
 
     width: 100%;
 
-    /* THE ARROWS' VERTICAL SIDES stand 12px from the card's edge, one on each side of it: the left arrow's on the x's right side (12px inside the card), the right arrow's on the left side of the symbol of four arrows (12px outside it, 13px counting the border). The lane runs from 43px inside the card's padding edge to 45px outside it; each triangle is 15px wide in a box of 16.36px. */
-    padding: 0 16.32px 0 15.32px;
+    padding: var(--gap-12) 0;
 
-    box-sizing: border-box;
+    border-style: solid;
+    border-width: 1px 1px 1px 0;
+    border-color: inherit;
+
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+
+    background: inherit;
+
+    pointer-events: auto;
 
 }
 
 /* THE CARD'S ARROWS ARE THE PAGE ARROWS (global.css), exactly, at 15/22 of their size: the same triangle (22 x 28px there), the same box (24 x 44px there), the same
-   blue, the same grow-by-a-fifth and ring. Nothing here but the size. */
+   blue, the same grow-by-a-fifth and ring. In the tag they point the way the bullets run: the previous up, the next down (a quarter turn; the box they take is
+   given back so the 12px between the parts is what shows). */
 .strategy-card-nav .page-arrow {
 
     --card-arrow-k: calc(15 / 22);
@@ -1054,6 +1063,13 @@ table.business-relationship-table {
     width: calc(24px * var(--card-arrow-k));
 
     height: calc(44px * var(--card-arrow-k));
+
+    margin-block: calc((24px - 44px) * var(--card-arrow-k) / 2);
+
+    rotate: 90deg;
+
+    /* (Turned and grown on its own centre: the page arrow grows from its outer side, which would set the two apart across the tag.) */
+    transform-origin: center;
 
     pointer-events: auto;
 
@@ -1116,5 +1132,37 @@ table.business-relationship-table {
     line-clamp: 2;
 
     white-space: normal;
+
+}
+
+/* A NARROW NESTED CARD'S HEAD (owner, 2026-12-06, "Check the gaps, text, etc."; the same answer as phone round 8, point 17): where a Goal or an Objective is too
+   narrow for its name beside its kind word and buttons (a name of three words was cut), the kind word, its "i" and the buttons take the head's first row and
+   the name the card's whole width under them. Each card measures its own width (its pop-ups open in the page's top layer, so the container does not hold
+   them). An upright phone has its own head (07-strategy.css). */
+@media not ((max-width: 600px) and (orientation: portrait)) {
+
+    :is(.strategy-theme-dialog, .strategy-goal-card) :is(.strategy-goal-box, .strategy-objective-box) {
+
+        container: strategy-card / inline-size;
+
+    }
+
+    @container strategy-card (max-width: 479px) {
+
+        .strategy-box-head.strategy-card-head-flat {
+
+            flex-wrap: wrap;
+
+        }
+
+        .strategy-box-head.strategy-card-head-flat > .strategy-numbered-name {
+
+            order: 2;
+
+            flex: 1 1 100%;
+
+        }
+
+    }
 
 }

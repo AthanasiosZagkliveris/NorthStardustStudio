@@ -3,8 +3,8 @@ import NavArrow from "../../controls/NavArrow.tsx";
 /**
  * A strategy card's own navigation, as the page system has it: the previous / next arrows (the page arrow's look) and a rail of bullets, one for
  * each card under the same parent (the Goals of a Theme, the Objectives of a Goal, the Metrics of an Objective); this card's bullet is the lit
- * one. The left arrow stands under the card's x, the right one under the symbol of four arrows, the rail under the right arrow; the whole stays in view as the card
- * scrolls (sticky). Beside the x, outside the card, a symbol of four arrows pointing at the centre shows the group as tiles. A card alone has none.
+ * one. All of it stands in the card's rail tag, attached to its right edge (the symbol of four arrows pointing at the centre, which shows the group as tiles,
+ * at its top; the previous arrow above the bullets, the next one under them), and stays in view as the card scrolls (sticky). A card alone has none.
  *
  * One card is shown at a time: an arrow or a bullet brings that card forward in the place of this one (groupView.ts).
  */
@@ -46,25 +46,26 @@ export default function CardNav({
     const last = ids.length - 1;
 
     return (
-        <>
-        <button
-            type="button"
-            className="strategy-box-tiles"
-            aria-label={"Show the " + kind + "s as tiles"}
-            onClick={onTiles}
-        >
-            {/* Four diagonal arrows pointing at the centre. */}
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M2 2 L6.5 6.5 M3 6.5 H6.5 V3 M14 2 L9.5 6.5 M13 6.5 H9.5 V3 M2 14 L6.5 9.5 M3 9.5 H6.5 V13 M14 14 L9.5 9.5 M13 9.5 H9.5 V13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        </button>
         <div className="strategy-card-nav-lane">
+            {/* THE CARD'S RAIL TAG (owner, 2026-12-06: "Create rail tags per nested card, with the previous arrow above the bullets and the next arrow below the
+                bullets. The shrinking button is on the top part of the rail tag"): a tag attached to the card's right edge in the card's own ground and edge, as every
+                layer's page tab is -- the symbol of four arrows at its top, then the previous arrow, the bullets, the next arrow. (On an upright phone the same parts
+                stand in a row at the card's foot, as the page's rail at the footer: 07-strategy.css.) */}
             <nav className="strategy-card-nav" aria-label={kind + " navigation"}>
 
-                <div className="strategy-card-nav-arrows">
-                    <NavArrow className="page-arrow" direction="previous" label={"Previous " + kind} onClick={() => onGo(ids[index === 0 ? last : index - 1])} />
-                    <NavArrow className="page-arrow" direction="next" label={"Next " + kind} onClick={() => onGo(ids[index === last ? 0 : index + 1])} />
-                </div>
+                <button
+                    type="button"
+                    className="strategy-box-tiles"
+                    aria-label={"Show the " + kind + "s as tiles"}
+                    onClick={onTiles}
+                >
+                    {/* Four diagonal arrows pointing at the centre. */}
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M2 2 L6.5 6.5 M3 6.5 H6.5 V3 M14 2 L9.5 6.5 M13 6.5 H9.5 V3 M2 14 L6.5 9.5 M3 9.5 H6.5 V13 M14 14 L9.5 9.5 M13 9.5 H9.5 V13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </button>
+
+                <NavArrow className="page-arrow strategy-card-nav-previous" direction="previous" label={"Previous " + kind} onClick={() => onGo(ids[index === 0 ? last : index - 1])} />
 
                 <ol className="bullet-rail-list">
                     {ids.map((id, at) => (
@@ -84,9 +85,10 @@ export default function CardNav({
                     ))}
                 </ol>
 
+                <NavArrow className="page-arrow strategy-card-nav-next" direction="next" label={"Next " + kind} onClick={() => onGo(ids[index === last ? 0 : index + 1])} />
+
             </nav>
         </div>
-        </>
     );
 
 }
