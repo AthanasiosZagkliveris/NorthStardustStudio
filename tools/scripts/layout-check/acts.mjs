@@ -872,7 +872,7 @@ export async function layerLooks(page, ctx) {
         const type = node => { const s = getComputedStyle(node); return [s.fontSize, s.fontWeight, s.textTransform, s.letterSpacing].join(" "); };
         const wordsOf = node => [...node.querySelectorAll("*"), node].find(child => shown(child) && !child.closest(".info-note-button, .sr-only, .visually-hidden") && [...child.childNodes].some(text => text.nodeType === 3 && text.textContent.trim()));
         // (The words' own text: every text in the band up to its "i" (a title is split where its last word is glued to the "i"; a count may follow it).)
-        const text = (node, stop) => { const rects = []; const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT); for (let child = walker.nextNode(); child; child = walker.nextNode()) { if (!child.textContent.trim() || child.parentElement.closest(".info-note, .sr-only, .visually-hidden") || (stop && (stop.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING))) { continue; } const range = document.createRange(); range.selectNodeContents(child); rects.push(...[...range.getClientRects()].filter(rect => rect.width > 0)); } return rects.length ? { left: Math.min(...rects.map(rect => rect.left)), right: Math.max(...rects.map(rect => rect.right)) } : null; };
+        const text = (node, stop) => { const rects = []; const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT); for (let child = walker.nextNode(); child; child = walker.nextNode()) { if (!child.textContent.trim() || child.parentElement.closest(".info-note, .sr-only, .visually-hidden") || (stop && (stop.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING))) { continue; } const range = document.createRange(); range.selectNodeContents(child); rects.push(...[...range.getClientRects()].filter(rect => rect.width > 0)); } return rects.length ? { left: Math.min(...rects.map(rect => rect.left)), right: Math.max(...rects.map(rect => rect.right)), lines: rects } : null; };
         // (A band's look: its height under its rule, its words' type, where they start, and its "i" -- its size and its gap after the words.)
         const look = (node, withHeight) => {
             const box = node.getBoundingClientRect();
@@ -890,7 +890,9 @@ export async function layerLooks(page, ctx) {
             }
             // (Its "i", where it has one, is a look of its own: a band with one and a band without are the same band.)
             const i = info && span ? info.getBoundingClientRect() : null;
-            return { look: parts.join(", "), info: i ? Math.round(i.width) + "px, " + Math.round(i.left - span.right) + "px after the words" : null };
+            // (A title over two lines has its "i" after its last line: the gap is read from the words on the "i"'s own line.)
+            const line = i ? span.lines.filter(rect => rect.top < i.bottom && rect.bottom > i.top && rect.right <= i.left + 1).reduce((last, rect) => (!last || rect.right > last.right ? rect : last), null) : null;
+            return { look: parts.join(", "), info: i ? Math.round(i.width) + "px, " + Math.round(i.left - (line ?? span).right) + "px after the words" : null };
         };
         const bandNodes = globalThis.__bandNodes ?? [];
         delete globalThis.__bandNodes;
