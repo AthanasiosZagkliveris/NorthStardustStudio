@@ -110,7 +110,14 @@ export async function topBand(page, ctx) {
             return null;
         }
         const box = layer.getBoundingClientRect();
-        return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + 5), left: Math.round(box.left + 6), ground: getComputedStyle(layer).backgroundColor };
+        // (The ground as the screen draws it, in 0-255 channels: a colour the page gives as color(srgb 0.95 ...) read as rgb() numbers never matched any
+        // pixel, so the check passed on every such card -- prove.mjs found it.)
+        const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const ground = getComputedStyle(layer).backgroundColor;
+        pen.fillStyle = ground;
+        pen.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data;
+        return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + 5), left: Math.round(box.left + 6), ground: a === 255 ? "rgb(" + r + ", " + g + ", " + b + ")" : "" };
     });
     if (!card || !/\d/.test(card.ground)) {
         return [];
@@ -363,12 +370,14 @@ export async function foundationSystems(page, ctx) {
     return found;
 }
 
-/** The Workbook from the Landing: its Back under the logo, its card's top title band. */
+/** The Workbook from the Landing: its Back under the logo, its card's top title band. The Landing names it the Handbook (the Workbook's button shows inside an
+ *  Organisation); with neither button the check says so rather than pass on nothing (prove.mjs found it had opened nothing since the button was renamed). */
 export async function workbookBand(page, ctx) {
     await page.goto(ctx.base + "/");
     await page.waitForTimeout(800);
-    if (!(await page.getByRole("button", { name: /Workbook/i }).first().click({ timeout: 3000 }).then(() => true, () => false))) {
-        return [];
+    const open = name => page.getByRole("button", { name }).first().click({ timeout: 3000 }).then(() => true, () => false);
+    if (!(await open(/^Workbook/i)) && !(await open(/^Handbook/i))) {
+        return [{ page: "Workbook", rule: "the page's Back arrow starts on the logo's left edge", detail: "no Workbook or Handbook button on the Landing to open it" }];
     }
     await page.waitForTimeout(1000);
     return [...(await backUnderLogo(page)), ...(await topBand(page, ctx))].map(found => ({ page: "Workbook", ...found }));

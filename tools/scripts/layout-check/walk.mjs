@@ -78,7 +78,8 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
                     if (css) {
                         const style = document.createElement("style");
                         style.dataset.prove = "";
-                        style.textContent = css;
+                        // (Twice: as a sheet of its own, and in the app's first layer, where its !important outranks the app's layered !important.)
+                        style.textContent = css + "\n@layer app {\n" + css + "\n}";
                         document.head.append(style);
                     }
                     if (js) {
