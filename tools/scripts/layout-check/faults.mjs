@@ -12,6 +12,10 @@ const FINANCIALS = ["Financials"];
 const ENGAGEMENT = ["Foundation & Engagement"];
 const INFRASTRUCTURE = ["Infrastructure & Capability"];
 
+/** Sets style on every element a selector finds, in its own style attribute with !important: the app's sheets sit in cascade layers, and a layer's
+ *  !important outranks any sheet put in after it (CSS Cascade 5), so a fault that must win is written on the element itself. */
+const force = (selector, declarations) => "document.querySelectorAll(" + JSON.stringify(selector) + ").forEach(node => { for (const [name, value] of Object.entries(" + JSON.stringify(declarations) + ")) node.style.setProperty(name, value, 'important'); });";
+
 /** Takes a part's mark off every element that carries it: the element then draws its kind by hand, as a look-alike would. */
 const unmark = (part, keep = 0) => "[...document.querySelectorAll('[data-part~=\"" + part + "\"]')].slice(" + keep + ").forEach(node => node.removeAttribute('data-part'));";
 const LAYER = ".section-tile-dialog, .floating-card-item";
@@ -72,7 +76,7 @@ export const FAULTS = [
     { rules: ["line-1px"], size: "phone", pages: IDENTITY, css: ".business-capability-card-rule:not(.business-capability-card-rule-double) { border: 0 !important; height: 3px !important; background-color: rgb(0, 0, 0) !important; }" },
     { rules: ["double-4px"], size: "phone", pages: INFRASTRUCTURE, css: ".business-capability-card-rule-double { height: 7px !important; }" },
     { rules: ["section-band-48", "section-band-height"], size: "phone", pages: INFRASTRUCTURE, css: ".business-section-band { padding-block: 20px !important; }" },
-    { rules: ["section-band-no-line"], size: "phone", pages: INFRASTRUCTURE, js: "document.querySelectorAll('.business-section-band:not(:has([data-prove]))').forEach(band => band.insertAdjacentHTML('beforeend', '<div data-prove style=\"border-top: 1px solid rgb(255, 0, 0)\"></div>'));" },
+    { rules: ["section-band-no-line"], size: "phone", pages: INFRASTRUCTURE, js: "document.querySelectorAll('.business-section-band:not(:has([data-prove]))').forEach(band => band.insertAdjacentHTML('beforeend', '<div data-prove style=\"border-top: 1px solid rgb(255, 0, 0); width: 100%; flex: 1 0 100%; height: 0\"></div>'));" },
     { rules: ["info-answers"], size: "phone", pages: IDENTITY, js: "document.querySelectorAll('.info-note-button').forEach(button => { button.disabled = true; });" },
     { rules: ["fold-arrow-line"], size: "phone", pages: ENGAGEMENT, css: ".strategy-box-toggle svg, .label-arrow svg, .fold-arrow-shape { transform: translateY(6px) !important; }" },
     // ---- A phone's layer, upright. ----
@@ -97,7 +101,7 @@ export const FAULTS = [
     { rules: ["one-tile-rule-layer"], size: "phone", pages: IDENTITY, css: ".section-tile-dialog .section-tile-list { display: block !important; visibility: visible !important; height: auto !important; }", js: "document.querySelectorAll('.section-tile-dialog .section-tile-list[data-no-room]').forEach(list => list.removeAttribute('data-no-room'));" },
     // ---- A phone's layer, the narrowest. ----
     { rules: ["phone-on-screen"], size: "phone-narrow", pages: IDENTITY, css: ".section-tile-dialog .legal-entity-org-section { transform: translateX(48px) !important; }" },
-    { rules: ["phone-words-on-screen"], size: "phone-narrow", pages: IDENTITY, js: "document.querySelectorAll('.section-tile-dialog .legal-entity-org-section:first-of-type:not(:has([data-prove]))').forEach(band => band.insertAdjacentHTML('afterbegin', '<span data-prove style=\"display: inline-block; width: 40px; white-space: nowrap\">Words that never wrap run past the screen\'s side</span>'));" },
+    { rules: ["phone-words-on-screen"], size: "phone-narrow", pages: IDENTITY, js: "document.querySelectorAll('.section-tile-dialog [data-top-title]:not(:has([data-prove]))').forEach(title => title.insertAdjacentHTML('beforeend', '<span data-prove style=\"display: inline-block !important; width: 40px !important; white-space: nowrap !important; overflow: visible !important\">Words that never wrap run past the side</span>'));" },
     { rules: ["recorded-gap"], size: "phone-narrow", pages: FINANCIALS, css: ".floating-card-recorded { margin-bottom: 32px !important; }" },
     { rules: ["label-beside-clear"], size: "phone-narrow", pages: IDENTITY, css: ".legal-entity-field { display: flex !important; flex-direction: row !important; } .legal-entity-field > :first-child { flex: none !important; width: 60px !important; white-space: nowrap !important; overflow: visible !important; }" },
     { rules: ["label-over-6"], size: "phone-narrow", pages: IDENTITY, css: ":is(.legal-entity-label-info, .business-foundation-label-info, .field-label) + * { margin-top: 20px !important; }" },
@@ -112,16 +116,16 @@ export const FAULTS = [
     // ---- A laptop's layer. ----
     { rules: ["tint-steps"], size: "laptop", pages: IDENTITY, css: ".legal-entity-org-section { background-color: rgba(0, 0, 200, 0.3) !important; }" },
     { rules: ["float-top-band"], size: "laptop", pages: FINANCIALS, css: ".floating-card-item *, .floating-card-item { background-color: transparent !important; background-image: none !important; }" },
-    { rules: ["float-level"], size: "laptop", pages: FINANCIALS, css: ".floating-card-body { margin-bottom: 48px !important; }" },
+    { rules: ["float-level"], size: "laptop", pages: FINANCIALS, js: force(".floating-card-body", { "margin-bottom": "48px" }) },
     { rules: ["roadmap-month-lines"], size: "laptop", pages: STRATEGY, css: ".roadmap-column-line:nth-child(2n) { border-left-color: rgb(255, 0, 0) !important; }" },
     { rules: ["completed-band-grey"], size: "laptop", pages: INFRASTRUCTURE, css: ".section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child { background-color: rgb(200, 0, 0) !important; }" },
     { rules: ["dates-day-first"], size: "laptop", pages: INFRASTRUCTURE, js: "document.querySelectorAll('.date-cell input').forEach(input => { if (document.activeElement !== input) input.value = '04/13/2026'; });" },
     // ---- A page. ----
     { rules: ["phone-band-48"], size: "phone", pages: INFRASTRUCTURE, css: ".workspace-footer { height: 60px !important; }" },
-    { rules: ["phone-only-tiles-coloured"], size: "phone", pages: INFRASTRUCTURE, css: ".page-group, .segment-chapter, .column-tiles-page, .business-foundation-input:has(.section-tiles-quad) { background-color: rgb(255, 230, 230) !important; }" },
+    { rules: ["phone-only-tiles-coloured"], size: "phone", pages: INFRASTRUCTURE, js: force(".page-group, .segment-chapter, .column-tiles-page, .business-foundation-input:has(.section-tiles-quad)", { "background-color": "rgb(255, 230, 230)" }) },
     { rules: ["phone-page-end"], size: "phone", pages: INFRASTRUCTURE, css: "main.conversation-content { padding-bottom: 96px !important; }" },
     { rules: ["phone-page-rail-even"], size: "phone", pages: FINANCIALS, js: "document.querySelectorAll('.bullet-rails .bullet-rail').forEach(rail => { const dot = rail.querySelector('.bullet-rail-item'); if (dot) dot.style.transform = 'translateX(-10px)'; });" },
-    { rules: ["phone-page-one-no-arrows"], size: "phone", pages: FINANCIALS, js: "document.querySelectorAll('.bullet-rails .bullet-rail').forEach(rail => [...rail.querySelectorAll('.bullet-rail-item')].slice(1).forEach(dot => { dot.style.display = 'none'; }));" },
+    { rules: ["phone-page-one-no-arrows"], size: "phone", pages: FINANCIALS, js: "document.querySelectorAll('.bullet-rails .bullet-rail').forEach(rail => [...rail.querySelectorAll('.bullet-rail-item')].slice(1).forEach(dot => dot.style.setProperty('display', 'none', 'important')));" },
     { rules: ["phone-scroll-marker"], size: "phone", pages: INFRASTRUCTURE, css: "main.conversation-content { min-height: 2400px !important; } .phone-scroll-marker { display: none !important; }" },
     { rules: ["tile-lists-edge"], size: "phone", pages: INFRASTRUCTURE, css: ".section-tile-slot:nth-child(odd) > .section-tile.card-tile > .section-tile-list { margin-left: 8px !important; }" },
     { rules: ["title-arrow-list"], size: "phone", pages: IDENTITY, js: "const head = document.querySelector('.interview-header'); if (head && !head.querySelector('.label-arrow')) head.insertAdjacentHTML('beforeend', '<button class=\"label-arrow\" aria-label=\"Opens help\">▷</button>');" },
@@ -130,11 +134,11 @@ export const FAULTS = [
     { rules: ["tablet-back"], size: "tablet-upright", pages: IDENTITY, css: ".back-button { transform: translateY(24px) !important; }" },
     { rules: ["completed-row-columns"], size: "phone", pages: INFRASTRUCTURE, css: ".section-tiles-completed .section-tile { transform: translateX(24px) !important; }" },
     { rules: ["header-title"], size: "tablet", pages: IDENTITY, css: ".app-header-organization-name { display: inline !important; visibility: visible !important; }" },
-    { rules: ["rail-across"], size: "laptop-small", pages: INFRASTRUCTURE, css: ".bullet-rails .bullet-rail { transform: translateY(400px) !important; }" },
+    { rules: ["rail-across"], size: "laptop-small", pages: INFRASTRUCTURE, js: force(".bullet-rails .bullet-rail", { transform: "translateY(400px)" }) },
     { rules: ["page-tags-12"], size: "laptop", pages: INFRASTRUCTURE, css: ".bullet-rails .bullet-rail { margin-top: 24px !important; }" },
     { rules: ["resource-symbols"], size: "laptop", pages: INFRASTRUCTURE, css: ".section-tile-list[data-symbols] > * { width: 30px !important; height: 30px !important; }" },
     { rules: ["one-tile-rule"], size: "phone-narrow", pages: INFRASTRUCTURE, css: ".section-tile-list[data-no-room], .section-tile-list { display: block !important; visibility: visible !important; height: auto !important; }", js: "document.querySelectorAll('.section-tile-list[data-no-room]').forEach(list => list.removeAttribute('data-no-room'));" },
-    { rules: ["first-row-gap"], size: "phone", pages: IDENTITY, css: ".section-tiles-quad .section-tile { transform: translateY(20px) !important; }" },
+    { rules: ["first-row-gap"], size: "phone", pages: IDENTITY, js: force(".section-tiles-quad .section-tile", { transform: "translateY(20px)" }) },
     { rules: ["phone-title-gaps"], size: "phone", pages: IDENTITY, css: ".interview-header h1 { margin-left: 24px !important; }" },
     { rules: ["phone-title-button"], size: "phone", pages: IDENTITY, css: ".interview-header h1 button { height: 64px !important; }" },
     { rules: ["landscape-no-scroll"], size: "window-1440x770", pages: IDENTITY, css: "main { min-height: 2400px !important; }" },
@@ -146,35 +150,35 @@ export const FAULTS = [
     { rules: ["back-after-resize"], size: "phone", pages: IDENTITY, css: ".layer-top-back { transform: translateY(80px) !important; }" },
     { rules: ["tapped-back"], size: "phone", pages: IDENTITY, css: ".layer-top-back:focus, .layer-top-back:focus * { color: rgb(0, 0, 255) !important; }" },
     { rules: ["touch-scroll"], size: "phone", pages: IDENTITY, css: ".section-tile-overlay, .section-tile-overlay * { touch-action: none !important; overflow: hidden !important; }" },
-    { rules: ["card-top-band"], size: "laptop", pages: IDENTITY, css: ":is(.section-tile-dialog, .floating-card-body) * { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }" },
+    { rules: ["card-top-band"], size: "laptop", pages: IDENTITY, js: force(".section-tile-dialog *", { "background-color": "transparent", "background-image": "none", "box-shadow": "none" }) },
     { rules: ["note-type"], size: "phone", pages: IDENTITY, css: ".info-note-panel p, .info-note-panel li { font-style: italic !important; }" },
     { rules: ["note-gaps"], size: "phone", pages: IDENTITY, css: ".info-note-paragraph + .info-note-paragraph { margin-top: 24px !important; }" },
     { rules: ["popup-closes"], size: "phone", pages: IDENTITY, js: "const open = document.querySelector('.info-note-panel:not([data-prove])'); if (open) { window.proveKept = open.cloneNode(true); window.proveKept.dataset.prove = ''; } else if (window.proveKept && !window.proveKept.isConnected) document.body.append(window.proveKept);" },
     { rules: ["no-empty-band"], size: "phone", pages: IDENTITY, css: ".workspace-footer { background-color: rgb(255, 0, 0) !important; display: block !important; height: 48px !important; } .workspace-footer button, .workspace-footer a, .bullet-rails .bullet-rail-dot, .bullet-rails .page-arrow { display: none !important; }" },
     { rules: ["empty-band-no-room"], size: "phone", pages: IDENTITY, css: ".workspace-footer button, .workspace-footer a, .bullet-rails .bullet-rail-dot, .bullet-rails .page-arrow { display: none !important; } main.conversation-content { padding-bottom: 80px !important; }" },
     { rules: ["page-titles-one"], size: "phone", pages: ["Identity System", "Brand System"], js: "const title = document.querySelector('.interview-header h1 > span'); if (title) title.style.fontSize = /Brand/.test(title.textContent) ? '30px' : '';" },
-    { rules: ["chapter-titles-one"], size: "phone", pages: ["Financials", "Infrastructure & Capability"], js: "const financials = /Financials/.test(document.querySelector('.interview-header h1')?.textContent ?? ''); document.querySelectorAll('.business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title').forEach(head => { head.style.fontSize = financials ? '30px' : ''; });" },
+    { rules: ["chapter-titles-one"], size: "phone", pages: ["Identity System", "Infrastructure & Capability"], js: "const other = /Identity/.test(document.querySelector('.interview-header h1')?.textContent ?? ''); document.querySelectorAll('.business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title').forEach(head => head.style.setProperty('font-size', other ? '30px' : '', other ? 'important' : ''));" },
     { rules: ["phone-title-place"], size: "phone", pages: ["Financials", "Infrastructure & Capability"], js: "const title = document.querySelector('.interview-header h1'); if (title) title.style.paddingTop = /Financials/.test(title.textContent) ? '24px' : '';" },
-    { rules: ["title-names-system"], size: "laptop", pages: IDENTITY, js: "const title = document.querySelector('.interview-header h1'); if (title && title.innerText !== 'A page') title.innerText = 'A page';" },
+    { rules: ["title-names-system"], size: "laptop", pages: IDENTITY, js: "const title = document.querySelector('.interview-header h1'); const walker = title && document.createTreeWalker(title, NodeFilter.SHOW_TEXT); while (walker?.nextNode()) { if (walker.currentNode.textContent.includes('System')) walker.currentNode.textContent = 'A page'; }" },
     // ---- The hover reactions in a layer, with a mouse. ----
-    { rules: ["card-hover-date", "card-hover-calendar"], size: "laptop", pages: STRATEGY, css: ".date-cell, .date-cell:hover, .date-cell:focus-within { box-shadow: none !important; } .date-cell-calendar-button, .date-cell-calendar-button:hover { background-color: transparent !important; transition: none !important; }" },
-    { rules: ["card-hover-box", "card-hover-i"], size: "laptop", pages: IDENTITY, css: ".section-tile-dialog .section-tile, .section-tile-dialog .section-tile:hover { box-shadow: none !important; transition: none !important; } .info-note-button, .info-note-button:hover { background-color: transparent !important; transition: none !important; }" },
-    { rules: ["card-hover-text-link"], size: "laptop", pages: ENGAGEMENT, css: ".text-link, .text-link:hover { text-decoration-line: none !important; transition: none !important; }" },
+    { rules: ["card-hover-date", "card-hover-calendar"], size: "laptop", pages: INFRASTRUCTURE, js: force(".date-cell, .date-cell > *", { "box-shadow": "none", transition: "none" }) + force(".date-cell-calendar-button", { "background-color": "transparent", transition: "none" }) },
+    { rules: ["card-hover-box", "card-hover-i"], size: "laptop", pages: IDENTITY, js: force(".section-tile-dialog .section-tile", { "box-shadow": "none", transition: "none" }) + force(".info-note-button", { "background-color": "transparent", transition: "none" }) },
+    { rules: ["card-hover-text-link"], size: "laptop", pages: ENGAGEMENT, js: force(".text-link", { "text-decoration-line": "none", transition: "none" }) },
     { rules: ["card-hover-link-symbol", "card-hover-funnel"], size: "laptop", pages: INFRASTRUCTURE, css: ".business-link-symbol-icon, .business-link-symbol:hover .business-link-symbol-icon { transform: none !important; transition: none !important; } .funnel-box, .funnel-box:hover { background-color: transparent !important; transition: none !important; }" },
     { rules: ["calendar-card"], size: "laptop", pages: STRATEGY, css: ".date-cell-popup button { border-width: 1px !important; }" },
     { rules: ["colour-card"], size: "laptop", pages: BRAND, js: "if (!window.proveEscape) { window.proveEscape = true; addEventListener('keydown', event => { if (event.key === 'Escape' && document.querySelector('.date-cell-popup')) event.stopImmediatePropagation(); }, true); }" },
     // ---- The places outside the System pages. ----
     { rules: ["landing-name"], size: "phone", css: ".organization-name { width: 2000px !important; max-width: none !important; flex: none !important; }" },
-    { rules: ["landing-phone-buttons"], size: "phone", css: ".landing button.strategy-add-button { width: 64px !important; }" },
+    { rules: ["landing-phone-buttons"], size: "phone", js: force(".landing button.strategy-add-button", { width: "64px", "min-width": "64px" }) },
     { rules: ["capability-arrows"], size: "window-1870x1000", css: ".bullet-rail-head > .page-arrow { transform: translateY(32px) !important; }" },
     { rules: ["systems-centred"], size: "laptop", css: ".capability-systems-frame { border: 1px solid rgb(255, 0, 0) !important; }" },
     { rules: ["systems-fill"], size: "laptop", css: ".capability-systems-frame .section-tile { height: 100px !important; }" },
     { rules: ["system-symbol"], size: "laptop", css: ".section-tile-title-mark { width: 10px !important; }" },
-    { rules: ["workbook-back"], size: "laptop", css: ".workspace-footer .back-link { margin-left: 32px !important; }" },
-    { rules: ["workbook-top-band"], size: "laptop", css: ".workbook-panel * { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }" },
-    { rules: ["band-heights"], size: "laptop", js: "const head = document.querySelector('.workbook-panel > .workbook-head'); if (head) head.style.paddingBottom = head.textContent.length % 2 ? '24px' : '';" },
+    { rules: ["workbook-back"], size: "laptop", js: force(".workspace-footer .back-link", { "margin-left": "32px" }) },
+    { rules: ["workbook-top-band"], size: "laptop", js: force(".workbook-panel, .workbook-panel *", { "background-color": "transparent", "background-image": "none", "box-shadow": "none" }) },
+    { rules: ["band-heights"], size: "laptop", js: "const head = document.querySelector('.workbook-panel > .workbook-head'); if (head) head.style.setProperty('padding-bottom', head.textContent.length % 2 ? '24px' : '0px', 'important');" },
     { rules: ["settings-level"], size: "laptop", css: ".settings-page > .review-title { padding-top: 24px !important; }" },
-    { rules: ["settings-stages"], size: "phone", css: ".settings-stages-table tbody td[data-label]:nth-of-type(2) { padding-left: 32px !important; }" },
+    { rules: ["settings-stages"], size: "phone", js: force(".settings-stages-table tbody td[data-label]:nth-of-type(2)", { "padding-left": "32px" }) },
     { rules: ["settings-section-band"], size: "phone", css: ".settings-page .settings-section .review-group-title { background-color: transparent !important; }" },
     { rules: ["settings-asset-band"], size: "phone", css: ".settings-assets-table tr.settings-assets-category, .settings-assets-table tr.settings-assets-category th { background-color: transparent !important; }" },
     { rules: ["phone-only-control"], size: "laptop", css: ".settings-page .settings-top-back { display: inline-flex !important; visibility: visible !important; }" },
@@ -183,6 +187,6 @@ export const FAULTS = [
     { rules: ["settings-order"], size: "laptop", js: "const sheet = document.querySelector('.settings-page'); const first = sheet?.querySelector('.settings-section'); if (first && !sheet.dataset.prove) { sheet.dataset.prove = ''; sheet.append(first); }" },
     { rules: ["settings-no-table-reset"], size: "phone", js: "const head = document.querySelector('.settings-page thead th'); if (head && !head.querySelector('[data-prove]')) head.insertAdjacentHTML('beforeend', '<button data-prove aria-label=\"Reset the table\">Reset</button>');" },
     { rules: ["settings-row-reset-gap"], size: "phone", css: ".settings-page button[aria-label^=\"Reset \"] { margin-left: 24px !important; }" },
-    { rules: ["settings-one-set-of-columns"], size: "laptop", css: ".settings-page table:first-of-type { table-layout: auto !important; } .settings-page table:first-of-type tr > :first-child { width: 40% !important; }" },
+    { rules: ["settings-one-set-of-columns"], size: "laptop", js: force(".settings-page table:first-of-type", { "table-layout": "auto" }) + force(".settings-page table:first-of-type tr > :first-child", { width: "40%" }) },
     { rules: ["settings-cell-12-in"], size: "laptop", css: ".settings-page td { padding-left: 28px !important; }" }
 ];
