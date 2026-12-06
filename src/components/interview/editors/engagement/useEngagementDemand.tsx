@@ -358,7 +358,6 @@ export function useEngagementDemand(earlier: Earlier) {
                         name={type?.label ?? ""}
                         emptyName={"Source " + (index + 1)}
                         anchor={"demand-source-" + source.id}
-                        headRow={figure || undefined}
                         actions={remove}
                         // (A source the answers made -- or one that took their channels, a kind never twice -- has no x: its room goes to the cells; one the founder added on its own keeps it.
                         // Owner, 2026-11-20 18:35 UTC+2.)
@@ -372,7 +371,9 @@ export function useEngagementDemand(earlier: Earlier) {
                                 // in the box below, so it asks for none.)
                                 bands: [
                                     <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
-                                    (estimatedPicker || figures) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}</div>,
+                                    // (ITS RESULT, a row of the figures' band like every other figure, not a second line in the title band: owner, 2026-12-06, a
+                                    // Visitors card's "About 10 a month" under its title: "Text hierarchy".)
+                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{figure && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: figure }]} />}</div>,
                                     noteLine,
                                     basis
                                 ]

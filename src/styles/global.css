@@ -751,7 +751,9 @@ body {
    CUSTOMER CHANNEL and CUSTOMER RELATIONSHIP, and a Customer Relationship
    band's "1. OFFERING -" and "PROFILES:", and the references' SEGMENT
    (with the card's number before it), PROFILES and OFFERINGS; Strategy's THEME, GOAL,
-   OBJECTIVE, METRIC and INITIATIVES. (A button inside -- an "i", an
+   OBJECTIVE, METRIC and INITIATIVES; and a group's heading among a question's
+   options ("Ongoing", "One purchase"; owner, 2026-12-06: "Text hierarchy":
+   it stood bolder and darker than the question over it). (A button inside -- an "i", an
    "Expand all" -- keeps its own case.) */
 .business-foundation:not(.business-engagement) .business-foundation-input-head > .strategy-box-number,
 .business-engagement:not(.business-capability) .business-foundation-input-head > .strategy-box-number,
@@ -762,7 +764,8 @@ body {
 .business-engagement .business-engagement-reference-column > .business-foundation-label-info > .business-foundation-subhead,
 .business-engagement .business-engagement-segment-folded > .business-foundation-label-info > .business-foundation-subhead,
 .business-foundation-proposition > .business-foundation-label-info > .business-foundation-subhead,
-:is(.strategy-theme-box, .strategy-theme-panel, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head > .strategy-box-number {
+:is(.strategy-theme-box, .strategy-theme-panel, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head > .strategy-box-number,
+.field-group-title:is(.radio-choice-heading, .business-tick-heading) {
   font-size: var(--font-body);
   font-weight: 600;
   letter-spacing: 0.05em;

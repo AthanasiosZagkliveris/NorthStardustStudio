@@ -228,6 +228,14 @@ label:has(> .brand-tick-box) :is(span, strong, em) {
     font-weight: 400;
 }
 
+/* AN OPTION'S WORDS ARE NOT A LABEL (owner, 2026-12-06, an Offering's "How do your customers receive it?": "Text colour"): a tick that is one option of a choice list
+   says its option in the text colour, as a radio option does (radio-choice.css); a locked one keeps its 0.75 (13-tall-dialogs). The tick that opens an optional
+   field (the Notes, a Description) is that field's label and keeps the label colour above. */
+.tick-field .business-foundation-tick-label,
+label:has(> .brand-tick-box) .business-foundation-tick-label {
+    color: var(--text-default);
+}
+
 /* ONE ROW FOR A TICK AND ITS WORDS (owner, 2026-11-27 14:27 UTC+2, the Calendar's funnel on a phone: "there is alignment problem to many parts and pages"): the tick
    centred on its words' line, 8px before them -- the Calendars' ticks stood over their words' baseline, touching them. Zero weight (:where), so a place that lays its
    row out itself keeps its own.) */
