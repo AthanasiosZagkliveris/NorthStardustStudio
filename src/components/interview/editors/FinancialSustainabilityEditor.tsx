@@ -1,4 +1,5 @@
 import { competitorsPriceRange } from "../../../framework/engine/choices/CompetitorQuestions.ts";
+import CardBody from "../cards/CardBody.tsx";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { numberStep } from "./BusinessEngagementModel.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
@@ -22,8 +23,6 @@ import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessField, Optional
 import { type FinancialSection, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import { summaryText } from "../cards/cardSummary.ts";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
-import { SingleColumn } from "./foundation/shared.tsx";
-import { EngagementBox, EngagementBoxes } from "./engagement/EngagementCard.tsx";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import { NUMBER_LIMITS, type NumberLimit, limitedNumberText, numberInputMode } from "../fields/numberInput.ts";
@@ -761,15 +760,10 @@ export default function FinancialSustainabilityEditor({
                     group a box of the shared bands -- its title band, its questions --, then the results and the Assumptions. Shared components only. */}
                 {floating
                     ? (
-                        <SingleColumn>
-                            <EngagementBoxes>{[
-                                ...groups.map((group, at) => (
-                                    <EngagementBox key={group.key} title={group.title} info={group.info}
-                                        bands={[group.body, ...(!outcome && at === groups.length - 1 ? [notes] : [])]} />
-                                )),
-                                outcome && <EngagementBox key="results" title="Results" bands={[outcome, notes]} />
-                            ]}</EngagementBoxes>
-                        </SingleColumn>
+                        <CardBody parts={[{ column: true, boxes: [
+                            ...groups.map((group, at) => ({ key: group.key, title: group.title, info: group.info, bands: [group.body, ...(!outcome && at === groups.length - 1 ? [notes] : [])] })),
+                            ...(outcome ? [{ key: "results", title: "Results", bands: [outcome, notes] }] : [])
+                        ] }]} />
                     )
                     : (
                         <>
