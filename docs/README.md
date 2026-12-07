@@ -102,7 +102,7 @@ What every screen shares, from the shared components (1) to the smallest text: t
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [design/interface/01-shared-components.md](design/interface/01-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-03 |
+| [design/interface/01-shared-components.md](design/interface/01-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-07 |
 | [design/interface/02-text-holders.md](design/interface/02-text-holders.md) | generated | The text holders: sizes, style classes and rules. | 2026-11-21 |
 | [design/interface/03-free-text-categories.md](design/interface/03-free-text-categories.md) | current design | Free texts in four categories: the categories, the owner's decisions, the proposed limits and what is still to build. | 2026-11-28 |
 | [design/interface/04-frequency-options.md](design/interface/04-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-11-29 |
@@ -174,7 +174,7 @@ What the app's tests check, file by file, and how they run.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [testing/01-app-tests-guide.md](testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-04 |
+| [testing/01-app-tests-guide.md](testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-07 |
 | [testing/02-layout-rule-coverage.md](testing/02-layout-rule-coverage.md) | generated | Which written layout rule (AI 9's tables) has a check: the rule table's check ids, or the probe, the Screens comparison or a test; and the rows with none yet. | 2026-12-06 |
 
 ## 11. Rules for the assistant (`ai/`)
@@ -193,7 +193,7 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 | [ai/07-framework-dsl-grammar.md](ai/07-framework-dsl-grammar.md) | reference | Grammar of the Markdown that defines a System's content. | 2026-11-28 |
 | [ai/08-card-kinds.md](ai/08-card-kinds.md) | reference | The kinds of card, where each one's code is, how its head is built. | 2026-11-28 |
 | [ai/09-layout-rules.md](ai/09-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-07 |
-| [ai/10-layout-assets.md](ai/10-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-02 |
+| [ai/10-layout-assets.md](ai/10-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-07 |
 
 ## 12. The specifications (`specifications/`)
 

@@ -1283,13 +1283,6 @@
 
 }
 
-/* An open note's remove, at the end of its box (the x every list row has). */
-.org-calendar-note-remove{
-
-    align-self:flex-end;
-
-}
-
 /* The day's own "+ Add note", under what the day holds (as the Notes panel's). */
 .org-calendar-day-add{
 

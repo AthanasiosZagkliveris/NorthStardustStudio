@@ -119,7 +119,7 @@ A 32px square with a drawn X that removes a card or a row. Red stroke and X at r
 | Variant | Where | Note |
 |---|---|---|
 | cell | row | an x beside a row inside a card's cell (a performer, a milestone): .strategy-box-remove |
-| card | card | a card's own delete: .strategy-box-remove.card-remove |
+| card | card | a card's own delete, always at the card's top right on its title line, placed by CardHead (its actions) or CardTitleRow (the x last, at the line's right end), never by the card: .strategy-box-remove.card-remove / .card-title-remove |
 
 | Number | Value |
 |---|---|

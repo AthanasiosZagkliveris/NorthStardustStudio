@@ -2,7 +2,7 @@ import DayButton from "../controls/DayButton.tsx";
 import { useEffect, useRef, useState } from "react";
 
 import AddButton from "../controls/AddButton.tsx";
-import RemoveButton from "../controls/RemoveButton.tsx";
+import CardTitleRow from "../controls/CardTitleRow.tsx";
 import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
@@ -771,7 +771,12 @@ export default function OrganizationCalendarPanel({
                                     <div key={task.taskId} className="org-calendar-task" style={{ "--capability-color": task.color } as React.CSSProperties}>
 
                                         {/* What the date is (Start, End ...) and the card's name, a link to its page; a note is added from the button that shows on hovering. */}
-                                        <div className="org-calendar-task-line">
+                                        <CardTitleRow className="org-calendar-task-line"
+                                            onRemove={task.noteId && openNote === task.noteId ? () => {
+                                                NotepadService.removeNote(task.noteId as string);
+                                                setOpenNote(null);
+                                            } : undefined}
+                                            removeLabel="Remove note">
 
                                             {task.label && <span className="org-calendar-task-kind">{task.label}</span>}
 
@@ -807,7 +812,7 @@ export default function OrganizationCalendarPanel({
                                                 </AddButton>
                                             )}
 
-                                        </div>
+                                        </CardTitleRow>
 
                                         {task.noteId && openNote === task.noteId && (
                                         <div className="org-calendar-task-annotation org-calendar-note-open">
@@ -829,12 +834,6 @@ export default function OrganizationCalendarPanel({
                                                     onChange={(next) => NotepadService.setText(task.noteId as string, next)}
                                                 />
                                             </label>
-
-                                            <RemoveButton className="org-calendar-note-remove" aria-label="Remove note"
-                                                onClick={() => {
-                                                    NotepadService.removeNote(task.noteId as string);
-                                                    setOpenNote(null);
-                                                }} />
 
                                         </div>
                                         )}
