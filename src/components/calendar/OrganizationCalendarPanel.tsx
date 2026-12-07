@@ -22,7 +22,7 @@ import { getCapabilityColor } from "../../data/capabilities";
 
 import { OPEN_CALENDAR } from "./calendarOpen";
 import { useRuleLevel } from "../../hooks/useRuleLevel";
-import { USER_CALENDAR_ID, loadUserAnnotations, saveUserAnnotation } from "../../services/UserCalendar";
+import { USER_CALENDAR_ID, loadUserAnnotations, organizationColor, saveUserAnnotation } from "../../services/UserCalendar";
 
 interface OrganizationCalendarPanelProps {
 
@@ -354,7 +354,7 @@ export default function OrganizationCalendarPanel({
     // (THE USER'S CALENDARS (owner, 2026-11-23 16:19 UTC+2): on the user's own Calendar, which calendars show -- their own notes and each Organisation's dates, all to
     // begin with -- as a personal calendar shows or hides each of its calendars; the card kinds an Organisation's Calendar offers ("Include") are that Organisation's.)
     const userCalendar = organizationId === USER_CALENDAR_ID;
-    const calendarOptions = userCalendar ? [{ id: "", label: "User" }, ...OrganizationService.list().map(entry => ({ id: entry.id, label: entry.name }))] : [];
+    const calendarOptions = userCalendar ? [{ id: "", label: "User" }, ...OrganizationService.list().map((entry, index) => ({ id: entry.id, label: entry.name, color: organizationColor(index) }))] : [];
     const [calendarsShown, setCalendarsShown] = useState<ReadonlySet<string> | null>(null);
     // (The user's own calendar to begin with (owner, 2026-11-23 17:28 UTC+2: "Rename Your Notes to User. User Calendar should be the default option"); each
     // Organisation's is a tick away, or All.)
@@ -543,6 +543,26 @@ export default function OrganizationCalendarPanel({
         return null;
     }
 
+    // SWIPE BETWEEN MONTHS (Research 21 C8, owner's choice 2026-12-07): on a touch screen a finger moving sideways on the month at least 60px, twice as far as up
+    // or down, shows the next month (to the left) or the previous one (to the right), as Google, Apple and Outlook's calendars do; the page's own swipe
+    // (usePhonePage) leaves the month to it (data-swipe-own).
+    const swipe = useRef<{ x: number; y: number } | null>(null);
+    function swipeStart(event: React.TouchEvent) {
+        swipe.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    }
+    function swipeEnd(event: React.TouchEvent) {
+        const from = swipe.current;
+        swipe.current = null;
+        if (!from || event.changedTouches.length === 0) {
+            return;
+        }
+        const dx = event.changedTouches[0].clientX - from.x;
+        const dy = event.changedTouches[0].clientY - from.y;
+        if (Math.abs(dx) >= 60 && Math.abs(dx) >= 2 * Math.abs(dy)) {
+            goToMonth(dx < 0 ? 1 : -1);
+        }
+    }
+
     function goToMonth(delta: number) {
 
         let nextMonth = viewMonth + delta;
@@ -724,7 +744,7 @@ export default function OrganizationCalendarPanel({
                         ))}
                     </div>
 
-                    <div className="org-calendar-grid">
+                    <div className="org-calendar-grid" data-swipe-own="" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
 
                         {cells.map(cell => {
 

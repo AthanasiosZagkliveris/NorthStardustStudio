@@ -7,6 +7,7 @@ import { OrganizationService } from "../../services/OrganizationService";
 import { systems } from "../../data/systems";
 import { NotepadService } from "../../services/NotepadService";
 import { PreferencesService } from "../../services/PreferencesService";
+import { organizationColor } from "../../services/UserCalendar";
 
 afterEach(cleanup);
 
@@ -93,6 +94,31 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
         const iso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}-${String(next.getDate()).padStart(2, "0")}`;
         expect(chosen().dataset.iso).toBe(iso);
         expect(chosen().getAttribute("aria-label")).toMatch(/^\w+day \d{1,2} \w+ \d{4}/);
+    });
+
+    it("shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)", () => {
+        renderAlone();
+        act(() => openCalendar());
+        const label = () => document.querySelector(".org-calendar-month-label")!.textContent;
+        const grid = document.querySelector<HTMLElement>(".org-calendar-grid[data-swipe-own]")!;
+        const start = label();
+        fireEvent.touchStart(grid, { touches: [{ clientX: 300, clientY: 100 }] });
+        fireEvent.touchEnd(grid, { changedTouches: [{ clientX: 100, clientY: 120 }] });
+        const next = label();
+        expect(next).not.toBe(start);
+        fireEvent.touchStart(grid, { touches: [{ clientX: 100, clientY: 100 }] });
+        fireEvent.touchEnd(grid, { changedTouches: [{ clientX: 140, clientY: 300 }] });
+        expect(label()).toBe(next);
+        fireEvent.touchStart(grid, { touches: [{ clientX: 100, clientY: 100 }] });
+        fireEvent.touchEnd(grid, { changedTouches: [{ clientX: 300, clientY: 90 }] });
+        expect(label()).toBe(start);
+    });
+
+    it("gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)", () => {
+        expect(organizationColor(0)).toBe("hsl(var(--shared-hue-1) var(--theme-mark-ink))");
+        expect(organizationColor(6)).toBe("hsl(var(--resource-hue-1) var(--theme-mark-ink))");
+        expect(organizationColor(12)).toBe(organizationColor(0));
+        expect(new Set(Array.from({ length: 12 }, (_, index) => organizationColor(index))).size).toBe(12);
     });
 
 });

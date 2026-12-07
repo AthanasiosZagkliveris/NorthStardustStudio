@@ -31,6 +31,7 @@
 import { StorageService } from "./StorageService";
 import { OrganizationService } from "./OrganizationService";
 import { NotepadService } from "./NotepadService";
+import { organizationColor } from "./UserCalendar";
 import { editionSystems, systems } from "../data/systems";
 import { getCapabilityColor } from "../data/capabilities";
 import { AnswerType } from "../framework/enums/AnswerType.ts";
@@ -600,7 +601,8 @@ export function getUserCalendarTasks(): CalendarTask[] {
     const tasks: CalendarTask[] = [];
     const notes = new Set<string>();
 
-    for (const organization of OrganizationService.list()) {
+    OrganizationService.list().forEach((organization, index) => {
+        const color = organizationColor(index);
         for (const task of getCalendarTasks(organization.id)) {
             if (task.noteId) {
                 const own = NotepadService.notes().find(note => note.id === task.noteId)?.organizationId ?? "";
@@ -612,9 +614,9 @@ export function getUserCalendarTasks(): CalendarTask[] {
                     continue;
                 }
             }
-            tasks.push({ ...task, taskId: organization.id + ":" + task.taskId, organizationId: organization.id, originLabel: organization.name + " · " + task.originLabel, name: organization.name + " · " + (task.name ?? task.description) });
+            tasks.push({ ...task, color, taskId: organization.id + ":" + task.taskId, organizationId: organization.id, originLabel: organization.name + " · " + task.originLabel, name: organization.name + " · " + (task.name ?? task.description) });
         }
-    }
+    });
 
     // (With no Organisation yet, the general notes alone.)
     for (const note of NotepadService.notes()) {

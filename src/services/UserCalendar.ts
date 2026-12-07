@@ -11,6 +11,16 @@ export const USER_CALENDAR_ID = "app-user";
 
 const KEY = "northstardust-user-calendar";
 
+/**
+ * EACH ORGANISATION ITS OWN COLOUR on the user's Calendar (Research 21 C7, owner's choice 2026-12-07): as a personal calendar draws each of its calendars in its
+ * own colour (Google Calendar's "My calendars", Apple Calendar, Outlook), the Organisation in the app's list order takes the action markers' hues (global.css s7),
+ * the six cool ones then the six warm ones, cycling past twelve; at the mark lightness (--theme-mark-ink, >= 3:1) in every reading mode.
+ */
+export function organizationColor(index: number): string {
+    const slot = ((index % 12) + 12) % 12;
+    return "hsl(var(--" + (slot < 6 ? "shared" : "resource") + "-hue-" + (slot % 6 + 1) + ") var(--theme-mark-ink))";
+}
+
 /** The user's own times and words on the Calendar's dates. */
 export function loadUserAnnotations(): Record<string, CalendarTaskAnnotation> {
     try {

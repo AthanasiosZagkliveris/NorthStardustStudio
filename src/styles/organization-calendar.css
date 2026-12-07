@@ -1420,6 +1420,19 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
 }
 
+/* Each Organisation's colour beside its tick under Calendars, the colour of its dots and entries (Research 21 C7). */
+.org-calendar-funnel-swatch{
+
+    display:inline-block;
+    flex:none;
+    width:10px;
+    height:10px;
+    margin-right:var(--gap-6);
+    border-radius:50%;
+    vertical-align:middle;
+
+}
+
 /* (Its choices one under another, as the Inventory's.) */
 .org-calendar-funnel-panel .radio-choice{
 
