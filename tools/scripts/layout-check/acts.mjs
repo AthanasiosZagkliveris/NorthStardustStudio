@@ -873,8 +873,13 @@ export async function calendarParts(page, ctx) {
         const b = x.getBoundingClientRect();
         const last = [...open.children].pop().getBoundingClientRect();
         const out = [];
-        if (Math.abs(card.right - b.right - 12) > 1 || Math.abs(b.top - card.top - 12) > 1) {
-            out.push("the x stands " + Math.round(b.top - card.top) + "px from the top and " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        // (Its x: 12px from the right edge, on its title line -- centred on the name cell, as every card's x on a title row with a name cell; AI 9 s3.)
+        const line = row.getBoundingClientRect();
+        if (Math.abs(card.right - b.right - 12) > 1) {
+            out.push("the x stands " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        }
+        if (b.top < line.top + 12 - 1 || b.bottom > line.bottom - 12 + 1) {
+            out.push("the x stands off its title line (" + Math.round(b.top - line.top) + "px under the band's top, " + Math.round(line.bottom - b.bottom) + "px over its foot)");
         }
         if (Math.abs(card.bottom - last.bottom - 12) > 1) {
             out.push("the fields end " + Math.round(card.bottom - last.bottom) + "px over the card's foot, not 12px");
