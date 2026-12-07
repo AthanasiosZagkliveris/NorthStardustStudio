@@ -757,6 +757,14 @@
 
 }
 
+/* The words typed in a note at the body's weight, not the caption's bold: `.org-calendar-panel .interview-input{font:inherit}` hands the
+   label's 700 down, so one class more than that rule sets it back. */
+.org-calendar-panel .org-calendar-task-annotation-notes textarea{
+
+    font-weight:400;
+
+}
+
 /* No descriptive hint paragraph under either flyout title anymore
    ("no other text" -- see the user's own request); this rule is
    intentionally deleted alongside the JSX `<p className=
@@ -1272,6 +1280,13 @@
     margin-left:12px;
 
     font-weight:400;
+
+}
+
+/* An open note's remove, at the end of its box (the x every list row has). */
+.org-calendar-note-remove{
+
+    align-self:flex-end;
 
 }
 
