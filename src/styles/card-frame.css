@@ -16,7 +16,7 @@
    The layout walk's rows card-frame-owner, card-frame-room,
    card-frame-x and card-frame-band measure every card against it.
 ========================================================== */
-.card-frame{
+[data-card-frame]{
 
     padding:var(--card-padding);
 
@@ -24,7 +24,7 @@
 
 /* (A title row with no head of its own -- a CardTitleRow, as a Calendar note's -- lies on the frame's band: its card's colour at a title's 24%, carried
    out over the frame's room to its top edge and its sides; the row keeps the 12px room inside the band.) */
-.card-frame > .card-x-row:first-child{
+[data-card-frame] > .card-x-row:first-child{
 
     margin:calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) 0;
     padding:var(--card-padding);
