@@ -133,7 +133,7 @@ Ordering of work: the **Tile System** first (built, but for 5.3), then the full 
 | Id | Requirement | P | State | Stage |
 |---|---|---|---|---|
 | A3 | WCAG 2.2 AA is the acceptance level, tested in all four reading modes (light, sepia, dark, auto). | M | Gap | V1 |
-| A4 | Every setting that belongs to a business lives with the data it governs; Settings keeps only per-user and per-device preferences (section 5.5.6). | S | Fix | V1 |
+| A4 | A setting read by one card lives on that card; the rates and limits read by several pages stay in the Organisation's part of Settings; the person's own choices are Settings' Preferences (Research 22, S7, 2026-12-07; section 5.5.6). | S | Rule | rule |
 | A5 | Completeness: each page names which answers are required, in one place, and the page status uses that list. Goals and targets are optional but nudged. | S | Gap | V1 |
 | A8 | Example organisations and their tests are updated with every interface or requirement change. | M | Rule | rule |
 | A9 | Documents in the project are Markdown; PDFs are exports only. | M | Rule | rule |
@@ -234,25 +234,22 @@ The Delivery card as built is described in the Infrastructure & Capability speci
 | Channel category | Expense templates | Exists |
 | Goal Get / Keep / Grow | Funnel, cancel per month, repeat purchases | Link (C8) |
 
-### 5.5.6 Settings: what could move (all proposals)
+### 5.5.6 Settings: where each setting lives (closed 2026-12-07)
 
-| Setting | Proposed home | Effort |
+The rule (A4, Research 22 S7): a setting read by one card lives on that card; a rate or limit read by several pages stays in the Organisation's part of Settings, where it changes rarely and applies across the app (Apple, Human Interface Guidelines, Settings: "general, infrequently changed settings"); the person's own choices are Settings' Preferences, kept on the device.
+
+| Setting | Read by | Where it lives |
 |---|---|---|
-| Income tax rate (global) | **Remove** (it silently overrides the Financial Foundation rate; the examples show the clash) | M |
-| Income tax basis and rate | Identity > Organisation > Legal Entity > Tax | M |
-| VAT/GST basis | Same card as "registered?" | M |
-| Opening Date, Plan Start, Plan Length | Built: the Opening Date is on the Organisation tile and the Plan Start is worked out; the Plan Length stays in Settings (Financial plan); the Strategic Period does not show them | S–M |
-| Contingency rates, reserve months | Financial Foundation > Funding Need | S–M |
-| Employer on-cost rate | Financial Foundation > Costs, people costs | M |
-| Insurance per employee | The key-person health card, which already overrides it | S |
-| Capitalisation limit | Financial Foundation > Costs, classification | M |
-| Useful life per asset group | Infrastructure > Resources, group default, card overrides | M |
-| Amortisation groups | May stay global | M |
-| Royalty, affiliate, agent rates | Partner/Supplier card; Referral & Affiliates subchannel | M |
-| Channel Fee Table | Channel or subchannel card, found by id | L |
-| Date format, user name, reading mode, focus mode | Stay global (per user and device) | none |
-
-Stage: V1 (A4). Order of work: remove the duplicate income tax rate, then contingencies, then the plan header, then the rest. Risks: a migration for both example files, the tests that read the old shape, and the Strategy period must not diverge from the plan.
+| Income tax basis and rate | The plan | The Financial plan's own settings (the duplicate global rate removed, `moveGlobalIncomeTax`) |
+| VAT/GST basis | Every amount | Registered or not on the Legal Entity; amounts including or excluding it in Settings' Financial plan |
+| Opening Date, Plan Start, Plan Length | The stages, the plan, the Strategy | The Opening Date on the Organisation tile; the Plan Start worked out; the Plan Length in Settings |
+| Contingency rates, reserve months | The Funding Need, the Funding Request | Settings (Reserve) |
+| Employer on-cost rate, insurance per employee | Every person's cost | Settings (Pay & tax); a key-person health card may set its own |
+| Capitalisation limit, useful life, amortisation | Every asset card | Settings (Assets); a card may set its own years |
+| Royalty, affiliate, agent rates | Every card with that option | Settings (Royalties & commissions); a card may set its own rate |
+| Channel Fee Table | Every channel and payment card | Settings (Channel Fee Table), a row by name |
+| Appearance, date presentation, week start, your name | The person, on this device | Settings (Preferences) |
+| Focus | The person, on this device | The Menu |
 
 ### 5.5.7 What the business pages could create on the Strategy page
 
