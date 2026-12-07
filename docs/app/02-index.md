@@ -22,7 +22,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Break Even | Workbook › Financial Documents › Financial Plan, Break Even (with the Stress Test) | Section 4; Questions 20, section 14 |
 | Business | System 3: Foundation & Engagement, Infrastructure & Capability, Financials | `specifications/03-business-system/README.md` |
 | Business Documents | Header › Workbook › Business Documents (also System Selection › Foundation › the Business Documents button, and `/documents`): Business Plan, Business Model Canvas | Foundation 1, C.2 and C.11; `specifications/06-workbook/README.md` |
-| Business stages | Global Settings › Business stages (the four durations); worked out from the Opening Date | Questions 2, 8.2a; Questions 7 |
+| Business stages | Settings › Business stages (the four durations); worked out from the Opening Date | Questions 2, 8.2a; Questions 7 |
 
 ## C
 
@@ -35,7 +35,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Capital & Funding | Business › 3 Financials › Financial Foundation › Funding (its sources) | Section 5; Questions 20, section 14 |
 | Card notes | Header › Workbook (`/workbook`) › Card Notes | `01-contents.md` |
 | Cash Flow | Workbook › Financial Documents › Financial Forecast › Cash-Flow Forecast | Section 5; Questions 20, section 14 |
-| Channel Fee Table | Global Settings › Channel Fee Table | Foundation 1, Part D 6 |
+| Channel Fee Table | Settings › Channel Fee Table | Foundation 1, Part D 6 |
 | Channels | Business › 1 Foundation & Engagement › Engagement › Channels & Journey | Section 2, part 1 |
 | Colours | Brand › Brand System › Style | Foundation 1, B.1 |
 | Competitors | Business › 1 Foundation & Engagement › Foundation › Competitors | Questions 14; Questions 2, 6.6; Section 1 |
@@ -78,7 +78,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Item | Where in the app | Described in |
 |---|---|---|
 | Glossary | Header › Workbook (`/workbook`) › Glossary; also the Landing page's Handbook (the app's terms alone), Search and `/glossary`: the app's terms and yours, in two colours, under ONE funnel of the two kinds and the letter ranges (about twenty terms a range; one funnel); the Handbook's next tab is References, with a funnel by letter range (A–I, K–Z) | Foundation 1, C.2; Research 1, 2.1 |
-| Global Settings | Header › Settings (`/settings`) | Questions 2, 8.2a; Foundation 1, Part D 6; `01-contents.md` |
+| Settings | Header › Settings (`/settings`) | Questions 2, 8.2a; Foundation 1, Part D 6; `01-contents.md` |
 
 ## H
 

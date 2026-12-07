@@ -78,7 +78,7 @@ These run the app's logic without drawing anything, so they are fast and exact a
 
 ### Whole pages: 115 tests
 
-Each page opened as a whole: Landing (importing an Organisation file), System selection, the Conversation, Review, Workbook, Global Settings and the export flow. `examplePages.lumen.test.tsx` and `examplePages.quillfield.test.tsx` draw every page of both examples and compare them with a saved snapshot, so an unplanned change to any page shows up.
+Each page opened as a whole: Landing (importing an Organisation file), System selection, the Conversation, Review, Workbook, Settings and the export flow. `examplePages.lumen.test.tsx` and `examplePages.quillfield.test.tsx` draw every page of both examples and compare them with a saved snapshot, so an unplanned change to any page shows up.
 
 ### Design system and docs: 116 tests
 
@@ -421,7 +421,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - refuses an interest rate over 100%, a minus sign and more than 600 payments
 - **FinancialSustainabilityEditor number limits** (1)
   - refuses an Upfront share over 100% and letters in a price
-- **the plan's income tax setting (Global Settings)** (1)
+- **the plan's income tax setting (Settings)** (1)
   - asks for a basis, with none chosen at first, and a rate from 0 to 100 with two decimals
 - **a revenue stream's Begins & Payment and Orders & Delivery** (2)
   - stand as boxes of the shared bands, Begins & Payment then Orders & Delivery
@@ -459,7 +459,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - works out the Operational Contingency: OpEx a month, the target and the months to reach it
 - **the Costs and Funding Need sections with the cost nature and the cash to raise (I7)** (4)
   - is read only: the three totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed
-  - says what the Global Settings contribute: the Opening Date, the capitalisation limit and the reserves
+  - says what Settings contribute: the Opening Date, the capitalisation limit and the reserves
   - shows the Total Pre-operational Budget under the costs
   - the Establishment need is the cash to raise before the opening: the 30,000 of CapEx and its 3,000 contingency, not counted again as running costs
 - **fundingNeeds and financialPosition with a launch** (2)
@@ -514,10 +514,10 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 
 - **the Opening Date field** (4)
   - stands on the Organisation tile, in the right column before the Activities, and hands the date on
-  - is no longer a setting of the Global Settings' financial plan
+  - is no longer a setting of Settings' financial plan
   - shows the plan's first month, worked out, with nothing to pick
   - is no longer a field of the Financial Foundation page
-- **the Opening Date in the Global Settings** (1)
+- **the Opening Date in Settings** (1)
   - is kept as an ISO date, and nothing else
 - **a card split at the Opening Date (rule C1)** (6)
   - rent of 1,500 from 3 months before the opening is 4,500 before it, and runs past it
@@ -759,7 +759,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - a supplier or partner is asked for its option from the start
 - **the cost option on the card** (5)
   - shows the Cost option, then its Billing type as text, and the choice locks the Frequency
-  - a Percentage option shows the Rate override with the default rate of the Global Settings beside it
+  - a Percentage option shows the Rate override with the default rate of Settings beside it
   - a Fixed amount shows no Rate override and offers Monthly or Annually
   - an upfront franchise fee is One-time (not shown) and asks for the amortisation period
   - a supplier's card has the Cost option above its price
@@ -945,7 +945,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **technical support › the asset card** (1)
   - shows the value with its services
 - **useful life › Useful life is not asked on a card** (1)
-  - an asset card has no Useful life field, whatever it costs: the years are set under the group on Global Settings
+  - an asset card has no Useful life field, whatever it costs: the years are set under the group on Settings
 
 #### costInGroup.test.ts (4)
 
@@ -1647,7 +1647,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - holds Search, Notes, Calendar, Focus, Settings and Appearance, each with its symbol and no title; Focus on an interview page only
   - holds Appearance alone where no Organisation is open
   - opens Appearance's reading modes in the same card on the pointer, a press and the keyboard, and closes it with the left arrow or Escape
-  - opens each tool and closes: Search's dialog, the Notes' panel, Focus, the Global Settings and the Calendar on the page it is pressed on
+  - opens each tool and closes: Search's dialog, the Notes' panel, Focus, Settings and the Calendar on the page it is pressed on
 - **the Menu's Appearance: the reading modes** (7)
   - offers Light, Sepia, Dark and Auto, Auto by default
   - sets data-theme and remembers each: Light, Sepia, Dark and Auto
@@ -1852,7 +1852,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - with a grant sought instead of a loan, the funding request speaks of no repayments
   - the Current Situation draft says the market and the competition, each Segment (Questions 21, sections 2.3 and 10)
   - SW2 offers each quadrant the suggestions its answers support (Questions 21, sections 2.3 and 10)
-  - the Funding Request says the contingency funds the Funding tile showed, from the Global Settings (Questions 20, section 14)
+  - the Funding Request says the contingency funds the Funding tile showed, from Settings (Questions 20, section 14)
   - the Financial Plan's Funding Need has a Loan repayments column only while a loan is recorded
   - the plan runs in the standard order: the request, then the financials, then the Appendix
   - the funding request states its terms, debt and equity, period and repayment
@@ -2080,7 +2080,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 
 - **a founder's Frequency, migrated** (6)
   - lumen and quillfield calculate what they did before, to the cent (2 tests)
-  - lumen and quillfield calculate what they did before with their Global Settings, to the cent (2 tests)
+  - lumen and quillfield calculate what they did before with their Settings, to the cent (2 tests)
   - rewrites the documents' words (skipped: a tool run only when asked, which rewrites the saved words of the documents it compares with)
   - the weekly fixture, its salary kept to the cent, calculates what it did within that
 - **migrating one founder** (5)
@@ -2914,7 +2914,7 @@ These files hold the interview's questions: which are asked, in what order, whic
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
   - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)
   - a card of no channel in the table uses its own rate, on the revenue of its Offerings
-  - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
+  - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of Settings
   - a partner commission follows the revenue of its Offerings and stops at its End date
   - finds the row of the table by the channel's name
 - **depreciation and amortisation (X1, X2)** (7)
@@ -2924,14 +2924,14 @@ These files hold the interview's questions: which are asked, in what order, whic
   - an asset with no useful life of its own or its group's is not depreciated, and it says so
   - an End date stops the line
   - an upfront franchise fee is amortised over the period the user gives, from the Opening Date: 20,000 over 8 years is 208.33 a month
-  - a franchise fee with no period of its own takes the Global Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
+  - a franchise fee with no period of its own takes Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
 - **opening inventory (C14, X11)** (2)
   - the cash is a purchase before the opening, and it reaches COGS as units are sold: 8,000 of stock, 100 units a month at 2 is 200
   - never more than the stock held
 - **which lines are written off at the opening (X12)** (1)
   - a Startup or Pre-Operating Expense before the opening is listed; a cost from the opening is not
 - **income tax: Page 4's Plan Settings own the rate (Records 2, section 5.5.6)** (1)
-  - is the Financial Foundation's rate, whatever the Global Settings hold
+  - is the Financial Foundation's rate, whatever Settings hold
 - **the forecast with the calculated lines** (5)
   - the balance sheet balances in every month, and the cash flow ties to cash
   - shows the calculated lines: on-costs, fees, depreciation and amortisation, the opening inventory sold, the accumulated start-up row
@@ -3377,8 +3377,8 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 Each heading is a change to how answers are saved; the tests check that an older save is moved to the new shape once, and nothing else changes.
 
-- **an income tax rate saved in the Global Settings** (3)
-  - gives a plan with no basis the rate, and takes it out of the Global Settings, once
+- **an income tax rate saved in Settings** (3)
+  - gives a plan with no basis the rate, and takes it out of Settings, once
   - keeps a plan's own basis, and makes a plan answer where there was none
   - changes nothing where no rate was saved
 - **the two Financial pages saved in the old order** (3)
@@ -3437,11 +3437,11 @@ Each heading is a change to how answers are saved; the tests check that an older
   - writes the Markdown on Export and closes
   - starts the Operations picker again from All Processes each time the dialog opens
 
-#### GlobalSettings.test.tsx (11): the Global Settings screen
+#### GlobalSettings.test.tsx (11): Settings screen
 
-- **opening Global Settings** (1)
+- **opening Settings** (1)
   - opens from the header button, and returns to where it was opened from on Escape
-- **the Global Settings screen** (7)
+- **Settings screen** (7)
   - shows the starting values and lists the figures of the cost model
   - saves a figure at once, kept to what a number box takes
   - keeps the contingency rates: 10% for the startup fund and 4% for the operational one to begin with
@@ -3449,7 +3449,7 @@ Each heading is a change to how answers are saved; the tests check that an older
   - draws the Channel Fee Table's rows from the channels alone: no row while no channel names one, no add and no x (owner, 2026-11-15 16:37)
   - resets the Channel Fee Table after asking (owner, 2026-11-15 15:54)
   - is kept for the Organisation it belongs to
-- **the Business stages of the Global Settings** (3)
+- **the Business stages of Settings** (3)
   - lists the four stages with their durations, Planning, Launching and Managing in months, Growing in years, and the defaults to start with
   - takes whole numbers only, keeps them, and resets one stage or all
   - highlights the stage the business is in today, from the Opening Date, and says the rest in the "i" of the title

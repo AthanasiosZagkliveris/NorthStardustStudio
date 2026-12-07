@@ -105,7 +105,7 @@ function themeState(): string {
  * Modes should be extended from the same menu card, hovering over the Appearance") -- to Light, Sepia, Dark and Auto, the chosen one marked; they open on the
  * pointer, a press, Enter, Space or the right or down arrow, and the left arrow or Escape closes them. Each tool keeps its own way of working
  * (the search's dialog and Ctrl+K, the Notes' panel, Focus's Exit button, the Global Settings' page, the Calendar's rail on the page it is pressed on). With no Organisation
- * open the menu holds Appearance alone.
+ * open the menu holds Settings (the Preferences alone) and Appearance.
  */
 export default function ToolsMenu({ organizationOpen, focusable, userCalendar = false }: { organizationOpen: boolean; focusable: boolean; /** The Landing page: the user's own Calendar. */ userCalendar?: boolean }) {
 
@@ -121,11 +121,8 @@ export default function ToolsMenu({ organizationOpen, focusable, userCalendar = 
     const sideMenu = useRef<HTMLDivElement | null>(null);
     usePopupDismiss(open, [box], () => { setOpen(false); setSide(false); });
 
-    // Ctrl+, (⌘, on an Apple device) opens Settings wherever an Organisation is open, as the comma opens the settings of most apps (Apple, Mac keyboard shortcuts).
+    // Ctrl+, (⌘, on an Apple device) opens Settings on every screen, as the comma opens the settings of most apps (Apple, Mac keyboard shortcuts; Research 22, S3).
     useEffect(() => {
-        if (!organizationOpen) {
-            return;
-        }
         const onKey = (event: globalThis.KeyboardEvent) => {
             if (isShortcut(event, ",") && !event.defaultPrevented) {
                 event.preventDefault();
@@ -136,7 +133,7 @@ export default function ToolsMenu({ organizationOpen, focusable, userCalendar = 
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, [organizationOpen, navigate, location]);
+    }, [navigate, location]);
 
     /** The Appearance row: where the focus returns from its reading modes. */
     const appearanceRow = () => box.current?.querySelector<HTMLButtonElement>(".tools-menu-appearance > button") ?? null;
@@ -200,9 +197,10 @@ export default function ToolsMenu({ organizationOpen, focusable, userCalendar = 
                             </MenuOption>
                             <MenuOption aria-label="Calendar" onClick={run(openCalendar)}>{row(ICONS.calendar, "Calendar")}</MenuOption>
                             {focusable && <MenuOption aria-label="Focus" onClick={run(() => FocusModeService.set(true))}>{row(<FocusIcon />, "Focus")}</MenuOption>}
-                            <MenuOption aria-label="Settings" aria-keyshortcuts={keyShortcuts(",")} title={"Settings (" + keyLabel(",") + ")"} chosen={location.pathname === "/settings"} onClick={run(() => openSettings(navigate, location))}>{row(ICONS.settings, "Settings")}</MenuOption>
                         </>
                     )}
+                    {/* (SETTINGS EVERYWHERE (Research 22, S3; Android: "always accessible"): with no Organisation open it holds the Preferences alone.) */}
+                    <MenuOption aria-label="Settings" aria-keyshortcuts={keyShortcuts(",")} title={"Settings (" + keyLabel(",") + ")"} chosen={location.pathname === "/settings"} onClick={run(() => openSettings(navigate, location))}>{row(ICONS.settings, "Settings")}</MenuOption>
                     <div className="tools-menu-appearance" onMouseEnter={() => openSide(false)} onMouseLeave={() => setSide(false)}>
                         <MenuOption
                             aria-label="Appearance"

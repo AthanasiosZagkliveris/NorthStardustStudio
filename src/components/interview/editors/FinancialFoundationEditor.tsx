@@ -543,7 +543,7 @@ export default function FinancialFoundationEditor({
 
                 {/* What the Global Settings say that shapes these figures. */}
                 <p className="financial-muted financial-cost-note">
-                    {"From the Global Settings: Opening Date " + setting(openingDate) +
+                    {"From Settings: Opening Date " + setting(openingDate) +
                         " \u00b7 capitalisation limit " + setting(settings.capitalisationLimit) +
                         " \u00b7 Startup Contingency " + setting(settings.startupContingencyRate) + (settings.startupContingencyRate.trim() ? "%" : "") +
                         " \u00b7 Operational Contingency " + setting(settings.operationalContingencyRate) + (settings.operationalContingencyRate.trim() ? "%" : "") +

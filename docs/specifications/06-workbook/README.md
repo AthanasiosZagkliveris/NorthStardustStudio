@@ -23,7 +23,7 @@ The rail's order is the order above with an Organisation open (`["documents", "f
 
 ## What the Workbook reads
 
-Every System's saved answers, the Global Settings and the Organisation's name (`OrganizationService`); it writes nothing but the reader's choices (the tab, the funnels, the text size, the Forecast's period), none of them saved with the answers.
+Every System's saved answers, Settings and the Organisation's name (`OrganizationService`); it writes nothing but the reader's choices (the tab, the funnels, the text size, the Forecast's period), none of them saved with the answers.
 
 ## The section: Business Documents
 
@@ -72,7 +72,7 @@ The same panel, title, "i", text sizes, Export and tabs as Business Documents (`
 
 `fundingRequest` (`businessDocuments/plan.ts`), two parts:
 
-1. **Funding Request:** a sentence (what is sought towards what gap, or the need covered); the funding need, what is available now, what is confirmed still to arrive, the gap, the amount sought and what is still short after it; **Use of Funds** (Establishment, Operating, Offering with their amount and months, the total); **Cash to Raise Before the Opening** (the Capital Expenditure, Startup Expenses, Pre-Operating Expenses, the Total Pre-operational Budget, the Startup Contingency Fund, the opening inventory, the total) and the **Operational Contingency Fund** (the target, the running costs a month, what is set aside each month, what is held at the opening, the months to reach the target), once there is an Opening Date (`contingencyFunds`; their rates and target are inputs of the Global Settings); **Sources of Funds** (each source's type, amount, status, received and terms; the debt and equity; the period covered; the repayment).
+1. **Funding Request:** a sentence (what is sought towards what gap, or the need covered); the funding need, what is available now, what is confirmed still to arrive, the gap, the amount sought and what is still short after it; **Use of Funds** (Establishment, Operating, Offering with their amount and months, the total); **Cash to Raise Before the Opening** (the Capital Expenditure, Startup Expenses, Pre-Operating Expenses, the Total Pre-operational Budget, the Startup Contingency Fund, the opening inventory, the total) and the **Operational Contingency Fund** (the target, the running costs a month, what is set aside each month, what is held at the opening, the months to reach the target), once there is an Opening Date (`contingencyFunds`; their rates and target are inputs of Settings); **Sources of Funds** (each source's type, amount, status, received and terms; the debt and equity; the period covered; the repayment).
 2. **Financial Projections:** Year 1 by quarter, then by plan year, from the forecast: the Profit & Loss, the Profit Kept in the Business, the Balance Sheet, the Cash Flow, the Capital Expenditure and the Assumptions.
 
 ### Financial Plan

@@ -187,7 +187,7 @@ Three different things were mixed in the earlier text, and the sources separate 
 
 #### How the stage shapes the questions
 
-The earlier the business, the narrower its focus. The stage is not chosen: it is worked out from the Opening Date and the durations of the Global Settings (8.2a). An organisation with no Opening Date is Planning.
+The earlier the business, the narrower its focus. The stage is not chosen: it is worked out from the Opening Date and the durations of Settings (8.2a). An organisation with no Opening Date is Planning.
 
 | Question | Planning | Launching | Managing | Growing |
 |---|---|---|---|---|

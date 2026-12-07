@@ -110,7 +110,7 @@ describe("the Costs and Funding Need sections with the cost nature and the cash 
     it("says what the Global Settings contribute: the Opening Date, the capitalisation limit and the reserves", () => {
         render(<Stateful />);
         openTile("Cost of each Offering");
-        expect(document.body.textContent).toMatch(/From the Global Settings: Opening Date 2027-04-01 .* capitalisation limit 500/);
+        expect(document.body.textContent).toMatch(/From Settings: Opening Date 2027-04-01 .* capitalisation limit 500/);
     });
 
     it("shows the Total Pre-operational Budget under the costs", () => {

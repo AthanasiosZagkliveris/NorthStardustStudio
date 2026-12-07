@@ -124,12 +124,12 @@ describe("the Menu (layout rules, section 6, \"The Menu\")", () => {
         expect(rowsOf()).not.toContain("Focus");
     });
 
-    it("holds Appearance alone where no Organisation is open", () => {
+    it("holds Settings (the Preferences alone) and Appearance where no Organisation is open (Research 22, S3)", () => {
         mockSystem(false);
         stop = ThemeService.start();
         renderMenu();
         fireEvent.click(trigger());
-        expect(rowsOf()).toEqual(["Appearance"]);
+        expect(rowsOf()).toEqual(["Settings", "Appearance"]);
     });
 
     it("opens Appearance's reading modes in the same card on the pointer, a press and the keyboard, and closes it with the left arrow or Escape", () => {

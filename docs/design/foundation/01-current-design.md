@@ -127,7 +127,7 @@ Pages come from `src/assets/system-answers/01..04_*.md`. Each page's `Structure`
 | Search dialog | Results in four groups (Pages, Fields, Glossary, Your answers) open a System, page, field (card unfolded), a term on the Workbook page's Glossary, or an answer | `C/menu/SearchDialog.tsx`, `services/SearchService.ts` | Header |
 | Undo toast | One toast for the app, after a removal | `C/shell/UndoToast.tsx`, `services/UndoService.ts` | Header |
 | Workbook page | One page drawn as a dialog: the title "Workbook", one framed panel with the carousel arrows and a tab of bullets; sections Business Documents (Business Plan, Business Model Canvas), Financial Documents (Financial Forecast, Funding Request, Financial Plan), Review, References, Glossary and Card Notes; the Business Plan's export ends with the three Financial Documents as its appendix (owner, 2026-11-20 20:47 UTC+2, his decision; `PLAN_EXPORT_WITH_FINANCIAL_APPENDIX`, Questions 20, section 14); from the Landing page, the total review, the Glossary of every Organisation and the References. Its shape: layout rules section 7, "The Workbook". Review: four groups (Still open, Worth a second look, Missing from the documents, Key dates), each item with "Go there". Glossary: the app's terms (`data/glossary.ts`) in blue and the user's own (`services/GlossaryService.ts`) in terracotta, A to Z, under ONE funnel. References: `Sources.ts` as a Harvard list, a funnel of letter ranges (`letterRanges`) | `pages/Workbook.tsx`, `C/notepad/Notepad.tsx`, `C/workbook/OrganizationReview.tsx`, `C/workbook/GlossaryList.tsx`, `C/workbook/BusinessDocumentsView.tsx`, `C/references/HarvardReference.tsx` | `/workbook` (`/glossary`, `/review` and `/documents` open it on their section) |
-| Global Settings page | Financial plan, Business stages, Pay & tax, Assets (useful life, amortisation), Rates, Reserve, Channel Fee Table | `pages/GlobalSettings.tsx`, `FinancialPlanSettings.tsx` | `/settings` |
+| Settings page | Financial plan, Business stages, Pay & tax, Assets (useful life, amortisation), Rates, Reserve, Channel Fee Table | `pages/GlobalSettings.tsx`, `FinancialPlanSettings.tsx` | `/settings` |
 | Business Documents | A section of the Workbook page (2026-11-09): tabs Business Plan and Business Model Canvas, downloads | `C/workbook/BusinessDocumentsView.tsx` | `/workbook` (`/documents` opens it there) |
 | Financial Documents | A section of the Workbook page (2026-11-20, owner 20:46 UTC+2), under Business Documents, drawn by the same view: tabs Financial Forecast (period picker, the two cash charts), Funding Request, Financial Plan; downloads (Questions 20, section 14) | `C/workbook/BusinessDocumentsView.tsx` (`group="financial"`) | `/workbook` |
 | Confirmation dialog | Overlay, title, message, action buttons | Markup repeated in `Conversation.tsx`, `Landing.tsx` and others (6 uses; no shared component) | Delete, strategy prompt, export steps |
@@ -163,7 +163,7 @@ A "Chapter" has no named type in the code. Frames are classes:
 | Two section cards | `.business-foundation-card` with `CardTitleHelp` and `.card-scroll` | Business 3 |
 | Numbered subsection frames | `heads[]` in `BusinessFoundationEditor` and `BusinessEngagementEditor` | Business 1 and 2 |
 | Financial dialogs | the shared bands (`EngagementBox`, `EngagementBoxes`, `DialogSectionBand`) with `FigureTiles`, `FigureTable` and `PlanMonthField` (`FinancialParts.tsx`) | Business 4 and 5: the dialogs of Financials' tiles (Questions 20, section 14), one tile frame, Financial Foundation |
-| Settings section | `.settings-section` | Global Settings |
+| Settings section | `.settings-section` | Settings |
 
 ### C.5 Layer D: Master Tiles, help tiles and tile dialogs
 
@@ -192,7 +192,7 @@ Tile dialogs (`SectionTiles.tsx`): header with a trail and Back (`DialogHeading`
 
 `docs/ai/08-card-kinds.md` lists 16 kinds: Resource; Activity; Partner, Provider or Professional; Offering delivery; Founder (Infrastructure); Channel and subchannel; Segment Profile, Competitor, Offering; Segment Description and Value Proposition; Legal requirement; Legal expense; Founders' profile; Brand colour; Brand typeface; Brand image; Strategy Theme, Goal, Objective, Metric; Initiatives (not a card).
 
-**Card kinds in the code that `08-card-kinds.md` does not list:** the Workspace (a Resource of the category Workspace); the Brand Text Hierarchy box; Strategy Situation and SWOT boxes and the Strategic Compass; the parts of a channel card (Actions, Expenses, channel Resource card); the Customer Relationship block; Financial cost, funding need and revenue stream cards; Global Settings asset rows; the Infrastructure card; the founder's Responsibilities card.
+**Card kinds in the code that `08-card-kinds.md` does not list:** the Workspace (a Resource of the category Workspace); the Brand Text Hierarchy box; Strategy Situation and SWOT boxes and the Strategic Compass; the parts of a channel card (Actions, Expenses, channel Resource card); the Customer Relationship block; Financial cost, funding need and revenue stream cards; Settings asset rows; the Infrastructure card; the founder's Responsibilities card.
 
 | Card part | Component |
 |---|---|
@@ -408,7 +408,7 @@ The app unlocks a field only where it is needed, to keep the card quiet.
 
 | Category | Group | What the user writes (the "i" text) | Drivers | Behaviour | Cost nature | Extras or options | Links and generated cards |
 |---|---|---|---|---|---|---|---|
-| Partners | Revenue Partners | Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher. | % of Rev; Per project | Variable | Calculated COGS line (the rate comes from Global Settings) | None; billing type | Created by a channel (T10) |
+| Partners | Revenue Partners | Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blogger, Co-teacher. | % of Rev; Per project | Variable | Calculated COGS line (the rate comes from Settings) | None; billing type | Created by a channel (T10) |
 | Partners | Accreditation Bodies | Bodies whose approval gives your work credibility, e.g. Weavers' guild, Craft standards panel, Culinary institute. | Annually (membership) | Fixed | OpEx | None | Assessments and audits are Certificates cards |
 | Suppliers | Producers & Wholesalers | Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller. | Per unit | Variable | COGS | Minimum order, Customs duty, Clearance and handling, Other duties | Materials & Stock |
 | Suppliers | Logistics & Fulfilment | Carriers and warehouses that deliver orders to buyers, e.g. Courier, National post, Fulfilment centre, Freight forwarder. | Per unit (parcel); Monthly | Semi-variable | COGS | Cost options, one per card: flat per parcel, by weight or zone, monthly flat fee, fulfilment per item | Created by a channel (T9) |
@@ -499,9 +499,9 @@ The ranges are indicative and not verified.
 | An add-on or higher plan | Fixed amount, with the total on the main card | The same OpEx line, with a larger amount (for example 59 a month in place of 39) |
 | A monthly minimum on an API or platform | Fixed amount, on a parallel card in Sales & Delivery Tools | An OpEx line; the usage card measures net usage only |
 
-### 6. Global Settings
+### 6. Settings
 
-Global Settings is its own central screen, reached from the main menu or from the top of the Financial Foundation. It is not part of the Legal Entity. The settings hold the rates in one place, so that when a rate changes every calculated line follows. The user never calculates on-costs or fees by hand.
+Settings is its own central screen, reached from the main menu or from the top of the Financial Foundation. It is not part of the Legal Entity. The settings hold the rates in one place, so that when a rate changes every calculated line follows. The user never calculates on-costs or fees by hand.
 
 | Setting | Holds | Used by | Example |
 |---|---|---|---|
@@ -510,7 +510,7 @@ Global Settings is its own central screen, reached from the main menu or from th
 | Royalty and commission rates | A default rate for each option | Royalties and Revenue Partners; a card may override it for its contract | 5 to 15% royalty; 10 to 20% affiliate |
 | Capitalisation limit | An amount | A one-time purchase: CapEx above it, OpEx below | For example 500 |
 | Default useful life per asset group | Years | The depreciation line, unless the card sets its own | Computers 3, Vehicles 5, Machinery 10 |
-| Opening Date | A date, entered on the Organisation tile (Identity) and shown in the Global Settings | C1: the split of every card by period | 1 April |
+| Opening Date | A date, entered on the Organisation tile (Identity) and shown in Settings | C1: the split of every card by period | 1 April |
 | Target operating reserve months | A number of months of OpEx | The Operational Contingency Fund | 3 by default; an investor may ask for 6 |
 | Insurance per employee | An amount | The calculated OpEx line for key-person and health cover | An amount a month |
 | Corporate income tax rate | A percentage | The income tax line, calculated on net profit | A rate on profit |
@@ -523,7 +523,7 @@ Global Settings is its own central screen, reached from the main menu or from th
 | PayPal | 3.5% | 0.35 | 1.0% | Higher risk |
 | Wolt, Amazon | 25.0% | 0.00 | 0.0% | The platform carries the risk |
 
-**Total channel cost = Revenue × (Commission % + Chargeback %) + Fixed fee × Orders.** Example for Stripe: revenue 100,000 and 4,000 orders give commission 2,000, a chargeback allowance of 500 and fixed fees of 1,000, a total of 3,500. The user does not see the word chargeback on a card. The rates are examples; the user edits them once in Global Settings.
+**Total channel cost = Revenue × (Commission % + Chargeback %) + Fixed fee × Orders.** Example for Stripe: revenue 100,000 and 4,000 orders give commission 2,000, a chargeback allowance of 500 and fixed fees of 1,000, a total of 3,500. The user does not see the word chargeback on a card. The rates are examples; the user edits them once in Settings.
 
 ### 7. Calculated lines in the financial foundation
 
@@ -574,7 +574,7 @@ If a tax or fee depends on one card, it is an extra on that card. If it is a rat
 | Other duties (excise, anti-dumping, packaging levy) | Tax | % of cost or Per unit | Card extra: Producers & Wholesalers | A rate on the goods, or an amount per unit |
 | Import VAT | Tax | % of cost plus duty | Financial foundation, with VAT: a later batch | (Customs value + duty) times the VAT rate |
 | Employer on-costs | Tax | % of pay | Financial foundation: calculated OpEx line | Employer contributions on gross salaries |
-| Income or corporate tax | Tax | Annually | Financial foundation, calculated from profit with the rate in Global Settings | A rate on net profit |
+| Income or corporate tax | Tax | Annually | Financial foundation, calculated from profit with the rate in Settings | A rate on net profit |
 | VAT or sales tax on sales and purchases | Tax | % of Rev | Financial foundation: a later batch, not calculated in the first release | A rate on the sale; purchases are deducted |
 | Channel fees: commission, fixed fee per order, chargeback allowance | Fee | % of Rev and Per unit (order) | Financial foundation: calculated COGS line from the Channel Fee Table | A rate on each sale plus a flat amount per order |
 | Service charge | Fee | Monthly | Card extra: bought premises, or the supplier's card | A flat amount for shared services |
@@ -614,7 +614,7 @@ Channel categories include Retail & Wholesale, and Referral & Affiliates. A chan
 | Date | Meaning |
 |---|---|
 | Plan Start | The day the company is established and pre-operational expenses begin (for example 1 January). It is never typed: it is the earlier of the Opening Date's month and the earliest cost, a costed card's or a legal expense's. |
-| Opening Date | A field on the Organisation tile: the day the business opens and issues its first receipt (for example 1 April). Its value is stored in the Global Settings store, so the engine can compare it with the start date of every card. The gap between the two defines the pre-operational period. |
+| Opening Date | A field on the Organisation tile: the day the business opens and issues its first receipt (for example 1 April). Its value is stored in Settings store, so the engine can compare it with the start date of every card. The gap between the two defines the pre-operational period. |
 | Start date of a card | A Calendar straight after the card's name. Required on every card. C1 puts any cost dated before the Opening Date in the Total Pre-operational Budget. |
 | End date of a card | A Calendar. Always optional. A lease or subscription that ends in month 6 stops its OpEx from that month. With the start date it splits a card by period. |
 
@@ -666,7 +666,7 @@ A card with a Per project driver has a Payment Plan tick box, placed after the d
 
 #### The two contingency funds
 
-The Startup Contingency Fund (10 to 15% of the Total Pre-operational Budget, with its worked example) and the Operational Contingency Fund (3 to 5% of OpEx each month on top of it, up to the target reserve months, 3 by default, a setting in Global Settings) are rules F1 to F6 of Part E, section 8, with the formula for the months to reach the target, the use of the fund for a repair or a stock loss, and the cash to raise before the opening. In months, with a monthly OpEx of 4,000 and a target of 12,000:
+The Startup Contingency Fund (10 to 15% of the Total Pre-operational Budget, with its worked example) and the Operational Contingency Fund (3 to 5% of OpEx each month on top of it, up to the target reserve months, 3 by default, a setting in Settings) are rules F1 to F6 of Part E, section 8, with the formula for the months to reach the target, the use of the fund for a repair or a stock loss, and the cash to raise before the opening. In months, with a monthly OpEx of 4,000 and a target of 12,000:
 
 | Monthly OpEx 4,000, target 12,000 | At 3% a month (120) | At 5% a month (200) | At 10% a month (400) |
 |---|---|---|---|
@@ -740,7 +740,7 @@ A lower number beats a higher number. The reasons follow.
 | C7 | A card in the Offering place with a Per unit or Per project driver, or in Materials, Delivery Team, Delivery Running Costs or Site Hire | COGS. | 500 kg of material at 2. |
 | C8 | A recurring fixed cost in the Offering place; an Infrastructure card that is a lease, subscription, retainer or rent | OpEx. | A workshop rent; an office software plan. |
 | C9 | A card is linked to an activity card | Nothing changes: no card takes its cost nature from an activity card, and the activity card carries no cost nature. Each card follows its own rules. |  |
-| C10 | Employer on-costs, and key-person or health insurance per employee | A calculated line in OpEx from gross salaries and the rate in Global Settings. | Gross salaries 6,000 × 25%. |
+| C10 | Employer on-costs, and key-person or health insurance per employee | A calculated line in OpEx from gross salaries and the rate in Settings. | Gross salaries 6,000 × 25%. |
 | C11 | A repair (a later batch, with actual data): a dated record that links a resource and a Technical Support supplier | Drawn from the Contingency Fund. In the forecast there is no repair card: the Operational Contingency reservation covers failures, and a scheduled service is a Technical Support supplier card with a start date. | Plan against actual becomes possible when actuals arrive. |
 | C12 | Stock loss and spoilage | Covered by the Contingency Fund. |  |
 | C13 | The user changes a cost nature on a card | The change stands; the rules do not overwrite it. It applies only to the months from the Opening Date: the months dated before it stay in the Pre-operational Budget (C1). | A card moved from OpEx to COGS changes its post-opening months only. |
@@ -765,11 +765,11 @@ The user never chooses fixed, variable, semi-variable or step.
 
 | No. | Line | Formula | Worked example |
 |---|---|---|---|
-| X1 | Depreciation | (Cost of the asset + its linked services) ÷ useful life, for an asset at or above the capitalisation limit. The useful life is the card's own, or the default of its group in Global Settings. Depreciation starts at the Opening Date for an asset bought before it (it is kept on the balance sheet, with no income statement effect, until then), and in the month the asset is installed and ready to run for an asset bought after it. It lands in COGS for an asset that helps to make or deliver the offering (the Offering place) and in OpEx for an asset that does not (Infrastructure). | 1,500 ÷ 3 years = 500 a year, a non-cash line, added back in the cash flow. A machine of 10,000 over 10 years puts 1,000 a year into COGS; an office laptop puts its share into OpEx. An optional End date stops it and removes the asset from the balance sheet. |
+| X1 | Depreciation | (Cost of the asset + its linked services) ÷ useful life, for an asset at or above the capitalisation limit. The useful life is the card's own, or the default of its group in Settings. Depreciation starts at the Opening Date for an asset bought before it (it is kept on the balance sheet, with no income statement effect, until then), and in the month the asset is installed and ready to run for an asset bought after it. It lands in COGS for an asset that helps to make or deliver the offering (the Offering place) and in OpEx for an asset that does not (Infrastructure). | 1,500 ÷ 3 years = 500 a year, a non-cash line, added back in the cash flow. A machine of 10,000 over 10 years puts 1,000 a year into COGS; an office laptop puts its share into OpEx. An optional End date stops it and removes the asset from the balance sheet. |
 | X2 | Amortisation | Lump sum ÷ the amortisation period the user enters, starting at the Opening Date, or at the purchase date when the asset is bought after it. | 20,000 ÷ 8 years = 2,500 a year, a non-cash line. |
-| X3 | Employer on-costs | Sum of gross salaries × the on-cost coefficient in Global Settings. | 6,000 × 25% = 1,500 a month, an OpEx line. |
+| X3 | Employer on-costs | Sum of gross salaries × the on-cost coefficient in Settings. | 6,000 × 25% = 1,500 a month, an OpEx line. |
 | X4 | Channel fees | Revenue × (commission % + chargeback %) + fixed fee × orders, from the Channel Fee Table. | Stripe: commission 2,000 + chargeback 500 + fixed 1,000 = 3,500 in COGS. |
-| X5 | Royalties and partner commissions | Revenue of the product, link or contracts × the rate (the default in Global Settings, or the card's override). | 40,000 × 10% = 4,000 in COGS. |
+| X5 | Royalties and partner commissions | Revenue of the product, link or contracts × the rate (the default in Settings, or the card's override). | 40,000 × 10% = 4,000 in COGS. |
 | X6 | Minimum order, as a floor | Each month, the demand is first met from stock carried over. If a purchase is still needed and the net volume is below the minimum, the month's COGS and cash use the minimum. The excess is carried over as inventory to the next month, and reduces that month's demand before the floor is checked again. No purchase is made when stock covers the demand. | Minimum 500 at 2. Month 1: demand 300, buy 500 (1,000), carry 200. Month 2: demand 300, 200 from stock, net 100 is below the floor, buy 500 (1,000), carry 400. Month 3: demand 300 from stock, buy none (0). |
 | X7 | Customs duty | Customs value (goods + shipping + insurance) × the duty rate of the tariff code. Clearance and other duties are added. | Customs value 1,100 × 5% = 55. Import VAT of 231 is a later batch. |
 | X8 | Quantity | Total = Qty × price. The rules for Qty (optional on resource cards, whole numbers, a new card starts at 1, the unit name, % of Rev) are in Part D, section 2, "Quantity and the driver". | 3 laptops at 1,000 = 3,000. |
@@ -800,7 +800,7 @@ The user never chooses fixed, variable, semi-variable or step.
 | V5 | A Per unit driver with no unit name | Not accepted. |
 | V6 | A Payment Plan whose percentages do not total 100% | The card cannot be saved: red glow. |
 | V7 | A Lump sum asset with no amortisation period | Not accepted: the user always enters it. |
-| V8 | A % of Rev driver | Quantity is read-only, and the rate defaults from Global Settings. |
+| V8 | A % of Rev driver | Quantity is read-only, and the rate defaults from Settings. |
 | V9 | A billing type or cost option is chosen | It locks the driver: Percentage gives % of Rev, Fixed amount gives Monthly or Annually, Lump sum gives One-time. |
 | V10 | A card of the Offering place (Resource, Partner or Supplier) has no linked offering | Incomplete: red glow, left out of every total. Without the link the financial foundation cannot attribute the cost to a product, and so cannot show the profitability of each offering. |
 | V11 | More than one offering is ticked on a card of the Offering place | A percentage box appears beside each; the percentages must total 100%, or the card glows red and is not saved. The engine sends each share of the cost to its offering. |
@@ -823,7 +823,7 @@ The user never chooses fixed, variable, semi-variable or step.
 | No. | Question | Rule |
 |---|---|---|
 | P1 | Extras on a card | A tax or fee that depends on one card is an extra on that card (commercial property tax, road tax, customs duty, handling per pallet, commission, bonus). |
-| P2 | Rates on pay, revenue or profit | The financial foundation calculates them from Global Settings (on-costs, channel fees, royalties, income tax). |
+| P2 | Rates on pay, revenue or profit | The financial foundation calculates them from Settings (on-costs, channel fees, royalties, income tax). |
 | P3 | A rented workspace | The landlord Supplier holds the rent, deposit, commercial property tax and service charge. |
 | P4 | Which extras exist | Only those on the list of the specification. Everything else is a second card (a set-up fee is a Lump sum card; a monthly minimum is a parallel Fixed amount card). |
 | P5 | How extras combine | Adds (counted on top), floor (the larger of two) or offsets; each extra says whether it is required or optional. |
@@ -843,7 +843,7 @@ Part F is Foundation 2 (card structure). It holds one entry for each card layout
 
 The four principles and, for each kind of card, why a field is shown, required or hidden. The fields themselves, row by row, are in Part F. Colours: red = required, green = automatic, blue-grey = shown, orange = optional, grey = hidden.
 
-> **Four principles.** (1) A field is shown only when the engine needs it to calculate. (2) Anything that can be calculated moves to Global Settings or the financial foundation, so the user types only basic numbers. (3) A field is required when the engine cannot place the cost without it. (4) Everything else is hidden, so a card stays quiet.
+> **Four principles.** (1) A field is shown only when the engine needs it to calculate. (2) Anything that can be calculated moves to Settings or the financial foundation, so the user types only basic numbers. (3) A field is required when the engine cannot place the cost without it. (4) Everything else is hidden, so a card stays quiet.
 
 ### 1. Fields on every card
 
@@ -871,7 +871,7 @@ The four principles and, for each kind of card, why a field is shown, required o
 
 | Field | Access | Why |
 |---|---|---|
-| Useful life | Shown | It feeds the depreciation line. The default of the group comes from Global Settings, so the user types it only to override. |
+| Useful life | Shown | It feeds the depreciation line. The default of the group comes from Settings, so the user types it only to override. |
 | Warranty checkbox, and Warranty until | Shown on Equipment cards only (Devices & Tools, Production Machinery) | Information only: it shows how long the warranty lasts and locks nothing. |
 | Supplier link | Optional | It names the seller; Technical Support is linked through an activity card, not here. |
 | Extras | Road tax on vehicles only | Road tax depends on the one vehicle. Insurance is a generated Insurances card, not an extra. |
@@ -919,7 +919,7 @@ The four principles and, for each kind of card, why a field is shown, required o
 | Field | Access | Why |
 |---|---|---|
 | Billing type and cost option | Required for Insurances, Licences and Royalties | One choice decides routing: Percentage to COGS, Fixed amount to OpEx, Lump sum to the pre-operational budget. |
-| Rate override | Shown when Percentage (Royalties) | The default rate is in Global Settings; a special contract may differ. |
+| Rate override | Shown when Percentage (Royalties) | The default rate is in Settings; a special contract may differ. |
 | Insurances: insurer, cover limit, renewal date, grade | Shown | The renewal date and the grade (mandatory, recommended or optional) are what a user needs to keep cover in force. Most are generated from a vehicle, premises, workshop, machine, event or channel. |
 | Licences: quantity as seats | Shown | A software licence is priced per seat; a permit is a lump sum or a yearly amount. |
 | Certificates: issued by, valid until, outcome | Shown | The outcome (certificate, test report or permit) and the expiry are the facts of the document. The fee is per project or yearly. |
@@ -932,14 +932,14 @@ The four principles and, for each kind of card, why a field is shown, required o
 | Gross salary, with Monthly and quantity as the number of people | Required | Everything else (on-costs, overtime, recruitment) is calculated or left to the financial foundation. |
 | Extras | Commission and Bonus only | They are agreed person by person and cannot come from a global coefficient. |
 | Founders tile: salary, period, hours, delivery share | Shown (as today) | The tile keeps the founders' fields, which cards do not hold; it maps to Founders & Owners. |
-| On-costs, overtime, recruitment | Hidden | On-costs are a calculated line from Global Settings. |
+| On-costs, overtime, recruitment | Hidden | On-costs are a calculated line from Settings. |
 
 #### H. Partner cards: Alliances & Networks, Accreditation Bodies, Revenue Partners
 
 | Field | Access | Why |
 |---|---|---|
 | Organisation name, contact, agreement dates, what it brings | Shown | A partner is a relationship, not just a price. |
-| Billing type, rate override | Shown on Revenue Partners (Percentage) | A commission follows results; the default rate is in Global Settings and the card may override it. |
+| Billing type, rate override | Shown on Revenue Partners (Percentage) | A commission follows results; the default rate is in Settings and the card may override it. |
 | Extras | Hidden | An onboarding fee is a Lump sum card; a minimum is a Fixed amount card. |
 | Created by a channel | Revenue Partners (T10) | The referral template creates the card. |
 

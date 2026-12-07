@@ -41,7 +41,7 @@ The master tile **1. Definition** holds these tiles, in this order (Mission and 
 
 | # | Tile | Holds | Saved in | Opens |
 |---|---|---|---|---|
-| 1 | **Organisation** | Name, country, address, legal form, dates, activities, and the description (Notes) | the Legal Entity answer (`organisation`), the Opening Date in the Global Settings, the description under the key "Description" | dialog with fields |
+| 1 | **Organisation** | Name, country, address, legal form, dates, activities, and the description (Notes) | the Legal Entity answer (`organisation`), the Opening Date in Settings, the description under the key "Description" | dialog with fields |
 | 2 | **Early Positioning** (named by the stage, section 8) | Who the business sells to, why, how it differs, and the result | the Legal Entity answer (`organisation`); its Notes under the key "Positioning" | dialog with choice questions |
 | 3 | **Founders & Ownership** (owner, 2026-11-09) | The owners, their shares and capital, and a tile for each founder's profile | the Legal Entity answer (`founders`) and the Founders Profile; its fields keep the Legal Entity's keys | dialog: the Ownership, then the founders' tiles (a one-owner form: the founder's card) |
 | 4 | **Registrations & Expenses** (owner, 2026-11-20 13:02 UTC+2: "Move the master Tile to the 1st page, in the Definition Chapter") | The registry's and the tax's numbers with the Additional Legal Requirements, and the Legal Entity's expenses | the Legal Entity answer; its tile, dialog and cards keep the Legal Entity's ids and keys (`handsTiles`, `SectionTile.section`) | dialog of two tiles, Registrations and Expenses |
@@ -60,7 +60,7 @@ The questions behind the tiles are in `src/assets/system-questions/01_IdentitySy
   - **Founders & Ownership:** the founders' names with bullets, each a link to that founder's card in the dialog (a one-owner form: no links).
   - **Mission & Vision** (in Purpose): the Mission's lines, a divider line, the Vision's.
 - **At the narrow width** (768px, the smallest the app supports) the chapters stack, one to a row, below a window of 1200px, as on every page (layout rules, section 23; owner, 2026-11-20 15:35 UTC+2); the tiles keep their grid.
-- **The page's own controls** stand in the header: Reading mode (Auto), Focus, Search (Ctrl+K), Notes, Review (with the number of items), Global Settings, and the organisation's name; the lower left has Back. The System is one page, so it has no Pages rail and no page arrows; the arrow beside its name on the page title opens what the System does (owner, 2026-12-02: no Introduction page).
+- **The page's own controls** stand in the header: Reading mode (Auto), Focus, Search (Ctrl+K), Notes, Review (with the number of items), Settings, and the organisation's name; the lower left has Back. The System is one page, so it has no Pages rail and no page arrows; the arrow beside its name on the page title opens what the System does (owner, 2026-12-02: no Introduction page).
 
 ## 3. How a tile opens, moves and closes
 
@@ -85,7 +85,7 @@ Only one dialog is open at a time; which one is open is view state and is never 
 - **Country:** the six of the first version and **Other**; it drives the legal forms, the activity scheme and its code name, the registration numbers, the currency and the date format. For Other, the legal forms are the four generic ones (Sole Proprietorship, General Partnership, Private Limited Company, Limited Liability Partnership; `GENERIC_LEGAL_FORMS`) and the activity and its code are typed. Public company, nonprofit and cooperative forms are not offered (Questions 4, section 3).
 - **Legal Form:** a one-owner form removes the ownership questions of Founders & Ownership.
 - **Registration Date:** not asked where the legal form is a sole trader or a sole proprietorship in the six countries (`registrationDateApplies`). A warning stands under it for a date that has not come or a company formed after the Opening Date.
-- **Opening Date:** saved in the Global Settings; it decides the business stage (section 8).
+- **Opening Date:** saved in Settings; it decides the business stage (section 8).
 - **Activities:** a finished activity is folded to one line (fold arrow, "Primary", code, path); an open one shows its dropdowns. Changing a level empties the levels below it and the code.
 
 **How it reacts**
@@ -134,7 +134,7 @@ The audience scale is **the app user's audience** (the customers of the business
 
 ## 8. The stage, the Opening Date and what follows them
 
-The business stage (Planning, Launching, Managing, Growing) is **not asked**: it is worked out from the Opening Date and the durations of the Global Settings; an organisation with no Opening Date is Planning. The stage sets, in the Early Positioning tile: the tile's name, the limits of every question (section 5), and the options locked. When the Opening Date or a duration moves the business into another stage, the answers are checked against the new stage's set-up (section 5, last row). The rules of the stage, the Opening Date, the key dates and the Review's messages are in Questions 2, 8.2a.
+The business stage (Planning, Launching, Managing, Growing) is **not asked**: it is worked out from the Opening Date and the durations of Settings; an organisation with no Opening Date is Planning. The stage sets, in the Early Positioning tile: the tile's name, the limits of every question (section 5), and the options locked. When the Opening Date or a duration moves the business into another stage, the answers are checked against the new stage's set-up (section 5, last row). The rules of the stage, the Opening Date, the key dates and the Review's messages are in Questions 2, 8.2a.
 
 ## 9. What reads the Definition
 

@@ -164,7 +164,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
   - It starts from your business stage; change it for this Offering.
 - **Read by (built (owner, 2026-11-17; the open decisions and gaps, Group 4d)):** Sales Forecast's Ready From, asked where it is Just an idea or Still being built, with its note; the revenue on Sustainability begins no earlier (Questions 18, 2.6).
 - **Connections:**
-  - *Comes from:* the business stage (Organisation: the Opening Date and the Global Settings' durations).
+  - *Comes from:* the business stage (Organisation: the Opening Date and Settings' durations).
   - *Read by (not built yet):* the Review (a Demand estimate for an Offering that is not ready; a mismatch with the stage: Planning with an Offering "Yes, now", sales before the opening, or Managing with every Offering "Just an idea"); the Business Plan's product section. Map: [what each later page reads](../../specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
 ### O3. On what terms do they pay for it?

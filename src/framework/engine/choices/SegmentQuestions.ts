@@ -550,7 +550,7 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             { id: "other", label: "Other" }
         ],
         other: true,
-        info: ["The services that take the card and wallet payments: each one's fees come from the Global Settings' Channel Fee Table for your country.", "Tick Other to write another."]
+        info: ["The services that take the card and wallet payments: each one's fees come from the Channel Fee Table in Settings for your country.", "Tick Other to write another."]
     },
 
     /* ---- Box 5, Market Size & Industry Outlook ---- */

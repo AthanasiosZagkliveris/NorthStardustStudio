@@ -106,7 +106,14 @@ Open **Menu** and press **Search**, or press **Ctrl+K**, and type. The results c
 
 ### 4.4 Settings
 
-Open **Menu** and press **Settings**, or press **Ctrl+,**, for the **Global Settings**: the rates and limits every calculated line uses. Change one and every figure that uses it follows. A value you change shows a round arrow beside its name: press it to put the app's own value back (its tooltip says which).
+Open **Menu** and press **Settings**, or press **Ctrl+,**, on any screen. Settings starts with your **Preferences**, kept on this device for every Organisation:
+
+- **Appearance**: Light, Sepia, Dark or Auto, as in the Menu.
+- **Date presentation**: day first (DD/MM) or month first (MM/DD), for every date in the app.
+- **Week starts on**: Monday or Sunday, for every calendar and date picker.
+- **Your name**: as on the Organisations screen.
+
+On the Organisations screen that is all Settings holds. With an Organisation open, its own settings follow: the rates and limits every calculated line uses. Change one and every figure that uses it follows. A value you change shows a round arrow beside its name: press it to put the app's own value back (its tooltip says which).
 
 - **Financial plan**: the plan's start (worked out from the Opening Date) and its length.
 - **Business stages**: the Opening Date as recorded, and how long each stage lasts: Planning, Launching, Managing, Growing.
@@ -130,10 +137,10 @@ Point at **Appearance** in the **Menu** (or press it, or press the right arrow o
 
 Open **Menu** and press **Calendar**: the calendar of the open Organisation opens as a panel at the left of the page you are on, its title on top, as the Notes panel opens at the right. It stays open while you work; its arrow or Escape closes it. It shows every date your cards hold (the plan's start, the registration and opening dates, the end of each stage, legal fees, payments, warranties, deadlines) and your dated notes.
 
-It opens on today. The week starts on Monday; the funnel's Date presentation can start it on Sunday, for every calendar and date picker in the app. Days of the months around fill the first and last rows, faded; press one to go to its month. **Today** at the right of the chosen day's title brings you back to today. On a phone or tablet, swipe the month left or right to see the next or the previous one.
+It opens on today. The week starts on Monday; **Week starts on** in Settings' Preferences can start it on Sunday, for every calendar and date picker in the app. Days of the months around fill the first and last rows, faded; press one to go to its month. **Today** at the right of the chosen day's title brings you back to today. On a phone or tablet, swipe the month left or right to see the next or the previous one.
 
 1. Press a day to see what falls on it. Each item shows its kind, its time and its name; press the name to open it right there in the day, and press it again to close it. One item is open at a time. A card's date shows **Open page** (the page it comes from), its Time and a Note of its own; your own note shows its Time and words, with the x on its title line to remove it. Pressing an item in a period's list opens it in its day.
-2. The funnel chooses the period, the kinds of date, the cards they come from and how dates are written; each list starts with All, and a tick on one choice shows that one alone. **Other** sets a period of your own, from a start date to an end date. The funnel is filled only while something differs from its defaults. Your own Calendar, on the Organisations screen, offers Month, Today, This week, This month and Next 30 days, opens on **User** (your own notes), and chooses Calendars in place of the cards; each Organisation has its own colour, on its dots and entries and beside its tick under Calendars.
+2. The funnel chooses the period, the kinds of date, and the cards they come from (how dates are written is in Settings' Preferences); each list starts with All, and a tick on one choice shows that one alone. **Other** sets a period of your own, from a start date to an end date. The funnel is filled only while something differs from its defaults. Your own Calendar, on the Organisations screen, offers Month, Today, This week, This month and Next 30 days, opens on **User** (your own notes), and chooses Calendars in place of the cards; each Organisation has its own colour, on its dots and entries and beside its tick under Calendars.
 3. With the keyboard, the arrow keys move the chosen day by a day or a week, Home and End go to the week's first and last day, Page Up and Page Down to the month before and after. A screen reader reads each day in full, with "today" and how many entries it has.
 4. To write a note of your own on a day, empty or not, press **+ Add note** under what the day holds: a new note opens in the day, ready to type, with a time if you want one. It is one of your Notes, dated that day. A note left empty goes when it closes.
 
