@@ -1196,7 +1196,7 @@
 
 /* A day's entry: what the date is, its time, its name as a link that opens it in the day (Research 21, C5). */
 /* (Closed, a row of the day's list; open, a card: its room and title band are the card frame's, card-frame.css.) */
-.org-calendar-task:not(.card-frame){
+.org-calendar-task:not([data-card-frame]){
 
     padding:6px 0 6px 10px;
 

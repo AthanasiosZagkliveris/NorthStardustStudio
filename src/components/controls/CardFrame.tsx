@@ -9,8 +9,8 @@ import { HTMLAttributes, forwardRef } from "react";
  */
 const CardFrame = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { framed?: boolean }>(function CardFrame({ framed = true, className, children, ...rest }, ref) {
     // (`framed` false: the same element drawn as a row, not a card -- a closed Calendar entry --, so opening it keeps its focus.)
-    const classes = [framed && "card-frame", className].filter(Boolean).join(" ") || undefined;
-    return <div ref={ref} data-card-frame={framed ? "" : undefined} className={classes} {...rest}>{children}</div>;
+    // (The frame is its attribute, not a class: the box keeps its kind's classes alone, so the screen comparison still knows every element by its name.)
+    return <div ref={ref} data-card-frame={framed ? "" : undefined} className={className} {...rest}>{children}</div>;
 });
 
 export default CardFrame;
