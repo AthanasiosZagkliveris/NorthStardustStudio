@@ -7,6 +7,7 @@ import { allPlaces } from "../components/notepad/notepadPlaces";
 import { OrganizationService } from "./OrganizationService";
 import { StorageService } from "./StorageService";
 import { GlossaryService } from "./GlossaryService";
+import { SETTINGS_INDEX } from "../components/menu/settingsIndex";
 
 /** The Foundation Systems first, then the rest in the app's order (by Capability, then number). */
 const ORDER = [...systems].sort((one, other) =>
@@ -66,6 +67,11 @@ export function organizationSearchIndex(organizationId: string): SearchEntry[] {
     }
     for (const term of GlossaryService.userTerms(organizationId)) {
         index.push(entry("term", term.name, "Your term · " + term.kind, { systemNumber: term.systemNumber, term: { key: term.cardId || "organisation", kind: "yours" } }, counter++));
+    }
+
+    // Settings: each setting's label, with its section (Research 22, S6), after the Systems' own fields.
+    for (const setting of SETTINGS_INDEX) {
+        index.push(entry("field", setting.label, "Settings → " + setting.section, { systemNumber: 0, setting: setting.anchor }, (included.length + 1) * 1_000_000 + counter++));
     }
 
     // What the Organization has written, page by page.

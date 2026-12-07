@@ -22,6 +22,12 @@ const YOUR_TERMS_HUE = PALETTE.find(colour => colour.name === "terracotta")?.hue
  */
 function openTarget(navigate: Navigate, target: SearchTarget, from?: WorkbookState["from"]): void {
 
+    // (A setting: Settings opens at its row, Back returns to where Search was opened; Research 22, S6.)
+    if (target.setting) {
+        navigate("/settings", { state: { land: target.setting, from } });
+        return;
+    }
+
     if (target.term) {
         const state: WorkbookState = { tab: "glossary", term: target.term.key, from };
         navigate("/workbook", { state });

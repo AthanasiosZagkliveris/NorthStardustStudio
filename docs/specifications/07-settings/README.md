@@ -24,7 +24,7 @@ On an interview page, **Focus** in the Menu hides the rails, the Help, the heade
 
 It says how the screen is drawn today and which rule each part follows; the rates' sources and the decisions behind them are in the documents linked from each part, each the one owner of its facts.
 
-> **Settings** · opened from the header's **Menu** (`ToolsMenu.tsx`), its Settings row (`/settings`, `pages/GlobalSettings.tsx`), or Ctrl+, (Cmd+, on an Apple device), on every screen. Back, and Escape, return to where it was opened from. Its first section is **Preferences** (`SettingsPreferences.tsx`), each a row of the sheet (label, "i", a list); the Organisation's sections follow.
+> **Settings** · opened from the header's **Menu** (`ToolsMenu.tsx`), its Settings row (`/settings`, `pages/GlobalSettings.tsx`), or Ctrl+, (Cmd+, on an Apple device), on every screen. Back, and Escape, return to where it was opened from. Its first section is **Preferences** (`SettingsPreferences.tsx`), each a row of the sheet (label, "i", a list); the Organisation's sections follow. It reopens at the section last viewed on this device (Research 22, S5). Search finds every setting (`components/menu/settingsIndex.ts`: its label, its section, its row's anchor) and opens Settings at its row, framed, its box focused (S6).
 
 ### As built
 

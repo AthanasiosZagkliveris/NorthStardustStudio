@@ -1,6 +1,6 @@
 # 22. Settings
 
-Status: **research**, written 2026-12-07. How the most used apps and design systems lay out and run their settings, what the TILES Settings are and do today (gathered from the documents and the code into one place), the two compared, and a proposal of what to fix, change and optimise, in priority order; S1 to S4 built and S7 done on 2026-12-07 (Records 1). Asked by the owner on 2026-12-07 (11:26 UTC+2): "Is there any document for the settings? If not follow the same process that you did with the Calendar" (the process of Research 21).
+Status: **research**, written 2026-12-07. How the most used apps and design systems lay out and run their settings, what the TILES Settings are and do today (gathered from the documents and the code into one place), the two compared, and a proposal of what to fix, change and optimise, in priority order; S1 to S4, S5's reopening and S6 built and S7 done on 2026-12-07 (Records 1); S5's list of sections waits for a preview. Asked by the owner on 2026-12-07 (11:26 UTC+2): "Is there any document for the settings? If not follow the same process that you did with the Calendar" (the process of Research 21).
 
 Related: Specifications 07 (the Settings specification: the screen, Appearance, Focus), AI 9 s14 (Financial pages and Global Settings) and its phone and Settings rounds 7 to 22, Guide 1 s4.4 to s4.8, Records 2 s5.5.2 (A4) and s5.5.6 (what could move), Research 21 (C1, the week's first day).
 

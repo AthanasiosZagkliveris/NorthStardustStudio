@@ -30,6 +30,8 @@ export interface SearchTarget {
     ids?: string[];
     /** A term of the Glossary: its id (an app term's, or the card id of one of yours) and its kind; it opens the Glossary there. */
     term?: { key: string; kind: "app" | "yours" };
+    /** A setting: the anchor of its row on the Settings page (components/menu/settingsIndex.ts); it opens Settings there. */
+    setting?: string;
 }
 
 export interface SearchEntry {

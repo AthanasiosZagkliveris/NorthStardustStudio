@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import GlobalSettings from "./GlobalSettings";
@@ -170,6 +170,32 @@ describe("the Business stages of the Global Settings", () => {
         // (The label's last word stands with its "i" (LabelWords): the label is read whole.)
         expect(screen.getAllByText((_, node) => node?.classList.contains("settings-label") === true && node.textContent?.startsWith("Opening Date") === true).length).toBe(1);
         expect(screen.getByRole("button", { name: "Business stages: what this means" })).toBeTruthy();
+    });
+
+});
+
+describe("what Search finds in Settings (Research 22, S6)", () => {
+
+    it("every setting Search lists has its row or section on the page", async () => {
+        const { SETTINGS_INDEX } = await import("../components/menu/settingsIndex");
+        open();
+        // (A new Organisation has no Financial Foundation answer yet, so no Financial plan section.)
+        const missing = SETTINGS_INDEX
+            .filter(setting => setting.section !== "Financial plan")
+            .filter(setting => !document.querySelector('[data-anchor="' + setting.anchor + '"], [data-rail="' + setting.anchor + '"]'))
+            .map(setting => setting.label);
+        expect(missing).toEqual([]);
+    });
+
+    it("opens at the row a result names, its box focused", async () => {
+        render(
+            <MemoryRouter initialEntries={[{ pathname: "/settings", state: { land: "setting-target-operating-reserve" } }]}>
+                <Routes><Route path="/settings" element={<GlobalSettings />} /></Routes>
+            </MemoryRouter>
+        );
+        const row = document.querySelector('[data-anchor="setting-target-operating-reserve"]');
+        expect(row).toBeTruthy();
+        await waitFor(() => expect(row?.contains(document.activeElement)).toBe(true));
     });
 
 });

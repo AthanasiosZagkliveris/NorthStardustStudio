@@ -102,7 +102,7 @@ Press Notes in the Menu again, the arrow beside the panel's title, or Escape to 
 
 ### 4.3 Search
 
-Open **Menu** and press **Search**, or press **Ctrl+K**, and type. The results come in four groups: **Pages**, **Fields**, **Glossary** and **Your answers**. Press a result to go there: a page opens, a field opens with its card unfolded, a term opens in the Workbook's Glossary.
+Open **Menu** and press **Search**, or press **Ctrl+K**, and type. The results come in four groups: **Pages**, **Fields**, **Glossary** and **Your answers**. Press a result to go there: a page opens, a field opens with its card unfolded, a term opens in the Workbook's Glossary. Fields include every setting, with where it is ("Settings → Assets"): Settings opens at it, its box ready to change.
 
 ### 4.4 Settings
 
@@ -113,7 +113,7 @@ Open **Menu** and press **Settings**, or press **Ctrl+,**, on any screen. Settin
 - **Week starts on**: Monday or Sunday, for every calendar and date picker.
 - **Your name**: as on the Organisations screen.
 
-On the Organisations screen that is all Settings holds. With an Organisation open, its own settings follow: the rates and limits every calculated line uses. Change one and every figure that uses it follows. A value you change shows a round arrow beside its name: press it to put the app's own value back (its tooltip says which).
+On the Organisations screen that is all Settings holds. Settings opens where you left it, at the section you last viewed. With an Organisation open, its own settings follow: the rates and limits every calculated line uses. Change one and every figure that uses it follows. A value you change shows a round arrow beside its name: press it to put the app's own value back (its tooltip says which).
 
 - **Financial plan**: the plan's start (worked out from the Opening Date) and its length.
 - **Business stages**: the Opening Date as recorded, and how long each stage lasts: Planning, Launching, Managing, Growing.

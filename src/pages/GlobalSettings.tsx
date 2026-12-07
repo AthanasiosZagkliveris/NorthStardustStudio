@@ -10,6 +10,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import AppFooter from "../components/shell/AppFooter";
 import BackButton from "../components/controls/BackButton.tsx";
 import SettingsPreferences from "../components/menu/SettingsPreferences.tsx";
+import { railId } from "../components/interview/rails/railItems.ts";
+import { settingAnchor } from "../components/menu/settingsIndex.ts";
+import { RAIL_TOP_CLEARANCE, scrollToRailSection } from "../components/interview/rails/useActiveRailSection.ts";
 import AppHeader from "../components/shell/AppHeader";
 import { limitedNumberText, NUMBER_LIMITS, numberInputMode, type NumberLimit } from "../components/interview/fields/numberInput";
 import {
@@ -78,6 +81,11 @@ const SETTINGS_DETAILS = [
     "Then the open Organisation's rates and limits. Change one and every line that uses it follows."
 ];
 const PREFERENCES_DETAILS = "Your own choices, kept on this device for every Organisation.";
+
+/** The Settings' sections in the page's order, each found by its `data-rail` id (Research 22, S5). */
+const SETTINGS_SECTIONS = ["Preferences", "Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Pay & tax", "Assets", "Reserve"];
+/** The section last viewed, kept on this device so Settings reopens there (Research 22, S5; Apple: "Restore the most recently viewed pane"). */
+const LAST_SECTION_KEY = "northstardust-settings-section";
 
 /**
  * SETTINGS: with an Organisation open, the Preferences and the Organisation's settings; opened from the Organisations screen, or with none, the Preferences alone
@@ -179,13 +187,46 @@ function OrganisationSettings() {
             return;
         }
         const timer = window.setTimeout(() => {
-            const target = document.querySelector<HTMLElement>('[data-anchor="' + CSS.escape(landOn) + '"]');
+            const target = document.querySelector<HTMLElement>('[data-anchor="' + CSS.escape(landOn) + '"], [data-rail="' + CSS.escape(landOn) + '"]');
             if (target) {
                 land(target);
+                // (A setting found by Search: its box takes the focus, ready to change; Research 22, S6.)
+                if (target.dataset.anchor?.startsWith("setting-")) {
+                    target.querySelector<HTMLElement>(".settings-control input, .settings-control button, .settings-control textarea")?.focus({ preventScroll: true });
+                }
             }
         }, 120);
         return () => window.clearTimeout(timer);
     }, [landOn]);
+    // SETTINGS REOPENS WHERE IT WAS LEFT (Research 22, S5; Apple: "Restore the most recently viewed pane"): the section at the top of the window is kept on this
+    // device as the page scrolls, and the page opens at it next time, unless a link names a part of it.
+    const sectionIds = useMemo(() => SETTINGS_SECTIONS.map(title => railId(title)), []);
+    useEffect(() => {
+        let frame = 0;
+        const keep = () => {
+            window.cancelAnimationFrame(frame);
+            frame = window.requestAnimationFrame(() => {
+                const atTop = sectionIds
+                    .map(id => document.querySelector<HTMLElement>('[data-rail="' + id + '"]'))
+                    .filter((element): element is HTMLElement => element !== null && element.getBoundingClientRect().top <= RAIL_TOP_CLEARANCE + 48)
+                    .pop();
+                localStorage.setItem(LAST_SECTION_KEY, atTop?.dataset.rail ?? sectionIds[0]);
+            });
+        };
+        window.addEventListener("scroll", keep, { passive: true });
+        return () => { window.removeEventListener("scroll", keep); window.cancelAnimationFrame(frame); };
+    }, [sectionIds]);
+    useEffect(() => {
+        const last = localStorage.getItem(LAST_SECTION_KEY);
+        if (landOn || !last || last === sectionIds[0]) {
+            return;
+        }
+        const timer = window.setTimeout(() => scrollToRailSection(last), 120);
+        return () => window.clearTimeout(timer);
+        // (Once, as the page opens.)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     const back = useMemo(() => () => {
         if (from && from.pathname !== "/settings") {
             navigate(from.pathname, { state: from.state });
@@ -291,7 +332,7 @@ function OrganisationSettings() {
     /** One labelled number box; what it means is in the "i" beside its label. (ITS UNIT IN ITS LABEL, as the Channel Fee Table's columns name theirs -- "Commission (%)" --: owner, 2026-11-30 16:18 UTC+2, round 14, "Be consistent how will present the information (symbols, %, time period, months, etc.)".) */
     function figureField(label: string, hint: string, value: string, onNext: (next: string) => void, limits: NumberLimit, unit = "", note?: React.ReactNode) {
         return (
-            <div className="settings-field" data-band={band()}>
+            <div className="settings-field" data-band={band()} data-anchor={settingAnchor(label)}>
                 <span className="field-label settings-label">
                     <LabelWords text={unit ? label + " (" + unit + ")" : label}>
                         {hint && <InfoNote label={label} points={[hint]} />}
@@ -382,13 +423,13 @@ function OrganisationSettings() {
                 </h1>
 
                 {/* THE PREFERENCES FIRST (Research 22, S1): the person's own, then the Organisation's settings. */}
-                <section className="settings-section" aria-label="Preferences">
+                <section className="settings-section" aria-label="Preferences" data-rail={railId("Preferences")}>
                     {sectionTitle("Preferences", PREFERENCES_DETAILS)}
                     <SettingsPreferences />
                 </section>
 
                 {plan && (
-                    <section className="settings-section" aria-label="Financial plan">
+                    <section className="settings-section" aria-label="Financial plan" data-rail={railId("Financial plan")}>
                         {sectionTitle("Financial plan")}
                         <FinancialPlanSettings
                             value={plan}
@@ -400,7 +441,7 @@ function OrganisationSettings() {
                 )}
 
                 {/* THE BUSINESS STAGES (owner, 2026-10-24): the stage is the Opening Date's; how long each lasts is set here, as the Assets' useful lives are. What else there is to say stands in the "i" beside the title. */}
-                <section className="settings-section" aria-label="Business stages">
+                <section className="settings-section" aria-label="Business stages" data-rail={railId("Business stages")}>
                     {restartBands()}
                     <h2 className="review-group-title">
                         Business stages
@@ -482,7 +523,7 @@ function OrganisationSettings() {
                 {/* (THE ORDER OF THE WORK (owner, 2026-12-01 14:31 UTC+2: "Check the sequence, does it follow a logical or activity order?"): the plan and its stages, then
                     what the channels take (page 1, Foundation & Engagement), then what the people and the assets cost (page 2, Infrastructure & Capability), then the
                     reserve the Funding holds (page 3, Financials).) */}
-                <section className="settings-section" aria-label="Channel Fee Table" data-anchor="channel-fees">
+                <section className="settings-section" aria-label="Channel Fee Table" data-rail={railId("Channel Fee Table")} data-anchor="channel-fees">
                     {sectionTitle("Channel Fee Table", "What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, for the providers and marketplaces your subchannels and expense cards name, and the rows you add. Edit a rate once here.")}
                     <div className="settings-table-wrap">
                         <table className="settings-table settings-fee-table" aria-label="Channel Fee Table">
@@ -545,20 +586,20 @@ function OrganisationSettings() {
                     </div>
                 </section>
 
-                <section className="settings-section" aria-label="Rates">
+                <section className="settings-section" aria-label="Rates" data-rail={railId("Royalties & commissions")}>
                     {sectionTitle("Royalties & commissions")}
                     {figureField("Royalty on sales", "The default rate; a card may set its own for its contract.", settings.royaltyRate, (next) => change({ royaltyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Affiliate network or influencer commission", "The default rate.", settings.affiliateRate, (next) => change({ affiliateRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Sales agent or B2B broker commission", "The default rate.", settings.agentRate, (next) => change({ agentRate: next }), NUMBER_LIMITS.percent, "%")}
                 </section>
 
-                <section className="settings-section" aria-label="Pay & tax">
+                <section className="settings-section" aria-label="Pay & tax" data-rail={railId("Pay & tax")}>
                     {sectionTitle("Pay & tax")}
                     {figureField("Employer on-cost coefficient", "Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp" : ""), settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField(labelWithCurrency("Insurance per employee", orgCurrency), "An amount a month, for key-person and health cover.", settings.insurancePerEmployee, (next) => change({ insurancePerEmployee: next }), NUMBER_LIMITS.money)}
                 </section>
 
-                <section className="settings-section" aria-label="Assets">
+                <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>
                     {sectionTitle("Assets")}
                     {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), "A purchase of one unit at or above it is CapEx; below it, OpEx.", settings.capitalisationLimit, (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.money) }), NUMBER_LIMITS.money)}
                     <div className="settings-table-wrap">
@@ -731,7 +772,7 @@ function OrganisationSettings() {
                     </div>
                 </section>
 
-                <section className="settings-section" aria-label="Reserve">
+                <section className="settings-section" aria-label="Reserve" data-rail={railId("Reserve")}>
                     {sectionTitle("Reserve")}
                     {figureField("Startup Contingency Fund", "A share of the Total Pre-operational Budget, usually 10 to 20%. It is held when operations start. Source: NYU Entrepreneurship, The Runway Equation (2025).", settings.startupContingencyRate, (next) => change({ startupContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
                     {figureField("Operational Contingency Fund", "A share of a month's OpEx, 3 to 5%, set aside each month after the launch until the target is reached. A cash set-aside, held as savings.", settings.operationalContingencyRate, (next) => change({ operationalContingencyRate: next }), NUMBER_LIMITS.percent, "%")}
