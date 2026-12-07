@@ -1674,3 +1674,49 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 }
 
 }
+
+/* THE FUNNEL ON THE MONTH'S ROW (owner, 2026-12-07 09:52 UTC+2: "The filter button could be placed at the same row with the month"): wherever the Calendar is
+   not an upright phone's (which holds it in the head, on the title's line), the month and its arrows stay centred and the funnel stands at the same row's right
+   end, on its middle; its card opens under the row, as wide as the Calendar (container units of the Calendar's own width). */
+@layer screen {
+
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .org-calendar-content-main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-content: start;
+            container-type: inline-size;
+        }
+
+        .org-calendar-content-main > * {
+            grid-column: 1 / -1;
+        }
+
+        .org-calendar-content-main > .org-calendar-month-nav {
+            grid-column: 2;
+            grid-row: 1;
+            margin-bottom: 0;
+        }
+
+        .org-calendar-content-main > .org-calendar-funnel {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
+            align-self: center;
+            margin: 0;
+        }
+
+        .org-calendar-content-main > .org-calendar-weekday-row {
+            margin-top: 10px;
+        }
+
+        .org-calendar-content-main .org-calendar-funnel-panel {
+            left: auto;
+            right: 0;
+            width: 100cqw;
+        }
+
+    }
+
+}
