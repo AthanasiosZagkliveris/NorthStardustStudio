@@ -481,13 +481,15 @@
 }
 
 
-.org-calendar-day-blank{
+/* (THE DAYS OF THE MONTHS AROUND (Research 21, C4): their numbers in the faint ink, no ground of their own, a lighter line, as every common calendar fades
+   them; pressing one goes to its month.) */
+.org-calendar-day-outside{
 
-    border:none;
+    border-color:transparent;
 
     background:transparent;
 
-    cursor:default;
+    color:var(--text-faint);
 
 }
 
@@ -561,6 +563,9 @@
 }
 
 .org-calendar-selected-title{
+
+    display:flex;
+    align-items:center;
 
     margin:0 0 8px;
 
@@ -1199,14 +1204,6 @@
 
 }
 
-.org-calendar-agenda-text{
-
-    flex:1 1 140px;
-
-    min-width:0;
-
-}
-
 /* The funnel's drop-down cells. */
 .org-calendar-funnel-field{
 
@@ -1223,7 +1220,7 @@
 
 
 
-/* A day's event: what the date is, the card's name as a link, and (on hovering) a button that adds a note. */
+/* A day's entry: what the date is, its time, its name as a link that opens it in the day (Research 21, C5). */
 .org-calendar-task{
 
     padding:6px 0 6px 10px;
@@ -1249,37 +1246,17 @@
 
 }
 
-.org-calendar-task-add{
+/* (TODAY at the right end of the chosen day's line: Research 21, C3.) */
+.org-calendar-today{
 
     margin-left:auto;
 
-    opacity:0;
-
 }
 
-.org-calendar-task:hover .org-calendar-task-add,
-.org-calendar-task:focus-within .org-calendar-task-add{
+/* An open card date's link to its page, over its Time and Note (Research 21, C5). */
+.org-calendar-task-page{
 
-    opacity:1;
-
-}
-
-/* (A screen with no pointer to hover with -- a phone, a tablet -- shows the date's Add Note at rest: shown only under the pointer, a finger never found it.) */
-@media (hover: none){
-
-    .org-calendar-task-add{
-
-        opacity:1;
-
-    }
-
-}
-
-.org-calendar-expand{
-
-    margin-left:12px;
-
-    font-weight:400;
+    align-self:flex-start;
 
 }
 

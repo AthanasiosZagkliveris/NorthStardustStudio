@@ -1,7 +1,11 @@
 const DATE_FORMAT_KEY = "northstardust-date-format";
 const USER_NAME_KEY = "northstardust-user-name";
+const WEEK_START_KEY = "northstardust-week-start";
 
 export type DateFormat = "US" | "EU";
+
+/** The first day of a week in every month grid: Monday unless the person chose Sunday (UK and European practice, ISO 8601; Research 21, C1). */
+export type WeekStart = "monday" | "sunday";
 
 type Listener = () => void;
 
@@ -62,6 +66,21 @@ export const PreferencesService = {
         PreferencesService.setDateFormat(next);
 
         return next;
+
+    },
+
+    /** The first day of the week in the Calendar and the date popups (Research 21, C1). */
+    getWeekStart(): WeekStart {
+
+        return localStorage.getItem(WEEK_START_KEY) === "sunday" ? "sunday" : "monday";
+
+    },
+
+    setWeekStart(start: WeekStart): void {
+
+        localStorage.setItem(WEEK_START_KEY, start);
+
+        listeners.forEach(listener => listener());
 
     },
 
