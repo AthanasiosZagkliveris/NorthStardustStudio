@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,381 tests in 217 files (2,379 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,383 tests in 218 files (2,381 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -129,7 +129,13 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - closes on Escape, and the key goes no further: the page never takes it as Back (the Notes panel's own Escape, useEscapeCloses)
   - closes on a press outside it
 
-### src/components/controls/ (5 files, 26 tests)
+### src/components/controls/ (6 files, 28 tests)
+
+#### CardTitleRow.test.tsx (2)
+
+- **a card's title row places its x itself (owner, 2026-12-07)** (2)
+  - draws the x last, after every part of the title, and none without onRemove
+  - pushes the x to the right end of the line, on the title's middle (card-title-row.css)
 
 #### keys.test.tsx (5)
 

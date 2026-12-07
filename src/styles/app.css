@@ -16,6 +16,7 @@
 @import "./colors.css" layer(app);
 @import "./global.css" layer(app);
 @import "./remove-button.css" layer(app);
+@import "./card-title-row.css" layer(app);
 @import "./accent-button.css" layer(app);
 @import "./text-links.css" layer(app);
 @import "./cell-focus.css" layer(app);

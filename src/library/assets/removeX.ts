@@ -20,7 +20,7 @@ export const removeX: AssetContract = {
     states: ["rest", "hover", "focus", "disabled"],
     variants: [
         { id: "cell", context: "row", note: "an x beside a row inside a card's cell (a performer, a milestone): .strategy-box-remove" },
-        { id: "card", context: "card", note: "a card's own delete: .strategy-box-remove.card-remove" }
+        { id: "card", context: "card", note: "a card's own delete, always at the card's top right on its title line, placed by CardHead (its actions) or CardTitleRow (the x last, at the line's right end), never by the card: .strategy-box-remove.card-remove / .card-title-remove" }
     ],
     tokens: ["--x-red", "--x-ground", "--bg-surface", "--text-danger", "--text-faint", "--line-card", "--radius-md", "--focus-ring-ink", "--line-primary"],
     geometry: {

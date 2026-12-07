@@ -1,0 +1,21 @@
+/* ==========================================================
+   THE TITLE ROW OF A CARD THAT IS REMOVED (CardTitleRow.tsx):
+   the title's parts, then the x, always at the right end of
+   the line, on the title's middle (owner, 2026-12-07 07:30
+   UTC+2: "The x button, should automatically get at the
+   top-right corner of the card"). A place says only its gaps.
+========================================================== */
+.card-title-row{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+
+}
+
+.card-title-row > .card-title-remove{
+
+    margin-left:auto;
+    align-self:center;
+
+}

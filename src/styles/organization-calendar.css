@@ -1283,14 +1283,6 @@
 
 }
 
-/* An open note's remove, at the right end of its title line (every card's x). */
-.org-calendar-note-remove{
-
-    margin-left:auto;
-    align-self:center;
-
-}
-
 /* The day's own "+ Add note", under what the day holds (as the Notes panel's). */
 .org-calendar-day-add{
 
