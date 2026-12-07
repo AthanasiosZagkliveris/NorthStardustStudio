@@ -7,8 +7,11 @@ import NavArrow from "../controls/NavArrow.tsx";
 import BackButton from "../controls/BackButton.tsx";
 import TextField from "../controls/TextField.tsx";
 import AddButton from "../controls/AddButton.tsx";
-import TickBox from "../controls/TickBox.tsx";
 import RemoveButton from "../controls/RemoveButton.tsx";
+import CardFrame from "../controls/CardFrame.tsx";
+import CardTitleRow from "../controls/CardTitleRow.tsx";
+import TickCell, { TimeTick } from "../controls/TickCell.tsx";
+import NameCell from "../interview/cards/NameCell.tsx";
 import { useNavigate } from "react-router-dom";
 
 import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
@@ -99,7 +102,12 @@ function hashQuery(box: HTMLTextAreaElement): { query: string; start: number } |
     return match ? { query: match[2], start: before.length - match[2].length - 1 } : null;
 }
 
-function NoteCard({ note, focused }: { note: Note; focused: boolean }) {
+/**
+ * ONE NOTE'S CARD, wherever a note is read or written: the Notes panel and a day of the Calendar (owner, 2026-12-07 11:26 UTC+2: "Use existed components
+ * (Notes)"). A CardFrame (its 12px room, its title band, its x at the top right): its name on the title line, then when it was recorded, its words, its links,
+ * "Link a field", and its Date and Time, each a tick with its label beside its cell (TickCell). `onClose` (a Calendar day): Escape folds it back to its line.
+ */
+export function NoteCard({ note, focused, onClose }: { note: Note; focused: boolean; onClose?: () => void }) {
 
     const navigate = useNavigate();
     const [suggestions, setSuggestions] = useState<Awaited<ReturnType<Places["findPlaces"]>> | null>(null);
@@ -195,7 +203,7 @@ function NoteCard({ note, focused }: { note: Note; focused: boolean }) {
     const organizationName = (id: string) => OrganizationService.getSummary(id)?.name ?? "another organisation";
 
     return (
-        <div
+        <CardFrame
             className={"notepad-note" + (focused ? " notepad-note-focus" : "")}
             ref={card}
             data-note-id={note.id}
@@ -203,6 +211,12 @@ function NoteCard({ note, focused }: { note: Note; focused: boolean }) {
             onMouseEnter={() => markFieldsHot(linkedKeys)}
             onMouseLeave={() => markFieldsHot([])}
             onFocus={() => markFieldsHot(linkedKeys)}
+            onKeyDown={onClose ? (event) => {
+                if (event.key === "Escape" && !event.defaultPrevented && !suggestions) {
+                    consumeKey(event);
+                    onClose();
+                }
+            } : undefined}
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
                     markFieldsHot([]);
@@ -215,19 +229,19 @@ function NoteCard({ note, focused }: { note: Note; focused: boolean }) {
             }}
         >
 
-            {/* Above the text, at the right: when the note was written (automatic, read-only), then the note's ×. At once, and the undo toast offers it back; an empty note just goes. */}
-            <div className="notepad-note-top">
-                {note.createdAt > 0 && <p className="notepad-note-recorded">{"Recorded " + noteMomentText(note.createdAt)}</p>}
-                <RemoveButton className="card-remove notepad-note-remove"
-                    aria-label="Delete note"
-                    onClick={() => {
-                        const removed = NotepadService.removeNote(note.id);
-                        if (removed && (removed.note.text.trim() !== "" || removed.note.links.length > 0)) {
-                            UndoService.offer("Note removed.", () => NotepadService.restoreNote(removed.note, removed.index));
-                        }
-                    }}
-                />
-            </div>
+            {/* The title line: the note's name, then its x, at once, and the undo toast offers it back; an empty note just goes. */}
+            <CardTitleRow className="notepad-note-title" removeLabel="Delete note" onRemove={() => {
+                const removed = NotepadService.removeNote(note.id);
+                if (removed && (removed.note.text.trim() !== "" || !!removed.note.name?.trim() || removed.note.links.length > 0)) {
+                    UndoService.offer("Note removed.", () => NotepadService.restoreNote(removed.note, removed.index));
+                }
+                onClose?.();
+            }}>
+                <NameCell value={note.name ?? ""} editing onChange={(next) => NotepadService.setName(note.id, next)} ariaLabel="Note name" placeholder="Name" empty="" />
+            </CardTitleRow>
+
+            {/* When the note was written: automatic, read-only. */}
+            {note.createdAt > 0 && <p className="notepad-note-recorded">{"Recorded " + noteMomentText(note.createdAt)}</p>}
 
             <NoteText note={note} onKey={onKey} textRef={(element) => { box.current = element; }} />
 
@@ -282,38 +296,28 @@ function NoteCard({ note, focused }: { note: Note; focused: boolean }) {
             )}
 
             <div className="notepad-note-actions">
-                <div className="notepad-note-actions-text">
-                {canPick
-                    ? (
-                        <TextLink
-                            type="button"
-                            className="notepad-text-button"
-                            aria-pressed={picking}
-                            onClick={() => NotepadService.pick(picking ? null : note.id)}
-                        >
-                            {picking ? "Picking: click a field or card" : "Link a field"}
-                        </TextLink>
-                    )
-                    : null}
-                {/* The Date: a tick; ticked, its label becomes the day to pick, and the note stands on that day of the Calendar. */}
-                <span className="notepad-date">
-                    <TickBox
-                        aria-label="Date"
-                        checked={!!note.date}
-                        onChange={(event) => {
-                            const now = new Date();
-                            const two = (n: number) => String(n).padStart(2, "0");
-                            NotepadService.setDate(note.id, event.target.checked ? now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()) : "");
-                        }}
-                    />
-                    {note.date
-                        ? <DateCellInput ariaLabel="Note date" value={note.date} onChange={(next) => NotepadService.setDate(note.id, next)} />
-                        : <span className="notepad-date-label">Date</span>}
-                </span>
-                </div>
+                {canPick && (
+                    <TextLink
+                        type="button"
+                        className="notepad-text-button"
+                        aria-pressed={picking}
+                        onClick={() => NotepadService.pick(picking ? null : note.id)}
+                    >
+                        {picking ? "Picking: click a field or card" : "Link a field"}
+                    </TextLink>
+                )}
+                {/* The Date: ticked, the day stands beside its label, and the note stands on that day of the Calendar; on a day, the Time too, optional. */}
+                <TickCell label="Date" className="notepad-date" on={!!note.date} onTick={(next) => {
+                    const now = new Date();
+                    const two = (n: number) => String(n).padStart(2, "0");
+                    NotepadService.setDate(note.id, next ? now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()) : "");
+                }}>
+                    <DateCellInput ariaLabel="Note date" value={note.date ?? ""} onChange={(next) => NotepadService.setDate(note.id, next)} />
+                </TickCell>
+                {note.date && <TimeTick ariaLabel="Note time" value={note.time ?? ""} onChange={(time) => NotepadService.setTime(note.id, time)} />}
             </div>
 
-        </div>
+        </CardFrame>
     );
 
 }

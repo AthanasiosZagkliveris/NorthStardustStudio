@@ -266,6 +266,29 @@ describe("a dated note", () => {
         void now;
     });
 
+    it("has a name on its title line, an optional Time once it has a day, and keeps its name, day and time after a reload (owner, 2026-12-07 11:26 UTC+2)", () => {
+        const organization = OrganizationService.create("Lumen");
+        OrganizationService.setSelected(organization.id);
+        const id = NotepadService.addNote(organization.id);
+        render(<MemoryRouter><NotepadPanel /></MemoryRouter>);
+        act(() => { NotepadService.open(); });
+        act(() => { fireEvent.change(screen.getByRole("textbox", { name: "Note name" }), { target: { value: "Call the printer" } }); });
+        expect(NotepadService.notes()[0].name).toBe("Call the printer");
+        // (No day, no Time; a day, then the Time's tick opens its cell.)
+        expect(screen.queryByRole("checkbox", { name: "Time" })).toBeNull();
+        act(() => { fireEvent.click(screen.getByRole("checkbox", { name: "Date" })); });
+        act(() => { fireEvent.click(screen.getByRole("checkbox", { name: "Time" })); });
+        act(() => { fireEvent.change(screen.getByLabelText("Note time"), { target: { value: "10:30" } }); });
+        expect(NotepadService.notes()[0].time).toBe("10:30");
+        // (Read again from the store, as after a reload: nothing is lost.)
+        NotepadService.use(LocalNotepadStore);
+        const again = NotepadService.notes().find(note => note.id === id)!;
+        expect([again.name, again.time, again.date !== undefined]).toEqual(["Call the printer", "10:30", true]);
+        // (Off its day, off its time.)
+        act(() => { NotepadService.setDate(id, ""); });
+        expect(NotepadService.notes()[0].time).toBeUndefined();
+    });
+
     it("writes a moment as the app writes dates and the hour", () => {
         expect(noteMomentText(new Date(2027, 2, 12, 14, 5)).endsWith(" 14:05")).toBe(true);
     });

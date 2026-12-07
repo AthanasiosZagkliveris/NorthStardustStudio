@@ -41,12 +41,16 @@ export interface Note {
      * to; "" for a note written with none open ("General").
      */
     organizationId: string;
+    /** The note's name, on its card's title line (owner, 2026-12-07 11:26 UTC+2: "Place a name field on the top of the card"); none while it is not typed. */
+    name?: string;
     text: string;
     links: NoteLink[];
     /** When it was written (ms since the epoch): the notepad lists newest first. */
     createdAt: number;
     /** The day the note is placed on in the Calendar (ISO "YYYY-MM-DD"); none while its Date is not ticked. */
     date?: string;
+    /** The time of day on that day ("HH:MM"), optional: a tick turns it on (owner, 2026-12-07 11:26 UTC+2: "The Time should be optional, place a check box"). */
+    time?: string;
 }
 
 interface NotepadDocument {
@@ -74,7 +78,10 @@ function asNotepad(value: unknown): NotepadDocument {
             organizationId: typeof note.organizationId === "string"
                 ? note.organizationId
                 : (Array.isArray(note.links) && typeof note.links[0]?.organizationId === "string" ? note.links[0].organizationId : ""),
+            ...(typeof note.name === "string" && note.name !== "" ? { name: note.name } : {}),
             text: typeof note.text === "string" ? note.text : "",
+            ...(typeof note.date === "string" && note.date !== "" ? { date: note.date } : {}),
+            ...(typeof note.time === "string" && note.time !== "" ? { time: note.time } : {}),
             createdAt: typeof note.createdAt === "number" ? note.createdAt : 0,
             links: Array.isArray(note.links)
                 ? note.links
@@ -137,9 +144,19 @@ interface NotepadView {
 
 let view: NotepadView = { open: false, focusNoteIds: [], pickingFor: null };
 
-/** An empty note: no text, no link and no date (owner, 2026-11-09: "empty notes should be removed"). */
+/** An empty note: no name, no text, no link and no date (owner, 2026-11-09: "empty notes should be removed"). */
 export function noteIsBlank(note: Note): boolean {
-    return note.text.trim() === "" && note.links.length === 0 && !note.date;
+    return !note.name?.trim() && note.text.trim() === "" && note.links.length === 0 && !note.date;
+}
+
+/** A note with nothing typed and nothing linked (its day aside): what the Calendar takes away when the note closes. */
+export function noteIsUnwritten(note: Note): boolean {
+    return !note.name?.trim() && note.text.trim() === "" && note.links.length === 0;
+}
+
+/** What a note is called: its name, else its first line of words. */
+export function noteTitle(note: Note): string {
+    return note.name?.trim() || (note.text.split("\n").map(line => line.trim()).find(line => line.length > 0) ?? "");
 }
 
 function read(): NotepadDocument {
@@ -213,12 +230,30 @@ export const NotepadService = {
         changeNote(noteId, note => ({ ...note, text }));
     },
 
+    setName(noteId: string, name: string): void {
+        changeNote(noteId, note => {
+            const { name: _old, ...rest } = note;
+            void _old;
+            return name ? { ...rest, name } : rest;
+        });
+    },
+
+    /** The note's time of day ("" takes it off). */
+    setTime(noteId: string, time: string): void {
+        changeNote(noteId, note => {
+            const { time: _old, ...rest } = note;
+            void _old;
+            return time ? { ...rest, time } : rest;
+        });
+    },
+
     /** Places the note on a day of the Calendar ("" takes it off). */
     setDate(noteId: string, date: string): void {
         changeNote(noteId, note => {
-            const { date: _old, ...rest } = note;
+            // (Off its day, a note has no time of day either.)
+            const { date: _old, time: _time, ...rest } = note;
             void _old;
-            return date ? { ...rest, date } : rest;
+            return date ? { ...rest, date, ...(_time ? { time: _time } : {}) } : rest;
         });
     },
 

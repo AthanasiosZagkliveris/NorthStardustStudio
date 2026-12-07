@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,388 tests in 218 files (2,386 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,389 tests in 218 files (2,387 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -39,7 +39,7 @@ Measured on 2026-11-22 with `npx vitest run --coverage` (`@vitest/coverage-v8`, 
 
 ### The six groups
 
-More than four tests in five check either the screens (1,002) or the business rules behind them (905).
+More than four tests in five check either the screens (1,003) or the business rules behind them (905).
 
 | Group | Tests | Files | Where | What it protects |
 | --- | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ More than four tests in five check either the screens (1,002) or the business ru
 
 ### What each group checks
 
-### Screens: 1,002 tests
+### Screens: 1,003 tests
 
 These draw a part of the app and use it as a founder would: open a tile, tick a box, add a card, fold a band. Each test checks one rule from the specifications or the layout rules.
 
@@ -60,7 +60,7 @@ These draw a part of the app and use it as a founder would: open a tile, tick a 
 - **Tiles and dialogs** (189, `tiles/`): Master Tiles, carousels, floating cards, and a walk that opens every link in both examples and a fresh Organisation.
 - **Fields** (57, `fields/`): tables, dropdowns, ratings, notes, date cells.
 - **Rails** (38, `rails/`) and **cards** (24, `cards/`): the side dots, the page arrows, card faces and their completeness.
-- **The rest of the frame** (91): the Menu, Notes, Calendar, header, shared controls and the Workbook's Financial Documents.
+- **The rest of the frame** (92): the Menu, Notes, Calendar, header, shared controls and the Workbook's Financial Documents.
 
 ### Business rules: 905 tests
 
@@ -118,7 +118,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 
 ## Screens: every test
 
-96 files, 1,002 tests. Each one draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would. The largest folders are the editors (one per page of the interview) and the tiles.
+96 files, 1,003 tests. Each one draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would. The largest folders are the editors (one per page of the interview) and the tiles.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1664,7 +1664,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 
 ### src/components/notepad/ (3 files, 24 tests): the Notes panel
 
-#### Notepad.test.tsx (19)
+#### Notepad.test.tsx (20)
 
 - **the notepad** (4)
   - belongs to the person, not to an Organisation: kept under its own key, newest first
@@ -1677,8 +1677,9 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - links a picked field without editing it, and outlines the field as in your notes
   - shows a noted field's notes on hover and focus, and marks them and the field each way while the Notepad is open
   - makes a link of what a picked element holds
-- **a dated note** (2)
+- **a dated note** (3)
   - shows when it was recorded, automatically, and its Date tick places it on a day of the Calendar
+  - has a name on its title line, an optional Time once it has a day, and keeps its name, day and time after a reload
   - writes a moment as the app writes dates and the hour
 - **notes by Organisation** (2)
   - belong to the Organisation they were written in; the open one's first, directly, with no heading (its name is the header's), the others folded with their counts, General last

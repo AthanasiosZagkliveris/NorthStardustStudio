@@ -462,18 +462,18 @@ The chosen day's date as its title, with the AddButton Today at the title's righ
 
 ### Calendar entry
 
-One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows Open page, Time and its own Note, a note its Time and words with its x at the title line's right end, placed by CardTitleRow. A 4px bar at its left in its colour.
+One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows Open page, its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.
 
-- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/organization-calendar.css` (also `src/styles/card-title-row.css`).
-- **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (Open page for a card date, Time, Note).
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/organization-calendar.css` (also `src/styles/card-title-row.css`, `src/styles/tick-cell.css`, `src/styles/notepad.css`).
+- **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (Open page, an optional Time, Notes) for a card date; the Notes' card for a note.
 - **States:** closed, open, hover, focus.
 - **Used in:** every entry of a chosen day; an entry pressed in a period's list opens here, in its day.
 - **Custom properties it reads:** `--capability-color`, `--line-rule`, `--card-padding`, `--space-field`.
 
 | Variant | Where | Note |
 |---|---|---|
-| card-date | .org-calendar-task | a date a card holds: Open page, its Time and its own Note |
-| note | .org-calendar-task .org-calendar-note-open | a dated note: its Time and words, and its x |
+| card-date | .org-calendar-task | a date a card holds: Open page, its optional Time and its own Notes |
+| note | .org-calendar-day-note .notepad-note | a dated note, open: the Notes' own card (name, words, links, Date, Time, x) |
 
 | Number | Value |
 |---|---|
@@ -519,5 +519,28 @@ The box every card stands in. It owns the card's room, 12px inside its edge on e
 
 **Accessibility.** Keyboard focus is shown by a ring or outline. Name: the card's name (its title row); the x: Remove <what>. Contrast it must hold:
 - the title's words against its band (card): at least 4.5:1.
+
+### Tick cell
+
+An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart; unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus; unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.
+
+- **Kind:** field part. **Code:** `src/components/controls/TickCell.tsx`. **Stylesheet:** `src/styles/tick-cell.css`.
+- **Parts:** tick; label; cell (while ticked: open; unticked: closed).
+- **States:** closed, open, hover, focus.
+- **Used in:** a note's Date and Time (Notes panel and a Calendar day); a Calendar card date's Time.
+- **Custom properties it reads:** `--gap-8`, `--font-body`, `--control-date`, `--card-cell-height`.
+
+| Variant | Where | Note |
+|---|---|---|
+| date | .notepad-note .notepad-date | a note's Date: ticked, today, the day to pick beside the label |
+| time | .tick-cell .tick-cell-time | a Time of day, optional: a note's once it has a day, a Calendar card date's |
+
+| Number | Value |
+|---|---|
+| gapPx | 8 |
+| tolerancePx | 1 |
+
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the tick: its label's words; the cell: its own name (Note date, Note time, Time of <entry>). Contrast it must hold:
+- the label against the card (panel): at least 4.5:1.
 
 <!-- /generated:assets -->

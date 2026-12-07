@@ -1,13 +1,14 @@
 import CardFrame from "../controls/CardFrame.tsx";
 import CardTitleRow from "../controls/CardTitleRow.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
+import { TimeTick } from "../controls/TickCell.tsx";
 import NotesField from "../interview/fields/NotesField.tsx";
 import type { CalendarTask } from "../../services/CalendarTaskService";
 
 /*
     THE CALENDAR'S ENTRY (Research 21 C9; library contract "Calendar entry", src/library/assets/calendarEntry.ts): ONE WAY TO OPEN AN ENTRY (Research 21, C5).
     Open, it is a card: a CardFrame (its 12px room, its title band, its x). Its title line is a CardTitleRow: its kind, its time (before its words, as a calendar's entry) and its name, a TextLink that opens and closes it in the day;
-    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: "Open page" for a card date, then Time and Note.
+    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: "Open page" for a card date, then its Time (optional, a tick) and its Notes. A note open in its day is the Notes' own card (NoteCard).
 */
 
 interface CalendarEntryProps {
@@ -49,13 +50,11 @@ export default function CalendarEntry({ task, time, open, onToggle, onRemove, on
 
                     {onOpenPage && <TextLink className="org-calendar-task-page" onClick={onOpenPage}>Open page</TextLink>}
 
-                    <label className="org-calendar-task-annotation-time">
-                        <span>Time</span>
-                        <input type="time" className="interview-input" value={time ?? ""} onChange={(event) => onTime(event.target.value)} />
-                    </label>
+                    {/* The time of day: optional, a tick with its label beside its cell (TickCell, as a note's). */}
+                    <TimeTick ariaLabel={"Time of " + (task.name ?? task.description)} value={time ?? ""} onChange={onTime} />
 
                     <label className="org-calendar-task-annotation-notes">
-                        <span>Note</span>
+                        <span>Notes</span>
                         <NotesField value={text} onChange={onText} />
                     </label>
 
