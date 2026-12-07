@@ -1246,6 +1246,36 @@
 
 }
 
+/* AN OPEN ENTRY IS A CARD (owner, 2026-12-07 09:45 UTC+2: "Does the calendar, and its cards, follow the style rules? Should not all the cards ... have
+   specific (12px, etc) margins?"; AI 9 s4 round 13, the title band; s8, the tint hierarchy): the card's room on every side (--card-padding, 12px), its title
+   line on a band of its own colour at a title's 24%, from side to side and from the card's top edge, its x 12px from the top and right edges (CardTitleRow),
+   the rule where the band meets the body, then its fields 12px apart. A closed entry stays a row of the day's list. */
+.org-calendar-task.org-calendar-task-open{
+
+    padding:0 var(--card-padding) var(--card-padding);
+
+}
+
+.org-calendar-task.org-calendar-task-open > .org-calendar-task-line{
+
+    align-items:center;
+
+    margin:0 calc(-1 * var(--card-padding));
+    padding:var(--card-padding);
+
+    background-color:color-mix(in srgb, var(--capability-color, var(--line-primary)) 24%, transparent);
+
+}
+
+.org-calendar-task.org-calendar-task-open > .org-calendar-task-annotation{
+
+    gap:var(--space-field);
+
+    margin:0 calc(-1 * var(--card-padding));
+    padding:var(--card-padding) var(--card-padding) 0;
+
+}
+
 /* (TODAY at the right end of the chosen day's line: Research 21, C3.) */
 .org-calendar-today{
 
@@ -1417,6 +1447,19 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
     display:flex;
     flex-direction:column;
     gap:var(--gap-6);
+
+}
+
+/* Each Organisation's colour beside its tick under Calendars, the colour of its dots and entries (Research 21 C7). */
+.org-calendar-funnel-swatch{
+
+    display:inline-block;
+    flex:none;
+    width:10px;
+    height:10px;
+    margin-right:var(--gap-6);
+    border-radius:50%;
+    vertical-align:middle;
 
 }
 
@@ -1629,5 +1672,51 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
     }
 
 }
+
+}
+
+/* THE FUNNEL ON THE MONTH'S ROW (owner, 2026-12-07 09:52 UTC+2: "The filter button could be placed at the same row with the month"): wherever the Calendar is
+   not an upright phone's (which holds it in the head, on the title's line), the month and its arrows stay centred and the funnel stands at the same row's right
+   end, on its middle; its card opens under the row, as wide as the Calendar (container units of the Calendar's own width). */
+@layer screen {
+
+    @media not ((max-width: 600px) and (orientation: portrait)) {
+
+        .org-calendar-content-main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-content: start;
+            container-type: inline-size;
+        }
+
+        .org-calendar-content-main > * {
+            grid-column: 1 / -1;
+        }
+
+        .org-calendar-content-main > .org-calendar-month-nav {
+            grid-column: 2;
+            grid-row: 1;
+            margin-bottom: 0;
+        }
+
+        .org-calendar-content-main > .org-calendar-funnel {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
+            align-self: center;
+            margin: 0;
+        }
+
+        .org-calendar-content-main > .org-calendar-weekday-row {
+            margin-top: 10px;
+        }
+
+        .org-calendar-content-main .org-calendar-funnel-panel {
+            left: auto;
+            right: 0;
+            width: 100cqw;
+        }
+
+    }
 
 }

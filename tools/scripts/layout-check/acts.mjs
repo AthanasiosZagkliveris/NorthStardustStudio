@@ -779,6 +779,119 @@ export async function phoneCalendar(page, ctx) {
     return found;
 }
 
+/** THE CALENDAR'S PARTS (Research 21 C9; the library contracts Calendar month, Calendar day list and Calendar entry): on the Landing page's Calendar, the month
+ *  is six weeks of seven days under seven weekday names with one day in the tab order; the chosen day's title holds Today at its right end once another day is
+ *  chosen, clear of the month's arrows, and "+ Add note" ends the day; a note made there opens with its x on its title line at the line's right end. */
+export const CALENDAR_PART_RULES = {
+    month: "the Calendar's month: six weeks of seven days under the weekday names, one day in the tab order",
+    day: "the Calendar's day: Today at the right end of its title, clear of the month's arrows, and \"+ Add note\" last",
+    entry: "the Calendar's entry: an open note is a card, its x on its title band 12px from its top and right edges, its fields 12px from its foot"
+};
+
+export async function calendarParts(page, ctx) {
+    const found = [];
+    await page.goto(ctx.base + "/");
+    await page.waitForTimeout(1000);
+    const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+        .then(() => page.waitForTimeout(300))
+        .then(() => page.getByRole("menuitem", { name: /^Calendar/ }).first().click({ timeout: 3000 }))
+        .then(() => true, () => false);
+    if (!opened) {
+        return [{ page: "Landing", rule: CALENDAR_PART_RULES.month, detail: "no Calendar in the Menu" }];
+    }
+    await page.waitForTimeout(900);
+    const where = "Landing › Calendar";
+    const month = await page.evaluate(() => {
+        const grids = [...document.querySelectorAll(".org-calendar-grid")].filter(node => node.getClientRects().length);
+        const names = grids.find(node => node.classList.contains("org-calendar-weekday-row"));
+        const days = grids.find(node => !node.classList.contains("org-calendar-weekday-row"));
+        const out = [];
+        if (!names || !days) {
+            return ["the month is not drawn"];
+        }
+        const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+        const cells = [...days.querySelectorAll(".org-calendar-day")].filter(shown);
+        const rows = new Set(cells.map(cell => Math.round(cell.getBoundingClientRect().top)));
+        const weekdays = [...names.querySelectorAll(".org-calendar-weekday")].filter(shown).length;
+        if (weekdays !== 7) {
+            out.push(weekdays + " weekday names");
+        }
+        if (cells.length !== 42 || rows.size !== 6) {
+            out.push(cells.length + " days in " + rows.size + " rows");
+        }
+        const stops = cells.filter(cell => cell.tabIndex === 0).length;
+        if (stops !== 1) {
+            out.push(stops + " days in the tab order");
+        }
+        return out;
+    });
+    found.push(...month.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.month, detail })));
+    // (Another day, so Today shows.)
+    await page.locator(".org-calendar-day:not(.org-calendar-day-outside):not([tabindex='0'])").first().click({ timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    const day = await page.evaluate(() => {
+        const shown = node => node && node.getClientRects().length;
+        const title = [...document.querySelectorAll(".org-calendar-selected .org-calendar-selected-title")].find(shown);
+        const today = title && title.querySelector(".org-calendar-today");
+        const out = [];
+        if (!title) {
+            return ["no title over the chosen day"];
+        }
+        if (!today) {
+            return ["no Today in the chosen day's title"];
+        }
+        const t = today.getBoundingClientRect();
+        const h = title.getBoundingClientRect();
+        if (Math.abs(h.right - t.right) > 1 || t.top < h.top - 1 || t.bottom > h.bottom + 1) {
+            out.push("Today stands " + Math.round(h.right - t.right) + "px from the title's right end");
+        }
+        for (const arrow of [...document.querySelectorAll(".org-calendar-month-arrow")].filter(shown)) {
+            const a = arrow.getBoundingClientRect();
+            if (a.left < t.right && a.right > t.left && a.top < t.bottom && a.bottom > t.top) {
+                out.push("Today covers a month arrow");
+            }
+        }
+        const list = title.parentElement;
+        const last = [...list.children].filter(shown).pop();
+        if (!last || !last.classList.contains("org-calendar-day-add")) {
+            out.push("\"+ Add note\" is not the day's last part");
+        }
+        return out;
+    });
+    found.push(...day.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.day, detail })));
+    const added = await page.locator(".org-calendar-day-add").first().click({ timeout: 3000 }).then(() => true, () => false);
+    await page.waitForTimeout(400);
+    const entry = !added ? ["no \"+ Add note\" to press"] : await page.evaluate(() => {
+        const open = document.querySelector(".org-calendar-note-open");
+        const row = open && open.closest(".org-calendar-task")?.querySelector(".card-x-row");
+        const x = row && row.querySelector(".card-title-remove");
+        if (!row || !x) {
+            return ["the note opened with no x on its title line"];
+        }
+        const card = open.closest(".org-calendar-task").getBoundingClientRect();
+        const b = x.getBoundingClientRect();
+        const last = [...open.children].pop().getBoundingClientRect();
+        const out = [];
+        if (Math.abs(card.right - b.right - 12) > 1 || Math.abs(b.top - card.top - 12) > 1) {
+            out.push("the x stands " + Math.round(b.top - card.top) + "px from the top and " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        }
+        if (Math.abs(card.bottom - last.bottom - 12) > 1) {
+            out.push("the fields end " + Math.round(card.bottom - last.bottom) + "px over the card's foot, not 12px");
+        }
+        if (getComputedStyle(row).backgroundColor === "rgba(0, 0, 0, 0)") {
+            out.push("the title line has no band");
+        }
+        if (b.top > open.getBoundingClientRect().top) {
+            out.push("the x stands under the note's fields");
+        }
+        return out;
+    });
+    found.push(...entry.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail })));
+    // (The empty note goes when the Calendar closes.)
+    await page.keyboard.press("Escape").catch(() => {});
+    return found;
+}
+
 /** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [

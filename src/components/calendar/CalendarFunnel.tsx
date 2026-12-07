@@ -23,7 +23,7 @@ export const CALENDAR_INCLUDES: readonly { id: string; label: string; nouns: rea
 ];
 
 /** A list of ticks headed by All, the default: while All is ticked, a tick on one shows that one alone; the last one taken away is All again (MultiPicker's rule). */
-function AllTicks<T extends string>({ label, options, selected, onChange }: { label: string; options: readonly { id: T; label: string }[]; selected: ReadonlySet<T>; onChange: (next: ReadonlySet<T>) => void }) {
+function AllTicks<T extends string>({ label, options, selected, onChange }: { label: string; options: readonly { id: T; label: string; color?: string }[]; selected: ReadonlySet<T>; onChange: (next: ReadonlySet<T>) => void }) {
     const all = options.every(option => selected.has(option.id));
     return (
         <div className="org-calendar-funnel-ticks" role="group" aria-label={label}>
@@ -41,7 +41,7 @@ function AllTicks<T extends string>({ label, options, selected, onChange }: { la
                         next.delete(option.id);
                     }
                     onChange(next.size === 0 ? new Set(options.map(entry => entry.id)) : next);
-                }}><span>{option.label}</span></TickField>
+                }}>{option.color && <span className="org-calendar-funnel-swatch" aria-hidden="true" style={{ backgroundColor: option.color }} />}<span>{option.label}</span></TickField>
             ))}
         </div>
     );
@@ -77,7 +77,7 @@ export default function CalendarFunnel({
     includes: ReadonlySet<string>;
     onIncludes: (next: ReadonlySet<string>) => void;
     /** The user's own Calendar (UserCalendar.ts): which calendars show, their notes and each Organisation's, in the place of the Organisation's "Include". */
-    calendars?: { options: readonly { id: string; label: string }[]; shown: ReadonlySet<string>; onChange: (next: ReadonlySet<string>) => void };
+    calendars?: { options: readonly { id: string; label: string; color?: string }[]; shown: ReadonlySet<string>; onChange: (next: ReadonlySet<string>) => void };
     dateFormat: DateFormat;
     onDateFormat: (next: DateFormat) => void;
 }) {

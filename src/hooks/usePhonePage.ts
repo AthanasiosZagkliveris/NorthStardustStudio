@@ -65,7 +65,7 @@ export function usePhonePage(): void {
         // the right, the previous one. On a layer with its own arrows -- a dialog's, a card's, the Workbook's and the Handbook's tabs -- its arrows, the topmost
         // layer's; on a page, the page's (owner, 2026-11-27 19:09 UTC+2, phone round 3, point 3: "drag a finger left/right/up/down to scroll or change pages,
         // wherever possible"). Up and down the page scrolls as it always does. A swipe that starts in a field, an open list, or anything that scrolls sideways
-        // itself (a wide table, the band's dots) is that thing's own.
+        // itself (a wide table, the band's dots) or swipes on its own (the Calendar's month, data-swipe-own) is that thing's own.
         // (Only where the finger is on what is wider than its scroller -- a table wider than the document -- not anywhere in a document that holds one.)
         const scrollsSideways = (from: Element | null) => {
             let widest = 0;
@@ -81,7 +81,7 @@ export function usePhonePage(): void {
         let start: { x: number; y: number } | null = null;
         const onStart = (event: TouchEvent) => {
             const target = event.target as Element | null;
-            const inside = target?.closest?.("input, textarea, select, [contenteditable], .popup-panel, [data-scroll-x]") || scrollsSideways(target);
+            const inside = target?.closest?.("input, textarea, select, [contenteditable], .popup-panel, [data-scroll-x], [data-swipe-own]") || scrollsSideways(target);
             start = !query.matches || event.touches.length !== 1 || inside ? null : { x: event.touches[0].clientX, y: event.touches[0].clientY };
         };
         const onEnd = (event: TouchEvent) => {

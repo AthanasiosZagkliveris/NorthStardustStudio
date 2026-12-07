@@ -406,4 +406,85 @@ A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 ove
 - the chosen round's fill against the band (rest): at least 3:1.
 - the numbers and the row's words against the band (rest): at least 4.5:1.
 
+### Calendar month
+
+The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded; one day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down; a sideways swipe changes the month.
+
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarMonth.tsx`. **Stylesheet:** `src/styles/organization-calendar.css`.
+- **Parts:** month line (NavArrow, the month and year, NavArrow); weekday names (seven, from the week's first day); days (DayButton, 42: the month's own and the faded days around it; today ringed, the chosen one filled; up to three dots and a "+N").
+- **States:** rest, hover, focus.
+- **Used in:** an Organisation's Calendar; Your Calendar on the Organisations screen.
+- **Custom properties it reads:** `--gap-4`, `--text-faint`, `--bg-primary`, `--bg-primary-selected`.
+
+| Variant | Where | Note |
+|---|---|---|
+| organisation | .org-calendar-panel | an Organisation's Calendar: its dots in each card date's Capability colour |
+| user | .org-calendar-panel (Your Calendar) | Your Calendar: each Organisation's dots in its own colour (organizationColor, Research 21 C7) |
+
+| Number | Value |
+|---|---|
+| weeks | 6 |
+| daysPerWeek | 7 |
+| dotSize | 6 |
+| dotsShown | 3 |
+| swipeMinPx | 60 |
+| swipeRatio | 2 |
+
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: each day in full: "Thursday 10 December 2026, today, 2 entries" (or "nothing on it"). Contrast it must hold:
+- a day's number against the panel (panel): at least 4.5:1.
+- a faded day's number against the panel (panel): at least 3:1.
+
+**WCAG 2.2 criteria it must meet:**
+- **2.1.1 Keyboard.** one tab stop, the chosen day; the WAI-ARIA date grid's keys move it
+- **2.5.1 Pointer Gestures.** the swipe has the month arrows beside it, single presses
+
+### Calendar day list
+
+The chosen day's date as its title, with the AddButton Today at the title's right end while another day or month is in view; then the day's entries (Calendar entry) in time order, or "Nothing on this date."; then "+ Add note" last.
+
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarDayList.tsx`. **Stylesheet:** `src/styles/organization-calendar.css`.
+- **Parts:** title (the date in the reader's format; Today at its right end); entries (Calendar entry, by time), or the empty line; "+ Add note" (AddButton), last.
+- **States:** rest, open.
+- **Used in:** an Organisation's Calendar; Your Calendar on the Organisations screen.
+- **Custom properties it reads:** `--gap-8`, `--text-subtle`.
+
+| Variant | Where | Note |
+|---|---|---|
+| day | .org-calendar-selected | under the month, on every Calendar |
+
+| Number | Value |
+|---|---|
+| todayRightGapPx | 0 |
+| tolerancePx | 1 |
+
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the buttons' own words: Today, + Add note. Contrast it must hold:
+- the title and the empty line against the panel (panel): at least 4.5:1.
+
+### Calendar entry
+
+One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows Open page, Time and its own Note, a note its Time and words with its x at the title line's right end, placed by CardTitleRow. A 4px bar at its left in its colour.
+
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/organization-calendar.css` (also `src/styles/card-title-row.css`).
+- **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (Open page for a card date, Time, Note).
+- **States:** closed, open, hover, focus.
+- **Used in:** every entry of a chosen day; an entry pressed in a period's list opens here, in its day.
+- **Custom properties it reads:** `--capability-color`, `--line-rule`, `--card-padding`, `--space-field`.
+
+| Variant | Where | Note |
+|---|---|---|
+| card-date | .org-calendar-task | a date a card holds: Open page, its Time and its own Note |
+| note | .org-calendar-task .org-calendar-note-open | a dated note: its Time and words, and its x |
+
+| Number | Value |
+|---|---|
+| barWidth | 4 |
+| padding | 12 |
+| titleBandPercent | 24 |
+| removeRightGapPx | 0 |
+| tolerancePx | 1 |
+
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the name, with aria-expanded; the x: Remove note. Contrast it must hold:
+- the name (a text link) against the panel (panel): at least 4.5:1.
+- the bar in its colour against the panel (panel): at least 3:1.
+
 <!-- /generated:assets -->
