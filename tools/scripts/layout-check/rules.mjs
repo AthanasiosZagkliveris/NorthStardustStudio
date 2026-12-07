@@ -51,6 +51,7 @@ const PHONE_RHYTHM = "AI 9 s4, \"One rhythm on a phone, checked (2026-12-02)\"";
 const SECTION_BAND = "AI 9 s4, \"One section band, one header on a phone (2026-12-03)\"";
 const TINTS = "AI 9 s8, \"Every tint has a reason\"";
 const LAPTOP_ROUND = "AI 9 s4, \"A Capability's Systems on a laptop\"; owner 2026-12-03 laptop round";
+const FRAME = "AI 9 s3, \"The card frame\"; owner 2026-12-07 (\"Should not all the cards ... have specific (12px, etc) margins?\")";
 const SIDEWAYS = "AI 9 s4, \"A phone in landscape\" (Records 2 s5.14)";
 
 export const RULES = [
@@ -59,6 +60,10 @@ export const RULES = [
     { id: "title-band-lookalike", rule: "nothing else in a layer is painted as a title band", doc: "AI 9 s8, the tint hierarchy's Title band", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
     { id: "tile-owner", rule: "every tile is drawn by Tile", doc: "AI 9 s6, the shared components (Tile, TileGrid, AddButton tile); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTileOwner },
     { id: "layer-no-side-scroll", rule: "a layer never scrolls sideways", doc: "AI 9 s4, the phone (nothing reaches past the screen's side); owner 2026-12-06, the Theme card slid sideways", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLayerSideScroll },
+    { id: "card-frame-owner", rule: "every card is drawn in CardFrame", doc: FRAME, sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCardFrame },
+    { id: "card-frame-room", rule: "a card's content stands 12px inside its frame", doc: FRAME, sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCardFrame },
+    { id: "card-frame-x", rule: "a card's x stands at its top right, 12px in", doc: FRAME, sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCardFrame },
+    { id: "card-frame-band", rule: "a card's title band runs from side to side", doc: FRAME, sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCardFrame },
     { id: "row-x-column", rule: "a row's + and x stand in the card's x column", doc: "AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureRowXColumn },
     { id: "tick-box-owner", rule: "every tick box is drawn by TickBox", doc: "AI 9 s6, the shared components (TickBox); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTickBoxOwner },
     { id: "cell-owner", rule: "every box to type in is drawn by its cell component", doc: "AI 9 s6, the shared components (TextField, TextBox, NumberCell, DateCellInput); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCellOwner },

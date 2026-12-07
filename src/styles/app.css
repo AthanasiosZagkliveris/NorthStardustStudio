@@ -17,6 +17,8 @@
 @import "./global.css" layer(app);
 @import "./remove-button.css" layer(app);
 @import "./card-title-row.css" layer(app);
+@import "./card-frame.css" layer(app); /* every card's room, title band and x (2026-12-07) */
+@import "./tick-cell.css" layer(app); /* an optional cell on one row: tick, label, cell (2026-12-07) */
 @import "./accent-button.css" layer(app);
 @import "./text-links.css" layer(app);
 @import "./cell-focus.css" layer(app);

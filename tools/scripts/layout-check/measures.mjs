@@ -1885,3 +1885,110 @@ function measureRowXColumn() {
     return found;
 }
 
+
+/**
+ * EVERY CARD IN ITS FRAME (owner, 2026-12-07 09:45 UTC+2: "Should not all the cards, automatically (as part of the design/modular system) have specific
+ * (12px, etc) margins?"; AI 9 s3, "The card frame"; library contract "Card frame", src/library/assets/cardFrame.ts): on the top layer, every card title
+ * (`data-part="card-title"`: CardHead, CardTitleRow) stands in a CardFrame (`data-card-frame`), and the frame holds it to one geometry:
+ *   - its room: nothing the card shows (words, cells, buttons, symbols) stands in the frame's 12px (--card-padding) at its left or its right;
+ *   - its x: the card's own x stands on its title's line, its right edge 12px in from the frame's right edge;
+ *   - its title band: the title's band runs from the frame's left edge to its right edge.
+ * A card inside another card is measured as its own frame; a row's own x is row-x-column's.
+ */
+export function measureCardFrame(root) {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    // (`root`: a place that is not a layer, as the Calendar's chosen day, measured by its own act.)
+    const layer = typeof root === "string" ? document.querySelector(root) : [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const transparent = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour) || /\/\s*0\)$/.test(colour);
+    const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 2).join(".");
+    const words = node => (node.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30);
+    const ROOM = parseFloat(getComputedStyle(layer).getPropertyValue("--card-padding")) || 12;
+    const found = [];
+    const seen = new Set();
+    for (const title of [...layer.querySelectorAll('[data-part~="card-title"]')].filter(shown)) {
+        const card = title.closest("[data-card-frame]");
+        if (!card || !layer.contains(card)) {
+            found.push({ rule: "every card is drawn in CardFrame", detail: name(title) + " \"" + words(title) + "\"" });
+            continue;
+        }
+        if (seen.has(card)) {
+            continue;
+        }
+        seen.add(card);
+        // (A frame drawn with no edge -- a lone founder's card, the Founders dialog's whole content, "no frame around them" -- is the layer's body: its room is
+        // the layer's, measured from the layer's edge.)
+        const own_ = getComputedStyle(card);
+        const drawn = ["Top", "Right", "Bottom", "Left"].some(side => parseFloat(own_["border" + side + "Width"]) > 0 && !transparent(own_["border" + side + "Color"])) || own_.boxShadow !== "none";
+        const edge = drawn ? card : layer;
+        const style = getComputedStyle(edge);
+        const box = edge.getBoundingClientRect();
+        const left = box.left + parseFloat(style.borderLeftWidth);
+        const right = box.right - parseFloat(style.borderRightWidth);
+        const own = node => node.closest("[data-card-frame]") === card;
+        const label = "\"" + words(title) + "\"";
+        // (The room: every word, cell, button and symbol of this card, not of a card inside it, 12px clear of the frame's sides.)
+        let worst = null;
+        const note = (node, rect, what) => {
+            const off = Math.min(rect.left - left, right - rect.right);
+            if (off < ROOM - 1 && (!worst || off < worst.off)) {
+                worst = { off: Math.round(off), what };
+            }
+        };
+        const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            const host = text.parentElement;
+            if (!host || !text.textContent.trim() || !own(host) || !shown(host) || host.closest("button, select, input, textarea, svg, .sr-only, [aria-hidden=true]")) {
+                continue;
+            }
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            for (const rect of range.getClientRects()) {
+                if (rect.width > 0) {
+                    note(host, rect, "\"" + text.textContent.trim().slice(0, 20) + "\"");
+                }
+            }
+        }
+        // (A button drawn as a symbol is its symbol: its press area may reach into the room unseen, as a fold arrow's does.)
+        for (const node of card.querySelectorAll("button, select, input:not([type=hidden]), textarea, svg, img")) {
+            if (!own(node) || !shown(node) || node.matches("button") && node.querySelector("svg") || node.parentElement?.closest("svg")) {
+                continue;
+            }
+            note(node, node.getBoundingClientRect(), name(node) + (node.getAttribute("aria-label") ? " " + node.getAttribute("aria-label") : ""));
+        }
+        if (worst) {
+            found.push({ rule: "a card's content stands 12px inside its frame", detail: label + ": " + worst.what + " " + worst.off + "px from the frame's side" });
+        }
+        // (Its x: the remove in its title part, on the title's line, 12px from the frame's right.)
+        const x = [...title.querySelectorAll(".strategy-box-remove")].find(node => shown(node) && own(node));
+        if (x) {
+            const r = x.getBoundingClientRect();
+            const t = title.getBoundingClientRect();
+            const gap = Math.round(right - r.right);
+            if (Math.abs(gap - ROOM) > 1) {
+                found.push({ rule: "a card's x stands at its top right, 12px in", detail: label + ": x " + gap + "px from the frame's right" });
+            }
+            if (r.top < t.top - 1 || r.bottom > t.bottom + 1) {
+                found.push({ rule: "a card's x stands at its top right, 12px in", detail: label + ": x off its title's line" });
+            }
+        }
+        // (Its title band: the title part, or the head it stands in inside the frame, painted from side to side.)
+        let band = null;
+        for (let node = title; node && node !== card; node = node.parentElement) {
+            if (!transparent(getComputedStyle(node).backgroundColor)) {
+                band = node;
+                break;
+            }
+        }
+        if (band) {
+            const b = band.getBoundingClientRect();
+            const short = Math.round(Math.max(b.left - left, right - b.right));
+            if (short > 1) {
+                found.push({ rule: "a card's title band runs from side to side", detail: label + ": " + name(band) + " " + short + "px short of the frame's side" });
+            }
+        }
+    }
+    return found;
+}
