@@ -1113,6 +1113,29 @@ function measureHeaderTitle() {
     return found;
 }
 
+/** A page title's "i" after its words (AI 9 s4, "One section band, one header on a phone (2026-12-03)"): on a phone, upright or held sideways, where the title shows the
+ *  page's name, the "i" stands after the name, 6px from its words, on their middle -- never before it (sideways it stood before the name, touching it). */
+function measureHeaderNote() {
+    const found = [];
+    const rule = "a page title's \"i\" stands after its words, 6px from them";
+    const title = document.querySelector(".interview-header h1 > .interview-header-page-title");
+    const note = document.querySelector(".interview-header h1 > .info-note");
+    if (!title || !note || !title.getClientRects().length || !note.getClientRects().length) {
+        return found;
+    }
+    const words = document.createRange();
+    words.selectNodeContents(title);
+    const text = words.getBoundingClientRect();
+    const end = Math.min(text.right, title.getBoundingClientRect().right);
+    const box = note.querySelector(".info-note-button")?.getBoundingClientRect() ?? note.getBoundingClientRect();
+    const gap = Math.round(box.left - end);
+    const off = Math.round((box.top + box.bottom) / 2 - (text.top + text.bottom) / 2);
+    if (gap < 4 || gap > 8 || Math.abs(off) > 2) {
+        found.push({ rule, detail: "the \"i\" " + gap + "px after the words, " + off + "px off their middle" });
+    }
+    return found;
+}
+
 /** A rail too long for the window (AI 9 s4): where the chapters stand side by side, a rail whose bullets would reach within 12px of the footer's band lies across
  *  the band (data-across), its bullets in a row by the band's middle (the Pages rail ending 6px before it, the Sections rail starting 6px after it); a rail that
  *  stands keeps clear of the band. */
@@ -1857,7 +1880,7 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureHeaderNote, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

@@ -83,7 +83,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Cards and tiles on a phone (round 23) | `phone-layer-title-h2` |  |
 | s4 | Cards on a phone (round 24) | `first-band-on-title` |  |
 | s4 | One rhythm on a phone, checked (2026-12-02) | `band-content-top`, `band-content-foot`, `bands-meet`, `section-band-gap`, `section-band-double`, `title-after-back`, `layer-end`, `section-band-height`, `section-band-no-line`, `fold-arrow-line`, `list-stays-open`, `back-after-resize`, `tapped-back`, `tile-lists-edge` |  |
-| s4 | One section band, one header on a phone (2026-12-03) | `line-1px`, `double-4px`, `section-band-48`, `section-bands-one-look` |  |
+| s4 | One section band, one header on a phone (2026-12-03) | `line-1px`, `double-4px`, `section-band-48`, `section-bands-one-look`, `header-note-after-title` |  |
 | s4 | Larger symbols where a tile has the room | `resource-symbols` |  |
 | s4 | A System's symbol on a laptop's grown tiles | `system-symbol` |  |
 | s4 | One rule for a screen's tiles | `one-tile-rule`, `one-tile-rule-layer` |  |

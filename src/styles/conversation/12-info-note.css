@@ -741,6 +741,29 @@
     }
 
     }
+
+    /* (A PHONE HELD SIDEWAYS, ITS TITLE IN THE HEADER (owner, 2026-12-03: the "i" sits after its title; layout rules section 4, "A phone in landscape"): the title's
+       line is a row there too, as upright, so the "i" stands after the page's name, its gap beside it, and never before the name touching it. layout check,
+       "header-note-after-title".) */
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .interview-header h1:has(> .interview-header-page-title) {
+
+        display:flex;
+        align-items:center;
+        column-gap:var(--interview-title-gap);
+
+    }
+
+        .interview-header h1:has(> .interview-header-page-title) > .interview-header-page-title {
+
+        min-width:0;
+        overflow:hidden;
+        text-overflow:ellipsis;
+
+    }
+
+    }
 }
 
 @layer screen {
