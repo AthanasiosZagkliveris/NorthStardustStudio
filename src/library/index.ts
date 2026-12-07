@@ -13,7 +13,8 @@ import { ratingScale } from "./assets/ratingScale.ts";
 import { calendarMonth } from "./assets/calendarMonth.ts";
 import { calendarDayList } from "./assets/calendarDayList.ts";
 import { calendarEntry } from "./assets/calendarEntry.ts";
+import { tickCell } from "./assets/tickCell.ts";
 import { cardFrame } from "./assets/cardFrame.ts";
 
 /** Every asset of the library that has a contract. */
-export const assets: readonly AssetContract[] = [labelArrow, plusBox, infoNote, removeX, cellRemoveX, rails, backButton, foldArrow, dropdown, floatingCard, ratingScale, calendarMonth, calendarDayList, calendarEntry, cardFrame];
+export const assets: readonly AssetContract[] = [labelArrow, plusBox, infoNote, removeX, cellRemoveX, rails, backButton, foldArrow, dropdown, floatingCard, ratingScale, calendarMonth, calendarDayList, calendarEntry, cardFrame, tickCell];

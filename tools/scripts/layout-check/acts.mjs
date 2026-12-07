@@ -862,18 +862,24 @@ export async function calendarParts(page, ctx) {
     const added = await page.locator(".org-calendar-day-add").first().click({ timeout: 3000 }).then(() => true, () => false);
     await page.waitForTimeout(400);
     const entry = !added ? ["no \"+ Add note\" to press"] : await page.evaluate(() => {
-        const open = document.querySelector(".org-calendar-note-open");
-        const row = open && open.closest(".org-calendar-task")?.querySelector(".card-x-row");
+        // (A note open in its day is the Notes' own card, NoteCard: its title line first, its x on it, its fields under it.)
+        const open = document.querySelector(".org-calendar-day-note .notepad-note");
+        const row = open && open.querySelector(":scope > .card-x-row");
         const x = row && row.querySelector(".card-title-remove");
         if (!row || !x) {
             return ["the note opened with no x on its title line"];
         }
-        const card = open.closest(".org-calendar-task").getBoundingClientRect();
+        const card = open.getBoundingClientRect();
         const b = x.getBoundingClientRect();
         const last = [...open.children].pop().getBoundingClientRect();
         const out = [];
-        if (Math.abs(card.right - b.right - 12) > 1 || Math.abs(b.top - card.top - 12) > 1) {
-            out.push("the x stands " + Math.round(b.top - card.top) + "px from the top and " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        // (Its x: 12px from the right edge, on its title line -- centred on the name cell, as every card's x on a title row with a name cell; AI 9 s3.)
+        const line = row.getBoundingClientRect();
+        if (Math.abs(card.right - b.right - 12) > 1) {
+            out.push("the x stands " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        }
+        if (b.top < line.top + 12 - 1 || b.bottom > line.bottom - 12 + 1) {
+            out.push("the x stands off its title line (" + Math.round(b.top - line.top) + "px under the band's top, " + Math.round(line.bottom - b.bottom) + "px over its foot)");
         }
         if (Math.abs(card.bottom - last.bottom - 12) > 1) {
             out.push("the fields end " + Math.round(card.bottom - last.bottom) + "px over the card's foot, not 12px");
@@ -881,7 +887,8 @@ export async function calendarParts(page, ctx) {
         if (getComputedStyle(row).backgroundColor === "rgba(0, 0, 0, 0)") {
             out.push("the title line has no band");
         }
-        if (b.top > open.getBoundingClientRect().top) {
+        const fields = row.nextElementSibling;
+        if (fields && b.top > fields.getBoundingClientRect().top) {
             out.push("the x stands under the note's fields");
         }
         return out;

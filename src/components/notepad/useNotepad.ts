@@ -8,7 +8,7 @@ import { NotepadService } from "../../services/NotepadService";
 export function useNotepad() {
     const version = useSyncExternalStore(
         NotepadService.subscribe,
-        () => NotepadService.notes().length + ":" + JSON.stringify(NotepadService.view()) + ":" + NotepadService.notes().map(note => note.text.length + "/" + note.links.length + "/" + (note.date ?? "")).join(",")
+        () => NotepadService.notes().length + ":" + JSON.stringify(NotepadService.view()) + ":" + NotepadService.notes().map(note => note.text.length + "/" + note.links.length + "/" + (note.date ?? "") + "/" + (note.time ?? "") + "/" + (note.name ?? "")).join(",")
     );
     void version;
     return { notes: NotepadService.notes(), view: NotepadService.view() };

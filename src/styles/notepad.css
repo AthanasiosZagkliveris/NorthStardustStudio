@@ -11,7 +11,7 @@
 ========================================================== */
 
 :root {
-    --notepad-width: 360px;
+    --notepad-width: 460px; /* as wide as the Calendar's side panel (owner, 2026-12-07 11:26 UTC+2: "Make the Notes side panel, same width to the calendar's") */
 }
 
 /* ---------- The panel ---------- */
@@ -175,12 +175,43 @@
     flex-direction: column;
     gap: var(--gap-8);
 
-    padding: 10px;
+    /* (Its room, 12px, is the card frame's: CardFrame, card-frame.css.) */
 
     border: 1px solid var(--box-border);
     border-radius: var(--radius-lg);
 
     background: var(--bg-panel);
+
+}
+
+/* THE x HAS A COLUMN OF ITS OWN (owner, 2026-12-07 11:54 UTC+2, the name cell's width on the Notes card): as on every card, its cells end where the x's column
+   begins (the x, 32px, and its 12px gap: --card-x-column), so the name, the note's words and its links end at one edge. */
+.notepad-note{
+
+    --card-x-column: 44px;
+
+}
+
+.notepad-note > :not(.card-x-row){
+
+    box-sizing: border-box;
+    max-width: calc(100% - var(--card-x-column));
+
+}
+
+/* The note's name fills its title line; its x stays at the line's right end (CardTitleRow). */
+.notepad-note-title > .card-name-input{
+
+    flex: 1 1 0;
+    min-width: 0;
+
+}
+
+.notepad-note-title{
+
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--gap-12);
 
 }
 
@@ -204,19 +235,11 @@
 
 .notepad-note-actions {
 
+    /* "Link a field", then the Date and the Time, each on its own row: its tick, its label beside it, its cell beside the label (TickCell). */
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--gap-8);
-
-}
-
-/* The two text buttons of a note (Link a field, Add Date) side by side, the note's × at the far end. */
-.notepad-note-actions-text {
-
-    display: flex;
-    align-items: center;
-    gap: var(--gap-12);
 
 }
 
@@ -451,34 +474,9 @@ html.notepad-picking [data-pick-hover] {
 
 /* A chip's own ×: only its glyph turns bold. */
 
-/* A note's Date: a tick; ticked, its label is the day to pick. */
-.notepad-date{
-
-    display:inline-flex;
-    align-items:center;
-
-    gap:var(--gap-8);
-
-}
-
-.notepad-date-label{
-
-    /* (A tick's words are a value: the body size, as every tick's; owner, 2026-11-10.) */
-    font-size:var(--font-body);
-
-}
 
 /* The note's day is the one date cell (the calendar button inside it), at the width of its row. */
 
-/* ABOVE THE TEXT, AT THE RIGHT: when the note was recorded, and the note's ×. */
-.notepad-note-top {
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--gap-8);
-
-}
 
 /* The fold arrow that slides the notes away is as large as the page's other fold arrows. */
 
@@ -572,21 +570,6 @@ html.notepad-picking [data-pick-hover] {
 
 }
 
-.notepad-note-actions-text {
-
-    flex-wrap: wrap;
-    min-width: 0;
-    max-width: 100%;
-
-}
-
-.notepad-date {
-
-    max-width: 100%;
-    flex-wrap: wrap;
-
-}
-
 .notepad-head > .notepad-title {
 
     grid-column: 2;
@@ -658,7 +641,10 @@ html.notepad-picking [data-pick-hover] {
         .notepad-panel > .notepad-head > .back-button.notepad-top-back {
 
             display: inline-flex;
-            position: static;
+            /* (Relative, not static: its 44px press area (back-button.css ::after) is measured on the arrow; static, it was measured on the whole panel, and every
+               tap in the Notes on a phone landed on Back.) */
+            position: relative;
+            inset: auto;
 
             width: auto;
             min-width: calc(12px * 1.85);

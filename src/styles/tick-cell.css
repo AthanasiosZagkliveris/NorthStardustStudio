@@ -1,0 +1,49 @@
+/* ==========================================================
+   AN OPTIONAL CELL ON ONE ROW (TickCell.tsx): the tick, its
+   label beside it (the body size, as every tick's words), and
+   the cell beside the label while ticked, 8px apart; where the
+   row has no room the cell wraps under the label.
+========================================================== */
+.tick-cell{
+
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:var(--gap-8);
+
+    max-width:100%;
+    min-width:0;
+
+}
+
+.tick-cell-label{
+
+    display:inline-flex;
+    align-items:center;
+    gap:var(--gap-8);
+
+    font-size:var(--font-body);
+    cursor:pointer;
+
+}
+
+/* The time cell: as wide as the date cell beside it (--control-date), "10:30 AM" and its clock in full. */
+.tick-cell-time{
+
+    width:auto;
+    font-weight:400;
+
+}
+
+.tick-cell > .tick-cell-time.tick-cell-time{
+
+    flex:none;
+    width:var(--control-date);
+    box-sizing:border-box;
+    padding:0 12px;
+
+    font:inherit;
+    font-size:var(--font-body);
+    height:var(--card-cell-height);
+
+}
