@@ -12,6 +12,7 @@ import FieldLabel, { LabelWords } from "../../controls/FieldLabel.tsx";
 import type { LegalEntityValue, StrategyMonthValue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { jurisdictionProfile } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 
+import { settingAnchor } from "../../menu/settingsIndex.ts";
 import InfoNote from "../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, limitedNumberText, numberInputMode } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
@@ -45,7 +46,7 @@ export default function FinancialPlanSettings({
     // (The field bands' run, every second row at the field step, as every Global Settings section draws it: GlobalSettings.tsx, "THE FIELD BANDS' RUN".)
     let bandAt = 0;
     const row = (label: string, hint: string[], control: React.ReactNode, alarm = "") => (
-        <div className="settings-field" data-band={bandAt++ % 2 === 1 ? "on" : undefined}>
+        <div className="settings-field" data-band={bandAt++ % 2 === 1 ? "on" : undefined} data-anchor={settingAnchor(label)}>
             <FieldLabel className="settings-label">
                 <LabelWords text={label}><InfoNote label={label} points={hint} /></LabelWords>
             </FieldLabel>
