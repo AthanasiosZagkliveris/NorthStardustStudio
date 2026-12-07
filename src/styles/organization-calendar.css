@@ -1246,6 +1246,36 @@
 
 }
 
+/* AN OPEN ENTRY IS A CARD (owner, 2026-12-07 09:45 UTC+2: "Does the calendar, and its cards, follow the style rules? Should not all the cards ... have
+   specific (12px, etc) margins?"; AI 9 s4 round 13, the title band; s8, the tint hierarchy): the card's room on every side (--card-padding, 12px), its title
+   line on a band of its own colour at a title's 24%, from side to side and from the card's top edge, its x 12px from the top and right edges (CardTitleRow),
+   the rule where the band meets the body, then its fields 12px apart. A closed entry stays a row of the day's list. */
+.org-calendar-task.org-calendar-task-open{
+
+    padding:0 var(--card-padding) var(--card-padding);
+
+}
+
+.org-calendar-task.org-calendar-task-open > .org-calendar-task-line{
+
+    align-items:center;
+
+    margin:0 calc(-1 * var(--card-padding));
+    padding:var(--card-padding);
+
+    background-color:color-mix(in srgb, var(--capability-color, var(--line-primary)) 24%, transparent);
+
+}
+
+.org-calendar-task.org-calendar-task-open > .org-calendar-task-annotation{
+
+    gap:var(--space-field);
+
+    margin:0 calc(-1 * var(--card-padding));
+    padding:var(--card-padding) var(--card-padding) 0;
+
+}
+
 /* (TODAY at the right end of the chosen day's line: Research 21, C3.) */
 .org-calendar-today{
 

@@ -462,13 +462,13 @@ The chosen day's date as its title, with the AddButton Today at the title's righ
 
 ### Calendar entry
 
-One entry of a day: a CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows Open page, Time and its own Note, a note its Time and words with its x at the title line's right end, placed by CardTitleRow. A 4px bar at its left in its colour.
+One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows Open page, Time and its own Note, a note its Time and words with its x at the title line's right end, placed by CardTitleRow. A 4px bar at its left in its colour.
 
 - **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/organization-calendar.css` (also `src/styles/card-title-row.css`).
 - **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (Open page for a card date, Time, Note).
 - **States:** closed, open, hover, focus.
 - **Used in:** every entry of a chosen day; an entry pressed in a period's list opens here, in its day.
-- **Custom properties it reads:** `--capability-color`, `--line-rule`.
+- **Custom properties it reads:** `--capability-color`, `--line-rule`, `--card-padding`, `--space-field`.
 
 | Variant | Where | Note |
 |---|---|---|
@@ -478,6 +478,8 @@ One entry of a day: a CardTitleRow with its kind, its time and its name (a TextL
 | Number | Value |
 |---|---|
 | barWidth | 4 |
+| padding | 12 |
+| titleBandPercent | 24 |
 | removeRightGapPx | 0 |
 | tolerancePx | 1 |
 

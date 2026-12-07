@@ -26,19 +26,21 @@ interface CalendarEntryProps {
 
 export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpenPage, onTime, text, onText }: CalendarEntryProps) {
     return (
-        <div className="org-calendar-task" style={{ "--capability-color": task.color } as React.CSSProperties}>
+        <div className={"org-calendar-task" + (open ? " org-calendar-task-open" : "")} style={{ "--capability-color": task.color } as React.CSSProperties}>
 
             <CardTitleRow className="org-calendar-task-line" onRemove={onRemove} removeLabel="Remove note">
                 {task.label && <span className="org-calendar-task-kind">{task.label}</span>}
                 {time && <span className="org-calendar-task-kind">{time}</span>}
-                <TextLink
+                {/* (A note with no words has no name to show or press: its x and its fields say what it is; owner, 2026-12-07 09:45 UTC+2, "Whats the purpose
+                    of the empty control?") */}
+                {(!task.noteId || text.trim() !== "") && <TextLink
                     className="org-calendar-task-link"
                     title={task.noteId ? undefined : task.originLabel + " " + task.sectionTitle}
                     aria-expanded={open}
                     onClick={onToggle}
                 >
                     {task.name ?? task.description}
-                </TextLink>
+                </TextLink>}
             </CardTitleRow>
 
             {open && (

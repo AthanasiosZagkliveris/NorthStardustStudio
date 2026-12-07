@@ -785,7 +785,7 @@ export async function phoneCalendar(page, ctx) {
 export const CALENDAR_PART_RULES = {
     month: "the Calendar's month: six weeks of seven days under the weekday names, one day in the tab order",
     day: "the Calendar's day: Today at the right end of its title, clear of the month's arrows, and \"+ Add note\" last",
-    entry: "the Calendar's entry: an open note's x on its title line, at the line's right end"
+    entry: "the Calendar's entry: an open note is a card, its x on its title band 12px from its top and right edges, its fields 12px from its foot"
 };
 
 export async function calendarParts(page, ctx) {
@@ -868,11 +868,18 @@ export async function calendarParts(page, ctx) {
         if (!row || !x) {
             return ["the note opened with no x on its title line"];
         }
-        const r = row.getBoundingClientRect();
+        const card = open.closest(".org-calendar-task").getBoundingClientRect();
         const b = x.getBoundingClientRect();
+        const last = [...open.children].pop().getBoundingClientRect();
         const out = [];
-        if (Math.abs(r.right - b.right) > 1) {
-            out.push("the x stands " + Math.round(r.right - b.right) + "px from the line's right end");
+        if (Math.abs(card.right - b.right - 12) > 1 || Math.abs(b.top - card.top - 12) > 1) {
+            out.push("the x stands " + Math.round(b.top - card.top) + "px from the top and " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        }
+        if (Math.abs(card.bottom - last.bottom - 12) > 1) {
+            out.push("the fields end " + Math.round(card.bottom - last.bottom) + "px over the card's foot, not 12px");
+        }
+        if (getComputedStyle(row).backgroundColor === "rgba(0, 0, 0, 0)") {
+            out.push("the title line has no band");
         }
         if (b.top > open.getBoundingClientRect().top) {
             out.push("the x stands under the note's fields");
