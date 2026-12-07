@@ -5,7 +5,7 @@
    UTC+2: "The x button, should automatically get at the
    top-right corner of the card"). A place says only its gaps.
 ========================================================== */
-.card-title-row{
+.card-x-row{
 
     display:flex;
     flex-wrap:wrap;
@@ -13,7 +13,7 @@
 
 }
 
-.card-title-row > .card-title-remove{
+.card-x-row > .card-title-remove{
 
     margin-left:auto;
     align-self:center;

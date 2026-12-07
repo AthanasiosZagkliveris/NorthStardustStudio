@@ -16,7 +16,7 @@ export default function CardTitleRow({ className, onRemove, removeLabel, childre
     children: ReactNode;
 }) {
     return (
-        <div className={"card-title-row" + (className ? " " + className : "")} data-part="card-title">
+        <div className={"card-x-row" + (className ? " " + className : "")} data-part="card-title">
             {children}
             {onRemove && <RemoveButton className="card-title-remove" aria-label={removeLabel} title={removeLabel} onClick={onRemove} />}
         </div>
