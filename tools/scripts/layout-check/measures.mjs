@@ -1918,8 +1918,13 @@ export function measureCardFrame(root) {
             continue;
         }
         seen.add(card);
-        const style = getComputedStyle(card);
-        const box = card.getBoundingClientRect();
+        // (A frame drawn with no edge -- a lone founder's card, the Founders dialog's whole content, "no frame around them" -- is the layer's body: its room is
+        // the layer's, measured from the layer's edge.)
+        const own_ = getComputedStyle(card);
+        const drawn = ["Top", "Right", "Bottom", "Left"].some(side => parseFloat(own_["border" + side + "Width"]) > 0 && !transparent(own_["border" + side + "Color"])) || own_.boxShadow !== "none";
+        const edge = drawn ? card : layer;
+        const style = getComputedStyle(edge);
+        const box = edge.getBoundingClientRect();
         const left = box.left + parseFloat(style.borderLeftWidth);
         const right = box.right - parseFloat(style.borderRightWidth);
         const own = node => node.closest("[data-card-frame]") === card;
