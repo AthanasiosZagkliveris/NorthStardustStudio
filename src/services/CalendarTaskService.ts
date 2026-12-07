@@ -567,7 +567,7 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
     // THE NOTES that stand on a day (the Notepad's Date, ticked): this Organization's, and the general ones.
     for (const note of NotepadService.notes()) {
         if (note.date && (note.organizationId === organizationId || note.organizationId === "")) {
-            const first = note.text.split("\n").map(line => line.trim()).find(line => line.length > 0) ?? "Note";
+            const first = note.text.split("\n").map(line => line.trim()).find(line => line.length > 0) ?? "Empty";
             tasks.push({
                 taskId: "note-" + note.id,
                 date: note.date,
@@ -619,7 +619,7 @@ export function getUserCalendarTasks(): CalendarTask[] {
     // (With no Organisation yet, the general notes alone.)
     for (const note of NotepadService.notes()) {
         if (note.date && note.organizationId === "" && !notes.has(note.id)) {
-            const first = note.text.split("\n").map(line => line.trim()).find(line => line.length > 0) ?? "Note";
+            const first = note.text.split("\n").map(line => line.trim()).find(line => line.length > 0) ?? "Empty";
             tasks.push({ taskId: "note-" + note.id, date: note.date, systemNumber: 0, systemTitle: "Notes", sectionNumber: 0, sectionTitle: "Notes", originLabel: "Note", description: first, color: "var(--bg-primary)", label: "Note", name: first, noteId: note.id });
         }
     }

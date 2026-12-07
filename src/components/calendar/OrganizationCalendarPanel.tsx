@@ -584,6 +584,8 @@ export default function OrganizationCalendarPanel({
     }
 
     const selectedDateTasks = selectedDate ? tasksOnDate(shown, selectedDate) : [];
+    // (The card dates of that day: the ones that take a time and words of their own.)
+    const selectedCardTasks = selectedDateTasks.filter(task => !task.noteId);
 
     const orderedSystems = [...systems].sort((a, b) => a.number - b.number);
 
@@ -743,12 +745,14 @@ export default function OrganizationCalendarPanel({
 
                             <h3 className="org-calendar-selected-title">
                                 {isoToDisplay(selectedDate, dateFormat)}
-                                {selectedDateTasks.length > 0 && (
+                                {/* (Over the card dates only: a note of the user's own is a note already, and carries no note of its own (owner, 2026-12-07 04:53 UTC+2,
+                                    "Why so many ADD NOTE and Notes in a single part?"); with two card dates or more, as one has its own button.) */}
+                                {selectedCardTasks.length > 1 && (
                                     <AddButton className="org-calendar-expand"
-                                        onClick={() => setNotesOpen(current => selectedDateTasks.every(task => current.has(task.taskId))
-                                            ? new Set([...current].filter(id => !selectedDateTasks.some(task => task.taskId === id)))
-                                            : new Set([...current, ...selectedDateTasks.map(task => task.taskId)]))}>
-                                        {selectedDateTasks.every(task => notesOpen.has(task.taskId)) ? "Collapse all" : "Expand all"}
+                                        onClick={() => setNotesOpen(current => selectedCardTasks.every(task => current.has(task.taskId))
+                                            ? new Set([...current].filter(id => !selectedCardTasks.some(task => task.taskId === id)))
+                                            : new Set([...current, ...selectedCardTasks.map(task => task.taskId)]))}>
+                                        {selectedCardTasks.every(task => notesOpen.has(task.taskId)) ? "Collapse all" : "Expand all"}
                                     </AddButton>
                                 )}
                             </h3>
@@ -761,7 +765,7 @@ export default function OrganizationCalendarPanel({
 
                                 const annotation = annotations[task.taskId] ?? {};
                                 const hasNote = !!(annotation.time || annotation.notes);
-                                const noteShown = hasNote || notesOpen.has(task.taskId);
+                                const noteShown = hasNote || (!task.noteId && notesOpen.has(task.taskId));
 
                                 return (
 
@@ -793,7 +797,7 @@ export default function OrganizationCalendarPanel({
                                                 )
                                                 : <span>{task.name ?? task.description}</span>}
 
-                                            {!noteShown && (
+                                            {!noteShown && !task.noteId && (
                                                 <AddButton className="org-calendar-task-add"
                                                     onClick={() => setNotesOpen(current => new Set(current).add(task.taskId))}>
                                                     Add Note
