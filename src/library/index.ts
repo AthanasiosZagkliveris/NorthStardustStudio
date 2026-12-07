@@ -10,6 +10,9 @@ import { foldArrow } from "./assets/foldArrow.ts";
 import { dropdown } from "./assets/dropdown.ts";
 import { floatingCard } from "./assets/floatingCard.ts";
 import { ratingScale } from "./assets/ratingScale.ts";
+import { calendarMonth } from "./assets/calendarMonth.ts";
+import { calendarDayList } from "./assets/calendarDayList.ts";
+import { calendarEntry } from "./assets/calendarEntry.ts";
 
 /** Every asset of the library that has a contract. */
-export const assets: readonly AssetContract[] = [labelArrow, plusBox, infoNote, removeX, cellRemoveX, rails, backButton, foldArrow, dropdown, floatingCard, ratingScale];
+export const assets: readonly AssetContract[] = [labelArrow, plusBox, infoNote, removeX, cellRemoveX, rails, backButton, foldArrow, dropdown, floatingCard, ratingScale, calendarMonth, calendarDayList, calendarEntry];

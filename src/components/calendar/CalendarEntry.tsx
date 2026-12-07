@@ -1,0 +1,64 @@
+import CardTitleRow from "../controls/CardTitleRow.tsx";
+import TextLink from "../interview/fields/TextLink.tsx";
+import NotesField from "../interview/fields/NotesField.tsx";
+import type { CalendarTask } from "../../services/CalendarTaskService";
+
+/*
+    THE CALENDAR'S ENTRY (Research 21 C9; library contract "Calendar entry", src/library/assets/calendarEntry.ts): ONE WAY TO OPEN AN ENTRY (Research 21, C5).
+    Its title line is a CardTitleRow: its kind, its time (before its words, as a calendar's entry) and its name, a TextLink that opens and closes it in the day;
+    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: "Open page" for a card date, then Time and Note.
+*/
+
+interface CalendarEntryProps {
+    task: CalendarTask;
+    time?: string;
+    open: boolean;
+    onToggle: () => void;
+    /** An open note's remove; a card date has none. */
+    onRemove?: () => void;
+    /** A card date's page; a note has none. */
+    onOpenPage?: () => void;
+    onTime: (time: string) => void;
+    /** A note's words, or a card date's own note. */
+    text: string;
+    onText: (next: string) => void;
+}
+
+export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpenPage, onTime, text, onText }: CalendarEntryProps) {
+    return (
+        <div className="org-calendar-task" style={{ "--capability-color": task.color } as React.CSSProperties}>
+
+            <CardTitleRow className="org-calendar-task-line" onRemove={onRemove} removeLabel="Remove note">
+                {task.label && <span className="org-calendar-task-kind">{task.label}</span>}
+                {time && <span className="org-calendar-task-kind">{time}</span>}
+                <TextLink
+                    className="org-calendar-task-link"
+                    title={task.noteId ? undefined : task.originLabel + " " + task.sectionTitle}
+                    aria-expanded={open}
+                    onClick={onToggle}
+                >
+                    {task.name ?? task.description}
+                </TextLink>
+            </CardTitleRow>
+
+            {open && (
+                <div className={"org-calendar-task-annotation" + (task.noteId ? " org-calendar-note-open" : "")}>
+
+                    {onOpenPage && <TextLink className="org-calendar-task-page" onClick={onOpenPage}>Open page</TextLink>}
+
+                    <label className="org-calendar-task-annotation-time">
+                        <span>Time</span>
+                        <input type="time" className="interview-input" value={time ?? ""} onChange={(event) => onTime(event.target.value)} />
+                    </label>
+
+                    <label className="org-calendar-task-annotation-notes">
+                        <span>Note</span>
+                        <NotesField value={text} onChange={onText} />
+                    </label>
+
+                </div>
+            )}
+
+        </div>
+    );
+}

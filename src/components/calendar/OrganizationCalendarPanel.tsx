@@ -1,8 +1,6 @@
-import DayButton from "../controls/DayButton.tsx";
 import { useEffect, useRef, useState } from "react";
 
 import AddButton from "../controls/AddButton.tsx";
-import CardTitleRow from "../controls/CardTitleRow.tsx";
 import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
@@ -11,7 +9,6 @@ import { NotepadService } from "../../services/NotepadService";
 import { CalendarTask, getCalendarTasks, getUserCalendarTasks } from "../../services/CalendarTaskService";
 import { DateFormat, PreferencesService, type WeekStart } from "../../services/PreferencesService.ts";
 import { isoToDisplay } from "../interview/fields/DateCellInput.tsx";
-import NotesField from "../interview/fields/NotesField.tsx";
 import CalendarFunnel, { CALENDAR_INCLUDES } from "./CalendarFunnel.tsx";
 import { CARD_DATE_KINDS, type CardDateKind } from "../../framework/engine/cards/CalendarCardDates.ts";
 import { type CalendarPeriod, loadCustomPeriods, presetPeriods, saveCustomPeriods, userPeriods } from "../../services/CalendarPeriods.ts";
@@ -22,6 +19,10 @@ import { getCapabilityColor } from "../../data/capabilities";
 
 import { OPEN_CALENDAR } from "./calendarOpen";
 import { useRuleLevel } from "../../hooks/useRuleLevel";
+import CalendarMonth from "./CalendarMonth.tsx";
+import CalendarDayList from "./CalendarDayList.tsx";
+import CalendarEntry from "./CalendarEntry.tsx";
+import { pad2, tasksOnDate, todayIso } from "./calendarDates.ts";
 import { USER_CALENDAR_ID, loadUserAnnotations, organizationColor, saveUserAnnotation } from "../../services/UserCalendar";
 
 interface OrganizationCalendarPanelProps {
@@ -142,25 +143,6 @@ interface OrganizationCalendarPanelProps {
 
 }
 
-const WEEKDAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-// (The names a screen reader says for a day: "Thursday 10 December 2026".)
-const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
-const MONTH_LABELS = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
-];
-
-// A day cell only has room for so many indicator dots before it
-// starts fighting the day number for space -- beyond this many
-// tasks on one date, the rest collapse into a small "+N" badge
-// instead (still counted, never silently dropped).
-//
-// Three rather than four: the dots now sit in a row beside each
-// other rather than stacked (see `.org-calendar-day-dots`), so
-// what limits them is the cell's WIDTH, shared with the "+N"
-// badge that appears the moment they are limited at all.
-const MAX_VISIBLE_DOTS = 3;
 
 // Which of the rail's flyouts (if any) is currently showing in
 // the shared content pane -- `null` means the rail is fully
@@ -170,23 +152,6 @@ type RailTab = "calendar" | "capabilities" | "systems" | null;
 /** What opens the Calendar from the Menu (ToolsMenu.tsx): `calendarOpen.ts`. */
 export { openCalendar } from "./calendarOpen";
 
-function pad2(value: number): string {
-    return String(value).padStart(2, "0");
-}
-
-function toIsoDate(year: number, month: number, day: number): string {
-    return `${year}-${pad2(month + 1)}-${pad2(day)}`;
-}
-
-function todayIso(): string {
-    const now = new Date();
-    return toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
-}
-
-/** Every task landing on exactly `iso` -- every discovered task is a single specific date, never a range. */
-function tasksOnDate(tasks: CalendarTask[], iso: string): CalendarTask[] {
-    return tasks.filter(task => task.date === iso);
-}
 
 // A schedule-derived task's own taskId always ends in "-YYYY-MM-DD"
 // (see CalendarTaskService.ts's own construction) -- stripping
@@ -386,14 +351,6 @@ export default function OrganizationCalendarPanel({
         }
     }, [activeTab]);
 
-    // (THE ARROW KEYS MOVE BETWEEN DAYS (Research 21, C6; WAI-ARIA date grid): the day reached is chosen and takes the focus once drawn.)
-    const focusDay = useRef<string | null>(null);
-    useEffect(() => {
-        if (focusDay.current) {
-            document.querySelector<HTMLElement>(`.org-calendar-day[data-iso="${focusDay.current}"]`)?.focus();
-            focusDay.current = null;
-        }
-    });
 
     function reloadTasks() {
 
@@ -543,25 +500,6 @@ export default function OrganizationCalendarPanel({
         return null;
     }
 
-    // SWIPE BETWEEN MONTHS (Research 21 C8, owner's choice 2026-12-07): on a touch screen a finger moving sideways on the month at least 60px, twice as far as up
-    // or down, shows the next month (to the left) or the previous one (to the right), as Google, Apple and Outlook's calendars do; the page's own swipe
-    // (usePhonePage) leaves the month to it (data-swipe-own).
-    const swipe = useRef<{ x: number; y: number } | null>(null);
-    function swipeStart(event: React.TouchEvent) {
-        swipe.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-    }
-    function swipeEnd(event: React.TouchEvent) {
-        const from = swipe.current;
-        swipe.current = null;
-        if (!from || event.changedTouches.length === 0) {
-            return;
-        }
-        const dx = event.changedTouches[0].clientX - from.x;
-        const dy = event.changedTouches[0].clientY - from.y;
-        if (Math.abs(dx) >= 60 && Math.abs(dx) >= 2 * Math.abs(dy)) {
-            goToMonth(dx < 0 ? 1 : -1);
-        }
-    }
 
     function goToMonth(delta: number) {
 
@@ -588,72 +526,6 @@ export default function OrganizationCalendarPanel({
         setViewYear(Number(iso.slice(0, 4)));
         setViewMonth(Number(iso.slice(5, 7)) - 1);
 
-    }
-
-    function shiftDay(iso: string, days: number): string {
-        const date = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)) + days);
-        return toIsoDate(date.getFullYear(), date.getMonth(), date.getDate());
-    }
-
-    function shiftMonth(iso: string, months: number): string {
-        const year = Number(iso.slice(0, 4));
-        const month = Number(iso.slice(5, 7)) - 1 + months;
-        const last = new Date(year, month + 1, 0).getDate();
-        const date = new Date(year, month, Math.min(Number(iso.slice(8, 10)), last));
-        return toIsoDate(date.getFullYear(), date.getMonth(), date.getDate());
-    }
-
-    // (Arrows by day and week, Home and End to the week's ends, Page Up and Down by month: the WAI-ARIA date grid's keys.)
-    function dayKey(event: React.KeyboardEvent, iso: string) {
-        const weekday = (new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10))).getDay() - (weekStart === "monday" ? 1 : 0) + 7) % 7;
-        const next = event.key === "ArrowLeft" ? shiftDay(iso, -1)
-            : event.key === "ArrowRight" ? shiftDay(iso, 1)
-            : event.key === "ArrowUp" ? shiftDay(iso, -7)
-            : event.key === "ArrowDown" ? shiftDay(iso, 7)
-            : event.key === "Home" ? shiftDay(iso, -weekday)
-            : event.key === "End" ? shiftDay(iso, 6 - weekday)
-            : event.key === "PageUp" ? shiftMonth(iso, -1)
-            : event.key === "PageDown" ? shiftMonth(iso, 1)
-            : null;
-        if (next) {
-            event.preventDefault();
-            focusDay.current = next;
-            selectDay(next);
-        }
-    }
-
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    // (From the week's first day: how many days of the month before stand in the first row.)
-    const lead = (new Date(viewYear, viewMonth, 1).getDay() - (weekStart === "monday" ? 1 : 0) + 7) % 7;
-
-    // (THE DAYS OF THE MONTHS AROUND, FADED (Research 21, C4): the first row's days before the 1st and the last rows' after the month's end, as every common
-    // calendar shows them, so no row stands empty; pressing one goes to its month.)
-    const cells: Array<{ day: number; iso: string; outside: boolean }> = [];
-
-    for (let before = lead; before > 0; before--) {
-        const date = new Date(viewYear, viewMonth, 1 - before);
-        cells.push({ day: date.getDate(), iso: toIsoDate(date.getFullYear(), date.getMonth(), date.getDate()), outside: true });
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-        cells.push({ day, iso: toIsoDate(viewYear, viewMonth, day), outside: false });
-    }
-
-    // Always pad out to a full 6-row grid (42 cells), not just the
-    // nearest multiple of 7 -- most months only need 5 rows (or 4),
-    // but a handful (any 31-day month starting on a Friday or
-    // Saturday, e.g. August 2026) need 6. Leaving the grid at
-    // whatever row count each month actually needs made the whole
-    // Calendar flyout visibly grow/shrink height as you navigated
-    // between months, and made a 6-row "today" month look
-    // noticeably bigger than its 5-row neighbors right when the
-    // panel first opens. Padding every month out to the same fixed
-    // 6 rows (with the extra trailing cells rendered blank, same as
-    // the leading ones) keeps the grid -- and the whole panel -- an
-    // identical size no matter which month is showing.
-    for (let after = 1; cells.length < 42; after++) {
-        const date = new Date(viewYear, viewMonth + 1, after);
-        cells.push({ day: date.getDate(), iso: toIsoDate(date.getFullYear(), date.getMonth(), date.getDate()), outside: true });
     }
 
     // (Card dates of a kind the funnel leaves out are not shown; every other task always is.)
@@ -726,79 +598,8 @@ export default function OrganizationCalendarPanel({
                         onDateFormat={(next) => PreferencesService.setDateFormat(next)}
                     />
 
-                    <div className="org-calendar-month-nav">
-
-                        <NavArrow className="page-arrow org-calendar-month-arrow" direction="previous" label="Previous month" onClick={() => goToMonth(-1)} />
-
-                        <span className="org-calendar-month-label">
-                            {MONTH_LABELS[viewMonth]} {viewYear}
-                        </span>
-
-                        <NavArrow className="page-arrow org-calendar-month-arrow" direction="next" label="Next month" onClick={() => goToMonth(1)} />
-
-                    </div>
-
-                    <div className="org-calendar-grid org-calendar-weekday-row">
-                        {(weekStart === "monday" ? [...WEEKDAY_LABELS.slice(1), WEEKDAY_LABELS[0]] : WEEKDAY_LABELS).map(label => (
-                            <div key={label} className="org-calendar-weekday">{label}</div>
-                        ))}
-                    </div>
-
-                    <div className="org-calendar-grid" data-swipe-own="" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
-
-                        {cells.map(cell => {
-
-                            const dayTasks = cell.outside ? [] : tasksOnDate(shown, cell.iso);
-                            const visibleDots = dayTasks.slice(0, MAX_VISIBLE_DOTS);
-                            const overflowCount = dayTasks.length - visibleDots.length;
-
-                            return (
-
-                                <DayButton
-                                    key={cell.iso}
-                                    className={"org-calendar-day" + (cell.outside ? " org-calendar-day-outside" : "")}
-                                    data-iso={cell.iso}
-                                    today={cell.iso === today}
-                                    selected={cell.iso === selectedDate}
-                                    // (One day in the tab order, the chosen one; the arrow keys move from it: Research 21, C6.)
-                                    tabIndex={cell.iso === (selectedDate ?? today) ? 0 : -1}
-                                    onKeyDown={(event) => dayKey(event, cell.iso)}
-                                    // (What a screen reader says: the whole day, today, and how many entries it holds.)
-                                    aria-label={WEEKDAY_NAMES[new Date(Number(cell.iso.slice(0, 4)), Number(cell.iso.slice(5, 7)) - 1, cell.day).getDay()] + " " + cell.day + " " + MONTH_LABELS[Number(cell.iso.slice(5, 7)) - 1] + " " + cell.iso.slice(0, 4)
-                                        + (cell.iso === today ? ", today" : "")
-                                        + (cell.outside ? "" : ", " + (dayTasks.length === 0 ? "nothing on it" : dayTasks.length === 1 ? "1 entry" : dayTasks.length + " entries"))}
-                                    onClick={() => selectDay(cell.iso)}
-                                >
-
-                                    <span className="org-calendar-day-number">{cell.day}</span>
-
-                                    {dayTasks.length > 0 && (
-
-                                        <span className="org-calendar-day-dots">
-
-                                            {visibleDots.map(task => (
-                                                <span
-                                                    key={task.taskId}
-                                                    className="org-calendar-day-dot"
-                                                    style={{ backgroundColor: task.color }}
-                                                />
-                                            ))}
-
-                                            {overflowCount > 0 && (
-                                                <span className="org-calendar-day-dot-overflow">+{overflowCount}</span>
-                                            )}
-
-                                        </span>
-
-                                    )}
-
-                                </DayButton>
-
-                            );
-
-                        })}
-
-                    </div>
+                    <CalendarMonth year={viewYear} month={viewMonth} weekStart={weekStart} today={today} selected={selectedDate} tasks={shown}
+                        onSelect={selectDay} onMonth={goToMonth} />
 
                     {period && (
 
@@ -838,95 +639,27 @@ export default function OrganizationCalendarPanel({
 
                     {selectedDate && (
 
-                        <div className="org-calendar-selected">
+                        <CalendarDayList date={selectedDate} dateFormat={dateFormat} empty={selectedDateTasks.length === 0} onAddNote={() => addDayNote(selectedDate)}
+                            onToday={selectedDate !== today || viewYear !== Number(today.slice(0, 4)) || viewMonth !== Number(today.slice(5, 7)) - 1 ? () => selectDay(today) : undefined}>
 
-                            <h3 className="org-calendar-selected-title">
-                                {isoToDisplay(selectedDate, dateFormat)}
-                                {/* (TODAY (Research 21, C3): back to today's month and day, at the right end of the chosen day's line, shown only while another day
-                                    or month is in view, as Apple Calendar keeps Today under its month.) */}
-                                {(selectedDate !== today || viewYear !== Number(today.slice(0, 4)) || viewMonth !== Number(today.slice(5, 7)) - 1) && (
-                                    <AddButton className="org-calendar-today" onClick={() => selectDay(today)}>Today</AddButton>
-                                )}
-                            </h3>
-
-                            {selectedDateTasks.length === 0 && (
-                                <p className="org-calendar-selected-empty">Nothing on this date.</p>
-                            )}
-
-                            {/* (ONE WAY TO OPEN AN ENTRY (Research 21, C5): pressing any entry opens it here, as a common calendar opens an event's details where it
-                                stands. A note: its x, Time and words. A card date: its Time and Note, and a link to its page. Only "+ Add note" adds.) */}
                             {[...selectedDateTasks].sort((one, other) => (annotations[one.taskId]?.time ?? "99:99").localeCompare(annotations[other.taskId]?.time ?? "99:99")).map(task => {
-
                                 const annotation = annotations[task.taskId] ?? {};
                                 const open = task.noteId ? openNote === task.noteId : openCard === task.taskId;
-
                                 return (
-
-                                    <div key={task.taskId} className="org-calendar-task" style={{ "--capability-color": task.color } as React.CSSProperties}>
-
-                                        <CardTitleRow className="org-calendar-task-line"
-                                            onRemove={task.noteId && open ? () => {
-                                                NotepadService.removeNote(task.noteId as string);
-                                                setOpenNote(null);
-                                            } : undefined}
-                                            removeLabel="Remove note">
-
-                                            {task.label && <span className="org-calendar-task-kind">{task.label}</span>}
-
-                                            {/* (An entry's time stands before its words, as a calendar's entry.) */}
-                                            {annotation.time && <span className="org-calendar-task-kind">{annotation.time}</span>}
-
-                                            <TextLink
-                                                className="org-calendar-task-link"
-                                                title={task.noteId ? undefined : task.originLabel + " " + task.sectionTitle}
-                                                aria-expanded={open}
-                                                onClick={() => task.noteId ? openEntry(task.noteId, null) : openEntry(null, task.taskId)}
-                                            >
-                                                {task.name ?? task.description}
-                                            </TextLink>
-
-                                        </CardTitleRow>
-
-                                        {open && (
-                                        <div className={"org-calendar-task-annotation" + (task.noteId ? " org-calendar-note-open" : "")}>
-
-                                            {!task.noteId && onOpenTask && (
-                                                <TextLink className="org-calendar-task-page" onClick={() => onOpenTask(task.systemNumber, task.sectionNumber, task.organizationId)}>
-                                                    Open page
-                                                </TextLink>
-                                            )}
-
-                                            <label className="org-calendar-task-annotation-time">
-                                                <span>Time</span>
-                                                <input
-                                                    type="time"
-                                                    className="interview-input"
-                                                    value={annotation.time ?? ""}
-                                                    onChange={(event) => handleTimeChange(task, event.target.value)}
-                                                />
-                                            </label>
-
-                                            <label className="org-calendar-task-annotation-notes">
-                                                <span>Note</span>
-                                                <NotesField
-                                                    value={task.noteId ? NotepadService.notes().find(note => note.id === task.noteId)?.text ?? "" : annotation.notes ?? ""}
-                                                    onChange={(next) => task.noteId ? NotepadService.setText(task.noteId, next) : updateAnnotation(task.taskId, { notes: next })}
-                                                />
-                                            </label>
-
-                                        </div>
-                                        )}
-
-                                    </div>
-
+                                    <CalendarEntry key={task.taskId} task={task} time={annotation.time} open={open}
+                                        onToggle={() => task.noteId ? openEntry(task.noteId, null) : openEntry(null, task.taskId)}
+                                        onRemove={task.noteId && open ? () => {
+                                            NotepadService.removeNote(task.noteId as string);
+                                            setOpenNote(null);
+                                        } : undefined}
+                                        onOpenPage={!task.noteId && onOpenTask ? () => onOpenTask(task.systemNumber, task.sectionNumber, task.organizationId) : undefined}
+                                        onTime={(time) => handleTimeChange(task, time)}
+                                        text={task.noteId ? NotepadService.notes().find(note => note.id === task.noteId)?.text ?? "" : annotation.notes ?? ""}
+                                        onText={(next) => task.noteId ? NotepadService.setText(task.noteId, next) : updateAnnotation(task.taskId, { notes: next })} />
                                 );
-
                             })}
 
-                            {/* (A note of the user's own on this day, after what it holds: the Notes panel's "+ Add note".) */}
-                            <AddButton className="org-calendar-day-add" onClick={() => addDayNote(selectedDate)}>+ Add note</AddButton>
-
-                        </div>
+                        </CalendarDayList>
 
                     )}
 
