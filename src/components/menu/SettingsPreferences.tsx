@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from "react";
 import FieldLabel, { LabelWords } from "../controls/FieldLabel.tsx";
 import TextBox from "../controls/TextBox.tsx";
+import { settingAnchor } from "./settingsIndex.ts";
 import InfoNote from "../interview/fields/InfoNote.tsx";
 import OptionPicker from "../interview/fields/OptionPicker.tsx";
 import { PreferencesService, type DateFormat, type WeekStart } from "../../services/PreferencesService.ts";
@@ -44,7 +45,7 @@ export default function SettingsPreferences() {
 
     let bandAt = 0;
     const row = (label: string, hint: string, control: React.ReactNode) => (
-        <div className="settings-field" data-band={bandAt++ % 2 === 1 ? "on" : undefined}>
+        <div className="settings-field" data-band={bandAt++ % 2 === 1 ? "on" : undefined} data-anchor={settingAnchor(label)}>
             <FieldLabel className="settings-label">
                 <LabelWords text={label}><InfoNote label={label} points={[hint]} /></LabelWords>
             </FieldLabel>
