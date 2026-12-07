@@ -1,6 +1,6 @@
 # Index of the documents
 
-Status: **index**, written 2026-12-03, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
+Status: **index**, written 2026-12-07, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
 
 ## A
 
@@ -24,6 +24,7 @@ Status: **index**, written 2026-12-03, written by `npm run docs:index` (the subj
 - **Buyer category and life stage**: [Questions 4 section 5](design/questions/04-specs-and-limitations.md); [Research 5](design/research/05-positioning-categories.md)
 ## C
 
+- **Calendar (how it works, compared with common calendars, the proposal)**: [Research 21](design/research/21-calendars.md); [Guide 1 section 4.7](guide/01-user-guide.md)
 - **Capabilities after the Foundation (Value Delivery, Information, Organisation, Communication, Performance)**: [Guide 3 section 12](guide/03-future-features.md)
 - **Card kinds**: [card-kinds](ai/08-card-kinds.md)
 - **Card links (proposal)**: [archive](archive/proposals/card-links.md)
@@ -119,7 +120,7 @@ Status: **index**, written 2026-12-03, written by `npm run docs:index` (the subj
 ## T
 
 - **Tables and touch zoom on phones**: [Research 14](design/research/14-tables-and-touch-zoom-on-phones.md)
-- **Tests (what each one checks)**: [testing/app-tests-guide](testing/01-app-tests-guide.md)
+- **Tests (what each one checks)**: [testing/app-tests-guide](testing/01-app-tests-guide.md); [Research 20 (stopping layout regressions)](design/research/20-stopping-layout-regressions.md)
 - **Text holders**: [Interface 2](design/interface/02-text-holders.md)
 - **Text links**: [Interface 6](design/interface/06-text-links.md)
 - **Tile and card pattern**: [layout-rules sections 6, 8 to 10](ai/09-layout-rules.md)
