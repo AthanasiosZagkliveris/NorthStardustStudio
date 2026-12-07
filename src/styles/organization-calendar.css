@@ -1283,10 +1283,11 @@
 
 }
 
-/* An open note's remove, at the end of its box (the x every list row has). */
+/* An open note's remove, at the right end of its title line (every card's x). */
 .org-calendar-note-remove{
 
-    align-self:flex-end;
+    margin-left:auto;
+    align-self:center;
 
 }
 

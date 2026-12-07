@@ -800,6 +800,16 @@ export default function OrganizationCalendarPanel({
                                                 )
                                                 : <span>{task.name ?? task.description}</span>}
 
+                                            {/* (An open note's x on its title line, at the right, as every card's x (AI 9 s6, the framed x; owner, 2026-12-07 07:28 UTC+2:
+                                                "Nowhere the x button, exists at the bottom part of a card!").) */}
+                                            {task.noteId && openNote === task.noteId && (
+                                                <RemoveButton className="org-calendar-note-remove" aria-label="Remove note"
+                                                    onClick={() => {
+                                                        NotepadService.removeNote(task.noteId as string);
+                                                        setOpenNote(null);
+                                                    }} />
+                                            )}
+
                                             {!noteShown && !task.noteId && (
                                                 <AddButton className="org-calendar-task-add"
                                                     onClick={() => setNotesOpen(current => new Set(current).add(task.taskId))}>
@@ -829,12 +839,6 @@ export default function OrganizationCalendarPanel({
                                                     onChange={(next) => NotepadService.setText(task.noteId as string, next)}
                                                 />
                                             </label>
-
-                                            <RemoveButton className="org-calendar-note-remove" aria-label="Remove note"
-                                                onClick={() => {
-                                                    NotepadService.removeNote(task.noteId as string);
-                                                    setOpenNote(null);
-                                                }} />
 
                                         </div>
                                         )}
