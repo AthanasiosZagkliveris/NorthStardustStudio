@@ -52,18 +52,20 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
         expect(document.querySelector(".org-calendar-panel")).toBeTruthy();
     });
 
-    it("holds \"+ Add note\" under every chosen day: a note dated that day opens in Notes, and goes again when the panel closes empty (owner, 2026-12-06)", () => {
+    it("holds \"+ Add note\" under every chosen day: a note dated that day opens in the day itself, and goes again when it closes empty (owner, 2026-12-06 and 2026-12-07)", () => {
         renderAlone();
         act(() => openCalendar());
-        fireEvent.click(document.querySelector<HTMLElement>(".org-calendar-day:not(.org-calendar-day-blank)")!);
+        const days = document.querySelectorAll<HTMLElement>(".org-calendar-day:not(.org-calendar-day-blank)");
+        fireEvent.click(days[0]);
         const before = NotepadService.count();
         fireEvent.click(document.querySelector<HTMLElement>(".org-calendar-day-add")!);
         const notes = NotepadService.notes();
         const made = notes[notes.length - 1];
         expect(NotepadService.count()).toBe(before + 1);
         expect(made.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(NotepadService.view().open).toBe(true);
-        act(() => NotepadService.close());
+        expect(NotepadService.view().open).toBe(false);
+        expect(document.querySelector(".org-calendar-note-open textarea")).toBeTruthy();
+        fireEvent.click(days[1]);
         expect(NotepadService.notes().some(note => note.id === made.id)).toBe(false);
     });
 

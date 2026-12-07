@@ -2,6 +2,7 @@ import DayButton from "../controls/DayButton.tsx";
 import { useEffect, useRef, useState } from "react";
 
 import AddButton from "../controls/AddButton.tsx";
+import RemoveButton from "../controls/RemoveButton.tsx";
 import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
@@ -405,40 +406,38 @@ export default function OrganizationCalendarPanel({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [organizationId, activeTab === "calendar"]);
 
-    // (A NOTE ON ANY DAY (owner, 2026-12-06 21:17 UTC+2): the day's Add Note makes a note in the Notes panel, its Date ticked on that day. The Calendar redraws
-    // whenever the notes change, and a note made here and left empty goes when the panel closes, as every empty new card.)
+    // (A NOTE ON ANY DAY, WRITTEN IN PLACE (owner, 2026-12-06 21:17 and 2026-12-07 05:56 UTC+2: "I click on Empty, and on ADD Note, nothing happens. Do online
+    // research about how popular and common calendars work"): as Google Calendar's quick create and Apple Calendar's New Event, a day's "+ Add note" opens a new
+    // note right in the day, its words and time ready to type, and a note pressed opens there too, to read, change or remove; no other panel is needed, so it
+    // works on every screen (the Organisations screen has no Notes panel). The note is the Notes' own (dated that day), so an Organisation's Notes list it too.
+    // A note left with no words and no link goes when it closes, as every empty new card. The Calendar redraws whenever the notes change.)
     const calendarShown = useRef(false);
     calendarShown.current = activeTab === "calendar";
-    const dayNote = useRef<string | null>(null);
+    const [openNote, setOpenNote] = useState<string | null>(null);
     useEffect(() => NotepadService.subscribe(() => {
-        if (dayNote.current && !NotepadService.view().open && dropEmptyDayNote()) {
-            return;
-        }
         if (calendarShown.current) {
             reloadTasks();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }), [organizationId]);
-
-    // (The note made from a day, while it holds no words and no link: taken away; whether it was.)
-    function dropEmptyDayNote(): boolean {
-        const made = dayNote.current;
-        dayNote.current = null;
-        const note = NotepadService.notes().find(entry => entry.id === made);
-        if (made && note && note.text.trim() === "" && note.links.length === 0) {
-            NotepadService.removeNote(made);
-            return true;
-        }
-        return false;
-    }
+    useEffect(() => {
+        const shown = openNote;
+        return () => {
+            const note = NotepadService.notes().find(entry => entry.id === shown);
+            if (shown && note && note.text.trim() === "" && note.links.length === 0) {
+                NotepadService.removeNote(shown);
+            }
+        };
+    }, [openNote]);
+    useEffect(() => {
+        setOpenNote(null);
+    }, [selectedDate, activeTab]);
 
     function addDayNote(date: string): void {
-        dropEmptyDayNote();
         const made = NotepadService.addNote(userCalendar || !organizationId ? "" : organizationId);
         NotepadService.setDate(made, date);
-        dayNote.current = made;
-        NotepadService.open([made]);
-        window.setTimeout(() => document.querySelector<HTMLTextAreaElement>(".notepad-note-focus .notepad-note-text")?.focus(), 60);
+        setOpenNote(made);
+        window.setTimeout(() => document.querySelector<HTMLTextAreaElement>(".org-calendar-note-open textarea")?.focus(), 60);
     }
 
     function updateAnnotation(taskId: string, patch: { time?: string; notes?: string }): void {
@@ -776,11 +775,15 @@ export default function OrganizationCalendarPanel({
 
                                             {task.label && <span className="org-calendar-task-kind">{task.label}</span>}
 
+                                            {/* (A note's time, typed in the open note, stands before its words, as a calendar's entry.) */}
+                                            {task.noteId && annotation.time && <span className="org-calendar-task-kind">{annotation.time}</span>}
+
                                             {task.noteId
                                                 ? (
                                                     <TextLink
                                                         className="org-calendar-task-link"
-                                                        onClick={() => NotepadService.open([task.noteId as string])}
+                                                        aria-expanded={openNote === task.noteId}
+                                                        onClick={() => setOpenNote(current => current === task.noteId ? null : task.noteId as string)}
                                                     >
                                                         {task.name}
                                                     </TextLink>
@@ -806,7 +809,37 @@ export default function OrganizationCalendarPanel({
 
                                         </div>
 
-                                        {noteShown && (
+                                        {task.noteId && openNote === task.noteId && (
+                                        <div className="org-calendar-task-annotation org-calendar-note-open">
+
+                                            <label className="org-calendar-task-annotation-time">
+                                                <span>Time</span>
+                                                <input
+                                                    type="time"
+                                                    className="interview-input"
+                                                    value={annotation.time ?? ""}
+                                                    onChange={(event) => handleTimeChange(task, event.target.value)}
+                                                />
+                                            </label>
+
+                                            <label className="org-calendar-task-annotation-notes">
+                                                <span>Note</span>
+                                                <NotesField
+                                                    value={NotepadService.notes().find(note => note.id === task.noteId)?.text ?? ""}
+                                                    onChange={(next) => NotepadService.setText(task.noteId as string, next)}
+                                                />
+                                            </label>
+
+                                            <RemoveButton className="org-calendar-note-remove" aria-label="Remove note"
+                                                onClick={() => {
+                                                    NotepadService.removeNote(task.noteId as string);
+                                                    setOpenNote(null);
+                                                }} />
+
+                                        </div>
+                                        )}
+
+                                        {noteShown && !task.noteId && (
                                         <div className="org-calendar-task-annotation">
 
                                             <label className="org-calendar-task-annotation-time">
