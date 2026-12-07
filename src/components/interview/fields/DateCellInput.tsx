@@ -2,7 +2,7 @@ import DayButton from "../../controls/DayButton.tsx";
 import { useEffect, useRef, useState } from "react";
 
 import { DatePopupHead, useDatePopup } from "./DatePopup.tsx";
-import { DateFormat, PreferencesService } from "../../../services/PreferencesService.ts";
+import { DateFormat, PreferencesService, type WeekStart } from "../../../services/PreferencesService.ts";
 import CalendarIcon from "./CalendarIcon.tsx";
 
 interface DateCellInputProps {
@@ -103,6 +103,8 @@ function displayToIso(display: string, format: DateFormat): string | null {
 }
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+/** The week's day names from the first day the person chose (Research 21, C1). */
+const weekdaysFrom = (start: WeekStart) => start === "sunday" ? ["Su", ...WEEKDAYS.slice(0, 6)] : WEEKDAYS;
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -135,6 +137,7 @@ export default function DateCellInput({
 }: DateCellInputProps) {
 
     const [format, setFormat] = useState<DateFormat>(PreferencesService.getDateFormat());
+    const [weekStart, setWeekStart] = useState<WeekStart>(PreferencesService.getWeekStart());
     const [text, setText] = useState<string>(() => isoToDisplay(value, format));
 
     // The month the popup shows (the first of it), not yet a choice.
@@ -148,6 +151,7 @@ export default function DateCellInput({
 
         return PreferencesService.subscribe(() => {
             setFormat(PreferencesService.getDateFormat());
+            setWeekStart(PreferencesService.getWeekStart());
         });
 
     }, []);
@@ -226,8 +230,8 @@ export default function DateCellInput({
     }
 
 
-    // Monday first: the weekday of the 1st, then the days of the month.
-    const lead = (new Date(shown.year, shown.month - 1, 1).getDay() + 6) % 7;
+    // From the week's first day (Monday unless Sunday was chosen): the weekday of the 1st, then the days of the month.
+    const lead = (new Date(shown.year, shown.month - 1, 1).getDay() + (weekStart === "sunday" ? 7 : 6)) % 7;
     const days = new Date(shown.year, shown.month, 0).getDate();
     const cells: (number | null)[] = [
         ...Array.from({ length: lead }, () => null),
@@ -305,7 +309,7 @@ export default function DateCellInput({
 
                     <div className="date-cell-popup-grid" role="grid">
 
-                        {WEEKDAYS.map(name => (
+                        {weekdaysFrom(weekStart).map(name => (
                             <span key={name} className="date-cell-popup-weekday" role="columnheader">{name}</span>
                         ))}
 

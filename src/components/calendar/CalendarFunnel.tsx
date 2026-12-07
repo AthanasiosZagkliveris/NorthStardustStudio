@@ -8,7 +8,7 @@ import FunnelButton from "../controls/FunnelButton.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import MenuHead from "../interview/tiles/MenuHead.tsx";
 import DateCellInput from "../interview/fields/DateCellInput";
-import type { DateFormat } from "../../services/PreferencesService";
+import { PreferencesService, type DateFormat, type WeekStart } from "../../services/PreferencesService";
 
 import { CARD_DATE_KINDS, type CardDateKind } from "../../framework/engine/cards/CalendarCardDates";
 import { newCustomPeriod, type CalendarPeriod } from "../../services/CalendarPeriods";
@@ -187,13 +187,23 @@ export default function CalendarFunnel({
                     {group("Dates", <AllTicks label="Dates" options={CARD_DATE_KINDS.map(kind => ({ id: kind.id, label: kind.label }))} selected={kinds} onChange={onKinds} />)}
                     {group(sourcesName, <AllTicks label={sourcesName} options={sources} selected={sourcesShown} onChange={onSources} />)}
                     {group("Date presentation", (
-                        <RadioChoice
-                            label="Date presentation"
-                            group="org-calendar-date-format"
-                            options={[{ id: "US" as DateFormat, label: "MM/DD (US)" }, { id: "EU" as DateFormat, label: "DD/MM (EU)" }]}
-                            value={dateFormat}
-                            onChange={onDateFormat}
-                        />
+                        <>
+                            <RadioChoice
+                                label="Date presentation"
+                                group="org-calendar-date-format"
+                                options={[{ id: "US" as DateFormat, label: "MM/DD (US)" }, { id: "EU" as DateFormat, label: "DD/MM (EU)" }]}
+                                value={dateFormat}
+                                onChange={onDateFormat}
+                            />
+                            {/* (THE WEEK'S FIRST DAY (Research 21, C1): Monday, the UK and European practice, unless Sunday is chosen; every month grid follows it.) */}
+                            <RadioChoice
+                                label="Week starts on"
+                                group="org-calendar-week-start"
+                                options={[{ id: "monday" as WeekStart, label: "Monday", heading: "Week starts on" }, { id: "sunday" as WeekStart, label: "Sunday" }]}
+                                value={PreferencesService.getWeekStart()}
+                                onChange={(next) => PreferencesService.setWeekStart(next)}
+                            />
+                        </>
                     ))}
                 </div>
             )}

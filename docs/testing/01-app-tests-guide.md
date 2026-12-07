@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,383 tests in 218 files (2,381 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,386 tests in 218 files (2,384 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -120,14 +120,17 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 
 96 files, 1,002 tests. Each one draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would. The largest folders are the editors (one per page of the interview) and the tiles.
 
-### src/components/calendar/ (1 file, 3 tests)
+### src/components/calendar/ (1 file, 6 tests)
 
-#### CalendarAlone.test.tsx (3)
+#### CalendarAlone.test.tsx (6)
 
-- **the Calendar opened from the Menu, on the page it is pressed on** (3)
-  - draws nothing until it is asked for, then the rail's Calendar alone: no Capabilities or Systems handle
+- **the Calendar opened from the Menu, on the page it is pressed on** (6)
+  - draws nothing until it is asked for, then a side panel as the Notes panel: its title on top with the closing arrow, no handles
   - closes on Escape, and the key goes no further: the page never takes it as Back (the Notes panel's own Escape, useEscapeCloses)
-  - closes on a press outside it
+  - stays open on a press outside it, as the Notes panel does
+  - holds "+ Add note" under every chosen day: a note dated that day opens in the day itself, and goes again when it closes empty
+  - opens on today, and the week starts on Monday unless Sunday is chosen
+  - moves the chosen day with the arrow keys, and names each day in full
 
 ### src/components/controls/ (6 files, 28 tests)
 

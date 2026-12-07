@@ -6,6 +6,7 @@ import OrganizationCalendarPanel, { openCalendar } from "./OrganizationCalendarP
 import { OrganizationService } from "../../services/OrganizationService";
 import { systems } from "../../data/systems";
 import { NotepadService } from "../../services/NotepadService";
+import { PreferencesService } from "../../services/PreferencesService";
 
 afterEach(cleanup);
 
@@ -55,7 +56,7 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
     it("holds \"+ Add note\" under every chosen day: a note dated that day opens in the day itself, and goes again when it closes empty (owner, 2026-12-06 and 2026-12-07)", () => {
         renderAlone();
         act(() => openCalendar());
-        const days = document.querySelectorAll<HTMLElement>(".org-calendar-day:not(.org-calendar-day-blank)");
+        const days = document.querySelectorAll<HTMLElement>(".org-calendar-day:not(.org-calendar-day-outside)");
         fireEvent.click(days[0]);
         const before = NotepadService.count();
         fireEvent.click(document.querySelector<HTMLElement>(".org-calendar-day-add")!);
@@ -67,6 +68,31 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
         expect(document.querySelector(".org-calendar-note-open textarea")).toBeTruthy();
         fireEvent.click(days[1]);
         expect(NotepadService.notes().some(note => note.id === made.id)).toBe(false);
+    });
+
+    it("opens on today, and the week starts on Monday unless Sunday is chosen (Research 21 C1, C2)", () => {
+        renderAlone();
+        act(() => openCalendar());
+        const names = () => [...document.querySelectorAll(".org-calendar-weekday")].map(cell => cell.textContent);
+        const today = document.querySelector<HTMLElement>(".org-calendar-day[tabindex='0']")!;
+        expect(today.getAttribute("aria-label")).toMatch(/, today/);
+        expect(names()[0]).toMatch(/^M/);
+        act(() => PreferencesService.setWeekStart("sunday"));
+        expect(names()[0]).toMatch(/^S/);
+        act(() => PreferencesService.setWeekStart("monday"));
+    });
+
+    it("moves the chosen day with the arrow keys, and names each day in full (Research 21 C6)", () => {
+        renderAlone();
+        act(() => openCalendar());
+        const chosen = () => document.querySelector<HTMLElement>(".org-calendar-day[tabindex='0']")!;
+        const first = chosen().dataset.iso!;
+        fireEvent.keyDown(chosen(), { key: "ArrowRight" });
+        const next = new Date(first + "T00:00:00");
+        next.setDate(next.getDate() + 1);
+        const iso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}-${String(next.getDate()).padStart(2, "0")}`;
+        expect(chosen().dataset.iso).toBe(iso);
+        expect(chosen().getAttribute("aria-label")).toMatch(/^\w+day \d{1,2} \w+ \d{4}/);
     });
 
 });
