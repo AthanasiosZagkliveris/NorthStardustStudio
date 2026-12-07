@@ -957,6 +957,31 @@
 
 }
 
+/* (A CAPABILITY'S TITLE IN THE MIDDLE ON A LAPTOP (owner, 2026-12-03 12:41 UTC+2: "Also, place the Foundation title with its symbols in the middle"; layout rules
+   section 4, "A Capability's title on a laptop or tablet"): the title, its symbol and its "i" stand on the page's middle over the centred Systems, as a tablet's titles already do; a
+   phone keeps its Back and title from the left, and so does a phone held sideways (its own rule in 07-floating-cards-and-page-layout.css). layout check,
+   "capability-title-centred".) */
+@media (min-width: 900.02px) and (pointer: fine) {
+
+    .conversation-card:has(> .capability-tiles > .capability-systems-frame) > .interview-header > .interview-header-title-row {
+
+        justify-content: center;
+
+    }
+
+    /* (Not on a phone held sideways, wherever its pointer reads as fine.) */
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .conversation-card:has(> .capability-tiles > .capability-systems-frame) > .interview-header > .interview-header-title-row {
+
+            justify-content: normal;
+
+        }
+
+    }
+
+}
+
 /* (The Systems heading's room kept, nothing drawn in it: the tiles start where every page's tiles start, so the page arrows stay level between the rows (layout rules
    section 10, "One arrow level"); SystemSelection.) */
 :root .capability-systems-frame > .capability-systems-head-room {

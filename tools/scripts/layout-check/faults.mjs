@@ -210,6 +210,7 @@ export const FAULTS = [
     { rules: ["landing-phone-buttons"], size: "phone", js: force(".landing button.strategy-add-button:not(header *)", { width: "64px", "min-width": "64px", "max-width": "none", flex: "none" }) },
     { rules: ["capability-arrows"], size: "window-1870x1000", css: ".bullet-rail-head > .page-arrow { transform: translateY(32px) !important; }" },
     { rules: ["systems-centred"], size: "laptop", css: ".capability-systems-frame { border: 1px solid rgb(255, 0, 0) !important; }" },
+    { rules: ["capability-title-centred"], size: "laptop", js: force(".conversation-card > .interview-header > .interview-header-title-row", { "justify-content": "flex-start" }) },
     { rules: ["systems-fill"], size: "laptop", css: ".capability-systems-frame .section-tile { height: 100px !important; }" },
     { rules: ["system-symbol"], size: "laptop", css: ".section-tile-title-mark { width: 10px !important; }" },
     { rules: ["workbook-back"], size: "laptop", js: force(".workspace-footer .back-link", { "margin-left": "32px" }) },

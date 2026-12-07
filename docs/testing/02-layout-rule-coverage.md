@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 104 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
+**120 rows: 105 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
 
 ## Checked
 
@@ -48,6 +48,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | The Landing page | `landing-name`, `landing-phone-buttons` |  |
 | s4 | A tile under the pointer |  | probe: the hover reactions ("a page tile grows") |
 | s4 | A System's tile on its Capability's page | `systems-centred` |  |
+| s4 | A Capability's title on a laptop or tablet | `capability-title-centred` |  |
 | s4 | A Capability's Systems on a laptop | `back-under-logo`, `systems-fill`, `workbook-back`, `workbook-top-band`, `settings-level` |  |
 | s4 | Spacing between list lines |  | probe: "a tile's list items are one line each ... and inside the list" |
 | s4 | One place per part per screen size | `part-places`, `tablet-back`, `completed-row-columns` |  |
