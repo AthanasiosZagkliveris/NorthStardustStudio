@@ -272,7 +272,7 @@
 
     gap:var(--gap-12);
 
-    padding:12px;
+    /* (Its room, 12px on every side: the card frame's, card-frame.css.) */
 
     border:1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
     border-radius:var(--radius-lg);

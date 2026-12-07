@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType } from "./measures.mjs";
+import { measureNoteType, measureCardFrame } from "./measures.mjs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
 
@@ -887,6 +887,11 @@ export async function calendarParts(page, ctx) {
         return out;
     });
     found.push(...entry.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail })));
+    // (The open note against the card frame every card stands in: its room, its x and its band; AI 9 s3, "The card frame".)
+    if (added) {
+        const frame = await page.evaluate(measureCardFrame, ".org-calendar-selected");
+        found.push(...frame.map(finding => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail: finding.rule + ": " + finding.detail })));
+    }
     // (The empty note goes when the Calendar closes.)
     await page.keyboard.press("Escape").catch(() => {});
     return found;

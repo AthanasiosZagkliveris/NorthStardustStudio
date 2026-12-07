@@ -1,3 +1,4 @@
+import CardFrame from "../controls/CardFrame.tsx";
 import CardTitleRow from "../controls/CardTitleRow.tsx";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NotesField from "../interview/fields/NotesField.tsx";
@@ -5,7 +6,7 @@ import type { CalendarTask } from "../../services/CalendarTaskService";
 
 /*
     THE CALENDAR'S ENTRY (Research 21 C9; library contract "Calendar entry", src/library/assets/calendarEntry.ts): ONE WAY TO OPEN AN ENTRY (Research 21, C5).
-    Its title line is a CardTitleRow: its kind, its time (before its words, as a calendar's entry) and its name, a TextLink that opens and closes it in the day;
+    Open, it is a card: a CardFrame (its 12px room, its title band, its x). Its title line is a CardTitleRow: its kind, its time (before its words, as a calendar's entry) and its name, a TextLink that opens and closes it in the day;
     an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: "Open page" for a card date, then Time and Note.
 */
 
@@ -26,7 +27,7 @@ interface CalendarEntryProps {
 
 export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpenPage, onTime, text, onText }: CalendarEntryProps) {
     return (
-        <div className={"org-calendar-task" + (open ? " org-calendar-task-open" : "")} style={{ "--capability-color": task.color } as React.CSSProperties}>
+        <CardFrame framed={open} className={"org-calendar-task" + (open ? " org-calendar-task-open" : "")} style={{ "--capability-color": task.color } as React.CSSProperties}>
 
             <CardTitleRow className="org-calendar-task-line" onRemove={onRemove} removeLabel="Remove note">
                 {task.label && <span className="org-calendar-task-kind">{task.label}</span>}
@@ -61,6 +62,6 @@ export default function CalendarEntry({ task, time, open, onToggle, onRemove, on
                 </div>
             )}
 
-        </div>
+        </CardFrame>
     );
 }

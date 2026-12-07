@@ -487,4 +487,37 @@ One entry of a day: closed, a row; open, a card with 12px room on every side, it
 - the name (a text link) against the panel (panel): at least 4.5:1.
 - the bar in its colour against the panel (panel): at least 3:1.
 
+### Card frame
+
+The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.
+
+- **Kind:** card. **Code:** `src/components/controls/CardFrame.tsx`. **Stylesheet:** `src/styles/card-frame.css` (also `src/styles/title-band.css`, `src/styles/card-title-row.css`).
+- **Parts:** frame (its edge and ground, the kind's); title row on its band (CardHead, or CardTitleRow for a card with no fold, number or name cell), the frame's first child; body (CardBody: fields, bands, lines, Notes).
+- **States:** rest, open, closed.
+- **Used in:** every card of every page (CardShell, the Activity card); an open Calendar entry.
+- **Custom properties it reads:** `--card-padding`, `--card-frame-band`, `--capability-color`, `--line-primary`, `--tint-step-title`.
+
+| Variant | Where | Note |
+|---|---|---|
+| card-shell | .business-foundation-card | the Business, Brand, Strategy, Identity and Financial cards and section panels (CardShell) |
+| legal | .legal-entity-card | the Legal Entity's requirement, expense and founder cards (CardShell legal) |
+| activity | .business-capability-activity | an Activity's card on Infrastructure & Capability |
+| calendar-entry | .org-calendar-task.org-calendar-task-open | an open Calendar entry: its CardTitleRow on the frame's band in its colour |
+
+| Number | Value |
+|---|---|
+| room | 12 |
+| xInset | 12 |
+| titleBandPercent | 24 |
+| tolerancePx | 1 |
+
+**From top to bottom:**
+
+1. **title band**: from the frame's top edge, from side to side, holding the title row 12px inside it
+2. **body** (12px above, `--space-field`): the card's parts, 12px under the band
+3. **foot** (12px above, `--card-padding`): the frame's room under the last part
+
+**Accessibility.** Keyboard focus is shown by a ring or outline. Name: the card's name (its title row); the x: Remove <what>. Contrast it must hold:
+- the title's words against its band (card): at least 4.5:1.
+
 <!-- /generated:assets -->

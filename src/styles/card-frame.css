@@ -1,0 +1,34 @@
+/* ==========================================================
+   THE CARD FRAME (CardFrame.tsx; AI 9 s3, "The card frame";
+   library contract "Card frame", src/library/assets/cardFrame.ts):
+   owner, 2026-12-07 09:45 UTC+2, "Should not all the cards,
+   automatically (as part of the design/modular system) have
+   specific (12px, etc) margins?". Every card stands in this one
+   frame, and its room is set here only:
+     - its room: 12px (--card-padding) inside its edge on every
+       side; a kind changes it only through its own named needs
+       (a founder's marker column, a Brand hierarchy card's level
+       box), each declared beside its kind;
+     - its title band: from the frame's top edge and from side to
+       side (a CardHead's, title-band.css; a CardTitleRow's, here);
+     - its x: last on the title line, 12px from the frame's right
+       edge (CardTitleRow, card-title-row.css; CardHead's actions).
+   The layout walk's rows card-frame-owner, card-frame-room,
+   card-frame-x and card-frame-band measure every card against it.
+========================================================== */
+[data-card-frame]{
+
+    padding:var(--card-padding);
+
+}
+
+/* (A title row with no head of its own -- a CardTitleRow, as a Calendar note's -- lies on the frame's band: its card's colour at a title's 24%, carried
+   out over the frame's room to its top edge and its sides; the row keeps the 12px room inside the band.) */
+[data-card-frame] > .card-x-row:first-child{
+
+    margin:calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) 0;
+    padding:var(--card-padding);
+
+    background-color:var(--card-frame-band, color-mix(in srgb, var(--capability-color, var(--line-primary)) var(--tint-step-title), transparent));
+
+}
