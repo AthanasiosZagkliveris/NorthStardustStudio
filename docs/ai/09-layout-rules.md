@@ -14,7 +14,7 @@ Where the rules need a decision the code could not give, section 20 lists it.
 
 **The rules in force, at a glance** (written from this document by `npm run docs:in-force`; each line opens a rule of the section below, where it is given whole).
 
-- [3. Anatomy](#3-anatomy): A folded card is one fixed height; A folded card's head is the open card's head; A group that folds inside a card; Head to body: 12px; Head buttons; A grip and no fold arrow; One vertical rhythm; The rhythm table; Gaps are 12px (the common one) or 6px (vertically connected: a label and its cell, a name over its page over its text); Vertical fields; A frozen field's hint.
+- [3. Anatomy](#3-anatomy): A folded card is one fixed height; A folded card's head is the open card's head; A group that folds inside a card; Head to body: 12px; Head buttons; A grip and no fold arrow; One vertical rhythm; The rhythm table; Gaps are 12px (the common one) or 6px (vertically connected: a label and its cell, a name over its page over its text); Vertical fields; A frozen field's hint; Its room; Its title band; Its x.
 - [4. Sizes: the closed set](#4-sizes-the-closed-set): Chapter card; Master tile; Dialog; Dialog tile; One single-line control height: 45px; Square; Text boxes.
 - [5. Alignment](#5-alignment): Text beside a control; A tick box; An "i".
 - [6. Shared components and states](#6-shared-components-and-states): A button takes the click across at least 24 by 24px; A field reached by the keyboard is never hidden under the sticky title; Every control that is pressed has a tooltip in one place and one wording; A tooltip opened by the pointer stands a line above the hovered text; A card's title; Which way a cell aligns; A label over its control or beside it; A set of choices is tick boxes; One label look, for every label; The pointer on a field is the glow only; Every cell in a pop-up has every reaction; No wireframe at rest; A card that holds nested boxes answers the pointer as they do; A labelled button never changes size under the pointer; Lines are seen; A wired button has no fill at rest; A status pill (Total Ownership) has no fill; Hovering never moves anything; A tick box under the pointer keeps its inner recess and takes the field's glow ring round it; Shared components; Every card is `BusinessCard`; The funnel that leaves something out is always seen; One funnel; Every text link is one component; One underline everywhere; A text that underlines but clips its overflow; Where a link lands, it is framed in the links' blue; Information, help and links start closed; content starts open; The framed x; A card's own x stands at its top right, on its title line, never at its foot; The in-cell x; A pop-up closes when its control scrolls out of sight; A folded list on a card is one component; A draft is written in by itself; A text under its choices stands a field gap under them; The Menu; A table's framed row stands in the middle of the view; A journey stage's table is a record; A report's side panel stands in three groups; Lines, not bullets, in every table; A dividing line runs edge to edge; A label's fold arrow stands on its first line; A report's options are smart; A journey stage's table; One option is a record, not a dropdown; No bracketed text in an option; Exception: an abbreviation in brackets stays; Exception: official and legal names stay as written; Beside a title, an arrow opens a list only; A Segment's chapter title.
@@ -238,6 +238,33 @@ blocks, below). The check holds every head on every page.
 Every card and every section box (Legal Entity's numbered sections, the
 Financial Foundation's need and offering-cost cards, Strategy boxes) has
 the same inner side margin: `--card-padding` (12px).
+
+### The card frame
+
+**Every card stands in one frame, `CardFrame`** (owner, 2026-12-07 09:45
+UTC+2: "Should not all the cards, automatically (as part of the
+design/modular system) have specific (12px, etc) margins?"). The frame
+(`src/components/controls/CardFrame.tsx`, `card-frame.css`; library
+contract "Card frame") owns three things, so a card cannot differ in them:
+
+- **Its room**: 12px (`--card-padding`) inside its edge on every side.
+  Nothing the card shows (words, cells, buttons, symbols) stands in it;
+  a band (the title band, a field band, a line) runs over it to the
+  frame's edges. A kind changes the room only by a need declared beside
+  it (a founder's marker column, a Brand hierarchy card's level box).
+- **Its title band**: the title row (`CardHead`, or `CardTitleRow` for a
+  card with no fold, number or name cell) is the frame's first child, on
+  its band from the frame's top edge and from side to side (s8, the
+  Title band).
+- **Its x**: last on the title line, its right edge 12px in from the
+  frame's right edge (s6, "A card's own x").
+
+`CardShell` (the Business, Brand, Strategy, Identity and Financial pages'
+box), the Activity card and an open Calendar entry are frames. The walk's
+rows `card-frame-owner`, `card-frame-room`, `card-frame-x` and
+`card-frame-band` (s18, the rule table) measure every card of every layer
+at phone, sideways, both tablets and laptop, and the Calendar's entry row
+measures its open card the same way.
 
 ---
 
