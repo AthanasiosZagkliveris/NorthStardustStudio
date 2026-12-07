@@ -638,33 +638,8 @@
 
 }
 
-.org-calendar-task-open{
-
-    flex-shrink:0;
-
-    border:none;
-
-    background:transparent;
-
-    color:var(--text-primary);
-
-    font:inherit;
-    /* Button tier. */
-    font-size:var(--font-body);
-    font-weight:700;
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
-
-    padding:0;
-
-    cursor:pointer;
-
-}
-
-.org-calendar-task-open:hover{
-
-    text-decoration:underline;
-
-}
+/* (`.org-calendar-task-open` was a button's class, the old "open" press, whose look -- no edge, no ground, an underline under the pointer -- fell on the
+   open entry once it took the same name (2026-12-07): it is gone; the open entry is the card frame's, card-frame.css.) */
 
 .org-calendar-task-description{
 
@@ -1009,7 +984,6 @@
 .org-calendar-day-dot-overflow,
 .org-calendar-selected-title,
 .org-calendar-task-origin,
-.org-calendar-task-open,
 .org-calendar-task-annotation-notes,
 .org-calendar-task-annotation-time{
 
@@ -1221,9 +1195,14 @@
 
 
 /* A day's entry: what the date is, its time, its name as a link that opens it in the day (Research 21, C5). */
-.org-calendar-task{
+/* (Closed, a row of the day's list; open, a card: its room and title band are the card frame's, card-frame.css.) */
+.org-calendar-task:not([data-card-frame]){
 
     padding:6px 0 6px 10px;
+
+}
+
+.org-calendar-task{
 
     border-left:4px solid var(--capability-color, var(--line-primary));
 
@@ -1250,20 +1229,9 @@
    specific (12px, etc) margins?"; AI 9 s4 round 13, the title band; s8, the tint hierarchy): the card's room on every side (--card-padding, 12px), its title
    line on a band of its own colour at a title's 24%, from side to side and from the card's top edge, its x 12px from the top and right edges (CardTitleRow),
    the rule where the band meets the body, then its fields 12px apart. A closed entry stays a row of the day's list. */
-.org-calendar-task.org-calendar-task-open{
-
-    padding:0 var(--card-padding) var(--card-padding);
-
-}
-
 .org-calendar-task.org-calendar-task-open > .org-calendar-task-line{
 
     align-items:center;
-
-    margin:0 calc(-1 * var(--card-padding));
-    padding:var(--card-padding);
-
-    background-color:color-mix(in srgb, var(--capability-color, var(--line-primary)) 24%, transparent);
 
 }
 

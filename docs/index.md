@@ -32,7 +32,7 @@ Status: **index**, written 2026-12-07, written by `npm run docs:index` (the subj
 - **Caregiving**: [Research 5 section 4](design/research/05-positioning-categories.md)
 - **Catalogue record**: [Records 3](design/records/03-catalogue-record.md)
 - **Change history (log)**: [Records 1](design/records/01-log.md); [archive (before 2026-11-01)](archive/log/log-archive-2026-07-to-10.md); [archive (2026-11-01 to 07)](archive/log/log-archive-2026-11-01-to-07.md); [archive (2026-11-08 to 10)](archive/log/log-archive-2026-11-08-to-10.md); [archive (2026-11-11 to 17)](archive/log/log-archive-2026-11-11-to-17.md); [archive (2026-11-18 to 21)](archive/log/log-archive-2026-11-18-to-21.md); [archive (2026-11-22 to 28)](archive/log/log-archive-2026-11-22-to-28.md)
-- **Channel fees and Sales Forecast additions**: [Questions 18](design/questions/18-channel-fees-and-sales-forecast.md); [Global Settings](specifications/07-settings/README.md)
+- **Channel fees and Sales Forecast additions**: [Questions 18](design/questions/18-channel-fees-and-sales-forecast.md); [Settings](specifications/07-settings/README.md)
 - **Colour map of the pages**: [Foundation 1 Part I](design/foundation/01-current-design.md)
 - **Competitor card**: [Questions 14 (as built)](design/questions/14-competitor-questions.md); [Questions 2 section 6.6](design/questions/02-questionnaire-specification.md)
 - **Competitors and what TILES lacks (business planning apps compared)**: [Research 16](design/research/16-business-planning-apps-compared.md); [Guide 3](guide/03-future-features.md)
@@ -109,7 +109,7 @@ Status: **index**, written 2026-12-07, written by `npm run docs:index` (the subj
 ## S
 
 - **Segment card**: [Questions 12 (as built)](design/questions/12-segment-questions.md); [Questions 2 section 6.3](design/questions/02-questionnaire-specification.md)
-- **Settings (Global Settings, Appearance, Focus)**: [specifications, Settings](specifications/07-settings/README.md); [Global Settings](specifications/07-settings/README.md); [Research 22 (compared with common apps, the proposal)](design/research/22-settings.md)
+- **Settings (Preferences, the Organisation's settings, Appearance, Focus)**: [specifications, Settings](specifications/07-settings/README.md); [Research 22 (compared with common apps, the proposal)](design/research/22-settings.md)
 - **Shared components**: [Interface 1](design/interface/01-shared-components.md)
 - **Speed of the app (targets, tools, what was done)**: [Research 12](design/research/12-app-speed.md); [AI 3, How fast it answers](ai/03-toolchain-and-verification-playbook.md)
 - **Standard of the documents**: [standard](standard.md)

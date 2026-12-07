@@ -5,7 +5,8 @@ import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
 import { CalendarTaskAnnotation, OrganizationService } from "../../services/OrganizationService";
-import { NotepadService } from "../../services/NotepadService";
+import { NotepadService, noteIsUnwritten, noteTitle } from "../../services/NotepadService";
+import { NoteCard } from "../notepad/Notepad.tsx";
 import { CalendarTask, getCalendarTasks, getUserCalendarTasks } from "../../services/CalendarTaskService";
 import { DateFormat, PreferencesService, type WeekStart } from "../../services/PreferencesService.ts";
 import { isoToDisplay } from "../interview/fields/DateCellInput.tsx";
@@ -411,7 +412,7 @@ export default function OrganizationCalendarPanel({
         const shown = openNote;
         return () => {
             const note = NotepadService.notes().find(entry => entry.id === shown);
-            if (shown && note && note.text.trim() === "" && note.links.length === 0) {
+            if (shown && note && noteIsUnwritten(note)) {
                 NotepadService.removeNote(shown);
             }
         };
@@ -429,7 +430,13 @@ export default function OrganizationCalendarPanel({
         NotepadService.setDate(made, date);
         setOpenNote(made);
         setOpenCard(null);
-        window.setTimeout(() => document.querySelector<HTMLTextAreaElement>(".org-calendar-note-open textarea")?.focus(), 60);
+        // (Its name first, ready to type, as a new card's.)
+        window.setTimeout(() => document.querySelector<HTMLTextAreaElement>(".org-calendar-day-note .card-name-input")?.focus(), 60);
+    }
+
+    /** An entry's time of day: a note's own, a card date's annotation. */
+    function timeOf(task: CalendarTask): string | undefined {
+        return task.noteId ? NotepadService.notes().find(note => note.id === task.noteId)?.time : annotations[task.taskId]?.time;
     }
 
     function updateAnnotation(taskId: string, patch: { time?: string; notes?: string }): void {
@@ -640,11 +647,20 @@ export default function OrganizationCalendarPanel({
                         <CalendarDayList date={selectedDate} dateFormat={dateFormat} empty={selectedDateTasks.length === 0} onAddNote={() => addDayNote(selectedDate)}
                             onToday={selectedDate !== today || viewYear !== Number(today.slice(0, 4)) || viewMonth !== Number(today.slice(5, 7)) - 1 ? () => selectDay(today) : undefined}>
 
-                            {[...selectedDateTasks].sort((one, other) => (annotations[one.taskId]?.time ?? "99:99").localeCompare(annotations[other.taskId]?.time ?? "99:99")).map(task => {
+                            {[...selectedDateTasks].sort((one, other) => (timeOf(one) ?? "99:99").localeCompare(timeOf(other) ?? "99:99")).map(task => {
                                 const annotation = annotations[task.taskId] ?? {};
                                 const open = task.noteId ? openNote === task.noteId : openCard === task.taskId;
+                                const note = task.noteId ? NotepadService.notes().find(entry => entry.id === task.noteId) : undefined;
+                                // (A note open in its day is the Notes' own card, the one the Notes panel shows: one card for a note wherever it is.)
+                                if (note && open) {
+                                    return (
+                                        <div key={task.taskId} className="org-calendar-day-note">
+                                            <NoteCard note={note} focused={false} onClose={() => setOpenNote(null)} />
+                                        </div>
+                                    );
+                                }
                                 return (
-                                    <CalendarEntry key={task.taskId} task={task} time={annotation.time} open={open}
+                                    <CalendarEntry key={task.taskId} task={task} time={timeOf(task)} open={open}
                                         onToggle={() => task.noteId ? openEntry(task.noteId, null) : openEntry(null, task.taskId)}
                                         onRemove={task.noteId && open ? () => {
                                             NotepadService.removeNote(task.noteId as string);
@@ -652,7 +668,7 @@ export default function OrganizationCalendarPanel({
                                         } : undefined}
                                         onOpenPage={!task.noteId && onOpenTask ? () => onOpenTask(task.systemNumber, task.sectionNumber, task.organizationId) : undefined}
                                         onTime={(time) => handleTimeChange(task, time)}
-                                        text={task.noteId ? NotepadService.notes().find(note => note.id === task.noteId)?.text ?? "" : annotation.notes ?? ""}
+                                        text={note ? noteTitle(note) : annotation.notes ?? ""}
                                         onText={(next) => task.noteId ? NotepadService.setText(task.noteId, next) : updateAnnotation(task.taskId, { notes: next })} />
                                 );
                             })}

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -24,6 +24,11 @@ function renderAlone() {
 }
 
 describe("the Calendar opened from the Menu, on the page it is pressed on", () => {
+
+    // (A note open in its day is the Notes' card, which loads its places module on demand: loaded first, so no load is left running when the tests end.)
+    beforeAll(async () => {
+        await import("../notepad/notepadPlaces");
+    });
 
     it("draws nothing until it is asked for, then a side panel as the Notes panel: its title on top with the closing arrow, no handles (owner, 2026-11-22)", () => {
         renderAlone();
@@ -66,7 +71,9 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
         expect(NotepadService.count()).toBe(before + 1);
         expect(made.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(NotepadService.view().open).toBe(false);
-        expect(document.querySelector(".org-calendar-note-open textarea")).toBeTruthy();
+        // (The Notes' own card, its name on top (owner, 2026-12-07 11:26 UTC+2: "Use existed components (Notes)", "Place a name field on the top of the card").)
+        expect(document.querySelector(".org-calendar-day-note .notepad-note .card-name-input")).toBeTruthy();
+        expect(document.querySelector(".org-calendar-day-note .notepad-note-text")).toBeTruthy();
         fireEvent.click(days[1]);
         expect(NotepadService.notes().some(note => note.id === made.id)).toBe(false);
     });

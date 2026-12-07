@@ -19,6 +19,7 @@ import SectionView, { CATEGORY_TILE_MIN_CARDS, SubcategoryBox, SubcategoryBoxes,
 import { InfoPoint } from "../../fields/InfoNote.tsx";
 import { floorRows, tileLines, tileMarks } from "../../tiles/capabilityFloor.ts";
 import CardNameInput from "../../cards/CardNameInput.tsx";
+import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
 import { formatHours, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
@@ -453,7 +454,7 @@ export function useCapabilitySections(earlier: Earlier) {
 
         return (
             <MissingScope lacking={missingById.get(activity.id) ?? []} cardId={activity.id} key={activity.id}>{(lacking) => (
-            <div
+            <CardFrame
                 className={"business-capability-activity business-capability-slot" + (activity.completed ? " business-capability-activity-completed" : "")}
                 data-anchor={activity.id}
                 data-lacks={lacking.length > 0 ? "|" + lacking.join("|") + "|" : undefined}
@@ -599,7 +600,7 @@ export function useCapabilitySections(earlier: Earlier) {
                     .filter(slot => slot.id !== madeFrom?.id && (slot.activityId === activity.id || (slot.extraStatuses ?? []).some(row => row.activityId === activity.id)))
                     .map(slot => ({ key: slot.id + ":chooses", noun: "Resource", name: slot.name.trim() || "Unnamed Resource", onOpen: () => openPair(activity.id, slot.id) })))]} />
 
-            </div>
+            </CardFrame>
             )}</MissingScope>
         );
 

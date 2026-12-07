@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType } from "./measures.mjs";
+import { measureNoteType, measureCardFrame } from "./measures.mjs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
 
@@ -862,18 +862,24 @@ export async function calendarParts(page, ctx) {
     const added = await page.locator(".org-calendar-day-add").first().click({ timeout: 3000 }).then(() => true, () => false);
     await page.waitForTimeout(400);
     const entry = !added ? ["no \"+ Add note\" to press"] : await page.evaluate(() => {
-        const open = document.querySelector(".org-calendar-note-open");
-        const row = open && open.closest(".org-calendar-task")?.querySelector(".card-x-row");
+        // (A note open in its day is the Notes' own card, NoteCard: its title line first, its x on it, its fields under it.)
+        const open = document.querySelector(".org-calendar-day-note .notepad-note");
+        const row = open && open.querySelector(":scope > .card-x-row");
         const x = row && row.querySelector(".card-title-remove");
         if (!row || !x) {
             return ["the note opened with no x on its title line"];
         }
-        const card = open.closest(".org-calendar-task").getBoundingClientRect();
+        const card = open.getBoundingClientRect();
         const b = x.getBoundingClientRect();
         const last = [...open.children].pop().getBoundingClientRect();
         const out = [];
-        if (Math.abs(card.right - b.right - 12) > 1 || Math.abs(b.top - card.top - 12) > 1) {
-            out.push("the x stands " + Math.round(b.top - card.top) + "px from the top and " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        // (Its x: 12px from the right edge, on its title line -- centred on the name cell, as every card's x on a title row with a name cell; AI 9 s3.)
+        const line = row.getBoundingClientRect();
+        if (Math.abs(card.right - b.right - 12) > 1) {
+            out.push("the x stands " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
+        }
+        if (b.top < line.top + 12 - 1 || b.bottom > line.bottom - 12 + 1) {
+            out.push("the x stands off its title line (" + Math.round(b.top - line.top) + "px under the band's top, " + Math.round(line.bottom - b.bottom) + "px over its foot)");
         }
         if (Math.abs(card.bottom - last.bottom - 12) > 1) {
             out.push("the fields end " + Math.round(card.bottom - last.bottom) + "px over the card's foot, not 12px");
@@ -881,12 +887,18 @@ export async function calendarParts(page, ctx) {
         if (getComputedStyle(row).backgroundColor === "rgba(0, 0, 0, 0)") {
             out.push("the title line has no band");
         }
-        if (b.top > open.getBoundingClientRect().top) {
+        const fields = row.nextElementSibling;
+        if (fields && b.top > fields.getBoundingClientRect().top) {
             out.push("the x stands under the note's fields");
         }
         return out;
     });
     found.push(...entry.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail })));
+    // (The open note against the card frame every card stands in: its room, its x and its band; AI 9 s3, "The card frame".)
+    if (added) {
+        const frame = await page.evaluate(measureCardFrame, ".org-calendar-selected");
+        found.push(...frame.map(finding => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail: finding.rule + ": " + finding.detail })));
+    }
     // (The empty note goes when the Calendar closes.)
     await page.keyboard.press("Escape").catch(() => {});
     return found;

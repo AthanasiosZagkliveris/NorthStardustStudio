@@ -201,6 +201,20 @@
     box-shadow: var(--cell-inset-recess), 0 0 0 4px color-mix(in srgb, var(--glow-color) calc(18% * var(--hover-lift, 1)), transparent);
 }
 
+/* A NOTE'S CARD AND A CALENDAR ENTRY OPEN IN ITS DAY hold the Systems' cells too: no stroke at rest, the recessed field, the glow under the pointer (owner, 2026-12-07
+   11:26 UTC+2: "Hovering over the time, there is no reaction"). */
+:is(.notepad-note, .org-calendar-task-open) :is(input.interview-input:not([type="checkbox"], [type="radio"]):not(.date-cell-input), textarea.interview-input) {
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background-color: var(--cell-fill);
+    box-shadow: var(--cell-inset-recess);
+}
+
+:is(.notepad-note, .org-calendar-task-open) :is(input.interview-input:not([type="checkbox"], [type="radio"]):not(.date-cell-input), textarea.interview-input):hover:not(:focus, :focus-visible, :active, :disabled) {
+    border-color: transparent;
+    box-shadow: var(--cell-inset-recess), 0 0 0 4px color-mix(in srgb, var(--glow-color) calc(18% * var(--hover-lift, 1)), transparent);
+}
+
 /* (The funnel that leaves something out: the add buttons' stylesheet, add-button.css.) */
 
 /* ONE UNDERLINE, EVERYWHERE: 1px thick, drawn 1px under the lowest descender of its letters (q, y, p, g, j ...), whatever the text (a link, a title, a label, a list item). No place sets an offset of its own. */

@@ -535,7 +535,7 @@
 
     gap:var(--space-field);
 
-    padding:var(--card-padding);
+    /* (Its room, 12px on every side: the card frame's, card-frame.css.) */
 
     border:1px solid var(--line-card);
     border-radius:var(--radius-lg);
