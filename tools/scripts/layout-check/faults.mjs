@@ -219,7 +219,7 @@ export const FAULTS = [
     { rules: ["phone-calendar"], size: "phone", css: ".org-calendar-side .org-calendar-month-label { transform: translateX(24px) !important; }" },
     { rules: ["calendar-month"], size: "laptop", css: ".org-calendar-day-outside { display: none !important; }" },
     { rules: ["calendar-day-list"], size: "laptop", css: ".org-calendar-selected-title .org-calendar-today { margin-left: 0 !important; }" },
-    { rules: ["calendar-entry"], size: "laptop", css: ".org-calendar-task .card-title-row > .card-title-remove { margin-left: 0 !important; }" },
+    { rules: ["calendar-entry"], size: "laptop", css: ".org-calendar-task .card-x-row > .card-title-remove { margin-left: 0 !important; }" },
     { rules: ["settings-band-48"], size: "phone", css: ".settings-page .settings-section .review-group-title { min-height: 64px !important; }" },
     { rules: ["settings-order"], size: "laptop", js: "const sheet = document.querySelector('.settings-page'); const first = sheet?.querySelector('.settings-section'); if (first && !sheet.dataset.prove) { sheet.dataset.prove = ''; sheet.append(first); }" },
     { rules: ["settings-no-table-reset"], size: "phone", js: "const head = document.querySelector('.settings-page thead th'); if (head && !head.querySelector('[data-prove]')) head.insertAdjacentHTML('beforeend', '<button data-prove aria-label=\"Reset the table\">Reset</button>');" },

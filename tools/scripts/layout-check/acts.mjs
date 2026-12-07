@@ -863,7 +863,7 @@ export async function calendarParts(page, ctx) {
     await page.waitForTimeout(400);
     const entry = !added ? ["no \"+ Add note\" to press"] : await page.evaluate(() => {
         const open = document.querySelector(".org-calendar-note-open");
-        const row = open && open.closest(".org-calendar-task")?.querySelector(".card-title-row");
+        const row = open && open.closest(".org-calendar-task")?.querySelector(".card-x-row");
         const x = row && row.querySelector(".card-title-remove");
         if (!row || !x) {
             return ["the note opened with no x on its title line"];
