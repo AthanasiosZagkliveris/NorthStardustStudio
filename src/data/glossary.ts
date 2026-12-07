@@ -87,7 +87,7 @@ export const APP_TERMS: readonly AppTerm[] = [
         id: "business-stage",
         term: "Business stage",
         places: [{ system: 1, page: 1, part: "Core Market Positioning", tile: "button.section-tile[data-field-key=\"1.1:positioning\"]" }],
-        meaning: "Planning, Launching, Managing or Growing. It is worked out from your Opening Date and the four durations in Global Settings, never chosen, and it decides which Positioning questions are open.",
+        meaning: "Planning, Launching, Managing or Growing. It is worked out from your Opening Date and the four durations in Settings, never chosen, and it decides which Positioning questions are open.",
         also: ["Planning", "Launching", "Managing", "Growing"]
     },
     {

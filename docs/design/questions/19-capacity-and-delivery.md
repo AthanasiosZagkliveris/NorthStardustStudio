@@ -87,7 +87,7 @@ Research 7's additions 1, 2, 3 and 6 add lines to the band. None asks a new ques
 
 - **The bar:** a mark at 85% (section 2, decision 2). The line under the bar: "99% of Maya Chen's delivery hours at the expected sales. A plan holds best at 85% or less: that leaves room for a busy week or a day off." At 85% or less: "72% of Maya Chen's delivery hours at the expected sales: room for a busy week or a day off."
 - **The "i" (`CAPACITY_UTILISATION_HELP`) adds:** "Above about 85%, waiting and late work grow fast (Choo, 2016, after Kingman)."
-- **The ceiling is a constant** (`PLANNING_CEILING = 0.85` in `DemandCapacity.ts`) **[decision 4: fixed, or a figure in Global Settings]**.
+- **The ceiling is a constant** (`PLANNING_CEILING = 0.85` in `DemandCapacity.ts`) **[decision 4: fixed, or a figure in Settings]**.
 
 ### 4.2 The sales the capacity can deliver (addition 2)
 
@@ -137,7 +137,7 @@ Each step: tests, the examples (`src/data/examples/`), the golden files, Questio
 1. The floating card keeps the caption "Delivery" (recommended; built so on 2026-11-16), or takes "Capacity & Delivery" too.
 2. A mark on the capacity bar at 85% (one addition to the bar's shared style), or the line under the bar only.
 3. Which Offerings ask DV6: those whose O1 or O3 answer is a session, class, workshop or event (recommended), or every Per unit Service.
-4. The ceiling fixed at 85% (recommended), or a figure in Global Settings.
+4. The ceiling fixed at 85% (recommended), or a figure in Settings.
 5. Which Offering's sales give way above the ceiling: the last in the budget (recommended), or each in proportion.
 6. The lead time to add help: 8 weeks (recommended), or asked once on the Founder cards.
 7. The Lumen example: A (recommended) or B, and the Shopify store or the booking app.

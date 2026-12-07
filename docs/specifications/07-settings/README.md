@@ -1,16 +1,16 @@
 # Settings — the screens and choices that set how the app works
 
-Status: **specification**, written 2026-11-20. What a founder sets outside the Systems' questions: the **Global Settings** screen, and the two tools that set how the app is read, the **reading mode** and **Focus**. All three are in the header's **Menu** (layout rules, section 6, the Menu; owner, 2026-11-21 23:44 UTC+2: "Include the Reading Mode"; 2026-11-21 03:40: the reading mode is **Appearance**). Each is the one owner of what it sets; the figures and rules behind them are in the documents linked.
+Status: **specification**, written 2026-11-20. What a founder sets outside the Systems' questions: the **Settings** screen, and the two tools that set how the app is read, the **reading mode** and **Focus**. All three are in the header's **Menu** (layout rules, section 6, the Menu; owner, 2026-11-21 23:44 UTC+2: "Include the Reading Mode"; 2026-11-21 03:40: the reading mode is **Appearance**). Each is the one owner of what it sets; the figures and rules behind them are in the documents linked.
 
 | Setting | Where | Specification | Built by |
 |---|---|---|---|
-| Global Settings | **Menu**, then **Settings** (`/settings`) | [below](#the-global-settings-screen) | `src/pages/GlobalSettings.tsx`, `src/framework/engine/GlobalSettings.ts` |
+| Settings | **Menu**, then **Settings** (`/settings`), or Ctrl+, on every screen | [below](#the-settings-screen) | `src/pages/GlobalSettings.tsx`, `src/components/menu/SettingsPreferences.tsx`, `src/framework/engine/GlobalSettings.ts` |
 | Appearance (the reading mode) | **Menu**, then **Appearance**'s side menu | this file, below | `src/components/menu/ToolsMenu.tsx` |
 | Focus | **Menu**, then **Focus**, on an interview page | this file, below | `src/components/menu/FocusModeButton.tsx`, `src/services/FocusModeService.ts` |
 
-## Global Settings
+## Preferences and the Organisation's settings
 
-The rates and limits the calculated lines read, in one place (the cost model, section 6): the business stages with the Opening Date (entered on the Organisation tile) and today's stage (Questions 2, 8.2a); the financial plan's own settings; the assets (the capitalisation limit, useful lives, amortisation); the rates (employer on-costs, royalty, affiliate and sales-agent); the reserve (the Startup and Operational Contingency Funds, the target operating reserve, read by the Workbook's Funding Request: `workbook/financial-documents.md`); the Channel Fee Table. Each section a card of fields, every detail in an "i" beside its label (layout rules, section 14). The screen in full: `global-settings.md`.
+Settings has two parts (Research 22, S1 to S3, 2026-12-07). **Preferences** first, the person's own, kept on this device for every Organisation (`PreferencesService`, `ThemeService`): Appearance (as in the Menu), Date presentation (DD/MM, the default, or MM/DD), Week starts on (Monday, the default, or Sunday; every month grid and date picker) and Your name (as typed on the Organisations screen). With no Organisation open (the Organisations screen) Settings holds the Preferences alone. Then the **Organisation's settings**: the rates and limits the calculated lines read, in one place (the cost model, section 6): the business stages with the Opening Date (entered on the Organisation tile) and today's stage (Questions 2, 8.2a); the financial plan's own settings; the assets (the capitalisation limit, useful lives, amortisation); the rates (employer on-costs, royalty, affiliate and sales-agent); the reserve (the Startup and Operational Contingency Funds, the target operating reserve, read by the Workbook's Funding Request: `workbook/financial-documents.md`); the Channel Fee Table. Each section a card of fields, every detail in an "i" beside its label (layout rules, section 14). The screen in full: [below](#the-settings-screen).
 
 ## Appearance (the reading mode)
 
@@ -20,11 +20,11 @@ Four options in Appearance's side menu, in the Menu, the chosen one marked: **Li
 
 On an interview page, **Focus** in the Menu hides the rails, the Help, the header and the progress line and centres the page at a reading width (`focus-mode.css`); one small "Exit focus" button stays in the top-right corner, and Escape exits too, after any dialog has closed. The choice is remembered on this device until exited (`FocusModeService`).
 
-## The Global Settings screen
+## The Settings screen
 
 It says how the screen is drawn today and which rule each part follows; the rates' sources and the decisions behind them are in the documents linked from each part, each the one owner of its facts.
 
-> **Global Settings** · opened from the header's **Menu** (`ToolsMenu.tsx`), its Settings row (`/settings`, `pages/GlobalSettings.tsx`). Back, and Escape, return to where it was opened from.
+> **Settings** · opened from the header's **Menu** (`ToolsMenu.tsx`), its Settings row (`/settings`, `pages/GlobalSettings.tsx`), or Ctrl+, (Cmd+, on an Apple device), on every screen. Back, and Escape, return to where it was opened from. Its first section is **Preferences** (`SettingsPreferences.tsx`), each a row of the sheet (label, "i", a list); the Organisation's sections follow.
 
 ### As built
 
@@ -66,7 +66,7 @@ Owner, 2026-11-20 12:49 UTC+2: "proceed to changes". The Startup Contingency Fun
 
 ### Review of 2026-11-20
 
-Asked by the owner (2026-11-19 21:44 UTC+2, the round's Global Settings review). Read on the screen and in `GlobalSettings.ts` against this round's changes and the sources of Questions 20, section 13. Nothing needed a change; three points wait for the owner.
+Asked by the owner (2026-11-19 21:44 UTC+2, the round's Settings review). Read on the screen and in `GlobalSettings.ts` against this round's changes and the sources of Questions 20, section 13. Nothing needed a change; three points wait for the owner.
 
 | Rule | Now | Proposed |
 |---|---|---|

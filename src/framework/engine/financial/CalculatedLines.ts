@@ -308,7 +308,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     });
     const coefficient = settingNumber(settings.onCostRate);
     if (coefficient === null && salaries.some(amount => amount > 0)) {
-        notes.push("No employer on-cost coefficient is set in the Global Settings: no on-costs are calculated.");
+        notes.push("No employer on-cost coefficient is set in Settings: no on-costs are calculated.");
     }
     const onCosts: CalculatedLine = { id: "on-costs", label: "Employer on-costs", values: salaries.map(amount => round(amount * (coefficient ?? 0) / 100)) };
 
@@ -351,7 +351,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             notes.push(line.name + ": " + foreign);
         }
         if (percent === null) {
-            notes.push(line.name + ": no rate is given, and the Global Settings have none for its option.");
+            notes.push(line.name + ": no rate is given, and Settings have none for its option.");
             return;
         }
         const values = zeros();
@@ -413,7 +413,7 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             ? settingNumber(line.amortisationYears ?? "") ?? amortisationOfCostOption(settings, line.costOption ?? "")
             : settingNumber(line.usefulLife ?? "") ?? usefulLifeOf(settings, line.groupId ?? "");
         if (years === null || years <= 0) {
-            notes.push((line.name || "An asset") + ": no " + (intangible ? "amortisation period" : "useful life") + " is given, and the Global Settings have none for its group: no " + (intangible ? "amortisation" : "depreciation") + ".");
+            notes.push((line.name || "An asset") + ": no " + (intangible ? "amortisation period" : "useful life") + " is given, and Settings have none for its group: no " + (intangible ? "amortisation" : "depreciation") + ".");
         }
         assets.push({
             id: line.id,

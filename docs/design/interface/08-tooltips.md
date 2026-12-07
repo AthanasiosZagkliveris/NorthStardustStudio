@@ -68,8 +68,8 @@ The icons' tooltips (the "i", the ×, the +, the arrows, the funnel, the fold ar
 | Search button | Search (Ctrl+K) | Click to search, or press Ctrl+K |
 | A card a channel made, in the channel's list | Open the card created by the channel <channel> | Click to open the card created by the channel <channel> |
 | A card taken off a channel | Take it off the channel, and its card off Offering's Capability | Click to take it off the channel, and its card off Offering's Capability |
-| Global Settings, a group's years | Reset <group> to <n> years | Click to reset <group> to <n> years |
-| Global Settings, every group | Reset every group to its default years | Click to reset every group to its default years |
+| Settings, a group's years | Reset <group> to <n> years | Click to reset <group> to <n> years |
+| Settings, every group | Reset every group to its default years | Click to reset every group to its default years |
 | A name that opens a card or a page | Open <name> | Click to open <name> |
 | A step of the carousel | Previous <what> (←) / Next <what> (→) | Click to go to the previous <what>, or press ← |
 | A page arrow | Previous page (←) / Next page (→) | Click to go to the previous page, or press ← |

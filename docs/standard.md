@@ -19,7 +19,7 @@ Status: **rules**, written 2026-10-29. How a document in `docs/` is named, numbe
 | `docs/marketing/` | Everything that presents TILES: the store text, the promotional video, later the screenshots plan and the founders' quotes | `NN-name.md` |
 | `docs/ai/` | Rules, references and playbooks for an AI assistant, the code map and the folder plan, with a README that maps them | `NN-name.md` |
 | `docs/specifications/NN-system/` | The pages of each System (`01-identity-system/` to `04-strategy-system/`). A System of several pages has a README (the Business System); a System of one page opens its page file with what the System holds and what crosses it | `NN-name.md` (NN is the page's place in the pages rail) |
-| `docs/specifications/05-inventory/`, `06-workbook/`, `07-settings/` | The Inventory, the Workbook (one section of the file for each of its sections) and the Settings (with the Global Settings screen), one README each | `README.md` |
+| `docs/specifications/05-inventory/`, `06-workbook/`, `07-settings/` | The Inventory, the Workbook (one section of the file for each of its sections) and the Settings (with Settings screen), one README each | `README.md` |
 | `docs/proposals/` | Plans still open and not started; one leaves for the archive when it is built or replaced | plain names |
 | `docs/archive/` | Finished or replaced documents, kept for their information; the older rows of every log are in `archive/log/` | plain names |
 

@@ -601,8 +601,6 @@ export default function OrganizationCalendarPanel({
                         includes={includes}
                         onIncludes={setIncludes}
                         calendars={userCalendar ? { options: calendarOptions, shown: calendars, onChange: setCalendarsShown } : undefined}
-                        dateFormat={dateFormat}
-                        onDateFormat={(next) => PreferencesService.setDateFormat(next)}
                     />
 
                     <CalendarMonth year={viewYear} month={viewMonth} weekStart={weekStart} today={today} selected={selectedDate} tasks={shown}

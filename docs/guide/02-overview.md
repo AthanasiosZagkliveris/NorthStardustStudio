@@ -37,7 +37,7 @@ Each page and screen has its specification under `docs/specifications/`:
 | Business System | [business-system](../specifications/03-business-system/README.md): page 1, Foundation & Engagement; page 2, Infrastructure & Capability; page 3, Financials (its tiles: Questions 20, section 14) |
 | Strategy System | [strategy-system](../specifications/04-strategy-system/01-situation-and-direction.md) |
 | The Workbook | [workbook](../specifications/06-workbook/README.md), a file for each section |
-| Settings, Appearance (the reading modes), Focus | [settings](../specifications/07-settings/README.md), [Global Settings](../specifications/07-settings/README.md#the-global-settings-screen) |
+| Settings, Appearance (the reading modes), Focus | [settings](../specifications/07-settings/README.md), [Settings](../specifications/07-settings/README.md#the-settings-screen) |
 | The Inventory | [inventory](../specifications/05-inventory/README.md) |
 
 The questions are in `docs/design/questions/` (their register: Questions 6); the layout is the rulebook's (`docs/ai/09-layout-rules.md`).

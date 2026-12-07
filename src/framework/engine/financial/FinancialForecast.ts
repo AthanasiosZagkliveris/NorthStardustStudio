@@ -759,7 +759,7 @@ export function financialForecast(
                         "It is depreciated (amortised) evenly over its useful life (the amortisation period the user gave), from the Opening Date for one bought before it and from the month it is ready for one bought after it; a deposit is an asset and never a cost.",
                     "Startup and Pre-Operating Expenses dated before the opening are paid in the months they fall, and written off in one row, Accumulated Start-up & Pre-Operating Expenses, in the first operating month. " +
                         "Opening stock is inventory, and reaches the cost of sales as the units are sold.",
-                    "Employer on-costs, channel fees, royalties and partner commissions are calculated from the Global Settings and the sales.",
+                    "Employer on-costs, channel fees, royalties and partner commissions are calculated from Settings and the sales.",
                     ...calc.notes
                 ]
                 : [
@@ -792,8 +792,8 @@ export function financialForecast(
                         "VAT or sales tax is not estimated. " +
                         "There are no trade payables: every cost is taken as paid when due, as no supplier payment terms are recorded."]
                     : ["Income tax is not included: " + (foundation.incomeTax === "rate"
-                        ? "no income tax rate has been given in the Global Settings. "
-                        : "no income tax basis has been chosen in the Global Settings. ") +
+                        ? "no income tax rate has been given in Settings. "
+                        : "no income tax basis has been chosen in Settings. ") +
                         "VAT or sales tax is not estimated. " +
                         "There are no trade payables: every cost is taken as paid when due, as no supplier payment terms are recorded."])
         ]

@@ -37,6 +37,14 @@
 
 }
 
+/* Your name (Preferences, Research 22 S1): a one-line name box at the text step, as the Organisations screen's. */
+.settings-page .settings-control .settings-name{
+
+    width:var(--control-s);
+    max-width:100%;
+
+}
+
 .settings-number{
 
     width:120px;
@@ -759,6 +767,19 @@
        the right end -- a list 168px wide, the Income Tax's rate and its % under its list, from its left edge (round 10); the fee table one block a channel -- its name the
        block's width, then each figure on a row of its own, its label at the left and its box at the right, then its note, the label over a box that grows with
        the words; the column headings stay for screen readers.) */
+
+        /* (Your name on a phone: the lists' 168px control column, the box its width; Research 22 S1.) */
+        .settings-page .settings-field:has(.settings-name) .settings-control {
+
+        width:168px;
+
+    }
+
+        .settings-page .settings-control .settings-name {
+
+        width:100%;
+
+    }
 
         .settings-page .settings-field:has(.option-picker) .settings-control {
 

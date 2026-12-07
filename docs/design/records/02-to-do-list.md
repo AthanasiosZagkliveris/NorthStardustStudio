@@ -70,7 +70,7 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 ## 5.2 The task plan F to K: what is not done
 
-The plan of 33 tasks is locked ([the log's archive, 4.5](../../archive/log/log-archive-2026-07-to-10.md#45-the-task-plan-f-to-k-as-locked-on-2026-10-09)). F, G, H, I and J are committed; the engine files of I (Global Settings, cost nature, calculated lines, funds) are not individually re-verified, and the owner's one visual pass of J is not recorded. **Not done:** K1, VAT as a pass-through, import VAT included, rates in Global Settings (V1 **(owner decides)**: a VAT-registered founder's figures need it). K2, actuals (plan against actual), is after Version 1: Guide 3, section 10.
+The plan of 33 tasks is locked ([the log's archive, 4.5](../../archive/log/log-archive-2026-07-to-10.md#45-the-task-plan-f-to-k-as-locked-on-2026-10-09)). F, G, H, I and J are committed; the engine files of I (Settings, cost nature, calculated lines, funds) are not individually re-verified, and the owner's one visual pass of J is not recorded. **Not done:** K1, VAT as a pass-through, import VAT included, rates in Settings (V1 **(owner decides)**: a VAT-registered founder's figures need it). K2, actuals (plan against actual), is after Version 1: Guide 3, section 10.
 
 
 ## 5.3 Finish the Tile System
@@ -94,7 +94,7 @@ The briefs (`docs/proposals/workspace-d-duplicate-scenarios-compare.md` and `wor
 | `planOutcomes` (one function for all outcome figures) | Absent | Must be extracted from `planCase`, `stressTest` and the forecast | M |
 | D1 Duplicate organisation | Absent | "Annotations are copied": annotations no longer exist; notes live in the Notepad, per person, outside the organisation | S |
 | D2 Duplicate a card | Absent | The card kinds are now the cost-model cards; generated cards must not be duplicated; offering links and shares kept or cleared by rule | L |
-| D3 Scenarios | Absent | The scenario-able inputs table no longer matches; Global Settings are saved with each organisation; `withWhatIf` only scales revenue, so a layer that applies overrides to the whole document is needed | L (largest) |
+| D3 Scenarios | Absent | The scenario-able inputs table no longer matches; Settings are saved with each organisation; `withWhatIf` only scales revenue, so a layer that applies overrides to the whole document is needed | L (largest) |
 | D4 Compare | Absent | Needs `planOutcomes` and a route; runway, funding gap, yearly profit and repayments must be added | M |
 | E1 What would it take? | Partly exists: `whatItWouldTake` (`engine/financial/whatItWouldTake.ts`, percent levers for a cash shortfall) is tested, but no screen shows it today | The brief asks for "break even by month X", amounts per offering and "Try this" (needs D3) | M |
 | E2 Lender-ready check | Absent | The Review page has changed; the ten rules must be re-checked against the new data; each needs a Source | M |
@@ -133,7 +133,7 @@ Ordering of work: the **Tile System** first (built, but for 5.3), then the full 
 | Id | Requirement | P | State | Stage |
 |---|---|---|---|---|
 | A3 | WCAG 2.2 AA is the acceptance level, tested in all four reading modes (light, sepia, dark, auto). | M | Gap | V1 |
-| A4 | Every setting that belongs to a business lives with the data it governs; Global Settings keeps only per-user and per-device preferences (section 5.5.6). | S | Fix | V1 |
+| A4 | Every setting that belongs to a business lives with the data it governs; Settings keeps only per-user and per-device preferences (section 5.5.6). | S | Fix | V1 |
 | A5 | Completeness: each page names which answers are required, in one place, and the page status uses that list. Goals and targets are optional but nudged. | S | Gap | V1 |
 | A8 | Example organisations and their tests are updated with every interface or requirement change. | M | Rule | rule |
 | A9 | Documents in the project are Markdown; PDFs are exports only. | M | Rule | rule |
@@ -234,14 +234,14 @@ The Delivery card as built is described in the Infrastructure & Capability speci
 | Channel category | Expense templates | Exists |
 | Goal Get / Keep / Grow | Funnel, cancel per month, repeat purchases | Link (C8) |
 
-### 5.5.6 Global Settings: what could move (all proposals)
+### 5.5.6 Settings: what could move (all proposals)
 
 | Setting | Proposed home | Effort |
 |---|---|---|
 | Income tax rate (global) | **Remove** (it silently overrides the Financial Foundation rate; the examples show the clash) | M |
 | Income tax basis and rate | Identity > Organisation > Legal Entity > Tax | M |
 | VAT/GST basis | Same card as "registered?" | M |
-| Opening Date, Plan Start, Plan Length | Built: the Opening Date is on the Organisation tile and the Plan Start is worked out; the Plan Length stays in the Global Settings (Financial plan); the Strategic Period does not show them | S–M |
+| Opening Date, Plan Start, Plan Length | Built: the Opening Date is on the Organisation tile and the Plan Start is worked out; the Plan Length stays in Settings (Financial plan); the Strategic Period does not show them | S–M |
 | Contingency rates, reserve months | Financial Foundation > Funding Need | S–M |
 | Employer on-cost rate | Financial Foundation > Costs, people costs | M |
 | Insurance per employee | The key-person health card, which already overrides it | S |

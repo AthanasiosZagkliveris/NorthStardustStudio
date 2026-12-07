@@ -88,7 +88,7 @@ Related: Questions 8 (Early Positioning, the next tile, in the same form), Quest
 - **Asked when:** always. It can be changed at any time.
 - **The "i" says:** The day the business opens and issues its first receipt. It sets the stage: planning before it, launching from it. The stage also sets Positioning's name and how many choices its questions allow; a change of stage empties an answer over the new limit. Costs dated before it make the pre-operational budget, on the Financial Foundation.
 - **Connections:**
-  - *Comes from:* nothing (it is saved with the Global Settings).
+  - *Comes from:* nothing (it is saved with Settings).
   - *Read by (built):* the business stage (Planning, Launching, Managing, Growing) and so the name and the limits of Early Positioning (Questions 8), the number of Segments, the questions the Segment holds back; the financial plan's pre-operational period; the key dates on the Review and the Calendar.
 
 ### 10. Activities
@@ -156,7 +156,7 @@ Notes (the page's Description)  [auto-growing, the whole width]
 
 - **Organisation Name** (`TextBox`), **Country** and **Legal Form** (`OptionPicker`), **Address** (`StrategyTextArea`, class `legal-entity-address`, free text). The country drives the legal forms, the activity scheme and its code name, the registration numbers, the currency and the date format. Legal Form is the country's official list, in the official order, with no "Other" (owner, 2026-10-30; Questions 4, section 9: a legal form saved earlier as "Other" still shows with its typed name), and stays frozen until a country is chosen; it decides what is asked later (a form with one owner in law has no ownership questions).
 - **Registration Date** (`DateCellInput`), **not asked for a sole trader or sole proprietorship in the six countries** (owner, 2026-11-01; Questions 7), **and independent of the Registration Number** (owner, 2026-10-26): the date does not need a number and the number does not need the date. It cannot be later than today or later than the Opening Date. The warnings that go with it (a date that has not come; a company formed after the Opening Date) stand under it. The Key dates read it whenever it is filled.
-- **Opening Date** (`DateCellInput`, with an "i"), saved in the Global Settings (`openingDate`). It decides the business stage (8.2a), the plan start where it is the earliest date recorded, the key dates and the Review's messages, and it can be changed at any time. Registration Date and Opening Date stand one under the other: side by side they do not fit a column that ends before the x column.
+- **Opening Date** (`DateCellInput`, with an "i"), saved in Settings (`openingDate`). It decides the business stage (8.2a), the plan start where it is the earliest date recorded, the key dates and the Review's messages, and it can be changed at any time. Registration Date and Opening Date stand one under the other: side by side they do not fit a column that ends before the x column.
 - **Activities:** below.
 - **Notes** is the shared optional note, `OptionalNote` (a tick box and the word, the box opening on ticking; bullets and numbered lists, regular weight, grows with its text), named **Notes**, with no placeholder (owner, 2026-11-12). It still saves the page's Description (its field key stays "Description"), which the Business Plan prints.
 

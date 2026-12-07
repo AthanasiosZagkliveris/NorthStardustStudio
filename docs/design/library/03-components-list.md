@@ -666,7 +666,7 @@ By default the body text (18px, regular). Every text that is only read: a label,
 
 **Kind and place**
 - Kind: Text you read
-- Placed in: Used as: Labels of every field, introduction text, options of a dropdown, the hint inside an empty cell, shown values, generated help text, unit words (the Global Settings page: %, USD, months). Seen on: Identity, Brand, Business, Strategy; classes td 73; span 55; section-tile-list-line 35; intro-sentence 18; 101 of its texts can be pressed.
+- Placed in: Used as: Labels of every field, introduction text, options of a dropdown, the hint inside an empty cell, shown values, generated help text, unit words (Settings page: %, USD, months). Seen on: Identity, Brand, Business, Strategy; classes td 73; span 55; section-tile-list-line 35; intro-sentence 18; 101 of its texts can be pressed.
 
 **Size**
 - Height: follows the words
@@ -1286,7 +1286,7 @@ Opens the Review page.
 
 ##### BTN.SET.006.006 Settings
 
-Opens the Global Settings page.
+Opens Settings page.
 
 - Kind: Button, an icon with a word: a tool of the app
 - Placed in: The app header
