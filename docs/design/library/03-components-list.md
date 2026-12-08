@@ -363,12 +363,12 @@ A number with decimals; no more digits than the field requires.
 
 ##### TXT.SQR.001.005 Square number
 
-A number in a square box, 44 by 44px, with its unit beside it: % (Deposit %, Milestone %), years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field.
+A whole number in a square box, 44 by 44px, with its unit beside it: years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field. Percents keep their decimals and take the XS step (owner, 2026-12-08).
 
 - Kind: Numbers-only cell: square, with its unit beside it
 - Placed in: Cards, chapters, the Workspace
 - Fields: Milestone %, Deposit %, Useful life, Rate override, Amortisation period
-- What changes: A square box; the unit (%, years, months) stands beside it.
+- What changes: A square box; the unit (years, months) stands beside it.
 - Height: 44 px
 - Width: 44 px
 - Text size: 18 px (body 18)

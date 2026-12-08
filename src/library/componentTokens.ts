@@ -45,6 +45,13 @@ const lookGap = (code: string, gap: string): number => {
     return value;
 };
 
+/** The width of a step of VAR019 (width step), in px. */
+const stepWidth = (name: string): number => {
+    const value = library.variables.find(v => v.code === "VAR019")?.values.find(v => v.name === name);
+    if (value?.width === undefined) throw new Error("VAR019 has no width for " + name);
+    return value.width;
+};
+
 /** Components that share one size and must agree in the library. */
 const SAME: readonly (readonly [string, readonly string[]])[] = [
     ["--size-mark", ["BTN.002", "TIK.001", "BTN.007"]],
@@ -56,6 +63,12 @@ export function componentTokens(): ComponentToken[] {
     const tokens: ComponentToken[] = [
         { token: "--card-cell-height", value: px(lookHeight("TXT.001")), code: "TXT.001", what: "every single-line cell: a text box, a dropdown, a date, a name cell" },
         { token: "--control-square", value: px(lookWidth("TXT.SQR.001.005")), code: "TXT.SQR.001.005", what: "a box as wide as a cell is tall: a number with its unit beside it" },
+        { token: "--control-xs", value: px(stepWidth("XS")), code: "VAR019", what: "the XS width step: 4 to 6 characters, every percent with its decimals, hours, weeks" },
+        { token: "--control-code", value: px(stepWidth("code")), code: "VAR019", what: "the Code width step: 7 to 10 characters, an Allowance or Bonus, a volume, a code" },
+        { token: "--control-date", value: px(stepWidth("date")), code: "VAR019", what: "the Date width step: every date and month cell" },
+        { token: "--control-s", value: px(stepWidth("S")), code: "VAR019", what: "the S width step: 11 to 18 characters, money, short dropdowns" },
+        { token: "--control-m", value: px(stepWidth("M")), code: "VAR019", what: "the M width step: a dropdown whose longest option needs it" },
+        { token: "--control-l", value: px(stepWidth("L")), code: "VAR019", what: "the L width step: a dropdown with a long option" },
         { token: "--box-radius", value: lookOf("TXT.001").corners, code: "TXT.001", what: "the corners of a cell" },
         { token: "--size-box-button", value: px(lookHeight("BTN.001")), code: "BTN.001", what: "the box buttons: the x, the plus, the calendar" },
         { token: "--size-cell-x", value: px(lookHeight("BTN.XCL.001.003")), code: "BTN.XCL.001.003", what: "the x inside a cell (CellRemoveButton): its target, the X alone, no box" },
@@ -78,6 +91,7 @@ export function componentTokens(): ComponentToken[] {
         const base = tokens.find(t => t.token === token)!;
         for (const code of codes) if (px(lookHeight(code)) !== base.value) problems.push(token + ": " + code + " is " + lookHeight(code) + "px in the library, not " + base.value);
     }
+    if (lookWidth("TXT.SQR.001.005") !== stepWidth("square")) problems.push("--control-square: TXT.SQR.001.005 is " + lookWidth("TXT.SQR.001.005") + "px in the library, VAR019 square " + stepWidth("square") + "px");
     if (problems.length) throw new Error(problems.join("\n"));
     return tokens;
 }

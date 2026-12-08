@@ -67,6 +67,8 @@ export interface Look {
 interface VariableValue {
     name: string;
     description: string;
+    /** A width in px, where the value is one (the width steps of VAR019). */
+    width?: number;
 }
 
 /** A named property of an asset with a fixed list of values. Code: VAR and three digits. */

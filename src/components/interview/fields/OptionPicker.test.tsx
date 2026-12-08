@@ -48,7 +48,9 @@ describe("one control-sizing rule for pickers", () => {
 
     it("defines the steps once and sizes by them, never a width of its own", () => {
         const css = stylesheet("global.css");
-        expect(css).toContain("--control-s: 220px; --control-m: 300px; --control-l: 420px;");
+        // The steps are the library's (VAR019), written once in components.generated.css (owner, 2026-12-08).
+        const steps = stylesheet("components.generated.css");
+        for (const step of ["--control-s: 220px;", "--control-m: 300px;", "--control-l: 420px;"]) expect(steps).toContain(step);
         expect(css).toContain(":where(.option-picker[data-size=\"m\"]) { width: min(100%, var(--control-m)); }");
         expect(stylesheet("conversation.css")).toContain("width:min(100%, var(--control-s));");
     });

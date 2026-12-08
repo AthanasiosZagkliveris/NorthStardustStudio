@@ -6,8 +6,11 @@ Every change to an asset of the library: added, edited, placed (and where), move
 
 | Id | Date | Asset | Change | What | Where | Note |
 |---|---|---|---|---|---|---|
-| L0691 | 2026-12-08 | FLD.106 | edited | page tag: variants |  |  |
-| L0690 | 2026-12-08 | FRM.001 | edited | frame: variants |  |  |
+| L0694 | 2026-12-08 | FLD.106 | edited | page tag: variants |  | Phone rail round (PR 305): page tag and frame variants, card bands |
+| L0693 | 2026-12-08 | FRM.001 | edited | frame: variants |  | Phone rail round (PR 305): page tag and frame variants, card bands |
+| L0692 | 2026-12-08 | DAT.001 | edited | date cell: variables |  | One cell-size system (owner, 2026-12-08): new variable VAR019 width step (square 44, XS 80, code 128, date 160, S 220, M 300, L 420, hug, column) on the text box, the dropdown and the date cell; the square number holds years and months only, percents take XS with their decimals; a decimal shows 2 digits (VAR015). |
+| L0691 | 2026-12-08 | TXT.001 | edited | text box: lookNotes, variables, variants |  | One cell-size system (owner, 2026-12-08): new variable VAR019 width step (square 44, XS 80, code 128, date 160, S 220, M 300, L 420, hug, column) on the text box, the dropdown and the date cell; the square number holds years and months only, percents take XS with their decimals; a decimal shows 2 digits (VAR015). |
+| L0690 | 2026-12-08 | DRP.001 | edited | dropdown: variables |  | One cell-size system (owner, 2026-12-08): new variable VAR019 width step (square 44, XS 80, code 128, date 160, S 220, M 300, L 420, hug, column) on the text box, the dropdown and the date cell; the square number holds years and months only, percents take XS with their decimals; a decimal shows 2 digits (VAR015). |
 | L0689 | 2026-11-16 | FLD.054 | edited | Linked Offerings: summary |  | Offerings field: "How is it shared?" (by hours, by revenue, in equal parts, My own split) replaces Units / % on a shared cost (owner, 2026-11-17) |
 | L0688 | 2026-11-16 | FLD.043 | edited | Team: name, summary |  | Owner 2026-11-16 20:22: the Activity's Performer field renamed Team, its choices headed (Founders, Staff, Partners, Suppliers); the Dropdown's with-headings variant |
 | L0687 | 2026-11-14 | BTN.001 | edited | box button: variants |  | owner, 2026-11-14 12:29 to 12:38: the in-cell x (CellRemoveButton), a variant of the box button, 24px, frameless, inside the action lines and the expense chips |
