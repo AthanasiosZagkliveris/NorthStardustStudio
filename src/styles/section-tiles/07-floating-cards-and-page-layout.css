@@ -2456,15 +2456,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    @media (orientation: landscape) and (max-height: 479px) {
 
-        :root {
-
-        --phone-chapter-title: var(--font-body);
-
-    }
-
-    }
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
@@ -2948,7 +2940,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head {
 
-        margin-block: calc(var(--phone-chapter-title, var(--font-h3)) * 0.78 - var(--press-area, 44px) / 2 - 4px);
+        margin-block: calc(var(--font-h2) * 0.78 - var(--press-area, 44px) / 2 - 4px);
 
         /* (The row the press area's height with or without the arrow, the name on its middle line: a lone Segment's row was the words' own line, its name 1px
            under the header (the layout check's "first row 12px under the title's rule", 2026-12-06). On the row, not the title: a title taller than a line and a
@@ -3595,18 +3587,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    @media (orientation: landscape) and (max-height: 479px) {
-
-    /* (Tile titles 12px, 10px clear of each side: every Foundation title stands whole in a 138px tile -- owner, 02:52: "Perfect the 12 px is done!".) */
-
-        .conversation-card .section-tiles-quad .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)),
-    .conversation-card .section-tiles-completed .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)) {
-
-        font-size: var(--font-small);
-
-    }
-
-    }
 
     @media (max-width: 600px) and (orientation: portrait) {
 
@@ -3713,20 +3693,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 }
 
-@layer screen {
 
-@media (orientation: landscape) and (max-height: 479px) {
-
-.conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label,
-    .conversation-card .business-foundation-input:has(.section-tiles-quad) .answer-column-label > * {
-
-        font-size: var(--font-body);
-
-    }
-
-}
-
-}
 
 @layer screen {
 
@@ -3837,7 +3804,8 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title) > * {
 
-        font-size: var(--phone-chapter-title, var(--font-h3));
+        /* (The chapter step, upright and sideways: AI 9 s4, "Text sizes by screen group", 2026-12-08.) */
+        font-size: var(--font-h2);
         font-weight: 600;
 
     }
