@@ -1094,7 +1094,7 @@ h6 {
 ========================================================== */
 .app-tooltip {
   position: fixed;
-  /* OVER EVERY LAYER (owner, 2026-11-18 22:05 UTC+2: "Tooltips are behind the cards"): the dialogs and their cards (1000), the header over them (1001), a
+  /* OVER EVERY LAYER (owner, 2026-11-18 22:05 UTC+2: "Tooltips are behind the cards"): the dialogs and their cards (1000), the header over them (1011), a
      question asked inside one (1100) -- a tip is read whole, whatever it stands over. */
   z-index: 1200;
 

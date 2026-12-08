@@ -180,7 +180,7 @@
     border: 1px solid var(--box-border);
     border-radius: var(--radius-lg);
 
-    background: var(--bg-panel);
+    /* (Its ground: the note card's tint, below.) */
 
 }
 
@@ -192,12 +192,49 @@
 
 }
 
+/* THE NOTE CARD'S TONE (owner, 2026-12-08: "What is written about the calendar's icon colour tint?"; AI 9 s6, "Calendar button": outside a coloured card, the tone
+   every cell has; Interface 5, R4): a note card has no hue of its own, so its "+" family -- the Date's calendar button -- takes the app's blue, as its "+ Add note",
+   on the cell's ground; red is the x's alone. Without it the cell read the card hue's fallback (0, red). layout check, "calendar-note-tone". */
+.notepad-note :is(.plus-box, .date-cell, .month-picker){
+
+    --plus-ground: var(--bg-surface);
+    --plus-fill: var(--text-primary);
+
+}
+
+/* THE NOTE CARD'S TINT (owner, 2026-12-08: "Why the note card, does not have a colour tint?"; AI 9 s8, "Every tint has a reason"): a note card is a card as any
+   other, in the app's blue (its title band's, 217): its ground the cards' ground in that hue, its Notes a field band (12%) from side to side, past the x column,
+   with the bands' line above and below it. One card in the Notes panel and in a Calendar day. layout check, "note-card-tint". */
+.notepad-note{
+
+    --strategy-theme-hue: 217;
+    --card-band-ink: hsl(var(--strategy-theme-hue) var(--theme-bg-ink));
+    --band-divider: color-mix(in srgb, var(--card-band-ink) var(--band-divider-weight, 70%), hsl(var(--strategy-theme-hue) var(--theme-bg-inner)));
+
+    background: color-mix(in srgb, hsl(var(--strategy-theme-hue) var(--theme-bg-ground)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+}
+
 .notepad-note > :not(.card-x-row){
 
     box-sizing: border-box;
     max-width: calc(100% - var(--card-x-column));
 
 }
+
+/* (The Notes band, after the column rule above: it goes past the x column.) */
+.notepad-note > .notepad-note-notes{
+
+    max-width: none;
+    margin-inline: calc(-1 * var(--card-padding));
+    padding: var(--space-cell) calc(var(--card-padding) + var(--card-x-column)) var(--space-cell) var(--card-padding);
+
+    border-block: 1px solid var(--band-divider);
+
+    background: color-mix(in srgb, var(--card-band-ink) var(--tint-step-field), transparent);
+
+}
+
 
 /* The note's name fills its title line; its x stays at the line's right end (CardTitleRow). */
 .notepad-note-title > .card-name-input{

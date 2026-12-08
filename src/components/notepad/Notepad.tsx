@@ -5,7 +5,10 @@ import ChipOpen from "../controls/ChipOpen.tsx";
 import SuggestionOption from "../controls/SuggestionOption.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
 import BackButton from "../controls/BackButton.tsx";
-import TextField from "../controls/TextField.tsx";
+import NotesField from "../interview/fields/NotesField.tsx";
+import FieldLabel from "../controls/FieldLabel.tsx";
+import InfoNote from "../interview/fields/InfoNote.tsx";
+import { NOTES_INFO } from "../interview/cards/BusinessCardFields.tsx";
 import AddButton from "../controls/AddButton.tsx";
 import RemoveButton from "../controls/RemoveButton.tsx";
 import CardFrame from "../controls/CardFrame.tsx";
@@ -67,22 +70,28 @@ function NoteText({ note, onKey, textRef }: {
     textRef: (element: HTMLTextAreaElement | null) => void;
 }) {
 
+    // (THE SHARED NOTES FIELD (owner, 2026-12-08: "For the Notes field (and generally), you should use the existed Notes component!"): the label "Notes" and its one
+    // "i", and NotesField -- its list writing, no words in the box before the user types; "#" links a place, as the "i" says.)
     return (
-        <TextField
-            elementRef={textRef}
-            className="interview-input notepad-note-text"
-            ariaLabel="Note"
-            placeholder="Write a note. Type # to link a place."
-            rows={2}
-            list={false}
-            value={note.text}
-            onChange={(text) => NotepadService.setText(note.id, text)}
-            onKeyDown={(event) => {
-                if (onKey(event, event.currentTarget)) {
-                    consumeKey(event);
-                }
-            }}
-        />
+        <div className="notepad-note-notes">
+            <span className="business-foundation-label-info">
+                <FieldLabel className="business-foundation-label">Notes</FieldLabel>
+                <InfoNote label="Notes" points={[...NOTES_INFO, "Type # to link a place"]} fullList />
+            </span>
+            <NotesField
+                elementRef={textRef}
+                className="notepad-note-text"
+                ariaLabel="Note"
+                rows={2}
+                value={note.text}
+                onChange={(text) => NotepadService.setText(note.id, text)}
+                onKeyDown={(event) => {
+                    if (onKey(event, event.currentTarget)) {
+                        consumeKey(event);
+                    }
+                }}
+            />
+        </div>
     );
 
 }
@@ -296,6 +305,19 @@ export function NoteCard({ note, focused, onClose }: { note: Note; focused: bool
             )}
 
             <div className="notepad-note-actions">
+                {/* The Date: ticked, the day stands beside its label, and the note stands on that day of the Calendar; on a day, the Time too, optional. In a day of the
+                    Calendar the day is the note's already: no Date there (owner, 2026-12-08: "No need to present on the Calender (Note card) a Date field"). */}
+                {!onClose && (
+                    <TickCell label="Date" className="notepad-date" on={!!note.date} onTick={(next) => {
+                        const now = new Date();
+                        const two = (n: number) => String(n).padStart(2, "0");
+                        NotepadService.setDate(note.id, next ? now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()) : "");
+                    }}>
+                        <DateCellInput ariaLabel="Note date" value={note.date ?? ""} onChange={(next) => NotepadService.setDate(note.id, next)} />
+                    </TickCell>
+                )}
+                {note.date && <TimeTick ariaLabel="Note time" value={note.time ?? ""} onChange={(time) => NotepadService.setTime(note.id, time)} />}
+                {/* "Link a field" last (owner, 2026-12-08: "place the Link a field at the bottom part"). */}
                 {canPick && (
                     <TextLink
                         type="button"
@@ -306,15 +328,6 @@ export function NoteCard({ note, focused, onClose }: { note: Note; focused: bool
                         {picking ? "Picking: click a field or card" : "Link a field"}
                     </TextLink>
                 )}
-                {/* The Date: ticked, the day stands beside its label, and the note stands on that day of the Calendar; on a day, the Time too, optional. */}
-                <TickCell label="Date" className="notepad-date" on={!!note.date} onTick={(next) => {
-                    const now = new Date();
-                    const two = (n: number) => String(n).padStart(2, "0");
-                    NotepadService.setDate(note.id, next ? now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate()) : "");
-                }}>
-                    <DateCellInput ariaLabel="Note date" value={note.date ?? ""} onChange={(next) => NotepadService.setDate(note.id, next)} />
-                </TickCell>
-                {note.date && <TimeTick ariaLabel="Note time" value={note.time ?? ""} onChange={(time) => NotepadService.setTime(note.id, time)} />}
             </div>
 
         </CardFrame>

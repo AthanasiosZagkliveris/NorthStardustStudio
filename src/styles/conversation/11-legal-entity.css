@@ -134,7 +134,7 @@
 
     padding-left:var(--space-cell);
 
-    border-left:1px solid var(--line-divider);
+    border-left:1px solid var(--band-divider, var(--line-divider));
 
 }
 
@@ -956,7 +956,7 @@
     bottom:0;
     left:50%;
 
-    border-left:1px solid var(--line-divider);
+    border-left:1px solid var(--band-divider, var(--line-divider));
 
     transform:translateX(-0.5px);
 
@@ -1500,7 +1500,7 @@
 
     padding-bottom:4px;
 
-    border-bottom:1px solid var(--line-divider);
+    border-bottom:1px solid var(--band-divider, var(--line-divider));
 
     /* Every title row is one height, so the first lines of the two columns stand at one height whatever a row holds (the "i", a limit's note). */
     align-items:center;
@@ -2104,11 +2104,8 @@
 
     }
 
-        .legal-entity-org-section.legal-entity-org-band:has(> .legal-entity-founders) {
-
-        background: none;
-
-    }
+    /* (The founders' band keeps its tint on a phone too: the bands of a card alternate, Notes and the founders as anywhere else -- owner, 2026-12-08, "Fix the
+       bands' colours"; layout check, "card-band-run".) */
 
         .legal-entity-org-section.legal-entity-org-band:has(> .legal-entity-founders) {
 

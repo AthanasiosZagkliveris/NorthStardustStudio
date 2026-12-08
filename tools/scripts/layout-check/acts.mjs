@@ -4,7 +4,9 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType, measureCardFrame, measureCellWidths } from "./measures.mjs";
+import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureCellWidths } from "./measures.mjs";
+import { openPage, seedExample } from "./run.mjs";
+import { readFileSync } from "node:fs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
 
@@ -810,8 +812,135 @@ export async function phoneCalendar(page, ctx) {
 export const CALENDAR_PART_RULES = {
     month: "the Calendar's month: six weeks of seven days under the weekday names, one day in the tab order",
     day: "the Calendar's day: Today at the right end of its title, clear of the month's arrows, and \"+ Add note\" last",
-    entry: "the Calendar's entry: an open note is a card, its x on its title band 12px from its top and right edges, its fields 12px from its foot"
+    entry: "the Calendar's entry: an open note is a card, its x on its title band 12px from its top and right edges, its fields 12px from its foot",
+    tone: "a note card's calendar button is the \"+\" box's swap in the card's tone, never red",
+    tint: "a note card is tinted in the app's blue: its ground the cards' ground, its Notes a field band from side to side"
 };
+
+export const PANELS_OVER_LAYERS = "the Calendar and Notes panels open over a dialog or a floating card, their dim covering it";
+
+/** The side panels over the layers (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards, and their dim covers both";
+ *  AI 9 s10, "The side panels and the layer ladder"): a dialog of the first page open, Notes then the Calendar from the Menu; each panel is the element at its
+ *  middle and outside the inert page, and a dim stands over the dialog, under the panel. */
+export async function panelsOverLayers(page, ctx) {
+    const where = "Identity System › dialog";
+    if (!(await openPage(page, ctx.base, "Identity System", "Identity System"))) {
+        return [{ page: where, rule: PANELS_OVER_LAYERS, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const tile = page.locator("button.section-tile[data-tile]").first();
+    if (!(await tile.count())) {
+        return [{ page: where, rule: PANELS_OVER_LAYERS, detail: "no tile to open a dialog from" }];
+    }
+    await tile.evaluate(node => node.click());
+    await page.waitForTimeout(700);
+    const found = [];
+    for (const [name, panel] of [["Notes", ".notepad-panel"], ["Calendar", ".org-calendar-panel"]]) {
+        const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+            .then(() => page.waitForTimeout(300))
+            .then(() => page.getByRole("menuitem", { name: new RegExp("^" + name) }).first().click({ timeout: 3000 }))
+            .then(() => page.waitForTimeout(700))
+            .then(() => true, () => false);
+        if (!opened) {
+            found.push({ page: where, rule: PANELS_OVER_LAYERS, detail: "no " + name + " in the Menu over a dialog" });
+            continue;
+        }
+        const read = await page.evaluate(([selector, label]) => {
+            const out = [];
+            const overlay = [...document.querySelectorAll(".section-tile-overlay")].find(node => node.getClientRects().length);
+            const node = [...document.querySelectorAll(selector)].find(each => each.getClientRects().length);
+            if (!overlay) {
+                return ["the dialog closed when " + label + " opened"];
+            }
+            if (!node) {
+                return [label + " did not open"];
+            }
+            const box = node.getBoundingClientRect();
+            const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+            if (!node.contains(hit)) {
+                out.push(label + " is under " + (hit?.className?.toString().slice(0, 60) ?? "nothing"));
+            }
+            if (node.closest("[inert]")) {
+                out.push(label + " is inert");
+            }
+            const dim = getComputedStyle(document.body, "::after");
+            const z = Number(dim.zIndex), zPanel = Number(getComputedStyle(node).zIndex), zOverlay = Number(getComputedStyle(overlay).zIndex);
+            if (dim.content === "none" || dim.position !== "fixed" || /rgba\(0, 0, 0, 0\)|transparent/.test(dim.backgroundColor) || !(z > zOverlay && z < zPanel)) {
+                out.push("no dim over the dialog under " + label + " (dim " + dim.content + " z " + dim.zIndex + ", dialog " + zOverlay + ", panel " + zPanel + ")");
+            }
+            return out;
+        }, [panel, name]);
+        found.push(...read.map(detail => ({ page: where, rule: PANELS_OVER_LAYERS, detail })));
+        await page.keyboard.press("Escape").catch(() => {});
+        await page.waitForTimeout(400);
+    }
+    return found;
+}
+
+/** A note card's tint (notepad.css, "THE NOTE CARD'S TINT"): its ground the cards' ground in blue, its Notes a tinted band from side to side. In the page. */
+function measureNoteTint(selector) {
+    const card = document.querySelector(selector);
+    const band = card?.querySelector(":scope > .notepad-note-notes");
+    if (!card || !band) {
+        return ["the open note shows no Notes band"];
+    }
+    // (A colour as 0-255 channels and its alpha, whether written rgb() or color(srgb 0-1).)
+    const channels = node => {
+        const text = getComputedStyle(node).backgroundColor;
+        const parts = (text.match(/[\d.]+/g) ?? []).map(Number);
+        const unit = text.startsWith("color(") ? 255 : 1;
+        return { r: parts[0] * unit, b: parts[2] * unit, a: parts.length > 3 ? parts[3] : 1 };
+    };
+    const ground = channels(card), tint = channels(band);
+    const out = [];
+    if (!(ground.a > 0.9 && ground.b - ground.r >= 3)) {
+        out.push("card ground " + getComputedStyle(card).backgroundColor + ", not the cards' ground in blue");
+    }
+    if (!(tint.a > 0) || getComputedStyle(band).backgroundColor === "rgba(0, 0, 0, 0)") {
+        out.push("the Notes band has no tint");
+    }
+    const c = card.getBoundingClientRect(), n = band.getBoundingClientRect(), edge = parseFloat(getComputedStyle(card).borderLeftWidth) || 0;
+    if (Math.abs(n.left - (c.left + edge)) > 1 || Math.abs(n.right - (c.right - edge)) > 1) {
+        out.push("Notes band " + Math.round(n.left) + "-" + Math.round(n.right) + ", card " + Math.round(c.left) + "-" + Math.round(c.right));
+    }
+    return out;
+}
+
+/** The Notes panel's note card (owner, 2026-12-08, "Compare both notes cards"): its Date's calendar button in the card's tone, never red (AI 9 s6, "Calendar
+ *  button"; Interface 5, R4: red is the x's alone), and its tint, as the Calendar's note card. */
+export async function notesPanelNote(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const where = "Settings › Notes";
+    const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+        .then(() => page.waitForTimeout(300))
+        .then(() => page.getByRole("menuitem", { name: /^Notes/ }).first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(700))
+        .then(() => page.locator(".notepad-panel .notepad-add").first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(500))
+        .then(() => page.locator(".notepad-panel .notepad-note .notepad-date .brand-tick-box").first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(400))
+        .then(() => true, () => false);
+    if (!opened) {
+        return [{ page: where, rule: CALENDAR_PART_RULES.tone, detail: "no note with a Date in the Notes panel" }];
+    }
+    const tone = await page.evaluate(() => {
+        const button = document.querySelector(".notepad-panel .notepad-note .date-cell-calendar-button");
+        if (!button) {
+            return ["the note's Date shows no calendar button"];
+        }
+        const probe = document.createElement("span");
+        probe.style.color = "var(--text-primary)";
+        button.closest(".notepad-note").append(probe);
+        const blue = getComputedStyle(probe).color;
+        probe.remove();
+        const style = getComputedStyle(button);
+        return style.borderTopColor === blue && style.color === blue ? [] : ["stroke " + style.borderTopColor + ", symbol " + style.color + ", ground " + style.backgroundColor + "; the card's tone is " + blue];
+    });
+    const tint = await page.evaluate(measureNoteTint, ".notepad-panel .notepad-note");
+    await page.keyboard.press("Escape").catch(() => {});
+    return [...tone.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tone, detail })), ...tint.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tint, detail }))];
+}
 
 export async function calendarParts(page, ctx) {
     const found = [];
@@ -919,6 +1048,10 @@ export async function calendarParts(page, ctx) {
         return out;
     });
     found.push(...entry.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail })));
+    // (Its tint, as every card's -- owner, 2026-12-08, "Why the note card, does not have a colour tint?"; AI 9 s8, "Every tint has a reason".)
+    if (added) {
+        found.push(...(await page.evaluate(measureNoteTint, ".org-calendar-day-note .notepad-note")).map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tint, detail })));
+    }
     // (The open note against the card frame every card stands in: its room, its x and its band; AI 9 s3, "The card frame".)
     if (added) {
         const frame = await page.evaluate(measureCardFrame, ".org-calendar-selected");
@@ -1075,4 +1208,147 @@ export async function layerLooks(page, ctx) {
     read.labels.forEach(label => ctx.fact("label look", ctx.where + " › " + label.name, label.look));
     read.boxTitles.forEach(title => ctx.fact("box title look", ctx.where + " › " + title.name, title.look));
     return [];
+}
+
+/** A PAYMENT PLAN'S MILESTONE ROWS IN THE CARD'S X COLUMN (owner, 2026-12-08, "The + and x buttons should align to the x cards button"; AI 9 s8, the x column):
+ *  no example holds a Milestones plan, so the walk would never meet one. This place opens a copy of the example whose first resource has a Per project price
+ *  and a Milestones plan of two, opens its card and measures every row's + and x against the card's own x (row-x-column). */
+export const PLAN_MILESTONE_ROWS = "a row's + and x stand in the card's x column";
+
+export async function planMilestoneRows(_page, ctx) {
+    const where = "Business System › Infrastructure & Capability › Resources › a Milestones plan";
+    const org = JSON.parse(ctx.example);
+    const value = Object.values(org.systems ?? {}).flatMap(system => Object.values(system?.responses ?? {})).find(response => response?.value?.resources)?.value;
+    const first = value && Object.values(value.resources).flat().flatMap(doc => doc?.slots ?? []).find(slot => slot.status === "costs" && slot.cost?.frequency === "per-unit");
+    if (!first) {
+        return [];
+    }
+    value.resources.documents = [{ id: "tickets-trips", name: "", slots: [{ ...first, id: "check-plan", name: "Fair", status: "costs", cost: { ...first.cost, price: "1200", frequency: "per-project", unit: "" }, startDate: "2027-03-01", endDate: "2027-05-31",
+        paymentPlan: { on: true, type: "milestones", count: "", lines: [{ id: "m1", title: "Order", percent: "40", date: "" }, { id: "m2", title: "Delivery", percent: "60", date: "" }] } }] }];
+    // (A page of its own, in a browser context of its own: the pages the walk opens after this place see the example as it was.)
+    const page = await ctx.freshPage();
+    try {
+        await seedExample(page, ctx.base, JSON.stringify(org));
+        if (!(await openPage(page, ctx.base, "Business System", "Infrastructure & Capability"))) {
+            return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "the page did not open" }];
+        }
+        await page.waitForTimeout(600);
+        const steps = [["button.section-tile[data-tile*=\"resources\"]", null], [".section-tile-overlay button.section-tile", /Documents/i], [".section-tile-overlay button.section-tile", /Tickets/i]];
+        for (const [selector, text] of steps) {
+            // (The first Resources tile is the Organisation's own; the second, under the Offering's Capability, is an offering's.)
+            const target = text ? page.locator(selector, { hasText: text }).last() : page.locator(selector).first();
+            if (!(await target.count())) {
+                return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "could not open " + (text ?? selector) }];
+            }
+            await target.evaluate(node => node.click());
+            await page.waitForTimeout(700);
+        }
+        // (A group of one card opens that card; else the card is opened from the group's list.)
+        const fair = page.locator(".section-tile-overlay button.section-tile", { hasText: /Fair/ }).last();
+        if (!(await page.locator(".business-capability-plan-stage").count()) && await fair.count()) {
+            await fair.evaluate(node => node.click());
+            await page.waitForTimeout(700);
+        }
+        const rows = await page.evaluate(() => document.querySelectorAll(".business-capability-plan-stage").length);
+        if (rows < 2) {
+            return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "the card shows " + rows + " milestone rows, not 2" }];
+        }
+        return (await page.evaluate(measureRowXColumn)).map(found => ({ page: where, ...found }));
+    } finally {
+        await page.context().close();
+    }
+}
+
+/** A STRATEGY THEME'S NESTED CARDS (strategy-nested-cards): the walk opens a page's dialogs, not a Theme's card in the Strategic Period, so this place opens the
+ *  first Theme card and measures its Goals, Objectives, Metrics and Initiatives. */
+export async function strategyNest(page, ctx) {
+    const where = "Strategy System › Strategic Period › a Theme";
+    const rule = "a nested Strategy card: its title band from its top edge, 12px under the band, the Theme's edge";
+    if (!(await openPage(page, ctx.base, "Strategy System", "Strategy System"))) {
+        return [{ page: where, rule, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const period = page.locator("button.section-tile[data-tile=\"strategy-foundation-3\"]").first();
+    if (!(await period.count())) {
+        return [{ page: where, rule, detail: "no Strategic Period tile" }];
+    }
+    await period.evaluate(node => node.click());
+    await page.waitForTimeout(700);
+    const theme = page.locator(".section-tile-overlay button.section-tile:not(.roadmap-button)", { hasText: /\S/ }).filter({ hasNotText: /^\s*ROADMAP\s*$/i }).first();
+    if (!(await theme.count())) {
+        return [{ page: where, rule, detail: "no Theme card" }];
+    }
+    await theme.evaluate(node => node.click());
+    await page.waitForTimeout(800);
+    return (await page.evaluate(measureStrategyNest)).map(found => ({ page: where, ...found }));
+}
+
+/** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; AI 9 s12, "The
+ *  filter and sort window"; AI 9 s4): the Segments' list opens in the card's tint, not the help box's neutral ground, its chosen row in the card's accent, not
+ *  the app's blue, and as wide as its longest option with its 12px inside. */
+export const TITLE_MENU_CARD = "a chapter title's list is the drop-down card: the card's tint, as wide as its longest option";
+
+export async function titleMenuCard(page, ctx) {
+    const where = "Business System › Foundation & Engagement › the Segments' list";
+    // (A Segment's list is there only where the example holds two Segments or more -- one Segment is a plain title. Where the example walked holds one (the
+    // Quillfield example), the list is read on a page of its own seeded with the Lumen & Loom example, which holds several: the walk's other pages keep theirs.)
+    const open = async (target) => {
+        if (!(await openPage(target, ctx.base, "Business System", "Foundation & Engagement"))) {
+            return null;
+        }
+        await target.waitForTimeout(600);
+        const found = target.locator(".card-title-block button.label-arrow[aria-controls]").first();
+        // (On a slower machine the chapter's title is drawn after the page settles: wait for the arrow before saying there is none.)
+        await found.waitFor({ state: "attached", timeout: 5000 }).catch(() => {});
+        return found;
+    };
+    let arrow = await open(page);
+    if (arrow === null) {
+        return [{ page: where, rule: TITLE_MENU_CARD, detail: "the page did not open" }];
+    }
+    if (!(await arrow.count()) && ctx.freshPage) {
+        page = await ctx.freshPage();
+        await seedExample(page, ctx.base, readFileSync(new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), "utf8"));
+        arrow = await open(page);
+        if (arrow === null) {
+            return [{ page: where, rule: TITLE_MENU_CARD, detail: "the page did not open (Lumen & Loom)" }];
+        }
+    }
+    if (!(await arrow.count())) {
+        return [{ page: where, rule: TITLE_MENU_CARD, detail: "no Segments' arrow" }];
+    }
+    await arrow.evaluate(node => node.click());
+    await page.waitForTimeout(400);
+    const found = await page.evaluate(() => {
+        const menu = document.querySelector(".card-title-block > .card-title-help[role=\"menu\"]");
+        if (!menu) {
+            return ["the list did not open"];
+        }
+        const out = [];
+        const probe = document.createElement("div");
+        probe.style.background = "var(--bg-help)";
+        probe.style.color = "var(--text-primary)";
+        menu.parentElement.append(probe);
+        const neutral = getComputedStyle(probe).backgroundColor, blue = getComputedStyle(probe).color;
+        probe.remove();
+        const style = getComputedStyle(menu);
+        if (style.backgroundColor === neutral) {
+            out.push("the help box's neutral ground " + neutral + ", not the card's tint");
+        }
+        const chosen = menu.querySelector(".option-picker-option-chosen");
+        if (chosen && getComputedStyle(chosen).color === blue) {
+            out.push("its chosen row in the app's blue " + blue);
+        }
+        const options = [...menu.querySelectorAll(".menu-option")];
+        // (A row's need: its parts -- the bullet's room and its words -- and its padding; the words measured as drawn, the parts as boxes.)
+        const need = option => { const s = getComputedStyle(option); const parts = [...option.childNodes].map(node => { if (node.nodeType === 1) { return node.getBoundingClientRect().width; } const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect().width; }); return parts.reduce((a, b) => a + b, 0) + (parseFloat(s.columnGap) || 0) * Math.max(0, parts.length - 1) + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight); };
+        const longest = Math.max(...options.map(need));
+        const room = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+        const width = menu.getBoundingClientRect().width;
+        if (width > longest + room + 2) {
+            out.push(Math.round(width) + "px wide, its longest option needs " + Math.round(longest + room) + "px");
+        }
+        return out;
+    });
+    return found.map(detail => ({ page: where, rule: TITLE_MENU_CARD, detail }));
 }

@@ -64,6 +64,35 @@
 
 }
 
+/* A CHAPTER TITLE'S LIST TO PICK FROM (the Segments' list; owner, 2026-12-08, "Check the segment's drop-down cell size and style"): the drop-down card's shape,
+   the Inventory filter's (AI 9 s12, "The filter and sort window": the card's tint -- ground, line, ink, its glow and focus ring --, not a neutral or the app's
+   blue; 12px inside, round corners, the soft shadow, as the phone draws it, phone round 5), as wide as its longest option (AI 9 s4, a picker "as wide as its
+   longest option") and under the title it belongs to, which stands in the head's middle. layout check, "title-menu-card". */
+.card-title-block > .card-title-help[role="menu"] {
+
+    left: 50%;
+    right: auto;
+
+    width: max-content;
+    max-width: 100%;
+
+    padding: var(--gap-12);
+
+    translate: -50% 0;
+
+    border: 1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
+
+    background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+    box-shadow: var(--box-inset), var(--shadow-menu);
+
+    color: hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink));
+
+    --glow-color: hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+    --focus-ring-ink: hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+
+}
+
 .title-arrow {
 
     position: relative;

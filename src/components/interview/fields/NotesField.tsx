@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import TextField from "../../controls/TextField.tsx";
 
 interface NotesFieldProps {
@@ -27,6 +28,15 @@ interface NotesFieldProps {
      * behavior/styling this component centralizes.
      */
     className?: string;
+
+    /** A place's own key handling (the note card's "#" that links a place); passed to the text field. */
+    onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
+
+    /** The text area itself, for a place that reads its caret (the note card). */
+    elementRef?: (element: HTMLTextAreaElement | null) => void;
+
+    /** Its starting height in lines (2 for an open answer on a phone). */
+    rows?: number;
 
 }
 
@@ -74,7 +84,13 @@ export default function NotesField({
 
     className = "",
 
-    ariaLabel
+    ariaLabel,
+
+    onKeyDown,
+
+    elementRef,
+
+    rows
 
 }: NotesFieldProps) {
 
@@ -93,6 +109,12 @@ export default function NotesField({
             value={value}
 
             onChange={onChange}
+
+            onKeyDown={onKeyDown}
+
+            elementRef={elementRef}
+
+            rows={rows}
 
         />
 

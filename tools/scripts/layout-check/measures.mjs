@@ -613,6 +613,120 @@ function measureLines() {
     return found;
 }
 
+/** THE RUN OF A CARD'S BANDS (owner, 2026-12-08: "Fix the bands' colours of the journey stage cards"; AI 9 s8, "A card's parts, their use and their tint"): in the
+ *  topmost layer, the first field band right under a title band stands on the card's ground, and two field bands one right under the other alternate. */
+function measureBandRun() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden" && node.getBoundingClientRect().height > 0;
+    const clear = colour => colour === "rgba(0, 0, 0, 0)" || /\/ 0\)$/.test(colour);
+    const tinted = node => !clear(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
+    const name = node => (node.innerText ?? "").trim().split("\n")[0].slice(0, 30);
+    // (A band that is no field band -- "PRICE", "SALES VOLUME" -- is a part's head: a title over the fields under it, not one of the run.)
+    const top = node => !node.parentElement?.closest(".legal-entity-org-section") && !node.closest(".section-tile");
+    const titles = [...layer.querySelectorAll("[data-part~=\"card-title\"], [data-part~=\"dialog-title\"], .legal-entity-org-section:not([data-part~=\"field-band\"])")].filter(shown).filter(node => !node.matches(".section-band, .section-band-stacked") && top(node));
+    const bands = [...layer.querySelectorAll(".legal-entity-org-section[data-part~=\"field-band\"]")].filter(shown).filter(node => !node.matches("[data-section]") && top(node));
+    const under = (top, box) => bands.find(band => { const b = band.getBoundingClientRect(); return Math.abs(b.top - box.bottom) <= 2 && b.left < box.right - 2 && b.right > box.left + 2 && band !== top; });
+    const out = [];
+    for (const title of titles) {
+        const first = under(title, title.getBoundingClientRect());
+        if (first && tinted(first)) {
+            out.push({ rule: "a card's first band under its title stands on the ground, then the bands alternate", detail: name(first) + ": tinted right under the title " + name(title) });
+        }
+    }
+    for (const band of bands) {
+        const next = under(band, band.getBoundingClientRect());
+        // (Notes is its own band, tinted on every card (AI 9 s8, "A card's parts"): it stands outside the run.)
+        if (next && tinted(next) === tinted(band) && !band.matches(".business-note-band") && !next.matches(".business-note-band")) {
+            out.push({ rule: "a card's first band under its title stands on the ground, then the bands alternate", detail: name(band) + " and " + name(next) + ": both " + (tinted(band) ? "tinted" : "on the ground") });
+        }
+    }
+    return out;
+}
+
+/** THE DIVIDERS OF A CARD (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there are 2 titles), it should be from
+ *  edge to edge"; "The dividing lines should have the same thickness"; AI 9 s8, "Dividers"): in the topmost layer, a vertical line between two columns that each
+ *  open with a title runs from the card's top edge to its foot; every dividing line -- the vertical ones and the lines between bands -- is 1px, in one tone. */
+function measureDividers() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const out = [];
+    const card = layer.getBoundingClientRect();
+    const edge = parseFloat(getComputedStyle(layer).borderTopWidth) || 0;
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    // (A column drawn as "display: contents" stands for its first drawn child.)
+    const drawn = column => column && getComputedStyle(column).display === "contents" ? [...column.children].find(shown) : column;
+    // (A column that opens with a title: its first title band stands at the column's top.)
+    const titled = given => { const column = drawn(given); if (!column || !shown(column)) return false; const head = [...column.querySelectorAll(".business-engagement-section-head, [data-part~=\"dialog-title\"]")].find(shown); return !!head && Math.abs(head.getBoundingClientRect().top - column.getBoundingClientRect().top) <= 2; };
+    const lines = [];
+    for (const node of layer.querySelectorAll("*")) {
+        if (!shown(node) || node.closest(".section-tile, input, textarea, select, button, .numbered-list")) {
+            continue;
+        }
+        const box = node.getBoundingClientRect();
+        // (A line drawn by the grid's own ::before, down the middle of its two columns.)
+        const before = getComputedStyle(node, "::before");
+        if (before.content !== "none" && before.display !== "none" && before.position === "absolute" && parseFloat(before.borderLeftWidth) > 0 && before.borderLeftStyle !== "none") {
+            const columns = [...node.children].map(drawn).filter(column => column && shown(column));
+            const left = before.left.endsWith("%") ? box.left + box.width * parseFloat(before.left) / 100 : box.left + parseFloat(before.left);
+            const top = box.top + (parseFloat(before.top) || 0), bottom = box.bottom - (parseFloat(before.bottom) || 0);
+            // (The line drawn whole by the layer's own ground, a 1px gradient down its middle: the line runs from the layer's top edge to its foot.)
+            const ground = getComputedStyle(layer);
+            const whole = /gradient/.test(ground.backgroundImage) && ground.backgroundSize.startsWith("1px") && Math.abs(card.left + card.width / 2 - left) <= 1.5;
+            const foot = whole ? card.bottom - edge : bottom;
+            lines.push({ x: left, top: whole ? Math.min(top, card.top + edge) : top, bottom: Math.max(bottom, foot), width: parseFloat(before.borderLeftWidth), colour: before.borderLeftColor, titled: columns.length === 2 && columns.every(titled), name: (columns[0]?.innerText ?? "").trim().split("\n")[0].slice(0, 24) + " | " + (columns[1]?.innerText ?? "").trim().split("\n")[0].slice(0, 24) });
+        }
+        // (A line drawn as the second column's left edge.)
+        const style = getComputedStyle(node);
+        if (node.matches(".legal-entity-field") && parseFloat(style.borderLeftWidth) > 0 && style.borderLeftStyle !== "none" && node.previousElementSibling && box.height > 40 && Math.abs(node.previousElementSibling.getBoundingClientRect().top - box.top) < 2) {
+            lines.push({ x: box.left, top: box.top, bottom: box.bottom, width: parseFloat(style.borderLeftWidth), colour: style.borderLeftColor, titled: titled(node) && titled(node.previousElementSibling), name: (node.previousElementSibling.innerText ?? "").trim().split("\n")[0].slice(0, 24) + " | " + (node.innerText ?? "").trim().split("\n")[0].slice(0, 24) });
+        }
+    }
+    // (The lines between bands: a band's top edge, the card's divider tone.)
+    const bands = [...layer.querySelectorAll(".legal-entity-org-section, .legal-entity-org-section + .legal-entity-org-section")].filter(node => shown(node) && parseFloat(getComputedStyle(node).borderTopWidth) > 0 && !["none", "double"].includes(getComputedStyle(node).borderTopStyle));
+    const tone = bands.length ? getComputedStyle(bands[0]).borderTopColor : null;
+    for (const band of bands) {
+        const width = parseFloat(getComputedStyle(band).borderTopWidth);
+        if (Math.abs(width - 1) > 0.25) {
+            out.push({ rule: "every dividing line in a card is 1px, in one tone", detail: (band.innerText ?? "").trim().split("\n")[0].slice(0, 30) + ": a band's line " + width + "px" });
+        }
+    }
+    // (A question's groups after its first open under a 1px line from side to side of the question's band: same question, one ground.)
+    for (const head of layer.querySelectorAll(".radio-choice > :is(.radio-choice-heading, .business-tick-heading):not(:first-child)")) {
+        if (!shown(head)) {
+            continue;
+        }
+        const style = getComputedStyle(head), box = head.getBoundingClientRect();
+        const band = head.closest(".legal-entity-org-section, .optional-field, .legal-entity-field") ?? head.parentElement;
+        const room = band.getBoundingClientRect();
+        if (Math.abs(parseFloat(style.borderTopWidth) - 1) > 0.25 || style.borderTopStyle === "none" || Math.abs(box.left - room.left) > 1 || Math.abs(box.right - room.right) > 1) {
+            out.push({ rule: "a question's groups stand apart by a line from side to side, on one ground", detail: (head.textContent ?? "").trim().slice(0, 30) + ": line " + style.borderTopWidth + " " + style.borderTopStyle + ", " + Math.round(box.left) + "-" + Math.round(box.right) + " in " + Math.round(room.left) + "-" + Math.round(room.right) });
+        }
+    }
+    const seen = new Set();
+    for (const line of lines) {
+        const key = Math.round(line.x) + ":" + Math.round(line.top);
+        if (seen.has(key)) {
+            continue;
+        }
+        seen.add(key);
+        if (Math.abs(line.width - 1) > 0.25 || (tone && line.colour !== tone)) {
+            out.push({ rule: "every dividing line in a card is 1px, in one tone", detail: line.name + ": " + line.width + "px " + line.colour + (tone ? ", the bands' lines " + tone : "") });
+        }
+        // (Its foot: the card's, or the top of a foot band the layer keeps under its body for the Back -- a phone sideways, 60px.)
+        const room = parseFloat(getComputedStyle(layer).paddingBottom) || 0;
+        const foot = card.bottom - edge - (room > 12 ? room : 0);
+        if (line.titled && (line.top > card.top + edge + 1 || line.bottom < foot - 1)) {
+            out.push({ rule: "a vertical line between two titled halves runs from the card's top edge to its foot", detail: line.name + ": " + Math.round(line.top - card.top) + "px from the top, " + Math.round(foot - line.bottom) + "px from the foot" });
+        }
+    }
+    return out;
+}
+
 /** Every "i" in the topmost layer answers a tap: none disabled (a locked card's disabled fieldset disabled its "i"s; owner, 2026-12-03, "check the i how react on tapping"). */
 function measureInfoEnabled() {
     const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length).pop() ?? document.body;
@@ -980,6 +1094,102 @@ function measurePhoneRails() {
 }
 
 
+/** THE PHONE RAIL, ONE PART (AI 9 s4, "The phone rail"; owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets. The arrows should fit in the mobile,
+ *  be in a fixed place, having the proper margins. The bullets should have minimum gap between them and the arrows, and spread equally in the dedicated space. Arrows
+ *  and bullets should be align."; "Always, you should check the alignment and intersection between components, and fields."): the rail the person sees -- the
+ *  topmost layer's, else the page's -- read from what is drawn on top: two arrows and two bullets or more, on one line (the band's middle upright, one upright line
+ *  at the right held sideways), the arrows at their fixed place, 16px in from the screen's edge, the bullets evenly apart, 12px or more from each other and 24px or
+ *  more from the arrows, as far from the one arrow as from the other; nothing of the page or the layer shows under an arrow or a bullet. */
+function measurePhoneRail() {
+    const found = [];
+    const sideways = matchMedia("(orientation: landscape) and (max-height: 479px)").matches;
+    if (!sideways && !matchMedia("(max-width: 600px) and (orientation: portrait)").matches) {
+        return found;
+    }
+    const onTop = node => {
+        const box = node.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0 || getComputedStyle(node).visibility === "hidden") {
+            return false;
+        }
+        const x = Math.min(innerWidth - 1, Math.max(0, box.left + box.width / 2));
+        const y = Math.min(innerHeight - 1, Math.max(0, box.top + box.height / 2));
+        const hit = document.elementFromPoint(x, y);
+        return box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight && !!hit && (hit === node || node.contains(hit) || hit.contains(node));
+    };
+    const arrows = [...document.querySelectorAll(".page-arrow[data-direction]")].filter(onTop);
+    const dots = [...document.querySelectorAll(".bullet-rail-dot")].filter(onTop);
+    if (!arrows.length && dots.length < 2) {
+        return found;
+    }
+    const name = (dots[0] ?? arrows[0]).closest("nav")?.getAttribute("aria-label") ?? (arrows[0]?.closest(".section-tile-overlay, .floating-overlay") ? "a layer's rail" : "the page's rail");
+    const fail = (rule, detail) => found.push({ rule, detail: name + ": " + detail });
+    const previous = arrows.filter(arrow => arrow.dataset.direction === "previous");
+    const next = arrows.filter(arrow => arrow.dataset.direction === "next");
+    if (previous.length !== 1 || next.length !== 1 || dots.length < 2) {
+        fail("a phone's rail is two arrows and two bullets or more", previous.length + " previous, " + next.length + " next arrows, " + dots.length + " bullets on view");
+        return found;
+    }
+    const centre = node => { const box = node.getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2, box }; };
+    const [a, z] = [centre(previous[0]), centre(next[0])];
+    const points = dots.map(centre).sort((one, two) => sideways ? one.y - two.y : one.x - two.x);
+    // (One line: the arrows' and the bullets' middles.)
+    const line = sideways ? a.x : a.y;
+    const off = [z, ...points].map(point => Math.round(((sideways ? point.x : point.y) - line) * 10) / 10).filter(gap => Math.abs(gap) > 1);
+    if (off.length) {
+        fail("a phone's rail stands on one line", "off the previous arrow's line by " + off.join(", ") + "px");
+    }
+    // (The arrows at their fixed place: 16px in from the screen's sides upright; held sideways at the right, 16px in.)
+    const glyph = 24;
+    const inset = sideways ? [innerWidth - (a.x + glyph / 2), innerWidth - (z.x + glyph / 2)] : [a.x - glyph / 2, innerWidth - (z.x + glyph / 2)];
+    if (inset.some(gap => Math.abs(gap - 16) > 1.5)) {
+        fail("a phone's rail arrows stand 16px in from the screen's edge", inset.map(Math.round).join(", ") + "px");
+    }
+    if (sideways ? a.y > z.y : a.x > z.x) {
+        fail("a phone's rail is two arrows and two bullets or more", "the previous arrow after the next");
+    }
+    // (The bullets: evenly apart, 12px or more between them, 24px or more from the arrows and as far from one as from the other.)
+    const lead = sideways ? points[0].box.top - a.box.bottom : points[0].box.left - (a.x + glyph / 2);
+    const tail = sideways ? z.box.top - points[points.length - 1].box.bottom : (z.x - glyph / 2) - points[points.length - 1].box.right;
+    const steps = points.slice(1).map((point, at) => (sideways ? point.y - points[at].y : point.x - points[at].x));
+    const between = points.slice(1).map((point, at) => (sideways ? point.box.top - points[at].box.bottom : point.box.left - points[at].box.right));
+    // (A list with more bullets than its room scrolls: its bullets from its start at their least gap, the last ones cut at its end -- the spread is not asked.)
+    const list = dots[0].closest(".bullet-rail-list");
+    const scrolls = !!list && (list.scrollHeight > list.clientHeight + 1 || list.scrollWidth > list.clientWidth + 1);
+    if (!scrolls && (Math.max(...steps) - Math.min(...steps) > 1.5 || Math.abs(lead - tail) > 3)) {
+        fail("a phone's rail spreads its bullets evenly between its arrows", "steps " + steps.map(Math.round).join(", ") + "px, " + Math.round(lead) + "px after the previous arrow, " + Math.round(tail) + "px before the next");
+    }
+    // (A scrolling list's bullets are cut at its ends: its own ends keep the 24px.)
+    const ends = scrolls ? (() => { const box = list.getBoundingClientRect(); return sideways ? [box.top - a.box.bottom, z.box.top - box.bottom] : [box.left - (a.x + glyph / 2), (z.x - glyph / 2) - box.right]; })() : [lead, tail];
+    if (Math.min(...between) < 12 || Math.min(...ends) < 24) {
+        fail("a phone's rail keeps its least gaps", Math.round(Math.min(...between)) + "px between bullets, " + Math.round(Math.min(...ends)) + "px to an arrow");
+    }
+    // (Nothing crosses the rail: with the rail's part out of the way, what stands under it is the band or the layer's ground, never a field, a tile or words.)
+    const content = "input, textarea, select, button:not(.page-arrow):not(.bullet-rail-item), .section-tile, .field-label, label, p, li:not(.bullet-rail-list > li), h1, h2, h3, h4";
+    // (What is drawn, not what takes the press: a band that lets the pointer through still covers what is under it, so it is hit while the rail is read.)
+    const bands = [...document.querySelectorAll(".carousel-rail, .workspace-footer, .bullet-rail")].filter(band => getComputedStyle(band).pointerEvents === "none");
+    bands.forEach(band => { band.dataset.railRead = band.style.pointerEvents; band.style.pointerEvents = "auto"; });
+    for (const part of [...arrows, ...dots]) {
+        const box = part.getBoundingClientRect();
+        const was = part.style.visibility;
+        const host = part.closest(".bullet-rail-item, .page-arrow") ?? part;
+        const hostWas = host.style.visibility;
+        host.style.visibility = "hidden";
+        part.style.visibility = "hidden";
+        const under = [[box.left + box.width / 2, box.top + box.height / 2], [box.left + 2, box.top + 2], [box.right - 2, box.bottom - 2]]
+            .map(([x, y]) => document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, x)), Math.min(innerHeight - 1, Math.max(0, y))))
+            .map(hit => hit?.closest(content))
+            .find(hit => hit && !hit.closest(".bullet-rail, .carousel-rail, .workspace-footer"));
+        part.style.visibility = was;
+        host.style.visibility = hostWas;
+        if (under) {
+            fail("nothing of the page or the layer shows under a phone's rail", (part.classList.contains("page-arrow") ? "an arrow" : "a bullet") + " over " + under.tagName.toLowerCase() + "." + String(under.className).split(" ")[0] + " \"" + (under.getAttribute("aria-label") ?? under.textContent ?? "").trim().slice(0, 30) + "\"");
+            break;
+        }
+    }
+    bands.forEach(band => { band.style.pointerEvents = band.dataset.railRead; delete band.dataset.railRead; });
+    return found;
+}
+
 /** The page tags' place (AI 9 s4, "The page tags' place"): where the page's rails stand at its sides, each starts 12px under the top of the chapter it stands
  *  against (a Segment's chapter included), the page at rest. */
 function measurePageTags() {
@@ -1186,6 +1396,13 @@ function measureResourceSymbols() {
     const found = [];
     const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
     const rule = "a Resources tile short of room shows its categories as symbols, three a row, whole rows, each named";
+    // (Always the symbols, wherever every line has one: owner, 2026-12-08, Quillfield's Offering's Resources listing its seven names beside Infrastructure's grid.)
+    for (const list of [...document.querySelectorAll(".section-tile-list:not([data-symbols]):not([data-no-room])")].filter(shown)) {
+        const items = [...list.children];
+        if (items.length && items.every(item => item.querySelector(".section-tile-list-fallback")) && !list.closest(".section-tile-slot")?.querySelector(".section-tile")?.hasAttribute("data-title-alone")) {
+            found.push({ rule: "a Resources tile shows its categories as symbols in every Organisation", detail: (list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getAttribute("aria-label") ?? "a tile").split(",")[0] + ": its names listed, " + items.length + " lines" });
+        }
+    }
     for (const list of [...document.querySelectorAll(".section-tile-list[data-symbols]")].filter(shown)) {
         const where = (list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getAttribute("aria-label") ?? "a tile").split(",")[0];
         const items = [...list.children];
@@ -1586,7 +1803,9 @@ function measurePartTints() {
     const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]';
     const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.textContent ?? "").trim().slice(0, 24) + "\"";
     // (A card in a card, a theme box, a notes aside, a list, the Sales Forecast's answer box and a table's column-head row are grounds, not bands (AI 9 s8, the card's ground): a card takes the other of its hue's two tints, AI 9 s8 "Nested cards swap two tints"; the card part's own check measures them.)
-    const GROUND = ".business-foundation-card, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
+    // (An Activity is a card too, on the ground the cards take (16-business-infrastructure.css, ".business-capability-activity"): where it fills its layer, as
+    // the one Activity of a Stage does, it is not a band.)
+    const GROUND = ".business-foundation-card, .business-capability-activity, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
     // (A box's title in a one-column card keeps its 24% on a phone, where its bar goes with the frames, owner 2026-11-28.)
     const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child";
     const found = [];
@@ -1718,7 +1937,9 @@ function measureLabelOwner() {
         return [];
     }
     const OWNERS = '[data-part~="label"], [data-part~="tick"], [data-part~="source-note"], [data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"], button, a, input, select, textarea, .option-picker, .section-tile, .app-tooltip, .info-note-panel';
-    const sample = [...layer.querySelectorAll('[data-part~="label"]')].find(shown);
+    /* The label's look is taken outside a finished (frozen) card: there every text, label or value, is in the one grey of everything completed
+       (05-card-statuses-and-completed.css, "A FROZEN activity"), so a value would read as a label there by design. */
+    const sample = [...layer.querySelectorAll('[data-part~="label"]')].find(node => shown(node) && !node.closest("[data-frozen]"));
     if (!sample) {
         return [];
     }
@@ -1935,7 +2156,94 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureCellWidths, measureHeaderNote, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** A STRATEGY THEME'S NESTED CARDS (owner, 2026-12-08: "Between the nested rails and the cards, required an edge (like the Theme cards)", "Check the gaps
+ *  (description, card's header)", "What is this bright colour band above the Theme's header?", "What about initiatives, and Metric?"; AI 9 s8, "A card's
+ *  parts"): in the top layer, every Goal, Objective, Metric and Initiatives box has a title band behind its head, the band starts at its card's top edge (no
+ *  strip of ground over it, nothing clipping it), a field under the band that is no band stands 12px under it, and every nested card's edge is the layer's. */
+function measureStrategyNest() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer || !layer.querySelector(".strategy-theme-dialog, .strategy-goal-card")) {
+        return [];
+    }
+    const out = [];
+    const rule = "a nested Strategy card: its title band from its top edge, 12px under the band, the Theme's edge";
+    const shown = node => node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0 && getComputedStyle(node).visibility !== "hidden";
+    const clear = colour => colour === "rgba(0, 0, 0, 0)" || colour === "transparent" || /\/ 0\)$/.test(colour);
+    const edge = getComputedStyle(layer).borderLeftColor;
+    const name = node => (node.innerText ?? "").trim().split("\n")[0].slice(0, 24) || node.className.toString().slice(0, 40);
+    const heads = [...layer.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head, .strategy-theme-fields > .strategy-theme-head:first-child")].filter(shown);
+    for (const head of heads) {
+        const card = head.parentElement.matches(".strategy-theme-fields") ? layer : head.parentElement;
+        const band = getComputedStyle(head, "::before");
+        if (band.content === "none" || clear(band.backgroundColor)) {
+            // (A Theme's head with no band of its own on a sideways phone: the layer's title band stands above it there.)
+            if (card !== layer) {
+                out.push({ rule, detail: name(head) + ": no title band" });
+            }
+            continue;
+        }
+        const box = head.getBoundingClientRect();
+        const top = box.top + parseFloat(band.top), bottom = box.bottom - parseFloat(band.bottom);
+        const inner = card.getBoundingClientRect().top + (parseFloat(getComputedStyle(card).borderTopWidth) || 0);
+        if (Math.abs(top - inner) > 1) {
+            out.push({ rule, detail: name(head) + ": band from " + Math.round(top) + ", the card's top edge at " + Math.round(inner) });
+        }
+        // (What clips the band: the nearest box between the head and its card that hides what overflows it.)
+        for (let node = head.parentElement; node && node !== card.parentElement; node = node.parentElement) {
+            if (getComputedStyle(node).overflowY !== "visible" && node.getBoundingClientRect().top > top + 1) {
+                out.push({ rule, detail: name(head) + ": its band cut " + Math.round(node.getBoundingClientRect().top - top) + "px at the top by " + node.className.toString().slice(0, 40) });
+                break;
+            }
+        }
+        const next = head.parentElement.matches(".strategy-theme-fields") ? head.nextElementSibling : [...head.parentElement.children].find(child => child !== head && shown(child) && !child.matches(".strategy-card-nav-lane, .strategy-box-nav"));
+        const first = next?.matches(".strategy-box-body") ? [...next.children].find(shown) : next;
+        if (first && shown(first) && !first.matches(".legal-entity-org-section") && !head.parentElement.matches(".strategy-initiatives-box")) {
+            const gap = Math.round(first.getBoundingClientRect().top - bottom);
+            if (gap < 11) {
+                out.push({ rule, detail: name(head) + ": " + name(first) + " " + gap + "px under the band" });
+            }
+        }
+        // (A layer drawn with no frame -- a sideways phone's -- has no edge to match.)
+        if (card !== layer && !clear(edge) && parseFloat(getComputedStyle(layer).borderLeftWidth) > 0 && getComputedStyle(card).borderLeftColor !== edge) {
+            out.push({ rule, detail: name(head) + ": edge " + getComputedStyle(card).borderLeftColor + ", the Theme's " + edge });
+        }
+    }
+    return out;
+}
+
+/** A DIALOG'S TILE TITLES ONE SIZE (AI 9 s4, "Sizes by screen": a dialog tile's title 16px at 1024 to 18px at 1536 and wider; owner, 2026-12-08, "Did you check
+ *  their text size?", the Roadmap's word a first heading's size beside the Themes', cut to "ROA..."): every tile title of the topmost dialog is the one size. */
+function measureDialogTileTitles() {
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    if (!dialog) {
+        return [];
+    }
+    const titles = [...dialog.querySelectorAll(".section-tile > .section-tile-title")].filter(node => node.getClientRects().length && node.textContent.trim());
+    const sizes = [...new Set(titles.map(node => Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10))];
+    return sizes.length > 1 ? [{ rule: "a dialog's tile titles are one size", detail: titles.map(node => node.textContent.trim().slice(0, 16) + " " + Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10 + "px").join(", ") }] : [];
+}
+
+/** A TILE THAT IS ITS TITLE ALONE HAS ITS WORDS ON ITS MIDDLE LINE (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): on the
+ *  page and in its layers, the words of a title-alone tile (the Roadmap, Inventory, Completed: data-title-alone) -- the title's box less its padding -- have
+ *  their centre on the tile's centre, within 1.5px. */
+function measureTitleAlone() {
+    const out = [];
+    for (const tile of document.querySelectorAll(".section-tile[data-title-alone]")) {
+        const title = tile.querySelector(":scope > .section-tile-title");
+        if (!title || !tile.getClientRects().length || tile.closest("[hidden]")) {
+            continue;
+        }
+        const t = tile.getBoundingClientRect(), r = title.getBoundingClientRect(), s = getComputedStyle(title);
+        const words = (r.top + parseFloat(s.paddingTop) + r.bottom - parseFloat(s.paddingBottom)) / 2;
+        const off = words - (t.top + t.bottom) / 2;
+        if (Math.abs(off) > 1.5) {
+            out.push({ rule: "a tile that is its title alone has its words on its middle line", detail: (title.innerText ?? "").trim().slice(0, 24) + ": " + off.toFixed(1) + "px from the middle" });
+        }
+    }
+    return out;
+}
+
+export { measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

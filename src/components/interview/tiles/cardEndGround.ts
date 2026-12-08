@@ -176,6 +176,10 @@ export function paintCardEnd(card: HTMLElement): void {
         const r = field.getBoundingClientRect();
         return parseFloat(getComputedStyle(field).borderLeftWidth) >= 1 && Math.abs(r.bottom - lowest) <= 1 && field.closest(".section-tile-dialog, .floating-card-body") === card;
     });
+    // (And a line a grid draws down the middle of its two columns (its ::before: Mission | Vision, Values | Principles), from the card's top edge on to its end,
+    // as its own CSS draws it when nothing is painted here (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there
+    // are 2 titles), it should be from edge to edge"; 01-tiles-and-dialog.css).)
+    const middles = [...card.querySelectorAll<HTMLElement>(".legal-entity-grid-pairs.purpose-pair")].filter(grid => grid.closest(".section-tile-dialog, .floating-card-body") === card && getComputedStyle(grid, "::before").content !== "none");
     const layers = ["linear-gradient(to bottom, transparent " + from + "px, " + ground + " " + from + "px)"];
     const positions = ["0 0"];
     const sizes = ["auto"];
@@ -184,6 +188,14 @@ export function paintCardEnd(card: HTMLElement): void {
         layers.unshift("linear-gradient(" + colour + ", " + colour + ")");
         positions.unshift(Math.round((divider.getBoundingClientRect().left - box.left - card.clientLeft) * 10) / 10 + "px " + foot + "px");
         sizes.unshift("1px calc(100% - " + foot + "px)");
+    }
+    for (const grid of middles) {
+        const line = getComputedStyle(grid, "::before");
+        const colour = line.borderLeftColor;
+        const r = grid.getBoundingClientRect();
+        layers.unshift("linear-gradient(" + colour + ", " + colour + ")");
+        positions.unshift(Math.round((r.left + r.width / 2 - 0.5 - box.left - card.clientLeft) * 10) / 10 + "px 0px");
+        sizes.unshift("1px 100%");
     }
     const image = layers.join(", ");
     if (card.style.backgroundImage !== image) {
@@ -225,7 +237,9 @@ export function paintCardEnd(card: HTMLElement): void {
  */
 // (A card's head (strategy-box-head) is no title band here: the head of a card stands on the ground and its first band is tinted, as the layout rules say.)
 // (A head that is a layer's title on a phone -- a card the app makes -- stands on the title band, so it is one: round 24.)
-const BAND_TITLES = ".section-band, .section-band-stacked, .business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title]";
+// (And a floated card's own title band (its head a strategy-box-head marked card-title): the first band under it stands on the ground, as under any
+// title band -- owner, 2026-12-08, "Fix the bands' colours of the journey stage cards"; AI 9 s8, "A card's parts".)
+const BAND_TITLES = ".section-band, .section-band-stacked, .business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title], .floating-card-body .strategy-box-head[data-part~=\"card-title\"]";
 
 export function orderBands(card: HTMLElement): void {
     const own = (node: HTMLElement) => node.closest(".section-tile-dialog, .floating-card-body") === card && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0;

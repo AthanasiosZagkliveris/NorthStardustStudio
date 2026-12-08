@@ -157,6 +157,14 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             // till the end of the title"; "general"): the title row's own ground, carried up to the layer's top by the room over it -- back-button.css paints it.)
             const head = title.closest<HTMLElement>(".business-engagement-section-head, .capability-overview-bar, .strategy-box-head") ?? title;
             layer.style.setProperty("--top-head-y", Math.max(0, Math.round(head.getBoundingClientRect().top - box.top + layer.scrollTop)) + "px");
+            // (THE PHONE RAIL HELD SIDEWAYS STARTS UNDER THE TITLE'S BAND (owner, 2026-12-08, option 1: the upright rail at the layer's right, "▲" level with the
+            // first card under the band): the band's foot as the layer stands unscrolled, in the window -- the rail's stylesheet (12-page-tabs-and-channel-card.css)
+            // reads it only on a phone held sideways.)
+            let scrolled = 0;
+            for (let element: HTMLElement | null = layer.parentElement; element && element !== document.documentElement; element = element.parentElement) {
+                scrolled += element.scrollTop;
+            }
+            document.documentElement.style.setProperty("--layer-rail-top", Math.round(box.top + scrolled + head.getBoundingClientRect().bottom - box.top + layer.scrollTop) + "px");
             if (was) {
                 stuck.style.setProperty("position", was, wasPriority);
             } else {
@@ -174,6 +182,7 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             layer.style.removeProperty("--top-title-y");
             layer.style.removeProperty("--top-title-h");
             layer.style.removeProperty("--top-head-y");
+            document.documentElement.style.removeProperty("--layer-rail-top");
         };
     }, [layer]);
     return <BackButton className="back-link layer-top-back" onClick={onClick} />;
@@ -351,6 +360,20 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
             next = content > given - 24 - (back ? back.offsetHeight + 12 : 0) + 1;
         }
         setCapped(current => current === next ? current : next);
+        // (MORE BULLETS THAN THE PHONE RAIL'S ROOM (layout rules section 4, "The phone rail"): the list scrolls, its bullets from its start at their least gap --
+        // spread evenly, the first ones stood past its start, out of reach; `data-overflow`, 12-page-tabs-and-channel-card.css.)
+        if (list) {
+            // (What the bullets need at their least gap against the room the list has -- read from their slots, not from its scroll size, which a list drawn
+            // before its room was set reads as more than it is.)
+            const style = getComputedStyle(list);
+            const down = style.flexDirection.startsWith("column");
+            const slots = [...list.children].reduce((sum, child) => sum + (down ? (child as HTMLElement).offsetHeight : (child as HTMLElement).offsetWidth), 0);
+            const pad = down ? parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+            const over = slots + 15 * Math.max(0, list.children.length - 1) + pad > (down ? list.clientHeight : list.clientWidth) + 1;
+            if (over !== list.hasAttribute("data-overflow")) {
+                list.toggleAttribute("data-overflow", over);
+            }
+        }
     });
     useEffect(() => {
         const rail = railRef.current;

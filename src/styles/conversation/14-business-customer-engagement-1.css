@@ -933,8 +933,10 @@
 
     /* The columns parted by two vertical lines in the card's divider colour, down the whole row, in the middle of each gap (owner, 2026-11-13 04:58: "instead
        of underlines add vertical divider lines"), BOLD as the journey stage tables' lines (2px; owner, 2026-11-14 13:54: "make their dividing lines bold"). */
-    --stage-divider:hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
-    --stage-line:2px;
+    /* (ONE THICKNESS, ONE TONE (owner, 2026-12-08: "The dividing lines should have the same thickness"; "Fix the bands' colours of the journey stage cards";
+       AI 9 s8, "A card's parts"): 1px in the bands' line tone, as every other dividing line of a card; they were 2px in the edge's darker tone.) */
+    --stage-divider:var(--band-divider, var(--line-divider));
+    --stage-line:1px;
 
     background-image:linear-gradient(var(--stage-divider), var(--stage-divider)), linear-gradient(var(--stage-divider), var(--stage-divider));
     background-size:var(--stage-line) 100%;
@@ -948,12 +950,8 @@
 
 }
 
-/* THE HEADING ROW (owner, 2026-11-13 13:56: "give to the headers a proper style"): a band of the card's hue, its headings bold, as the shared table's heading. */
-.legal-entity-org-section:has(> .business-relationship-stage-row[data-head]){
-
-    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-hover)) var(--theme-ground-weight), var(--theme-ground-paper));
-
-}
+/* THE HEADING ROW (owner, 2026-11-13 13:56: "give to the headers a proper style"): its headings bold. Its band is the next of the card's run (owner, 2026-12-08:
+   "Fix the bands' colours of the journey stage cards"; AI 9 s8, "A card's parts", Table): orderBands tints it as any field band, never a colour of its own. */
 
 .business-relationship-stage-row[data-head] .business-foundation-label{
 
@@ -1163,8 +1161,8 @@
    card's divider colour), above and below the band of Journey Stage, Goals and Approach. */
 .legal-entity-org-section:has(> .business-relationship-stage-row[data-head]){
 
-    border-top:2px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge)) !important;
-    border-bottom:2px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge)) !important;
+    border-top:1px solid var(--band-divider, var(--line-divider)) !important;
+    border-bottom:1px solid var(--band-divider, var(--line-divider)) !important;
 
 }
 
@@ -1172,7 +1170,7 @@
    (2px, the card's divider colour) under its row, edge to edge; folded, the row keeps the thin line. */
 .legal-entity-org-section:has(> .business-relationship-stage-row .business-relationship-stage-head .business-capability-links-list){
 
-    border-bottom:2px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge)) !important;
+    border-bottom:1px solid var(--band-divider, var(--line-divider)) !important;
 
 }
 

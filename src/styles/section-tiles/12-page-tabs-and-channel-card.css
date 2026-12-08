@@ -1471,8 +1471,10 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
         .carousel-rail .bullet-rail-list {
 
         box-sizing: border-box;
-        /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s.) */
-        width: calc(100vw - 2 * (var(--band-arrow-inset, 48px) + 24px + var(--gap-12)));
+        /* (Round 11 (owner, 2026-11-29 17:21 UTC+2: "There is space to spread the bullets further"): from 12px after the ◁'s glyph to 12px before the ▷'s;
+           since 2026-12-08 ("The bullets should have minimum gap between them and the arrows"; layout rules section 4, "The phone rail") 24px, the least gap to
+           an arrow -- the bullets stood 18px from it.) */
+        width: calc(100vw - 2 * (var(--band-arrow-inset, 48px) + 24px + 24px));
         max-width: none;
 
         margin-inline: 0;
@@ -1594,4 +1596,134 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     }
 
     }
+}
+
+/* THE PHONE RAIL HELD SIDEWAYS, ON A LAYER (owner, 2026-12-08 04:48 UTC+2: "The mobile rail system, should be part of the design system. It should consist of 2
+   arrows and at least 2 bullets. The arrows should fit in the mobile, be in a fixed place, having the proper margins. The bullets should have minimum gap between
+   them and the arrows, and spread equally in the dedicated space. Arrows and bullets should be align"; his option 1 of the four previews: the upright rail at the
+   layer's right; layout rules section 4, "The phone rail"): a dialog's or a floating card's rail stands where the page's own rail stands held sideways
+   (bullet-rail.css) -- one upright line 28px in from the window's right edge, the arrows' glyphs 16px in (the phone's gutter, as upright): the "▲" (the "‹" turned) 12px under the layer's title band, level with its
+   first card; the "▼" 12px over the window's foot; the bullets between them, 24px clear of each and spread evenly, all on the column's middle line. The layer ends
+   12px before the column, so nothing it holds runs under the rail. Before, the side tab stood off the window's left edge (its bullets at x -35) and the arrows
+   lay over the layer's fields. (--layer-rail-top: the title band's foot, CarouselArrows' LayerTopBack.) */
+@layer screen {
+
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        :root {
+
+            /* (The phone's gutter, where the upright rail's arrows stand: --band-arrow-inset, bullet-rail.css.) */
+            --phone-rail-inset: 16px;
+            --layer-rail-room: calc(var(--phone-rail-inset) + 24px + var(--gap-12) + env(safe-area-inset-right, 0px));
+            --layer-rail-arrow-top: calc(var(--layer-rail-top, calc(var(--app-header-height, 56px) + 54px)) + var(--gap-12));
+
+        }
+
+        .section-tile-overlay:has(> .carousel-rail) > :is(.section-tile-dialog, .floating-card-host) {
+
+            width: calc(100% - var(--layer-rail-room));
+            max-width: calc(100% - var(--layer-rail-room));
+
+        }
+
+        /* (The arrow's box is 24 x 44; turned a quarter round its middle, it is 44 x 24, centred on the rail's line, its 24px glyph 16px in from the edge.) */
+        .page-arrow.carousel-arrow.carousel-arrow {
+
+            left: auto !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            right: calc(env(safe-area-inset-right, 0px) + var(--phone-rail-inset)) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            margin: 0;
+            transform: none;
+            transform-origin: 50% 50%;
+            rotate: 90deg;
+
+        }
+
+        .page-arrow.carousel-arrow.carousel-arrow[data-direction="previous"] {
+
+            top: calc(var(--layer-rail-arrow-top) - 10px) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            bottom: auto;
+
+        }
+
+        .page-arrow.carousel-arrow.carousel-arrow[data-direction="next"] {
+
+            top: auto !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--gap-12) - 10px);
+
+        }
+
+        .carousel-rail.carousel-rail.carousel-rail {
+
+            position: fixed;
+            top: calc(var(--layer-rail-arrow-top) + 24px + 24px) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            right: calc(env(safe-area-inset-right, 0px) + var(--phone-rail-inset) - 10px) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--gap-12) + 24px + 24px);
+            left: auto !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 44px;
+            height: auto;
+            max-height: none !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            margin: 0;
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none;
+            translate: none;
+
+        }
+
+        .carousel-rail.carousel-rail.carousel-rail .bullet-rail-list {
+
+            flex: 1 1 auto;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: var(--gap-12);
+            width: 100%;
+            min-height: 0;
+            margin: 0;
+            /* (The lit bullet's growth kept inside the list, so the 24px to an arrow hold for it too.) */
+            padding: var(--rail-dot-overhang, 3px) 0;
+            overflow-x: visible;
+            overflow-y: auto;
+
+        }
+
+        .carousel-rail.carousel-rail.carousel-rail .bullet-rail-list > li {
+
+            margin: 0;
+
+        }
+
+        /* (More bullets than the room: they scroll from the list's start, 12px apart and the lit one's growth.) */
+        .carousel-rail.carousel-rail.carousel-rail .bullet-rail-list[data-overflow] {
+
+            justify-content: flex-start;
+            gap: calc(var(--gap-12) + 3px);
+
+        }
+
+    }
+
+}
+
+/* (UPRIGHT, MORE BULLETS THAN THE BAND'S ROOM (layout rules section 4, "The phone rail"): the row scrolls from its start, 12px apart and the 3px a lit bullet
+   grows each side -- spread evenly, its first bullets stood past the row's start, out of reach. CarouselArrows counts the same 15px.) */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .carousel-rail .bullet-rail-list[data-overflow] {
+
+            justify-content: flex-start;
+            gap: calc(var(--gap-12) + 3px);
+
+        }
+
+    }
+
 }

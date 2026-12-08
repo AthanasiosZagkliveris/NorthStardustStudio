@@ -215,6 +215,10 @@
     grid-template-columns: minmax(0, 1fr) var(--size-box-button);
     column-gap: var(--gap-12);
 
+    /* (Into the x column: the row reaches past the cells by the x column's gap and button, as a Funding Source's milestone -- owner, 2026-12-08, "The + and x
+       buttons should align to the x cards button"; layout check, "row-x-column".) */
+    margin-right: calc(-1 * (var(--gap-12) + var(--size-box-button)));
+
 }
 
 /* A registration number linked to an expense: its link symbol stands at the right of the number's cell, inside it; the cell's text gives way (scales inward). */

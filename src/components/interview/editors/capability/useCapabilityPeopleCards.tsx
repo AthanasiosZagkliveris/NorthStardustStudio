@@ -27,6 +27,7 @@ import TextLink from "../../fields/TextLink.tsx";
 import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, formatHours, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
+import SourceNote from "../../fields/SourceNote.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields>;
@@ -333,7 +334,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     Frequency adds the month the capacity counts (not shown
                     elsewhere); a saved percent shows the hours it comes to. */}
                 {founderDelivery !== null && (legacyShare || (workingHours !== null && workingHours > 0)) && (
-                    <p className="delivery-muted business-founder-share">
+                    <SourceNote className="business-founder-share">
                         <InfoText
                             text={legacyShare
                                 ? "About " + formatHours(founderDelivery) + " hours a month for delivery"
@@ -346,7 +347,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                                 <InfoNote label="Hours a month" points={HOURS_PER_MONTH_HELP} />
                             )}
                         </InfoText>
-                    </p>
+                    </SourceNote>
                 )}
 
                 </> }] },

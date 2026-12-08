@@ -153,6 +153,8 @@
        with its suggestions. The group is the column. */
     const GROUPS = ".business-capability-price, .brand-colour-row, .legal-entity-number-row, .business-channel-resource-head, .strategy-metric-unit-currency, .suggested-input, .business-capability-quantity-price, .business-capability-performer, .business-channel-pick, .brand-image-text, .financial-milestone, .financial-schedule-row, .financial-cost-row, .legal-entity-founders, .strategy-period-box .month-picker, .strategy-objective-period .month-picker";
     // Every card and section box (docs/ai/09-layout-rules.md, "Cards and section boxes").
+    // (Heads whose title band runs 12px under them (title-band.css): the first field stands the card's 12px under the band, 24px under the head's content.)
+    const BANDED_HEADS = ".brand-style-card > .strategy-box-head, :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head.strategy-card-head-flat:not([data-top-title]), .strategy-metric-box:not(.strategy-initiatives-box) > .strategy-box-head:not([data-top-title]), .strategy-theme-fields > .strategy-box-head.strategy-theme-head:first-child";
     const CARDS = ".legal-entity-section, .legal-entity-card, .business-foundation-card, .business-capability-activity, .financial-need-card, .financial-offering-cost-card, .financial-cost-row, .strategy-theme-box, .strategy-theme-panel, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .roadmap-theme-box";
     // The add buttons that span their list of cards (docs/ai/09-layout-rules.md,
     // "Card-list add buttons"): an explicit list, not every add.
@@ -967,7 +969,10 @@
                     }
                     // DECLARED: a Brand card's title band is drawn on its ground down to 12px under the name cell, so its first row stands 12px under that (owner,
                     // 2026-12-05: "Make them all to follow the rules").
-                    if (above.element.closest(".brand-style-card > .strategy-box-head") && rules.near(gap, 2 * spec.fieldGap, 1)) {
+                    // So is a nested Strategy card's (a Goal's, an Objective's, a Metric's) and a Theme's: its band takes the 12px under the head and the first field
+                    // keeps the card's 12px under the band (owner, 2026-12-08, "Check the gaps (description, card's header)"; title-band.css; the walk's
+                    // strategy-band-gap row measures it from the band's foot).
+                    if (above.element.closest(BANDED_HEADS) && rules.near(gap, 2 * spec.fieldGap, 1)) {
                         continue;
                     }
                     if (!rules.near(gap, expected, 1)) {
@@ -1033,7 +1038,7 @@
                 continue;
             }
             const gap = Math.min(...under.map(part => part.top)) - Math.max(...headParts.map(part => part.bottom));
-            if (!rules.near(gap, spec.fieldGap, 1)) {
+            if (!rules.near(gap, spec.fieldGap, 1) && !(head.matches(BANDED_HEADS) && rules.near(gap, 2 * spec.fieldGap, 1))) {
                 fail("head → body gap", head, { gap, expected: spec.fieldGap });
             }
         }
@@ -3113,7 +3118,15 @@
         // 18i. EVERY TEXT ON PAGE 3 IS ON THE TYPE SCALE (global.css: --font-small 14, --font-body 18, --font-h3 24, --font-h2 28, --font-h1 36); the 0px of a glyph drawn
         //      by shapes (an arrow, an x) is not text.
         if (document.querySelector(".answer-columns.business-capability, .section-tile-overlay.business-capability")) {
-            const scale = [14, 18, 24, 28, 36];
+            // (The steps as the window draws them: since the responsive layout (2026-11-23) the tokens are fluid -- --font-body 16px at 768 to 18px at 1536 and wider
+            // (AI 9 s4, "Sizes by screen") -- so a text on --font-body at 1366 is 17.1px and on the scale. The fixed numbers were the desktop's alone and flagged it.)
+            const probe = document.createElement("span");
+            document.body.appendChild(probe);
+            const scale = ["--font-small", "--font-body", "--font-h3", "--font-h2", "--font-h1"].map(token => {
+                probe.style.fontSize = "var(" + token + ")";
+                return parseFloat(getComputedStyle(probe).fontSize);
+            }).concat([14, 18, 24, 28, 36]);
+            probe.remove();
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             const seen = new Set();
             for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -4111,7 +4124,12 @@
         // (A card taller than the window is wholly in it as far as the window goes: it extends down and scrolls in its host. So is a card standing level with
         // the dialog beside it whose layer scrolls: it scrolls until its foot stands on the dialog's -- FloatingCards, data-level, 2026-12-03.)
         const levelScrolls = host.hasAttribute("data-level") && !!host.parentElement && host.parentElement.scrollHeight > host.parentElement.clientHeight + 1;
-        if (mine.left < 7.5 || mine.top < 7.5 || mine.right > window.innerWidth - 7.5 || (!levelScrolls && mine.bottom > window.innerHeight - 7.5 && mine.height <= window.innerHeight - 15 && mine.top > 140)) {
+        // (A card longer than the room under its start runs on past the window's foot, the window scrolling it (AI 9 s8, "A card's length", owner 2026-11-26
+        // 18:01 UTC+2: "continue after the screen's end"): it is in the window as long as what scrolls it can bring its foot into view.)
+        let scroller = host;
+        while (scroller && !(/(auto|scroll)/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight + 1)) scroller = scroller.parentElement;
+        const scrollsIntoView = !!scroller && scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop >= mine.bottom - (window.innerHeight - 7.5) - 1;
+        if (mine.left < 7.5 || mine.top < 7.5 || mine.right > window.innerWidth - 7.5 || (!levelScrolls && !scrollsIntoView && mine.bottom > window.innerHeight - 7.5 && mine.height <= window.innerHeight - 15 && mine.top > 140)) {
             fail("a floating card is wholly in the window", { card: [mine.left, mine.top, mine.right, mine.bottom] });
         }
         // A CARD OPENED FROM A DIALOG STANDS ON THE OTHER HALF OF THE PAGE, clear of the dialog's tiles (layout rules, "A floating card opens on the half of the page its tile
