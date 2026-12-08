@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import NumberCell, { groupedFigure } from "./NumberCell.tsx";
+import { NUMBER_LIMITS } from "./numberInput.ts";
 
 function Box({ start }: { start: string }) {
     const [value, setValue] = useState(start);
@@ -37,5 +38,29 @@ describe("NumberCell", () => {
         fireEvent.focus(box);
         fireEvent.change(box, { target: { value: "2,500" } });
         expect(box.value).toBe("2500");
+    });
+
+    it("takes its width step from its field, shows 2 decimals and rounds what was typed (owner, 2026-12-08)", () => {
+        function Percent() {
+            const [value, setValue] = useState("5.5");
+            return <NumberCell aria-label="Deposit %" limits={NUMBER_LIMITS.percent} value={value} onChange={event => setValue(event.target.value)} />;
+        }
+        render(<Percent />);
+        const box = screen.getByLabelText("Deposit %") as HTMLInputElement;
+        expect(box.getAttribute("data-size")).toBe("xs");
+        expect(box.getAttribute("inputmode")).toBe("decimal");
+        expect(box.value).toBe("5.50");
+        fireEvent.focus(box);
+        expect(box.value).toBe("5.5");
+        fireEvent.change(box, { target: { value: "39.258" } });
+        fireEvent.blur(box);
+        expect(box.value).toBe("39.26");
+    });
+
+    it("is the square box for a count of months or years", () => {
+        render(<NumberCell aria-label="Months" limits={NUMBER_LIMITS.months} value="12" onChange={() => undefined} />);
+        const box = screen.getByLabelText("Months");
+        expect(box.getAttribute("data-size")).toBe("square");
+        expect(box.getAttribute("inputmode")).toBe("numeric");
     });
 });

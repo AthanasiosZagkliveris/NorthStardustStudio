@@ -3,7 +3,7 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import LegalEntityEditor, { foundersTileFace } from "./LegalEntityEditor";
 import { typeInto } from "../../../test/interviewTestUtils";
-import { asLegalEntityValue, createLegalEntityExpense, createLegalEntityFounder, createLegalEntityRequirement, legalEntitySectionsEmpty } from "../../../framework/engine/answers/AnswerUtils";
+import { asLegalEntityValue, createLegalEntityExpense, createLegalEntityFounder, createLegalEntityRequirement, legalEntityOwnership, legalEntitySectionsEmpty } from "../../../framework/engine/answers/AnswerUtils";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
 import quillText from "../../../data/examples/quillfield-automation-llc.json?raw";
 
@@ -91,13 +91,16 @@ describe("LegalEntityEditor number limits", () => {
         return <LegalEntityEditor value={value} onChange={setValue} />;
     }
 
-    it("takes ownership to three decimals, and no minus sign in capital", () => {
+    it("rounds ownership to two decimals, and no minus sign in capital (owner, 2026-12-08)", () => {
 
         render(<FoundersHarness />);
 
         const ownership = screen.getByLabelText("Founder 1 ownership percentage") as HTMLInputElement;
-        typeInto(ownership, "33.3333");
-        expect(ownership.value).toBe("33.333");
+        fireEvent.focus(ownership);
+        typeInto(ownership, "39.258");
+        fireEvent.blur(ownership);
+        expect(ownership.value).toBe("39.26");
+        expect(ownership.getAttribute("data-size")).toBe("xs");
 
         const capital = screen.getByLabelText(/^Founder 1 .*capital/i) as HTMLInputElement;
         typeInto(capital, "-100");
@@ -614,4 +617,18 @@ describe("LegalEntityEditor: a change of country empties the state and the addre
 
     });
 
+});
+
+describe("the founders' ownership as the person reads it (owner, 2026-12-08: three equal owners show 33.33% and make 100%)", () => {
+    const withShares = (...shares: string[]) => asLegalEntityValue({ founders: shares.map(ownership => ({ ...createLegalEntityFounder(), ownership })) });
+    it("reads equal shares typed to 2 decimals as the whole", () => {
+        expect(legalEntityOwnership(withShares("33.33", "33.33", "33.33"))).toBe(100);
+        expect(legalEntityOwnership(withShares("16.67", "16.67", "16.67", "16.67", "16.67", "16.67"))).toBe(100);
+        expect(legalEntityOwnership(withShares("50", "50"))).toBe(100);
+    });
+    it("keeps a total that is really short or over", () => {
+        expect(legalEntityOwnership(withShares("33.33", "33.33"))).toBeCloseTo(66.66);
+        expect(legalEntityOwnership(withShares("33", "33", "33"))).toBe(99);
+        expect(legalEntityOwnership(withShares("50.1", "50"))).toBeCloseTo(100.1);
+    });
 });

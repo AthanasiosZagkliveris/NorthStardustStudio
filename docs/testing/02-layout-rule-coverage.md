@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**121 rows: 105 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 1 have neither yet.**
+**122 rows: 106 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 1 have neither yet.**
 
 ## Checked
 
@@ -48,6 +48,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | The Landing page | `landing-name`, `landing-phone-buttons` |  |
 | s4 | A tile under the pointer |  | probe: the hover reactions ("a page tile grows") |
 | s4 | A System's tile on its Capability's page | `systems-centred` |  |
+| s4 | A Capability's title on a laptop or tablet | `capability-title-centred` |  |
 | s4 | A Capability's Systems on a laptop | `back-under-logo`, `systems-fill`, `workbook-back`, `workbook-top-band`, `settings-level` |  |
 | s4 | Spacing between list lines |  | probe: "a tile's list items are one line each ... and inside the list" |
 | s4 | One place per part per screen size | `part-places`, `tablet-back`, `completed-row-columns` |  |
@@ -83,7 +84,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Cards and tiles on a phone (round 23) | `phone-layer-title-h2` |  |
 | s4 | Cards on a phone (round 24) | `first-band-on-title` |  |
 | s4 | One rhythm on a phone, checked (2026-12-02) | `band-content-top`, `band-content-foot`, `bands-meet`, `section-band-gap`, `section-band-double`, `title-after-back`, `layer-end`, `section-band-height`, `section-band-no-line`, `fold-arrow-line`, `list-stays-open`, `back-after-resize`, `tapped-back`, `tile-lists-edge` |  |
-| s4 | One section band, one header on a phone (2026-12-03) | `line-1px`, `double-4px`, `section-band-48`, `section-bands-one-look` |  |
+| s4 | One section band, one header on a phone (2026-12-03) | `line-1px`, `double-4px`, `section-band-48`, `section-bands-one-look`, `header-note-after-title` |  |
 | s4 | Larger symbols where a tile has the room | `resource-symbols` |  |
 | s4 | A System's symbol on a laptop's grown tiles | `system-symbol` |  |
 | s4 | One rule for a screen's tiles | `one-tile-rule`, `one-tile-rule-layer` |  |

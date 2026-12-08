@@ -1,0 +1,10 @@
+/*
+    THE NUMBER CELL'S WIDTH STEP (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes according to
+    their use and place"; Library 2, VAR019 width step; AI 9 s4): NumberCell sets data-size from its field's limits (numberStep), and this is
+    the one rule that turns it into a width. A page never writes a number cell's width (lint:cells). :where keeps it at the weight of a
+    single attribute, so a place standing a cell in a grid track or a column (AI 9 s4, "its column") still can.
+*/
+:where(.number-cell[data-size="square"]) { width: var(--control-square); padding-left: 4px; padding-right: 4px; text-align: center; }
+:where(.number-cell[data-size="xs"]) { width: var(--control-xs); }
+:where(.number-cell[data-size="code"]) { width: var(--control-code); }
+:where(.number-cell[data-size="s"]) { width: var(--control-s); }

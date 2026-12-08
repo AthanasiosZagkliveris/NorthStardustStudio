@@ -151,7 +151,7 @@ describe("the plan on the card", () => {
         expect(slot().paymentPlan.lines.map(entry => entry.percent)).toEqual(["33.3", "33.3", "33.4"]);
         expect(slot().paymentPlan.lines[0].date).toBe("2027-03-01");
         expect(slot().paymentPlan.lines[2].date).toBe("2027-05-31");
-        expect((screen.getByLabelText("Resource 1 instalment 1 amount") as HTMLInputElement).value).toBe("399.6");
+        expect((screen.getByLabelText("Resource 1 instalment 1 amount") as HTMLInputElement).value).toBe("399.60");
         fireEvent.change(screen.getByLabelText("Resource 1 number of instalments"), { target: { value: "4" } });
         expect(slot().paymentPlan.lines.map(entry => entry.percent)).toEqual(["25", "25", "25", "25"]);
         // (Two digits, 1 to 99.)
