@@ -14,7 +14,7 @@ import { jurisdictionProfile } from "../../../framework/engine/legal/LegalEntity
 
 import { settingAnchor } from "../../menu/settingsIndex.ts";
 import InfoNote from "../fields/InfoNote.tsx";
-import { NUMBER_LIMITS, limitedNumberText, numberInputMode } from "../fields/numberInput.ts";
+import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
 
 /**
@@ -114,8 +114,8 @@ export default function FinancialPlanSettings({
                 "Tax rate (%)",
                 ["The share of the profit paid as income tax each year: for a company, the corporate rate of its country."],
                 <NumberCell
-                    inputMode={numberInputMode(NUMBER_LIMITS.percent)}
-                    className="settings-number settings-percent"
+                    className="settings-number"
+                    limits={NUMBER_LIMITS.percent}
                     aria-label="Tax rate (%)"
                     placeholder="25"
                     value={value.incomeTaxRate}

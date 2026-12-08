@@ -1761,6 +1761,57 @@ function measureCellOwner() {
 }
 
 /**
+ * A CELL TAKES ITS WIDTH STEP FROM WHAT IT HOLDS (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes
+ * according to their use and place"; Library 2, VAR019 width step; AI 9 s4): every number cell in a layer is one of the steps (square 44, XS 80,
+ * Code 128, S 220), or fills its column (as wide as the box it stands in, less that box's padding), or stands in a table (AI 9 s17, tables are
+ * a declared exception). Any other width is a page's own size.
+ */
+function measureCellWidths(scope) {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    // (A page such as Settings passes its own box; otherwise the layer on top.)
+    const layer = typeof scope === "string" ? document.querySelector(scope) : [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways")) {
+        return [];
+    }
+    const root = getComputedStyle(document.documentElement);
+    const steps = ["--control-square", "--control-xs", "--control-code", "--control-s"].map(token => parseFloat(root.getPropertyValue(token))).filter(Number.isFinite);
+    const found = [];
+    for (const node of layer.querySelectorAll('[data-part~="figure"]')) {
+        if (!shown(node) || node.closest("table, [role='table'], [role='grid']")) {
+            continue;
+        }
+        const width = node.getBoundingClientRect().width;
+        if (steps.some(step => Math.abs(width - step) <= 1)) {
+            continue;
+        }
+        const parent = node.parentElement;
+        const ps = getComputedStyle(parent);
+        const room = parent.getBoundingClientRect().width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - parseFloat(ps.borderLeftWidth) - parseFloat(ps.borderRightWidth);
+        const track = ps.display.includes("grid") || ps.display.includes("flex");
+        if (Math.abs(width - room) <= 1 || (track && width >= room - 1)) {
+            continue;
+        }
+        // A cell that fills the rest of its flex row (a label beside it, the cell to the row's end: a price range's From and To side by side on a phone) fills its
+        // column too (AI 9 s4, "Column").
+        if (ps.display.includes("flex") && parseFloat(getComputedStyle(node).flexGrow) > 0) {
+            const end = parent.getBoundingClientRect().right - parseFloat(ps.paddingRight) - parseFloat(ps.borderRightWidth);
+            if (Math.abs(node.getBoundingClientRect().right - end) <= 1) {
+                continue;
+            }
+        }
+        // A cell in a grid track as wide as the track: it fills its track (AI 9 s4).
+        if (ps.display.includes("grid")) {
+            const columns = ps.gridTemplateColumns.split(" ").map(parseFloat);
+            if (columns.some(column => Math.abs(width - column) <= 1)) {
+                continue;
+            }
+        }
+        found.push({ rule: "a number cell is one of the width steps or fills its column", detail: Math.round(width) + "px " + node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.getAttribute("aria-label") ?? "").slice(0, 40) + "\"" });
+    }
+    return found;
+}
+
+/**
  * THE TICK BOX HAS ONE OWNER (owner, 2026-12-05: "each kind owned by one component"): every tick box in a layer is `TickBox` (`data-part="tick-box"`). A checkbox,
  * a role="checkbox" or anything else drawn in the tick box's look (its size, edge and corner, read from a `TickBox` in the same layer) that it did not draw fails.
  */
@@ -1880,7 +1931,7 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureHeaderNote, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureCellWidths, measureHeaderNote, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

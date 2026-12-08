@@ -21,7 +21,7 @@ import FoldAllToggle from "../../fields/FoldAllToggle.tsx";
 import InfoNote, { InfoText } from "../../fields/InfoNote.tsx";
 import CardNameInput from "../../cards/CardNameInput.tsx";
 import { FrozenUntil } from "../../fields/fieldMarks.tsx";
-import { NUMBER_LIMITS, limitedNumberText, numberInputMode } from "../../fields/numberInput.ts";
+import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { OptionalField } from "../../cards/BusinessCardFields.tsx";
 import { INFO, MAX_MORE_NUMBERS, shownDay, yearsAhead } from "./shared.tsx";
@@ -478,7 +478,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                             field: amountLabel("Cost"),
                             control: (
                                 <NumberCell
-                                    inputMode={numberInputMode(NUMBER_LIMITS.money)}
+                                    limits={NUMBER_LIMITS.money}
                                     aria-label={"Expense " + (index + 1) + " cost"}
                                     placeholder="Amount"
                                     disabled={disabled}

@@ -52,6 +52,8 @@ jobs:
         run: npm run lint:controls
       - name: Card-body lint
         run: npm run lint:cards
+      - name: Cell-width lint
+        run: npm run lint:cells
       - name: Boundaries
         run: npm run lint:boundaries
       - name: CSS lint

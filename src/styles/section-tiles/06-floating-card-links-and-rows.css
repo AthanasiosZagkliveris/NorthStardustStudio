@@ -397,9 +397,6 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
     flex: none;
 
-    width: 56px;
-    max-width: 56px;
-
     text-align: right;
 
 }

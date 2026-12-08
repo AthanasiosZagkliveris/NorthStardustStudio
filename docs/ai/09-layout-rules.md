@@ -287,6 +287,8 @@ The steps are owned by the library: they are the values of VAR019 (width step), 
 
 **Decimals** (owner, 2026-12-08): a decimal always shows exactly 2 digits (5.5 shows as 5.50; a whole number stays whole); a typed 39.258 turns into 39.26 when the cell is left; a value the app works out keeps its full precision underneath, so three equal owners show 33.33% each and make 100%. No field takes more than 2 decimals. Percents keep their decimals because rates on money need them (VAT 5.5%, 13.5%, 25.5%; card fees 3.15%; interest in 0.25 steps): they take XS, not the square.
 
+**How it is kept** (owner, 2026-12-08): number-cell.css draws the steps in layer `parts`, after every page and screen rule, so no page changes a number cell's width; a page that wants a cell to fill the rest of its row (a price range's From and To on a phone) does it with the cell's flex basis. `lint:cells` (`tools/scripts/lint/cell-widths.mjs`, in `verify` and CI) fails a stylesheet that sets a cell's width outside its own sheet, unless it only restates the step its `data-size` names; its baseline holds only the pickers and month pickers still to move. The walk rows `cell-width-step` (every layer, every size) and `settings-cell-width-step` (the Settings page) fail a number cell that is neither a step nor its column's width; both are proven by a fault. Useful life and Amortisation take whole years (the square); a Profile's age is years (the square); a count (people, units, instalments) is XS.
+
 **The hug exception.** A picker marked to hug (`hug`,
 `data-size="hug"`: a Competitor's and an Offering's Type beside their
 label, a Legal expense's Frequency under its label) is exactly as

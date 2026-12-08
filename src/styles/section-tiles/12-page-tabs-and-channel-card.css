@@ -309,7 +309,7 @@
 /* The Start date's cell stands where the Salary's and the Working Hours' do: the label column is one width (the widest label, 8.8em) for the three rows. */
 .business-founder-open:not(.floating-card-body *) .business-founder-grid {
 
-    grid-template-columns: minmax(calc(8.8 * var(--font-body)), max-content) var(--founder-cell) minmax(calc(8.8 * var(--font-body)), max-content) var(--founder-cell);
+    grid-template-columns: minmax(calc(8.8 * var(--font-body)), max-content) minmax(var(--founder-cell), max-content) minmax(calc(8.8 * var(--font-body)), max-content) minmax(var(--founder-cell), max-content);
 
 }
 
@@ -1155,7 +1155,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         display: grid;
 
-        grid-template-columns: minmax(calc(8.8 * var(--font-body)), max-content) var(--founder-cell);
+        grid-template-columns: minmax(calc(8.8 * var(--font-body)), max-content) minmax(var(--founder-cell), max-content);
 
         align-items: center;
 
@@ -1165,7 +1165,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     .business-founder-open.business-founder-solo .business-founder-grid > .business-foundation-field {
 
-        grid-template-columns: calc(8.8 * var(--font-body)) var(--founder-cell);
+        grid-template-columns: calc(8.8 * var(--font-body)) minmax(var(--founder-cell), max-content);
 
         column-gap: var(--space-cell);
 
@@ -1249,7 +1249,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 @container cost-fields (max-width: 599.98px) {
 
-    .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > :not(:first-child) {
+    .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > :not(:first-child):not(.number-cell) {
 
         width: var(--founder-cell) !important;
 

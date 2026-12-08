@@ -13,7 +13,7 @@ import { railId } from "../components/interview/rails/railItems.ts";
 import { settingAnchor } from "../components/menu/settingsIndex.ts";
 import { RAIL_TOP_CLEARANCE, scrollToRailSection } from "../components/interview/rails/useActiveRailSection.ts";
 import AppHeader from "../components/shell/AppHeader";
-import { limitedNumberText, NUMBER_LIMITS, numberInputMode, type NumberLimit } from "../components/interview/fields/numberInput";
+import { limitedNumberText, NUMBER_LIMITS, type NumberLimit } from "../components/interview/fields/numberInput";
 import {
     asGlobalSettings,
     capitalisationLimitOf,
@@ -269,8 +269,8 @@ export default function GlobalSettings() {
                 </span>
                 <span className="settings-control">
                     <NumberCell
-                        inputMode={numberInputMode(limits)}
-                        className={"settings-number" + (unit === "%" || unit === "months" ? " settings-percent" : "")}
+                        className="settings-number"
+                        limits={limits}
                         aria-label={label}
                         value={value}
                         onChange={(event) => onNext(limitedNumberText(event.target.value, value, limits))}
@@ -324,8 +324,8 @@ export default function GlobalSettings() {
 
     const feeCell = (rowId: string, field: "commission" | "fixedFee" | "chargeback", label: string, limits: NumberLimit, value: string) => (
         <NumberCell
-            inputMode={numberInputMode(limits)}
-            className={"settings-number" + (limits === NUMBER_LIMITS.percent ? " settings-percent" : "")}
+            className="settings-number"
+            limits={limits}
             aria-label={label}
             value={value}
             onChange={(event) => changeFee(rowId, { [field]: limitedNumberText(event.target.value, value, limits) })}
@@ -426,11 +426,11 @@ export default function GlobalSettings() {
                                             <td data-label="End">{window[1] === "" ? "" : dayWords(window[1])}</td>
                                             <td className="settings-number-column" data-label={"Duration (" + row.unit + ")"}>
                                                 <NumberCell
-                                                    inputMode="numeric"
-                                                    className="settings-number settings-percent"
+                                                    className="settings-number"
+                                                    limits={{ max: row.max, decimals: 0, unit: row.unit }}
                                                     aria-label={row.label + " duration (" + row.unit + ")"}
                                                     value={typed}
-                                                    onChange={(event) => change({ stageDurations: { ...settings.stageDurations, [row.field]: limitedNumberText(event.target.value, typed, { max: row.max, decimals: 0 }) } })}
+                                                    onChange={(event) => change({ stageDurations: { ...settings.stageDurations, [row.field]: limitedNumberText(event.target.value, typed, { max: row.max, decimals: 0, unit: row.unit }) } })}
                                                 />
                                                 <span className="settings-unit">{row.unit}</span>
                                             </td>
@@ -579,11 +579,11 @@ export default function GlobalSettings() {
                                                         <td />
                                                         <td className="settings-number-column" data-label="Useful life (years)">
                                                             <NumberCell
-                                                                inputMode="decimal"
-                                                                className="settings-number settings-percent"
+                                                                className="settings-number"
+                                                                limits={NUMBER_LIMITS.years}
                                                                 aria-label={group.label}
                                                                 value={groupYears}
-                                                                onChange={(event) => change({ usefulLife: { ...settings.usefulLife, [group.id]: limitedNumberText(event.target.value, groupYears, { max: 100, decimals: 1 }) } })}
+                                                                onChange={(event) => change({ usefulLife: { ...settings.usefulLife, [group.id]: limitedNumberText(event.target.value, groupYears, NUMBER_LIMITS.years) } })}
                                                             />
                                                         </td>
                                                     </tr>
@@ -609,8 +609,8 @@ export default function GlobalSettings() {
                                                             })()}
                                                             <td className="settings-number-column" data-label="Useful life (years)">
                                                                 <NumberCell
-                                                                    inputMode="numeric"
-                                                                    className="settings-number settings-percent"
+                                                                    className="settings-number"
+                                                                    limits={NUMBER_LIMITS.years}
                                                                     aria-label={(slot.name.trim() || "Resource") + " useful life in years"}
                                                                     placeholder={groupYears !== "" ? groupYears : "Years"}
                                                                     value={slot.usefulLife}
@@ -650,11 +650,11 @@ export default function GlobalSettings() {
                                                 <td />
                                                 <td className="settings-number-column" data-label="Useful life (years)">
                                                     <NumberCell
-                                                        inputMode="decimal"
-                                                        className="settings-number settings-percent"
+                                                        className="settings-number"
+                                                        limits={NUMBER_LIMITS.years}
                                                         aria-label={group.label + " amortisation in years"}
                                                         value={years}
-                                                        onChange={(event) => change({ amortisation: { ...settings.amortisation, [group.id]: limitedNumberText(event.target.value, years, { max: 100, decimals: 1 }) } })}
+                                                        onChange={(event) => change({ amortisation: { ...settings.amortisation, [group.id]: limitedNumberText(event.target.value, years, NUMBER_LIMITS.years) } })}
                                                     />
                                                 </td>
                                             </tr>
@@ -675,8 +675,8 @@ export default function GlobalSettings() {
                                                         <td data-label="Frequency">{rest.join(" ")}</td>
                                                         <td className="settings-number-column" data-label="Useful life (years)">
                                                             <NumberCell
-                                                                inputMode="decimal"
-                                                                className="settings-number settings-percent"
+                                                                className="settings-number"
+                                                                limits={NUMBER_LIMITS.years}
                                                                 aria-label={(slot.name.trim() || "Resource") + " amortisation in years"}
                                                                 placeholder={years !== "" ? years : "Years"}
                                                                 value={slot.amortisationYears}

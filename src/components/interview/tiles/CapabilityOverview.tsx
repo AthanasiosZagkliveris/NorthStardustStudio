@@ -540,11 +540,13 @@ export default function CapabilityOverview({ rows, format = String, currency = "
                         <div className="capability-overview-costs-range">
                             <label>
                                 {labelWithCurrency("From", currency)}
-                                <NumberCell value={filter.min} onChange={(event) => patch({ min: limitedNumberText(event.target.value, filter.min, NUMBER_LIMITS.money) })} />
+                                <NumberCell
+ limits={NUMBER_LIMITS.money} value={filter.min} onChange={(event) => patch({ min: limitedNumberText(event.target.value, filter.min, NUMBER_LIMITS.money) })} />
                             </label>
                             <label>
                                 {labelWithCurrency("To", currency)}
-                                <NumberCell value={filter.max} onChange={(event) => patch({ max: limitedNumberText(event.target.value, filter.max, NUMBER_LIMITS.money) })} />
+                                <NumberCell
+ limits={NUMBER_LIMITS.money} value={filter.max} onChange={(event) => patch({ max: limitedNumberText(event.target.value, filter.max, NUMBER_LIMITS.money) })} />
                             </label>
                         </div>
                     )}

@@ -21,7 +21,6 @@ import { parseAmount, parseDecimal } from "../../../../framework/engine/financia
 import { randomId } from "../../../../framework/engine/answers/Readers.ts";
 import DateCellInput from "../../fields/DateCellInput.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
-import { numberStep } from "../BusinessEngagementModel.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
 import TextLink from "../../fields/TextLink.tsx";
@@ -127,6 +126,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", control: <>
                         {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
                         <NumberCell
+                            limits={NUMBER_LIMITS.money}
                             
                             aria-label={nameWithCurrency(what + " price", organisationCurrency)}
                             disabled={disabled}
@@ -261,6 +261,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     {order && <span className="business-capability-plan-order">{order}</span>}
                     {!order && spacer && <span aria-hidden="true" />}
                     <NumberCell
+                        limits={NUMBER_LIMITS.money}
                         className="business-capability-plan-amount"
                         aria-label={label + " amount"}
                         placeholder={total === null ? "Price?" : "0"}
@@ -278,6 +279,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     {/* The percent and its sign: the cell stands under the currency's and the instalments' box, the sign after it. */}
                     <span className="business-capability-plan-percent-cell">
                         <NumberCell
+                            limits={NUMBER_LIMITS.percent}
                             className="business-capability-plan-percent business-capability-years"
                             aria-label={label + " percent"}
                             placeholder="0"
@@ -320,7 +322,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         <div className="business-capability-plan-type">
                             {/* INSTALMENTS: how many (two digits, 1 to 99) stands beside the type; a number makes that many rows, and a new number makes them again. */}
                             {plan.type === "instalments" && (
-                                <NumberCell kind="int"
+                                <NumberCell
+                                    limits={{ max: 99, decimals: 0 }}
                                     className="business-capability-plan-count business-capability-years"
                                     aria-label={what + " number of instalments"}
                                     title="Number of instalments, from 1 to 99"
@@ -609,6 +612,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
             >
                 <div className="business-capability-deposit-row">
                     <NumberCell
+                        limits={NUMBER_LIMITS.money}
                         
                         aria-label={nameWithCurrency("Workspace deposit", organisationCurrency)}
                         disabled={disabled}
@@ -641,6 +645,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
         return (
             <OptionalField label="Rate override" inline filled={value.trim() !== ""} onClear={() => onNext("")} disabled={disabled}>
                 <NumberCell
+                    limits={NUMBER_LIMITS.percent}
                     className="business-capability-years"
                     aria-label={what + " rate override in percent"}
                     placeholder={defaultRate !== "" ? defaultRate + "%" : "%"}
@@ -655,7 +660,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
     function amortisationField(what: string, value: string, onNext: (next: string) => void) {
         return (
             <CardBody parts={[{ field: "Amortisation period", side: true, by: "business", control: <>
-                <NumberCell kind="int"
+                <NumberCell
+                    limits={NUMBER_LIMITS.years}
                     className="business-capability-years"
                     aria-label={what + " amortisation period in years"}
                     placeholder="Years"
@@ -701,8 +707,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 >
                     <div className="business-capability-deposit-row">
                         <NumberCell
+                            limits={(definition.kind === "percent" ? NUMBER_LIMITS.percent : NUMBER_LIMITS.moneyExtra)}
                             inputMode={definition.kind === "quantity" ? "numeric" : "decimal"}
-                            data-size={numberStep(definition.kind === "percent" ? NUMBER_LIMITS.percent : definition.kind === "quantity" ? { max: 9_999_999, decimals: 0 } : NUMBER_LIMITS.moneyExtra)}
                             aria-label={definition.kind === "money" ? nameWithCurrency(what + " " + definition.label.toLowerCase(), currency) : what + " " + definition.label.toLowerCase()}
                             disabled={disabled}
                             value={value}
@@ -882,6 +888,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         field: (
                             <CardBody parts={[{ field: "Qty", by: "business", control: <>
                                 <NumberCell
+                                    limits={NUMBER_LIMITS.quantity}
                                     
                                     aria-label={"Resource " + number + " quantity"}
                                     placeholder="1"
@@ -957,8 +964,8 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     scope === "offering" && slot.category === "hr" && {
                         field: "Hours a month they can give", by: "business", keyLabel: "Hours a month they can give", side: true,
                         control: (
-                            <NumberCell kind="decimal"
-                                data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
+                            <NumberCell
+ limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
                                 aria-label={"Resource " + number + " hours a month they can give"}
                                 placeholder="h"
                                 disabled={disabled}

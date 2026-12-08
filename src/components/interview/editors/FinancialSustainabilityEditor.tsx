@@ -1,7 +1,6 @@
 import { competitorsPriceRange } from "../../../framework/engine/choices/CompetitorQuestions.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
-import { numberStep } from "./BusinessEngagementModel.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
@@ -25,7 +24,7 @@ import { summaryText } from "../cards/cardSummary.ts";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
-import { NUMBER_LIMITS, type NumberLimit, limitedNumberText, numberInputMode } from "../fields/numberInput.ts";
+import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
@@ -236,8 +235,7 @@ export default function FinancialSustainabilityEditor({
                 {limits
                     ? (
                         <NumberCell
-                            inputMode={numberInputMode(limits)}
-                            data-size={numberStep(limits)}
+                            limits={limits}
                             aria-label={ariaLabel}
                             placeholder={placeholder}
                             disabled={disabled}
@@ -276,7 +274,7 @@ export default function FinancialSustainabilityEditor({
             <CardBody parts={[{ field: labelWithCurrency(label, currency), info: info, inline: true, by: "business", control: <>
                 <div className="business-capability-price">
                     <NumberCell
-                        data-size={numberStep(NUMBER_LIMITS.money)}
+                        limits={NUMBER_LIMITS.money}
                         aria-label={nameWithCurrency(ariaLabel, currency)}
                         placeholder={placeholder}
                         disabled={disabled}
@@ -565,6 +563,7 @@ export default function FinancialSustainabilityEditor({
                                         })}
                                     />
                                     <NumberCell
+                                        limits={NUMBER_LIMITS.volume}
                                         aria-label={what + " volume change " + (position + 1) + " volume"}
                                         placeholder={plural(unit, 2) + " per month"}
                                         disabled={disabled}

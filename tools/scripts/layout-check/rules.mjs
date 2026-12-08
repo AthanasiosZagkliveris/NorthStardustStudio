@@ -66,6 +66,7 @@ export const RULES = [
     { id: "card-frame-band", rule: "a card's title band runs from side to side", doc: FRAME, sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCardFrame },
     { id: "row-x-column", rule: "a row's + and x stand in the card's x column", doc: "AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureRowXColumn },
     { id: "tick-box-owner", rule: "every tick box is drawn by TickBox", doc: "AI 9 s6, the shared components (TickBox); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTickBoxOwner },
+    { id: "cell-width-step", rule: "a number cell is one of the width steps or fills its column", doc: "AI 9 s4, the width steps (Library 2, VAR019); owner 2026-12-08: \"All the cells ... should have specific sizes according to their use and place\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCellWidths },
     { id: "cell-owner", rule: "every box to type in is drawn by its cell component", doc: "AI 9 s6, the shared components (TextField, TextBox, NumberCell, DateCellInput); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureCellOwner },
     { id: "tile-list-clear", rule: "a tile's list stands under its title", doc: "AI 9 s6, the tile (title, then what it includes); nightly 2026-12-05: lists over titles at 1366x768", sizes: [...RHYTHM_SIZES, "window-1366x768"], on: "layer", by: measures.measureTileListClear },
     { id: "label-owner", rule: "every label in a layer is drawn by FieldLabel", doc: "AI 9 s6, the shared components (FieldLabel); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureLabelOwner },
@@ -209,6 +210,7 @@ export const RULES = [
     { id: "workbook-back", rule: "the page's Back arrow starts on the logo's left edge", doc: LAPTOP_ROUND + " (item 1, the Workbook)", sizes: LAPTOPS, on: "place", by: acts.workbookBand, same: "back-under-logo" },
     { id: "workbook-top-band", rule: "a card has its top title band", doc: LAPTOP_ROUND + " (item 2, the Workbook)", sizes: LAPTOPS, on: "place", by: acts.workbookBand, same: "card-top-band" },
     { id: "band-heights", rule: "the Workbook's and Handbook's title bands are one height", doc: "AI 9 s4, \"The Workbook and the Handbook\"; owner 2026-12-03", sizes: LAPTOPS, on: "place", by: acts.bandHeights },
+    { id: "settings-cell-width-step", rule: "a number cell is one of the width steps or fills its column", doc: "AI 9 s4, the width steps (Library 2, VAR019); owner 2026-12-08, the Settings cells", sizes: ["phone", "sideways", "laptop", "tablet"], on: "place", by: acts.settingsCells },
     { id: "settings-level", rule: "Settings' title stands level with its panels' titles", doc: LAPTOP_ROUND + " (item 3)", sizes: LAPTOPS, on: "place", by: acts.settingsLevel },
     { id: "settings-stages", rule: "a stage's values stand in one column", doc: "AI 9 s4, \"Settings' tables, one structure (round 21)\"; owner 2026-12-02", sizes: ["phone"], on: "place", by: acts.settingsStages },
 
