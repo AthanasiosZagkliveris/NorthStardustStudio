@@ -746,7 +746,7 @@ table.business-relationship-table {
 .strategy-numbered-name > .strategy-name-number,
 .strategy-head-kind {
 
-    font-size: 18px;
+    font-size: var(--font-item);
 
 }
 

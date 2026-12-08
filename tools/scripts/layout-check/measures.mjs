@@ -2243,7 +2243,51 @@ function measureTitleAlone() {
     return out;
 }
 
-export { measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
+/**
+ * THE TEXT SIZES BY SCREEN GROUP (AI 9 s4, "Text sizes by screen group"; owner 2026-12-08, "use this table as design system"): each purpose's text is its
+ * group's step -- page title, chapter title, dialog title, item (tile title, card title, section band), body (labels, typed text, tile lists), small (captions,
+ * add-button words). The group is read from the screen as the stylesheet reads it.
+ */
+function measureTextSizes() {
+    const out = [];
+    const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+    const tablet = !phone && matchMedia("(pointer: coarse) and (min-width: 601px) and (min-height: 480px)").matches;
+    const monitor = !phone && !tablet && matchMedia("(pointer: fine) and (min-width: 1800px)").matches;
+    const group = phone ? "phone" : tablet ? "tablet" : monitor ? "monitor" : "laptop";
+    const steps = {
+        phone: { page: 20, chapter: 18, dialog: 18, item: 16, body: 14, small: 12 },
+        tablet: { page: 26, chapter: 22, dialog: 20, item: 16, body: 16, small: 12 },
+        laptop: { page: 30, chapter: 26, dialog: 22, item: 18, body: 16, small: 14 },
+        monitor: { page: 34, chapter: 28, dialog: 24, item: 18, body: 18, small: 14 },
+    }[group];
+    const shown = node => node.getClientRects().length > 0 && !node.closest("[hidden], [aria-hidden='true']") && getComputedStyle(node).visibility !== "hidden";
+    const purposes = [
+        ["page", ".interview-header h1 > .interview-header-page-title"],
+        ["chapter", ".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label"],
+        ["dialog", ".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title:not([data-top-back] *)"],
+        ["item", ".section-tile:not(.card-tile, [data-title-small]) > .section-tile-title:not(.card-box-add-words, .section-tile-dialog[data-symbol-layout] *, .section-tiles-completed[data-squeezed] *)"],
+        // (A band's words: whatever element an editor puts them in, section-band.css's "Its words"; the band box itself is not text.)
+        ["item", ":is(.section-band, .section-band-stacked):not([data-top-back] *) :not(button, button *, svg, svg *, .info-note, .info-note *)"],
+        ["body", ".section-tile:not([data-title-small]) .section-tile-list > li:not(.conversation-card[data-titles-small] *)"],
+        ["body", ".field-label:not(.business-engagement-section-head *, .section-band *, .section-band-stacked *, [data-top-back] [data-top-title] *)"],
+        ["small", ".floating-card-recorded, .save-status-text"],
+    ];
+    for (const [purpose, selector] of purposes) {
+        for (const node of document.querySelectorAll(selector)) {
+            if (!shown(node)) continue;
+            // (Only an element holding words of its own.)
+            if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
+            const size = parseFloat(getComputedStyle(node).fontSize);
+            if (Math.abs(size - steps[purpose]) > 0.5) {
+                out.push({ rule: "every text is its purpose's size in its screen group", detail: group + ", " + purpose + " " + steps[purpose] + "px: " + (node.innerText ?? "").trim().slice(0, 24) + " is " + size + "px" });
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+export { measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

@@ -846,10 +846,10 @@ html.action-picking .business-channel-table textarea[data-pick-hover]{
 
     min-width:0;
 
-    font-size:var(--font-body);
+    font-size:var(--font-item);
     font-weight:600;
 
-    letter-spacing:0.05em;
+    letter-spacing:0;
 
     line-height:28px;
 

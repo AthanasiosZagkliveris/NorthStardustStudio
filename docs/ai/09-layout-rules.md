@@ -401,7 +401,7 @@ The layout check measures these sizes (section 18, "The rule table"):
 
 The owner asked on 2026-12-01 (19:08 UTC+2): "create a table or document that would define: 1. The size of the Chapter cards and text according to the screen size. 2. The size of the master tiles, according to the chapter card size. 3. The text and tile size according to the dialogue card size. 4. The number of tiles in a row on the card." The rules that make these sizes are the table above (the master side, the page width, the tiers) and section 9 (the tiles); this table is what they give, measured on 2026-12-01 in the browser (the Identity System page and the Founders dialog, the Lumen & Loom example). A change to a rule changes these figures: measure them again and write them here.
 
-**The rules.**
+**The rules.** (Their text sizes are replaced by "Text sizes by screen group" below, 2026-12-08; the cards' and tiles' sizes stand.)
 
 - **Chapter card**: two chapters side by side in a landscape window 900px wide and 640px tall or more, one a row otherwise (the tiers); as wide as two master tiles, the 12px between them and its padding; a phone's chapter has no frame and no heading. Its title is in capitals, 23 to 28px with the window.
 - **Master tile**: always square; the smaller of the height limit (two rows between the title and the footer) and the width limit (two chapters of two tiles); at most 260px where the chapters stack; two to a chapter's row. Its title is 16 to 18px on a laptop or monitor, 12 to 16px on a phone or tablet.
@@ -423,6 +423,34 @@ The owner asked on 2026-12-01 (19:08 UTC+2): "create a table or document that wo
 | Monitor 1920 x 1080 and wider | 640 x 688 | 2 | 28px | 301 | 2 | 18px | 640 x 696 | 196 | 3 | 18 / 14px |
 
 **What the figures show, for the owner's decision** (nothing changed for them yet): a dialog tile is smaller than a master tile on an upright tablet (169 against 260) and larger on a laptop of 1024 (196 against 179) and a phone on its side (265 against 148); a dialog's tile title equals its master tile's from 1024 up and is larger on a tablet; the dialog stays 640px wide from 1024 up while the chapter grows from 396 to 640.
+
+### Text sizes by screen group
+
+The owner, 2026-12-08 (12:57 to 13:45 UTC+2, the Claude doc "Text sizes in TILES: review and proposal"): "use this table as design system". Every text takes the size of its purpose in its screen group; sizes no longer slide with the window. The tokens are in global.css (section 1, "THE TEXT SIZES"); a new text names its purpose's token and never a number.
+
+| Level | Purpose | Token | Phone | Tablet | Laptop | Monitor | Weight | Case | Letter spacing |
+|---|---|---|---|---|---|---|---|---|---|
+| 1. Page | Page title | `--font-h1` | 20 | 26 | 30 | 34 | Bold 700 | As typed | 0 |
+| 2. Section | Chapter title | `--font-h2` | 18 | 22 | 26 | 28 | Semi-bold 600 | Capitals | 0.05em |
+| 2. Section | Dialog and floating card title | `--font-h3` | 18 | 20 | 22 | 24 | Bold 700 | As typed | 0 |
+| 3. Item | Card and list title, section band title, tile title | `--font-item` | 16 | 16 | 18 | 18 | Semi-bold 600 | Bands and tiles in capitals | Capitals 0.05em (a phone's tile title 0) |
+| 4. Body | Question, field label, answer, option, typed text; button words; lists inside tiles | `--font-body` | 14 | 16 | 16 | 18 | Regular 400 (buttons 600) | As typed (buttons in capitals) | 0 (buttons 0.1em, Library 2 TXS.BMC.001.006) |
+| 5. Small | Captions (dates, counts, status, the "i"), add-button words; the step a tile title drops to | `--font-small` | 12 | 12 | 14 | 14 | Regular 400 | As typed | 0 |
+
+**The screen groups** (in CSS pixels, after the screen's own scaling):
+
+| Group | Pointer | Width | Height | Most used screens (StatCounter, November 2026) |
+|---|---|---|---|---|
+| Phone | Touch | 320 to 600 upright | 568 to 932 upright; under 480 on its side | 414x896, 360x800, 390x844 |
+| Tablet | Touch | 601 to 1376 | 480 and over | 768x1024, 820x1180, 1280x800 |
+| Laptop | Mouse or trackpad (also a screen that names no pointer) | 601 to 1799 | any | 1366x768, 1536x864, MacBooks 1280x832 to 1728x1117 |
+| Monitor | Mouse | 1800 and over | any | 1920x1080, 2560x1440 |
+
+**Rules.**
+
+- No size gets smaller on a larger screen; a phone and a monitor never share a size.
+- A tile title that does not fit keeps the rules it had: on a page, where the longest word of the app's master tile titles (RELATIONSHIP) would not stand whole, every master tile title of the page drops to the small step and its lists with it (section 8, "Tile anatomy"; `TileFace`); in a dialog whose titles do not fit three across on a tablet or any touch screen, the title stands at the top with its symbol under it, or the symbol alone, its name in the tooltip ("A dialog tile's symbol"; `data-title-symbols`); a sub tile's and a card tile's title is one line cut by an ellipsis that slides under the pointer (section 9, "Tile title").
+- Measured 2026-12-08 at the smallest screen of each group: on tablets, laptops and monitors no text is cut at these sizes; on a phone the tile titles at 16 meet the rule above.
 
 ### Heights
 
@@ -686,6 +714,8 @@ differs.
 
 ### Tracking follows weight
 
+(At rest, the titles of section 4's "Text sizes by screen group" take its spacing by case, 2026-12-08: a page, dialog, layer or card title as typed has none, a title in capitals 0.05em, button words 0.1em. What follows stands for text that goes bold under the pointer.)
+
 Text that goes bold under the pointer (`--hover-bold`) gets 0.05em of tracking ON TOP of what the element already has (`--bold-tracking` added to `--rest-tracking`: a button's 0.1em, none elsewhere), as the Capability and System list always did; text that is bold by default has the same. Spacing comes with bold only: the lit rail item is wider than the others, never tighter. A bullet under the pointer is only underlined. Every CSS rule that sets a bold weight (600 and up) or `--hover-bold` sets `letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking))` with it, unless it states its own tracking (the uppercase labels keep theirs); `strong`, `b`, `th` and `h1`-`h6` carry it by default. A glyph (a chip's ×) is not text and takes none. A row that holds bold text on hover must be sized for the wider text (one line, no re-wrap).
 
 ### The label arrow
@@ -927,8 +957,7 @@ drawn only in a dialog that its tile opens.
   activities, the partner tiles their partners and providers, Offering's Capability's tiles the names of their cards
   (Delivery: the Offerings), a subcategory box its cards' names. An EMPTY section (no cards yet) that has the "+" box shows no list and no glyph, only the box (the tile is still described as "No items yet"); an empty box WITHOUT a "+" box (a subcategory box in a dialog) keeps the small "+" (24px,
   `--font-h3`, the title's colour, decorative) where the list would be. Founders, the Workspace and Delivery are not lists of cards and never show either.
-  The title is the body size (18px), weight 600 and the tracking 0.15em (the button's 0.1em + the bold 0.05em, as the app; 2026-11-19 reconciliation); the type scale is `--font-small` 14px,
-  `--font-body` 18px, `--font-h3` 24px, `--font-h2` 28px, `--font-h1` 36px (see "Title sizes"). The longest word
+  The title is the item step (`--font-item`), weight 600 and the tracking 0.05em (capitals; 2026-12-08, it was the body size and 0.15em); the type scale is the one of section 4, "Text sizes by screen group" (2026-12-08; it was 14, 18, 24, 28, 36). The longest word
   ("Infrastructure", 145px at 18px) fits a tile from about 171px wide; in a narrower tile a long word breaks inside the square
   (`overflow-wrap: anywhere`). **An "&" never ends a line**: in every tile, box and founder-box title it is joined to the word
   after it with a no-break space (`drawnTitle()`, drawn text only; the button's accessible name is the plain title and list).
@@ -1220,7 +1249,7 @@ drawn only in a dialog that its tile opens.
   - **The section help drop-down** (1. Infrastructure, 2. Offering's Capability) is 480px wide (the card's width where that is less), centred under the title row.
   - **Lists on the tiles** hold every item and scroll inside their bounds (under the title's underline, above the "+" box): a thin themed scrollbar, the wheel scrolls the list before the card behind, the keyboard walks the links; there is no "+N more".
   - **Titles and captions** (app-wide): `--title-ink` for the page title, column titles, section headings, tile and dialog titles and the header's name, `--floating-caption-ink` for the caption: light #303a49, sepia #3b2f25, dark #cdd1d8. Measured contrast, before -> after: light column title 13.0 -> 10.2, section heading 15.7 -> 10.2, tile title 14.0 -> 9.1; dark column title 10.7 -> 9.7, section heading 12.1 -> 9.7, tile title 11.4 -> 9.1, caption on the scrim 20.0 -> 13.1; sepia 10.5-11.3 (kept). The caption in light and sepia stays white: it stands on the dimmed page (5.7 and 6.4:1). Body text keeps its ink.
-  - **The type scale** on Infrastructure & Capability: only 14 (`--font-small`: list text, summaries, a title that dropped a size), 18 (`--font-body`: tile titles, card names, labels, fields), 24 (`--font-h3`: section headings, dialog titles, captions), 28 (`--font-h2`: column titles) and 36 (`--font-h1`: the page title). The one deviation found, the dialog's visually hidden name at the browser's 16px, now takes 18. Probe rule 18i reads every text.
+  - **The type scale** on Infrastructure & Capability: the tokens of section 4, "Text sizes by screen group" (2026-12-08): `--font-small` (captions, a title that dropped a size), `--font-body` (list text, labels, fields), `--font-item` (tile titles, card names), `--font-h3` (section headings, dialog titles), `--font-h2` (column titles) and `--font-h1` (the page title); the laptop's were 14, 18, 24, 28, 36. The one deviation found, the dialog's visually hidden name at the browser's 16px, now takes 18. Probe rule 18i reads every text.
 - **The edge of an opened card and its cells (no stroke).** The opened cards -- a founder's, a resource's, a partner's and a provider's, an activity's, and, named in the same request, the **Workspace form and the Delivery cards** -- their CELLS (inputs, pickers, text boxes, name cells, the x) have no stroke. The edge is the box's inset light and shade
   (`--box-inset` for a card, `--cell-inset` -- the lighter twin -- for a cell); the 1px border they keep for the box model (so nothing moves) is painted in the light on its top and left and the shade on its right and bottom (`--box-edge`, `--cell-edge`: `border-color` of four values), so the inset shadow runs on into it and there is no
   hairline of plain ground outside it. Pointed at, a cell keeps the soft glow (18%) around it; focused, the ring (70%, `--focus-ring-mix`) -- accessibility -- over the inset edge; disabled, flat (no light, no shade); the x is filled red under the pointer, no stroke. Tick boxes keep their own box, the dashed add boxes their dashed edge. All in `capability-edges.css`; the Workspace form's and the Delivery cards'
@@ -1229,10 +1258,10 @@ drawn only in a dialog that its tile opens.
   (`--info-ink`, `--theme-text-ink`; white on the scrim); under the pointer or the focus (or while its note is open) the stroke is gone and the two swap -- filled with the tint, the letter in the ground colour. The size (24px, the library's) is unchanged. Letter against ground at least 3:1 in both states.
 - **The label arrows have no ground, ring or bolder glyph under the pointer.** The label arrows of a founder's card (Responsibilities, Completed) and of the titles (1. INFRASTRUCTURE, 2. OFFERING'S CAPABILITY) only fill their outline triangle under the pointer and the keyboard focus (focus draws no ring: the filled triangle is the focus). They keep their size, their name, and -- the founder's -- no shift on a click.
 - **The column title's "i".** After the title's text, 6px (`--info-gap`, like every "i"; the title row's own gap is 8px and the note takes 2px off it), and before the label arrow: what the column is ("Existing or planned resources, activities, and partnerships & providers the organisation needs ..."; Offering's: "What each Offering needs on top of ..."): the notes the page had before it was drawn as tiles. Where the old page had an "i" the tiles have it still: on the column titles, the section headings, the dialogs' headers (the tile's, then each subcategory's), the fields' labels; the Workspace's, which has no dialog header, and the other boxes' are said after the box name above a floating card.
-- **Title sizes** (type scale tokens only): page title 36 (`--font-h1`) > column title 28 (`--font-h2`; "1. INFRASTRUCTURE") > dialog title and
-  section heading 24 (`--font-h3`; "6. Digital Infrastructure", "1. Resources") > tile, subcategory / card box title, subcategory heading, card
-  name 18 (`--font-body`; weight 600 on tiles and boxes, 700 on headings; 14 for a title too long for its room and in a box under 120px) >
-  labels 18 (lighter weight and muted colour) > lists, summaries, notes 14 (`--font-small`). (The column title and the section headings are scoped to this
+- **Title sizes** (type scale tokens only; the sizes per screen group in section 4, "Text sizes by screen group", 2026-12-08): page title (`--font-h1`) > column title (`--font-h2`; "1. INFRASTRUCTURE") > dialog title and
+  section heading (`--font-h3`; "6. Digital Infrastructure", "1. Resources") > tile, subcategory / card box title, card
+  name (`--font-item`; weight 600 on tiles and boxes, 700 on headings; the small step for a title too long for its room and in a box under 120px) >
+  labels, lists, summaries (`--font-body`; lighter weight, muted colour for lists) > notes and captions (`--font-small`). (The column title and the section headings are scoped to this
   page; the other pages' are unchanged.) Equal sizes with different weights are deliberate: the scale has no step between 18 and 24.
 - **Title Case.** Every multi-word title the app itself writes -- tile, box and dialog titles, the add-box labels, the placeholders of an unnamed card -- capitalises the first
   letter of every word except the symbols "&" and "/": "Channel Resources", "Channel Partners", "Digital Infrastructure", "Partners & Suppliers", "Cooling & Air Conditioning",

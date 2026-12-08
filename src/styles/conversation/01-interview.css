@@ -167,11 +167,11 @@
 
 }
 
-/* (THE BOLD NAME WITH THE BOLD TRACKING (owner, 2026-11-24 10:33 UTC+2: "Any bold text should have the mentioned letter spacing"): the System's or the
-   Capability's name, the title's bold half, at --bold-tracking, as every bold text.) */
+/* (THE PAGE TITLE'S SPACING GOES BY CASE (AI 9 s4, "Text sizes by screen group", owner 2026-12-08: "use this table as design system"; it replaces the bold
+   tracking of 2026-11-24 here): the System's or the Capability's name, typed as it is, has none.) */
 .interview-header-system{
 
-    letter-spacing:var(--bold-tracking);
+    letter-spacing:0;
 
 }
 
@@ -566,8 +566,8 @@
 
 /* (A phone in landscape draws its Back arrow at 24px too, in the header: "The back arrow a phone app draws", below.) */
 
-/* THE PAGE TITLE ON A PHONE (owner, 2026-11-24 03:14 UTC+2: "Check the Title's text size"): the header's size there, --font-h2 (about 21px at 390px), as a phone in
-   landscape draws it in the header (app-header.css), so a page's name fits on one line beside its symbol. */
+/* THE PAGE TITLE ON A PHONE (owner, 2026-11-24 03:14 UTC+2: "Check the Title's text size"): the page title's step, --font-h1 (20px on a phone: AI 9 s4, "Text
+   sizes by screen group", 2026-12-08), as a phone in landscape draws it in the header (app-header.css); a name longer than its row ends in an ellipsis. */
 @media (max-width: 600px){
 
     /* (THE BACK ARROW A PHONE APP DRAWS (owner, 2026-11-26 18:12 UTC+2: "Work on the mobile version ... This is how the other apps look like?"): the arrow at
@@ -599,7 +599,7 @@
     }
     .interview-header h1{
 
-        font-size:var(--font-h2);
+        font-size:var(--font-h1);
         align-items:center;
         gap:var(--gap-8);
 
@@ -671,7 +671,7 @@
 
         .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
 
-        font-size:var(--font-h2);
+        font-size:var(--font-h1);
         font-weight:700;
 
     }

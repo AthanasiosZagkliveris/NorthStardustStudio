@@ -1127,7 +1127,7 @@
 
         .capability-tiles .section-tile-slot > .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)) {
 
-        font-size: 12px;
+        font-size: var(--font-small);
 
     }
 

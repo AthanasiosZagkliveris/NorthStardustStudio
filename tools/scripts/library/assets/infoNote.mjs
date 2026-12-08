@@ -99,7 +99,7 @@ function measureRestInPage() {
             gap: noteRect.left - wordRect.right,
             centreOffset: buttonRect.top + buttonRect.height / 2 - (lineRect.top + lineRect.height / 2),
             fontSize: parseFloat(style.fontSize),
-            expectedFontSize: parseFloat(root.getPropertyValue("--font-small")),
+            expectedFontSize: (() => { const probe = document.createElement("span"); probe.style.fontSize = "var(--font-small)"; document.body.appendChild(probe); const value = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return value; })(),
             fontWeight: style.fontWeight,
             fontStyle: style.fontStyle,
             label: button.getAttribute("aria-label"),

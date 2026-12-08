@@ -17,6 +17,16 @@
 */
 (function (root) {
 
+    /* A type token's size in px as the page draws it (the tokens are in rem since 2026-12-08, so their text is not a number of px). */
+    const tokenPx = name => {
+        const probe = document.createElement("span");
+        probe.style.fontSize = "var(" + name + ")";
+        document.body.appendChild(probe);
+        const value = parseFloat(getComputedStyle(probe).fontSize);
+        probe.remove();
+        return value || null;
+    };
+
     /* ---------- Pure helpers (tested) ---------- */
 
     const rules = {
@@ -1774,7 +1784,7 @@
                     const list = listHidden ? null : listOfTile;
                     if (list) {
                         const listBox = rect(list);
-                        const small = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-small")) || 14;
+                        const small = tokenPx("--font-small") || 14;
                         if (listBox.top < titleBox.bottom - tolerance || listBox.bottom > box.bottom + tolerance || listBox.left < box.left || listBox.right > box.right) {
                             fail("a tile's list stands under the title, inside the square", tile, { list: [listBox.left, listBox.top, listBox.right, listBox.bottom], tile: [box.left, box.top, box.right, box.bottom], title: titleBox.bottom });
                         }
@@ -1799,10 +1809,11 @@
                             fail("a tile's list has no '+N more' item: it scrolls", list, { text: list.textContent });
                         }
                         for (const item of items) {
-                            // (The list of the four large tiles of a page card is the body size.)
-                            const wanted = item.closest(".section-tiles-quad[data-large]") ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-body")) || 18) : small;
+                            // (A tile's list is secondary text, the body step; the small step where its title took it, never larger than its title: AI 9 s4, "Text sizes
+                            // by screen group", 2026-12-08.)
+                            const wanted = item.closest(".section-tile[data-title-small], .conversation-card[data-titles-small] .section-tiles-quad") ? small : (tokenPx("--font-body") || 16);
                             if (!rules.near(parseFloat(getComputedStyle(item).fontSize), wanted, 0.5)) {
-                                fail("a tile's list is in the small size", item, { size: getComputedStyle(item).fontSize });
+                                fail("a tile's list is the body step (the small step under a small title)", item, { size: getComputedStyle(item).fontSize, wanted });
                             }
                             // (An item whose text carries a forced break -- "Cooling & Air" / "Conditioning" -- is two lines, each cut by its own ellipsis; no other item breaks.)
                             const broken = item.querySelectorAll(".section-tile-list-line").length;
@@ -2667,12 +2678,13 @@
         //      hierarchy -- page title 36, column title 28, dialog title and section heading 24, tile and
         //      box titles, subcategory headings and card names 18 (14 in a card box under 120px).
         {
-            const scale = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || null;
+            const scale = name => tokenPx(name);
             const size = element => parseFloat(getComputedStyle(element).fontSize);
             const h1 = scale("--font-h1") || 36;
             const h2 = scale("--font-h2") || 28;
             const h3 = scale("--font-h3") || 24;
             const body = scale("--font-body") || 18;
+            const item = scale("--font-item") || 18;
             const expect = (elements, wanted, what) => {
                 for (const element of elements.filter(visible)) {
                     if (!rules.near(size(element), wanted, 0.5)) {
@@ -2684,9 +2696,9 @@
             expect([...document.querySelectorAll(".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label")], h2, "a column title is the h2 size (28)");
             expect([...document.querySelectorAll(".business-capability-tiles-section > .business-engagement-section-head .field-group-title")].filter(title => !title.closest(".column-tiles-page")), h3, "a section heading is the h3 size (24)");
             expect([...document.querySelectorAll(".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title")], h3, "a dialog title is the h3 size (24), never smaller than the tile that opened it");
-            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), body, "a tile or box title is the body size (18)");
+            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
             expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")], scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
-            expect([...document.querySelectorAll(".section-tile-list > li, .section-tile-sub")].filter(item => !item.closest(".section-tiles-quad[data-large]")), scale("--font-small") || 14, "a tile's list and a box's one small line are the small size (14)");
+            expect([...document.querySelectorAll(".section-tile-list > li")].filter(line => !line.closest(".section-tile[data-title-small], .conversation-card[data-titles-small] .section-tiles-quad")), body, "a tile's list is the body step");
             expect([...document.querySelectorAll(".section-tile-empty, .section-tile-add-plus")], h3, "the + of an empty section and of an add box is the h3 size (24)");
             expect([...document.querySelectorAll(".card-box-add-words")], scale("--font-small") || 14, "an add box's words are the small size (14)");
             expect([...document.querySelectorAll(".section-tile-dialog .business-capability-subhead")], body, "a subcategory heading is the body size (18)");
@@ -2730,7 +2742,7 @@
                         fail("a header's sub-view name is regular weight", sub, { weight: getComputedStyle(sub).fontWeight });
                     }
                     // (The names after the title are the body size, a size under the root title's: section-tiles.css .dialog-heading-sub.)
-                    const bodySize = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-body")) || 18;
+                    const bodySize = tokenPx("--font-body") || 18;
                     if (!rules.near(parseFloat(getComputedStyle(sub).fontSize), bodySize, 0.5)) {
                         fail("a header's sub-view name is the body size (18)", sub, { size: getComputedStyle(sub).fontSize });
                     }
@@ -3122,10 +3134,10 @@
             // (AI 9 s4, "Sizes by screen") -- so a text on --font-body at 1366 is 17.1px and on the scale. The fixed numbers were the desktop's alone and flagged it.)
             const probe = document.createElement("span");
             document.body.appendChild(probe);
-            const scale = ["--font-small", "--font-body", "--font-h3", "--font-h2", "--font-h1"].map(token => {
+            const scale = ["--font-small", "--font-body", "--font-item", "--font-h3", "--font-h2", "--font-h1"].map(token => {
                 probe.style.fontSize = "var(" + token + ")";
                 return parseFloat(getComputedStyle(probe).fontSize);
-            }).concat([14, 18, 24, 28, 36]);
+            });
             probe.remove();
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             const seen = new Set();
@@ -3137,7 +3149,7 @@
                 seen.add(element);
                 const size = parseFloat(getComputedStyle(element).fontSize);
                 if (size > 0 && !scale.some(step => rules.near(size, step, 0.5))) {
-                    fail("every text of page 3 is on the type scale (14, 18, 24, 28, 36)", element, { size, text: node.textContent.trim().slice(0, 30) });
+                    fail("every text of page 3 is on the type scale (its screen group's steps)", element, { size, text: node.textContent.trim().slice(0, 30) });
                 }
             }
         }

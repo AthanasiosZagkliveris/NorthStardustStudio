@@ -397,7 +397,8 @@ body:has(.section-tile-overlay):has(.org-calendar-panel, .notepad-panel)::after 
 
         padding-right: 8px;
 
-        font-size: var(--font-h2);
+        /* (The page title, wherever it stands: the h1 step of its screen group (AI 9 s4, "Text sizes by screen group", 2026-12-08).) */
+        font-size: var(--font-h1);
         white-space: nowrap;
         text-overflow: ellipsis;
 

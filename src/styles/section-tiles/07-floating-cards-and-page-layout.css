@@ -541,11 +541,12 @@
 
 }
 
+/* (A chapter title: the chapter step, in capitals at 0.05em (AI 9 s4, "Text sizes by screen group", 2026-12-08); it stood at 28px with 1.4px on every screen.) */
 .tiles-frame-head .field-group-title {
 
-    font-size: 28px;
+    font-size: var(--font-h2);
     font-weight: 600;
-    letter-spacing: 1.4px;
+    letter-spacing: 0.05em;
 
 }
 
@@ -3601,7 +3602,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         .conversation-card .section-tiles-quad .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)),
     .conversation-card .section-tiles-completed .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)) {
 
-        font-size: 12px;
+        font-size: var(--font-small);
 
     }
 

@@ -1087,7 +1087,7 @@ export const viewportBreakpoints: readonly Boundary[] = [
     // (THE TIERS (owner, 2026-11-23 23:21 UTC+2, the responsive layout approved: docs/archive/proposals/responsive-layout-2026-11-23.md, sections 4.1 and 4.5): chapters
     // stand side by side, with no scroll, in a landscape window 900px wide or more and 640px tall or more; any other window stacks them.)
     // (A phone turned to landscape: under 480px tall, the bands shrink; the responsive layout, section 4.5.)
-    { axis: "height", wideFrom: 480, queries: { "max-height: 479px": 3 } },
+    { axis: "height", wideFrom: 480, queries: { "max-height: 479px": 3, "min-height: 480px": 1 } },
     { axis: "height", wideFrom: 640, queries: { "max-height: 639px": 6, "min-height: 640px": 4 } },
     // (A small laptop, 700px tall or less: the page title in the header, the rails in the footer's band -- owner, 2026-11-24 10:12 UTC+2.)
     { axis: "height", wideFrom: 701, queries: { "max-height: 700px": 1 } },
@@ -1103,6 +1103,9 @@ export const viewportBreakpoints: readonly Boundary[] = [
     { axis: "width", wideFrom: 1101, queries: { "max-width: 1100px": 1 } },
     { axis: "width", wideFrom: 1501, queries: { "max-width: 1500px": 4, "min-width: 1501px": 1 } },
     { axis: "width", wideFrom: 1700, queries: { "min-width: 1700px": 4 } },
+    // (THE SCREEN GROUPS OF THE TEXT SIZES (owner, 2026-12-08: "use this table as design system"; AI 9 s4, "Text sizes by screen group"): a phone (600px or
+    // under, or under 480px tall sideways), a tablet (touch, 601px or more, 480px tall or more), a laptop, and a monitor (a mouse, 1800px or more).)
+    { axis: "width", wideFrom: 1800, queries: { "min-width: 1800px": 1 } },
 ];
 
 export const containerBreakpoints: readonly Boundary[] = [

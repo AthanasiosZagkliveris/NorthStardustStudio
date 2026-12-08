@@ -37,7 +37,7 @@ function readInPage({ sampleIndex }) {
         paddingY: [style.paddingTop, style.paddingBottom],
         display: style.display,
         fontSize,
-        expectedFontSize: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--font-body")),
+        expectedFontSize: (() => { const probe = document.createElement("span"); probe.style.fontSize = "var(--font-body)"; document.body.appendChild(probe); const value = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return value; })(),
         colour: style.color,
         expectedRest: colour(rail ? "var(--tab-ink)" : "var(--text-default)", button),
         tabEdge: rail ? colour("var(--tab-edge)", button) : null,
