@@ -274,7 +274,7 @@ export const library: Library = {
    "values": [
     {
      "name": "as required",
-     "description": "Only digits can be typed, and no more digits than the field requires; the limit is set by the field."
+     "description": "Only digits can be typed, and no more digits than the field requires; the limit is set by the field. A decimal always shows exactly 2 digits (5.5 shows as 5.50, a whole number stays whole); a typed 39.258 turns into 39.26 when the cell is left; a value the app works out keeps its full precision underneath, so three equal owners show 33.33% each and make 100% (owner, 2026-12-08)."
     }
    ]
   },
@@ -324,6 +324,56 @@ export const library: Library = {
     {
      "name": "link",
      "description": "The text opens something: it is underlined or bolder under the pointer and the focus."
+    }
+   ]
+  },
+  {
+   "code": "VAR019",
+   "name": "width step",
+   "description": "How wide a cell is. The width is picked by what the cell holds, never by the page: a number cell by the characters its field allows (its digits, the decimal point and up to 2 decimals), a dropdown by its longest option, a date cell always the same. Steps of AI 9 s4, owned here (owner, 2026-12-08: one cell-size system for the whole app; research: GOV.UK, USWDS, Baymard, Microsoft Dynamics 365, Atlassian).",
+   "values": [
+    {
+     "name": "square",
+     "description": "44px, a square: a whole number of up to 3 characters with its unit beside it, years or months (Useful life, Amortisation period, Target operating reserve). Library 2 TXT.SQR.001.005 (owner, 2026-10-15; percents moved to XS, owner, 2026-12-08).",
+     "width": 44
+    },
+    {
+     "name": "XS",
+     "description": "80px: 4 to 6 characters. Every percent with its decimals (100.00, 5.5, Ownership 33.33), a person's hours (168.0), weeks, a quantity of a few digits.",
+     "width": 80
+    },
+    {
+     "name": "code",
+     "description": "128px: 7 to 10 characters. An Allowance or a Bonus (up to 9,999,999.99, owner, 2026-11-19), a quantity or volume (up to 1,000,000.00), the activity code, a postcode.",
+     "width": 128
+    },
+    {
+     "name": "date",
+     "description": "160px: every date cell and month cell, the day form and the month form alike (DAT.001): the widest month and year (\"September 2030\", 143px at body size) or \"00/00/0000\" (103px), the 32px calendar button inside.",
+     "width": 160
+    },
+    {
+     "name": "S",
+     "description": "220px: 11 to 18 characters. Every other money cell (up to 1,000,000,000.00: a Price, a Principal), and the short dropdowns (Status, Role, Responsible).",
+     "width": 220
+    },
+    {
+     "name": "M",
+     "description": "300px: a dropdown whose longest option needs it (OptionPicker picks S, M or L itself).",
+     "width": 300
+    },
+    {
+     "name": "L",
+     "description": "420px: a dropdown with a long option (OptionPicker).",
+     "width": 420
+    },
+    {
+     "name": "hug",
+     "description": "Exactly as wide as the longest option with its padding and chevron: a dropdown marked to hug beside its label (AI 9 s4, the hug exception)."
+    },
+    {
+     "name": "column",
+     "description": "Fills its column: free text, a name, an address, a country; on a phone also every dropdown, from the control column to the name cell's right edge (AI 9 round 10)."
     }
    ]
   }
@@ -1473,7 +1523,8 @@ export const library: Library = {
     "VAR003",
     "VAR004",
     "VAR006",
-    "VAR016"
+    "VAR016",
+    "VAR019"
    ],
    "variants": [
     {
@@ -1571,7 +1622,8 @@ export const library: Library = {
     "VAR006",
     "VAR014",
     "VAR015",
-    "VAR017"
+    "VAR017",
+    "VAR019"
    ],
    "variants": [
     {
@@ -1648,12 +1700,13 @@ export const library: Library = {
     {
      "code": "TXT.SQR.001.005",
      "name": "Square number",
-     "description": "A number in a square box, 44 by 44px, with its unit beside it: % (Deposit %, Milestone %), years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field.",
-     "edits": "A square box; the unit (%, years, months) stands beside it.",
+     "description": "A whole number in a square box, 44 by 44px, with its unit beside it: years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field. Percents keep their decimals and take the XS step (owner, 2026-12-08).",
+     "edits": "A square box; the unit (years, months) stands beside it.",
      "values": {
       "VAR017": "numbers only",
       "VAR015": "as required",
-      "VAR014": "fixed space"
+      "VAR014": "fixed space",
+      "VAR019": "square"
      },
      "look": {
       "height": 44,
@@ -1700,7 +1753,8 @@ export const library: Library = {
     "months box: by the owner's decision (owner, 2026-10-15) months boxes are squares, 44 by 44px, like the percent and years boxes (Target operating reserve in Business, Financial Foundation: the catalogue has no scan of that field, so 1 is the one named by the owner).",
     "digits: by the owner's description (owner, 2026-10-15) a number cell accepts only numbers, and no more digits than the field requires.",
     "the percent, years and months boxes are one variant, the square number (the owner, owner, 2026-10-15): 44 by 44px; the unit is beside it.",
-    "the default is the text box, which exists in the app with specific characteristics (the owner, owner, 2026-10-16): 44px high, 6px corners, 1 line, fixed space."
+    "the default is the text box, which exists in the app with specific characteristics (the owner, owner, 2026-10-16): 44px high, 6px corners, 1 line, fixed space.",
+    "widths (owner, 2026-12-08): every cell takes its width step (VAR019) from what it holds, never from its page: square 44 for years and months, XS 80 for percents with their decimals and short figures, code 128, S 220 for money, date 160, dropdowns S/M/L or hug, text its column. Decimals show 2 digits. Percents leave the square box: a decimal does not fit 44px. Findings and research: the Claude doc Cell sizes across TILES, 2026-12-08."
    ],
    "group": "HOLD.CEL",
    "kind": "Text cell: one line, fixed space",
@@ -1804,7 +1858,8 @@ export const library: Library = {
     "VAR003",
     "VAR004",
     "VAR006",
-    "VAR010"
+    "VAR010",
+    "VAR019"
    ],
    "variants": [
     {

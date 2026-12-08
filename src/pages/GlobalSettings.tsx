@@ -9,7 +9,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import AppFooter from "../components/shell/AppFooter";
 import BackButton from "../components/controls/BackButton.tsx";
-import SettingsPreferences from "../components/menu/SettingsPreferences.tsx";
 import { railId } from "../components/interview/rails/railItems.ts";
 import { settingAnchor } from "../components/menu/settingsIndex.ts";
 import { RAIL_TOP_CLEARANCE, scrollToRailSection } from "../components/interview/rails/useActiveRailSection.ts";
@@ -75,87 +74,16 @@ const AMORTISATION_POINTS = [
 ];
 const AMORTISATION_SOURCES = [SOURCES.frs102Intangibles, SOURCES.ias38Examples, SOURCES.section197Amortisation, SOURCES.smallCompanyIntangibleLives];
 
-/** What the title's "i" says: the two parts of Settings (Research 22, S1). */
-const SETTINGS_DETAILS = [
-    "Preferences: your own choices, kept on this device for every Organisation.",
-    "Then the open Organisation's rates and limits. Change one and every line that uses it follows."
-];
-const PREFERENCES_DETAILS = "Your own choices, kept on this device for every Organisation.";
-
 /** The Settings' sections in the page's order, each found by its `data-rail` id (Research 22, S5). */
-const SETTINGS_SECTIONS = ["Preferences", "Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Pay & tax", "Assets", "Reserve"];
+const SETTINGS_SECTIONS = ["Financial plan", "Business stages", "Channel Fee Table", "Royalties & commissions", "Pay & tax", "Assets", "Reserve"];
 /** The section last viewed, kept on this device so Settings reopens there (Research 22, S5; Apple: "Restore the most recently viewed pane"). */
 const LAST_SECTION_KEY = "northstardust-settings-section";
-
-/**
- * SETTINGS: with an Organisation open, the Preferences and the Organisation's settings; opened from the Organisations screen, or with none, the Preferences alone
- * (Research 22, S3). Opened from the Menu or Ctrl+, on every screen.
- */
-export default function GlobalSettings() {
-
-    const location = useLocation();
-    const [organizationId] = useState(() => OrganizationService.getSelected());
-    // (Opened from the Organisations screen, no Organisation is open there, even when one stays selected for the next visit: the Preferences alone.)
-    const fromOrganisations = (location.state as { from?: { pathname: string } } | null)?.from?.pathname === "/";
-
-    return organizationId && !fromOrganisations ? <OrganisationSettings /> : <PreferencesSettings />;
-
-}
-
-/** Settings with no Organisation open: the Preferences alone. Back, and Escape, return to where it was opened from (the Organisations screen). */
-function PreferencesSettings() {
-
-    const navigate = useNavigate();
-    const location = useLocation();
-    const from = (location.state as { from?: { pathname: string; state?: unknown } } | null)?.from;
-    const back = useMemo(() => () => {
-        navigate(from && from.pathname !== "/settings" ? from.pathname : "/", { state: from?.state });
-    }, [from, navigate]);
-
-    useEffect(() => {
-        function onKey(event: KeyboardEvent) {
-            if (event.key === "Escape" && !event.defaultPrevented) {
-                back();
-            }
-        }
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [back]);
-
-    return (
-
-        <div className="workspace review">
-
-            <AppHeader organizationName="" />
-
-            <main className="review-page settings-page business-foundation business-capability">
-
-                <h1 className="workspace-title review-title">
-                    Settings
-                    <InfoNote label="Settings" points={[PREFERENCES_DETAILS, "Open an Organisation for its own settings."]} />
-                    <BackButton className="back-link settings-top-back" onClick={back} />
-                </h1>
-
-                <section className="settings-section" aria-label="Preferences">
-                    <h2 className="review-group-title">Preferences<InfoNote label="Preferences" points={[PREFERENCES_DETAILS]} /></h2>
-                    <SettingsPreferences />
-                </section>
-
-            </main>
-
-            <AppFooter onBack={back} />
-
-        </div>
-
-    );
-
-}
 
 /**
  * GLOBAL SETTINGS: the rates and limits the calculated lines read (GlobalSettings.ts), on a screen of their own, reached from the header. Every figure is
  * kept as it is typed, and saved at once. Back, and Escape, return to where it was opened from.
  */
-function OrganisationSettings() {
+export default function GlobalSettings() {
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -417,16 +345,10 @@ function OrganisationSettings() {
                         Settings title. Then, remove the footing band"): its arrow beside the title, the footer's band not drawn there (global-settings.css).) */}
                     {/* (Its name "Settings", as the Menu says it: owner, 2026-11-23 17:28 UTC+2, "Change the Global Settings title to Settings".) */}
                     Settings
-                    <InfoNote label="Settings" points={SETTINGS_DETAILS} />
+                    <InfoNote label="Settings" points={["The rates and limits the calculated lines use. Change one here and every line that uses it follows."]} />
                     {/* (After the title in the page's order, so the heading is named "Settings"; drawn first, at the row's left, on a phone.) */}
                     <BackButton className="back-link settings-top-back" onClick={back} />
                 </h1>
-
-                {/* THE PREFERENCES FIRST (Research 22, S1): the person's own, then the Organisation's settings. */}
-                <section className="settings-section" aria-label="Preferences" data-rail={railId("Preferences")}>
-                    {sectionTitle("Preferences", PREFERENCES_DETAILS)}
-                    <SettingsPreferences />
-                </section>
 
                 {plan && (
                     <section className="settings-section" aria-label="Financial plan" data-rail={railId("Financial plan")}>

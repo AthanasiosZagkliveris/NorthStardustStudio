@@ -8,6 +8,7 @@ import FunnelButton from "../controls/FunnelButton.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import MenuHead from "../interview/tiles/MenuHead.tsx";
 import DateCellInput from "../interview/fields/DateCellInput";
+import { PreferencesService, type DateFormat, type WeekStart } from "../../services/PreferencesService";
 
 import { CARD_DATE_KINDS, type CardDateKind } from "../../framework/engine/cards/CalendarCardDates";
 import { newCustomPeriod, type CalendarPeriod } from "../../services/CalendarPeriods";
@@ -48,9 +49,9 @@ function AllTicks<T extends string>({ label, options, selected, onChange }: { la
 
 /**
  * THE CALENDAR'S FUNNEL (owner, 2026-11-23 17:47 UTC+2: "On the calendar, use a funnel button, and optimise all the different options ... place it [the date
- * presentation] also on the filter"): ONE funnel button, as the Inventory's, whose panel holds three folded groups -- Show (the month grid alone, a preset period,
- * or one the user made, with Add), Dates (the kinds of date, All first), and Calendars on the user's own Calendar or Include on an Organisation's (All
- * first). Beside the button, what it shows now, in words. (The date presentation and the week's first day are Preferences, in Settings: Research 22, S2.)
+ * presentation] also on the filter"): ONE funnel button, as the Inventory's, whose panel holds four folded groups -- Show (the month grid alone, a preset period,
+ * or one the user made, with Add), Dates (the kinds of date, All first), Calendars on the user's own Calendar or Include on an Organisation's (All first), and
+ * Date presentation (MM/DD or DD/MM). Beside the button, what it shows now, in words.
  */
 export default function CalendarFunnel({
     periods,
@@ -62,7 +63,9 @@ export default function CalendarFunnel({
     onKinds,
     includes,
     onIncludes,
-    calendars
+    calendars,
+    dateFormat,
+    onDateFormat
 }: {
     periods: readonly CalendarPeriod[];
     periodId: string | null;
@@ -75,6 +78,8 @@ export default function CalendarFunnel({
     onIncludes: (next: ReadonlySet<string>) => void;
     /** The user's own Calendar (UserCalendar.ts): which calendars show, their notes and each Organisation's, in the place of the Organisation's "Include". */
     calendars?: { options: readonly { id: string; label: string; color?: string }[]; shown: ReadonlySet<string>; onChange: (next: ReadonlySet<string>) => void };
+    dateFormat: DateFormat;
+    onDateFormat: (next: DateFormat) => void;
 }) {
     const [open, setOpen] = useState(false);
     // (EVERY GROUP FOLDED AT FIRST, SHOW TOO (owner, 2026-11-28 19:36 UTC+2, phone round 7, point 3: "On the Calendar all the arrows should be folded"), as every
@@ -181,6 +186,25 @@ export default function CalendarFunnel({
                     ))}
                     {group("Dates", <AllTicks label="Dates" options={CARD_DATE_KINDS.map(kind => ({ id: kind.id, label: kind.label }))} selected={kinds} onChange={onKinds} />)}
                     {group(sourcesName, <AllTicks label={sourcesName} options={sources} selected={sourcesShown} onChange={onSources} />)}
+                    {group("Date presentation", (
+                        <>
+                            <RadioChoice
+                                label="Date presentation"
+                                group="org-calendar-date-format"
+                                options={[{ id: "US" as DateFormat, label: "MM/DD (US)" }, { id: "EU" as DateFormat, label: "DD/MM (EU)" }]}
+                                value={dateFormat}
+                                onChange={onDateFormat}
+                            />
+                            {/* (THE WEEK'S FIRST DAY (Research 21, C1): Monday, the UK and European practice, unless Sunday is chosen; every month grid follows it.) */}
+                            <RadioChoice
+                                label="Week starts on"
+                                group="org-calendar-week-start"
+                                options={[{ id: "monday" as WeekStart, label: "Monday", heading: "Week starts on" }, { id: "sunday" as WeekStart, label: "Sunday" }]}
+                                value={PreferencesService.getWeekStart()}
+                                onChange={(next) => PreferencesService.setWeekStart(next)}
+                            />
+                        </>
+                    ))}
                 </div>
             )}
 
