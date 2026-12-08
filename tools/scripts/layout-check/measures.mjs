@@ -613,6 +613,87 @@ function measureLines() {
     return found;
 }
 
+/** THE DIVIDERS OF A CARD (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there are 2 titles), it should be from
+ *  edge to edge"; "The dividing lines should have the same thickness"; AI 9 s8, "Dividers"): in the topmost layer, a vertical line between two columns that each
+ *  open with a title runs from the card's top edge to its foot; every dividing line -- the vertical ones and the lines between bands -- is 1px, in one tone. */
+function measureDividers() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const out = [];
+    const card = layer.getBoundingClientRect();
+    const edge = parseFloat(getComputedStyle(layer).borderTopWidth) || 0;
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    // (A column drawn as "display: contents" stands for its first drawn child.)
+    const drawn = column => column && getComputedStyle(column).display === "contents" ? [...column.children].find(shown) : column;
+    // (A column that opens with a title: its first title band stands at the column's top.)
+    const titled = given => { const column = drawn(given); if (!column || !shown(column)) return false; const head = [...column.querySelectorAll(".business-engagement-section-head, [data-part~=\"dialog-title\"]")].find(shown); return !!head && Math.abs(head.getBoundingClientRect().top - column.getBoundingClientRect().top) <= 2; };
+    const lines = [];
+    for (const node of layer.querySelectorAll("*")) {
+        if (!shown(node) || node.closest(".section-tile, input, textarea, select, button, .numbered-list")) {
+            continue;
+        }
+        const box = node.getBoundingClientRect();
+        // (A line drawn by the grid's own ::before, down the middle of its two columns.)
+        const before = getComputedStyle(node, "::before");
+        if (before.content !== "none" && before.display !== "none" && before.position === "absolute" && parseFloat(before.borderLeftWidth) > 0 && before.borderLeftStyle !== "none") {
+            const columns = [...node.children].map(drawn).filter(column => column && shown(column));
+            const left = before.left.endsWith("%") ? box.left + box.width * parseFloat(before.left) / 100 : box.left + parseFloat(before.left);
+            const top = box.top + (parseFloat(before.top) || 0), bottom = box.bottom - (parseFloat(before.bottom) || 0);
+            // (The line drawn whole by the layer's own ground, a 1px gradient down its middle: the line runs from the layer's top edge to its foot.)
+            const ground = getComputedStyle(layer);
+            const whole = /gradient/.test(ground.backgroundImage) && ground.backgroundSize.startsWith("1px") && Math.abs(card.left + card.width / 2 - left) <= 1.5;
+            const foot = whole ? card.bottom - edge : bottom;
+            lines.push({ x: left, top: whole ? Math.min(top, card.top + edge) : top, bottom: Math.max(bottom, foot), width: parseFloat(before.borderLeftWidth), colour: before.borderLeftColor, titled: columns.length === 2 && columns.every(titled), name: (columns[0]?.innerText ?? "").trim().split("\n")[0].slice(0, 24) + " | " + (columns[1]?.innerText ?? "").trim().split("\n")[0].slice(0, 24) });
+        }
+        // (A line drawn as the second column's left edge.)
+        const style = getComputedStyle(node);
+        if (node.matches(".legal-entity-field") && parseFloat(style.borderLeftWidth) > 0 && style.borderLeftStyle !== "none" && node.previousElementSibling && box.height > 40 && Math.abs(node.previousElementSibling.getBoundingClientRect().top - box.top) < 2) {
+            lines.push({ x: box.left, top: box.top, bottom: box.bottom, width: parseFloat(style.borderLeftWidth), colour: style.borderLeftColor, titled: titled(node) && titled(node.previousElementSibling), name: (node.previousElementSibling.innerText ?? "").trim().split("\n")[0].slice(0, 24) + " | " + (node.innerText ?? "").trim().split("\n")[0].slice(0, 24) });
+        }
+    }
+    // (The lines between bands: a band's top edge, the card's divider tone.)
+    const bands = [...layer.querySelectorAll(".legal-entity-org-section, .legal-entity-org-section + .legal-entity-org-section")].filter(node => shown(node) && parseFloat(getComputedStyle(node).borderTopWidth) > 0 && !["none", "double"].includes(getComputedStyle(node).borderTopStyle));
+    const tone = bands.length ? getComputedStyle(bands[0]).borderTopColor : null;
+    for (const band of bands) {
+        const width = parseFloat(getComputedStyle(band).borderTopWidth);
+        if (Math.abs(width - 1) > 0.25) {
+            out.push({ rule: "every dividing line in a card is 1px, in one tone", detail: (band.innerText ?? "").trim().split("\n")[0].slice(0, 30) + ": a band's line " + width + "px" });
+        }
+    }
+    // (A question's groups after its first open under a 1px line from side to side of the question's band: same question, one ground.)
+    for (const head of layer.querySelectorAll(".radio-choice > :is(.radio-choice-heading, .business-tick-heading):not(:first-child)")) {
+        if (!shown(head)) {
+            continue;
+        }
+        const style = getComputedStyle(head), box = head.getBoundingClientRect();
+        const band = head.closest(".legal-entity-org-section, .optional-field, .legal-entity-field") ?? head.parentElement;
+        const room = band.getBoundingClientRect();
+        if (Math.abs(parseFloat(style.borderTopWidth) - 1) > 0.25 || style.borderTopStyle === "none" || Math.abs(box.left - room.left) > 1 || Math.abs(box.right - room.right) > 1) {
+            out.push({ rule: "a question's groups stand apart by a line from side to side, on one ground", detail: (head.textContent ?? "").trim().slice(0, 30) + ": line " + style.borderTopWidth + " " + style.borderTopStyle + ", " + Math.round(box.left) + "-" + Math.round(box.right) + " in " + Math.round(room.left) + "-" + Math.round(room.right) });
+        }
+    }
+    const seen = new Set();
+    for (const line of lines) {
+        const key = Math.round(line.x) + ":" + Math.round(line.top);
+        if (seen.has(key)) {
+            continue;
+        }
+        seen.add(key);
+        if (Math.abs(line.width - 1) > 0.25 || (tone && line.colour !== tone)) {
+            out.push({ rule: "every dividing line in a card is 1px, in one tone", detail: line.name + ": " + line.width + "px " + line.colour + (tone ? ", the bands' lines " + tone : "") });
+        }
+        // (Its foot: the card's, or the top of a foot band the layer keeps under its body for the Back -- a phone sideways, 60px.)
+        const room = parseFloat(getComputedStyle(layer).paddingBottom) || 0;
+        const foot = card.bottom - edge - (room > 12 ? room : 0);
+        if (line.titled && (line.top > card.top + edge + 1 || line.bottom < foot - 1)) {
+            out.push({ rule: "a vertical line between two titled halves runs from the card's top edge to its foot", detail: line.name + ": " + Math.round(line.top - card.top) + "px from the top, " + Math.round(foot - line.bottom) + "px from the foot" });
+        }
+    }
+    return out;
+}
+
 /** Every "i" in the topmost layer answers a tap: none disabled (a locked card's disabled fieldset disabled its "i"s; owner, 2026-12-03, "check the i how react on tapping"). */
 function measureInfoEnabled() {
     const layer = [...document.querySelectorAll(".floating-card-host, .section-tile-overlay")].filter(node => node.getClientRects().length).pop() ?? document.body;
@@ -1944,7 +2025,7 @@ function measureTileOwner() {
     return found;
 }
 
-export { measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

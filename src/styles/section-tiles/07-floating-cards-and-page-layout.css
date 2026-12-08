@@ -1628,7 +1628,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     padding-top: var(--space-row);
 
-    border-top: 1px solid var(--line-divider);
+    border-top: 1px solid var(--band-divider, var(--line-divider));
 
 }
 

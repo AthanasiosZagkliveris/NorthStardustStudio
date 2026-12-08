@@ -207,6 +207,9 @@ export const FAULTS = [
     { rules: ["colour-card"], size: "laptop", pages: BRAND, js: "if (!window.proveEscape) { window.proveEscape = true; addEventListener('keydown', event => { if (event.key === 'Escape' && document.querySelector('.date-cell-popup')) event.stopImmediatePropagation(); }, true); }" },
     // ---- The places outside the System pages. ----
     { rules: ["panels-over-layers"], size: "laptop", css: "body:has(.section-tile-overlay) :is(.notepad-panel, .org-calendar-panel) { z-index: 29 !important; } body::after { content: none !important; }" },
+    { rules: ["question-group-line"], size: "laptop", pages: ["Foundation & Engagement"], css: ".radio-choice > .business-tick-heading:not(:first-child) { border-top: 0 !important; }" },
+    { rules: ["divider-edge-to-edge"], size: "laptop", pages: IDENTITY, css: ".section-tile-dialog { background-image: none !important; }" },
+    { rules: ["divider-one-weight"], size: "laptop", pages: IDENTITY, css: ".legal-entity-grid-organization::before { border-left-width: 3px !important; }" },
     { rules: ["note-card-tint", "notes-card-tint"], size: "laptop", css: ".notepad-note{background:#fafafa !important}" },
     { rules: ["calendar-note-tone"], size: "laptop", js: force(".notepad-note .date-cell", { "--plus-fill": "rgb(132, 62, 62)" }) },
     { rules: ["landing-name"], size: "phone", css: ".organization-name { width: 2000px !important; max-width: none !important; flex: none !important; }" },

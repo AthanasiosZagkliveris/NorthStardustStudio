@@ -40,6 +40,22 @@
 
 }
 
+/* ONE QUESTION, ITS PARTS APART BY A LINE (owner, 2026-12-08, "Where do your customers discover new products?": "Same question, different parts. So, same colour,
+   but use a dividing line, or a coloured band, to distinguish them"; "Same to the On what terms do they pay for it? - and any similar question"): every group
+   after the first opens under the bands' 1px line, from side to side of the question's band, 12px clear above and below it, on the question's own ground.
+   layout check, "question-group-line". */
+.radio-choice > :is(.radio-choice-heading, .business-tick-heading):not(:first-child) {
+
+    box-sizing: border-box;
+    width: calc(100% + 2 * var(--space-cell));
+    margin-inline: calc(-1 * var(--space-cell));
+    margin-top: calc(var(--gap-12) - var(--radio-stack-gap, 8px));
+    padding: var(--gap-12) var(--space-cell) 0;
+
+    border-top: 1px solid var(--band-divider, var(--line-divider));
+
+}
+
 /* An option not open yet (a stage's lock): grey, as a blocked tick is. */
 .radio-choice-option-locked {
 

@@ -1087,6 +1087,19 @@
 
 }
 
+/* (AND FROM EDGE TO EDGE (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there are 2 titles), it should be from
+   edge to edge"): the columns end at the body's room, 12px over the dialog's foot, and the line with them. The dialog draws the whole line on its own ground,
+   down its middle, from its top edge to its foot, under the scrolling body (which has no ground); nothing is drawn past the columns, which grew the measured
+   dialog. layout check, "divider-edge-to-edge".) */
+.section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair) {
+
+    background-image: linear-gradient(var(--band-divider, var(--line-divider)), var(--band-divider, var(--line-divider)));
+    background-position: center;
+    background-size: 1px 100%;
+    background-repeat: no-repeat;
+
+}
+
 /* (A DIALOG'S BODY KEEPS THE DIALOG'S ROUND CORNERS (owner, 2026-12-01 01:36 UTC+2: "At the card's corners, I can see some small edges"): the scrolling
    body, which carries the title band up to the dialog's top edge, is rounded as the dialog is, inside its 1px border, so neither the band nor a band at the
    foot shows a square corner past the dialog's curve.) */

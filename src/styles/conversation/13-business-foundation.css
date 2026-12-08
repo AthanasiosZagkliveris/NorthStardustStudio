@@ -1084,7 +1084,7 @@
 
     padding-left:var(--space-cell);
 
-    border-left:1px solid var(--line-divider);
+    border-left:1px solid var(--band-divider, var(--line-divider));
 
 }
 
@@ -1884,7 +1884,7 @@
 
         .legal-entity-grid-organization.legal-entity-audience.business-proposition-needs > .legal-entity-field + .legal-entity-field {
 
-        border-left: 1px solid var(--line-divider);
+        border-left: 1px solid var(--band-divider, var(--line-divider));
 
     }
 
