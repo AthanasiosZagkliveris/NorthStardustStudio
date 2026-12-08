@@ -73,7 +73,8 @@ export default function OfferingsField({ current, onNext, name, empty, shares, c
                         // With several Offerings, the percent of the card each carries stands at the end of its own row, in the x's column: the user's own, typed
                         // (a whole number, two digits at most); by any other basis, the percent it comes to, as a record.
                         trailing={split ? Object.fromEntries(current.map(id => [id, own ? (
-                            <NumberCell kind="int"
+                            <NumberCell
+                                limits={{ max: 99, decimals: 0 }}
                                 className="business-capability-share"
                                 aria-label={name + " share of " + (choices.find(choice => choice.id === id)?.label ?? "Offering")}
                                 placeholder="%"

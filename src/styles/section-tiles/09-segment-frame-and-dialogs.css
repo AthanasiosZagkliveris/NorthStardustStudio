@@ -574,7 +574,7 @@
 .business-founder-open.business-founder-solo .business-founder-grid > .business-foundation-field {
 
     display: grid;
-    grid-template-columns: 136px var(--founder-cell);
+    grid-template-columns: 136px minmax(var(--founder-cell), max-content);
     align-items: center;
     column-gap: var(--side-label-gap);
 
@@ -659,8 +659,6 @@
 .business-capability-slot :is(.optional-field-inline .optional-field-body, .business-capability-plan-type, .business-capability-plan-percent-cell) .interview-input.business-capability-years {
 
     flex: none;
-
-    width: var(--control-square);
     min-width: 0;
 
     padding-inline: 2px;

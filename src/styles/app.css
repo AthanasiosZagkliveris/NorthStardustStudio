@@ -19,7 +19,6 @@
 @import "./card-title-row.css" layer(app);
 @import "./card-frame.css" layer(app); /* every card's room, title band and x (2026-12-07) */
 @import "./tick-cell.css" layer(app); /* an optional cell on one row: tick, label, cell (2026-12-07) */
-@import "./number-cell.css" layer(app); /* a number cell's width step from its field (2026-12-08) */
 @import "./accent-button.css" layer(app);
 @import "./text-links.css" layer(app);
 @import "./cell-focus.css" layer(app);
@@ -74,3 +73,4 @@
 @import "./tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
 @import "./title-band.css" layer(parts); /* one part, drawn here only (2026-12-05) */
 @import "./section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */
+@import "./number-cell.css" layer(parts); /* a number cell's width step from its field, after every page and screen rule (2026-12-08) */

@@ -20,6 +20,7 @@ import FittingRadioChoice from "./FittingRadioChoice.tsx";
 import { type OfferingContext, draftOffered, valuePropositionDraft, valuePropositionOpenItems } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUserAnswers, offeringContextOf, segmentTrials, withFieldSet , segmentForms } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
 import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettledNotes, segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { DIFFERENTIATIONS, INFO as POSITIONING_INFO, choiceLimit, differentiationOptionsFor, stageLimitLine, userOutcomeOptionsFor, withStageLine } from "../legal/shared.tsx";
@@ -109,6 +110,7 @@ function ProfileAgeCell({ value, label, disabled, onType, onDone }: { value: str
     const [draft, setDraft] = useState<string | null>(null);
     return (
         <NumberCell
+            limits={NUMBER_LIMITS.years}
             kind="int"
             className="business-capability-people business-profile-age"
             aria-label={label}

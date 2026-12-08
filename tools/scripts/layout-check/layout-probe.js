@@ -2471,13 +2471,18 @@
                 // the card; the labels of a row never touch.
                 const grid = card.querySelector(".business-founder-grid");
                 if (grid) {
-                    const cellW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--founder-cell")) || 108;
+                    // (EACH CELL AT ITS OWN STEP (owner, 2026-12-08; Library 2 VAR019): a number cell the step its field's limits give (Salary S, hours XS), the
+                    // Frequency as wide as its longest option (hug). Replaces round 14's one --founder-cell width for all four.)
+                    const rootStyle = getComputedStyle(document.documentElement);
+                    const stepWidth = { square: "--control-square", xs: "--control-xs", code: "--control-code", s: "--control-s" };
                     const fields = [...grid.children].filter(visible);
                     const controls = fields.map(field => field.querySelector("input, .option-picker")).filter(Boolean);
                     for (const control of controls) {
                         const box = rect(control);
+                        const token = control.matches("input.number-cell") ? stepWidth[control.getAttribute("data-size")] : undefined;
+                        const cellW = token ? parseFloat(rootStyle.getPropertyValue(token)) : box.width;
                         if (!rules.near(box.width, cellW, tolerance + 0.5) || !rules.near(box.height, spec.controlHeight, 1)) {
-                            fail("a founder's four cells are one size (the Frequency picker's longest option) and 45px high", control, { width: box.width, height: box.height, cell: cellW });
+                            fail("a founder's cells each at their width step and 45px high", control, { width: box.width, height: box.height, cell: cellW });
                         }
                     }
                     // (A FOUNDER'S FIELD ON ONE ROW -- its label beside its cell, where the row holds them (the Founders dialog's one founder): layout rules section 8, "A

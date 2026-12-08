@@ -15,11 +15,11 @@ import TextLink from "../../fields/TextLink.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
-import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberInputMode } from "../../fields/numberInput.ts";
+import { NUMBER_LIMITS, NumberLimit, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
-import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices, numberStep } from "../BusinessEngagementModel.ts";
+import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices } from "../BusinessEngagementModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { demandSourceKey, demandSourceOf, demandSuggestions, funnelIsTrial, monthsToClose } from "../../../../framework/engine/JourneySuggestions.ts";
 import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
@@ -170,9 +170,8 @@ export function useEngagementDemand(earlier: Earlier) {
             return (
                 <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? [help] : [...help], side: side, by: "business", control: <>
                     <NumberCell
-                        inputMode={numberInputMode(limits)}
+                        limits={limits}
                         className="business-demand-number"
-                        data-size={numberStep(limits)}
                         aria-label={ariaLabel}
                         placeholder={placeholder}
                         disabled={disabled}

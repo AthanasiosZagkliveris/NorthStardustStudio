@@ -768,6 +768,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                                 {founderLabel(amountLabel("Capital"), "capital")}
 
                                 <NumberCell
+                                    limits={NUMBER_LIMITS.money}
                                     className="legal-entity-column-centre legal-entity-founder-capital"
                                     aria-label={"Founder " + (index + 1) + " " + amountName("capital")}
                                     placeholder="Amount"

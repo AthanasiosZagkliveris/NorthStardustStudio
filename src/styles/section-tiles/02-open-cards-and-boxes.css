@@ -255,7 +255,8 @@
 
 }
 
-.business-founder-open .business-founder-grid .interview-input,
+/* (A number cell takes its own width step from its field: number-cell.css, Library 2 VAR019; owner, 2026-12-08. Its column grows to it.) */
+.business-founder-open .business-founder-grid .interview-input:not(.number-cell),
 .business-founder-open .business-founder-grid .option-picker {
 
     width: var(--founder-cell);
@@ -387,12 +388,6 @@
 
 }
 
-/* (The Business pages' box width, 100%, is for a box that fills its row: this one is 56px, whatever the page.) */
-.business-foundation .interview-input.business-capability-people {
-
-    width: 56px;
-
-}
 
 /* THE LABEL COLUMN of an activity's picker rows (Performer, Responsible): one width in both stacks (the Responsible's label carries its tick, --card-label-col, 177px
    size), so the Performer's dropdown and the Responsible's name start at one x. */
@@ -441,13 +436,6 @@
 
 }
 
-/* A number of years or a percent: a short box, not the card's width. */
-.business-capability-years {
-
-    width: 96px;
-    max-width: 100%;
-
-}
 
 /* THE PAYMENT PLAN's ROWS: a payment is one row -- its amount, its percent and its date (an Instalment's number before them) -- the boxes only as wide as their
    figures need. A Milestone's stage is a row of its own above: the title and, at the end, the "+" (the first) or the x (any other), the size of a Performer's. */
@@ -518,8 +506,6 @@
 .business-capability-people {
 
     flex: 0 0 auto;
-
-    width: 56px;
 
     text-align: right;
 

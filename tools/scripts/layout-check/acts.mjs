@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest } from "./measures.mjs";
+import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureCellWidths } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -435,6 +435,14 @@ export async function bandHeights(page, ctx) {
         }
     }
     return found;
+}
+
+/** Settings' number cells take their width steps (owner, 2026-12-08; Library 2, VAR019): measureCellWidths on the Settings page. */
+export async function settingsCells(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const found = await page.evaluate(measureCellWidths, ".settings-page");
+    return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
 /** Settings' title stands level with its panels' titles ("The alignment / level of the Settings title"). */
