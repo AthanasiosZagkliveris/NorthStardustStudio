@@ -1147,7 +1147,10 @@ export function TileList({
             // symbol -- a Resources tile's categories -- shows the symbols in a grid in the room, each named in its tooltip; a grid that does not fit either goes, as
             // below.)
             const lines = Array.from(node.children) as HTMLElement[];
-            if (node.scrollHeight > node.clientHeight + 1 && lines.length > 0 && lines.every(line => line.querySelector(".section-tile-list-fallback"))) {
+            // (ALWAYS, NOT ONLY WHERE THE NAMES RUN SHORT (owner, 2026-12-08 09:47 UTC+2, Quillfield's Offering's Capability: "???", its Resources tile listing seven
+            // names beside Infrastructure's symbols on the same page): a list whose every line has its symbol is the symbol grid wherever it stands, so a Resources
+            // tile looks one way in every Organisation, whatever number of categories it holds.)
+            if (lines.length > 0 && lines.every(line => line.querySelector(".section-tile-list-fallback"))) {
                 // (As many whole rows of symbols as the room holds -- the tile opens on all of them; under one row, the title alone, as below.)
                 // (32px symbols 16px apart where three rows of them fit, else 24px ones 12px apart: owner, 2026-11-24 01:59 UTC+2, "when there is space, make the icons
                 // 32 px and spread them out more".)

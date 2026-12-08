@@ -1373,6 +1373,13 @@ function measureResourceSymbols() {
     const found = [];
     const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
     const rule = "a Resources tile short of room shows its categories as symbols, three a row, whole rows, each named";
+    // (Always the symbols, wherever every line has one: owner, 2026-12-08, Quillfield's Offering's Resources listing its seven names beside Infrastructure's grid.)
+    for (const list of [...document.querySelectorAll(".section-tile-list:not([data-symbols]):not([data-no-room])")].filter(shown)) {
+        const items = [...list.children];
+        if (items.length && items.every(item => item.querySelector(".section-tile-list-fallback")) && !list.closest(".section-tile-slot")?.querySelector(".section-tile")?.hasAttribute("data-title-alone")) {
+            found.push({ rule: "a Resources tile shows its categories as symbols in every Organisation", detail: (list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getAttribute("aria-label") ?? "a tile").split(",")[0] + ": its names listed, " + items.length + " lines" });
+        }
+    }
     for (const list of [...document.querySelectorAll(".section-tile-list[data-symbols]")].filter(shown)) {
         const where = (list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getAttribute("aria-label") ?? "a tile").split(",")[0];
         const items = [...list.children];
