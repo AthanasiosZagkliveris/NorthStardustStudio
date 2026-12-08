@@ -117,14 +117,18 @@ export async function openPage(page, base, system, pageName, capability = "Found
     await page.keyboard.press("Escape");
     await page.evaluate(async name => { const cap = [...document.querySelectorAll(".capability-tiles .section-tile")].find(tile => (tile.closest(".section-tile-slot")?.textContent ?? "").includes(name.replace(/ System$/, ""))); cap?.click(); await new Promise(done => setTimeout(done, 400)); [...document.querySelectorAll(".capability-system-slot .section-tile")].find(tile => (tile.getAttribute("aria-label") ?? "").includes(name))?.click(); }, system); // (System Selection is a page of Capability tiles since 2026-11-22: the Capability's tile, then its System's.)
     await page.waitForTimeout(800);
+    // (On a busy machine the System opens after the waits above: wait for its opening screen's Start button, its Pages rail or its title before reading
+    // any of them -- a check that looked too early said "the page did not open".)
     const start = page.getByRole("button", { name: /Start Interview/i });
+    const opened = page.locator(".interview-header h1, nav[aria-label=\"Pages\"]");
+    await start.or(opened).first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
     if (await start.count()) {
         await start.first().click();
         await page.waitForTimeout(600);
+        await opened.first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
     }
-    // (On a busy machine the System opens after the waits above: wait for its Pages rail or its title before reading either.)
-    await page.locator(".interview-header h1, nav[aria-label=\"Pages\"]").first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
     const target = page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: new RegExp("^(\\d+\\. )?" + pageName) }).first();
+    await target.waitFor({ state: "attached", timeout: 3000 }).catch(() => {});
     if (await target.count()) {
         // (Pressed in the page, not with the mouse: a fixed footer or tab over the rail must not make the check crash.)
         await target.evaluate(node => node.click());
