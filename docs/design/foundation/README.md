@@ -1,6 +1,6 @@
 # The design of the Foundation (Foundation 1, 2)
 
-Status: **index**, written 2026-12-07. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
+Status: **index**, written 2026-12-08. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
 The single description of the Foundation capability (1) and its Part F, the card structure (2), from which the structure tables and the catalogue record are generated.
 
