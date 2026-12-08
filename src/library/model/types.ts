@@ -57,6 +57,8 @@ export interface Look {
     found: number;
     /** In how many places of the app's UI it stands: distinct pages and classes, not instances. */
     places?: number;
+    /** The gaps between the parts of a field made of parts (the phone rail: its arrows from the screen's edge, its bullets from the arrows and from each other), in px. */
+    gaps?: Readonly<Record<string, number>>;
 }
 
 /** One value a variable can take. */

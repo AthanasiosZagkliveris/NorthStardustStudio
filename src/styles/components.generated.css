@@ -42,4 +42,19 @@
     /* the symbol on a card tile (SYM.001) */
     --card-symbol-size: 12px;
 
+    /* the phone rail's band, upright: its height (FLD.PHN.106.005) */
+    --phone-rail-band: 48px;
+
+    /* the phone rail's arrow: its drawn size across the rail's line (FLD.PHN.106.005) */
+    --phone-rail-arrow: 24px;
+
+    /* the phone rail's arrows: their distance from the screen's edge (FLD.PHN.106.005) */
+    --phone-rail-inset: 16px;
+
+    /* the phone rail's bullets: their least distance from an arrow (FLD.PHN.106.005) */
+    --phone-rail-arrow-gap: 24px;
+
+    /* the phone rail's bullets: their least distance from each other (FLD.PHN.106.005) */
+    --phone-rail-bullet-gap: 12px;
+
 }

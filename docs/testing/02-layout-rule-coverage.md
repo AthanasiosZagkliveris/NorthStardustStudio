@@ -97,7 +97,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s6 | Tick box |  | rule table `hover-reacts` (the tick box) |
 | s6 | Radio (RadioChoice) |  | rule table `hover-reacts` (the radio) |
 | s6 | Date cell, month cell | `card-hover-date` |  |
-| s6 | Calendar button (inside a date or month cell) | `card-hover-calendar` |  |
+| s6 | Calendar button (inside a date or month cell) | `card-hover-calendar`, `calendar-note-tone` |  |
 | s6 | Calendar card, colour picker card | `calendar-card`, `colour-card` |  |
 | s6 | Text link (every one: text-links.css) | `card-hover-text-link` |  |
 | s6 | Link symbol | `card-hover-link-symbol` |  |

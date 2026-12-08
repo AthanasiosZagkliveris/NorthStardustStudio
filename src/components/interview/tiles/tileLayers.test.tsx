@@ -304,7 +304,7 @@ describe("the app header over the page's layers", () => {
         expect(header.closest("[inert]")).toBeNull();
         expect(root.hasAttribute("inert")).toBe(false);
         expect(page.hasAttribute("inert")).toBe(true);
-        expect(stylesheet("app-header.css").includes("body:has(.section-tile-overlay) .app-header { z-index: 1001; }")).toBe(true);
+        expect(stylesheet("app-header.css").includes("body:has(.section-tile-overlay) .app-header { z-index: 1011; }")).toBe(true);
         closeAllTiles();
         expect(page.hasAttribute("inert")).toBe(false);
         root.remove();

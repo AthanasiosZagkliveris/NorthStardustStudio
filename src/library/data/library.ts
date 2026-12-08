@@ -8598,6 +8598,32 @@ export const library: Library = {
      "description": "The rail of a nested card (Goal, Objective, Metric): 88 by 88px, two arrows and the bullets, without a tab.",
      "edits": "Inside a nested card; two arrows and the bullets.",
      "values": {}
+    },
+    {
+     "code": "FLD.PHN.106.005",
+     "name": "Phone rail",
+     "description": "The rail of every page and every layer on a phone (owner, 2026-12-08): two arrows and two bullets or more, on one line. Upright it is the footer's band, 48px, the arrows 16px in from the screen's sides; held sideways it stands upright at the right, the previous arrow at the top, the next at the foot, 16px in from the screen's edge. The arrows keep their place whatever the number of bullets; the bullets spread evenly between them, at least 12px apart and at least 24px from an arrow.",
+     "edits": "One part for the page's rail and a dialog's or a floating card's: the arrows fixed, the bullets spread between them.",
+     "values": {},
+     "look": {
+      "height": 48,
+      "width": 24,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "0px",
+      "paddingLeft": 16,
+      "paddingTop": 0,
+      "border": 0,
+      "scale": "none",
+      "found": 0,
+      "gaps": {
+       "edge": 16,
+       "arrow": 24,
+       "bullet": 12
+      }
+     },
+     "kind": "Navigation field: the arrows and the bullets of a phone",
+     "belongs": "Every page and every layer on a phone, upright and sideways"
     }
    ],
    "requires": [

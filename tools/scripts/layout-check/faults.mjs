@@ -206,6 +206,9 @@ export const FAULTS = [
     { rules: ["calendar-card"], size: "laptop", pages: STRATEGY, css: ".date-cell-popup button { border-width: 1px !important; }" },
     { rules: ["colour-card"], size: "laptop", pages: BRAND, js: "if (!window.proveEscape) { window.proveEscape = true; addEventListener('keydown', event => { if (event.key === 'Escape' && document.querySelector('.date-cell-popup')) event.stopImmediatePropagation(); }, true); }" },
     // ---- The places outside the System pages. ----
+    { rules: ["panels-over-layers"], size: "laptop", css: "body:has(.section-tile-overlay) :is(.notepad-panel, .org-calendar-panel) { z-index: 29 !important; } body::after { content: none !important; }" },
+    { rules: ["note-card-tint", "notes-card-tint"], size: "laptop", css: ".notepad-note{background:#fafafa !important}" },
+    { rules: ["calendar-note-tone"], size: "laptop", js: force(".notepad-note .date-cell", { "--plus-fill": "rgb(132, 62, 62)" }) },
     { rules: ["landing-name"], size: "phone", css: ".organization-name { width: 2000px !important; max-width: none !important; flex: none !important; }" },
     { rules: ["landing-phone-buttons"], size: "phone", js: force(".landing button.strategy-add-button:not(header *)", { width: "64px", "min-width": "64px", "max-width": "none", flex: "none" }) },
     { rules: ["capability-arrows"], size: "window-1870x1000", css: ".bullet-rail-head > .page-arrow { transform: translateY(32px) !important; }" },

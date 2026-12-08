@@ -52,6 +52,7 @@ const SECTION_BAND = "AI 9 s4, \"One section band, one header on a phone (2026-1
 const TINTS = "AI 9 s8, \"Every tint has a reason\"";
 const LAPTOP_ROUND = "AI 9 s4, \"A Capability's Systems on a laptop\"; owner 2026-12-03 laptop round";
 const FRAME = "AI 9 s3, \"The card frame\"; owner 2026-12-07 (\"Should not all the cards ... have specific (12px, etc) margins?\")";
+const PHONE_RAIL = "AI 9 s4, \"The phone rail\"";
 const SIDEWAYS = "AI 9 s4, \"A phone in landscape\" (Records 2 s5.14)";
 
 export const RULES = [
@@ -115,6 +116,19 @@ export const RULES = [
     { id: "phone-back-24", rule: "every Back arrow on an upright phone is 24px", doc: "AI 9 s4, \"A phone's lines, tiles and cards (round 14)\"; \"A phone's tiles, dialogs, Back and Settings (round 15)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneBackAndTitle },
     { id: "phone-layer-title-h2", rule: "a layer's title on an upright phone is the page title's size", doc: "AI 9 s4, \"Cards and tiles on a phone (round 23)\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneBackAndTitle },
 
+    // ---- The phone rail, one part (owner, 2026-12-08), on every page and every layer, upright and sideways. ----
+    { id: "phone-rail-parts", rule: "a phone's rail is two arrows and two bullets or more", doc: PHONE_RAIL, sizes: PHONES, on: "page", by: measures.measurePhoneRail },
+    { id: "phone-rail-line", rule: "a phone's rail stands on one line", doc: PHONE_RAIL, sizes: PHONES, on: "page", by: measures.measurePhoneRail },
+    { id: "phone-rail-inset", rule: "a phone's rail arrows stand 16px in from the screen's edge", doc: PHONE_RAIL, sizes: PHONES, on: "page", by: measures.measurePhoneRail },
+    { id: "phone-rail-spread", rule: "a phone's rail spreads its bullets evenly between its arrows", doc: PHONE_RAIL, sizes: PHONES, on: "page", by: measures.measurePhoneRail },
+    { id: "phone-rail-gaps", rule: "a phone's rail keeps its least gaps", doc: PHONE_RAIL, sizes: PHONES, on: "page", by: measures.measurePhoneRail },
+    { id: "phone-rail-clear", rule: "nothing of the page or the layer shows under a phone's rail", doc: PHONE_RAIL, sizes: PHONES, on: "page", by: measures.measurePhoneRail },
+    { id: "phone-layer-rail-parts", rule: "a phone's rail is two arrows and two bullets or more", doc: PHONE_RAIL, sizes: PHONES, on: "layer", by: measures.measurePhoneRail, same: "phone-rail-parts" },
+    { id: "phone-layer-rail-line", rule: "a phone's rail stands on one line", doc: PHONE_RAIL, sizes: PHONES, on: "layer", by: measures.measurePhoneRail, same: "phone-rail-line" },
+    { id: "phone-layer-rail-inset", rule: "a phone's rail arrows stand 16px in from the screen's edge", doc: PHONE_RAIL, sizes: PHONES, on: "layer", by: measures.measurePhoneRail, same: "phone-rail-inset" },
+    { id: "phone-layer-rail-spread", rule: "a phone's rail spreads its bullets evenly between its arrows", doc: PHONE_RAIL, sizes: PHONES, on: "layer", by: measures.measurePhoneRail, same: "phone-rail-spread" },
+    { id: "phone-layer-rail-gaps", rule: "a phone's rail keeps its least gaps", doc: PHONE_RAIL, sizes: PHONES, on: "layer", by: measures.measurePhoneRail, same: "phone-rail-gaps" },
+    { id: "phone-layer-rail-clear", rule: "nothing of the page or the layer shows under a phone's rail", doc: PHONE_RAIL, sizes: PHONES, on: "layer", by: measures.measurePhoneRail, same: "phone-rail-clear" },
     { id: "phone-rail-even", rule: "a phone's rail spreads its bullets evenly", doc: "AI 9 s4, \"A phone's band, arrows and Back\"; owner 2026-12-03 (rail dots spread equally between the arrows)", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneRails },
     { id: "phone-one-no-arrows", rule: "a list of one shows no arrows", doc: "AI 9 s4, \"A phone's band, arrows and Back\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measurePhoneRails },
     { id: "phone-page-rail-even", rule: "a phone's rail spreads its bullets evenly", doc: "AI 9 s4, \"A phone's band, arrows and Back\"", sizes: ["phone", "phone-narrow"], on: "page", by: measures.measurePhoneRails },
@@ -221,8 +235,12 @@ export const RULES = [
     { id: "phone-layer-scroll-marker", rule: "a page or layer more than a screen and a fifth long shows a scroll marker at the right edge", doc: "AI 9 s4, \"A phone's title row, band and scrolling\"", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measureScrollMarker },
     { id: "phone-title-place", rule: "the title's words stand one distance under the header on every page", doc: "AI 9 s4, \"A phone's title row, band and scrolling\"", sizes: ["phone", "phone-narrow"], on: "set", fact: "title under the header", by: acts.phoneTitleRow },
     { id: "phone-calendar", rule: "the phone's Calendar is one layout wherever it opens", doc: "AI 9 s4, \"A phone's Calendar and a card's stacked rows (round 13)\"", sizes: ["phone"], on: "place", by: acts.phoneCalendar },
+    { id: "panels-over-layers", rule: acts.PANELS_OVER_LAYERS, doc: "AI 9 s10, \"The side panels and the layer ladder\"", sizes: ["laptop", "phone"], on: "place", by: acts.panelsOverLayers },
     { id: "calendar-month", rule: acts.CALENDAR_PART_RULES.month, doc: "AI 9 s15, \"The Calendar's month\"", sizes: ["phone", "laptop"], on: "place", by: acts.calendarParts },
     { id: "calendar-day-list", rule: acts.CALENDAR_PART_RULES.day, doc: "AI 9 s15, \"The Calendar's month\"", sizes: ["phone", "laptop"], on: "place", by: acts.calendarParts },
+    { id: "calendar-note-tone", rule: acts.CALENDAR_PART_RULES.tone, doc: "AI 9 s6, \"Calendar button (inside a date or month cell)\"; Interface 5, R4", sizes: ["phone", "laptop"], on: "place", by: acts.notesPanelNote },
+    { id: "note-card-tint", rule: acts.CALENDAR_PART_RULES.tint, doc: "AI 9 s8, \"Every tint has a reason\"", sizes: ["phone", "laptop"], on: "place", by: acts.calendarParts },
+    { id: "notes-card-tint", rule: acts.CALENDAR_PART_RULES.tint, doc: "AI 9 s8, \"Every tint has a reason\"", sizes: ["phone", "laptop"], on: "place", by: acts.notesPanelNote },
     { id: "calendar-entry", rule: acts.CALENDAR_PART_RULES.entry, doc: "AI 9 s15, \"A note on any day of the Calendar\"", sizes: ["phone", "laptop"], on: "place", by: acts.calendarParts },
     { id: "stacked-rows", rule: "a stacked row stands over its cell, from the card's left edge to the name cell's right edge", doc: "AI 9 s4, \"A phone's Calendar and a card's stacked rows (round 13)\"", sizes: ["phone"], on: "layer", by: measures.measureStackedRows },
     { id: "static-name-edge", rule: "a card name in words starts on the labels' edge", doc: "AI 9 s4, \"A phone's Calendar and a card's stacked rows (round 13)\"", sizes: ["phone"], on: "layer", by: measures.measureStackedRows },

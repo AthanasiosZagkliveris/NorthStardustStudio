@@ -174,7 +174,7 @@
     width: 100%;
     height: 100%;
 
-    /* (Over the page and the header (1001); a question asked in a dialog (1100) and what the part opens stand above it.) */
+    /* (Over the page and the header (1011); a question asked in a dialog (1100) and what the part opens stand above it.) */
     z-index: 1050;
 
     pointer-events: none;

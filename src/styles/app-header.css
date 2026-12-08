@@ -292,7 +292,37 @@
    and panels open over the layers. */
 body:has(.section-tile-overlay) .app-header {
 
-    z-index: 1001;
+    z-index: 1011;
+
+}
+
+/* THE SIDE PANELS OVER THE LAYERS (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards, and their dim covers both";
+   layout rules section 10, "The side panels and the layer ladder"): with a dialog or a floating card open, the Calendar (1007) and Notes (1009) stand over it,
+   still under the header (1011) and its shadow, and a dim (1005) covers the dialog or the card and the page beside them. The dim lets a press through, so
+   "Link a field" can still pick a field in the dialog under it. layout check, "panels-over-layers". */
+body:has(.section-tile-overlay) .org-calendar-panel {
+
+    z-index: 1007;
+
+}
+
+body:has(.section-tile-overlay) .notepad-panel {
+
+    z-index: 1009;
+
+}
+
+body:has(.section-tile-overlay):has(.org-calendar-panel, .notepad-panel)::after {
+
+    content: "";
+
+    position: fixed;
+    inset: 0;
+    z-index: 1005;
+
+    background: var(--bg-overlay);
+
+    pointer-events: none;
 
 }
 
@@ -577,7 +607,7 @@ body:has(.app-brand-mark-end[data-square]) {
 
         body:has(.section-tile-overlay) .interview-header {
 
-        z-index: 1002;
+        z-index: 1012;
 
     }
 

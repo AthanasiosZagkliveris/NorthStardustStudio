@@ -38,6 +38,13 @@ const lookWidth = (code: string): number => {
 
 const px = (n: number) => n + "px";
 
+/** A gap between the parts of a component in the library, in px. */
+const lookGap = (code: string, gap: string): number => {
+    const value = lookOf(code).gaps?.[gap];
+    if (value === undefined) throw new Error(code + " has no " + gap + " gap in the library");
+    return value;
+};
+
 /** Components that share one size and must agree in the library. */
 const SAME: readonly (readonly [string, readonly string[]])[] = [
     ["--size-mark", ["BTN.002", "TIK.001", "BTN.007"]],
@@ -59,7 +66,12 @@ export function componentTokens(): ComponentToken[] {
         { token: "--logo-holder-ratio", value: lookWidth("IMG.LOG.001.001") + " / " + lookHeight("IMG.LOG.001.001"), code: "IMG.LOG.001.001", what: "the Logo holder's width to height, kept as it scales" },
         { token: "--tick-radius", value: lookOf("TIK.001").corners, code: "TIK.001", what: "the corners of a tick box" },
         { token: "--fold-arrow-size", value: px(lookHeight("ARW.002")), code: "ARW.002", what: "the fold arrow of a card" },
-        { token: "--card-symbol-size", value: px(lookHeight("SYM.001")), code: "SYM.001", what: "the symbol on a card tile" }
+        { token: "--card-symbol-size", value: px(lookHeight("SYM.001")), code: "SYM.001", what: "the symbol on a card tile" },
+        { token: "--phone-rail-band", value: px(lookHeight("FLD.PHN.106.005")), code: "FLD.PHN.106.005", what: "the phone rail's band, upright: its height" },
+        { token: "--phone-rail-arrow", value: px(lookWidth("FLD.PHN.106.005")), code: "FLD.PHN.106.005", what: "the phone rail's arrow: its drawn size across the rail's line" },
+        { token: "--phone-rail-inset", value: px(lookGap("FLD.PHN.106.005", "edge")), code: "FLD.PHN.106.005", what: "the phone rail's arrows: their distance from the screen's edge" },
+        { token: "--phone-rail-arrow-gap", value: px(lookGap("FLD.PHN.106.005", "arrow")), code: "FLD.PHN.106.005", what: "the phone rail's bullets: their least distance from an arrow" },
+        { token: "--phone-rail-bullet-gap", value: px(lookGap("FLD.PHN.106.005", "bullet")), code: "FLD.PHN.106.005", what: "the phone rail's bullets: their least distance from each other" }
     ];
     const problems: string[] = [];
     for (const [token, codes] of SAME) {

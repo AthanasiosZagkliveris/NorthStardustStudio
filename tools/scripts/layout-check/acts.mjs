@@ -5,6 +5,7 @@
 */
 
 import { measureNoteType, measureCardFrame } from "./measures.mjs";
+import { openPage } from "./run.mjs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
 
@@ -785,8 +786,135 @@ export async function phoneCalendar(page, ctx) {
 export const CALENDAR_PART_RULES = {
     month: "the Calendar's month: six weeks of seven days under the weekday names, one day in the tab order",
     day: "the Calendar's day: Today at the right end of its title, clear of the month's arrows, and \"+ Add note\" last",
-    entry: "the Calendar's entry: an open note is a card, its x on its title band 12px from its top and right edges, its fields 12px from its foot"
+    entry: "the Calendar's entry: an open note is a card, its x on its title band 12px from its top and right edges, its fields 12px from its foot",
+    tone: "a note card's calendar button is the \"+\" box's swap in the card's tone, never red",
+    tint: "a note card is tinted in the app's blue: its ground the cards' ground, its Notes a field band from side to side"
 };
+
+export const PANELS_OVER_LAYERS = "the Calendar and Notes panels open over a dialog or a floating card, their dim covering it";
+
+/** The side panels over the layers (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards, and their dim covers both";
+ *  AI 9 s10, "The side panels and the layer ladder"): a dialog of the first page open, Notes then the Calendar from the Menu; each panel is the element at its
+ *  middle and outside the inert page, and a dim stands over the dialog, under the panel. */
+export async function panelsOverLayers(page, ctx) {
+    const where = "Identity System › dialog";
+    if (!(await openPage(page, ctx.base, "Identity System", "Identity System"))) {
+        return [{ page: where, rule: PANELS_OVER_LAYERS, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const tile = page.locator("button.section-tile[data-tile]").first();
+    if (!(await tile.count())) {
+        return [{ page: where, rule: PANELS_OVER_LAYERS, detail: "no tile to open a dialog from" }];
+    }
+    await tile.evaluate(node => node.click());
+    await page.waitForTimeout(700);
+    const found = [];
+    for (const [name, panel] of [["Notes", ".notepad-panel"], ["Calendar", ".org-calendar-panel"]]) {
+        const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+            .then(() => page.waitForTimeout(300))
+            .then(() => page.getByRole("menuitem", { name: new RegExp("^" + name) }).first().click({ timeout: 3000 }))
+            .then(() => page.waitForTimeout(700))
+            .then(() => true, () => false);
+        if (!opened) {
+            found.push({ page: where, rule: PANELS_OVER_LAYERS, detail: "no " + name + " in the Menu over a dialog" });
+            continue;
+        }
+        const read = await page.evaluate(([selector, label]) => {
+            const out = [];
+            const overlay = [...document.querySelectorAll(".section-tile-overlay")].find(node => node.getClientRects().length);
+            const node = [...document.querySelectorAll(selector)].find(each => each.getClientRects().length);
+            if (!overlay) {
+                return ["the dialog closed when " + label + " opened"];
+            }
+            if (!node) {
+                return [label + " did not open"];
+            }
+            const box = node.getBoundingClientRect();
+            const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+            if (!node.contains(hit)) {
+                out.push(label + " is under " + (hit?.className?.toString().slice(0, 60) ?? "nothing"));
+            }
+            if (node.closest("[inert]")) {
+                out.push(label + " is inert");
+            }
+            const dim = getComputedStyle(document.body, "::after");
+            const z = Number(dim.zIndex), zPanel = Number(getComputedStyle(node).zIndex), zOverlay = Number(getComputedStyle(overlay).zIndex);
+            if (dim.content === "none" || dim.position !== "fixed" || /rgba\(0, 0, 0, 0\)|transparent/.test(dim.backgroundColor) || !(z > zOverlay && z < zPanel)) {
+                out.push("no dim over the dialog under " + label + " (dim " + dim.content + " z " + dim.zIndex + ", dialog " + zOverlay + ", panel " + zPanel + ")");
+            }
+            return out;
+        }, [panel, name]);
+        found.push(...read.map(detail => ({ page: where, rule: PANELS_OVER_LAYERS, detail })));
+        await page.keyboard.press("Escape").catch(() => {});
+        await page.waitForTimeout(400);
+    }
+    return found;
+}
+
+/** A note card's tint (notepad.css, "THE NOTE CARD'S TINT"): its ground the cards' ground in blue, its Notes a tinted band from side to side. In the page. */
+function measureNoteTint(selector) {
+    const card = document.querySelector(selector);
+    const band = card?.querySelector(":scope > .notepad-note-notes");
+    if (!card || !band) {
+        return ["the open note shows no Notes band"];
+    }
+    // (A colour as 0-255 channels and its alpha, whether written rgb() or color(srgb 0-1).)
+    const channels = node => {
+        const text = getComputedStyle(node).backgroundColor;
+        const parts = (text.match(/[\d.]+/g) ?? []).map(Number);
+        const unit = text.startsWith("color(") ? 255 : 1;
+        return { r: parts[0] * unit, b: parts[2] * unit, a: parts.length > 3 ? parts[3] : 1 };
+    };
+    const ground = channels(card), tint = channels(band);
+    const out = [];
+    if (!(ground.a > 0.9 && ground.b - ground.r >= 3)) {
+        out.push("card ground " + getComputedStyle(card).backgroundColor + ", not the cards' ground in blue");
+    }
+    if (!(tint.a > 0) || getComputedStyle(band).backgroundColor === "rgba(0, 0, 0, 0)") {
+        out.push("the Notes band has no tint");
+    }
+    const c = card.getBoundingClientRect(), n = band.getBoundingClientRect(), edge = parseFloat(getComputedStyle(card).borderLeftWidth) || 0;
+    if (Math.abs(n.left - (c.left + edge)) > 1 || Math.abs(n.right - (c.right - edge)) > 1) {
+        out.push("Notes band " + Math.round(n.left) + "-" + Math.round(n.right) + ", card " + Math.round(c.left) + "-" + Math.round(c.right));
+    }
+    return out;
+}
+
+/** The Notes panel's note card (owner, 2026-12-08, "Compare both notes cards"): its Date's calendar button in the card's tone, never red (AI 9 s6, "Calendar
+ *  button"; Interface 5, R4: red is the x's alone), and its tint, as the Calendar's note card. */
+export async function notesPanelNote(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const where = "Settings › Notes";
+    const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+        .then(() => page.waitForTimeout(300))
+        .then(() => page.getByRole("menuitem", { name: /^Notes/ }).first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(700))
+        .then(() => page.locator(".notepad-panel .notepad-add").first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(500))
+        .then(() => page.locator(".notepad-panel .notepad-note .notepad-date .brand-tick-box").first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(400))
+        .then(() => true, () => false);
+    if (!opened) {
+        return [{ page: where, rule: CALENDAR_PART_RULES.tone, detail: "no note with a Date in the Notes panel" }];
+    }
+    const tone = await page.evaluate(() => {
+        const button = document.querySelector(".notepad-panel .notepad-note .date-cell-calendar-button");
+        if (!button) {
+            return ["the note's Date shows no calendar button"];
+        }
+        const probe = document.createElement("span");
+        probe.style.color = "var(--text-primary)";
+        button.closest(".notepad-note").append(probe);
+        const blue = getComputedStyle(probe).color;
+        probe.remove();
+        const style = getComputedStyle(button);
+        return style.borderTopColor === blue && style.color === blue ? [] : ["stroke " + style.borderTopColor + ", symbol " + style.color + ", ground " + style.backgroundColor + "; the card's tone is " + blue];
+    });
+    const tint = await page.evaluate(measureNoteTint, ".notepad-panel .notepad-note");
+    await page.keyboard.press("Escape").catch(() => {});
+    return [...tone.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tone, detail })), ...tint.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tint, detail }))];
+}
 
 export async function calendarParts(page, ctx) {
     const found = [];
@@ -894,6 +1022,10 @@ export async function calendarParts(page, ctx) {
         return out;
     });
     found.push(...entry.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail })));
+    // (Its tint, as every card's -- owner, 2026-12-08, "Why the note card, does not have a colour tint?"; AI 9 s8, "Every tint has a reason".)
+    if (added) {
+        found.push(...(await page.evaluate(measureNoteTint, ".org-calendar-day-note .notepad-note")).map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tint, detail })));
+    }
     // (The open note against the card frame every card stands in: its room, its x and its band; AI 9 s3, "The card frame".)
     if (added) {
         const frame = await page.evaluate(measureCardFrame, ".org-calendar-selected");

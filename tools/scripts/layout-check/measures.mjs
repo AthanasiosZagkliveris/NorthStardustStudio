@@ -980,6 +980,93 @@ function measurePhoneRails() {
 }
 
 
+/** THE PHONE RAIL, ONE PART (AI 9 s4, "The phone rail"; owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets. The arrows should fit in the mobile,
+ *  be in a fixed place, having the proper margins. The bullets should have minimum gap between them and the arrows, and spread equally in the dedicated space. Arrows
+ *  and bullets should be align."; "Always, you should check the alignment and intersection between components, and fields."): the rail the person sees -- the
+ *  topmost layer's, else the page's -- read from what is drawn on top: two arrows and two bullets or more, on one line (the band's middle upright, one upright line
+ *  at the right held sideways), the arrows at their fixed place, 16px in from the screen's edge, the bullets evenly apart, 12px or more from each other and 24px or
+ *  more from the arrows, as far from the one arrow as from the other; nothing of the page or the layer shows under an arrow or a bullet. */
+function measurePhoneRail() {
+    const found = [];
+    const sideways = matchMedia("(orientation: landscape) and (max-height: 479px)").matches;
+    if (!sideways && !matchMedia("(max-width: 600px) and (orientation: portrait)").matches) {
+        return found;
+    }
+    const onTop = node => {
+        const box = node.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0 || getComputedStyle(node).visibility === "hidden") {
+            return false;
+        }
+        const x = Math.min(innerWidth - 1, Math.max(0, box.left + box.width / 2));
+        const y = Math.min(innerHeight - 1, Math.max(0, box.top + box.height / 2));
+        const hit = document.elementFromPoint(x, y);
+        return box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight && !!hit && (hit === node || node.contains(hit) || hit.contains(node));
+    };
+    const arrows = [...document.querySelectorAll(".page-arrow[data-direction]")].filter(onTop);
+    const dots = [...document.querySelectorAll(".bullet-rail-dot")].filter(onTop);
+    if (!arrows.length && dots.length < 2) {
+        return found;
+    }
+    const name = (dots[0] ?? arrows[0]).closest("nav")?.getAttribute("aria-label") ?? (arrows[0]?.closest(".section-tile-overlay, .floating-overlay") ? "a layer's rail" : "the page's rail");
+    const fail = (rule, detail) => found.push({ rule, detail: name + ": " + detail });
+    const previous = arrows.filter(arrow => arrow.dataset.direction === "previous");
+    const next = arrows.filter(arrow => arrow.dataset.direction === "next");
+    if (previous.length !== 1 || next.length !== 1 || dots.length < 2) {
+        fail("a phone's rail is two arrows and two bullets or more", previous.length + " previous, " + next.length + " next arrows, " + dots.length + " bullets on view");
+        return found;
+    }
+    const centre = node => { const box = node.getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2, box }; };
+    const [a, z] = [centre(previous[0]), centre(next[0])];
+    const points = dots.map(centre).sort((one, two) => sideways ? one.y - two.y : one.x - two.x);
+    // (One line: the arrows' and the bullets' middles.)
+    const line = sideways ? a.x : a.y;
+    const off = [z, ...points].map(point => Math.round(((sideways ? point.x : point.y) - line) * 10) / 10).filter(gap => Math.abs(gap) > 1);
+    if (off.length) {
+        fail("a phone's rail stands on one line", "off the previous arrow's line by " + off.join(", ") + "px");
+    }
+    // (The arrows at their fixed place: 16px in from the screen's sides upright; held sideways at the right, 16px in.)
+    const glyph = 24;
+    const inset = sideways ? [innerWidth - (a.x + glyph / 2), innerWidth - (z.x + glyph / 2)] : [a.x - glyph / 2, innerWidth - (z.x + glyph / 2)];
+    if (inset.some(gap => Math.abs(gap - 16) > 1.5)) {
+        fail("a phone's rail arrows stand 16px in from the screen's edge", inset.map(Math.round).join(", ") + "px");
+    }
+    if (sideways ? a.y > z.y : a.x > z.x) {
+        fail("a phone's rail is two arrows and two bullets or more", "the previous arrow after the next");
+    }
+    // (The bullets: evenly apart, 12px or more between them, 24px or more from the arrows and as far from one as from the other.)
+    const lead = sideways ? points[0].box.top - a.box.bottom : points[0].box.left - (a.x + glyph / 2);
+    const tail = sideways ? z.box.top - points[points.length - 1].box.bottom : (z.x - glyph / 2) - points[points.length - 1].box.right;
+    const steps = points.slice(1).map((point, at) => (sideways ? point.y - points[at].y : point.x - points[at].x));
+    const between = points.slice(1).map((point, at) => (sideways ? point.box.top - points[at].box.bottom : point.box.left - points[at].box.right));
+    if (Math.max(...steps) - Math.min(...steps) > 1.5 || Math.abs(lead - tail) > 3) {
+        fail("a phone's rail spreads its bullets evenly between its arrows", "steps " + steps.map(Math.round).join(", ") + "px, " + Math.round(lead) + "px after the previous arrow, " + Math.round(tail) + "px before the next");
+    }
+    if (Math.min(...between) < 12 || Math.min(lead, tail) < 24) {
+        fail("a phone's rail keeps its least gaps", Math.round(Math.min(...between)) + "px between bullets, " + Math.round(Math.min(lead, tail)) + "px to an arrow");
+    }
+    // (Nothing crosses the rail: with the rail's part out of the way, what stands under it is the band or the layer's ground, never a field, a tile or words.)
+    const content = "input, textarea, select, button:not(.page-arrow):not(.bullet-rail-item), .section-tile, .field-label, label, p, li:not(.bullet-rail-list > li), h1, h2, h3, h4";
+    for (const part of [...arrows, ...dots]) {
+        const box = part.getBoundingClientRect();
+        const was = part.style.visibility;
+        const host = part.closest(".bullet-rail-item, .page-arrow") ?? part;
+        const hostWas = host.style.visibility;
+        host.style.visibility = "hidden";
+        part.style.visibility = "hidden";
+        const under = [[box.left + box.width / 2, box.top + box.height / 2], [box.left + 2, box.top + 2], [box.right - 2, box.bottom - 2]]
+            .map(([x, y]) => document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, x)), Math.min(innerHeight - 1, Math.max(0, y))))
+            .map(hit => hit?.closest(content))
+            .find(hit => hit && !hit.closest(".bullet-rail, .carousel-rail, .workspace-footer"));
+        part.style.visibility = was;
+        host.style.visibility = hostWas;
+        if (under) {
+            fail("nothing of the page or the layer shows under a phone's rail", (part.classList.contains("page-arrow") ? "an arrow" : "a bullet") + " over " + under.tagName.toLowerCase() + "." + String(under.className).split(" ")[0] + " \"" + (under.getAttribute("aria-label") ?? under.textContent ?? "").trim().slice(0, 30) + "\"");
+            break;
+        }
+    }
+    return found;
+}
+
 /** The page tags' place (AI 9 s4, "The page tags' place"): where the page's rails stand at its sides, each starts 12px under the top of the chapter it stands
  *  against (a Segment's chapter included), the page at rest. */
 function measurePageTags() {
@@ -1857,7 +1944,7 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
