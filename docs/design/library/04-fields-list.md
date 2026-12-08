@@ -15,7 +15,7 @@ Found by walking the running app on 2026-10-16. The walk opened every page of th
 | plus box in a card row | box button, Add (BTN.ADD.001.001) | 32 by 32 px | 5 different words, for example: Filter the Responsibilities of Jordan Ellis; Add Status to Resource 1; Add Status to Resource 2; Add Performer to Activity 1; Add Performer to Activity 2 | seen in 5 views of the walk |
 | plus in a nested head | box button, Add (BTN.ADD.001.001) | 32 by 32 px | 4 different words, for example: Add Theme; Add Goal; Add Objective; Add Metric | seen in 1 views of the walk |
 
-In the source of the app, but not reached by the walk (a deeper card, or built from a label): + Add Offering, + Add Relationship Type, + Add resource, + Add Colour, + Add Typeface, + Add expense and + Add expenses (opens a menu), + Add with the kind of nested card in Strategy, + Add note, Add Date and Link a field (the notes panel), the option + Add at the end of a dropdown list (it makes an ordinary activity, chooses it and asks its name). Outside the four systems: + Add Organization (the landing page), + Add channel (Settings), + Add Process and + Add SOP (the Process Library).
+In the source of the app, but not reached by the walk (a deeper card, or built from a label): + Add Offering, + Add Relationship Type, + Add resource, + Add Colour, + Add Typeface, + Add expense and + Add expenses (opens a menu), + Add with the kind of nested card in Strategy, + Add note, Add Date and Link a field (the notes panel), the option + Add at the end of a dropdown list (it makes an ordinary activity, chooses it and asks its name). Outside the four systems: + Add Organization (the landing page), + Add channel (Global Settings), + Add Process and + Add SOP (the Process Library).
 
 ## The fields
 

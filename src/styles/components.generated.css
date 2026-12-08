@@ -9,6 +9,24 @@
     /* a box as wide as a cell is tall: a number with its unit beside it (TXT.SQR.001.005) */
     --control-square: 44px;
 
+    /* the XS width step: 4 to 6 characters, every percent with its decimals, hours, weeks (VAR019) */
+    --control-xs: 80px;
+
+    /* the Code width step: 7 to 10 characters, an Allowance or Bonus, a volume, a code (VAR019) */
+    --control-code: 128px;
+
+    /* the Date width step: every date and month cell (VAR019) */
+    --control-date: 160px;
+
+    /* the S width step: 11 to 18 characters, money, short dropdowns (VAR019) */
+    --control-s: 220px;
+
+    /* the M width step: a dropdown whose longest option needs it (VAR019) */
+    --control-m: 300px;
+
+    /* the L width step: a dropdown with a long option (VAR019) */
+    --control-l: 420px;
+
     /* the corners of a cell (TXT.001) */
     --box-radius: 6px;
 
