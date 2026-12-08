@@ -332,9 +332,10 @@
 }
 
 /* ---- SMALLER CELLS, A STEADY TABLE ---- */
+/* (EVERY CELL AT ITS STEP (owner, 2026-11-19, the cell sizes: "every input/dropdown uses the numberStep size for its content"; 2026-12-08, "adjust it to the app's design"): a money figure S, a percent or a count of months XS.) */
 .settings-page .settings-number{
 
-    width:88px;
+    width:var(--control-s);
 
 }
 
@@ -342,7 +343,7 @@
 .settings-page .settings-table .settings-number,
 .settings-page .settings-assets-table .settings-number{
 
-    width:80px;
+    width:var(--control-xs);
 
 }
 
@@ -390,12 +391,12 @@
 }
 
 /* ---- ROUND THREE ---- */
-/* A percent has room for two digits: a square. */
+/* A percent or a count of months: the XS step. */
 .settings-page .settings-number.settings-percent,
 .settings-page .settings-number-column .settings-number.settings-percent,
 .settings-page .settings-table .settings-number.settings-percent{
 
-    width:var(--card-cell-height, 44px);
+    width:var(--control-xs);
     min-width:0;
 
     padding-left:4px;
@@ -403,11 +404,10 @@
 
 }
 
-/* The drop-downs of the page are as wide as their words need. */
+/* The drop-downs of the page are as wide as their longest option (option-picker.css), never wider than the row. */
 .settings-page .settings-field .option-picker,
 .settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
 
-    width:200px;
     max-width:100%;
 
 }
@@ -455,10 +455,10 @@
 /* The Business stages' first column ends where the label column above it does, less the cell's padding, so the Start dates and the Opening Date start on one line. */
 .settings-page .settings-stages-table col.settings-col-asset{ width:348px; }
 
-/* A FEE'S PERCENT has a point and two decimals ("1.69", "10.5"): a square and 12px more, the Quantity box's 56px, so no rate is cut (2026-11-14). */
+/* A FEE'S PERCENT has a point and two decimals ("1.69", "10.5"): the XS step, as every percent. */
 .settings-page .settings-fee-table .settings-number.settings-percent{
 
-    width:calc(var(--card-cell-height, 44px) + var(--gap-12));
+    width:var(--control-xs);
 
 }
 
