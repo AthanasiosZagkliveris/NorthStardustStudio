@@ -2059,15 +2059,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
-
-    :root:root .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
-
-        width: var(--control-code) !important;
-
-    }
-
-}
 
 /* (A FOUNDER'S START DATE ON THE SECOND COLUMN (owner, 2026-11-30 16:47 UTC+2, round 14: "Align the cells"): its cell starts where Frequency's and Delivery
    Hours' cells start, the card's two columns read from the top.) */

@@ -489,7 +489,7 @@
 /* (fourth pass) The date cells fit the longest month and year (September 2029) with 12px at each side, and stand at the right: their right side level with the right side of the first tile below. The label keeps the left edge. */
 .strategy-period-column .strategy-period-box .month-picker {
 
-    width: 215px;
+    width: var(--control-date);
 
     justify-content: space-between;
 

@@ -357,14 +357,7 @@
 /* ---- ROUND THREE ---- */
 /* (A figure's width and padding come from its width step: number-cell.css, Library 2 VAR019; owner, 2026-12-08.) */
 
-/* The drop-downs of the page are as wide as their words need. */
-.settings-page .settings-field .option-picker,
-.settings-page .settings-field .option-picker .option-picker-trigger.interview-input{
-
-    width:200px;
-    max-width:100%;
-
-}
+/* (The drop-downs of the page are as wide as their words need: OptionPicker `hug`.) */
 
 .settings-page .settings-assets-table col.settings-col-cost{ width:110px; }
 /* The Business stages' columns: the day each stage starts and the day it ends, and the unit the duration is in. The first column is as wide as the label column above it, so the Start dates stand under the Opening Date. */
@@ -1358,13 +1351,6 @@
         .settings-page .settings-label > .label-tail > *:where(:not(:root)) {
 
         vertical-align:middle;
-
-    }
-
-        .settings-page .settings-field .option-picker,
-    .settings-page .settings-field .option-picker .option-picker-trigger.interview-input {
-
-        width:168px;
 
     }
 
