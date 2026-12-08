@@ -256,13 +256,14 @@
 }
 
 /* (A number cell takes its own width step from its field: number-cell.css, Library 2 VAR019; owner, 2026-12-08. Its column grows to it.) */
-.business-founder-open .business-founder-grid .interview-input:not(.number-cell),
-.business-founder-open .business-founder-grid .option-picker {
+.business-founder-open .business-founder-grid .interview-input:not(.number-cell, .option-picker-trigger) {
 
     width: var(--founder-cell);
     max-width: var(--founder-cell);
 
 }
+
+/* (The Frequency: as wide as its longest option, OptionPicker `hug`; owner, 2026-12-08, Library 2 VAR019.) */
 
 /* The lists (roles, responsibilities): hanging markers, line height 1.45 (as a tile title's), 6px
    (--space-row) from one item to the next. */

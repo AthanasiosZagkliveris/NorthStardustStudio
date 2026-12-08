@@ -71,6 +71,7 @@ export default function FinancialPlanSettings({
                 "Plan Length",
                 ["How far ahead the plan looks. Lenders usually ask for the first year month by month and a profit and loss forecast for three years."],
                 <OptionPicker
+                    hug
                     label="Plan length"
                     placeholder="Select"
                     options={PLAN_YEAR_CHOICES.map(count => count + (count === 1 ? " year" : " years"))}
@@ -85,6 +86,7 @@ export default function FinancialPlanSettings({
                 registered
                     ? (
                         <OptionPicker
+                            hug
                             label={"Amounts include or exclude " + taxName}
                             placeholder="Select"
                             options={taxBases.filter(entry => entry.id !== "not-registered").map(entry => entry.label)}
@@ -100,6 +102,7 @@ export default function FinancialPlanSettings({
                 "Income Tax",
                 ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant."],
                 <OptionPicker
+                    hug
                     label="Income tax"
                     placeholder="Select"
                     options={INCOME_TAX_BASES.map(entry => entry.label)}

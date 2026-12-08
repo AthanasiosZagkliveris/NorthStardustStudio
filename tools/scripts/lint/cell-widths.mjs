@@ -110,8 +110,11 @@ for (const file of listCss(STYLES)) {
         for (const part of splitTop(rule.selector, char => char === ",")) {
             // (A rule that only restates the step its cell's data-size names -- [data-size="xs"] { width: var(--control-xs) } -- is the cell's own step, not a page's size.)
             const size = /\[data-size="(square|xs|code|s)"\]/.exec(part)?.[1];
+            // (A picker's place may choose one of the steps, never a size of its own: option-picker.css, "A place sets only its width"; Library 2 VAR019.)
+            const picker = /option-picker|month-picker/.test(part);
             const properties = declared
                 .filter(match => !(size && new RegExp("^var\\(--control-" + size + "\\b[^)]*\\)(\\s*!important)?$").test(match[2].trim())))
+                .filter(match => !(picker && /^(min\(100%,\s*)?var\(--control-(square|xs|code|date|s|m|l)(,\s*\d+px)?\)\)?(\s*!important)?$/.test(match[2].trim())))
                 .map(match => match[1]);
             if (properties.length === 0) {
                 continue;

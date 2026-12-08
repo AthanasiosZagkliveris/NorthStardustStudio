@@ -261,6 +261,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     <CardBody parts={[{ field: "Frequency", info: DELIVERY_HELP.period, keyLabel: "frequency", by: "business", control: <>
                         <OptionPicker
                             label={founderLabel + " frequency of salary and hours"}
+                            hug
                             placeholder="Monthly"
                             options={FOUNDER_FREQUENCIES.map(frequency => frequency.label)}
                             disabled={disabled}
