@@ -992,6 +992,18 @@
 
     }
 
+    /* (Held sideways with a rail, the dialog stands at the window's left and ends before the rail -- the phone rail held sideways,
+       12-page-tabs-and-channel-card.css; a centred one, the Inventory, split the rail's room either side and ran under it.) */
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .section-tile-overlay.business-foundation:has(> .carousel-rail) > .section-tile-dialog.business-foundation-card {
+
+            margin-right: auto !important;
+
+        }
+
+    }
+
     .section-tile-overlay.business-foundation > .section-tile-dialog.business-foundation-card {
 
         padding-top: calc(var(--card-padding) + var(--gap-12));

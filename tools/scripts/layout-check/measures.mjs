@@ -1152,14 +1152,22 @@ function measurePhoneRail() {
     const tail = sideways ? z.box.top - points[points.length - 1].box.bottom : (z.x - glyph / 2) - points[points.length - 1].box.right;
     const steps = points.slice(1).map((point, at) => (sideways ? point.y - points[at].y : point.x - points[at].x));
     const between = points.slice(1).map((point, at) => (sideways ? point.box.top - points[at].box.bottom : point.box.left - points[at].box.right));
-    if (Math.max(...steps) - Math.min(...steps) > 1.5 || Math.abs(lead - tail) > 3) {
+    // (A list with more bullets than its room scrolls: its bullets from its start at their least gap, the last ones cut at its end -- the spread is not asked.)
+    const list = dots[0].closest(".bullet-rail-list");
+    const scrolls = !!list && (list.scrollHeight > list.clientHeight + 1 || list.scrollWidth > list.clientWidth + 1);
+    if (!scrolls && (Math.max(...steps) - Math.min(...steps) > 1.5 || Math.abs(lead - tail) > 3)) {
         fail("a phone's rail spreads its bullets evenly between its arrows", "steps " + steps.map(Math.round).join(", ") + "px, " + Math.round(lead) + "px after the previous arrow, " + Math.round(tail) + "px before the next");
     }
-    if (Math.min(...between) < 12 || Math.min(lead, tail) < 24) {
-        fail("a phone's rail keeps its least gaps", Math.round(Math.min(...between)) + "px between bullets, " + Math.round(Math.min(lead, tail)) + "px to an arrow");
+    // (A scrolling list's bullets are cut at its ends: its own ends keep the 24px.)
+    const ends = scrolls ? (() => { const box = list.getBoundingClientRect(); return sideways ? [box.top - a.box.bottom, z.box.top - box.bottom] : [box.left - (a.x + glyph / 2), (z.x - glyph / 2) - box.right]; })() : [lead, tail];
+    if (Math.min(...between) < 12 || Math.min(...ends) < 24) {
+        fail("a phone's rail keeps its least gaps", Math.round(Math.min(...between)) + "px between bullets, " + Math.round(Math.min(...ends)) + "px to an arrow");
     }
     // (Nothing crosses the rail: with the rail's part out of the way, what stands under it is the band or the layer's ground, never a field, a tile or words.)
     const content = "input, textarea, select, button:not(.page-arrow):not(.bullet-rail-item), .section-tile, .field-label, label, p, li:not(.bullet-rail-list > li), h1, h2, h3, h4";
+    // (What is drawn, not what takes the press: a band that lets the pointer through still covers what is under it, so it is hit while the rail is read.)
+    const bands = [...document.querySelectorAll(".carousel-rail, .workspace-footer, .bullet-rail")].filter(band => getComputedStyle(band).pointerEvents === "none");
+    bands.forEach(band => { band.dataset.railRead = band.style.pointerEvents; band.style.pointerEvents = "auto"; });
     for (const part of [...arrows, ...dots]) {
         const box = part.getBoundingClientRect();
         const was = part.style.visibility;
@@ -1178,6 +1186,7 @@ function measurePhoneRail() {
             break;
         }
     }
+    bands.forEach(band => { band.style.pointerEvents = band.dataset.railRead; delete band.dataset.railRead; });
     return found;
 }
 

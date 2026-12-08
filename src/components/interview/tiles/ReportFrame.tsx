@@ -5,7 +5,7 @@ import { TABLE_SIZES } from "./CapabilityOverview.tsx";
 import { LAYER_TOP_BACK_QUERY } from "./CarouselArrows.tsx";
 
 /** Whether the window is a phone's, upright or sideways (LAYER_TOP_BACK_QUERY), kept up to date as it turns. */
-function usePhoneWindow(): boolean {
+export function usePhoneWindow(): boolean {
     const query = () => typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(LAYER_TOP_BACK_QUERY) : null;
     const [phone, setPhone] = useState(() => query()?.matches ?? false);
     useEffect(() => {

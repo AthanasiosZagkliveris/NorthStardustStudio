@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**119 rows: 104 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
+**120 rows: 105 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
 
 ## Checked
 
@@ -58,6 +58,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A phone | `phone-layer-under-header` |  |
 | s4 | A phone's page of chapters | `phone-only-tiles-coloured` |  |
 | s4 | A phone's band, arrows and Back | `phone-rail-even`, `phone-one-no-arrows`, `phone-page-rail-even`, `phone-page-one-no-arrows` |  |
+| s4 | The phone rail | `phone-rail-parts`, `phone-rail-line`, `phone-rail-inset`, `phone-rail-spread`, `phone-rail-gaps`, `phone-rail-clear`, `phone-layer-rail-parts`, `phone-layer-rail-line`, `phone-layer-rail-inset`, `phone-layer-rail-spread`, `phone-layer-rail-gaps`, `phone-layer-rail-clear` |  |
 | s4 | A phone's title row, band and scrolling | `phone-title-gaps`, `phone-title-button`, `phone-scroll-marker`, `phone-layer-scroll-marker`, `phone-title-place` |  |
 | s4 | A phone's band and pages, upright (round 4) | `phone-band-48` |  |
 | s4 | A phone's pages (round 5) | `phone-layer-no-frame`, `no-empty-band`, `empty-band-no-room`, `first-row-gap`, `chapter-titles-one` |  |

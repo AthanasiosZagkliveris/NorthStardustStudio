@@ -3484,6 +3484,15 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (The arrows on the bullets' line: the "▲" stood at its head's end, 2.5px off the line of the bullets under it -- owner, 2026-12-08, "Arrows and bullets
+       should be align".) */
+
+        .bullet-rails .bullet-rail .bullet-rail-head {
+
+        align-items: center;
+
+    }
+
     }
 }
 
@@ -3532,7 +3541,10 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         .bullet-rails {
         bottom: 0;
         left: auto;
-        right: max(var(--gap-12), env(safe-area-inset-right, 0px));
+        /* (THE PHONE RAIL'S ONE PLACE (owner, 2026-12-08: "The arrows should fit in the mobile, be in a fixed place, having the proper margins"; layout rules
+           section 4, "The phone rail"): the arrows' glyphs 16px in from the window's right edge, the phone's gutter, as upright and as a layer's rail held sideways
+           (12-page-tabs-and-channel-card.css); the 44px column's middle 28px in. It stood 12px in, the glyphs 22px.) */
+        right: calc(env(safe-area-inset-right, 0px) + 6px);
         /* ("▲" level with the top of the first row of tiles, "▼" with the foot of the last, as Back is: owner, 2026-11-28, phone round 5, points 16 and 21.) */
 
     }
@@ -3548,6 +3560,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         .bullet-rails .bullet-rail .bullet-rail-list {
 
         flex-direction: column;
+        /* (24px or more from either arrow to the bullets: the rail's 12px to its arrow, then 12px, and the 3px a lit bullet grows past its slot's edge -- they stood
+           20px from the "▼" on the last page; layout rules section 4, "The phone rail".) */
+        padding-block: calc(24px - var(--gap-12) + 3px);
+        /* (12px apart, the least gap, so a short page's rail -- its arrows on its tiles' top and foot -- holds them.) */
+        gap: var(--gap-12);
 
     }
 

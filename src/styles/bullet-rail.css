@@ -1187,6 +1187,17 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     }
 
+    /* (THE END'S ARROW, FADED IN ITS PLACE (owner, 2026-12-08: a phone's rail "should consist of 2 arrows"): on the first page the "‹", on the last the "›",
+       drawn in the faint bullets' tint, not pressable -- faded by colour, never by opacity (accessibility group A).) */
+
+        .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow):disabled {
+
+        --rail-arrow-faded: color-mix(in srgb, var(--capability-color) 38%, transparent);
+
+        filter: drop-shadow(1px 0 0 var(--rail-arrow-faded)) drop-shadow(-1px 0 0 var(--rail-arrow-faded)) drop-shadow(0 1px 0 var(--rail-arrow-faded)) drop-shadow(0 -1px 0 var(--rail-arrow-faded));
+
+    }
+
     }
 }
 
@@ -1280,6 +1291,9 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
         display: flex;
         align-items: center;
+        /* (The arrow on the band's middle line, with the bullets: it stood at the head's top, 2px over them -- owner, 2026-12-08, "Arrows and bullets should be
+           align".) */
+        justify-content: center;
 
     }
 

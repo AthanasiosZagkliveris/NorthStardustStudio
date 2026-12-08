@@ -58,6 +58,7 @@ import { sectionName } from "../framework/engine/answers/dynamicSources.ts";
 import { readStrategy } from "./strategyReaders.ts";
 import ExportFlow from "./ExportFlow.tsx";
 import { pageNavigation } from "./pageNavigation.ts";
+import { usePhoneWindow } from "../components/interview/tiles/ReportFrame.tsx";
 
 export default function Conversation() {
 
@@ -847,6 +848,8 @@ export default function Conversation() {
         : null;
     const railSections = railSectionItems.map(item => ({ ...item, status: railSectionStatuses?.get(item.id) }));
     const [activeRailSection, selectRailSection] = useActiveRailSection(railSections.map(item => item.id), railSectionIndex);
+    // (A phone, upright or sideways: its rail keeps both arrows at the ends -- the Pages rail, below.)
+    const phoneWindow = usePhoneWindow();
 
     // THE POSITIONING ANSWERS FOLLOW THE BUSINESS STAGE (owner, 2026-10-25): where a new Opening Date or duration has put the business in another stage, the answers that no longer fit it go back to their default.
     useEffect(() => {
@@ -1460,8 +1463,10 @@ export default function Conversation() {
                             items={railPages.length <= 1 ? [] : railPages}
                             activeId={"page-" + currentSection.number}
                             onSelect={id => goToPage(pageIndexFromRailId(id, session.getSections()))}
-                            arrow={railPages.length <= 1 || onFirstPage ? undefined : (
-                                <PageArrow direction="previous" onClick={previousSection} />
+                            // (A PHONE'S RAIL IS TWO ARROWS, ALWAYS (owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets ... be in a fixed place"; layout
+                            // rules section 4, "The phone rail"): on the first page its "‹" stays in its place, faded and not pressable; a wider screen leaves it out.)
+                            arrow={railPages.length <= 1 || (onFirstPage && !phoneWindow) ? undefined : (
+                                <PageArrow direction="previous" disabled={onFirstPage} onClick={previousSection} />
                             )}
                         />
                         {/* (NO SEGMENT RAIL (owner, 2026-11-27: "now that there is this drop down option, remove the rail tag for the segments"): a Segment is chosen
@@ -1477,8 +1482,9 @@ export default function Conversation() {
                                 selectRailSection(id);
                                 scrollToRailSection(id);
                             }}
-                            arrow={onLastPage ? undefined : (
-                                <PageArrow direction="next" disabled={nextDisabled} onClick={nextSection} />
+                            // (On the last page its "›" the same, faded in its place on a phone.)
+                            arrow={(onLastPage && !(phoneWindow && railPages.length > 1)) ? undefined : (
+                                <PageArrow direction="next" disabled={nextDisabled || onLastPage} onClick={nextSection} />
                             )}
                         />
                     </div>
