@@ -468,13 +468,6 @@ export function stageIsUsual(category: string, stageId: string): boolean {
 
 }
 
-/**
- * The narrowest width step that holds a number's largest value (its
- * digits, and its decimals with their point): XS to six characters
- * ("33.333"), Code to ten, S beyond.
- */
-export function numberStep(limits: NumberLimit): "xs" | "code" | "s" {
-    const characters = String(Math.floor(limits.max)).length + ((limits.decimals ?? 0) > 0 ? (limits.decimals ?? 0) + 1 : 0);
-    return characters <= 6 ? "xs" : characters <= 10 ? "code" : "s";
-}
+/** The width step of a number box: it lives with the number limits (numberInput.ts), the one place a figure is defined. */
+export { numberStep } from "../fields/numberInput.ts";
 
