@@ -1784,7 +1784,11 @@ function measureCellWidths(scope) {
         if (steps.some(step => Math.abs(width - step) <= 1)) {
             continue;
         }
-        const parent = node.parentElement;
+        // (A parent drawn as display: contents gives its box to the one above it: a founder's field stands its cell in the founder grid's track.)
+        let parent = node.parentElement;
+        while (parent.parentElement && getComputedStyle(parent).display === "contents") {
+            parent = parent.parentElement;
+        }
         const ps = getComputedStyle(parent);
         const room = parent.getBoundingClientRect().width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - parseFloat(ps.borderLeftWidth) - parseFloat(ps.borderRightWidth);
         const track = ps.display.includes("grid") || ps.display.includes("flex");
