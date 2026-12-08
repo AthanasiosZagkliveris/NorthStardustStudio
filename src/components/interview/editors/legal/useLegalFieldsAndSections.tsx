@@ -753,6 +753,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                                     className="legal-entity-column-centre legal-entity-founder-share"
                                     aria-label={"Founder " + (index + 1) + " ownership percentage"}
                                     placeholder="%"
+                                    limits={NUMBER_LIMITS.ownership}
                                     disabled={disabled}
                                     value={founder.ownership}
                                     onChange={(event) => updateFounder(index, {

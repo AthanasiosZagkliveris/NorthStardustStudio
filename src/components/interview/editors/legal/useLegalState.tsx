@@ -8,7 +8,7 @@ import { ReactNode, useEffect, useRef } from "react";
 import TextBox from "../../../controls/TextBox.tsx";
 import RemoveButton from "../../../controls/RemoveButton.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
-import { LEGAL_ENTITY_SECTIONS, LegalEntityFounderValue, LegalEntityValue, asLegalEntityValue, createLegalEntityFounder, founderProfileHasContent, founderProfileOf, legalEntityTotalCapital, legalEntityTotalOwnership } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { LEGAL_ENTITY_SECTIONS, LegalEntityFounderValue, LegalEntityValue, asLegalEntityValue, createLegalEntityFounder, founderProfileHasContent, founderProfileOf, legalEntityTotalCapital, legalEntityOwnership } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { LEGAL_REQUIREMENT_TYPES, countryCurrency, limitedRegistrationNumber, registrationNumberRule, jurisdictionIsProfiled, jurisdictionProfile, legalFormOptions, postalCodeLabel, registrationAuthorityFor, sharesTaxAndRegistrationNumber, subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { railId } from "../../rails/railItems.ts";
 import InfoNote, { InfoPoint } from "../../fields/InfoNote.tsx";
@@ -483,11 +483,10 @@ export function useLegalState(props: LegalEntityEditorProps) {
      * here holds something the user typed.
      */
     const soleFounderSurplus = soleFounderForm && entity.founders.length > 1;
-    const totalOwnership = legalEntityTotalOwnership(entity);
+    // As the person reads it: three equal owners at 33.33% make 100% (legalEntityOwnership; owner, 2026-12-08).
+    const totalOwnership = legalEntityOwnership(entity);
     const totalCapital = legalEntityTotalCapital(entity);
-    // Allowing for the rounding a typed "33.33" three times over
-    // produces: 99.99 is the answer the user meant.
-    const ownershipComplete = Math.abs(totalOwnership - 100) < 0.01;
+    const ownershipComplete = totalOwnership === 100;
     /**
      * More than the whole of the organisation has been handed out.
      *
@@ -496,13 +495,13 @@ export function useLegalState(props: LegalEntityEditorProps) {
      * 100% is done, and over 100% cannot be true of any
      * organisation however far through the form the user is.
      */
-    const ownershipOver = totalOwnership - 100 > 0.01;
+    const ownershipOver = totalOwnership > 100;
     /**
      * Less than the whole of it has been handed out. A stage rather
      * than a fault: a table on its way to 100% passes through this
      * on every page load, so it is stated, not flagged.
      */
-    const ownershipShort = 100 - totalOwnership > 0.01;
+    const ownershipShort = totalOwnership < 100;
     /** A percentage (or the capital total), to as many decimals as it actually has. */
     function percent(value: number): string {
         return value.toFixed(value % 1 === 0 ? 0 : 2);

@@ -541,6 +541,17 @@ export function legalEntityTotalOwnership(value: LegalEntityValue): number {
 
 }
 
+/**
+ * The founders' shares, added up, as the person reads them (owner, 2026-12-08: "if exist three equal owners, would appear 33.33 but that
+ * would be 100%"): every share is typed with 2 decimals at most, so each may be up to 0.005 off the share meant; a total within that of
+ * 100% for every owner holding a share IS 100%, and is shown and counted as such. 3 x 33.33 = 99.99, 6 x 16.67 = 100.02: both 100%.
+ */
+export function legalEntityOwnership(value: LegalEntityValue): number {
+    const total = legalEntityTotalOwnership(value);
+    const owners = value.founders.filter(founder => (parseDecimal(founder.ownership.replace("%", "")) ?? 0) > 0).length;
+    return Math.abs(total - 100) <= owners * 0.005 + 1e-9 ? 100 : total;
+}
+
 /** The founders' capital contributions, added up. */
 export function legalEntityTotalCapital(value: LegalEntityValue): number {
 

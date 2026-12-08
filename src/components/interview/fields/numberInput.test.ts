@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { NUMBER_LIMITS, limitedHexText, limitedNumberText, numberInputMode } from "./numberInput.ts";
+import { NUMBER_LIMITS, limitedHexText, limitedNumberText, numberInputMode, numberStep, roundedNumberText, shownNumberText } from "./numberInput.ts";
 
 describe("limitedNumberText", () => {
 
@@ -37,12 +37,44 @@ describe("limitedNumberText", () => {
         expect(limitedNumberText("99.91", "99.9", NUMBER_LIMITS.cancelPercent)).toBe("99.9");
     });
 
-    it("blocks more decimals than allowed", () => {
-        expect(limitedNumberText("12.555", "12.55", percent)).toBe("12.55");
-        expect(limitedNumberText("33.333", "33.33", NUMBER_LIMITS.ownership)).toBe("33.333");
-        expect(limitedNumberText("33.3333", "33.333", NUMBER_LIMITS.ownership)).toBe("33.333");
+    it("rounds more decimals than the field takes, typed or pasted; a whole number takes no point", () => {
+        expect(limitedNumberText("39.258", "39.25", percent)).toBe("39.26");
+        expect(limitedNumberText("33.333", "33.33", NUMBER_LIMITS.ownership)).toBe("33.33");
+        expect(limitedNumberText("8.25", "8.2", NUMBER_LIMITS.unitHours)).toBe("8.3");
+        expect(limitedNumberText("99.999", "99.99", percent)).toBe("100.00");
         expect(limitedNumberText("1.", "1", NUMBER_LIMITS.payments)).toBe("1");
-        expect(limitedNumberText("8.25", "8.2", NUMBER_LIMITS.unitHours)).toBe("8.2");
+    });
+
+    it("rounds what was typed to the field's decimals, never more than 2 (owner, 2026-12-08: 39.258 turns into 39.26)", () => {
+        expect(roundedNumberText("39.258", percent)).toBe("39.26");
+        expect(roundedNumberText("33.3333", NUMBER_LIMITS.ownership)).toBe("33.33");
+        expect(roundedNumberText("8.25", NUMBER_LIMITS.unitHours)).toBe("8.3");
+        expect(roundedNumberText("1.005", percent)).toBe("1.01");
+        expect(roundedNumberText("99.999", percent)).toBe("100.00");
+        expect(roundedNumberText("12.", percent)).toBe("12");
+        expect(roundedNumberText("12.5", percent)).toBe("12.5");
+        expect(roundedNumberText("", percent)).toBe("");
+        expect(roundedNumberText("1,200", NUMBER_LIMITS.money)).toBe("1,200");
+    });
+
+    it("shows a decimal with exactly 2 digits and a whole number as it is (owner, 2026-12-08)", () => {
+        expect(shownNumberText("5.5")).toBe("5.50");
+        expect(shownNumberText("33.33")).toBe("33.33");
+        expect(shownNumberText("20")).toBe("20");
+        expect(shownNumberText("12.")).toBe("12.");
+        expect(shownNumberText("")).toBe("");
+    });
+
+    it("picks the width step from what the field allows (Library 2, VAR019; owner, 2026-12-08)", () => {
+        expect(numberStep(NUMBER_LIMITS.months)).toBe("square");
+        expect(numberStep(NUMBER_LIMITS.years)).toBe("square");
+        expect(numberStep(NUMBER_LIMITS.percent)).toBe("xs");
+        expect(numberStep(NUMBER_LIMITS.ownership)).toBe("xs");
+        expect(numberStep(NUMBER_LIMITS.hoursWeek)).toBe("xs");
+        expect(numberStep(NUMBER_LIMITS.payments)).toBe("xs");
+        expect(numberStep(NUMBER_LIMITS.moneyExtra)).toBe("code");
+        expect(numberStep(NUMBER_LIMITS.volume)).toBe("code");
+        expect(numberStep(NUMBER_LIMITS.money)).toBe("s");
     });
 
     it("refuses pasted text the same way, whole", () => {

@@ -237,9 +237,10 @@ describe("the plan's income tax setting (Global Settings)", () => {
         // The keystroke that would take it past 100 is refused.
         typeInto(rate, "120");
         expect(rate.value).toBe("12");
+        // More decimals than 2 are rounded (owner, 2026-12-08: 39.258 turns into 39.26).
         typeInto(rate, "21.125");
-        expect(rate.value).toBe("21.12");
-        expect(asFinancialFoundationValue(saved).incomeTaxRate).toBe("21.12");
+        expect(rate.value).toBe("21.13");
+        expect(asFinancialFoundationValue(saved).incomeTaxRate).toBe("21.13");
 
     });
 
