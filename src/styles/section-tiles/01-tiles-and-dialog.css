@@ -1058,6 +1058,15 @@
 
 }
 
+/* (A tile that is its title alone has its words on the tile's middle line (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): the
+   title kept the 12px under it that a title takes over its band's line, so the words stood 6px over the middle. With no line, no room under it.) */
+.section-tile[data-title-alone] > .section-tile-title,
+.section-tile-dialog .section-tile[data-title-alone] > .section-tile-title {
+
+    padding-bottom: 0;
+
+}
+
 .section-tile .section-tile-title {
 
     border-bottom-color: transparent;

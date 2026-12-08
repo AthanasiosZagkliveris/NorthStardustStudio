@@ -2113,7 +2113,27 @@ function measureStrategyNest() {
     return out;
 }
 
-export { measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** A TILE THAT IS ITS TITLE ALONE HAS ITS WORDS ON ITS MIDDLE LINE (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): on the
+ *  page and in its layers, the words of a title-alone tile (the Roadmap, Inventory, Completed: data-title-alone) -- the title's box less its padding -- have
+ *  their centre on the tile's centre, within 1.5px. */
+function measureTitleAlone() {
+    const out = [];
+    for (const tile of document.querySelectorAll(".section-tile[data-title-alone]")) {
+        const title = tile.querySelector(":scope > .section-tile-title");
+        if (!title || !tile.getClientRects().length || tile.closest("[hidden]")) {
+            continue;
+        }
+        const t = tile.getBoundingClientRect(), r = title.getBoundingClientRect(), s = getComputedStyle(title);
+        const words = (r.top + parseFloat(s.paddingTop) + r.bottom - parseFloat(s.paddingBottom)) / 2;
+        const off = words - (t.top + t.bottom) / 2;
+        if (Math.abs(off) > 1.5) {
+            out.push({ rule: "a tile that is its title alone has its words on its middle line", detail: (title.innerText ?? "").trim().slice(0, 24) + ": " + off.toFixed(1) + "px from the middle" });
+        }
+    }
+    return out;
+}
+
+export { measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
