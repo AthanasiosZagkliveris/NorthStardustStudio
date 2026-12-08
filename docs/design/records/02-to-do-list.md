@@ -133,7 +133,7 @@ Ordering of work: the **Tile System** first (built, but for 5.3), then the full 
 | Id | Requirement | P | State | Stage |
 |---|---|---|---|---|
 | A3 | WCAG 2.2 AA is the acceptance level, tested in all four reading modes (light, sepia, dark, auto). | M | Gap | V1 |
-| A4 | A setting read by one card lives on that card; the rates and limits read by several pages stay in the Organisation's part of Settings; the person's own choices are Settings' Preferences (Research 22, S7, 2026-12-07; section 5.5.6). | S | Rule | rule |
+| A4 | A setting read by one card lives on that card; the rates and limits read by several pages stay in Settings, which holds only the Organisation's data (Research 22, S7, 2026-12-07; owner, 2026-12-08; section 5.5.6). | S | Rule | rule |
 | A5 | Completeness: each page names which answers are required, in one place, and the page status uses that list. Goals and targets are optional but nudged. | S | Gap | V1 |
 | A8 | Example organisations and their tests are updated with every interface or requirement change. | M | Rule | rule |
 | A9 | Documents in the project are Markdown; PDFs are exports only. | M | Rule | rule |
@@ -236,7 +236,7 @@ The Delivery card as built is described in the Infrastructure & Capability speci
 
 ### 5.5.6 Settings: where each setting lives (closed 2026-12-07)
 
-The rule (A4, Research 22 S7): a setting read by one card lives on that card; a rate or limit read by several pages stays in the Organisation's part of Settings, where it changes rarely and applies across the app (Apple, Human Interface Guidelines, Settings: "general, infrequently changed settings"); the person's own choices are Settings' Preferences, kept on the device.
+The rule (A4, Research 22 S7): a setting read by one card lives on that card; a rate or limit read by several pages stays in Settings, where it changes rarely and applies across the app (Apple, Human Interface Guidelines, Settings: "general, infrequently changed settings"). Settings hold only the Organisation's data, never generic choices, and are not on the Organisations screen (owner, 2026-12-08).
 
 | Setting | Read by | Where it lives |
 |---|---|---|
@@ -248,7 +248,9 @@ The rule (A4, Research 22 S7): a setting read by one card lives on that card; a 
 | Capitalisation limit, useful life, amortisation | Every asset card | Settings (Assets); a card may set its own years |
 | Royalty, affiliate, agent rates | Every card with that option | Settings (Royalties & commissions); a card may set its own rate |
 | Channel Fee Table | Every channel and payment card | Settings (Channel Fee Table), a row by name |
-| Appearance, date presentation, week start, your name | The person, on this device | Settings (Preferences) |
+| Appearance | The person, on this device | The Menu |
+| Date presentation, week start | The person, on this device | The Calendar's funnel |
+| Your name | The person, on this device | The Organisations screen |
 | Focus | The person, on this device | The Menu |
 
 ### 5.5.7 What the business pages could create on the Strategy page

@@ -124,12 +124,12 @@ describe("the Menu (layout rules, section 6, \"The Menu\")", () => {
         expect(rowsOf()).not.toContain("Focus");
     });
 
-    it("holds Settings (the Preferences alone) and Appearance where no Organisation is open (Research 22, S3)", () => {
+    it("holds Appearance alone where no Organisation is open", () => {
         mockSystem(false);
         stop = ThemeService.start();
         renderMenu();
         fireEvent.click(trigger());
-        expect(rowsOf()).toEqual(["Settings", "Appearance"]);
+        expect(rowsOf()).toEqual(["Appearance"]);
     });
 
     it("opens Appearance's reading modes in the same card on the pointer, a press and the keyboard, and closes it with the left arrow or Escape", () => {
@@ -157,7 +157,7 @@ describe("the Menu (layout rules, section 6, \"The Menu\")", () => {
         expect(screen.getByRole("menu", { name: "Menu" })).toBeTruthy();
     });
 
-    it("opens each tool and closes: Search's dialog, the Notes' panel, Focus, the Global Settings and the Calendar on the page it is pressed on", () => {
+    it("opens each tool and closes: Search's dialog, the Notes' panel, Focus, Settings and the Calendar on the page it is pressed on", () => {
         mockSystem(false);
         stop = ThemeService.start();
         renderMenu({ organizationOpen: true, focusable: true });

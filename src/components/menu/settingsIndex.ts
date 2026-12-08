@@ -20,7 +20,6 @@ const rows = (section: string, labels: readonly string[]): SettingEntry[] => lab
 const whole = (section: string, labels: readonly string[]): SettingEntry[] => labels.map(label => ({ label, section, anchor: railId(section) }));
 
 export const SETTINGS_INDEX: readonly SettingEntry[] = [
-    ...rows("Preferences", ["Appearance", "Date presentation", "Week starts on", "Your name"]),
     ...rows("Financial plan", ["Plan Start", "Plan Length", "Amounts", "Income Tax"]),
     ...whole("Business stages", ["Business stages", "Planning", "Launching", "Managing", "Growing"]),
     ...whole("Channel Fee Table", ["Channel Fee Table"]),
