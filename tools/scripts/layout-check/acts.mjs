@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType, measureCardFrame, measureRowXColumn } from "./measures.mjs";
+import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
@@ -1231,4 +1231,28 @@ export async function planMilestoneRows(_page, ctx) {
     } finally {
         await page.context().close();
     }
+}
+
+/** A STRATEGY THEME'S NESTED CARDS (strategy-nested-cards): the walk opens a page's dialogs, not a Theme's card in the Strategic Period, so this place opens the
+ *  first Theme card and measures its Goals, Objectives, Metrics and Initiatives. */
+export async function strategyNest(page, ctx) {
+    const where = "Strategy System › Strategic Period › a Theme";
+    const rule = "a nested Strategy card: its title band from its top edge, 12px under the band, the Theme's edge";
+    if (!(await openPage(page, ctx.base, "Strategy System", "Strategy System"))) {
+        return [{ page: where, rule, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const period = page.locator("button.section-tile[data-tile=\"strategy-foundation-3\"]").first();
+    if (!(await period.count())) {
+        return [{ page: where, rule, detail: "no Strategic Period tile" }];
+    }
+    await period.evaluate(node => node.click());
+    await page.waitForTimeout(700);
+    const theme = page.locator(".section-tile-overlay button.section-tile:not(.roadmap-button)", { hasText: /\S/ }).filter({ hasNotText: /^\s*ROADMAP\s*$/i }).first();
+    if (!(await theme.count())) {
+        return [{ page: where, rule, detail: "no Theme card" }];
+    }
+    await theme.evaluate(node => node.click());
+    await page.waitForTimeout(800);
+    return (await page.evaluate(measureStrategyNest)).map(found => ({ page: where, ...found }));
 }

@@ -208,6 +208,10 @@ export const FAULTS = [
     // ---- The places outside the System pages. ----
     { rules: ["plan-milestone-rows"], size: "laptop", css: ".business-capability-plan-row.business-capability-plan-stage { margin-right: 0 !important; }" },
     { rules: ["panels-over-layers"], size: "laptop", css: "body:has(.section-tile-overlay) :is(.notepad-panel, .org-calendar-panel) { z-index: 29 !important; } body::after { content: none !important; }" },
+    { rules: ["strategy-nested-cards"], size: "laptop", css: ".strategy-metric-box > .strategy-box-head::before { content: none !important; }" },
+    { rules: ["strategy-nested-cards"], size: "laptop", css: ".section-tile-dialog:has(.strategy-theme-dialog) { padding-top: 12px !important; }" },
+    { rules: ["strategy-nested-cards"], size: "laptop", css: ".strategy-box-body > .optional-field:first-child { margin-top: 0 !important; }" },
+    { rules: ["strategy-nested-cards"], size: "laptop", css: ".strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) { border-color: rgb(201, 201, 201) !important; }" },
     { rules: ["card-band-run"], size: "laptop", pages: ["Foundation & Engagement"], css: ".section-tile-dialog .legal-entity-org-section, .floating-card-body .legal-entity-org-section { background-color: rgba(120, 80, 60, 0.12) !important; }" },
     { rules: ["question-group-line"], size: "laptop", pages: ["Foundation & Engagement"], css: ".radio-choice > .business-tick-heading:not(:first-child) { border-top: 0 !important; }" },
     { rules: ["divider-edge-to-edge"], size: "laptop", pages: IDENTITY, css: ".section-tile-dialog { background-image: none !important; }" },

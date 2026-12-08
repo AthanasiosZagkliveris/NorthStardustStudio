@@ -2058,7 +2058,62 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+/** A STRATEGY THEME'S NESTED CARDS (owner, 2026-12-08: "Between the nested rails and the cards, required an edge (like the Theme cards)", "Check the gaps
+ *  (description, card's header)", "What is this bright colour band above the Theme's header?", "What about initiatives, and Metric?"; AI 9 s8, "A card's
+ *  parts"): in the top layer, every Goal, Objective, Metric and Initiatives box has a title band behind its head, the band starts at its card's top edge (no
+ *  strip of ground over it, nothing clipping it), a field under the band that is no band stands 12px under it, and every nested card's edge is the layer's. */
+function measureStrategyNest() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer || !layer.querySelector(".strategy-theme-dialog, .strategy-goal-card")) {
+        return [];
+    }
+    const out = [];
+    const rule = "a nested Strategy card: its title band from its top edge, 12px under the band, the Theme's edge";
+    const shown = node => node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0 && getComputedStyle(node).visibility !== "hidden";
+    const clear = colour => colour === "rgba(0, 0, 0, 0)" || colour === "transparent" || /\/ 0\)$/.test(colour);
+    const edge = getComputedStyle(layer).borderLeftColor;
+    const name = node => (node.innerText ?? "").trim().split("\n")[0].slice(0, 24) || node.className.toString().slice(0, 40);
+    const heads = [...layer.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head, .strategy-theme-fields > .strategy-theme-head:first-child")].filter(shown);
+    for (const head of heads) {
+        const card = head.parentElement.matches(".strategy-theme-fields") ? layer : head.parentElement;
+        const band = getComputedStyle(head, "::before");
+        if (band.content === "none" || clear(band.backgroundColor)) {
+            // (A Theme's head with no band of its own on a sideways phone: the layer's title band stands above it there.)
+            if (card !== layer) {
+                out.push({ rule, detail: name(head) + ": no title band" });
+            }
+            continue;
+        }
+        const box = head.getBoundingClientRect();
+        const top = box.top + parseFloat(band.top), bottom = box.bottom - parseFloat(band.bottom);
+        const inner = card.getBoundingClientRect().top + (parseFloat(getComputedStyle(card).borderTopWidth) || 0);
+        if (Math.abs(top - inner) > 1) {
+            out.push({ rule, detail: name(head) + ": band from " + Math.round(top) + ", the card's top edge at " + Math.round(inner) });
+        }
+        // (What clips the band: the nearest box between the head and its card that hides what overflows it.)
+        for (let node = head.parentElement; node && node !== card.parentElement; node = node.parentElement) {
+            if (getComputedStyle(node).overflowY !== "visible" && node.getBoundingClientRect().top > top + 1) {
+                out.push({ rule, detail: name(head) + ": its band cut " + Math.round(node.getBoundingClientRect().top - top) + "px at the top by " + node.className.toString().slice(0, 40) });
+                break;
+            }
+        }
+        const next = head.parentElement.matches(".strategy-theme-fields") ? head.nextElementSibling : [...head.parentElement.children].find(child => child !== head && shown(child) && !child.matches(".strategy-card-nav-lane, .strategy-box-nav"));
+        const first = next?.matches(".strategy-box-body") ? [...next.children].find(shown) : next;
+        if (first && shown(first) && !first.matches(".legal-entity-org-section") && !head.parentElement.matches(".strategy-initiatives-box")) {
+            const gap = Math.round(first.getBoundingClientRect().top - bottom);
+            if (gap < 11) {
+                out.push({ rule, detail: name(head) + ": " + name(first) + " " + gap + "px under the band" });
+            }
+        }
+        // (A layer drawn with no frame -- a sideways phone's -- has no edge to match.)
+        if (card !== layer && !clear(edge) && parseFloat(getComputedStyle(layer).borderLeftWidth) > 0 && getComputedStyle(card).borderLeftColor !== edge) {
+            out.push({ rule, detail: name(head) + ": edge " + getComputedStyle(card).borderLeftColor + ", the Theme's " + edge });
+        }
+    }
+    return out;
+}
+
+export { measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

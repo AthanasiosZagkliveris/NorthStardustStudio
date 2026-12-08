@@ -508,6 +508,16 @@ table.business-relationship-table {
 
 }
 
+/* A NESTED CARD'S EDGE (owner, 2026-12-08, "Between the nested rails and the cards, required an edge (like the Theme cards)"): a Goal, an Objective and a Metric
+   are cards in the Theme's card, so their edge is the Theme's own -- the hue's edge line, not the pale neutral line --, and it stands between each card and the
+   rail beside it, as the Theme's edge stands between the Theme and its rail. layout check, "nested-card-edge". */
+.strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box),
+.strategy-goal-card :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) {
+
+    border-color: hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));
+
+}
+
 .strategy-goal-box,
 .strategy-objective-box {
 
