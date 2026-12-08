@@ -207,6 +207,7 @@ export const FAULTS = [
     { rules: ["colour-card"], size: "laptop", pages: BRAND, js: "if (!window.proveEscape) { window.proveEscape = true; addEventListener('keydown', event => { if (event.key === 'Escape' && document.querySelector('.date-cell-popup')) event.stopImmediatePropagation(); }, true); }" },
     // ---- The places outside the System pages. ----
     { rules: ["plan-milestone-rows"], size: "laptop", css: ".business-capability-plan-row.business-capability-plan-stage { margin-right: 0 !important; }" },
+    { rules: ["title-menu-card"], size: "laptop", css: ".card-title-block > .card-title-help[role=\"menu\"] { left: 0 !important; right: 0 !important; width: auto !important; translate: none !important; background: var(--bg-help) !important; }" },
     { rules: ["panels-over-layers"], size: "laptop", css: "body:has(.section-tile-overlay) :is(.notepad-panel, .org-calendar-panel) { z-index: 29 !important; } body::after { content: none !important; }" },
     { rules: ["strategy-nested-cards"], size: "laptop", css: ".strategy-metric-box > .strategy-box-head::before { content: none !important; }" },
     { rules: ["strategy-nested-cards"], size: "laptop", css: ".section-tile-dialog:has(.strategy-theme-dialog) { padding-top: 12px !important; }" },

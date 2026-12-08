@@ -1256,3 +1256,54 @@ export async function strategyNest(page, ctx) {
     await page.waitForTimeout(800);
     return (await page.evaluate(measureStrategyNest)).map(found => ({ page: where, ...found }));
 }
+
+/** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; AI 9 s12, "The
+ *  filter and sort window"; AI 9 s4): the Segments' list opens in the card's tint, not the help box's neutral ground, its chosen row in the card's accent, not
+ *  the app's blue, and as wide as its longest option with its 12px inside. */
+export const TITLE_MENU_CARD = "a chapter title's list is the drop-down card: the card's tint, as wide as its longest option";
+
+export async function titleMenuCard(page, ctx) {
+    const where = "Business System › Foundation & Engagement › the Segments' list";
+    if (!(await openPage(page, ctx.base, "Business System", "Foundation & Engagement"))) {
+        return [{ page: where, rule: TITLE_MENU_CARD, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const arrow = page.locator(".card-title-block button.label-arrow[aria-controls]").first();
+    if (!(await arrow.count())) {
+        return [{ page: where, rule: TITLE_MENU_CARD, detail: "no Segments' arrow (the example has one Segment)" }];
+    }
+    await arrow.evaluate(node => node.click());
+    await page.waitForTimeout(400);
+    const found = await page.evaluate(() => {
+        const menu = document.querySelector(".card-title-block > .card-title-help[role=\"menu\"]");
+        if (!menu) {
+            return ["the list did not open"];
+        }
+        const out = [];
+        const probe = document.createElement("div");
+        probe.style.background = "var(--bg-help)";
+        probe.style.color = "var(--text-primary)";
+        menu.parentElement.append(probe);
+        const neutral = getComputedStyle(probe).backgroundColor, blue = getComputedStyle(probe).color;
+        probe.remove();
+        const style = getComputedStyle(menu);
+        if (style.backgroundColor === neutral) {
+            out.push("the help box's neutral ground " + neutral + ", not the card's tint");
+        }
+        const chosen = menu.querySelector(".option-picker-option-chosen");
+        if (chosen && getComputedStyle(chosen).color === blue) {
+            out.push("its chosen row in the app's blue " + blue);
+        }
+        const options = [...menu.querySelectorAll(".menu-option")];
+        // (A row's need: its parts -- the bullet's room and its words -- and its padding; the words measured as drawn, the parts as boxes.)
+        const need = option => { const s = getComputedStyle(option); const parts = [...option.childNodes].map(node => { if (node.nodeType === 1) { return node.getBoundingClientRect().width; } const range = document.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect().width; }); return parts.reduce((a, b) => a + b, 0) + (parseFloat(s.columnGap) || 0) * Math.max(0, parts.length - 1) + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight); };
+        const longest = Math.max(...options.map(need));
+        const room = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+        const width = menu.getBoundingClientRect().width;
+        if (width > longest + room + 2) {
+            out.push(Math.round(width) + "px wide, its longest option needs " + Math.round(longest + room) + "px");
+        }
+        return out;
+    });
+    return found.map(detail => ({ page: where, rule: TITLE_MENU_CARD, detail }));
+}
