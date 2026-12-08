@@ -329,6 +329,23 @@ export async function foundationSystems(page, ctx) {
     if (systems && (systems.framed || systems.titled || Math.abs(systems.off) > 2)) {
         fail("a Capability's Systems centred, with no frame and no title", JSON.stringify(systems));
     }
+    // (The Capability's title, its symbol and its "i" on the page's middle, over the centred Systems -- owner, 2026-12-03 12:41 UTC+2: "place the Foundation title
+    // with its symbols in the middle".)
+    const title = await page.evaluate(() => {
+        const row = document.querySelector(".conversation-card > .interview-header > .interview-header-title-row");
+        const rule = document.querySelector(".interview-header .interview-divider")?.getBoundingClientRect();
+        if (!row || !rule) {
+            return null;
+        }
+        const parts = [...row.querySelectorAll(".interview-header-icon, h1, .info-note-button")].map(part => part.getBoundingClientRect()).filter(box => box.width > 0);
+        const left = Math.min(...parts.map(box => box.left));
+        const right = Math.max(...parts.map(box => box.right));
+        const off = Math.round((left + right) / 2 - (rule.left + rule.right) / 2);
+        return Math.abs(off) > 6 ? { left: Math.round(left), right: Math.round(right), rule: [Math.round(rule.left), Math.round(rule.right)], off } : null;
+    });
+    if (title) {
+        fail("a Capability's title with its symbol and \"i\" on the page's middle", JSON.stringify(title));
+    }
     // (The Systems fill the laptop's room: square, their gap grown in proportion, the rows even about the arrow level, from the chapter line or down to the
     // chapter's foot 12px over the band, and the page not scrolled -- owner, 2026-12-03.)
     const room = await page.evaluate(() => {
