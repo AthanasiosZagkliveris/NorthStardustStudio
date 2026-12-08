@@ -175,7 +175,8 @@ export function LevelSize({
 
             <span className="brand-hierarchy-size">
 
-                <NumberCell kind="int"
+                <NumberCell
+ limits={NUMBER_LIMITS.pixels} kind="int"
                     ref={box}
                     className="brand-size-input"
                     aria-label={`${label} size in pixels, recommended ${range}`}

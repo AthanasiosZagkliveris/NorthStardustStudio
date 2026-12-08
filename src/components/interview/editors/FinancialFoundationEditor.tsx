@@ -2,7 +2,6 @@ import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.t
 import CardBody from "../cards/CardBody.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
-import { numberStep } from "./BusinessEngagementModel.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import AddButton from "../../controls/AddButton.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
@@ -25,7 +24,7 @@ import { workHue } from "../../../framework/engine/WorkColours.ts";
 import { summaryText } from "../cards/cardSummary.ts";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
-import { NUMBER_LIMITS, type NumberLimit, limitedNumberText, numberInputMode } from "../fields/numberInput.ts";
+import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/numberInput.ts";
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
@@ -233,8 +232,7 @@ export default function FinancialFoundationEditor({
                 {limits
                     ? (
                         <NumberCell
-                            inputMode={numberInputMode(limits)}
-                            data-size={numberStep(limits)}
+                            limits={limits}
                             aria-label={ariaLabel}
                             placeholder={placeholder}
                             disabled={disabled}
@@ -660,6 +658,7 @@ export default function FinancialFoundationEditor({
                                                 />
                                             )}
                                         <NumberCell
+                                            limits={NUMBER_LIMITS.money}
                                             aria-label={what + " milestone " + (position + 1) + " amount"}
                                             placeholder={amountPlaceholder}
                                             disabled={disabled}

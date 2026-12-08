@@ -161,9 +161,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
             <CardBody key={key} parts={[{ field: labelWithCurrency(label, currency), inline: true, by: "business", control: <>
                 <NumberCell
                     className="business-demand-number"
-                    // (The Code step: a price range's two figures and their labels on one row.)
-                    data-size="code"
-                    inputMode="decimal"
+                    limits={NUMBER_LIMITS.money}
                     aria-label={label + ", " + words("k15") + ", " + whose}
                     placeholder="e.g. 40"
                     disabled={disabled || range.unknown}

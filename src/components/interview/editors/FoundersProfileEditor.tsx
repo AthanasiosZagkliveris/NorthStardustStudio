@@ -355,6 +355,7 @@ export default function FoundersProfileEditor({
         const minimum = survivalMinimum({ householdIncome: budget.income, householdCosts: budget.costs });
         const cell = (text: string, value: string, key: "householdIncome" | "householdCosts") => (
             <NumberCell
+                limits={NUMBER_LIMITS.money}
                 aria-label={who + " " + text.toLowerCase()}
                 placeholder={survival.placeholder}
                 disabled={disabled}
@@ -430,6 +431,7 @@ export default function FoundersProfileEditor({
                                         onClear={() => soleFounder.onCapital("")}
                                     >
                                         <NumberCell
+                                            limits={NUMBER_LIMITS.money}
                                             aria-label={who + " " + soleFounder.label}
                                             placeholder={soleFounder.placeholder}
                                             disabled={disabled}

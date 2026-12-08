@@ -1,0 +1,11 @@
+[
+  "conversation/02-dynamic-tables.css | .colour-popup-code .option-picker | width",
+  "conversation/09-brand-style-cards.css | .brand-side-rows .option-picker | width",
+  "conversation/11-legal-entity.css | .legal-entity-side-row > .legal-entity-field > .option-picker | width",
+  "global-settings.css | .settings-page .settings-field .option-picker .option-picker-trigger.interview-input | width",
+  "global-settings.css | .settings-page .settings-field .option-picker | width",
+  "section-tiles/02-open-cards-and-boxes.css | .business-founder-open .business-founder-grid .option-picker | max-width,width",
+  "section-tiles/07-floating-cards-and-page-layout.css | :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > .month-picker:last-child | width",
+  "section-tiles/07-floating-cards-and-page-layout.css | :root:root .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker | width",
+  "section-tiles/11-carousel-rail-and-strategic-period.css | .strategy-period-column .strategy-period-box .month-picker | width"
+]

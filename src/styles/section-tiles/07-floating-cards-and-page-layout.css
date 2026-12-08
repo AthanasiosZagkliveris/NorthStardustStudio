@@ -1941,25 +1941,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell:last-child {
+    
 
-        width: var(--control-code, 128px) !important;
+    /* (Each figure at its own step (AI 9, "A floating card's number cells at their width step"): number-cell.css, from the field's limits.) */
+    
 
-    }
-
-    /* (Each figure at its own step (AI 9, "A floating card's number cells at their width step"): a percent, hours, weeks, months or a count XS, a volume Code,
-       money S (round 11: a week's box had taken the Code step).) */
-    :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="xs"]:not(.business-demand-number):last-child {
-
-        width: var(--control-xs, 80px) !important;
-
-    }
-
-    :root:root :is(.floating-card-host, .section-tile-overlay) :is(.business-field-side, .business-foundation-field, .legal-entity-field) > input.number-cell[data-size="s"]:last-child {
-
-        width: var(--control-s, 220px) !important;
-
-    }
+    
 
     /* (A Revenue Stream's fields as on the desktop: every label in the label column, beside its answer, wrapping onto a second line where it is long.) */
 
@@ -2032,11 +2019,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    :root:root .floating-card-host .legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide) > .number-cell {
-
-        width: var(--control-code, 128px) !important;
-
-    }
+    
 
     /* (A CARD OR A DIALOG ENDS WITH ITS LAST LINE (point 14: "the big empty area under Recorded"): the quarter of the window a long scroller keeps under its end
        (useScrollRules, data-reserve) is not kept on a phone, as a phone's page keeps none; its last line, 12px and the footer's band end it.) */

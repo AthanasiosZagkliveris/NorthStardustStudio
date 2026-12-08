@@ -8,6 +8,7 @@ import TextBox from "../../controls/TextBox.tsx";
 import CardShell from "../cards/CardShell.tsx";
 import FieldLabel from "../../controls/FieldLabel.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
+import { NUMBER_LIMITS } from "../fields/numberInput.ts";
 import { cardNameMissing } from "../../../framework/engine/cards/SystemCardCompleteness.ts";
 import {
     STRATEGY_METRIC_CURRENCY_UNIT,
@@ -1113,7 +1114,7 @@ function MetricList({
                                 </FieldLabel>
                                 <FieldStatus label={`Metric ${metricIndex + 1} baseline`} keyLabel="baseline" />
                                 <NumberCell
-                                    
+                                    limits={NUMBER_LIMITS.volume}
                                     aria-label={`Metric ${metricIndex + 1} baseline`}
                                     disabled={disabled}
                                     value={metric.baseline}
@@ -1128,7 +1129,7 @@ function MetricList({
                                     {`Target (${formatMonthShort(objective.period.end)})`}
                                 </FieldLabel>
                                 <NumberCell
-                                    
+                                    limits={NUMBER_LIMITS.volume}
                                     aria-label={`Metric ${metricIndex + 1} target`}
                                     disabled={disabled}
                                     value={metric.target}

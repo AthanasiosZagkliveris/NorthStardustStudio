@@ -3,7 +3,6 @@
  * One part of the Infrastructure & Capability editor (see BusinessCapabilityEditor.tsx): what it needs of the parts before it comes in as `scope`; what the parts after it need goes out.
  */
 import { givesWorkingHours } from "../../../../framework/engine/capability/partnerGroups.ts";
-import { numberStep } from "../BusinessEngagementModel.ts";
 import AddButton from "../../../controls/AddButton.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { Fragment, ReactNode, useEffect } from "react";
@@ -244,7 +243,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
 
                                     {/* A performer that stands for several people (a team): how many. */}
                                     {onPeople && id !== "" && (unitsCapOf(holds[id] ?? "") ?? 1) > 1 && (
-                                        <NumberCell kind="int"
+                                        <NumberCell
+                                            limits={NUMBER_LIMITS.perItem}
                                             className="business-capability-people"
                                             aria-label={what + " team " + (position + 1) + " people"}
                                             placeholder="1"
@@ -409,7 +409,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                         {/* (Every row keeps the places of the units and of the link, so the dropdowns end at one x.) */}
                                         {anyUnits && !hasUnits && <span className="business-capability-row-spacer business-capability-row-spacer-units" aria-hidden="true" />}
                                         {slot && hasUnits && (
-                                            <NumberCell kind="int"
+                                            <NumberCell
+                                                limits={NUMBER_LIMITS.perItem}
                                                 className="business-capability-people"
                                                 aria-label={what + " units of " + nameOf(slot)}
                                                 placeholder="1"
@@ -1047,7 +1048,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                             {row.label}
                                         </span>
                                         <NumberCell
-                                            data-size={numberStep(NUMBER_LIMITS.unitHours)}
+                                            limits={NUMBER_LIMITS.unitHours}
                                             className="delivery-number delivery-person-hours"
                                             aria-label={row.label + " hours" + perUnit + " of " + offering.label + (row.external ? " (external)" : " (founder)")}
                                             placeholder="0"
@@ -1097,7 +1098,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             !recurring && (
                     <CardBody parts={[{ field: "Calendar Time (weeks)", info: DELIVERY_HELP.duration, side: true, by: "business", control: <>
                         <NumberCell
-                            data-size={numberStep(NUMBER_LIMITS.weeks)}
+                            limits={NUMBER_LIMITS.weeks}
                             className="delivery-number"
                             aria-label={offering.label + " calendar time, weeks"}
                             placeholder="e.g. 2"
@@ -1133,8 +1134,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 owner, 2026-11-18 12:41, "Fix the fields and their cells properly", and the layout check.) */
                             sessions && (
                     <CardBody parts={[{ field: "Customers in one session", info: DELIVERY_HELP.perSession, by: "business", control: <>
-                        <NumberCell kind="int"
-                            data-size={numberStep(NUMBER_LIMITS.quantity)}
+                        <NumberCell
+ limits={NUMBER_LIMITS.quantity} kind="int"
                             className="delivery-number"
                             aria-label={offering.label + " customers in one session"}
                             placeholder="1"
@@ -1149,7 +1150,7 @@ batches && (
                     <>
                         <CardBody parts={[{ field: "Set-up for a batch (hours)", info: DELIVERY_HELP.batch, side: true, by: "business", control: <>
                             <NumberCell
-                                data-size={numberStep(NUMBER_LIMITS.unitHours)}
+                                limits={NUMBER_LIMITS.unitHours}
                                 className="delivery-number"
                                 aria-label={offering.label + " set-up hours for a batch"}
                                 placeholder="0"
@@ -1159,8 +1160,8 @@ batches && (
                             />
                         </> }]} />
                         <CardBody parts={[{ field: "Units in a batch", side: true, by: "business", control: <>
-                            <NumberCell kind="int"
-                                data-size={numberStep(NUMBER_LIMITS.quantity)}
+                            <NumberCell
+ limits={NUMBER_LIMITS.quantity} kind="int"
                                 className="delivery-number"
                                 aria-label={offering.label + " units in a batch"}
                                 placeholder="1"
@@ -1213,8 +1214,8 @@ batches && (
                                     )}
                             </> }]} />
                             <CardBody parts={[{ field: "How many units can it hold at once?", by: "business", control: <>
-                                <NumberCell kind="int"
-                                    data-size={numberStep(NUMBER_LIMITS.quantity)}
+                                <NumberCell
+ limits={NUMBER_LIMITS.quantity} kind="int"
                                     className="delivery-number"
                                     aria-label={offering.label + " units the equipment holds at once"}
                                     placeholder="1"

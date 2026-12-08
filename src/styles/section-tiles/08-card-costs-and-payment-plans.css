@@ -47,15 +47,7 @@
 /* The units of a resource an activity takes: a square cell of two digits, the resource's picker taking the room that frees. */
 .business-capability-resource-row .interview-input.interview-input.business-capability-people {
 
-    flex: 0 0 var(--card-cell-height);
-
-    width: var(--card-cell-height);
-    min-width: var(--card-cell-height);
-
-    padding-left: 4px;
-    padding-right: 4px;
-
-    text-align: center;
+    flex: none;
 
 }
 

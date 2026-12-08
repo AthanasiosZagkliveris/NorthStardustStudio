@@ -37,9 +37,8 @@
 
 }
 
-.settings-number{
-
-    width:120px;
+/* (A square figure is centred in its box: number-cell.css.) */
+.settings-number:not([data-size="square"]){
 
     text-align:right;
 
@@ -108,11 +107,6 @@
 
 }
 
-.settings-table .settings-number{
-
-    width:96px;
-
-}
 
 /* What a setting says is wrong with itself (the Opening Date before the Plan Start): the app's danger red. */
 .settings-alarm{
@@ -146,13 +140,6 @@
 
 }
 
-.settings-page .settings-number-column .settings-number,
-.settings-page .settings-table .settings-number{
-
-    width:100%;
-    min-width:96px;
-
-}
 
 
 .settings-asset{
@@ -286,11 +273,6 @@
 
 }
 
-.settings-assets-table .settings-number{
-
-    width:120px;
-
-}
 
 .settings-assets-table .settings-number-column{
 
@@ -302,12 +284,6 @@
    A figure box is 112px (a card's short cell), never a column's whole width; the Assets table has four columns of fixed widths -- the asset, its cost, its
    useful life, the reset -- and is as wide as they are. */
 
-.settings-page .settings-number-column .settings-number,
-.settings-page .settings-table .settings-number,
-.settings-page .settings-assets-table .settings-number{
-    min-width:0;
-
-}
 
 /* (THE TABLES FIT THE PAGE ON A TABLET (owner, 2026-12-01 10:32 UTC+2: "check if the app on mobile or tablet follows the style ... and the layout is not
    broken"; at 768 to 1024 wide the Business stages and Assets tables ran past the page, their Reset cut): each table its own width where the page has the room
@@ -332,19 +308,8 @@
 }
 
 /* ---- SMALLER CELLS, A STEADY TABLE ---- */
-.settings-page .settings-number{
 
-    width:88px;
 
-}
-
-.settings-page .settings-number-column .settings-number,
-.settings-page .settings-table .settings-number,
-.settings-page .settings-assets-table .settings-number{
-
-    width:80px;
-
-}
 
 .settings-asset-order{
 
@@ -390,18 +355,7 @@
 }
 
 /* ---- ROUND THREE ---- */
-/* A percent has room for two digits: a square. */
-.settings-page .settings-number.settings-percent,
-.settings-page .settings-number-column .settings-number.settings-percent,
-.settings-page .settings-table .settings-number.settings-percent{
-
-    width:var(--card-cell-height, 44px);
-    min-width:0;
-
-    padding-left:4px;
-    padding-right:6px;
-
-}
+/* (A figure's width and padding come from its width step: number-cell.css, Library 2 VAR019; owner, 2026-12-08.) */
 
 /* The drop-downs of the page are as wide as their words need. */
 .settings-page .settings-field .option-picker,
@@ -456,11 +410,7 @@
 .settings-page .settings-stages-table col.settings-col-asset{ width:348px; }
 
 /* A FEE'S PERCENT has a point and two decimals ("1.69", "10.5"): a square and 12px more, the Quantity box's 56px, so no rate is cut (2026-11-14). */
-.settings-page .settings-fee-table .settings-number.settings-percent{
 
-    width:calc(var(--card-cell-height, 44px) + var(--gap-12));
-
-}
 
 /* (SETTINGS ON A PHONE (owner, 2026-11-28 19:42 and 19:44 UTC+2, phone round 7, points 6 and 7: "Generally check the setting page and try to fix it"): a label and its
    "i" stay together -- a long label wraps and the "i" follows its last word; a figure's box stands at one place on every row, one width, its unit after it in a
@@ -468,11 +418,6 @@
    phone's title sizes; 12px between one setting and the next.) */
 @media (max-width:600px), (orientation:landscape) and (max-height:479px){
 
-    :root .settings-page .settings-number{
-
-        width:72px;
-
-    }
 
     .settings-page .review-group-title{
 
@@ -1499,12 +1444,6 @@
 
     }
 
-        .settings-page .settings-fee-table .settings-number:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)),
-    .settings-page .settings-fee-table .settings-number.settings-percent:where(:not(.settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input)) {
-
-        width:72px;
-
-    }
 
     }
 
@@ -1608,10 +1547,6 @@
     /* (Every figure at the control column's right end, as the page's other figures; a duration's unit in its label, "Duration (months)" (owner, 2026-11-30
        20:49 UTC+2, round 15: "check the settings page thoroughly; make sure it is consistent").) */
 
-        .settings-page .settings-assets-table tbody td[data-label] .settings-number {
-        width: 72px;
-
-    }
 
     /* (A reset under its block's figures, from the control column.) */
 

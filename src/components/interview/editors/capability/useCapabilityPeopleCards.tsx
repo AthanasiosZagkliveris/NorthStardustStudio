@@ -20,7 +20,6 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import { TileAdd, OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
-import { numberStep } from "../BusinessEngagementModel.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
@@ -248,7 +247,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
 
                     <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", control: <>
                         <NumberCell
-                            
+                            limits={NUMBER_LIMITS.money}
                             aria-label={nameWithCurrency(founderLabel + " salary " + per, organisationCurrency)}
                             placeholder={"Salary " + per}
                             disabled={disabled}
@@ -275,6 +274,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     <CardBody parts={[{ field: "Working Hours", info: DELIVERY_HELP.hours, keyLabel: "working-hours", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
+                            limits={hoursLimit}
                             aria-label={founderLabel + " working hours " + per}
                             placeholder={period === "week" ? "40" : period === "year" ? "2080" : "173"}
                             disabled={disabled}
@@ -288,6 +288,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     <CardBody parts={[{ field: "Delivery Hours", info: DELIVERY_HELP.deliveryHours, keyLabel: "delivery-hours", by: "business", control: <>
                         <NumberCell
                             className="delivery-number"
+                            limits={deliveryLimit}
                             aria-label={founderLabel + " delivery hours " + per}
                             placeholder={period === "week" ? "e.g. 22" : period === "year" ? "e.g. 1150" : "e.g. 96"}
                             disabled={disabled}
@@ -310,6 +311,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         <CardBody parts={[{ field: "Delivering (%)", info: DELIVERY_HELP.share, by: "business", control: <>
                             <NumberCell
                                 className="delivery-number"
+                                limits={NUMBER_LIMITS.percent}
                                 aria-label={founderLabel + " share of working hours spent delivering, percent"}
                                 placeholder="60"
                                 disabled={disabled}
@@ -862,8 +864,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         ? {
                             field: (
                                 <CardBody parts={[{ field: "Qty", by: "business", control: <>
-                                    <NumberCell kind="int"
-                                        
+                                    <NumberCell
+                                        limits={NUMBER_LIMITS.quantity}
                                         aria-label={(partner.name.trim() || "Entry " + number) + " quantity"}
                                         placeholder="1"
                                         disabled={disabled}
@@ -925,8 +927,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     holds an answer keeps showing it.) */}
                 {scope === "offering" && (givesWorkingHours(partner) || partner.hoursAvailable.trim() !== "") && (
                     <CardBody parts={[{ field: "Hours a month they can give", keyLabel: "Hours a month they can give", side: true, by: "business", control: <>
-                        <NumberCell kind="decimal"
-                            data-size={numberStep(NUMBER_LIMITS.hoursMonth)}
+                        <NumberCell
+ limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
                             aria-label={(partner.name.trim() || "Entry " + number) + " hours a month they can give"}
                             placeholder="h"
                             disabled={disabled}
@@ -937,7 +939,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 )}
                 {scope === "offering" && partner.category === "suppliers" && (LEAD_TIME_GROUPS.includes(partner.group) || partner.leadWeeks.trim() !== "") && (
                     <CardBody parts={[{ field: "Weeks to deliver", keyLabel: "Lead time (weeks)", info: ["From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead."], side: true, by: "business", control: <>
-                        <NumberCell kind="decimal"
+                        <NumberCell
+ limits={NUMBER_LIMITS.weeks} kind="decimal"
                             aria-label={(partner.name.trim() || "Entry " + number) + " weeks to deliver"}
                             placeholder="e.g. 3"
                             disabled={disabled}
