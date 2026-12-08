@@ -388,7 +388,7 @@ describe("BusinessCapabilityEditor founders' share of working hours", () => {
         fireEvent.change(screen.getByLabelText(/^Ann delivery hours/), { target: { value: "112" } });
         expect(note()?.textContent).toBe("70% of working hours");
         expect(document.body.textContent).not.toMatch(/Delivery hours: 112/);
-        expect(note()!.classList.contains("delivery-muted")).toBe(true);
+        expect(note()!.getAttribute("data-part")).toBe("source-note");
     });
 
     it("shows nothing while the working hours are blank or 0", () => {

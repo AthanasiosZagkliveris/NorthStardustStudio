@@ -1780,7 +1780,9 @@ function measurePartTints() {
     const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]';
     const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.textContent ?? "").trim().slice(0, 24) + "\"";
     // (A card in a card, a theme box, a notes aside, a list, the Sales Forecast's answer box and a table's column-head row are grounds, not bands (AI 9 s8, the card's ground): a card takes the other of its hue's two tints, AI 9 s8 "Nested cards swap two tints"; the card part's own check measures them.)
-    const GROUND = ".business-foundation-card, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
+    // (An Activity is a card too, on the ground the cards take (16-business-infrastructure.css, ".business-capability-activity"): where it fills its layer, as
+    // the one Activity of a Stage does, it is not a band.)
+    const GROUND = ".business-foundation-card, .business-capability-activity, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
     // (A box's title in a one-column card keeps its 24% on a phone, where its bar goes with the frames, owner 2026-11-28.)
     const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child";
     const found = [];
@@ -1912,7 +1914,9 @@ function measureLabelOwner() {
         return [];
     }
     const OWNERS = '[data-part~="label"], [data-part~="tick"], [data-part~="source-note"], [data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"], button, a, input, select, textarea, .option-picker, .section-tile, .app-tooltip, .info-note-panel';
-    const sample = [...layer.querySelectorAll('[data-part~="label"]')].find(shown);
+    /* The label's look is taken outside a finished (frozen) card: there every text, label or value, is in the one grey of everything completed
+       (05-card-statuses-and-completed.css, "A FROZEN activity"), so a value would read as a label there by design. */
+    const sample = [...layer.querySelectorAll('[data-part~="label"]')].find(node => shown(node) && !node.closest("[data-frozen]"));
     if (!sample) {
         return [];
     }

@@ -122,6 +122,8 @@ export async function openPage(page, base, system, pageName, capability = "Found
         await start.first().click();
         await page.waitForTimeout(600);
     }
+    // (On a busy machine the System opens after the waits above: wait for its Pages rail or its title before reading either.)
+    await page.locator(".interview-header h1, nav[aria-label=\"Pages\"]").first().waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
     const target = page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: new RegExp("^(\\d+\\. )?" + pageName) }).first();
     if (await target.count()) {
         // (Pressed in the page, not with the mouse: a fixed footer or tab over the rail must not make the check crash.)

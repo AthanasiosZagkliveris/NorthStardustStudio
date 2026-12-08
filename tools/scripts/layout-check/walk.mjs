@@ -96,18 +96,23 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
             }
             return made;
         };
-        const context = await newContext();
-        const page = await context.newPage();
-        const waitOnce = page.waitForTimeout.bind(page);
-        page.waitForTimeout = async milliseconds => {
-            await page.evaluate(() => document.fonts?.ready).catch(() => {});
-            await waitOnce(Math.round(milliseconds * slow));
+        // (Every page the walk opens, a place's own fresh page too, waits its time times `slow` after the fonts are ready: a fresh page that did not
+        // missed its page on a busy CI machine, "the page did not open".)
+        const steady = made => {
+            const waitOnce = made.waitForTimeout.bind(made);
+            made.waitForTimeout = async milliseconds => {
+                await made.evaluate(() => document.fonts?.ready).catch(() => {});
+                await waitOnce(Math.round(milliseconds * slow));
+            };
+            return made;
         };
+        const context = await newContext();
+        const page = steady(await context.newPage());
         const facts = new Map();
         let cdp = null, picture = null;
         const ctx = {
             size, base, example,
-            freshPage: async () => (await newContext()).newPage(),
+            freshPage: async () => steady(await (await newContext()).newPage()),
             cdp: async () => cdp ??= await context.newCDPSession(page),
             picturePage: async () => picture ??= await context.newPage(),
             fact: (name, where, value) => { if (!facts.has(name)) { facts.set(name, new Map()); } facts.get(name).set(where, value); }

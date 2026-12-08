@@ -3560,9 +3560,11 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         .bullet-rails .bullet-rail .bullet-rail-list {
 
         flex-direction: column;
-        /* (24px or more from either arrow to the bullets: the rail's 12px to its arrow, then 12px, and the 3px a lit bullet grows past its slot's edge -- they stood
-           20px from the "▼" on the last page; layout rules section 4, "The phone rail".) */
-        padding-block: calc(24px - var(--gap-12) + 3px);
+        /* (24px or more from either arrow to the bullets: the rail's 12px to its arrow, then 12px outside the list -- so a list with more bullets than its room,
+           which scrolls, keeps them too, its bullets never drawn in that room -- and the 3px a lit bullet grows past its slot's edge inside it. They stood 20px
+           from the "▼" on the last page; layout rules section 4, "The phone rail".) */
+        margin-block: calc(24px - var(--gap-12));
+        padding-block: 3px;
         /* (12px apart, the least gap, so a short page's rail -- its arrows on its tiles' top and foot -- holds them.) */
         gap: var(--gap-12);
 

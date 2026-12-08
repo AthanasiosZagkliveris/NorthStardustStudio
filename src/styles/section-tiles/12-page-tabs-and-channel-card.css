@@ -1621,89 +1621,89 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         .section-tile-overlay:has(> .carousel-rail) > :is(.section-tile-dialog, .floating-card-host) {
 
-            width: calc(100% - var(--layer-rail-room)) !important;
-            max-width: calc(100% - var(--layer-rail-room)) !important;
+            width: calc(100% - var(--layer-rail-room));
+            max-width: calc(100% - var(--layer-rail-room));
 
         }
 
         /* (The arrow's box is 24 x 44; turned a quarter round its middle, it is 44 x 24, centred on the rail's line, its 24px glyph 16px in from the edge.) */
         .page-arrow.carousel-arrow.carousel-arrow {
 
-            left: auto !important;
-            right: calc(env(safe-area-inset-right, 0px) + var(--phone-rail-inset)) !important;
-            margin: 0 !important;
-            transform: none !important;
-            transform-origin: 50% 50% !important;
-            rotate: 90deg !important;
+            left: auto !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            right: calc(env(safe-area-inset-right, 0px) + var(--phone-rail-inset)) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            margin: 0;
+            transform: none;
+            transform-origin: 50% 50%;
+            rotate: 90deg;
 
         }
 
         .page-arrow.carousel-arrow.carousel-arrow[data-direction="previous"] {
 
-            top: calc(var(--layer-rail-arrow-top) - 10px) !important;
-            bottom: auto !important;
+            top: calc(var(--layer-rail-arrow-top) - 10px) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            bottom: auto;
 
         }
 
         .page-arrow.carousel-arrow.carousel-arrow[data-direction="next"] {
 
-            top: auto !important;
-            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--gap-12) - 10px) !important;
+            top: auto !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--gap-12) - 10px);
 
         }
 
         .carousel-rail.carousel-rail.carousel-rail {
 
-            position: fixed !important;
-            top: calc(var(--layer-rail-arrow-top) + 24px + 24px) !important;
-            right: calc(env(safe-area-inset-right, 0px) + var(--phone-rail-inset) - 10px) !important;
-            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--gap-12) + 24px + 24px) !important;
-            left: auto !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            width: 44px !important;
-            height: auto !important;
-            max-height: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            background: none !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            transform: none !important;
-            translate: none !important;
+            position: fixed;
+            top: calc(var(--layer-rail-arrow-top) + 24px + 24px) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            right: calc(env(safe-area-inset-right, 0px) + var(--phone-rail-inset) - 10px) !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            bottom: calc(env(safe-area-inset-bottom, 0px) + var(--gap-12) + 24px + 24px);
+            left: auto !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 44px;
+            height: auto;
+            max-height: none !important; /* over an inline style (CarouselArrows places the arrows and the rail) */
+            margin: 0;
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none;
+            translate: none;
 
         }
 
         .carousel-rail.carousel-rail.carousel-rail .bullet-rail-list {
 
-            flex: 1 1 auto !important;
-            flex-direction: column !important;
-            justify-content: space-evenly !important;
-            align-items: center !important;
-            gap: var(--gap-12) !important;
-            width: 100% !important;
-            min-height: 0 !important;
-            margin: 0 !important;
+            flex: 1 1 auto;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: var(--gap-12);
+            width: 100%;
+            min-height: 0;
+            margin: 0;
             /* (The lit bullet's growth kept inside the list, so the 24px to an arrow hold for it too.) */
-            padding: var(--rail-dot-overhang, 3px) 0 !important;
-            overflow-x: visible !important;
-            overflow-y: auto !important;
+            padding: var(--rail-dot-overhang, 3px) 0;
+            overflow-x: visible;
+            overflow-y: auto;
 
         }
 
         .carousel-rail.carousel-rail.carousel-rail .bullet-rail-list > li {
 
-            margin: 0 !important;
+            margin: 0;
 
         }
 
         /* (More bullets than the room: they scroll from the list's start, 12px apart and the lit one's growth.) */
         .carousel-rail.carousel-rail.carousel-rail .bullet-rail-list[data-overflow] {
 
-            justify-content: flex-start !important;
-            gap: calc(var(--gap-12) + 3px) !important;
+            justify-content: flex-start;
+            gap: calc(var(--gap-12) + 3px);
 
         }
 
@@ -1719,8 +1719,8 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
         .carousel-rail .bullet-rail-list[data-overflow] {
 
-            justify-content: flex-start !important;
-            gap: calc(var(--gap-12) + 3px) !important;
+            justify-content: flex-start;
+            gap: calc(var(--gap-12) + 3px);
 
         }
 

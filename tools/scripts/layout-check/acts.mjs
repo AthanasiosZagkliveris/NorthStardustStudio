@@ -6,6 +6,7 @@
 
 import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
+import { readFileSync } from "node:fs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
 
@@ -1264,13 +1265,32 @@ export const TITLE_MENU_CARD = "a chapter title's list is the drop-down card: th
 
 export async function titleMenuCard(page, ctx) {
     const where = "Business System › Foundation & Engagement › the Segments' list";
-    if (!(await openPage(page, ctx.base, "Business System", "Foundation & Engagement"))) {
+    // (A Segment's list is there only where the example holds two Segments or more -- one Segment is a plain title. Where the example walked holds one (the
+    // Quillfield example), the list is read on a page of its own seeded with the Lumen & Loom example, which holds several: the walk's other pages keep theirs.)
+    const open = async (target) => {
+        if (!(await openPage(target, ctx.base, "Business System", "Foundation & Engagement"))) {
+            return null;
+        }
+        await target.waitForTimeout(600);
+        const found = target.locator(".card-title-block button.label-arrow[aria-controls]").first();
+        // (On a slower machine the chapter's title is drawn after the page settles: wait for the arrow before saying there is none.)
+        await found.waitFor({ state: "attached", timeout: 5000 }).catch(() => {});
+        return found;
+    };
+    let arrow = await open(page);
+    if (arrow === null) {
         return [{ page: where, rule: TITLE_MENU_CARD, detail: "the page did not open" }];
     }
-    await page.waitForTimeout(600);
-    const arrow = page.locator(".card-title-block button.label-arrow[aria-controls]").first();
+    if (!(await arrow.count()) && ctx.freshPage) {
+        page = await ctx.freshPage();
+        await seedExample(page, ctx.base, readFileSync(new URL("../../../src/data/examples/lumen-and-loom-studio.json", import.meta.url), "utf8"));
+        arrow = await open(page);
+        if (arrow === null) {
+            return [{ page: where, rule: TITLE_MENU_CARD, detail: "the page did not open (Lumen & Loom)" }];
+        }
+    }
     if (!(await arrow.count())) {
-        return [{ page: where, rule: TITLE_MENU_CARD, detail: "no Segments' arrow (the example has one Segment)" }];
+        return [{ page: where, rule: TITLE_MENU_CARD, detail: "no Segments' arrow" }];
     }
     await arrow.evaluate(node => node.click());
     await page.waitForTimeout(400);
