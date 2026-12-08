@@ -613,6 +613,39 @@ function measureLines() {
     return found;
 }
 
+/** THE RUN OF A CARD'S BANDS (owner, 2026-12-08: "Fix the bands' colours of the journey stage cards"; AI 9 s8, "A card's parts, their use and their tint"): in the
+ *  topmost layer, the first field band right under a title band stands on the card's ground, and two field bands one right under the other alternate. */
+function measureBandRun() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden" && node.getBoundingClientRect().height > 0;
+    const clear = colour => colour === "rgba(0, 0, 0, 0)" || /\/ 0\)$/.test(colour);
+    const tinted = node => !clear(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
+    const name = node => (node.innerText ?? "").trim().split("\n")[0].slice(0, 30);
+    // (A band that is no field band -- "PRICE", "SALES VOLUME" -- is a part's head: a title over the fields under it, not one of the run.)
+    const top = node => !node.parentElement?.closest(".legal-entity-org-section") && !node.closest(".section-tile");
+    const titles = [...layer.querySelectorAll("[data-part~=\"card-title\"], [data-part~=\"dialog-title\"], .legal-entity-org-section:not([data-part~=\"field-band\"])")].filter(shown).filter(node => !node.matches(".section-band, .section-band-stacked") && top(node));
+    const bands = [...layer.querySelectorAll(".legal-entity-org-section[data-part~=\"field-band\"]")].filter(shown).filter(node => !node.matches("[data-section]") && top(node));
+    const under = (top, box) => bands.find(band => { const b = band.getBoundingClientRect(); return Math.abs(b.top - box.bottom) <= 2 && b.left < box.right - 2 && b.right > box.left + 2 && band !== top; });
+    const out = [];
+    for (const title of titles) {
+        const first = under(title, title.getBoundingClientRect());
+        if (first && tinted(first)) {
+            out.push({ rule: "a card's first band under its title stands on the ground, then the bands alternate", detail: name(first) + ": tinted right under the title " + name(title) });
+        }
+    }
+    for (const band of bands) {
+        const next = under(band, band.getBoundingClientRect());
+        // (Notes is its own band, tinted on every card (AI 9 s8, "A card's parts"): it stands outside the run.)
+        if (next && tinted(next) === tinted(band) && !band.matches(".business-note-band") && !next.matches(".business-note-band")) {
+            out.push({ rule: "a card's first band under its title stands on the ground, then the bands alternate", detail: name(band) + " and " + name(next) + ": both " + (tinted(band) ? "tinted" : "on the ground") });
+        }
+    }
+    return out;
+}
+
 /** THE DIVIDERS OF A CARD (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there are 2 titles), it should be from
  *  edge to edge"; "The dividing lines should have the same thickness"; AI 9 s8, "Dividers"): in the topmost layer, a vertical line between two columns that each
  *  open with a title runs from the card's top edge to its foot; every dividing line -- the vertical ones and the lines between bands -- is 1px, in one tone. */
@@ -2025,7 +2058,7 @@ function measureTileOwner() {
     return found;
 }
 
-export { measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

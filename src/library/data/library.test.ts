@@ -2,8 +2,21 @@ import { describe, expect, it } from "vitest";
 import { checkLibrary } from "../model/check.ts";
 import { library } from "./library.ts";
 import { placements } from "./placements.ts";
+import { tintSteps } from "../../styles/tokens/tokens.ts";
 
 describe("the assets library", () => {
+    it("holds a card's parts with their colour tints, each the step of the tokens it names (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\")", () => {
+        const frame = library.assets.find(a => a.code === "FRM.001");
+        const tint = (name: string) => frame?.variants.find(v => v.name === name)?.look?.tint;
+        expect(tint("Section band")).toBe(tintSteps.section);
+        expect(tint("Title band")).toBe(tintSteps.title);
+        expect(tint("Part band")).toBe(tintSteps.part);
+        expect(tint("Field band")).toBe(tintSteps.field);
+        expect(tint("Meaning band")).toBe(tintSteps.meaning);
+        expect(tint("Card ground")).toBe(0);
+        expect(tint("Question group line")).toBe(0);
+    });
+
     it("is sound: unique coded assets, described variables, variants that edit their own asset, requirements and placements that exist", () => {
         expect(checkLibrary(library, placements)).toEqual([]);
     });
@@ -22,7 +35,7 @@ describe("the assets library", () => {
         const groups = new Set(library.families?.flatMap(f => f.groups.map(g => g.code)));
         for (const asset of library.assets.filter(a => a.category === "component")) expect(groups.has(asset.group ?? ""), asset.code + " has a group").toBe(true);
         const frame = library.assets.find(a => a.code === "FRM.001");
-        expect(frame?.variants.map(v => v.name)).toEqual(["Chapter", "Master tile", "Nested tile", "Floating card", "Nested card", "Tag", "Tile", "Card"]);
+        expect(frame?.variants.map(v => v.name)).toEqual(["Chapter", "Master tile", "Nested tile", "Floating card", "Nested card", "Tag", "Tile", "Card", "Section band", "Title band", "Part band", "Field band", "Meaning band", "Card ground", "Question group line"]);
     });
 
     it("says what kind every component is, and where each variant belongs", () => {

@@ -59,6 +59,8 @@ export interface Look {
     places?: number;
     /** The gaps between the parts of a field made of parts (the phone rail: its arrows from the screen's edge, its bullets from the arrows and from each other), in px. */
     gaps?: Readonly<Record<string, number>>;
+    /** A card part's colour tint: the percent of the card's ink it is drawn at (a band; 0 for the ground or a line), the step of tintSteps it names. */
+    tint?: number;
 }
 
 /** One value a variable can take. */

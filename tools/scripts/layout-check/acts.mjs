@@ -4,8 +4,8 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType, measureCardFrame } from "./measures.mjs";
-import { openPage } from "./run.mjs";
+import { measureNoteType, measureCardFrame, measureRowXColumn } from "./measures.mjs";
+import { openPage, seedExample } from "./run.mjs";
 
 const layerHosts = ".floating-card-host, .floating-overlay, .section-tile-overlay";
 
@@ -1182,4 +1182,53 @@ export async function layerLooks(page, ctx) {
     read.labels.forEach(label => ctx.fact("label look", ctx.where + " › " + label.name, label.look));
     read.boxTitles.forEach(title => ctx.fact("box title look", ctx.where + " › " + title.name, title.look));
     return [];
+}
+
+/** A PAYMENT PLAN'S MILESTONE ROWS IN THE CARD'S X COLUMN (owner, 2026-12-08, "The + and x buttons should align to the x cards button"; AI 9 s8, the x column):
+ *  no example holds a Milestones plan, so the walk would never meet one. This place opens a copy of the example whose first resource has a Per project price
+ *  and a Milestones plan of two, opens its card and measures every row's + and x against the card's own x (row-x-column). */
+export const PLAN_MILESTONE_ROWS = "a row's + and x stand in the card's x column";
+
+export async function planMilestoneRows(_page, ctx) {
+    const where = "Business System › Infrastructure & Capability › Resources › a Milestones plan";
+    const org = JSON.parse(ctx.example);
+    const value = Object.values(org.systems ?? {}).flatMap(system => Object.values(system?.responses ?? {})).find(response => response?.value?.resources)?.value;
+    const first = value && Object.values(value.resources).flat().flatMap(doc => doc?.slots ?? []).find(slot => slot.status === "costs" && slot.cost?.frequency === "per-unit");
+    if (!first) {
+        return [];
+    }
+    value.resources.documents = [{ id: "tickets-trips", name: "", slots: [{ ...first, id: "check-plan", name: "Fair", status: "costs", cost: { ...first.cost, price: "1200", frequency: "per-project", unit: "" }, startDate: "2027-03-01", endDate: "2027-05-31",
+        paymentPlan: { on: true, type: "milestones", count: "", lines: [{ id: "m1", title: "Order", percent: "40", date: "" }, { id: "m2", title: "Delivery", percent: "60", date: "" }] } }] }];
+    // (A page of its own, in a browser context of its own: the pages the walk opens after this place see the example as it was.)
+    const page = await ctx.freshPage();
+    try {
+        await seedExample(page, ctx.base, JSON.stringify(org));
+        if (!(await openPage(page, ctx.base, "Business System", "Infrastructure & Capability"))) {
+            return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "the page did not open" }];
+        }
+        await page.waitForTimeout(600);
+        const steps = [["button.section-tile[data-tile*=\"resources\"]", null], [".section-tile-overlay button.section-tile", /Documents/i], [".section-tile-overlay button.section-tile", /Tickets/i]];
+        for (const [selector, text] of steps) {
+            // (The first Resources tile is the Organisation's own; the second, under the Offering's Capability, is an offering's.)
+            const target = text ? page.locator(selector, { hasText: text }).last() : page.locator(selector).first();
+            if (!(await target.count())) {
+                return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "could not open " + (text ?? selector) }];
+            }
+            await target.evaluate(node => node.click());
+            await page.waitForTimeout(700);
+        }
+        // (A group of one card opens that card; else the card is opened from the group's list.)
+        const fair = page.locator(".section-tile-overlay button.section-tile", { hasText: /Fair/ }).last();
+        if (!(await page.locator(".business-capability-plan-stage").count()) && await fair.count()) {
+            await fair.evaluate(node => node.click());
+            await page.waitForTimeout(700);
+        }
+        const rows = await page.evaluate(() => document.querySelectorAll(".business-capability-plan-stage").length);
+        if (rows < 2) {
+            return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "the card shows " + rows + " milestone rows, not 2" }];
+        }
+        return (await page.evaluate(measureRowXColumn)).map(found => ({ page: where, ...found }));
+    } finally {
+        await page.context().close();
+    }
 }

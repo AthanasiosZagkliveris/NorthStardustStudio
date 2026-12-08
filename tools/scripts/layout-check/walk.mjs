@@ -68,29 +68,35 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
         const pageRows = [...rowsOf("page"), ...rowsOf("set").filter(row => !row.layer)];
         const layerRows = [...rowsOf("layer"), ...rowsOf("set").filter(row => row.layer)];
         const placeRows = rowsOf("place");
-        const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.touch ? { isMobile: true, hasTouch: true } : {}) });
-        await context.addInitScript(agreed);
-        // (A fault put in on purpose (prove.mjs): a style sheet, last in the page, and a script that keeps changing what the app draws, on every page the
-        // walk opens. A string is a style sheet alone.)
-        if (inject) {
-            const { css = "", js = "" } = typeof inject === "string" ? { css: inject } : inject;
-            await context.addInitScript(({ css, js }) => {
-                const add = () => {
-                    if (css) {
-                        const style = document.createElement("style");
-                        style.dataset.prove = "";
-                        // (Twice: as a sheet of its own, and in the app's first layer, where its !important outranks the app's layered !important.)
-                        style.textContent = css + "\n@layer app {\n" + css + "\n}";
-                        document.head.append(style);
-                    }
-                    if (js) {
-                        const fault = new Function(js);
-                        setInterval(() => { try { fault(); } catch { /* (the fault's page is not open yet) */ } }, 100);
-                    }
-                };
-                document.head ? add() : document.addEventListener("DOMContentLoaded", add);
-            }, { css, js });
-        }
+        // (A browser context as the walk's own: its size, the terms agreed, and a fault put in on purpose. A place that changes the Organisation opens one of
+        // its own (ctx.freshPage), so the pages after it see the example as it was.)
+        const newContext = async () => {
+            const made = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.touch ? { isMobile: true, hasTouch: true } : {}) });
+            await made.addInitScript(agreed);
+            // (A fault put in on purpose (prove.mjs): a style sheet, last in the page, and a script that keeps changing what the app draws, on every page the
+            // walk opens. A string is a style sheet alone.)
+            if (inject) {
+                const { css = "", js = "" } = typeof inject === "string" ? { css: inject } : inject;
+                await made.addInitScript(({ css, js }) => {
+                    const add = () => {
+                        if (css) {
+                            const style = document.createElement("style");
+                            style.dataset.prove = "";
+                            // (Twice: as a sheet of its own, and in the app's first layer, where its !important outranks the app's layered !important.)
+                            style.textContent = css + "\n@layer app {\n" + css + "\n}";
+                            document.head.append(style);
+                        }
+                        if (js) {
+                            const fault = new Function(js);
+                            setInterval(() => { try { fault(); } catch { /* (the fault's page is not open yet) */ } }, 100);
+                        }
+                    };
+                    document.head ? add() : document.addEventListener("DOMContentLoaded", add);
+                }, { css, js });
+            }
+            return made;
+        };
+        const context = await newContext();
         const page = await context.newPage();
         const waitOnce = page.waitForTimeout.bind(page);
         page.waitForTimeout = async milliseconds => {
@@ -100,7 +106,8 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
         const facts = new Map();
         let cdp = null, picture = null;
         const ctx = {
-            size, base,
+            size, base, example,
+            freshPage: async () => (await newContext()).newPage(),
             cdp: async () => cdp ??= await context.newCDPSession(page),
             picturePage: async () => picture ??= await context.newPage(),
             fact: (name, where, value) => { if (!facts.has(name)) { facts.set(name, new Map()); } facts.get(name).set(where, value); }

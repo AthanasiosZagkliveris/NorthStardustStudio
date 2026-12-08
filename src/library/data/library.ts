@@ -2499,6 +2499,146 @@ export const library: Library = {
       "found": 0
      },
      "belongs": "A page or a dialog view"
+    },
+    {
+     "code": "FRM.SEC.001.009",
+     "name": "Section band",
+     "description": "Opens a Section of a card or dialog (Description, Motivations).",
+     "edits": "The card's ink itself, white words; 48px; its double line its own top edge, none under the layer's title. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": 48,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 100
+     },
+     "belongs": "Inside a card or dialog, one per Section"
+    },
+    {
+     "code": "FRM.TTL.001.010",
+     "name": "Title band",
+     "description": "The top of a tile, card, floating card, dialog or panel, side to side down to the end of its title row; a box's title with its 4px bar.",
+     "edits": "24% of the card's ink. Nothing else takes 24%. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": null,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 24
+     },
+     "belongs": "The top of every tile, card, dialog and panel"
+    },
+    {
+     "code": "FRM.PRT.001.011",
+     "name": "Part band",
+     "description": "A second part a choice opens inside a card (a Resource's Status part), its fields in one band.",
+     "edits": "18% of the card's ink. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": null,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 18
+     },
+     "belongs": "Inside a card, under the choice that opens it"
+    },
+    {
+     "code": "FRM.FLB.001.012",
+     "name": "Field band",
+     "description": "One question or field, side to side; the bands alternate with the card's ground question by question, the first under any title band on the ground; the Notes the next step of the run.",
+     "edits": "12% of the card's ink, or the card's ground. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": null,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 12
+     },
+     "belongs": "Every field row of a card or dialog"
+    },
+    {
+     "code": "FRM.MNG.001.013",
+     "name": "Meaning band",
+     "description": "A band that means something in a hue of its own: the Links (the links' blue), the Completed band (hue 150).",
+     "edits": "12% of its own hue. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": null,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 12
+     },
+     "belongs": "Links and Completed bands"
+    },
+    {
+     "code": "FRM.GRD.001.014",
+     "name": "Card ground",
+     "description": "The card's own surface: the card's hue on paper. A nested card takes the other of its hue's two tints; a table's column-head row the ground's hover tint; the card's end its last band's colour.",
+     "edits": "0% of the ink: the ground. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": null,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 0
+     },
+     "belongs": "Every card, under its bands"
+    },
+    {
+     "code": "FRM.GRP.001.015",
+     "name": "Question group line",
+     "description": "The parts of one question (In person / Online; Ongoing / One purchase) on the question's one ground, each group after the first under the bands' 1px line, side to side.",
+     "edits": "A 1px line in the bands' divider tone; no tint of its own. The step is tintSteps in src/styles/tokens/tokens.ts (owner, 2026-12-08: \"This bands' colour tint, should be part of the design system\").",
+     "values": {},
+     "look": {
+      "height": null,
+      "fontSize": 0,
+      "fontWeight": "400",
+      "corners": "8px",
+      "paddingLeft": 12,
+      "paddingTop": 12,
+      "border": 0,
+      "scale": "symbol, no text",
+      "found": 0,
+      "tint": 0
+     },
+     "belongs": "Grouped options of a question"
     }
    ],
    "requires": [],

@@ -206,7 +206,9 @@ export const FAULTS = [
     { rules: ["calendar-card"], size: "laptop", pages: STRATEGY, css: ".date-cell-popup button { border-width: 1px !important; }" },
     { rules: ["colour-card"], size: "laptop", pages: BRAND, js: "if (!window.proveEscape) { window.proveEscape = true; addEventListener('keydown', event => { if (event.key === 'Escape' && document.querySelector('.date-cell-popup')) event.stopImmediatePropagation(); }, true); }" },
     // ---- The places outside the System pages. ----
+    { rules: ["plan-milestone-rows"], size: "laptop", css: ".business-capability-plan-row.business-capability-plan-stage { margin-right: 0 !important; }" },
     { rules: ["panels-over-layers"], size: "laptop", css: "body:has(.section-tile-overlay) :is(.notepad-panel, .org-calendar-panel) { z-index: 29 !important; } body::after { content: none !important; }" },
+    { rules: ["card-band-run"], size: "laptop", pages: ["Foundation & Engagement"], css: ".section-tile-dialog .legal-entity-org-section, .floating-card-body .legal-entity-org-section { background-color: rgba(120, 80, 60, 0.12) !important; }" },
     { rules: ["question-group-line"], size: "laptop", pages: ["Foundation & Engagement"], css: ".radio-choice > .business-tick-heading:not(:first-child) { border-top: 0 !important; }" },
     { rules: ["divider-edge-to-edge"], size: "laptop", pages: IDENTITY, css: ".section-tile-dialog { background-image: none !important; }" },
     { rules: ["divider-one-weight"], size: "laptop", pages: IDENTITY, css: ".legal-entity-grid-organization::before { border-left-width: 3px !important; }" },

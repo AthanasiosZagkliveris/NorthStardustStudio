@@ -2104,11 +2104,8 @@
 
     }
 
-        .legal-entity-org-section.legal-entity-org-band:has(> .legal-entity-founders) {
-
-        background: none;
-
-    }
+    /* (The founders' band keeps its tint on a phone too: the bands of a card alternate, Notes and the founders as anywhere else -- owner, 2026-12-08, "Fix the
+       bands' colours"; layout check, "card-band-run".) */
 
         .legal-entity-org-section.legal-entity-org-band:has(> .legal-entity-founders) {
 

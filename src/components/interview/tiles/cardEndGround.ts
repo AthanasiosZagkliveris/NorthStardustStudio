@@ -237,7 +237,9 @@ export function paintCardEnd(card: HTMLElement): void {
  */
 // (A card's head (strategy-box-head) is no title band here: the head of a card stands on the ground and its first band is tinted, as the layout rules say.)
 // (A head that is a layer's title on a phone -- a card the app makes -- stands on the title band, so it is one: round 24.)
-const BAND_TITLES = ".section-band, .section-band-stacked, .business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title]";
+// (And a floated card's own title band (its head a strategy-box-head marked card-title): the first band under it stands on the ground, as under any
+// title band -- owner, 2026-12-08, "Fix the bands' colours of the journey stage cards"; AI 9 s8, "A card's parts".)
+const BAND_TITLES = ".section-band, .section-band-stacked, .business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .strategy-box-head.fold-card-fixed[data-top-title], .floating-card-body .strategy-box-head[data-part~=\"card-title\"]";
 
 export function orderBands(card: HTMLElement): void {
     const own = (node: HTMLElement) => node.closest(".section-tile-dialog, .floating-card-body") === card && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0;
