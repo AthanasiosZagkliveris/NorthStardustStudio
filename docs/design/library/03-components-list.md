@@ -356,12 +356,12 @@ A number with decimals; no more digits than the field requires.
 
 ##### TXT.SQR.001.005 Square number
 
-A number in a square box, 44 by 44px, with its unit beside it: % (Deposit %, Milestone %), years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field.
+A whole number in a square box, 44 by 44px, with its unit beside it: years (Useful life, Amortisation period) or months (Target operating reserve). Numbers only; the digit limit is set by the field. Percents keep their decimals and take the XS step (owner, 2026-12-08).
 
 - Kind: Numbers-only cell: square, with its unit beside it
 - Placed in: Cards, chapters, the Workspace
 - Fields: Milestone %, Deposit %, Useful life, Rate override, Amortisation period
-- What changes: A square box; the unit (%, years, months) stands beside it.
+- What changes: A square box; the unit (years, months) stands beside it.
 - Height: 44 px
 - Width: 44 px
 - Text size: 18 px (body 18)
@@ -666,7 +666,7 @@ By default the body text (18px, regular). Every text that is only read: a label,
 
 **Kind and place**
 - Kind: Text you read
-- Placed in: Used as: Labels of every field, introduction text, options of a dropdown, the hint inside an empty cell, shown values, generated help text, unit words (Settings page: %, USD, months). Seen on: Identity, Brand, Business, Strategy; classes td 73; span 55; section-tile-list-line 35; intro-sentence 18; 101 of its texts can be pressed.
+- Placed in: Used as: Labels of every field, introduction text, options of a dropdown, the hint inside an empty cell, shown values, generated help text, unit words (the Global Settings page: %, USD, months). Seen on: Identity, Brand, Business, Strategy; classes td 73; span 55; section-tile-list-line 35; intro-sentence 18; 101 of its texts can be pressed.
 
 **Size**
 - Height: follows the words
@@ -727,7 +727,7 @@ A text that opens a page or a view: underlined (the pages of an introduction, an
 
 ##### TXS.BUC.001.004 Body bold underlined capitals
 
-A subtitle: bold, underlined, capitals (What it covers, the title of a page tag).
+A subtitle: bold, underlined, capitals (What it covers, Uses from earlier, the title of a page tag).
 
 - Kind: Text you read, underlined, capitals
 - Placed in: Used as: Underlined subtitles of an introduction, the title of a rail. Seen on: Identity, Brand, Business, Strategy; classes intro-fact-label 8; intro-fact-label.intro-covers-label 4; bullet-rail-title 3.
@@ -1286,7 +1286,7 @@ Opens the Review page.
 
 ##### BTN.SET.006.006 Settings
 
-Opens Settings page.
+Opens the Global Settings page.
 
 - Kind: Button, an icon with a word: a tool of the app
 - Placed in: The app header

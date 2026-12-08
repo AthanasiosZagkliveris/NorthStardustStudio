@@ -226,24 +226,13 @@ body {
    every single-line cell (--card-cell-height), one for the box buttons (--size-box-button)
    and one for the marks (--size-mark), so a cell and its x, plus, calendar, link symbol,
    tick or "i" can be centred on one line; and --control-square, --box-radius,
-   --add-button-height, --tool-button-height, --fold-arrow-size and --card-symbol-size.
+   --add-button-height, --tool-button-height, --fold-arrow-size and --card-symbol-size;
+   and the width steps of a cell (--control-xs 80, --control-code 128, --control-date 160,
+   --control-s 220, --control-m 300, --control-l 420), the values of VAR019 (width step):
+   a cell takes its step from what it holds, never from its page (owner, 2026-12-08).
    They are not written here: a size is changed in the library. */
 
 :root {
-  /* A short number beside its neighbours (a Quantity). */
-  --control-xs: 80px;
-  /* The CODE step: a short code or figure of up to 10 characters (a
-     postcode or ZIP, "10001-1234" is 98px and ten digits 107px at body
-     size; a founder's capital, "£250,000"), plus the box's padding and
-     border. */
-  --control-code: 128px;
-  /* THE DATE step: the width of the one date cell, the day cell and the month cell alike: the widest month and year a month picker
-     shows ("September 2030", 143px at body size), the 12px gap before it, 6px, the 32px calendar button and 6px ("00/00/0000", the longest text a date cell shows, is 103px at body size). */
-  --control-date: 160px;
-  /* The standard widths of a choice (see ONE CONTROL-SIZING RULE). */
-  --control-s: 220px;
-  --control-m: 300px;
-  --control-l: 420px;
   /* THE NAME | NUMBER LIST (a Legal Entity's registrations and tax
      registrations, and the Status | Date row above them): the name
      the rest, the number the S step (18 characters at body size:
