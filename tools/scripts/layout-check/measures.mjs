@@ -2122,6 +2122,18 @@ function measureStrategyNest() {
     return out;
 }
 
+/** A DIALOG'S TILE TITLES ONE SIZE (AI 9 s4, "Sizes by screen": a dialog tile's title 16px at 1024 to 18px at 1536 and wider; owner, 2026-12-08, "Did you check
+ *  their text size?", the Roadmap's word a first heading's size beside the Themes', cut to "ROA..."): every tile title of the topmost dialog is the one size. */
+function measureDialogTileTitles() {
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    if (!dialog) {
+        return [];
+    }
+    const titles = [...dialog.querySelectorAll(".section-tile > .section-tile-title")].filter(node => node.getClientRects().length && node.textContent.trim());
+    const sizes = [...new Set(titles.map(node => Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10))];
+    return sizes.length > 1 ? [{ rule: "a dialog's tile titles are one size", detail: titles.map(node => node.textContent.trim().slice(0, 16) + " " + Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10 + "px").join(", ") }] : [];
+}
+
 /** A TILE THAT IS ITS TITLE ALONE HAS ITS WORDS ON ITS MIDDLE LINE (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): on the
  *  page and in its layers, the words of a title-alone tile (the Roadmap, Inventory, Completed: data-title-alone) -- the title's box less its padding -- have
  *  their centre on the tile's centre, within 1.5px. */
@@ -2142,7 +2154,7 @@ function measureTitleAlone() {
     return out;
 }
 
-export { measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
+export { measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
