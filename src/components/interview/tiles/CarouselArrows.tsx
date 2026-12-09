@@ -466,8 +466,9 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     const alone = !!step.items && step.items.length <= 1;
     // (THE BACK BESIDE THE DIALOG'S TITLE (owner, 2026-12-09: "Next to the resources add a (back) arrow, and remove the back arrow from the rail"): where the layer
     // has a title band, its Back is the arrow alone at the band's start, before the title, as a phone's layer has it (back-button.css, .dialog-title-back); the tab
-    // keeps the Back only for a layer with no title band.)
-    const titleHead = !phoneBack && !topBack && layer && step.items && step.items.length > 1 && step.go ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"]') : null;
+    // keeps the Back only for a layer with no title band. A Strategy Theme's head is its dialog's title band (data-title-back; owner, 2026-12-09, the ◀ circled
+    // under the tab's ▼ and the Theme head made as a Goal's), so its Back stands before its kind's word.)
+    const titleHead = !phoneBack && !topBack && layer && step.items && step.items.length > 1 && step.go ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"], [data-title-back]') : null;
     return (
         <>
             {titleHead && back && createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, titleHead)}
