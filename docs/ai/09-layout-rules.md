@@ -511,7 +511,7 @@ Source...), the whole cell in a table cell, control to x under a
 - **A card's figure tiles keep the card's gaps** (item 11, "Cost of each Offering card: gaps"): 12px under the title band and 12px from the card's sides when the card has no x. Check `card-figures-gaps`.
 - **A floating card's ground reaches its holder's foot** (items 7 and 14): a card stood level with the dialog beside it runs down with its holder, its end painted in its last band's colour (a Brand colour or typeface card's Notes counts as its last band), and its Recorded note stands 12px under it. Check `card-foot-12`.
 - **A number cell in a card is 44px high** (item 14, "Qty/Price/Frequency spacing under labels"; s11, "Every cell of a card is `--card-cell-height` (44px) high"): it measured 41px, so the Qty and Price stood shorter than the Frequency beside them. Check `card-cell-44`.
-- **A label over its text box is 6px from it by its letters** (item 23, s3 "A label is 6px from its control"): the label's line is 1.15, as on the Capability page, so the gap the eye reads is 6px; a cost row's Frequency set as text takes the same line, so the three labels stand level. Every screen. Check `label-over-text-box`.
+- **A label over its text box is 6px from it by its letters** (item 23, s3 "A label is 6px from its control"): a free-text box's label takes a 1.15 line, as on the Capability page, so the gap the eye reads is 6px; a label beside a cell keeps its line, so its words stay on the cell's centre line. Every screen. Check `label-over-text-box`.
 - **No dividing line runs through words** (item 21, the phone's Values & Principles): where a dialog's two columns stack (upright phone), its edge-to-edge middle line is not drawn. Check `no-line-through-text`.
 
 ## 5. Alignment

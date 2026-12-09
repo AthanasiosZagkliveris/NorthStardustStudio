@@ -711,7 +711,7 @@ function measureLabelOverTextBox() {
     const out = [];
     for (const label of layer.querySelectorAll(".field-label")) {
         const box = label.nextElementSibling;
-        if (!box || !box.matches("textarea, input.interview-input") || !label.getClientRects().length || !box.getClientRects().length) continue;
+        if (!box || !box.matches("textarea") || !label.getClientRects().length || !box.getClientRects().length) continue;
         const range = document.createRange();
         range.selectNodeContents(label);
         const words = [...range.getClientRects()].filter(rect => rect.height > 0).pop();
