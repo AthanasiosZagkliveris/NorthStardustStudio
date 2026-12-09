@@ -163,17 +163,17 @@ describe("the page's cards and titles", () => {
         expect(screen.queryByRole("dialog", { name: "Infrastructure" })).toBeNull();
     });
 
-    it("sets the tile titles one step up the type scale, the body size (18px)", () => {
-        expect(stylesheet("section-tiles.css")).toMatch(/\.section-tile \{[^}]*font-size: var\(--font-body\);/);
+    it("sets the tile titles at the item step, in capitals' spacing (AI 9 s4, \"Text sizes by screen group\")", () => {
+        expect(stylesheet("section-tiles.css")).toMatch(/\.section-tile \{[^}]*font-size: var\(--font-item\);[^}]*letter-spacing: 0\.05em;/);
     });
 
-    it("sizes every title on the one fluid type scale, in rem, in a hierarchy: page 24 to 36, column title 20 to 28, dialog title and section heading 18 to 24, body 16 to 18, small 13 to 14", () => {
+    it("sizes every text by its purpose in each screen group (owner 2026-12-08): page, chapter, dialog, item, body, small", () => {
         const global = stylesheet("global.css");
-        expect(global).toMatch(/--font-h1: clamp\(1\.5rem, [^;]*, 2\.25rem\);/);
-        expect(global).toMatch(/--font-h2: clamp\(1\.25rem, [^;]*, 1\.75rem\);/);
-        expect(global).toMatch(/--font-h3: clamp\(1\.125rem, [^;]*, 1\.5rem\);/);
-        expect(global).toMatch(/--font-body: clamp\(1rem, [^;]*, 1\.125rem\);/);
-        expect(global).toMatch(/--font-small: clamp\(0\.8125rem, [^;]*, 0\.875rem\);/);
+        // (The laptop's steps are the default; the monitor, the tablet and the phone set their own.)
+        expect(global).toMatch(/--font-h1: 1\.875rem;[^}]*--font-h2: 1\.625rem;[^}]*--font-h3: 1\.375rem;[^}]*--font-item: 1\.125rem;[^}]*--font-body: 1rem;[^}]*--font-small: 0\.875rem;/);
+        expect(global).toMatch(/@media \(pointer: fine\) and \(min-width: 1800px\) \{\s*:root \{[^}]*--font-h1: 2\.125rem;[^}]*--font-h2: 1\.75rem;[^}]*--font-h3: 1\.5rem;[^}]*--font-item: 1\.125rem;[^}]*--font-body: 1\.125rem;[^}]*--font-small: 0\.875rem;/);
+        expect(global).toMatch(/@media \(pointer: coarse\) and \(min-width: 601px\) and \(min-height: 480px\) \{\s*:root \{[^}]*--font-h1: 1\.625rem;[^}]*--font-h2: 1\.375rem;[^}]*--font-h3: 1\.25rem;[^}]*--font-item: 1rem;[^}]*--font-body: 1rem;[^}]*--font-small: 0\.75rem;/);
+        expect(global).toMatch(/@media \(max-width: 600px\), \(orientation: landscape\) and \(max-height: 479px\) \{\s*:root \{[^}]*--font-h1: 1\.25rem;[^}]*--font-h2: 1\.125rem;[^}]*--font-h3: 1\.125rem;[^}]*--font-item: 1rem;[^}]*--font-body: 0\.875rem;[^}]*--font-small: 0\.75rem;/);
         const css = stylesheet("section-tiles.css");
         expect(css).toMatch(/\.business-capability > \.business-foundation-card:not\(\.section-tile-dialog\) \.answer-column-label \{[^}]*font-size: var\(--font-h2\);/);
         expect(css).toMatch(/\.business-capability-tiles-section > \.business-engagement-section-head \.field-group-title,\s*\.section-tile-dialog-body > div > \.business-engagement-section-head \.field-group-title,\s*\.workbook-head > \.business-engagement-section-head \.field-group-title \{[^}]*font-size: var\(--font-h3\);/);

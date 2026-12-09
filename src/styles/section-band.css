@@ -5,14 +5,14 @@
     over this one.
 
     The band: the card's ink, side to side as its place lays it; its words white, light capitals, on its middle, 12px from its left; 48px tall (50px was
-    the wider screens' and 44px the fold heads' before 2026-12-05); 18px words, 16px on a phone. Its double line (two 1px lines, 4px) is its own top edge,
+    the wider screens' and 44px the fold heads' before 2026-12-05); its words the item step (AI 9 s4, "Text sizes by screen group": 16 / 16 / 18 / 18). Its double line (two 1px lines, 4px) is its own top edge,
     so no place draws one by hand; the first section, with nothing but its layer's title above it, has none (orderBands marks it `data-band-first`).
 */
 
 .section-band{
 
     --section-band-height:var(--rhythm-section-band);
-    --section-band-size:18px;
+    --section-band-size:var(--font-item);
 
     box-sizing:content-box;
     display:flex;
@@ -104,14 +104,14 @@
 
     .section-band{
 
-        --section-band-size:16px;
+        --section-band-size:var(--font-item);
 
     }
 
     .section-band-stacked{
 
         --section-band-height:var(--rhythm-section-band);
-        --section-band-size:16px;
+        --section-band-size:var(--font-item);
 
         box-sizing:content-box;
         display:flex;

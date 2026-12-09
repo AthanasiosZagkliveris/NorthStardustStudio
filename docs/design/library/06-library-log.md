@@ -6,6 +6,7 @@ Every change to an asset of the library: added, edited, placed (and where), move
 
 | Id | Date | Asset | Change | What | Where | Note |
 |---|---|---|---|---|---|---|
+| L0695 | 2026-12-08 | TXS.001 | edited | text: summary |  | Text sizes by screen group (owner, 2026-12-08: "use this table as design system"): fixed steps per phone, tablet, laptop, monitor |
 | L0694 | 2026-12-08 | FLD.106 | edited | page tag: variants |  | Phone rail round (PR 305): page tag and frame variants, card bands |
 | L0693 | 2026-12-08 | FRM.001 | edited | frame: variants |  | Phone rail round (PR 305): page tag and frame variants, card bands |
 | L0692 | 2026-12-08 | DAT.001 | edited | date cell: variables |  | One cell-size system (owner, 2026-12-08): new variable VAR019 width step (square 44, XS 80, code 128, date 160, S 220, M 300, L 420, hug, column) on the text box, the dropdown and the date cell; the square number holds years and months only, percents take XS with their decimals; a decimal shows 2 digits (VAR015). |

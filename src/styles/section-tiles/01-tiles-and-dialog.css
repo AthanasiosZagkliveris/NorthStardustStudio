@@ -335,11 +335,11 @@
     color: var(--text-default);
 
     font: inherit;
-    /* The next size up the type scale from the 16px it inherited (which is not on it):
-       --font-body, 18px. */
-    font-size: var(--font-body);
+    /* THE TILE TITLE'S SIZE AND SPACING (AI 9 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; capitals 0.05em, a phone 0): the tile's own
+       size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it (TileFace; AI 9 s8). */
+    font-size: var(--font-item);
     font-weight: 600;
-    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+    letter-spacing: 0.05em;
     text-align: center;
 
     cursor: pointer;
@@ -426,7 +426,8 @@
 
     list-style: none;
 
-    font-size: var(--font-small);
+    /* (A list inside a tile is secondary text: the body step on every screen, 14 / 16 / 16 / 18 (AI 9 s4, "Text sizes by screen group", 2026-12-08).) */
+    font-size: var(--font-body);
     font-weight: 400;
     letter-spacing: 0;
     /* ONE ROW OF A TILE'S LIST IS AT LEAST 24PX (WCAG 2.2, 2.5.8 Target Size (Minimum), Level AA: a row that is a link is a target 24px high, clear of the
@@ -823,14 +824,12 @@
 }
 
 
-/* THE PHONE (600px and under; layout rules section 23, "The phone"; owner, 2026-11-22 09:52 UTC+2): a tile's title one step down the scale, the small step (14px,
-   as its list), in capitals with no added tracking, its words whole -- never cut at a letter ("ORGANI / SATION" at 18px in a 136px tile). Measured on every
+/* THE PHONE (600px and under; layout rules section 23, "The phone"; owner, 2026-11-22 09:52 UTC+2): a tile's title at the phone's item step (16px; AI 9 s4, "Text
+   sizes by screen group", 2026-12-08), dropping to the small step where its longest word does not fit (TileFace), in capitals with no added tracking, its words whole -- never cut at a letter ("ORGANI / SATION" at 18px in a 136px tile). Measured on every
    page at 390 and 360 wide: every master tile's title fits. The chapter's heading keeps its words whole too. */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
     .section-tile-title {
-
-        font-size: var(--font-small);
 
         overflow-wrap: normal;
 
@@ -947,7 +946,8 @@
 
 /* (A TILE'S LIST NEVER LARGER THAN ITS TITLE: where the page's tile titles take the small size (TileTitle, data-titles-small on the card -- a phone, a narrow
    tile), so do their lists; owner, 2026-11-24 10:12 UTC+2, "Check the text (titles) size on mobiles, and fix them properly".) */
-.conversation-card[data-titles-small] .section-tiles-quad .section-tile-list {
+.conversation-card[data-titles-small] .section-tiles-quad .section-tile-list,
+.section-tile[data-title-small] .section-tile-list {
 
     font-size: var(--font-small);
 
@@ -1256,13 +1256,7 @@
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    /* (Its list the same small step, never larger than its title: owner, 2026-11-24 10:12 UTC+2, "Check the text (titles) size on mobiles".) */
-
-        .section-tiles-quad .section-tile-list:where(:not(.conversation-card[data-titles-small] .section-tiles-quad .section-tile-list)) {
-
-        font-size: var(--font-small);
-
-    }
+    /* (Its list the phone's body step (14px), as on every screen; a page whose titles took the small step takes it for its lists too: the rule above.) */
 
         .section-tile-title:where(:not(.section-tile[data-title-small] .section-tile-title, .section-tiles-completed[data-squeezed] .section-tile-title)) {
 

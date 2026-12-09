@@ -134,11 +134,25 @@ body {
      its 44px logo and buttons with 10px above and below --, 56px on a phone turned to landscape (app-header.css); every band and panel under it reads it. */
   --app-header-height: 64px;
 
-  --font-h1: clamp(1.5rem, 1.25rem + 1.1111vw, 2.25rem);
-  --font-h2: clamp(1.25rem, 1.0833rem + 0.7407vw, 1.75rem);
-  --font-h3: clamp(1.125rem, 1rem + 0.5556vw, 1.5rem);
-  --font-body: clamp(1rem, 1.25vw, 1.125rem);
-  --font-small: clamp(0.8125rem, 0.6875rem + 0.3333vw, 0.875rem);
+  /* THE TEXT SIZES, ONE PER PURPOSE AND SCREEN GROUP (owner, 2026-12-08 12:57 to 13:45 UTC+2, "use this table as design system"; AI 9 s4 "Text sizes by
+     screen group"): fixed steps, no longer sliding with the window. The groups: a phone (600px wide or under, or on its side 479px tall or under), a tablet
+     (a touch screen wider), a laptop (a mouse, 601 to 1799px) and a monitor (a mouse, 1800px and wider). In rem, so the page's zoom and the user's own font
+     size scale them (WCAG 1.4.4). Each token is a purpose:
+       --font-h1     page title                                   20 / 26 / 30 / 34
+       --font-h2     chapter title                                18 / 22 / 26 / 28
+       --font-h3     dialog and floating card title               18 / 20 / 22 / 24
+       --font-item   card and list title, section band, tile title  16 / 16 / 18 / 18
+       --font-body   body: question, label, answer, option, typed text; button words; lists inside tiles
+                                                                  14 / 16 / 16 / 18
+       --font-small  captions (dates, counts, status, the "i") and add-button words; the step a tile title drops to where it does not fit (AI 9 s8)
+                                                                  12 / 12 / 14 / 14
+     The laptop's are the defaults (a screen that names no pointer is read as a laptop). */
+  --font-h1: 1.875rem;
+  --font-h2: 1.625rem;
+  --font-h3: 1.375rem;
+  --font-item: 1.125rem;
+  --font-body: 1rem;
+  --font-small: 0.875rem;
 
   /* The line height of running text read as prose (a System's opening
      screen: its introduction and its facts alike). */
@@ -725,7 +739,8 @@ body {
   margin: 0;
   font-size: var(--font-body);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  /* (Spacing by case, AI 9 s4, "Text sizes by screen group", 2026-12-08: a title as typed has none; one in capitals takes 0.05em, the caps title below.) */
+  letter-spacing: 0;
   line-height: var(--label-line);
   color: var(--text-color);
 }
@@ -1548,6 +1563,52 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 :root:root .info-note-button:focus-visible {
 
   box-shadow: 0 0 0 4px var(--bg-surface);
+
+}
+
+/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; AI 9 s4 "Text sizes by screen group"). */
+@media (pointer: fine) and (min-width: 1800px) {
+
+  :root {
+
+    --font-h1: 2.125rem;
+    --font-h2: 1.75rem;
+    --font-h3: 1.5rem;
+    --font-item: 1.125rem;
+    --font-body: 1.125rem;
+    --font-small: 0.875rem;
+
+  }
+
+}
+
+@media (pointer: coarse) and (min-width: 601px) and (min-height: 480px) {
+
+  :root {
+
+    --font-h1: 1.625rem;
+    --font-h2: 1.375rem;
+    --font-h3: 1.25rem;
+    --font-item: 1rem;
+    --font-body: 1rem;
+    --font-small: 0.75rem;
+
+  }
+
+}
+
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+  :root {
+
+    --font-h1: 1.25rem;
+    --font-h2: 1.125rem;
+    --font-h3: 1.125rem;
+    --font-item: 1rem;
+    --font-body: 0.875rem;
+    --font-small: 0.75rem;
+
+  }
 
 }
 

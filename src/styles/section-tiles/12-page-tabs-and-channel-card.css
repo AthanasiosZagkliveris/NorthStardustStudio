@@ -471,7 +471,8 @@ main.conversation-content[data-reserve],
 
 :is(.floating-card-body, .section-tile-dialog) :is(.strategy-name-static, .business-subchannel-name) {
 
-    font-size: var(--font-body);
+    /* (A card's title is the item step, AI 9 s4, "Text sizes by screen group", 2026-12-08.) */
+    font-size: var(--font-item);
 
     font-weight: 600;
 

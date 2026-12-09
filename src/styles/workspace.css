@@ -1123,13 +1123,6 @@
 
     @media (orientation: landscape) and (max-height: 479px) {
 
-    /* (The phone's tile titles in landscape, 12px (Records 2, 5.14; owner, 2026-11-27 02:52 UTC+2): COMMUNICATION and PERFORMANCE ran to the tile's edges.) */
-
-        .capability-tiles .section-tile-slot > .section-tile .section-tile-title:where(:not(.answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title)) {
-
-        font-size: 12px;
-
-    }
 
         .section-tile-title-mark:where(:not(.capability-system-slot > .section-tile > .section-tile-title > .section-tile-title-mark)) {
 

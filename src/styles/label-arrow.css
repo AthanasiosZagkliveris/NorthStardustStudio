@@ -179,3 +179,15 @@
     clip-path: polygon(100% 0, 0 50%, 100% 100%);
 
 }
+
+/* (THE BACK ARROW ON A PHONE KEEPS ITS 24px (AI 9 s4, "A phone's lines, tiles and cards (round 14)"): every Back grows its arrow 1.85 times, from 0.8 x 16px;
+   the body step on a phone is 14px (AI 9 s4, "Text sizes by screen group", 2026-12-08), so the arrow takes its 16px of its own, not its Back's words'.) */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
+
+    .back-arrow {
+
+        font-size: 1rem;
+
+    }
+
+}
