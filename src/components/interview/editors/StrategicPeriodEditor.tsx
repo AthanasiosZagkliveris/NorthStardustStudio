@@ -137,9 +137,10 @@ function RoadmapTitle() {
     return usePhoneLayer() ? null : <DialogHeading title="Roadmap" band />;
 }
 
-function StrategyHead({ className, number, kind, help, name, actions, tiles }: { className: string; number: number; kind: string; help: string; name: ReactNode; actions: ReactNode; tiles?: ReactNode }) {
+function StrategyHead({ className, number, kind, help, name, actions, tiles, titleBack }: { className: string; number: number; kind: string; help: string; name: ReactNode; actions: ReactNode; tiles?: ReactNode; titleBack?: boolean }) {
     return (
-        <div className={className} data-part="card-title">
+        // (titleBack: the layer's Back stands at this head's start, before the kind's word -- the Theme's head is its dialog's title band; CarouselArrows.)
+        <div className={className} data-part="card-title" data-title-back={titleBack ? "" : undefined}>
             <NumberedName number={number}>{name}</NumberedName>
             <HeadKind kind={kind} help={help} />
             {tiles}
@@ -289,6 +290,7 @@ export default function StrategicPeriodEditor({
                             <div className="strategy-theme-fields">
                                 <StrategyHead
                                     className="strategy-box-head strategy-theme-head"
+                                    titleBack
                                     number={themeIndex + 1}
                                     kind="Theme"
                                     help={THEMES_HELP}

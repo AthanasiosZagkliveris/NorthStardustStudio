@@ -540,7 +540,22 @@ table.business-relationship-table {
 
     margin-left: 12px;
 
-    margin-right: var(--x-reserve, 56px);
+    margin-right: 12px;
+
+}
+
+/* ONE RIGHT EDGE IN A STRATEGY CARD (owner, 2026-12-09, a Goal, its Objective and its Metric marked on a laptop where their fields ended short of their x): what
+   stands under a head -- a description, the dates, Responsible, the Initiatives -- ends where the head's name cell ends, on the x's right edge, 12px inside the
+   card (AI 9 s8, "Width and the content line": content stops at the name cell's right edge). A card nested in it (an Objective in a Goal, a Metric in an
+   Objective, a Goal in a Theme) ends there too, or, where it has a rail tag (two cards or more, AI 9 s10, "A strategy card's navigation"), 44px sooner, so the
+   tag stands beside it inside its parent. walk row "strategy-one-right-edge". */
+:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-goal-box > .strategy-box-body > .strategy-objective-box.strategy-objective-box:has(> .strategy-card-nav-lane),
+:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-objective-box > .strategy-box-body .strategy-metric-box:not(.strategy-initiatives-box):has(> .strategy-card-nav-lane),
+.strategy-theme-dialog > .strategy-goal-card.strategy-goal-card:has(> .strategy-goal-box > .strategy-card-nav-lane) {
+
+    margin-right: calc(var(--x-reserve, 56px) - 12px);
+
+    width: auto;
 
 }
 
@@ -560,18 +575,18 @@ table.business-relationship-table {
 
 }
 
-/* The Theme: its description, and the Goals, end 12px before the Theme's x too. */
-.strategy-theme-dialog > :not(.strategy-theme-fields),
+/* The Theme: its description ends on its x's right edge (above); its Goals leave room for their rail tag. */
+.strategy-theme-dialog > :not(.strategy-theme-fields, .strategy-goal-card),
 .strategy-theme-fields > :not(.strategy-box-head) {
 
-    margin-right: calc(var(--x-reserve, 56px) - 12px);
+    margin-right: 0;
 
 }
 
-/* A Metric's contents under its head end 12px before its x. */
+/* A Metric's contents under its head end on its x's right edge. */
 :is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-box:not(.strategy-initiatives-box) > :not(.strategy-box-head) {
 
-    margin-right: calc(var(--x-reserve, 56px) - 12px);
+    margin-right: 0;
 
 }
 
@@ -1241,5 +1256,57 @@ table.business-relationship-table {
 :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:not(:has(> .strategy-box-tiles)) > .strategy-box-actions {
 
     margin-left: auto;
+
+}
+
+/* A THEME'S HEAD IS A GOAL'S (owner, 2026-12-09, the Theme's head marked on a laptop: its name cell first, "THEME", its "i" and "+" squeezed after it): the kind's row
+   on top -- Back, the kind's word and its "i", then the "+" and the x at the right end -- and the name cell under it, full width, as a Goal's, an Objective's and a
+   Metric's. An upright phone keeps its own head (07-strategy.css, [data-top-title]). walk row "strategy-head-name-under-label". */
+.strategy-theme-fields > .strategy-box-head.strategy-theme-head:not([data-top-title]) {
+
+    flex-wrap: wrap;
+
+    row-gap: var(--space-label);
+
+}
+
+.strategy-theme-fields > .strategy-box-head.strategy-theme-head:not([data-top-title]) > .strategy-numbered-name {
+
+    order: 2;
+
+    flex: 1 1 100%;
+
+}
+
+.strategy-theme-fields > .strategy-box-head.strategy-theme-head:not([data-top-title]) > .strategy-box-actions {
+
+    margin-left: auto;
+
+}
+
+/* (A phone held sideways the same: its Theme head is its layer's title, the kind's word 12px past the Back's arrow (back-button.css).) */
+@media (orientation: landscape) and (max-height: 479px) {
+
+    .strategy-theme-fields > .strategy-box-head.strategy-theme-head[data-top-title] {
+
+        flex-wrap: wrap;
+
+        row-gap: var(--space-label);
+
+    }
+
+    .strategy-theme-fields > .strategy-box-head.strategy-theme-head[data-top-title] > .strategy-numbered-name {
+
+        order: 2;
+
+        flex: 1 1 100%;
+
+    }
+
+    .strategy-theme-fields > .strategy-box-head.strategy-theme-head[data-top-title] > .strategy-box-actions {
+
+        margin-left: auto;
+
+    }
 
 }

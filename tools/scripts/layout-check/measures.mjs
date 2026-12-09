@@ -2775,8 +2775,8 @@ function measureDialogHeadAndRail() {
 function measureStrategyHeads() {
     const out = [];
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
-    const rule = "a Goal's, an Objective's and a Metric's name cell stands under its kind's row, the tiles symbol 12px before the +";
-    for (const head of [...document.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head")].filter(shown)) {
+    const rule = "a Theme's, a Goal's, an Objective's and a Metric's name cell stands under its kind's row, the tiles symbol 12px before the +";
+    for (const head of [...document.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head, .strategy-theme-fields > .strategy-box-head:not([data-top-title])")].filter(shown)) {
         const name = head.querySelector(":scope > .strategy-numbered-name");
         const kind = head.querySelector(":scope > .strategy-head-kind");
         if (!name || !kind) {
@@ -2806,6 +2806,44 @@ function measureStrategyHeads() {
     for (const input of [...document.querySelectorAll(".month-picker-trigger input, input.month-picker-trigger")].filter(shown)) {
         if (input.scrollWidth > input.clientWidth + 1) {
             out.push({ rule: date, detail: input.value + ": cut" });
+        }
+    }
+    return out;
+}
+
+/** ONE RIGHT EDGE IN A STRATEGY CARD (owner, 2026-12-09, a Goal, its Objective and its Metric marked on a laptop where their fields ended short of their x; AI 9
+ *  s8, "Width and the content line"): in a Theme, a Goal, an Objective and a Metric, the x, the name cell and every field under the head end on one right edge;
+ *  a nested card ends there too, or 44px sooner where it has a rail tag beside it. */
+function measureStrategyRightEdge() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const rule = "a Strategy card's fields, name cell and x end on one right edge";
+    const CARD = ".strategy-goal-box, .strategy-objective-box, .strategy-metric-box:not(.strategy-initiatives-box)";
+    for (const box of [...document.querySelectorAll(".strategy-theme-fields, " + CARD)].filter(shown)) {
+        if (box.closest("[data-top-back]") && innerWidth <= 600) continue;
+        const head = box.querySelector(":scope > .strategy-box-head");
+        const name = head?.querySelector(":scope > .strategy-numbered-name");
+        if (!name || !shown(name)) continue;
+        const edge = name.getBoundingClientRect().right;
+        const kind = (head.querySelector(".strategy-head-kind-name")?.textContent ?? "").trim();
+        const x = [...head.querySelectorAll(".strategy-box-actions button")].filter(shown).pop();
+        if (x && Math.abs(x.getBoundingClientRect().right - edge) > 1.5) {
+            out.push({ rule, detail: kind + ": x ends " + Math.round(x.getBoundingClientRect().right - edge) + "px from the name cell" });
+        }
+        const theme = box.classList.contains("strategy-theme-fields");
+        const body = box.querySelector(":scope > .strategy-box-body") ?? box;
+        const parts = [...body.children, ...(theme ? [...box.parentElement.children].filter(c => c !== box) : [])];
+        // (An Objective's columns are read by what stands in them: its date and Responsible fields, its Initiatives and its Metrics.)
+        const open = part => part.matches(".strategy-objective-columns, .strategy-subsection") ? [...part.children].flatMap(open) : [part];
+        const fields = parts.flatMap(open).filter(field => shown(field) && !field.matches(".strategy-box-head, .strategy-card-nav-lane, .strategy-objective-cell-group"));
+        for (const field of fields) {
+            const card = field.matches(".strategy-goal-card") ? field.querySelector(":scope > .strategy-goal-box") : field.matches(CARD) ? field : null;
+            const lane = card?.querySelector(":scope > .strategy-card-nav-lane");
+            const want = card && lane && shown(lane) ? edge - 44 : edge;
+            const right = field.getBoundingClientRect().right;
+            if (Math.abs(right - want) > 1.5) {
+                out.push({ rule, detail: kind + ": " + String(field.className).split(" ")[0] + " ends " + Math.round(right - want) + "px from the line" });
+            }
         }
     }
     return out;
@@ -3404,7 +3442,7 @@ function measureOneInkPerLabel() {
     return out;
 }
 
-export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measurePageRailLikeCarousel };
+export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measurePageRailLikeCarousel };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
