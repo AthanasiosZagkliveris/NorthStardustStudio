@@ -1,0 +1,123 @@
+# Layout rules: their history
+
+Status: **archive**, written 2026-12-09. What the layout rules (AI 9, `docs/ai/09-layout-rules.md`) said before a later decision replaced it, and the old citation map, moved out of AI 9 so it holds the rules in force only (one owner per fact; Diátaxis: reference apart from its story). Each entry names where the words stood; the words are as they were. The change itself is a row of the log (Records 1, `design/records/01-log.md`).
+
+## Moved on 2026-12-09
+
+### Opening, the fold of 2026-11-21 (old citations of sections 21 and 22)
+
+> **Folded on 2026-11-21** (one owner per fact): the tile and card pattern (tile-and-card-pattern.md) went into sections 3, 6, 8 to 11, 13, 16 and 23, and the Customer Engagement layout (customer-engagement-layout.md) into section 11; sections 21 and 22 went into their home sections, each rule under its own bold words, and section 23 keeps its number. An older citation of them reads: 21.1, 21.2, 21.5 and 22.36, section 8; 21.12, 21.17 and 22.32, section 9; 22.13, 22.19 (the pop-ups), 22.29 to 22.31 and 22.34, section 10; 21.3, 21.4, 21.8, 21.9, 22.16, 22.21 and 22.22, section 11; 21.13 to 21.15, 22.1 to 22.6, 22.15, 22.17, 22.18, 22.20, 22.24 to 22.26, 22.28, 22.35 and 22.38, section 6; 22.8 and 22.27, section 3; 22.37, section 7 ("The Workbook"); 22.39, section 12; 21.6, 21.7, 21.16, 21.18, 22.9 to 22.12 and 22.19 (Quillfield), section 13; 22.7, section 15; 21.10, 21.11, 22.14, 22.23 and 22.33, section 16.
+
+### s4, "The page's sizes", row "The type" (replaced by "Text sizes by screen group", 2026-12-08)
+
+| What | Size | Where it is set |
+|---|---|---|
+| The type | One fluid scale in `rem` (global.css): h1 24 to 36, h2 20 to 28, h3 18 to 24, body 16 to 18, small 13 to 14, moving with the window (the responsive layout, docs/archive/proposals/responsive-layout-2026-11-23.md, section 4.2). A master tile's title and list are the body step; a word too wide for its tile takes the small step (`data-title-small`); a chapter's heading steps down to stand on one line (`fitHeading`) | global.css, `TileTitle`, `fitHeading` |
+
+### s4, "A phone's page of chapters"
+
+> rule | was | now: section 23, "Master Tiles never change their sizes" | from 2026-11-26 20:26 a page of two chapters shrank its tiles to show both at once, 115px on Infrastructure & Capability, 147 on Strategy, 173 on the Capabilities | 160px on every page)
+
+### s4, "A phone's band, arrows and Back"
+
+> (an arrow until 2026-12-03)
+
+### s4, "The phone rail"
+
+> was: a layer held sideways kept the laptop's side tab off the window's left, its bullets at x -35, its arrows over the fields; the page's ends dropped an arrow; the bullets 18px from an arrow upright
+
+### s4, "A phone's pages (round 5)"
+
+> (the Segments' list; a chapter's help was one until 2026-12-03, now its "i")
+
+### s4, "A phone's colours, dialogs and cards (round 6)"
+
+> (it replaces the chapter's colour as the page's ground of 2026-11-27)
+
+### s4, "A phone's Back, cards and dialogs (round 8)" (replaced by round 9: dialog tiles stay square)
+
+> Dialog tiles' rows are half as tall again as they are wide, so their lists show.
+
+### s4, "A phone's settings, cards and dialogs (round 9)"
+
+> (round 8's taller rows are not kept)
+
+### s4, "Settings' tables, one structure (round 21)" (replaced by round 22: no table-wide Reset)
+
+> , then the last column holding the table's Reset at the head's right end and a row's own Reset under it (the Channel Fee Table's beside its Note heading; under the table on an upright phone, where the head is read, not seen)
+
+### s4, "Settings' row Resets (round 22)"
+
+> Replaces round 21's Reset column (owner, 2026-12-01 18:55 UTC+2)
+
+### s4, "Larger symbols where a tile has the room"
+
+> it was 25%
+
+### s4, "Larger symbols where a tile has the room"
+
+> glows and wires were tried first
+
+### s4, "Sizes by screen: chapters, master tiles and dialog tiles", the rules (text sizes replaced by "Text sizes by screen group", 2026-12-08)
+
+> Its title is in capitals, 23 to 28px with the window.
+
+### s4, "Sizes by screen: chapters, master tiles and dialog tiles", the rules (text sizes replaced by "Text sizes by screen group", 2026-12-08)
+
+> Its title is 16 to 18px on a laptop or monitor, 12 to 16px on a phone or tablet.
+
+### s4, "Sizes by screen: chapters, master tiles and dialog tiles", the rules (text sizes replaced by "Text sizes by screen group", 2026-12-08)
+
+> Its title is the dialog title (16 to 18px; a phone's layer title the page title's size, round 23).
+
+### s4, "Sizes by screen: chapters, master tiles and dialog tiles", the rules (text sizes replaced by "Text sizes by screen group", 2026-12-08)
+
+> its title the tile title (13 to 18px), its list text the small size (13 to 14px).
+
+### s4, "Sizes by screen", the note on the rules
+
+> **The rules.** (Their text sizes are replaced by "Text sizes by screen group" below, 2026-12-08; the cards' and tiles' sizes stand.)
+
+### s6, the Menu
+
+> Rule | was | now: one umbrella for the tools | Search, Notes, Focus, Settings and the reading mode were five header buttons and the Calendar a rail tab on System Selection only | one Menu holding the six; Ctrl+K and Escape keep their keys; the Focus's "Exit focus" button stays where it is while focus is on.
+
+### s8, tile title (type)
+
+> (capitals; 2026-12-08, it was the body size and 0.15em)
+
+### s8, tile title (type)
+
+> (2026-12-08; it was 14, 18, 24, 28, 36)
+
+### s9, "Incomplete card"
+
+> (It was quiet for any card that lacked its Name when it opened, while its tile flashed.)
+
+### s9, a tile's title in capitals
+
+> Rule | was | now: one case for a kind of tile | the capitals were set per page (the Business pages' main tiles, the categories), so the dialog tiles that open a dialog -- the channels, the Offerings, the Strategic Themes, the Journey Stages -- stood in Title Case | capitals; the layout probe fails
+
+### s8, The type scale on Infrastructure & Capability
+
+> the laptop's were 14, 18, 24, 28, 36. The one deviation found, the dialog's visually hidden name at the browser's 16px, now takes 18.
+
+### s11, the Delivery card
+
+> (This replaces the earlier exception that left the Delivery card out.)
+
+### s4, "Sizes by screen", the measured table of 2026-12-01 as it stood, with its text-size columns (replaced by "Text sizes by screen group", 2026-12-08)
+
+| Window | Chapter card | Chapters a row | Chapter title | Master tile | Master tiles a row | Master tile title | Dialog | Dialog tile | Dialog tiles a row | Dialog tile title / text |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Phone 390 x 844 (upright) | 358 x 358, no frame | 1 | not shown | 160 | 2 | 13px | 390 x 780 (whole screen) | 176 | 2 | 13 / 13px |
+| Phone 412 x 915 (upright) | 380 x 380, no frame | 1 | not shown | 171 | 2 | 13px | 412 x 851 | 187 | 2 | 13 / 13px |
+| Phone 844 x 390 (sideways) | 334 x 334 | 2 | not shown | 148 | 2 | 12px | 844 x 403 | 265 | 3 | 13.8 / 13.8px |
+| Tablet 768 x 1024 (upright) | 558 x 606 | 1 | 23px | 260 | 2 | 16px | 558 x 614 | 169 | 3 | 16 / 13.6px |
+| Tablet 820 x 1180 (upright) | 558 x 606 | 1 | 23.4px | 260 | 2 | 16px | 558 x 614 | 169 | 3 | 16 / 13.7px |
+| Tablet or laptop 1024 x 768 | 396 x 444 | 2 | 24.9px | 179 | 2 | 14px | 640 x 452 | 196 | 3 | 16 / 14px |
+| Tablet 1180 x 820 (sideways) | 474 x 522 | 2 | 26.1px | 218 | 2 | 16px | 640 x 530 | 196 | 3 | 16 / 14px |
+| Laptop 1280 x 800 | 524 x 572 | 2 | 26.8px | 243 | 2 | 16px | 640 x 580 | 196 | 3 | 16 / 14px |
+| Laptop 1366 x 768 | 544 x 592 | 2 | 27.5px | 253 | 2 | 17.1px | 640 x 592 | 196 | 3 | 17.1 / 14px |
+| Monitor 1536 x 864 | 640 x 688 | 2 | 28px | 301 | 2 | 18px | 640 x 688 | 193 | 3 | 18 / 14px |
+| Monitor 1920 x 1080 and wider | 640 x 688 | 2 | 28px | 301 | 2 | 18px | 640 x 696 | 196 | 3 | 18 / 14px |
