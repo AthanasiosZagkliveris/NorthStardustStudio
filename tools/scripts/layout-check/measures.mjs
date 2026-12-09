@@ -2200,7 +2200,9 @@ function measureCellWidths(scope) {
         }
         // A cell in a grid track as wide as the track: it fills its track (AI 9 s4).
         if (ps.display.includes("grid")) {
-            const columns = ps.gridTemplateColumns.split(" ").map(parseFloat);
+            // (A subgrid's tracks are its parent grid's: a price range's From and To on a phone, each field on two of the range's four tracks.)
+            const grid = ps.gridTemplateColumns.startsWith("subgrid") && parent.parentElement ? getComputedStyle(parent.parentElement) : ps;
+            const columns = grid.gridTemplateColumns.split(" ").map(parseFloat);
             if (columns.some(column => Math.abs(width - column) <= 1)) {
                 continue;
             }
