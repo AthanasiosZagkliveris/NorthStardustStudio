@@ -305,6 +305,15 @@
 
 }
 
+/* (ONE LINE WITH ITS NUMBER (owner, 2026-12-09, round 3: "all the name input have alignment problems between the order number and the name/text"; AI 9 s5,
+   "The mid-line rule"): a name's box is one single-line control high (--card-name-line, the number's own height), its first line in its middle, so the "1."
+   beside it and the name's words share one middle -- its 7.5px padding left it 41px high, its words 3px above the number's. Walk row "number-on-name-line".) */
+textarea.interview-input.card-name-input {
+
+    padding-block: calc((var(--card-name-line, 44.3px) - 2px - 1lh) / 2);
+
+}
+
 /* EVERY CARD IS AS TALL AS ITS OWN CONTENT. A grid row is as tall as
    its tallest item and stretches the others to it, so a FOLDED card
    beside an open one became an empty box the open card's height

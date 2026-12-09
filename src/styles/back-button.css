@@ -752,7 +752,12 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
    arrow alone, at the start of the title band, 12px before the title (as a phone's layer has it: the arrow only, the title beside it, on the title's centre line).
    The tab and the dialog's foot no longer hold a Back while the title has it (12-page-tabs-and-channel-card.css). walk row "dialog-title-back". */
 [data-part~="dialog-title"] > .back-button.dialog-title-back.dialog-title-back {
-    position: static;
+    /* (Relative, never static: its press area (".back-button::after", 44px at most round the arrow) is measured on it; static, it was measured on the dialog and
+       covered it, so a press on the dialog's radio choices (Channels or Journey Stages, Tiles or Table) or on its title's earlier parts went Back. Owner,
+       2026-12-09, round 3: "Journey stages option does not work". Walk row "press-area-own".) */
+    position: relative;
+    /* (No offset: an offset other rules give the footer's Back would move it over the title's words.) */
+    inset: auto;
     order: -1;
     flex: none;
     align-self: center;

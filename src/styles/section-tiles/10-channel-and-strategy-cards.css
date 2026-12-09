@@ -1008,7 +1008,7 @@ table.business-relationship-table {
 /* (THE CARD'S RAIL TAG (owner, 2026-12-06: "Create rail tags per nested card ... check how the other rail tags work and follow the common rules"): as every layer's page
    tab (12-page-tabs-and-channel-card.css), attached to the card's right edge 12px under its top, in the card's own ground and edge, the dots-only tab's width;
    the side against the card is open, so the card's own edge shows where the two meet. Top to bottom: the symbol of four arrows, the previous arrow, the bullets,
-   the next arrow, 12px apart. It stays in view as the card scrolls (sticky).) */
+   the next arrow, the page tab's 18px apart. It stays in view as the card scrolls (sticky).) */
 .strategy-card-nav-lane {
 
     position: absolute;
@@ -1044,13 +1044,16 @@ table.business-relationship-table {
 
     align-items: center;
 
-    gap: var(--gap-12);
+    /* (ONE RAIL GEOMETRY (owner, 2026-12-09, round 3: "All the rail tags should be the same component. following the same gaps, sizes, and rules, under the
+       same design system"; AI 9 s10, "One rail for every layer"): the page tab's padding (--rail-tab-padding) and its 18px between lines (--rail-dot-gap),
+       the arrows taking a line's place as in the page tab. Was 12px padding and 12px / 14px gaps. Walk row "rail-one-geometry".) */
+    gap: var(--rail-dot-gap);
 
     box-sizing: border-box;
 
     width: 100%;
 
-    padding: var(--gap-12) 0;
+    padding: var(--rail-tab-padding) 0;
 
     /* (Edged on all four sides, as every layer's page tab (12-page-tabs-and-channel-card.css, "Edged on all four sides"), with the tab's shadow: the side
        against the card draws the line where the two meet, so the tag stands behind its card as the other tags do (owner, 2026-12-09: "The rail tags should
@@ -1114,7 +1117,7 @@ table.business-relationship-table {
 
 .strategy-card-nav .bullet-rail-list {
 
-    gap: 14px;
+    gap: var(--rail-dot-gap);
 
     align-items: center;
 
@@ -1196,11 +1199,12 @@ table.business-relationship-table {
 
 }
 
-/* AN OBJECTIVE'S AND A METRIC'S HEAD: the kind's row on top (label with its "i", then the tiles symbol, + and x at the right end), the name cell under it,
+/* A GOAL'S, AN OBJECTIVE'S AND A METRIC'S HEAD: the kind's row on top (label with its "i", then the tiles symbol, + and x at the right end), the name cell under it,
    full width (owner, 2026-12-09: "On Metrics and objectives, place the input name call under their labels. Also, place the minimise control in their cards,
-   left side of the + button."). The narrow-card wrap above, now at every width for these two kinds; the tiles symbol one action gap (12px) before the buttons.
+   left side of the + button."; and a Goal's the same, owner 2026-12-09, round 3: "Goal's minimise control should be in the card as the others", "Place the
+   Goal's name input under the labels and controls."). The narrow-card wrap above, now at every width for these two kinds; the tiles symbol one action gap (12px) before the buttons.
    walk row "strategy-head-name-under-label". */
-:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:has(> .strategy-numbered-name) {
+:is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:has(> .strategy-numbered-name) {
 
     flex-wrap: wrap;
 
@@ -1208,7 +1212,7 @@ table.business-relationship-table {
 
 }
 
-:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-numbered-name {
+:is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-numbered-name {
 
     order: 2;
 
@@ -1216,7 +1220,7 @@ table.business-relationship-table {
 
 }
 
-:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-box-tiles {
+:is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-box-tiles {
 
     position: static;
 
@@ -1228,13 +1232,13 @@ table.business-relationship-table {
 
 }
 
-:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-box-actions {
+:is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-box-actions {
 
     margin-left: 0;
 
 }
 
-:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:not(:has(> .strategy-box-tiles)) > .strategy-box-actions {
+:is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:not(:has(> .strategy-box-tiles)) > .strategy-box-actions {
 
     margin-left: auto;
 

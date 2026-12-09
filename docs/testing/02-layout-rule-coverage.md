@@ -59,7 +59,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A touch screen (a tablet) | `part-places`, `tablet-back`, `completed-row-columns` |  |
 | s4 | One place per part per screen size | `part-places`, `tablet-back`, `completed-row-columns` |  |
 | s4 | A dialog tile's symbol | `dialog-symbol` |  |
-| s4 | A touch screen | `press-area` |  |
+| s4 | A touch screen | `press-area-own`, `press-area` |  |
 | s4 | The page title in the header | `header-title` |  |
 | s4 | A phone | `phone-layer-under-header` |  |
 | s4 | A phone's page of chapters | `phone-only-tiles-coloured` |  |

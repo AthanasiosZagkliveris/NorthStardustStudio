@@ -1841,6 +1841,32 @@
 
 }
 
+/* (THE ARROW AND "Primary" ON THE LINE'S MIDDLE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; AI 9 s5, "The
+   mid-line rule"): the label is a row one line high, standing on the line's top, its arrow and words centred in it -- so the arrow's middle is the words' line's
+   middle on every screen, and "SIC 13921" after it, on the same line box, keeps its baseline. The arrow hung on "middle" (the font's x-height) with a nudge of
+   0.15em: right at a phone's 14px (kept there), 5px low at a laptop's 16px. Walk row "fold-arrow-on-line".) */
+@media (min-width: 601px) and (not (max-height: 479px)) {
+
+    :root:root .legal-entity-fold-cell > .legal-entity-sublabel.field-label.field-label.field-label:has(> .label-arrow) {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        vertical-align: top;
+
+        height: var(--label-line);
+
+    }
+
+    .legal-entity-fold-cell > .legal-entity-sublabel > .label-arrow.label-arrow {
+
+        top: 0;
+
+    }
+
+}
+
 .legal-entity-fold-cell > .legal-entity-fold-code {
 
     display: inline;

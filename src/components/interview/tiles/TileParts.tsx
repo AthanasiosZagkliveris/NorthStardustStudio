@@ -240,9 +240,11 @@ export function TileFace({ title, empty, items, glyph = true, alerts, marks, ico
     return (
         <>
             {/* (A title with a forced break is drawn on its lines: the one title that is allowed two.) */}
+            {/* (Its words in a span of their own (.section-tile-title-lines): on a page's Master Tile they are the clamped lines, centred in the title's band of two
+                lines' room; anywhere else the span draws nothing of its own (display: contents). Owner, 2026-12-09, round 3.) */}
             {title.includes("\n")
-                ? <TileTitle className="section-tile-title-broken">{brokenLines(title).map((part, at) => <Fragment key={at}>{at > 0 && <br />}{drawnTitle(part)}</Fragment>)}</TileTitle>
-                : <TileTitle>{icon && <SymbolMark src={icon} className="section-tile-title-icon" />}{mark ? <span className="section-tile-title-words">{drawnTitle(plainTitle(title))}</span> : symbol ? <span className="section-tile-title-named">{drawnTitle(plainTitle(title))}</span> : drawnTitle(plainTitle(title))}{mark && <SymbolMark src={mark} className="section-tile-title-mark" />}{symbol && <SymbolMark src={symbol} className="section-tile-title-symbol" />}</TileTitle>}
+                ? <TileTitle className="section-tile-title-broken"><span className="section-tile-title-lines">{brokenLines(title).map((part, at) => <Fragment key={at}>{at > 0 && <br />}{drawnTitle(part)}</Fragment>)}</span></TileTitle>
+                : <TileTitle>{icon && <SymbolMark src={icon} className="section-tile-title-icon" />}{mark ? <span className="section-tile-title-words">{drawnTitle(plainTitle(title))}</span> : symbol ? <span className="section-tile-title-named">{drawnTitle(plainTitle(title))}</span> : <span className="section-tile-title-lines">{drawnTitle(plainTitle(title))}</span>}{mark && <SymbolMark src={mark} className="section-tile-title-mark" />}{symbol && <SymbolMark src={symbol} className="section-tile-title-symbol" />}</TileTitle>}
             {empty && (
                 <>
                     {/* (A tile that has the "+" box does not draw this glyph as well.) */}

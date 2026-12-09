@@ -2013,3 +2013,31 @@
 
     }
 }
+
+/* A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3: "ok, so in design system, that style would reflects the sub section"; AI 9 s8, "A card's parts,
+   their use and their tint": the title band's "a box's title, with its 4px bar"): Finding & Choosing and Buying & Paying, the two halves of Purchasing Power &
+   Behaviour, stand in a box title's band -- the 24% tint, the 4px bar in the card's ink, the light line at its foot -- in its words' style (600, capitals,
+   0.05em, the title ink), with no "i" and no Notes; the bands under it alternate afresh. Was: a bold title as typed in a field band, one-off. Walk row
+   "box-subtitle-is-box-title". */
+.business-segment-box > .legal-entity-org-section:has(> .business-box-subtitle) {
+
+    background: var(--tint-box-title, color-mix(in srgb, var(--bg-primary) 14%, transparent));
+
+    box-shadow: inset 4px 0 0 var(--card-band-ink, var(--bg-primary)), inset 0 -1px 0 var(--band-divider, var(--line-rule));
+
+}
+
+.business-segment-box .field-group-title.business-box-subtitle {
+
+    color: var(--title-ink);
+
+    font-size: var(--font-body);
+
+    font-weight: 600;
+
+    letter-spacing: 0.05em;
+
+    text-transform: uppercase;
+
+}
+

@@ -638,6 +638,15 @@ main.conversation-content[data-reserve],
 
 }
 
+/* (THE DOTS-ONLY TAB'S DOTS ON ITS ARROWS' CENTRE LINE (owner, 2026-12-09, round 3: "Align the bullet with the arrows in the centre"): the tab is the dots-only
+   width outside its 1px edges (12px dot + the padding on both sides, 53px), so its padding is counted from the edge's outer side: with the whole padding inside
+   the edges the 12px dots had 10px of room and stood 1px right of the arrows. Walk row "rail-one-geometry".) */
+.carousel-rail.carousel-rail-tab:not(.carousel-rail-named) {
+
+    padding-inline: calc(var(--rail-tab-padding) - 1px);
+
+}
+
 .carousel-rail.carousel-rail-tab .bullet-rail-list {
 
     align-items: flex-start;

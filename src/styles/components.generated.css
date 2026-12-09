@@ -9,8 +9,8 @@
     /* a box as wide as a cell is tall: a number with its unit beside it (TXT.SQR.001.005) */
     --control-square: 44px;
 
-    /* the XS width step: 4 to 6 characters, every percent with its decimals, hours, weeks (VAR019) */
-    --control-xs: 80px;
+    /* the XS width step: 5 characters, four digits and a point, every percent with its decimals, hours, weeks (VAR019) */
+    --control-xs: 72px;
 
     /* the Code width step: 7 to 10 characters, an Allowance or Bonus, a volume, a code (VAR019) */
     --control-code: 128px;

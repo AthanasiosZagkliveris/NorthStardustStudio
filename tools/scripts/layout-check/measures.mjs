@@ -595,10 +595,11 @@ function measureBandRun() {
     const clear = colour => colour === "rgba(0, 0, 0, 0)" || /\/ 0\)$/.test(colour);
     const tinted = node => !clear(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
     const name = node => (node.innerText ?? "").trim().split("\n")[0].slice(0, 30);
-    // (A band that is no field band -- "PRICE", "SALES VOLUME" -- is a part's head: a title over the fields under it, not one of the run.)
+    // (A band that is no field band -- "PRICE", "SALES VOLUME" -- is a part's head: a title over the fields under it, not one of the run. So is a box title --
+    // "FINDING & CHOOSING", "BUYING & PAYING" (owner, 2026-12-09, round 3, AI 9 s8 "Box title"): the run starts again under it.)
     const top = node => !node.parentElement?.closest(".legal-entity-org-section") && !node.closest(".section-tile");
-    const titles = [...layer.querySelectorAll("[data-part~=\"card-title\"], [data-part~=\"dialog-title\"], .legal-entity-org-section:not([data-part~=\"field-band\"])")].filter(shown).filter(node => !node.matches(".section-band, .section-band-stacked") && top(node));
-    const bands = [...layer.querySelectorAll(".legal-entity-org-section[data-part~=\"field-band\"]")].filter(shown).filter(node => !node.matches("[data-section]") && top(node));
+    const titles = [...layer.querySelectorAll("[data-part~=\"card-title\"], [data-part~=\"dialog-title\"], .legal-entity-org-section:not([data-part~=\"field-band\"]), .legal-entity-org-section:has(> .business-box-subtitle)")].filter(shown).filter(node => !node.matches(".section-band, .section-band-stacked") && top(node));
+    const bands = [...layer.querySelectorAll(".legal-entity-org-section[data-part~=\"field-band\"]")].filter(shown).filter(node => !node.matches("[data-section], :has(> .business-box-subtitle)") && top(node));
     const under = (top, box) => bands.find(band => { const b = band.getBoundingClientRect(); return Math.abs(b.top - box.bottom) <= 2 && b.left < box.right - 2 && b.right > box.left + 2 && band !== top; });
     const out = [];
     for (const title of titles) {
@@ -610,6 +611,12 @@ function measureBandRun() {
     for (const band of bands) {
         const next = under(band, band.getBoundingClientRect());
         // (Notes is its own band, tinted on every card (AI 9 s8, "A card's parts"): it stands outside the run.)
+        // (Under two columns -- the Organisation's: AI 9 s8, "the bands of the two columns end together" -- the band across them touches both; their last bands
+        // may differ (each column keeps its own run), so it differs from one of them, and that one is its run.)
+        const beside = next && bands.filter(other => other !== band && other !== next && Math.abs(other.getBoundingClientRect().bottom - next.getBoundingClientRect().top) <= 2);
+        if (next && beside.some(other => tinted(other) !== tinted(next))) {
+            continue;
+        }
         if (next && tinted(next) === tinted(band) && !band.matches(".business-note-band") && !next.matches(".business-note-band")) {
             out.push({ rule: "a card's first band under its title stands on the ground, then the bands alternate", detail: name(band) + " and " + name(next) + ": both " + (tinted(band) ? "tinted" : "on the ground") });
         }
@@ -2217,7 +2224,7 @@ function measureCellOwner() {
 
 /**
  * A CELL TAKES ITS WIDTH STEP FROM WHAT IT HOLDS (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes
- * according to their use and place"; Library 2, VAR019 width step; AI 9 s4): every number cell in a layer is one of the steps (square 44, XS 80,
+ * according to their use and place"; Library 2, VAR019 width step; AI 9 s4): every number cell in a layer is one of the steps (square 44, XS 72,
  * Code 128, S 220), or fills its column (as wide as the box it stands in, less that box's padding), or stands in a table (AI 9 s17, tables are
  * a declared exception). Any other width is a page's own size.
  */
@@ -2688,8 +2695,15 @@ function measureDialogHeadAndRail() {
         const own = tab.closest(".section-tile-overlay")?.querySelector(":scope > .section-tile-dialog") ?? dialog;
         const head = own === dialog ? dialog.querySelector('[data-part~="dialog-title"]') : null;
         if (head && shown(head)) {
-            if (!head.querySelector(":scope > .dialog-title-back")) {
+            const arrow = head.querySelector(":scope > .dialog-title-back");
+            if (!arrow) {
                 out.push({ rule: back, detail: "no Back before the title" });
+            } else {
+                // (Before the words, never over them: a Back moved by an offset meant for the footer's stood on the title's first letter, round 3.)
+                const words = [...head.children].find(part => part !== arrow && shown(part) && (part.textContent ?? "").trim());
+                if (words && arrow.getBoundingClientRect().right > words.getBoundingClientRect().left + 0.5) {
+                    out.push({ rule: back, detail: "the Back stands over the title's words" });
+                }
             }
             if (tab.querySelector(".carousel-rail-back")) {
                 out.push({ rule: back, detail: "a Back in the tab as well" });
@@ -2712,8 +2726,8 @@ function measureDialogHeadAndRail() {
 function measureStrategyHeads() {
     const out = [];
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
-    const rule = "an Objective's and a Metric's name cell stands under its kind's row, the tiles symbol 12px before the +";
-    for (const head of [...document.querySelectorAll(":is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head")].filter(shown)) {
+    const rule = "a Goal's, an Objective's and a Metric's name cell stands under its kind's row, the tiles symbol 12px before the +";
+    for (const head of [...document.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head")].filter(shown)) {
         const name = head.querySelector(":scope > .strategy-numbered-name");
         const kind = head.querySelector(":scope > .strategy-head-kind");
         if (!name || !kind) {
@@ -2780,7 +2794,247 @@ function measureRangeCellsAligned() {
     return found;
 }
 
-export { measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+/** A CONTROL'S PRESS AREA IS ITS OWN (AI 9 s4, "A touch screen": a small control presses over 44px on a touch screen, 24px with a mouse; owner, 2026-12-09, round 3:
+ *  "Journey stages option does not work"): the invisible box round a small control (its ::after) is at most the press area or the control's own box, never
+ *  measured on a larger ancestor -- a static dialog Back's box covered its whole dialog, so a press on its radio choices went Back. */
+function measurePressAreaOwn() {
+    const found = [];
+    const press = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--press-area")) || 44;
+    for (const control of document.querySelectorAll("button, a, [role='button']")) {
+        if (!control.getClientRects().length || getComputedStyle(control).visibility === "hidden") continue;
+        const after = getComputedStyle(control, "::after");
+        if (after.content === "none" || after.position !== "absolute") continue;
+        const box = control.getBoundingClientRect();
+        const width = parseFloat(after.width), height = parseFloat(after.height);
+        const most = Math.max(box.width, box.height, press) + 1;
+        if (width > most || height > most) {
+            found.push({ rule: "a control's press area is its own", detail: (control.getAttribute("aria-label") || control.textContent.trim().slice(0, 24) || control.className) + ": " + Math.round(width) + " x " + Math.round(height) + "px round a " + Math.round(box.width) + " x " + Math.round(box.height) + "px control" });
+        }
+    }
+    return found;
+}
+
+/** A CARD'S NUMBER AND ITS NAME ON ONE LINE (AI 9 s5, "The mid-line rule"; owner, 2026-12-09, round 3: "all the name input have alignment problems between the
+ *  order number and the name/text"): the number's words and the name's first line share one middle, within 1px, on every card that numbers its name. */
+function measureNumberOnNameLine() {
+    const found = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    for (const number of document.querySelectorAll(".legal-entity-card-number, .strategy-box-number")) {
+        if (!shown(number) || !/^\d+\.?$/.test(number.textContent.trim())) continue;
+        const name = [...number.parentElement.children].find(child => child.matches("input, textarea") && shown(child));
+        if (!name) continue;
+        const range = document.createRange();
+        range.selectNodeContents(number);
+        const words = [...range.getClientRects()].filter(rect => rect.height > 0)[0];
+        if (!words) continue;
+        const style = getComputedStyle(name);
+        const box = name.getBoundingClientRect();
+        const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+        const nameMiddle = box.top + parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop) + line / 2;
+        const numberMiddle = words.top + words.height / 2;
+        if (Math.abs(nameMiddle - numberMiddle) > 1) {
+            found.push({ rule: "a card's number and its name stand on one line", detail: number.textContent.trim() + " " + name.value.slice(0, 24) + ": the number " + (numberMiddle - nameMiddle).toFixed(1) + "px off the name's middle" });
+        }
+    }
+    return found.slice(0, 4);
+}
+
+/** A FLOATED CARD'S FIRST FIELD 12px UNDER ITS TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; AI 9 s3, "Head to body:
+ *  12px"): in the topmost floated card whose fields stand on the ground under its head (no band of their own), the first label or cell starts 12px under the
+ *  head. */
+function measureFirstFieldUnderBand() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const layer = [...document.querySelectorAll(".floating-card-body")].filter(shown).pop();
+    if (!layer) {
+        return out;
+    }
+    for (const grid of layer.querySelectorAll(".legal-entity-grid-card")) {
+        const head = grid.previousElementSibling;
+        const first = [...grid.children].find(shown);
+        if (!shown(grid) || !head?.matches(".fold-card-head") || !first || first.matches(".legal-entity-org-section, .business-note-band")) {
+            continue;
+        }
+        const tops = [...first.querySelectorAll(".field-label, input:not([type=checkbox]), textarea, select, .date-cell, [role=combobox]")].filter(shown).map(node => node.getBoundingClientRect().top);
+        if (!tops.length) {
+            continue;
+        }
+        const gap = Math.min(...tops) - head.getBoundingClientRect().bottom;
+        if (Math.abs(gap - 12) > 1.5) {
+            out.push({ rule: "a floated card's first field starts 12px under its title band", detail: (first.innerText ?? "").trim().split("\n")[0].slice(0, 24) + ": " + Math.round(gap) + "px under the band" });
+        }
+    }
+    return out;
+}
+
+/** A RESPONSIBLE ROW IS ONE ROW (owner, 2026-12-09, round 3: "At the responsibility field, its layout should be horizontal. Its cell next to its label"; AI 9
+ *  s8, "The Responsible tick row is ONE ROW at every width"): in the topmost floated card, a row with a tick has its picker beside the tick's words, on one line. */
+function measureResponsibleOneRow() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const layer = [...document.querySelectorAll(".floating-card-body")].filter(shown).pop();
+    if (!layer) {
+        return out;
+    }
+    for (const row of layer.querySelectorAll(".business-field-inline")) {
+        const parts = [...row.children].filter(shown);
+        if (parts.length < 2 || !parts[0].querySelector("input[type=checkbox]")) {
+            continue;
+        }
+        const a = parts[0].getBoundingClientRect();
+        for (const part of parts.slice(1)) {
+            const b = part.getBoundingClientRect();
+            if (b.top >= a.bottom - 1 || b.left < a.right - 1) {
+                out.push({ rule: "a Responsible row is one row, its picker beside its tick", detail: (parts[0].innerText ?? "").trim().slice(0, 24) + ": its picker stands " + (b.top >= a.bottom - 1 ? "under" : "over") + " its words" });
+            }
+        }
+    }
+    return out;
+}
+
+/** ONE RAIL GEOMETRY (owner, 2026-12-09, round 3: "All the rail tags should be the same component. following the same gaps, sizes, and rules, under the same
+ *  design system", "Align the bullet with the arrows in the centre"; AI 9 s10, "One rail for every layer"): every rail tag -- a layer's page tab, named or
+ *  dots-only, and a Strategy card's tag -- has its arrows and its dots on one centre line, its dots one 34px pitch apart, 18px (the list's gap) between an arrow
+ *  and the line next to it, and a dots-only tag is the dots-only width. */
+function measureRailOneGeometry() {
+    const out = [];
+    const rule = "every rail tag is one geometry: arrows and dots on one centre line, one pitch, one gap";
+    const mid = node => { const r = node.getBoundingClientRect(); return { x: (r.left + r.right) / 2, top: r.top, bottom: r.bottom }; };
+    const root = getComputedStyle(document.documentElement);
+    const dotsWidth = parseFloat(root.getPropertyValue("--rail-tab-dots-width")) || 53;
+    for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab, .strategy-card-nav")].filter(node => node.getClientRects().length && getComputedStyle(node).flexDirection !== "row")) {
+        const items = [...tab.querySelectorAll(".bullet-rail-item")].filter(node => node.getClientRects().length);
+        const dots = items.map(item => item.querySelector(".bullet-rail-dot")).filter(Boolean).map(mid);
+        if (dots.length < 2) {
+            continue;
+        }
+        const name = tab.classList.contains("strategy-card-nav") ? (tab.getAttribute("aria-label") ?? "card tag") : "page tab";
+        const centre = dots.reduce((sum, dot) => sum + dot.x, 0) / dots.length;
+        // (A dots-only rail draws each bullet on its own; the rows stand straight when it is vertical: every dot on the centre line.)
+        for (const dot of dots) {
+            if (Math.abs(dot.x - centre) > 0.5) {
+                out.push({ rule, detail: name + ": a dot " + (dot.x - centre).toFixed(1) + "px off the dots' line" });
+                break;
+            }
+        }
+        const arrows = [...tab.querySelectorAll(".carousel-rail-arrow, .page-arrow")].filter(node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden");
+        for (const arrow of arrows) {
+            const off = mid(arrow).x - centre;
+            if (Math.abs(off) > 0.5) {
+                out.push({ rule, detail: name + ", " + (arrow.getAttribute("aria-label") ?? "arrow") + ": " + off.toFixed(1) + "px from the dots' centre" });
+            }
+        }
+        const rows = items.map(item => item.getBoundingClientRect());
+        for (let at = 1; at < rows.length; at += 1) {
+            const pitch = rows[at].top - rows[at - 1].top;
+            // (Where the tab's list flows round an arrow, the arrow takes one line's place: two pitches there.)
+            if (pitch > 0 && Math.abs(pitch - 34) > 1.5 && Math.abs(pitch - 68) > 1.5) {
+                out.push({ rule, detail: name + ": dots " + pitch.toFixed(1) + "px apart (34)" });
+                break;
+            }
+        }
+        for (const arrow of arrows) {
+            const a = arrow.getBoundingClientRect();
+            const near = rows.map(r => r.top >= a.bottom ? r.top - a.bottom : (r.bottom <= a.top ? a.top - r.bottom : Infinity)).reduce((least, gap) => Math.min(least, gap), Infinity);
+            if (Number.isFinite(near) && Math.abs(near - 18) > 1.5) {
+                out.push({ rule, detail: name + ", " + (arrow.getAttribute("aria-label") ?? "arrow") + ": " + near.toFixed(1) + "px to the next dot (18)" });
+            }
+        }
+        const named = tab.classList.contains("carousel-rail-named");
+        if (!named && Math.abs(tab.getBoundingClientRect().width - dotsWidth) > 1) {
+            out.push({ rule, detail: name + ": " + tab.getBoundingClientRect().width.toFixed(1) + "px wide (the dots-only " + dotsWidth + ")" });
+        }
+    }
+    return out;
+}
+
+/** A MASTER TILE'S TITLE BAND HOLDS TWO LINES, ITS WORDS CENTRED (owner, 2026-12-09, round 3: "fix all the coloured bands size. It should be enough to cover 2 rows.
+ *  The gap above the text should be the same as below it. The tile's title should be centered."; AI 9 s8, "Tile anatomy"): on every Master Tile with a band, the
+ *  band holds 12px, two lines and 12px at least, the gap over the words equals the gap under them, and the words stand on the tile's centre line. */
+function measureTileTitleBand() {
+    const out = [];
+    const rule = "a Master Tile's title band holds two lines, its words centred, equal gaps over and under";
+    for (const tile of [...document.querySelectorAll(".section-tiles-quad .section-tile")].filter(node => node.getClientRects().length && !node.hasAttribute("data-title-alone"))) {
+        const title = tile.querySelector(":scope > .section-tile-title");
+        const lines = title?.querySelector(":scope > .section-tile-title-lines");
+        if (!title || !lines || !lines.getClientRects().length) {
+            continue;
+        }
+        const name = (title.textContent ?? "").trim().slice(0, 28);
+        const t = tile.getBoundingClientRect();
+        const edge = parseFloat(getComputedStyle(tile).borderTopWidth) || 0;
+        const band = parseFloat(tile.style.getPropertyValue("--tile-title-band")) || 0;
+        const range = document.createRange();
+        range.selectNodeContents(lines);
+        const words = range.getBoundingClientRect();
+        const lh = parseFloat(getComputedStyle(lines).lineHeight) || 0;
+        if (band < 2 * lh + 24 - 1) {
+            out.push({ rule, detail: name + ": band " + band + "px, under two lines' room (" + Math.round(2 * lh + 24) + ")" });
+        }
+        const above = words.top - (t.top + edge);
+        const below = t.top + band - words.bottom;
+        if (Math.abs(above - below) > 2) {
+            out.push({ rule, detail: name + ": " + above.toFixed(1) + "px over the words, " + below.toFixed(1) + "px under them" });
+        }
+        const across = (words.left + words.right) / 2 - (t.left + t.right) / 2;
+        if (Math.abs(across) > 1.5) {
+            out.push({ rule, detail: name + ": words " + across.toFixed(1) + "px off the tile's centre" });
+        }
+    }
+    return out;
+}
+
+/** A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3; AI 9 s8, "A card's parts, their use and their tint"): Finding & Choosing and Buying & Paying
+ *  stand in a band with the box title's 4px bar, in capitals at 600 with 0.05em, and the band under each starts clear. */
+function measureBoxSubtitle() {
+    const out = [];
+    const rule = "a box's sub-title is a box title: its band's 4px bar, capitals, 600, 0.05em, the next band clear";
+    for (const title of [...document.querySelectorAll(".business-box-subtitle")].filter(node => node.getClientRects().length)) {
+        const band = title.parentElement;
+        const words = (title.textContent ?? "").trim();
+        const c = getComputedStyle(title);
+        if (!/inset/.test(getComputedStyle(band).boxShadow) || !/4px 0px 0px 0px inset|inset 4px 0px 0px/.test(getComputedStyle(band).boxShadow)) {
+            out.push({ rule, detail: words + ": no 4px bar" });
+        }
+        if (c.textTransform !== "uppercase" || c.fontWeight !== "600" || Math.abs(parseFloat(c.letterSpacing) - 0.05 * parseFloat(c.fontSize)) > 0.1) {
+            out.push({ rule, detail: words + ": " + c.textTransform + " " + c.fontWeight + " " + c.letterSpacing });
+        }
+        const next = band.nextElementSibling;
+        if (next && !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(next).backgroundColor)) {
+            out.push({ rule, detail: words + ": the band under it is tinted" });
+        }
+    }
+    return out;
+}
+
+/** A FOLD ARROW ON ITS WORDS' LINE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; AI 9 s5, "The mid-line
+ *  rule"): an Activity's arrow has its middle on the middle of "Primary"'s line, and the code after it shares that line. */
+function measureFoldArrowOnLine() {
+    const out = [];
+    const rule = "a fold arrow stands on its words' line";
+    for (const arrow of [...document.querySelectorAll(".legal-entity-fold-cell .label-arrow")].filter(node => node.getClientRects().length)) {
+        const label = arrow.parentElement;
+        const text = [...label.childNodes].find(node => node.nodeType === 3 && node.textContent.trim());
+        if (!text) {
+            continue;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const words = range.getBoundingClientRect();
+        const shape = (arrow.querySelector("svg") ?? arrow).getBoundingClientRect();
+        const off = (shape.top + shape.bottom) / 2 - (words.top + words.bottom) / 2;
+        if (Math.abs(off) > 1.5) {
+            out.push({ rule, detail: text.textContent.trim() + ": the arrow " + off.toFixed(1) + "px off its words' middle" });
+        }
+        const code = label.parentElement.querySelector(":scope > .legal-entity-fold-code");
+        if (code && Math.abs(code.getBoundingClientRect().bottom - words.bottom) > 1 && Math.abs(code.getBoundingClientRect().top - words.top) < words.height) {
+            out.push({ rule, detail: text.textContent.trim() + ": its code " + (code.getBoundingClientRect().bottom - words.bottom).toFixed(1) + "px off its line" });
+        }
+    }
+    return out;
+}
+
+export { measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
@@ -2846,7 +3100,8 @@ function measurePaymentPlanColumns() {
         if (count && (Math.abs(off(box(count).left, box(percent).left)) > 1 || Math.abs(off(box(count).right, box(percent).right)) > 1)) {
             found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": the number, left " + off(box(count).left, box(percent).left) + "px, right " + off(box(count).right, box(percent).right) + "px" });
         }
-        if (Math.abs(box(percent).width - 80) > 1 || Math.abs(box(date).width - 160) > 1) {
+        const xs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-xs")) || 72;
+        if (Math.abs(box(percent).width - xs) > 1 || Math.abs(box(date).width - 160) > 1) {
             found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": percent " + Math.round(box(percent).width) + "px, date " + Math.round(box(date).width) + "px" });
         }
     }

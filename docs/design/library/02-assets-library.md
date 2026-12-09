@@ -211,7 +211,7 @@ How wide a cell is. The width is picked by what the cell holds, never by the pag
 | Value | Meaning |
 |---|---|
 | square | 44px, a square: a whole number of up to 3 characters with its unit beside it, years or months (Useful life, Amortisation period, Target operating reserve). Library 2 TXT.SQR.001.005 (owner, 2026-10-15; percents moved to XS, owner, 2026-12-08). |
-| XS | 80px: 4 to 6 characters. Every percent with its decimals (100.00, 5.5, Ownership 33.33), a person's hours (168.0), weeks, a quantity of a few digits. |
+| XS | 72px: 5 characters, four digits and a decimal point (99.99 at the monitor's 18px body size, 49px, with the cell's 10px padding and 1px edge on each side; owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal point)"; was 80px, 4 to 6 characters). Every percent with its decimals (99.99, 5.5, Ownership 33.33; a whole 100 stays whole), a person's hours (168.0), weeks, a quantity of a few digits. |
 | code | 128px: 7 to 10 characters. An Allowance or a Bonus (up to 9,999,999.99, owner, 2026-11-19), a quantity or volume (up to 1,000,000.00), the activity code, a postcode. |
 | date | 160px: every date cell and month cell, the day form and the month form alike (DAT.001): the widest month and year ("September 2030", 143px at body size) or "00/00/0000" (103px), the 32px calendar button inside. |
 | S | 220px: 11 to 18 characters. Every other money cell (up to 1,000,000,000.00: a Price, a Principal), and the short dropdowns (Status, Role, Responsible). |
