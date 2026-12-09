@@ -2860,7 +2860,8 @@ function measureResourcesTileSymbols() {
     for (const tile of document.querySelectorAll("button.section-tile[data-tile=resources]")) {
         const slot = tile.closest(".section-tile-slot") ?? tile.parentElement;
         const list = slot?.querySelector(".section-tile-list");
-        if (!tile.getClientRects().length || !list || !list.getClientRects().length) {
+        // (A tile short of room shows its title alone, its list not drawn -- every tile of the screen alike: owner, 2026-11-24 10:12 UTC+2, TileList oneRule.)
+        if (!tile.getClientRects().length || !list || !list.getClientRects().length || list.hasAttribute("data-room-short") || slot.hasAttribute("data-title-alone")) {
             continue;
         }
         if (!list.hasAttribute("data-symbols")) {
@@ -3093,7 +3094,57 @@ function measureFoldArrowOnLine() {
     return out;
 }
 
-export { measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+/** A NAME A RULE CHOOSES STANDS ON THE CELLS' TEXT (owner, 2026-12-09 18:35 UTC+2, the Activity card's Responsible: "I would like the text to align with the Texts
+ *  (not the cells sides)"): an automatic founder's name starts where a picker's words start in its place -- the picker's left edge, its 1px edge and the
+ *  select's padding in. */
+function measureAutomaticOnCellText() {
+    const out = [];
+    const rule = "a name a rule chooses starts on the cells' text";
+    for (const name of [...document.querySelectorAll(".business-capability-automatic")].filter(node => node.getClientRects().length && (node.textContent ?? "").trim())) {
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        const words = range.getBoundingClientRect().left;
+        const picker = getComputedStyle(name);
+        const box = name.getBoundingClientRect().left;
+        const wanted = box + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--select-padding-left")) || 8) + 1;
+        if (Math.abs(words - wanted) > 1 || picker.textAlign === "center") {
+            out.push({ rule, detail: (name.textContent ?? "").trim().slice(0, 24) + ": its words " + (words - box).toFixed(1) + "px in from the cell's side, not " + (wanted - box).toFixed(1) });
+        }
+    }
+    return out;
+}
+
+/** A PAYMENT PLAN'S TOTAL UNDER ITS % COLUMN (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"; AI 9 s11, "Payment plan
+ *  rows"): the total's figure ends where the percents' figures end, and its sign stands where theirs do. */
+function measurePlanTotalUnderPercent() {
+    const out = [];
+    const rule = "a payment plan's total stands under its % column";
+    for (const total of [...document.querySelectorAll(".business-capability-plan-total-row")].filter(node => node.getClientRects().length)) {
+        const value = total.querySelector(".business-capability-plan-total-value");
+        const sign = total.querySelector(".business-capability-plan-percent-sign");
+        const row = [...total.parentElement.querySelectorAll(".business-capability-plan-row:not(.business-capability-plan-total-row)")].filter(node => node.getClientRects().length && node.querySelector(".business-capability-plan-percent")).pop();
+        if (!value || !sign || !row) {
+            out.push({ rule, detail: "no figure, sign or percent row to stand under" });
+            continue;
+        }
+        const input = row.querySelector(".business-capability-plan-percent");
+        const style = getComputedStyle(input);
+        const figureEnd = input.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+        const range = document.createRange();
+        range.selectNodeContents(value);
+        const end = range.getBoundingClientRect().right;
+        if (Math.abs(end - figureEnd) > 1) {
+            out.push({ rule, detail: "the total's figure ends " + (end - figureEnd).toFixed(1) + "px from the percents' figures" });
+        }
+        const theirs = row.querySelector(".business-capability-plan-percent-sign").getBoundingClientRect().left;
+        if (Math.abs(sign.getBoundingClientRect().left - theirs) > 1) {
+            out.push({ rule, detail: "the total's % stands " + (sign.getBoundingClientRect().left - theirs).toFixed(1) + "px from the percents' signs" });
+        }
+    }
+    return out;
+}
+
+export { measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

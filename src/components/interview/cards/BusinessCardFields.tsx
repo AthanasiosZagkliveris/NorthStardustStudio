@@ -477,12 +477,10 @@ export function OptionalField({
 
 }
 
-/**
- * The one "i" of every Notes field (owner, 2026-11-12: "Should be the same i for all the Notes field. Concise, simple, and easily understandable";
- * "More as a generic brainstorm, or what the user could write").
+/*
+ * NO "i" BESIDE NOTES (owner, 2026-12-09 18:32 UTC+2: "Also remove the i from the Notes. For self explained fields, we can write a brief explanation in the app
+ * guide."): a Notes field explains itself; what it is for is in the user guide (guide 01, "Notes"). Was: one shared "i", NOTES_INFO (2026-11-12).
  */
-// A list, one idea a line (owner, 2026-11-12: "structure it like a bullet list").
-export const NOTES_INFO: InfoPoint[] = ["A reminder or a task", "A question to check", "Where a figure came from", "A decision and why", "Someone to talk to"];
 
 /**
  * OptionalField holding a written answer: the growing box of
@@ -523,7 +521,7 @@ export function OptionalNote({
 }) {
 
     return (
-        <OptionalField label={label} info={label === "Notes" ? NOTES_INFO : info} filled={value.trim() !== ""} onClear={() => onChange("")} disabled={disabled} fieldId={fieldId} part="note">
+        <OptionalField label={label} info={label === "Notes" ? undefined : info} filled={value.trim() !== ""} onClear={() => onChange("")} disabled={disabled} fieldId={fieldId} part="note">
             <StrategyTextArea
                 className={className}
                 ariaLabel={ariaLabel ?? label}

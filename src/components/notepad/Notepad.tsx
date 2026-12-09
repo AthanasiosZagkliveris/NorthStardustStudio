@@ -6,7 +6,7 @@ import SuggestionOption from "../controls/SuggestionOption.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
 import BackButton from "../controls/BackButton.tsx";
 import NotesField from "../interview/fields/NotesField.tsx";
-import { NOTES_INFO, OptionalField } from "../interview/cards/BusinessCardFields.tsx";
+import { OptionalField } from "../interview/cards/BusinessCardFields.tsx";
 import AddButton from "../controls/AddButton.tsx";
 import RemoveButton from "../controls/RemoveButton.tsx";
 import CardFrame from "../controls/CardFrame.tsx";
@@ -70,10 +70,10 @@ function NoteText({ note, onKey, textRef }: {
 
     // (THE SHARED NOTES FIELD (owner, 2026-12-08: "For the Notes field (and generally), you should use the existed Notes component!"; 2026-12-09, item 3: "I have
     // said to be used only the same components! The notes field on the calendar and Notes panel are not the same"): the cards' own optional Notes (OptionalField,
-    // part "note": its tick, "Notes" and its one "i", its box while ticked), holding NotesField -- its list writing, no words in the box before the user types;
+    // part "note": its tick and "Notes" (no "i": owner, 2026-12-09), its box while ticked), holding NotesField -- its list writing, no words in the box before the user types;
     // "#" links a place, as the "i" says.)
     return (
-        <OptionalField label="Notes" info={[...NOTES_INFO, "Type # to link a place"]} filled={note.text.trim() !== ""} onClear={() => NotepadService.setText(note.id, "")} part="note">
+        <OptionalField label="Notes" filled={note.text.trim() !== ""} onClear={() => NotepadService.setText(note.id, "")} part="note">
             <NotesField
                 elementRef={textRef}
                 className="notepad-note-text"

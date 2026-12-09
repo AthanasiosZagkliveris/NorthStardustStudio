@@ -913,7 +913,8 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     businessAutoResponsibleId(founderIds),
                     businessPartnerResponsibleId(partner, founderIds),
                     (next) => change({ responsibleId: next }),
-                    SECTIONS.infrastructure.responsibility,
+                    // (No "i": Responsible explains itself, its few words in the app guide; owner, 2026-12-09 18:32 UTC+2.)
+                    undefined,
                     partner.name.trim() || "Entry " + number,
                     true,
                     {

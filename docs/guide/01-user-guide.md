@@ -45,7 +45,8 @@ The line "back to the last place worked" on System Selection takes you straight 
 - **The Sections rail** at the right lists the parts of the page; press one to scroll to it. A page drawn as tiles shows its tiles instead.
 - **Tiles, dialogs and cards.** A page holds large tiles. Press a tile to open its dialog; a dialog lists the cards it holds and a "+" to add one; press a card to open it as a floating card beside the dialog. The arrows beside an open card step through the other cards of its list, and the bullets under them go straight to one.
 - **A card that still lacks an answer** shows the field it lacks in red, with a short line saying why, and its tile flashes red until the answer is given.
-- **Each card has a Notes field** at its end for your own remarks on that card. The Workbook gathers them (section 4.1).
+- **Each card has a Notes field** at its end for your own remarks on that card: a reminder or a task, a question to check, where a figure came from, a decision and why, or someone to talk to. Tick **Notes** to open its box. The Workbook gathers them (section 4.1).
+- **Responsible** on an Activity, a Partner or Supplier, a Legal expense or a Strategy Objective names the founder who sees it through: who makes contact, coordinates and makes sure the work is done. Tick it to choose a founder. With one founder, that founder is responsible and the field does not show. What each founder is responsible for is listed on their own card.
 
 ### 3.3 The Identity System
 
@@ -95,7 +96,7 @@ Your own notes, beside any page.
 
 1. Open **Menu** and press **Notes**: the panel opens at the right and stays open as you move from page to page.
 2. Press **+ Add note**, give it a name if you like, and write. Tick **Date** to put it in the Calendar on that day, and **Time** to give it a time of day as well.
-3. **Link a field** lets you point at a field, card or page: the note then opens that place, and the field shows a mark.
+3. **Link a field** lets you point at a field, card or page: the note then opens that place, and the field shows a mark. You can also type **#** in a note to link a place.
 4. The open Organisation's notes come first; other Organisations' notes and the General notes are in their own groups below. A note left empty is taken away.
 
 Press Notes in the Menu again, the arrow beside the panel's title, or Escape to close it.

@@ -199,6 +199,29 @@
 
 }
 
+/* THE PLAN'S TOTAL ON ITS COLUMNS (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"): "Total" in the amount's column,
+   its figure where a percent's figure stands -- the same right padding and 1px edge in, its sign where theirs is (the cell's own % sign rule) --, the total's
+   muted body text; the alarm's colour while the payments do not make 100%. Walk row "plan-total-under-percent". */
+.business-capability-plan-total-row {
+
+    align-items: center;
+
+    font-size: var(--font-body);
+
+    color: var(--text-muted);
+
+}
+
+.business-capability-plan-total-figure > .business-capability-plan-total-value {
+
+    flex: 1 1 auto;
+
+    padding-right: calc(var(--gap-8) + 1em + 1px);
+
+    text-align: right;
+
+}
+
 .business-capability-plan-type {
 
     display: grid;

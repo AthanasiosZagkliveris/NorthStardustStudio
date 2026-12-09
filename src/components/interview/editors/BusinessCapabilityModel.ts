@@ -44,9 +44,6 @@ export const SECTIONS = {
         ],
         providers: [
             "Businesses or services that supply the organisation with resources."
-        ],
-        responsibility: [
-            "Who is responsible for making contact and coordinating, and for ensuring the required work or process is completed."
         ]
     },
 

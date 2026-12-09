@@ -30,6 +30,9 @@ const line = (percent: string, date = "", title = "") => ({ id: "l" + percent + 
 const plan = (type: string, lines: ReturnType<typeof line>[], on = true) => ({ on, type, count: "", lines });
 const perProject = { price: "1200", frequency: "per-project", frequencyOther: "", unit: "", currency: "" };
 
+/** The plan's total row as it reads: "Total", its figure under the % column, its sign. */
+const planTotal = () => document.querySelector(".business-capability-plan-total-row")?.textContent ?? "";
+
 describe("the rules of a payment plan", () => {
 
     it("equal shares total 100%, the last taking what rounding leaves", () => {
@@ -137,7 +140,8 @@ describe("the plan on the card", () => {
         // (The balance's figures are the rest; each payment has its own date: the card has no Start or End date while it has a plan.)
         expect((screen.getByLabelText("Resource 1 balance percent") as HTMLInputElement).readOnly).toBe(true);
         expect((screen.getByLabelText("Resource 1 deposit date") as HTMLInputElement).disabled).toBe(false);
-        expect(screen.getByText("Total 100%")).toBeTruthy();
+        expect(planTotal()).toBe("Total100%");
+        expect(screen.queryByText("The payments must total 100%")).toBeNull();
     });
 
     it("Instalments: a two-digit number beside the type makes that many numbered rows; a new number makes them again", () => {
@@ -162,11 +166,13 @@ describe("the plan on the card", () => {
         fireEvent.change(second, { target: { value: "20/04/2027" } });
         fireEvent.blur(second);
         fireEvent.change(screen.getByLabelText("Resource 1 instalment 2 percent"), { target: { value: "30" } });
-        expect(screen.getByText("Total 105%: the payments must total 100%")).toBeTruthy();
+        expect(planTotal()).toBe("Total105%");
+        expect(screen.getByText("The payments must total 100%")).toBeTruthy();
         // The amount and the percent of an instalment are one figure.
         fireEvent.change(screen.getByLabelText("Resource 1 instalment 2 amount"), { target: { value: "300" } });
         expect(slot().paymentPlan.lines[1].percent).toBe("25");
-        expect(screen.getByText("Total 100%")).toBeTruthy();
+        expect(planTotal()).toBe("Total100%");
+        expect(screen.queryByText("The payments must total 100%")).toBeNull();
     });
 
     it("Milestones: a stage row with the + (an x on the ones after), then the amount, percent and date; the total must be 100%", () => {
@@ -182,17 +188,20 @@ describe("the plan on the card", () => {
         expect(screen.queryByRole("button", { name: "Remove Resource 1 milestone 1" })).toBeNull();
         fireEvent.change(screen.getByLabelText("Resource 1 milestone 2 title"), { target: { value: "Audit" } });
         fireEvent.change(screen.getByLabelText("Resource 1 milestone 2 percent"), { target: { value: "50" } });
-        expect(screen.getByText("Total 90%: the payments must total 100%")).toBeTruthy();
+        expect(planTotal()).toBe("Total90%");
+        expect(screen.getByText("The payments must total 100%")).toBeTruthy();
         expect(slot().paymentPlan.lines.map(entry => [entry.title, entry.percent])).toEqual([["Application", "40"], ["Audit", "50"]]);
         fireEvent.change(screen.getByLabelText("Resource 1 milestone 2 amount"), { target: { value: "720" } });
         expect(slot().paymentPlan.lines[1].percent).toBe("60");
-        expect(screen.getByText("Total 100%")).toBeTruthy();
+        expect(planTotal()).toBe("Total100%");
+        expect(screen.queryByText("The payments must total 100%")).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: /Remove Resource 1 milestone 2/ }));
         expect(slot().paymentPlan.lines).toHaveLength(1);
     });
     it("unticking keeps nothing hidden on screen, and the card is complete again", () => {
         setup({ paymentPlan: plan("milestones", [line("40", "2027-03-01")]) });
-        expect(screen.getByText("Total 40%: the payments must total 100%")).toBeTruthy();
+        expect(planTotal()).toBe("Total40%");
+        expect(screen.getByText("The payments must total 100%")).toBeTruthy();
         fireEvent.click(screen.getByRole("checkbox", { name: "Resource 1 payment plan" }));
         expect(screen.queryByText(/Total/)).toBeNull();
     });
