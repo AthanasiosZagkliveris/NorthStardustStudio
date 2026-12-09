@@ -961,7 +961,7 @@
    section 4, "A Capability's title on a laptop or tablet"): the title, its symbol and its "i" stand on the page's middle over the centred Systems, as a tablet's titles already do; a
    phone keeps its Back and title from the left, and so does a phone held sideways (its own rule in 07-floating-cards-and-page-layout.css). layout check,
    "capability-title-centred".) */
-@media (min-width: 900.02px) and (pointer: fine) {
+@media (min-width: 900.02px) and (not ((pointer: coarse) and (orientation: portrait))) {
 
     .conversation-card:has(> .capability-tiles > .capability-systems-frame) > .interview-header > .interview-header-title-row {
 
@@ -1055,7 +1055,7 @@
 
 @layer screen {
 
-    @media (min-width: 900.02px) and (pointer: fine) {
+    @media (min-width: 900.02px) and (not ((pointer: coarse) and (orientation: portrait))) {
 
         body:not(:has(.org-calendar-panel)) .workspace-footer .back-link {
 

@@ -160,3 +160,33 @@ Status: **archive**, written 2026-12-09. What the layout rules (AI 9, `docs/ai/0
 | Page | Rule | Now | Idea |
 |---|---|---|---|
 | Identity System | Master Tiles one size (section 23) | Definition holds four tiles since 2026-11-20, Purpose three | Nothing to change; Purpose's empty fourth place is the rule |
+
+## Moved on 2026-12-09 (a tablet held sideways is a laptop)
+
+The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one design for a sideways tablet and a laptop" (Library reports/2026-12-09). The words AI 9 held before, word for word:
+
+### s4, "Text sizes by screen group", "The screen groups" (rows Tablet, Laptop, Monitor)
+
+> | Tablet | Touch | 601 to 1376 | 480 and over | 768x1024, 820x1180, 1280x800 |
+> | Laptop | Mouse or trackpad (also a screen that names no pointer) | 601 to 1799 | any | 1366x768, 1536x864, MacBooks 1280x832 to 1728x1117 |
+> | Monitor | Mouse | 1800 and over | any | 1920x1080, 2560x1440 |
+
+### s4, "Screen sizes and touch screens", row "A dialog tile's symbol" (its opening)
+
+> | A dialog tile's symbol | Where a dialog's titles do not fit three across on a tablet, or on any touch screen (`data-title-symbols`):
+
+### s4, "Screen sizes and touch screens", row "A touch screen" (its end)
+
+> no hover look (every `:hover` behind `(hover: hover)`, one build step); a dialog at least 640px wide where the page has the room, its tiles three across (owner, 2026-11-26 17:04 UTC+2) |
+
+### s4, "Screen sizes and touch screens", row "The page title in the header" (its opening)
+
+> | The page title in the header | A window 601px wide or more that is 700px tall or less, 1100px wide or less, or a touch screen:
+
+### s4, "The page of tiles", row "A Capability's Systems on a laptop" (its opening)
+
+> | A Capability's Systems on a laptop | With a mouse and the chapters side by side,
+
+### s4, "Text sizes by screen group", "Rules", last bullet
+
+> - Measured 2026-12-08 at the smallest screen of each group: on tablets, laptops and monitors no text is cut at these sizes; on a phone the tile titles at 16 meet the rule above.

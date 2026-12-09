@@ -319,7 +319,7 @@ export default function SystemSelection() {
                 // on a laptop"): the room runs from the page's first chapter line (12px under the title's rule) to the chapter's foot 12px over the footer's band; the rows stand evenly
                 // about the one arrow level (section 10), so the arrows stay between them; the tiles grow, still square, and their gap with them in proportion
                 // (12px at the page's master side). A laptop only: a mouse, the chapters side by side; a tablet, a phone and a stacked page keep their sizes.)
-                const laptop = !stacked && !sideways && typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches;
+                const laptop = !stacked && !sideways;
                 const level = laptop ? arrowLevel() : null;
                 let grow: { gap: number; lift: number; mark: number } | null = null;
                 let grownSide = side;

@@ -1,6 +1,6 @@
 /* Part of ProcessLibraryEditor.tsx (moved out as it was, 2026-11-11: the owner, "can you do them all?"; ProcessLibraryEditor.tsx imports it). */
 
-import { Fragment, type MouseEvent, useState } from "react";
+import { Fragment, type PointerEvent, useState } from "react";
 import InfoNote from "../fields/InfoNote.tsx";
 import NavArrow from "../../controls/NavArrow.tsx";
 import AddButton from "../../controls/AddButton.tsx";
@@ -38,13 +38,27 @@ export function ColumnResizeHandle({
 
 }) {
 
-    function handleMouseDown(event: MouseEvent<HTMLDivElement>) {
+    // (Pointer events, so a finger resizes as a mouse does (owner, 2026-12-09 15:11 UTC+2: the pointer changes behaviour only); the handle keeps the
+    // pointer while it drags, so a move off its few pixels does not drop it.)
+    function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+
+        if (event.pointerType === "mouse" && event.button !== 0) {
+            return;
+        }
 
         event.preventDefault();
 
+        const handle = event.currentTarget;
+        const pointerId = event.pointerId;
+        handle.setPointerCapture?.(pointerId);
+
         let lastClientX = event.clientX;
 
-        function handleMouseMove(moveEvent: globalThis.MouseEvent) {
+        function handlePointerMove(moveEvent: globalThis.PointerEvent) {
+
+            if (moveEvent.pointerId !== pointerId) {
+                return;
+            }
 
             const deltaX = moveEvent.clientX - lastClientX;
             lastClientX = moveEvent.clientX;
@@ -53,13 +67,19 @@ export function ColumnResizeHandle({
 
         }
 
-        function handleMouseUp() {
-            document.removeEventListener("mousemove", handleMouseMove);
-            document.removeEventListener("mouseup", handleMouseUp);
+        function handlePointerUp(upEvent: globalThis.PointerEvent) {
+            if (upEvent.pointerId !== pointerId) {
+                return;
+            }
+            handle.releasePointerCapture?.(pointerId);
+            handle.removeEventListener("pointermove", handlePointerMove);
+            handle.removeEventListener("pointerup", handlePointerUp);
+            handle.removeEventListener("pointercancel", handlePointerUp);
         }
 
-        document.addEventListener("mousemove", handleMouseMove);
-        document.addEventListener("mouseup", handleMouseUp);
+        handle.addEventListener("pointermove", handlePointerMove);
+        handle.addEventListener("pointerup", handlePointerUp);
+        handle.addEventListener("pointercancel", handlePointerUp);
 
     }
 
@@ -67,7 +87,7 @@ export function ColumnResizeHandle({
 
         <div
             className="process-library-col-resize-handle"
-            onMouseDown={handleMouseDown}
+            onPointerDown={handlePointerDown}
             role="separator"
             aria-orientation="vertical"
             aria-label={`Resize ${label} column`}

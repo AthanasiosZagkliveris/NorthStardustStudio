@@ -575,9 +575,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 // keep 3 tiles per row"): a tile under 180px a side (a tablet in portrait three across), beside a phone's; a larger tile keeps its cut title sliding under the pointer.)
                 // (And on every touch screen, whatever the tile's size (owner, 2026-11-26 17:04 UTC+2, the touch proposal): a cut title slides only under a pointer,
                 // so a finger reads its whole title, over its symbol.)
-                const touch = typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
-                const small = touch || (typeof window.matchMedia === "function" && window.matchMedia("(min-width: 601px)").matches && tile.getBoundingClientRect().width < 180);
-                const cut = small && parseFloat(node.getAttribute("data-words-width") ?? "0") > three + 0.5;
+                // (And on every screen since the owner's go of 2026-12-09 15:11 UTC+2 (a tablet held sideways is a laptop; the pointer changes behaviour only):
+                // one rule for a cut dialog title, whatever the input.)
+                const cut = parseFloat(node.getAttribute("data-words-width") ?? "0") > three + 0.5;
                 if (tile.hasAttribute("data-title-cut") !== cut) {
                     tile.toggleAttribute("data-title-cut", cut);
                 }

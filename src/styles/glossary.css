@@ -848,7 +848,7 @@
 
     }
 
-    @media (min-width: 1100px) and (not (max-height: 700px)) and (pointer: fine) {
+    @media (min-width: 1100px) and (not (max-height: 700px)) and (not ((pointer: coarse) and (orientation: portrait))) {
 
         .workbook .workbook-panel > .workbook-head {
 
