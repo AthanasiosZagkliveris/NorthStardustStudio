@@ -1052,11 +1052,16 @@ table.business-relationship-table {
 
     padding: var(--gap-12) 0;
 
+    /* (Edged on all four sides, as every layer's page tab (12-page-tabs-and-channel-card.css, "Edged on all four sides"), with the tab's shadow: the side
+       against the card draws the line where the two meet, so the tag stands behind its card as the other tags do (owner, 2026-12-09: "The rail tags should
+       seem ''behind'' their cards, like the other tags, so they need a line"). It had no edge on that side, and ran into the card's ground.) */
     border-style: solid;
-    border-width: 1px 1px 1px 0;
+    border-width: 1px;
     border-color: inherit;
 
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+
+    box-shadow: var(--shadow-menu);
 
     /* (The tag in its card's own ground: --nest-ground, the ground of the box it is attached to.) */
     background: var(--nest-ground, var(--bg-panel));
@@ -1065,10 +1070,13 @@ table.business-relationship-table {
 
 }
 
+/* (A dialog's tab has the same arrows, at its top and its foot: owner, 2026-12-09, "place the carousel rail arrows in the rail, as they are in the Theme card";
+   CarouselArrows.tsx. Their colour there is the tab's ink: 12-page-tabs-and-channel-card.css.) */
 /* THE CARD'S ARROWS ARE THE PAGE ARROWS (global.css), exactly, at 15/22 of their size: the same triangle (22 x 28px there), the same box (24 x 44px there), the same
    blue, the same grow-by-a-fifth and ring. In the tag they point the way the bullets run: the previous up, the next down (a quarter turn; the box they take is
    given back so the 12px between the parts is what shows). */
-.strategy-card-nav .page-arrow {
+.strategy-card-nav .page-arrow,
+.carousel-rail .carousel-rail-arrow {
 
     --card-arrow-k: calc(15 / 22);
 
@@ -1090,13 +1098,15 @@ table.business-relationship-table {
 
 }
 
-.strategy-card-nav .page-arrow::before {
+.strategy-card-nav .page-arrow::before,
+.carousel-rail .carousel-rail-arrow::before {
 
     border-width: calc(14px * var(--card-arrow-k)) calc(22px * var(--card-arrow-k)) calc(14px * var(--card-arrow-k)) 0;
 
 }
 
-.strategy-card-nav .page-arrow[data-direction="next"]::before {
+.strategy-card-nav .page-arrow[data-direction="next"]::before,
+.carousel-rail .carousel-rail-arrow[data-direction="next"]::before {
 
     border-width: calc(14px * var(--card-arrow-k)) 0 calc(14px * var(--card-arrow-k)) calc(22px * var(--card-arrow-k));
 
@@ -1117,8 +1127,9 @@ table.business-relationship-table {
 }
 
 /* (The navigation lane is not content under the head: it takes none of the margins that keep content clear of it.) */
+/* (A head's tiles symbol, an Objective's and a Metric's, keeps its place in the head: the rule below at the file's end.) */
 .strategy-card-nav-lane,
-.strategy-box-tiles {
+.strategy-card-nav-lane .strategy-box-tiles {
 
     margin: 0 !important;
 
@@ -1182,5 +1193,49 @@ table.business-relationship-table {
         }
 
     }
+
+}
+
+/* AN OBJECTIVE'S AND A METRIC'S HEAD: the kind's row on top (label with its "i", then the tiles symbol, + and x at the right end), the name cell under it,
+   full width (owner, 2026-12-09: "On Metrics and objectives, place the input name call under their labels. Also, place the minimise control in their cards,
+   left side of the + button."). The narrow-card wrap above, now at every width for these two kinds; the tiles symbol one action gap (12px) before the buttons.
+   walk row "strategy-head-name-under-label". */
+:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:has(> .strategy-numbered-name) {
+
+    flex-wrap: wrap;
+
+    row-gap: var(--space-label);
+
+}
+
+:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-numbered-name {
+
+    order: 2;
+
+    flex: 1 1 100%;
+
+}
+
+:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-box-tiles {
+
+    position: static;
+
+    flex: none;
+
+    margin-left: auto;
+
+    margin-top: 6px;
+
+}
+
+:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head > .strategy-box-actions {
+
+    margin-left: 0;
+
+}
+
+:is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head:not(:has(> .strategy-box-tiles)) > .strategy-box-actions {
+
+    margin-left: auto;
 
 }

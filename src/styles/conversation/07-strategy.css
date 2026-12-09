@@ -874,7 +874,7 @@
     /* (An objective's and a Metric's fold symbol at its head's right end, on the kind's row beside its + and x; its name under them as wide as its description, as a
        Metric's (owner, 2026-11-30 07:33 UTC+2, phone round 13: "Fix alignments").) */
 
-        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):has(> .strategy-card-nav-lane) > .strategy-box-head > .strategy-box-actions {
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box):has(> .strategy-card-nav-lane) > .strategy-box-head:not(:has(> .strategy-box-tiles)) > .strategy-box-actions {
 
         margin-right: calc(32px + var(--gap-12));
 

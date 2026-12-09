@@ -2289,7 +2289,110 @@ function measureTextSizes() {
     return out;
 }
 
-export { measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
+/** THE DIALOG'S HEADER, ITS BACK AND ITS TAB'S ARROWS (owner, 2026-12-09; AI 9 s8, "The dialog header", "Carousel arrows"): every part of the header the title's
+ *  size, the part shown now bold and the parts before it regular links; where a dialog's tab stands beside it, its Back is the arrow before the title (none in the
+ *  tab) and its arrows are in the tab, none beside the layer. */
+function measureDialogHeadAndRail() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(shown).pop();
+    if (!dialog) {
+        return out;
+    }
+    const style = "a dialog's header is one style: every part the title's size, the part shown now bold, the parts before it links";
+    const line = [...dialog.querySelectorAll(".dialog-heading-line")].find(shown);
+    if (line) {
+        const title = line.querySelector(":scope > .dialog-heading-title");
+        const subs = [...line.querySelectorAll(".dialog-heading-sub")].filter(shown);
+        const size = node => Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10;
+        const weight = node => parseFloat(getComputedStyle(node).fontWeight);
+        const parts = [title, ...subs].filter(Boolean);
+        for (const part of parts) {
+            if (size(part) !== size(title)) {
+                out.push({ rule: style, detail: (part.textContent ?? "").trim().slice(0, 24) + " " + size(part) + "px, the title " + size(title) + "px" });
+            }
+        }
+        const current = parts[parts.length - 1];
+        if (parts.length > 1) {
+            if (weight(current) < 600) {
+                out.push({ rule: style, detail: (current.textContent ?? "").trim().slice(0, 24) + ": the part shown now is not bold" });
+            }
+            for (const part of parts.slice(0, -1)) {
+                if (!part.matches("button.text-link") || weight(part) >= 600) {
+                    out.push({ rule: style, detail: (part.textContent ?? "").trim().slice(0, 24) + ": an earlier part is not a regular link" });
+                }
+            }
+        }
+    }
+    // (The dialog's own tab only: while a floating card is open over it, the tab is the card's, and the dialog keeps no arrows of its own.)
+    const tab = [...document.querySelectorAll(".floating-card-host")].some(shown) ? null : [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(shown).pop();
+    if (tab && tab.querySelectorAll(".bullet-rail-item").length > 1 && innerWidth > 600 && !matchMedia("(orientation: landscape) and (max-height: 479px)").matches && !matchMedia("(orientation: portrait) and (min-width: 601px) and (pointer: coarse)").matches) {
+        const back = "a dialog's Back is the arrow before its title, and its tab holds its arrows";
+        // (The tab's own dialog: the one in its overlay -- a dialog opened over it, the Roadmap, keeps its Back at its foot.)
+        const own = tab.closest(".section-tile-overlay")?.querySelector(":scope > .section-tile-dialog") ?? dialog;
+        const head = own === dialog ? dialog.querySelector('[data-part~="dialog-title"]') : null;
+        if (head && shown(head)) {
+            if (!head.querySelector(":scope > .dialog-title-back")) {
+                out.push({ rule: back, detail: "no Back before the title" });
+            }
+            if (tab.querySelector(".carousel-rail-back")) {
+                out.push({ rule: back, detail: "a Back in the tab as well" });
+            }
+        }
+        if (tab.querySelectorAll(".bullet-rail-item").length > 1) {
+            if (tab.querySelectorAll(":scope > .carousel-rail-arrow").length !== 2) {
+                out.push({ rule: back, detail: "the tab holds " + tab.querySelectorAll(":scope > .carousel-rail-arrow").length + " arrows" });
+            }
+            if ([...document.querySelectorAll(".carousel-arrow")].some(shown)) {
+                out.push({ rule: back, detail: "an arrow beside the layer" });
+            }
+        }
+    }
+    return out;
+}
+
+/** AN OBJECTIVE'S AND A METRIC'S HEAD (owner, 2026-12-09: "place the input name call under their labels ... the minimise control in their cards, left side of
+ *  the + button"): the name cell under the kind's row; the tiles symbol in the head, 12px before the "+"; a card's tag edged on all four sides. */
+function measureStrategyHeads() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const rule = "an Objective's and a Metric's name cell stands under its kind's row, the tiles symbol 12px before the +";
+    for (const head of [...document.querySelectorAll(":is(.strategy-objective-box, .strategy-metric-box):not(.strategy-initiatives-box) > .strategy-box-head")].filter(shown)) {
+        const name = head.querySelector(":scope > .strategy-numbered-name");
+        const kind = head.querySelector(":scope > .strategy-head-kind");
+        if (!name || !kind) {
+            continue;
+        }
+        const words = (kind.textContent ?? "").trim().slice(0, 16);
+        if (name.getBoundingClientRect().top < kind.getBoundingClientRect().bottom - 1) {
+            out.push({ rule, detail: words + ": the name cell beside the kind" });
+        }
+        const tiles = head.querySelector(":scope > .strategy-box-tiles");
+        const plus = head.querySelector(":scope > .strategy-box-actions button");
+        if (tiles && plus && Math.abs(plus.getBoundingClientRect().left - tiles.getBoundingClientRect().right - 12) > 1.5) {
+            out.push({ rule, detail: words + ": tiles symbol " + Math.round(plus.getBoundingClientRect().left - tiles.getBoundingClientRect().right) + "px before the +" });
+        }
+        if (head.parentElement.querySelector(":scope > .strategy-card-nav-lane .strategy-box-tiles")) {
+            out.push({ rule, detail: words + ": a tiles symbol in the tag too" });
+        }
+    }
+    const tag = "a card's rail tag is edged on all four sides";
+    for (const nav of [...document.querySelectorAll(".strategy-card-nav")].filter(shown)) {
+        const c = getComputedStyle(nav);
+        if (c.position !== "static" && parseFloat(c.borderLeftWidth) < 1) {
+            out.push({ rule: tag, detail: "no edge at the side against its card" });
+        }
+    }
+    const date = "a date cell shows its date whole";
+    for (const input of [...document.querySelectorAll(".month-picker-trigger input, input.month-picker-trigger")].filter(shown)) {
+        if (input.scrollWidth > input.clientWidth + 1) {
+            out.push({ rule: date, detail: input.value + ": cut" });
+        }
+    }
+    return out;
+}
+
+export { measureDialogHeadAndRail, measureStrategyHeads, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

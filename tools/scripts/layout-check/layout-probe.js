@@ -2737,14 +2737,18 @@
                         fail("a header's slash is " + gap + "px before the name after it", slash, { gap: rect(after).left - rect(slash).right });
                     }
                 }
+                // (ONE HEADER AS DEEP AS THE USER GOES (owner, 2026-12-09: "All the dialogue cards headers should look the same, as deeper the user goes"; "In bold
+                // should be the current part of the dialogue card, not the 1st one"): every name of the trail is the title's size; the current one bold, the
+                // ones before it regular; walk row "dialog-header-one-style".)
+                const titleSize = parseFloat(getComputedStyle(heading.querySelector(".dialog-heading-title") ?? heading).fontSize);
                 for (const sub of heading.querySelectorAll(".dialog-heading-sub")) {
-                    if (parseInt(getComputedStyle(sub).fontWeight, 10) > 500) {
-                        fail("a header's sub-view name is regular weight", sub, { weight: getComputedStyle(sub).fontWeight });
+                    const current = sub.matches(".dialog-heading-current");
+                    const weight = parseInt(getComputedStyle(sub).fontWeight, 10);
+                    if (current ? weight < 600 : weight > 500) {
+                        fail(current ? "a header's current name is bold" : "a header's earlier name is regular weight", sub, { weight: getComputedStyle(sub).fontWeight });
                     }
-                    // (The names after the title are the body size, a size under the root title's: section-tiles.css .dialog-heading-sub.)
-                    const bodySize = tokenPx("--font-body") || 18;
-                    if (!rules.near(parseFloat(getComputedStyle(sub).fontSize), bodySize, 0.5)) {
-                        fail("a header's sub-view name is the body size (18)", sub, { size: getComputedStyle(sub).fontSize });
+                    if (!rules.near(parseFloat(getComputedStyle(sub).fontSize), titleSize, 0.5)) {
+                        fail("a header's names are the title's size", sub, { size: getComputedStyle(sub).fontSize, title: titleSize });
                     }
                 }
             }
@@ -3507,7 +3511,8 @@
         //     every dialog's and floating card's carousel arrow has its centre at one height in a window -- on every page. The first height seen at a window size is
         //     kept for the run (sessionStorage), and every later page, dialog and card is checked against it; the arrows shown now are level with each other.
         {
-            const arrows = [...document.querySelectorAll(".page-arrow")].filter(arrow => visible(arrow) && getComputedStyle(arrow).visibility !== "hidden" && !arrow.closest(".strategy-card-nav, .notepad-panel, .org-calendar") && !arrow.matches(".notepad-close, .org-calendar-month-arrow"));
+            const arrows = [...document.querySelectorAll(".page-arrow")].filter(arrow => visible(arrow) && getComputedStyle(arrow).visibility !== "hidden" && !arrow.closest(".strategy-card-nav, .notepad-panel, .org-calendar") && !arrow.matches(".notepad-close, .org-calendar-month-arrow, .carousel-rail-arrow"));
+            // (A rail's own arrows stand in the rail, on its bullets' line: owner, 2026-12-09, "place the carousel rail arrows in the rail, as they are in the Theme card".)
             const centres = arrows.map(arrow => { const box = rect(arrow); return (box.top + box.bottom) / 2; });
             if (centres.length > 0) {
                 if (Math.max(...centres) - Math.min(...centres) > 1) {
@@ -3817,6 +3822,13 @@
                 if (tabBack) {
                     if (tabBack.left < 0 || tabBack.bottom > window.innerHeight || tabBack.top < 0 || Math.min(Math.abs(tabBack.right - box.left), Math.abs(tabBack.left - box.right)) > 400) {
                         failures.push({ rule: "a dialog's Back button stands in its tab, beside the dialog", where: title, detail: { left: tabBack.left, top: tabBack.top, dialog: [box.left, box.right] } });
+                    }
+                } else if (dialog.querySelector('[data-part~="dialog-title"] > .dialog-title-back')?.getClientRects().length) {
+                    // (A dialog with a list of views keeps its Back beside its title, the rail's arrows in the rail: owner, 2026-12-09, "Next to the resources add a
+                    // (back) arrow, and remove the back arrow from the rail"; walk row "dialog-title-back".)
+                    const titleBack = dialog.querySelector('[data-part~="dialog-title"] > .dialog-title-back').getBoundingClientRect();
+                    if (titleBack.left < box.left || titleBack.right > box.right || titleBack.top < box.top || titleBack.top - box.top > 120) {
+                        failures.push({ rule: "a dialog's Back stands beside its title", where: title, detail: { left: titleBack.left - box.left, top: titleBack.top - box.top } });
                     }
                 } else if (back.left < box.left || back.bottom > box.bottom || back.left - box.left > 40 || box.bottom - back.bottom > 40) {
                     failures.push({ rule: "a dialog's Back button stands at its lower left", where: title, detail: { left: back.left - box.left, bottom: box.bottom - back.bottom } });

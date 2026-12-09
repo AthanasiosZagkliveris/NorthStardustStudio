@@ -22,9 +22,10 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     text-align: left;
-    color: var(--text-primary) !important;
+    /* (Named hooks (ai/02 13.1): a place that must differ sets --link-ink or --link-size, never a rule of its own -- the dialog header's parts.) */
+    color: var(--link-ink, var(--text-primary)) !important;
     font: inherit;
-    font-size: var(--font-body) !important;
+    font-size: var(--link-size, var(--font-body)) !important;
     font-weight: 400 !important;
     /* (A link drawn as a button starts from no tracking of its own -- not a button's 10% -- so it has the bold's letter spacing alone, as Interface 6 says: it stood at
        0.15em, letter-spaced, on every link button; owner's screenshots, 2026-11-19 00:45 UTC+2, the 2026-11-19 reconciliation.) */
@@ -123,4 +124,15 @@
     overflow: visible;
     text-overflow: clip;
     letter-spacing: normal !important;
+}
+
+/* THE DIALOG HEADER'S PARTS (owner, 2026-12-09: "The user could hover over the other (previous) parts, and click on them to visit them. Hovering over reaction."): the
+   title and the names before the one shown now are links back to their views; they keep the header's one style -- the title's size and ink, regular at rest -- and
+   take the links' reaction under the pointer (bold and underlined). AI 9, "The dialog header". */
+:is(.text-link):is(button).dialog-heading-crumb {
+    --link-ink: var(--title-ink);
+    --link-size: 1em;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    vertical-align: baseline;
 }
