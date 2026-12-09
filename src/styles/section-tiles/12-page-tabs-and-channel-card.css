@@ -760,10 +760,11 @@ main.conversation-content[data-reserve],
 
 }
 
-/* THE NAMED TAB: one width, and a name's row no taller than its dot's (16px), so the pitch is the dots-only tab's 34px (bullet-rail.css, "Every layer's tab is one geometry"). */
+/* THE NAMED TAB: as wide as its own longest name lit (CarouselArrows, measureNamedTab; owner, 2026-12-09, "Each rail hugs its names" -- it replaces the one shared
+   width), and a name's row no taller than its dot's (16px), so the pitch is the dots-only tab's 34px (bullet-rail.css, "Every layer's tab is one geometry"). */
 .carousel-rail.carousel-rail-tab.carousel-rail-named {
 
-    width: var(--rail-tab-named-width);
+    width: var(--rail-own-named-width, var(--rail-tab-named-width));
 
 }
 
@@ -1743,6 +1744,21 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 .carousel-rail.carousel-rail-tab > .carousel-rail-arrow[data-direction="next"] {
     margin-top: var(--gap-12);
+}
+
+/* (IN A NAMED TAB THE ARROWS STAND UNDER THE BULLETS (owner, 2026-12-09 11:02 UTC+2, the Identity rail: "Move the carousel arrows under the bullets"):
+   centred on the bullets' column, not on the tab -- the bullets at the tab's right where it stands left of its layer, at its left where it stands right of it;
+   a bullet's centre is half the 12px dot in from the tab's padding.) */
+.carousel-rail.carousel-rail-tab.carousel-rail-named.carousel-rail-tab-left > .carousel-rail-arrow {
+    align-self: flex-end;
+    margin-right: 6px;
+    translate: 50% 0;
+}
+
+.carousel-rail.carousel-rail-tab.carousel-rail-named:not(.carousel-rail-tab-left) > .carousel-rail-arrow {
+    align-self: flex-start;
+    margin-left: 6px;
+    translate: -50% 0;
 }
 
 }

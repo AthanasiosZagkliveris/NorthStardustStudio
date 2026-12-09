@@ -218,38 +218,11 @@ export function FloatingCards({
                 body.style.minHeight = "";
             }
             const card = last?.querySelector<HTMLElement>(":scope > .floating-card-body");
-            // (THE LOWER EDGES ON ONE LEVEL (owner, 2026-12-03, Revenue Streams: "The cards, lower part's level."; layout rules section 8): a card opened beside a
-            // dialog ends where the dialog ends -- a shorter one runs down to it, its end in its last band's colour, and a longer one scrolls no further than
-            // the point where its foot stands on the dialog's; its "Recorded" note under it, in the room under the dialog. Laptop and tablet only: on a phone,
-            // upright or sideways, the card is the screen and nothing stands beside it.)
-            const layer = node.parentElement;
-            const dialog = document.querySelector<HTMLElement>(".section-tile-overlay:not(.floating-overlay) > .section-tile-dialog");
-            const phoneLayer = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+            // (A CARD AS LONG AS ITS CONTENT (owner, 2026-12-09 11:08 UTC+2: "The length of the FLOATED cards should follow its content."; it replaces
+            // 2026-12-03's "The lower edges on one level", where a card beside a dialog ran down to the dialog's foot): every floated card ends 12px under its
+            // last field, its "Recorded" note 12px under it, whatever stands beside it.)
             node.style.removeProperty("padding-bottom");
             delete node.dataset.level;
-            if (card && body && layer && dialog && !phoneLayer) {
-                const sheet = dialog.getBoundingClientRect();
-                const host = node.getBoundingClientRect();
-                // (A dialog that runs past the window's foot scrolls in its own layer: there is no foot in view to stand level with.)
-                // (What stands under the card -- its "Recorded" note and the gap over it -- must fit under the dialog's foot, 8px clear of the window's: where it
-                // does not, the card keeps its own length, wholly in the window.)
-                const under = host.bottom - (parseFloat(getComputedStyle(node).paddingBottom) || 0) - card.getBoundingClientRect().bottom;
-                const view = layer.getBoundingClientRect();
-                const room = Math.round(view.bottom - sheet.bottom - under);
-                const beside = host.width > 0 && sheet.bottom <= window.innerHeight && room >= 8 && (host.left >= sheet.right - 1 || host.right <= sheet.left + 1);
-                if (beside) {
-                    // (Its own end is the level: the quarter of the window a tall card's stack keeps under its end (useScrollRules.ts) is not kept here.)
-                    node.dataset.level = "";
-                    node.removeAttribute("data-reserve");
-                    const end = card.getBoundingClientRect();
-                    // (Where the dialog ends, in the layer's own scrolled content.)
-                    const shortBy = sheet.bottom - (end.bottom + layer.scrollTop);
-                    if (shortBy > 0.5) {
-                        body.style.minHeight = body.getBoundingClientRect().height + shortBy + "px";
-                    }
-                    node.style.paddingBottom = room + "px";
-                }
-            }
             // (Its end in its last band's colour, as every card's: cardEndGround.ts.)
             if (card) {
                 paintCardEnd(card);

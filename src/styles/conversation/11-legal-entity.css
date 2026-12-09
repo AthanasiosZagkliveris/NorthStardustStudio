@@ -1694,6 +1694,14 @@
 
 }
 
+/* (The divider reaches the line over the Notes (owner, 2026-12-09 11:02 UTC+2: "Fix the dividing line"; the rule above, "the bands of the two columns end
+   together at the line over the Notes"): each column stands the grid row's full height, so the shorter column's left border runs down to that line.) */
+.legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
+
+    align-self:stretch;
+
+}
+
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the two columns stand one under the other (two of 166px held "Quillfield Autom..." and cut
    the Activities' codes), with no divider between them. */
 @media (max-width: 600px){

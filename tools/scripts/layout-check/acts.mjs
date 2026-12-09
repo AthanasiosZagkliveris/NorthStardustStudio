@@ -1313,13 +1313,31 @@ export async function strategyNest(page, ctx) {
     }
     await period.evaluate(node => node.click());
     await page.waitForTimeout(700);
-    const theme = page.locator(".section-tile-overlay button.section-tile:not(.roadmap-button)", { hasText: /\S/ }).filter({ hasNotText: /^\s*ROADMAP\s*$/i }).first();
-    if (!(await theme.count())) {
+    // (Every Theme, not the first alone (owner, 2026-12-09, "The gaps between the Metric band and description"): a card with a sibling has its rail lane
+    // between its head and its first field, and the first Theme's Metric had none.)
+    const themes = page.locator(".section-tile-overlay button.section-tile:not(.roadmap-button):not(.section-tile-diagram)", { hasText: /\S/ }).filter({ hasNotText: /^\s*ROADMAP\s*$/i });
+    const count = await themes.count();
+    if (!count) {
         return [{ page: where, rule, detail: "no Theme card" }];
     }
-    await theme.evaluate(node => node.click());
-    await page.waitForTimeout(800);
-    return (await page.evaluate(measureStrategyNest)).map(found => ({ page: where, ...found }));
+    const out = [];
+    for (let index = 0; index < count; index += 1) {
+        if (index > 0) {
+            // (Each Theme from the page afresh: the Period's layer closes with its Theme.)
+            if (!(await openPage(page, ctx.base, "Strategy System", "Strategy System"))) {
+                break;
+            }
+            await page.waitForTimeout(600);
+            await period.evaluate(node => node.click());
+            await page.waitForTimeout(700);
+        }
+        const theme = themes.nth(index);
+        const label = ((await theme.innerText().catch(() => "")) || "").trim().split("\n")[0];
+        await theme.evaluate(node => node.click());
+        await page.waitForTimeout(800);
+        out.push(...(await page.evaluate(measureStrategyNest)).map(found => ({ page: where + " (" + label + ")", ...found })));
+    }
+    return out;
 }
 
 /** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; AI 9 s12, "The

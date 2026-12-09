@@ -455,7 +455,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
 
                     {open && (
                     <CardBody className="legal-entity-grid legal-entity-grid-pairs legal-entity-grid-expense legal-entity-grid-card legal-entity-grid-expense-card" parts={[
-                        // (The Date straight after the name: it places the cost in a month of the cash flow. Its label over its cell, one row with the Cost and the Frequency (owner, 2026-11-09).)
+                        // (The Date straight after the name: it places the cost in a month of the cash flow. Beside its label, the Cost and the Frequency under it (owner, 2026-12-09).)
                         {
                             field: "Date",
                             control: (
@@ -499,10 +499,10 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                                 <OptionPicker
                                     label={"Expense " + (index + 1) + " frequency"}
                                     options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]}
-                                    /* As wide as its longest option: the row's third cell, after the Date and the Cost. On a phone, beside its label, it takes its column,
-                                       as the Cost does (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; AI 9 s4, "Column"). */
+                                    /* From the label column's edge to the content's right edge, under the Date's cell, as a resource card's cost row's Frequency (owner,
+                                       2026-12-09 11:05 UTC+2, "like they are in other floating cards"); on a phone, beside its label, it takes its column, as the Cost
+                                       does (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; AI 9 s4, "Column"). */
                                     hug
-                                    keepWidth
                                     phoneFill
                                     disabled={disabled}
                                     value={expense.frequency}

@@ -89,7 +89,7 @@ export function openTile(name: string | RegExp, box?: string | RegExp, card?: st
     }
 }
 
-/** A category with one group shows that group's one tile (empty or not): the card tiles are one press further in. */
+/** A layer of one tile with no card tiles (a single box left to press): pressed through. A category of one group shows its cards at once (owner, 2026-12-09), so it has none. */
 export function descendSole(): number {
     let levels = 0;
     for (let level = 0; level < 2; level += 1) {

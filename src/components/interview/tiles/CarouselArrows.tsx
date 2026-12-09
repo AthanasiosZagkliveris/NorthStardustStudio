@@ -394,7 +394,23 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     // sections) shows its names, whole, where the room beside its layer holds the named tab (--rail-tab-named-width, bullet-rail.css), else its dots alone. No caller sets it.
     const room = at ? (at.tab ? (at.side === "left" ? at.leftEdge : window.innerWidth - at.edge) : (at.side === "left" ? at.left : at.right)) : 0;
     const namedWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rail-tab-named-width")) || 220;
-    const named = step.what === "section" && room >= namedWidth;
+    // (EACH RAIL HUGS ITS OWN NAMES (owner, 2026-12-09 11:30 UTC+2, his choice "Each rail hugs its names", after "Why are the tags so large with empty space?";
+    // 11:31, "the tag's width should not effect from the hovering over text with change"): the named tab is as wide as its own longest name lit -- every name
+    // measured as the lit one is drawn, so neither lighting a name nor the pointer over one changes the width --, its dot, gap and padding; it replaces the one
+    // shared width of 2026-11-18. The names show where the room beside the layer holds that width.)
+    const labels = step.what === "section" ? (step.items ?? []).map(item => item.label) : [];
+    const labelsKey = labels.join("\n");
+    const [ownWidth, setOwnWidth] = useState<{ key: string; width: number } | null>(null);
+    useLayoutEffect(() => {
+        if (!labels.length || typeof document === "undefined") {
+            return;
+        }
+        const width = measureNamedTab(labels, at?.side === "left");
+        setOwnWidth(current => current && current.key === labelsKey && Math.abs(current.width - width) < 0.5 ? current : { key: labelsKey, width });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [labelsKey, at?.side]);
+    const ownNamed = ownWidth && ownWidth.key === labelsKey && ownWidth.width > 0 ? ownWidth.width : namedWidth;
+    const named = step.what === "section" && room >= ownNamed;
 
     // (THE ARROWS IN THE RAIL (owner, 2026-12-09: "place the carousel rail arrows in the rail, as they are in the Theme card"): where a dialog's tab stands beside it
     // (not where the rails stand in the footer's band: a phone, upright or sideways, and a touch screen), its previous arrow stands at the tab's top and its next at its foot, as a card's tag
@@ -482,7 +498,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
                     className={"carousel-rail" + (named ? " carousel-rail-named" : "") + (at.tab ? " carousel-rail-tab" : "") + (at.tab && capped ? " carousel-rail-capped" : "") + (at.tab && at.side === "left" ? " carousel-rail-tab-left" : "")}
                     aria-label={"Go to a " + step.what}
                     // (A tab stands behind its layer, 1px under the layer's edge, so no gap opens between them: the layer's own edge is what shows where they meet; owner, 2026-11-11.)
-                    style={{ ...(at.tab && at.side === "left" ? { right: window.innerWidth - at.leftEdge - 1 } : { left: at.tab ? at.edge - 1 : at.edge }), top: at.tab ? at.titleTop : at.top + 36, ...(at.tab ? { maxHeight: Math.max(120, window.innerHeight - at.titleTop - 12) } : {}), "--rail-label-room": Math.max(0, (at.tab ? (at.side === "left" ? at.leftEdge : window.innerWidth - at.edge) - 25 : at.right) - 8 - (at.tab ? 0 : 24)) + "px", "--strategy-theme-hue": hue, ...(at.tab ? { "--tab-bg": at.tab.bg, "--tab-edge": at.tab.edge, "--tab-ink": at.tab.ink } : {}) } as unknown as CSSProperties}
+                    style={{ ...(at.tab && at.side === "left" ? { right: window.innerWidth - at.leftEdge - 1 } : { left: at.tab ? at.edge - 1 : at.edge }), top: at.tab ? at.titleTop : at.top + 36, ...(at.tab ? { maxHeight: Math.max(120, window.innerHeight - at.titleTop - 12) } : {}), "--rail-label-room": Math.max(0, (at.tab ? (at.side === "left" ? at.leftEdge : window.innerWidth - at.edge) - 25 : at.right) - 8 - (at.tab ? 0 : 24)) + "px", "--strategy-theme-hue": hue, ...(at.tab ? { "--tab-bg": at.tab.bg, "--tab-edge": at.tab.edge, "--tab-ink": at.tab.ink } : {}), ...(named ? { "--rail-own-named-width": Math.ceil(ownNamed) + "px" } : {}) } as unknown as CSSProperties}
                 >
                     {armsInRail && <NavArrow className="page-arrow carousel-rail-arrow" direction="previous" label={"Previous " + step.what} title={"Previous " + step.what + " (←)"} onClick={step.previous} />}
                     <ol className="bullet-rail-list">
@@ -517,4 +533,36 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
             {back && phoneBack && layer && createPortal(<LayerTopBack layer={layer} onClick={back} />, layer)}
         </>
     );
+}
+
+/** THE NAMED TAB'S OWN WIDTH (layout rules section 10, "Names whole"; owner, 2026-12-09, "Each rail hugs its names"): a tab drawn out of sight with every name
+ *  lit, as the lit one is drawn (the bold shadow and tracking), each beside its dot; its width as its content asks, padding included. */
+function measureNamedTab(labels: string[], left: boolean): number {
+    const nav = document.createElement("nav");
+    nav.className = "carousel-rail carousel-rail-tab carousel-rail-named" + (left ? " carousel-rail-tab-left" : "");
+    nav.setAttribute("aria-hidden", "true");
+    nav.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;width:max-content;max-width:none;max-height:none;";
+    const list = document.createElement("ol");
+    list.className = "bullet-rail-list";
+    for (const label of labels) {
+        const li = document.createElement("li");
+        // (A button, as the tab's own items: a span took another font.)
+        const item = document.createElement("button");
+        item.type = "button";
+        item.tabIndex = -1;
+        item.className = "bullet-rail-item active";
+        const dot = document.createElement("span");
+        dot.className = "bullet-rail-dot status-shape";
+        const tip = document.createElement("span");
+        tip.className = "strategy-card-nav-tip";
+        tip.textContent = label;
+        item.append(dot, tip);
+        li.append(item);
+        list.append(li);
+    }
+    nav.append(list);
+    document.body.append(nav);
+    const width = nav.getBoundingClientRect().width;
+    nav.remove();
+    return width;
 }

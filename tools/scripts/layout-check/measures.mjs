@@ -514,35 +514,6 @@ function measureFloatTop() {
     return [{ rule: "a floated card has its top title band", detail: (card.textContent ?? "").trim().slice(0, 30) }];
 }
 
-/** A floating card opened beside a dialog ends level with it: scrolled to its end, the card's foot on the dialog's foot (owner, 2026-12-03, "The cards, lower part's level."). */
-async function measureLevel() {
-    const host = [...document.querySelectorAll(".floating-card-host")].filter(node => node.getClientRects().length).pop();
-    const dialog = document.querySelector(".section-tile-overlay:not(.floating-overlay) > .section-tile-dialog");
-    if (!host || !dialog || !host.parentElement) {
-        return [];
-    }
-    const sheet = dialog.getBoundingClientRect();
-    const box = host.getBoundingClientRect();
-    if (sheet.bottom > window.innerHeight || !(box.left >= sheet.right - 1 || box.right <= sheet.left + 1)) {
-        return [];
-    }
-    const layer = host.parentElement;
-    // (Where its "Recorded" note cannot stand under the dialog's foot, 8px clear of the window's, the card keeps its own length.)
-    const card0 = [...host.querySelectorAll(".floating-card-body")].pop();
-    const under = card0 ? box.bottom - (parseFloat(getComputedStyle(host).paddingBottom) || 0) - card0.getBoundingClientRect().bottom : 0;
-    if (layer.getBoundingClientRect().bottom - sheet.bottom - under < 8) {
-        return [];
-    }
-    const before = layer.scrollTop;
-    layer.scrollTop = layer.scrollHeight;
-    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-    const card = [...host.querySelectorAll(".floating-card-body")].pop();
-    const foot = card ? card.getBoundingClientRect().bottom : 0;
-    layer.scrollTop = before;
-    const off = Math.round(foot - sheet.bottom);
-    return Math.abs(off) > 2 ? [{ rule: "a floating card beside a dialog ends level with it", detail: "the card's foot " + Math.round(foot) + "px, the dialog's " + Math.round(sheet.bottom) }] : [];
-}
-
 /** Every band in the topmost card at a step of the tint hierarchy, never a title's 24% inside the card (layout rules section 8, "Every tint has a reason"; owner, 2026-12-03). */
 function measureTints() {
     const layer = [...document.querySelectorAll(".floating-card-body, .section-tile-dialog")].filter(node => node.getClientRects().length).pop();
@@ -641,6 +612,95 @@ function measureBandRun() {
         // (Notes is its own band, tinted on every card (AI 9 s8, "A card's parts"): it stands outside the run.)
         if (next && tinted(next) === tinted(band) && !band.matches(".business-note-band") && !next.matches(".business-note-band")) {
             out.push({ rule: "a card's first band under its title stands on the ground, then the bands alternate", detail: name(band) + " and " + name(next) + ": both " + (tinted(band) ? "tinted" : "on the ground") });
+        }
+    }
+    return out;
+}
+
+/** A COLUMN'S DIVIDER RUNS DOWN TO THE LINE UNDER ITS COLUMNS (owner, 2026-12-09 11:02 UTC+2, the Organisation: "Fix the dividing line"; AI 9 s8, the
+ *  Organisation's fields in bands, "the bands of the two columns end together at the line over the Notes"): in the topmost layer, a second column drawn with its
+ *  own left border ends where the column beside it ends, so its line reaches the line under them. */
+function measureColumnDividerFoot() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const out = [];
+    for (const column of layer.querySelectorAll(".legal-entity-field + .legal-entity-field")) {
+        const style = getComputedStyle(column);
+        if (!column.getClientRects().length || !(parseFloat(style.borderLeftWidth) >= 1) || style.borderLeftStyle === "none") {
+            continue;
+        }
+        const before = column.previousElementSibling;
+        const r = column.getBoundingClientRect(), b = before.getBoundingClientRect();
+        // (Side by side only: a column under the other (a phone's) has no line between them.)
+        if (b.right > r.left + 1 || b.top > r.bottom || r.top > b.bottom) {
+            continue;
+        }
+        if (Math.abs(r.bottom - b.bottom) > 1) {
+            out.push({ rule: "a column's divider runs down to the line under its columns", detail: (column.innerText ?? "").trim().split("\n")[0].slice(0, 24) + ": its line ends " + Math.round(b.bottom - r.bottom) + "px short" });
+        }
+    }
+    return out;
+}
+
+/** A NAMED TAB'S ARROWS UNDER ITS DOTS (owner, 2026-12-09 11:02 UTC+2, the Identity rail: "Move the carousel arrows under the bullets"; AI 9 s10, "Page tab"):
+ *  where a dialog's tab shows its names, its two arrows stand centred on its dots' column. */
+function measureRailArrowsUnderDots() {
+    const out = [];
+    for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab.carousel-rail-named")].filter(node => node.getClientRects().length)) {
+        const dots = [...tab.querySelectorAll(".bullet-rail-dot")].filter(node => node.getClientRects().length).map(node => { const r = node.getBoundingClientRect(); return (r.left + r.right) / 2; });
+        if (!dots.length) {
+            continue;
+        }
+        const middle = dots.reduce((sum, x) => sum + x, 0) / dots.length;
+        for (const arrow of tab.querySelectorAll(":scope > .carousel-rail-arrow")) {
+            const r = arrow.getBoundingClientRect();
+            const off = (r.left + r.right) / 2 - middle;
+            if (Math.abs(off) > 1) {
+                out.push({ rule: "a named tab's arrows stand under its dots", detail: (arrow.getAttribute("aria-label") ?? "arrow") + ": " + off.toFixed(1) + "px from the dots' centre" });
+            }
+        }
+    }
+    return out;
+}
+
+/** TWO COLUMNS THAT END LEVEL END EACH IN ITS OWN COLOUR (owner, 2026-12-09 11:06 UTC+2, Mission & Vision: "Fix this part"; AI 9 s8, "A card ends in its last
+ *  band's colour"): where a card's columns end on one line, the colour painted under them to the card's end (cardEndGround.ts) is each column's own last band's
+ *  -- a tinted column's tint under it, nothing under a clear one. The left column's tint stood the card's width, a strip under the right column's clear Notes. */
+function measureColumnEnds() {
+    const out = [];
+    const rule = "two columns that end level end each in its own colour";
+    const tinted = colour => /\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(colour) && !/\/\s*0\)$|,\s*0\)$/.test(colour);
+    for (const layer of [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]"))) {
+        if (layer.dataset.endGround === undefined) {
+            continue;
+        }
+        const box = layer.getBoundingClientRect();
+        const columns = [...layer.querySelectorAll(".legal-entity-field")].filter(column => column.closest(".section-tile-dialog, .floating-card-body") === layer && column.getClientRects().length && column.getBoundingClientRect().width < box.width * 0.7 && column.lastElementChild);
+        const lowest = Math.max(...columns.map(column => column.getBoundingClientRect().bottom), -Infinity);
+        const level = columns.filter(column => Math.abs(column.getBoundingClientRect().bottom - lowest) <= 1 && box.bottom - lowest <= 30);
+        if (level.length < 2) {
+            continue;
+        }
+        const positions = layer.style.backgroundPosition.split(", ");
+        const sizes = layer.style.backgroundSize.split(", ");
+        for (const column of level) {
+            const band = column.lastElementChild;
+            const colour = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;
+            const r = column.getBoundingClientRect();
+            const middle = (r.left + r.right) / 2 - box.left - layer.clientLeft;
+            const painted = sizes.some((size, index) => {
+                const width = size.split(" ")[0];
+                if (width === "1px") {
+                    return false;
+                }
+                const left = parseFloat((positions[index] ?? "0").split(" ")[0]) || 0;
+                return width === "auto" || (middle >= left && middle <= left + parseFloat(width));
+            });
+            if (painted !== tinted(colour)) {
+                out.push({ rule, detail: (band.innerText ?? "").trim().split("\n")[0].slice(0, 24) + ": its band " + (tinted(colour) ? "tinted" : "clear") + ", " + (painted ? "a colour" : "nothing") + " painted under it" });
+            }
         }
     }
     return out;
@@ -2716,7 +2776,7 @@ function measureRangeCellsAligned() {
     return found;
 }
 
-export { measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart };
+export { measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

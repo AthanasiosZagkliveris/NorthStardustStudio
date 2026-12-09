@@ -183,7 +183,10 @@
     .strategy-metric-box:not(.strategy-initiatives-box) > .strategy-box-head:not([data-top-title]) + :not(.legal-entity-org-section),
     /* (An Objective's Initiatives: its list 12px under its band, as every field under a band (owner, 2026-12-09, Theme cards: "check the gaps"); it stood
        on the band's edge.) */
-    .strategy-initiatives-box > .strategy-box-head:not([data-top-title]) + :not(.legal-entity-org-section){
+    .strategy-initiatives-box > .strategy-box-head:not([data-top-title]) + :not(.legal-entity-org-section),
+    /* (With two cards or more the card's rail lane stands between the head and the first field, so the field is read past it: the Metric's Description stood on
+       the band's edge (owner, 2026-12-09 11:10 UTC+2: "The gaps between the Metric band and description").) */
+    .strategy-metric-box > .strategy-box-head:not([data-top-title]) + .strategy-card-nav-lane + :not(.legal-entity-org-section){
 
         margin-top:var(--gap-12);
 
