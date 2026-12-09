@@ -158,7 +158,9 @@
 
 }
 
-@media (max-width: 900px){
+/* (And a phone held sideways, however wide: a 915 x 412 phone drew a page's chapters in the laptop's two columns, its Master Tiles 67px across with their titles
+   cut, where an 844 x 390 one draws them at 148px; owner, 2026-12-09, walk row "sideways-tiles-whole".) */
+@media (max-width: 900px), (orientation: landscape) and (max-height: 479px){
 
     .business-foundation,
     .business-foundation > .business-foundation-input{

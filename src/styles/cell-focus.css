@@ -127,6 +127,8 @@
 /* ONE LABEL: the label of an image holder (Logo, Icon, Image) is the field label every cell has (regular, the card's label colour, the body size, no extra tracking). */
 .brand-slot-label-row > .brand-slot-label {
     font-size: var(--font-body);
+    /* (A 1.15 line, as a label over its text box (AI 9 s3), so the gap the eye reads to the holder is the 6px label gap; owner, 2026-12-09, round 3: "Check the gaps".) */
+    line-height: 1.15;
     font-weight: 400;
     letter-spacing: normal;
     color: var(--label-color);
@@ -148,6 +150,12 @@
     position: relative;
     flex: none;
     margin: 0;
+}
+
+/* THE LOGO'S HOLDER HUGS ITS PICTURE (owner, 2026-12-09, round 3: "Check ... the logo input size"): a wide logo is scaled to the holder's width and the holder is
+   as tall as the picture and its 8px frame, with no empty room above and below it (the holder's least height stays for an empty one, a drop target). */
+.brand-asset-slot-logo .brand-slot-row .brand-asset-preview:has(img) {
+    min-height: 0;
 }
 
 .brand-asset-slot-icon .brand-slot-row > .brand-holder-wrap.brand-holder-wrap {

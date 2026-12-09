@@ -2027,9 +2027,9 @@
 
     /* (AND THE LINE A TWO-COLUMN DIALOG DRAWS ON ITS OWN GROUND (01-tiles-and-dialog.css, "AND FROM EDGE TO EDGE", 2026-12-08) goes with it: owner, 2026-12-09,
        item 21, the phone's Values & Principles, "Why the dividing line exists here, and intersects the text?". Layout check "no-line-through-text".) */
-        .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair) {
+        .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair)::after {
 
-        background-image:none;
+        display:none;
 
     }
 

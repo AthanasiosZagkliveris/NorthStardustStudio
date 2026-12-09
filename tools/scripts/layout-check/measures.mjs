@@ -806,6 +806,10 @@ function measureLineThroughText() {
     if (/gradient/.test(ground.backgroundImage) && ground.backgroundSize.startsWith("1px")) {
         lines.push({ x: box.left + box.width / 2, top: box.top, bottom: box.bottom });
     }
+    const own = getComputedStyle(layer, "::after");
+    if (own.content !== "none" && own.display !== "none" && own.position === "absolute" && parseFloat(own.borderLeftWidth) > 0 && own.borderLeftStyle !== "none") {
+        lines.push({ x: own.left.endsWith("%") ? box.left + box.width * parseFloat(own.left) / 100 : box.left + parseFloat(own.left), top: box.top, bottom: box.bottom });
+    }
     for (const node of layer.querySelectorAll("*")) {
         if (!node.getClientRects().length) continue;
         const before = getComputedStyle(node, "::before");
@@ -926,6 +930,14 @@ function measureDividers() {
         if (node.matches(".legal-entity-field") && parseFloat(style.borderLeftWidth) > 0 && style.borderLeftStyle !== "none" && node.previousElementSibling && box.height > 40 && Math.abs(node.previousElementSibling.getBoundingClientRect().top - box.top) < 2) {
             lines.push({ x: box.left, top: box.top, bottom: box.bottom, width: parseFloat(style.borderLeftWidth), colour: style.borderLeftColor, titled: titled(node) && titled(node.previousElementSibling), name: (node.previousElementSibling.innerText ?? "").trim().split("\n")[0].slice(0, 24) + " | " + (node.innerText ?? "").trim().split("\n")[0].slice(0, 24) });
         }
+    }
+    // (The line a two-column dialog draws as its own ::after, from its top edge to its foot, down the middle of its pair grid.)
+    const own = getComputedStyle(layer, "::after");
+    if (own.content !== "none" && own.display !== "none" && own.position === "absolute" && parseFloat(own.borderLeftWidth) > 0 && own.borderLeftStyle !== "none") {
+        const grid = [...layer.querySelectorAll(".legal-entity-grid-pairs")].find(shown);
+        const columns = grid ? [...grid.children].map(drawn).filter(column => column && shown(column)) : [];
+        const left = own.left.endsWith("%") ? card.left + edge + (card.width - 2 * edge) * parseFloat(own.left) / 100 : card.left + edge + parseFloat(own.left);
+        lines.push({ x: left, top: card.top + edge + (parseFloat(own.top) || 0), bottom: card.bottom - edge - (parseFloat(own.bottom) || 0), width: parseFloat(own.borderLeftWidth), colour: own.borderLeftColor, titled: columns.length === 2 && columns.every(titled), name: (columns[0]?.innerText ?? "").trim().split("\n")[0].slice(0, 24) + " | " + (columns[1]?.innerText ?? "").trim().split("\n")[0].slice(0, 24) });
     }
     // (The lines between bands: a band's top edge, the card's divider tone.)
     const bands = [...layer.querySelectorAll(".legal-entity-org-section, .legal-entity-org-section + .legal-entity-org-section")].filter(node => shown(node) && parseFloat(getComputedStyle(node).borderTopWidth) > 0 && !["none", "double"].includes(getComputedStyle(node).borderTopStyle));
@@ -3144,7 +3156,84 @@ function measurePlanTotalUnderPercent() {
     return out;
 }
 
-export { measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+/** A MASTER TILE'S TITLE WHOLE ON A PHONE HELD SIDEWAYS (owner, 2026-12-09: a 915 x 412 phone drew the chapters in the laptop's two columns, the tiles 67px across,
+ *  "AESTHE", "COMMU"; AI 9 s23, "The phone"): every Master Tile's words show whole -- none cut across or under its clamp. */
+function measureSidewaysTilesWhole() {
+    const out = [];
+    const rule = "a Master Tile's title shows whole on a phone held sideways";
+    for (const tile of [...document.querySelectorAll(".section-tiles-quad .section-tile")].filter(node => node.getClientRects().length)) {
+        const lines = tile.querySelector(":scope > .section-tile-title > .section-tile-title-lines");
+        if (!lines || !lines.getClientRects().length) {
+            continue;
+        }
+        if (lines.scrollWidth > lines.clientWidth + 1 || lines.scrollHeight > lines.clientHeight + 1) {
+            out.push({ rule, detail: (lines.textContent ?? "").trim().slice(0, 28) + ": cut in a tile " + Math.round(tile.getBoundingClientRect().width) + "px across" });
+        }
+    }
+    return out;
+}
+
+/** A COLUMN'S DIVIDER KEEPS ONE WEIGHT TO THE CARD'S END (owner, 2026-12-09, round 3, the Value Proposition's needs: "the divider gets thin halfway"; AI 9 s4): a
+ *  divider carried on under level columns is the column's own border run on (its ::after), its width and colour, reaching the card's end. */
+function measureColumnDividerOneWeight() {
+    const out = [];
+    const rule = "a column's divider keeps one weight to the card's end";
+    for (const field of [...document.querySelectorAll(".legal-entity-field[data-divider-run]")].filter(node => node.getClientRects().length)) {
+        const own = getComputedStyle(field);
+        const run = getComputedStyle(field, "::after");
+        const card = field.closest(".section-tile-dialog, .floating-card-body");
+        const name = (field.querySelector(".field-label")?.textContent ?? "").trim().slice(0, 24);
+        if (run.content === "none" || run.borderLeftWidth !== own.borderLeftWidth || run.borderLeftColor !== own.borderLeftColor) {
+            out.push({ rule, detail: name + ": its run is not its own border (" + run.borderLeftWidth + " " + run.borderLeftColor + ")" });
+            continue;
+        }
+        if (card) {
+            const end = card.getBoundingClientRect().bottom - card.clientTop;
+            const reach = field.getBoundingClientRect().bottom + parseFloat(run.height);
+            if (Math.abs(end - reach) > 1) {
+                out.push({ rule, detail: name + ": its run ends " + (reach - end).toFixed(1) + "px from the card's end" });
+            }
+        }
+    }
+    // (And nothing paints a divider in a card's end ground: a painted hairline is the one that fell between pixels.)
+    for (const card of document.querySelectorAll(".section-tile-dialog[data-end-ground], .floating-card-body[data-end-ground]")) {
+        if (/(^|, )1px (100%|calc\(100% - [\d.]+px\))/.test(card.style.backgroundSize)) {
+            out.push({ rule, detail: "a divider painted in the card's end ground" });
+        }
+    }
+    return out;
+}
+
+/** THE LOGO'S HOLDER HUGS ITS PICTURE AND AN IMAGE HOLDER'S BAND KEEPS 12PX (owner, 2026-12-09, round 3: "Check the gaps, and the logo input size"; AI 9 s13,
+ *  "Image, Icon and Logo have one layout"): in the topmost layer, a Logo holder holding a picture is no taller than the picture and its frame, and the file's
+ *  name under an Icon or Logo stands 12px over the line under it (the band's end, or the Icon's Notes band). */
+function measureBrandHolderGaps() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const out = [];
+    for (const slot of layer.querySelectorAll(".brand-asset-slot-logo, .brand-asset-slot-icon")) {
+        if (!slot.getClientRects().length) continue;
+        const name = slot.classList.contains("brand-asset-slot-logo") ? "Logo" : "Icon";
+        const holder = slot.querySelector(".brand-asset-preview");
+        const img = holder?.querySelector("img");
+        if (name === "Logo" && img && img.getClientRects().length) {
+            const extra = holder.getBoundingClientRect().height - img.getBoundingClientRect().height;
+            if (extra > 19) out.push({ rule: "the logo's holder hugs its picture", detail: "Logo holder " + extra.toFixed(1) + "px taller than its picture" });
+        }
+        const hint = slot.querySelector(":scope > .brand-slot-hint");
+        if (!hint || !hint.getClientRects().length) continue;
+        const aside = slot.querySelector(":scope > .brand-slot-aside");
+        const band = slot.getBoundingClientRect();
+        const end = aside && aside.getClientRects().length && getComputedStyle(aside).borderTopWidth !== "0px" ? aside.getBoundingClientRect().top : band.bottom - parseFloat(getComputedStyle(slot).borderBottomWidth);
+        const gap = end - hint.getBoundingClientRect().bottom;
+        if (Math.abs(gap - 12) > 1) out.push({ rule: "an image holder's file name stands 12px over the line under it", detail: name + ": " + gap.toFixed(1) + "px" });
+    }
+    return out;
+}
+
+export { measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

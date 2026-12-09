@@ -1149,10 +1149,23 @@
    dialog. layout check, "divider-edge-to-edge".) */
 .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair) {
 
-    background-image: linear-gradient(var(--band-divider, var(--line-divider)), var(--band-divider, var(--line-divider)));
-    background-position: center;
-    background-size: 1px 100%;
-    background-repeat: no-repeat;
+    background-image: none;
+
+}
+
+/* (ONE LINE, ONE WEIGHT (owner, 2026-12-09, round 3, Mission & Vision: "the end of the vertical dividing line is thinner"): the line is ONE border, the
+   dialog's own ::after, from its top edge to its foot, over the bands; the grid's ::before stood over the columns and a painted line under the end's colour
+   carried it on, the two on different screen pixels at a ratio of 1.5, thinner over the last 12px. layout check "column-divider-one-weight".) */
+.section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair)::after {
+
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px solid var(--band-divider, var(--line-divider));
+    transform: translateX(-0.5px);
+    pointer-events: none;
 
 }
 
@@ -1169,7 +1182,7 @@
    the card there is a light small line"): it began at the titles, and over them the 12px of band between the two columns' heads showed the ground.) */
 .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair::before {
 
-    top: calc(-1 * var(--gap-12));
+    display: none;
 
 }
 
@@ -1182,6 +1195,31 @@
 .section-tile-dialog .section-tile > .section-tile-title {
 
     padding-bottom: var(--gap-12);
+
+}
+
+/* (A COLUMN'S DIVIDER RUNS ON AS ITSELF to the card's end (cardEndGround.ts sets --divider-run; owner, 2026-12-09, round 3, the Value Proposition's needs: "the
+   divider gets thin halfway"): its own border carried down by a border of the same width and colour, on the same screen pixel, through the end ground.) */
+.legal-entity-field[data-divider-run] {
+
+    position: relative;
+
+}
+
+.legal-entity-field[data-divider-run]::after {
+
+    content: "";
+
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--divider-width, 1px));
+
+    height: var(--divider-run);
+
+    border-left: var(--divider-width, 1px) solid;
+    border-left-color: inherit;
+
+    pointer-events: none;
 
 }
 

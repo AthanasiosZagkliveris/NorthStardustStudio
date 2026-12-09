@@ -230,7 +230,7 @@ export const FAULTS = [
     { rules: ["title-alone-middle"], size: "laptop", pages: ["Strategy System"], css: ".section-tile-dialog .section-tile[data-title-alone] > .section-tile-title { padding-bottom: 12px !important; }" },
     { rules: ["card-band-run"], size: "laptop", pages: ["Foundation & Engagement"], css: ".section-tile-dialog .legal-entity-org-section, .floating-card-body .legal-entity-org-section { background-color: rgba(120, 80, 60, 0.12) !important; }" },
     { rules: ["question-group-line"], size: "laptop", pages: ["Foundation & Engagement"], css: ".radio-choice > .business-tick-heading:not(:first-child) { border-top: 0 !important; }" },
-    { rules: ["divider-edge-to-edge"], size: "laptop", pages: IDENTITY, css: ".section-tile-dialog { background-image: none !important; }" },
+    { rules: ["divider-edge-to-edge"], size: "laptop", pages: IDENTITY, css: ".section-tile-dialog::after { top: 40px !important; }" },
     { rules: ["divider-one-weight"], size: "laptop", pages: IDENTITY, css: ".legal-entity-grid-organization::before { border-left-width: 3px !important; }" },
     { rules: ["note-card-tint", "notes-card-tint"], size: "laptop", css: ".notepad-note{background:#fafafa !important}" },
     { rules: ["calendar-note-tone"], size: "laptop", js: force(".notepad-note .date-cell", { "--plus-fill": "rgb(132, 62, 62)" }) },
