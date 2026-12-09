@@ -1429,7 +1429,9 @@
 .business-competitor-channels{
 
     display:grid;
-    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) var(--card-x-column);
+    /* (The tick in the card's label column, the dropdown from the control column to the name cell's edge: the floated card grid, owner 2026-12-09, "Use the
+       158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated card". It was two equal halves.) */
+    grid-template-columns:var(--card-label-col) minmax(0, 1fr) var(--card-x-column);
     align-items:center;
 
     column-gap:var(--space-cell);

@@ -410,7 +410,7 @@
 
     }
 
-        .business-capability-plan-row:not(.business-capability-plan-stage) > .date-cell {
+        .business-capability-plan-row:not(.business-capability-plan-stage) > :is(.date-cell, .month-picker) {
 
         grid-column: 1 / -1;
         justify-self: start;
@@ -420,7 +420,7 @@
 
     }
 
-        .business-capability-plan-row.business-capability-plan-row-numbered:has(> .business-capability-plan-order) > .date-cell {
+        .business-capability-plan-row.business-capability-plan-row-numbered:has(> .business-capability-plan-order) > :is(.date-cell, .month-picker) {
 
         grid-column: 2 / -1;
 

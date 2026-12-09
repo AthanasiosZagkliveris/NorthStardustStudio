@@ -23,7 +23,7 @@ describe("the token values of the documents", () => {
     it("read the stylesheets (the check is not run on nothing)", () => {
         expect(sheets.length).toBeGreaterThan(30);
         expect(valuesOf("--info-gap", defs)).toEqual(new Set(["6px"]));
-        expect(valuesOf("--open-card-width", defs)).toEqual(new Set(["492px"]));
+        expect(valuesOf("--open-card-width", defs)).toEqual(new Set(["494px"]));
     });
 
     it("work out var() and a calc() of plain numbers, and take the base value, not a reading mode's", () => {

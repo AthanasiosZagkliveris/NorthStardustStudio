@@ -3,7 +3,6 @@ import CardBody from "../cards/CardBody.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
-import AddButton from "../../controls/AddButton.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
@@ -17,6 +16,7 @@ import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import CardShell from "../cards/CardShell.tsx";
+import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 import SectionTiles, { DialogHeading, stackedFace, type FaceRow, type SectionTile } from "../tiles/SectionTiles.tsx";
@@ -621,67 +621,50 @@ export default function FinancialFoundationEditor({
                 {schedule.kind === "milestone" && (
                     <div className="financial-funding-wide">
                         <CardBody parts={[{ field: "Milestones", by: "business", control: <>
-                            {/* Each milestone as a Payment Plan's milestone: its order number, the condition and, in the card's x column, the "+" (the first)
-                                or the x (any other); under them its amount and when. (No milestone yet: the add button alone.) */}
+                            {/* Each milestone drawn by the Payment Plan's own part (MilestoneRows; owner, 2026-12-09: "milestones have already a layout at the payment
+                                plan field, and that one should be used"): its order number, the condition and the "+" or x in the card's x column; under them its
+                                amount and when, on the plan's columns. (No milestone yet: the add button alone.) */}
                             <div className="financial-schedule">
-                                {schedule.milestones.map((milestone, position) => (
-                                    <div className="financial-milestone" key={milestone.id}>
-                                        <span className="financial-milestone-order">{(position + 1) + "."}</span>
-                                        <TextBox
-                                            className="interview-input"
-                                            aria-label={what + " milestone " + (position + 1) + " condition"}
-                                            placeholder="A milestone or condition, e.g. Product launch"
-                                            disabled={disabled}
-                                            value={milestone.condition}
-                                            onChange={(event) => setSchedule({
-                                                milestones: schedule.milestones.map(entry => entry.id === milestone.id
-                                                    ? { ...entry, condition: event.target.value } : entry)
-                                            })}
-                                        />
-                                        {position === 0
-                                            ? (
-                                                <AddButton shape="box" small
-                                                    aria-label={"Add milestone to " + what}
-                                                    title="Add milestone"
-                                                    disabled={disabled}
-                                                    onClick={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
-                                                />
-                                            )
-                                            : (
-                                                <BusinessRemove
-                                                    cell
-                                                    what={what + " milestone " + (position + 1)}
-                                                    disabled={disabled}
-                                                    onRemove={() => setSchedule({
-                                                        milestones: schedule.milestones.filter(entry => entry.id !== milestone.id)
-                                                    })}
-                                                />
-                                            )}
-                                        <NumberCell
-                                            limits={NUMBER_LIMITS.money}
-                                            aria-label={what + " milestone " + (position + 1) + " amount"}
-                                            placeholder={amountPlaceholder}
-                                            disabled={disabled}
-                                            value={milestone.amount}
-                                            onChange={(event) => setSchedule({
-                                                milestones: schedule.milestones.map(entry => entry.id === milestone.id
-                                                    ? { ...entry, amount: limitedNumberText(event.target.value, milestone.amount, NUMBER_LIMITS.money) } : entry)
-                                            })}
-                                        />
-                                        <MonthYearPicker
-                                            hideLabel
-                                            label={what + " milestone " + (position + 1) + " expected"}
-                                            value={milestone.month}
-                                            disabled={disabled}
-                                            firstYear={Number(start.year)}
-                                            isAllowed={() => true}
-                                            onChange={(next) => setSchedule({
-                                                milestones: schedule.milestones.map(entry => entry.id === milestone.id
-                                                    ? { ...entry, month: next } : entry)
-                                            })}
-                                        />
-                                    </div>
-                                ))}
+                                <MilestoneRows
+                                    what={what}
+                                    rows={schedule.milestones.map(milestone => ({ ...milestone, title: milestone.condition }))}
+                                    placeholder="A milestone or condition, e.g. Product launch"
+                                    disabled={disabled}
+                                    onTitle={(id, condition) => setSchedule({
+                                        milestones: schedule.milestones.map(entry => entry.id === id ? { ...entry, condition } : entry)
+                                    })}
+                                    onAdd={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
+                                    onRemove={(id) => setSchedule({ milestones: schedule.milestones.filter(entry => entry.id !== id) })}
+                                    values={(milestone, label) => (
+                                        <MilestoneValues key={milestone.id + ":values"}>
+                                            <NumberCell
+                                                limits={NUMBER_LIMITS.money}
+                                                aria-label={label + " amount"}
+                                                placeholder={amountPlaceholder}
+                                                disabled={disabled}
+                                                value={milestone.amount}
+                                                onChange={(event) => setSchedule({
+                                                    milestones: schedule.milestones.map(entry => entry.id === milestone.id
+                                                        ? { ...entry, amount: limitedNumberText(event.target.value, milestone.amount, NUMBER_LIMITS.money) } : entry)
+                                                })}
+                                            />
+                                            {/* (No percent on a funding milestone: its column stays empty, so the date stands under the plan's dates.) */}
+                                            <span aria-hidden="true" />
+                                            <MonthYearPicker
+                                                hideLabel
+                                                label={label + " expected"}
+                                                value={milestone.month}
+                                                disabled={disabled}
+                                                firstYear={Number(start.year)}
+                                                isAllowed={() => true}
+                                                onChange={(next) => setSchedule({
+                                                    milestones: schedule.milestones.map(entry => entry.id === milestone.id
+                                                        ? { ...entry, month: next } : entry)
+                                                })}
+                                            />
+                                        </MilestoneValues>
+                                    )}
+                                />
                                 {schedule.milestones.length === 0 && (
                                     <BusinessAddButton
                                         label="Milestone"

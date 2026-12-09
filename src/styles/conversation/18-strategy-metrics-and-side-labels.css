@@ -712,7 +712,9 @@
 .financial-stream-grid .business-field-inline > .business-foundation-label,
 .financial-stream-grid .business-field-inline > .business-foundation-label-info{
 
-    white-space:nowrap;
+    /* (A label longer than the grid's label column wraps, its "i" held to its last word (AI 9 s4, "One grid in a floated card"; round 10, "a long label wraps
+       with its 'i' on its last word"): nowrap cut "Delivery Charge (£)" and its "i" under the cell.) */
+    white-space:normal;
 
     min-height:28px;
 
@@ -769,9 +771,11 @@
 
 .financial-stream-floating .financial-stream-grid .business-field-inline{
 
-    /* (The label column as wide as this card's longest label and its "i" ("Months to Normal"), the rest to the answers, so a picker shows its whole option:
-       owner, 2026-11-18 12:41, "Fix the layout of the Revenue Streams floating cards".) */
-    --side-label-short:calc(var(--font-body) * 10.5);
+    /* (The card's label column of the floated card grid (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated
+       card"): a longer label wraps with its "i" on its last word; the cells start at the control column. It was as wide as this card's longest label, so its
+       cells started 10px later than every other card's and "Delivery Charge (£)" stood under its cell: owner, 2026-12-09, "Why the cells are so long, and
+       covers the i also?".) */
+    --side-label-short:var(--card-label-col);
 
     grid-template-columns:var(--side-label-short) minmax(0, 1fr);
 
@@ -784,6 +788,13 @@
 .financial-stream-floating .financial-stream-grid .business-field-inline > :not(:first-child){
 
     grid-column:2;
+
+}
+
+/* (A date cell is the Date step wherever it stands (AI 9 s4, the closed set; owner, 2026-12-09: "Is the date here 160?"): it stood stretched to the column, 242px.) */
+.financial-stream-floating .financial-stream-grid .business-field-inline > :is(.date-cell, .month-picker){
+
+    justify-self:start;
 
 }
 

@@ -1208,8 +1208,10 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     .floating-card-body .business-founder-open .business-founder-grid {
 
-        grid-template-columns: repeat(2, minmax(0, max-content)) !important;
-        column-gap: calc(var(--space-cell) * 2);
+        /* (The second of each pair from the card's control column: the floated card grid, owner 2026-12-09, "Use the 158 | 80 | 160 grid in every floated
+           card"; AI 9 s4, "One grid in a floated card". It was two columns as wide as their contents, 24px apart.) */
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr) !important;
+        column-gap: var(--side-label-gap);
         row-gap: var(--space-field);
 
     }
