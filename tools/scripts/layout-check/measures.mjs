@@ -2682,7 +2682,39 @@ function measureStrategyHeads() {
     return out;
 }
 
-export { measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart };
+/**
+ * A COMPETITOR'S FROM AND TO (owner, 2026-12-09, item 6: "From, and To. Their cells need alignment, and they seem too large"; AI 9 s11, "A card's cells start at
+ * one left edge"): the From cell starts where the card's Type list does (the card's one label column, OneLabelColumn), and where From and To stand on one row
+ * their cells are one width.
+ */
+function measureRangeCellsAligned() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const found = [];
+    for (const range of document.querySelectorAll(".business-demand-range")) {
+        if (!shown(range)) {
+            continue;
+        }
+        const cells = [...range.querySelectorAll(":scope > .business-field-inline > input.number-cell")].filter(shown);
+        const card = range.closest(".business-foundation-card");
+        const type = card ? [...card.querySelectorAll(".business-field-run-compact > .business-field-inline > .option-picker")].find(shown) : null;
+        if (cells.length < 2) {
+            continue;
+        }
+        const from = cells[0].getBoundingClientRect(), to = cells[1].getBoundingClientRect();
+        if (type) {
+            const off = Math.round(from.left - type.getBoundingClientRect().left);
+            if (Math.abs(off) > 1) {
+                found.push({ rule: "a price's From cell starts where the Type list does, From and To one width", detail: "From cell " + off + "px from the Type" });
+            }
+        }
+        if (Math.abs(from.top - to.top) < 2 && Math.abs(from.width - to.width) > 1) {
+            found.push({ rule: "a price's From cell starts where the Type list does, From and To one width", detail: "on one row, From " + Math.round(from.width) + "px, To " + Math.round(to.width) + "px" });
+        }
+    }
+    return found;
+}
+
+export { measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

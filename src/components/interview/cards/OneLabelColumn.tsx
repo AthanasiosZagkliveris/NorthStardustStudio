@@ -1,0 +1,45 @@
+import { useLayoutEffect, useRef } from "react";
+
+/**
+ * ONE LABEL COLUMN FOR A CARD'S SIDE LABELS (AI 9 s11, "A card's cells start at one left edge"; owner, 2026-12-09, a Competitor's From and To: "Their cells
+ * need alignment"): a card whose side labels are each as wide as their words (a Competitor's Type, its price's From) takes the widest of them as its label
+ * column, as a numeric table's label column is its widest label (FinancialParts), so every cell beside one of them starts at one x. It sets
+ * `--card-own-label-col` on the card (`.business-foundation-card`); the card's stylesheet gives that width to those labels. It draws nothing.
+ *
+ * `labels`: the labels that share the column, a selector inside the card.
+ */
+export default function OneLabelColumn({ labels }: { labels: string }) {
+    const ref = useRef<HTMLSpanElement>(null);
+    useLayoutEffect(() => {
+        const card = ref.current?.closest<HTMLElement>(".business-foundation-card");
+        if (!card) {
+            return undefined;
+        }
+        // (A label's words, measured as a range over them: the width the column gives the label does not change what is read.)
+        const measure = () => {
+            let widest = 0;
+            for (const label of card.querySelectorAll<HTMLElement>(labels)) {
+                if (!label.getClientRects().length) {
+                    continue;
+                }
+                const range = document.createRange();
+                range.selectNodeContents(label);
+                widest = Math.max(widest, range.getBoundingClientRect().width);
+            }
+            const next = widest > 0 ? Math.ceil(widest) + "px" : "";
+            if (card.style.getPropertyValue("--card-own-label-col") !== next) {
+                card.style.setProperty("--card-own-label-col", next);
+            }
+        };
+        measure();
+        // (Text sizes change with the screen group and the reading settings: measured again whenever the card's width or a label's words change.)
+        const watch = new ResizeObserver(measure);
+        watch.observe(card);
+        card.querySelectorAll(labels).forEach(label => watch.observe(label));
+        return () => {
+            watch.disconnect();
+            card.style.removeProperty("--card-own-label-col");
+        };
+    }, [labels]);
+    return <span ref={ref} hidden />;
+}

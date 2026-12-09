@@ -24,10 +24,14 @@ import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./share
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
 import { competitorChannelOptions, competitorPriceRange } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { labelWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { countryCurrency } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { effectiveOfferingAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+
+/** The card's side labels that stand as wide as their words: its Type's, under the name, and its price's From (demand.css, "A range, From and To"). */
+const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-compact > .business-field-inline > .business-foundation-label-info > .field-label, .business-demand-range > .business-field-inline:first-child > .field-label";
 
 /** The unit a K15 price is per, from the Segment's terms (O3). */
 const PRICE_PER: Readonly<Record<string, string>> = { once: "sale", session: "session", rent: "hire", commission: "sale", project: "project", subscription: "month", retainer: "month", payg: "month", licence: "year" };
@@ -181,6 +185,9 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     {amount("from", "From")}
                     {amount("to", "To")}
                 </div>
+                {/* (From's cell starts where the Type's does: the card's side labels share one column, the widest of their words (owner, 2026-12-09: "Their
+                    cells need alignment"; AI 9 s11, "A card's cells start at one left edge").) */}
+                <OneLabelColumn labels={COMPETITOR_SIDE_LABELS} />
                 {per && <SourceNote>{"Per " + per + ", as your Offerings are sold."}</SourceNote>}
                 <TickField className="business-foundation-tick" disabled={disabled} checked={range.unknown}
                     onChange={(event) => write(event.currentTarget.checked
