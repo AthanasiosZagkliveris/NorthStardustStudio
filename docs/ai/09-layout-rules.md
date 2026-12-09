@@ -123,7 +123,7 @@ below are these, made measurable.
 | `--card-band-ink` / `--tint-row-band` / `--tint-box-title` | hsl(card hue, `--theme-bg-ink`) / 12% of it / 24% of it | THE CARD'S BANDS: the channel card's saturation and lightness in the card's own hue, on every card and dialog |
 | `--floating-scrim` / `--floating-caption-ink` | transparent / per theme | a floating card never darkens the page (a dialog does: `--bg-overlay`); the ink of the box names standing over it (13.1:1 dark, 5.7 light, 6.4 sepia over the worst pixel behind a name) |
 | `--section-tile-min` | 120px | the smallest a section tile gets: a group too narrow for three of them wraps to fewer across |
-| `--control-xs` | 72px | XS width step |
+| `--control-xs` | 80px | XS width step |
 | `--control-code` | 128px | Code width step |
 | `--control-date` | 160px | Date width step |
 | `--control-s` | 220px | S width step |

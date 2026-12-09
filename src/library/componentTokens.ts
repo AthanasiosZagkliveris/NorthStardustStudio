@@ -63,7 +63,7 @@ export function componentTokens(): ComponentToken[] {
     const tokens: ComponentToken[] = [
         { token: "--card-cell-height", value: px(lookHeight("TXT.001")), code: "TXT.001", what: "every single-line cell: a text box, a dropdown, a date, a name cell" },
         { token: "--control-square", value: px(lookWidth("TXT.SQR.001.005")), code: "TXT.SQR.001.005", what: "a box as wide as a cell is tall: a number with its unit beside it" },
-        { token: "--control-xs", value: px(stepWidth("XS")), code: "VAR019", what: "the XS width step: 5 characters, four digits and a point, every percent with its decimals, hours, weeks" },
+        { token: "--control-xs", value: px(stepWidth("XS")), code: "VAR019", what: "the XS width step: 4 to 6 characters, every percent with its decimals, hours, weeks" },
         { token: "--control-code", value: px(stepWidth("code")), code: "VAR019", what: "the Code width step: 7 to 10 characters, an Allowance or Bonus, a volume, a code" },
         { token: "--control-date", value: px(stepWidth("date")), code: "VAR019", what: "the Date width step: every date and month cell" },
         { token: "--control-s", value: px(stepWidth("S")), code: "VAR019", what: "the S width step: 11 to 18 characters, money, short dropdowns" },

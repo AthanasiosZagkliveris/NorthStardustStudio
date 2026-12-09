@@ -339,8 +339,8 @@ export const library: Library = {
     },
     {
      "name": "XS",
-     "description": "72px: 5 characters, four digits and a decimal point (99.99 at the monitor's 18px body size, 49px, with the cell's 10px padding and 1px edge on each side; owner, 2026-12-09, round 3: \"the % input cell, should have enough space just for 4 digits ( and a decimal point)\"; was 80px, 4 to 6 characters). Every percent with its decimals (99.99, 5.5, Ownership 33.33; a whole 100 stays whole), a person's hours (168.0), weeks, a quantity of a few digits.",
-     "width": 72
+     "description": "80px: 4 to 6 characters. Every percent with its decimals (100.00, 5.5, Ownership 33.33), a person's hours (168.0), weeks, a quantity of a few digits.",
+     "width": 80
     },
     {
      "name": "code",

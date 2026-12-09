@@ -2224,7 +2224,7 @@ function measureCellOwner() {
 
 /**
  * A CELL TAKES ITS WIDTH STEP FROM WHAT IT HOLDS (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes
- * according to their use and place"; Library 2, VAR019 width step; AI 9 s4): every number cell in a layer is one of the steps (square 44, XS 72,
+ * according to their use and place"; Library 2, VAR019 width step; AI 9 s4): every number cell in a layer is one of the steps (square 44, XS 80,
  * Code 128, S 220), or fills its column (as wide as the box it stands in, less that box's padding), or stands in a table (AI 9 s17, tables are
  * a declared exception). Any other width is a page's own size.
  */
@@ -2839,6 +2839,30 @@ function measureNumberOnNameLine() {
     return found.slice(0, 4);
 }
 
+/** A PERCENT CLEAR OF ITS SIGN (owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal point)"; Library 2,
+ *  VAR019, XS): a payment's percent cell holds 99.99 whole, ending before the "%" inside the cell. */
+function measurePercentClearOfSign() {
+    const out = [];
+    const canvas = document.createElement("canvas").getContext("2d");
+    for (const input of document.querySelectorAll(".business-capability-plan-percent-cell > .interview-input")) {
+        const sign = input.parentElement.querySelector(".business-capability-plan-percent-sign");
+        if (!input.getClientRects().length || !sign?.getClientRects().length) {
+            continue;
+        }
+        const style = getComputedStyle(input);
+        canvas.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+        const box = input.getBoundingClientRect();
+        const end = box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+        const start = box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+        const room = end - start;
+        const need = canvas.measureText("99.99").width;
+        if (end > sign.getBoundingClientRect().left + 0.5 || room + 0.5 < need) {
+            out.push({ rule: "a payment's percent holds 99.99 clear of its sign", detail: "its figure's room " + room.toFixed(1) + "px for " + need.toFixed(1) + "px, ending " + (end - sign.getBoundingClientRect().left).toFixed(1) + "px past the sign's start" });
+        }
+    }
+    return out.slice(0, 3);
+}
+
 /** A FLOATED CARD'S FIRST FIELD 12px UNDER ITS TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; AI 9 s3, "Head to body:
  *  12px"): in the topmost floated card whose fields stand on the ground under its head (no band of their own), the first label or cell starts 12px under the
  *  head. */
@@ -3034,7 +3058,7 @@ function measureFoldArrowOnLine() {
     return out;
 }
 
-export { measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+export { measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
@@ -3100,7 +3124,7 @@ function measurePaymentPlanColumns() {
         if (count && (Math.abs(off(box(count).left, box(percent).left)) > 1 || Math.abs(off(box(count).right, box(percent).right)) > 1)) {
             found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": the number, left " + off(box(count).left, box(percent).left) + "px, right " + off(box(count).right, box(percent).right) + "px" });
         }
-        const xs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-xs")) || 72;
+        const xs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-xs")) || 80;
         if (Math.abs(box(percent).width - xs) > 1 || Math.abs(box(date).width - 160) > 1) {
             found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": percent " + Math.round(box(percent).width) + "px, date " + Math.round(box(date).width) + "px" });
         }
