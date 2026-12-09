@@ -33,11 +33,11 @@ export default function OneLabelColumn({ labels }: { labels: string }) {
         };
         measure();
         // (Text sizes change with the screen group and the reading settings: measured again whenever the card's width or a label's words change.)
-        const watch = new ResizeObserver(measure);
-        watch.observe(card);
-        card.querySelectorAll(labels).forEach(label => watch.observe(label));
+        const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+        watch?.observe(card);
+        card.querySelectorAll(labels).forEach(label => watch?.observe(label));
         return () => {
-            watch.disconnect();
+            watch?.disconnect();
             card.style.removeProperty("--card-own-label-col");
         };
     }, [labels]);
