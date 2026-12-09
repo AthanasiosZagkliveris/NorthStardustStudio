@@ -1753,7 +1753,10 @@
                     // (A dialog's small tiles have it 12px from the top, so four lines of the list fit above the tile's foot: owner, 2026-11-09.)
                     // (A title moved down to end on its row's line (round 14, --tile-title-shift) is measured where it stands of itself.)
                     const firstFromTop = titleBox.top - box.top - (parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-shift")) || 0);
-                    const wantedTop = tile.closest(".section-tile-dialog") ? 13 : 25;
+                    // (A page's square tile holds its title in a band two lines high, 12px under the square's top, the words centred in it (owner, 2026-12-09, round 3:
+                    // "It should be enough to cover 2 rows. The gap above the text should be the same as below it"; AI 9 s8, "Tile anatomy"; row tile-title-band-two-lines).)
+                    const banded = !!title.querySelector(":scope > .section-tile-title-lines") && getComputedStyle(title).display === "flex";
+                    const wantedTop = banded || tile.closest(".section-tile-dialog") ? 13 : 25;
                     // (A tile too small for any line of its list shows none, and its title stands alone on the tile's middle (AI 9 s4, round 14: "a title standing alone
                     // on its tile's middle keeps its own place and band"): the 1366 x 768 window's dialog tiles. The list's checks then have nothing drawn to measure.)
                     const listHidden = !!listOfTile && getComputedStyle(listOfTile).visibility === "hidden";
@@ -3393,7 +3396,9 @@
                 if (Math.abs(box.width - wanted) > 1) {
                     fail("every tab is the dots-only width or, named, hugs its own names lit", tab, { width: box.width, wanted, named });
                 }
-                const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]));
+                // (A dots-only tab's sides count its padding from the edge's outer side, its 1px edge included (AI 9 s10, "Two kinds of width", round 3): its
+                // 53px holds the 12px dot whole between them.)
+                const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]) + (!named && (side === "Left" || side === "Right") ? parseFloat(style["border" + side + "Width"]) || 0 : 0));
                 if (pads.some(value => Math.abs(value - padding) > 0.6)) {
                     fail("every tab has the one tab padding on every side", tab, { pads, wanted: padding });
                 }

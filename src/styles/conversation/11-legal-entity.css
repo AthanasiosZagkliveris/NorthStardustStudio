@@ -1829,7 +1829,12 @@
    and "SIC 13921" dropped 16px under "Primary" (owner, 2026-11-30 04:05 UTC+2, his phone).) */
 :root:root .legal-entity-fold-cell > .legal-entity-sublabel.field-label.field-label.field-label {
 
-    display: inline;
+    display: var(--fold-sublabel-display, inline);
+
+    /* (Read only where the screen below makes it a row: an inline label has no height of its own.) */
+    align-items: center;
+    vertical-align: var(--fold-sublabel-align, baseline);
+    height: var(--label-line);
 
 }
 
@@ -1847,15 +1852,10 @@
    0.15em: right at a phone's 14px (kept there), 5px low at a laptop's 16px. Walk row "fold-arrow-on-line".) */
 @media (min-width: 601px) and (not (max-height: 479px)) {
 
-    :root:root .legal-entity-fold-cell > .legal-entity-sublabel.field-label.field-label.field-label:has(> .label-arrow) {
+    .legal-entity-fold-cell > .legal-entity-sublabel:has(> .label-arrow) {
 
-        display: inline-flex;
-
-        align-items: center;
-
-        vertical-align: top;
-
-        height: var(--label-line);
+        --fold-sublabel-display: inline-flex;
+        --fold-sublabel-align: top;
 
     }
 
