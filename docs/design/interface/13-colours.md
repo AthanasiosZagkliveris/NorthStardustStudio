@@ -215,7 +215,7 @@ How each state reacts is Interface 5; the colours each state takes are these. Ev
 | A round, unchosen | The cell's fill, its edge in the muted ink so it holds 3:1 | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
 | A round, chosen | The choice fill with the mark's dot in its centre | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | A tick box or round, disabled | Flat, at 55% (`input:disabled`) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
-| An option that cannot be ticked | A max reached or an option another card serves (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor; its words at the default ink at 75% (being reviewed, section 10) | `--text-default` | #111827 | #e6e8eb | #3b2f25 | 17.74 / 15.03 / 10.98 on bg-page (needs 4.5) |
+| A locked option | Once the limit is reached ("2 max"), or a subchannel is already served, the other options lock (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor, the whole option at opacity 0.75 over the default ink; its floor is 3:1, not 4.5:1 (AI 9 s8, "Accessibility": "a locked option 3:1") | `--text-default` | #111827 | #e6e8eb | #3b2f25 | 17.74 / 15.03 / 10.98 on bg-page (needs 4.5) |
 | A dropdown at rest | The cell's fill, the chevron, the default ink | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A dropdown's list | The surface, the box edge and the menu shadow | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 18.88 / 13.40 / 11.95 under text-body (needs 4.5) |
 | A list option under the pointer or keys | 18% of `--glow-color` | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
@@ -618,7 +618,7 @@ A label or line whose words were drawn in two inks (a note such as "2 max", an "
 
 ### 10.3 Words drawn dimmed
 
-Words whose ink is faded by an opacity (not a disabled control, which WCAG 1.4.3 exempts): the colour shown is not the token's.
+Words whose ink is faded by an opacity (a disabled control aside). A locked option at 75% is the documented locked state (section 8, AI 9 s8 "Accessibility", 3:1); anything else here breaks the guide.
 
 | Mode | Part | Opacity | Example | Seen | Where |
 |---|---|---|---|---|---|
@@ -699,6 +699,6 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | Library 2, TIK (the tick box), "line corrected 2026-10-16" | "the drawn tick box has a 2px line in the text colour (the fill when ticked)" | no stroke: the cell's fill, recessed (`--cell-inset-recess`), ticked flat in `--choice-fill` (`global.css`, "ONE TICK BOX"; Interface 5, R3) |
 | `tokens.ts`, header | "Every colour the stylesheets draw with is one of these tokens; no rule names a colour of its own" | 10.4 lists the declarations that do |
 | AI 9 s2, `--floating-scrim` / `--floating-caption-ink` | one token, "per theme" | two owners: the light value `#ffffff` in `global.css`, the dark value `#cdd1d8` in `tokens.ts` |
-| AI 9 s8, "Options" ("a limit ... locks the rest without a warning"); `radio-choice.css` and `13-tall-dialogs-and-channel-card-rhythm.css` ("0.75: the word keeps 3:1") | a locked option is grey and keeps 3:1 | the option's words are the default ink faded to 75%, a colour no token gives (10.3); WCAG 1.4.3 asks 4.5:1 of words that are not a disabled control. Being fixed with the round of 2026-12-09 (the owner's report on the dark Aesthetics dialog) |
+| AI 9 s8, "Accessibility" ("Text 4.5:1 (a locked option 3:1)") and "Options" ("a limit ... locks the rest") | a locked option is the default ink at 75% opacity and holds 3:1 | as documented; but its colour is a fade, not a token, so no token pair measures it (10.3). The owner reported these options as dimmed in the dark Aesthetics dialog on 2026-12-09: the rule stands until he changes it |
 | AI 9 s2, "Text holds its contrast where it is drawn" (one ink a part) | every word of a label in its part's ink | an option's last word held to its "i" took the label's hue (10.2, "Warm & honest"). Being fixed with the same round: AI 9 s2, "One sentence, one ink" |
 | `tokens.ts`, `tintSteps` / AI 9 s8 | every band at a step of `tintSteps`, never a written number | the importance bands (`--tint-importance-1` to `-4`, 14 to 44%) and a completed card's title band (24% of `--text-muted`) write their shares in `global.css` and `title-band.css` |

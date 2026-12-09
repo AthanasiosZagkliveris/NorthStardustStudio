@@ -69,7 +69,7 @@ export function censusBlock(result) {
     }
     if (Object.values(mixed).every(m => !m.size)) out.push("| all | none | | | |");
     out.push("", "### 10.3 Words drawn dimmed", "");
-    out.push("Words whose ink is faded by an opacity (not a disabled control, which WCAG 1.4.3 exempts): the colour shown is not the token's.", "");
+    out.push("Words whose ink is faded by an opacity (a disabled control aside). A locked option at 75% is the documented locked state (section 8, AI 9 s8 \"Accessibility\", 3:1); anything else here breaks the guide.", "");
     out.push("| Mode | Part | Opacity | Example | Seen | Where |", "|---|---|---|---|---|---|");
     for (const [mode, entries] of Object.entries(dimmed)) {
         for (const e of [...entries.values()].sort((a, b) => b.n - a.n)) out.push("| " + mode + " | " + e.part + " | " + e.dim + "% | " + cell(e.sample) + " | " + e.n + " | " + cell(list(e.where)) + " |");
