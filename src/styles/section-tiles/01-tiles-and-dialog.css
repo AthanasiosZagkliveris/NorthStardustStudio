@@ -1360,6 +1360,8 @@
     }
 }
 
+@layer screen {
+
 /* EVERY DIALOG TILE'S TITLE BAND IS TWO ROWS HIGH (owner, 2026-12-09, round 3: tile titles of more than one word on two rows, "Do not forget that there are icons
    as well!"; his choice "Every dialog band two rows": all dialog tile bands one height, as the master tiles'): a title of several words wraps to two rows, centred in
    its band; a single word too long for the tile keeps its slide (useTitleSlide). A dialog whose titles stand over their symbols (data-title-symbols) keeps its own
@@ -1386,4 +1388,6 @@
     overflow: hidden;
     white-space: normal;
     text-align: center;
+}
+
 }
