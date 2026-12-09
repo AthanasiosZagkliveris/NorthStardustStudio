@@ -3458,7 +3458,10 @@
                     fail("a page rail is the dots-only or the named width", rail, { width: box.width, widths: [dotsWidth, namedWidth, own] });
                 }
                 const nameSide = rail.classList.contains("bullet-rail-left") ? "Left" : "Right";
-                const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]));
+                // (A dots-only tab that holds the page arrows counts its sides from the edge's outer side, its 1px edge included, as a carousel tab does (AI 9
+                // s10, "Carousel arrows", the page tab, 2026-12-09).)
+                const armed = !named && rail.classList.contains("bullet-rail-armed");
+                const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]) + (armed && (side === "Left" || side === "Right") ? parseFloat(style["border" + side + "Width"]) || 0 : 0));
                 const wanted = ["Top", "Right", "Bottom", "Left"].map(side => named && side === nameSide ? 12 : padding);
                 if (pads.some((value, at) => Math.abs(value - wanted[at]) > 0.6)) {
                     fail("a page rail has the one tab padding on every side", rail, { pads, wanted });
