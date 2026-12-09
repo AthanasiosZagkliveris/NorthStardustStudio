@@ -1694,9 +1694,10 @@
 
 }
 
-/* (The divider reaches the line over the Notes (owner, 2026-12-09 11:02 UTC+2: "Fix the dividing line"; the rule above, "the bands of the two columns end
-   together at the line over the Notes"): each column stands the grid row's full height, so the shorter column's left border runs down to that line.) */
-.legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field{
+/* (The divider reaches the line under the columns (owner, 2026-12-09 11:02 UTC+2, the Organisation: "Fix the dividing line"; the rule above, "the bands of the
+   two columns end together at the line over the Notes"): each column stands the grid row's full height, so the shorter column's left border runs down to that
+   line -- the Organisation's and the Positioning's alike. Check column-divider-foot.) */
+.legal-entity-grid-organization.legal-entity-audience > .legal-entity-field{
 
     align-self:stretch;
 
