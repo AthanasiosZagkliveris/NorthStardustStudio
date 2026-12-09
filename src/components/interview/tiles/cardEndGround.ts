@@ -16,7 +16,7 @@ import { useLayoutEffect, type RefObject } from "react";
  * a founder's band and a Brand inventory's row (its Notes the last). Every band draws the same tokens (--tint-row-band, --space-cell, --band-divider); a new kind of band is added here, and the layout check
  * ("a card ends in its last band's colour", measured from the colours drawn) fails on any band this list does not know.
  */
-export const CARD_BANDS = ".legal-entity-org-section, .legal-entity-grid-requirement > *, .legal-entity-grid-expense-card > *, .founders-profile .founder-band, .brand-inventory-rows > .brand-asset-slot, .business-foundation-field.optional-field.band-note";
+export const CARD_BANDS = ".legal-entity-org-section, .legal-entity-grid-requirement > *, .legal-entity-grid-expense-card > *, .founders-profile .founder-band, .brand-inventory-rows > .brand-asset-slot, .business-foundation-field.optional-field.band-note, .brand-style-card > .business-foundation-field.optional-field";
 
 const CLEAR = "transparent";
 
