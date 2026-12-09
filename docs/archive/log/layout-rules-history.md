@@ -121,3 +121,42 @@ Status: **archive**, written 2026-12-09. What the layout rules (AI 9, `docs/ai/0
 | Laptop 1366 x 768 | 544 x 592 | 2 | 27.5px | 253 | 2 | 17.1px | 640 x 592 | 196 | 3 | 17.1 / 14px |
 | Monitor 1536 x 864 | 640 x 688 | 2 | 28px | 301 | 2 | 18px | 640 x 688 | 193 | 3 | 18 / 14px |
 | Monitor 1920 x 1080 and wider | 640 x 688 | 2 | 28px | 301 | 2 | 18px | 640 x 696 | 196 | 3 | 18 / 14px |
+
+### s8, Tile grids: one shape (the shapes the old rule "up to 3 x 3" gave)
+
+> Where the old rule ("up to 3 x 3") gave another shape:
+>   the Activities group with five categories or more was a column of two across (three rows) and is now two rows; Offering's
+>   Capability with seven or more tiles was 3 x 3 and is now 4 x 2 or wider; Offering's two partner kinds in a dialog were a column
+>   of two and are now a row of two.
+
+### s8, the Team rows
+
+> , replacing the old "+ Add Team (now "Add to Team")" rectangle
+
+### s13, "Legal Entity"
+
+> it was Registrations and Expenses, and before 2026-11-16 a Capability tile too, removed then: the skills the business still needs are asked on Capacity & Delivery
+
+### s18, the check of the real mouse
+
+> (The old code fails it: 38 failures at 1600 x 780.)
+
+### s18, the check of the Theme tab
+
+> (The old code fails it: the page stopped at 1366 x 768, 2026-11-21.)
+
+### s8, the real-mouse check
+
+> (the old code fails it with 38 failures at 1600 x 780)
+
+### s20, "Layout ideas of 2026-11-20" (settled: built 2026-11-20)
+
+| Page | Rule | Now | Idea |
+|---|---|---|---|
+| Legal Entity | A chapter shows what its section holds (section 23) | One frame holding one tile, Registrations & Expenses | **Built 2026-11-20** (owner, 13:02 UTC+2: "Move the master Tile to the 1st page, in the Definition Chapter"): the tile is the Definition chapter's fourth, the Identity System one page (section 13) |
+
+### s20, "Layout ideas of 2026-11-20" (settled: nothing to change)
+
+| Page | Rule | Now | Idea |
+|---|---|---|---|
+| Identity System | Master Tiles one size (section 23) | Definition holds four tiles since 2026-11-20, Purpose three | Nothing to change; Purpose's empty fourth place is the rule |

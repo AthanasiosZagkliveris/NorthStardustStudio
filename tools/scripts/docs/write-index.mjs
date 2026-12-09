@@ -8,7 +8,8 @@ const date = (p) => git('log -1 --format=%cs -- "' + p + '"') || new Date().toIS
 
 // [path, kind, what it is, addHeader]
 const STANDARD = [
-  ["docs/standard.md", "rules", "The standard of the documents: where a document goes, how it is numbered, the head every document has, the kinds, how a document is written, and how to add one.", true]
+  ["docs/standard.md", "rules", "The standard of the documents: where a document goes, how it is numbered, the head every document has, the kinds, how a document is written, and how to add one.", true],
+  ["docs/design/README.md", "index", "The design system: for each kind of design fact (tokens, text sizes, part sizes, components, layout, reactions, checks, history), the one document that owns it.", false]
 ];
 const APP = [
   ["docs/app/01-contents.md", "contents", "The contents of the app: how it is entered, the Systems and pages, where the figures and dates come from, where things are in the code.", true],
