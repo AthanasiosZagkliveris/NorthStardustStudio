@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { opaque, shownFrame } from "./shownFrame.ts";
+import { chapterEdge, opaque, shownFrame } from "./shownFrame.ts";
 
 /**
  * THE PAGE TAB (docs/ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Rails as a page tab"): the Pages rail and the Sections rail stand in a tab attached to the side of the
@@ -25,7 +25,8 @@ function colourOf(frame: Element): { bg: string; edge: string; ink: string } | n
     const head = frame.querySelector(HEAD);
     return {
         bg: style.backgroundColor,
-        edge: opaque(style.borderTopColor) ? style.borderTopColor : style.color,
+        // (The chapter's edge, as a dialog's tab has its dialog's (chapterEdge); a frame with no hue keeps its own edge, or its ink.)
+        edge: chapterEdge(frame) ?? (opaque(style.borderTopColor) ? style.borderTopColor : style.color),
         ink: head ? getComputedStyle(head).color : style.color
     };
 }

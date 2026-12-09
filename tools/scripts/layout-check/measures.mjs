@@ -651,6 +651,41 @@ function measureColumnDividerFoot() {
     return out;
 }
 
+/** THE PAGE RAIL IS THE CAROUSELS' RAIL (owner, 2026-12-09: "Also make the navigation page rail, same to the carousels"; AI 9 s10, "One rail for every
+ *  layer"): where a page's rail stands at the chapter's side, its two arrows stand in its tab, above and below its dots, as a dialog's carousel tab does, and
+ *  every tab's arrows (page or carousel) are drawn in its edge's colour. */
+function measurePageRailLikeCarousel() {
+    const out = [];
+    const rule = "the page rail is the carousels' rail: arrows in its tab, in the tab's edge colour";
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const pages = [...document.querySelectorAll("nav.bullet-rail[aria-label=\"Pages\"]")].filter(shown);
+    for (const nav of pages) {
+        const dots = [...nav.querySelectorAll(".bullet-rail-item")].filter(shown);
+        const standing = getComputedStyle(nav.querySelector(".bullet-rail-list") ?? nav).flexDirection.startsWith("column");
+        if (dots.length < 2 || !standing || nav.hasAttribute("data-across")) {
+            continue;
+        }
+        // (The first page's previous arrow keeps its place unseen: counted by its box.)
+        const arrows = [...nav.querySelectorAll(".page-arrow")].filter(node => node.getClientRects().length);
+        if (arrows.length !== 2) {
+            out.push({ rule, detail: "page tab: " + arrows.length + " arrows in the tab (2)" });
+        }
+        const outside = [...document.querySelectorAll(".page-arrow")].filter(node => shown(node) && !node.closest("nav.bullet-rail, .carousel-rail, .strategy-card-nav, .footer-band, footer"));
+        for (const arrow of outside) {
+            out.push({ rule, detail: "page arrow outside the tab: " + (arrow.getAttribute("aria-label") ?? "arrow") });
+        }
+    }
+    for (const tab of [...document.querySelectorAll("nav.bullet-rail-armed, .carousel-rail.carousel-rail-tab")].filter(shown)) {
+        const edge = getComputedStyle(tab).borderTopColor;
+        for (const arrow of [...tab.querySelectorAll(".carousel-rail-arrow")].filter(shown)) {
+            if (getComputedStyle(arrow).color !== edge) {
+                out.push({ rule, detail: (tab.matches("nav.bullet-rail-armed") ? "page tab" : "carousel tab") + ", " + (arrow.getAttribute("aria-label") ?? "arrow") + ": " + getComputedStyle(arrow).color + ", edge " + edge });
+            }
+        }
+    }
+    return out;
+}
+
 /** A NAMED TAB'S ARROWS UNDER ITS DOTS (owner, 2026-12-09 11:02 UTC+2, the Identity rail: "Move the carousel arrows under the bullets"; AI 9 s10, "Page tab"):
  *  where a dialog's tab shows its names, its two arrows stand centred on its dots' column. */
 function measureRailArrowsUnderDots() {
@@ -2970,7 +3005,7 @@ function measureRailOneGeometry() {
     const mid = node => { const r = node.getBoundingClientRect(); return { x: (r.left + r.right) / 2, top: r.top, bottom: r.bottom }; };
     const root = getComputedStyle(document.documentElement);
     const dotsWidth = parseFloat(root.getPropertyValue("--rail-tab-dots-width")) || 53;
-    for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab, .strategy-card-nav")].filter(node => node.getClientRects().length && getComputedStyle(node).flexDirection !== "row")) {
+    for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab, nav.bullet-rail-armed, .strategy-card-nav")].filter(node => node.getClientRects().length && getComputedStyle(node).flexDirection !== "row")) {
         const items = [...tab.querySelectorAll(".bullet-rail-item")].filter(node => node.getClientRects().length);
         const dots = items.map(item => item.querySelector(".bullet-rail-dot")).filter(Boolean).map(mid);
         if (dots.length < 2) {
@@ -3340,7 +3375,7 @@ function measureOneInkPerLabel() {
     return out;
 }
 
-export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measurePageRailLikeCarousel };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

@@ -453,6 +453,9 @@
 
 :root[style*="--rail-left-bg"] .bullet-rail-left {
 
+    /* (Its arrows in the tab's edge colour, as a dialog's tab's: 12-page-tabs-and-channel-card.css, "THE ARROWS IN A DIALOG'S TAB".) */
+    --tab-edge: var(--rail-left-edge);
+
     background: var(--rail-left-bg);
 
     border: 1px solid var(--rail-left-edge);
@@ -585,6 +588,15 @@
     max-width: none;
 
     padding: var(--rail-tab-padding);
+
+}
+
+/* (THE PAGE TAB'S ARROWS ON ITS DOTS' LINE (owner, 2026-12-09: "Also make the navigation page rail, same to the carousels"; walk row "page-rail-one-geometry"): the
+   page tab holding its arrows has its 1px edge on the left only, so its left padding is counted from the edge's outer side, as a carousel tab's is: the 12px
+   content then stands where the dots do and the arrows centre on them.) */
+.bullet-rail.bullet-rail-left.bullet-rail-armed.bullet-rail-compact {
+
+    padding-left: calc(var(--rail-tab-padding) - 1px);
 
 }
 

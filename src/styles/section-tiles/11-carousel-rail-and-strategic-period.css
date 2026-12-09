@@ -2,7 +2,7 @@
 
 /* (A page arrow is hidden while a carousel card is open; a card's own arrows are not page arrows.) */
 .strategy-card-nav .page-arrow,
-.carousel-rail .carousel-rail-arrow {
+:is(.carousel-rail, .bullet-rail-armed) .carousel-rail-arrow {
 
     visibility: visible !important;
 

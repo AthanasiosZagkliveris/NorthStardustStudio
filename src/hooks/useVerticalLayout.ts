@@ -87,6 +87,22 @@ export function railsInBand(): boolean {
     return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(BAND_QUERY).matches;
 }
 
+/** railsInBand(), kept current as the window turns or is resized. */
+export function useRailsInBand(): boolean {
+    const [band, setBand] = useState(railsInBand);
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+            return;
+        }
+        const query = window.matchMedia(BAND_QUERY);
+        const update = () => setBand(railsInBand());
+        query.addEventListener?.("change", update);
+        update();
+        return () => query.removeEventListener?.("change", update);
+    }, []);
+    return band;
+}
+
 /**
  * THE FOOTER BAND'S HEIGHT, WHERE IT IS DRAWN (owner, 2026-11-28 01:11 UTC+2, phone round 5: "I think it is the 3rd time I have asked to remove the footing here.
  * Obvious, there is a deeper bug in the root"): the one measure every layout reserves at the window's foot. A band with nothing in it -- no bullets, no button,

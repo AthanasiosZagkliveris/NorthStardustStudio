@@ -50,6 +50,7 @@ import { sectionStatuses } from "../framework/engine/status/SectionStatus";
 import { scrollToRailSection, useActiveRailSection } from "../components/interview/rails/useActiveRailSection";
 
 import useRailTab from "../hooks/useRailTab.ts";
+import { useRailsInBand } from "../hooks/useVerticalLayout.ts";
 import useScrollRules from "../hooks/useScrollRules.ts";
 
 import { IDENTITY_SYSTEM_NUMBER, interviewManager, normalize, findSystemSection, resolveSharedAnswerValue, ExportStep, OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitleOf, isSharedProductRegisterSection, findSharedTargetAudiencePartBinding, isSocialMediaAudienceProfilesSection, extractSharedAudienceRows, mergeSharedAudienceIntoSocialMediaRows, extractProductNames, dynamicOptionsOf } from "./conversationHelpers";
@@ -850,6 +851,7 @@ export default function Conversation() {
     const [activeRailSection, selectRailSection] = useActiveRailSection(railSections.map(item => item.id), railSectionIndex);
     // (A phone, upright or sideways: its rail keeps both arrows at the ends -- the Pages rail, below.)
     const phoneWindow = usePhoneWindow();
+    const bandRails = useRailsInBand();
 
     // THE POSITIONING ANSWERS FOLLOW THE BUSINESS STAGE (owner, 2026-10-25): where a new Opening Date or duration has put the business in another stage, the answers that no longer fit it go back to their default.
     useEffect(() => {
@@ -905,6 +907,8 @@ export default function Conversation() {
     const currentSection = session.getCurrentSection();
 
     // The page arrows (above the rails) and ← / →: no further back than the first page, and no further on than the last.
+    // (The page's arrows in its tab where the rail stands beside the frame: BulletRail `arms`.)
+    const pageArmsInTab = railPages.length > 1 && !phoneWindow && !bandRails;
     const onFirstPage = session.isFirstSection();
     // (The last page: no page of its own follows it.)
     const lastPageIndex = session.getSections().reduce((last, section, index) => isCompanion(groupSystemNumber, section.number) ? last : index, 0);
@@ -1465,9 +1469,12 @@ export default function Conversation() {
                             onSelect={id => goToPage(pageIndexFromRailId(id, session.getSections()))}
                             // (A PHONE'S RAIL IS TWO ARROWS, ALWAYS (owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets ... be in a fixed place"; layout
                             // rules section 4, "The phone rail"): on the first page its "‹" stays in its place, faded and not pressable; a wider screen leaves it out.)
-                            arrow={railPages.length <= 1 || (onFirstPage && !phoneWindow) ? undefined : (
+                            arrow={railPages.length <= 1 || (onFirstPage && !phoneWindow) || pageArmsInTab ? undefined : (
                                 <PageArrow direction="previous" disabled={onFirstPage} onClick={previousSection} />
                             )}
+                            // (THE PAGE TAB AS A CAROUSEL'S TAB (owner, 2026-12-09: "make the navigation page rail, same to the carousels"): beside the frame, the
+                            // page's arrows stand in its tab, the previous over the bullets and the next under them, as a dialog's; in the footer's band they stay.)
+                            arms={pageArmsInTab ? { what: "page", previous: previousSection, next: nextSection, previousDisabled: onFirstPage, nextDisabled: nextDisabled || onLastPage } : undefined}
                         />
                         {/* (NO SEGMENT RAIL (owner, 2026-11-27: "now that there is this drop down option, remove the rail tag for the segments"): a Segment is chosen
                             from the list its chapter title's arrow drops (BusinessFoundationEditor, SegmentHead); the right-hand rail of a page of one Segment at a
@@ -1483,7 +1490,7 @@ export default function Conversation() {
                                 scrollToRailSection(id);
                             }}
                             // (On the last page its "›" the same, faded in its place on a phone.)
-                            arrow={(onLastPage && !(phoneWindow && railPages.length > 1)) ? undefined : (
+                            arrow={(onLastPage && !(phoneWindow && railPages.length > 1)) || pageArmsInTab ? undefined : (
                                 <PageArrow direction="next" disabled={nextDisabled || onLastPage} onClick={nextSection} />
                             )}
                         />
