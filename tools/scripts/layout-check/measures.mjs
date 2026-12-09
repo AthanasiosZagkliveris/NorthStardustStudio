@@ -646,6 +646,180 @@ function measureBandRun() {
     return out;
 }
 
+/** A FLOATING CARD'S GROUND REACHES ITS FOOT (owner, 2026-12-09, items 7 and 14: "Floated card ... gaps", "no empty space under an unticked Notes"; AI 9 s4, "A
+ *  card's length" and "The lower edges on one level"): in the topmost floating card on a wider screen, the card drawn inside its holder reaches the holder's
+ *  foot (a card stood level with the dialog beside it runs down with its holder, its end in its last band's colour), so its "Recorded" note stands 12px under
+ *  the card as drawn, with no empty room between. */
+function measureCardFoot() {
+    const item = [...document.querySelectorAll(".floating-card-item")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    const body = item?.querySelector(":scope > .floating-card-body");
+    if (!item || !body) {
+        return [];
+    }
+    const out = [];
+    const rule = "a floating card ends 12px under its last field";
+    const opaque = node => { const colour = getComputedStyle(node).backgroundColor; return colour !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(colour) && !/\/\s*0\)$/.test(colour); };
+    const holder = body.getBoundingClientRect();
+    const painted = node => getComputedStyle(node).backgroundImage !== "none";
+    // (The card as drawn: the holder itself where it has a ground, else the widest box in it with a ground of its own.)
+    let drawn = opaque(body) || painted(body) ? body : null;
+    for (let node = body.firstElementChild; !drawn && node; node = node.firstElementChild) {
+        if ((opaque(node) || painted(node)) && node.getBoundingClientRect().width >= holder.width - 2) drawn = node;
+    }
+    if (drawn && drawn !== body) {
+        const gap = holder.bottom - drawn.getBoundingClientRect().bottom;
+        if (gap > 2) {
+            out.push({ rule, detail: "the card's ground stops " + Math.round(gap) + "px over its holder's foot" });
+        }
+    }
+    const note = item.querySelector(":scope > .floating-card-recorded");
+    if (note?.getClientRects().length) {
+        const gap = note.getBoundingClientRect().top - holder.bottom;
+        if (Math.abs(gap - 12) > 1.5) {
+            out.push({ rule, detail: "the Recorded note " + Math.round(gap) + "px under the card" });
+        }
+    }
+    return out;
+}
+
+/** EVERY CELL OF A CARD IS 44PX HIGH (owner, 2026-12-09, item 14: "Qty/Price/Frequency spacing under labels"; AI 9 s11, "Every cell of a card is
+ *  `--card-cell-height` (44px) high"): in the topmost floating card, every number cell, picker and date cell of a field is the card's cell height. */
+function measureCardCellHeight() {
+    const body = [...document.querySelectorAll(".floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!body) {
+        return [];
+    }
+    const want = parseFloat(getComputedStyle(body).getPropertyValue("--card-cell-height")) || 44;
+    const out = [];
+    for (const cell of body.querySelectorAll(".business-foundation-field > :is(input.number-cell, .date-cell), .business-foundation-field > .option-picker > .option-picker-trigger")) {
+        if (!cell.getClientRects().length) continue;
+        const height = cell.getBoundingClientRect().height;
+        if (Math.abs(height - want) > 1) {
+            out.push({ rule: "every cell of a card is 44px high", detail: (cell.closest(".business-foundation-field")?.querySelector(".field-label")?.textContent ?? "a cell").trim().slice(0, 30) + " is " + Math.round(height) + "px high" });
+        }
+    }
+    return out;
+}
+
+/** A LABEL OVER ITS TEXT BOX IS 6PX FROM IT BY ITS LETTERS (owner, 2026-12-09, item 23: "Free-text label to box gap", the phone's Imprint; AI 9 s3, "A label is
+ *  6px from its control"): in the topmost layer, every label standing over its text box ends its words 4 to 8px over the box. */
+function measureLabelOverTextBox() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const out = [];
+    for (const label of layer.querySelectorAll(".field-label")) {
+        const box = label.nextElementSibling;
+        if (!box || !box.matches("textarea, input.interview-input") || !label.getClientRects().length || !box.getClientRects().length) continue;
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const words = [...range.getClientRects()].filter(rect => rect.height > 0).pop();
+        const top = box.getBoundingClientRect().top;
+        if (!words || words.bottom > top) continue;
+        const gap = top - words.bottom;
+        if (gap < 4 || gap > 8) {
+            out.push({ rule: "a label over its text box stands 6px over it", detail: (label.textContent ?? "").trim().slice(0, 30) + ": " + gap.toFixed(1) + "px" });
+        }
+    }
+    return out;
+}
+
+/** NO LINE RUNS THROUGH WORDS (owner, 2026-12-09, item 21: "Why the dividing line exists here, and intersects the text?", the phone's Values & Principles; AI 9
+ *  s8, "Dividers": a vertical line runs between two columns, never over one): in the topmost layer, no vertical divider -- a grid's ::before or a layer's own
+ *  1px ground line -- crosses a line of words. */
+function measureLineThroughText() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const lines = [];
+    const box = layer.getBoundingClientRect();
+    const ground = getComputedStyle(layer);
+    if (/gradient/.test(ground.backgroundImage) && ground.backgroundSize.startsWith("1px")) {
+        lines.push({ x: box.left + box.width / 2, top: box.top, bottom: box.bottom });
+    }
+    for (const node of layer.querySelectorAll("*")) {
+        if (!node.getClientRects().length) continue;
+        const before = getComputedStyle(node, "::before");
+        if (before.content === "none" || before.display === "none" || before.position !== "absolute" || !(parseFloat(before.borderLeftWidth) > 0) || before.borderLeftStyle === "none") continue;
+        const b = node.getBoundingClientRect();
+        const x = before.left.endsWith("%") ? b.left + b.width * parseFloat(before.left) / 100 : b.left + parseFloat(before.left);
+        lines.push({ x, top: b.top + (parseFloat(before.top) || 0), bottom: b.bottom - (parseFloat(before.bottom) || 0) });
+    }
+    if (!lines.length) {
+        return [];
+    }
+    const out = [];
+    const walker = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT);
+    for (let text = walker.nextNode(); text && out.length < 3; text = walker.nextNode()) {
+        if (!text.textContent.trim() || !text.parentElement?.getClientRects().length || getComputedStyle(text.parentElement).visibility === "hidden") continue;
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        for (const rect of range.getClientRects()) {
+            const line = lines.find(line => rect.left + 2 < line.x && rect.right - 2 > line.x && rect.top < line.bottom && rect.bottom > line.top);
+            if (line) {
+                out.push({ rule: "no dividing line runs through words", detail: "\"" + text.textContent.trim().slice(0, 30) + "\" at x " + Math.round(line.x) });
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+/** A CARD'S FIGURE TILES KEEP THE CARD'S GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; AI 9 s4, round 16, "Fields under a layer's
+ *  title band stand 12px under it"; "One margin: 12px"): in the topmost floating card, figure tiles standing straight under its title band start 12px under
+ *  it, and where the card has no x they end 12px from its right edge, as they start 12px from its left. */
+function measureCardFigures() {
+    const card = [...document.querySelectorAll(".floating-card-body .business-foundation-card")].filter(node => node.getClientRects().length).pop();
+    const tiles = card && [...card.children].find(node => node.matches(".financial-tiles") && node.getClientRects().length);
+    const head = card && [...card.children].find(node => node.matches(".strategy-box-head"));
+    if (!tiles || !head || tiles.previousElementSibling !== head) {
+        return [];
+    }
+    const out = [];
+    const t = tiles.getBoundingClientRect(), h = head.getBoundingClientRect(), c = card.getBoundingClientRect();
+    const rule = "a card's figure tiles stand 12px under its title band and 12px from its sides";
+    if (Math.abs(t.top - h.bottom - 12) > 1.5) {
+        out.push({ rule, detail: "under the title band: " + Math.round(t.top - h.bottom) + "px" });
+    }
+    if (!head.querySelector(".strategy-box-remove") && Math.abs(c.right - t.right - (t.left - c.left)) > 1.5) {
+        out.push({ rule, detail: "left " + Math.round(t.left - c.left) + "px, right " + Math.round(c.right - t.right) + "px" });
+    }
+    return out;
+}
+
+/** A TITLE BAND IS NEVER RUN INTO BY A BAND OF ITS COLOUR (owner, 2026-12-09, item 10: "Apply the coloured-bands design system to every card", the Revenue
+ *  Streams title band running into the Price band; AI 9 s8, "A card's parts, their use and their tint": the first band under a title band stands on the ground,
+ *  and two bands of one tint never touch): in the topmost layer, whatever stands right under a card's or dialog's title band, side to side, is not painted
+ *  in the title band's colour. */
+function measureTitleBandApart() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden" && node.getBoundingClientRect().height > 0;
+    const paint = node => getComputedStyle(node).backgroundColor;
+    const clear = colour => colour === "rgba(0, 0, 0, 0)" || /\/ 0\)$/.test(colour);
+    const out = [];
+    for (const title of [...layer.querySelectorAll("[data-part~=\"card-title\"], [data-part~=\"dialog-title\"]")].filter(shown)) {
+        const colour = paint(title);
+        if (clear(colour)) {
+            continue;
+        }
+        const box = title.getBoundingClientRect();
+        const next = [...layer.querySelectorAll("*")].find(node => {
+            if (!shown(node) || title.contains(node) || node.contains(title) || clear(paint(node))) return false;
+            const b = node.getBoundingClientRect();
+            return Math.abs(b.top - box.bottom) <= 2 && b.width >= box.width - 8 && b.left < box.left + 8;
+        });
+        if (next && paint(next) === colour) {
+            out.push({ rule: "nothing under a title band wears its colour", detail: (next.innerText ?? "").trim().split("\n")[0].slice(0, 30) + " under " + (title.innerText ?? "").trim().split("\n")[0].slice(0, 30) });
+        }
+    }
+    return out;
+}
+
 /** THE DIVIDERS OF A CARD (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there are 2 titles), it should be from
  *  edge to edge"; "The dividing lines should have the same thickness"; AI 9 s8, "Dividers"): in the topmost layer, a vertical line between two columns that each
  *  open with a title runs from the card's top edge to its foot; every dividing line -- the vertical ones and the lines between bands -- is 1px, in one tone. */
@@ -2289,7 +2463,8 @@ function measureTextSizes() {
     return out;
 }
 
-export { measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
+export { measureCardFoot,
+    measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
 
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned

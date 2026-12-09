@@ -9,3 +9,8 @@
 .number-cell[data-size="xs"] { width: var(--control-xs); max-width: 100%; }
 .number-cell[data-size="code"] { width: var(--control-code); max-width: 100%; }
 .number-cell[data-size="s"] { width: var(--control-s); max-width: 100%; }
+
+/* A NUMBER CELL IN A CARD IS A CARD'S CELL HIGH (owner, 2026-12-09, item 14: "Qty/Price/Frequency spacing under labels"; AI 9 s11, "Every cell
+   of a card is `--card-cell-height` (44px) high"): the box's padding and line made it 41px, so the Qty and Price stood 3px shorter than the
+   Frequency beside them and their labels lower. */
+.business-foundation-field > input.number-cell { min-height: var(--card-cell-height); }

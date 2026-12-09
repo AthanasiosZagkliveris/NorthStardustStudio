@@ -54,7 +54,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | One place per part per screen size | `part-places`, `tablet-back`, `completed-row-columns` |  |
 | s4 | A dialog tile's symbol | `dialog-symbol` |  |
 | s4 | A touch screen | `press-area` |  |
-| s4 | A card's length (floating cards and dialogs) |  | probe: "a card ends 12px above the footer at the lowest", "a card's body does not scroll on its own" |
+| s4 | A card's length (floating cards and dialogs) | `card-foot-12` | probe: "a card ends 12px above the footer at the lowest", "a card's body does not scroll on its own" |
 | s4 | A floating card beside its dialog | `float-level` |  |
 | s4 | A phone | `phone-layer-under-header` |  |
 | s4 | A phone's page of chapters | `phone-only-tiles-coloured` |  |
