@@ -250,7 +250,7 @@ function headEnd(rule: DOMRect): number {
 }
 
 /** Where the page title shows in the header, not under it (app-header.css): the page's head is then the header itself. */
-const TITLE_IN_HEADER_QUERY = "(min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px), (min-width: 601px) and (pointer: coarse)";
+const TITLE_IN_HEADER_QUERY = "(min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px)";
 
 /** The page title's row under the header where it shows there (24px to its capitals, the title, 12px to its rule: 70px at 1366, 71 at 1920). */
 const TITLE_ROW = 70;
@@ -425,7 +425,7 @@ export function dialogFrame(opener?: HTMLElement | null): { width: number; heigh
         // work ... and do it!"): Material's sheets span the window up to 640dp. A tablet in landscape gives a section 396px, its dialog's tiles 115px, too small for
         // their names, which a finger never reads in a tooltip; at 640px they take 196px, their titles and lists, as on a monitor. It stays inside the page's cards,
         // from its own section's edge.)
-        if (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches && box.width < TOUCH_DIALOG_WIDTH) {
+        if (box.width < TOUCH_DIALOG_WIDTH) {
             const area = document.querySelector<HTMLElement>(".conversation-card")?.getBoundingClientRect();
             if (area && area.width > box.width) {
                 const width = Math.min(TOUCH_DIALOG_WIDTH, area.width);

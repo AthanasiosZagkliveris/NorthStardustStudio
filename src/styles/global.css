@@ -1580,23 +1580,10 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 
 }
 
-/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; AI 9 s4 "Text sizes by screen group"). */
-@media (pointer: fine) and (min-width: 1800px) {
+/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; AI 9 s4 "Text sizes by screen group"). The window's size picks the group, the pointer
+   only the behaviour (owner, 2026-12-09 15:11 UTC+2, "Go, as proposed": a tablet held sideways is a laptop); the tablet's sizes are an upright touch screen's. */
 
-  :root {
-
-    --font-h1: 2.125rem;
-    --font-h2: 1.75rem;
-    --font-h3: 1.5rem;
-    --font-item: 1.125rem;
-    --font-body: 1.125rem;
-    --font-small: 0.875rem;
-
-  }
-
-}
-
-@media (pointer: coarse) and (min-width: 601px) and (min-height: 480px) {
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 601px) {
 
   :root {
 
@@ -1606,6 +1593,22 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
     --font-item: 1rem;
     --font-body: 1rem;
     --font-small: 0.75rem;
+
+  }
+
+}
+
+/* (After the tablet's: 1800 and over is a monitor whatever the pointer.) */
+@media (min-width: 1800px) {
+
+  :root {
+
+    --font-h1: 2.125rem;
+    --font-h2: 1.75rem;
+    --font-h3: 1.5rem;
+    --font-item: 1.125rem;
+    --font-body: 1.125rem;
+    --font-small: 0.875rem;
 
   }
 

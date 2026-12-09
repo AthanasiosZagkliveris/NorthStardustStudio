@@ -36,7 +36,7 @@ export default function TileGrid({ label, className, columns, threeAcross = fals
     const [touchThree, setTouchThree] = useState(false);
     useLayoutEffect(() => {
         const node = grid.current;
-        setTouchThree(!!node && !threeAcross && !bare && !fill && !verticalAcross && pageSide < 180 && node.closest(".section-tile-dialog") !== null && typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches);
+        setTouchThree(!!node && !threeAcross && !bare && !fill && !verticalAcross && pageSide < 180 && node.closest(".section-tile-dialog") !== null);
     }, [threeAcross, bare, fill, verticalAcross, pageSide]);
     const three = (threeAcross && !phoneTwo) || touchThree;
     useLayoutEffect(() => {

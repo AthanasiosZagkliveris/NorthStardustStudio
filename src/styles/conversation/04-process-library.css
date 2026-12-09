@@ -345,6 +345,9 @@ td.process-library-col-number{
    the rest of the time. */
 .process-library-col-resize-handle{
 
+    /* (A finger's drag resizes the column, not the page: ProcessLibraryParts.tsx, pointer events.) */
+    touch-action:none;
+
     position:absolute;
 
     top:0;

@@ -2603,8 +2603,9 @@ function measureTitleAlone() {
 function measureTextSizes() {
     const out = [];
     const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
-    const tablet = !phone && matchMedia("(pointer: coarse) and (min-width: 601px) and (min-height: 480px)").matches;
-    const monitor = !phone && !tablet && matchMedia("(pointer: fine) and (min-width: 1800px)").matches;
+    // (A tablet held sideways is a laptop (owner, 2026-12-09 15:11 UTC+2): the tablet's sizes are an upright touch screen's; 1800 and over is a monitor whatever the pointer.)
+    const tablet = !phone && matchMedia("(pointer: coarse) and (orientation: portrait) and (min-width: 601px)").matches && !matchMedia("(min-width: 1800px)").matches;
+    const monitor = !phone && !tablet && matchMedia("(min-width: 1800px)").matches;
     const group = phone ? "phone" : tablet ? "tablet" : monitor ? "monitor" : "laptop";
     const steps = {
         phone: { page: 20, chapter: 18, dialog: 18, item: 16, body: 14, small: 12 },
@@ -2633,6 +2634,8 @@ function measureTextSizes() {
             if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && (!phone || getComputedStyle(node).textTransform !== "uppercase")) continue;
             if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
             const size = parseFloat(getComputedStyle(node).fontSize);
+            // (A chapter heading too long for its frame steps down 2px at a time to 18px, on one line (fitHeading; AI 9 s4, "Text sizes by screen group", Rules).)
+            if (purpose === "chapter" && node.style.fontSize !== "" && size < steps[purpose] && size >= 18) continue;
             if (Math.abs(size - steps[purpose]) > 0.5) {
                 out.push({ rule: "every text is its purpose's size in its screen group", detail: group + ", " + purpose + " " + steps[purpose] + "px: " + (node.innerText ?? "").trim().slice(0, 24) + " is " + size + "px" });
                 break;
