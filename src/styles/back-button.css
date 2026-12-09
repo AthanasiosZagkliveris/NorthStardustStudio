@@ -738,8 +738,6 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
     }
 
-}
-
 /* THE BACK BESIDE A DIALOG'S TITLE (owner, 2026-12-09: "Next to the resources add a (back) arrow, and remove the back arrow from the rail"; CarouselArrows.tsx): the
    arrow alone, at the start of the title band, 12px before the title (as a phone's layer has it: the arrow only, the title beside it, on the title's centre line).
    The tab and the dialog's foot no longer hold a Back while the title has it (12-page-tabs-and-channel-card.css). walk row "dialog-title-back". */
@@ -757,4 +755,6 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
 [data-part~="dialog-title"] > .back-button.dialog-title-back > .back-button-word {
     display: none;
+}
+
 }
