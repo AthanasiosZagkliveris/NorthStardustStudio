@@ -16,8 +16,7 @@
     exports/screens/report.md (and to the job's summary in CI); the snapshots stay in exports/screens/.
 */
 
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -39,21 +38,20 @@ const SIZES = [
 const only = arg("sizes")?.split(",").map(text => text.trim());
 // (One CI part takes one size, and the laptop one reading mode a part (screens.yml): --themes names the modes this run takes.)
 const themesOnly = arg("themes");
-const run = promisify(execFile);
 
 mkdirSync(out, { recursive: true });
 const report = [];
 const changedSizes = [];
 for (const { name, size, themes } of SIZES.filter(entry => !only || only.includes(entry.name))) {
-    // (Main and the change are taken at the same time, each from its own server.)
+    // (Main, then the change: one at a time, so neither draws on a busy machine and the tiles fit themselves the same way in both; the CI parts run side
+    // by side instead, screens.yml.)
     const taken = themesOnly ?? themes;
-    const files = await Promise.all([["before", before], ["after", after]].map(async ([which, url]) => {
+    const files = [];
+    for (const [which, url] of [["before", before], ["after", after]]) {
         const file = out + size + "-" + taken.replace(/,/g, "-") + "-" + which + ".json";
-        const child = run(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", taken, "--examples", "quillfield", "--out", file], { maxBuffer: 1 << 26 });
-        child.child.stderr?.pipe(process.stderr);
-        await child;
-        return JSON.parse(readFileSync(file, "utf8"));
-    }));
+        execFileSync(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", taken, "--examples", "quillfield", "--out", file], { stdio: ["ignore", "ignore", "inherit"] });
+        files.push(JSON.parse(readFileSync(file, "utf8")));
+    }
     // (A value that names the server (a cursor image's address) is read without it: the two servers run on two ports.)
     const [a, b] = files.map(snapshot => JSON.parse(JSON.stringify(snapshot).replace(/https?:\/\/localhost:\d+/g, "")));
     const places = [];

@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 # Seven parts side by side (2026-12-09: one job took 55 minutes once the tablets joined): each screen size its own part, the laptop one part per
-# reading mode; main and the change are drawn at the same time in each part. Each part fails on its own size only.
+# reading mode; main, then the change, in each part. Each part fails on its own size only.
 jobs:
   screens:
     runs-on: ubuntu-latest
