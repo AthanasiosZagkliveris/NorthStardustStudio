@@ -3701,9 +3701,29 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 600px) and (orientation: portrait) {
 
+        /* (From and To one width (owner, 2026-12-09: "Their cells need alignment"): the range is one grid of four tracks -- From's label, its cell, To's
+           label, its cell -- each field on two of them (subgrid), the two cell tracks equal, a cell at its step (Code) or the track's room where less.) */
+        .floating-card-host .business-demand-range {
+
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: var(--side-label-gap);
+
+    }
+
         .floating-card-host .business-demand-range > .business-field-inline {
 
-        flex: 1 1 0;
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-items: center;
+
+    }
+
+        .floating-card-host .business-demand-range > .business-field-inline > :is(.field-label, input.number-cell) {
+
+        grid-row: 1;
+        grid-column: auto;
 
     }
 
