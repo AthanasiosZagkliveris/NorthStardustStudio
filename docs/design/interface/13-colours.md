@@ -579,42 +579,15 @@ A label or line whose words were drawn in two inks (a note such as "2 max", an "
 
 | Mode | Part | Inks and their words | Seen | Where |
 |---|---|---|---|---|
-| light | span.legal-entity-label-info | 111,74,62 "Who do you serve"; 75,85,99 "2 max" | 9 | Identity System › Mission & Vision; Identity System › Values & Principles; Business System › Foundation & Engagement › Segment Description; and 1 more |
-| light | span.field-label.legal-entity-label | 111,74,62 "Who do you serve"; 75,85,99 "2 max" | 9 | Identity System › Mission & Vision; Identity System › Values & Principles; Business System › Foundation & Engagement › Segment Description; and 1 more |
-| light | span.legal-entity-label-info | 80,62,111 "Seller & Buyer"; 75,85,99 "2 max" | 8 | Identity System › Core Market Positioning; Brand System › Aesthetics; Brand System › Imprint |
-| light | span.field-label.legal-entity-label | 80,62,111 "Seller & Buyer"; 75,85,99 "2 max" | 8 | Identity System › Core Market Positioning; Brand System › Aesthetics; Brand System › Imprint |
-| light | span.business-foundation-tick-label | 17,24,39 "Warm &"; 80,62,111 "honest" | 5 | Brand System › Aesthetics |
 | light | td | 17,17,17 "In person, the rate "; 75,85,99 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
-| light | span.business-foundation-tick-label | 17,24,39 "Performance &"; 111,74,62 "Innovation" | 3 | Business System › Foundation & Engagement › Competitors |
-| light | span.business-foundation-tick-label | 75,85,99 "Establishment"; 17,24,39 ": £7,717" | 3 | Business System › Financials › Funding |
 | light | p in .delivery-pace | 31,41,55 "While one runs:"; 55,65,81 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | light | p.financial-total | 80,62,111 "Total Pre-operationa"; 17,24,39 ": £279" | 2 | Business System › Financials › Cost of each Offering |
-| light | span.legal-entity-label-info | 62,72,111 "Where will growth co"; 75,85,99 "2 max" | 1 | Strategy System › Strategic Compass |
-| light | span.field-label.legal-entity-label | 62,72,111 "Where will growth co"; 75,85,99 "2 max" | 1 | Strategy System › Strategic Compass |
-| dark | span.legal-entity-label-info | 214,190,183 "Who do you serve"; 188,192,199 "2 max" | 9 | Identity System › Mission & Vision; Identity System › Values & Principles; Business System › Foundation & Engagement › Segment Description; and 1 more |
-| dark | span.field-label.legal-entity-label | 214,190,183 "Who do you serve"; 188,192,199 "2 max" | 9 | Identity System › Mission & Vision; Identity System › Values & Principles; Business System › Foundation & Engagement › Segment Description; and 1 more |
-| dark | span.legal-entity-label-info | 194,183,214 "Seller & Buyer"; 188,192,199 "2 max" | 8 | Identity System › Core Market Positioning; Brand System › Aesthetics; Brand System › Imprint |
-| dark | span.field-label.legal-entity-label | 194,183,214 "Seller & Buyer"; 188,192,199 "2 max" | 8 | Identity System › Core Market Positioning; Brand System › Aesthetics; Brand System › Imprint |
-| dark | span.business-foundation-tick-label | 230,232,235 "Warm &"; 194,183,214 "honest" | 5 | Brand System › Aesthetics |
 | dark | td | 227,229,232 "In person, the rate "; 188,192,199 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
-| dark | span.business-foundation-tick-label | 230,232,235 "Performance &"; 214,190,183 "Innovation" | 3 | Business System › Foundation & Engagement › Competitors |
-| dark | span.business-foundation-tick-label | 188,192,199 "Establishment"; 230,232,235 ": £7,717" | 3 | Business System › Financials › Funding |
 | dark | p in .delivery-pace | 214,219,227 "While one runs:"; 199,204,212 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | dark | p.financial-total | 194,183,214 "Total Pre-operationa"; 230,232,235 ": £279" | 2 | Business System › Financials › Cost of each Offering |
-| dark | span.legal-entity-label-info | 183,189,214 "Where will growth co"; 188,192,199 "2 max" | 1 | Strategy System › Strategic Compass |
-| dark | span.field-label.legal-entity-label | 183,189,214 "Where will growth co"; 188,192,199 "2 max" | 1 | Strategy System › Strategic Compass |
-| sepia | span.legal-entity-label-info | 98,69,60 "Who do you serve"; 92,79,65 "2 max" | 9 | Identity System › Mission & Vision; Identity System › Values & Principles; Business System › Foundation & Engagement › Segment Description; and 1 more |
-| sepia | span.field-label.legal-entity-label | 98,69,60 "Who do you serve"; 92,79,65 "2 max" | 9 | Identity System › Mission & Vision; Identity System › Values & Principles; Business System › Foundation & Engagement › Segment Description; and 1 more |
-| sepia | span.legal-entity-label-info | 74,60,98 "Seller & Buyer"; 92,79,65 "2 max" | 8 | Identity System › Core Market Positioning; Brand System › Aesthetics; Brand System › Imprint |
-| sepia | span.field-label.legal-entity-label | 74,60,98 "Seller & Buyer"; 92,79,65 "2 max" | 8 | Identity System › Core Market Positioning; Brand System › Aesthetics; Brand System › Imprint |
-| sepia | span.business-foundation-tick-label | 59,47,37 "Warm &"; 74,60,98 "honest" | 5 | Brand System › Aesthetics |
 | sepia | td | 59,47,37 "In person, the rate "; 106,87,69 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
-| sepia | span.business-foundation-tick-label | 59,47,37 "Performance &"; 98,69,60 "Innovation" | 3 | Business System › Foundation & Engagement › Competitors |
-| sepia | span.business-foundation-tick-label | 92,79,65 "Establishment"; 59,47,37 ": £7,717" | 3 | Business System › Financials › Funding |
 | sepia | p in .delivery-pace | 59,47,37 "While one runs:"; 92,79,65 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | sepia | p.financial-total | 74,60,98 "Total Pre-operationa"; 59,47,37 ": £279" | 2 | Business System › Financials › Cost of each Offering |
-| sepia | span.legal-entity-label-info | 60,68,98 "Where will growth co"; 92,79,65 "2 max" | 1 | Strategy System › Strategic Compass |
-| sepia | span.field-label.legal-entity-label | 60,68,98 "Where will growth co"; 92,79,65 "2 max" | 1 | Strategy System › Strategic Compass |
 
 ### 10.3 Words drawn dimmed
 
@@ -700,5 +673,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `tokens.ts`, header | "Every colour the stylesheets draw with is one of these tokens; no rule names a colour of its own" | 10.4 lists the declarations that do |
 | AI 9 s2, `--floating-scrim` / `--floating-caption-ink` | one token, "per theme" | two owners: the light value `#ffffff` in `global.css`, the dark value `#cdd1d8` in `tokens.ts` |
 | AI 9 s8, "Accessibility" ("Text 4.5:1 (a locked option 3:1)") and "Options" ("a limit ... locks the rest") | a locked option is the default ink at 75% opacity and holds 3:1 | as documented; but its colour is a fade, not a token, so no token pair measures it (10.3). The owner reported these options as dimmed in the dark Aesthetics dialog on 2026-12-09: the rule stands until he changes it |
-| AI 9 s2, "Text holds its contrast where it is drawn" (one ink a part) | every word of a label in its part's ink | an option's last word held to its "i" took the label's hue (10.2, "Warm & honest"). Being fixed with the same round: AI 9 s2, "One sentence, one ink" |
+| AI 9 s2, "One sentence, one ink" | every word of a label or option in one ink | fixed in PR 323 (an option's last word held to its "i" took the label's hue, "Warm & honest"); the census after it finds three lines where a label and its figure stand in two inks (10.2: a Settings rate and its check date, the Capacity pace, a Financials total): the owner's call whether a label and its figure count as one sentence |
 | `tokens.ts`, `tintSteps` / AI 9 s8 | every band at a step of `tintSteps`, never a written number | the importance bands (`--tint-importance-1` to `-4`, 14 to 44%) and a completed card's title band (24% of `--text-muted`) write their shares in `global.css` and `title-band.css` |
