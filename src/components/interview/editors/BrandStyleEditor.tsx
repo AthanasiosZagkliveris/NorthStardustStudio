@@ -883,8 +883,9 @@ export default function BrandStyleEditor({
             </div>
         );
         // (The words on a colour's box: dark or white, whichever reads more against it. A luminance line of 0.5 put white on mid colours -- 2.6:1 on #84a98c --
-        // where the dark ink reads 6.6:1; WCAG 1.4.3, the standards report, group A 3.)
-        const inkOf = (swatch: string | null) => swatch ? (contrastRatio(swatch, "#1c1c1c") >= contrastRatio(swatch, "#ffffff") ? "#1c1c1c" : "#ffffff") : undefined;
+        // where the dark ink reads 6.6:1; WCAG 1.4.3, the standards report, group A 3. Black, not #1c1c1c: on a mid colour such as #c8553d neither white (4.35:1)
+        // nor #1c1c1c (3.9:1) reached 4.5:1, and one of black and white always does; owner, 2026-12-09, round 3.)
+        const inkOf = (swatch: string | null) => swatch ? (contrastRatio(swatch, "#000000") >= contrastRatio(swatch, "#ffffff") ? "#000000" : "#ffffff") : undefined;
 
         /** A blank card added and left blank is taken away again. */
         const addOf = (list: "colours" | "typefaces", kind: "colour" | "typeface", label: string): CardBoxAdd | undefined => {

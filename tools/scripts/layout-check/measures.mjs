@@ -3233,7 +3233,73 @@ function measureBrandHolderGaps() {
     return out;
 }
 
-export { measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+/** TEXT HOLDS ITS CONTRAST (owner, 2026-12-09, round 3: "Generally, The text colour need a review across all the app"; AI 9 s2, the colour tokens and the
+ *  contrast report, WCAG 2.2 1.4.3): every line of words shown in the topmost layer (or the page, with no layer) stands at 4.5:1 or more on the ground it is
+ *  drawn on (3:1 for large words: 24px, or 18.66px bold), the ground composed from the element up through every see-through background over the page's. A
+ *  disabled control's words and a placeholder are exempt (WCAG 1.4.3's "inactive" exception). */
+function measureTextContrast() {
+    const parse = value => {
+        const m = /rgba?\(([^)]+)\)/.exec(value) || null;
+        if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+        const c = /color\(srgb ([^)]+)\)/.exec(value);
+        if (c) { const p = c[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1]; }
+        return null;
+    };
+    const over = (top, under) => { const a = top[3]; return [top[0] * a + under[0] * (1 - a), top[1] * a + under[1] * (1 - a), top[2] * a + under[2] * (1 - a), 1]; };
+    const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    const root = layer ?? document.querySelector("main") ?? document.body;
+    const pageGround = parse(getComputedStyle(document.body).backgroundColor) ?? [255, 255, 255, 1];
+    const ground = node => {
+        const stack = [];
+        for (let n = node; n && n.nodeType === 1; n = n.parentElement) {
+            const style = getComputedStyle(n);
+            if (style.backgroundImage !== "none" && /url\(/.test(style.backgroundImage)) return null;
+            const c = parse(style.backgroundColor);
+            if (c && c[3] > 0) { stack.push(c); if (c[3] >= 1) break; }
+            if (n === document.body) break;
+        }
+        let g = pageGround[3] >= 1 ? pageGround : [255, 255, 255, 1];
+        for (let i = stack.length - 1; i >= 0; i--) g = stack[i][3] >= 1 ? stack[i] : over(stack[i], g);
+        return g;
+    };
+    const out = [];
+    const seen = new Set();
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+        const el = text.parentElement;
+        if (!el || !text.textContent.trim() || !el.getClientRects().length) continue;
+        if (el.closest("[aria-hidden=true], .sr-only, .visually-hidden, [hidden], option, svg, script, style")) continue;
+        if (el.closest(":disabled, [aria-disabled=true]")) continue;
+        const style = getComputedStyle(el);
+        if (style.visibility === "hidden" || parseFloat(style.opacity) === 0) continue;
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const rect = range.getBoundingClientRect();
+        if (rect.width < 1 || rect.height < 1 || rect.bottom < 0 || rect.top > innerHeight) continue;
+        let ink = parse(style.color);
+        if (!ink) continue;
+        // (The words' opacity from every ancestor, a dimmed card's included.)
+        let alpha = ink[3];
+        for (let n = el; n && n.nodeType === 1; n = n.parentElement) alpha *= parseFloat(getComputedStyle(n).opacity);
+        const g = ground(el);
+        if (!g) continue;
+        const shown = over([ink[0], ink[1], ink[2], alpha], g);
+        const r = ratio(shown, g);
+        const size = parseFloat(style.fontSize), bold = parseInt(style.fontWeight, 10) >= 700;
+        const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
+        if (r + 0.005 < need) {
+            const key = style.color + "|" + g.map(Math.round).join(",");
+            if (seen.has(key)) continue;
+            seen.add(key);
+            out.push({ rule: "text holds its contrast (4.5:1, large 3:1)", detail: "\"" + text.textContent.trim().slice(0, 28) + "\" (" + String(el.className).split(" ")[0] + ") " + style.color + " on rgb(" + g.slice(0, 3).map(Math.round).join(", ") + "): " + r.toFixed(2) + ":1, needs " + need });
+        }
+    }
+    return out;
+}
+
+export { measureTextContrast, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
