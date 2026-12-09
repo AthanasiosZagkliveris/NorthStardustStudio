@@ -403,7 +403,8 @@ describe("an empty note (owner, 2026-11-09: \"empty notes should be removed\")",
         render(<MemoryRouter><NotepadPanel /></MemoryRouter>);
         act(() => { NotepadService.open(); });
         act(() => { fireEvent.click(screen.getByRole("button", { name: /Add note/ })); });
-        const box = screen.getByRole("textbox", { name: "Note" });
+        // (Its name is focused first; its Notes are the cards' optional Notes, ticked to type (owner, 2026-12-09, item 3).)
+        const box = document.querySelector<HTMLElement>(".notepad-note .card-name-input")!;
         // (While it is being written it stays.)
         expect(NotepadService.count()).toBe(1);
         act(() => { fireEvent.blur(box, { relatedTarget: document.body }); });

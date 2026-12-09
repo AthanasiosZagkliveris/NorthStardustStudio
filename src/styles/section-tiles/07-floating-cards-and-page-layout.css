@@ -1327,6 +1327,35 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 }
 
+/* THE BLOCKS NEVER MEET THE "+" (owner, 2026-12-09, item 22: "Check the in-tile blocks. The + button intersects with them"; the rule above, "a tile with a
+   "+" keeps its picture above the "+" box"): the blocks were squares as wide as a third of the tile, so two rows ran past the picture's foot and under the
+   "+". In a tile with a "+" the rows share the picture's height and each block is a square of its row's height, the set centred. */
+.section-tile-slot-plus .section-tile-picture:has(> .brand-mosaic) {
+
+    grid-template-rows: minmax(0, 1fr);
+
+}
+
+.section-tile-slot-plus .brand-mosaic {
+
+    grid-template-rows: repeat(var(--mosaic-rows, 2), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--mosaic-across, 2), auto);
+    justify-content: center;
+    align-content: stretch;
+
+    height: 100%;
+
+}
+
+.section-tile-slot-plus .brand-mosaic > span {
+
+    width: auto;
+    height: 100%;
+
+    aspect-ratio: 1;
+
+}
+
 .brand-mosaic > span {
 
     box-shadow: var(--box-inset);

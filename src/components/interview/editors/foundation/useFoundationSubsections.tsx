@@ -484,7 +484,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 : outcome ? withStageLine(question.info, stageLimitLine(asked.stage, stageMax ?? null))
                     : [...question.info];
             return (
-                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined, control: <>
+                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio && !question.rating ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined, control: <>
                     {question.number
                         // (A number stands beside its label, on the label's line, at the right end of the band: see .business-profile-age.)
                         ? (
@@ -537,6 +537,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                                     lowLabel={question.rating.low}
                                     highLabel={question.rating.high}
                                     disabled={disabled}
+                                    note={max !== undefined && !radio ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined}
                                 />
                             )
                         : question.many

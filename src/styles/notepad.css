@@ -223,7 +223,7 @@
 }
 
 /* (The Notes band, after the column rule above: it goes past the x column.) */
-.notepad-note > .notepad-note-notes{
+.notepad-note > .optional-field[data-part="note"]{
 
     max-width: none;
     margin-inline: calc(-1 * var(--card-padding));

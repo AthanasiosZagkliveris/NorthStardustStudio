@@ -2295,6 +2295,122 @@ function measureTileListClear() {
     return found;
 }
 
+/** NOTHING IN A TILE MEETS ITS "+" (owner, 2026-12-09, items 12 and 22: "Tiles should be able to carry 4 listed items", "Check the in-tile blocks. The +
+ *  button intersects with them"; AI 9 s9, a tile's list and picture keep above or beside the "+"): in the topmost layer (or the page), no listed item's words,
+ *  colour or image block, typeface or symbol of a tile overlaps the tile's "+" box. */
+function measureTilePlusClear() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    const scope = layer ?? document;
+    const found = [];
+    for (const slot of scope.querySelectorAll(".section-tile-slot")) {
+        if (!shown(slot) || (!layer && slot.closest(".section-tile-dialog, .floating-card-item"))) continue;
+        const plus = slot.querySelector(":scope > .section-tile-plus, :scope > .plus-box, .section-tile-plus");
+        if (!plus || !shown(plus)) continue;
+        const box = plus.getBoundingClientRect();
+        const rects = [];
+        for (const line of slot.querySelectorAll(".section-tile-list > li:not([data-symbol-off])")) {
+            if (!shown(line)) continue;
+            const list = line.closest(".section-tile-list");
+            const clip = list.getBoundingClientRect();
+            // (A line's words are seen only inside its own box, before its padding: text cut by its ellipsis runs on past it in a Range's rects, unseen.)
+            const own = line.getBoundingClientRect();
+            const end = own.right - (parseFloat(getComputedStyle(line).paddingRight) || 0);
+            const range = document.createRange();
+            range.selectNodeContents(line);
+            for (const rect of range.getClientRects()) {
+                const left = Math.max(rect.left, own.left), right = Math.min(rect.right, end);
+                const top = Math.max(rect.top, clip.top), bottom = Math.min(rect.bottom, clip.bottom);
+                if (right - left > 0 && bottom - top > 1) rects.push({ left, right, top, bottom, what: (line.textContent ?? "").trim().slice(0, 24) });
+            }
+        }
+        for (const block of slot.querySelectorAll(".brand-mosaic > *, .brand-specimens > *, .brand-tile-icon")) {
+            if (shown(block)) { const r = block.getBoundingClientRect(); rects.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, what: "a block" }); }
+        }
+        const hit = rects.find(rect => rect.right > box.left + 1 && rect.left < box.right - 1 && rect.bottom > box.top + 1 && rect.top < box.bottom - 1);
+        if (hit) {
+            found.push({ rule: "nothing in a tile meets its +", detail: (slot.querySelector(".section-tile-title")?.textContent ?? "a tile").trim().slice(0, 40) + ": " + Math.round(Math.min(hit.right, box.right) - Math.max(hit.left, box.left)) + " x " + Math.round(Math.min(hit.bottom, box.bottom) - Math.max(hit.top, box.top)) + "px over the + (" + hit.what + ")" });
+        }
+    }
+    return found;
+}
+
+/** A PHONE'S EXPENSE x INSIDE ITS CARD (owner, 2026-12-09, item 26: "+ and x in one column matching the other x buttons"; AI 9 s11, "A delete x of a block
+ *  stands at its top right corner, 12px from both edges"): in a channel card's Expenses, each expense's x stands inside its card, 12px from its top and right,
+ *  and the Expenses' "+" stands in the same column. */
+function measureExpenseXInside() {
+    const found = [];
+    const rule = "an expense's x stands inside its card, the + in its column";
+    for (const section of document.querySelectorAll(".business-subchannel-card .business-channel-expenses .business-channel-resources")) {
+        if (!section.getClientRects().length) continue;
+        const plus = section.querySelector(":scope > .business-channel-resources-head button");
+        for (const row of section.querySelectorAll(":scope > .business-channel-resource-row")) {
+            const card = row.querySelector(":scope > .business-channel-resource")?.getBoundingClientRect();
+            const x = row.querySelector(":scope > .business-channel-resource-x")?.getBoundingClientRect();
+            if (!card || !x) continue;
+            if (Math.abs(card.right - x.right - 12) > 1.5 || Math.abs(x.top - card.top - 12) > 1.5) {
+                found.push({ rule, detail: "x " + Math.round(card.right - x.right) + "px from the card's right, " + Math.round(x.top - card.top) + "px from its top" });
+            }
+            const box = plus?.getBoundingClientRect();
+            if (box && Math.abs(box.right - x.right) > 1.5) {
+                found.push({ rule, detail: "the + ends " + Math.round(box.right - x.right) + "px off the x's column" });
+            }
+        }
+    }
+    return found;
+}
+
+/** A JOURNEY STAGE'S LISTS ON A PHONE (owner, 2026-12-09, item 27: "Place the costs next to the labels. Place them as listed items. Fix the alignment"): in a
+ *  stage's table, every action's words start at one left edge and every number at another; each expense's cost stands on its name's line, beside it. */
+function measureStageListAligned() {
+    const found = [];
+    const rule = "a journey stage's actions share one left edge, each cost beside its name";
+    for (const list of document.querySelectorAll("table[data-record] td[data-col=\"actions\"] .channel-resource-numbered")) {
+        if (!list.getClientRects().length) continue;
+        const words = [...list.querySelectorAll(":scope > li .stage-record-words")].filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect().left);
+        if (words.length > 1 && Math.max(...words) - Math.min(...words) > 1) {
+            found.push({ rule, detail: "action words start at " + words.map(Math.round).join(", ") });
+        }
+    }
+    for (const cost of document.querySelectorAll(".stage-record-expenses .stage-record-expense-cost")) {
+        const name = cost.previousElementSibling;
+        if (!name || !cost.getClientRects().length) continue;
+        const a = name.getClientRects(), b = cost.getClientRects()[0];
+        const last = a[a.length - 1];
+        if (last && b.top > last.top + last.height / 2 && b.left < last.right) {
+            found.push({ rule, detail: (name.textContent ?? "").trim().slice(0, 30) + ": its cost stands under it" });
+        }
+    }
+    return found;
+}
+
+/** A CARD'S CELLS AND PLAIN VALUES START AT ONE LEFT EDGE (owner, 2026-12-09, item 30, the phone's Resources card: "Make sure all the fields are properly
+ *  aligned (label, cells, texts, controls)"; AI 9 s11, "A card's cells start at one left edge"): in the topmost floating card, every side-label field's cell or
+ *  plain value (a one-option record such as a Group) starts where the others do. */
+function measureCardCellsOneEdge() {
+    const body = [...document.querySelectorAll(".floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!body) return [];
+    const lefts = [];
+    for (const field of body.querySelectorAll(".business-foundation-field:not(.optional-field)")) {
+        // (A price's From and To are laid by their own rule, side by side where the card holds both: owner, 2026-11-18, demand.css "A range, From and To".)
+        if (!field.getClientRects().length || field.closest(".business-capability-cost-row, .optional-field-body, .business-channel-resources, .business-demand-range")) continue;
+        const label = field.querySelector(":scope > .field-label, :scope > .business-foundation-label-info");
+        const cell = field.querySelector(":scope > :is(.date-cell, .option-picker, input.interview-input, .business-capability-performers, .business-capability-static-value)");
+        if (!label || !cell || !cell.getClientRects().length) continue;
+        const l = label.getBoundingClientRect(), c = cell.getBoundingClientRect();
+        if (c.top >= l.bottom - 1) continue;
+        // (A pair on one row -- a price's From and To -- is one row of two fields, each label beside its own cell: the edge is the stacked rows'.)
+        const row = [...field.parentElement.children].filter(other => other !== field && other.matches(".business-foundation-field") && other.getClientRects().length);
+        if (row.some(other => { const o = other.getBoundingClientRect(); const f = field.getBoundingClientRect(); return o.top < f.bottom - 1 && o.bottom > f.top + 1; })) continue;
+        lefts.push({ name: (label.textContent ?? "").trim().slice(0, 24), left: c.left });
+    }
+    if (lefts.length < 2) return [];
+    const count = new Map();
+    lefts.forEach(entry => count.set(Math.round(entry.left), (count.get(Math.round(entry.left)) ?? 0) + 1));
+    const edge = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    return lefts.filter(entry => Math.abs(entry.left - edge) > 1).map(entry => ({ rule: "a card's cells and plain values start at one left edge", detail: entry.name + " starts at " + Math.round(entry.left) + ", the others at " + edge }));
+}
+
 /**
  * THE TILE HAS ONE OWNER (owner, 2026-12-05: "each kind owned by one component"): every tile in a layer is drawn by `Tile` (its slot is `data-part="tile"`), its
  * add tile by `AddButton` (`data-part="add-tile"`). A `.section-tile`, or anything else drawn in the tile's look (square, its corner, edge and shadow, read from a
@@ -2566,7 +2682,7 @@ function measureStrategyHeads() {
     return out;
 }
 
-export { measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons };
+export { measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

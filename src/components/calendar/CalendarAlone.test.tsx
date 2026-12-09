@@ -73,7 +73,8 @@ describe("the Calendar opened from the Menu, on the page it is pressed on", () =
         expect(NotepadService.view().open).toBe(false);
         // (The Notes' own card, its name on top (owner, 2026-12-07 11:26 UTC+2: "Use existed components (Notes)", "Place a name field on the top of the card").)
         expect(document.querySelector(".org-calendar-day-note .notepad-note .card-name-input")).toBeTruthy();
-        expect(document.querySelector(".org-calendar-day-note .notepad-note-text")).toBeTruthy();
+        // (Its Notes are the cards' own optional Notes, a tick and its box (owner, 2026-12-09, item 3).)
+        expect(document.querySelector('.org-calendar-day-note .notepad-note .optional-field[data-part="note"]')).toBeTruthy();
         fireEvent.click(days[1]);
         expect(NotepadService.notes().some(note => note.id === made.id)).toBe(false);
     });

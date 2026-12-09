@@ -361,34 +361,25 @@ export default function Landing() {
 
         <div className="organization-list">
 
-            {organizations.map((organization, index) => (
+            {organizations.map((organization) => {
+
+                // (AN EXAMPLE LOOKS LIKE ONE (owner, 2026-12-09, item 17: "The Examples: Should not be in editable cells (name or delete them). Should not have
+                // numbering order. After their name should have an example indication. Their style should be different to look like they are examples"):
+                // its name is plain text, with no number and no x, "Example" after it; only the founder's own Organisations are numbered.)
+                const example = EDITION === "foundation" && isExampleOrganization(organization.id, organization.name);
+                const number = organizations.filter(other => !(EDITION === "foundation" && isExampleOrganization(other.id, other.name))).indexOf(organization) + 1;
+
+                return (
 
                 <div
                     key={organization.id}
                     className={
                         "organization-row" +
+                        (example ? " organization-row-example" : "") +
                         (selectedId === organization.id ? " organization-row-selected" : "")
                     }
                 >
 
-                    {/*
-                        role/tabIndex/onKeyDown mirror SystemItem and
-                        CapabilityList: selecting an Organization was
-                        mouse-only, so a keyboard user could reach this
-                        row's name field and Remove button but had no
-                        way to actually switch which Organization is
-                        selected.
-
-                        The `target === currentTarget` guard is what
-                        those two don't need: this row CONTAINS a text
-                        input, and keydown bubbles. Without the guard,
-                        typing a space into an Organization's name
-                        would both select the row and -- because of
-                        preventDefault below -- swallow the space, so
-                        names could never contain one. Restricting the
-                        handler to keys pressed on the row ITSELF keeps
-                        the field behaving normally.
-                    */}
                     <PressRow
                         className="organization-row-main"
                         ownKeysOnly
@@ -397,25 +388,36 @@ export default function Landing() {
 
                         <h1 className="organization-name">
 
-                            <span className="organization-number">
-                                {index + 1}.
-                            </span>
+                            {example
+                                ? (
+                                    <>
+                                        <span className="organization-name-text">{organization.name}</span>
+                                        <span className="business-foundation-tick-note organization-example-mark">Example</span>
+                                    </>
+                                )
+                                : (
+                                    <>
+                                        <span className="organization-number">
+                                            {number}.
+                                        </span>
 
-                            <TextBox
-                                className="organization-name-input"
-                                aria-label={`Organisation ${index + 1} name`}
-                                placeholder="Organisation name"
-                                value={organization.name}
-                                onChange={(event) =>
-                                    renameOrganization(organization.id, event.target.value)
-                                }
-                            />
+                                        <TextBox
+                                            className="organization-name-input"
+                                            aria-label={`Organisation ${number} name`}
+                                            placeholder="Organisation name"
+                                            value={organization.name}
+                                            onChange={(event) =>
+                                                renameOrganization(organization.id, event.target.value)
+                                            }
+                                        />
+                                    </>
+                                )}
 
                         </h1>
 
                         {/* (THE X INSIDE THE CELL (owner, 2026-11-23 16:19 UTC+2: "Instead of having the x (delete) buttons out next to the organisation's cells, place
                             them in, and use the proper x button"): the in-cell x, frameless, at the cell's right end, as a Journey subchannel's line has it.) */}
-                        {!(EDITION === "foundation" && isExampleOrganization(organization.id, organization.name)) && (
+                        {!example && (
                             <CellRemoveButton
                                 className="organization-cell-remove"
                                 aria-label={`Remove ${organization.name || "organization"}`}
@@ -434,7 +436,9 @@ export default function Landing() {
 
                 </div>
 
-            ))}
+                );
+
+            })}
 
         </div>
 

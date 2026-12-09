@@ -15,7 +15,7 @@ import TickField from "./TickField";
  * row, light (1) to dark (4): how many Profiles chose it (the Competitor's K8). `foot`: what closes the group, across both columns (the Competitor's K6 Other: its
  * tick, then its numbered list in the words' column, each named line's rounds beside it in the rounds' column).
  */
-export default function RatingScaleGroup({ label, name, rows, values, onChange, lowLabel, highLabel, selectable = false, selected = [], onSelect, disabled, className, foot }: {
+export default function RatingScaleGroup({ label, name, rows, values, onChange, lowLabel, highLabel, selectable = false, selected = [], onSelect, disabled, className, foot, note }: {
     /** What the group rates, for a screen reader. */
     label: string;
     /** The group's name: each row's rounds are named from it and the row's id. */
@@ -38,9 +38,13 @@ export default function RatingScaleGroup({ label, name, rows, values, onChange, 
     className?: string;
     /** What closes the group, under its rows, across its columns. */
     foot?: ReactNode;
+    /** A note on the numbers' row, in the words' column: a limit ("3 max"; owner, 2026-12-09, item 25: "Place the max above the list, at the same row with
+     *  the numbers of the rating bullets"). */
+    note?: ReactNode;
 }) {
     return (
         <div className={"rating-scale-group" + (className ? " " + className : "")} role="group" aria-label={label}>
+            {note && <span className="rating-scale-group-note">{note}</span>}
             <RatingScaleEnds low={lowLabel} high={highLabel} />
             {rows.map(row => {
                 const words = row.name ?? (typeof row.label === "string" ? row.label : row.id);

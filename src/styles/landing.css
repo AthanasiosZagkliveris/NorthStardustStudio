@@ -538,3 +538,43 @@
 
     }
 }
+
+@layer app {
+
+    /* AN EXAMPLE'S ROW (owner, 2026-12-09, item 17: "Should not be in editable cells ... Should not have numbering order. After their name should have an example
+       indication. Their style should be different to look like they are examples"; Interface 12 s7): its name plain text where a number would start, muted, as
+       what is shown and not yet one's own (the faded suggestion's ink, AI 9 s9); "Example" after it in the small italic note a limit uses ("3 max"). */
+    .organization-name-text {
+
+        flex: 0 1 auto;
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        padding: 4px 0;
+
+    }
+
+    .organization-row-example .organization-name-text {
+
+        color: var(--text-muted);
+
+    }
+
+    .organization-example-mark {
+
+        flex: none;
+        align-self: center;
+
+        margin-left: var(--gap-8);
+
+        font-weight: 400;
+        letter-spacing: normal;
+
+        color: var(--text-muted);
+
+    }
+
+}

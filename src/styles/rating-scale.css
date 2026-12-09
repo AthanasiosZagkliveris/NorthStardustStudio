@@ -59,6 +59,15 @@
 
 }
 
+/* A limit on the numbers' row, in the words' column ("3 max"; owner, 2026-12-09, item 25: "Place the max above the list, at the same row with the numbers of
+   the rating bullets"): it stands over the ticks it limits, left, as the numbers stand over the rounds. */
+.rating-scale-group > .rating-scale-group-note {
+
+    grid-column: 1;
+    justify-self: start;
+
+}
+
 /* In a group a rating fills its column, so its rounds spread under the group's end words. */
 
 

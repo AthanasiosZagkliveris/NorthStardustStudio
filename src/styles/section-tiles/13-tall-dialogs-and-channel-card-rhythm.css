@@ -788,6 +788,52 @@ label:has(> input[type="checkbox"]) > :not(input) {
     }
 }
 
+/* A PHONE'S EXPENSE x INSIDE ITS CARD, THE "+" IN ITS COLUMN (owner, 2026-12-09, item 26, the phone's Direct Payment: the Expense's x stood outside its card, in the
+   card's x column; "+ and x in one column matching the other x buttons"; AI 9 s11, "A delete x of a block stands at its top right corner, 12px from both
+   edges"): upright on a phone the x stands in the expense's card, 12px from its top and right edges, and the Expenses' "+" ends at the same edge, over it.
+   Wider screens keep the x column. Layout check "expense-x-inside". */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .business-subchannel-card .business-channel-expenses .business-channel-resource-row {
+
+            position: relative;
+
+        }
+
+        .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource {
+
+            margin-right: calc(var(--card-x-column, 44px));
+
+        }
+
+        .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource > .business-channel-resource-head {
+
+            padding-right: calc(var(--size-box-button) + var(--space-cell));
+
+        }
+
+        .business-subchannel-card .business-channel-expenses .business-channel-resource-row > .business-channel-resource-x {
+
+            position: absolute;
+            top: var(--space-cell);
+            right: calc(var(--card-x-column, 44px) + var(--space-cell));
+
+            margin: 0;
+
+        }
+
+        .business-subchannel-card .business-channel-expenses .business-channel-resources > .business-channel-resources-head {
+
+            padding-right: calc(var(--card-x-column, 44px) + 2 * var(--space-cell));
+
+        }
+
+    }
+
+}
+
 /* COST OF EACH OFFERING'S CARD: ITS GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; AI 9 s4, round 16: "Fields under a layer's title band
    stand 12px under it"; "One margin: 12px"): the figure tiles stand 12px under the title band, and a card with no x (nothing to remove: its figures are
    gathered) keeps the card's 12px on the right like every card's, as a founder's card with no x does above. Layout check "card-figures-gaps". */
