@@ -8,7 +8,8 @@ const date = (p) => git('log -1 --format=%cs -- "' + p + '"') || new Date().toIS
 
 // [path, kind, what it is, addHeader]
 const STANDARD = [
-  ["docs/standard.md", "rules", "The standard of the documents: where a document goes, how it is numbered, the head every document has, the kinds, how a document is written, and how to add one.", true]
+  ["docs/standard.md", "rules", "The standard of the documents: where a document goes, how it is numbered, the head every document has, the kinds, how a document is written, and how to add one.", true],
+  ["docs/design/README.md", "index", "The design system: for each kind of design fact (tokens, text sizes, part sizes, components, layout, reactions, checks, history), the one document that owns it.", false]
 ];
 const APP = [
   ["docs/app/01-contents.md", "contents", "The contents of the app: how it is entered, the Systems and pages, where the figures and dates come from, where things are in the code.", true],
@@ -206,6 +207,7 @@ const ARCHIVE = [
   ["docs/archive/log/log-archive-2026-11-11-to-17.md", "docs/archive/log/log-archive-2026-11-11-to-17.md", "archive", "Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-11 to 2026-11-17."],
   ["docs/archive/log/log-archive-2026-11-18-to-21.md", "docs/archive/log/log-archive-2026-11-18-to-21.md", "archive", "Older rows of the log (Records 1): section 4.1 from 2026-11-18 to 2026-11-21."],
   ["docs/archive/log/log-archive-2026-11-22-to-28.md", "docs/archive/log/log-archive-2026-11-22-to-28.md", "archive", "Older rows of the log (Records 1): section 4.1 from 2026-11-22 to 2026-11-28."],
+  ["docs/ai/09-layout-rules.md", "docs/archive/log/layout-rules-history.md", "archive", "The history of the layout rules (AI 9): the words a later decision replaced and the old citation map, moved out on 2026-12-09 so AI 9 holds the rules in force only."],
   ["docs/archive/proposals/card-links.md", "docs/archive/proposals/card-links.md", "archive", "Proposal: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources could link to each activity group (formerly Questions 14; not built)."],
   ["docs/archive/proposals/cost-section-proposal.md", "docs/archive/proposals/cost-section-proposal.md", "archive", "Proposal: what the Cost section should record (the page was built afterwards)."],
   ["docs/archive/proposals/competitor-and-value-proposition-2026-11-03.md", "docs/archive/proposals/competitor-and-value-proposition-2026-11-03.md", "archive", "The Competitor card and the Value Proposition tile as proposed on 2026-11-03; what is built is Questions 14 and 15."],
