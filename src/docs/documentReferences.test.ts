@@ -34,7 +34,8 @@ const KNOWN_STALE: Record<string, { properties: string[]; classes: string[]; fil
 const codePaths = Object.keys(import.meta.glob("../**/*.{css,ts,tsx,json}"));
 const otherPaths = [
     ...Object.keys(import.meta.glob("../../tools/scripts/**/*.{mjs,ts,js,json}")),
-    ...Object.keys(import.meta.glob("../../docs/**/*.md"))
+    ...Object.keys(import.meta.glob("../../docs/**/*.md")),
+    ...Object.keys(import.meta.glob("../**/*.md"))
 ];
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 

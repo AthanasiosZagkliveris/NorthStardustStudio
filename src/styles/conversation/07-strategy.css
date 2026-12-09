@@ -93,6 +93,14 @@
 
 }
 
+/* (A CARD'S NUMBER ON ITS TITLE BAND in the strong text colour, as the name the app writes beside it (AI 9 s8, "A card's title"): the muted ink stood at
+   4.0:1 on the band's 24% tint (owner, 2026-12-09, round 3, "The text colour need a review"; WCAG 2.2 1.4.3; walk row "text-contrast").) */
+[data-part~="card-title"] > .strategy-box-number{
+
+    color:var(--text-strong);
+
+}
+
 .strategy-name-input{
 
     flex:1 1 auto;

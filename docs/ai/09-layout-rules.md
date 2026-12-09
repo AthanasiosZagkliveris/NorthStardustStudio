@@ -14,6 +14,7 @@ Where the rules need a decision the code could not give, section 20 lists it. Wh
 
 **The rules in force, at a glance** (written from this document by `npm run docs:in-force`; each line opens a rule of the section below, where it is given whole).
 
+- [2. Tokens](#2-tokens): Text holds its contrast where it is drawn.
 - [3. Anatomy](#3-anatomy): A folded card is one fixed height; A folded card's head is the open card's head; A group that folds inside a card; Head to body: 12px; Head buttons; A grip and no fold arrow; One vertical rhythm; The rhythm table; Gaps are 12px (the common one) or 6px (vertically connected: a label and its cell, a name over its page over its text); Vertical fields; A frozen field's hint; Its room; Its title band; Its x.
 - [4. Sizes: the closed set](#4-sizes-the-closed-set): Chapter card; Master tile; Dialog; Dialog tile; One single-line control height: 45px; Square; Text boxes; A title band stands apart from the first field band; A card's figure tiles keep the card's gaps; A floating card is as long as its content; A number cell in a card is 44px high; A label over its text box is 6px from it by its letters; No dividing line runs through words; A named tab's arrows under its outer dots; The Organisation's middle line reaches the line over its Notes; A column's divider keeps one weight to the card's end; A nested Strategy card's first field 12px under its band with its rail beside it; Four listed items, beside the "+"; A Resources tile is its nine symbols, a new card or not; A tile's blocks never meet its "+"; A note's Notes are the cards' Notes; A rated list's limit on the numbers' row; A phone's expense x inside its card; A journey stage's lists on a phone; A card's cells and plain values start at one left edge; A Competitor's From and To; An example Organisation looks like one.
 - [5. Alignment](#5-alignment): Text beside a control; A tick box; An "i".
@@ -133,6 +134,8 @@ below are these, made measurable.
 | `--name-number-columns` | `minmax(0,1fr) min(var(--control-s),40%) 32px` | the Name / Number list |
 
 The numbers in this table are read from the stylesheets and kept equal to them (`npm run docs:values:check`); a row says what the code has, never what an older round said.
+
+- **Text holds its contrast where it is drawn** (owner, 2026-12-09, round 3: "Generally, The text colour need a review across all the app"; WCAG 2.2 1.4.3): the token pairs are measured in `src/styles/tokens/contrast-report.md`, and the walk measures every line of words on every page and layer over the ground it is drawn on (the tints composed), 4.5:1 or 3:1 for large words. Where a tint took a pair below it: a card's number on its title band takes the strong text colour, as the name beside it; a link on a title band takes `--text-primary-ink` (the `--link-ink` hook); in sepia the muted words and a neutral label on a title or field band take `--text-secondary`; an "i" or a label in a card's hue on a title band or a tinted band takes the deeper text ink of that hue (`--theme-text-ink-deep`); a colour box's words are black or white, whichever reads more (never #1c1c1c, which with white left a mid colour such as #c8553d under 4.5:1). Checks `text-contrast`, `text-contrast-page` (`CHECK_THEME=dark` or `sepia` walks a reading mode).
 
 ---
 

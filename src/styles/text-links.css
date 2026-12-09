@@ -136,3 +136,36 @@
     margin-bottom: 0;
     vertical-align: baseline;
 }
+
+/* A LINK ON A TITLE BAND (owner, 2026-12-09, round 3: "The text colour need a review across all the app"; WCAG 2.2 1.4.3): the band's 24% tint took the
+   link's blue to 3.99:1 (the Inventory's legend), so a link on a dialog's or a card's title band takes the deeper link ink (6.3:1 there). Walk row
+   "text-contrast". */
+:is([data-part~="dialog-title"], [data-part~="card-title"]) {
+    --link-ink: var(--text-primary-ink);
+}
+
+/* MUTED WORDS ON A TINTED BAND IN SEPIA (owner, 2026-12-09, round 3, "The text colour need a review across all the app"; WCAG 2.2 1.4.3): the sepia muted
+   ink stood at 4.07 to 4.23:1 on a title band's or a field band's tint (a dialog's "Active 3", the Strategic Period's dates), so on those bands the muted
+   words take the secondary ink, as light and dark already hold 4.5:1 there. Walk row "text-contrast" (CHECK_THEME=sepia). */
+:root[data-theme="sepia"] :is([data-part~="dialog-title"], [data-part~="card-title"], [data-part~="field-band"]) {
+    --text-muted: var(--text-secondary);
+}
+
+/* (And a label there in the neutral ink: --label-color is the muted ink where it was declared (the root, a completed card), so the band names it again;
+   a label in a card's own hue keeps its ink.) */
+:root[data-theme="sepia"] [data-part~="field-band"]:not(:is(.business-foundation-input, .strategy-theme-box, .roadmap-theme-box) [data-part~="field-band"]),
+:root[data-theme="sepia"] :is(.business-capability-completed, .business-capability-activity-completed, .section-tile-dialog-completed, .card-boxes-completed) [data-part~="field-band"] {
+    --label-color: var(--text-secondary);
+}
+
+/* AN "i" OR A LABEL IN A CARD'S HUE ON A TINTED BAND (owner, 2026-12-09, round 3, "The text colour need a review across all the app"; WCAG 2.2 1.4.3): the
+   hue's text ink holds 4.5:1 on the card grounds (src/styles/tokens/contrast-report.md), but a title band's tint took it to 4.43:1 (the "i" of a Business
+   dialog's section head on a phone) and the founder's tinted band, purple, took the Legal Entity's teal label to 4.16:1 ("Roles"). On those bands they take
+   the deeper text ink of the same hue (5.2 and 4.99:1). Walk row "text-contrast". */
+:is(.answer-columns, .section-tile-overlay).business-capability :is([data-part~="dialog-title"], [data-part~="card-title"], [data-part~="field-band"]) .info-note > .info-note-button {
+    --info-ink: hsl(var(--strategy-theme-hue, 0) var(--theme-text-ink-deep));
+}
+
+.legal-entity-card .founder-band-tint {
+    --label-color: hsl(var(--legal-label-hue, 172) var(--theme-text-ink-deep));
+}

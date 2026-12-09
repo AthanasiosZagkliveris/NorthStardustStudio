@@ -10,7 +10,7 @@
     its measure names is itself a finding. Before 2026-12-03 the same layers were opened by five walks (phone-rhythm.mjs, wide-passes.mjs, checkPhoneLayers,
     checkDialogTouchScroll, checkPhonePages), each on six pages and running its own rules only.
 
-    Run alone, with the dev server up:  node tools/scripts/layout-check/walk.mjs   (CHECK_EXAMPLES=lumen, CHECK_SIZES=phone,sideways, CHECK_PAGES=Financials)
+    Run alone, with the dev server up:  node tools/scripts/layout-check/walk.mjs   (CHECK_EXAMPLES=lumen, CHECK_SIZES=phone,sideways, CHECK_PAGES=Financials, CHECK_THEME=dark)
     run.mjs runs it with the first example.
 */
 
@@ -73,6 +73,8 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
         const newContext = async () => {
             const made = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.touch ? { isMobile: true, hasTouch: true } : {}) });
             await made.addInitScript(agreed);
+            // (CHECK_THEME=dark or sepia walks the pages in that reading mode, as ThemeService keeps it.)
+            if (process.env.CHECK_THEME) await made.addInitScript(theme => { try { localStorage.setItem("northstardust-theme", theme); } catch { /* none */ } }, process.env.CHECK_THEME);
             // (A fault put in on purpose (prove.mjs): a style sheet, last in the page, and a script that keeps changing what the app draws, on every page the
             // walk opens. A string is a style sheet alone.)
             if (inject) {
