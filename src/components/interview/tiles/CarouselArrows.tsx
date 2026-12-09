@@ -397,9 +397,9 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     const named = step.what === "section" && room >= namedWidth;
 
     // (THE ARROWS IN THE RAIL (owner, 2026-12-09: "place the carousel rail arrows in the rail, as they are in the Theme card"): where a dialog's tab stands beside it
-    // (not on a phone, not a tablet held upright, whose rails are in the band), its previous arrow stands at the tab's top and its next at its foot, as a card's tag
+    // (not where the rails stand in the footer's band: a phone, upright or sideways, and a touch screen), its previous arrow stands at the tab's top and its next at its foot, as a card's tag
     // has them (CardNav); the dots no longer make room for an arrow beside the layer. AI 9, "Carousel arrows".)
-    const armsInRail = !!at?.tab && !!step.go && !!step.items && step.items.length > 1 && !isPhone() && !(railsInBand() && window.innerWidth > 600 && window.matchMedia?.("(orientation: portrait)").matches === true);
+    const armsInRail = !!at?.tab && !!step.go && !!step.items && step.items.length > 1 && !isPhone() && !railsInBand();
     // (The one placement of every rail: useRailSlot, shared with the page's rails.)
     const slot = useRailSlot(railRef, () => at ? { left: at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH, right: (at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH) + CAROUSEL_ARROW_WIDTH, top: at.top - 22, bottom: at.top + 22 } : null, !!at?.tab && !covered && !isPhone() && !armsInRail);
     railSlot.current = slot;
