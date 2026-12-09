@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**134 rows: 106 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 13 have neither yet.**
+**134 rows: 105 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 14 have neither yet.**
 
 ## Checked
 
@@ -47,7 +47,6 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A tile under the pointer |  | probe: the hover reactions ("a page tile grows") |
 | s4 | Spacing between list lines |  | probe: "a tile's list items are one line each ... and inside the list" |
 | s4 | A card's length (floating cards and dialogs) | `card-foot-12` | probe: "a card ends 12px above the footer at the lowest", "a card's body does not scroll on its own" |
-| s4 | A floating card beside its dialog | `float-level` |  |
 | s4 | Larger symbols where a tile has the room | `resource-symbols` |  |
 | s4 | One rule for a screen's tiles | `one-tile-rule`, `one-tile-rule-layer` |  |
 | s4 | A dialog's titles that do not fit |  | probe: "a section tile's title is inside its square" |
@@ -142,6 +141,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | AI 9 | Rule |
 |---|---|
 | s4 | Square |
+| s4 | A floating card beside its dialog |
 | s4 | The cell-size round (2026-12-09) |
 | s4 | The Strategy cards (2026-12-09) |
 | s4 | 1. Page |

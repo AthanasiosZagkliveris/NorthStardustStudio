@@ -65,10 +65,10 @@ describe("the Legal Entity expense card", () => {
         expect(date.compareDocumentPosition(cost) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
-    it("draws the Frequency as wide as its longest option, as the cost row's Frequency is", () => {
+    it("draws the Frequency filling its place beside the Cost, as the cost row's Frequency in the other floated cards (owner, 2026-12-09)", () => {
         open([{ id: "e", name: "Filing fee" }]);
         const frequency = screen.getByRole("button", { name: /^Expense 1 frequency/ });
-        expect(frequency.closest(".option-picker")?.getAttribute("data-size")).toBe("hug");
+        expect(frequency.closest(".option-picker")?.getAttribute("data-size")).toBe("full");
     });
 
     it("types the Date into the expense", () => {

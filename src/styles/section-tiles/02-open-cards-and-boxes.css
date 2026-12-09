@@ -639,6 +639,43 @@
 
 }
 
+/* (A DIALOG'S TITLE IN CAPITALS, AS ITS TILE'S (owner, 2026-12-09 11:13 UTC+2, the Current Situation dialog: "The titles on the Tiles should be in capital"; AI 9
+   s4, "Text sizes by screen group", the dialog title's case): a dialog is its tile opened, so its title is the tile's, in capitals with the capitals' 0.05em, on
+   every screen; the "i" stays as drawn. A floating card's title -- a name the founder typed -- stays as typed. The layout check, "every dialog title has one look".) */
+/* (The 0.05em read at each part's own size -- inherited from the head, it was 0.05em of the head's 16px.) */
+.section-tile-dialog [data-part~="dialog-title"]:not(.capability-overview-bar),
+.section-tile-dialog [data-part~="dialog-title"]:not(.capability-overview-bar) :is(.field-group-title, .business-foundation-subhead, .field-group-title *) {
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.05em;
+
+}
+
+/* (A pair's heads -- Mission and Vision -- are its dialog's titles beside each other from a tablet up (in capitals, as above), and section bands on a phone,
+   upright or sideways, where they keep the section band's words.) */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    .section-tile-dialog .section-band-stacked[data-part~="dialog-title"],
+    .section-tile-dialog .section-band-stacked[data-part~="dialog-title"] :is(.field-group-title, .business-foundation-subhead, .field-group-title *) {
+
+        text-transform: none;
+
+        letter-spacing: normal;
+
+    }
+
+}
+
+/* (A label that stands in a title's band -- the Strategic Period's "Financial Plan:" -- keeps the one label look: AI 9 s6, "One label look, for every label".) */
+.section-tile-dialog [data-part~="dialog-title"]:not(.capability-overview-bar) :is(.info-note, .info-note *, [data-part~="label"], [data-part~="label"] *) {
+
+    text-transform: none;
+
+    letter-spacing: normal;
+
+}
+
 /* ==========================================================
    THE GREY OF THE FINISHED ONES (layout-rules 5a, "Completed activities"): the Completed tile, its dialog and the
    boxes and cards in it take the neutral grey of everything completed (--*-completed-*, colors.css), no category hue,

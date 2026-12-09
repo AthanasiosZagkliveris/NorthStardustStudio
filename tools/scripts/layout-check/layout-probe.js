@@ -3367,7 +3367,7 @@
         }
 
         // C2. EVERY LAYER'S TAB IS ONE GEOMETRY (layout rules section 10, "One rail for every layer"; owner, 2026-11-18 20:00 UTC+2: "All rails should have same width,
-        //     same side, in between dots, and top and bottom gap"; 20:13: "Floated cards - Rails, only with dots and tooltips"): a tab is the dots-only width or the named width (bullet-rail.css), its padding the one tab padding
+        //     same side, in between dots, and top and bottom gap"; 20:13: "Floated cards - Rails, only with dots and tooltips"): a tab is the dots-only width or, named, as wide as its own names lit (2026-12-09), its padding the one tab padding
         //     on every side, every row 16px, 18px between rows (the arrow's place aside), 12px under its layer's top.
         {
             const root = getComputedStyle(document.documentElement);
@@ -3378,8 +3378,20 @@
                 const box = rect(tab);
                 const style = getComputedStyle(tab);
                 const named = tab.classList.contains("carousel-rail-named");
-                if (Math.abs(box.width - widths[named ? 1 : 0]) > 0.6) {
-                    fail("every tab is the dots-only or the named width", tab, { width: box.width, wanted: widths[named ? 1 : 0], named });
+                // (A named tab hugs its own names (owner, 2026-12-09, "Each rail hugs its names"; "the tag's width should not effect from the hovering over text
+                //  with change"): as wide as the tab drawn with every name lit, so lighting a name or the pointer over one never changes it.)
+                let wanted = widths[0];
+                if (named) {
+                    const copy = tab.cloneNode(true);
+                    copy.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;width:max-content;max-width:none;max-height:none;";
+                    copy.querySelectorAll(".bullet-rail-item").forEach(item => item.classList.add("active"));
+                    (tab.parentElement ?? document.body).appendChild(copy);
+                    // (Its names' width and the 2px the tab keeps over it: CarouselArrows, measureNamedTab.)
+                    wanted = Math.ceil(copy.getBoundingClientRect().width) + 2;
+                    copy.remove();
+                }
+                if (Math.abs(box.width - wanted) > 1) {
+                    fail("every tab is the dots-only width or, named, hugs its own names lit", tab, { width: box.width, wanted, named });
                 }
                 const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]));
                 if (pads.some(value => Math.abs(value - padding) > 0.6)) {

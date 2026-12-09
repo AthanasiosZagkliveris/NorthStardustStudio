@@ -612,13 +612,11 @@ describe("a category with several groups opens on tiles", () => {
         render(<Harness initial={{ ...twoInEach(), offering: { ...base.offering, professionals: [createBusinessPartner("Ann"), createBusinessPartner("Bo")] } }} />);
         const tiles = () => [...topDialog().querySelectorAll<HTMLElement>(".card-tile-grid > .section-tile-slot > .section-tile")];
         const grid = () => topDialog().querySelector(".card-tile-grid") as HTMLElement;
-        // (Utilities has the one group: its tile first, then its two cards as tiles.)
+        // (Utilities has the one group: its two cards as tiles at once, with no group tile first (owner, 2026-12-09: "One group category should skip the
+        // intermediate step/tile.").)
         openCategory("Utilities");
-        expect(tiles()).toHaveLength(1);
-        descendSole();
         expect(tiles()).toHaveLength(2);
         expect(grid().style.getPropertyValue("--section-tile-size")).toBe("215px");
-        closeTile();
         closeTile();
         closeTile();
         openCategory("Documents & Rights");

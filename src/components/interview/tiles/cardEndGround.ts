@@ -183,6 +183,27 @@ export function paintCardEnd(card: HTMLElement): void {
     const layers = ["linear-gradient(to bottom, transparent " + from + "px, " + ground + " " + from + "px)"];
     const positions = ["0 0"];
     const sizes = ["auto"];
+    // (TWO COLUMNS THAT END LEVEL, EACH IN ITS OWN COLOUR (owner, 2026-12-09 11:06 UTC+2, Mission & Vision: "Fix this part"): the left column's Notes tinted, the
+    // right's clear, and the left's tint was painted the card's whole width under both, a strip under the right column's Notes. Each column's last band is
+    // carried on to the card's end under itself alone, the outer ones out to the card's sides; a clear one leaves the card's own ground.)
+    if (!alone) {
+        const level = bands.filter(band => Math.abs(band.getBoundingClientRect().bottom - lowest) <= 1).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        layers.length = 0;
+        positions.length = 0;
+        sizes.length = 0;
+        level.forEach((band, index) => {
+            const colour = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;
+            if (!isTinted(colour)) {
+                return;
+            }
+            const r = band.getBoundingClientRect();
+            const left = index === 0 ? 0 : Math.round((r.left - box.left - card.clientLeft) * 10) / 10;
+            const right = index === level.length - 1 ? card.clientWidth : Math.round((r.right - box.left - card.clientLeft) * 10) / 10;
+            layers.push("linear-gradient(" + colour + ", " + colour + ")");
+            positions.push(left + "px " + from + "px");
+            sizes.push((right - left) + "px calc(100% - " + from + "px)");
+        });
+    }
     for (const divider of dividers) {
         const colour = getComputedStyle(divider).borderLeftColor;
         layers.unshift("linear-gradient(" + colour + ", " + colour + ")");

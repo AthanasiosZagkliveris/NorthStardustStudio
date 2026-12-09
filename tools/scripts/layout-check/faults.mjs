@@ -159,7 +159,6 @@ export const FAULTS = [
     // ---- A laptop's layer. ----
     { rules: ["tint-steps"], size: "laptop", pages: IDENTITY, css: ".legal-entity-org-section { background-color: rgba(0, 0, 200, 0.3) !important; }" },
     { rules: ["float-top-band"], size: "laptop", pages: FINANCIALS, css: ".floating-card-item *, .floating-card-item { background-color: transparent !important; background-image: none !important; }" },
-    { rules: ["float-level"], size: "laptop", pages: FINANCIALS, js: force(".floating-card-body", { "min-height": "0px" }) + force(".floating-card-host[data-level]", { "padding-bottom": "200px" }) },
     { rules: ["roadmap-month-lines"], size: "laptop", pages: STRATEGY, css: ".roadmap-column-line:nth-child(2n) { border-left-color: rgb(255, 0, 0) !important; }" },
     { rules: ["completed-band-grey"], size: "laptop", pages: INFRASTRUCTURE, css: ".section-tile-dialog-completed .business-capability-column > .business-engagement-section-head:first-child { background-color: rgb(200, 0, 0) !important; }" },
     { rules: ["dates-day-first"], size: "laptop", pages: INFRASTRUCTURE, js: "document.querySelectorAll('.date-cell input').forEach(input => { if (document.activeElement !== input) input.value = '04/13/2026'; });" },

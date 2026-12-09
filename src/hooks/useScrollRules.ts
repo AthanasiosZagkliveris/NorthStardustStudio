@@ -65,11 +65,6 @@ export default function useScrollRules() {
             });
             document.querySelectorAll<HTMLElement>(RESERVE_SELECTOR).forEach(node => {
                 const isPage = node.matches("main.conversation-content");
-                // (A floating card beside a dialog ends level with it, its scroll ending there: FloatingCards.tsx, "The lower edges on one level".)
-                if (node.hasAttribute("data-level")) {
-                    node.removeAttribute("data-reserve");
-                    return;
-                }
                 // (A floating card stands in the layer that scrolls it: the layer is measured, the card carries the reserve.)
                 const scroller = node.matches(".floating-card-host") ? (node.parentElement ?? node) : node;
                 const total = isPage ? (document.scrollingElement?.scrollHeight ?? 0) : scroller.scrollHeight;

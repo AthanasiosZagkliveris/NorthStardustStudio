@@ -922,21 +922,40 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
-/* A legal expense card (owner, 2026-11-09): Date | Cost | Frequency in one row, each label over its cell (the other rows span the row); the Date
-   is the date cell's own width (--control-date), the Frequency as wide as its longest option, the Cost takes the rest. */
+/* A LEGAL EXPENSE CARD (owner, 2026-12-09 11:05 UTC+2: "Place the date field horizontal. Place the cost and Frequency under the Date, giving them the
+   proper space, like they are in other floating cards"; it replaces 2026-11-09's Date | Cost | Frequency row): the card's two columns, the label column
+   (--card-label-col) and the rest, as a resource card's cost row (AI 9 s11, "The cost row"). The Date is a side-label row, its label in the label column and
+   its cell, at its own width, at the column's edge; under it the Cost, its label over its cell, in the label column, and the Frequency, its label over its
+   list, from the column's edge to the content's right edge -- so the Date's cell and the Frequency start at one x. */
 .floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card {
 
-    grid-template-columns: var(--control-date) minmax(0, 1fr) auto;
+    grid-template-columns: var(--card-label-col) minmax(0, 1fr);
 
-    column-gap: var(--space-cell);
+    column-gap: var(--side-label-gap);
 
 }
 
-/* Its Responsible row on the same columns (owner, 2026-11-09: "the cells well aligned"): the tick and its words in the Date's column, the picker from
-   the Cost's left edge to the Frequency's right edge. */
+.floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide):first-child {
+
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+    column-gap: var(--side-label-gap);
+    align-items: center;
+
+}
+
+.floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide):first-child > :last-child {
+
+    justify-self: start;
+
+}
+
+/* Its Responsible row on the same columns (owner, 2026-11-09: "the cells well aligned"): the tick and its words in the label column, the picker from the
+   column's edge. */
 .floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .business-field-inline.business-field-inline {
 
-    --side-label-short: var(--control-date);
+    --side-label-short: var(--card-label-col);
 
 }
 

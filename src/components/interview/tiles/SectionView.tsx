@@ -300,7 +300,7 @@ export interface SubcategoryBox {
  * A CATEGORY WITH SEVERAL GROUPS (Utilities: Electricity, Internet, ...): inside its dialog a grid of tiles, one per group, each a page tile's size and
  * look (the same tile grid as a section's view); pressing one shows that group's cards in place of the grid (Back and Escape return to the grid first,
  * then close the dialog); a group with exactly one card opens it floating, one with none makes a blank one. The user's own group ("Other") is the Add
- * tile at the end. A category with one group shows its content directly.
+ * tile at the end. A category with one group (and no "Other" to add) shows that group's cards directly, with no group tile (owner, 2026-12-09).
  */
 export function SubcategoryBoxes({
     items,
@@ -353,20 +353,25 @@ export function SubcategoryBoxes({
         // (The rail follows the names of the groups while one is open.)
         open && items.length > 1 ? { items: items.filter(item => !item.blankUnnamed).map(item => ({ id: item.id, label: plainTitle(item.title) })), current: items.filter(item => !item.blankUnnamed).findIndex(item => item.id === open.id), go: (id: string) => setOpenId(id) } : null);
 
-    // (A category with one group has that group's tile too, empty or not: the arrows that bring the user here never make a card.)
+    // (A blank, unnamed group of the user's own is no tile; the one just made is open, so it is never in the grid.)
+    const shown = items.filter(item => !item.blankUnnamed);
 
-    if (open) {
+    // (A CATEGORY OF ONE GROUP SHOWS THAT GROUP'S CARDS AT ONCE (owner, 2026-12-09 11:14 UTC+2, Resources › Equipment, Devices & Tools alone: "One group category
+    // should skip the intermediate step/tile."; it replaces "a category with one group has that group's tile too"): the dialog opens on the group's cards, with
+    // no group tile to press first; Back goes back to the categories. Where the founder can add a group of their own ("Other"), the groups stay tiles.)
+    const sole = !open && !add && shown.length === 1 ? shown[0] : null;
+    const showing = open ?? sole;
+
+    if (showing) {
         // (A card opened inside a group goes through that group's cards alone: its arrows and rail never step out of the box the dialog shows.)
-        const inBox = open.holds;
+        const inBox = showing.holds;
         return (
             <OpenCardContext.Provider value={openCard && inBox ? (id, caption, remover, pointer, fresh, siblings) => openCard(id, caption, remover, pointer, fresh, siblings ?? inBox) : openCard}>
-                <InnerLevel>{open.content()}</InnerLevel>
+                <InnerLevel>{showing.content()}</InnerLevel>
             </OpenCardContext.Provider>
         );
     }
 
-    // (A blank, unnamed group of the user's own is no tile; the one just made is open, so it is never in the grid.)
-    const shown = items.filter(item => !item.blankUnnamed);
     const total = shown.length + (add ? 1 : 0);
 
     return (
