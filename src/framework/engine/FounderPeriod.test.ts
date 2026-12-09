@@ -186,6 +186,11 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
 
     2026-11-22, the SWOT by the ratings (owner, 21:23 UTC+2: "Fix the SWOT using the rating system"): a rated change's line stands in the Business Plan's
     Opportunities or Threats, in a quadrant the founder wrote too. Words only; no amount changed.
+
+    2026-12-09, the cell-size round (owner's item 19: "Then the list should not be separated from the Other"): Lumen's export digest (and the
+    weekly fixture's export words) written again when the Homeware Collection's two "Other" hold-ups were rewritten as short reasons ("Only one
+    weaver: two of the three looms run at a time."; "A new design waits until the long warp on the loom is woven off."), which drops the old
+    text's 2, 2.5 and 4 hours from the weekly fixture's numbers. No amount changed: the forecast and the plan are as they were.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

@@ -162,32 +162,77 @@
 }
 
 /* ---- PAYMENT PLAN ROWS (one distribution for the three plans) ----
-   The cells stand in the columns of the cost row above them: [the amount, to the Price's right edge] [the percent, a square like the instalments' box, and its % sign (which stands in the gap before the date): from the currency's left edge] [the date: its own width, to the content's right edge]; 12px between columns. An Instalments row begins with its order number in 18px, inside the Price's column. */
+   Every row stands on the content's right edge: [the amount: what is left] [the percent: XS, its % sign inside the cell, after the figure] [the date: the Date step];
+   12px between columns. An Instalments row begins with its order number in 18px. The plan's type row stands on the same right-hand columns: the Instalments'
+   number over the percents, the type's dropdown over the dates (owner, 2026-12-09: "Align the cells, The no of instalments cell with the % below, and the
+   instalment dropdown cell with the dates below"; AI 9 s4, the closed set: a percent or a count XS, a date the Date step; layout check "payment-plan-columns"). */
 .business-capability-plan-row {
 
-    --cost-x: calc(var(--card-side-label, var(--side-label-short)) + var(--side-label-gap));
-
-    grid-template-columns: calc(var(--cost-x) - var(--gap-12)) minmax(0, 1fr) var(--control-date);
+    grid-template-columns: minmax(0, 1fr) var(--control-xs) var(--control-date);
     gap: var(--gap-12);
 
 }
 
 .business-capability-plan-row-numbered {
 
-    grid-template-columns: 18px calc(var(--cost-x) - var(--gap-12) - 18px - var(--gap-12)) minmax(0, 1fr) var(--control-date);
+    grid-template-columns: 18px minmax(0, 1fr) var(--control-xs) var(--control-date);
 
 }
 
 .business-capability-plan-percent-cell {
 
+    position: relative;
+
     display: flex;
     align-items: center;
 
-    gap: var(--gap-4);
+}
+
+.business-capability-plan-percent-cell > .interview-input.interview-input {
+
+    width: 100%;
+
+    /* (The figure ends before its sign, which stands inside the cell: the 12px gap to the date holds no sign.) */
+    padding-right: calc(var(--gap-8) + 1em);
+
+    text-align: right;
+
+}
+
+.business-capability-plan-type {
+
+    display: grid;
+    grid-template-columns: var(--control-xs) var(--control-date);
+    justify-content: end;
+    column-gap: var(--gap-12);
+
+    /* (Past the field's left edge where the field is narrower than the two columns, as the payment rows under it.) */
+    width: calc(var(--control-xs) + var(--gap-12) + var(--control-date));
+    margin-left: calc(100% - var(--control-xs) - var(--gap-12) - var(--control-date));
+
+}
+
+.business-capability-plan-type > .option-picker {
+
+    grid-column: 2;
+
+    width: 100%;
+
+}
+
+/* (Without the Instalments' number the type's words decide its width ("Deposit & Balance" is wider than a date): it ends where the dates end.) */
+.business-capability-plan-type:not(:has(> .business-capability-plan-count)) {
+
+    grid-template-columns: minmax(0, 1fr) max-content;
 
 }
 
 .business-capability-plan-percent-sign {
+
+    position: absolute;
+    right: var(--gap-8);
+
+    pointer-events: none;
 
     font-size: var(--font-small);
 
@@ -325,9 +370,10 @@
 }
 
 
-/* (A PAYMENT PLAN'S ROWS ON AN UPRIGHT PHONE (owner, 2026-12-01 22:07 UTC+2, round 24: "Check the per project options alignment"): the amount, the percent with
-   its sign and the date on one row, in columns every row shares -- the amount 96px (74px after an instalment's number), the percent and its sign 56px, the date
-   the rest --, so a percent such as 33.3 reads whole and the date never covers it, whatever the card's label column.) */
+/* (A PAYMENT PLAN'S ROWS ON AN UPRIGHT PHONE (owner, 2026-12-01 22:07 UTC+2, round 24: "Check the per project options alignment"; 2026-12-09: "Review the
+   cells sizes. Here the % is hidden"): each cell keeps its step (AI 9 s4: the percent XS, the date the Date step), so a payment is two lines: the amount and
+   the percent, then the date under the amount; the plan's type one line: the dropdown over the dates, the Instalments' number over the percents (as a
+   note's date goes to its own row where the row is narrow, AI 9 s15). Layout check "payment-plan-columns".) */
 
 }
 @layer screen {
@@ -336,7 +382,65 @@
 
         .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage) {
 
-        grid-template-columns: 18px 74px 56px minmax(0, 1fr);
+        grid-template-columns: 18px minmax(0, 1fr) var(--control-xs);
+        row-gap: var(--space-label);
+
+    }
+
+        .business-capability-plan-row:not(.business-capability-plan-stage) > .date-cell {
+
+        grid-column: 1 / -1;
+        justify-self: start;
+
+        width: var(--control-date);
+        max-width: 100%;
+
+    }
+
+        .business-capability-plan-row.business-capability-plan-row-numbered:has(> .business-capability-plan-order) > .date-cell {
+
+        grid-column: 2 / -1;
+
+    }
+
+        .business-capability-plan-type,
+        .business-capability-plan-type:not(:has(> .business-capability-plan-count)) {
+
+        grid-template-columns: minmax(0, 1fr);
+        justify-content: stretch;
+
+        width: 100%;
+        margin-left: 0;
+
+    }
+
+        .business-capability-plan-type:has(> .business-capability-plan-count) {
+
+        grid-template-columns: 18px minmax(0, 1fr) var(--control-xs);
+
+    }
+
+        .business-capability-plan-type > .business-capability-plan-count {
+
+        grid-row: 1;
+        grid-column: 3;
+
+    }
+
+        .business-capability-plan-type > .option-picker {
+
+        grid-row: 1;
+        grid-column: 1;
+        justify-self: start;
+
+        width: var(--control-date);
+        max-width: 100%;
+
+    }
+
+        .business-capability-plan-type:has(> .business-capability-plan-count) > .option-picker {
+
+        grid-column: 2;
 
     }
 
@@ -369,19 +473,22 @@
 
         .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage):not(:has(> .business-capability-plan-order)) {
 
-        grid-template-columns: minmax(76px, 1fr) 56px minmax(0, var(--control-date));
+        grid-template-columns: minmax(0, 1fr) var(--control-xs);
+        row-gap: var(--space-label);
 
     }
 
         .business-capability-plan-row:not(.business-capability-plan-stage) {
 
-        grid-template-columns: minmax(76px, 1fr) 56px minmax(0, var(--control-date));
+        grid-template-columns: minmax(0, 1fr) var(--control-xs);
+        row-gap: var(--space-label);
 
     }
 
         .business-capability-plan-row.business-capability-plan-row-numbered:not(.business-capability-plan-stage):has(> .business-capability-plan-order) {
 
-        grid-template-columns: 18px minmax(64px, 1fr) 56px minmax(0, var(--control-date));
+        grid-template-columns: 18px minmax(0, 1fr) var(--control-xs);
+        row-gap: var(--space-label);
 
     }
 
@@ -466,18 +573,6 @@
     }
 }
 
-@layer screen {
-
-@media (max-width: 600px) and (orientation: portrait) {
-
-.business-capability-plan-row .business-capability-plan-percent-cell > .interview-input {
-        width: 44px;
-
-    }
-
-}
-
-}
 
 @layer screen {
 

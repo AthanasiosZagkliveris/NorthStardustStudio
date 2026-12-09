@@ -247,14 +247,16 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 <div className="business-founder-grid">
 
                     <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", control: <>
+                        {/* (A founder's salary is a person's pay, as an Allowance or a Bonus: up to 9,999,999.99, the Code step (AI 9 s4; owner, 2026-12-09, a
+                            founder's cells on a phone: "So many different cell sizes!!!").) */}
                         <NumberCell
-                            limits={NUMBER_LIMITS.money}
+                            limits={NUMBER_LIMITS.moneyExtra}
                             aria-label={nameWithCurrency(founderLabel + " salary " + per, organisationCurrency)}
                             placeholder={"Salary " + per}
                             disabled={disabled}
                             value={founder.salary}
                             onChange={(event) => change({
-                                salary: limitedNumberText(event.target.value, founder.salary, NUMBER_LIMITS.money)
+                                salary: limitedNumberText(event.target.value, founder.salary, NUMBER_LIMITS.moneyExtra)
                             })}
                         />
                     </> }]} />

@@ -2524,9 +2524,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (A Delivery card's and a Sales Forecast card's labels on one line (owner, 2026-12-09, a phone's Referrals card: "Fix the columns width" and "Generally, check
+       in the mobile the columns width if could change to improve the layout"): their label column keeps its desktop measure, thirteen of the body's ems (delivery.css),
+       so "Introductions / Month" and its "i" stand on one line, and the cells still fit beside them. Layout check "side-label-one-line".) */
         .floating-card-host :is(.delivery-card, .business-demand-side) .business-field-side, .section-tile-overlay :is(.delivery-card, .business-demand-side) .business-field-side {
 
-        --side-label-short: var(--card-label-col);
+        --side-label-short: calc(var(--font-body) * 13);
 
     }
 
@@ -2788,7 +2791,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         .floating-card-host .business-founder-open .optional-field-inline .business-capability-deposit-row {
 
-        grid-template-columns: 84px max-content;
+        grid-template-columns: var(--control-code) max-content;
 
     }
 

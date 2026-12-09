@@ -282,7 +282,9 @@ export function useEngagementDemand(earlier: Earlier) {
                     <OptionPicker
                         label={"How the sales are estimated, " + what}
                         placeholder={DEMAND_BY_FIGURE}
-                        hug={!own}
+                        /* As wide as its longest option, beside its label too (owner, 2026-12-09, a phone's Referrals card: "Cells too large"). */
+                        hug
+                        keepWidth
                         options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION]}
                         disabled={disabled}
                         value={source.calculate ? DEMAND_BY_CALCULATION : DEMAND_BY_FIGURE}

@@ -268,8 +268,9 @@
    card's figures is replaced by it.) */
 
 
-/* (A competitor's price range takes the money step, S 220: its cells' width comes from the field's limits, Library 2 VAR019; owner, 2026-12-08.) */
-.business-demand-fields.business-demand-range .interview-input.number-cell.business-demand-number[data-size="s"]{ width:var(--control-s); max-width:100%; }
+/* (A competitor's price range takes the Code step, 128px: its cells' width comes from the field's limits (NUMBER_LIMITS.competitorPrice), Library 2 VAR019; owner,
+   2026-12-09: "Their cells need alignment, and they seem too large" -- at S, 220px, To fell under From on its own line, its cell at another x.) */
+.business-demand-fields.business-demand-range .interview-input.number-cell.business-demand-number[data-size="code"]{ width:var(--control-code); max-width:100%; }
 
 /* A RANGE, FROM AND TO (a competitor's price, K15): one row, each label beside its cell, the cells the money step (owner, 2026-11-18 12:41 and 18:01: "From - To:
    place the fields horizontally, next to each other"). */

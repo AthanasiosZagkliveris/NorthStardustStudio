@@ -6,6 +6,7 @@ import { usePopupDismiss } from "../../controls/PopupPanel.tsx";
 import { useFloatingPanel } from "../../../hooks/useFloatingPanel.ts";
 
 import { consumeKey } from "./consumeKey.ts";
+import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 import { fontsReady, fontsSettled } from "../../../hooks/fontsReady.ts";
 
 /** The standard control widths (global.css), smallest first. */
@@ -124,6 +125,9 @@ interface OptionPickerProps {
     /** A hugging picker keeps its longest option's width even when it stands alone in its row (the funnel window's Status and Frequency), instead of taking the row. */
     keepWidth?: boolean;
 
+    /** On a phone a kept width gives way: the picker takes its column, as every picker on a phone does (AI 9 s4, "Column"; round 10). */
+    phoneFill?: boolean;
+
     /**
      * Fills the column it stands in, and asks for exactly the width its widest option (with the words of
      * `sizeFor`) needs: pickers that all `fill` one column make it as wide as the widest of them, and
@@ -217,6 +221,7 @@ export default function OptionPicker({
 
     hug = false,
     keepWidth = false,
+    phoneFill = false,
 
     fill = false,
     visibleOptions = VISIBLE_OPTIONS,
@@ -279,7 +284,7 @@ export default function OptionPicker({
         }
         const others = [...row.querySelectorAll("input:not([type=checkbox]):not([type=file]), textarea, select, .date-cell, .month-picker, .option-picker")]
             .filter(control => !containerRef.current!.contains(control));
-        setAlone(!keepWidth && others.length === 0);
+        setAlone((!keepWidth || (phoneFill && isPhone())) && others.length === 0);
     });
     const optionsKey = [placeholder, ...options, "\u0001", ...sizeFor, tight ? "tight" : ""].join("\u0000");
 

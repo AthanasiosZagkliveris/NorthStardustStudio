@@ -499,9 +499,11 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                                 <OptionPicker
                                     label={"Expense " + (index + 1) + " frequency"}
                                     options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]}
-                                    /* As wide as its longest option: the row's third cell, after the Date and the Cost. */
+                                    /* As wide as its longest option: the row's third cell, after the Date and the Cost. On a phone, beside its label, it takes its column,
+                                       as the Cost does (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; AI 9 s4, "Column"). */
                                     hug
                                     keepWidth
+                                    phoneFill
                                     disabled={disabled}
                                     value={expense.frequency}
                                     onChange={(next) => update({
