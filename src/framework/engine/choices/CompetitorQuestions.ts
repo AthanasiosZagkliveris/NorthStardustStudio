@@ -111,7 +111,7 @@ export const COMPETITOR_INFO: Record<CompetitorQuestionId, readonly string[]> = 
     k8: ["Rate each from what their customers say and what you have seen."],
     k9: ["How each change could help or hurt them. The changes and their examples are your Segment's."],
     k10: ["Openings drawn from what you answered above. Tick the ones you will act on, then write how in the text.", "Your ticks here start the Segment's Differentiation, under your Competitors: an opening on price, ease, safety, quality, expertise or service starts its match."],
-    k15: ["The price range customers see today, From and To in your currency. It helps you place your own price.", "Tick Not known yet until you find out: their website, a quote or what their customers say.", "Based on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method."],
+    k15: ["The price range customers see today, From and To in your currency. It helps you place your own price.", "Based on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method."],
     k16: ["The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.", "Based on: Osterwalder et al. (2014), Value Proposition Design; Christensen et al. (2016), Know your customers' jobs to be done."]
 };
 
@@ -534,10 +534,10 @@ export function competitorReviewStarts(answers: CompetitorAnswers): string[] {
     ];
 }
 
-/** K15's range as saved: From and To (amounts as typed, "" where not given), or Not known yet. */
-export function competitorPriceRange(answers: CompetitorAnswers): { from: string; to: string; unknown: boolean } {
+/** K15's range as saved: From and To (amounts as typed, "" where not given). (No "Not known yet": owner, 2026-12-09, round 3; an empty range says it.) */
+export function competitorPriceRange(answers: CompetitorAnswers): { from: string; to: string } {
     const [from = "", to = ""] = answers.k15 ?? [];
-    return { from, to, unknown: (answers["k15-unknown"] ?? []).includes("yes") };
+    return { from, to };
 }
 
 /**
@@ -553,7 +553,6 @@ export function competitorsPriceRange(competitors: readonly { type: string; name
     const byNeeds = !!needs && needs.length > 0 && ticking;
     const counted = byNeeds ? priced.filter(competitor => (competitor.questions?.k16 ?? []).some(id => needs!.includes(id))) : priced;
     const ranges = counted.map(competitor => ({ name: competitor.name ?? "", range: competitorPriceRange(competitor.questions ?? {}) }))
-        .filter(entry => !entry.range.unknown)
         .map(entry => ({ name: entry.name, amounts: [entry.range.from, entry.range.to].map(text => Number.parseFloat(text)).filter(value => Number.isFinite(value) && value > 0) }))
         .filter(entry => entry.amounts.length > 0);
     const amounts = ranges.flatMap(entry => entry.amounts);
@@ -566,12 +565,10 @@ export function competitorSettle(answers: CompetitorAnswers, type: string): Comp
         if (!competitorAsks(type, id)) {
             continue;
         }
-        // (K15: two amounts, From and To, kept as typed; or Not known yet, which clears them.)
+        // (K15: two amounts, From and To, kept as typed; an old "Not known yet" goes.)
         if (id === "k15") {
             const range = competitorPriceRange(answers);
-            if (range.unknown) {
-                settled["k15-unknown"] = ["yes"];
-            } else if (range.from.trim() !== "" || range.to.trim() !== "") {
+            if (range.from.trim() !== "" || range.to.trim() !== "") {
                 settled.k15 = [range.from, range.to];
             }
             continue;
@@ -828,8 +825,8 @@ export function competitorTable(
         const price = competitorPriceRange(answers);
         return [
             label(COMPETITOR_OFFER_OPTIONS, answers.k1?.[0] ?? ""),
-            // (K15: the range they charge, as typed, in the organisation's currency; Not known yet as said.)
-            price.unknown ? "Not known yet" : price.from || price.to ? [price.from, price.to].filter(Boolean).map(amount => (context.currencySymbol ?? "") + amount).join(" to ") : "",
+            // (K15: the range they charge, as typed, in the organisation's currency.)
+            price.from || price.to ? [price.from, price.to].filter(Boolean).map(amount => (context.currencySymbol ?? "") + amount).join(" to ") : "",
             label(COMPETITOR_REACH_OPTIONS, answers.k2?.[0] ?? ""),
             label(COMPETITOR_SIZE_OPTIONS, answers.k3?.[0] ?? ""),
             growth ? growth + " of 5 (" + COMPETITOR_RATINGS.k4.low + " to " + COMPETITOR_RATINGS.k4.high + ")" : "",

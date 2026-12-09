@@ -226,7 +226,14 @@ export default function SectionTiles({
                 if (hug && box.getBoundingClientRect().width > 0 && side >= 120 && beside.length === 0 && !pair) {
                     hug.style.setProperty("width", Math.ceil(2 * side + 12 + extra) + "px", "important");
                     hug.style.maxWidth = "100%";
-                    hug.style.marginInline = "0 auto";
+                    // (WHERE A FIRST CHAPTER STANDS (owner, 2026-12-09, round 3: page titles start on the first chapter card's edge; AI 9 s13, "A page of one
+                    // chapter ... stands at the left"): while chapters stand side by side, a chapter alone stands where the first of two centred chapters would,
+                    // its left edge under the title's words, as the Brand System's first chapter -- the Strategy System's stood 41px left of its title.)
+                    const area = hug.parentElement;
+                    const sideBySide = typeof window.matchMedia !== "function" || !window.matchMedia("(max-width: 900px), (orientation: portrait), (max-height: 639px)").matches;
+                    const room = area ? area.clientWidth - (parseFloat(getComputedStyle(area).paddingLeft) || 0) - (parseFloat(getComputedStyle(area).paddingRight) || 0) : 0;
+                    const lead = sideBySide ? Math.max(0, Math.floor((room - 2 * Math.ceil(2 * side + 12 + extra) - 12) / 2)) : 0;
+                    hug.style.marginInline = lead + "px auto";
                 }
                 // (TWO CHAPTERS HUG THEIR TILES TOO (owner, 2026-11-23 20:12 UTC+2: "The chapter's side gaps seems larger that its top down. If you hug the Master Tiles
                 // properly, maybe the right arrow, could fit in the page"): two chapters side by side, or a Segment's two groups, stand at the page's left, each its

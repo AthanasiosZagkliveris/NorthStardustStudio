@@ -300,8 +300,9 @@ function MultiPartAnswerRenderer({
             id: texts.map(text => text.part.id).join("-"),
             // (A master tile of its chapter: one size with every other, whatever their number; layout rules, section 23.)
             large: true,
-            // (A master tile's title may take a forced break: the pair's names on two lines, each whole; layout rules, "A title with a forced break".)
-            title: texts.map(text => text.part.label).join(" &\n"),
+            // (No forced break: the pair's names on one line where they fit, wrapping between words where they do not, as every master tile's title (owner,
+            // 2026-12-09, round 3: "Mission & Vision do they fit in the same line?"; layout rules, "A title with a forced break"). Was " &\n", always two lines.)
+            title: texts.map(text => text.part.label).join(" & "),
             rail: texts[0]?.part.id,
             items: texts.flatMap((text, at) => [...(at > 0 ? [TILE_DIVIDER] : []), ...snippet(text.part, text.from)]),
             content: () => (

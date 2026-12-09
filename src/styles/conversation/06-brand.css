@@ -1126,6 +1126,13 @@
 /* THE ICON & LOGO IN BANDS (owner, 2026-11-10: "The Icon & Logo does not have any colour variation per section"): the Logo, the Icon and the Notes each a
    band across the dialog, as every card's parts: the Logo on the card's ground, the Icon on the row tint, the Notes on the ground again; the light line
    and the bands' 12px between them (tile and card pattern, "A band has room", "A light line between two bands"). */
+/* (The bands meet at their line, 12px each side of it: the rows' 12px gap stood under the Logo's band too, 24px above the line; owner, 2026-12-09, round 3.) */
+.section-tile-dialog .brand-inventory > .brand-inventory-rows{
+
+    row-gap:0;
+
+}
+
 .section-tile-dialog .brand-inventory > .brand-inventory-rows > .brand-asset-slot{
 
     margin-inline:calc(-1 * var(--card-padding));
@@ -1143,7 +1150,8 @@
 
 .section-tile-dialog .brand-asset-slot-icon > .brand-slot-aside{
 
-    margin:var(--space-cell) calc(-1 * var(--card-padding)) calc(-1 * var(--space-cell));
+    /* (12px under the Icon's file name to the line: the slot's own 6px gap and 6px more, as every band's 12px; it stood 18px.) */
+    margin:calc(var(--space-cell) - var(--gap-6)) calc(-1 * var(--card-padding)) calc(-1 * var(--space-cell));
     padding:var(--space-cell) var(--card-padding);
 
     border-top:1px solid var(--band-divider);

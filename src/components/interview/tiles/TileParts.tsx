@@ -241,9 +241,11 @@ export function TileFace({ title, empty, items, glyph = true, alerts, marks, ico
     return (
         <>
             {/* (A title with a forced break is drawn on its lines: the one title that is allowed two.) */}
+            {/* (Its words in a span of their own (.section-tile-title-lines): on a page's Master Tile they are the clamped lines, centred in the title's band of two
+                lines' room; anywhere else the span draws nothing of its own (display: contents). Owner, 2026-12-09, round 3.) */}
             {title.includes("\n")
-                ? <TileTitle className="section-tile-title-broken">{brokenLines(title).map((part, at) => <Fragment key={at}>{at > 0 && <br />}{drawnTitle(part)}</Fragment>)}</TileTitle>
-                : <TileTitle>{icon && <SymbolMark src={icon} className="section-tile-title-icon" />}{mark ? <span className="section-tile-title-words">{drawnTitle(plainTitle(title))}</span> : symbol ? <span className="section-tile-title-named">{drawnTitle(plainTitle(title))}</span> : drawnTitle(plainTitle(title))}{mark && <SymbolMark src={mark} className="section-tile-title-mark" />}{symbol && <SymbolMark src={symbol} className="section-tile-title-symbol" />}</TileTitle>}
+                ? <TileTitle className="section-tile-title-broken"><span className="section-tile-title-lines">{brokenLines(title).map((part, at) => <Fragment key={at}>{at > 0 && <br />}{drawnTitle(part)}</Fragment>)}</span></TileTitle>
+                : <TileTitle>{icon && <SymbolMark src={icon} className="section-tile-title-icon" />}{mark ? <span className="section-tile-title-words">{drawnTitle(plainTitle(title))}</span> : symbol ? <span className="section-tile-title-named">{drawnTitle(plainTitle(title))}</span> : <span className="section-tile-title-lines">{drawnTitle(plainTitle(title))}</span>}{mark && <SymbolMark src={mark} className="section-tile-title-mark" />}{symbol && <SymbolMark src={symbol} className="section-tile-title-symbol" />}</TileTitle>}
             {empty && (
                 <>
                     {/* (A tile that has the "+" box does not draw this glyph as well.) */}
@@ -479,7 +481,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 node.style.width = "";
                 node.style.overflowWrap = "normal";
                 node.style.wordBreak = "normal";
-                const over = node.scrollWidth > node.clientWidth + 1;
+                // (A Master Tile's words stand in their clamped span (.section-tile-title-lines, round 3), which hides what runs past it: the span is measured too.)
+                const lines = node.querySelector<HTMLElement>(":scope > .section-tile-title-lines");
+                const over = node.scrollWidth > node.clientWidth + 1 || (!!lines && lines.scrollWidth > lines.clientWidth + 1);
                 node.style.overflowWrap = "";
                 node.style.wordBreak = "";
                 node.style.width = width;
@@ -658,7 +662,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             },
             readOver: () => {
                 if (first) {
-                    first.over = node.scrollWidth > node.clientWidth + 1;
+                    // (And its clamped span of words, which hides what runs past it: wordTooWide.)
+                    const lines = node.querySelector<HTMLElement>(":scope > .section-tile-title-lines");
+                    first.over = node.scrollWidth > node.clientWidth + 1 || (!!lines && lines.scrollWidth > lines.clientWidth + 1);
                 }
             },
             restore: () => {

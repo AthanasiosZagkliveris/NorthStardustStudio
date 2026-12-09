@@ -2404,7 +2404,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **P9: an Objective's drafts** (1)
   - names an Objective from each open item and each uncovered skill
 - **K15 and P7: what competitors charge** (1)
-  - keeps From and To as typed, or Not known yet, and spans the Segment's competitors
+  - keeps From and To as typed, drops an old Not known yet, and spans the Segment's competitors
 
 #### demandReaders.test.ts (7)
 

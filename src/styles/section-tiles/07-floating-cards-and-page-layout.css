@@ -959,6 +959,39 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
+/* (ITS RESPONSIBLE ROW IS ONE ROW, ITS CELL BESIDE ITS LABEL (owner, 2026-12-09, round 3: "At the responsibility field, its layout should be horizontal. Its cell
+   next to its label"; AI 9 s8, "The Responsible tick row is ONE ROW at every width"): the tick and its words in the card's label column, the picker from the
+   column's edge, as the Date row above it -- the narrow card's rule put the picker under its label. Walk row "responsible-one-row".) */
+.floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .business-field-inline.business-field-inline {
+
+    grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+
+    column-gap: var(--side-label-gap);
+
+    align-items: center;
+
+}
+
+.floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .business-field-inline.business-field-inline > :not(:first-child) {
+
+    grid-column: 2;
+
+}
+
+/* (ITS DATE 12px UNDER THE TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; AI 9 s3, "Head to body: 12px", from the head's lowest
+   edge): the Date's row, the first under the head, keeps 12px over its cell as under it. It stood on the band's line since the Date
+   took its own row. Walk row "first-field-under-band".) */
+@media (min-width: 601px) and (not (max-height: 479px)) {
+
+    /* (Not on a phone: its card grid already starts 12px under the head.) */
+    .floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .legal-entity-field:not(.legal-entity-field-wide):first-child {
+
+        padding-top: var(--space-cell);
+
+    }
+
+}
+
 .floating-card-body .legal-entity-grid-card > .legal-entity-field.legal-entity-field-side {
 
     grid-template-columns: var(--card-label-col) minmax(0, 1fr);

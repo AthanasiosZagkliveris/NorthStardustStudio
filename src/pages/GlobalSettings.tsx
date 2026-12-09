@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import TextLink from "../components/interview/fields/TextLink.tsx";
 import { land } from "../components/interview/tiles/jumpTo.ts";
+import { openCard } from "../components/notepad/notepadPlaces.ts";
 import RowResetButton from "../components/controls/RowResetButton.tsx";
 import NumberCell from "../components/controls/NumberCell.tsx";
 import TextBox from "../components/controls/TextBox.tsx";
@@ -234,10 +235,14 @@ export default function GlobalSettings() {
         return costOption === "" ? [] : all.filter(slot => isCostingStatus(slot.status) && slot.costOption === costOption);
     }
 
-    function openCardsPage() {
+    /* AN ASSET'S NAME OPENS ITS PAGE AND ITS CARD (owner, 2026-12-09, round 3: "When clicking on internal links (e.g. Assets at the settings), it should direct to
+       that page, and open that card"): the Infrastructure & Capability page, then the resource's own card floating over it, as a Card note's link opens its card
+       (openCard, notepadPlaces.ts). It opened the page alone. */
+    function openCardsPage(cardId: string) {
         const target = capabilitySection?.number;
-        if (target !== undefined) {
-            navigate("/conversation", { state: { system: business ? systems.find(system => system.id === "business") : undefined, targetSectionNumber: target, resume: {} } });
+        const system = systems.find(each => each.id === "business");
+        if (target !== undefined && system && organizationId) {
+            openCard(navigate, organizationId, system.number, target, cardId);
         }
     }
 
@@ -601,7 +606,7 @@ export default function GlobalSettings() {
                                                     {assetsOf(group.id).map((slot, at) => (
                                                         <tr className="settings-assets-card" key={slot.id} data-band={band()}>
                                                             <th scope="row">
-                                                                <TextLink className="settings-asset-name" title="Open the Infrastructure & Capability page" onClick={openCardsPage}>
+                                                                <TextLink className="settings-asset-name" title="Open its card on the Infrastructure & Capability page" onClick={() => openCardsPage(slot.id)}>
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
                             </TextLink>
                                                                 {slot.usefulLife !== "" && slot.usefulLife !== groupYears && (
@@ -674,7 +679,7 @@ export default function GlobalSettings() {
                                                 return (
                                                     <tr className="settings-assets-card" key={slot.id} data-band={band()}>
                                                         <th scope="row">
-                                                            <TextLink className="settings-asset-name" title="Open the Infrastructure & Capability page" onClick={openCardsPage}>
+                                                            <TextLink className="settings-asset-name" title="Open its card on the Infrastructure & Capability page" onClick={() => openCardsPage(slot.id)}>
                                 <span className="settings-asset-order">{(at + 1) + "."}</span>{slot.name.trim() || "Unnamed resource"}
                             </TextLink>
                                                             {slot.amortisationYears !== "" && slot.amortisationYears !== years && (

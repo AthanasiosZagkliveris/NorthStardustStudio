@@ -216,7 +216,7 @@ The app knows how much price matters and how customers pay; it holds no amount: 
 - **Placed (owner, 2026-11-17 07:16: "Yes to all"):** asked on the Competitor card, since it describes the competitor; the Revenue & Pricing section shows it beside the price as a record.
 
 - **Label:** What do they charge for a similar offer?
-- **Control:** an amount range (From, To) in the organisation's currency, "per" taken from the Offering's O3 terms; and a tick "Not known yet".
+- **Control:** an amount range (From, To) in the organisation's currency (no "per" line and no "Not known yet" tick: owner, 2026-12-09, round 3).
 - **"i":**
   - The price range customers see today. It helps you place your own price.
   - Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method*.
@@ -227,7 +227,7 @@ The app knows how much price matters and how customers pay; it holds no amount: 
 - **Placed (owner, 2026-11-17 07:16: "Yes to all"):** asked in the Revenue & Pricing section beside the price, no longer on the Offering card; its code O19 is kept.
 
 - **Label:** What would your customers expect to pay?
-- **Control:** an amount range (From, To) in the organisation's currency; and a tick "Not known yet".
+- **Control:** an amount range (From, To) in the organisation's currency (no "Not known yet" tick: owner, 2026-12-09, round 3, no not-sure options).
 - **"i":**
   - Your best estimate of what customers would pay for it. Asking a few of them gives the surest answer.
   - Based on: MIT OpenCourseWare 15.810, lecture 10, *Principles of Pricing* (Hauser, 2015); Penn State Extension, *Product pricing: what do I charge?*.

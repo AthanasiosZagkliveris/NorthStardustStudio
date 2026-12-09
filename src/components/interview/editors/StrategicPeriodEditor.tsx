@@ -492,6 +492,7 @@ function GoalList({
                             number={goalIndex + 1}
                             kind="Goal"
                             help={GOALS_HELP}
+                            tiles={ids.length > 1 ? <CardTilesButton kind="Goal" onTiles={() => view.setTiles(true)} /> : null}
                             name={(
                                 <CardNameInput
                                     ariaLabel={`Goal ${goalIndex + 1} name`}
@@ -521,7 +522,7 @@ function GoalList({
                             )}
                         />
 
-                        <CardNav kind="Goal" ids={ids} names={goals.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} />
+                        <CardNav kind="Goal" ids={ids} names={goals.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} tilesInHead />
 
                         <div className="strategy-box-body">
 

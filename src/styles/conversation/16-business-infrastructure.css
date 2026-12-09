@@ -355,6 +355,10 @@
 
     color:var(--text-default);
 
+    /* (Its words where a picker's would stand -- the cell's 1px edge and the select's padding in -- not on the cell's side: owner, 2026-12-09 18:35 UTC+2,
+       "I would like the text to align with the Texts (not the cells sides)". Walk row "automatic-on-cell-text".) */
+    padding-inline-start:calc(var(--select-padding-left) + 1px);
+
 }
 
 /* A founder's Responsibilities label line: the fold arrow, the

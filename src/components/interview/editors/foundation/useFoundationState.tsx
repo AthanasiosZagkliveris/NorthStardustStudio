@@ -3,7 +3,7 @@
  * One part of BusinessFoundationEditor (see BusinessFoundationEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
 import TickField from "../../../controls/TickField.tsx";
-import { CSSProperties, Fragment, ReactNode, useEffect, useRef, useState } from "react";
+import { CSSProperties, Fragment, ReactNode, isValidElement, useEffect, useRef, useState } from "react";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import { BusinessCustomerProfileValue, BusinessCustomerSegmentValue, BusinessDescriptionValue, BusinessFoundationValue, asBusinessFoundationValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessGroup, BusinessNote, BusinessText } from "../../cards/BusinessCardFields.tsx";
@@ -325,7 +325,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                 return (
                     <CardBody key={part.id} parts={[{ group: "business-segment-box", parts: [
                         { shared: <div className={"legal-entity-org-section" + (split && !oneColumn ? " section-band" : "")}>{labelRow}</div> },
-                        ...(!asked ? [] : part.body ? [{ shared: part.body }] : questions.map((question, at): CardPart => ({ band: [{ shared: question }], key: String(at), tint: at % 2 === 1 }))),
+                        ...(!asked ? [] : part.body ? [{ shared: part.body }] : questions.map((question, at): CardPart => ({ band: [{ shared: question }], key: String(at), tint: tintAfterTitle(questions, at) }))),
                         // The box ends with the shared Note (the tick and the word, as every card has), ticked where it holds words.
                         part.note && { band: [{
                             note: "Notes",
@@ -335,7 +335,7 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
                             disabled,
                             value: part.noteValue ?? current[part.id] ?? "",
                             onChange: (next: string) => part.onNote ? part.onNote(next) : onNext({ ...current, [part.id]: next })
-                        }], key: "notes", note: true, tint: questions.length % 2 === 1 }
+                        }], key: "notes", note: true, tint: tintAfterTitle(questions, questions.length) }
                     ] }]} />
                 );
             }
@@ -443,4 +443,20 @@ export function useFoundationState(props: BusinessFoundationEditorProps) {
 
     return { asTiles, built, collapsed, columnsDivider, description, disabled, folds, forceOpen, foundation, group, groupFold, labelled, latest, note, onChange, setCollapsed, showInstructions, targetAudience, identity, text, update, updateProfile, updateSegment };
 
+}
+
+
+/** A box's sub-title (Finding & Choosing, Buying & Paying: `.business-box-subtitle`) is a box title, not a question: the bands under it start their alternation
+ *  afresh, the first clear, as under the box's own title (owner, 2026-12-09, round 3). Elsewhere, the band's place in the list. */
+function tintAfterTitle(questions: readonly ReactNode[], at: number): boolean {
+    const isTitle = (node: ReactNode) => isValidElement(node) && String((node.props as { className?: string }).className ?? "").includes("business-box-subtitle");
+    if (isTitle(questions[at])) {
+        return false;
+    }
+    let since = 0;
+    for (let back = at - 1; back >= 0 && !isTitle(questions[back]); back -= 1) {
+        since += 1;
+    }
+    const titled = questions.slice(0, at).some(isTitle);
+    return titled ? since % 2 === 1 : at % 2 === 1;
 }

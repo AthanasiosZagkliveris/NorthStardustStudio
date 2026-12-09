@@ -850,11 +850,12 @@ describe("the marks on the lines of a tile's list", () => {
         };
         render(<Harness initial={{ ...base, offering: { ...base.offering, resources, professionals: partners } }} engagement={engagement} />);
         const resourceLines = linesOf("Resources", offeringCard());
-        // (The cards with no category stand in "No category", then the Channel line, then the nine categories, which hold no card.)
+        // (The Channel line, then the nine categories, which hold no card: the cards with no category stand in "No category", which the tile does not list --
+        // its nine symbols, round 3, 2026-12-09; check resources-tile-symbols.)
         expect(resourceLines.map(line => line.textContent)).toEqual([
-            "No category", "Channel", "Workspace", "Utilities", "Workstation", "Equipment", "Vehicles", "Digital Infrastructure", "Materials & Inventory", "Documents & Rights", "Human Resources"
+            "Channel", "Workspace", "Utilities", "Workstation", "Equipment", "Vehicles", "Digital Infrastructure", "Materials & Inventory", "Documents & Rights", "Human Resources"
         ]);
-        expect(resourceLines.map(line => line.classList.contains("section-tile-list-teal"))).toEqual([false, true, false, false, false, false, false, false, false, false, false]);
+        expect(resourceLines.map(line => line.classList.contains("section-tile-list-teal"))).toEqual([true, false, false, false, false, false, false, false, false, false]);
         const partnerLines = linesOf("Partners & Suppliers", offeringCard());
         expect(partnerLines.some(line => line.classList.contains("section-tile-list-channel"))).toBe(true);
         // Infrastructure's lists carry neither mark.

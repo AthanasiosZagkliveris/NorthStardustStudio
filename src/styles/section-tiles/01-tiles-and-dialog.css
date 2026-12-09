@@ -823,6 +823,51 @@
 
 }
 
+/* A MASTER TILE'S TITLE BAND HOLDS TWO LINES, ITS WORDS CENTRED IN IT (owner, 2026-12-09, round 3: "fix all the coloured bands size. It should be enough to cover
+   2 rows. The gap above the text should be the same as below it. The tile's title should be centered."; AI 9 s8, "Tile anatomy"): the band is 12px, two lines'
+   room, 12px, on every Master Tile, and the words -- one line or two -- stand on the middle of the two lines' room, across and down. So every band of a size is
+   one height and a row's titles need no shift. A third line, where a title needs one, makes its band that much taller. Was: the first line 24px under the tile's
+   top and the band ending 4px under the last line, a one-line title standing low. Walk row "tile-title-band-two-lines". */
+.section-tile-title-lines {
+
+    display: contents;
+
+}
+
+/* (A phone's tile with no room for its list too: its band the same two lines, its words centred in it.) */
+.section-tiles-quad .section-tile:not([data-title-alone]) > .section-tile-title:has(> .section-tile-title-lines) {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+    min-height: calc(2 * var(--section-tile-line-height) * 1em + var(--gap-12));
+    /* (Rounded up to the pixel, as two drawn lines stand: a one-line title's band then ends where a two-line title's does.) */
+    min-height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+
+    margin-top: var(--gap-12);
+    padding-bottom: var(--gap-12);
+
+    /* (Its band is its place: never moved to the tile's middle (--title-centre, a phone's tile with no room for its list) nor down a row (--tile-title-shift).) */
+    translate: none;
+
+}
+
+.section-tiles-quad .section-tile > .section-tile-title > .section-tile-title-lines {
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+
+    max-width: 100%;
+
+    overflow: hidden;
+
+}
+
 
 /* THE PHONE (600px and under; layout rules section 23, "The phone"; owner, 2026-11-22 09:52 UTC+2): a tile's title at the phone's item step (16px; AI 9 s4, "Text
    sizes by screen group", 2026-12-08), dropping to the small step where its longest word does not fit (TileFace), in capitals with no added tracking, its words whole -- never cut at a letter ("ORGANI / SATION" at 18px in a 136px tile). Measured on every
@@ -1104,10 +1149,23 @@
    dialog. layout check, "divider-edge-to-edge".) */
 .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair) {
 
-    background-image: linear-gradient(var(--band-divider, var(--line-divider)), var(--band-divider, var(--line-divider)));
-    background-position: center;
-    background-size: 1px 100%;
-    background-repeat: no-repeat;
+    background-image: none;
+
+}
+
+/* (ONE LINE, ONE WEIGHT (owner, 2026-12-09, round 3, Mission & Vision: "the end of the vertical dividing line is thinner"): the line is ONE border, the
+   dialog's own ::after, from its top edge to its foot, over the bands; the grid's ::before stood over the columns and a painted line under the end's colour
+   carried it on, the two on different screen pixels at a ratio of 1.5, thinner over the last 12px. layout check "column-divider-one-weight".) */
+.section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair)::after {
+
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px solid var(--band-divider, var(--line-divider));
+    transform: translateX(-0.5px);
+    pointer-events: none;
 
 }
 
@@ -1124,7 +1182,7 @@
    the card there is a light small line"): it began at the titles, and over them the 12px of band between the two columns' heads showed the ground.) */
 .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair::before {
 
-    top: calc(-1 * var(--gap-12));
+    display: none;
 
 }
 
@@ -1137,6 +1195,31 @@
 .section-tile-dialog .section-tile > .section-tile-title {
 
     padding-bottom: var(--gap-12);
+
+}
+
+/* (A COLUMN'S DIVIDER RUNS ON AS ITSELF to the card's end (cardEndGround.ts sets --divider-run; owner, 2026-12-09, round 3, the Value Proposition's needs: "the
+   divider gets thin halfway"): its own border carried down by a border of the same width and colour, on the same screen pixel, through the end ground.) */
+.legal-entity-field[data-divider-run] {
+
+    position: relative;
+
+}
+
+.legal-entity-field[data-divider-run]::after {
+
+    content: "";
+
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--divider-width, 1px));
+
+    height: var(--divider-run);
+
+    border-left: var(--divider-width, 1px) solid;
+    border-left-color: inherit;
+
+    pointer-events: none;
 
 }
 

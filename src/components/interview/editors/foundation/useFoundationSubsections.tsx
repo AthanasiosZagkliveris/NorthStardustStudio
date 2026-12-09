@@ -376,7 +376,9 @@ export function useFoundationSubsections(earlier: Earlier) {
             // (A box in sections -- Box 4's Finding & Choosing, then Buying & Paying; owner, 2026-11-16 16:31 --: the group's title, as a group of fields in a card is named, where the section changes.)
             const asks = segmentQuestionsOf(box, shownAnswers, asked);
             const list = asks.flatMap((question, at) => question.group && question.group !== asks[at - 1]?.group
-                ? [<span key={"group-" + question.group} className="field-group-title">{question.group}</span>, questionOf(question)]
+                // (Drawn as a box's title, the documented part (AI 9 s8, "A card's parts": the title band's "a box's title, with its 4px bar"), with no "i" and no
+                // Notes: owner, 2026-12-09, round 3, "ok, so in design system, that style would reflects the sub section".)
+                ? [<span key={"group-" + question.group} className="field-group-title business-box-subtitle" role="heading" aria-level={5}>{question.group}</span>, questionOf(question)]
                 : [questionOf(question)]);
             // (What Positioning or the answers above have set is said in one line, in the small note style the cards already use, so a hidden answer is never a silent one.)
             return notes.length > 0

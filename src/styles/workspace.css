@@ -931,6 +931,10 @@
     height: auto !important;
     max-height: none;
 
+    /* (As tall as its rows, from its top: never stretched or cut to the layer's row, which the title's band of two lines (round 3, 2026-12-09) leaves shorter
+       than three rows of the large symbols -- the rows run on into the room beside the "+", which TileList keeps them 12px clear of.) */
+    align-self: start;
+
     overflow: visible;
 
 }

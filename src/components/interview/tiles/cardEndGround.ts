@@ -160,8 +160,6 @@ export function paintCardEnd(card: HTMLElement): void {
         : Math.round(lowest) - Math.round(top) - border;
     // (Measured in the card's own box: where the colour starts, less its top edge.)
     const from = stop(box.top, card.clientTop);
-    // (The vertical dividers below start at the band's foot, as before.)
-    const foot = Math.round(lowest) - Math.round(box.top) - card.clientTop;
     if (under) {
         if (last.dataset.endBand === undefined) {
             last.dataset.endBand = ground;
@@ -176,10 +174,6 @@ export function paintCardEnd(card: HTMLElement): void {
         const r = field.getBoundingClientRect();
         return parseFloat(getComputedStyle(field).borderLeftWidth) >= 1 && Math.abs(r.bottom - lowest) <= 1 && field.closest(".section-tile-dialog, .floating-card-body") === card;
     });
-    // (And a line a grid draws down the middle of its two columns (its ::before: Mission | Vision, Values | Principles), from the card's top edge on to its end,
-    // as its own CSS draws it when nothing is painted here (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there
-    // are 2 titles), it should be from edge to edge"; 01-tiles-and-dialog.css).)
-    const middles = [...card.querySelectorAll<HTMLElement>(".legal-entity-grid-pairs.purpose-pair")].filter(grid => grid.closest(".section-tile-dialog, .floating-card-body") === card && getComputedStyle(grid, "::before").content !== "none");
     const layers = ["linear-gradient(to bottom, transparent " + from + "px, " + ground + " " + from + "px)"];
     const positions = ["0 0"];
     const sizes = ["auto"];
@@ -204,19 +198,24 @@ export function paintCardEnd(card: HTMLElement): void {
             sizes.push((right - left) + "px calc(100% - " + from + "px)");
         });
     }
-    for (const divider of dividers) {
-        const colour = getComputedStyle(divider).borderLeftColor;
-        layers.unshift("linear-gradient(" + colour + ", " + colour + ")");
-        positions.unshift(Math.round((divider.getBoundingClientRect().left - box.left - card.clientLeft) * 10) / 10 + "px " + foot + "px");
-        sizes.unshift("1px calc(100% - " + foot + "px)");
+    // (THE DIVIDER CARRIES ON AS ITSELF (owner, 2026-12-09, round 3, the Value Proposition's needs: "the divider gets thin halfway"): a line painted in the
+    // card's ground under the column's border fell between two screen pixels at a ratio of 1.25 or 1.5, thinner and paler from the last band's foot down. The
+    // column's own border runs on instead -- its ::after, a border of the same width and colour, down to the card's end (01-tiles-and-dialog.css,
+    // [data-divider-run]) --, drawn on the same pixel as the border above it. Check column-divider-one-weight.)
+    for (const field of card.querySelectorAll<HTMLElement>("[data-divider-run]")) {
+        if (!dividers.includes(field)) {
+            field.removeAttribute("data-divider-run");
+            field.style.removeProperty("--divider-run");
+        }
     }
-    for (const grid of middles) {
-        const line = getComputedStyle(grid, "::before");
-        const colour = line.borderLeftColor;
-        const r = grid.getBoundingClientRect();
-        layers.unshift("linear-gradient(" + colour + ", " + colour + ")");
-        positions.unshift(Math.round((r.left + r.width / 2 - 0.5 - box.left - card.clientLeft) * 10) / 10 + "px 0px");
-        sizes.unshift("1px 100%");
+    for (const divider of dividers) {
+        const run = Math.max(0, Math.round((box.bottom - card.clientTop - divider.getBoundingClientRect().bottom) * 100) / 100) + "px";
+        if (divider.style.getPropertyValue("--divider-run") !== run) {
+            divider.style.setProperty("--divider-run", run);
+        }
+        if (!divider.hasAttribute("data-divider-run")) {
+            divider.setAttribute("data-divider-run", "");
+        }
     }
     const image = layers.join(", ");
     if (card.style.backgroundImage !== image) {

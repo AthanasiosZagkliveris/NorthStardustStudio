@@ -401,10 +401,21 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     ];
                 })}
 
+                {/* THE TOTAL ON THE PLAN'S COLUMNS (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"): a row of the plan's
+                    grid -- "Total" in the amount's column, its figure in the % column where a percent's figure stands, its sign where theirs is --, and, while the
+                    payments do not make 100%, the line saying so under it. Walk row "plan-total-under-percent". */}
                 {plan.on && plan.type !== "" && plan.lines.length > 0 && (
-                    <p className={"business-capability-total" + (sum === 100 ? "" : " business-capability-alarm")}>
-                        {sum === 100 ? "Total 100%" : "Total " + sum + "%: the payments must total 100%"}
-                    </p>
+                    <div className={"business-capability-plan-row business-capability-plan-total-row" + (plan.type === "deposit-balance" ? "" : " business-capability-plan-row-numbered") + (sum === 100 ? "" : " business-capability-alarm")}>
+                        {plan.type !== "deposit-balance" && <span aria-hidden="true" />}
+                        <span className="business-capability-plan-total-label">Total</span>
+                        <span className="business-capability-plan-percent-cell business-capability-plan-total-figure">
+                            <span className="business-capability-plan-total-value">{Number.isInteger(sum) ? sum : sum.toFixed(2)}</span>
+                            <span className="business-capability-plan-percent-sign">%</span>
+                        </span>
+                    </div>
+                )}
+                {plan.on && plan.type !== "" && plan.lines.length > 0 && sum !== 100 && (
+                    <p className="business-capability-total business-capability-alarm">The payments must total 100%</p>
                 )}
 
                 {plan.on && dateNotice !== null && dateNotice.owner === what && (

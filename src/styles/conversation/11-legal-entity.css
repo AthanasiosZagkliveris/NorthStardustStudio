@@ -1829,7 +1829,12 @@
    and "SIC 13921" dropped 16px under "Primary" (owner, 2026-11-30 04:05 UTC+2, his phone).) */
 :root:root .legal-entity-fold-cell > .legal-entity-sublabel.field-label.field-label.field-label {
 
-    display: inline;
+    display: var(--fold-sublabel-display, inline);
+
+    /* (Read only where the screen below makes it a row: an inline label has no height of its own.) */
+    align-items: center;
+    vertical-align: var(--fold-sublabel-align, baseline);
+    height: var(--label-line);
 
 }
 
@@ -1838,6 +1843,30 @@
     display: inline-block;
 
     vertical-align: middle;
+
+}
+
+/* (THE ARROW AND "Primary" ON THE LINE'S MIDDLE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; AI 9 s5, "The
+   mid-line rule"): the label is a row one line high, standing on the line's top, its arrow and words centred in it -- so the arrow's middle is the words' line's
+   middle on every screen, and "SIC 13921" after it, on the same line box, keeps its baseline. The arrow hung on "middle" (the font's x-height) with a nudge of
+   0.15em: right at a phone's 14px (kept there), 5px low at a laptop's 16px. Walk row "fold-arrow-on-line".) */
+@media (min-width: 601px) and (not (max-height: 479px)) {
+
+    .legal-entity-fold-cell > .legal-entity-sublabel:has(> .label-arrow) {
+
+        --fold-sublabel-display: inline-flex;
+        --fold-sublabel-align: top;
+
+    }
+
+    .legal-entity-fold-cell > .legal-entity-sublabel > .label-arrow.label-arrow {
+
+        top: 0;
+
+        /* (Centred by its label's row alone: the inline label's margin, half its press area less its line, set it a few pixels high, -4px with a finger's 44px.) */
+        margin-block: 0;
+
+    }
 
 }
 
@@ -1998,9 +2027,9 @@
 
     /* (AND THE LINE A TWO-COLUMN DIALOG DRAWS ON ITS OWN GROUND (01-tiles-and-dialog.css, "AND FROM EDGE TO EDGE", 2026-12-08) goes with it: owner, 2026-12-09,
        item 21, the phone's Values & Principles, "Why the dividing line exists here, and intersects the text?". Layout check "no-line-through-text".) */
-        .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair) {
+        .section-tile-dialog:has(> .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair)::after {
 
-        background-image:none;
+        display:none;
 
     }
 
