@@ -34,6 +34,7 @@ Status: **index**, written 2026-12-09, written by `npm run docs:index` (the subj
 - **Change history (log)**: [Records 1](design/records/01-log.md); [archive (before 2026-11-01)](archive/log/log-archive-2026-07-to-10.md); [archive (2026-11-01 to 07)](archive/log/log-archive-2026-11-01-to-07.md); [archive (2026-11-08 to 10)](archive/log/log-archive-2026-11-08-to-10.md); [archive (2026-11-11 to 17)](archive/log/log-archive-2026-11-11-to-17.md); [archive (2026-11-18 to 21)](archive/log/log-archive-2026-11-18-to-21.md); [archive (2026-11-22 to 28)](archive/log/log-archive-2026-11-22-to-28.md)
 - **Channel fees and Sales Forecast additions**: [Questions 18](design/questions/18-channel-fees-and-sales-forecast.md); [Settings](specifications/07-settings/README.md)
 - **Colour map of the pages**: [Foundation 1 Part I](design/foundation/01-current-design.md)
+- **Colours (the guide: every colour by part, its token, values and contrast)**: [Interface 13](design/interface/13-colours.md); [AI 9 sections 2 and 8](ai/09-layout-rules.md)
 - **Competitor card**: [Questions 14 (as built)](design/questions/14-competitor-questions.md); [Questions 2 section 6.6](design/questions/02-questionnaire-specification.md)
 - **Competitors and what TILES lacks (business planning apps compared)**: [Research 16](design/research/16-business-planning-apps-compared.md); [Guide 3](guide/03-future-features.md)
 - **Components, defaults**: [Library 2, Defaults](design/library/02-assets-library.md)

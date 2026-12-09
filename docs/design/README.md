@@ -9,7 +9,8 @@ The split follows how public design systems keep their documents (GOV.UK, Carbon
 | Kind of fact | Owner | Kept equal by |
 |---|---|---|
 | **Principles**: the five questions every card is judged by, the one 12px margin | AI 9, section 1 (`../ai/09-layout-rules.md`) | |
-| **Tokens**: colours, spacing, line and radius values | AI 9, section 2 | `npm run docs:values:check`, `npm run tokens:check` |
+| **Colours**: every colour by the part it paints (cards, bands, rails, text, icons, controls, defaults), its role, token, light, dark and sepia value and contrast | Interface 13 (`interface/13-colours.md`); the values in `src/styles/tokens/tokens.ts`, the tint steps and band rules in AI 9 s8 | `npm run tokens:check`, `npm run docs:colours:check` |
+| **Tokens**: spacing, line and radius values (and the colour tokens AI 9 s2 already names) | AI 9, section 2 | `npm run docs:values:check`, `npm run tokens:check` |
 | **Text sizes**: the type table by screen group (phone, tablet, laptop, monitor) | AI 9, section 4, "Text sizes by screen group" | the layout check's text-size rows |
 | **Each part's sizes and variants**: width steps of the cells (VAR019), the square cell, dropdowns, buttons, their states | Library 2 (`library/02-assets-library.md`, written from `src/library`) | `npm run library:check` |
 | **Each shared part's numbers** (label arrow, plus box, rails, Back, card frame...) | AI 10 (`../ai/10-layout-assets.md`, written from `src/library`) | `npm run docs:assets:check` |
