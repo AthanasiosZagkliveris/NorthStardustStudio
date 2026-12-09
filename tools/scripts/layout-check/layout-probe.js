@@ -491,6 +491,12 @@
                 if (founderLabel && !founderLabel.contains(control) && rect(founderLabel).right <= rect(control).left + 0.5 && rect(founderLabel).top < rect(control).bottom && rect(founderLabel).bottom > rect(control).top) {
                     continue;
                 }
+                // (A floated card's field on the card's grid (AI 9 s4, "One grid in a floated card", 2026-12-09): a side-label row, its label in the label
+                // column and its cell from the control column; the walk's "floated-card-grid" measures it.)
+                const gridLabel = cell.closest(".floating-card-body") && getComputedStyle(cell).display === "grid" ? cell.firstElementChild : null;
+                if (gridLabel && !gridLabel.contains(control) && rect(gridLabel).right <= rect(control).left + 0.5 && rect(gridLabel).top < rect(control).bottom && rect(gridLabel).bottom > rect(control).top) {
+                    continue;
+                }
                 if (!rules.near(rect(control).left, rect(cell).left, tolerance)) {
                     fail("control at its column's left edge", control, { control: rect(control).left, column: rect(cell).left });
                 }
@@ -639,6 +645,11 @@
         // 11. Text beside a control: its first line centred on the control's
         // centre line (side labels, a tick's words beside a field, "px", "h").
         const firstLineMid = element => {
+            // (Words that wrap: the first line's own box, where the element flows as text; its middle is the first line's.)
+            const lines = element.getClientRects();
+            if (lines.length > 1 && getComputedStyle(element).display === "inline") {
+                return lines[0].top + lines[0].height / 2;
+            }
             const box = rect(element);
             const line = parseFloat(getComputedStyle(element).lineHeight) || box.height;
             return box.top + Math.min(line, box.height) / 2;
@@ -2784,6 +2795,10 @@
         //      its label's column (56px), 12px between Qty, Price and currency, the currency's left edge the side pickers' (Status's, Responsible's),
         //      the Frequency's right edge the name cell's.
         {
+            const onCardGrid = node => {
+                const field = node.matches(".business-capability-cost-row") ? node.querySelector(":scope > .business-foundation-field") : node.closest(".business-capability-cost-row > .business-foundation-field");
+                return Boolean(node.closest(".floating-card-body")) && Boolean(field) && getComputedStyle(field).display === "grid";
+            };
             for (const card of [...document.querySelectorAll(".card-box-open > *")].filter(visible)) {
                 const box = rect(card);
                 const holder = rect(card.parentElement);
@@ -2795,7 +2810,9 @@
                     if (!visible(input)) continue;
                     const label = (input.getAttribute("aria-label") || "").toLowerCase();
                     const width = rect(input).width;
-                    if (/ quantity$/.test(label)) {
+                    // (A floated card's cost row stands on the card's grid (AI 9 s4, "One grid in a floated card", 2026-12-09): each field a side-label row, its
+                    // cell at its own step from the control column; checked by the walk's "floated-card-grid". The rules below are the opened card's own row.)
+                    if (/ quantity$/.test(label) && !onCardGrid(input)) {
                         const column = input.closest(".business-foundation-field");
                         if (!rules.near(width, 56, tolerance + 0.5) || (column && !rules.near(width, rect(column).width, tolerance + 0.5))) {
                             fail("a card's Qty is as wide as its label's column (56px)", input, { width, column: column ? rect(column).width : null });
@@ -2816,7 +2833,7 @@
                     }
                 }
                 const row = card.querySelector(".business-capability-cost-row");
-                if (row && visible(row)) {
+                if (row && visible(row) && !onCardGrid(row)) {
                     const name = card.querySelector("textarea.card-name-input") || card.querySelector(".strategy-box-head > .strategy-name-static");
                     const price = row.querySelector("input[aria-label$=' price'], input[aria-label*=' price (']");
                     const qty = row.querySelector("input[aria-label$=' quantity']");

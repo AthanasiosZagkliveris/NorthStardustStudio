@@ -2516,7 +2516,8 @@ function measureFloatedCardGrid() {
     const near = (value, list) => list.some(v => Math.abs(value - v) <= 1.5);
     const what = node => (node.getAttribute("aria-label") || node.closest("[aria-label]")?.getAttribute("aria-label") || node.className || "").toString().slice(0, 40);
     const controls = [...card.querySelectorAll("input.interview-input:not([type=checkbox], [type=radio], [type=color]), button.option-picker-trigger, .date-cell, .month-picker-trigger, textarea, .numbered-list")]
-        .filter(node => shown(node) && node !== name && !name?.contains(node) && !node.parentElement.closest(".date-cell, .month-picker-trigger, .option-picker-trigger, .numbered-list") && !node.closest(".brand-hex-cell, .card-head, .strategy-box-head"));
+        .filter(node => shown(node) && node !== name && !name?.contains(node) && !node.parentElement.closest(".date-cell, .month-picker-trigger, .option-picker-trigger, .numbered-list") && !node.closest(".brand-hex-cell, .card-head, .strategy-box-head, .rating-scale-group-list"));
+    // (A rated group's two lists side by side (a Competitor's strengths and weaknesses) are the rating group's own two halves, not rows of the grid.)
     const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
     // (A label cut by its column -- its "i" hidden under the cell, owner 2026-12-09 -- is covered as surely as one a cell stands on.)
     for (const label of labels.filter(node => node.matches(".field-label, .business-foundation-label-info"))) {
