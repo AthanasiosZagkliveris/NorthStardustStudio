@@ -57,3 +57,4 @@ claude-project/
 
 # Pictures made for a report go to exports/ (ignored); none is kept in the main folder
 /*.png
+census.json

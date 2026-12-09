@@ -1359,3 +1359,35 @@
 
     }
 }
+
+@layer screen {
+
+/* EVERY DIALOG TILE'S TITLE BAND IS TWO ROWS HIGH (owner, 2026-12-09, round 3: tile titles of more than one word on two rows, "Do not forget that there are icons
+   as well!"; his choice "Every dialog band two rows": all dialog tile bands one height, as the master tiles'): a title of several words wraps to two rows, centred in
+   its band; a single word too long for the tile keeps its slide (useTitleSlide). A dialog whose titles stand over their symbols (data-title-symbols) keeps its own
+   layout, its symbols fitting under them. The list under the band keeps its rules (TileList): where three lines do not fit, the title alone. */
+.section-tile-dialog:not([data-title-symbols]) .section-tile:not([data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    box-sizing: border-box;
+    min-height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+    translate: none;
+}
+
+.section-tile-dialog:not([data-title-symbols]) .section-tile > .section-tile-title > :is(.section-tile-title-lines, .section-tile-title-named) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: normal;
+    text-align: center;
+}
+
+}
