@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**132 rows: 106 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 11 have neither yet.**
+**133 rows: 106 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 12 have neither yet.**
 
 ## Checked
 
@@ -142,6 +142,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | AI 9 | Rule |
 |---|---|
 | s4 | Square |
+| s4 | The Strategy cards (2026-12-09) |
 | s4 | 1. Page |
 | s4 | 2. Section |
 | s4 | 2. Section |

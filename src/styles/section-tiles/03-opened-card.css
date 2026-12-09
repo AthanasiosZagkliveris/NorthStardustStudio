@@ -188,18 +188,34 @@
 
 }
 
+/* (ONE STYLE AT EVERY DEPTH (owner, 2026-12-09: "All the dialogue cards headers should look the same, as deeper the user goes"; "In bold should be the current part
+   of the dialogue card, not the 1st one"): every name is the title's size, case and ink; the part shown now is bold (the title's weight), the parts before it regular,
+   each a text link back to its view (TextLink, its reaction: bold and underlined under the pointer; text-links.css, "the dialog header's parts"). walk row
+   "dialog-header-one-style".) */
 .dialog-heading-sub {
 
     flex: 0 1 auto;
 
     min-width: 0;
 
-    /* (The names are a size under the root's: an H lower.) */
-    font-size: var(--font-body);
+    font-size: inherit;
     line-height: inherit;
     font-weight: 400;
 
-    color: var(--text-muted);
+    color: var(--title-ink);
+
+}
+
+.dialog-heading-line:has(.dialog-heading-crumb) > .dialog-heading-title,
+.dialog-heading-sub.dialog-heading-crumb {
+
+    font-weight: 400;
+
+}
+
+.dialog-heading-sub.dialog-heading-current {
+
+    font-weight: 700;
 
 }
 
@@ -274,3 +290,41 @@
 
 }
 
+
+/* (A HEADER TOO LONG FOR ITS ROW, now that every name is the title's size: the parts before the one shown now give way, each cut by its own ellipsis (a link longer
+   than its place slides under the pointer, to be read whole: text-links.css), so every one stays in view and can be clicked; the part shown now keeps its whole name
+   while there is room for it. The trail no longer slides to the left, which hid the earlier parts behind one ellipsis.) */
+.dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-trail {
+
+    display: flex;
+    direction: ltr;
+    overflow: visible;
+    text-overflow: clip;
+
+}
+
+.dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-trail-text {
+
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+
+}
+
+.dialog-heading-line > .dialog-heading-title.dialog-heading-crumb,
+.dialog-heading-trail-text > .dialog-heading-crumb {
+
+    flex: 0 1 auto;
+    min-width: 0;
+
+}
+
+.dialog-heading-trail-text > .dialog-heading-current {
+
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}

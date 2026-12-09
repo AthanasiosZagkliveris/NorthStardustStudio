@@ -188,9 +188,9 @@ button.card-tile-symbol[aria-pressed="true"] {
 
 }
 
-/* THE TITLES OF A CATEGORY OR A GROUP are in capitals: on its tile and in the dialog's header while it is open. (The words of a tick in the Inventory filter are sentence case, as every tick's.) */
-.section-tile-category .section-tile-title,
-.dialog-heading-sub {
+/* THE TITLES OF A CATEGORY OR A GROUP are in capitals on its tile. (The words of a tick in the Inventory filter are sentence case, as every tick's.) */
+/* (The dialog header's names are the title's case: owner, 2026-12-09, "All the dialogue cards headers should look the same"; 03-opened-card.css.) */
+.section-tile-category .section-tile-title {
     text-transform: uppercase;
 }
 

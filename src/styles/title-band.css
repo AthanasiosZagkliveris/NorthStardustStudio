@@ -108,7 +108,9 @@
    draws them with no frame, under a dividing line: 07-strategy.css); a Theme's head likewise on its dialog on a wider screen (a phone bands it above). A Metric
    is a card in an Objective, and the Initiatives box a titled list in it, so their heads take the same band (owner, 2026-12-08, "What about initiatives, and
    Metric? Should do not these cards also have coloured bands?"). */
-@media not ((max-width: 600px) and (orientation: portrait)) {
+/* (On an upright phone too (owner, 2026-12-09, the Strategy cards: "Check also on mobile to have the proper coloured bands, gaps, and layout"): the cards stand
+   with no frame there, so the band runs from side to side of the screen, under the dividing line.) */
+@media all {
 
     :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head.strategy-card-head-flat,
     .strategy-metric-box > .strategy-box-head{
@@ -175,10 +177,13 @@
 /* THE FIRST FIELD UNDER A NESTED STRATEGY CARD'S TITLE BAND (owner, 2026-12-08, "Check the gaps (description, card's header)"; AI 9 s8, the row gap): the band
    takes the 12px under the head, so a field that is no band (a Description) stood on the band's edge with no gap. It now keeps the card's 12px under the band;
    a band under it still follows flush (AI 9 s8, Flush). layout check, "strategy-band-gap". */
-@media not ((max-width: 600px) and (orientation: portrait)) {
+@media all {
 
     :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head.strategy-card-head-flat:not([data-top-title]) ~ .strategy-box-body > :first-child:not(.legal-entity-org-section),
-    .strategy-metric-box:not(.strategy-initiatives-box) > .strategy-box-head:not([data-top-title]) + :not(.legal-entity-org-section){
+    .strategy-metric-box:not(.strategy-initiatives-box) > .strategy-box-head:not([data-top-title]) + :not(.legal-entity-org-section),
+    /* (An Objective's Initiatives: its list 12px under its band, as every field under a band (owner, 2026-12-09, Theme cards: "check the gaps"); it stood
+       on the band's edge.) */
+    .strategy-initiatives-box > .strategy-box-head:not([data-top-title]) + :not(.legal-entity-org-section){
 
         margin-top:var(--gap-12);
 

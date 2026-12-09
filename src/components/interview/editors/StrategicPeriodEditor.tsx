@@ -39,7 +39,7 @@ import { FieldMark, FieldStatus } from "../fields/fieldMarks.tsx";
 import NumberedListInput from "../fields/NumberedListInput.tsx";
 import InfoNote from "../fields/InfoNote.tsx";
 import CardNameInput from "../cards/CardNameInput.tsx";
-import CardNav from "../cards/CardNav.tsx";
+import CardNav, { CardTilesButton } from "../cards/CardNav.tsx";
 import { sameAsNew, useDiscardBlank, useGroupView } from "./groupView.ts";
 import { usePhoneLayer } from "../../../hooks/useVerticalLayout.ts";
 import SectionTiles, { DialogHeading, type SectionTile } from "../tiles/SectionTiles.tsx";
@@ -137,11 +137,12 @@ function RoadmapTitle() {
     return usePhoneLayer() ? null : <DialogHeading title="Roadmap" band />;
 }
 
-function StrategyHead({ className, number, kind, help, name, actions }: { className: string; number: number; kind: string; help: string; name: ReactNode; actions: ReactNode }) {
+function StrategyHead({ className, number, kind, help, name, actions, tiles }: { className: string; number: number; kind: string; help: string; name: ReactNode; actions: ReactNode; tiles?: ReactNode }) {
     return (
         <div className={className} data-part="card-title">
             <NumberedName number={number}>{name}</NumberedName>
             <HeadKind kind={kind} help={help} />
+            {tiles}
             {actions}
         </div>
     );
@@ -708,6 +709,7 @@ function ObjectiveList({
                             number={objectiveIndex + 1}
                             kind="Objective"
                             help={OBJECTIVES_HELP}
+                            tiles={ids.length > 1 ? <CardTilesButton kind="Objective" onTiles={() => view.setTiles(true)} /> : null}
                             name={(
                                 <CardNameInput
                                     ariaLabel={`Objective ${objectiveIndex + 1} name`}
@@ -744,7 +746,7 @@ function ObjectiveList({
                             )}
                         />
 
-                        <CardNav kind="Objective" ids={ids} names={objectives.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} />
+                        <CardNav kind="Objective" ids={ids} names={objectives.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} tilesInHead />
 
                         {open && (
 
@@ -1030,6 +1032,7 @@ function MetricList({
                             number={metricIndex + 1}
                             kind="Metric"
                             help={METRICS_HELP}
+                            tiles={ids.length > 1 ? <CardTilesButton kind="Metric" onTiles={() => view.setTiles(true)} /> : null}
                             name={(
                                 <CardNameInput
                                     ariaLabel={`Objective ${objectiveNumber} metric ${metricIndex + 1} name`}
@@ -1055,7 +1058,7 @@ function MetricList({
                             )}
                         />
 
-                        <CardNav kind="Metric" ids={ids} names={metrics.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} />
+                        <CardNav kind="Metric" ids={ids} names={metrics.map(entry => entry.name)} index={view.index} onGo={view.select} onTiles={() => view.setTiles(true)} tilesInHead />
 
                         <CardBody parts={[{ note: "Description", className: "interview-input strategy-note", ariaLabel: `Metric ${metricIndex + 1} description`, disabled: disabled, value: metric.description, onChange: (next) => updateMetric(metricIndex, { description: next }), bare: true }]} />
 

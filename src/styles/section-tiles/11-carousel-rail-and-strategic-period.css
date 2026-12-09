@@ -1,7 +1,8 @@
 @layer app {
 
 /* (A page arrow is hidden while a carousel card is open; a card's own arrows are not page arrows.) */
-.strategy-card-nav .page-arrow {
+.strategy-card-nav .page-arrow,
+.carousel-rail .carousel-rail-arrow {
 
     visibility: visible !important;
 
@@ -486,22 +487,39 @@
 
 }
 
-/* (fourth pass) The date cells fit the longest month and year (September 2029) with 12px at each side, and stand at the right: their right side level with the right side of the first tile below. The label keeps the left edge. */
-.strategy-period-column .strategy-period-box .month-picker {
+/* THE START OVER THE END (owner, 2026-12-09: "Fix the Date fields, the layout seems broken ... Make sure they get part of the design system"; the same pair as an
+   Objective's, owner 2026-11-12: "their drop down cells align properly"): the labels in one column, the two cells starting at one x, each cell the date step
+   (--control-date, AI 9 s4 "Sizes: the closed set", Date 160), never narrower -- the picker's 160px held its label too, so the cell kept what the label left
+   and cut the date ("Apr 2..."). */
+.strategy-period-column .strategy-period-box {
 
-    width: var(--control-date);
+    display: grid;
 
-    justify-content: space-between;
+    grid-template-columns: max-content var(--control-date);
+
+    gap: var(--space-field) var(--gap-12);
+
+}
+
+.strategy-period-column .strategy-period-box > .month-picker {
+
+    display: grid;
+
+    grid-column: 1 / -1;
+
+    grid-template-columns: subgrid;
+
+    align-items: center;
+
+    width: auto;
 
 }
 
 .strategy-period-column .strategy-period-box .month-picker-trigger {
 
-    width: 100%;
+    width: var(--control-date);
 
-    max-width: var(--control-date);
-
-    min-width: 0;
+    min-width: var(--control-date);
 
     box-sizing: border-box;
 
@@ -535,7 +553,8 @@
 
     display: grid;
 
-    grid-template-columns: minmax(0, 215px) minmax(0, 1fr);
+    /* (The dates' column as wide as its labels and cells; the Roadmap takes the rest.) */
+    grid-template-columns: max-content minmax(0, 1fr);
 
     column-gap: var(--gap-12);
 

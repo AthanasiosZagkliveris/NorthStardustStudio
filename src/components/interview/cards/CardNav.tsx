@@ -20,7 +20,9 @@ export default function CardNav({
 
     onGo,
 
-    onTiles
+    onTiles,
+
+    tilesInHead = false
 
 }: {
 
@@ -36,6 +38,9 @@ export default function CardNav({
     onGo: (id: string) => void;
     /** Shows the group as tiles. */
     onTiles: () => void;
+    /** The symbol that shows the group as tiles stands in the card's head, left of its "+" (CardTilesButton), not at the tag's top (an Objective's and a
+        Metric's, owner 2026-12-09: "place the minimise control in their cards, left side of the + button"). */
+    tilesInHead?: boolean;
 
 }) {
 
@@ -53,17 +58,7 @@ export default function CardNav({
                 stand in a row at the card's foot, as the page's rail at the footer: 07-strategy.css.) */}
             <nav className="strategy-card-nav" aria-label={kind + " navigation"}>
 
-                <button
-                    type="button"
-                    className="strategy-box-tiles"
-                    aria-label={"Show the " + kind + "s as tiles"}
-                    onClick={onTiles}
-                >
-                    {/* Four diagonal arrows pointing at the centre. */}
-                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                        <path d="M2 2 L6.5 6.5 M3 6.5 H6.5 V3 M14 2 L9.5 6.5 M13 6.5 H9.5 V3 M2 14 L6.5 9.5 M3 9.5 H6.5 V13 M14 14 L9.5 9.5 M13 9.5 H9.5 V13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </button>
+                {!tilesInHead && <CardTilesButton kind={kind} onTiles={onTiles} />}
 
                 <NavArrow className="page-arrow strategy-card-nav-previous" direction="previous" label={"Previous " + kind} onClick={() => onGo(ids[index === 0 ? last : index - 1])} />
 
@@ -91,4 +86,25 @@ export default function CardNav({
         </div>
     );
 
+}
+
+
+/**
+ * THE SYMBOL THAT SHOWS A GROUP AS TILES (four arrows pointing at the centre): at the top of a card's rail tag (a Goal's), or in the card's head, left of its
+ * "+" (an Objective's, a Metric's: owner, 2026-12-09). A card alone has none.
+ */
+export function CardTilesButton({ kind, onTiles }: { kind: string; onTiles: () => void }) {
+    return (
+        <button
+            type="button"
+            className="strategy-box-tiles"
+            aria-label={"Show the " + kind + "s as tiles"}
+            onClick={onTiles}
+        >
+            {/* Four diagonal arrows pointing at the centre. */}
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M2 2 L6.5 6.5 M3 6.5 H6.5 V3 M14 2 L9.5 6.5 M13 6.5 H9.5 V3 M2 14 L6.5 9.5 M3 9.5 H6.5 V13 M14 14 L9.5 9.5 M13 9.5 H9.5 V13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+        </button>
+    );
 }

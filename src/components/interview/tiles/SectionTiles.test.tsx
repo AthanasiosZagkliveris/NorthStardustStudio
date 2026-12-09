@@ -438,7 +438,8 @@ describe("a section tile's dialog", () => {
         render(<Harness initial={twoInEach()} />);
         openTile("Utilities");
         const dialog = topDialog();
-        const back = within(dialog).getByRole("button", { name: "Back" });
+        // (The foot's Back; where the dialog's tab stands beside it, the Back before the title answers instead and the foot's is hidden: AI 9, "The dialog header".)
+        const back = dialog.querySelector<HTMLElement>(".section-tile-back")!;
         expect(dialog.lastElementChild?.contains(back)).toBe(true);
         expect(dialog.querySelector(".section-tile-dialog-body")!.compareDocumentPosition(back) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
