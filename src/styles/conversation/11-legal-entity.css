@@ -1703,6 +1703,26 @@
 
 }
 
+/* (Between 601 and 900px the Organisation keeps its two columns (above), so it keeps their 12px gap and the second column's divider too: the stacking rules of
+   900px and under took them, and at 768 the first column's cells ran under the divider (nightly layout check of 2026-12-09, "nothing overflows its card").) */
+@media (min-width: 601px) and (max-width: 900px){
+
+    .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field:first-child:not(:only-child){
+
+        padding-right:var(--space-cell);
+
+    }
+
+    .legal-entity-grid-organization.legal-entity-audience.legal-entity-org-fields > .legal-entity-field + .legal-entity-field{
+
+        padding-left:var(--space-cell);
+
+        border-left:1px solid var(--band-divider, var(--line-divider));
+
+    }
+
+}
+
 /* THE PHONE (600px and under; layout rules section 23, "The phone"): the two columns stand one under the other (two of 166px held "Quillfield Autom..." and cut
    the Activities' codes), with no divider between them. */
 @media (max-width: 600px){
