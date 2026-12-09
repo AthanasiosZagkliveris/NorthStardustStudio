@@ -820,7 +820,6 @@ None.
   - Options: an amount range, From and To, in the organisation's currency, per the Segment's terms (O3); or Not known yet (owner, 2026-11-18).
   - "i":
     - The price range customers see today, From and To in your currency. It helps you place your own price.
-    - Tick Not known yet until you find out: their website, a quote or what their customers say.
     - Based on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method.
 
 ### 5.2 Market

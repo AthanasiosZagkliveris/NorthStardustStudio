@@ -1,4 +1,3 @@
-import SourceNote from "../../fields/SourceNote.tsx";
 /**
  * ONE COMPETITOR CARD (Questions 14): its Type, its Description boxes with K1 to K7, the SWOT with K8 and K9, and the Insights with K10.
  * One part of useFoundationSubsections (moved out whole on 2026-11-09, no change of behaviour): what it reads of the Segment and of the page comes in as `scope`.
@@ -28,13 +27,10 @@ import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { labelWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { countryCurrency } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
-import { effectiveOfferingAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 
 /** The card's side labels that stand as wide as their words: its Type's, under the name, and its price's From (demand.css, "A range, From and To"). */
 const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-compact > .business-field-inline > .business-foundation-label-info > .field-label, .business-demand-range > .business-field-inline:first-child > .field-label";
 
-/** The unit a K15 price is per, from the Segment's terms (O3). */
-const PRICE_PER: Readonly<Record<string, string>> = { once: "sale", session: "session", rent: "hire", commission: "sale", project: "project", subscription: "month", retainer: "month", payg: "month", licence: "year" };
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../../../../framework/engine/answers/AnswerUtils.ts";
 
@@ -154,13 +150,11 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     const openingTicks = (answers.k10 ?? []).filter(id => openings.some(opening => opening.id === id));
     const controls: Record<CompetitorQuestionId, () => ReactNode> = {
     k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={COMPETITOR_OFFER_OPTIONS} />,
-    // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency, per the Segment's terms (O3), or Not known
-    // yet, which clears them. The competitor's own facts: never compared with the founder's price.
+    // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency (no "Not known yet" box and no "per" line: owner, 2026-12-09, round 3).
+    // The competitor's own facts: never compared with the founder's price.
     k15: () => {
         const range = competitorPriceRange(answers);
         const currency = countryCurrency(identity?.country ?? "");
-        const terms = segment.offerings.map(offering => effectiveOfferingAnswers(offering, segment, identity).o3?.[0]).find(Boolean) ?? "";
-        const per = PRICE_PER[terms] ?? "";
         const amount = (key: "from" | "to", label: string) => (
             <CardBody key={key} parts={[{ field: labelWithCurrency(label, currency), inline: true, by: "business", control: <>
                 <NumberCell
@@ -168,7 +162,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     limits={NUMBER_LIMITS.competitorPrice}
                     aria-label={label + ", " + words("k15") + ", " + whose}
                     placeholder="e.g. 40"
-                    disabled={disabled || range.unknown}
+                    disabled={disabled}
                     value={range[key]}
                     onChange={(event) => {
                         const next = limitedNumberText(event.target.value, range[key], NUMBER_LIMITS.competitorPrice);
@@ -188,13 +182,6 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                 {/* (From's cell starts where the Type's does: the card's side labels share one column, the widest of their words (owner, 2026-12-09: "Their
                     cells need alignment"; AI 9 s11, "A card's cells start at one left edge").) */}
                 <OneLabelColumn labels={COMPETITOR_SIDE_LABELS} />
-                {per && <SourceNote>{"Per " + per + ", as your Offerings are sold."}</SourceNote>}
-                <TickField className="business-foundation-tick" disabled={disabled} checked={range.unknown}
-                    onChange={(event) => write(event.currentTarget.checked
-                        ? { ...Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "k15")), "k15-unknown": ["yes"] }
-                        : Object.fromEntries(Object.entries(answers).filter(([key]) => key !== "k15-unknown")))}>
-                    Not known yet
-                </TickField>
             </>
         );
     },

@@ -36,10 +36,10 @@ describe("P9: an Objective's drafts", () => {
 });
 
 describe("K15 and P7: what competitors charge", () => {
-    it("keeps From and To as typed, or Not known yet, and spans the Segment's competitors", async () => {
+    it("keeps From and To as typed, drops an old Not known yet, and spans the Segment's competitors", async () => {
         const { competitorSettle, competitorsPriceRange, competitorTable } = await import("./choices/CompetitorQuestions");
         expect(competitorSettle({ k15: ["40", "120"] }, "direct").k15).toEqual(["40", "120"]);
-        expect(competitorSettle({ k15: ["40", "120"], "k15-unknown": ["yes"] }, "direct")).toEqual({ "k15-unknown": ["yes"] });
+        expect(competitorSettle({ k15: ["40", "120"], "k15-unknown": ["yes"] }, "direct")).toEqual({ k15: ["40", "120"] });
         // (Not asked of the status quo: its answer goes.)
         expect(competitorSettle({ k15: ["40", "120"] }, "status-quo").k15).toBeUndefined();
         expect(competitorsPriceRange([{ type: "direct", questions: { k15: ["40", "120"] } }, { type: "indirect", questions: { k15: ["90", "300"] } }, { type: "direct", questions: { "k15-unknown": ["yes"] } }]))

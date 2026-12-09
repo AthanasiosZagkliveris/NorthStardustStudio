@@ -742,6 +742,10 @@ export function useCapabilitySections(earlier: Earlier) {
         // (Every category has its tile, empty or not: only the section tile itself is empty when no category exists.)
         const filled = args.categories;
         const big = (category: ViewCategory) => category.cards.length >= CATEGORY_TILE_MIN_CARDS;
+        // (A RESOURCES TILE IS ITS NINE SYMBOLS, A NEW CARD OR NOT (owner, 2026-12-09, round 3: the tile listed ten lines, "No category" among them, past its foot;
+        // AI 9 s9, "Four listed items" and the symbol grid "always"): the cards still to be filed have no symbol, so their line would turn the grid into a list of
+        // ten; they stand in the tile's dialog, under "No category", and the new card opens floating as before.)
+        const lined = args.id === "resources" ? filled.filter(category => category.id !== NO_CATEGORY) : filled;
         return {
             id: args.id,
             title: args.title,
@@ -751,9 +755,9 @@ export function useCapabilitySections(earlier: Earlier) {
             empty: false,
             view: true,
             isChannelCard: (cardId: string) => channelToneIds.has(cardId),
-            items: filled.flatMap(category => big(category) ? [category.title] : category.cards.map(card => card.name.trim() || card.unnamed)),
+            items: lined.flatMap(category => big(category) ? [category.title] : category.cards.map(card => card.name.trim() || card.unnamed)),
             // A category with no card is faded; Offering's Channel line (Resources) is teal; a line of Offering's Activities / Partners & Suppliers that holds cards a channel made has a teal bullet behind its own.
-            itemMarks: filled.flatMap((category): ItemMark[] => big(category)
+            itemMarks: lined.flatMap((category): ItemMark[] => big(category)
                 ? [{
                     // (A Resources category's symbol, shown where the tile cannot list every category: the responsive layout, section 4.4.)
                     symbol: args.id === "resources" ? getResourceIcon(category.title, category.cards.length === 0) : undefined,
@@ -763,8 +767,8 @@ export function useCapabilitySections(earlier: Earlier) {
                 }]
                 : category.cards.map((card): ItemMark => ({ teal: card.tone === "channel" }))),
             // ("No category" holds the cards still to be filed: its line opens the first card floating, the arrows going through the others.)
-            links: filled.flatMap((category): TileLink[] => big(category) ? [category.id === UNASSIGNED_CATEGORY && category.cards.length > 0 ? { card: category.cards[0].id } : { box: category.id }] : category.cards.map(card => ({ card: card.id }))),
-            boxHolds: Object.fromEntries(filled.filter(big).map(category => [category.id, category.cards.map(card => card.id)])),
+            links: lined.flatMap((category): TileLink[] => big(category) ? [category.id === UNASSIGNED_CATEGORY && category.cards.length > 0 ? { card: category.cards[0].id } : { box: category.id }] : category.cards.map(card => ({ card: card.id }))),
+            boxHolds: Object.fromEntries(lined.filter(big).map(category => [category.id, category.cards.map(card => card.id)])),
             // (Every card of the section: a resource, an activity, a partner or provider, the Workspace's form.)
             cardFor: (cardId: string) => parentCard(cardId)?.node ?? childCard(cardId)?.node ?? null,
             captionFor: completedCaption,

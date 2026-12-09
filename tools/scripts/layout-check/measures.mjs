@@ -2700,7 +2700,9 @@ function measureDialogHeadAndRail() {
                 out.push({ rule: back, detail: "no Back before the title" });
             } else {
                 // (Before the words, never over them: a Back moved by an offset meant for the footer's stood on the title's first letter, round 3.)
-                const words = [...head.children].find(part => part !== arrow && shown(part) && (part.textContent ?? "").trim());
+                // (The words on the Back's own row: Inventory's head stands its count on a row above the Back and its legend.)
+                const row = arrow.getBoundingClientRect();
+                const words = [...head.children].find(part => part !== arrow && shown(part) && (part.textContent ?? "").trim() && part.getBoundingClientRect().bottom > row.top && part.getBoundingClientRect().top < row.bottom);
                 if (words && arrow.getBoundingClientRect().right > words.getBoundingClientRect().left + 0.5) {
                     out.push({ rule: back, detail: "the Back stands over the title's words" });
                 }
@@ -2837,6 +2839,35 @@ function measureNumberOnNameLine() {
         }
     }
     return found.slice(0, 4);
+}
+
+/** A PAGE'S TITLE ON ITS FIRST CHAPTER'S EDGE (owner, 2026-12-09, round 3, his line down the Brand System's title and its first chapter card): the System's
+ *  name starts where the page's first chapter card starts, with a rail on the left or without. */
+function measurePageTitleOnChapterEdge() {
+    const words = document.querySelector(".interview-header-system");
+    const card = [...document.querySelectorAll(".answer-columns > .business-foundation-card, .business-foundation-input.business-foundation-card")].filter(node => node.getClientRects().length && node.getBoundingClientRect().width > 200).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)[0];
+    if (!words || !words.getClientRects().length || !card || document.querySelector(".section-tile-dialog, .floating-card-body")) {
+        return [];
+    }
+    const off = words.getBoundingClientRect().left - card.getBoundingClientRect().left;
+    return Math.abs(off) > 1.5 ? [{ rule: "a page's title starts on its first chapter card's edge", detail: (words.textContent ?? "").trim() + ": " + off.toFixed(1) + "px off" }] : [];
+}
+
+/** A RESOURCES TILE IS ITS SYMBOLS (owner, 2026-12-09, round 3: the tile listed ten lines past its foot while a new card had no category; AI 9 s9, "Four
+ *  listed items"): every Resources tile on the page shows its symbol grid, never a list of its categories. */
+function measureResourcesTileSymbols() {
+    const out = [];
+    for (const tile of document.querySelectorAll("button.section-tile[data-tile=resources]")) {
+        const slot = tile.closest(".section-tile-slot") ?? tile.parentElement;
+        const list = slot?.querySelector(".section-tile-list");
+        if (!tile.getClientRects().length || !list || !list.getClientRects().length) {
+            continue;
+        }
+        if (!list.hasAttribute("data-symbols")) {
+            out.push({ rule: "a Resources tile shows its symbols, never a list of its categories", detail: "a list of " + list.children.length + " lines" });
+        }
+    }
+    return out;
 }
 
 /** A PERCENT CLEAR OF ITS SIGN (owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal point)"; Library 2,
@@ -2984,6 +3015,10 @@ function measureTileTitleBand() {
         if (!title || !lines || !lines.getClientRects().length) {
             continue;
         }
+        // (Words cut -- a tile too small for them, its title sliding under the pointer or clamped at three lines (AI 9 s9) -- have no whole block to centre.)
+        if (lines.scrollWidth > lines.clientWidth + 1 || lines.scrollHeight > lines.clientHeight + 1) {
+            continue;
+        }
         const name = (title.textContent ?? "").trim().slice(0, 28);
         const t = tile.getBoundingClientRect();
         const edge = parseFloat(getComputedStyle(tile).borderTopWidth) || 0;
@@ -3058,7 +3093,7 @@ function measureFoldArrowOnLine() {
     return out;
 }
 
-export { measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
+export { measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

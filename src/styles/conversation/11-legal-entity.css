@@ -1863,6 +1863,9 @@
 
         top: 0;
 
+        /* (Centred by its label's row alone: the inline label's margin, half its press area less its line, set it a few pixels high, -4px with a finger's 44px.) */
+        margin-block: 0;
+
     }
 
 }

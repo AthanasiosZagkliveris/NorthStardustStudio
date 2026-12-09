@@ -181,9 +181,9 @@ This follows the type rules already built for the text boxes: a substitute has n
 *Built (owner, 2026-11-18 03:08 UTC+2: "Build K15 and P7 now"), as Questions 20, 12.2 proposed.*
 
 - **Where:** the Offerings part, under K1; asked of direct and indirect competitors and substitutes (a substitute: "What does this alternative cost?").
-- **Control:** From and To (`NumberCell`, the organisation's currency in the label), "Per sale / session / project / month / year" from the Segment's Offerings' terms (O3); a tick "Not known yet" that clears both (`TickField`).
-- **The "i":** the price range customers see today, From and To in your currency, to help place your own price; Not known yet until you find out; Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method* (last).
-- **Saved as:** `k15` [From, To] as typed, or `k15-unknown` ["yes"].
+- **Control:** From and To (`NumberCell`, the organisation's currency in the label). No "per" line and no "Not known yet" tick (owner, 2026-12-09, round 3: removed; an empty range says it is not known).
+- **The "i":** the price range customers see today, From and To in your currency, to help place your own price; Based on: MIT OpenCourseWare 15.818 *Pricing*; Penn State Extension, *Choosing a pricing method* (last).
+- **Saved as:** `k15` [From, To] as typed (an old `k15-unknown` is dropped when the card settles).
 - **Read by:** the Business Plan's competitor table ("What they charge", "£40 to £120"); the export, a "What they charge" line under each competitor's description; the price's "i" on Revenue & Pricing (P7: "Your competitors charge about £40 to £300 for a similar offer", the lowest From to the highest To across the Segment's competitors). Never compared with the founder's own price (the start-up rule).
 
 ### K16. Which of the Profile's needs do they meet?

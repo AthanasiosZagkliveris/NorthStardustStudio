@@ -481,7 +481,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 node.style.width = "";
                 node.style.overflowWrap = "normal";
                 node.style.wordBreak = "normal";
-                const over = node.scrollWidth > node.clientWidth + 1;
+                // (A Master Tile's words stand in their clamped span (.section-tile-title-lines, round 3), which hides what runs past it: the span is measured too.)
+                const lines = node.querySelector<HTMLElement>(":scope > .section-tile-title-lines");
+                const over = node.scrollWidth > node.clientWidth + 1 || (!!lines && lines.scrollWidth > lines.clientWidth + 1);
                 node.style.overflowWrap = "";
                 node.style.wordBreak = "";
                 node.style.width = width;
@@ -660,7 +662,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             },
             readOver: () => {
                 if (first) {
-                    first.over = node.scrollWidth > node.clientWidth + 1;
+                    // (And its clamped span of words, which hides what runs past it: wordTooWide.)
+                    const lines = node.querySelector<HTMLElement>(":scope > .section-tile-title-lines");
+                    first.over = node.scrollWidth > node.clientWidth + 1 || (!!lines && lines.scrollWidth > lines.clientWidth + 1);
                 }
             },
             restore: () => {

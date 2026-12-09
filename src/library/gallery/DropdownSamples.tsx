@@ -7,7 +7,7 @@ import Sample, { GROUNDS } from "./Sample";
 
 /** What each variant draws: its options and how the picker is asked to size itself. */
 const SPECS: Record<string, { options: string[]; hug?: boolean; disabled?: boolean; headings?: Record<string, string> }> = {
-    "step-s": { options: ["Yes", "No", "Not sure"] },
+    "step-s": { options: ["Yes", "No"] },
     "step-m": { options: ["No tax at business level", "Corporate tax", "Pass-through"] },
     "step-l": { options: ["Private Company Limited by Shares", "Limited Liability Partnership"] },
     "hug": { options: ["Annually", "Monthly", "Quarterly"], hug: true },

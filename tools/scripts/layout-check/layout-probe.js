@@ -1804,7 +1804,8 @@
                         // (A line of two columns -- a name and its figure -- is drawn by its two parts: the line itself has no box, display: contents.)
                         const items = [...list.children].filter(item => visible(item) || (getComputedStyle(item).display === "contents" && [...item.children].some(visible)));
                         // A list holds EVERY item and scrolls inside its bounds when they do not fit (thin themed scrollbar, no "+N more").
-                        const scrolls = list.scrollHeight > list.clientHeight + 1;
+                        // (Not a grid of symbols: it holds only the whole rows that fit (data-symbol-off) and stands open for a symbol's growth and its press area, overflow visible.)
+                        const scrolls = !list.hasAttribute("data-symbols") && list.scrollHeight > list.clientHeight + 1;
                         if (scrolls && (getComputedStyle(list).overflowY !== "auto" || !list.hasAttribute("data-scrolls"))) {
                             fail("a tile's list that does not fit scrolls inside its bounds", list, { overflowY: getComputedStyle(list).overflowY });
                         }
@@ -3235,8 +3236,8 @@
                 const alpha = /\/\s*([\d.]+)\s*\)$/.exec(ground) ?? /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/.exec(ground);
                 return alpha ? parseFloat(alpha[1]) > 0 : true;
             };
-            // (A title band: a section's or a box's head, or a band on the opaque section fill -- a Funding source's name.)
-            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child") || /^rgb\(/.test(getComputedStyle(node).backgroundColor);
+            // (A title band: a section's or a box's head, a box title (AI 9 s8 "Box title"), or a band on the opaque section fill -- a Funding source's name.)
+            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .legal-entity-org-section:has(> .business-box-subtitle)") || /^rgb\(/.test(getComputedStyle(node).backgroundColor);
             const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
             for (const parent of parents) {
                 const kids = [...parent.children].filter(node => visible(node) && rect(node).height > 0 && !node.matches(".business-capability-card-rule, .business-capability-card-rule-double"));
