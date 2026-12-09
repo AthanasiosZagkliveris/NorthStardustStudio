@@ -2162,9 +2162,15 @@
                     if (!rules.near(box.right - p.right, spec.cardPadding, tolerance + 1) || !rules.near(box.bottom - p.bottom, spec.cardPadding, tolerance + 1)) {
                         fail("a tile's + box stands at its lower right, 12px from the edges", plus, { right: box.right - p.right, bottom: box.bottom - p.bottom });
                     }
-                    const list = slot.querySelector(".section-tile-list");
-                    if (list && rect(list).bottom > p.top + tolerance) {
-                        fail("a tile's list stays clear of its + box", plus, { list: rect(list).bottom, plus: p.top });
+                    // (FOUR LISTED ITEMS, BESIDE THE "+" (owner, 2026-12-09, item 12; AI 9 s4): the list may run down beside the "+"; a line beside it ends,
+                    // by its padding and its ellipsis, 12px before it.)
+                    for (const line of [...slot.querySelectorAll(".section-tile-list > li")].filter(visible)) {
+                        const r = rect(line);
+                        const list = rect(line.parentElement);
+                        const end = r.right - (parseFloat(getComputedStyle(line).paddingRight) || 0);
+                        if (Math.min(r.bottom, list.bottom) > p.top + tolerance && r.top < p.bottom - tolerance && end > p.left - 12 + tolerance) {
+                            fail("a tile's list stays clear of its + box", plus, { line: end, plus: p.left });
+                        }
                     }
                     if (!/^Add [A-Z][A-Za-z ]* to /.test(plus.getAttribute("aria-label") || "")) {
                         fail("a tile's + box is named 'Add <Item> to <tile>'", plus, { label: plus.getAttribute("aria-label") });

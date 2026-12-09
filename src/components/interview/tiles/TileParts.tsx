@@ -1052,9 +1052,20 @@ export function TileList({
             const top = node.getBoundingClientRect().top;
             for (const item of Array.from(node.children) as HTMLElement[]) {
                 const line = item.getBoundingClientRect();
-                const over = line.right - (box.left - 12);
+                // (In the list's own pixels: a dialog still opening, or a tile grown on hover, is drawn scaled.)
+                const scale = line.width > 0 ? item.offsetWidth / line.width : 1;
+                const over = (line.right - box.left) * scale + 12;
                 if (line.bottom > box.top && line.top < box.bottom && line.top - top < room && over > 0) {
                     item.style.paddingRight = Math.ceil(over) + "px";
+                    // (A list as wide as its words grows with the padding, up to its room: the line is read again and its padding grows by what is still over.)
+                    for (let round = 0; round < 3; round += 1) {
+                        const now = item.getBoundingClientRect();
+                        const still = (now.right - box.left) * scale + 12 - (parseFloat(item.style.paddingRight) || 0);
+                        if (still <= 0.5) {
+                            break;
+                        }
+                        item.style.paddingRight = Math.ceil((parseFloat(item.style.paddingRight) || 0) + still) + "px";
+                    }
                 }
             }
         };
@@ -1106,7 +1117,10 @@ export function TileList({
             // it (owner, 2026-11-24 01:59 UTC+2, the symbols' "+" clearance), cut by its ellipsis.)
             const plusBox = node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile-plus, .plus-box") ?? null;
             const tileFoot = (node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile") ?? layer).getBoundingClientRect().bottom;
-            const room = plusBox ? Math.max(rowRoom, Math.floor(tileFoot - 12 - node.getBoundingClientRect().top)) : rowRoom;
+            // (A card tile's circles (its marks, at its foot) keep their own room: the list ends 4px above them, AI 9 s9 "Card tiles".)
+            const circles = node.closest(".card-tile-slot")?.querySelector<HTMLElement>(":scope > .card-tile-symbols") ?? null;
+            const foot = circles && circles.getClientRects().length > 0 ? Math.min(tileFoot - 12, circles.getBoundingClientRect().top - 4) : tileFoot - 12;
+            const room = plusBox ? Math.max(rowRoom, Math.floor(foot - node.getBoundingClientRect().top)) : rowRoom;
             node.style.height = "auto";
             node.style.maxHeight = "none";
             node.removeAttribute("data-symbols");
@@ -1351,6 +1365,9 @@ export function TileList({
             settling = 0;
             measureList(measurer, "soon");
         });
+        // (And the list's own width where it stands in a layer: a dialog's lists take one width after they measure, and a line beside the "+" is cut by that
+        // width -- item 12, 2026-12-09.)
+        const unwatchOwn = layer ? watchListSize(node, () => measureList(measurer, "soon")) : () => undefined;
         // (Measured again when the page's titles take one size: TileTitle.)
         const again = () => measureList(measurer, "next frame");
         window.addEventListener("tile-titles-unified", again);
@@ -1358,6 +1375,7 @@ export function TileList({
             scopeChanged();
             listsToMeasure.delete(measurer);
             unwatch();
+            unwatchOwn();
             window.removeEventListener("tile-titles-unified", again);
         };
     }, [drawnKey]);
