@@ -1,6 +1,7 @@
 import { ComponentProps, Fragment, MouseEvent as ReactMouseEvent, ReactNode, RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import AddButton from "../../controls/AddButton.tsx";
 import { fontsReady } from "../../../hooks/fontsReady.ts";
+import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 import { type TileLink, type ItemMark } from "./SectionTileTypes.ts";
 import { PAGE_STATUS_WORDS } from "../../../framework/engine/status/PageStatus";
 import { incompleteTitle, TILE_DIVIDER, drawnTitle, plainTitle, brokenLines, boldWords, scaleOrigin } from "./SectionTileGeometry.tsx";
@@ -577,9 +578,10 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 // keep 3 tiles per row"): a tile under 180px a side (a tablet in portrait three across), beside a phone's; a larger tile keeps its cut title sliding under the pointer.)
                 // (And on every touch screen, whatever the tile's size (owner, 2026-11-26 17:04 UTC+2, the touch proposal): a cut title slides only under a pointer,
                 // so a finger reads its whole title, over its symbol.)
-                // (And on every screen since the owner's go of 2026-12-09 15:11 UTC+2 (a tablet held sideways is a laptop; the pointer changes behaviour only):
-                // one rule for a cut dialog title, whatever the input.)
-                const cut = parseFloat(node.getAttribute("data-words-width") ?? "0") > three + 0.5;
+                // (Since the owner's go of 2026-12-09 15:11 UTC+2 (a tablet held sideways is a laptop; the pointer changes behaviour only): the tile's size and the
+                // phone decide, not the input; a tablet's larger tile keeps its cut title as a laptop's, sliding under a pointer.)
+                const small = isPhone() || (typeof window.matchMedia === "function" && window.matchMedia("(min-width: 601px)").matches && tile.getBoundingClientRect().width < 180);
+                const cut = small && parseFloat(node.getAttribute("data-words-width") ?? "0") > three + 0.5;
                 if (tile.hasAttribute("data-title-cut") !== cut) {
                     tile.toggleAttribute("data-title-cut", cut);
                 }

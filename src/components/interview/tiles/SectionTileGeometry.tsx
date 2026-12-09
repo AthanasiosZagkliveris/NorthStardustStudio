@@ -425,7 +425,9 @@ export function dialogFrame(opener?: HTMLElement | null): { width: number; heigh
         // work ... and do it!"): Material's sheets span the window up to 640dp. A tablet in landscape gives a section 396px, its dialog's tiles 115px, too small for
         // their names, which a finger never reads in a tooltip; at 640px they take 196px, their titles and lists, as on a monitor. It stays inside the page's cards,
         // from its own section's edge.)
-        if (box.width < TOUCH_DIALOG_WIDTH) {
+        // (On every screen since the owner's go of 2026-12-09 15:11 UTC+2 (a tablet held sideways is a laptop), where the page's master tiles are under 180px a side
+        // (AI 9 s4, "Where a dialog's tiles are too small for text"): a laptop of the same size takes the same dialog; a wider page keeps its section's width.)
+        if (box.width < TOUCH_DIALOG_WIDTH && opener && opener.getBoundingClientRect().width < 180) {
             const area = document.querySelector<HTMLElement>(".conversation-card")?.getBoundingClientRect();
             if (area && area.width > box.width) {
                 const width = Math.min(TOUCH_DIALOG_WIDTH, area.width);
