@@ -543,6 +543,15 @@ body {
   color: var(--label-color);
 }
 
+/* (A LABEL OVER ITS TEXT BOX IS 6PX FROM IT BY ITS LETTERS (owner, 2026-12-09, item 23: "Free-text label to box gap", the phone's Imprint First and Lasting
+   impression; AI 9 s3, "A label is 6px from its control", --space-label): the label's line is no taller than its letters, as a field's label over its cell
+   on the Capability page (capability-overview.css, 1.15), so the 6px is the gap the eye reads, not 6px under a 28px line. Every screen. Layout check
+   "label-over-text-box". A free-text box only: a label beside a cell (a Competitor's From and To) keeps its line, so its words stay on the
+   cell's centre line.) */
+.field-label:has(+ textarea) {
+  line-height: 1.15;
+}
+
 /* (A label's last word and its "i" on one line (LabelWords, FieldLabel.tsx; phone round 8, point 3).) */
 .label-tail {
   white-space: nowrap;

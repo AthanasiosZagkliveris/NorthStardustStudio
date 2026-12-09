@@ -175,7 +175,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         return <Line key={"line-" + at} double={part.double} className={part.className} />;
     }
     if ("boxes" in part) {
-        const boxes = <EngagementBoxes>{part.boxes.filter((box): box is CardBox | CardShared => !!box).map((box, place) => "shared" in box ? <Fragment key={"shared-" + place}>{box.shared}</Fragment> : boxDrawn(box))}</EngagementBoxes>;
+        const boxes = <EngagementBoxes lead={at === 0}>{part.boxes.filter((box): box is CardBox | CardShared => !!box).map((box, place) => "shared" in box ? <Fragment key={"shared-" + place}>{box.shared}</Fragment> : boxDrawn(box))}</EngagementBoxes>;
         return part.column ? <SingleColumn key={"boxes-" + at}>{boxes}</SingleColumn> : <Fragment key={"boxes-" + at}>{boxes}</Fragment>;
     }
     if ("box" in part) {

@@ -833,3 +833,44 @@ label:has(> input[type="checkbox"]) > :not(input) {
     }
 
 }
+
+/* COST OF EACH OFFERING'S CARD: ITS GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; AI 9 s4, round 16: "Fields under a layer's title band
+   stand 12px under it"; "One margin: 12px"): the figure tiles stand 12px under the title band, and a card with no x (nothing to remove: its figures are
+   gathered) keeps the card's 12px on the right like every card's, as a founder's card with no x does above. Layout check "card-figures-gaps". */
+@layer screen {
+
+    .floating-card-body .financial-funding-card:not(:has(> .strategy-box-head .strategy-box-remove)) {
+
+        grid-template-columns: 0 minmax(0, 1fr) 0;
+
+    }
+
+    /* (Where the head's band reaches 12px under its title row (the wider screens: a phone, upright or held sideways, keeps no such margin and its tiles stand
+       12px under already).) */
+    @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
+
+        .floating-card-body .financial-funding-card > .strategy-box-head + .financial-tiles {
+
+        margin-top: var(--space-field);
+
+    }
+
+    }
+
+}
+
+/* A BRAND CARD (A COLOUR'S, A TYPEFACE'S, AN IMAGE'S) AND A FINANCIALS CARD (AN OFFERING'S COST, A FUNDING SOURCE, A FOUNDER'S CAPITAL) RUN DOWN TO THE DIALOG'S FOOT WITH ITS HOLDER (owner, 2026-12-09, item 7: a floated card's gaps, its
+   "Recorded" note; AI 9 s8, "The lower edges on one level", 2026-12-03): FloatingCards lengthens the card's holder to stand level with the dialog beside it;
+   the card itself now fills that holder, its end in its last band's colour (cardEndGround.ts), so no empty room stands between the card and its "Recorded"
+   note. Layout check "card-foot-12". */
+@layer screen {
+
+    .floating-card-body > .brand-style > .brand-style-cards > .brand-style-card:only-child,
+    .floating-card-body > .financial-funding-floating > .financial-funding-card:only-child {
+
+        flex: 1 0 auto;
+        align-content: start;
+
+    }
+
+}
