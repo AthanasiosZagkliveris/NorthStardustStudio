@@ -1,6 +1,6 @@
 # The research and the sources (Research 1 to 22)
 
-Status: **index**, written 2026-12-08. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
+Status: **index**, written 2026-12-09. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
 The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), business planning apps compared (16), the help and data pages (17) and welcoming new users (18).
 
@@ -29,4 +29,4 @@ The standard for these documents is [the standard of the documents](../../standa
 | [19-app-tour-videos.md](19-app-tour-videos.md) | research | App tour videos: how long they last, how fast people read, picture quality, captions, how other apps' tours look, the two TILES preview videos compared, and what was changed in them (Interface 12). | 2026-12-03 |
 | [20-stopping-layout-regressions.md](20-stopping-layout-regressions.md) | research | Stopping layout regressions: why fixed faults come back although the tests pass, what the sources recommend (screenshot comparison, components in each state, few broad tests, cascade layers), how the tests and checks can be optimised or merged, and the plan. | 2026-12-06 |
 | [21-calendars.md](21-calendars.md) | research | Calendars: how Google, Apple and Outlook calendars look and work, the pattern they share, the TILES Calendar today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-07 |
-| [22-settings.md](22-settings.md) | research | Settings: how Apple, Android, Windows, Notion, Google Calendar and Outlook lay out and run settings, the pattern they share, the TILES Settings today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-07 |
+| [22-settings.md](22-settings.md) | research | Settings: how Apple, Android, Windows, Notion, Google Calendar and Outlook lay out and run settings, the pattern they share, the TILES Settings today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-08 |
