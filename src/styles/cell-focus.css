@@ -258,6 +258,14 @@ label:has(> .brand-tick-box) .business-foundation-tick-label {
     color: var(--text-default);
 }
 
+/* ONE SENTENCE, ONE INK (owner, 2026-12-09, dark mode, the Aesthetics' "Warm & honest": "I can see different contrast and colours even in the same sentence!"): the
+   words of an option inside its text -- the last word held to its "i" (info-note-glue), a bold or slanted word -- take the option's own ink, never the label colour
+   the rule above gives a tick's spans. Walk row "one-ink-per-label". */
+.tick-field .business-foundation-tick-label :is(span, strong, em):not(.business-foundation-tick-source, .business-foundation-tick-source *),
+label:has(> .brand-tick-box) .business-foundation-tick-label :is(span, strong, em):not(.business-foundation-tick-source, .business-foundation-tick-source *) {
+    color: inherit;
+}
+
 /* ONE ROW FOR A TICK AND ITS WORDS (owner, 2026-11-27 14:27 UTC+2, the Calendar's funnel on a phone: "there is alignment problem to many parts and pages"): the tick
    centred on its words' line, 8px before them -- the Calendars' ticks stood over their words' baseline, touching them. Zero weight (:where), so a place that lays its
    row out itself keeps its own.) */

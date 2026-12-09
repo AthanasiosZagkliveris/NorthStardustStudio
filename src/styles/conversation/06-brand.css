@@ -800,6 +800,16 @@
 
 }
 
+/* (A ONE-LINE BOX IS THE ONE CELL HEIGHT (AI 9 s2, `--card-cell-height` 44px, "the one control height"): 7.5px padding round a 24px line drew 41px, the
+   Organisation Name 3px shorter than the cells beside it; the nightly layout check of 2026-12-09, "single-line control height".) */
+.brand-style input.interview-input,
+.brand-inventory input.interview-input,
+.business-foundation input.interview-input{
+
+    min-height:var(--card-cell-height);
+
+}
+
 .brand-style .interview-input:focus,
 .brand-inventory .interview-input:focus,
 .business-foundation .interview-input:focus{
