@@ -296,10 +296,10 @@ body:has(.section-tile-overlay) .app-header {
 
 }
 
-/* THE SIDE PANELS OVER THE LAYERS (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards, and their dim covers both";
-   layout rules section 10, "The side panels and the layer ladder"): with a dialog or a floating card open, the Calendar (1007) and Notes (1009) stand over it,
-   still under the header (1011) and its shadow, and a dim (1005) covers the dialog or the card and the page beside them. The dim lets a press through, so
-   "Link a field" can still pick a field in the dialog under it. layout check, "panels-over-layers". */
+/* THE SIDE PANELS OVER THE LAYERS (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards"; layout rules section 10,
+   "The side panels and the layer ladder"): with a dialog or a floating card open, the Calendar (1007) and Notes (1009) stand over it, still under the header
+   (1011) and its shadow. NO SHADE (owner, 2026-12-09, item 4: "when then calendar and notes panels slide in, they should not shade/affect the other cards at
+   the background"): the dim that covered the dialog and the page beside a panel is gone. layout check, "panels-over-layers". */
 body:has(.section-tile-overlay) .org-calendar-panel {
 
     z-index: 1007;
@@ -309,20 +309,6 @@ body:has(.section-tile-overlay) .org-calendar-panel {
 body:has(.section-tile-overlay) .notepad-panel {
 
     z-index: 1009;
-
-}
-
-body:has(.section-tile-overlay):has(.org-calendar-panel, .notepad-panel)::after {
-
-    content: "";
-
-    position: fixed;
-    inset: 0;
-    z-index: 1005;
-
-    background: var(--bg-overlay);
-
-    pointer-events: none;
 
 }
 

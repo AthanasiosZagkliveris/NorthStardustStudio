@@ -845,11 +845,12 @@ export const CALENDAR_PART_RULES = {
     tint: "a note card is tinted in the app's blue: its ground the cards' ground, its Notes a field band from side to side"
 };
 
-export const PANELS_OVER_LAYERS = "the Calendar and Notes panels open over a dialog or a floating card, their dim covering it";
+export const PANELS_OVER_LAYERS = "the Calendar and Notes panels open over a dialog or a floating card, with no shade over what is behind them";
 
 /** The side panels over the layers (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards, and their dim covers both";
  *  AI 9 s10, "The side panels and the layer ladder"): a dialog of the first page open, Notes then the Calendar from the Menu; each panel is the element at its
- *  middle and outside the inert page, and a dim stands over the dialog, under the panel. */
+ *  middle and outside the inert page, and nothing shades the dialog or the page beside it (owner, 2026-12-09, item 4: "they should not shade/affect the other
+ *  cards at the background"). */
 export async function panelsOverLayers(page, ctx) {
     const where = "Identity System › dialog";
     if (!(await openPage(page, ctx.base, "Identity System", "Identity System"))) {
@@ -891,10 +892,13 @@ export async function panelsOverLayers(page, ctx) {
             if (node.closest("[inert]")) {
                 out.push(label + " is inert");
             }
+            // (Nothing between the dialog and the panel: the element at the dialog's middle is the dialog's own, not a shade laid over it.)
+            const dialog = overlay.querySelector(".section-tile-dialog, .floating-card-item") ?? overlay;
+            const spot = dialog.getBoundingClientRect();
+            const under = document.elementFromPoint(spot.left + 8, spot.top + spot.height / 2);
             const dim = getComputedStyle(document.body, "::after");
-            const z = Number(dim.zIndex), zPanel = Number(getComputedStyle(node).zIndex), zOverlay = Number(getComputedStyle(overlay).zIndex);
-            if (dim.content === "none" || dim.position !== "fixed" || /rgba\(0, 0, 0, 0\)|transparent/.test(dim.backgroundColor) || !(z > zOverlay && z < zPanel)) {
-                out.push("no dim over the dialog under " + label + " (dim " + dim.content + " z " + dim.zIndex + ", dialog " + zOverlay + ", panel " + zPanel + ")");
+            if ((dim.content !== "none" && dim.position === "fixed" && !/rgba\(0, 0, 0, 0\)|transparent/.test(dim.backgroundColor)) || (under && !overlay.contains(under) && !node.contains(under))) {
+                out.push("a shade over the dialog with " + label + " open (" + (under?.className?.toString().slice(0, 60) ?? "body::after") + ")");
             }
             return out;
         }, [panel, name]);
@@ -908,7 +912,7 @@ export async function panelsOverLayers(page, ctx) {
 /** A note card's tint (notepad.css, "THE NOTE CARD'S TINT"): its ground the cards' ground in blue, its Notes a tinted band from side to side. In the page. */
 function measureNoteTint(selector) {
     const card = document.querySelector(selector);
-    const band = card?.querySelector(":scope > .notepad-note-notes");
+    const band = card?.querySelector(":scope > .optional-field[data-part=\"note\"]");
     if (!card || !band) {
         return ["the open note shows no Notes band"];
     }
@@ -1154,6 +1158,13 @@ export async function landingPage(page, ctx) {
             const arrow = row.querySelector(".organization-open");
             if (name && arrow && shown(arrow) && name.getBoundingClientRect().right > arrow.getBoundingClientRect().left + 0.5) {
                 out.push({ rule: "an Organisation's name ends before its arrow", detail: (arrow.getAttribute("aria-label") ?? "a row") + ": " + Math.round(name.getBoundingClientRect().right - arrow.getBoundingClientRect().left) + "px over" });
+            }
+        }
+        // (AN EXAMPLE LOOKS LIKE ONE (owner, 2026-12-09, item 17; Interface 12 s7): no name cell to type in, no number, no x, "Example" after its name.)
+        for (const row of [...document.querySelectorAll(".organization-row-example")].filter(shown)) {
+            const name = (row.querySelector(".organization-name-text")?.textContent ?? "an example").trim();
+            if (row.querySelector("input, textarea, [contenteditable=true]") || row.querySelector(".organization-number") || row.querySelector(".organization-cell-remove") || !/^Example$/.test((row.querySelector(".organization-example-mark")?.textContent ?? "").trim())) {
+                out.push({ rule: "an example Organisation is plain text, unnumbered, with no x and \"Example\" after its name", detail: name });
             }
         }
         if (matchMedia("(max-width: 600px)").matches) {

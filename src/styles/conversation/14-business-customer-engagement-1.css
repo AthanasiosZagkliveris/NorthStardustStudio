@@ -2039,3 +2039,73 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 }
 
 }
+
+/* A JOURNEY STAGE'S COSTS AND ACTIONS ON AN UPRIGHT PHONE (owner, 2026-12-09, item 27, his phone's Discover: "Place the costs next to the labels. Place them as
+   listed items. Fix the alignment. All the above for the mobile version"): each expense a listed item -- the app's bullet (the tile list's: --bullet-size,
+   --bullet-gap), its name, then its cost beside it, no line between -- and every action's number and words at one left edge, as the first action's (the
+   table cell's 10px padding, which the second and later actions took back, is not there on a phone). Layout check "stage-list-aligned". */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .section-tile-overlay table.capability-overview-table[data-record] .stage-record-expenses :is(.channel-resource-lined > li, .channel-resource-single) {
+
+            position: relative;
+
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: var(--gap-8);
+
+            margin: 0;
+            padding: 0 0 0 calc(var(--bullet-size) + var(--bullet-gap));
+
+            border-top: 0;
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] .stage-record-expenses .channel-resource-lined > li + li {
+
+            margin-top: var(--space-label);
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] .stage-record-expenses :is(.channel-resource-lined > li, .channel-resource-single)::before {
+
+            content: "";
+
+            position: absolute;
+            left: 0;
+            top: calc((1lh - var(--bullet-size)) / 2);
+
+            width: var(--bullet-size);
+            height: var(--bullet-size);
+
+            border-radius: 50%;
+            background: currentColor;
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] .stage-record-expenses :is(.stage-record-expense-name, .stage-record-expense-cost) {
+
+            display: inline;
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"] .channel-resource-numbered > li,
+        .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li {
+
+            margin-inline: 0;
+            padding-left: 2.5em;
+            padding-right: 0;
+
+        }
+
+        .section-tile-overlay table.capability-overview-table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li::before {
+
+            left: 0;
+
+        }
+
+    }
+
+}

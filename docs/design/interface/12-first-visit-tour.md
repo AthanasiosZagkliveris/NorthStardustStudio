@@ -102,6 +102,7 @@ The owner decided this on 2026-12-02 at 17:53 UTC+2: "The examples are part of t
 - **Always there:** Lumen & Loom Studio and Quillfield Automation are on the Organisations screen of every device from the first visit, after the founder's own Organisation 1.
 - **Free to try:** every page of an example can be changed while TILES is open. The next time it opens, the example is back to its original.
 - **Kept inside the app:** an example has no Export, and its documents have no downloads. An example has no x: since it never fills the device and returns as it was, removing it would only take away the one finished plan to compare with.
+- **Looks like an example** (owner, 2026-12-09: "Should not be in editable cells (name or delete them). Should not have numbering order. After their name should have an example indication. Their style should be different to look like they are examples"): its name is plain text, muted, with no number, and "Example" stands after it; only the founder's own Organisations are numbered.
 
 ## 8. The style
 

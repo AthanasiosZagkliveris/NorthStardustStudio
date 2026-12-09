@@ -1040,11 +1040,30 @@ export function TileList({
                 slot.style.removeProperty("--title-centre");
             }
         };
+        // (A LINE BESIDE THE "+" ENDS 12PX CLEAR OF IT (owner, 2026-12-09, item 12: "Check the in-tile blocks. The + button intersects with them"; owner,
+        // 2026-11-24 01:59 UTC+2, the symbols' "+" clearance): the line is cut by its ellipsis 12px before the "+" box, in every tile with a "+", a card tile's
+        // in a dialog too.)
+        const clearPlus = (plusBox: HTMLElement | null, room: number) => {
+            (Array.from(node.children) as HTMLElement[]).forEach(item => item.style.removeProperty("padding-right"));
+            if (!plusBox) {
+                return;
+            }
+            const box = plusBox.getBoundingClientRect();
+            const top = node.getBoundingClientRect().top;
+            for (const item of Array.from(node.children) as HTMLElement[]) {
+                const line = item.getBoundingClientRect();
+                const over = line.right - (box.left - 12);
+                if (line.bottom > box.top && line.top < box.bottom && line.top - top < room && over > 0) {
+                    item.style.paddingRight = Math.ceil(over) + "px";
+                }
+            }
+        };
         const snapOwn = () => {
             if (!layer) {
                 // (A LIST WITH NO LINKS LAYER -- a card tile's in a dialog -- ends at a whole item too, inside the room its tile gives it: at 768 a card tile 1px smaller
                 // cut its last line by a pixel; layout rules section 9, "A tile's lines"; 2026-11-20.)
                 node.style.height = "";
+                clearPlus(node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile-plus, .plus-box") ?? null, node.clientHeight);
                 const room = node.clientHeight;
                 if (room <= 0 || node.scrollHeight <= room) {
                     return;
@@ -1076,12 +1095,18 @@ export function TileList({
             const rows = getComputedStyle(layer).gridTemplateRows.split(" ").map(parseFloat);
             // (The list may run 5px past the layer's second row, as far as the top of the "+" box and never under it, and ends 4px under its last line so a
             // descender (g, y, p) is never cut.)
-            const room = rows.length > 1 && Number.isFinite(rows[1]) ? rows[1] - (parseFloat(getComputedStyle(node).marginTop) || 0) + 5 : 0;
-            if (room <= 0) {
+            const rowRoom = rows.length > 1 && Number.isFinite(rows[1]) ? rows[1] - (parseFloat(getComputedStyle(node).marginTop) || 0) + 5 : 0;
+            if (rowRoom <= 0) {
                 // (No room at all under the title: the list is not shown -- the title alone, as below.)
                 noRoom = true;
                 return;
             }
+            // (FOUR LISTED ITEMS, NOT ONLY THREE (owner, 2026-12-09, item 12: "Tiles should be able to carry 4 listed items, not only 3"; the tile stays square):
+            // a text list runs down to the tile's padding beside the "+", as the symbol grid below does, and a line that stands beside the "+" ends 12px clear of
+            // it (owner, 2026-11-24 01:59 UTC+2, the symbols' "+" clearance), cut by its ellipsis.)
+            const plusBox = node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile-plus, .plus-box") ?? null;
+            const tileFoot = (node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile") ?? layer).getBoundingClientRect().bottom;
+            const room = plusBox ? Math.max(rowRoom, Math.floor(tileFoot - 12 - node.getBoundingClientRect().top)) : rowRoom;
             node.style.height = "auto";
             node.style.maxHeight = "none";
             node.removeAttribute("data-symbols");
@@ -1251,6 +1276,8 @@ export function TileList({
                     node.style.setProperty("--list-centre", shift + "px");
                 }
             }
+            // (Read where the lines stand last, their spacing and centring set: a line spread down beside the "+" is cut clear of it too.)
+            clearPlus(plusBox, room);
 
         };
         // (WHAT FOLLOWS A LIST'S MEASURE IS MEASURED AGAIN WITH IT: its title's lift reads where the list stands, and a dialog's lists share one width -- so where a
