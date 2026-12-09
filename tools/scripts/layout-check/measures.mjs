@@ -2628,8 +2628,9 @@ function measureTextSizes() {
         for (const node of document.querySelectorAll(selector)) {
             if (!shown(node)) continue;
             // (Only an element holding words of its own.)
-            // (A dialog's title in a band's box (a Mission & Vision part on a tablet or laptop, in mixed case) is a dialog title, not a band: acts.mjs's rule.)
-            if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && getComputedStyle(node).textTransform !== "uppercase") continue;
+            // (A dialog's title in a band's box (a Mission & Vision part on a tablet or laptop, in capitals as every dialog title since 2026-12-09) is a dialog
+            // title, not a band: acts.mjs's rule. On a phone such a part is a section band, in mixed case.)
+            if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && (!phone || getComputedStyle(node).textTransform !== "uppercase")) continue;
             if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
             const size = parseFloat(getComputedStyle(node).fontSize);
             if (Math.abs(size - steps[purpose]) > 0.5) {
