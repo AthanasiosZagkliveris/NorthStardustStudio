@@ -67,11 +67,14 @@ export default function FinancialPlanSettings({
                 <span>{planMonthLabel(planStart, 1)}</span>
             )}
 
+            {/* (THE PICKERS AS WIDE AS THEIR WORDS, also alone in their row (owner, 2026-12-09, Settings: "Why are the cells so long?"; AI 9 s4, "the hug
+                exception": Plan Length, Amounts and Income Tax hug): `keepWidth`, so the row no longer stretches them.) */}
             {row(
                 "Plan Length",
                 ["How far ahead the plan looks. Lenders usually ask for the first year month by month and a profit and loss forecast for three years."],
                 <OptionPicker
                     hug
+                    keepWidth
                     label="Plan length"
                     placeholder="Select"
                     options={PLAN_YEAR_CHOICES.map(count => count + (count === 1 ? " year" : " years"))}
@@ -87,6 +90,7 @@ export default function FinancialPlanSettings({
                     ? (
                         <OptionPicker
                             hug
+                            keepWidth
                             label={"Amounts include or exclude " + taxName}
                             placeholder="Select"
                             options={taxBases.filter(entry => entry.id !== "not-registered").map(entry => entry.label)}
@@ -103,6 +107,7 @@ export default function FinancialPlanSettings({
                 ["Income tax on profit. Pass-through businesses (e.g. most sole traders and single-member LLCs) pay it personally, on the owner's own tax return. For a company, enter the corporate rate; ask your accountant."],
                 <OptionPicker
                     hug
+                    keepWidth
                     label="Income tax"
                     placeholder="Select"
                     options={INCOME_TAX_BASES.map(entry => entry.label)}

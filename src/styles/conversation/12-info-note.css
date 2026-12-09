@@ -793,31 +793,15 @@
 
     }
 
-        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share:not(.interview-input) {
-
-        grid-column: 1;
-        grid-row: 2;
-
-    }
-
         .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input {
 
         grid-column: 2;
-        grid-row: 2;
-
-    }
-
-        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital:not(.interview-input) {
-
-        grid-column: 1;
-        grid-row: 3;
 
     }
 
         .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input {
 
         grid-column: 2;
-        grid-row: 3;
 
     }
 
@@ -874,31 +858,42 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-        .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital) {
+    /* (EACH FIGURE BESIDE ITS LABEL (round 9, short fields label-left and cell-right; owner, 2026-12-09: "The capital cell could fit next to its label"): the
+       Ownership % on the second row, the Capital on the third, each cell at its step (AI 9 s4: a percent XS, a Capital S) from the cells' column. Layout check
+       "founder-figures-beside".) */
 
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share:not(.interview-input) {
+
+        grid-column: 1;
         grid-row: 2;
+        align-self: center;
 
     }
 
-        .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital).interview-input {
+        .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital:not(.interview-input) {
 
+        grid-column: 1;
         grid-row: 3;
+        align-self: center;
 
     }
 
         .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share.interview-input {
 
-        justify-self: start;
-
-        width: var(--control-xs, 80px);
+        grid-row: 2;
 
     }
 
         .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-capital.interview-input {
 
-        justify-self: start;
+        grid-row: 3;
 
-        width: var(--control-code, 128px);
+    }
+
+        .legal-entity-founders .legal-entity-founder-row > :is(.legal-entity-founder-share, .legal-entity-founder-capital).interview-input {
+
+        grid-column: 2;
+        justify-self: start;
 
     }
 

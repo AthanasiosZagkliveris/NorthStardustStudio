@@ -1621,3 +1621,36 @@
 }
 
 }
+
+@layer app {
+
+/* A TABLE'S COLUMN HEADINGS ARE A ROW OF THEIR OWN (owner, 2026-12-09, Settings' Assets: "the labels are not recognised (Assets, Cost, Frequency, etc). Use the
+   document for the coloured bands"; AI 9 s8, the tint hierarchy, Card ground: "a table's column-head row (the ground's hover tint)"): the head row of every
+   Settings table on the ground's hover tint, side to side, as Capability's tables have it. walk row "settings-table-head-band". */
+.settings-page .settings-table thead th {
+
+    background: color-mix(in srgb, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-hover)) var(--theme-ground-weight), var(--theme-ground-paper));
+
+}
+
+/* AN APP FEE'S NAME AND NOTE ARE A REPORT (owner, 2026-12-09; GlobalSettings.tsx, FeeNote): text, no cell; the note what the rate covers, then where and when it
+   was checked on its own line in the caption size and the muted ink, `--space-label` under it. */
+.settings-page .settings-fee-report {
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-label);
+
+    padding-block: var(--gap-12);
+
+}
+
+.settings-page .settings-fee-report-checked {
+
+    font-size: var(--font-small);
+
+    color: var(--text-muted);
+
+}
+
+}

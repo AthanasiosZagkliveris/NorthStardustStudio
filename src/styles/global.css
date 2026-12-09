@@ -255,12 +255,17 @@ body {
   --name-number-columns: minmax(0, 1fr) min(var(--control-s), 40%) 32px;
 
   /* A box a value is typed or chosen in: its border, its corners, and
-     a select's padding and chevron (8px before the value, 24px on the
-     chevron side: 6px inset + its 12px + 6px clear of the value). */
+     a select's padding and chevron (8px before the value, 30px on the
+     chevron side: its 12px from the box's outer edge -- the 1px border
+     and an 11px inset --, the chevron's 12px, 7px clear of the value).
+     The chevron stands 12px in from the box's edge, the app's one margin
+     (owner, 2026-12-09: "on the drop down cells, check their arrows, how
+     far are they from their edge. Is it 12 px?"; layout check
+     "picker-chevron-inset"). */
   --box-border: var(--line-box);
   --select-padding-left: 8px;
-  --select-padding-right: 24px;
-  --select-chevron-inset: 6px;
+  --select-padding-right: 30px;
+  --select-chevron-inset: 11px;
   --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 

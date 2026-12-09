@@ -2392,8 +2392,7 @@ function measureStrategyHeads() {
     return out;
 }
 
-export { measureDialogHeadAndRail, measureStrategyHeads, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths };
-
+export { measureDialogHeadAndRail, measureStrategyHeads, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureLevel, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
@@ -2415,6 +2414,170 @@ function measureRowXColumn() {
         const off = Math.round(end.getBoundingClientRect().right - own.getBoundingClientRect().right);
         if (Math.abs(off) > 1) {
             found.push({ rule: "a row's + and x stand in the card's x column", detail: (end.getAttribute("aria-label") ?? "the row's button") + " " + off + "px from the card's x" });
+        }
+    }
+    return found;
+}
+
+
+/**
+ * A PAYMENT PLAN'S COLUMNS (owner, 2026-12-09: "Align the cells, The no of instalments cell with the % below, and the instalment dropdown cell with the dates
+ * below"; AI 9 s4, the closed set): the Instalments' number stands on the payments' percent cell (both edges), the type's dropdown starts where the payments'
+ * dates start (without the number, beside its label, it ends where they end); a percent is XS (80px) and a date the Date step (160px) wherever the row has the room.
+ */
+function measurePaymentPlanColumns() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const box = node => node.getBoundingClientRect();
+    const found = [];
+    for (const type of document.querySelectorAll(".business-capability-plan-type")) {
+        if (!shown(type)) {
+            continue;
+        }
+        const field = type.closest(".business-foundation-field, .card-body-field") ?? type.parentElement;
+        let row = field?.nextElementSibling;
+        while (row && !(row.matches(".business-capability-plan-row:not(.business-capability-plan-stage)") && shown(row))) {
+            row = row.nextElementSibling;
+        }
+        if (!row) {
+            continue;
+        }
+        const percent = row.querySelector(".business-capability-plan-percent-cell > .interview-input");
+        const date = row.querySelector(".date-cell");
+        const picker = [...type.children].find(child => child.matches(".option-picker"));
+        const count = [...type.children].find(child => child.matches(".business-capability-plan-count"));
+        if (!percent || !date || !picker) {
+            continue;
+        }
+        const name = (picker.querySelector("[aria-label]") ?? picker).getAttribute("aria-label") ?? "a payment plan";
+        const off = (a, b) => Math.round(a - b);
+        // (Beside the Instalments' number the dropdown starts where the dates start; without it its words may be wider than a date, and it ends where they end.)
+        const twoLines = box(date).top > box(percent).bottom;
+        if (count || twoLines ? Math.abs(off(box(picker).left, box(date).left)) > 1 : Math.abs(off(box(picker).right, box(date).right)) > 1) {
+            found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": the dropdown, left " + off(box(picker).left, box(date).left) + "px, right " + off(box(picker).right, box(date).right) + "px" });
+        }
+        if (count && (Math.abs(off(box(count).left, box(percent).left)) > 1 || Math.abs(off(box(count).right, box(percent).right)) > 1)) {
+            found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": the number, left " + off(box(count).left, box(percent).left) + "px, right " + off(box(count).right, box(percent).right) + "px" });
+        }
+        if (Math.abs(box(percent).width - 80) > 1 || Math.abs(box(date).width - 160) > 1) {
+            found.push({ rule: "a payment plan's number and dropdown stand on its percent and date columns", detail: name + ": percent " + Math.round(box(percent).width) + "px, date " + Math.round(box(date).width) + "px" });
+        }
+    }
+    return found;
+}
+
+
+/**
+ * AN OTHER'S LIST UNDER ITS TICK (owner, 2026-12-09: "Then the list should not be separated from the Other"; AI 9 s11, "An Other written in is a numbered
+ * list"): a list of written-in Others (its cells named "..., other 1") stands in the same field as the ticks it belongs to, so nothing comes between Other and it.
+ */
+function measureOtherListJoined() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const found = [];
+    for (const cell of document.querySelectorAll(".numbered-list textarea[aria-label], .numbered-list input[aria-label]")) {
+        if (!shown(cell) || !/, other( \d+)?$/.test(cell.getAttribute("aria-label") ?? "")) {
+            continue;
+        }
+        const field = cell.closest(".numbered-list")?.parentElement;
+        const ticks = field ? [...field.querySelectorAll("label")].filter(label => shown(label) && /^\s*Other\s*$/.test(label.textContent ?? "") && label.querySelector("input[type=checkbox], [role=checkbox]")) : [];
+        if (field && ticks.length === 0 && [...document.querySelectorAll("label")].some(label => shown(label) && /^\s*Other\s*$/.test(label.textContent ?? ""))) {
+            found.push({ rule: "an Other's list stands under its tick", detail: cell.getAttribute("aria-label") });
+        }
+    }
+    return found;
+}
+
+
+/**
+ * A FOUNDER'S FIGURES BESIDE THEIR LABELS (round 9, short fields label-left and cell-right; owner, 2026-12-09: "The capital cell could fit next to its
+ * label"): where a founder's Ownership % and Capital stand under the name, each cell is on its own label's line, and no cell covers another.
+ */
+function measureFounderFigures() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    const found = [];
+    for (const row of document.querySelectorAll(".legal-entity-founder-row")) {
+        if (!shown(row)) {
+            continue;
+        }
+        const cells = [...row.querySelectorAll(":scope > .interview-input")].filter(shown).map(cell => ({ cell, box: cell.getBoundingClientRect() }));
+        for (let at = 0; at < cells.length; at++) {
+            for (const other of cells.slice(at + 1)) {
+                const a = cells[at].box, b = other.box;
+                if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) {
+                    found.push({ rule: "a founder's figures stand beside their labels, none covering another", detail: "covers: " + cells[at].cell.getAttribute("aria-label") + " / " + other.cell.getAttribute("aria-label") });
+                }
+            }
+        }
+        for (const kind of ["share", "capital"]) {
+            const label = row.querySelector(":scope > .legal-entity-founder-label.legal-entity-founder-" + kind);
+            const cell = row.querySelector(":scope > .interview-input.legal-entity-founder-" + kind);
+            if (!label || !cell || !shown(label) || !shown(cell)) {
+                continue;
+            }
+            const l = label.getBoundingClientRect(), c = cell.getBoundingClientRect();
+            if (l.right <= c.left + 1 && Math.abs((l.top + l.bottom) / 2 - (c.top + c.bottom) / 2) > 2) {
+                found.push({ rule: "a founder's figures stand beside their labels, none covering another", detail: "off its label's line: " + cell.getAttribute("aria-label") + ": " + Math.round((c.top + c.bottom) / 2 - (l.top + l.bottom) / 2) + "px off" });
+            }
+        }
+    }
+    return found;
+}
+
+
+/**
+ * AN EXPENSE'S CELLS ON A PHONE (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; AI 9 s4: a date the Date step, on a phone every
+ * picker its column): where the Cost and the Frequency stand beside their labels, one under the other, they share both edges.
+ */
+function measureExpenseCells() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    const found = [];
+    for (const grid of document.querySelectorAll(".legal-entity-grid-expense")) {
+        if (!shown(grid)) {
+            continue;
+        }
+        const cost = [...grid.querySelectorAll(":scope > .legal-entity-field > input.number-cell")].find(shown);
+        const picker = [...grid.querySelectorAll(":scope > .legal-entity-field > .option-picker")].find(shown);
+        if (!cost || !picker) {
+            continue;
+        }
+        const a = cost.getBoundingClientRect(), b = picker.getBoundingClientRect();
+        if (b.top < a.bottom - 1) {
+            continue;
+        }
+        if (Math.abs(a.left - b.left) > 1 || Math.abs(a.right - b.right) > 1) {
+            found.push({ rule: "an expense's Cost and Frequency share their edges, one under the other", detail: (cost.getAttribute("aria-label") ?? "an expense") + ": left " + Math.round(b.left - a.left) + "px, right " + Math.round(b.right - a.right) + "px" });
+        }
+    }
+    return found;
+}
+
+
+/**
+ * A DROPDOWN'S ARROW 12PX FROM ITS EDGE (owner, 2026-12-09: "on the drop down cells, check their arrows, how far are they from their edge. Is it 12 px?"; the
+ * app's one margin, AI 9 s3): every chevron a picker or a select draws ends 12px in from the box's outer edge, its border included (global.css,
+ * --select-chevron-inset).
+ */
+function measurePickerChevrons() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    const found = [];
+    const seen = new Set();
+    for (const box of document.querySelectorAll(".option-picker-trigger, select")) {
+        if (!shown(box)) {
+            continue;
+        }
+        const style = getComputedStyle(box);
+        if (!/url\(/.test(style.backgroundImage)) {
+            continue;
+        }
+        const x = style.backgroundPositionX.split(",")[0].trim();
+        const inset = /^calc\(100% - ([\d.]+)px\)$/.exec(x)?.[1] ?? /^right ([\d.]+)px$/.exec(x)?.[1] ?? (x === "100%" || x === "right" ? "0" : null);
+        if (inset === null) {
+            continue;
+        }
+        const offset = parseFloat(inset) + (style.backgroundOrigin === "border-box" ? 0 : parseFloat(style.borderRightWidth) || 0) + (style.backgroundOrigin === "content-box" ? parseFloat(style.paddingRight) || 0 : 0);
+        const name = box.getAttribute("aria-label") ?? box.className;
+        if (Math.abs(offset - 12) > 0.5 && !seen.has(name)) {
+            seen.add(name);
+            found.push({ rule: "a dropdown's arrow stands 12px in from its edge", detail: name.slice(0, 60) + ": " + offset + "px" });
         }
     }
     return found;
