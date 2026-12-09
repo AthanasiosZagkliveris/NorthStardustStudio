@@ -160,6 +160,7 @@ export function usePhonePage(): void {
             } else if (!layer) {
                 scroller = document.scrollingElement ?? document.documentElement;
             }
+            watchSize();
             place();
         };
         const replace = () => {
@@ -176,7 +177,21 @@ export function usePhonePage(): void {
             } else if (scroller === (document.scrollingElement ?? document.documentElement)) {
                 scroller = tallest([...document.querySelectorAll<HTMLElement>(".section-tile-dialog-body")]) ?? scroller;
             }
+            watchSize();
             place();
+        };
+        // (A layer whose words or tiles grow after it opens -- a font arriving, a tile list fitting itself -- changes its height with no node added: the
+        // marker is placed again when the scroller or what it holds changes size, so it never keeps the length of a moment before.)
+        let sized: Element | null = null;
+        const sizeWatcher = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => place());
+        const watchSize = () => {
+            if (!sizeWatcher || sized === scroller) {
+                return;
+            }
+            sizeWatcher.disconnect();
+            sized = scroller;
+            sizeWatcher.observe(scroller);
+            [...scroller.children].forEach(child => sizeWatcher.observe(child));
         };
         let markerFrame = 0;
         const markerWatcher = typeof MutationObserver === "undefined" ? null : new MutationObserver(() => {
@@ -190,6 +205,7 @@ export function usePhonePage(): void {
 
         return () => {
             markerWatcher?.disconnect();
+            sizeWatcher?.disconnect();
             cancelAnimationFrame(markerFrame);
             document.removeEventListener("scroll", onScroll, { capture: true });
             window.removeEventListener("resize", replace);

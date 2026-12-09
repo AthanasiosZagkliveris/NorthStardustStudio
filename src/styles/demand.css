@@ -307,6 +307,16 @@
 
 }
 
+/* ONE LABEL COLUMN ON A COMPETITOR (owner, 2026-12-09: "From, and To. Their cells need alignment"; AI 9 s11, "A card's cells start at one left edge"): its Type's
+   label and its price's From label each take the card's label column, the widest of their words (OneLabelColumn sets --card-own-label-col), so the From cell
+   starts where the Type's list does. A card that sets no column keeps each label as wide as its words. */
+.business-foundation-card .business-field-run-compact > .business-field-inline > .business-foundation-label-info,
+.business-foundation-card .business-demand-range > .business-field-inline:first-child > .field-label{
+
+    min-width:var(--card-own-label-col, auto);
+
+}
+
 /* EVERY NUMBER CELL OF A FLOATING CARD AT ITS WIDTH STEP (owner, 2026-11-18 18:01: "Rearrange the fields and their cells ... what type of cells could be used according
    to their inputs"): the step its figure needs (numberStep: the digits its limits allow) -- a percent, hours, weeks or a count XS, money S --, never stretched across
    its column. */
