@@ -9,3 +9,8 @@
 .number-cell[data-size="xs"] { width: var(--control-xs); max-width: 100%; }
 .number-cell[data-size="code"] { width: var(--control-code); max-width: 100%; }
 .number-cell[data-size="s"] { width: var(--control-s); max-width: 100%; }
+
+/* THE NUMBER CELL'S HEIGHT: every single-line cell of a card is --card-cell-height (44px) high (AI 9 s11, "Every cell of a card is `--card-cell-height`
+   (44px) high"), whatever the text size of the screen group: the text sizes of 2026-12-08 left a cell its padding and its line only (41px on a laptop,
+   38px on a phone). Nightly layout check, "a founder's cells each at their width step and 45px high" and "control width is a size step". */
+.number-cell { min-height: var(--card-cell-height); }

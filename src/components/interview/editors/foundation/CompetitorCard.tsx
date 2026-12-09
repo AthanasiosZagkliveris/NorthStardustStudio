@@ -161,13 +161,13 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
             <CardBody key={key} parts={[{ field: labelWithCurrency(label, currency), inline: true, by: "business", control: <>
                 <NumberCell
                     className="business-demand-number"
-                    limits={NUMBER_LIMITS.money}
+                    limits={NUMBER_LIMITS.competitorPrice}
                     aria-label={label + ", " + words("k15") + ", " + whose}
                     placeholder="e.g. 40"
                     disabled={disabled || range.unknown}
                     value={range[key]}
                     onChange={(event) => {
-                        const next = limitedNumberText(event.target.value, range[key], NUMBER_LIMITS.money);
+                        const next = limitedNumberText(event.target.value, range[key], NUMBER_LIMITS.competitorPrice);
                         write({ ...answers, k15: key === "from" ? [next, range.to] : [range.from, next] });
                     }}
                 />

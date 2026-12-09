@@ -1189,16 +1189,27 @@ batches && (
                             </TickField>
                         ))}
                     </div>
+                    {/* (THE OTHER HOLD-UPS UNDER THEIR TICK (owner, 2026-12-09: "Then the list should not be separated from the Other"): what none of the ticks
+                        covers, a numbered list straight under Other, in the same part.) */}
+                    {delivery.holdUps.includes("other") && (
+                        <NumberedListInput
+                            label={offering.label + " what can hold up delivery, other"}
+                            items={writtenInRows(delivery.holdUpsOther)}
+                            autoFocusFirst={writtenInNames(delivery.holdUpsOther).length === 0}
+                            disabled={disabled}
+                            onChange={(items) => changeDelivery(offering.id, { holdUpsOther: items })}
+                        />
+                    )}
                 </> }]} />
 </Fragment>,
                             delivery.holdUps.includes("equipment") && (() => {
                     const owned = uniqueChoices(capability.offering.resources.filter(card => card.offeringIds.includes(offering.id)), "Unnamed resource");
                     return (
                         <>
-                            {/* (Under their labels, each cell as wide as its content -- the picker its longest option, the number a short one: a resource's own name
-                                needs more than the side column, and the question its own line; owner, 2026-11-18 12:41, "Fix the fields and their cells properly", and the
-                                layout check. "Which supplier?" below the same.) */}
-                            <CardBody parts={[{ field: "Which one?", info: DELIVERY_HELP.equipment, by: "business", control: <>
+                            {/* (Beside their labels, each cell as wide as its content -- the picker its longest option, the units a count (XS): owner, 2026-12-09, "The
+                                drop-down cell is too long. Check if its largest option, could fit next to its label" and "It could fit also, next to its label"; AI 9 s4,
+                                a count is XS. "Which supplier?" below the same.) */}
+                            <CardBody parts={[{ field: "Which one?", info: DELIVERY_HELP.equipment, side: true, by: "business", control: <>
                                 {owned.length === 0
                                     ? <span className="delivery-muted">Add this Offering's equipment or workspace under Resources.</span>
                                     : (
@@ -1206,6 +1217,7 @@ batches && (
                                             label={offering.label + " equipment that holds up delivery"}
                                             placeholder="Select"
                                             hug
+                                            keepWidth
                                             options={owned.map(choice => choice.label)}
                                             disabled={disabled}
                                             value={owned.find(choice => choice.id === delivery.equipmentId)?.label ?? ""}
@@ -1213,15 +1225,15 @@ batches && (
                                         />
                                     )}
                             </> }]} />
-                            <CardBody parts={[{ field: "How many units can it hold at once?", by: "business", control: <>
+                            <CardBody parts={[{ field: "How many units can it hold at once?", side: true, by: "business", control: <>
                                 <NumberCell
- limits={NUMBER_LIMITS.quantity} kind="int"
+ limits={NUMBER_LIMITS.perItem} kind="int"
                                     className="delivery-number"
                                     aria-label={offering.label + " units the equipment holds at once"}
                                     placeholder="1"
                                     disabled={disabled}
                                     value={delivery.holdsAtOnce}
-                                    onChange={(event) => changeDelivery(offering.id, { holdsAtOnce: limitedNumberText(event.target.value, delivery.holdsAtOnce, NUMBER_LIMITS.quantity) })}
+                                    onChange={(event) => changeDelivery(offering.id, { holdsAtOnce: limitedNumberText(event.target.value, delivery.holdsAtOnce, NUMBER_LIMITS.perItem) })}
                                 />
                             </> }]} />
                         </>
@@ -1230,7 +1242,7 @@ batches && (
                             delivery.holdUps.includes("materials") && (() => {
                     const suppliers = uniqueChoices(capability.offering.providers.filter(card => card.offeringIds.includes(offering.id)), "Unnamed supplier");
                     return (
-                        <CardBody parts={[{ field: "Which supplier?", by: "business", control: <>
+                        <CardBody parts={[{ field: "Which supplier?", side: true, by: "business", control: <>
                             {suppliers.length === 0
                                 ? <span className="delivery-muted">Add this Offering's supplier under Partners &amp; Suppliers.</span>
                                 : (
@@ -1238,6 +1250,7 @@ batches && (
                                         label={offering.label + " supplier that holds up delivery"}
                                         placeholder="Select"
                                         hug
+                                        keepWidth
                                         options={suppliers.map(choice => choice.label)}
                                         disabled={disabled}
                                         value={suppliers.find(choice => choice.id === delivery.supplierId)?.label ?? ""}
@@ -1247,15 +1260,6 @@ batches && (
                         </> }]} />
                     );
                 })(),
-                            delivery.holdUps.includes("other") && (
-                    <NumberedListInput
-                        label={offering.label + " what can hold up delivery, other"}
-                        items={writtenInRows(delivery.holdUpsOther)}
-                        autoFocusFirst={writtenInNames(delivery.holdUpsOther).length === 0}
-                        disabled={disabled}
-                        onChange={(items) => changeDelivery(offering.id, { holdUpsOther: items })}
-                    />
-                )
                         ]},
                         rows.length > 0 && { key: "results", title: "Results", bands: [deliveryPace(offering.id, rows, shownHours, recurring)] }
                 ]}]} />

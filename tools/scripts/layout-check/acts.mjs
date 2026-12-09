@@ -445,6 +445,34 @@ export async function settingsCells(page, ctx) {
     return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
+/**
+ * SETTINGS' TABLES (owner, 2026-12-09, Settings: "the labels are not recognised (Assets, Cost, Frequency, etc). Use the document for the coloured bands" and
+ * "For the Channel Fees, in App Fees ( not added by the user), their name cells should not be editable ... cannot be editable"; AI 9 s8, Card ground: "a
+ * table's column-head row (the ground's hover tint)"): every table's head row is tinted, not the page's ground; an app fee's name and note are text, no cell.
+ */
+export async function settingsTables(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const found = await page.evaluate(() => {
+        const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+        const clear = colour => colour === "transparent" || /rgba\([^)]*,\s*0\)$/.test(colour);
+        const out = [];
+        for (const head of [...document.querySelectorAll(".settings-page .settings-table thead th")].filter(shown)) {
+            if (clear(getComputedStyle(head).backgroundColor)) {
+                out.push({ rule: "a Settings table's head row is tinted; an app fee's name and note are text", detail: "untinted head: " + ((head.textContent ?? "").trim().slice(0, 30) || "a column head") });
+            }
+        }
+        for (const report of [...document.querySelectorAll(".settings-page .settings-fee-report")].filter(shown)) {
+            const row = report.closest("tr");
+            if (row && row.querySelector("td:first-child input, td:first-child textarea, .settings-fee-note textarea")) {
+                out.push({ rule: "a Settings table's head row is tinted; an app fee's name and note are text", detail: "an app fee in a cell: " + (row.textContent ?? "").trim().slice(0, 40) });
+            }
+        }
+        return out;
+    });
+    return found.map(finding => ({ page: "Settings", ...finding }));
+}
+
 /** Settings' title stands level with its panels' titles ("The alignment / level of the Settings title"). */
 export async function settingsLevel(page, ctx) {
     await page.goto(ctx.base + "/settings");

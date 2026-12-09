@@ -758,3 +758,35 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 }
 
 }
+
+@layer screen {
+
+    /* (A CARD THE APP MAKES, AS A PHONE'S TOP LAYER: ITS TITLE BAND 12px ROUND ITS WORDS (owner, 2026-12-09, a phone's Referrals card: "Fix the gaps"; AI 9 s8, a
+       band's words 12px inside it, the phone rhythm's "a band's content stands 12px under its top"): its number and static name are words, not a cell, so the
+       number keeps the name's line, not a cell's 44px, and the card adds no room of its own over the head -- the layer's 12px is the band's. Layout check
+       "band-content-top".) */
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        [data-top-back] .business-foundation-card:has(> .strategy-box-head[data-top-title] > .strategy-name-static) {
+
+            padding-top: 0;
+
+        }
+
+        [data-top-back] .strategy-box-head[data-top-title]:has(> .strategy-name-static):not(.delivery-card *) > .strategy-box-number {
+
+            height: auto;
+            min-height: 0;
+            align-self: center;
+
+        }
+
+        .floating-overlay [data-top-back] .floating-card-body > .column-tile-content > .business-foundation-card > .strategy-box-head:first-child[data-top-title][data-top-title]:has(> .strategy-name-static) {
+
+            top: var(--gap-12);
+
+        }
+
+    }
+
+}

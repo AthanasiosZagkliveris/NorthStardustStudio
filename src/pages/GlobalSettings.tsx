@@ -472,12 +472,19 @@ export default function GlobalSettings() {
                                 {shownFees.map((row, index) => (
                                     <tr key={row.id} data-anchor={"channel-fee-" + row.id} data-band={band()}>
                                         <td>
-                                            <TextBox
-                                                className="interview-input"
-                                                aria-label={"Channel " + (index + 1)}
-                                                value={row.channel}
-                                                onChange={(event) => changeFee(row.id, { channel: event.target.value })}
-                                            />
+                                            {/* (A FEE THE APP KEEPS IS A REPORT (owner, 2026-12-09: "For the Channel Fees, in App Fees ( not added by the user), their name cells
+                                                should not be editable. Their names should be as report. Also, their Notes' structure need improvement, and cannot be editable."):
+                                                its name and its note are text the app fills in (AI 9, "Text the app fills in"); a row the user made keeps its cells.) */}
+                                            {appFees.some(entry => entry.id === row.id)
+                                                ? <span className="legal-entity-readonly-text settings-fee-name">{row.channel}</span>
+                                                : (
+                                                    <TextBox
+                                                        className="interview-input"
+                                                        aria-label={"Channel " + (index + 1)}
+                                                        value={row.channel}
+                                                        onChange={(event) => changeFee(row.id, { channel: event.target.value })}
+                                                    />
+                                                )}
                                             {(() => {
                                                 // (A provider's row the user changed: its Reset puts back the app's rates and note for it; a row "Entered by you" has none to go back to.)
                                                 const app = appFees.find(entry => entry.id === row.id);
@@ -492,13 +499,17 @@ export default function GlobalSettings() {
                                         <td className="settings-number-column" data-label="Chargebacks (%)">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
                                         <td data-label="Note">
                                             {/* (A note is read whole: it grows with its words; owner, 2026-11-29, phone round 9, point 2: the notes were cut.) */}
-                                            <TextField
-                                                className="interview-input settings-fee-note"
-                                                ariaLabel={"Channel " + (index + 1) + " note"}
-                                                list={false}
-                                                value={row.note}
-                                                onChange={(next) => changeFee(row.id, { note: next })}
-                                            />
+                                            {appFees.some(entry => entry.id === row.id)
+                                                ? <FeeNote note={row.note} />
+                                                : (
+                                                    <TextField
+                                                        className="interview-input settings-fee-note"
+                                                        ariaLabel={"Channel " + (index + 1) + " note"}
+                                                        list={false}
+                                                        value={row.note}
+                                                        onChange={(next) => changeFee(row.id, { note: next })}
+                                                    />
+                                                )}
                                         </td>
                                         {/* (No x: a row goes with its channel; owner, 2026-11-15 16:37.) */}
                                     </tr>
@@ -709,4 +720,19 @@ export default function GlobalSettings() {
 
     );
 
+}
+
+
+/** AN APP FEE'S NOTE AS A REPORT: what the rate covers, then where and when it was checked on a line of its own, in the caption size ("...; checked 15/11/2026 on
+ *  SumUp's UK pricing page" reads "Checked 15/11/2026 on SumUp's UK pricing page"). */
+function FeeNote({ note }: { note: string }) {
+    const at = note.search(/;\s*checked\b/i);
+    const what = at < 0 ? note : note.slice(0, at);
+    const checked = at < 0 ? "" : note.slice(at).replace(/^;\s*c/i, "C");
+    return (
+        <span className="settings-fee-report">
+            {what.trim() && <span className="settings-fee-report-text">{what.trim()}</span>}
+            {checked && <span className="settings-fee-report-checked">{checked}</span>}
+        </span>
+    );
 }
