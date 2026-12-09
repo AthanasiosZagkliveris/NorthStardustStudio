@@ -616,7 +616,8 @@
         for (const card of [...document.querySelectorAll(CARD + ", .legal-entity-section")].filter(visible).filter(box => !box.matches(".business-founder-unframed"))) {
             const frame = rect(card);
             for (const child of card.querySelectorAll("input, textarea, button, .option-picker, .notepad-chip, img, table")) {
-                if (!visible(child) || child.closest(".info-note-panel, .option-picker-list, .notepad-suggestions, .numbered-list-suggestions, .option-picker-sizer")) {
+                // (A tablet upright's Back stands left of the page at the first card's top, outside the dialog by design: AI 9 s4, "A touch screen (a tablet)".)
+                if (!visible(child) || child.matches(".page-top-back") || child.closest(".info-note-panel, .option-picker-list, .notepad-suggestions, .numbered-list-suggestions, .option-picker-sizer")) {
                     continue;
                 }
                 // Inside a box that scrolls sideways (a wide table), it is not overflowing.
@@ -775,7 +776,11 @@
             // Words cut by an ellipsis (a long header's sub-view name): the range is the whole text, the ink is what shows.
             const range = document.createRange();
             range.selectNodeContents(last);
-            const cut = last.parentElement.closest(".dialog-heading-sub");
+            // (Or any box that cuts its words with an ellipsis, the header's page title on a tablet upright among them: "Identity Syste...".)
+            let cut = last.parentElement.closest(".dialog-heading-sub");
+            for (let up = last.parentElement, i = 0; !cut && up && i < 4; up = up.parentElement, i++) {
+                if (getComputedStyle(up).textOverflow === "ellipsis" && up.scrollWidth > up.clientWidth) cut = up;
+            }
             if (cut && (cut.scrollWidth > cut.clientWidth || range.getBoundingClientRect().right > cut.getBoundingClientRect().right + 1)) {
                 continue;
             }
@@ -1953,9 +1958,14 @@
                 const quadBox = pageTile ? pageTile.closest(".section-tiles-quad") : null;
                 // (THE VERTICAL LAYOUT (layout rules section 23; owner, 2026-11-22 09:58 UTC+2, "Two a row on tablet, one on phone"): where chapters stack, a dialog's
                 // grid of cards is two a row, one on a phone (600px and under), each its share of the grid's box (TileGrid, useVerticalAcross).)
-                const verticalAcross = grid.closest(".capability-overview-scroll") || !window.matchMedia("(max-width: 1099px), (orientation: portrait)").matches ? 0 : window.matchMedia("(max-width: 600px)").matches ? 1 : 2;
+                // (Since 2026-11-26 three a row wider than a phone, two on a phone, in the app's own vertical layout query: useVerticalLayout.ts, verticalAcross.)
+                const verticalAcross = grid.closest(".capability-overview-scroll") || !window.matchMedia("(max-width: 900px), (orientation: portrait), (max-height: 639px)").matches ? 0 : window.matchMedia("(max-width: 600px)").matches ? 2 : 3;
                 const verticalSide = verticalAcross && grid.parentElement ? Math.max(72, (grid.parentElement.clientWidth - (verticalAcross - 1) * spec.fieldGap) / verticalAcross - 0.01) : null;
-                const side = verticalSide ?? (quadBox ? Math.floor((quadBox.clientWidth - 2 * spec.fieldGap) / 3 - 0.01) : pageTile ? pageTile.offsetWidth : (boxes.length > 0 ? boxes[0].offsetWidth : null));
+                const pageSide = verticalSide ?? (quadBox ? Math.floor((quadBox.clientWidth - 2 * spec.fieldGap) / 3 - 0.01) : pageTile ? pageTile.offsetWidth : (boxes.length > 0 ? boxes[0].offsetWidth : null));
+                // (A dialog whose page tiles are under 180px keeps three across, filling its width (TileGrid's touchThree: owner, 2026-11-26 17:04 UTC+2, "keep 3 tiles per
+                // row"): its tiles are a third of the grid less the two gaps, not the page's side -- the Registrations' 172px against the page's 171px at 1366.)
+                const touchThree = !verticalSide && pageSide !== null && pageSide < 180 && grid.closest(".section-tile-dialog") && !grid.closest(".capability-overview-scroll");
+                const side = touchThree ? Math.max(72, Math.floor((grid.clientWidth - 2 * spec.fieldGap) / 3)) : pageSide;
                 // (The Inventory's tiles fill their row to the last pixel, its last tile 12px before the bar (owner, 2026-11-10): squares of the page tile's side
                 // or a little more, never more than one tile and gap shared across the row.)
                 const fills = !!grid.closest(".capability-overview-scroll");
@@ -3237,7 +3247,8 @@
                 return alpha ? parseFloat(alpha[1]) > 0 : true;
             };
             // (A title band: a section's or a box's head, a box title (AI 9 s8 "Box title"), or a band on the opaque section fill -- a Funding source's name.)
-            const isTitle = node => node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .legal-entity-org-section:has(> .business-box-subtitle)") || /^rgb\(/.test(getComputedStyle(node).backgroundColor);
+            // (A dividing rule is no title, though its line is an opaque colour in dark: the Early Positioning's group rule over "Audience Specialisation", nightly 2026-12-09.)
+            const isTitle = node => !node.matches(".business-capability-card-rule, .business-capability-card-rule-double") && node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .legal-entity-org-section:has(> .business-box-subtitle)") || (!node.matches(".business-capability-card-rule, .business-capability-card-rule-double") && /^rgb\(/.test(getComputedStyle(node).backgroundColor));
             const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
             for (const parent of parents) {
                 const kids = [...parent.children].filter(node => visible(node) && rect(node).height > 0 && !node.matches(".business-capability-card-rule, .business-capability-card-rule-double"));
@@ -3353,7 +3364,9 @@
         }
 
         // C. A layer's tab (its bullets and names) is edged in the layer's own edge colour, at full strength, and stands behind its layer.
-        for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(visible)) {
+        // (Not a rail drawn as the footer's band, side to side at the window's foot: a tablet upright's, AI 9 s4, "A touch screen (a tablet)".)
+        const inBand = tab => { const box = rect(tab); return box.width >= window.innerWidth - 1 && box.bottom >= window.innerHeight - 1; };
+        for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(visible).filter(tab => !inBand(tab))) {
             const style = getComputedStyle(tab);
             // (The edge as the browser draws it: a colour written as hex or as rgb is the same colour.)
             const swatch = document.createElement("span");
@@ -3378,7 +3391,7 @@
             const px = name => { const probe = document.createElement("div"); probe.style.cssText = "position:absolute;visibility:hidden;width:var(" + name + ")"; document.body.appendChild(probe); const w = probe.getBoundingClientRect().width; probe.remove(); return w; };
             const widths = [px("--rail-tab-dots-width"), px("--rail-tab-named-width")];
             const padding = px("--rail-tab-padding");
-            for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(visible)) {
+            for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(visible).filter(tab => { const box = rect(tab); return !(box.width >= window.innerWidth - 1 && box.bottom >= window.innerHeight - 1); })) {
                 const box = rect(tab);
                 const style = getComputedStyle(tab);
                 const named = tab.classList.contains("carousel-rail-named");
@@ -3854,7 +3867,7 @@
                     if (titleBack.left < box.left || titleBack.right > box.right || titleBack.top < box.top || titleBack.top - box.top > 120) {
                         failures.push({ rule: "a dialog's Back stands beside its title", where: title, detail: { left: titleBack.left - box.left, top: titleBack.top - box.top } });
                     }
-                } else if (back.left < box.left || back.bottom > box.bottom || back.left - box.left > 40 || box.bottom - back.bottom > 40) {
+                } else if (!dialog.querySelector(".page-top-back")?.getClientRects().length && (back.left < box.left || back.bottom > box.bottom || back.left - box.left > 40 || box.bottom - back.bottom > 40)) {
                     failures.push({ rule: "a dialog's Back button stands at its lower left", where: title, detail: { left: back.left - box.left, bottom: box.bottom - back.bottom } });
                 }
                 const alphaOf = (element) => {
@@ -4210,7 +4223,10 @@
         // ITS ARROWS STAND 12px FROM THE CARD ITSELF, AND ITS RAIL'S TAB TOUCHES IT (layout rules section 10, "Carousel arrows stand CAROUSEL_ARROW_GAP (12px) from the
         // card or dialog", "Page tab": a rail stands in a tab touching the frame; the owner's screenshots of 2026-11-19, a financial card stood 13px off its own box).
         {
-            const arrows = [...document.querySelectorAll(".carousel-arrow")].filter(visible).map(rect);
+            // (An arrow in the footer's band -- a tablet held upright, where the rails and their arrows lie in the band at the window's edges (AI 9 s4, "A touch screen
+            // (a tablet)") -- stands by the band, not by the card.)
+            const inFooterBand = arrow => { for (let up = arrow.parentElement, i = 0; up && i < 5; up = up.parentElement, i++) { const box = rect(up); if (box.width >= window.innerWidth - 1 && box.bottom >= window.innerHeight - 1) return true; } return false; };
+            const arrows = [...document.querySelectorAll(".carousel-arrow")].filter(visible).filter(arrow => !inFooterBand(arrow)).map(rect);
             const left = arrows.find(box => box.right <= cardBox.left + cardBox.width / 2);
             const right = arrows.find(box => box.left >= cardBox.left + cardBox.width / 2);
             // (An arrow held in the window at its 4px edge -- a card as wide as a narrow window -- is not measured.)
