@@ -3385,8 +3385,9 @@
                     const copy = tab.cloneNode(true);
                     copy.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;width:max-content;max-width:none;max-height:none;";
                     copy.querySelectorAll(".bullet-rail-item").forEach(item => item.classList.add("active"));
-                    document.body.appendChild(copy);
-                    wanted = Math.ceil(copy.getBoundingClientRect().width);
+                    (tab.parentElement ?? document.body).appendChild(copy);
+                    // (Its names' width and the 2px the tab keeps over it: CarouselArrows, measureNamedTab.)
+                    wanted = Math.ceil(copy.getBoundingClientRect().width) + 2;
                     copy.remove();
                 }
                 if (Math.abs(box.width - wanted) > 1) {

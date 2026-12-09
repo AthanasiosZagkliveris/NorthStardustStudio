@@ -405,7 +405,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
         if (!labels.length || typeof document === "undefined") {
             return;
         }
-        const width = measureNamedTab(labels, at?.side === "left");
+        const width = measureNamedTab(labels, at?.side === "left", railRef.current?.parentElement ?? document.body);
         setOwnWidth(current => current && current.key === labelsKey && Math.abs(current.width - width) < 0.5 ? current : { key: labelsKey, width });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [labelsKey, at?.side]);
@@ -537,7 +537,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
 
 /** THE NAMED TAB'S OWN WIDTH (layout rules section 10, "Names whole"; owner, 2026-12-09, "Each rail hugs its names"): a tab drawn out of sight with every name
  *  lit, as the lit one is drawn (the bold shadow and tracking), each beside its dot; its width as its content asks, padding included. */
-function measureNamedTab(labels: string[], left: boolean): number {
+function measureNamedTab(labels: string[], left: boolean, host: HTMLElement): number {
     const nav = document.createElement("nav");
     nav.className = "carousel-rail carousel-rail-tab carousel-rail-named" + (left ? " carousel-rail-tab-left" : "");
     nav.setAttribute("aria-hidden", "true");
@@ -561,8 +561,10 @@ function measureNamedTab(labels: string[], left: boolean): number {
         list.append(li);
     }
     nav.append(list);
-    document.body.append(nav);
+    // (Drawn where the tab is, so it inherits what the tab does; 2px over what it measures, so a name's last part of a pixel is never cut by the rounding of
+    // its letters where it is drawn for real (the layout check found "Partners & Suppliers" 1px short at 1920).)
+    host.append(nav);
     const width = nav.getBoundingClientRect().width;
     nav.remove();
-    return width;
+    return Math.ceil(width) + 2;
 }

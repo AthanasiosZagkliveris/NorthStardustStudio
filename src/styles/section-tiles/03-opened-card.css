@@ -319,6 +319,14 @@
 
 }
 
+/* (The root's name gives way first, before the trail that holds the part shown now: shrinking side by side, the trail gave way too and the part shown now ran
+   over the "i" (the layout check, "an i one gap after its words", once the titles took capitals, 2026-12-09).) */
+.dialog-heading-line > .dialog-heading-title.dialog-heading-crumb {
+
+    flex-shrink: 1000;
+
+}
+
 .dialog-heading-trail-text > .dialog-heading-current {
 
     flex: 0 0 auto;
