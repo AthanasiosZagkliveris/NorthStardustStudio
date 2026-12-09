@@ -396,8 +396,12 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     const namedWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rail-tab-named-width")) || 220;
     const named = step.what === "section" && room >= namedWidth;
 
+    // (THE ARROWS IN THE RAIL (owner, 2026-12-09: "place the carousel rail arrows in the rail, as they are in the Theme card"): where a dialog's tab stands beside it
+    // (not on a phone, not a tablet held upright, whose rails are in the band), its previous arrow stands at the tab's top and its next at its foot, as a card's tag
+    // has them (CardNav); the dots no longer make room for an arrow beside the layer. AI 9, "Carousel arrows".)
+    const armsInRail = !!at?.tab && !!step.go && !!step.items && step.items.length > 1 && !isPhone() && !(railsInBand() && window.innerWidth > 600 && window.matchMedia?.("(orientation: portrait)").matches === true);
     // (The one placement of every rail: useRailSlot, shared with the page's rails.)
-    const slot = useRailSlot(railRef, () => at ? { left: at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH, right: (at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH) + CAROUSEL_ARROW_WIDTH, top: at.top - 22, bottom: at.top + 22 } : null, !!at?.tab && !covered && !isPhone());
+    const slot = useRailSlot(railRef, () => at ? { left: at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH, right: (at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH) + CAROUSEL_ARROW_WIDTH, top: at.top - 22, bottom: at.top + 22 } : null, !!at?.tab && !covered && !isPhone() && !armsInRail);
     railSlot.current = slot;
     // (Its word where the room left of the layer holds it, else its arrow alone -- as the page's: AppFooter.)
     useLayoutEffect(() => {
@@ -444,9 +448,14 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
 
     // (ONE CARD OR ONE PAGE HAS NO ARROWS (owner, 2026-11-27 16:38 UTC+2, the general rule after his Foundation page: a list of one has nowhere to go); its Back stays.)
     const alone = !!step.items && step.items.length <= 1;
+    // (THE BACK BESIDE THE DIALOG'S TITLE (owner, 2026-12-09: "Next to the resources add a (back) arrow, and remove the back arrow from the rail"): where the layer
+    // has a title band, its Back is the arrow alone at the band's start, before the title, as a phone's layer has it (back-button.css, .dialog-title-back); the tab
+    // keeps the Back only for a layer with no title band.)
+    const titleHead = !phoneBack && !topBack && layer && step.items && step.items.length > 1 && step.go ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"]') : null;
     return (
         <>
-            {!alone && <NavArrow
+            {titleHead && back && createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, titleHead)}
+            {!alone && !armsInRail && <NavArrow
                 // (Standing in the tab's list, the arrow takes the tab's edge colour as its fill, as it did before the list ran on round it; owner, 2026-11-10: "The
                 // carousel arrow in the card tag, fill colour used to be like its wire".)
                 className={"page-arrow carousel-arrow" + (slot && at.tab && at.side === "left" ? " carousel-arrow-on-tab" : "")}
@@ -457,7 +466,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
                 style={{ left: at.left, top: arrowsTop, "--strategy-theme-hue": hue, ...(at.tab ? { "--tab-edge": at.tab.edge } : {}) } as CSSProperties}
                 onClick={step.previous}
             />}
-            {!alone && <NavArrow
+            {!alone && !armsInRail && <NavArrow
                 className={"page-arrow carousel-arrow" + (slot && at.tab && at.side === "right" ? " carousel-arrow-on-tab" : "")}
                 data-completed={completedLayer(target.current) ? "" : undefined}
                 direction="next"
@@ -475,6 +484,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
                     // (A tab stands behind its layer, 1px under the layer's edge, so no gap opens between them: the layer's own edge is what shows where they meet; owner, 2026-11-11.)
                     style={{ ...(at.tab && at.side === "left" ? { right: window.innerWidth - at.leftEdge - 1 } : { left: at.tab ? at.edge - 1 : at.edge }), top: at.tab ? at.titleTop : at.top + 36, ...(at.tab ? { maxHeight: Math.max(120, window.innerHeight - at.titleTop - 12) } : {}), "--rail-label-room": Math.max(0, (at.tab ? (at.side === "left" ? at.leftEdge : window.innerWidth - at.edge) - 25 : at.right) - 8 - (at.tab ? 0 : 24)) + "px", "--strategy-theme-hue": hue, ...(at.tab ? { "--tab-bg": at.tab.bg, "--tab-edge": at.tab.edge, "--tab-ink": at.tab.ink } : {}) } as unknown as CSSProperties}
                 >
+                    {armsInRail && <NavArrow className="page-arrow carousel-rail-arrow" direction="previous" label={"Previous " + step.what} title={"Previous " + step.what + " (←)"} onClick={step.previous} />}
                     <ol className="bullet-rail-list">
                         {step.items.map((item, position) => (
                             <li key={item.id} style={slotMargin(slot, position) > 0 ? { marginTop: slotMargin(slot, position) } : undefined}>
@@ -494,8 +504,9 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
                             </li>
                         ))}
                     </ol>
-                    {/* The way back stands in the tab, after the last option (the dialog's own foot no longer has it while the tab does). */}
-                    {back && !topBack && !phoneBack && (
+                    {armsInRail && <NavArrow className="page-arrow carousel-rail-arrow" direction="next" label={"Next " + step.what} title={"Next " + step.what + " (→)"} onClick={step.next} />}
+                    {/* The way back stands in the tab, after the last option (the dialog's own foot no longer has it while the tab does), where the layer has no title band to hold it. */}
+                    {back && !topBack && !phoneBack && !titleHead && (
                         <BackButton className="carousel-rail-back" style={slot && slot.index === itemCount && slot.extra > 0 ? { marginTop: 12 + slot.extra } : undefined} onClick={back} aria-label="Back" />
                     )}
                 </nav>

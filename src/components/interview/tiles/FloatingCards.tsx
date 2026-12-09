@@ -8,7 +8,7 @@ import InfoNote, { InfoText } from "../fields/InfoNote.tsx";
 import { type SectionTile, type TileAdd, type CrumbNote, type CarouselStep, type FloatingItem, type DialogRail } from "./SectionTileTypes.ts";
 import { dialogFrame, emptyHalfCentre } from "./SectionTileGeometry.tsx";
 import { paintCardEnd, useCardEndGround } from "./cardEndGround.ts";
-import { settlePage, InnerBackContext, CrumbsContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
+import { settlePage, InnerBackContext, CrumbsContext, CrumbRootContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
 import { CARD_LEVEL, CarouselArrows, LAYER_TOP_BACK_QUERY } from "./CarouselArrows.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 import { WelcomeService } from "../../../services/WelcomeService.ts";
@@ -517,17 +517,27 @@ export function TileDialog({
         // (Set up once, as the dialog opens.)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+    // (Back to the view at `depth` (-1: the dialog's own content): every view opened after it closes, the deepest first.)
+    const goTo = (depth: number) => {
+        for (let at = levels.current.length - 1; at > depth; at--) {
+            levels.current[at]?.back();
+        }
+    };
+    const goRoot = useRef(() => goTo(-1));
     const innerContext = useRef<InnerBackApi>({
         set: (depth, back, name, note) => {
             levels.current[depth] = back ? { back, name, note } : null;
             const shown = levels.current.filter((level): level is { back: () => void; name?: string; note?: CrumbNote } => level !== null);
             innerBack.current = shown.length > 0 ? shown[shown.length - 1].back : null;
-            const named = shown.filter(level => !!level.name && level.name.trim().length > 0);
+            const named = levels.current
+                .map((level, depth) => (level && !!level.name && level.name.trim().length > 0 ? { ...level, depth } : null))
+                .filter((level): level is { back: () => void; name?: string; note?: CrumbNote; depth: number } => level !== null);
             setSubtitle(named.length > 0 ? named.map(level => level.name).join(", ") : undefined);
             // (Kept as it was where nothing changed: a view registers again on every render, and a new array each time would loop.)
-            setCrumbs(previous => previous.length === named.length && previous.every((crumb, at) => crumb.name === named[at].name && JSON.stringify(crumb.note) === JSON.stringify(named[at].note))
+            // (Each earlier part of the header goes back to its view: the views opened after it close, the deepest first -- owner, 2026-12-09.)
+            setCrumbs(previous => previous.length === named.length && previous.every((crumb, at) => crumb.name === named[at].name && crumb.depth === named[at].depth && JSON.stringify(crumb.note) === JSON.stringify(named[at].note))
                 ? previous
-                : named.map(level => ({ name: level.name as string, note: level.note })));
+                : named.map(level => ({ name: level.name as string, note: level.note, depth: level.depth, go: () => goTo(level.depth) })));
         },
         onClose: (fn) => {
             closing.current.add(fn);
@@ -659,11 +669,13 @@ export function TileDialog({
                     )}
                     <InnerBackContext.Provider value={innerContext.current}>
                         <CrumbsContext.Provider value={crumbs}>
+                            <CrumbRootContext.Provider value={goRoot.current}>
                             <InitialBoxContext.Provider value={initialBox}>
                                 <OpenCardContext.Provider value={onOpenCard}>
                                     {tile.content()}
                                 </OpenCardContext.Provider>
                             </InitialBoxContext.Provider>
+                            </CrumbRootContext.Provider>
                         </CrumbsContext.Provider>
                     </InnerBackContext.Provider>
                 </div>

@@ -1,5 +1,6 @@
 import { createContext, Fragment, ReactNode, useContext, useLayoutEffect, useRef } from "react";
 import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
+import TextLink from "../fields/TextLink.tsx";
 import { type TileAdd, type CrumbNote, type DialogRail, type FloatingItem } from "./SectionTileTypes.ts";
 import { drawnTitle } from "./SectionTileGeometry.tsx";
 
@@ -152,10 +153,16 @@ export function useDialogInnerStep(step: ((direction: 1 | -1) => boolean) | null
 export interface Crumb {
     name: string;
     note?: CrumbNote;
+    /** How deep its view stands, and the way back to it (the views opened after it close). */
+    depth?: number;
+    go?: () => void;
 }
 
 
 export const CrumbsContext = createContext<readonly Crumb[] | null>(null);
+
+/** The way back to the dialog's own content, from its title in the header (the views opened inside it close). */
+export const CrumbRootContext = createContext<(() => void) | null>(null);
 
 
 /** What a box inside a dialog calls to open a card it made floating (TileDialog's `onOpenCard`). */
@@ -221,6 +228,7 @@ export function DialogHeading({ title, info, noteSize, band, stacked, fold, lead
 /** The heading's words: the title, the views opened after it, its "i". */
 function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoint[]; noteSize?: "standard" | "wide" | "double" }) {
     const crumbs = useContext(CrumbsContext);
+    const goRoot = useContext(CrumbRootContext);
     if (!crumbs || crumbs.length === 0) {
         return info
             ? (
@@ -239,7 +247,12 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
     return (
         <span className="business-foundation-label-info dialog-heading">
             <span className="field-group-title business-foundation-subhead dialog-heading-line">
-                <span className="dialog-heading-title">{drawnTitle(title)}</span>
+                {/* (THE HEADER IS ONE STYLE AT EVERY DEPTH, the title's (owner, 2026-12-09: "All the dialogue cards headers should look the same, as deeper the user goes"):
+                    the part shown now is bold, the parts before it regular, each a link back to its view -- "In bold should be the current part of the dialogue card, not
+                    the 1st one ... The user could hover over the other (previous) parts, and click on them to visit them". AI 9, "The dialog header".) */}
+                {goRoot
+                    ? <TextLink className="dialog-heading-title dialog-heading-crumb" title={title} onClick={goRoot}>{drawnTitle(title)}</TextLink>
+                    : <span className="dialog-heading-title">{drawnTitle(title)}</span>}
                 {crumbs.length > 0 && (
                     // (One row: where the names are too long for it, the line slides to the left -- the root keeps its place, the last name stays in view.)
                     <span className="dialog-heading-trail">
@@ -247,7 +260,9 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
                             {crumbs.map((crumb, at) => (
                                 <Fragment key={at}>
                                     <span className="dialog-heading-slash" aria-hidden="true">/</span>
-                                    <span className="dialog-heading-sub" title={crumb.name}>{crumb.name}</span>
+                                    {at < crumbs.length - 1 && crumb.go
+                                        ? <TextLink className="dialog-heading-sub dialog-heading-crumb" title={crumb.name} onClick={crumb.go}>{crumb.name}</TextLink>
+                                        : <span className="dialog-heading-sub dialog-heading-current" title={crumb.name} aria-current="location">{crumb.name}</span>}
                                 </Fragment>
                             ))}
                         </span>

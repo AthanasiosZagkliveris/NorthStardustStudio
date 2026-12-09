@@ -124,3 +124,14 @@
     text-overflow: clip;
     letter-spacing: normal !important;
 }
+
+/* THE DIALOG HEADER'S PARTS (owner, 2026-12-09: "The user could hover over the other (previous) parts, and click on them to visit them. Hovering over reaction."): the
+   title and the names before the one shown now are links back to their views; they keep the header's one style -- the title's size and ink, regular at rest -- and
+   take the links' reaction under the pointer (bold and underlined). AI 9, "The dialog header". */
+:is(.text-link):is(button).dialog-heading-crumb {
+    color: var(--title-ink) !important;
+    font-size: inherit !important;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    vertical-align: baseline;
+}
