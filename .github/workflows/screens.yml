@@ -15,10 +15,24 @@ concurrency:
   group: screens-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Seven parts side by side (2026-12-09: one job took 55 minutes once the tablets joined): each screen size its own part, the laptop one part per
+# reading mode; main and the change are drawn at the same time in each part. Each part fails on its own size only.
 jobs:
   screens:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { size: "phone upright", themes: "light" }
+          - { size: "phone sideways", themes: "light" }
+          - { size: "tablet upright", themes: "light" }
+          - { size: "tablet sideways", themes: "light" }
+          - { size: "laptop", themes: "light" }
+          - { size: "laptop", themes: "dark" }
+          - { size: "laptop", themes: "sepia" }
+    name: screens (${{ matrix.size }}, ${{ matrix.themes }})
 
     steps:
       - uses: actions/checkout@v7
@@ -51,12 +65,12 @@ jobs:
       - name: Compare the screens
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420
+        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --sizes "${{ matrix.size }}" --themes "${{ matrix.themes }}"
 
       - name: Keep the list and the snapshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: screens
+          name: screens-${{ strategy.job-index }}
           path: exports/screens/
           retention-days: 7

@@ -6,6 +6,7 @@
     not aimed at (a phone fix that moves the laptop, a band fix that breaks the Notes header) is seen before the owner sees it.
 
         node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420
+        node tools/scripts/layout-check/screens.mjs --sizes "laptop" --themes dark      (one part of the CI run: one size, one reading mode)
 
     THE SCOPE a pull request declares, in its description, one line:
 
@@ -15,7 +16,8 @@
     exports/screens/report.md (and to the job's summary in CI); the snapshots stay in exports/screens/.
 */
 
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -35,16 +37,23 @@ const SIZES = [
     { name: "laptop", size: "1440x900", themes: "light,dark,sepia" }
 ];
 const only = arg("sizes")?.split(",").map(text => text.trim());
+// (One CI part takes one size, and the laptop one reading mode a part (screens.yml): --themes names the modes this run takes.)
+const themesOnly = arg("themes");
+const run = promisify(execFile);
 
 mkdirSync(out, { recursive: true });
 const report = [];
 const changedSizes = [];
 for (const { name, size, themes } of SIZES.filter(entry => !only || only.includes(entry.name))) {
-    const files = [["before", before], ["after", after]].map(([which, url]) => {
-        const file = out + size + "-" + which + ".json";
-        execFileSync(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", themes, "--examples", "quillfield", "--out", file], { stdio: ["ignore", "ignore", "inherit"] });
+    // (Main and the change are taken at the same time, each from its own server.)
+    const taken = themesOnly ?? themes;
+    const files = await Promise.all([["before", before], ["after", after]].map(async ([which, url]) => {
+        const file = out + size + "-" + taken.replace(/,/g, "-") + "-" + which + ".json";
+        const child = run(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", taken, "--examples", "quillfield", "--out", file], { maxBuffer: 1 << 26 });
+        child.child.stderr?.pipe(process.stderr);
+        await child;
         return JSON.parse(readFileSync(file, "utf8"));
-    });
+    }));
     // (A value that names the server (a cursor image's address) is read without it: the two servers run on two ports.)
     const [a, b] = files.map(snapshot => JSON.parse(JSON.stringify(snapshot).replace(/https?:\/\/localhost:\d+/g, "")));
     const places = [];
@@ -61,7 +70,7 @@ for (const { name, size, themes } of SIZES.filter(entry => !only || only.include
             places.push({ scene: scene.replace(/^[^|]*\| /, ""), count: keys.length, sample: keys.slice(0, 3).map(key => key.split(">").slice(-2).join(" > ") + (x[key] && y[key] ? "" : x[key] ? " (gone)" : " (new)")) });
         }
     }
-    report.push("### " + name + " (" + size + ")", "");
+    report.push("### " + name + " (" + size + (themesOnly ? ", " + themesOnly : "") + ")", "");
     if (oneSided.length) {
         report.push("Not compared, taken in one run only: " + oneSided.join("; ") + ".", "");
     }
