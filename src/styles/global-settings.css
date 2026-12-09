@@ -411,13 +411,6 @@
    phone's title sizes; 12px between one setting and the next.) */
 @media (max-width:600px), (orientation:landscape) and (max-height:479px){
 
-
-    .settings-page .review-group-title{
-
-        font-size:var(--font-h3);
-
-    }
-
     /* (The title 24px under the header, as every page's on a phone; the page's sections 24px apart.) */
     .review-page.settings-page{
 
@@ -508,29 +501,15 @@
 /* (THE SECTION BANDS AND THE ASSETS' SUBSECTIONS ON EVERY SCREEN (owner, 2026-12-01 10:32 UTC+2: "In Settings, Assets, in the subsection (Workstation,
    Equipment, etc.), give them a different colour tint band like the cards"; "check if the app on mobile or tablet follows the style"): each section's name
    on the section band, as a dialog's; each group of assets (Workstation, Equipment, Intangible Assets) on the question band of a card, 12% of the band's ink.) */
+/* (The band itself -- its ink, its white light capitals at the item step, its 48px, its double line -- is the one section band part, `.section-band`
+   (section-band.css, AI 9 s8); here only its place: side to side of the sheet, its words 12px in.) */
 .settings-page .review-group-title {
 
     box-sizing: border-box;
     margin-inline: calc(-1 * var(--card-padding));
-    padding: var(--card-padding);
+    padding-inline: var(--card-padding);
 
-    background: var(--card-band-ink, var(--bg-primary));
-    --info-fill: var(--card-band-ink, var(--bg-primary));
-
-    font-size: var(--font-body);
-    font-weight: 400;
-    letter-spacing: normal;
     text-transform: uppercase;
-
-    color: var(--text-on-fill);
-
-}
-
-.settings-page .review-group-title .info-note-button {
-
-    border-color: var(--text-on-fill);
-
-    color: var(--text-on-fill);
 
 }
 
@@ -589,11 +568,6 @@
 
 }
 
-.settings-page .settings-section > .review-group-title {
-
-    line-height: 24px;
-
-}
 
 /* (On a wider screen a setting's words stand 12px in from the sheet's edge, as a table's first cell's.) */
 
@@ -770,6 +744,14 @@
 
     }
 
+    /* (Its "i" 6px after the title's last word, as every "i" (AI 9 s6, "The mid-line rule", --info-gap): the row's 12px is the arrow's gap to the words.) */
+
+        .settings-page > .review-title > .info-note {
+
+        margin-left: calc(var(--info-gap, 6px) - var(--gap-12));
+
+    }
+
     /* (Its line from the page's left edge to its right, under the arrow and the title.) */
 
         .settings-page > .review-title::after {
@@ -862,31 +844,6 @@
 
         /* (The double line's 4px stands over the band, never in it: the band stays 48px.) */
         margin-top: calc(4px - var(--gap-24));
-
-    }
-
-        .settings-page > .settings-section + .settings-section > .review-group-title {
-
-        position: relative;
-
-    }
-
-        .settings-page > .settings-section + .settings-section > .review-group-title::before {
-
-        content: "";
-
-        position: absolute;
-        top: -4px;
-        left: 0;
-        right: 0;
-
-        box-sizing: border-box;
-        height: 4px;
-
-        border-top: 1px solid var(--line-rule);
-        border-bottom: 1px solid var(--line-rule);
-
-        pointer-events: none;
 
     }
 
