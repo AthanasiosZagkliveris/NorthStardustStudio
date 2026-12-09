@@ -566,5 +566,6 @@ function measureNamedTab(labels: string[], left: boolean, host: HTMLElement): nu
     host.append(nav);
     const width = nav.getBoundingClientRect().width;
     nav.remove();
-    return Math.ceil(width) + 2;
+    // (Nothing laid out -- no width at all -- keeps the shared width: 0 here.)
+    return width > 0 ? Math.ceil(width) + 2 : 0;
 }
