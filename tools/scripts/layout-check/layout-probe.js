@@ -493,7 +493,8 @@
                 }
                 // (A floated card's field on the card's grid (AI 9 s4, "One grid in a floated card", 2026-12-09): a side-label row, its label in the label
                 // column and its cell from the control column; the walk's "floated-card-grid" measures it.)
-                const gridLabel = cell.closest(".floating-card-body") && getComputedStyle(cell).display === "grid" ? cell.firstElementChild : null;
+                const gridRow = cell.closest(".floating-card-body") ? control.closest(".business-foundation-field, .business-field-inline, .business-field-side") : null;
+                const gridLabel = gridRow && cell.contains(gridRow) && getComputedStyle(gridRow).display === "grid" ? gridRow.firstElementChild : null;
                 if (gridLabel && !gridLabel.contains(control) && rect(gridLabel).right <= rect(control).left + 0.5 && rect(gridLabel).top < rect(control).bottom && rect(gridLabel).bottom > rect(control).top) {
                     continue;
                 }
