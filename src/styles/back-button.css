@@ -654,7 +654,17 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
             font-size: var(--font-h2);
             color: var(--title-ink, var(--text-default));
-            letter-spacing: 0;
+            /* (In capitals, as every dialog title: the capitals' 0.05em, 2026-12-09.) */
+            letter-spacing: 0.05em;
+
+        }
+
+        /* (A dialog's title is in capitals (02-open-cards-and-boxes.css, "A dialog's title in capitals"), so at the top it keeps the capitals' 0.05em: spacing by
+           case, AI 9 s4.) */
+        :root body .section-tile-dialog [data-part~="dialog-title"]:not(.section-band-stacked, .capability-overview-bar)[data-part][data-top-title][data-top-title],
+        :root body .section-tile-dialog [data-part~="dialog-title"]:not(.section-band-stacked, .capability-overview-bar)[data-part] :is([data-top-title], [data-top-title] :is(.field-group-title, .business-foundation-subhead, .field-group-title *)):not(.info-note, .info-note *, [data-part~="label"], [data-part~="label"] *) {
+
+            letter-spacing: 0.05em;
 
         }
 
