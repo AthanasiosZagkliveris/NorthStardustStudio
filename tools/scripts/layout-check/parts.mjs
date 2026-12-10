@@ -128,7 +128,7 @@ export function rowsForChanges(files) {
         return { all: true, rows: RULES, drawn };
     }
     // (A row whose measure reads every control of a kind, whatever part draws it (`parts: "shared"`), runs on any change the app draws.)
-    const rows = RULES.filter(row => row.parts === "shared" ? drawn.length > 0 : typeof row.by !== "string" && filesOf(row.by).some(file => drawn.includes(file)));
+    const rows = RULES.filter(row => row.parts === "shared" ? drawn.length > 0 : !row.by || typeof row.by !== "string" && filesOf(row.by).some(file => drawn.includes(file)));
     return { all: false, rows, drawn };
 }
 
@@ -136,6 +136,10 @@ export function rowsForChanges(files) {
 export function unowned() {
     const out = [];
     for (const row of RULES) {
+        if (!row.by) {
+            out.push(row.id + ": its measure is not exported (rules.mjs names a function measures.mjs or acts.mjs does not export)");
+            continue;
+        }
         if (!/\b(AI \d+ s\d+|Library \d+|Interface \d+|Questions \d+|Records \d+|Research \d+|docs\/)/.test(row.doc)) {
             out.push(row.id + ": its doc cites no document section");
         }
