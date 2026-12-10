@@ -17,7 +17,7 @@
 */
 
 import { execFileSync } from "node:child_process";
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const arg = name => (process.argv.includes("--" + name) ? process.argv[process.argv.indexOf("--" + name) + 1] : null);
@@ -38,6 +38,10 @@ const SIZES = [
 const only = arg("sizes")?.split(",").map(text => text.trim());
 // (One CI part takes one size, and the laptop one reading mode a part (screens.yml): --themes names the modes this run takes.)
 const themesOnly = arg("themes");
+// (MAIN'S SNAPSHOTS KEPT (owner, 2026-12-10: "Is there any way to speed it up?"): with --before-snapshots DIR, main's drawing of a size is read from DIR when it
+// is there -- the CI keeps it in a cache under main's commit and this script's own hash -- and taken and written there when it is not, so a pull request
+// draws only its own side.)
+const beforeDir = arg("before-snapshots");
 
 mkdirSync(out, { recursive: true });
 const report = [];
@@ -48,9 +52,22 @@ for (const { name, size, themes } of SIZES.filter(entry => !only || only.include
     const taken = themesOnly ?? themes;
     const files = [];
     for (const [which, url] of [["before", before], ["after", after]]) {
-        const file = out + size + "-" + taken.replace(/,/g, "-") + "-" + which + ".json";
+        const kept = which === "before" && beforeDir ? beforeDir.replace(/\/?$/, "/") + size + "-" + taken.replace(/,/g, "-") + ".json" : null;
+        if (kept && existsSync(kept)) {
+            files.push(JSON.parse(readFileSync(kept, "utf8")));
+            continue;
+        }
+        if (which === "after" && process.argv.includes("--snapshot-only")) {
+            continue;
+        }
+        const file = kept ?? out + size + "-" + taken.replace(/,/g, "-") + "-" + which + ".json";
+        if (kept) mkdirSync(beforeDir, { recursive: true });
         execFileSync(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", taken, "--examples", "quillfield", "--out", file], { stdio: ["ignore", "ignore", "inherit"] });
         files.push(JSON.parse(readFileSync(file, "utf8")));
+    }
+    // (--snapshot-only: main's run on main itself (screens.yml, main-snapshots), keeping its snapshots for the pull requests; nothing to compare.)
+    if (files.length < 2) {
+        continue;
     }
     // (A value that names the server (a cursor image's address) is read without it: the two servers run on two ports.)
     const [a, b] = files.map(snapshot => JSON.parse(JSON.stringify(snapshot).replace(/https?:\/\/localhost:\d+/g, "")));
