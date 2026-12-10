@@ -2516,7 +2516,11 @@ function measureFloatedCardGrid() {
     const near = (value, list) => list.some(v => Math.abs(value - v) <= 1.5);
     const what = node => (node.getAttribute("aria-label") || node.closest("[aria-label]")?.getAttribute("aria-label") || node.className || "").toString().slice(0, 40);
     const controls = [...card.querySelectorAll("input.interview-input:not([type=checkbox], [type=radio], [type=color]), button.option-picker-trigger, .date-cell, .month-picker-trigger, textarea, .numbered-list")]
-        .filter(node => shown(node) && node !== name && !name?.contains(node) && !node.parentElement.closest(".date-cell, .month-picker-trigger, .option-picker-trigger, .numbered-list") && !node.closest(".brand-hex-cell, .card-head, .strategy-box-head, .rating-scale-group-list"));
+        .filter(node => shown(node) && node !== name && !name?.contains(node) && !node.parentElement.closest(".date-cell, .month-picker-trigger, .option-picker-trigger, .numbered-list") && !node.closest(".brand-hex-cell, .card-head, .strategy-box-head, .rating-scale-group-list"))
+        // (Rows that keep their own layout, as before the grid (owner, 2026-12-10: "Why did you change the From To?", "This section was very nice placed all these
+        // information horizontally next to each other!"): a Competitor's or an Offering's Type and price range, a cost row, a founder's pairs. Their own rows:
+        // floated-rows-one-line, range-cells-aligned, picker-options-whole.)
+        .filter(node => !node.closest(".business-demand-range, .business-field-run-compact, .business-capability-cost-row, .business-founder-grid"));
     // (A rated group's two lists side by side (a Competitor's strengths and weaknesses) are the rating group's own two halves, not rows of the grid.)
     const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
     // (A label cut by its column -- its "i" hidden under the cell, owner 2026-12-09 -- is covered as surely as one a cell stands on.)
@@ -2829,38 +2833,32 @@ function measureStrategyHeads() {
     return out;
 }
 
-/** ONE RIGHT EDGE IN A STRATEGY CARD (owner, 2026-12-09, a Goal, its Objective and its Metric marked on a laptop where their fields ended short of their x; AI 9
- *  s8, "Width and the content line"): in a Theme, a Goal, an Objective and a Metric, the x, the name cell and every field under the head end on one right edge;
- *  a nested card ends there too, or 44px sooner where it has a rail tag beside it. */
+/** EVERYTHING IN A STRATEGY CARD ENDS BEFORE ITS x COLUMN (owner, 2026-12-10 08:21 UTC+2: "Each cards content should not reach the x button! I asked you to cut
+ *  the excessive parts, not to extent the rest!"; AI 9 s8, "Cells end before the x column"): in a Theme, a Goal, an Objective and a Metric, the name cell, every
+ *  field under the head and a nested card end on one line, 12px before the x (the "+"'s right edge). */
 function measureStrategyRightEdge() {
     const out = [];
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
-    const rule = "a Strategy card's fields, name cell and x end on one right edge";
+    const rule = "a Strategy card's name cell, fields and nested cards end 12px before its x";
     const CARD = ".strategy-goal-box, .strategy-objective-box, .strategy-metric-box:not(.strategy-initiatives-box)";
     for (const box of [...document.querySelectorAll(".strategy-theme-fields, " + CARD)].filter(shown)) {
         if (box.closest("[data-top-back]") && innerWidth <= 600) continue;
         const head = box.querySelector(":scope > .strategy-box-head");
         const name = head?.querySelector(":scope > .strategy-numbered-name");
-        if (!name || !shown(name)) continue;
-        const edge = name.getBoundingClientRect().right;
+        const x = [...(head?.querySelectorAll(".strategy-box-actions button") ?? [])].filter(shown).pop();
+        if (!name || !shown(name) || !x) continue;
+        const line = x.getBoundingClientRect().left - 12;
         const kind = (head.querySelector(".strategy-head-kind-name")?.textContent ?? "").trim();
-        const x = [...head.querySelectorAll(".strategy-box-actions button")].filter(shown).pop();
-        if (x && Math.abs(x.getBoundingClientRect().right - edge) > 1.5) {
-            out.push({ rule, detail: kind + ": x ends " + Math.round(x.getBoundingClientRect().right - edge) + "px from the name cell" });
-        }
         const theme = box.classList.contains("strategy-theme-fields");
         const body = box.querySelector(":scope > .strategy-box-body") ?? box;
-        const parts = [...body.children, ...(theme ? [...box.parentElement.children].filter(c => c !== box) : [])];
+        const parts = [name, ...body.children, ...(theme ? [...box.parentElement.children].filter(c => c !== box) : [])];
         // (An Objective's columns are read by what stands in them: its date and Responsible fields, its Initiatives and its Metrics.)
         const open = part => part.matches(".strategy-objective-columns, .strategy-subsection") ? [...part.children].flatMap(open) : [part];
         const fields = parts.flatMap(open).filter(field => shown(field) && !field.matches(".strategy-box-head, .strategy-card-nav-lane, .strategy-objective-cell-group"));
         for (const field of fields) {
-            const card = field.matches(".strategy-goal-card") ? field.querySelector(":scope > .strategy-goal-box") : field.matches(CARD) ? field : null;
-            const lane = card?.querySelector(":scope > .strategy-card-nav-lane");
-            const want = card && lane && shown(lane) ? edge - 44 : edge;
-            const right = field.getBoundingClientRect().right;
-            if (Math.abs(right - want) > 1.5) {
-                out.push({ rule, detail: kind + ": " + String(field.className).split(" ")[0] + " ends " + Math.round(right - want) + "px from the line" });
+            const right = field.matches(".strategy-goal-card") ? field.querySelector(":scope > .strategy-goal-box")?.getBoundingClientRect().right ?? field.getBoundingClientRect().right : field.getBoundingClientRect().right;
+            if (Math.abs(right - line) > 1.5) {
+                out.push({ rule, detail: kind + ": " + String(field.className).split(" ")[0] + " ends " + Math.round(right - line) + "px from the line before the x" });
             }
         }
     }
@@ -3286,10 +3284,13 @@ function measureColumnDividerOneWeight() {
             }
         }
     }
-    // (And nothing paints a divider in a card's end ground: a painted hairline is the one that fell between pixels.)
+    // (And the divider's pixel in a card's end ground is painted in its own colour, under the run (owner, 2026-12-10, "This is still here"): left unpainted, the gap
+    // between the two columns' grounds showed the card's paler ground as a pale line wherever the run fell short. One painted layer per run, the run over it.)
     for (const card of document.querySelectorAll(".section-tile-dialog[data-end-ground], .floating-card-body[data-end-ground]")) {
-        if (/(^|, )1px (100%|calc\(100% - [\d.]+px\))/.test(card.style.backgroundSize)) {
-            out.push({ rule, detail: "a divider painted in the card's end ground" });
+        const runs = [...card.querySelectorAll(".legal-entity-field[data-divider-run]")].filter(node => node.getClientRects().length && node.closest(".section-tile-dialog, .floating-card-body") === card);
+        const painted = (card.style.backgroundSize.match(/(^|, )1px calc\(100% - [\d.]+px\)/g) ?? []).length;
+        if (runs.length && painted < runs.length) {
+            out.push({ rule, detail: runs.length + " divider(s) run on, " + painted + " painted under them: the gap between the grounds shows" });
         }
     }
     return out;
@@ -3491,7 +3492,146 @@ function measureTextUnderChoicesLine() {
     return out;
 }
 
-export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine };
+/**
+ * A LIST SHOWS ITS CHOICE WHOLE WHERE IT HAS ROOM (owner, 2026-12-10, Maya Chen's Frequency cut to "Mont..." on a monitor; Interface 1, the shared dropdown: a
+ * list is as wide as its longest option): a closed list's chosen words are not cut while the card has room beside the list for them.
+ */
+function measurePickerWhole() {
+    const out = [];
+    const rule = "a list shows its chosen option whole where its card has room";
+    for (const value of [...document.querySelectorAll(".section-tile-dialog .option-picker-value, .floating-card-body .option-picker-value")].filter(node => node.getClientRects().length && !node.hasAttribute("data-empty"))) {
+        // (One pixel over is already an ellipsis: "Monthly" 69 in 68 showed "Mont...".)
+        const cut = value.scrollWidth - value.clientWidth;
+        if (cut < 1) {
+            continue;
+        }
+        const picker = value.closest(".option-picker");
+        const card = picker?.closest(".floating-card-body, .section-tile-dialog");
+        if (!picker || !card) {
+            continue;
+        }
+        // (A card with an x keeps its x column clear: its content ends 12px before the x (AI 9 s8, the x column).)
+        const x = [...card.querySelectorAll(".card-remove, .strategy-box-remove")].find(node => node.getClientRects().length && node.closest(".floating-card-body, .section-tile-dialog") === card);
+        const room = (x ? x.getBoundingClientRect().left - 12 : card.getBoundingClientRect().right - 12) - picker.getBoundingClientRect().right;
+        if (room >= cut) {
+            out.push({ rule, where: (value.textContent ?? "").trim().slice(0, 30), detail: { cut, room: Math.round(room) } });
+        }
+    }
+    return out;
+}
+
+/**
+ * EVERY DIALOG'S BACK IS THE ARROW BEFORE ITS TITLE (owner, 2026-12-10, the Roadmap's BACK at its foot: "Also, keep the app consistent!"; AI 9 s8, "The dialog
+ * header"): the topmost dialog, with a rail or without one, has its Back before its title and no Back word at its foot.
+ */
+function measureDialogBackBeforeTitle() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(shown).pop();
+    const head = dialog?.querySelector('[data-part~="dialog-title"]');
+    if (!dialog || !shown(head) || [...document.querySelectorAll(".floating-card-host")].some(shown)) {
+        return [];
+    }
+    const rule = "a dialog's Back is the arrow before its title";
+    const out = [];
+    const name = (head.textContent ?? "").trim().slice(0, 24);
+    if (!shown(head.querySelector(".dialog-title-back"))) {
+        out.push({ rule, where: name, detail: "no Back before the title" });
+    }
+    const overlay = dialog.closest(".section-tile-overlay") ?? dialog.parentElement;
+    const foot = [...(overlay?.querySelectorAll(".section-tile-back") ?? [])].filter(shown).filter(node => !node.closest('[data-part~="dialog-title"]'));
+    if (foot.length) {
+        out.push({ rule, where: name, detail: "a Back word at the dialog's foot" });
+    }
+    return out;
+}
+
+/**
+ * ROWS THAT STAND ON ONE LINE IN A FLOATED CARD (owner, 2026-12-10: "Why did you change the From To?", "This section was very nice placed all these information
+ * horizontally next to each other!", "With their labels above"): beside a phone, a Competitor's From and To stand on one row, and a cost row's Qty, Price (£)
+ * and Frequency stand on one row with their labels above.
+ */
+function measureFloatedRowsOneLine() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    if (innerWidth <= 600 || matchMedia("(orientation: landscape) and (max-height: 479px)").matches) {
+        return [];
+    }
+    const out = [];
+    for (const range of [...document.querySelectorAll(".floating-card-body .business-demand-range")].filter(shown)) {
+        const cells = [...range.querySelectorAll("input.number-cell")].filter(shown);
+        if (cells.length === 2 && Math.abs(cells[0].getBoundingClientRect().top - cells[1].getBoundingClientRect().top) > 2) {
+            out.push({ rule: "a Competitor's From and To stand on one row", detail: "To " + Math.round(cells[1].getBoundingClientRect().top - cells[0].getBoundingClientRect().top) + "px under From" });
+        }
+    }
+    for (const row of [...document.querySelectorAll(".floating-card-body .business-capability-cost-row")].filter(shown)) {
+        const fields = [...row.children].filter(shown).filter(child => child.querySelector("input.number-cell, .option-picker"));
+        if (fields.length < 2) {
+            continue;
+        }
+        const controls = fields.map(field => field.querySelector("input.number-cell, .option-picker")).filter(shown);
+        const tops = controls.map(control => Math.round(control.getBoundingClientRect().top));
+        if (Math.max(...tops) - Math.min(...tops) > 2) {
+            out.push({ rule: "a cost row's Qty, Price and Frequency stand on one row, labels above", detail: "cells' tops " + tops.join(", ") });
+            continue;
+        }
+        for (const field of fields) {
+            const label = field.querySelector(":scope > .field-label, :scope > .business-foundation-label-info, :scope > label");
+            const control = field.querySelector("input.number-cell, .option-picker");
+            if (shown(label) && label.getBoundingClientRect().bottom > control.getBoundingClientRect().top + 1) {
+                out.push({ rule: "a cost row's Qty, Price and Frequency stand on one row, labels above", detail: (label.textContent ?? "").trim().slice(0, 20) + " beside its cell, not above it" });
+            }
+        }
+    }
+    return out;
+}
+
+/**
+ * A FLOATED CARD'S PLAN TYPE IS ITS DROPDOWNS' WIDTH (owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width cell as their above.
+ * The installments should stay as it is."): without the Instalments' number, the Payment Plan's type list has the left and right edges of the side-label
+ * dropdown above it (Frequency, Group).
+ */
+function measurePlanTypeAsDropdowns() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const out = [];
+    for (const type of [...document.querySelectorAll(".floating-card-body .business-capability-plan-type")].filter(shown)) {
+        if (type.querySelector(":scope > .business-capability-plan-count")) {
+            continue;
+        }
+        const picker = type.querySelector(":scope > .option-picker");
+        const card = type.closest(".floating-card-body");
+        const box = picker?.getBoundingClientRect();
+        const above = [...card.querySelectorAll(".business-field-inline > .option-picker, .business-field-side > .option-picker")].filter(shown)
+            .filter(node => node !== picker && !node.closest(".business-capability-plan-type") && node.getBoundingClientRect().bottom <= box.top + 1)
+            .sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom)[0];
+        if (!box || !above) {
+            continue;
+        }
+        const a = above.getBoundingClientRect();
+        if (Math.abs(a.left - box.left) > 1 || Math.abs(a.right - box.right) > 1) {
+            out.push({ rule: "a floated card's plan type has its dropdowns' edges", detail: "type " + Math.round(box.left) + "-" + Math.round(box.right) + ", above " + Math.round(a.left) + "-" + Math.round(a.right) });
+        }
+    }
+    return out;
+}
+
+/**
+ * HOW MANY AT ONCE IN THE CELLS' SIZE (owner, 2026-12-10: "All the cells same size, change the last one", "Same here"): a Capacity card's number cells
+ * (working hours, calendar time, a batch's set-up and units, customers in a session) are one width.
+ */
+function measureDeliveryCellsOneWidth() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const out = [];
+    for (const card of document.querySelectorAll(".floating-card-body, .section-tile-dialog")) {
+        const cells = [...card.querySelectorAll("input.number-cell.delivery-number, .delivery-number input.number-cell")].filter(shown)
+            .filter(cell => cell.closest(".floating-card-body, .section-tile-dialog") === card);
+        const widths = [...new Set(cells.map(cell => Math.round(cell.getBoundingClientRect().width)))];
+        if (widths.length > 1) {
+            out.push({ rule: "a Capacity card's number cells are one width", detail: "widths " + widths.join(", ") });
+        }
+    }
+    return out;
+}
+
+export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

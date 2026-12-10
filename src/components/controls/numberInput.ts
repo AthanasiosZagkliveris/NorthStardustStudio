@@ -74,6 +74,9 @@ export const NUMBER_LIMITS = {
     bidsPerYear: { max: 10_000, decimals: 0 },
     /** Times each, units per contract. */
     perItem: { max: 10_000, decimals: 0 },
+    /** How many at once -- customers in one session, units in a batch: whole counts in the XS cell, as the card's other number cells (owner, 2026-12-10:
+     *  "All the cells same size, change the last one"). */
+    atOnce: { max: 10_000, decimals: 0 },
     /** Items in an average order. */
     itemsPerOrder: { max: 10_000, decimals: 2 },
     /** Sales, clients or units a month. */

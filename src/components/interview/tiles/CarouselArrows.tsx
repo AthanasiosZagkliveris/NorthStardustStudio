@@ -188,6 +188,35 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
     return <BackButton className="back-link layer-top-back" onClick={onClick} />;
 }
 
+/**
+ * THE BACK BEFORE A DIALOG'S TITLE, FOR A DIALOG WITH NO CAROUSEL (owner, 2026-12-10: the Roadmap kept "◀ BACK" at its foot, "keep the app consistent!"; AI 9,
+ * "The Back stands before the title"): where the layer has a title band, its Back is the arrow alone at the band's start, as CarouselArrows places it for a
+ * dialog in a list; the foot's Back hides while it is there (12-page-tabs-and-channel-card.css). An upright phone or tablet and a phone held sideways keep their
+ * own Back at the layer's top, as CarouselArrows does. walk row "dialog-title-back".
+ */
+export function DialogTitleBack({ target, back }: { target: RefObject<HTMLElement | null>; back: () => void }) {
+    const [layer, setLayer] = useState<HTMLElement | null>(null);
+    useLayoutEffect(() => {
+        if (target.current !== layer) {
+            setLayer(target.current);
+        }
+    });
+    const [phoneBack, setPhoneBack] = useState(() => typeof window !== "undefined" && window.matchMedia?.(LAYER_TOP_BACK_QUERY).matches === true);
+    useEffect(() => {
+        const query = typeof window === "undefined" ? undefined : window.matchMedia?.(LAYER_TOP_BACK_QUERY);
+        if (!query) {
+            return;
+        }
+        const changed = () => setPhoneBack(query.matches);
+        changed();
+        query.addEventListener?.("change", changed);
+        return () => query.removeEventListener?.("change", changed);
+    }, []);
+    const topBack = typeof window !== "undefined" && railsInBand() && window.innerWidth > 600 && window.matchMedia?.("(orientation: portrait)").matches === true;
+    const head = !phoneBack && !topBack && layer ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"], [data-title-back]') : null;
+    return head ? createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, head) : null;
+}
+
 export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { target: RefObject<HTMLElement | null>; step: CarouselStep; hue: number; back?: () => void; /** The tab's side where the layer is as wide as the page (the Workbook's panel: at the left, as a System page's page tab). */ side?: "left" | "right" }) {
     const [at, setAt] = useState<{ left: number; right: number; top: number; edge: number; leftEdge: number; side: "left" | "right"; titleTop: number; tab: { bg: string; edge: string; ink: string } | null } | null>(null);
 
@@ -468,7 +497,9 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     // has a title band, its Back is the arrow alone at the band's start, before the title, as a phone's layer has it (back-button.css, .dialog-title-back); the tab
     // keeps the Back only for a layer with no title band. A Strategy Theme's head is its dialog's title band (data-title-back; owner, 2026-12-09, the ◀ circled
     // under the tab's ▼ and the Theme head made as a Goal's), so its Back stands before its kind's word.)
-    const titleHead = !phoneBack && !topBack && layer && step.items && step.items.length > 1 && step.go ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"], [data-title-back]') : null;
+    // (Whatever the layer's list: one card or many, its Back stands before its title wherever it has a title band (owner, 2026-12-10, the Roadmap's BACK at its
+    // foot: "keep the app consistent!"; DialogTitleBack for a layer with no carousel).)
+    const titleHead = !phoneBack && !topBack && layer ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"], [data-title-back]') : null;
     return (
         <>
             {titleHead && back && createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, titleHead)}
