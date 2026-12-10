@@ -1,8 +1,12 @@
 @layer app {
 
 /* (A page arrow is hidden while a carousel card is open; a card's own arrows are not page arrows.) */
+/* (And the page's rail keeps its arrows hidden with it while a dialog or a floating card is open over the page: only the layer opened last shows its rail --
+   bullet-rail.css, "THE PAGE IS A LAYER TOO"; owner, 2026-12-10, the page rail's two arrows left beside the Channels & Journey dialog. Walk row
+   "page-rail-under-layer".) */
 .strategy-card-nav .page-arrow,
-:is(.carousel-rail, .bullet-rail-armed) .carousel-rail-arrow {
+.carousel-rail .carousel-rail-arrow,
+body:not(:has(.section-tile-overlay, .floating-overlay)) .bullet-rail-armed .carousel-rail-arrow {
 
     visibility: visible !important;
 
