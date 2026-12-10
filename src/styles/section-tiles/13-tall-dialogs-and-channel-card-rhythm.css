@@ -92,6 +92,21 @@
 
 }
 
+/* (Its head keeps the number and the written name side by side, not one over the other, so the 12px between them is the head's own gap and the name
+   takes no inset of its own (owner, 2026-12-10: "what is the space between the number and the name (general in the app)"; AI 9 s2, `--list-number-gap`;
+   walk row "number-gap-12"). It stood 34px: the head's 8px and the stacked name's inset.) */
+.section-tile-overlay.business-capability .section-tile-dialog .business-foundation-card.business-founder-open.business-founder-unframed > .strategy-box-head {
+
+    column-gap: var(--list-number-gap);
+
+}
+
+.section-tile-overlay.business-capability .section-tile-dialog .business-foundation-card.business-founder-open.business-founder-unframed > .strategy-box-head > .strategy-name-static {
+
+    padding-left: 0;
+
+}
+
 /* GLOBAL: A TICK BOX'S ROW IS AS TALL AS ITS BOX (18px): the gap between two tick boxes is the gap between two cells or two texts -- 12px, box edge to box edge. */
 label:has(> input[type="checkbox"]) {
 
