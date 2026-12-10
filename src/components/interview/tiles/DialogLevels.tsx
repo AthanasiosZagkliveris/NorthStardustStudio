@@ -264,13 +264,14 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
                                     {at < crumbs.length - 1 && crumb.go
                                         ? <TextLink className="dialog-heading-sub dialog-heading-crumb" title={crumb.name} onClick={crumb.go}>{crumb.name}</TextLink>
                                         : <span className="dialog-heading-sub dialog-heading-current" title={crumb.name} aria-current="location">{crumb.name}</span>}
+                                    {/* (The "i" stands in the last part, so it never takes a row of its own after the last name.) */}
+                                    {at === crumbs.length - 1 && trailing}
                                 </span>
                             ))}
                         </span>
                     </span>
                 )}
             </span>
-            {trailing}
         </span>
     );
 }

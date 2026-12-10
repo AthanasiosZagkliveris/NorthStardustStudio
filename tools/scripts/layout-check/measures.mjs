@@ -3476,33 +3476,33 @@ function measureDialogTileBand() {
     const tiles = [...dialog.querySelectorAll(".section-tile:not([data-title-alone])")].filter(tile => tile.getClientRects().length && tile.querySelector(":scope > .section-tile-title :is(.section-tile-title-lines, .section-tile-title-named)"));
     // (The band as it is drawn -- TileFace's --tile-title-band, from the tile's top --, not the title's box: the drawn band followed the words, one row's shorter
     // than two rows' while the boxes were one height (owner, 2026-12-10: "The coloured title bands ... Should have specific width to fit 2 rows").)
-    const drawn = tile => parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-band")) || tile.querySelector(":scope > .section-tile-title").getBoundingClientRect().height;
+    const drawn = tile => (!tile.classList.contains("card-tile") && parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-band"))) || tile.querySelector(":scope > .section-tile-title").getBoundingClientRect().height;
     const bands = tiles.map(tile => ({ tile, band: drawn(tile) }));
     if (bands.length > 1 && Math.max(...bands.map(b => b.band)) - Math.min(...bands.map(b => b.band)) > 1) {
-        out.push({ rule: "a dialog's tile title bands are one height, two rows", detail: bands.map(b => b.tile.textContent.trim().slice(0, 16) + " " + Math.round(b.band) + "px").join(", ") });
+        out.push({ rule: "a dialog's tile title bands are one height, two rows; a title of several words takes the second row before it is cut", detail: bands.map(b => b.tile.textContent.trim().slice(0, 16) + " " + Math.round(b.band) + "px").join(", ") });
     }
     for (const { tile, band } of bands) {
         const title = tile.querySelector(":scope > .section-tile-title");
         const words = title.querySelector(":is(.section-tile-title-lines, .section-tile-title-named)");
         const line = parseFloat(getComputedStyle(title).lineHeight) || parseFloat(getComputedStyle(title).fontSize) * 1.45;
         if (band + 1 < 2 * line) {
-            out.push({ rule: "a dialog's tile title bands are one height, two rows", detail: (title.textContent ?? "").trim().slice(0, 24) + ": band " + Math.round(band) + "px, two rows " + Math.round(2 * line) + "px" });
+            out.push({ rule: "a dialog's tile title bands are one height, two rows; a title of several words takes the second row before it is cut", detail: (title.textContent ?? "").trim().slice(0, 24) + ": band " + Math.round(band) + "px, two rows " + Math.round(2 * line) + "px" });
         }
         // (Its words centred in the band: the gap over them and under them one, within 2px.)
         const range = document.createRange();
         range.selectNodeContents(words);
         const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
-        if (rects.length) {
+        if (rects.length && !tile.classList.contains("card-tile")) {
             const top = tile.getBoundingClientRect().top;
             const over = Math.min(...rects.map(rect => rect.top)) - top;
             const under = band - (Math.max(...rects.map(rect => rect.bottom)) - top);
             if (Math.abs(over - under) > 2) {
-                out.push({ rule: "a dialog's tile title stands centred in its band", detail: (title.textContent ?? "").trim().slice(0, 24) + ": " + Math.round(over) + "px over, " + Math.round(under) + "px under" });
+                out.push({ rule: "a dialog\'s tile title bands are one height, two rows; a title of several words takes the second row before it is cut", detail: "words off centre, " + (title.textContent ?? "").trim().slice(0, 24) + ": " + Math.round(over) + "px over, " + Math.round(under) + "px under" });
             }
         }
         const text = (words.textContent ?? "").trim();
         if (/\s/.test(text) && words.getBoundingClientRect().height < 1.5 * line && words.scrollWidth > words.clientWidth + 1) {
-            out.push({ rule: "a dialog's tile title of several words takes two rows before it is cut", detail: text.slice(0, 24) });
+            out.push({ rule: "a dialog's tile title bands are one height, two rows; a title of several words takes the second row before it is cut", detail: text.slice(0, 24) });
         }
     }
     return out;

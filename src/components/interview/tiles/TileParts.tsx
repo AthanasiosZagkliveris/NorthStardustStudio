@@ -388,7 +388,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 // followed the words, a title of one row drawing a shorter band than one of two.)
                 const mark = node.querySelector<HTMLElement>(":scope > .section-tile-title-symbol");
                 const markShown = !!mark && mark.getBoundingClientRect().height > 0;
-                const twoRows = !!words && !markShown && !!tile.closest(".section-tile-dialog:not([data-title-symbols])");
+                const twoRows = !!words && !markShown && !tile.classList.contains("card-tile") && !!tile.closest(".section-tile-dialog:not([data-title-symbols])");
                 const foot = wordsBox && !twoRows ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
                 // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
                 const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
@@ -496,6 +496,16 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 node.style.width = width;
                 return over;
             };
+            // (A DIALOG TILE'S WORDS CUT AFTER THEIR TWO ROWS ("1. AI WORKFLOW...", "TRADE & HOSPITALIT..."; owner, 2026-12-10: "The title on the tiles (in dialogue
+            // card) is not fully presented"): its clamped span hides a third row, so the title takes the small size too, every title of the dialog with it. A card
+            // tile keeps its rule; read at the title's own size, before the small size is set.)
+            const rowsCut = (): boolean => {
+                if (tile.classList.contains("card-tile") || !tile.closest(".section-tile-dialog") || tile.hasAttribute("data-title-small")) {
+                    return false;
+                }
+                const words = node.querySelector<HTMLElement>(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
+                return !!words && words.scrollHeight > words.clientHeight + 2;
+            };
             // (A tile not shown -- another Segment's chapter, behind the carousel -- measures nothing and needs nothing: it never makes the page's titles small.)
             const shown = first ? first.shown : tile.getBoundingClientRect().width > 0;
             // (EVERY TILE TITLE ONE SIZE (owner, 2026-11-24 04:54 UTC+2: "All the tiles' titles should have the same size!"): a master tile's title keeps the size
@@ -509,7 +519,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 return width > tile.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) + 0.5;
             };
             const needs = fresh || !measured
-                ? shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide())
+                ? shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide() || rowsCut())
                 : measured.needs;
             first = null;
             // (ONE TITLE SIZE ON A PAGE (owner, 2026-11-24 03:14 UTC+2: "Be consistent, use only the same size and style for the text per titles"): where one master tile's

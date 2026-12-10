@@ -299,7 +299,7 @@
 .dialog-heading.business-foundation-label-info:has(> .dialog-heading-line .dialog-heading-crumb) {
 
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     row-gap: 0;
 
 }
@@ -315,7 +315,8 @@
 .dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-part {
 
     display: inline-flex;
-    align-items: baseline;
+    /* (Centred, so the "i" in the last part stands on its name's centre line.) */
+    align-items: center;
     flex: none;
     max-width: 100%;
     white-space: nowrap;
