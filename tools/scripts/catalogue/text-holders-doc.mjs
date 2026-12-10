@@ -34,7 +34,7 @@ const md = [
     "",
     "A text holder here is a text area or a text field that is **not** a name cell, a number, a date, a colour or a search box. **" + rows.length + "** were found: " + areas + " text areas and " + (rows.length - areas) + " text fields.",
     "",
-    "What was covered: every page of the four Foundation systems, every master tile opened, the first two nested tiles (cards) of each opened view, the Global Settings page, and the Notes panel with a new note (a note is a date cell and a text; the calendar panel component is not on any page yet, so it holds no holder). Cards beyond the first two of a view, and fields that appear only after a tick, are not in this list.",
+    "What was covered: every page of the four Foundation systems, every master tile opened, the first two nested tiles (cards) of each opened view, the Settings page, and the Notes panel with a new note (a note is a date cell and a text; the calendar panel component is not on any page yet, so it holds no holder). Cards beyond the first two of a view, and fields that appear only after a tick, are not in this list.",
     "",
     "\"Default rows\" is the number of lines the holder opens with when empty (the minimum height in lines); \"rows with the example\" is the number of lines the example organization's text fills (the holder grows to it); a holder the example leaves empty says so.",
     "",
@@ -51,9 +51,13 @@ const md = [
     ...cells.map(c => "| " + [c.where, c.surface, c.kind, c.label, c.name, "`" + c.cls + "`", c.size + ", " + c.w + " x " + c.h, c.def, c.filled, c.chars].join(" | ").replace(/\n/g, " ") + " |"),
     ""
 ].join("\n");
+export const DOC = md;
+const MAIN = process.argv.some(arg => arg.endsWith("text-holders-doc.mjs"));
+if (MAIN) {
 writeFileSync("docs/design/interface/02-text-holders.md", md);
 const csv = ["Where;Surface;Kind;Label;Name;Style;Placeholder;Type size;Width;Height;Default rows;Rows with the example;Characters",
     ...cells.map(c => [c.where, c.surface, c.kind, c.label, c.name, c.cls, c.placeholder, c.size, c.w, c.h, c.def, c.filled, c.chars].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(";"))].join("\r\n");
 mkdirSync("exports", { recursive: true });
 writeFileSync("exports/The-text-holders.csv", "﻿" + csv);
 console.log("wrote docs/design/interface/02-text-holders.md and exports/The-text-holders.csv (" + rows.length + " holders)");
+}
