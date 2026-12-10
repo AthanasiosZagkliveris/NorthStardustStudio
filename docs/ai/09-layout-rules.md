@@ -462,7 +462,7 @@ The owner asked on 2026-12-01 (19:08 UTC+2): "create a table or document that wo
 - **Chapter card**: two chapters side by side in a landscape window 900px wide and 640px tall or more, one a row otherwise (the tiers); as wide as two master tiles, the 12px between them and its padding; a phone's chapter has no frame and no heading. Its title is in capitals.
 - **Master tile**: always square; the smaller of the height limit (two rows between the title and the footer) and the width limit (two chapters of two tiles); at most 260px where the chapters stack; two to a chapter's row.
 - **Dialog**: measured as wide as the chapter it opens over on an upright tablet and 640px from 1024 up; on a phone the whole screen under the header.
-- **Dialog tile**: three to a row, two on an upright phone; square.
+- **Dialog tile**: three to a row, two on an upright phone and on a tablet held sideways (owner, 2026-12-09 18:18 UTC+2; the Inventory's page-wide grid and the Strategic Period's Themes keep theirs; check `dialog-tiles-two-sideways`); square.
 
 | Window | Chapter card | Chapters a row | Master tile | Master tiles a row | Dialog | Dialog tile | Dialog tiles a row |
 |---|---|---|---|---|---|---|---|
@@ -471,8 +471,9 @@ The owner asked on 2026-12-01 (19:08 UTC+2): "create a table or document that wo
 | Phone 844 x 390 (sideways) | 334 x 334 | 2 | 148 | 2 | 844 x 403 | 265 | 3 |
 | Tablet 768 x 1024 (upright) | 558 x 606 | 1 | 260 | 2 | 558 x 614 | 169 | 3 |
 | Tablet 820 x 1180 (upright) | 558 x 606 | 1 | 260 | 2 | 558 x 614 | 169 | 3 |
-| Tablet or laptop 1024 x 768 | 396 x 444 | 2 | 179 | 2 | 640 x 452 | 196 | 3 |
-| Tablet 1180 x 820 (sideways) | 474 x 522 | 2 | 218 | 2 | 640 x 530 | 196 | 3 |
+| Tablet 1024 x 768 (sideways) | 396 x 444 | 2 | 179 | 2 | 640 x 452 | 301 | 2 |
+| Laptop 1024 x 768 | 396 x 444 | 2 | 179 | 2 | 640 x 452 | 196 | 3 |
+| Tablet 1180 x 820 (sideways) | 474 x 522 | 2 | 218 | 2 | 474 x 530 | 218 | 2 |
 | Laptop 1280 x 800 | 524 x 572 | 2 | 243 | 2 | 640 x 580 | 196 | 3 |
 | Laptop 1366 x 768 | 544 x 592 | 2 | 253 | 2 | 640 x 592 | 196 | 3 |
 | Monitor 1536 x 864 | 640 x 688 | 2 | 301 | 2 | 640 x 688 | 193 | 3 |
@@ -497,18 +498,18 @@ The owner, 2026-12-08 (12:57 to 13:45 UTC+2, the Claude doc "Text sizes in TILES
 | Group | Pointer | Width | Height | Most used screens (StatCounter, November 2026) |
 |---|---|---|---|---|
 | Phone | Touch | 320 to 600 upright | 568 to 932 upright; under 480 on its side | 414x896, 360x800, 390x844 |
-| Tablet | Touch, upright | 601 to 1376 upright | 480 and over | 768x1024, 820x1180 |
-| Laptop | Mouse or trackpad (also a screen that names no pointer), or a tablet held sideways | 601 to 1799 | any (480 and over held sideways) | 1366x768, 1536x864, MacBooks 1280x832 to 1728x1117; tablets sideways 1024x768, 1180x820, 1280x800 |
+| Tablet | Touch, upright or held sideways | 601 to 1799 | 480 and over | 768x1024, 820x1180; sideways 1024x768, 1180x820, 1280x800 |
+| Laptop | Mouse or trackpad (also a screen that names no pointer) | 601 to 1799 | any | 1366x768, 1536x864, MacBooks 1280x832 to 1728x1117 |
 | Monitor | Any | 1800 and over | any | 1920x1080, 2560x1440 |
 
-A tablet held sideways is a laptop (owner, 2026-12-09 15:11 UTC+2, "Go, as proposed" on the report "Touch and mouse: one design for a sideways tablet and a laptop": the window's size picks the layout and the text sizes, the pointer only the behaviour): it takes the laptop's sizes and layout, and keeps a touch screen's behaviour (section 4, "A touch screen").
+A tablet held sideways keeps the laptop's layout and takes the tablet's text sizes, and a dialog's tiles stand two a row (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)", after the experiment on six pages; it replaces 15:11's laptop sizes for a sideways tablet; history: docs/archive/log/layout-rules-history.md). It keeps a touch screen's behaviour (section 4, "A touch screen"). Where it is set: global.css (the tablet's sizes, `(pointer: coarse) and (min-width: 601px) and (min-height: 480px)`), `SIDEWAYS_TABLET_QUERY` (useVerticalLayout.ts), TileGrid, 07-floating-cards-and-page-layout.css.
 
 **Rules.**
 
 - No size gets smaller on a larger screen; a phone and a monitor never share a size.
 - A tile title that does not fit keeps the rules it had: on a page, where the longest word of the app's master tile titles (RELATIONSHIP) would not stand whole, every master tile title of the page drops to the small step and its lists with it (section 8, "Tile anatomy"; `TileFace`); in a dialog whose titles do not fit three across on a tablet or any touch screen, the title stands at the top with its symbol under it, or the symbol alone, its name in the tooltip ("A dialog tile's symbol"; `data-title-symbols`); a sub tile's and a card tile's title takes two rows when its words are several, a single long word cut by an ellipsis that slides under the pointer (section 9, "Tile title").
 - A chapter heading too long for its frame on one line steps down from its size 2px at a time, to 18px at the least, its line keeping its height (owner, 2026-11-23 23:21 UTC+2; `fitHeading`, SectionTileGeometry.tsx): on a laptop or a tablet held sideways 1024px wide, "1. INFRASTRUCTURE" stands at 22px.
-- Measured 2026-12-08 at the smallest screen of each group: on tablets, laptops and monitors no text is cut at these sizes; on a phone the tile titles at 16 meet the rule above. Measured again 2026-12-09 on tablets held sideways (1024x768 and 1180x820, touch) at the laptop's sizes: the same as a laptop of that size.
+- Measured 2026-12-08 at the smallest screen of each group: on tablets, laptops and monitors no text is cut at these sizes; on a phone the tile titles at 16 meet the rule above. Measured again 2026-12-10 on tablets held sideways (1024x768 and 1180x820, touch) at the tablet's sizes, two dialog tiles a row (301px and 218px): no app title cut, a title of several words on two rows (section 9, "Tile title").
 
 ### Heights
 

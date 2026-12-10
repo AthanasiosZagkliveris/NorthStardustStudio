@@ -190,3 +190,23 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 ### s4, "Text sizes by screen group", "Rules", last bullet
 
 > - Measured 2026-12-08 at the smallest screen of each group: on tablets, laptops and monitors no text is cut at these sizes; on a phone the tile titles at 16 meet the rule above.
+
+## Moved on 2026-12-10
+
+### s4, "Text sizes by screen group", the screen groups and the sideways tablet (replaced 2026-12-10 by the owner's words of 2026-12-09 18:18 UTC+2)
+
+| Group | Pointer | Width | Height | Most used screens (StatCounter, November 2026) |
+|---|---|---|---|---|
+| Tablet | Touch, upright | 601 to 1376 upright | 480 and over | 768x1024, 820x1180 |
+| Laptop | Mouse or trackpad (also a screen that names no pointer), or a tablet held sideways | 601 to 1799 | any (480 and over held sideways) | 1366x768, 1536x864, MacBooks 1280x832 to 1728x1117; tablets sideways 1024x768, 1180x820, 1280x800 |
+
+> A tablet held sideways is a laptop (owner, 2026-12-09 15:11 UTC+2, "Go, as proposed" on the report "Touch and mouse: one design for a sideways tablet and a laptop": the window's size picks the layout and the text sizes, the pointer only the behaviour): it takes the laptop's sizes and layout, and keeps a touch screen's behaviour (section 4, "A touch screen").
+
+> Measured again 2026-12-09 on tablets held sideways (1024x768 and 1180x820, touch) at the laptop's sizes: the same as a laptop of that size.
+
+### s4, the dialog sizes table (rows for a sideways tablet) and "Dialog tile"
+
+> - **Dialog tile**: three to a row, two on an upright phone; square.
+
+| Tablet or laptop 1024 x 768 | 396 x 444 | 2 | 179 | 2 | 640 x 452 | 196 | 3 |
+| Tablet 1180 x 820 (sideways) | 474 x 522 | 2 | 218 | 2 | 640 x 530 | 196 | 3 |

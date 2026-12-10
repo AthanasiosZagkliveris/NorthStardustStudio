@@ -9,6 +9,27 @@ import { useEffect, useState } from "react";
 // stand side by side only in a landscape window 900px wide or more and 640px tall or more; a narrower, portrait or shorter window stacks them.)
 export const VERTICAL_QUERY = "(max-width: 900px), (orientation: portrait), (max-height: 639px)";
 export const PHONE_QUERY = "(max-width: 600px)";
+/** A TABLET HELD SIDEWAYS (a touch screen 601 to 1799px wide in landscape, 480px tall or more): the laptop's layout with the tablet's text, and a dialog's tiles two a row
+ * (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)"; AI 9 s4; the same words in
+ * 07-floating-cards-and-page-layout.css). */
+export const SIDEWAYS_TABLET_QUERY = "(pointer: coarse) and (orientation: landscape) and (min-width: 601px) and (max-width: 1799px) and (min-height: 480px)";
+
+/** Whether the window is a tablet held sideways (SIDEWAYS_TABLET_QUERY), kept current as it turns. */
+export function useSidewaysTablet(): boolean {
+    const read = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(SIDEWAYS_TABLET_QUERY).matches;
+    const [on, setOn] = useState(read);
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+            return;
+        }
+        const query = window.matchMedia(SIDEWAYS_TABLET_QUERY);
+        const update = () => setOn(read());
+        query.addEventListener?.("change", update);
+        update();
+        return () => query.removeEventListener?.("change", update);
+    }, []);
+    return on;
+}
 /**
  * THE MASTER TILES IN ONE ROW OF FOUR (owner, 2026-11-22 19:37 UTC+2, "Build 1-3 for Vertical Lay out"; layout rules section 23): in the vertical layout, a window
  * 880px wide or more (a small laptop, a landscape or a large portrait tablet) has room for the four master tiles of a chapter side by side at a good size.
