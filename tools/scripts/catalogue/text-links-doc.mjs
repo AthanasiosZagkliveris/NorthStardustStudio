@@ -27,10 +27,10 @@ const classes = Object.keys(WHAT);
 const places = new Map(classes.map(name => [name, []]));
 for (const file of files) {
     const lines = readFileSync(file, "utf8").split(/\r?\n/);
-    lines.forEach((line, index) => {
+    lines.forEach(line => {
         for (const name of classes) {
             if (new RegExp("className=[^>]*\\b" + name + "\\b").test(line) || new RegExp("[\"'`]" + name + "[\"'`]").test(line)) {
-                places.get(name).push({ file: file.replace(/\\/g, "/"), line: index + 1 });
+                places.get(name).push({ file: file.replace(/\\/g, "/") });
             }
         }
     });
@@ -48,21 +48,26 @@ const out = [
     "",
     "## The kinds, and where the code draws them",
     "",
-    "| Class | What it is | What it does | Where in the code (file:line) |",
+    "| Class | What it is | What it does | Where in the code (file) |",
     "|---|---|---|---|"
 ];
 const csv = ["Class;Kind;What it does;Files"];
 for (const name of classes) {
-    const where = places.get(name);
-    out.push("| `" + name + "` | " + WHAT[name][0] + " | " + WHAT[name][1] + " | " + (where.map(place => place.file.replace("src/components/", "") + ":" + place.line).join(", ") || "-") + " |");
-    csv.push([name, WHAT[name][0], WHAT[name][1], where.map(place => place.file.replace("src/components/", "") + ":" + place.line).join(" ")].map(value => '"' + value.replace(/"/g, '""') + '"').join(";"));
+    // (Each file once, without its line numbers: a line number moves with every edit, the file that draws the link does not.)
+    const where = [...new Set(places.get(name).map(place => place.file))].sort().map(file => ({ file }));
+    out.push("| `" + name + "` | " + WHAT[name][0] + " | " + WHAT[name][1] + " | " + (where.map(place => place.file.replace("src/components/", "")).join(", ") || "-") + " |");
+    csv.push([name, WHAT[name][0], WHAT[name][1], where.map(place => place.file.replace("src/components/", "")).join(" ")].map(value => '"' + value.replace(/"/g, '""') + '"').join(";"));
 }
 out.push("", "## The links the walk of the app found on a page", "", "The walk opens every page of the four systems, every master tile and the first two cards of each view (the Quillfield example), so a link that appears only in a later card is not in this table: the table above is the complete list of kinds.", "", "| Where | Link (text) | Kind | Colour | Weight |", "|---|---|---|---|---|");
 for (const row of survey) {
     out.push("| " + row.scenes[0].replace(/ \/ page$/, "") + " | " + row.text + " | `" + (row.cls || row.tag) + "` | " + row.colour + " | " + row.weight + " |");
 }
 out.push("");
+export const DOC = out.join("\n");
+const MAIN = process.argv.some(arg => arg.endsWith("text-links-doc.mjs"));
+if (MAIN) {
 writeFileSync("docs/design/interface/06-text-links.md", out.join("\n"));
 mkdirSync("exports", { recursive: true });
 writeFileSync("exports/The-text-links.csv", "﻿" + csv.join("\r\n"));
 console.log("wrote docs/design/interface/06-text-links.md and exports/The-text-links.csv");
+}

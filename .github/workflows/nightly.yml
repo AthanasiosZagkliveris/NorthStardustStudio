@@ -78,3 +78,55 @@ jobs:
             echo '```'
           } > body.md
           gh issue create --title "Nightly layout check: findings on $(date -u +%Y-%m-%d)" --body-file body.md
+
+  # THE INTERFACE DOCUMENTS FROM THE RUNNING APP (owner, 2026-12-10: "Every fix, should be part of the design system"): the text holders (Interface 2), the
+  # text links found on the pages (Interface 6) and the help texts (Interface 9) are written from walks of the running app. Each night the walks run again and
+  # the documents are written from them; where a document is not what is committed, the app changed without its document, and an issue says which.
+  # (A pull request checks the documents against the committed records: src/docs/interfaceDocs.test.ts.)
+  interface-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: The app, served
+        run: |
+          npx vite --port 1420 --strictPort > dev.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:1420/ > /dev/null && break; sleep 2; done
+
+      - name: Walk the app and write the documents again
+        run: |
+          node tools/scripts/catalogue/text-holders.mjs
+          node tools/scripts/catalogue/link-survey.mjs
+          node tools/scripts/catalogue/help-texts.mjs
+          node tools/scripts/catalogue/text-holders-doc.mjs
+          node tools/scripts/catalogue/text-links-doc.mjs
+          node tools/scripts/catalogue/help-texts-doc.mjs
+
+      - name: The documents match the app
+        id: docs
+        run: git diff --stat --exit-code docs/design/interface
+
+      - name: Open an issue with the documents that changed
+        if: failure() && steps.docs.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Tonight's walk of the running app writes these Interface documents differently from main: the app changed without its document (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Run the walk and the document's generator, check the change is meant, and commit both."
+            echo
+            echo '```'
+            git diff --stat docs/design/interface
+            git diff docs/design/interface | head -n 80
+            echo '```'
+          } > body.md
+          gh issue create --title "Nightly: Interface documents out of step with the app on $(date -u +%Y-%m-%d)" --body-file body.md
