@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { AppInstallService, watchForUpdates } from "./AppInstallService";
 
@@ -42,6 +43,14 @@ describe("AppInstallService", () => {
         await AppInstallService.reload();
         expect(reload).toHaveBeenCalledOnce();
         Object.defineProperty(window, "location", { configurable: true, value: original });
+    });
+
+
+    it("keeps the fonts for offline use as woff2 only, not their older .woff copies (Research 12, s4)", () => {
+        const config = readFileSync("vite.config.ts", "utf8");
+        const patterns = /globPatterns:\s*\[([^\]]*)\]/.exec(config)?.[1] ?? "";
+        expect(patterns).toMatch(/\bwoff2\b/);
+        expect(patterns).not.toMatch(/\bwoff\b(?!2)/);
     });
 
 });
