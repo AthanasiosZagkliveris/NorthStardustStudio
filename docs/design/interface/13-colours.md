@@ -50,10 +50,10 @@ A reading mode is four seeds (`seeds` in `tokens.ts`): the paper, the ink, the a
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| The page | The paper: the ground of every page, under every card | `--bg-page` | #ffffff | #121417 | #f4ebdd | 4.83 / 8.39 / 4.61 under text-faint (needs 4.5) |
-| A surface | A menu, a dropdown list, a pop-up, the "i" panel, a white box | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 18.88 / 13.40 / 11.95 under text-body (needs 4.5) |
+| The page | The paper: the ground of every page, under every card | `--bg-page` | #ffffff | #121417 | #f4ebdd | 5.02 / 8.39 / 4.61 under text-holds, under text-faint (needs 4.5) |
+| A surface | A menu, a dropdown list, a pop-up, the "i" panel, a white box | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
 | A panel | The Workbook's, Handbook's and side panels' ground | `--bg-panel` | #fafafa | #212121 | #f1e4d4 |  |
-| The neutral card ground | A card with no hue of its own (Legal Entity, Founders Profile, Brand Style, Business cards), Settings, Search | `--bg-card-tint` | #f3f4f6 | #23272c | #f3e8d8 | 4.73 / 6.83 / 4.85 under text-faint-on-tint (needs 4.5) |
+| The neutral card ground | A card with no hue of its own (Legal Entity, Founders Profile, Brand Style, Business cards), Settings, Search | `--bg-card-tint` | #f3f4f6 | #23272c | #f3e8d8 | 5.26 / 6.83 / 4.85 under text-faint-on-tint (needs 4.5) |
 | The dimmed page under a dialog | The scrim a dialog lays over the page (a floating card lays none: `--floating-scrim` transparent) | `--bg-overlay` | rgba(0, 0, 0, 0.35) | rgba(0, 0, 0, 0.6) | rgba(40, 28, 16, 0.35) |  |
 | The accent | The app's blue as words: links, a name under the pointer | `--text-primary` on `--bg-page` | #0b57d0 | #8ab4f8 | #3a5a78 | 6.39 / 8.76 / 6.10 on bg-page (needs 4.5) |
 | The accent as a line | The focus edge, the glow's colour (`--glow-color`) and the rails' active colour | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
@@ -92,7 +92,7 @@ What a card is built of and which step each part takes is AI 9 s8 ("A card's par
 | A table's head row, a hovered row | The ground's hover tint | `--theme-bg-hover` | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 4.81 / 6.61 / 5.71 under theme-text-ink (needs 4.5) |
 | A card's edge | The 1px edge of a coloured card and of a nested card; the Add Card tile's dashed line | `--theme-line-edge` | hue 24% 44% | hue 24% 61.6% | hue 20% 44% | 3.66 / 4.71 / 3.66 on theme-bg-ground (needs 3) |
 | A card's ink | The one ink every band of the card is measured from (`--card-band-ink`): the Section band itself, 24% for the title band, 18% the part band, 12% the field band | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
-| A card's mark | The tone of a Resource symbol, the "+" box's stroke and fill, a System mark | `--theme-mark-ink` | hue 62% 38% | hue 62% 64% | hue 55% 36% | 3.16 / 3.97 / 3.59 on theme-bg-ground (needs 3) |
+| A card's mark | The tone of a Resource symbol, the "+" box's stroke and fill, a System mark | `--theme-mark-ink` | hue 62% 35% | hue 62% 64% | hue 55% 36% | 3.66 / 3.97 / 3.59 on theme-bg-ground (needs 3) |
 | The "+" box tone | A tile's "+" box at rest (stroke and "+"), its fill under the pointer: `hsl(hue var(--plus-fill-saturation) var(--plus-fill-lightness))` | `--plus-fill-lightness` | `38%` | `68%` | `36%` |  |
 | An empty tile | Half its ground over the page; its words, list and "+" in the muted ink; its edge at half strength (AI 9 s9) | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
 | An incomplete card's tile | The red ring and flashing glow of a card that lacks an answer (Interface 5, R11) | `--line-danger-strong` | #d01818 | #e47568 | #a8493f |  |
@@ -115,7 +115,7 @@ The step each band takes is `tintSteps` (`tokens.ts`); the band is the card's in
 |---|---|---|---|---|---|---|
 | Section band | Opens a Section: the ink itself, its words white, a double line before it | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | Section band's words | White on the ink, and the "i" on it outlined in white | `--text-on-fill` on `--theme-bg-ink` | #ffffff | #ffffff | #ffffff | not measured on theme-bg-ink |
-| Section band's double line | The 4px double rule that is its top edge | `--line-rule` | #868b93 | #7a7f87 | #85796a | 3.11 / 3.73 / 3.51 on bg-card-tint (needs 3) |
+| Section band's double line | The 4px double rule that is its top edge | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
 | Title band | 24% of the ink, `--tint-step-title` (`--tint-box-title`, `--title-band`); on a phone or sideways it is laid solid on the layer's own ground | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | A completed card's title band | 24% of the muted ink | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
 | Part band | 18%, `--tint-step-part` (`--tint-part`) | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
@@ -123,8 +123,8 @@ The step each band takes is `tintSteps` (`tokens.ts`); the band is the card's in
 | Links band | A meaning band: 12% of the links' blue | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.78 / 7.13 / 5.43 on bg-primary-tint, on bg-card-tint (needs 4.5) |
 | Completed band | A meaning band: 12% of hue 150 at the bands' saturation and lightness | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | The line between two bands | 1px, 70% of the card's ink over its inner ground (`--band-divider`, `--band-divider-weight`), 3:1 on the ground; only where one band's colour gives way to the next | `--band-divider-weight` | `70%` | as light | as light |  |
-| A rule | A column's vertical divider, a list's row lines, the rule under a column title: their own grey | `--line-rule` | #868b93 | #7a7f87 | #85796a | 3.11 / 3.73 / 3.51 on bg-card-tint (needs 3) |
-| A divider on a neutral card | The line between bands where the card has no hue | `--line-divider` | #868b93 | #7a7f87 | #85796a | 3.11 / 3.73 / 3.51 on bg-card-tint (needs 3) |
+| A rule | A column's vertical divider, a list's row lines, the rule under a column title: their own grey | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
+| A divider on a neutral card | The line between bands where the card has no hue | `--line-divider` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
 | Importance bands | A rating group's rows by how many Profiles chose them (Competitor K8): `--tint-importance-1` to `-4`, steps of the blue (`--bg-primary`) | `--tint-importance-1` | `color-mix(in srgb, var(--bg-primary) 14%, transparent)` | as light | `color-mix(in srgb, var(--bg-primary) 12%, transparent)` |  |
 
 ## 5. Rails: the pages' and sections' bullets, tabs and arrows
@@ -153,10 +153,12 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 
 **Text holds its contrast where it is drawn** (AI 9 s2, round 3): 4.5:1 on the ground the words are drawn on, the tints composed (3:1 for large words). On a title band a card's number takes the strong ink, a link `--text-primary-ink`, an "i" or a label in the card's hue `--theme-text-ink-deep`; in sepia muted words and neutral labels on a band take `--text-secondary`.
 
+**Readable and easy on the eye** (owner, 2026-12-10 07:06 UTC+2, his pick "Soften light text, lift the faint ones" on the review of this guide against WCAG 2.2 AA: "The contrast should balance readability and keep the eye relaxed"): body and default text sit near 15:1 on the page, not near black on white (Material keeps body text near 15.8:1, m2.material.io "Dark theme" and "Text legibility"); faint text keeps about 5:1 on its ground, and lines and marks about 3.5:1, so neither passes by a hair. Light changed (rule | was | now): `--text-body` #111 (18.88) | #242424 (15.52); `--text-default` #111827 (17.74) | #1d2431 (15.57); `--text-faint` #6b7280 (4.83) | #666d7a (5.21); `--text-faint-on-tint` #666d7a (4.73) | #5f6672 (5.26); `--line-rule`, `--line-divider`, `--line-hairline`, `--line-heading-rule` #868b93 (3.11 on the neutral card) | #7c818a (3.56); `--theme-mark-ink` lightness 38% (3.16) | 35% (3.66). Dark (body 12 to 15:1 on a near-black page) and sepia (10 to 11:1) stay as they were.
+
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| Body text | Prose: help texts, descriptions, the Handbook | `--text-body` | #111 | #e3e5e8 | #3b2f25 | 17.16 / 11.90 / 9.89 on bg-card-tint, on bg-hover (needs 4.5) |
-| Default text | What the user types and chooses: a field's value, an option's words, a dropdown's options, a record | `--text-default` | #111827 | #e6e8eb | #3b2f25 | 17.74 / 15.03 / 10.98 on bg-page (needs 4.5) |
+| Body text | Prose: help texts, descriptions, the Handbook | `--text-body` | #242424 | #e3e5e8 | #3b2f25 | 14.11 / 11.90 / 9.89 on bg-card-tint, on bg-hover (needs 4.5) |
+| Default text | What the user types and chooses: a field's value, an option's words, a dropdown's options, a record | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
 | Titles and captions | The page title, column titles, section headings, tile, box and dialog titles, the header's name (AI 9 s8, "Titles and captions") | `--title-ink` | #303a49 | #cdd1d8 | #3b2f25 | 11.49 / 12.04 / 10.98 on bg-page (needs 4.5) |
 | Strong text | The active rail name, a card's number on its title band, totals | `--text-strong` | #1f2937 | #d6dbe3 | #3b2f25 | 14.68 / 13.27 / 10.98 on bg-page (needs 4.5) |
 | Secondary text | An "i" panel's text, a muted label on a sepia band | `--text-secondary` | #374151 | #c7ccd4 | #5c4f41 | 10.31 / 11.44 / 6.71 on bg-page (needs 4.5) |
@@ -165,8 +167,8 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 | A label on a title band | The deeper ink of the hue, where the 24% band would take the plain ink under 4.5:1 | `--theme-text-ink-deep` on `--theme-bg-ground` | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 6.48 / 8.55 / 7.05 on theme-bg-ground (needs 4.5) |
 | A note under an option | A limit ("2 max"), a reason, the competitors a Differentiation came from: small and muted | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
 | Subtle text | A rail name at rest, a header's secondary words, a calendar's weekday | `--text-subtle` | #5f6368 | #b6b8ba | #6e5c4b | 6.05 / 9.27 / 5.39 on bg-page (needs 4.5) |
-| Faint text | A placeholder, a disabled control's words, a link that cannot be followed | `--text-faint` | #6b7280 | #acafb5 | #7a6653 | 4.83 / 8.39 / 4.61 on bg-page (needs 4.5) |
-| Faint text on the neutral ground | The same on `--bg-card-tint` | `--text-faint-on-tint` | #666d7a | #acafb5 | #75614e | 4.73 / 6.83 / 4.85 on bg-card-tint (needs 4.5) |
+| Faint text | A placeholder, a disabled control's words, a link that cannot be followed | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
+| Faint text on the neutral ground | The same on `--bg-card-tint` | `--text-faint-on-tint` | #5f6672 | #acafb5 | #75614e | 5.26 / 6.83 / 4.85 on bg-card-tint (needs 4.5) |
 | A link | Every text link (Interface 6) | `--text-primary` on `--bg-page` | #0b57d0 | #8ab4f8 | #3a5a78 | 6.39 / 8.76 / 6.10 on bg-page (needs 4.5) |
 | A link on a title band | (`--link-ink`) | `--text-primary-ink` | #0b3d91 | #accbfe | #223d6d |  |
 | A link on the Legal Entity's band |  | `--text-primary-deep` | #0b3f96 | #aac9fe | #234071 |  |
@@ -189,16 +191,16 @@ The rules are Interface 11 (s6 fills, s8 colour, s8.1 "a symbol takes its card's
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| A symbol on a coloured card | A mask over the card's ink: the Capability's colour where the card has one (`--tile-colour`), else the hue in the mode's mark tone; its tints are that ink at 18% and 40% | `--theme-mark-ink` | hue 62% 38% | hue 62% 64% | hue 55% 36% | 3.16 / 3.97 / 3.59 on theme-bg-ground (needs 3) |
-| A symbol's own line ink | The Channel line's teal (`--channel-marker`, written in `06-floating-card-links-and-rows.css`), an empty category's faint ink (`--symbol-line-ink`) | `--text-faint` | #6b7280 | #acafb5 | #7a6653 | 4.83 / 8.39 / 4.61 on bg-page (needs 4.5) |
+| A symbol on a coloured card | A mask over the card's ink: the Capability's colour where the card has one (`--tile-colour`), else the hue in the mode's mark tone; its tints are that ink at 18% and 40% | `--theme-mark-ink` | hue 62% 35% | hue 62% 64% | hue 55% 36% | 3.66 / 3.97 / 3.59 on theme-bg-ground (needs 3) |
+| A symbol's own line ink | The Channel line's teal (`--channel-marker`, written in `06-floating-card-links-and-rows.css`), an empty category's faint ink (`--symbol-line-ink`) | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | A header's symbol | A System page's and the Capability description's picture in its file's colour; in dark inverted and turned back to its hue (`colors.css`) | `--capability-ink-weight` | 100% | 45% | 100% |  |
-| The icon in a button | The header tools, Export, the reading mode, the funnel, the calendar: the button's ink | `--text-default` | #111827 | #e6e8eb | #3b2f25 | 17.74 / 15.03 / 10.98 on bg-page (needs 4.5) |
+| The icon in a button | The header tools, Export, the reading mode, the funnel, the calendar: the button's ink | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
 | The "i" at rest | An outline and a letter in the accent, no fill (`--info-fill` is the ground it stands on) | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.78 / 7.13 / 5.43 on bg-primary-tint, on bg-card-tint (needs 4.5) |
 | The "i" under the pointer | Filled with the accent, its letter white | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | The "i" on a coloured card's band | Its outline and letter in the deeper ink of the hue (`--info-ink`) | `--theme-text-ink-deep` | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 6.12 / 7.74 / 6.80 on theme-bg-inner (needs 4.5) |
 | A card kind's mark | The tile symbol of an Activity or Expense (`--bg-budget`), a Partner (`--bg-add`), a Provider or Registration (`--bg-info`), a Resource (`--line-faint`) | `--bg-budget` | #4f46e5 | #4f46e5 | #4f55ad |  |
 | A striped action mark | The second colour of a striped or cross-hatched mark (`.tint-pattern-*`) | `--pattern-alt` | hsl(222 30% 12%) | hsl(40 20% 94%) | hsl(28 40% 12%) | 15.65 / 13.28 / 13.40 on bg-card-tint (needs 3) |
-| The dropdown's chevron | A drawn picture in the default ink (`--select-chevron`) | `--text-default` | #111827 | #e6e8eb | #3b2f25 | 17.74 / 15.03 / 10.98 on bg-page (needs 4.5) |
+| The dropdown's chevron | A drawn picture in the default ink (`--select-chevron`) | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
 
 ## 8. Controls and their states
 
@@ -209,27 +211,27 @@ How each state reacts is Interface 5; the colours each state takes are these. Ev
 | A field at rest | Recessed: the cell's fill, the inset shade top left and light bottom right, no stroke (Interface 5, R3) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A field under the pointer | A 4px glow at 18% x 1.2 of `--glow-color`, the edge unchanged (R1) | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
 | A field with the focus | The primary edge and a 3px ring at 70% of `--glow-color` (R2) | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
-| A field that cannot change | Flat, its words faint | `--text-faint` | #6b7280 | #acafb5 | #7a6653 | 4.83 / 8.39 / 4.61 on bg-page (needs 4.5) |
+| A field that cannot change | Flat, its words faint | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | A tick box, unticked | The cell's fill, recessed (24px, `--tick-radius`) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A tick box, ticked | Flat, filled with the choice fill (`--choice-fill`: the blue; in dark the lighter blue line), the check in `--choice-mark` (white; in dark the dark surface) | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | A round, unchosen | The cell's fill, its edge in the muted ink so it holds 3:1 | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
 | A round, chosen | The choice fill with the mark's dot in its centre | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | A tick box or round, disabled | Flat, at 55% (`input:disabled`) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
-| A locked option | Once the limit is reached ("2 max"), or a subchannel is already served, the other options lock (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor, the whole option at opacity 0.75 over the default ink; its floor is 3:1, not 4.5:1 (AI 9 s8, "Accessibility": "a locked option 3:1") | `--text-default` | #111827 | #e6e8eb | #3b2f25 | 17.74 / 15.03 / 10.98 on bg-page (needs 4.5) |
+| A locked option | Once the limit is reached ("2 max"), or a subchannel is already served, the other options lock (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor, the whole option at opacity 0.75 over the default ink; its floor is 3:1, not 4.5:1 (AI 9 s8, "Accessibility": "a locked option 3:1") | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
 | A dropdown at rest | The cell's fill, the chevron, the default ink | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
-| A dropdown's list | The surface, the box edge and the menu shadow | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 18.88 / 13.40 / 11.95 under text-body (needs 4.5) |
+| A dropdown's list | The surface, the box edge and the menu shadow | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
 | A list option under the pointer or keys | 18% of `--glow-color` | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
 | The chosen option | Its words in `--glow-color`, 28% under the pointer | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
 | A dropdown's heading or empty line |  | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
-| A disabled dropdown | Its words faint, its line the card line | `--text-faint` | #6b7280 | #acafb5 | #7a6653 | 4.83 / 8.39 / 4.61 on bg-page (needs 4.5) |
+| A disabled dropdown | Its words faint, its line the card line | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | An outlined button | "+ Add", a header tool, a calendar chip: the family's ink and line on its ground; under the pointer the ground's hover step | `--accent-ink` | `var(--text-primary)` | as light | as light |  |
-| A disabled outlined button | Faint words, the card line | `--text-faint` | #6b7280 | #acafb5 | #7a6653 | 4.83 / 8.39 / 4.61 on bg-page (needs 4.5) |
+| A disabled outlined button | Faint words, the card line | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | The "+" box | The card's darker tone (the "+" box tone, section 3) as its 2px stroke and "+", the ground showing; under the pointer the tone fills it (R4) | `--plus-fill-saturation` | `36%` | `42%` | `34%` |  |
 | The remove x (box) | Red outline and x on the ground; under the pointer or focus filled red, the x in the ground (`--x-red`) | `--text-danger` | #b00020 | #ff9b96 | #8d3837 | 6.66 / 7.43 / 6.30 on bg-card-tint (needs 4.5) |
 | The remove x, pressed |  | `--bg-danger-strong` | #d01818 | #d01818 | #a8493f |  |
 | The in-cell x | The red x alone, a red glow under the pointer | `--text-danger` | #b00020 | #ff9b96 | #8d3837 | 6.66 / 7.43 / 6.30 on bg-card-tint (needs 4.5) |
 | An arrow button | Outlined in the family's ink; under the pointer or pressed filled with it, the arrow in the ground | `--accent-ink` | `var(--text-primary)` | as light | as light |  |
-| The colour picker | A user's own brand colour: content, never a token | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 18.88 / 13.40 / 11.95 under text-body (needs 4.5) |
+| The colour picker | A user's own brand colour: content, never a token | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
 | The focus outline | 2px round links, rails, buttons | `--focus-ring-ink` | `var(--line-primary)` | `rgba(255, 255, 255, 0.9)` | as light |  |
 
 ## 9. Every colour token
@@ -242,18 +244,18 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-add` | Text | #1f9254 | #60c284 | #4d845f | 1 |  |
 | `--text-added` | Text | #166534 | #8ad49c | #33593d | **never drawn** |  |
 | `--text-black` | Text | #000 | #e8e8e8 | #2e241b | 4 |  |
-| `--text-body` | Text | #111 | #e3e5e8 | #3b2f25 | 4 | 6 |
+| `--text-body` | Text | #242424 | #e3e5e8 | #3b2f25 | 4 | 6 |
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
 | `--text-caution-ink` | Text | #78350f | #feb08b | #623b28 | 1 | 6 |
 | `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 8 | 6, 8 |
 | `--text-danger-alt` | Text | #b3261e | #fe9688 | #91433a | 1 |  |
 | `--text-danger-deep` | Text | #b91c1c | #ff9588 | #95423a | 1 |  |
 | `--text-deep` | Text | #1a1a1a | #e5e5e5 | #33281f | 1 |  |
-| `--text-default` | Text | #111827 | #e6e8eb | #3b2f25 | 60 | 6, 7, 8 |
+| `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 60 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #374151 | #d1d5db | #5c4f41 | 9 | 3 |
 | `--text-error` | Text | #444 | #c9c9c9 | #5e5143 | 1 |  |
 | `--text-error-detail` | Text | #999 | #9b9b9b | #897b6c | 1 |  |
-| `--text-faint` | Text | #6b7280 | #acafb5 | #7a6653 | 20 | 6, 7, 8 |
+| `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 20 | 6, 7, 8 |
 | `--text-flag` | Text | #9a3412 | #ffa084 | #7d4331 | **never drawn** |  |
 | `--text-good` | Text | #0a7d0a | #82cb7d | #3b6f38 | 1 | 6 |
 | `--text-holds` | Text | #15803d | #71ca86 | #40734c | **never drawn** |  |
@@ -326,7 +328,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-page` | Backgrounds | #ffffff | #121417 | #f4ebdd | 9 | 2, 6 |
 | `--bg-panel` | Backgrounds | #fafafa | #212121 | #f1e4d4 | 13 | 2 |
 | `--bg-card-tint` | The neutral card ground | #f3f4f6 | #23272c | #f3e8d8 | 8 | 1, 2, 6 |
-| `--text-faint-on-tint` | The neutral card ground | #666d7a | #acafb5 | #75614e | 2 | 6 |
+| `--text-faint-on-tint` | The neutral card ground | #5f6672 | #acafb5 | #75614e | 2 | 6 |
 | `--bg-primary` | The neutral card ground | #0b57d0 | #2563d8 | #3e5f7e | 22 | 2, 4, 5, 6, 7, 8 |
 | `--bg-primary-a35` | The neutral card ground | rgba(11,87,208,.35) | rgba(11, 87, 208, 0.35) | rgba(62, 95, 126, 0.35) | 1 |  |
 | `--bg-primary-faint` | The neutral card ground | #f7faff | #202122 | #f0e4d3 | 1 |  |
@@ -385,7 +387,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-danger-strong` | Its tint | #d01818 | #e47568 | #a8493f | 5 | 3 |
 | `--line-disabled` | Its tint | #9aa3ae | #83868b | #8e7f70 | **never drawn** |  |
 | `--line-capability-input` | Its tint | #767676 | #686d75 | #8f7b66 | 1 |  |
-| `--line-divider` | Its tint | #868b93 | #7a7f87 | #85796a | 11 | 4 |
+| `--line-divider` | Its tint | #7c818a | #7a7f87 | #85796a | 11 | 4, 6 |
 | `--line-completed` | Its tint | #868c95 | #6f747c | #837466 | 7 | 3 |
 | `--line-completed-ink` | Its tint | #374151 | #c4c8ce | #5c4f41 | **never drawn** |  |
 | `--line-faint` | Its tint | #6b7280 | #979aa0 | #766859 | 3 | 7 |
@@ -394,8 +396,8 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-good` | Its tint | #0a7d0a | #68b562 | #3b6f38 | 1 |  |
 | `--line-grid` | Its tint | #d7d7d7 | #474747 | #cec2b2 | 2 |  |
 | `--line-group` | Its tint | #9aa0a6 | #848689 | #8c7e6f | 1 |  |
-| `--line-hairline` | Its tint | #868b93 | #7a7f87 | #85796a | 2 |  |
-| `--line-heading-rule` | Its tint | #868b93 | #7a7f87 | #85796a | 1 |  |
+| `--line-hairline` | Its tint | #7c818a | #7a7f87 | #85796a | 2 | 6 |
+| `--line-heading-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 1 | 6 |
 | `--line-holds` | Its tint | #15803d | #55b56e | #40734c | **never drawn** |  |
 | `--line-input-soft` | Its tint | #8a8f98 | #898b8e | #847667 | 1 |  |
 | `--line-met` | Its tint | #1f6b3a | #71ba84 | #395f43 | 2 |  |
@@ -410,7 +412,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #8ab4f8 | #475874 | #95aed6 | 2 |  |
 | `--line-quiet` | Its tint | #9ca3af | #84868b | #8e7f71 | 2 |  |
 | `--line-retention` | Its tint | #f0dfc8 | #47413a | #d8ccbc | 1 |  |
-| `--line-rule` | Its tint | #868b93 | #7a7f87 | #85796a | 16 | 4 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 16 | 4, 6 |
 | `--line-sheet` | Its tint | #d6d3cc | #494846 | #cabeae | 6 |  |
 | `--line-short` | Its tint | #c2410c | #e17756 | #9f553e | 2 |  |
 | `--line-slate` | Its tint | #94a3b8 | #81878f | #8d7f70 | 1 |  |
@@ -465,7 +467,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-line-edge-light` | Card-tint family | hue 24% 70% | hue 14% 42% | hue 20% 66% | **never drawn** |  |
 | `--theme-line-edge-soft` | Card-tint family | hue 24% 62% | hue 24% 50.8% | hue 20% 58% | 1 |  |
 | `--theme-line-ink` | Card-tint family | hue 28% 34% | hue 28% 67.6% | hue 24% 33% | 5 |  |
-| `--theme-mark-ink` | Card-tint family | hue 62% 38% | hue 62% 64% | hue 55% 36% | 6 | 3, 7 |
+| `--theme-mark-ink` | Card-tint family | hue 62% 35% | hue 62% 64% | hue 55% 36% | 6 | 3, 6, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
 | `--theme-line-result-edge` | Card-tint family | hue 40% 44% | hue 40% 61.6% | hue 30% 44% | 1 |  |
 | `--theme-line-rule` | Card-tint family | hue 24% 40% | hue 14% 52% | hue 20% 38% | 1 |  |
@@ -478,13 +480,13 @@ The census of the running app (`node tools/scripts/colours/census.mjs`, with the
 
 <!-- colours:census -->
 
-Census of 2026-12-09, the example Lumen & Loom Studio, a 1366 x 900 window: 71 places, pages, dialogs and cards in each mode.
+Census of 2026-12-10, the example Lumen & Loom Studio, a 1366 x 900 window: 71 places, pages, dialogs and cards in each mode.
 
 | Mode | Colours read | Named by a token or a documented tone | Not named (distinct) |
 |---|---|---|---|
-| light | 7082 | 7019 | 16 |
-| dark | 7082 | 6965 | 32 |
-| sepia | 7082 | 6844 | 32 |
+| light | 7127 | 7068 | 15 |
+| dark | 7127 | 7014 | 31 |
+| sepia | 7127 | 6893 | 31 |
 
 ### 10.1 Colours the app draws that no token names
 
@@ -497,7 +499,6 @@ Each is a mix the stylesheets work out (a share of a token over a ground) or a c
 | light | line | 137,83,19 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
 | light | ground | 18,27,45 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
 | light | line | 29,67,152 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| light | text | 30,103,93 | 4 | span.section-tile-list-line | Business System › Infrastructure & Capability › Partners & Suppliers |
 | light | line | 156,68,25 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | light | line | 73,33,149 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | light | ground | 62,81,111@24 | 2 | h1.workspace-title.review-title | Settings; Notes panel |
@@ -518,7 +519,6 @@ Each is a mix the stylesheets work out (a share of a token over a ground) or a c
 | dark | ground | 41,31,29 | 5 | button.section-tile.section-tile-category | Business System › Infrastructure & Capability › Resources; Business System › Infrastructure & Capability › Partners & Suppliers |
 | dark | ground | 55,62,79 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
 | dark | line | 65,103,186 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| dark | text | 94,201,187 | 4 | span.section-tile-list-line | Business System › Infrastructure & Capability › Partners & Suppliers |
 | dark | line | 192,104,59 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | dark | line | 109,69,184 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | dark | ground | 62,81,111@24 | 2 | h1.workspace-title.review-title | Settings; Notes panel |
@@ -550,7 +550,6 @@ Each is a mix the stylesheets work out (a share of a token over a ground) or a c
 | sepia | ground | 245,233,221 | 5 | button.section-tile.section-tile-category | Business System › Infrastructure & Capability › Resources; Business System › Infrastructure & Capability › Partners & Suppliers |
 | sepia | ground | 24,28,41 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
 | sepia | line | 34,69,148 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| sepia | text | 30,103,93 | 4 | span.section-tile-list-line | Business System › Infrastructure & Capability › Partners & Suppliers |
 | sepia | line | 161,69,21 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | sepia | line | 78,34,146 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | sepia | ground | 64,79,104@24 | 2 | h1.workspace-title.review-title | Settings; Notes panel |
@@ -579,9 +578,9 @@ A label or line whose words were drawn in two inks (a note such as "2 max", an "
 
 | Mode | Part | Inks and their words | Seen | Where |
 |---|---|---|---|---|
-| light | td | 17,17,17 "In person, the rate "; 75,85,99 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
+| light | td | 36,36,36 "In person, the rate "; 75,85,99 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
 | light | p in .delivery-pace | 31,41,55 "While one runs:"; 55,65,81 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
-| light | p.financial-total | 80,62,111 "Total Pre-operationa"; 17,24,39 ": £279" | 2 | Business System › Financials › Cost of each Offering |
+| light | p.financial-total | 80,62,111 "Total Pre-operationa"; 29,36,49 ": £279" | 2 | Business System › Financials › Cost of each Offering |
 | dark | td | 227,229,232 "In person, the rate "; 188,192,199 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
 | dark | p in .delivery-pace | 214,219,227 "While one runs:"; 199,204,212 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | dark | p.financial-total | 194,183,214 "Total Pre-operationa"; 230,232,235 ": £279" | 2 | Business System › Financials › Cost of each Offering |

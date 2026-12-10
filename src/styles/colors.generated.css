@@ -33,18 +33,18 @@
     --text-add: #1f9254;
     --text-added: #166534;
     --text-black: #000;
-    --text-body: #111;
+    --text-body: #242424;
     --text-button-hover: #0b57d0;
     --text-caution-ink: #78350f;
     --text-danger: #b00020;
     --text-danger-alt: #b3261e;
     --text-danger-deep: #b91c1c;
     --text-deep: #1a1a1a;
-    --text-default: #111827;
+    --text-default: #1d2431;
     --text-completed-ink: #374151;
     --text-error: #444;
     --text-error-detail: #999;
-    --text-faint: #6b7280;
+    --text-faint: #666d7a;
     --text-flag: #9a3412;
     --text-good: #0a7d0a;
     --text-holds: #15803d;
@@ -122,7 +122,7 @@
     /* The neutral card ground: white boxes stand out on it; every text
        token keeps 4.5:1 on it (the faint one as --text-faint-on-tint). */
     --bg-card-tint: #f3f4f6;
-    --text-faint-on-tint: #666d7a;
+    --text-faint-on-tint: #5f6672;
     --bg-primary: #0b57d0;
     --bg-primary-a35: rgba(11,87,208,.35);
     --bg-primary-faint: #f7faff;
@@ -193,7 +193,7 @@
     --line-danger-strong: #d01818;
     --line-disabled: #9aa3ae;
     --line-capability-input: #767676;
-    --line-divider: #868b93;
+    --line-divider: #7c818a;
     --line-completed: #868c95;
     --line-completed-ink: #374151;
     --line-faint: #6b7280;
@@ -202,8 +202,8 @@
     --line-good: #0a7d0a;
     --line-grid: #d7d7d7;
     --line-group: #9aa0a6;
-    --line-hairline: #868b93;
-    --line-heading-rule: #868b93;
+    --line-hairline: #7c818a;
+    --line-heading-rule: #7c818a;
     --line-holds: #15803d;
     --line-input-soft: #8a8f98;
     --line-met: #1f6b3a;
@@ -218,7 +218,7 @@
     --line-primary-soft: #8ab4f8;
     --line-quiet: #9ca3af;
     --line-retention: #f0dfc8;
-    --line-rule: #868b93;
+    --line-rule: #7c818a;
     --line-sheet: #d6d3cc;
     --line-short: #c2410c;
     --line-slate: #94a3b8;
@@ -302,7 +302,7 @@
     --theme-line-edge-light: 24% 70%;
     --theme-line-edge-soft: 24% 62%;
     --theme-line-ink: 28% 34%;
-    --theme-mark-ink: 62% 38%;
+    --theme-mark-ink: 62% 35%;
     --theme-line-meter: 30% 84%;
     --theme-line-result-edge: 40% 44%;
     --theme-line-rule: 24% 40%;
