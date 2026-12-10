@@ -932,7 +932,13 @@ function measureLineThroughText() {
     const box = layer.getBoundingClientRect();
     const ground = getComputedStyle(layer);
     if (/gradient/.test(ground.backgroundImage) && ground.backgroundSize.startsWith("1px")) {
-        lines.push({ x: box.left + box.width / 2, top: box.top, bottom: box.bottom });
+        // (Where it is drawn: its first layer's place and height -- the Value Proposition's columns' line runs on from under its lists, 492px down, never
+        // through the title above them.)
+        const y = parseFloat((ground.backgroundPosition.split(",")[0].trim().split(/\s+/)[1]) ?? "0") || 0;
+        const tall = (ground.backgroundSize.split(",")[0].trim().split(/\s+/)[1]) ?? "100%";
+        const less = /calc\(100% - ([\d.]+)px\)/.exec(tall);
+        const height = less ? box.height - parseFloat(less[1]) : tall.endsWith("px") ? parseFloat(tall) : box.height;
+        lines.push({ x: box.left + box.width / 2, top: box.top + y, bottom: box.top + y + height });
     }
     const own = getComputedStyle(layer, "::after");
     if (own.content !== "none" && own.display !== "none" && own.position === "absolute" && parseFloat(own.borderLeftWidth) > 0 && own.borderLeftStyle !== "none") {
