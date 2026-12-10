@@ -227,6 +227,14 @@ body {
   /* Every numbered list, editable or shown: the number's right edge to
      its text (the default 12px gap). */
   --list-number-gap: 12px;
+  /* A NUMBER STANDS 12PX BEFORE WHAT IT NUMBERS (owner, 2026-12-10: "what is the space between the number and the name (general in the app, the number order and
+     the cards name)"; AI 9 s2): a card's order number drawn inside its name cell stands --number-inset in, and the typed words start one figure-and-period
+     and the 12px gap after it; a name written as words (no cell) starts that figure and gap after a number on
+     the card's edge. The figure is the number's own size (--font-body, every card number's; "1." in tabular figures at 0.05em is that wide), so the gap holds
+     at the phone's smaller text as at the laptop's, and beside a name written larger. Walk row "number-gap-12". */
+  --number-inset: 10px;
+  --number-text-start: calc(var(--number-inset) + var(--font-body) + var(--list-number-gap));
+  --number-name-start: calc(var(--font-body) + var(--list-number-gap));
   /* A shown (read-only) bulleted list: the bullet dot, and the gap from
      its right edge to the text (the default 12px gap). */
   --bullet-size: 6px;

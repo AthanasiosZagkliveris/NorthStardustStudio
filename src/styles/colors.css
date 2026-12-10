@@ -94,12 +94,82 @@
 /* TITLES AND CAPTIONS THAT TIRE THE EYE LEAST (app-wide): the ink of a title (the page title, a column title, a section heading, a tile or box title,
    a dialog title) and of a floating card's caption (--title-ink and --floating-caption-ink, in the tokens). docs/ai/09-layout-rules.md, "Titles and captions". */
 .conversation-card h1,
-.app-header-organization-name.app-header-organization-name,
+.app-header-organization-name.app-header-organization-name {
+
+    color: var(--title-ink);
+
+}
+
+/* A COLOURED CARD'S WORDS IN ITS OWN HUE (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in
+   the cards and tiles should have a card's colour tint"; a founder's card, a PSC register, a Trade mark: "Is it cards colour tint?"; Interface 13 s6): wherever a
+   part is drawn in a hue of its own (--strategy-theme-hue, given on the part itself), its field labels take that hue's text ink and its titles -- a dialog's, a
+   column's, a card's, a section's, a tile's -- and its Back the hue's deeper ink, which holds 4.5:1 on a title band's 24% tint as on the card. A part with no hue
+   keeps the neutral inks. Zero weight (:where), so a place that names its own ink (a completed card, a neutral band) keeps it. Walk row "card-hue". */
+:where([style*="--strategy-theme-hue"], .notepad-note, .floating-card-host .floating-card-body > *, .floating-card-host .floating-card-body > * > .business-foundation-card,
+    .floating-card-host .floating-card-body .column-tile-content > .business-foundation-card) {
+
+    --label-color: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
+    --card-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --link-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
+    /* (EVERY NEUTRAL INK IN THE PART, THE PART'S HUE (owner, 2026-12-10: "All the colours should be related to their root chapter card!"): the neutral text tokens
+       are named again inside it, so every rule that draws with them -- a tile's lines, a value, a total, a heading -- draws in the hue: the strong and body inks
+       and the muted and subtle inks as the hue's deep ink (the hue's text ink is the labels' own look, Interface 13 s6; walk row "label-owner"). The faint (disabled) ink and the meaning colours (a missing field's red, a total's
+       green) keep their own. The field boxes take the neutral inks back below.) */
+    --title-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-strong: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-body: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-default: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-secondary: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-muted: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-subtle: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-color: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --caps-title-color: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
+    color: var(--card-ink);
+
+}
+
+/* (A FIELD BOX KEEPS THE NEUTRAL INKS (owner, 2026-12-10, the field boxes on coloured cards: "Neutral"): what the user types and picks is drawn as on a card with no
+   hue. The neutral inks are kept on the root under their own names for it.) */
+:root {
+
+    --neutral-title-ink: var(--title-ink);
+    --neutral-text-strong: var(--text-strong);
+    --neutral-text-body: var(--text-body);
+    --neutral-text-default: var(--text-default);
+    --neutral-text-secondary: var(--text-secondary);
+    --neutral-text-muted: var(--text-muted);
+    --neutral-text-subtle: var(--text-subtle);
+
+}
+
+:where([style*="--strategy-theme-hue"], .notepad-note, .floating-card-host .floating-card-body > *) :where(input, textarea, select, .option-picker-trigger, .option-picker-menu, [contenteditable], .numbered-list-input, .date-cell, .month-picker-trigger) {
+
+    --title-ink: var(--neutral-title-ink);
+    --text-strong: var(--neutral-text-strong);
+    --text-body: var(--neutral-text-body);
+    --text-default: var(--neutral-text-default);
+    --text-secondary: var(--neutral-text-secondary);
+    --text-muted: var(--neutral-text-muted);
+    --text-subtle: var(--neutral-text-subtle);
+    --text-color: var(--neutral-text-default);
+
+}
+
 .answer-column-label.answer-column-label,
 .field-group-title.field-group-title,
 .section-tile-title.section-tile-title,
+.section-tile-dialog-name.section-tile-dialog-name,
 .dialog-heading-title.dialog-heading-title {
 
-    color: var(--title-ink);
+    color: var(--card-ink, var(--title-ink));
+
+}
+
+/* (A card's name written as its title -- a founder's, a card a Channel made, a folded card's -- and its number beside it: the card's title, in the same ink, one
+   ink for the line (s6, "One sentence, one ink"). A name typed in its name cell is the user's words in a field and keeps the field's ink.) */
+:is(.strategy-box-head, .legal-entity-card-head) > .strategy-name-static,
+:is(.strategy-box-head, .legal-entity-card-head):has(> .strategy-name-static) > :is(.strategy-box-number, .legal-entity-card-number) {
+
+    color: var(--card-ink, var(--title-ink));
 
 }

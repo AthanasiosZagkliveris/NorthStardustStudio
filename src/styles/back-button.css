@@ -24,7 +24,7 @@
     text-transform: uppercase;
     letter-spacing: calc(var(--rest-tracking, 0.1em));
     text-decoration: none;
-    color: var(--tab-edge, var(--nav-edge, var(--text-default)));
+    color: var(--tab-edge, var(--nav-edge, var(--card-ink, var(--text-default))));
     cursor: pointer;
     transition: color .15s ease;
 }
@@ -187,7 +187,7 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
         /* (ONE TITLE STYLE FOR EVERY TOP (owner, 2026-12-03 11:08 UTC+2, Activities' dialog and its card: "Same name, bold both, same card colour, but the text has
            different spacing and colour! Fix it!!!!"; the Colours card's title the same): a floating card's caption took the card's ink and 0.02em, a dialog's
            title the titles' ink and the bold 0.05em; every layer's title now takes the titles' ink, and no added spacing, as the page's title (spacing by case: AI 9 s4, 2026-12-08).) */
-        color: var(--title-ink, var(--text-default));
+        color: var(--card-ink, var(--title-ink, var(--text-default)));
         letter-spacing: 0;
 
     }
@@ -653,7 +653,7 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
         [data-top-back] .column-tile-content > [data-part~="dialog-title"]:not(.purpose-pair *) :is(.field-group-title, .business-foundation-subhead) {
 
             font-size: var(--font-h2);
-            color: var(--title-ink, var(--text-default));
+            color: var(--card-ink, var(--title-ink, var(--text-default)));
             /* (In capitals, as every dialog title: the capitals' 0.05em, 2026-12-09.) */
             letter-spacing: 0.05em;
 

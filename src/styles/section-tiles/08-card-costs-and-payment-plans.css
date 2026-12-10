@@ -179,6 +179,14 @@
 
 }
 
+/* (The order number stands at its column's end, so it is 12px -- the columns' gap -- before the name cell it numbers, whatever its width (owner, 2026-12-10;
+   AI 9 s2, "A number stands 12px before what it numbers"). It stood at the column's start, 15.6 to 18.9px before the cell.) */
+.business-capability-plan-row-numbered > .business-capability-plan-order {
+
+    justify-self: end;
+
+}
+
 .business-capability-plan-percent-cell {
 
     position: relative;
@@ -503,7 +511,7 @@
 
         position: absolute;
         top: 50%;
-        left: var(--gap-12);
+        left: var(--number-inset);
 
         transform: translateY(-50%);
 
@@ -572,7 +580,7 @@
 
         .business-capability-plan-stage > .business-capability-plan-order + .interview-input {
 
-        padding-left: calc(var(--gap-12) + 2ch);
+        padding-left: var(--number-text-start);
 
     }
 
