@@ -18,7 +18,7 @@ export const SYSTEM_PARTS = ["identity", "brand", "business", "strategy"] as con
 export type SystemPart = typeof SYSTEM_PARTS[number];
 
 /** The kinds of question, each drawn with one of the app's own controls (Research 8, section 8.1). */
-export type BetaQuestionKind =
+type BetaQuestionKind =
     | "consent"   // a tick (TickField); B5 opens its email box
     | "single"    // one choice (FittingRadioChoice)
     | "multi"     // ticks, up to `max` (TickField), kept in the order ticked
@@ -63,7 +63,7 @@ export interface BetaQuestion {
 }
 
 /** The planning apps founders name most (marketing/04-pricing-strategy.md, sections 1 and 3). */
-export const KNOWN_PLANNING_APPS = ["LivePlan", "Upmetrics", "IdeaBuddy", "Bizplan", "Enloop", "ProjectionHub", "PlanGuru"];
+const KNOWN_PLANNING_APPS = ["LivePlan", "Upmetrics", "IdeaBuddy", "Bizplan", "Enloop", "ProjectionHub", "PlanGuru"];
 
 /** The tools whose use E3 asks about, as the summary of use records them (BetaQuestionnaireService.noteTool). */
 export const BETA_TOOLS = ["Workbook", "Review", "Notes", "Calendar", "Search", "Focus", "Glossary", "Handbook", "Keyboard shortcuts", "Appearance"];

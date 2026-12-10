@@ -1,7 +1,8 @@
 /**
  * Which rules of the stylesheets can no longer match anything: a rule is dead when every selector it has names a class
  * that appears nowhere in the source of the app (src, tests left out), neither whole nor as the start of a class built
- * in code ("card-tile-symbol-" + type). Reports per file; with --remove FILE it deletes the dead rules of that file.
+ * in code ("card-tile-symbol-" + type). A rule with no selector at all ("{ height: 48px; }", left when its selectors were taken out)
+ * is dead too: the browser drops it. Reports per file; with --remove FILE it deletes the dead rules of that file.
  *
  *   node tools/scripts/lint/css-usage.mjs [--remove src/styles/global.css | --check]
  */
@@ -36,7 +37,7 @@ for (const file of files) {
         if (rule.parent && rule.parent.type === "atrule" && /keyframes/.test(rule.parent.name)) return;
         rules++;
         const selectors = rule.selectors ?? [rule.selector];
-        const alive = selectors.some(sel => { const cls = classesOf(sel); return cls.length === 0 || cls.every(isUsed); });
+        const alive = selectors.some(sel => { if (!sel.trim()) return false; const cls = classesOf(sel); return cls.length === 0 || cls.every(isUsed); });
         if (alive && selectors.length > 1) {
             const keep = selectors.filter(sel => { const cls = classesOf(sel); return cls.length === 0 || cls.every(isUsed); });
             if (keep.length < selectors.length) { pruned += selectors.length - keep.length; if (remove) rule.selectors = keep; }

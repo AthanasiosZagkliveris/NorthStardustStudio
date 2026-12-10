@@ -7,7 +7,7 @@
 import { EDITION, Edition } from "../data/edition";
 
 /** What is shown once: the invitation, the two tours, the first tile's hint, the first document's hint. */
-export type FirstTime = "invitation" | "organisations-tour" | "capabilities-tour" | "tile-hint" | "document-hint";
+type FirstTime = "invitation" | "organisations-tour" | "capabilities-tour" | "tile-hint" | "document-hint";
 
 const KEYS: Record<FirstTime, string> = {
     "invitation": "northstardust-invitation-seen",

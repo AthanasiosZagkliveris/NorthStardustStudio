@@ -19,7 +19,7 @@ export function FirstVisitTitle({ id, children }: { id?: string; children: React
     );
 }
 
-export function FirstVisitSays({ says }: { says: CardSays }) {
+function FirstVisitSays({ says }: { says: CardSays }) {
     if (says.length === 0) {
         return null;
     }
@@ -30,7 +30,7 @@ export function FirstVisitSays({ says }: { says: CardSays }) {
     );
 }
 
-export function FirstVisitAsks({ asks }: { asks: CardAsks }) {
+function FirstVisitAsks({ asks }: { asks: CardAsks }) {
     if (!asks || asks.length === 0) {
         return null;
     }

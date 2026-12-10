@@ -41,11 +41,6 @@ export function keepExampleOrganizations(): Promise<boolean> {
 
 let kept: Promise<boolean> | null = null;
 
-/** Forgets that the examples were kept (tests). */
-export function resetKeptExamples(): void {
-    kept = null;
-}
-
 async function keepOnce(): Promise<boolean> {
     const files = await examples();
     const saved = OrganizationService.list();

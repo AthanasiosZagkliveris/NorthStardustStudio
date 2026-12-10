@@ -1004,12 +1004,6 @@
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-         {
-
-        top: calc(-1 * var(--gap-12));
-
-    }
-
         .workbook .workbook-section[data-size="small"] .tab-list:where(:not(.workbook .workbook-section .tab-list)) {
 
         top: calc(-1 * var(--gap-12) * 18 / 14);

@@ -5,7 +5,7 @@ import { railId } from "../interview/rails/railItems";
  * label, the section it stands in, and the anchor its row carries on the Settings page (`data-anchor`, or a section's `data-rail`). Choosing it opens Settings
  * there, the row framed and its box focused (GlobalSettings.tsx, `land`). GlobalSettings.test.tsx checks that every anchor is on the page.
  */
-export interface SettingEntry {
+interface SettingEntry {
     label: string;
     section: string;
     anchor: string;

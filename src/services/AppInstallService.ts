@@ -49,7 +49,7 @@ function appleTouchDevice(): boolean {
 }
 
 /** How often an app left open looks for a new version. */
-export const UPDATE_CHECK_EVERY_MS = 60 * 60 * 1000;
+const UPDATE_CHECK_EVERY_MS = 60 * 60 * 1000;
 
 /** Looks for a new version when the app comes back to the screen, and every hour while it stays open. */
 export function watchForUpdates(check: () => void, target: Document = document, everyMs: number = UPDATE_CHECK_EVERY_MS): void {

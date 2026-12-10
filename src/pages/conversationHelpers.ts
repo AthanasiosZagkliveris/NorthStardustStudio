@@ -1,4 +1,3 @@
-import { Fragment, ReactNode } from "react";
 import { InterviewManager, ReviewManager } from "../framework/application";
 import { InterviewSession } from "../framework/interview";
 import { frameworkRegistry } from "../framework/engine/FrameworkRegistry";
@@ -675,47 +674,6 @@ export function validateOperationsProcessOwnership(
             { sectionNumber: OPERATIONS_PROCESS_LIBRARY_SECTION, sectionTitle: processLibrarySection.title }
         ]
     };
-
-}
-
-/**
- * Splits a block of introduction text into one
- * sentence per entry, so the introduction can be
- * rendered as one short paragraph per sentence
- * instead of one large block of text.
- */
-export function splitIntoSentences(text: string): string[] {
-
-    const collapsed = text.replace(/\s+/g, " ").trim();
-
-    if (collapsed.length === 0) {
-        return [];
-    }
-
-    const matches = collapsed.match(/[^.!?]+[.!?]+(\s+|$)|[^.!?]+$/g);
-
-    if (!matches) {
-        return [collapsed];
-    }
-
-    return matches
-        .map(sentence => sentence.trim())
-        .filter(sentence => sentence.length > 0);
-
-}
-
-/**
- * A line of authored text with its **bold** runs drawn bold: the page
- * names in a System's introduction, the System names in "Uses from
- * earlier". Anything else is shown as written.
- */
-export function withBold(text: string): ReactNode[] {
-
-    return text.split(/(\*\*[^*]+\*\*)/).filter(part => part.length > 0).map((part, index) =>
-        /^\*\*[^*]+\*\*$/.test(part)
-            ? <strong key={index}>{part.slice(2, -2)}</strong>
-            : <Fragment key={index}>{part}</Fragment>
-    );
 
 }
 

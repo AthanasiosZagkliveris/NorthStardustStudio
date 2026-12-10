@@ -63,14 +63,14 @@ export interface CardNote {
 }
 
 /** A line between two groups of fields, drawn by `Line`. */
-export interface CardLine {
+interface CardLine {
     line: true;
     double?: boolean;
     className?: string;
 }
 
 /** A field band of its own (`FieldBand`: `tint` the next tint, `note` a Notes band) holding its parts. `key` names it among its neighbours. */
-export interface CardBand {
+interface CardBand {
     band: readonly CardPart[];
     key: string;
     tint?: boolean;
@@ -81,7 +81,7 @@ export interface CardBand {
 }
 
 /** A run of parts in one holder of the card's layout (`group`: its class), such as the Brand cards' rows of labels beside their controls. */
-export interface CardGroup {
+interface CardGroup {
     group: string;
     parts: readonly CardPart[];
     /** The holder's `data-` attributes (without the prefix), such as the relationship a Positioning group asks about. */
@@ -105,30 +105,30 @@ export interface CardBoxes {
  * A section of a card in bands (`BandSection`: dates, type, status, costs, options, team, notes, links, offerings): its parts stand in one band, under a section band
  * of its `title` where it has one (a Resource's, a person's or an Activity's card).
  */
-export interface CardSection {
+interface CardSection {
     section: ComponentProps<typeof BandSection>["name"];
     title?: string;
     parts: readonly CardPart[];
 }
 
 /** A card's questions as bands (`EngagementBands`: each section or question a band, the tints alternating); `banded: false` stands them as they are (the Workspace form). */
-export interface CardBands {
+interface CardBands {
     bands: readonly CardPart[];
     banded?: boolean;
 }
 
 /** Parts in the card's one column of bands (`SingleColumn`), such as a Profile's Motivations boxes. */
-export interface CardSingle {
+interface CardSingle {
     single: readonly CardPart[];
 }
 
 /** One box on its own, drawn by `EngagementBox`, where a list of boxes (`boxes`) holds it as a shared part (a Customer Source's box in its Offering's card). */
-export interface CardOneBox {
+interface CardOneBox {
     box: CardBox;
 }
 
 /** A part a shared component draws whole (a Responsible field, an optional field, a source note): put in its place in the order. */
-export interface CardShared {
+interface CardShared {
     shared: ReactNode;
 }
 
