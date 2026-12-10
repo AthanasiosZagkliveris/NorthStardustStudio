@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,393 tests in 219 files (2,391 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,397 tests in 220 files (2,395 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -3551,7 +3551,7 @@ Each test draws one page of an example organisation and compares it with the sav
 
 18 files, 118 tests. They hold the docs to the code (every name and number a doc gives must exist in the code), the design library to its own rules, the stylesheets to their tokens and contrast, and the house rules on the app's text.
 
-### src/docs/ (4 files, 17 tests): the docs agree with the code
+### src/docs/ (5 files, 21 tests): the docs agree with the code
 
 #### documentAssets.test.ts (2)
 
@@ -3579,6 +3579,14 @@ Each test draws one page of an example organisation and compares it with the sav
   - find the token rows of a table and a number that differs
   - hold in the rulebook: every plain number in a token row is what the code gives
   - compare a good number of rows
+
+#### interfaceDocs.test.ts (4)
+
+- **the generated Interface documents match the code** (4)
+  - Interface 2, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)
+  - Interface 4, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)
+  - Interface 6, the text links (node tools/scripts/catalogue/text-links-doc.mjs)
+  - Interface 9, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)
 
 #### testsGuide.test.ts (2)
 
