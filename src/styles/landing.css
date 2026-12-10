@@ -134,7 +134,7 @@
        their rounded corners to match to the buttons rounded corners").) */
     padding: 14px var(--gap-12);
 
-    border: 1px solid var(--line-box);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-md);
 
     background: var(--bg-surface);
@@ -353,7 +353,7 @@
 
     /* (The app's colours and the buttons' corners, as the Organisation's cell beside it: owner, 2026-11-24 10:12 UTC+2, "Change the Name cell fill colour to
        match the app".) */
-    border: 1px solid var(--line-box);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-md);
 
     background: var(--bg-surface);

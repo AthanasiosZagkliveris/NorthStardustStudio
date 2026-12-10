@@ -7,7 +7,7 @@
 
     gap: var(--gap-8);
 
-    border-bottom: 1px solid var(--line-sheet);
+    border-bottom: 1px solid var(--line-grid);
 
 }
 
@@ -41,7 +41,7 @@
 
 .tab-list-tab-active {
 
-    border-color: var(--line-sheet);
+    border-color: var(--line-grid);
 
     background: var(--bg-surface);
 

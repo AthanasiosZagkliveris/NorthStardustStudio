@@ -146,7 +146,7 @@
 
     border-radius:999px;
 
-    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-pill)) var(--theme-ground-weight), var(--theme-ground-paper));
+    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
 
     font-size:var(--font-body);
 

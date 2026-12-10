@@ -176,10 +176,36 @@ function ladderTable() {
     return out.join("\n");
 }
 
+/**
+ * The register (s11): every stylesheet -- one part of the app each -- with the colour tokens it draws with. Read from the stylesheets
+ * (comments aside), so it is always the app as it is; a colour a stylesheet writes itself is in 10.4 and in the styles baseline.
+ */
+function register() {
+    const sheets = [];
+    const walk = dir => { for (const name of readdirSync(dir)) { const p = path.join(dir, name); if (statSync(p).isDirectory()) walk(p); else if (name.endsWith(".css") && !name.includes("generated")) sheets.push(p); } };
+    walk(path.join(ROOT, "src/styles"));
+    sheets.sort();
+    const colourTokens = new Set([...values.light.keys()].filter(name => cardTint[name] || /^(#|rgb|hsl)/.test(values.light.get(name) ?? "")));
+    const byToken = new Map();
+    const out = ["| Part (stylesheet) | Colour tokens it draws with |", "|---|---|"];
+    for (const file of sheets) {
+        const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const used = [...new Set([...text.matchAll(/var\(--([a-z0-9-]+)/g)].map(m => m[1]).filter(name => colourTokens.has(name)))].sort();
+        if (!used.length) continue;
+        const where = path.relative(path.join(ROOT, "src/styles"), file).replace(/\\/g, "/");
+        for (const name of used) byToken.set(name, (byToken.get(name) ?? 0) + 1);
+        out.push("| `" + where + "` | " + used.map(name => "`--" + name + "`").join(", ") + " |");
+    }
+    out.push("", "**" + byToken.size + " colour tokens** are drawn by " + (out.length - 2) + " stylesheets. The most shared: " +
+        [...byToken].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, n]) => "`--" + name + "` (" + n + ")").join(", ") + ".");
+    return out.join("\n");
+}
+
 function build(text) {
     const problems = [];
     let out = fillTables(text.replace(/\r\n/g, "\n"), problems);
     out = replaceBlock(out, "ladders", ladderTable(), problems);
+    out = replaceBlock(out, "register", register(), problems);
     out = replaceBlock(out, "tokens", tokenList(out), problems);
     out = replaceBlock(out, "written", writtenColours(), problems);
     out = replaceBlock(out, "unpaired", unpaired(), problems);

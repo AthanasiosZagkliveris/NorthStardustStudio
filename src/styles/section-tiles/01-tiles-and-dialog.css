@@ -1163,7 +1163,7 @@
     top: 0;
     bottom: 0;
     left: 50%;
-    border-left: 1px solid var(--band-divider, var(--line-divider));
+    border-left: 1px solid var(--band-divider, var(--line-rule));
     transform: translateX(-0.5px);
     pointer-events: none;
 

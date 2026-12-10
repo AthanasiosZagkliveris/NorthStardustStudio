@@ -173,9 +173,9 @@ describe("BusinessCapabilityEditor completed activities", () => {
     it("draws the grey of the finished ones from the completed tokens: ground, edge and text", () => {
         const css = stylesheet("section-tiles.css");
         // (No stroke: the box is the grey ground with its inset light and shade; a finished card keeps the grey edge.)
-        expect(css).toMatch(/\.section-tile-completed \{[^}]*background: var\(--bg-completed-card\);[^}]*color: var\(--text-completed-ink\);/);
-        expect(css).toMatch(/\.business-capability-activity\.business-capability-activity-completed \{[^}]*border-color: var\(--line-completed\);[^}]*background: var\(--bg-completed-card\);/);
-        expect(css).toMatch(/\.section-tile-dialog-completed\.business-foundation-card \{[^}]*var\(--bg-completed-card\)/);
+        expect(css).toMatch(/\.section-tile-completed \{[^}]*background: var\(--bg-hover\);[^}]*color: var\(--text-completed-ink\);/);
+        expect(css).toMatch(/\.business-capability-activity\.business-capability-activity-completed \{[^}]*border-color: var\(--line-rule\);[^}]*background: var\(--bg-hover\);/);
+        expect(css).toMatch(/\.section-tile-dialog-completed\.business-foundation-card \{[^}]*var\(--bg-hover\)/);
     });
 
 });

@@ -409,7 +409,7 @@ button.option-picker-trigger:is(:focus, :focus-visible, :active):not(:disabled, 
 /* A FROZEN CARD'S DROP-DOWN (an activity frozen while its Capability is completed, 05-card-statuses-and-completed.css): the completed ground and ink. */
 .business-capability-activity[data-frozen] .business-capability-frozen .option-picker-trigger:disabled {
 
-    background-color: var(--bg-completed-ground);
+    background-color: var(--bg-hover);
 
     color: var(--text-completed-ink);
 
@@ -422,7 +422,7 @@ button.option-picker-trigger:is(:focus, :focus-visible, :active):not(:disabled, 
 /* A COMPLETED ACTIVITY'S DROP-DOWN keeps its shape (raised, with its chevron) in the completed card's greys (05-card-statuses-and-completed.css). */
 .business-capability-activity-completed .option-picker-trigger.interview-input:disabled {
 
-    background-color: var(--bg-completed-ground);
+    background-color: var(--bg-hover);
 
     /* (The disabled shorthand of the page rules wipes the chevron and its place: put back whole.) */
     background-image: var(--select-chevron);

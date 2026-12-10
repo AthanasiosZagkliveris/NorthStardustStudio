@@ -54,7 +54,7 @@
     margin:0;
     padding:0;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-md);
 
     list-style:none;
@@ -75,7 +75,7 @@
 
 .review-item + .review-item{
 
-    border-top:1px solid var(--line-sheet);
+    border-top:1px solid var(--line-grid);
 
 }
 

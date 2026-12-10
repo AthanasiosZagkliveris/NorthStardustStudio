@@ -52,7 +52,7 @@
     margin-top: calc(var(--gap-12) - var(--radio-stack-gap, 8px));
     padding: var(--gap-12) var(--space-cell) 0;
 
-    border-top: 1px solid var(--band-divider, var(--line-divider));
+    border-top: 1px solid var(--band-divider, var(--line-rule));
 
 }
 
