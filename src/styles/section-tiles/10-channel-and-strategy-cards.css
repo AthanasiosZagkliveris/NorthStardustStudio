@@ -651,7 +651,7 @@ table.business-relationship-table {
 
     margin: 0;
 
-    padding-left: 38px;
+    padding-left: var(--number-text-start);
 
     min-height: 44px;
 

@@ -214,3 +214,17 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 ### s13, "A strategy card's navigation", the tag's colours (replaced 2026-12-10 by the owner's words "Rails in the same card have different colours")
 
 > in the card's ground and edge colours like every rail tab (`--rail-tab-dots-width`)
+
+### s2, the `--list-number-gap` row, its last sentence (replaced 2026-12-10 by the owner's words "what is the space between the number and the name (general in the app, the number order and the cards name)")
+
+> A card head's number-to-name stays 8px.
+
+
+### "Order number inside the name cell", its opening (replaced 2026-12-10 by the owner's words "what is the space between the number and the name (general in the app, the number order and the cards name)")
+
+> the number is drawn over the left of the name cell (10px in) and the name's text starts at 38px;
+
+
+### s2, the `--founder-marker` row (replaced 2026-12-10 by the owner's words "what is the space between the number and the name (general in the app, the number order and the cards name)")
+
+> a single-digit head number in tabular figures (18.3px) plus the head's 8px gap, so the number stands exactly 8px before the name;

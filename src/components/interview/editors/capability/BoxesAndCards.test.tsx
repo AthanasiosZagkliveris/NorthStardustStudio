@@ -531,7 +531,9 @@ describe("the round of small controls: the x, the Back button, the lift, the rin
     it("gives titles and captions their own inks, softer than the theme's extremes", () => {
         expect(colours).toMatch(/:root {[^}]*--title-ink: #303339;/);
         expect(colours).toMatch(/:root\[data-theme="dark"\] \{[^}]*--title-ink: #c8cbce;[^}]*--floating-caption-ink: #c8cbce;/);
-        expect(stylesheet("colors.css")).toMatch(/\.section-tile-title\.section-tile-title,[^{]*\{[^}]*color: var\(--title-ink\);/);
+        // (In a part drawn in a hue of its own the titles take its deep ink, --card-ink; elsewhere the titles' ink (Interface 13 s6, "Every colour from its root chapter card").)
+        expect(stylesheet("colors.css")).toMatch(/\.section-tile-title\.section-tile-title,[^{]*\{[^}]*color: var\(--card-ink, var\(--title-ink\)\);/);
+        expect(stylesheet("colors.css")).toMatch(/--card-ink: hsl\(var\(--strategy-theme-hue\) var\(--theme-text-ink-deep\)\);/);
     });
 
     it("draws a Workspace card's Deposit currency as plain text where the Price row's letters are (the currency picker's inner left padding)", () => {

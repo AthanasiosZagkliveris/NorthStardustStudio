@@ -275,9 +275,11 @@ label:has(> .brand-tick-box) .business-foundation-tick-label :is(span, strong, e
     gap: var(--gap-8);
 }
 
-/* The Legal Entity cards (floating or in their dialog) have the label colour of the Legal Entity section's own frames. */
+/* THE LEGAL ENTITY CARDS' LABELS IN THEIR CARD'S OWN HUE (Interface 13 s6, "A label in the card's hue"; owner, 2026-12-10, a founder's card, a PSC register and a
+   Trade mark on the Identity System's purple: "Is it cards colour tint?", "Same here", "and here"): the hue the card is drawn in (--strategy-theme-hue), the Legal
+   Entity's own work hue (--legal-label-hue, CardShell) only where no hue is given. They took the Legal Entity's teal wherever they stood. Walk row "label-card-hue". */
 .legal-entity-card {
-    --label-color: hsl(var(--legal-label-hue, 172) var(--theme-text-ink));
+    --label-color: hsl(var(--strategy-theme-hue, var(--legal-label-hue, 172)) var(--theme-text-ink));
 }
 
 /* A CARD FLOATING OVER ANOTHER (a legal expense opened from a founder's responsibility, or from the Inventory) is alone: the arrows and the rail of the card under it are not drawn while it is covered. */
