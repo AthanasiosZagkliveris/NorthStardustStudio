@@ -958,14 +958,4 @@
     }
 
     }
-
-    @media (max-width: 600px) and (orientation: portrait) {
-
-         {
-
-        grid-row: 1;
-
-    }
-
-    }
 }

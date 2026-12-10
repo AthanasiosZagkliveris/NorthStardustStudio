@@ -58,6 +58,8 @@ jobs:
         run: npm run lint:rows
       - name: Boundaries
         run: npm run lint:boundaries
+      - name: Unused exports
+        run: npm run lint:exports
       - name: CSS lint
         run: npm run lint:css
       - name: Documents

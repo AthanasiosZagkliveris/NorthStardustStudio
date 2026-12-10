@@ -1251,14 +1251,6 @@
 
     }
 
-    /* (The label's last word on the line's baseline, its "i" on the line's middle.) */
-
-         {
-
-        vertical-align:baseline;
-
-    }
-
     }
 
     @media (max-width: 600px) and (orientation: portrait) {
