@@ -54,6 +54,8 @@ jobs:
         run: npm run lint:cards
       - name: Cell-width lint
         run: npm run lint:cells
+      - name: Rule rows own a document and a part
+        run: npm run lint:rows
       - name: Boundaries
         run: npm run lint:boundaries
       - name: CSS lint
@@ -68,6 +70,8 @@ jobs:
   # THE LAYOUT CHECK needs a browser, so it is its own job: on pull requests to main and when started by hand, alone on its machine (it starts the dev server itself).
   # In four parts side by side (Research 20, step 2, 2026-12-03): the probe's desktop pages, and the rule table's walk on the phone, held sideways and on the
   # laptop (tools/scripts/layout-check/rules.mjs). Each part fails on its own findings; the others still run.
+  # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; AI 9 s18, "The rule table";
+  # owner, 2026-12-10); the nightly run (nightly.yml) walks every row at every size. Started by hand, the whole check runs.
   layout:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -79,6 +83,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # (The pull request's merge commit and main under it: its first parent is the base, so HEAD^1...HEAD is the pull request's change.)
+          fetch-depth: 2
 
       - uses: actions/setup-node@v7
         with:
@@ -93,3 +100,5 @@ jobs:
         run: npm run check:layout
         env:
           CHECK_PART: ${{ matrix.part }}
+          CHECK_CHANGED: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          CHECK_BASE: HEAD^1
