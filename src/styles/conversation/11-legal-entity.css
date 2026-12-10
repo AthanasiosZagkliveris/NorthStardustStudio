@@ -1545,11 +1545,12 @@
 
 }
 
-/* A TEXT UNDER ITS CHOICES (the Mission's, the Vision's, the Values', the Ambassador's texts; Questions 9 and 11): the column stands its parts a label gap apart (6px),
-   but the text is a field of its own under the choices' last band -- a field gap (12px) under it, the band rule's 12px inside the band (owner, 2026-11-10). */
+/* A TEXT UNDER ITS CHOICES (the Mission's, the Vision's, the Values', the Ambassador's texts; Questions 9 and 11): the text is a field of its own under the choices'
+   last band -- the column's own field gap (12px, `.column-tile-content`) under it, the band rule's 12px inside the band (owner, 2026-11-10). It stood 6px more
+   (18px) while it still made up a 6px column gap that the column no longer has (owner, 2026-12-10, the Values' list under its ticks). */
 .column-tile-content.legal-entity-field > .business-segment-grid-single + *{
 
-    margin-top:calc(var(--space-field) - 6px);
+    margin-top:0;
 
 }
 
