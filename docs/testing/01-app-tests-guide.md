@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,392 tests in 218 files (2,390 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,393 tests in 219 files (2,391 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -1336,7 +1336,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (9 files, 189 tests): tiles, dialogs, floating cards and the Inventory
+### src/components/interview/tiles/ (10 files, 190 tests): tiles, dialogs, floating cards and the Inventory
 
 #### AllLinks.test.tsx (3)
 
@@ -1372,6 +1372,11 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - is the fee row's rate and its fixed fee on each order; a fixed fee in another currency is shown in it, left out, and said so
 - **the Inventory's smart options (owner, 2026-11-14 20:08)** (1)
   - offers a journey stage only where, with the Offering chosen, a card is used at it; a ticked one stays
+
+#### CardTile.test.tsx (1): the side of a dialog's tile
+
+- **pageTileSide** (1)
+  - measures the first master tile shown, not a hidden Segment's (owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions)
 
 #### FloatingCards.test.tsx (42)
 

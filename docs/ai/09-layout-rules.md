@@ -462,7 +462,7 @@ The owner asked on 2026-12-01 (19:08 UTC+2): "create a table or document that wo
 - **Chapter card**: two chapters side by side in a landscape window 900px wide and 640px tall or more, one a row otherwise (the tiers); as wide as two master tiles, the 12px between them and its padding; a phone's chapter has no frame and no heading. Its title is in capitals.
 - **Master tile**: always square; the smaller of the height limit (two rows between the title and the footer) and the width limit (two chapters of two tiles); at most 260px where the chapters stack; two to a chapter's row.
 - **Dialog**: measured as wide as the chapter it opens over on an upright tablet and 640px from 1024 up; on a phone the whole screen under the header.
-- **Dialog tile**: three to a row, two on an upright phone and on a tablet held sideways (owner, 2026-12-09 18:18 UTC+2; the Inventory's page-wide grid and the Strategic Period's Themes keep theirs; check `dialog-tiles-two-sideways`); square.
+- **Dialog tile**: three to a row, two on an upright phone and on a tablet held sideways (owner, 2026-12-09 18:18 UTC+2; the Inventory's page-wide grid and the Strategic Period's Themes keep theirs; check `dialog-tiles-two-sideways`); square. Every dialog takes the tile size of the page's first master tile shown, never a hidden Segment's (owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions on a laptop: "why only 2, why the Bespoke commision has larger tiles?"; `pageTileSide`, check `dialog-tiles-three-laptop`).
 
 | Window | Chapter card | Chapters a row | Master tile | Master tiles a row | Dialog | Dialog tile | Dialog tiles a row |
 |---|---|---|---|---|---|---|---|
