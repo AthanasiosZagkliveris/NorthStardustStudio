@@ -732,7 +732,9 @@
                 : [];
             // THE HUG EXCEPTION: a side-label picker marked to hug (data-size
             // "hug") is as wide as its widest option and its padding and border.
-            const hugs = holder.matches(".option-picker[data-size=\"hug\"]") && (() => {
+            // (And a hugging picker alone in its row (data-size "full") held at its widest option, as a founder's Frequency in its pair: owner, 2026-12-10,
+            // "Mont..." at a monitor's 18px.)
+            const hugs = holder.matches(".option-picker[data-size=\"hug\"], .option-picker[data-size=\"full\"]") && (() => {
                 const style = getComputedStyle(control);
                 const chrome = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
                 const widest = Math.max(0, ...[...control.querySelectorAll(".option-picker-sizer, .option-picker-value")].map(span => { const range = document.createRange(); range.selectNodeContents(span); return range.getBoundingClientRect().width; }));
