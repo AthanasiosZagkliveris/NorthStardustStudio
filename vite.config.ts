@@ -42,7 +42,10 @@ export default defineConfig(async () => ({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff,woff2,json}"],
+        // (The fonts as woff2 only: each font file also comes as an older .woff copy, named in the stylesheet after the woff2 as a fallback, which only a
+        // browser with no woff2 would fetch -- none that runs a service worker. Kept out of the files kept for offline use: 544 KB less to download
+        // at install, nothing drawn changes; Research 12, s4.)
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2,json}"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
