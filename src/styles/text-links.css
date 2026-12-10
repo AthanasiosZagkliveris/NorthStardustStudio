@@ -38,6 +38,13 @@
     transition: text-indent 0s;
 }
 
+/* (A LINK IN A LINE OF TEXT IS THE LINE'S SIZE (owner, 2026-12-10: Terms and Privacy 14px beside "(c) 2026 North Stardust" at 12px on a phone; AI 9 s6,
+   "A link in a line of text"): a link standing in a paragraph's words takes the paragraph's size -- a caption's note, its Install, Terms and Privacy, a muted
+   note's link -- through the links' own hook, never a rule of the place's. A link on its own keeps the body size. Rule table `link-in-line-size`.) */
+p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-text-button, .legal-entity-name-link, .business-capability-link, .business-capability-child-name, .business-capability-responsibility-link):is(button, a, span) {
+    --link-size: 1em;
+}
+
 :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-text-button, .legal-entity-name-link, .business-capability-link, .business-capability-child-name, .business-capability-responsibility-link):is(button, a, span):is(:hover, :focus-visible):not(:disabled) {
     text-shadow: var(--hover-bold) !important;
     text-decoration: underline !important;
