@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,393 tests in 219 files (2,391 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,397 tests in 220 files (2,395 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -47,7 +47,7 @@ More than four tests in five check either the screens (1,003) or the business ru
 | Business rules | 905 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
 | Saved data and examples | 158 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
-| Design system and docs | 120 | 20 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
+| Design system and docs | 124 | 21 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
 | Content files | 63 | 1 | `src/framework/parser/` | the Systems' Markdown links resolve and their three files agree |
 
 ### What each group checks
@@ -3549,9 +3549,9 @@ Each test draws one page of an example organisation and compares it with the sav
 
 ## Design system and docs: every test
 
-18 files, 118 tests. They hold the docs to the code (every name and number a doc gives must exist in the code), the design library to its own rules, the stylesheets to their tokens and contrast, and the house rules on the app's text.
+19 files, 122 tests. They hold the docs to the code (every name and number a doc gives must exist in the code), the design library to its own rules, the stylesheets to their tokens and contrast, and the house rules on the app's text.
 
-### src/docs/ (4 files, 17 tests): the docs agree with the code
+### src/docs/ (5 files, 21 tests): the docs agree with the code
 
 #### documentAssets.test.ts (2)
 
@@ -3579,6 +3579,14 @@ Each test draws one page of an example organisation and compares it with the sav
   - find the token rows of a table and a number that differs
   - hold in the rulebook: every plain number in a token row is what the code gives
   - compare a good number of rows
+
+#### interfaceInStep.test.ts (4)
+
+- **the Interface docs are in step with the code** (4)
+  - every name they quote is in the code
+  - Interface 8 s1: every name pattern becomes a "Click to ..." sentence
+  - Interface 8 s4: each tooltip is said as the doc says, and its words are in the code
+  - Interface 8 s5: the Ctrl keys of the table are the keys the code answers to
 
 #### testsGuide.test.ts (2)
 
