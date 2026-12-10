@@ -1562,6 +1562,16 @@
 
     }
 
+    /* (A figure cell keeps its width step: the column (the shared grid's unit, 144 to 148px) less 12px on each side left 124px, so the Per order (£) cell,
+       the Code step, stood 4px narrower than the page's other money cells (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should
+       have the same size"; Library 2 VAR019). It stands 12px in from its column's left, as every cell, with no padding after it. Walk row
+       "settings-money-one-size".) */
+        .settings-page .settings-fee-table td.settings-number-column {
+
+        padding-right: 0;
+
+    }
+
     }
 }
 
