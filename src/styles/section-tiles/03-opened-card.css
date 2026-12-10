@@ -202,7 +202,7 @@
     line-height: inherit;
     font-weight: 400;
 
-    color: var(--title-ink);
+    color: var(--card-ink, var(--title-ink));
 
 }
 

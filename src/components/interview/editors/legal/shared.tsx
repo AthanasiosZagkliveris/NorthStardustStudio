@@ -30,6 +30,20 @@ export function shownOther(value: string): string {
     return value === LEGAL_FORM_OTHER ? OTHER_OPTION : value;
 }
 
+/**
+ * A LEGAL FORM'S SHORT WORDS, shown in its box where the full name does not fit the column (OptionPicker's shortOption; AI 9 s4, "Column", "A chosen option
+ * shows whole"; owner, 2026-12-10): the abbreviation in its brackets ("Private Company Limited by Shares (Ltd)" is "Ltd"), else the name before a bracketed
+ * note ("Avoin yhtiö (general partnership)" is "Avoin yhtiö"). The list and the tooltip keep the full name.
+ */
+export function legalFormShort(option: string): string {
+    const match = /^(.*?)\s*\(([^()]+)\)$/.exec(option.trim());
+    if (!match) {
+        return option;
+    }
+    const abbreviation = !match[2].split(/\s+/).some(word => /^[a-zà-ÿ]{4,}$/.test(word));
+    return abbreviation ? match[2] : match[1];
+}
+
 export function savedOther(value: string): string {
     return value === OTHER_OPTION ? LEGAL_FORM_OTHER : value;
 }

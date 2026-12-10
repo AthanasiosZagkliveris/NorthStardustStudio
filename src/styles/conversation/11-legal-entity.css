@@ -1430,12 +1430,20 @@
 }
 
 
-/* A founder's card in a ONE-OWNER FORM (design Questions 2, 8.5): the Name and the optional Capital on the card's two columns, the capital over the same column as a skill's kind (the Skills' type dropdown: 14em wide on every row). */
+/* THE WIDTH OF A SKILL'S KIND: the longest kind, "Professional / Technical Expertise", with the drop-down's padding and chevron (measured 295px at the 16px
+   body, 327px at 18px: 18.5 body sizes hold it in every screen group), so a chosen kind shows whole (AI 9 s4, "Column", "A chosen option shows whole"). */
+.founders-profile, .founders-profile-sole-row {
+
+    --founder-kind-width: calc(18.5 * var(--font-body));
+
+}
+
+/* A founder's card in a ONE-OWNER FORM (design Questions 2, 8.5): the Name and the optional Capital on the card's two columns, the capital over the same column as a skill's kind (--founder-kind-width). */
 .founders-profile-sole-row {
 
     display: grid;
 
-    grid-template-columns: minmax(0, 1fr) 14em;
+    grid-template-columns: minmax(0, 1fr) var(--founder-kind-width);
 
     gap: var(--space-field) var(--space-cell);
 

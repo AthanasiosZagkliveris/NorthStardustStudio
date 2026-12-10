@@ -171,6 +171,8 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 
 ## 6. Text: one sentence, one ink
 
+**Every colour from its root chapter card** (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in the cards and tiles should have a card's colour tint"; "All the colours should be related to their root chapter card!"). This rule governs every row of this guide inside a coloured part. Wherever a part is drawn in a hue of its own (`--strategy-theme-hue`, given on the part), everything in it draws in that hue: its dialogs, tiles and floating cards; its titles (dialog, column, card, section, tile), a card's written name and number, its Back arrow, rails and "i"; its labels, values, tile lines and links. Three things keep their own colours: the field boxes and the words typed or picked in them stay neutral (owner, 2026-12-10, "Neutral", s8); the meaning colours stay (a missing field's or a remove x's red, a met total's green, a Channel's green mark on the lines it made); and a completed card keeps its state's ink (s3). It is built once, in `src/styles/colors.css` ("A coloured card's words in its own hue"): inside a coloured part the neutral inks are named again in the hue. The strong, body, default, secondary, muted, subtle and title inks become the hue's deep ink `--theme-text-ink-deep` (`--card-ink`), which holds 4.5:1 on a title band's 24% tint as on the card; a link on a band takes it too. A label and a link elsewhere take the hue's text ink `--theme-text-ink`, so a label never looks like the words around it (walk row `label-owner`), in sepia on a band too. A part with no hue keeps the neutral inks. The walk checks every word and mark of every layer (`card-hue`, phone and laptop) and their contrast (`text-contrast`) in the three modes. The founder's, PSC register's and Trade mark's labels had taken the Legal Entity's teal wherever they stood; they now take their card's hue.
+
 **One sentence, one ink** (owner, 2026-12-09, the Aesthetics dialog: mixed inks inside one label): every word of a label, an option or a title is drawn in ONE ink. The last word held to its "i" (`.info-note-glue`) and a bold or slanted word take their sentence's ink. The "i", a link and the muted line under an option are separate parts and keep their own. The rule's owner is AI 9 s2, "One sentence, one ink" (next to "Text holds its contrast where it is drawn"); the walk checks it (`one-ink-per-label`, `one-ink-per-label-page`).
 
 **Text holds its contrast where it is drawn** (AI 9 s2, round 3): 4.5:1 on the ground the words are drawn on, the tints composed (3:1 for large words). On a title band a card's number takes the strong ink, a link `--text-primary-ink`, an "i" or a label in the card's hue `--theme-text-ink-deep`; in sepia muted words and neutral labels on a band take `--text-secondary`.
@@ -181,7 +183,7 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 |---|---|---|---|---|---|---|
 | Body text | Prose: help texts, descriptions, the Handbook | `--text-body` | #242424 | #e3e5e8 | #3b2f25 | 13.60 / 10.08 / 9.30 on bg-hover (needs 4.5) |
 | Default text | What the user types and chooses: a field's value, an option's words, a dropdown's options, a record | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
-| Titles and captions | The page title, column titles, section headings, tile, box and dialog titles, the header's name (AI 9 s8, "Titles and captions") | `--title-ink` | #303339 | #c8cbce | #3b2f25 | 12.66 / 11.32 / 10.98 on bg-page (needs 4.5) |
+| Titles and captions | The page title and the header's name; on a part with no hue, column titles, section headings, tile, box and dialog titles (AI 9 s8, "Titles and captions"). In a coloured part they take its deep ink ("Every colour from its root chapter card", above) | `--title-ink` | #303339 | #c8cbce | #3b2f25 | 12.66 / 11.32 / 10.98 on bg-page (needs 4.5) |
 | Strong text | The active rail name, a card's number on its title band, totals | `--text-strong` | #1d2431 | #d9dbdd | #3b2f25 | 15.57 / 13.29 / 10.98 on bg-page (needs 4.5) |
 | Secondary text | An "i" panel's text, a muted label on a sepia band | `--text-secondary` | #3f4249 | #c8cbce | #5c5448 | 10.06 / 11.32 / 6.31 on bg-page (needs 4.5) |
 | A label, neutral | The label of a field on a card with no hue (`--label-color`) | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
@@ -273,23 +275,23 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
 | `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 1 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
-| `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 60 | 6, 7, 8 |
+| `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 61 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
 | `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 20 | 6, 7, 8 |
 | `--text-good` | Text | #067e39 | #76c788 | #2a633a | 1 | 6 |
 | `--text-met-ink` | Text | #025122 | #a6daaf | #144f27 | 1 | 6 |
-| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 44 | 3, 4, 6, 8 |
+| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 45 | 3, 4, 6, 8 |
 | `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
 | `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
 | `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 35 | 2, 4, 5, 6, 7 |
 | `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
 | `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 2 |  |
-| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 15 | 6 |
+| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 16 | 6 |
 | `--text-short-ink` | Text | #732406 | #f6bc9d | #75201a | 1 | 6 |
 | `--text-soft` | Text | #303339 | #d9dbdd | #494135 | 3 |  |
 | `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 15 | 5, 6 |
-| `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 29 | 5, 6 |
+| `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 30 | 5, 6 |
 | `--text-totals-ok` | Text | #0f662f | #76c788 | #2a633a | 1 |  |
 | `--text-warn` | Text | #732406 | #f6bc9d | #6a2f05 | 3 | 6 |
 | `--bg-add` | Backgrounds | #25984d | #25984d | #578f63 | 1 | 7 |
@@ -397,8 +399,8 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--capability-list-ink-base` | A capability or system row's text, in every list of them | #000000 | #ffffff | #000000 | 1 |  |
 | `--title-ink` | Titles and captions that tire the eye least | #303339 | #c8cbce | #3b2f25 | 9 | 1, 6 |
 | `--theme-text-bar-ink` | Card-tint family | hue 90% 20% | hue 45% 87% | hue 45% 21% | 1 |  |
-| `--theme-text-ink` | Card-tint family | hue 28% 34% | hue 28% 77.9% | hue 24% 31% | 15 | 6 |
-| `--theme-text-ink-deep` | Card-tint family | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 2 | 6, 7 |
+| `--theme-text-ink` | Card-tint family | hue 28% 34% | hue 28% 77.9% | hue 24% 31% | 16 | 6 |
+| `--theme-text-ink-deep` | Card-tint family | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 3 | 6, 7 |
 | `--theme-bg-bar` | Card-tint family | hue 62% 84% | hue 28% 23.8% | hue 62% 84% | 2 | 2 |
 | `--theme-bg-bar-hover` | Card-tint family | hue 62% 76% | hue 28% 28.2% | hue 62% 76% | 1 |  |
 | `--theme-bg-bar-open` | Card-tint family | hue 62% 20% | hue 62% 20% | hue 40% 24% | 1 |  |
@@ -576,25 +578,25 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/conversation/02-dynamic-tables.css:1158` | #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00 | `background:linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);` |
 | `src/styles/conversation/02-dynamic-tables.css:1166` | #fff | `border:2px solid #fff;` |
 | `src/styles/conversation/02-dynamic-tables.css:1168` | #0006, #0006 | `box-shadow:0 0 0 1px #0006, inset 0 0 0 1px #0006;` |
-| `src/styles/global.css:363` | #ffffff | `--floating-caption-ink: #ffffff;` |
-| `src/styles/global.css:375` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
-| `src/styles/global.css:376` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
-| `src/styles/global.css:379` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
-| `src/styles/global.css:380` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:385` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
-| `src/styles/global.css:476` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
-| `src/styles/global.css:477` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
-| `src/styles/global.css:478` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
-| `src/styles/global.css:479` | rgba(0, 0, 0, 0.45) | `--cell-shade: rgba(0, 0, 0, 0.45);` |
-| `src/styles/global.css:486` | rgba(255, 252, 244, 0.8) | `--box-light: rgba(255, 252, 244, 0.8);` |
-| `src/styles/global.css:487` | rgba(60, 40, 20, 0.2) | `--box-shade: rgba(60, 40, 20, 0.2);` |
-| `src/styles/global.css:488` | rgba(255, 252, 244, 0.55) | `--cell-light: rgba(255, 252, 244, 0.55);` |
-| `src/styles/global.css:489` | rgba(60, 40, 20, 0.14) | `--cell-shade: rgba(60, 40, 20, 0.14);` |
-| `src/styles/global.css:500` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
-| `src/styles/global.css:501` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
-| `src/styles/global.css:502` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
-| `src/styles/global.css:503` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:504` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/global.css:371` | #ffffff | `--floating-caption-ink: #ffffff;` |
+| `src/styles/global.css:383` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
+| `src/styles/global.css:384` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
+| `src/styles/global.css:387` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
+| `src/styles/global.css:388` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
+| `src/styles/global.css:393` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/global.css:484` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
+| `src/styles/global.css:485` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
+| `src/styles/global.css:486` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
+| `src/styles/global.css:487` | rgba(0, 0, 0, 0.45) | `--cell-shade: rgba(0, 0, 0, 0.45);` |
+| `src/styles/global.css:494` | rgba(255, 252, 244, 0.8) | `--box-light: rgba(255, 252, 244, 0.8);` |
+| `src/styles/global.css:495` | rgba(60, 40, 20, 0.2) | `--box-shade: rgba(60, 40, 20, 0.2);` |
+| `src/styles/global.css:496` | rgba(255, 252, 244, 0.55) | `--cell-light: rgba(255, 252, 244, 0.55);` |
+| `src/styles/global.css:497` | rgba(60, 40, 20, 0.14) | `--cell-shade: rgba(60, 40, 20, 0.14);` |
+| `src/styles/global.css:508` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
+| `src/styles/global.css:509` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
+| `src/styles/global.css:510` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
+| `src/styles/global.css:511` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
+| `src/styles/global.css:512` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:768` | #ffffff | `color: #ffffff;` |
@@ -650,7 +652,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `channel-resource-table.css` | `--bg-panel`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-edge` |
 | `chip.css` | `--text-subtle` |
 | `choice-card.css` | `--bg-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-primary`, `--line-primary-a22`, `--line-primary-soft`, `--shadow-ink-12`, `--shadow-ink-16`, `--text-default`, `--text-primary` |
-| `colors.css` | `--text-body`, `--text-strong`, `--theme-mark-ink`, `--title-ink` |
+| `colors.css` | `--text-body`, `--text-default`, `--text-muted`, `--text-secondary`, `--text-strong`, `--text-subtle`, `--theme-mark-ink`, `--theme-text-ink`, `--theme-text-ink-deep`, `--title-ink` |
 | `conversation/01-interview.css` | `--bg-page`, `--bg-panel`, `--bg-primary`, `--bg-primary-hover`, `--bg-surface`, `--bg-track`, `--capability-ink-base`, `--capability-title-base`, `--line-primary`, `--line-rule`, `--text-default`, `--text-primary`, `--text-soft`, `--text-strong`, `--text-subtle` |
 | `conversation/02-dynamic-tables.css` | `--bg-met-tint`, `--bg-over`, `--bg-primary`, `--bg-primary-a35`, `--bg-primary-selected`, `--bg-primary-selected-hover`, `--bg-primary-tint-hover`, `--bg-surface`, `--bg-table-head`, `--line-grid`, `--line-primary`, `--line-quiet`, `--line-totals`, `--text-danger`, `--text-default`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle`, `--text-totals-ok` |
 | `conversation/03-profiles-and-export.css` | `--bg-danger-tint-alt`, `--bg-hover`, `--bg-primary`, `--bg-primary-tint-hover`, `--bg-surface`, `--bg-table-head`, `--line-danger`, `--line-grid`, `--line-picker`, `--line-primary`, `--line-primary-soft`, `--line-rule`, `--line-warning-units`, `--shadow-ink-08`, `--text-danger`, `--text-default`, `--text-secondary`, `--text-subtle` |
@@ -719,5 +721,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `undo-toast.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-primary` |
 | `workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**148 colour tokens** are drawn by 87 stylesheets. The most shared: `--text-default` (56), `--text-muted` (41), `--line-primary` (40), `--bg-surface` (38), `--text-primary` (32), `--line-rule` (31), `--theme-ground-paper` (30), `--text-subtle` (26).
+**148 colour tokens** are drawn by 87 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--text-primary` (32), `--line-rule` (31), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->
