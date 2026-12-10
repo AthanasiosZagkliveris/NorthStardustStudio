@@ -291,48 +291,44 @@
 }
 
 
-/* (A HEADER TOO LONG FOR ITS ROW, now that every name is the title's size: the parts before the one shown now give way, each cut by its own ellipsis (a link longer
-   than its place slides under the pointer, to be read whole: text-links.css), so every one stays in view and can be clicked; the part shown now keeps its whole name
-   while there is room for it. The trail no longer slides to the left, which hid the earlier parts behind one ellipsis.) */
-.dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-trail {
+/* (A HEADER TOO LONG FOR ITS ROW goes on to a second row, every name whole (owner, 2026-12-10: "there should be enough space to display that word fully";
+   AI 9, "The dialog header"): the root's name and each slash-and-name part (.dialog-heading-part) are whole pieces, and the header moves to the next row
+   between them, never after a slash. Nothing is cut by an ellipsis, so no part slides under the pointer; the parts before the one shown now still take the
+   links' reaction, and the link colour (text-links.css). It stood cut ("/ IGITAL INFRASTRUCTURE"), the root's name squeezed to nothing. Walk row
+   "dialog-header-names-whole".) */
+.dialog-heading.business-foundation-label-info:has(> .dialog-heading-line .dialog-heading-crumb) {
 
-    display: flex;
-    direction: ltr;
-    overflow: visible;
-    text-overflow: clip;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0;
 
 }
 
-.dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-trail-text {
+/* (The line, the trail and its text step aside, so the names and the "i" after them are one row of pieces: the "i" follows the last name, one gap after it.) */
+.dialog-heading.business-foundation-label-info > .dialog-heading-line:has(.dialog-heading-crumb),
+.dialog-heading-line:has(.dialog-heading-crumb) :is(.dialog-heading-trail, .dialog-heading-trail-text) {
 
-    display: flex;
-    align-items: baseline;
-    min-width: 0;
+    display: contents;
+
+}
+
+.dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-part {
+
+    display: inline-flex;
+    /* (Centred, so the "i" in the last part stands on its name's centre line.) */
+    align-items: center;
+    flex: none;
+    max-width: 100%;
+    white-space: nowrap;
 
 }
 
 .dialog-heading-line > .dialog-heading-title.dialog-heading-crumb,
-.dialog-heading-trail-text > .dialog-heading-crumb {
+.dialog-heading-part > :is(.dialog-heading-crumb, .dialog-heading-current) {
 
-    flex: 0 1 auto;
-    min-width: 0;
-
-}
-
-/* (The root's name gives way first, before the trail that holds the part shown now: shrinking side by side, the trail gave way too and the part shown now ran
-   over the "i" (the layout check, "an i one gap after its words", once the titles took capitals, 2026-12-09).) */
-.dialog-heading-line > .dialog-heading-title.dialog-heading-crumb {
-
-    flex-shrink: 1000;
-
-}
-
-.dialog-heading-trail-text > .dialog-heading-current {
-
-    flex: 0 0 auto;
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: none;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
 
 }

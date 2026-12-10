@@ -2046,4 +2046,22 @@
 
 }
 
+/* ONE BOX TITLE BAND (owner, 2026-12-10: "Are they (subsection) the same (colour, style, text, size, alignment)?", FINDING & CHOOSING beside a Profile's
+   PSYCHOGRAPHICS): a box's title band with its "i" (a Profile's Psychographics, Goals & Desires) is the sub-title's band -- 12px over its words, 12px
+   under them, the words centred -- where it stood as a field label over a control, 18px over and 11px under its words in a 50px band. Same tint, bar,
+   size, weight, tracking and capitals as before. Walk row "box-subtitle-is-box-title". */
+.business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child) {
+
+    padding-block: var(--space-cell);
+
+}
+
+.business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child {
+
+    min-height: 0;
+
+    padding-bottom: 0;
+
+}
+
 }

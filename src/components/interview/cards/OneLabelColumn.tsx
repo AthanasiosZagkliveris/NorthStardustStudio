@@ -6,9 +6,10 @@ import { useLayoutEffect, useRef } from "react";
  * column, as a numeric table's label column is its widest label (FinancialParts), so every cell beside one of them starts at one x. It sets
  * `--card-own-label-col` on the card (`.business-foundation-card`); the card's stylesheet gives that width to those labels. It draws nothing.
  *
- * `labels`: the labels that share the column, a selector inside the card.
+ * `labels`: the labels that share the column, a selector inside the card. `variable`: the custom property it sets, `--card-own-label-col` unless named (a
+ * table's column heads, such as a Relationship Type's Journey Stage and Goals, each set their own column's width; AI 9 s11, "The Customer Relationship table").
  */
-export default function OneLabelColumn({ labels }: { labels: string }) {
+export default function OneLabelColumn({ labels, variable = "--card-own-label-col" }: { labels: string; variable?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
     useLayoutEffect(() => {
         const card = ref.current?.closest<HTMLElement>(".business-foundation-card");
@@ -24,11 +25,30 @@ export default function OneLabelColumn({ labels }: { labels: string }) {
                 }
                 const range = document.createRange();
                 range.selectNodeContents(label);
-                widest = Math.max(widest, range.getBoundingClientRect().width);
+                // (And its parts' own boxes: an "i" on a touch screen is a wider press area than its letter -- "Months to Normal i" 175px, its words' range 166px, on a
+                // tablet held sideways, 2026-12-10.)
+                const left = label.getBoundingClientRect().left;
+                const parts = Array.from(label.querySelectorAll<HTMLElement>("*")).filter(part => part.getClientRects().length > 0).map(part => part.getBoundingClientRect().right - left);
+                widest = Math.max(widest, range.getBoundingClientRect().width, ...parts);
             }
             const next = widest > 0 ? Math.ceil(widest) + "px" : "";
-            if (card.style.getPropertyValue("--card-own-label-col") !== next) {
-                card.style.setProperty("--card-own-label-col", next);
+            if (card.style.getPropertyValue(variable) !== next) {
+                card.style.setProperty(variable, next);
+            }
+            // (A LIST TOO WIDE TO STAND BESIDE THE COLUMN STANDS UNDER ITS LABEL (owner, 2026-12-10: "The labels should fit in a single row", with a picker's
+            // words never cut, AI 9 s4 "Labels on one row"; s11, "A label over its control or beside it": over for a wide control): where the column leaves a
+            // list too little room for what it shows -- a loan's Status, "Requested / Applied", beside "Interest Rate (% a year)" -- that row takes its label
+            // above, the list from the card's label edge. Read with the row beside its label.)
+            for (const label of card.querySelectorAll<HTMLElement>(labels)) {
+                const field = label.parentElement;
+                const value = field?.querySelector<HTMLElement>(":scope > * .option-picker-value, :scope > .option-picker .option-picker-value");
+                if (!field || !value) {
+                    continue;
+                }
+                field.removeAttribute("data-label-over");
+                if (value.scrollWidth > value.clientWidth + 1) {
+                    field.setAttribute("data-label-over", "");
+                }
             }
         };
         measure();
@@ -36,10 +56,12 @@ export default function OneLabelColumn({ labels }: { labels: string }) {
         const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
         watch?.observe(card);
         card.querySelectorAll(labels).forEach(label => watch?.observe(label));
+        // (And a list's shown words, whose room the column sets: a list that takes its size after the card is drawn is read again.)
+        card.querySelectorAll(".option-picker-value").forEach(value => watch?.observe(value));
         return () => {
             watch?.disconnect();
-            card.style.removeProperty("--card-own-label-col");
+            card.style.removeProperty(variable);
         };
-    }, [labels]);
+    }, [labels, variable]);
     return <span ref={ref} hidden />;
 }
