@@ -10,8 +10,9 @@ export interface NumberLimit {
     max: number;
     /** Digits after the point; 0 for a whole number. Default 2, never more (owner, 2026-12-08: "A decimal should appear only 2 digits"). */
     decimals?: number;
-    /** A count of years or months, its unit standing beside the box: with up to 3 whole characters it is the square box (Library 2, TXT.SQR.001.005). */
-    unit?: "years" | "months";
+    /** A count of years or months, or a size in pixels, its unit standing beside the box: with up to 3 whole characters it is the square box (Library 2,
+     *  TXT.SQR.001.005; AI 9 s4, Heights, "Square": "the Text Hierarchy's px boxes"). */
+    unit?: "years" | "months" | "px";
     // No box takes a minus sign.
 }
 
@@ -106,7 +107,8 @@ export const NUMBER_LIMITS = {
     years: { max: 100, decimals: 0, unit: "years" },
     weeks: { max: 520, decimals: 1 },
     quantity: { max: 1_000_000, decimals: 2 },
-    pixels: { max: 120, decimals: 0 }
+    /** A text size in the Text Hierarchy: whole pixels, "px" beside the box, in the square box (AI 9 s4, Heights, "Square"). */
+    pixels: { max: 120, decimals: 0, unit: "px" }
 } satisfies Record<string, NumberLimit>;
 
 function fits(text: string, limits: NumberLimit): boolean {
