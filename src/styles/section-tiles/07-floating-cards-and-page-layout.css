@@ -1194,10 +1194,18 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
     }
 
+    /* (THE LABELS ON ONE ROW (owner, 2026-12-10: "on funding cards I want all the labels to fit in a single row"): the label column is the card's widest
+       label and "i", measured (OneLabelColumn, --card-own-label-col), never under the grid's label column.) */
+    .floating-card-body .financial-funding-floating .business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child {
+
+        white-space: nowrap;
+
+    }
+
     .floating-card-body .financial-funding-floating .business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) {
 
         display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        grid-template-columns: max(var(--card-label-col), var(--card-own-label-col, 0px)) minmax(0, 1fr);
         column-gap: var(--side-label-gap);
         align-items: center;
 

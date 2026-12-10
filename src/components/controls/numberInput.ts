@@ -88,6 +88,9 @@ export const NUMBER_LIMITS = {
     /** A Settings amount -- a channel's fee per order, the insurance per employee, the capitalisation limit: up to 9,999,999.99, the Code step, so every money
      *  cell of Settings is one size (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Library 2, VAR019). */
     settingsMoney: { max: 9_999_999, decimals: 2 },
+    /** A floated card's amount -- a Revenue Stream's Price and Delivery Charge, a funding source's Total (or Principal) Amount and Received So Far: up to
+     *  9,999,999.99, the Code step, as Settings' money cells (owner, 2026-12-10: "The price cells needs to get smaller (like the settings)"; Library 2, VAR019). */
+    cardMoney: { max: 9_999_999, decimals: 2 },
     /** A competitor's price for a similar offer, From and To (K15): a price a start-up compares with its own, up to 9,999,999.99, so its cells are the Code step
      *  and the range stands on one row (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large."). */
     competitorPrice: { max: 9_999_999, decimals: 2 },

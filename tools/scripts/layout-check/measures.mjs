@@ -2547,7 +2547,10 @@ function measureFloatedCardGrid() {
     const R = L + 424;
     // (A card with no x -- a Relationship Type's stage table -- runs its content on to its own padding: that edge is a line too.)
     const hasX = [...card.querySelectorAll("button")].some(button => shown(button) && button.getBoundingClientRect().left > box.right - 60 && button.getBoundingClientRect().top < box.top + 70);
-    const STARTS = [0, 30, 172, 264], ENDS = [160, 252, 424, ...(hasX ? [] : [box.right - 13 - L])], STEPS = [44, 80, 128, 160, 220, 300, 420];
+    // (A card whose label column is its widest label -- a Revenue Stream's, a funding source's (owner, 2026-12-10: "The labels should fit in a single row") --
+    // starts its cells 12px after that column.)
+    const own = parseFloat(card.querySelector(".business-foundation-card")?.style.getPropertyValue("--card-own-label-col") || "0");
+    const STARTS = [0, 30, 172, 264, ...(own > 160 ? [own + 12] : [])], ENDS = [160, 252, 424, ...(hasX ? [] : [box.right - 13 - L])], STEPS = [44, 80, 128, 160, 220, 300, 420];
     const near = (value, list) => list.some(v => Math.abs(value - v) <= 1.5);
     const what = node => (node.getAttribute("aria-label") || node.closest("[aria-label]")?.getAttribute("aria-label") || node.className || "").toString().slice(0, 40);
     const controls = [...card.querySelectorAll("input.interview-input:not([type=checkbox], [type=radio], [type=color]), button.option-picker-trigger, .date-cell, .month-picker-trigger, textarea, .numbered-list")]
