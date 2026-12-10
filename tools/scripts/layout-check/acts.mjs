@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureCellWidths } from "./measures.mjs";
+import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1305,7 +1305,7 @@ export async function planMilestoneRows(_page, ctx) {
 
 /** A STRATEGY THEME'S NESTED CARDS (strategy-nested-cards): the walk opens a page's dialogs, not a Theme's card in the Strategic Period, so this place opens the
  *  first Theme card and measures its Goals, Objectives, Metrics and Initiatives. */
-export async function strategyNest(page, ctx) {
+export async function strategyNest(page, ctx, measure = measureStrategyNest) {
     const where = "Strategy System › Strategic Period › a Theme";
     const rule = "a nested Strategy card: its title band from its top edge, 12px under the band, the Theme's edge";
     if (!(await openPage(page, ctx.base, "Strategy System", "Strategy System"))) {
@@ -1340,9 +1340,14 @@ export async function strategyNest(page, ctx) {
         const label = ((await theme.innerText().catch(() => "")) || "").trim().split("\n")[0];
         await theme.evaluate(node => node.click());
         await page.waitForTimeout(800);
-        out.push(...(await page.evaluate(measureStrategyNest)).map(found => ({ page: where + " (" + label + ")", ...found })));
+        out.push(...(await page.evaluate(measure)).map(found => ({ page: where + " (" + label + ")", ...found })));
     }
     return out;
+}
+
+/** ONE GROUND FOR A THEME'S RAIL TAGS (rail-one-ground): the same Theme cards, opened as strategyNest opens them, their tags measured by measureRailOneGround. */
+export async function strategyRailGround(page, ctx) {
+    return strategyNest(page, ctx, measureRailOneGround);
 }
 
 /** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; AI 9 s12, "The
