@@ -141,7 +141,8 @@
    link's blue to 3.99:1 (the Inventory's legend), so a link on a dialog's or a card's title band takes the deeper link ink (6.3:1 there). Walk row
    "text-contrast". */
 :is([data-part~="dialog-title"], [data-part~="card-title"]) {
-    --link-ink: var(--text-primary-ink);
+    /* (In a part drawn in a hue of its own, the hue's deep ink (colors.css, "A coloured card's words in its own hue"), which holds 4.5:1 on the band too.) */
+    --link-ink: var(--card-ink, var(--text-primary-ink));
 }
 
 /* MUTED WORDS ON A TINTED BAND IN SEPIA (owner, 2026-12-09, round 3, "The text colour need a review across all the app"; WCAG 2.2 1.4.3): the sepia muted
@@ -167,5 +168,5 @@
 }
 
 .legal-entity-card .founder-band-tint {
-    --label-color: hsl(var(--legal-label-hue, 172) var(--theme-text-ink-deep));
+    --label-color: hsl(var(--strategy-theme-hue, var(--legal-label-hue, 172)) var(--theme-text-ink-deep));
 }
