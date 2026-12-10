@@ -803,6 +803,80 @@ function measureCardCellHeight() {
     return out;
 }
 
+/** THE TYPE TABLE'S STEPS BY SCREEN GROUP (AI 9 s4, "Text sizes by screen group": the levels "1. Page" to "5. Small" and the groups "Phone", "Tablet",
+ *  "Laptop", "Monitor"): the six text tokens of global.css hold, in the window's screen group, the table's sizes. The group is read as the table defines it
+ *  (a phone up to 600 wide or under 480 high on its side; a touch screen 601 and over, 480 high and over, a tablet; 1800 and over a monitor; else a laptop). */
+function measureTextGroup() {
+    const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+    const tablet = !phone && matchMedia("(pointer: coarse) and (min-width: 601px) and (min-height: 480px)").matches && !matchMedia("(min-width: 1800px)").matches;
+    const monitor = !phone && !tablet && matchMedia("(min-width: 1800px)").matches;
+    const group = phone ? "phone" : tablet ? "tablet" : monitor ? "monitor" : "laptop";
+    const table = {
+        phone: { h1: 20, h2: 18, h3: 18, item: 16, body: 14, small: 12 },
+        tablet: { h1: 26, h2: 22, h3: 20, item: 16, body: 16, small: 12 },
+        laptop: { h1: 30, h2: 26, h3: 22, item: 18, body: 16, small: 14 },
+        monitor: { h1: 34, h2: 28, h3: 24, item: 18, body: 18, small: 14 },
+    }[group];
+    const probe = document.createElement("span");
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    document.body.append(probe);
+    const out = [];
+    for (const [token, want] of Object.entries(table)) {
+        probe.style.fontSize = "var(--font-" + token + ")";
+        const size = parseFloat(getComputedStyle(probe).fontSize);
+        if (Math.abs(size - want) > 0.5) {
+            out.push({ rule: "the text tokens are the type table's sizes for the screen group", detail: group + ": --font-" + token + " is " + size + "px, the table " + want + "px" });
+        }
+    }
+    probe.remove();
+    return out;
+}
+
+/** THE TYPE TABLE'S WEIGHT, CASE AND SPACING (AI 9 s4, "Text sizes by screen group", the columns after the sizes): a page title bold 700 as typed; a chapter
+ *  title semi-bold 600 in capitals 0.05em; a dialog's title bold 700 in capitals 0.05em; a floating card's title bold 700 as typed; a band's and a tile's title
+ *  semi-bold 600 in capitals 0.05em (a phone's tile title 0); a field label regular 400 as typed. */
+function measureTextLook() {
+    const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
+    const shown = node => node.getClientRects().length > 0 && !node.closest("[hidden], [aria-hidden='true']") && getComputedStyle(node).visibility !== "hidden";
+    const own = node => [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
+    const looks = [
+        // (The System's name bold, and the page's name standing alone; the page's name after the System's regular: the type table's "1. Page" row.)
+        ["1. Page", ".interview-header h1 > .interview-header-system", { weight: [700], caps: false, spacing: 0 }],
+        ["1. Page, the page's name", ".interview-header h1 > .interview-header-page-title", { weight: [700], caps: null, spacing: 0, after: [400] }],
+        ["2. Section, chapter", ".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label", { weight: [600], caps: true, spacing: 0.05 }],
+        ["2. Section, dialog", ".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title:not([data-top-back] *)", { weight: [700], caps: true, spacing: 0.05 }],
+        ["3. Item, tile", ".section-tile:not(.card-tile) > .section-tile-title:not(.card-box-add-words)", { weight: [600], caps: true, spacing: phone ? 0 : 0.05 }],
+        ["4. Body, label", ".field-label:not(.business-engagement-section-head *, .section-band *, .section-band-stacked *, [data-top-back] [data-top-title] *, [data-part~='dialog-title'] *, .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child *, th *, [role='columnheader'] *)", { weight: [400], caps: false, spacing: 0 }],
+    ];
+    const out = [];
+    for (const [level, selector, want] of looks) {
+        for (const node of document.querySelectorAll(selector)) {
+            if (!shown(node) || !own(node)) continue;
+            const style = getComputedStyle(node);
+            const weight = Number(style.fontWeight);
+            const caps = style.textTransform === "uppercase";
+            const size = parseFloat(style.fontSize);
+            const spacing = style.letterSpacing === "normal" ? 0 : Math.round(parseFloat(style.letterSpacing) / size * 100) / 100;
+            const name = (node.innerText ?? "").trim().slice(0, 24);
+            const afterSystem = want.after && [...node.parentElement.children].some(other => other.matches(".interview-header-system") && shown(other));
+            if (!(afterSystem ? want.after : want.weight).includes(weight)) {
+                out.push({ rule: "every text is its level's weight", detail: level + ": " + name + " is " + weight + ", the table " + want.weight.join(" or ") });
+                break;
+            }
+            if (want.caps !== null && caps !== want.caps) {
+                out.push({ rule: "every text is its level's case", detail: level + ": " + name + (caps ? " is in capitals" : " is not in capitals") });
+                break;
+            }
+            if (Math.abs(spacing - want.spacing) > 0.011) {
+                out.push({ rule: "every text is its level's letter spacing", detail: level + ": " + name + " is " + spacing + "em, the table " + want.spacing + "em" });
+                break;
+            }
+        }
+    }
+    return out;
+}
+
 /** SQUARE (AI 9 s4, the closed set's "Square" and the Heights' "Square": `--control-square`, 44 x 44, a 2-3 digit value with its unit after it, the value
  *  centred; Library 2 TXT.SQR.001.005): every square cell on the page or its top layer is as wide as it is high, the token's size, its value centred. */
 function measureSquareCells() {
@@ -3988,7 +4062,7 @@ function measureViewChoiceOnBand() {
     }
     return out;
 }
-export { measureDialogTilesThreeLaptop, measureSquareCells, measureRailOneGround, measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth, measurePageRailUnderLayer, measureDialogHeaderNamesWhole, measureDialogTileTitlesWhole, measureViewChoiceOnBand, measureRelationshipHeadsOneRow, measureDialogTileFourItems };
+export { measureDialogTilesThreeLaptop, measureTextGroup, measureTextLook, measureSquareCells, measureRailOneGround, measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth, measurePageRailUnderLayer, measureDialogHeaderNamesWhole, measureDialogTileTitlesWhole, measureViewChoiceOnBand, measureRelationshipHeadsOneRow, measureDialogTileFourItems };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

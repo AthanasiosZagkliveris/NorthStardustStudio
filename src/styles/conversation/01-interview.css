@@ -200,6 +200,13 @@
 
 }
 
+/* (The page's name alone is the page title: Bold 700 (AI 9 s4, "Text sizes by screen group", "1. Page"); regular only after the System's name.) */
+.interview-header h1.interview-header-page-only > .interview-header-page-title{
+
+    font-weight:700;
+
+}
+
 /* ==========================================================
    Interview Section
 ========================================================== */
