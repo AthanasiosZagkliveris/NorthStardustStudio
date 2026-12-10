@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { QuietInput } from "./useQuietInput";
 
 /**
  * THE RADIO CHOICE: every choice of one among a few that is drawn as a round with a bullet and its word beside it (Units / %, Tiles / Table) is this one component.
@@ -20,7 +21,7 @@ export default function RadioChoice<T extends string>({ label, group, options, v
             {options.map(option => [
                 ...(option.heading ? [<span className="field-group-title radio-choice-heading" key={"heading-" + option.id} role="presentation">{option.heading}</span>] : []),
                 <label key={option.id} className={"radio-choice-option" + (option.locked ? " radio-choice-option-locked" : "")}>
-                    <input
+                    <QuietInput
                         type="radio"
                         name={group}
                         aria-label={option.name}

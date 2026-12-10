@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { sameTask } from "./sameTask";
 import { asBusinessFoundationValue } from "./AnswerBusinessFoundation";
 import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveSegmentAnswers, noPhysicalOffering, offeringIsPhysical, offeringStarts, offeringStartsById, segmentForms, segmentTrials, withFieldSet } from "./EffectiveAnswers";
 import { SEGMENT_QUESTIONS, segmentAnswerLines, segmentAnswerStarts, segmentQuestionsOf, segmentSettle } from "../choices/SegmentQuestions";
@@ -309,3 +310,23 @@ describe("a revenue stream's Per starts from the Offering's terms and form", () 
     });
 
 });
+
+describe("sameTask: one answer per draw", () => {
+
+    it("answers the same objects with the first result until the work in hand ends, then works it out anew", async () => {
+        let runs = 0;
+        const read = sameTask((profile: { n: number }, segment: object, identity: object | undefined) => { runs++; return { value: profile.n, segment, identity }; });
+        const profile = { n: 1 };
+        const segment = {};
+        const first = read(profile, segment, undefined);
+        expect(read(profile, segment, undefined)).toBe(first);
+        expect(read({ n: 1 }, segment, undefined)).not.toBe(first);
+        expect(runs).toBe(2);
+        profile.n = 2;
+        await Promise.resolve();
+        expect(read(profile, segment, undefined).value).toBe(2);
+        expect(runs).toBe(3);
+    });
+
+});
+

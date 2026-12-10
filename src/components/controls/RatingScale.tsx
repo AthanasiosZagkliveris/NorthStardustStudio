@@ -1,4 +1,5 @@
 import RatingScaleEnds from "./RatingScaleEnds";
+import { QuietInput } from "./useQuietInput";
 
 /** A rating: 1 (low) to 5 (high). Unrated is `undefined`: there is no "Not sure". */
 export type Rating = 1 | 2 | 3 | 4 | 5;
@@ -44,7 +45,7 @@ export default function RatingScale({ label, name, value, onChange, lowLabel, hi
             <div className="radio-choice rating-scale-points" role="radiogroup" aria-label={label}>
                 {RATING_POINTS.map(point => (
                     <label key={point} className="radio-choice-option">
-                        <input
+                        <QuietInput
                             type="radio"
                             name={name}
                             aria-label={ratingPointName(point, ends)}

@@ -5,6 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import RatingScale, { type Rating } from "./RatingScale";
 import RatingScaleGroup from "./RatingScaleGroup";
 import { ratingScaleMeaning } from "./RatingScaleEnds";
+import RadioChoice from "./RadioChoice";
+import TickBox from "./TickBox";
 
 /** A rating that keeps its own value, as a card does. */
 function Kept({ onChange }: { onChange?: (next: Rating | undefined) => void }) {
@@ -161,3 +163,45 @@ describe("RatingScaleGroup", () => {
     });
 
 });
+
+describe("Boxes written again only when they change (useQuietInput)", () => {
+
+    afterEach(() => cleanup());
+
+    /** A page that draws again at every key, its boxes unchanged, as a dialog's page did: each draw hands them new handlers. */
+    function Page({ ticked, rated, onTick }: { ticked: boolean; rated?: Rating; onTick: (next: boolean) => void }) {
+        return (
+            <div>
+                <TickBox aria-label="Agree" checked={ticked} onChange={event => onTick(event.target.checked)} />
+                <RadioChoice label="Size" group="size" value="small" options={[{ id: "small", label: "Small" }, { id: "large", label: "Large" }]} onChange={() => {}} />
+                <RatingScale label="Fit" name="fit" value={rated} onChange={() => {}} />
+            </div>
+        );
+    }
+
+    it("leaves a tick box and the rounds untouched when the page draws again with the same values, and still calls the newest handler", () => {
+        const first = vi.fn();
+        const { container, rerender } = render(<Page ticked={false} onTick={first} />);
+        const written: string[] = [];
+        const watch = new MutationObserver(records => records.forEach(record => written.push(record.attributeName ?? record.type)));
+        watch.observe(container, { attributes: true, subtree: true, childList: true });
+        const newest = vi.fn();
+        rerender(<Page ticked={false} onTick={newest} />);
+        rerender(<Page ticked={false} onTick={newest} />);
+        watch.takeRecords().forEach(record => written.push(record.attributeName ?? record.type));
+        watch.disconnect();
+        expect(written).toEqual([]);
+        fireEvent.click(screen.getByRole("checkbox", { name: "Agree" }));
+        expect(first).not.toHaveBeenCalled();
+        expect(newest).toHaveBeenCalledWith(true);
+    });
+
+    it("writes a box again when what it shows changes", () => {
+        const { rerender } = render(<Page ticked={false} onTick={() => {}} />);
+        rerender(<Page ticked={true} rated={4} onTick={() => {}} />);
+        expect((screen.getByRole("checkbox", { name: "Agree" }) as HTMLInputElement).checked).toBe(true);
+        expect((within(screen.getByRole("radiogroup", { name: "Fit" })).getByRole("radio", { name: "4 of 5" }) as HTMLInputElement).checked).toBe(true);
+    });
+
+});
+

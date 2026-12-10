@@ -16,6 +16,7 @@ import { type OfferingAnswers, type OfferingContext, offeringShown, SENDING_WEEK
 import { profileShown, profileUserShown } from "../choices/ProfileQuestions.ts";
 import { type SegmentIdentity, segmentContextFor, segmentIsBusiness, segmentPositioningShown } from "../SegmentContext.ts";
 import { type SegmentAnswers, segmentSettle } from "../choices/SegmentQuestions.ts";
+import { sameTask } from "./sameTask.ts";
 
 /**
  * THE WAYS THE SEGMENT'S OFFERINGS CAN BE TRIED FIRST (owner, 2026-11-16 17:38), by each Offering's Type and form (O1, as saved: it has no start): a physical item a
@@ -67,32 +68,32 @@ export function segmentTrials(segment: BusinessCustomerSegmentValue): string[] |
 }
 
 /** A Profile's answers as its card shows them: its own, with each start for a question it never answered. */
-export function effectiveProfileAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
+export const effectiveProfileAnswers = sameTask(function effectiveProfileAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     // (The Segment's answers as its card shows them, its starts included: B4, owner, 2026-11-17 08:38.)
     const context = { ...segmentContextFor(identity, segmentIsBusiness(segment)), trials: segmentTrials(segment), forms: segmentForms(segment) };
     return profileShown(profile.questions ?? {}, segmentPositioningShown(segment.questions, identity, context, segment.competitors), context);
-}
+});
 
 /**
  * The end user's own answers of a Profile (Questions 13, 2.1; owner, 2026-11-08), as its end-user part shows them: saved under `user.questions` (A8 is retired: the Segment's End user, 8 owns it; owner, 2026-11-17), with
  * E4 from the Segment's End user, 9 (itself started from Positioning's answer saved before) where never answered. Empty where the Segment has no end user. The end
  * user's E1, E2 and Needs are in `effectiveProfileAnswers` (the part they stand in: `profilePartOf`).
  */
-export function effectiveProfileUserAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
+export const effectiveProfileUserAnswers = sameTask(function effectiveProfileUserAnswers(profile: BusinessCustomerProfileValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     const context = segmentContextFor(identity, segmentIsBusiness(segment));
     return profileUserShown(profile.user?.questions ?? {}, segmentPositioningShown(segment.questions, identity, context, segment.competitors), context);
-}
+});
 
 /** A Segment's answers as its card shows them: its own, with the Positioning answers saved before 2026-11-08 as the starts of its Differentiation (else its Competitors' K10 ticks) and its end user's outcome. */
-export function effectiveSegmentAnswers(segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
+export const effectiveSegmentAnswers = sameTask(function effectiveSegmentAnswers(segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): SegmentAnswers {
     return segmentPositioningShown(segment.questions, identity, segmentContextFor(identity, segmentIsBusiness(segment)), segment.competitors);
-}
+});
 
 /**
  * What an Offering's questions follow: its Type, the business stage, the Segment's own Differentiation (K14; the Positioning one saved before is its start), the buyer's outcome saved on
  * Positioning before 2026-11-08 (O4 owns it now), the Segment's payment, its Profiles' worries and the Organisation's country (O18's "i").
  */
-export function offeringContextOf(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): OfferingContext {
+export const offeringContextOf = sameTask(function offeringContextOf(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): OfferingContext {
     const worries = [...new Set(segment.profiles.flatMap(profile => effectiveProfileAnswers(profile, segment, identity).e3 ?? []))];
     const differentiation = effectiveSegmentAnswers(segment, identity).differentiation ?? [];
     const context = segmentContextFor(identity, segmentIsBusiness(segment));
@@ -113,12 +114,12 @@ export function offeringContextOf(offering: BusinessOfferingValue, segment: Busi
         return out;
     };
     return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, worries, country: identity?.country, activityCode: identity?.activityCode, frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
-}
+});
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */
-export function effectiveOfferingAnswers(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): OfferingAnswers {
+export const effectiveOfferingAnswers = sameTask(function effectiveOfferingAnswers(offering: BusinessOfferingValue, segment: BusinessCustomerSegmentValue, identity: SegmentIdentity | undefined): OfferingAnswers {
     return offeringShown(offering.questions ?? {}, offeringContextOf(offering, segment, identity));
-}
+});
 
 /* ---- What the later pages start from (specifications/03-business-system/README.md, "What each later page reads from Page 1"; phase 5f, 2026-11-09) ---- */
 

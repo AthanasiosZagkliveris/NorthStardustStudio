@@ -22,6 +22,7 @@ import { asFoundersProfileValue } from "../answers/AnswerUtils.ts";
 import { changeEffectLines, type StrategyChoiceContext } from "../choices/StrategyChoices.ts";
 import { asVisionReach, reachRank, widestSegmentReach } from "../choices/VisionChoices.ts";
 import { DIFFERENTIATION_PHRASES } from "../choices/AmbassadorChoices.ts";
+import { sameTask } from "../answers/sameTask.ts";
 
 /** The four Foundation Systems as saved -- any may be missing. */
 export interface FoundationSessions {
@@ -232,8 +233,17 @@ export function financialPlanRange(sessions: FoundationSessions): { start: Strat
     };
 }
 
-/** Everything the documents read, calculated once: also used by tests. */
-export function readFoundation(sessions: FoundationSessions, options?: { wholeOnly?: boolean }) {
+/**
+ * Everything the documents read, calculated once: also used by tests. Read once a draw for the same sessions (sameTask): the Strategy page reads it six times
+ * a draw, through its Current Situation, SWOT starts and suggestions, Objective drafts, choices and the plan's dates (the deep clean, 2026-12-10; Research 12, s4).
+ */
+export function readFoundation(sessions: FoundationSessions, options?: { wholeOnly?: boolean }): Foundation {
+    return options ? readFoundationNow(sessions, options) : readFoundationOnce(sessions);
+}
+
+const readFoundationOnce = sameTask((sessions: FoundationSessions) => readFoundationNow(sessions));
+
+function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?: boolean }) {
 
     const legalEntity: LegalEntityValue = asLegalEntityValue(responseByType(sessions.identity, AnswerType.LegalEntity));
     // Each founder's roles and profile: read through founderProfiles,
@@ -309,7 +319,7 @@ export function readFoundation(sessions: FoundationSessions, options?: { wholeOn
 
 }
 
-export type Foundation = ReturnType<typeof readFoundation>;
+export type Foundation = ReturnType<typeof readFoundationNow>;
 
 /** What one unit of a stream is: "project", "client". */
 function streamUnit(stream: RevenueStreamValue): string {

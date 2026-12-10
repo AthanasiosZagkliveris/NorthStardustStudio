@@ -108,6 +108,14 @@ describe("Quillfield: an unresolved funding gap", () => {
         expect(draft).not.toMatch(/undefined|NaN/);
     });
 
+    test("reads the Foundation once a draw: the same sessions give the one reading until the work in hand ends (Research 12, s4)", async () => {
+        const first = readFoundation(quillSessions);
+        expect(readFoundation(quillSessions)).toBe(first);
+        expect(readFoundation(quillSessions, { wholeOnly: true })).not.toBe(first);
+        await Promise.resolve();
+        expect(readFoundation(quillSessions)).not.toBe(first);
+    });
+
     test("the Strategy System reads the financial plan's dates", () => {
         expect(financialPlanRange(quillSessions)).toEqual({ start: { month: "08", year: "2026" }, end: { month: "07", year: "2029" } });
     });
