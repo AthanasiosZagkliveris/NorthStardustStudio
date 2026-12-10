@@ -4217,8 +4217,8 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (THE MID-LINE RULE ON THE GRID (AI 9 s6, "The mid-line rule": text beside a control has its FIRST line on the control's centre line, a second line hangs
        below): in the 160px label column a long label wraps on a monitor ("Calendar Time (weeks)" at 18px), so a side-label row stands its label and its cell on
        their first baselines -- one line centred on the cell as before, a wrapped label's first line there and its second below. A row with a list to
-       pick from keeps its centre line: a picker's own baseline stands lower than its box's middle.) */
-    .floating-card-body :is(.business-field-side, .business-field-inline):has(input.interview-input):not(:has(.option-picker)) {
+       pick from keeps its centre line: a picker's own baseline stands lower than its box's middle; a one-choice record is words, so it stands like a box.) */
+    .floating-card-body :is(.business-field-side, .business-field-inline):has(input.interview-input, .option-picker-record):not(:has(.option-picker:not(.option-picker-record))) {
 
         align-items: first baseline;
 
