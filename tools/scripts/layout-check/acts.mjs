@@ -556,7 +556,8 @@ export async function settingsSheet(page, ctx) {
         const titles = [...document.querySelectorAll(".settings-page .settings-section .review-group-title")].filter(node => node.getClientRects().length);
         const names = titles.map(node => [...node.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim() || node.textContent.trim().replace(/i$/, ""));
         for (const [at, node] of titles.entries()) {
-            const height = node.getBoundingClientRect().height;
+            // (The band's 48px under its double line: the section band part draws that line as its own 4px top edge, AI 9 s8.)
+            const height = node.getBoundingClientRect().height - (parseFloat(getComputedStyle(node).borderTopWidth) || 0);
             if (Math.abs(height - 48) > 0.5) {
                 out.push({ rule: "every Settings section band is 48px", detail: names[at] + ": " + height.toFixed(1) + "px" });
             }
@@ -661,8 +662,12 @@ export async function settingsBands(page, ctx) {
             const range = document.createRange();
             range.selectNodeContents(head.firstChild?.nodeType === 3 ? head.firstChild : head);
             const words = [...range.getClientRects()].filter(rect => rect.width > 0);
-            if (words.length && Math.abs(words[0].top - box.top - 12) > 1.5) {
-                out.push({ rule, detail: name + ": its name " + Math.round(words[0].top - box.top) + "px under the band's top" });
+            // (A name with its "i" (Intangible assets): the 24px "i" is the row's tallest part and stands 12px under the top, the words on its centre line (AI 9 s6,
+            // "The mid-line rule"), as a band's content is read everywhere.)
+            const mark = head.querySelector(".info-note-button");
+            const top = Math.min(words.length ? words[0].top : Infinity, mark && mark.getClientRects().length ? mark.getBoundingClientRect().top : Infinity);
+            if (Number.isFinite(top) && Math.abs(top - box.top - 12) > 1.5) {
+                out.push({ rule, detail: name + ": its name " + Math.round(top - box.top) + "px under the band's top" });
             }
         }
         return out;
