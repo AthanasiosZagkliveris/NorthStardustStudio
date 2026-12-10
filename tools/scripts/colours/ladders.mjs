@@ -83,7 +83,9 @@ function familyOf(p, mode, raw) {
     const neutralHue = hueOf(raw.get(fam.neutral[0]));
     const angle = (x, y) => Math.abs(((x - y + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
     const near = angle(h, neutralHue) < 0.6;
-    if (C < 0.012 || (p[0] <= 0.9 && C < 0.05) || (mode === "sepia" && near && C < 0.06)) return "neutral";
+    // (A pale tint keeps its hue in light: the noted field's orange, the met row's green, 0.008 of chroma or more.)
+    const floor = mode === "light" && p[0] > 0.9 ? 0.008 : 0.012;
+    if (C < floor || (p[0] <= 0.9 && C < 0.05) || (mode === "sepia" && near && C < 0.06)) return "neutral";
     let best = null, bd = 9;
     for (const [f, [from]] of Object.entries(fam)) { if (f === "neutral") continue; const a = angle(h, hueOf(from.startsWith("#") ? from : raw.get(from))); if (a < bd) { bd = a; best = f; } }
     return best;

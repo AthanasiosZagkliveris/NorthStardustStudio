@@ -62,22 +62,22 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.937255,
-            0.941176,
-            0.945098
+            0.984314,
+            0.956863,
+            0.92549
           ],
-          "hex": "#eff0f1"
+          "hex": "#fbf4ec"
         }
       },
       "capacity-ok": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.937255,
-            0.941176,
-            0.945098
+            0.933333,
+            0.972549,
+            0.941176
           ],
-          "hex": "#eff0f1"
+          "hex": "#eef8f0"
         }
       },
       "capacity-short": {
@@ -517,11 +517,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.937255,
-            0.941176,
-            0.945098
+            0.984314,
+            0.956863,
+            0.92549
           ],
-          "hex": "#eff0f1"
+          "hex": "#fbf4ec"
         }
       },
       "over": {

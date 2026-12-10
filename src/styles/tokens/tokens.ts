@@ -116,8 +116,8 @@ export const modeSources: Record<Mode, ModeSource> = {
                     ["bg-add-tint", "#eef8f0"],
                     ["bg-budget", "#4f46e5"],
                     ["bg-button-hover", "#f0f5ff"],
-                    ["bg-canvas-highlight", "#eff0f1"],
-                    ["bg-capacity-ok", "#eff0f1"],
+                    ["bg-canvas-highlight", "#fbf4ec"],
+                    ["bg-capacity-ok", "#eef8f0"],
                     ["bg-capacity-short", "#fbf4ec"],
                     ["bg-caution", "#b13d10"],
                     ["bg-caution-tint", "#fdf9f5"],
@@ -244,7 +244,7 @@ export const modeSources: Record<Mode, ModeSource> = {
             {
                 note: "Its tint: 8% of the orange in the field's white.",
                 tokens: [
-                    ["bg-noted", "#eff0f1"],
+                    ["bg-noted", "#fbf4ec"],
                     ["line-danger-a18", "rgba(176, 0, 32, 0.18)"],
                     ["line-danger-alt", "#7f0917"],
                     ["line-danger-deep", "#c2162a"],

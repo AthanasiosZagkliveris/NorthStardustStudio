@@ -301,8 +301,8 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-add-tint` | Backgrounds | #eef8f0 | #2f3338 | #e3d9cb | 1 |  |
 | `--bg-budget` | Backgrounds | #4f46e5 | #4f46e5 | #4f55ad | 2 | 2, 7 |
 | `--bg-button-hover` | Backgrounds | #f0f5ff | #2f3338 | #e3d9cb | 1 |  |
-| `--bg-canvas-highlight` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 1 |  |
-| `--bg-capacity-ok` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | **never drawn** |  |
+| `--bg-canvas-highlight` | Backgrounds | #fbf4ec | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-capacity-ok` | Backgrounds | #eef8f0 | #2f3338 | #e3d9cb | **never drawn** |  |
 | `--bg-capacity-short` | Backgrounds | #fbf4ec | #2f3338 | #e3d9cb | **never drawn** |  |
 | `--bg-caution` | Backgrounds | #b13d10 | #a34d0f | #9a5328 | 1 |  |
 | `--bg-caution-tint` | Backgrounds | #fdf9f5 | #2f3338 | #e3d9cb | 1 |  |
@@ -399,7 +399,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-danger` | Lines | #b00020 | #ef675b | #8d3837 | 5 |  |
 | `--line-noted` | A field or card a note links to | #d15226 | #ee996a | #9a5328 | 1 | 3 |
 | `--glow-noted` | Its soft outer glow | rgba(209, 82, 38, 0.4) | rgba(238, 153, 106, 0.28) | rgba(154, 83, 40, 0.4) | 1 | 3 |
-| `--bg-noted` | Its tint | #eff0f1 | #2f3338 | #e3d9cb | 1 | 3 |
+| `--bg-noted` | Its tint | #fbf4ec | #2f3338 | #e3d9cb | 1 | 3 |
 | `--line-danger-a18` | Its tint | rgba(176, 0, 32, 0.18) | rgba(239, 103, 91, 0.18) | rgba(141, 56, 55, 0.18) | **never drawn** |  |
 | `--line-danger-alt` | Its tint | #7f0917 | #ff9b96 | #75201a | 1 |  |
 | `--line-danger-deep` | Its tint | #c2162a | #ff9b96 | #75201a | **never drawn** |  |
