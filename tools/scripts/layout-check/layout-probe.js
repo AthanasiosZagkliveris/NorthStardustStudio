@@ -2196,7 +2196,8 @@
                         const r = rect(line);
                         const list = rect(line.parentElement);
                         const end = r.right - (parseFloat(getComputedStyle(line).paddingRight) || 0);
-                        if (Math.min(r.bottom, list.bottom) > p.top + tolerance && r.top < p.bottom - tolerance && end > p.left - 12 + tolerance) {
+                        // (A line under its list's foot is not drawn -- the list ends at a whole item -- so only a drawn line counts.)
+                        if (r.top < list.bottom - tolerance && Math.min(r.bottom, list.bottom) > p.top + tolerance && r.top < p.bottom - tolerance && end > p.left - 12 + tolerance) {
                             fail("a tile's list stays clear of its + box", plus, { line: end, plus: p.left });
                         }
                     }

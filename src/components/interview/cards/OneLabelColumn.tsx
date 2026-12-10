@@ -25,7 +25,11 @@ export default function OneLabelColumn({ labels, variable = "--card-own-label-co
                 }
                 const range = document.createRange();
                 range.selectNodeContents(label);
-                widest = Math.max(widest, range.getBoundingClientRect().width);
+                // (And its parts' own boxes: an "i" on a touch screen is a wider press area than its letter -- "Months to Normal i" 175px, its words' range 166px, on a
+                // tablet held sideways, 2026-12-10.)
+                const left = label.getBoundingClientRect().left;
+                const parts = Array.from(label.querySelectorAll<HTMLElement>("*")).filter(part => part.getClientRects().length > 0).map(part => part.getBoundingClientRect().right - left);
+                widest = Math.max(widest, range.getBoundingClientRect().width, ...parts);
             }
             const next = widest > 0 ? Math.ceil(widest) + "px" : "";
             if (card.style.getPropertyValue(variable) !== next) {

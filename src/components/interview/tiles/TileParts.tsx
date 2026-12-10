@@ -572,6 +572,16 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 if (tile.hasAttribute("data-title-breaks") !== breaks) {
                     tile.toggleAttribute("data-title-breaks", breaks);
                 }
+                // (A TITLE OF WORDS STILL MORE THAN TWO ROWS AT THE SMALL SIZE ("TRADE & / HOSPITALITY / GROWTH" in a 185px tile at 1440 x 900; owner, 2026-12-10:
+                // "The title on the tiles (in dialogue card) is not fully presented"): a third row makes the band that much taller, as a Master Tile's (AI 9 s8,
+                // "Tile anatomy"), every band of the dialog with it -- one height (01-tiles-and-dialog.css). Read from the words' whole height, whatever rows show.)
+                const words = node.querySelector<HTMLElement>(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
+                const wordsLine = words ? parseFloat(getComputedStyle(words).lineHeight) || 0 : 0;
+                const three = small && !tile.classList.contains("card-tile") && !!words && wordsLine > 0 && words.scrollHeight > 2 * wordsLine + 2;
+                if (tile.hasAttribute("data-title-three") !== three) {
+                    tile.toggleAttribute("data-title-three", three);
+                    announceTitlesUnified();
+                }
             }
             // (The key read after the size is settled: the next measure on the same inputs finds it.)
             measured = { key: [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML, slotNode?.querySelector(".section-tile-list")?.children.length ?? 0].join("|"), needs };

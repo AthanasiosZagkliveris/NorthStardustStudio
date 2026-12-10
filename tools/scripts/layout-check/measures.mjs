@@ -2565,7 +2565,12 @@ function measureFloatedCardGrid() {
     const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
     // (A label cut by its column -- its "i" hidden under the cell, owner 2026-12-09 -- is covered as surely as one a cell stands on.)
     for (const label of labels.filter(node => node.matches(".field-label, .business-foundation-label-info"))) {
-        if (label.scrollWidth > label.clientWidth + 1 && getComputedStyle(label).overflowX !== "visible") {
+        // (What it draws -- its words and its parts' boxes; an "i"'s press area on a touch screen, drawn by nothing, runs past it unseen and is not a cut.)
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const left = label.getBoundingClientRect().left;
+        const drawn = Math.max(range.getBoundingClientRect().right - left, ...[...label.querySelectorAll("*")].filter(shown).map(part => part.getBoundingClientRect().right - left));
+        if (label.scrollWidth > label.clientWidth + 1 && drawn > label.clientWidth + 1 && getComputedStyle(label).overflowX !== "visible") {
             out.push({ rule: over, detail: "\"" + (label.textContent ?? "").trim().slice(0, 24) + "\" cut by its column" });
         }
     }
