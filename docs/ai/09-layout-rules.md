@@ -502,7 +502,7 @@ The owner, 2026-12-08 (12:57 to 13:45 UTC+2, the Claude doc "Text sizes in TILES
 
 | Level | Purpose | Token | Phone | Tablet | Laptop | Monitor | Weight | Case | Letter spacing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1. Page | Page title | `--font-h1` | 20 | 26 | 30 | 34 | Bold 700 | As typed | 0 |
+| 1. Page | Page title | `--font-h1` | 20 | 26 | 30 | 34 | Bold 700 (the page's name standing alone too); the page's name after the System's name Regular 400 (01-interview.css) | As typed | 0 |
 | 2. Section | Chapter title | `--font-h2` | 18 | 22 | 26 | 28 | Semi-bold 600 | Capitals | 0.05em |
 | 2. Section | Dialog and floating card title | `--font-h3` | 18 | 20 | 22 | 24 | Bold 700 | A dialog's in capitals, as its tile's (owner, 2026-12-09 11:13 UTC+2: "The titles on the Tiles should be in capital"); a floating card's as typed | A dialog's 0.05em; a floating card's 0 |
 | 3. Item | Card and list title, section band title, tile title | `--font-item` | 16 | 16 | 18 | 18 | Semi-bold 600 | Bands and tiles in capitals | Capitals 0.05em (a phone's tile title 0) |
@@ -519,6 +519,8 @@ The owner, 2026-12-08 (12:57 to 13:45 UTC+2, the Claude doc "Text sizes in TILES
 | Monitor | Any | 1800 and over | any | 1920x1080, 2560x1440 |
 
 A tablet held sideways keeps the laptop's layout and takes the tablet's text sizes, and a dialog's tiles stand two a row (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)", after the experiment on six pages; it replaces 15:11's laptop sizes for a sideways tablet; history: docs/archive/log/layout-rules-history.md). It keeps a touch screen's behaviour (section 4, "A touch screen"). Where it is set: global.css (the tablet's sizes, `(pointer: coarse) and (min-width: 601px) and (min-height: 480px)`), `SIDEWAYS_TABLET_QUERY` (useVerticalLayout.ts), TileGrid, 07-floating-cards-and-page-layout.css.
+
+**Checked** once in each screen group, on every page and layer: the six tokens hold the group's sizes (`text-group-tokens`), every text its level's size (`text-size-purpose`), weight (`text-level-weight`), case (`text-level-case`) and letter spacing (`text-level-spacing`).
 
 **Rules.**
 

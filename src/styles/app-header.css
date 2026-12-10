@@ -874,6 +874,14 @@ body:has(.app-brand-mark-end[data-square]) {
 
     }
 
+    /* (The page's name stands alone there, so it is the page title: Bold 700, as the System's name is (AI 9 s4, "Text sizes by screen group", "1. Page").
+       Layout check "text-level-weight-page".) */
+        .interview-header h1 > .interview-header-page-title {
+
+        font-weight: 700;
+
+    }
+
         .workbook-head > .workbook-tools:where(:not(.workbook .workbook-tools)) {
 
         margin-left: auto;
