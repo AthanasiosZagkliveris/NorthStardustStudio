@@ -146,7 +146,7 @@ export function footerBandHeight(): number {
 
 
 /** A PHONE, UPRIGHT OR SIDEWAYS: the query the parts' sheets use for a phone's layers (title-band.css, section-band.css). */
-export const ANY_PHONE_LAYER_QUERY = "(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)";
+const ANY_PHONE_LAYER_QUERY = "(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)";
 
 /** Whether the window is a phone's, upright or sideways (ANY_PHONE_LAYER_QUERY), following the window as it turns. */
 export function usePhoneLayer(): boolean {

@@ -38,7 +38,7 @@ function channels(colour: string): [number, number, number, number] | null {
 }
 
 /** A see-through colour over a solid ground, as one solid colour (the ground's own colour where either cannot be read). */
-export function overGround(tint: string, ground: string): string {
+function overGround(tint: string, ground: string): string {
     const top = channels(tint);
     const under = channels(ground);
     if (!top || !under) {

@@ -3736,15 +3736,6 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-    /* (A CARD'S BODY FROM THE CARD'S EDGE (owner, 2026-11-29, phone round 9, point 20: "content is indented"): the 44px a card keeps for its fold arrow's column
-       is not kept on an upright phone -- a floating card has no fold arrow -- so its sections, labels and cells start 12px in, as its head does.) */
-
-         {
-
-        --card-body-indent: 0px;
-
-    }
-
         :is(.floating-card-host, .section-tile-overlay) .financial-stream-floating .financial-stream-grid .business-field-inline:where(:not(.floating-card-host .business-foundation-field.business-field-side:has(> .business-foundation-label-info .tick-field):has(> .date-cell))) {
         align-items: center;
 

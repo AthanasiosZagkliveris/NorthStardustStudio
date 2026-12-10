@@ -838,12 +838,6 @@ body:has(.app-brand-mark-end[data-square]) {
 
     @media (orientation: landscape) and (max-height: 479px) {
 
-         {
-
-        height: 48px;
-
-    }
-
         .workbook .carousel-rail-tab .page-arrow:where(:not(body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close))) {
 
         visibility: visible;
