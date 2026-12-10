@@ -36,13 +36,14 @@ describe("the second colour of a patterned action mark", () => {
     for (const theme of ["light", "dark", "sepia"] as Theme[]) {
         it("keeps the second colour and every hue's ink at 3:1 on the surface (--bg-surface), " + theme, () => {
             const block = themeBlock(theme);
-            const alt = block.match(/--pattern-alt: hsl\((\d+) (\d+)% (\d+)%\);/);
+            // (A tone of the neutral ladder since 2026-12-10, Interface 13 s2.1: a hex, no longer an hsl().)
+            const alt = block.match(/--pattern-alt: (#[0-9a-f]{6});/);
             const mark = block.match(/--theme-mark-ink: (\d+)% (\d+)%;/);
             const paper = block.match(/--bg-surface: (#[0-9a-f]{6});/);
             expect(alt && mark && paper, theme).toBeTruthy();
             expect(hues).toHaveLength(12);
             const ground = hex(paper![1]);
-            expect(contrast(toRgb(Number(alt![1]), Number(alt![2]), Number(alt![3])), ground)).toBeGreaterThanOrEqual(3);
+            expect(contrast(hex(alt![1]), ground)).toBeGreaterThanOrEqual(3);
             for (const hue of hues) {
                 expect(contrast(toRgb(hue, Number(mark![1]), Number(mark![2])), ground), "hue " + hue).toBeGreaterThanOrEqual(3);
             }

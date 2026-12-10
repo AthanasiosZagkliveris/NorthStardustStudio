@@ -529,8 +529,8 @@ describe("the round of small controls: the x, the Back button, the lift, the rin
     });
 
     it("gives titles and captions their own inks, softer than the theme's extremes", () => {
-        expect(colours).toMatch(/:root {[^}]*--title-ink: #303a49;/);
-        expect(colours).toMatch(/:root\[data-theme="dark"\] \{[^}]*--title-ink: #cdd1d8;[^}]*--floating-caption-ink: #cdd1d8;/);
+        expect(colours).toMatch(/:root {[^}]*--title-ink: #303339;/);
+        expect(colours).toMatch(/:root\[data-theme="dark"\] \{[^}]*--title-ink: #c8cbce;[^}]*--floating-caption-ink: #c8cbce;/);
         expect(stylesheet("colors.css")).toMatch(/\.section-tile-title\.section-tile-title,[^{]*\{[^}]*color: var\(--title-ink\);/);
     });
 
