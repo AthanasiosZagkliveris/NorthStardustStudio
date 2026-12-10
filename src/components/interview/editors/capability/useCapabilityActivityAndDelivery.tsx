@@ -1135,13 +1135,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             sessions && (
                     <CardBody parts={[{ field: "Customers in one session", info: DELIVERY_HELP.perSession, side: true, by: "business", control: <>
                         <NumberCell
- limits={NUMBER_LIMITS.quantity} kind="int"
+                            limits={NUMBER_LIMITS.atOnce}
                             className="delivery-number"
                             aria-label={offering.label + " customers in one session"}
                             placeholder="1"
                             disabled={disabled}
                             value={delivery.perSession}
-                            onChange={(event) => changeDelivery(offering.id, { perSession: limitedNumberText(event.target.value, delivery.perSession, NUMBER_LIMITS.quantity) })}
+                            onChange={(event) => changeDelivery(offering.id, { perSession: limitedNumberText(event.target.value, delivery.perSession, NUMBER_LIMITS.atOnce) })}
                         />
                     </> }]} />
                 ),
@@ -1161,13 +1161,13 @@ batches && (
                         </> }]} />
                         <CardBody parts={[{ field: "Units in a batch", side: true, by: "business", control: <>
                             <NumberCell
- limits={NUMBER_LIMITS.quantity} kind="int"
+                                limits={NUMBER_LIMITS.atOnce}
                                 className="delivery-number"
                                 aria-label={offering.label + " units in a batch"}
                                 placeholder="1"
                                 disabled={disabled}
                                 value={delivery.batchUnits}
-                                onChange={(event) => changeDelivery(offering.id, { batchUnits: limitedNumberText(event.target.value, delivery.batchUnits, NUMBER_LIMITS.quantity) })}
+                                onChange={(event) => changeDelivery(offering.id, { batchUnits: limitedNumberText(event.target.value, delivery.batchUnits, NUMBER_LIMITS.atOnce) })}
                             />
                         </> }]} />
                     </>

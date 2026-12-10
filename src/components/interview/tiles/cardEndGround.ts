@@ -197,6 +197,16 @@ export function paintCardEnd(card: HTMLElement): void {
             positions.push(left + "px " + from + "px");
             sizes.push((right - left) + "px calc(100% - " + from + "px)");
         });
+        // (NO PALE LINE BETWEEN THE TWO GROUNDS (owner, 2026-12-10, "This is still here"): the columns' grounds leave the divider's pixel unpainted, and where its
+        // run below (the ::after further down) was missing or short, the card's paler ground showed there as a thin pale line. That pixel is painted in the
+        // divider's own colour, under the run, so the line keeps its colour whatever the run does. Check column-divider-one-weight.)
+        for (const divider of dividers) {
+            const style = getComputedStyle(divider);
+            const left = Math.round((divider.getBoundingClientRect().left - box.left - card.clientLeft) * 10) / 10;
+            layers.unshift("linear-gradient(" + style.borderLeftColor + ", " + style.borderLeftColor + ")");
+            positions.unshift(left + "px " + from + "px");
+            sizes.unshift(style.borderLeftWidth + " calc(100% - " + from + "px)");
+        }
     }
     // (THE DIVIDER CARRIES ON AS ITSELF (owner, 2026-12-09, round 3, the Value Proposition's needs: "the divider gets thin halfway"): a line painted in the
     // card's ground under the column's border fell between two screen pixels at a ratio of 1.25 or 1.5, thinner and paler from the last band's foot down. The
@@ -332,6 +342,10 @@ export function useCardEndGround(root: RefObject<HTMLElement | null>, active = t
         const work = () => {
             const cards = [...(node.matches(".section-tile-dialog, .floating-card-body") ? [node] : []), ...node.querySelectorAll<HTMLElement>(".section-tile-dialog, .floating-card-body")];
             cards.forEach(card => { orderBands(card); paintCardEnd(card); });
+            // (EACH CARD WATCHED FOR ITS OWN SIZE (owner, 2026-12-10, the Value Proposition's needs again: "This is still here"): a dialog that grows after it is
+            // painted -- stretched to its page's height once the page is laid out -- kept the divider's run measured on its first, shorter box, and from there down
+            // the gap between the two columns' grounds showed as a pale line. Observing a box again does nothing, so every card is simply observed each run.)
+            cards.forEach(card => resize?.observe(card));
             mutation?.takeRecords();
         };
         const later = () => {
@@ -350,9 +364,9 @@ export function useCardEndGround(root: RefObject<HTMLElement | null>, active = t
             work();
         };
         const mutation = typeof MutationObserver === "undefined" ? null : new MutationObserver(now);
-        now();
         const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(now);
         resize?.observe(node);
+        now();
         mutation?.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "open", "aria-expanded"] });
         window.addEventListener("resize", later);
         return () => {

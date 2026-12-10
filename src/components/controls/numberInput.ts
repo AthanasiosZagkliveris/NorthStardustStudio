@@ -75,6 +75,9 @@ export const NUMBER_LIMITS = {
     bidsPerYear: { max: 10_000, decimals: 0 },
     /** Times each, units per contract. */
     perItem: { max: 10_000, decimals: 0 },
+    /** How many at once -- customers in one session, units in a batch: whole counts in the XS cell, as the card's other number cells (owner, 2026-12-10:
+     *  "All the cells same size, change the last one"). */
+    atOnce: { max: 10_000, decimals: 0 },
     /** Items in an average order. */
     itemsPerOrder: { max: 10_000, decimals: 2 },
     /** Sales, clients or units a month. */
@@ -83,6 +86,12 @@ export const NUMBER_LIMITS = {
     /** A person's or a space's extra -- an Allowance, a Bonus, a charge -- a month or a year: up to 9,999,999.99, so its cell is the Code step and the tick, the cell and
      *  its unit stand on one row (layout rules section 8, "A field on one row, its cell at its step"; owner, 2026-11-19 13:34 UTC+2). */
     moneyExtra: { max: 9_999_999, decimals: 2 },
+    /** A Settings amount -- a channel's fee per order, the insurance per employee, the capitalisation limit: up to 9,999,999.99, the Code step, so every money
+     *  cell of Settings is one size (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Library 2, VAR019). */
+    settingsMoney: { max: 9_999_999, decimals: 2 },
+    /** A floated card's amount -- a Revenue Stream's Price and Delivery Charge, a funding source's Total (or Principal) Amount and Received So Far: up to
+     *  9,999,999.99, the Code step, as Settings' money cells (owner, 2026-12-10: "The price cells needs to get smaller (like the settings)"; Library 2, VAR019). */
+    cardMoney: { max: 9_999_999, decimals: 2 },
     /** A competitor's price for a similar offer, From and To (K15): a price a start-up compares with its own, up to 9,999,999.99, so its cells are the Code step
      *  and the range stands on one row (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large."). */
     competitorPrice: { max: 9_999_999, decimals: 2 },

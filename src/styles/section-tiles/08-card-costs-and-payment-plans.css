@@ -250,6 +250,25 @@
 
 }
 
+/* (A FLOATED CARD'S PLAN TYPE IS A DROPDOWN OF THE CARD'S DROPDOWN COLUMN (owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width
+   cell as their above. The installments should stay as it is."): without the Instalments' number the type fills its control cell, the same left line and width as
+   Group and Frequency above it; Instalments keep their number over the percents and the dropdown over the dates. Walk row "plan-type-as-dropdowns-above".) */
+.floating-card-body .business-capability-plan-type:not(:has(> .business-capability-plan-count)) {
+
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+
+    width: 100%;
+    margin-left: 0;
+
+}
+
+.floating-card-body .business-capability-plan-type:not(:has(> .business-capability-plan-count)) > .option-picker {
+
+    grid-column: 1;
+
+}
+
 .business-capability-plan-percent-sign {
 
     position: absolute;
