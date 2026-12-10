@@ -233,15 +233,6 @@
 
 }
 
-/* A Skills kind's drop-down shows its kind on one line, cut with an ellipsis (the full kind is its tooltip and stands in the open list). */
-.founders-profile .numbered-list-line-end .option-picker-value {
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-}
-
 .answer-columns.business-capability .section-tile-slot.section-tile-slot-sentence:not(.card-tile-slot) > .section-tile .section-tile-title {
 
     font-size: 1.2rem;

@@ -474,6 +474,11 @@
     /* (On the type scale: the number is text like the rest of the row.) */
     font-size: var(--font-body);
 
+    /* (A card number's look, tabular at 0.05em, so "1." and "2." are one width and the words after it start 12px on (AI 9 s2, "A number stands 12px before
+       what it numbers").) */
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+
 }
 
 /* The plan's type and, for Instalments, the small box that says how many (one digit). */

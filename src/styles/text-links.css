@@ -118,9 +118,10 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 }
 
 /* ON A COLOURED BAND the link takes the deeper blue (the shared band, .legal-entity-org-band: 12% of the card's ink over the card): the default blue fell
-   to 4.2:1 there; the deeper one keeps 4.5:1 or more (WCAG 2.2 AA; found by the card audit, 2026-11-10). */
+   to 4.2:1 there; the deeper one keeps 4.5:1 or more (WCAG 2.2 AA; found by the card audit, 2026-11-10). In a part drawn in a hue of its own, the hue's deep
+   ink (owner, 2026-12-10: "All the colours should be related to their root chapter card!"; Interface 13 s6). */
 .legal-entity-org-band :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-text-button, .legal-entity-name-link, .business-capability-link, .business-capability-child-name, .business-capability-responsibility-link):is(button, a, span) {
-    color: var(--text-primary-ink) !important;
+    color: var(--card-ink, var(--text-primary-ink)) !important;
 }
 
 /* A LINK IN AN "i" (the References link of a "Based on:" line; owner, 2026-11-16 17:38) is part of a sentence: it wraps with the note's text, read whole, and keeps the
@@ -154,7 +155,8 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
    link's blue to 3.99:1 (the Inventory's legend), so a link on a dialog's or a card's title band takes the deeper link ink (6.3:1 there). Walk row
    "text-contrast". */
 :is([data-part~="dialog-title"], [data-part~="card-title"]) {
-    --link-ink: var(--text-primary-ink);
+    /* (In a part drawn in a hue of its own, the hue's deep ink (colors.css, "A coloured card's words in its own hue"), which holds 4.5:1 on the band too.) */
+    --link-ink: var(--card-ink, var(--text-primary-ink));
 }
 
 /* MUTED WORDS ON A TINTED BAND IN SEPIA (owner, 2026-12-09, round 3, "The text colour need a review across all the app"; WCAG 2.2 1.4.3): the sepia muted
@@ -165,8 +167,8 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 }
 
 /* (And a label there in the neutral ink: --label-color is the muted ink where it was declared (the root, a completed card), so the band names it again;
-   a label in a card's own hue keeps its ink.) */
-:root[data-theme="sepia"] [data-part~="field-band"]:not(:is(.business-foundation-input, .strategy-theme-box, .roadmap-theme-box) [data-part~="field-band"]),
+   a label in a card's own hue keeps its ink, so it stays apart from the muted words, the hue's deep ink there (walk row "label-owner").) */
+:root[data-theme="sepia"] [data-part~="field-band"]:not(:is(.business-foundation-input, .strategy-theme-box, .roadmap-theme-box, [style*="--strategy-theme-hue"], .notepad-note, .floating-card-body) [data-part~="field-band"]),
 :root[data-theme="sepia"] :is(.business-capability-completed, .business-capability-activity-completed, .section-tile-dialog-completed, .card-boxes-completed) [data-part~="field-band"] {
     --label-color: var(--text-secondary);
 }
@@ -180,5 +182,5 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 }
 
 .legal-entity-card .founder-band-tint {
-    --label-color: hsl(var(--legal-label-hue, 172) var(--theme-text-ink-deep));
+    --label-color: hsl(var(--strategy-theme-hue, var(--legal-label-hue, 172)) var(--theme-text-ink-deep));
 }
