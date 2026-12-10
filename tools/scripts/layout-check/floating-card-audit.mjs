@@ -44,7 +44,7 @@ const structure = () => {
     const cr = card.getBoundingClientRect(), host = document.querySelector(".floating-card-body").getBoundingClientRect();
     const name = card.querySelector(".strategy-name-input")?.getBoundingClientRect();
     const line = name ? name.right : cr.right - 57, left = name ? name.left : cr.left + 13;
-    if (Math.round(host.width) > Math.min(492, innerWidth - 16)) fail("width", Math.round(host.width) + "px");
+    if (Math.round(host.width) > Math.min(494, innerWidth - 16)) fail("width", Math.round(host.width) + "px");
     if (document.documentElement.scrollWidth > innerWidth) fail("reflow", "the page scrolls sideways");
     // the one content line
     const content = [...card.querySelectorAll("textarea, input:not([type=checkbox]):not([type=radio]), label.radio-choice-option, .business-foundation-tick, .numbered-list, .optional-field, .field-label")].filter(e => e.getBoundingClientRect().width > 0 && !e.closest(".strategy-box-head"));

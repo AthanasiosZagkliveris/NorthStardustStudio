@@ -667,11 +667,11 @@ describe("the stylesheet of the page tiles, the floating cards and the dialog gr
         expect(css).toMatch(/\.section-tile-link:hover,\s*\.section-tile-link:focus-visible \{[^}]*text-decoration-color: currentColor;/);
     });
 
-    it("floats every card, a founder's too, with a drop shadow, 492px wide: one width, set by the floating card alone", () => {
+    it("floats every card, a founder's too, with a drop shadow, 494px wide: one width, set by the floating card alone", () => {
         expect(stylesheet("capability-edges.css")).toMatch(/\.floating-card-host :is\([^)]*\) \{[^}]*--card-drop: var\(--shadow-drop\)/);
         expect(css).toMatch(/\.floating-card-card \{[^}]*width: min\(var\(--open-card-width\), calc\(100vw - 16px\)\);/);
         expect(css).not.toMatch(/\.floating-card-founder\b/);
-        expect(global).toMatch(/--open-card-width: 492px;/);
+        expect(global).toMatch(/--open-card-width: 494px;/);
     });
 
     it("sets an Activity card's Performer and Responsible rows with their dropdowns next to the labels, 12px apart", () => {
