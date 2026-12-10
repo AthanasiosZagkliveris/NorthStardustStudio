@@ -113,15 +113,15 @@
     --link-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
     /* (EVERY NEUTRAL INK IN THE PART, THE PART'S HUE (owner, 2026-12-10: "All the colours should be related to their root chapter card!"): the neutral text tokens
        are named again inside it, so every rule that draws with them -- a tile's lines, a value, a total, a heading -- draws in the hue: the strong and body inks
-       as the hue's deep ink, the muted and subtle ones as its text ink. The faint (disabled) ink and the meaning colours (a missing field's red, a total's
+       and the muted and subtle inks as the hue's deep ink (the hue's text ink is the labels' own look, Interface 13 s6; walk row "label-owner"). The faint (disabled) ink and the meaning colours (a missing field's red, a total's
        green) keep their own. The field boxes take the neutral inks back below.) */
     --title-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --text-strong: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --text-body: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --text-default: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --text-secondary: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
-    --text-muted: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
-    --text-subtle: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
+    --text-muted: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
+    --text-subtle: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --text-color: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --caps-title-color: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
     color: var(--card-ink);

@@ -3209,15 +3209,14 @@ function measureCardHue() {
             if (!got) continue;
             const off = Math.abs(((got.h - hue) % 360 + 540) % 360 - 180);
             // (Words on a solid Section band are the band's white (text-on-fill), not the card's ink.)
-        const light = Math.max(...(ink.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)) / 255;
-        if (got.s < 0.08 && light > 0.95) continue;
-        if (got.s < 0.08 || off > 12) {
+            const light = Math.max(...(ink.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)) / 255;
+            if (got.s < 0.08 && light > 0.95) continue;
+            if (got.s < 0.08 || off > 12) {
                 out.push({ rule, detail: what + ": " + ink + " (" + (got.s < 0.08 ? "grey" : Math.round(got.h) + " degrees") + ", the card's hue " + hue + ")" });
             }
         }
         return out;
     };
-    
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
     if (!layer) return [];
     const shown = node => node && node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
@@ -3254,6 +3253,45 @@ function measureCardHue() {
         if (own) parts.push([node, "words " + (node.textContent ?? "").trim().slice(0, 28), "color"]);
     }
     return hueFaults("a coloured card's titles, tiles, labels, \"i\", Back and rail take the card's hue", parts);
+}
+
+/** A NUMBER STANDS 12PX BEFORE WHAT IT NUMBERS (owner, 2026-12-10: "what is the space between the number and the name (general in the app, the number order and
+ *  the cards name)"; AI 9 s2, `--list-number-gap`): a card's order number and its name -- typed in the name cell or written as the card's title -- a numbered
+ *  list's number and its text, 12px apart (1.5px either way for the figures' own widths); a milestone's or an instalment's number and its name cell, 12px. */
+function measureNumberGap() {
+    const out = [];
+    const rule = "a number stands 12px before what it numbers";
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) return out;
+    const shown = node => node && node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    const words = node => { const r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect(); };
+    const textStart = node => {
+        if (node.matches("input, textarea")) { const cs = getComputedStyle(node); return node.getBoundingClientRect().left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft); }
+        return words(node).left;
+    };
+    const check = (number, target, what, edge = false) => {
+        if (!shown(number) || !shown(target) || !(number.textContent ?? "").trim()) return;
+        // (A number drawn inside its cell -- a phone's milestone -- is measured to the cell's words, as a card's name cell is.)
+        const inside = edge && words(number).left >= target.getBoundingClientRect().left;
+        const gap = (edge && !inside ? target.getBoundingClientRect().left : textStart(target)) - words(number).right;
+        if (Math.abs(gap - 12) > 1.5) out.push({ rule, detail: what + " " + (number.textContent ?? "").trim() + ": " + gap.toFixed(1) + "px (12)" });
+    };
+    for (const head of [...layer.querySelectorAll(".strategy-box-head, .legal-entity-card-head")].filter(shown)) {
+        const number = head.querySelector(":scope > :is(.strategy-box-number, .legal-entity-card-number)");
+        const name = head.querySelector(":scope > :is(.strategy-name-static, .card-name-input, .strategy-name-input)");
+        if (number && name && /^\d+\.$/.test((number.textContent ?? "").trim())) check(number, name, "a card's number and name");
+    }
+    for (const row of [...layer.querySelectorAll(".numbered-list-row")].filter(shown)) {
+        const number = row.querySelector(".numbered-list-number");
+        const text = row.querySelector("input, textarea, .numbered-list-text, .numbered-list-static-text");
+        if (number && text) check(number, text, "a list's number and text");
+    }
+    for (const row of [...layer.querySelectorAll(".business-capability-plan-row-numbered")].filter(shown)) {
+        const number = row.querySelector(":scope > .business-capability-plan-order");
+        const cell = row.querySelector(":scope > .interview-input, :scope > :not(.business-capability-plan-order)");
+        if (number && cell) check(number, cell, "a milestone's number and its name cell", true);
+    }
+    return out;
 }
 
 /** A MASTER TILE'S TITLE BAND HOLDS TWO LINES, ITS WORDS CENTRED (owner, 2026-12-09, round 3: "fix all the coloured bands size. It should be enough to cover 2 rows.
@@ -3641,7 +3679,7 @@ function measureTextUnderChoicesLine() {
     }
     return out;
 }
-export { measureCardHue, measureRailOneGround, measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel };
+export { measureNumberGap, measureCardHue, measureRailOneGround, measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

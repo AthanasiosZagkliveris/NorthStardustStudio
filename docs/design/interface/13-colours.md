@@ -171,7 +171,7 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 
 ## 6. Text: one sentence, one ink
 
-**Every colour from its root chapter card** (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in the cards and tiles should have a card's colour tint"; "All the colours should be related to their root chapter card!"). This rule governs every row of this guide inside a coloured part. Wherever a part is drawn in a hue of its own (`--strategy-theme-hue`, given on the part), everything in it draws in that hue: its dialogs, tiles and floating cards; its titles (dialog, column, card, section, tile), a card's written name and number, its Back arrow, rails and "i"; its labels, values, tile lines and links. Three things keep their own colours: the field boxes and the words typed or picked in them stay neutral (owner, 2026-12-10, "Neutral", s8); the meaning colours stay (a missing field's or a remove x's red, a met total's green, a Channel's green mark on the lines it made); and a completed card keeps its state's ink (s3). It is built once, in `src/styles/colors.css` ("A coloured card's words in its own hue"): inside a coloured part the neutral inks are named again in the hue. The strong, body, default, secondary and title inks become the hue's deep ink `--theme-text-ink-deep` (`--card-ink`), which holds 4.5:1 on a title band's 24% tint as on the card. The muted and subtle inks, a label and a link become the hue's text ink `--theme-text-ink`. A part with no hue keeps the neutral inks. The walk checks every word and mark of every layer (`card-hue`, phone and laptop) and their contrast (`text-contrast`) in the three modes. The founder's, PSC register's and Trade mark's labels had taken the Legal Entity's teal wherever they stood; they now take their card's hue.
+**Every colour from its root chapter card** (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in the cards and tiles should have a card's colour tint"; "All the colours should be related to their root chapter card!"). This rule governs every row of this guide inside a coloured part. Wherever a part is drawn in a hue of its own (`--strategy-theme-hue`, given on the part), everything in it draws in that hue: its dialogs, tiles and floating cards; its titles (dialog, column, card, section, tile), a card's written name and number, its Back arrow, rails and "i"; its labels, values, tile lines and links. Three things keep their own colours: the field boxes and the words typed or picked in them stay neutral (owner, 2026-12-10, "Neutral", s8); the meaning colours stay (a missing field's or a remove x's red, a met total's green, a Channel's green mark on the lines it made); and a completed card keeps its state's ink (s3). It is built once, in `src/styles/colors.css` ("A coloured card's words in its own hue"): inside a coloured part the neutral inks are named again in the hue. The strong, body, default, secondary, muted, subtle and title inks become the hue's deep ink `--theme-text-ink-deep` (`--card-ink`), which holds 4.5:1 on a title band's 24% tint as on the card; a link on a band takes it too. A label and a link elsewhere take the hue's text ink `--theme-text-ink`, so a label never looks like the words around it (walk row `label-owner`), in sepia on a band too. A part with no hue keeps the neutral inks. The walk checks every word and mark of every layer (`card-hue`, phone and laptop) and their contrast (`text-contrast`) in the three modes. The founder's, PSC register's and Trade mark's labels had taken the Legal Entity's teal wherever they stood; they now take their card's hue.
 
 **One sentence, one ink** (owner, 2026-12-09, the Aesthetics dialog: mixed inks inside one label): every word of a label, an option or a title is drawn in ONE ink. The last word held to its "i" (`.info-note-glue`) and a bold or slanted word take their sentence's ink. The "i", a link and the muted line under an option are separate parts and keep their own. The rule's owner is AI 9 s2, "One sentence, one ink" (next to "Text holds its contrast where it is drawn"); the walk checks it (`one-ink-per-label`, `one-ink-per-label-page`).
 
@@ -578,25 +578,25 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/conversation/02-dynamic-tables.css:1158` | #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00 | `background:linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);` |
 | `src/styles/conversation/02-dynamic-tables.css:1166` | #fff | `border:2px solid #fff;` |
 | `src/styles/conversation/02-dynamic-tables.css:1168` | #0006, #0006 | `box-shadow:0 0 0 1px #0006, inset 0 0 0 1px #0006;` |
-| `src/styles/global.css:363` | #ffffff | `--floating-caption-ink: #ffffff;` |
-| `src/styles/global.css:375` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
-| `src/styles/global.css:376` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
-| `src/styles/global.css:379` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
-| `src/styles/global.css:380` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:385` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
-| `src/styles/global.css:476` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
-| `src/styles/global.css:477` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
-| `src/styles/global.css:478` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
-| `src/styles/global.css:479` | rgba(0, 0, 0, 0.45) | `--cell-shade: rgba(0, 0, 0, 0.45);` |
-| `src/styles/global.css:486` | rgba(255, 252, 244, 0.8) | `--box-light: rgba(255, 252, 244, 0.8);` |
-| `src/styles/global.css:487` | rgba(60, 40, 20, 0.2) | `--box-shade: rgba(60, 40, 20, 0.2);` |
-| `src/styles/global.css:488` | rgba(255, 252, 244, 0.55) | `--cell-light: rgba(255, 252, 244, 0.55);` |
-| `src/styles/global.css:489` | rgba(60, 40, 20, 0.14) | `--cell-shade: rgba(60, 40, 20, 0.14);` |
-| `src/styles/global.css:500` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
-| `src/styles/global.css:501` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
-| `src/styles/global.css:502` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
-| `src/styles/global.css:503` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:504` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/global.css:371` | #ffffff | `--floating-caption-ink: #ffffff;` |
+| `src/styles/global.css:383` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
+| `src/styles/global.css:384` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
+| `src/styles/global.css:387` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
+| `src/styles/global.css:388` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
+| `src/styles/global.css:393` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/global.css:484` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
+| `src/styles/global.css:485` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
+| `src/styles/global.css:486` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
+| `src/styles/global.css:487` | rgba(0, 0, 0, 0.45) | `--cell-shade: rgba(0, 0, 0, 0.45);` |
+| `src/styles/global.css:494` | rgba(255, 252, 244, 0.8) | `--box-light: rgba(255, 252, 244, 0.8);` |
+| `src/styles/global.css:495` | rgba(60, 40, 20, 0.2) | `--box-shade: rgba(60, 40, 20, 0.2);` |
+| `src/styles/global.css:496` | rgba(255, 252, 244, 0.55) | `--cell-light: rgba(255, 252, 244, 0.55);` |
+| `src/styles/global.css:497` | rgba(60, 40, 20, 0.14) | `--cell-shade: rgba(60, 40, 20, 0.14);` |
+| `src/styles/global.css:508` | rgba(255, 255, 255, 0.75) | `--box-light: rgba(255, 255, 255, 0.75);` |
+| `src/styles/global.css:509` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
+| `src/styles/global.css:510` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
+| `src/styles/global.css:511` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
+| `src/styles/global.css:512` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:768` | #ffffff | `color: #ffffff;` |

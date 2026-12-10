@@ -23,7 +23,7 @@
 
     z-index: 1;
 
-    padding-left: 10px;
+    padding-left: var(--number-inset);
 
     pointer-events: none;
 
@@ -38,7 +38,7 @@
     grid-column: 2;
     grid-row: 1;
 
-    padding-left: 38px;
+    padding-left: var(--number-text-start);
 
 }
 
@@ -79,7 +79,7 @@
 
     z-index: 1;
 
-    padding-left: 10px;
+    padding-left: var(--number-inset);
 
     pointer-events: none;
 
@@ -101,7 +101,7 @@
     grid-column: 2;
     grid-row: 1;
 
-    padding-left: 38px;
+    padding-left: var(--number-text-start);
 
 }
 
@@ -148,7 +148,7 @@
 
 .business-subchannel-card > .business-subchannel-head > :is(.business-subchannel-name, .suggested-input, .suggested-input input) {
 
-    padding-left: 38px;
+    padding-left: var(--number-text-start);
 
 }
 
@@ -196,7 +196,7 @@
 
     z-index: 1;
 
-    padding-left: 10px;
+    padding-left: var(--number-inset);
 
     pointer-events: none;
 
@@ -209,7 +209,16 @@
     grid-column: 3;
     grid-row: 1;
 
-    padding-left: 38px;
+    padding-left: var(--number-text-start);
+
+}
+
+/* (A name written as words, not typed in a cell -- a founder's -- starts the figure and 12px after its number, as every written card name (AI 9 s2, "A number
+   stands 12px before what it numbers"); it took the cell's start, 22px after "1." (owner, 2026-12-10, a founder's card).) */
+.floating-card-body .legal-entity-card > .legal-entity-card-head > .strategy-name-static,
+.column-tile-content .legal-entity-card:not(.floating-card-body *) > .fold-card-head > .strategy-name-static {
+
+    padding-left: var(--number-name-start);
 
 }
 
@@ -1379,7 +1388,8 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 :root:root .strategy-box-head:not(.delivery-card *) > .strategy-name-static {
 
-    padding-left: 28px;
+    /* (The number's figure and the 12px gap: 28px at 16px.) */
+    padding-left: var(--number-name-start);
 
 }
 
@@ -1387,7 +1397,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
    words; the link takes this card's inset instead (text-links.css); owner, 2026-12-06, "Check the alignment and gaps on the card's names".) */
 .legal-entity-card > .legal-entity-card-head > .strategy-name-static {
 
-    --name-link-inset: 28px;
+    --name-link-inset: var(--number-name-start);
 
 }
 
