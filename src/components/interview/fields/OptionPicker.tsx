@@ -352,6 +352,10 @@ export default function OptionPicker({
             row.toggleAttribute("data-control-under", need() > room + 0.5);
         };
         decide();
+        // (No ResizeObserver where the app is not drawn (the tests' document): the decision once is all there is.)
+        if (typeof ResizeObserver === "undefined") {
+            return;
+        }
         const watch = new ResizeObserver(decide);
         watch.observe(row);
         return () => watch.disconnect();
