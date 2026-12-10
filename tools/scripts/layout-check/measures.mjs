@@ -3241,6 +3241,28 @@ function measureBoxSubtitle() {
             out.push({ rule, detail: words + ": the band under it is tinted" });
         }
     }
+    // (ONE BOX TITLE BAND (owner, 2026-12-10: "Are they (subsection) the same (colour, style, text, size, alignment)?"): a box title with its "i" -- a Profile's
+    // PSYCHOGRAPHICS -- and a sub-title -- FINDING & CHOOSING -- hold their words centred in the band, the same room over and under them (it stood 18px over,
+    // 11px under).)
+    const bands = [...document.querySelectorAll(".business-segment-box > .legal-entity-org-section:first-child:has(> .legal-entity-label-info:only-child), .business-segment-box > .legal-entity-org-section:has(> .business-box-subtitle)")]
+        // (A Section band -- a dialog's BUSINESS DATA -- is its own part, section-band.css, with its own rows.)
+        .filter(node => node.getClientRects().length && !node.closest("[hidden]") && !node.matches(".section-band"));
+    for (const band of bands) {
+        const label = band.querySelector(".business-box-subtitle, .business-foundation-label");
+        const text = label && [...label.querySelectorAll("*"), label].flatMap(node => [...node.childNodes]).find(node => node.nodeType === 3 && node.textContent.trim());
+        if (!text) {
+            continue;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
+        const box = band.getBoundingClientRect();
+        const over = Math.min(...rects.map(rect => rect.top)) - box.top;
+        const under = box.bottom - Math.max(...rects.map(rect => rect.bottom));
+        if (Math.abs(over - under) > 2) {
+            out.push({ rule, detail: text.textContent.trim().slice(0, 24) + ": " + Math.round(over) + "px over its words, " + Math.round(under) + "px under" });
+        }
+    }
     return out;
 }
 
@@ -3817,6 +3839,37 @@ function measureDialogTileTitlesWhole() {
  * A DIALOG'S VIEW CHOICE STANDS ON ITS TITLE BAND (owner, 2026-12-10: "Place the channels and Journey Stages in the top coloured band like the Tiles and Table"):
  * the Channels & Journey dialog's Channels or Journey Stages, as a stage's Table or Tiles, stands in the title band, clear of the title's words.
  */
+function measureDialogTileFourItems() {
+    // (AI 9 s4, "Four listed items, beside the '+'"; owner, 2026-12-10: "In these tiles there is space for 4 listed items" -- Social Media's tile in Channels &
+    // Journey showed 3 of its 5.) A dialog tile listing four items or more shows four where its room holds four lines; where four lines do not fit at the body
+    // size, the dialog takes the small size.
+    const rule = "a dialog tile with four items or more shows four where they fit, taking the small size for them";
+    const out = [];
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    if (!dialog) {
+        return out;
+    }
+    for (const slot of dialog.querySelectorAll(".section-tile-slot")) {
+        const tile = slot.querySelector(".section-tile:not(.card-tile)");
+        const list = slot.querySelector(".section-tile-list");
+        if (!tile || !list || list.children.length < 4 || !tile.getClientRects().length) {
+            continue;
+        }
+        const box = tile.getBoundingClientRect();
+        const title = tile.querySelector(":scope > .section-tile-title");
+        const line = parseFloat(getComputedStyle(list).lineHeight) || 0;
+        const room = box.bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0) - (title ? title.getBoundingClientRect().bottom : box.top) - 12;
+        const bottom = Math.min(list.getBoundingClientRect().bottom, box.bottom) + 0.5;
+        const shown = [...list.children].filter(item => item.getBoundingClientRect().height > 0 && item.getBoundingClientRect().bottom <= bottom).length;
+        const name = (tile.textContent ?? "").trim().slice(0, 20);
+        if (shown < 4 && room >= 4 * line - 0.5) {
+            out.push({ rule, where: name, detail: "shows " + shown + " of " + list.children.length + " with room for four lines" });
+        } else if (shown < 4 && !tile.hasAttribute("data-title-small")) {
+            out.push({ rule, where: name, detail: "shows " + shown + " at the body size, not taking the small size" });
+        }
+    }
+    return out;
+}
 function measureRelationshipHeadsOneRow() {
     // (AI 9 s11, "The Customer Relationship table"; owner, 2026-12-10: "Adjust the columns so the journey stage i could fit in a single row". An upright phone
     // stacks a stage's parts and keeps its own heads.)
@@ -3884,7 +3937,7 @@ function measureViewChoiceOnBand() {
     }
     return out;
 }
-export { measureRailOneGround, measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth, measurePageRailUnderLayer, measureDialogHeaderNamesWhole, measureDialogTileTitlesWhole, measureViewChoiceOnBand, measureRelationshipHeadsOneRow };
+export { measureRailOneGround, measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth, measurePageRailUnderLayer, measureDialogHeaderNamesWhole, measureDialogTileTitlesWhole, measureViewChoiceOnBand, measureRelationshipHeadsOneRow, measureDialogTileFourItems };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

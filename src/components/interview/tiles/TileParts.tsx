@@ -451,7 +451,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
         const apply = () => {
             const slotNode = tile.closest<HTMLElement>(".section-tile-slot");
             const cardNode = node.closest(".section-tiles-quad") ? tile.closest<HTMLElement>(".conversation-card") : null;
-            const key = [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|");
+            const key = [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML, slotNode?.querySelector(".section-tile-list")?.children.length ?? 0].join("|");
             const fresh = measured === null || measured.key !== key;
             // (A TITLE THAT WRAPS IS AS WIDE AS ITS LONGEST LINE (layout rules section 8, "Tile anatomy"; 2026-11-20): its rule then runs under its words, as a
             // title broken by hand does, never across the whole tile.)
@@ -506,6 +506,23 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 const words = node.querySelector<HTMLElement>(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
                 return !!words && words.scrollHeight > words.clientHeight + 2;
             };
+            // (A DIALOG TILE'S FOUR LISTED ITEMS (owner, 2026-12-10: "In these tiles there is space for 4 listed items"; AI 9 s4, "Four listed items, beside the
+            // '+'", and s8, a dialog's small tiles, "so four lines of the list fit above the tile's foot"): a tile listing four items or more whose fourth line does
+            // not fit between its list's top and the tile's padding at the body size -- Social Media's in a 197px Channels & Journey tile, 95px for 104 -- takes
+            // the small size, every tile of the dialog with it. Read at the body size, before the small size is set.)
+            const listCut = (): boolean => {
+                if (tile.classList.contains("card-tile") || !tile.closest(".section-tile-dialog") || tile.hasAttribute("data-title-small")) {
+                    return false;
+                }
+                const list = (slotNode ?? tile).querySelector<HTMLElement>(".section-tile-list");
+                if (!list || list.children.length < 4) {
+                    return false;
+                }
+                const line = parseFloat(getComputedStyle(list).lineHeight) || 0;
+                // (The list's room from the title's band -- 12px under it (AI 9 s8) -- to the tile's padding: the list itself may not stand there yet.)
+                const room = tile.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0) - tile.clientTop - node.getBoundingClientRect().bottom - 12;
+                return line > 0 && room < 4 * line - 0.5;
+            };
             // (A tile not shown -- another Segment's chapter, behind the carousel -- measures nothing and needs nothing: it never makes the page's titles small.)
             const shown = first ? first.shown : tile.getBoundingClientRect().width > 0;
             // (EVERY TILE TITLE ONE SIZE (owner, 2026-11-24 04:54 UTC+2: "All the tiles' titles should have the same size!"): a master tile's title keeps the size
@@ -519,7 +536,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 return width > tile.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) + 0.5;
             };
             const needs = fresh || !measured
-                ? shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide() || rowsCut())
+                ? shown && (quadTile ? wordTooWide() || longestTooWide() : node.getBoundingClientRect().top - tile.getBoundingClientRect().top < 12 + tile.clientTop || node.scrollHeight > node.clientHeight + 1 || wordTooWide() || rowsCut() || listCut())
                 : measured.needs;
             first = null;
             // (ONE TITLE SIZE ON A PAGE (owner, 2026-11-24 03:14 UTC+2: "Be consistent, use only the same size and style for the text per titles"): where one master tile's
@@ -557,7 +574,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 }
             }
             // (The key read after the size is settled: the next measure on the same inputs finds it.)
-            measured = { key: [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|"), needs };
+            measured = { key: [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML, slotNode?.querySelector(".section-tile-list")?.children.length ?? 0].join("|"), needs };
             if (card && card.hasAttribute("data-titles-small") !== small) {
                 card.toggleAttribute("data-titles-small", small);
                 announceTitlesUnified();
