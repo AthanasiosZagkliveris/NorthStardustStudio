@@ -183,7 +183,7 @@ describe("LegalEntityEditor requirement type and free-text numbers", () => {
 
         // The saved "Other (not listed)" shows as "Other".
         const legalForm = document.querySelector(".legal-entity-legal-form .option-picker-trigger")!;
-        expect(legalForm.querySelector(".option-picker-value")?.textContent).toBe("Other");
+        expect(legalForm.querySelector(".option-picker-value .option-picker-option-full")?.textContent).toBe("Other");
 
         const type = screen.getByRole("button", { name: /^Legal requirement 1 type/ });
         fireEvent.click(type);
