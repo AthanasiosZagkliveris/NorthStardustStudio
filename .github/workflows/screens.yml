@@ -9,6 +9,9 @@ name: Screens
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
+  # (On main: its snapshots drawn once a commit and kept for every pull request on it; the main-snapshots job.)
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +22,7 @@ concurrency:
 # reading mode; main, then the change, in each part. Each part fails on its own size only.
 jobs:
   screens:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -39,6 +43,98 @@ jobs:
         with:
           fetch-depth: 0
 
+      # NOTHING DRAWN CHANGED, NOTHING TO COMPARE (owner, 2026-12-10: "Is there any way to speed it up?"): a pull request whose files are documents, tests,
+      # workflows or tools outside the checks draws what main draws (parts.mjs, the files no row reads); it passes at once.
+      - name: Does the change draw?
+        id: drawn
+        run: |
+          base=$(git merge-base HEAD "origin/${{ github.base_ref || 'main' }}")
+          drawn=$(git diff --name-only "$base" HEAD | node -e 'const NOT = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//]; let n = 0; require("readline").createInterface({ input: process.stdin }).on("line", file => { if (file && !NOT.some(p => p.test(file))) n += 1; }).on("close", () => console.log(n));')
+          echo "drawn=$drawn" >> "$GITHUB_OUTPUT"
+          echo "main=$(git rev-parse "origin/${{ github.base_ref || 'main' }}")" >> "$GITHUB_OUTPUT"
+          [ "$drawn" = "0" ] && echo "No drawn file changed: the screens are main's." >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/setup-node@v7
+        if: steps.drawn.outputs.drawn != '0'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: steps.drawn.outputs.drawn != '0'
+
+      - run: npx playwright install --with-deps chromium
+        if: steps.drawn.outputs.drawn != '0'
+
+      # MAIN'S SNAPSHOTS, KEPT: main drawn once for each of its commits (and each version of the snapshot script), then read by every pull request on it.
+      - name: Main's snapshots
+        if: steps.drawn.outputs.drawn != '0'
+        id: before
+        uses: actions/cache/restore@v6
+        with:
+          path: exports/screens-main
+          key: screens-main-${{ steps.drawn.outputs.main }}-${{ matrix.size }}-${{ matrix.themes }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
+
+      # Main, beside the change, only where its snapshots are not kept: its own copy of the code, with the same packages when the lock file is the same.
+      - name: Main beside the change
+        if: steps.drawn.outputs.drawn != '0' && steps.before.outputs.cache-hit != 'true'
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
+          if cmp -s package-lock.json ../base/package-lock.json; then cp -al node_modules ../base/; else (cd ../base && npm ci); fi
+
+      - name: Start the change (and main where needed)
+        if: steps.drawn.outputs.drawn != '0'
+        run: |
+          nohup npx vite --port 1420 --strictPort > /tmp/after.log 2>&1 &
+          ports=1420
+          if [ -d ../base ]; then (cd ../base && nohup npx vite --port 1421 --strictPort > /tmp/before.log 2>&1 &); ports="1420 1421"; fi
+          for port in $ports; do
+            for i in $(seq 1 60); do curl -sf "http://localhost:$port/" > /dev/null && break; sleep 2; done
+          done
+
+      - name: Compare the screens
+        if: steps.drawn.outputs.drawn != '0'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --before-snapshots exports/screens-main --sizes "${{ matrix.size }}" --themes "${{ matrix.themes }}"
+
+      - name: Keep main's snapshots
+        if: steps.drawn.outputs.drawn != '0' && steps.before.outputs.cache-hit != 'true' && hashFiles('exports/screens-main/*.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: exports/screens-main
+          key: screens-main-${{ steps.drawn.outputs.main }}-${{ matrix.size }}-${{ matrix.themes }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
+
+      - name: Keep the list and the snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens-${{ strategy.job-index }}
+          path: exports/screens/
+          retention-days: 7
+
+  # MAIN'S SNAPSHOTS, DRAWN ONCE A COMMIT (owner, 2026-12-10: "Is there any way to speed it up?"): on main, each size is drawn and kept in the cache that
+  # every pull request on this commit reads, so a pull request draws only its own side. A cache made on main is one every pull request can read.
+  main-snapshots:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { size: "phone upright", themes: "light" }
+          - { size: "phone sideways", themes: "light" }
+          - { size: "tablet upright", themes: "light" }
+          - { size: "tablet sideways", themes: "light" }
+          - { size: "laptop", themes: "light" }
+          - { size: "laptop", themes: "dark" }
+          - { size: "laptop", themes: "sepia" }
+    name: main snapshots (${{ matrix.size }}, ${{ matrix.themes }})
+
+    steps:
+      - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -48,29 +144,14 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      # Main, beside the change: its own copy of the code, with the same packages when the lock file is the same.
-      - name: Main beside the change
+      - name: Draw main
         run: |
-          git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
-          if cmp -s package-lock.json ../base/package-lock.json; then cp -al node_modules ../base/; else (cd ../base && npm ci); fi
+          nohup npx vite --port 1420 --strictPort > /tmp/main.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf "http://localhost:1420/" > /dev/null && break; sleep 2; done
+          node tools/scripts/layout-check/screens.mjs --before http://localhost:1420 --before-snapshots exports/screens-main --snapshot-only --sizes "${{ matrix.size }}" --themes "${{ matrix.themes }}"
 
-      - name: Start both
-        run: |
-          nohup npx vite --port 1420 --strictPort > /tmp/after.log 2>&1 &
-          (cd ../base && nohup npx vite --port 1421 --strictPort > /tmp/before.log 2>&1 &)
-          for port in 1420 1421; do
-            for i in $(seq 1 60); do curl -sf "http://localhost:$port/" > /dev/null && break; sleep 2; done
-          done
-
-      - name: Compare the screens
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --sizes "${{ matrix.size }}" --themes "${{ matrix.themes }}"
-
-      - name: Keep the list and the snapshots
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Keep main's snapshots
+        uses: actions/cache/save@v6
         with:
-          name: screens-${{ strategy.job-index }}
-          path: exports/screens/
-          retention-days: 7
+          path: exports/screens-main
+          key: screens-main-${{ github.sha }}-${{ matrix.size }}-${{ matrix.themes }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
