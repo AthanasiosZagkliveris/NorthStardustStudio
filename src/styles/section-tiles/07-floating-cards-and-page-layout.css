@@ -1180,57 +1180,6 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
-/* A FLOATED CARD'S COST ROW ON THE CARD'S GRID (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card", then "change the 158 to 160"; AI 9 s4,
-   "One grid in a floated card"): a price is money, the S step (220px), wider than the label column it stood under, so each field of the row -- the Qty, the
-   Price (£), the Frequency -- is a side-label row as the card's other rows: its label in the label column, its cell from the control column at its own step,
-   the Frequency's list to the name cell's edge. An upright phone has had these rows since round 11 (below). Walk row "floated-card-grid". */
-@media (min-width: 601px) and (not (max-height: 479px)) {
-
-    .floating-card-body .business-capability-cost-grid .business-capability-cost-row {
-
-        grid-template-columns: minmax(0, 1fr);
-
-        row-gap: var(--space-field);
-
-    }
-
-    .floating-card-body .business-capability-cost-grid .business-capability-cost-row > .business-foundation-field {
-
-        grid-column: 1 / -1;
-        width: auto;
-
-        display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-        column-gap: var(--side-label-gap);
-        align-items: center;
-
-    }
-
-    .floating-card-body .business-capability-cost-grid .business-capability-cost-row > .business-foundation-field > :not(:first-child) {
-
-        grid-column: 2;
-
-    }
-
-    .floating-card-body .business-capability-cost-grid .business-capability-cost-row > .business-foundation-field > .number-cell {
-
-        justify-self: start;
-
-    }
-
-    /* (A Frequency shown as text is a record row on the grid, one line high as on an upright phone (below): it no longer keeps a cell's height to stand
-       level with a Price beside it, so a band it ends closes 12px under its words.) */
-    .floating-card-body .business-capability-cost-grid .business-capability-cost-row .business-capability-static-value {
-
-        height: auto;
-        min-height: 0;
-
-        line-height: var(--field-line);
-
-    }
-
-}
-
 /* A FUNDING SOURCE'S FLOATED CARD ON THE CARD'S GRID (owner, 2026-12-09: "Also here." on the Funding card; AI 9 s4, "One grid in a floated card"): its
    short fields -- Funding Type, Provider, Total Amount, Status, Received So Far, Funding Schedule, Expected -- are side-label rows: the label in the label
    column, the cell from the control column at its own step (an amount the S step, a month the Date step), a list alone in its row to the name cell's edge
@@ -1245,10 +1194,18 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
     }
 
+    /* (THE LABELS ON ONE ROW (owner, 2026-12-10: "on funding cards I want all the labels to fit in a single row"): the label column is the card's widest
+       label and "i", measured (OneLabelColumn, --card-own-label-col), never under the grid's label column.) */
+    .floating-card-body .financial-funding-floating .business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child {
+
+        white-space: nowrap;
+
+    }
+
     .floating-card-body .financial-funding-floating .business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) {
 
         display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+        grid-template-columns: max(var(--card-label-col), var(--card-own-label-col, 0px)) minmax(0, 1fr);
         column-gap: var(--side-label-gap);
         align-items: center;
 
@@ -1263,6 +1220,20 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
     .floating-card-body .financial-funding-floating .business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :is(.number-cell, .date-cell, .month-picker, input[inputmode]) {
 
         justify-self: start;
+
+    }
+
+    /* (A list too wide to stand beside the label column stands under its label (OneLabelColumn, data-label-over; AI 9 s4, "Labels on one row").) */
+    .floating-card-body .financial-funding-floating .business-foundation-field[data-label-over] {
+
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--space-label);
+
+    }
+
+    .floating-card-body .financial-funding-floating .business-foundation-field[data-label-over] > :not(:first-child) {
+
+        grid-column: 1;
 
     }
 
@@ -4178,17 +4149,16 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 /* THE OTHER FLOATED CARDS ON THE CARD'S GRID (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card", then "change the 158 to 160" and "make
    the cards 2 px larger"; AI 9 s4, "One grid in a floated card"). Walk row "floated-card-grid".
-   - A single choice beside its label (a Competitor's or an Offering's Type) and a Profile's age: the label in the label column, the cell from the control column.
-     (The Type's label was as wide as its word, the age's cell at the band's right end.)
-   - A Competitor's price, From and To: a side-label row each, the cells under one another from the control column. (One row held them at their own label widths;
-     on the grid, "To" and its Code cell no longer fit after the From cell.)
+   - A Profile's age: the label in the label column, the cell from the control column (the age's cell stood at the band's right end).
+   - A Competitor's or an Offering's Type stays as before the grid, its list starting where the From cell starts (owner, 2026-12-09, item 6: "From, and To.
+     Their cells need alignment"; walk row "range-cells-aligned").
+   - A Competitor's price, From and To, and a cost row's Qty, Price (£) and Frequency stay on one row, as before the grid (owner, 2026-12-10: "Why did you change
+     the From To?", "This section was very nice placed all these information horizontally next to each other!").
    (A founder's Salary | Frequency and Working Hrs | Delivery Hrs: 12-page-tabs-and-channel-card.css, "A FOUNDER'S FLOATING CARD".) */
 @layer screen {
 
 @media (min-width: 601px) and (not (max-height: 479px)) {
 
-    .floating-card-body .business-foundation-card .business-field-run-compact > .business-field-inline,
-    .floating-card-body .business-foundation-card .business-demand-range > .business-field-inline,
     .floating-card-body .business-foundation-card .legal-entity-pair:has(> .business-profile-age) {
 
         display: grid;
@@ -4199,28 +4169,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    .floating-card-body .business-foundation-card .business-field-run-compact > .business-field-inline > :not(:first-child),
-    .floating-card-body .business-foundation-card .business-demand-range > .business-field-inline > :not(:first-child) {
-
-        grid-column: 2;
-
-    }
-
-    .floating-card-body .business-foundation-card .business-field-run-compact > .business-field-inline > .business-foundation-label-info,
-    .floating-card-body .business-foundation-card .business-demand-range > .business-field-inline > .field-label {
-
-        min-width: 0;
-
-    }
-
-    .floating-card-body .business-foundation-card .business-demand-range {
-
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-
-    }
-
-    .floating-card-body .business-foundation-card :is(.business-demand-range > .business-field-inline, .legal-entity-pair) > :is(.number-cell, .business-profile-age) {
+    .floating-card-body .business-foundation-card .legal-entity-pair > .business-profile-age {
 
         justify-self: start;
 

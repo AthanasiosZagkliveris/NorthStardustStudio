@@ -25,12 +25,17 @@ import { summaryText } from "../cards/cardSummary.ts";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/numberInput.ts";
+import OneLabelColumn from "../cards/OneLabelColumn.tsx";
+
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
+
+/** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
+const FUNDING_LABELS = ".business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child";
 
 /* ==========================================================
    The editor
@@ -874,7 +879,7 @@ export default function FinancialFoundationEditor({
                                         <div className="business-capability-row">
                                             {textInput(labelWithCurrency(nature === "debt" ? "Principal Amount" : "Total Amount", currency), what + " amount",
                                                 source.amount, (next) => changeSource(source.id, { amount: next }), amountPlaceholder,
-                                                undefined, NUMBER_LIMITS.money)}
+                                                undefined, NUMBER_LIMITS.cardMoney)}
                                             {picker("Status", what + " status", FUNDING_STATUSES, source.status,
                                                 (next) => changeSource(source.id, { status: next as FundingSourceValue["status"] }),
                                                 "Select a status", explain(FUNDING_STATUSES))}
@@ -883,8 +888,11 @@ export default function FinancialFoundationEditor({
                                                 (next) => changeSource(source.id, { received: next }),
                                                 source.status === "approved" ? amountPlaceholder : "All of it, unless less",
                                                 ["How much has actually arrived. The rest counts as confirmed future money."],
-                                                NUMBER_LIMITS.money
+                                                NUMBER_LIMITS.cardMoney
                                             )}
+                                            {/* (THE LABELS ON ONE ROW (owner, 2026-12-10: "on funding cards I want all the labels to fit in a single row"): the card's label
+                                                column is its widest label and "i".) */}
+                                            <OneLabelColumn labels={FUNDING_LABELS} />
                                         </div>
                         ,
                             standingLine(source)

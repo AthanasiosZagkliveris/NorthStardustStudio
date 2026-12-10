@@ -919,8 +919,11 @@
 
     /* Journey Stage and Goals as wide as their words ("Evaluation" and its "i"; "Grow" and its tick; a subchannel such as "Ambassador" after its bullet, whole:
        owner, 2026-11-14 19:04), the Approach the rest (owner, 2026-11-13 11:44). */
-    --stage-col:8.5rem;
-    --goals-col:5rem;
+    /* (THE HEADS ON ONE ROW (owner, 2026-12-10: "Adjust the columns so the journey stage i could fit in a single row"): each of the two columns is at least
+       its heading, its words and its "i" on one row, measured in the font it is drawn in (OneLabelColumn sets --stage-head-col and --goals-head-col on the
+       card); the Approach takes what they leave. The card keeps its width.) */
+    --stage-col:max(8.5rem, var(--stage-head-col, 0px));
+    --goals-col:max(5rem, var(--goals-head-col, 0px));
 
     grid-template-columns:var(--stage-col) var(--goals-col) minmax(0, 1fr);
 
@@ -1613,6 +1616,25 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
     .business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label {
 
         display: none;
+
+    }
+
+    /* (The heads on one row each, words and "i" (owner, 2026-12-10): their columns are as wide as that row, --stage-head-col and --goals-head-col.) */
+    .business-relationship-stage-row[data-head] .business-foundation-label {
+
+        white-space: nowrap;
+
+    }
+
+}
+
+/* (An upright phone stacks a stage's parts: the heads' measured widths are not its columns.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .business-relationship-stage-row {
+
+        --stage-head-col: 0px;
+        --goals-head-col: 0px;
 
     }
 

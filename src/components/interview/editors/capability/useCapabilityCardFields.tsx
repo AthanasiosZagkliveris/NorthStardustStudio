@@ -392,9 +392,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         </span>
                     </div>
                 )}
-                {plan.on && plan.type !== "" && plan.lines.length > 0 && sum !== 100 && (
-                    <p className="business-capability-total business-capability-alarm">The payments must total 100%</p>
-                )}
 
                 {plan.on && dateNotice !== null && dateNotice.owner === what && (
                     <p className="business-capability-total business-capability-alarm">{dateNotice.text}</p>
