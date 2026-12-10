@@ -44,7 +44,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A tile's content |  | probe: "a tile's list starts 12px under the title's underline", "a tile's symbol stands 12px under its title's rule" |
 | s4 | Titles on a page | `chapters-centred` | probe: "a Master Tile's title wraps before it is cut, three lines at most" |
 | s4 | The Workbook and the Handbook | `band-heights` | rule table `band-heights` |
-| s4 | The Landing page | `landing-name`, `landing-phone-buttons` |  |
+| s4 | The Landing page | `landing-link-in-line-size`, `landing-name`, `landing-phone-buttons` |  |
 | s4 | A tile under the pointer |  | probe: the hover reactions ("a page tile grows") |
 | s4 | Spacing between list lines |  | probe: "a tile's list items are one line each ... and inside the list" |
 | s4 | A card's length (floating cards and dialogs) | `card-foot-12` | probe: "a card ends 12px above the footer at the lowest", "a card's body does not scroll on its own" |
