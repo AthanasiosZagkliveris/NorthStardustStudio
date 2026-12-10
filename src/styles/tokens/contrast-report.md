@@ -10,19 +10,19 @@ Every pair of colours that meet, in every reading mode (auto is dark or light). 
 
 | Pair | Why | Kind | Needs | Ratio | |
 |---|---|---|---|---|---|
-| text-body on bg-page | body copy on the page | text | 4.5 | 18.88 | ok |
-| text-body on bg-surface | body copy on a surface | text | 4.5 | 18.88 | ok |
-| text-body on bg-card-tint | body copy on the neutral card ground | text | 4.5 | 17.16 | ok |
-| text-body on bg-hover | body copy on a hovered row | text | 4.5 | 17.32 | ok |
-| text-default on bg-page | default text on the page | text | 4.5 | 17.74 | ok |
+| text-body on bg-page | body copy on the page | text | 4.5 | 15.52 | ok |
+| text-body on bg-surface | body copy on a surface | text | 4.5 | 15.52 | ok |
+| text-body on bg-card-tint | body copy on the neutral card ground | text | 4.5 | 14.11 | ok |
+| text-body on bg-hover | body copy on a hovered row | text | 4.5 | 14.24 | ok |
+| text-default on bg-page | default text on the page | text | 4.5 | 15.57 | ok |
 | title-ink on bg-page | titles and captions on the page | text | 4.5 | 11.49 | ok |
 | text-strong on bg-page | strong text on the page | text | 4.5 | 14.68 | ok |
 | text-secondary on bg-page | secondary text on the page | text | 4.5 | 10.31 | ok |
 | text-muted on bg-page | muted text on the page | text | 4.5 | 7.56 | ok |
 | text-muted on bg-card-tint | muted text on the neutral card ground | text | 4.5 | 6.87 | ok |
 | text-subtle on bg-page | subtle text on the page | text | 4.5 | 6.05 | ok |
-| text-faint on bg-page | faint text on the page | text | 4.5 | 4.83 | ok |
-| text-faint-on-tint on bg-card-tint | faint text on the neutral card ground (its own token for this ground) | text | 4.5 | 4.73 | ok |
+| text-faint on bg-page | faint text on the page | text | 4.5 | 5.21 | ok |
+| text-faint-on-tint on bg-card-tint | faint text on the neutral card ground (its own token for this ground) | text | 4.5 | 5.26 | ok |
 | text-primary on bg-page | links on the page | text | 4.5 | 6.39 | ok |
 | text-primary on bg-card-tint | links on the neutral card ground | text | 4.5 | 5.80 | ok |
 | text-primary on bg-primary-tint | links on the blue tint | text | 4.5 | 5.78 | ok |
@@ -57,12 +57,12 @@ Every pair of colours that meet, in every reading mode (auto is dark or light). 
 | line-danger on bg-page | the danger line on the page | mark | 3 | 7.33 | ok |
 | line-good on bg-page | the good line on the page | mark | 3 | 5.32 | ok |
 | line-faint on bg-page | the faint line on the page | mark | 3 | 4.83 | ok |
-| line-divider on bg-page | the divider line on the page | mark | 3 | 3.43 | ok |
-| line-divider on bg-card-tint | the divider line on the neutral card ground | mark | 3 | 3.11 | ok |
-| line-rule on bg-page | a rule on the page | mark | 3 | 3.43 | ok |
-| line-rule on bg-card-tint | a rule on the neutral card ground | mark | 3 | 3.11 | ok |
-| line-hairline on bg-page | a hairline on the page | mark | 3 | 3.43 | ok |
-| line-heading-rule on bg-page | a heading's rule on the page | mark | 3 | 3.43 | ok |
+| line-divider on bg-page | the divider line on the page | mark | 3 | 3.91 | ok |
+| line-divider on bg-card-tint | the divider line on the neutral card ground | mark | 3 | 3.56 | ok |
+| line-rule on bg-page | a rule on the page | mark | 3 | 3.91 | ok |
+| line-rule on bg-card-tint | a rule on the neutral card ground | mark | 3 | 3.56 | ok |
+| line-hairline on bg-page | a hairline on the page | mark | 3 | 3.91 | ok |
+| line-heading-rule on bg-page | a heading's rule on the page | mark | 3 | 3.91 | ok |
 | line-add on bg-page | the add box's border on the page | mark | 3 | 3.96 | ok |
 | line-completed on bg-page | a completed card's border on the page | mark | 3 | 3.39 | ok |
 | pattern-alt on bg-card-tint | the second colour of a striped mark on the neutral card ground | mark | 3 | 15.65 | ok |
@@ -81,7 +81,7 @@ Every pair of colours that meet, in every reading mode (auto is dark or light). 
 | theme-text-accent-deeper on theme-bg-inner (worst of 7 hues: teal) | a System label ink on its card ground (the palette's own rule: 4.5:1 on every ground of every hue) | text | 4.5 | 6.47 | ok |
 | theme-text-bar-ink on theme-bg-bar (worst of 7 hues: teal) | a System label ink on its card ground (the palette's own rule: 4.5:1 on every ground of every hue) | text | 4.5 | 5.89 | ok |
 | theme-text-bar-ink on theme-bg-bar-hover (worst of 7 hues: teal) | a System label ink on its card ground (the palette's own rule: 4.5:1 on every ground of every hue) | text | 4.5 | 5.27 | ok |
-| theme-mark-ink on theme-bg-ground (worst of 7 hues: teal) | a System mark on the card ground | mark | 3 | 3.16 | ok |
+| theme-mark-ink on theme-bg-ground (worst of 7 hues: teal) | a System mark on the card ground | mark | 3 | 3.66 | ok |
 | theme-line-rule on theme-bg-ground (worst of 7 hues: teal) | a System card's rule on its ground | border | 3 | 4.31 | ok |
 | theme-line-rule-light on theme-bg-ground (worst of 7 hues: teal) | a System card's rule on its ground | border | 3 | 3.97 | ok |
 | theme-line-rule on theme-bg-inner (worst of 7 hues: teal) | a System card's rule on its ground | border | 3 | 4.07 | ok |

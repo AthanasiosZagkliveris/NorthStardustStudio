@@ -417,6 +417,18 @@
 
 }
 
+/* A TABLET HELD SIDEWAYS: a dialog's tiles two a row, each half the dialog's tile box less the gap, its chapters side by side or stacked (owner, 2026-12-09 18:18 UTC+2:
+   "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)"; SIDEWAYS_TABLET_QUERY, useVerticalLayout.ts, the same words). */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 601px) and (max-width: 1799px) and (min-height: 480px) {
+
+    .section-tile-dialog .section-tiles-box > .section-tiles {
+
+        --section-tile-size: calc((100cqw - var(--space-card)) / 2 - 0.01px);
+
+    }
+
+}
+
 .page-group .business-foundation-segment-frames > [data-segment-hidden] {
 
     display: none;

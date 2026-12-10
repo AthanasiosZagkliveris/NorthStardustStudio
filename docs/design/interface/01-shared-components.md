@@ -64,7 +64,7 @@ A shared control loads its own stylesheet (it imports it), never only a page's s
 
 **The chosen round and the ticked box** (owner, 2026-11-07: "make consistent all the components"): both read `--choice-fill` and `--choice-mark` (`global.css`): the app's blue with a white mark, and in dark the lighter blue of the focus edge (`--line-primary`) with a dark mark, because the dark blue held only 2.6 to 2.8 on the cards (now 4.8 to 6.3; the mark 7.0). Focused, both take the primary edge and the one ring, `--focus-ring-mix` (Interface 5, R2).
 
-**Contrast of this round's colours** (WCAG 2.2 AA: text 4.5:1, a mark 3:1, SC 1.4.11), measured in the app on 2026-11-04, the Competitor card, in each of the app's three reading modes (it has no high-contrast or forced-colours mode):
+**Contrast of this round's colours** (WCAG 2.2 AA: text 4.5:1, a mark 3:1, SC 1.4.11), measured in the app on 2026-11-04, the Competitor card, in each of the app's three reading modes (it has no high-contrast or forced-colours mode). The light text was softened on 2026-12-10 (Interface 13 s6, "Readable and easy on the eye"), so light words now read lower than measured here (body and default text near 15:1); Interface 13 holds the current values:
 
 | What | Against | Light | Sepia | Dark |
 |---|---|---|---|---|
