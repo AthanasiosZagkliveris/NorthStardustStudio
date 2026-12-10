@@ -19,3 +19,15 @@ export function shownFrame(frame: Element): Element {
     }
     return frame;
 }
+
+/**
+ * A PAGE TAB'S EDGE IS ITS CHAPTER'S EDGE (owner, 2026-12-09: "make the navigation page rail, same to the carousels"): a dialog's tab takes its dialog's edge,
+ * the chapter's hue (--strategy-theme-hue) at the reading mode's edge line (--theme-line-edge); the page's tab took the frame's text colour (a frame drawn
+ * without an edge of its own), so its bullets were white in the dark. Null where the node has no hue.
+ */
+export function chapterEdge(node: Element): string | null {
+    const style = getComputedStyle(node);
+    const hue = style.getPropertyValue("--strategy-theme-hue").trim();
+    const edge = style.getPropertyValue("--theme-line-edge").trim();
+    return hue && edge ? "hsl(" + hue + " " + edge + ")" : null;
+}

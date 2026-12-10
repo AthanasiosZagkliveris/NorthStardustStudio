@@ -1089,7 +1089,7 @@ table.business-relationship-table {
    blue, the same grow-by-a-fifth and ring. In the tag they point the way the bullets run: the previous up, the next down (a quarter turn; the box they take is
    given back so the 12px between the parts is what shows). */
 .strategy-card-nav .page-arrow,
-.carousel-rail .carousel-rail-arrow {
+:is(.carousel-rail, .bullet-rail-armed) .carousel-rail-arrow {
 
     --card-arrow-k: calc(15 / 22);
 
@@ -1112,14 +1112,14 @@ table.business-relationship-table {
 }
 
 .strategy-card-nav .page-arrow::before,
-.carousel-rail .carousel-rail-arrow::before {
+:is(.carousel-rail, .bullet-rail-armed) .carousel-rail-arrow::before {
 
     border-width: calc(14px * var(--card-arrow-k)) calc(22px * var(--card-arrow-k)) calc(14px * var(--card-arrow-k)) 0;
 
 }
 
 .strategy-card-nav .page-arrow[data-direction="next"]::before,
-.carousel-rail .carousel-rail-arrow[data-direction="next"]::before {
+:is(.carousel-rail, .bullet-rail-armed) .carousel-rail-arrow[data-direction="next"]::before {
 
     border-width: calc(14px * var(--card-arrow-k)) 0 calc(14px * var(--card-arrow-k)) calc(22px * var(--card-arrow-k));
 

@@ -4,6 +4,7 @@ import type { RailItem } from "./railItems";
 import { PAGE_STATUS_WORDS } from "../../../framework/engine/status/PageStatus";
 import { slotMargin, useRailSlot } from "./useRailSlot.ts";
 import { railsInBand } from "../../../hooks/useVerticalLayout.ts";
+import NavArrow from "../../controls/NavArrow.tsx";
 
 /**
  * A column of bullets beside the interview card, under its name:
@@ -34,7 +35,9 @@ export default function BulletRail({
 
     label,
 
-    arrow
+    arrow,
+
+    arms
 
 }: {
 
@@ -49,6 +52,12 @@ export default function BulletRail({
      * itself has too few items to draw.
      */
     arrow?: ReactNode;
+    /**
+     * THE ARROWS IN THE TAB, AS A CAROUSEL'S (owner, 2026-12-09: "make the navigation page rail, same to the carousels"; CarouselArrows, its arrows in its
+     * tab): the previous at the tab's top, the next under its last bullet, the same arrows and classes as a dialog's tab (`page-arrow carousel-rail-arrow`).
+     * Given where the rail stands beside the frame (not in the footer's band); the page's own arrows then stand in it.
+     */
+    arms?: { previous: () => void; next: () => void; previousDisabled?: boolean; nextDisabled?: boolean; what: string };
 
 }) {
 
@@ -159,9 +168,12 @@ export default function BulletRail({
     }
 
     return (
-        <nav ref={nav} className={"bullet-rail bullet-rail-" + side} aria-label={label} style={{ "--rail-dots": items.length } as CSSProperties /* (how many bullets it holds: on an upright phone each rail takes that share of the band, so every bullet stands as far from the next) */}>
+        <nav ref={nav} className={"bullet-rail bullet-rail-" + side + (arms ? " bullet-rail-armed" : "")} aria-label={label} style={{ "--rail-dots": items.length } as CSSProperties /* (how many bullets it holds: on an upright phone each rail takes that share of the band, so every bullet stands as far from the next) */}>
 
             {head}
+
+            {/* (The first page has no previous arrow (Interface 8, "The navigation arrows"); its place is kept, so the bullets stand where they do on every page.) */}
+            {arms && <NavArrow className="page-arrow carousel-rail-arrow" direction="previous" label={"Previous " + arms.what} title={"Previous " + arms.what + " (←)"} disabled={arms.previousDisabled} onClick={arms.previous} {...(arms.previousDisabled ? { "aria-hidden": true, tabIndex: -1, style: { visibility: "hidden" } } : {})} />}
 
             <ol className="bullet-rail-list">
 
@@ -211,6 +223,8 @@ export default function BulletRail({
                 })}
 
             </ol>
+
+            {arms && <NavArrow className="page-arrow carousel-rail-arrow" direction="next" label={"Next " + arms.what} title={"Next " + arms.what + " (→)"} disabled={arms.nextDisabled} onClick={arms.next} />}
 
         </nav>
     );
