@@ -2682,6 +2682,28 @@ function measureDialogTileTitles() {
     return sizes.length > 1 ? [{ rule: "a dialog's tile titles are one size", detail: titles.map(node => node.textContent.trim().slice(0, 16) + " " + Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10 + "px").join(", ") }] : [];
 }
 
+/** A DIALOG'S CARD TILES THREE A ROW ON A LAPTOP (AI 9 s4, "Dialog tile": three to a row; owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions: "why only 2, why the
+ *  Bespoke commision has larger tiles?"): the open dialog's card grid of three tiles or more holds three in its first row, at the page's tile size. A laptop only. */
+function measureDialogTilesThreeLaptop() {
+    if (matchMedia("(pointer: coarse)").matches || innerWidth <= 600) {
+        return [];
+    }
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    const out = [];
+    for (const grid of dialog ? dialog.querySelectorAll(".card-boxes > .card-tile-grid.section-tiles") : []) {
+        const tiles = [...grid.children].filter(node => node.getClientRects().length && !node.matches(".add-card-slot"));
+        if (tiles.length < 3 || grid.closest(".strategy-period-themes")) {
+            continue;
+        }
+        const top = Math.round(tiles[0].getBoundingClientRect().top);
+        const row = tiles.filter(node => Math.round(node.getBoundingClientRect().top) === top).length;
+        if (row !== 3) {
+            out.push({ rule: "a dialog's card tiles stand three a row on a laptop", detail: (grid.getAttribute("aria-label") ?? "a grid").slice(0, 40) + ": " + row + " a row, " + Math.round(tiles[0].getBoundingClientRect().width) + "px" });
+        }
+    }
+    return out;
+}
+
 /** A DIALOG'S TILES TWO A ROW ON A TABLET HELD SIDEWAYS (AI 9 s4, "Dialog tile"; owner, 2026-12-09 18:18 UTC+2: "in dialogue cards, there should be 2 columns (not 3)"):
  *  the open dialog's first row of tiles holds two, each half its box less the gap (the Inventory's page-wide grid and the Strategic Period's Themes keep theirs). Only on a
  *  sideways touch screen; elsewhere nothing to say. */
