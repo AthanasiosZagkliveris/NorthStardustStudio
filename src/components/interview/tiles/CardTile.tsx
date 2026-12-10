@@ -31,7 +31,10 @@ export function toneHue(tone: FloorTone): number {
 
 /** The side of a tile on the page itself. */
 export function pageTileSide(): number {
-    const tile = document.querySelector<HTMLElement>(".answer-columns.business-capability .section-tile-slot > .section-tile");
+    // (The first master tile SHOWN: a page of Segments keeps the others' chapters hidden (data-segment-hidden), whose tiles measure 0 -- the dialog of a second
+    // Segment's Offering then took the 215px fallback, two a row on a laptop instead of three; owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions: "why only 2, why
+    // the Bespoke commision has larger tiles?".)
+    const tile = [...document.querySelectorAll<HTMLElement>(".answer-columns.business-capability .section-tile-slot > .section-tile")].find(node => node.offsetWidth > 0);
     // (The four tiles of a page card are scaled up to fill it, two by two: the tile of every dialog is the one a card of three across would have.)
     const quad = tile?.closest<HTMLElement>(".section-tiles-quad");
     if (quad && quad.clientWidth > 0) {

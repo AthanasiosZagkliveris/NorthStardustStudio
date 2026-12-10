@@ -68,6 +68,10 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
         const pageRows = [...rowsOf("page"), ...rowsOf("set").filter(row => !row.layer)];
         const layerRows = [...rowsOf("layer"), ...rowsOf("set").filter(row => row.layer)];
         const placeRows = rowsOf("place");
+        // (A size where no row picked for this run applies (CHECK_CHANGED, parts.mjs) is not opened at all.)
+        if (!pageRows.length && !layerRows.length && !placeRows.length) {
+            continue;
+        }
         // (A browser context as the walk's own: its size, the terms agreed, and a fault put in on purpose. A place that changes the Organisation opens one of
         // its own (ctx.freshPage), so the pages after it see the example as it was.)
         const newContext = async () => {
