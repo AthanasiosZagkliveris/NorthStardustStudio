@@ -172,7 +172,7 @@ describe("the page's cards and titles", () => {
         // (The laptop's steps are the default; the monitor, the tablet and the phone set their own.)
         expect(global).toMatch(/--font-h1: 1\.875rem;[^}]*--font-h2: 1\.625rem;[^}]*--font-h3: 1\.375rem;[^}]*--font-item: 1\.125rem;[^}]*--font-body: 1rem;[^}]*--font-small: 0\.875rem;/);
         expect(global).toMatch(/@media \(min-width: 1800px\) \{\s*:root \{[^}]*--font-h1: 2\.125rem;[^}]*--font-h2: 1\.75rem;[^}]*--font-h3: 1\.5rem;[^}]*--font-item: 1\.125rem;[^}]*--font-body: 1\.125rem;[^}]*--font-small: 0\.875rem;/);
-        expect(global).toMatch(/@media \(pointer: coarse\) and \(orientation: portrait\) and \(min-width: 601px\) \{\s*:root \{[^}]*--font-h1: 1\.625rem;[^}]*--font-h2: 1\.375rem;[^}]*--font-h3: 1\.25rem;[^}]*--font-item: 1rem;[^}]*--font-body: 1rem;[^}]*--font-small: 0\.75rem;/);
+        expect(global).toMatch(/@media \(pointer: coarse\) and \(min-width: 601px\) and \(min-height: 480px\) \{\s*:root \{[^}]*--font-h1: 1\.625rem;[^}]*--font-h2: 1\.375rem;[^}]*--font-h3: 1\.25rem;[^}]*--font-item: 1rem;[^}]*--font-body: 1rem;[^}]*--font-small: 0\.75rem;/);
         expect(global).toMatch(/@media \(max-width: 600px\), \(orientation: landscape\) and \(max-height: 479px\) \{\s*:root \{[^}]*--font-h1: 1\.25rem;[^}]*--font-h2: 1\.125rem;[^}]*--font-h3: 1\.125rem;[^}]*--font-item: 1rem;[^}]*--font-body: 0\.875rem;[^}]*--font-small: 0\.75rem;/);
         const css = stylesheet("section-tiles.css");
         expect(css).toMatch(/\.business-capability > \.business-foundation-card:not\(\.section-tile-dialog\) \.answer-column-label \{[^}]*font-size: var\(--font-h2\);/);

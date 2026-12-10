@@ -2594,6 +2594,29 @@ function measureDialogTileTitles() {
     return sizes.length > 1 ? [{ rule: "a dialog's tile titles are one size", detail: titles.map(node => node.textContent.trim().slice(0, 16) + " " + Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10 + "px").join(", ") }] : [];
 }
 
+/** A DIALOG'S TILES TWO A ROW ON A TABLET HELD SIDEWAYS (AI 9 s4, "Dialog tile"; owner, 2026-12-09 18:18 UTC+2: "in dialogue cards, there should be 2 columns (not 3)"):
+ *  the open dialog's first row of tiles holds two, each half its box less the gap (the Inventory's page-wide grid and the Strategic Period's Themes keep theirs). Only on a
+ *  sideways touch screen; elsewhere nothing to say. */
+function measureDialogTilesTwoSideways() {
+    if (!matchMedia("(pointer: coarse) and (orientation: landscape) and (min-width: 601px) and (max-width: 1799px) and (min-height: 480px)").matches) {
+        return [];
+    }
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    const out = [];
+    for (const grid of dialog ? dialog.querySelectorAll(".section-tiles-box > .section-tiles, .card-boxes > .card-tile-grid.section-tiles") : []) {
+        const tiles = [...grid.children].filter(node => node.getClientRects().length && !node.matches(".add-card-slot"));
+        if (tiles.length < 3 || grid.closest(".strategy-period-themes")) {
+            continue;
+        }
+        const top = Math.round(tiles[0].getBoundingClientRect().top);
+        const row = tiles.filter(node => Math.round(node.getBoundingClientRect().top) === top).length;
+        if (row !== 2) {
+            out.push({ rule: "a dialog's tiles stand two a row on a tablet held sideways", detail: (grid.getAttribute("aria-label") ?? "a grid").slice(0, 30) + ": " + row + " a row, " + Math.round(tiles[0].getBoundingClientRect().width) + "px" });
+        }
+    }
+    return out;
+}
+
 /** A TILE THAT IS ITS TITLE ALONE HAS ITS WORDS ON ITS MIDDLE LINE (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): on the
  *  page and in its layers, the words of a title-alone tile (the Roadmap, Inventory, Completed: data-title-alone) -- the title's box less its padding -- have
  *  their centre on the tile's centre, within 1.5px. */
@@ -2622,8 +2645,8 @@ function measureTitleAlone() {
 function measureTextSizes() {
     const out = [];
     const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
-    // (A tablet held sideways is a laptop (owner, 2026-12-09 15:11 UTC+2): the tablet's sizes are an upright touch screen's; 1800 and over is a monitor whatever the pointer.)
-    const tablet = !phone && matchMedia("(pointer: coarse) and (orientation: portrait) and (min-width: 601px)").matches && !matchMedia("(min-width: 1800px)").matches;
+    // (A tablet, upright or held sideways, takes the tablet's sizes (owner, 2026-12-09 18:18 UTC+2); 1800 and over is a monitor whatever the pointer.)
+    const tablet = !phone && matchMedia("(pointer: coarse) and (min-width: 601px) and (min-height: 480px)").matches && !matchMedia("(min-width: 1800px)").matches;
     const monitor = !phone && !tablet && matchMedia("(min-width: 1800px)").matches;
     const group = phone ? "phone" : tablet ? "tablet" : monitor ? "monitor" : "laptop";
     const steps = {
@@ -3407,7 +3430,7 @@ function measureOneInkPerLabel() {
     return out;
 }
 
-export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge };
+export { measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

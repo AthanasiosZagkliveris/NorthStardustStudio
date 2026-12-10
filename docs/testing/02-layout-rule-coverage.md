@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**134 rows: 105 have a check that measures the rule; 15 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 14 have neither yet.**
+**135 rows: 105 have a check that measures the rule; 14 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 16 have neither yet.**
 
 ## Checked
 
@@ -129,7 +129,6 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Phone 844 x 390 (sideways) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
 | s4 | Tablet 768 x 1024 (upright) | compared at this very size on every pull request (since 2026-12-06); the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
 | s4 | Tablet 820 x 1180 (upright) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
-| s4 | Tablet or laptop 1024 x 768 | compared at this very size on every pull request (since 2026-12-06); the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
 | s4 | Tablet 1180 x 820 (sideways) | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
 | s4 | Laptop 1280 x 800 | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
 | s4 | Laptop 1366 x 768 | a record of the sizes measured on that screen, not a rule of its own; the five Screens sizes (phones and tablets both ways, the laptop) are compared on every pull request |
@@ -144,6 +143,8 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A floating card beside its dialog |
 | s4 | The cell-size round (2026-12-09) |
 | s4 | The Strategy cards (2026-12-09) |
+| s4 | Tablet 1024 x 768 (sideways) |
+| s4 | Laptop 1024 x 768 |
 | s4 | 1. Page |
 | s4 | 2. Section |
 | s4 | 2. Section |

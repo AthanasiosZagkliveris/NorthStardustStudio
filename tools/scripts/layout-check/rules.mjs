@@ -40,6 +40,7 @@ export const SIZES = {
     "window-1366x768": { width: 1366, height: 768 },
     // (A tablet, both ways (AI 9 s4, the touch and tablet rows): only the page rows that name them run there.)
     "tablet": { width: 1024, height: 768, touch: true },
+    "tablet-sideways-1180": { width: 1180, height: 820, touch: true },
     "tablet-upright": { width: 768, height: 1024, touch: true }
 };
 
@@ -120,6 +121,7 @@ export const RULES = [
     { id: "dialog-tile-titles-one-size", rule: "a dialog's tile titles are one size", doc: "AI 9 s4, \"Sizes by screen\" (a dialog tile's title)", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureDialogTileTitles },
     { id: "text-size-purpose", rule: "every text is its purpose's size in its screen group", doc: "AI 9 s4, \"Text sizes by screen group\" (owner 2026-12-08: \"use this table as design system\")", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTextSizes },
     { id: "text-size-purpose-page", rule: "every text is its purpose's size in its screen group", doc: "AI 9 s4, \"Text sizes by screen group\"", sizes: [...RHYTHM_SIZES, "window-1920x950"], on: "page", by: measures.measureTextSizes },
+    { id: "dialog-tiles-two-sideways", rule: "a dialog's tiles stand two a row on a tablet held sideways", doc: "AI 9 s4, \"Dialog tile\" (owner, 2026-12-09 18:18 UTC+2: \"in dialogue cards, there should be 2 columns (not 3)\")", sizes: ["tablet", "tablet-sideways-1180"], on: "layer", by: measures.measureDialogTilesTwoSideways },
     { id: "title-alone-middle", rule: "a tile that is its title alone has its words on its middle line", doc: "AI 9, \"The mid-line rule\"; round 15, a tile that is its title alone", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureTitleAlone },
     { id: "card-cell-44", rule: "every cell of a card is 44px high", doc: "AI 9 s11, \"Every cell of a card is `--card-cell-height` (44px) high\"", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureCardCellHeight },
     { id: "column-ends-own-colour", rule: "two columns that end level end each in its own colour", doc: "AI 9 s8, \"The card's end is its last band's colour\" (owner, 2026-12-09 11:06 UTC+2, Mission & Vision: \"Fix this part\")", sizes: ["phone", "sideways", "laptop"], on: "layer", by: measures.measureColumnEnds },

@@ -1580,10 +1580,11 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 
 }
 
-/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; AI 9 s4 "Text sizes by screen group"). The window's size picks the group, the pointer
-   only the behaviour (owner, 2026-12-09 15:11 UTC+2, "Go, as proposed": a tablet held sideways is a laptop); the tablet's sizes are an upright touch screen's. */
+/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; AI 9 s4 "Text sizes by screen group"). A tablet, upright or held sideways, takes the
+   tablet's sizes (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)"; it replaces 15:11's laptop
+   sizes for a sideways tablet, whose layout stays the laptop's). A phone on its side (under 480px tall) keeps the phone's; 1800 and over is a monitor. */
 
-@media (pointer: coarse) and (orientation: portrait) and (min-width: 601px) {
+@media (pointer: coarse) and (min-width: 601px) and (min-height: 480px) {
 
   :root {
 
