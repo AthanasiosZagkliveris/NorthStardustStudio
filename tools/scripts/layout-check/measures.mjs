@@ -3865,7 +3865,10 @@ function measureDialogTileFourItems() {
         const box = tile.getBoundingClientRect();
         const title = tile.querySelector(":scope > .section-tile-title");
         const line = parseFloat(getComputedStyle(list).lineHeight) || 0;
-        const room = box.bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0) - (title ? title.getBoundingClientRect().bottom : box.top) - 12;
+        // (To the tile's padding, or 4px above its circles at its foot -- a Registrations tile's marks (AI 9 s9, "Card tiles").)
+        const circles = [...slot.querySelectorAll(".card-tile-symbols")].find(node => node.getClientRects().length);
+        const foot = Math.min(box.bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0), circles ? circles.getBoundingClientRect().top - 4 : Infinity);
+        const room = foot - (title ? title.getBoundingClientRect().bottom : box.top) - 12;
         const bottom = Math.min(list.getBoundingClientRect().bottom, box.bottom) + 0.5;
         const shown = [...list.children].filter(item => item.getBoundingClientRect().height > 0 && item.getBoundingClientRect().bottom <= bottom).length;
         const name = (tile.textContent ?? "").trim().slice(0, 20);
