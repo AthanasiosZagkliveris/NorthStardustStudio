@@ -31,12 +31,29 @@ export default function OneLabelColumn({ labels, variable = "--card-own-label-co
             if (card.style.getPropertyValue(variable) !== next) {
                 card.style.setProperty(variable, next);
             }
+            // (A LIST TOO WIDE TO STAND BESIDE THE COLUMN STANDS UNDER ITS LABEL (owner, 2026-12-10: "The labels should fit in a single row", with a picker's
+            // words never cut, AI 9 s4 "Labels on one row"; s11, "A label over its control or beside it": over for a wide control): where the column leaves a
+            // list too little room for what it shows -- a loan's Status, "Requested / Applied", beside "Interest Rate (% a year)" -- that row takes its label
+            // above, the list from the card's label edge. Read with the row beside its label.)
+            for (const label of card.querySelectorAll<HTMLElement>(labels)) {
+                const field = label.parentElement;
+                const value = field?.querySelector<HTMLElement>(":scope > * .option-picker-value, :scope > .option-picker .option-picker-value");
+                if (!field || !value) {
+                    continue;
+                }
+                field.removeAttribute("data-label-over");
+                if (value.scrollWidth > value.clientWidth + 1) {
+                    field.setAttribute("data-label-over", "");
+                }
+            }
         };
         measure();
         // (Text sizes change with the screen group and the reading settings: measured again whenever the card's width or a label's words change.)
         const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
         watch?.observe(card);
         card.querySelectorAll(labels).forEach(label => watch?.observe(label));
+        // (And a list's shown words, whose room the column sets: a list that takes its size after the card is drawn is read again.)
+        card.querySelectorAll(".option-picker-value").forEach(value => watch?.observe(value));
         return () => {
             watch?.disconnect();
             card.style.removeProperty(variable);

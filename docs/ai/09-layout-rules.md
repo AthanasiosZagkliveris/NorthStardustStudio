@@ -336,7 +336,9 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   label and its "i" (`OneLabelColumn`, `--card-own-label-col`), never under 160, and its cells start 12px after it; a Relationship Type's Journey Stage
   and Goals columns are at least their heading and "i" (`--stage-head-col`, `--goals-head-col`). Their money cells (Price, Delivery Charge, Total or
   Principal Amount, Received So Far) are the Code step (`NUMBER_LIMITS.cardMoney`, 128px, as Settings' money cells: "The price cells needs to get smaller
-  (like the settings)"). Walk rows `floated-card-grid`, `relationship-heads-one-row`.
+  (like the settings)"). A list the measured column leaves too little room for its shown words (a loan's Status, "Requested / Applied", beside "Interest Rate
+  (% a year)") stands under its label from the label edge, as a wide control (`data-label-over`), so no label wraps and no list's words are cut.
+  Walk rows `floated-card-grid`, `relationship-heads-one-row`.
 
 An upright phone keeps its own label column (`--card-label-col` 112px, round 10). Walk rows `floated-card-grid`, `cell-over-label` and `date-cell-160`
 (`measureFloatedCardGrid`): a cell off the lines, a width that is neither a step nor ending on a line, a date not 160, a cell over a label or its "i", or a
