@@ -1559,3 +1559,16 @@
     }
 
 }
+
+/* (A VIEW'S CHOICE ON A PHONE'S TITLE BAND (owner, 2026-12-10: "Place the channels and Journey Stages in the top coloured band like the Tiles and Table"): where
+   the title and the choice do not fit one row -- Channels & Journey's -- the choice takes the band's second row, at its right; the title keeps its one row and
+   is never run over. A short title (a stage's, DISCOVER) keeps its choice beside it. Walk row "view-choice-on-band".) */
+@media (max-width: 600px) {
+    .business-engagement-section-head:has(> .capability-overview-views) {
+        flex-wrap: wrap;
+        row-gap: var(--gap-12);
+    }
+    .business-engagement-section-head:has(> .capability-overview-views) > :not(.capability-overview-views, .back-button) {
+        flex-shrink: 0;
+    }
+}
