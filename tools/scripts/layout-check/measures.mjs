@@ -2558,7 +2558,9 @@ function measureFloatedCardGrid() {
         // (Rows that keep their own layout, as before the grid (owner, 2026-12-10: "Why did you change the From To?", "This section was very nice placed all these
         // information horizontally next to each other!"): a Competitor's or an Offering's Type and price range, a cost row, a founder's pairs. Their own rows:
         // floated-rows-one-line, range-cells-aligned, picker-options-whole.)
-        .filter(node => !node.closest(".business-demand-range, .business-field-run-compact, .business-capability-cost-row, .business-founder-grid"));
+        // (A Relationship Type's stage table keeps its own columns, each at least its heading (owner, 2026-12-10, "Adjust the columns so the journey stage i
+        // could fit in a single row"; AI 9 s11, "The Customer Relationship table keeps its own columns"): row relationship-heads-one-row.)
+        .filter(node => !node.closest(".business-demand-range, .business-field-run-compact, .business-capability-cost-row, .business-founder-grid, .business-relationship-stage-row"));
     // (A rated group's two lists side by side (a Competitor's strengths and weaknesses) are the rating group's own two halves, not rows of the grid.)
     const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
     // (A label cut by its column -- its "i" hidden under the cell, owner 2026-12-09 -- is covered as surely as one a cell stands on.)
