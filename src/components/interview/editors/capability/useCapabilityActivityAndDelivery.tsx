@@ -1130,10 +1130,10 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         ]},
                         (sessions || batches) && { key: "at-once", title: "How Many at Once", bands: [
                             /* DV6, customers in one session: a class, a workshop, an event (Questions 19; owner, 2026-11-17). */
-                            /* (Under its label, its cell as wide as its content: a label longer than the side column sits off the box's centre line beside it;
-                                owner, 2026-11-18 12:41, "Fix the fields and their cells properly", and the layout check.) */
+                            /* (A side-label row as the card's other numbers: the label in the label column, wrapping with its "i", the cell at its step
+                                beside it; owner, 2026-12-09, "Make the field's layout horizontal"; AI 9 s4, "One grid in a floated card".) */
                             sessions && (
-                    <CardBody parts={[{ field: "Customers in one session", info: DELIVERY_HELP.perSession, by: "business", control: <>
+                    <CardBody parts={[{ field: "Customers in one session", info: DELIVERY_HELP.perSession, side: true, by: "business", control: <>
                         <NumberCell
  limits={NUMBER_LIMITS.quantity} kind="int"
                             className="delivery-number"

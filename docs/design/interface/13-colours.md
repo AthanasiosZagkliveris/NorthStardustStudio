@@ -468,7 +468,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--theme-mark-ink` | Card-tint family | hue 62% 38% | hue 62% 64% | hue 55% 36% | 6 | 3, 7 |
 | `--theme-line-meter` | Card-tint family | hue 30% 84% | hue 18% 33.6% | hue 24% 78% | 1 |  |
 | `--theme-line-result-edge` | Card-tint family | hue 40% 44% | hue 40% 61.6% | hue 30% 44% | 1 |  |
-| `--theme-line-rule` | Card-tint family | hue 24% 40% | hue 14% 52% | hue 20% 38% | 1 |  |
+| `--theme-line-rule` | Card-tint family | hue 24% 40% | hue 14% 52% | hue 20% 38% | **never drawn** |  |
 | `--theme-line-rule-light` | Card-tint family | hue 24% 42% | hue 14% 50% | hue 20% 40% | 1 |  |
 <!-- /colours:tokens -->
 

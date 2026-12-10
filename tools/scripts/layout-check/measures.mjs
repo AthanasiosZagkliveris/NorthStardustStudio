@@ -2528,6 +2528,59 @@ function measureCardCellsOneEdge() {
 }
 
 /**
+ * ONE GRID IN EVERY FLOATED CARD (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated card"): the card's
+ * 424px of cells, from the name cell's left edge, is the label column (160), 12, the XS column (80), 12, the Date column (160). A cell starts on a grid line
+ * (0, 172 or 264; 30 after a row's number, the Payment Plan's 18px order column and its 12px gap), its width is its documented step (Library 2 VAR019) or it ends on the name cell's right edge; every date cell is
+ * the Date step (160); no cell covers a label or its "i".
+ */
+function measureFloatedCardGrid() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.closest("[hidden]");
+    const card = [...document.querySelectorAll(".floating-card-host .floating-card-body")].filter(shown).pop();
+    if (!card || Math.abs(card.getBoundingClientRect().width - 494) > 1) return out;
+    const rule = "a floated card's cells stand on its grid at their steps";
+    const over = "no cell covers a label or its \"i\"";
+    const date = "every date cell is the Date step (160px)";
+    const name = [...card.querySelectorAll(".card-name-input, .strategy-numbered-name, .strategy-name-input")].find(shown);
+    const box = card.getBoundingClientRect();
+    const L = name ? name.getBoundingClientRect().left : box.left + 13;
+    const R = L + 424;
+    // (A card with no x -- a Relationship Type's stage table -- runs its content on to its own padding: that edge is a line too.)
+    const hasX = [...card.querySelectorAll("button")].some(button => shown(button) && button.getBoundingClientRect().left > box.right - 60 && button.getBoundingClientRect().top < box.top + 70);
+    const STARTS = [0, 30, 172, 264], ENDS = [160, 252, 424, ...(hasX ? [] : [box.right - 13 - L])], STEPS = [44, 80, 128, 160, 220, 300, 420];
+    const near = (value, list) => list.some(v => Math.abs(value - v) <= 1.5);
+    const what = node => (node.getAttribute("aria-label") || node.closest("[aria-label]")?.getAttribute("aria-label") || node.className || "").toString().slice(0, 40);
+    const controls = [...card.querySelectorAll("input.interview-input:not([type=checkbox], [type=radio], [type=color]), button.option-picker-trigger, .date-cell, .month-picker-trigger, textarea, .numbered-list")]
+        .filter(node => shown(node) && node !== name && !name?.contains(node) && !node.parentElement.closest(".date-cell, .month-picker-trigger, .option-picker-trigger, .numbered-list") && !node.closest(".brand-hex-cell, .card-head, .strategy-box-head, .rating-scale-group-list"));
+    // (A rated group's two lists side by side (a Competitor's strengths and weaknesses) are the rating group's own two halves, not rows of the grid.)
+    const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
+    // (A label cut by its column -- its "i" hidden under the cell, owner 2026-12-09 -- is covered as surely as one a cell stands on.)
+    for (const label of labels.filter(node => node.matches(".field-label, .business-foundation-label-info"))) {
+        if (label.scrollWidth > label.clientWidth + 1 && getComputedStyle(label).overflowX !== "visible") {
+            out.push({ rule: over, detail: "\"" + (label.textContent ?? "").trim().slice(0, 24) + "\" cut by its column" });
+        }
+    }
+    for (const control of controls) {
+        const r = control.getBoundingClientRect();
+        if (r.right > R + 60) continue;
+        const left = r.left - L, right = r.right - L;
+        if (control.matches(".date-cell, .month-picker-trigger") && Math.abs(r.width - 160) > 1) {
+            out.push({ rule: date, detail: what(control) + ": " + Math.round(r.width) + "px" });
+        }
+        if (!near(left, STARTS)) {
+            out.push({ rule, detail: what(control) + " starts at " + Math.round(left) });
+        } else if (!near(right, ENDS) && !near(r.width, STEPS) && control.getAttribute("data-size") !== "hug" && !control.closest('[data-size="hug"]') && !(control.matches(".option-picker-trigger") && control.closest(".business-founder-grid, .card-field-pairs-grid"))) {
+            out.push({ rule, detail: what(control) + " " + Math.round(r.width) + "px, ending at " + Math.round(right) });
+        }
+        const hit = labels.find(label => { const b = label.getBoundingClientRect(); return !control.contains(label) && !label.contains(control) && b.right > r.left + 1 && b.left < r.right - 1 && b.bottom > r.top + 1 && b.top < r.bottom - 1; });
+        if (hit) {
+            out.push({ rule: over, detail: what(control) + " over \"" + (hit.textContent || hit.getAttribute("aria-label") || "i").trim().slice(0, 24) + "\"" });
+        }
+    }
+    return out;
+}
+
+/**
  * THE TILE HAS ONE OWNER (owner, 2026-12-05: "each kind owned by one component"): every tile in a layer is drawn by `Tile` (its slot is `data-part="tile"`), its
  * add tile by `AddButton` (`data-part="add-tile"`). A `.section-tile`, or anything else drawn in the tile's look (square, its corner, edge and shadow, read from a
  * `Tile` in the same layer) that neither drew, fails.
@@ -3442,7 +3495,7 @@ function measureOneInkPerLabel() {
     return out;
 }
 
-export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measurePageRailLikeCarousel };
+export { measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measurePageRailLikeCarousel };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
