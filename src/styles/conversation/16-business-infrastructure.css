@@ -457,9 +457,9 @@
        the colour of the section around it. */
     --label-color: var(--text-muted);
     --accent-ink: var(--text-completed-ink);
-    --accent-line: var(--line-completed);
-    --accent-ground: var(--bg-completed-ground);
-    --accent-ground-hover: var(--bg-completed-hover);
+    --accent-line: var(--line-rule);
+    --accent-ground: var(--bg-hover);
+    --accent-ground-hover: var(--bg-track);
     --accent-hover-ink: var(--text-completed-ink);
 
 }
@@ -476,9 +476,9 @@
    colour, so the fold reads as one block of finished work. */
 .business-capability-completed .business-capability-activity{
 
-    border-color:var(--line-completed);
+    border-color:var(--line-rule);
 
-    background:var(--bg-completed-card);
+    background:var(--bg-hover);
 
 }
 

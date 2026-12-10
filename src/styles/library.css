@@ -42,7 +42,7 @@
 
     padding: var(--gap-12);
 
-    border: 1px solid var(--line-hairline);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-lg);
 
 }
@@ -190,7 +190,7 @@
 .inventory-asset {
     margin: 16px 0;
     padding: 12px;
-    border: 1px solid var(--line-hairline);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-lg);
 }
 .inventory-variant {
@@ -236,7 +236,7 @@
 .inventory-popup {
     display: inline-block;
     padding: var(--space-field);
-    border: 1px solid var(--line-hairline);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-lg);
 }
 .inventory-popup-grid {
@@ -254,19 +254,19 @@
 }
 .inventory-popup-day-on {
     font-weight: 700;
-    border: 1px solid var(--line-hairline);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-lg);
 }
 .inventory-divider {
     width: 240px;
     margin: var(--space-field) 0;
     border: 0;
-    border-top: 1px solid var(--line-hairline);
+    border-top: 1px solid var(--line-rule);
 }
 .inventory-frame {
     display: inline-block;
     padding: var(--space-field);
-    border: 1px solid var(--line-hairline);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-lg);
 }
 .inventory-image,
@@ -274,7 +274,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px dashed var(--line-hairline);
+    border: 1px dashed var(--line-rule);
 }
 .inventory-image {
     width: 448px;
@@ -289,7 +289,7 @@
     display: inline-block;
     width: 0;
     height: 60px;
-    border-left: 1px solid var(--line-hairline);
+    border-left: 1px solid var(--line-rule);
 }
 .inventory-link-button {
     display: inline-flex;

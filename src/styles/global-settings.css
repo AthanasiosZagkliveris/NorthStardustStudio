@@ -87,7 +87,7 @@
     text-align:left;
     vertical-align:middle;
 
-    border-bottom:1px solid var(--line-sheet);
+    border-bottom:1px solid var(--line-grid);
 
 }
 
@@ -558,7 +558,7 @@
 
     padding-block: 8px;
 
-    border-bottom: 1px solid var(--line-sheet);
+    border-bottom: 1px solid var(--line-grid);
 
 }
 
@@ -1301,7 +1301,7 @@
 
         .settings-page .settings-fee-table tr {
 
-        border-bottom:1px solid var(--line-sheet);
+        border-bottom:1px solid var(--line-grid);
 
     }
 
@@ -1350,7 +1350,7 @@
 
         padding-block:var(--gap-12);
 
-        border-bottom:1px solid var(--line-sheet);
+        border-bottom:1px solid var(--line-grid);
 
     }
 
@@ -1441,7 +1441,7 @@
 
         padding: var(--gap-12) 0;
 
-        border-bottom: 1px solid var(--line-sheet);
+        border-bottom: 1px solid var(--line-grid);
 
     }
 

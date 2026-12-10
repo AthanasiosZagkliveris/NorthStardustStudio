@@ -76,7 +76,7 @@ describe("the button colour family", () => {
 
     it("is the app's blue out on the page", () => {
         expect(global).toContain("--accent-ink: var(--text-primary);");
-        expect(global).toContain("--accent-ground-hover: var(--bg-button-hover);");
+        expect(global).toContain("--accent-ground-hover: var(--bg-primary-tint);");
     });
 
     it("is set by a Segment, Theme or section card from its palette colour", () => {
@@ -88,7 +88,7 @@ describe("the button colour family", () => {
     it("is set by the Completed group in its grey", () => {
         const completed = rule(css, ".business-capability-completed{");
         for (const name of family) expect(completed).toContain(name + ": var(--");
-        expect(completed).toContain("--accent-ground-hover: var(--bg-completed-hover);");
+        expect(completed).toContain("--accent-ground-hover: var(--bg-track);");
     });
 
     it("is what the outlined buttons read, at rest and under the pointer", () => {
@@ -112,7 +112,7 @@ describe("the button colour family", () => {
 
 /* The neutral card ground (--bg-card-tint): white boxes stand out on
    it, and every text token on a card keeps 4.5:1 on it, light, dark and
-   sepia (the faint text as --text-faint-on-tint). */
+   sepia (the faint text as --text-subtle). */
 describe("the neutral card ground", () => {
 
     type Theme = "light" | "dark" | "sepia";
@@ -134,7 +134,7 @@ describe("the neutral card ground", () => {
     for (const theme of ["light", "dark", "sepia"] as Theme[]) {
         it("keeps every card text at 4.5:1 on it, and differs from the white boxes, " + theme, () => {
             const ground = token("bg-card-tint", theme);
-            for (const text of ["text-default", "text-muted", "text-subtle", "text-faint-on-tint"]) {
+            for (const text of ["text-default", "text-muted", "text-subtle", "text-subtle"]) {
                 expect(contrast(token(text, theme), ground), text).toBeGreaterThanOrEqual(4.5);
             }
             expect(ground).not.toBe(token("bg-surface", theme));
@@ -173,11 +173,11 @@ describe("the completed grey", () => {
 
     for (const theme of ["light", "dark", "sepia"] as Theme[]) {
         it("holds its head text at 4.5:1 on its grounds, " + theme, () => {
-            for (const ground of ["bg-completed-ground", "bg-completed-card"]) {
+            for (const ground of ["bg-hover", "bg-hover"]) {
                 expect(contrast(token("text-completed-ink", theme), token(ground, theme))).toBeGreaterThanOrEqual(4.5);
             }
             // Grey: red, green and blue close together (a cool or warm grey at most).
-            for (const name of ["bg-completed-ground", "bg-completed-card", "line-completed", "text-completed-ink"]) {
+            for (const name of ["bg-hover", "bg-hover", "line-rule", "text-completed-ink"]) {
                 const hex = token(name, theme);
                 const channels = [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16));
                 expect(Math.max(...channels) - Math.min(...channels), name).toBeLessThanOrEqual(30);
@@ -191,7 +191,7 @@ describe("the completed grey", () => {
         // The group itself has no frame and no ground (only its cards are tinted).
         expect(rule(".business-capability-completed")).not.toMatch(/background|box-shadow|border:/);
         expect(rule(".business-capability-completed .business-foundation-label")).toContain("var(--text-completed-ink)");
-        expect(rule(".business-capability-completed .business-capability-activity")).toContain("var(--bg-completed-card)");
+        expect(rule(".business-capability-completed .business-capability-activity")).toContain("var(--bg-hover)");
         expect(css).not.toMatch(/--(bg|line|text)-done-/);
     });
 
@@ -262,7 +262,6 @@ describe("the Capability and System row highlight", () => {
         // The ink is set for light and dark; sepia's grounds are light, so it takes the light ink.
         expect(colours.match(/--capability-list-ink-weight: /g)).toHaveLength(2);
         expect(colours.match(/--bg-list-hover: /g)).toHaveLength(3);
-        expect(colours.match(/--bg-list-selected: /g)).toHaveLength(3);
         expect(stylesheet("organization-calendar.css")).toContain("var(--capability-list-ink-weight)");
     });
 

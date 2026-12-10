@@ -28,7 +28,7 @@
 .floating-card-host:has(.business-capability-activity-completed) .floating-card-back.floating-card-back {
 
     --plus-fill: var(--text-completed-ink);
-    --plus-ground: var(--bg-completed-ground);
+    --plus-ground: var(--bg-hover);
 
 }
 
@@ -1119,10 +1119,10 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 .floating-overlay .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
 
     --info-ink: var(--text-completed-ink);
-    --info-fill: var(--bg-completed-card);
+    --info-fill: var(--bg-hover);
 
-    background: var(--bg-completed-card);
-    border-color: var(--line-completed);
+    background: var(--bg-hover);
+    border-color: var(--line-rule);
 
     color: var(--text-completed-ink);
 

@@ -134,7 +134,7 @@ describe("the cards of the finished activities are grey", () => {
         fireEvent.click(within(tileButton("Completed").parentElement!).getByRole("button", { name: "Done one" }));
         const card = topDialog().querySelector(".business-capability-activity")!;
         expect(card.classList.contains("business-capability-activity-completed")).toBe(true);
-        expect(css).toMatch(/\.business-capability-activity\.business-capability-activity-completed \{[^}]*border-color: var\(--line-completed\);[^}]*background: var\(--bg-completed-card\);/);
+        expect(css).toMatch(/\.business-capability-activity\.business-capability-activity-completed \{[^}]*border-color: var\(--line-rule\);[^}]*background: var\(--bg-hover\);/);
     });
 
     it("does not tint an active activity", () => {

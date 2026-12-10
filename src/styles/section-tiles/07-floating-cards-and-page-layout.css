@@ -1810,7 +1810,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     padding-top: var(--space-row);
 
-    border-top: 1px solid var(--band-divider, var(--line-divider));
+    border-top: 1px solid var(--band-divider, var(--line-rule));
 
 }
 
@@ -2923,14 +2923,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         .floating-card-host:has(.business-capability-activity-completed) {
 
-        background: var(--bg-completed-card);
+        background: var(--bg-hover);
 
     }
 
         .floating-card-host .floating-card-item:has(.business-capability-activity-completed) {
 
         --info-ink: var(--text-completed-ink);
-        --info-fill: var(--bg-completed-card);
+        --info-fill: var(--bg-hover);
 
     }
 
@@ -2946,7 +2946,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
         .floating-card-item:has(.business-capability-activity-completed) {
 
-        --band-divider: var(--line-completed);
+        --band-divider: var(--line-rule);
 
     }
 

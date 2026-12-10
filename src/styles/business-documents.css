@@ -26,7 +26,7 @@
     border-left-width:6px;
     border-radius:var(--radius-lg);
 
-    background:var(--bg-note);
+    background:var(--bg-warn);
 
     font-size:var(--font-body);
     line-height:1.5;
@@ -49,7 +49,7 @@
 
     /* ROUNDED AS EVERY CARD (owner, 2026-11-10, 19:26: "make their corners rounded"): its own top edge, under the tabs, the chosen tab open into it; the
        corner under the first tab stays square while that tab is the chosen one, so the tab and the page meet as one edge. */
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
     background:var(--bg-surface);
@@ -86,7 +86,7 @@
 
     padding:32px 40px;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
     background:var(--bg-surface);
@@ -136,7 +136,7 @@
 
     padding-bottom:4px;
 
-    border-bottom:1px solid var(--line-heading-rule);
+    border-bottom:1px solid var(--line-rule);
 
     font-size:var(--font-h3);
     line-height:1.25;
@@ -190,7 +190,7 @@
 
     padding:6px 8px;
 
-    border:1px solid var(--line-divider);
+    border:1px solid var(--line-rule);
 
     text-align:left;
 
@@ -392,7 +392,7 @@
 .business-canvas-partners{ grid-area:partners; }
 .business-canvas-activities{ grid-area:activities; }
 .business-canvas-resources{ grid-area:resources; }
-.business-canvas-propositions{ grid-area:propositions; background:var(--bg-canvas-highlight); }
+.business-canvas-propositions{ grid-area:propositions; background:var(--bg-warn); }
 .business-canvas-relationships{ grid-area:relationships; }
 .business-canvas-channels{ grid-area:channels; }
 .business-canvas-segments{ grid-area:segments; }
@@ -506,7 +506,7 @@
 
     overflow-x:auto;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
     background:var(--bg-surface);
@@ -588,7 +588,7 @@
 
     background:var(--bg-neutral);
 
-    border-left:1px solid var(--line-divider);
+    border-left:1px solid var(--line-rule);
 
 }
 
@@ -597,7 +597,7 @@
 
     padding:6px 12px;
 
-    border-top:1px solid var(--line-hairline);
+    border-top:1px solid var(--line-rule);
 
     white-space:nowrap;
 
@@ -847,7 +847,7 @@
 
     padding:12px 16px;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
     background:var(--bg-mark-preview);
@@ -897,7 +897,7 @@
 
     padding:12px;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
 }

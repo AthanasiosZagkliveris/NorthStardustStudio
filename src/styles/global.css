@@ -262,7 +262,7 @@ body {
      (owner, 2026-12-09: "on the drop down cells, check their arrows, how
      far are they from their edge. Is it 12 px?"; layout check
      "picker-chevron-inset"). */
-  --box-border: var(--line-box);
+  --box-border: var(--line-rule);
   --select-padding-left: 8px;
   --select-padding-right: 30px;
   --select-chevron-inset: 11px;
@@ -466,7 +466,7 @@ body {
   --accent-ink: var(--text-primary);
   --accent-line: var(--line-primary);
   --accent-ground: var(--bg-surface);
-  --accent-ground-hover: var(--bg-button-hover);
+  --accent-ground-hover: var(--bg-primary-tint);
   --accent-hover-ink: var(--text-button-hover);
 }
 
@@ -724,7 +724,7 @@ body {
      --accent-hover-ink    a neutral button's label under the pointer
    In dark mode the hover ground is a visible dark blue and a
    neutral button's label stays light (colors.css,
-   --bg-button-hover / --text-button-hover), where it used to jump
+   --bg-primary-tint / --text-button-hover), where it used to jump
    to the pale link blue over a ground one step off its own. */
 
 /* A NARROW CARD PUTS EVERY LABEL ABOVE ITS FIELD. Measured on the
@@ -919,7 +919,7 @@ h3 {
 }
 
 .error-boundary p {
-  color: var(--text-error);
+  color: var(--text-secondary);
   margin-bottom: 12px;
   line-height: 1.5;
 }
@@ -927,7 +927,7 @@ h3 {
 .error-boundary-detail {
   font-family: monospace;
   font-size: var(--font-small);
-  color: var(--text-error-detail);
+  color: var(--text-quiet);
   word-break: break-word;
 }
 

@@ -395,7 +395,7 @@ html.notepad-picking [data-pick-hover] {
    disabled or read-only, which keep their own look. */
 .is-noted.is-noted.is-noted:not(:disabled, [readonly]) {
 
-    background-color: var(--bg-noted);
+    background-color: var(--bg-warn);
 
 }
 

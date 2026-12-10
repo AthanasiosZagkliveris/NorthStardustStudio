@@ -43,14 +43,14 @@ export const TONES = [1, 0.985, 0.97, 0.955, 0.94, 0.92, 0.89, 0.84, 0.76, 0.68,
 
 /** Each family's hue (from the token that names it) and its strongest chroma, per mode. */
 const FAMILY = {
-    light: { neutral: ["text-default", 0.012], blue: ["text-primary", 0.19], red: ["text-danger", 0.2], orange: ["#c2410c", 0.17], amber: ["#b7791f", 0.13], green: ["text-holds", 0.15] },
+    light: { neutral: ["text-default", 0.012], blue: ["text-primary", 0.19], red: ["text-danger", 0.2], orange: ["#c2410c", 0.17], amber: ["#b7791f", 0.13], green: ["text-good", 0.15] },
     dark: { neutral: ["bg-card-tint", 0.01], blue: ["text-primary", 0.19], red: ["#eb7b6f", 0.17], orange: ["#e07839", 0.15], amber: ["#d7c38c", 0.12], green: ["#55b56e", 0.15] },
     sepia: { neutral: ["bg-page", 0.022], blue: ["text-primary", 0.08], red: ["#a8493f", 0.12], orange: ["#a8541c", 0.11], amber: ["#8f7b66", 0.08], green: ["#40734c", 0.09] }
 };
 const taper = L => Math.max(0, Math.min(1, (1 - L) / 0.3, L / 0.3));
 
 /** The tokens a ladder passes through exactly: the four seeds of a mode and the inks set by the owner (Interface 13 s6). */
-export const ANCHORS = ["bg-page", "bg-surface", "bg-panel", "bg-card-tint", "text-body", "text-default", "text-faint", "text-faint-on-tint", "line-rule", "text-primary", "bg-primary", "text-danger"];
+export const ANCHORS = ["bg-page", "bg-surface", "bg-panel", "bg-card-tint", "text-body", "text-default", "text-faint", "text-subtle", "line-rule", "text-primary", "bg-primary", "text-danger"];
 
 export function ladders(mode) {
     const raw = resolveMode(mode);
@@ -105,9 +105,13 @@ export function solve(mode) {
         if (cardTint[name] || DATA.test(name)) continue;
         const c = parseColour(value);
         if (!c) continue;
-        const p = oklab(c), f = familyOf(p, mode, raw);
-        let bi = 0;
-        lad[f].forEach((hex, i) => { if (dist(oklab(parseColour(hex)), p) < dist(oklab(parseColour(lad[f][bi])), p)) bi = i; });
+        const p = oklab(c);
+        // (A value already on a ladder stays where it is, so a second --write changes nothing.)
+        const own = rgbHex(value);
+        const on = Object.entries(lad).find(([, steps]) => steps.includes(own));
+        const f = on ? on[0] : familyOf(p, mode, raw);
+        let bi = on ? on[1].indexOf(own) : 0;
+        if (!on) lad[f].forEach((hex, i) => { if (dist(oklab(parseColour(hex)), p) < dist(oklab(parseColour(lad[f][bi])), p)) bi = i; });
         step.set(name, bi); fam.set(name, f); alpha.set(name, c.a);
     }
     const value = n => lad[fam.get(n)][step.get(n)];

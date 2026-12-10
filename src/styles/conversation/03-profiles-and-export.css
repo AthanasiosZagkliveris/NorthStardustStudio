@@ -182,7 +182,7 @@
 
     margin-top:8px;
 
-    border:1px solid var(--line-input-soft);
+    border:1px solid var(--line-rule);
 
     border-radius:var(--radius-lg);
 
@@ -218,7 +218,7 @@
 
     overflow-y:auto;
 
-    border:1px solid var(--line-table);
+    border:1px solid var(--line-grid);
 
     border-radius:var(--radius-lg);
 
@@ -556,7 +556,7 @@
 
     border-color:var(--line-primary-soft);
 
-    background:var(--bg-primary-faint);
+    background:var(--bg-hover);
 
 }
 

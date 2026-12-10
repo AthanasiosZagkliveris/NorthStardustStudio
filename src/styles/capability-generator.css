@@ -174,7 +174,7 @@
 
     background: var(--bg-surface);
 
-    border: 1px solid var(--line-divider);
+    border: 1px solid var(--line-rule);
     border-radius: var(--radius-lg);
 
     font: inherit;

@@ -472,7 +472,7 @@
 
     padding-top: var(--space-field);
 
-    border-top: 1px solid var(--line-divider);
+    border-top: 1px solid var(--line-rule);
 
 }
 
@@ -1035,7 +1035,7 @@
     margin: 0;
 
     border: 0;
-    border-top: 1px solid var(--line-divider);
+    border-top: 1px solid var(--line-rule);
 
 }
 
@@ -1098,7 +1098,7 @@
     margin: 0;
     padding-bottom: var(--space-label);
 
-    border-bottom: 1px solid var(--line-divider);
+    border-bottom: 1px solid var(--line-rule);
 
     font-size: var(--font-small);
     font-weight: 700;

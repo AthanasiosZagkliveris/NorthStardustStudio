@@ -935,7 +935,7 @@
        of underlines add vertical divider lines"), BOLD as the journey stage tables' lines (2px; owner, 2026-11-14 13:54: "make their dividing lines bold"). */
     /* (ONE THICKNESS, ONE TONE (owner, 2026-12-08: "The dividing lines should have the same thickness"; "Fix the bands' colours of the journey stage cards";
        AI 9 s8, "A card's parts"): 1px in the bands' line tone, as every other dividing line of a card; they were 2px in the edge's darker tone.) */
-    --stage-divider:var(--band-divider, var(--line-divider));
+    --stage-divider:var(--band-divider, var(--line-rule));
     --stage-line:1px;
 
     background-image:linear-gradient(var(--stage-divider), var(--stage-divider)), linear-gradient(var(--stage-divider), var(--stage-divider));
@@ -1161,8 +1161,8 @@
    card's divider colour), above and below the band of Journey Stage, Goals and Approach. */
 .legal-entity-org-section:has(> .business-relationship-stage-row[data-head]){
 
-    border-top:1px solid var(--band-divider, var(--line-divider)) !important;
-    border-bottom:1px solid var(--band-divider, var(--line-divider)) !important;
+    border-top:1px solid var(--band-divider, var(--line-rule)) !important;
+    border-bottom:1px solid var(--band-divider, var(--line-rule)) !important;
 
 }
 
@@ -1170,7 +1170,7 @@
    (2px, the card's divider colour) under its row, edge to edge; folded, the row keeps the thin line. */
 .legal-entity-org-section:has(> .business-relationship-stage-row .business-relationship-stage-head .business-capability-links-list){
 
-    border-bottom:1px solid var(--band-divider, var(--line-divider)) !important;
+    border-bottom:1px solid var(--band-divider, var(--line-rule)) !important;
 
 }
 
@@ -1899,7 +1899,7 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
 
         .business-relationship-stage-head .fold-list-group + .fold-list-group {
 
-        border-top: 1px solid var(--band-divider, var(--line-divider));
+        border-top: 1px solid var(--band-divider, var(--line-rule));
 
     }
 

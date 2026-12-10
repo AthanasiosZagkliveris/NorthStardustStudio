@@ -181,7 +181,7 @@
 
     margin:0;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-md);
 
 }
@@ -207,7 +207,7 @@
 
 .glossary-entry + .glossary-entry{
 
-    border-top:1px solid var(--line-sheet);
+    border-top:1px solid var(--line-grid);
 
 }
 
@@ -380,7 +380,7 @@
 
     gap:0;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-md);
 
 }
@@ -393,7 +393,7 @@
 
 .workbook .references-entry + .references-entry{
 
-    border-top:1px solid var(--line-sheet);
+    border-top:1px solid var(--line-grid);
 
 }
 
@@ -434,7 +434,7 @@
 
     gap:0;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-md);
 
     overflow:hidden;
@@ -450,7 +450,7 @@
 
 .workbook .notepad-group-notes > .notepad-card-note + .notepad-card-note{
 
-    border-top:1px solid var(--line-sheet);
+    border-top:1px solid var(--line-grid);
 
 }
 
@@ -842,7 +842,7 @@
         margin: 0;
 
         border: 0;
-        border-top: 1px solid var(--line-divider);
+        border-top: 1px solid var(--line-rule);
 
     }
 
