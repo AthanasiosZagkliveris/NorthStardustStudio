@@ -316,6 +316,47 @@ export default function OptionPicker({
 
     }, [optionsKey, hug]);
 
+    /* A SIDE ROW TAKES ITS LABEL ABOVE WHERE ITS PICKER'S LONGEST OPTION DOES NOT FIT BESIDE IT (AI 9 s4, "Column": "on a phone every picker its column";
+       round 9: short fields label-left, cell-right "where space allows"; owner, 2026-12-10: "8-shaft floor looms" cut on an upright phone): a hugging picker (its longest option) or a
+       picker that fits its column (its chosen option) in a side-label row (.business-field-side) that needs more than the room beside the label marks the row, and side-row.css stacks it, the picker in the
+       card's column under its label. The label column is read while the row stands side by side, so the mark is taken off again where the room grows. */
+    const sideLabel = useRef(0);
+    useLayoutEffect(() => {
+        const box = containerRef.current;
+        const row = box?.closest<HTMLElement>(".business-field-side");
+        // (A hugging picker needs its longest option; one that fits its column (`fill="fit"`) needs its chosen option, so that one is never cut either.)
+        const fits = fill === "fit";
+        if (!box || !row || !(hug ? hugWidth > 0 : fits)) {
+            return;
+        }
+        const need = () => {
+            if (hug) {
+                return hugWidth;
+            }
+            const trigger = triggerRef.current;
+            const value = trigger?.querySelector<HTMLElement>(".option-picker-value");
+            return trigger && value ? trigger.offsetWidth - value.clientWidth + value.scrollWidth : 0;
+        };
+        const decide = () => {
+            const style = getComputedStyle(row);
+            const tracks = style.gridTemplateColumns.split(" ").filter(Boolean);
+            if (!row.hasAttribute("data-control-under")) {
+                // (A row its own rules already stack (one track) has nothing beside its label.)
+                sideLabel.current = tracks.length > 1 ? parseFloat(tracks[0]) + (parseFloat(style.columnGap) || 0) : 0;
+            }
+            if (sideLabel.current === 0) {
+                row.removeAttribute("data-control-under");
+                return;
+            }
+            const room = row.clientWidth - sideLabel.current;
+            row.toggleAttribute("data-control-under", need() > room + 0.5);
+        };
+        decide();
+        const watch = new ResizeObserver(decide);
+        watch.observe(row);
+        return () => watch.disconnect();
+    }, [hug, hugWidth, fill, value]);
+
     // Opens downwards where there is room and upwards where there
     // is not, so the last option is never under the window edge or
     // behind the navigation bar (see useFloatingPanel).

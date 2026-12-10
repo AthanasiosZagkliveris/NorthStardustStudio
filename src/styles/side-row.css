@@ -1,0 +1,14 @@
+/*
+    A SIDE ROW WHOSE PICKER CANNOT SHOW ITS LONGEST OPTION BESIDE THE LABEL (AI 9 s4, "Column": "on a phone every picker its column"; round 9: short fields
+    label-left, cell-right "where space allows"; owner, 2026-12-10: "8-shaft floor looms" was cut on an upright phone): OptionPicker marks the row
+    (data-control-under) and the row stands as every stacked field does, the label over its control, the control in the card's column. In layer(parts), after
+    every page's and screen's own side-row rule, so no card's label column keeps it beside. Layout check "option-whole".
+*/
+.business-field-side[data-control-under] {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.business-field-side[data-control-under] > :not(:first-child) {
+    grid-column: 1;
+}

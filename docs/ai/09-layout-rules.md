@@ -287,7 +287,7 @@ The steps are owned by the library: they are the values of VAR019 (width step), 
 | S | every other money cell (up to 1,000,000,000.00: a Price, a Principal, a Capital), short pickers (Status, Role, Responsible), the Number column of a Name / Number list |
 | M | pickers whose longest option needs it (OptionPicker) |
 | L | pickers whose longest option needs it (OptionPicker picks S, M or L itself) |
-| Column | text fields and pickers that fill their column (Country, State / Region, the Address); on a phone every picker and text, from the control column to the name cell's right edge (round 10) |
+| Column | text fields and pickers that fill their column (Country, State / Region, the Address); on a phone every picker and text, from the control column to the name cell's right edge (round 10). **A chosen option shows whole** (owner, 2026-12-10: "8-shaft floor looms" cut on an upright phone): where a side row's picker cannot show its longest option (a hugging picker) or its chosen one (a picker that fits its column) beside the label, its label stands above it and the picker takes the column (OptionPicker, side-row.css). Checks `option-whole`, `option-whole-page` |
 
 **Decimals** (owner, 2026-12-08): a decimal always shows exactly 2 digits (5.5 shows as 5.50; a whole number stays whole); a typed 39.258 turns into 39.26 when the cell is left; a value the app works out keeps its full precision underneath, so three equal owners show 33.33% each and make 100%. No field takes more than 2 decimals. Percents keep their decimals because rates on money need them (VAT 5.5%, 13.5%, 25.5%; card fees 3.15%; interest in 0.25 steps): they take XS, not the square.
 
