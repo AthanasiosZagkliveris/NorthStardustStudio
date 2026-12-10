@@ -316,7 +316,7 @@ A drawn dropdown: a 44px trigger in one of the standard widths (or hugging its w
 
 ### Floating card
 
-The one surface every floating card stands on: 492px wide, every kind (a founder's too), 8px corners, 12px padding and 12px between everything, a height that follows its contents, an inset light and shade edge and a drop shadow, in the tint of its tile and the colours of the reading mode.
+The one surface every floating card stands on: 494px wide, every kind (a founder's too), 8px corners, 12px padding and 12px between everything, a height that follows its contents, an inset light and shade edge and a drop shadow, in the tint of its tile and the colours of the reading mode.
 
 - **Kind:** card base. **Code:** `src/components/interview/tiles/SectionTiles.tsx, the FloatingCards component`. **Stylesheet:** `src/styles/section-tiles.css` (also `src/styles/capability-edges.css`, `src/styles/global.css`).
 - **Parts:** host (a dialog over the page, which is neither darkened nor inert, placed by its tile); stack (one card, or a parent above its child); item (the box name, then the card); caption (the box name, with the box's "i"); body (the card: its ground, edge and shadow).
@@ -330,13 +330,13 @@ The one surface every floating card stands on: 492px wide, every kind (a founder
 
 | Number | Value |
 |---|---|
-| cardWidth | 492 |
+| cardWidth | 494 |
 | radius | 8 |
 | padding | 12 |
 | gap | 12 |
 | labelGap | 6 |
 | cellHeight | 44 |
-| labelColumn | 177 |
+| labelColumn | 160 |
 | windowMargin | 16 |
 | tolerancePx | 0.6 |
 
@@ -344,13 +344,13 @@ The one surface every floating card stands on: 492px wide, every kind (a founder
 
 | Use | Property | Tablet | Laptop | Desktop |
 |---|---|---|---|---|
-| Card width (kind card) (at most the window less the window margin) | `--open-card-width` | 492px | 492px | 492px |
+| Card width (kind card) (at most the window less the window margin) | `--open-card-width` | 494px | 494px | 494px |
 | Card corners | `--radius-lg` | 8px | 8px | 8px |
 | Card padding, side, top and bottom | `--card-padding` | 12px | 12px | 12px |
 | Gap between rows, and between the box name and the card | `--space-field` | 12px | 12px | 12px |
 | Gap from a label to the control it names | `--space-label` | 6px | 6px | 6px |
 | Height of a single-line control (a cell) | `--control-square` | 44px | 44px | 44px |
-| Label column of a side-label row | `--card-label-col` | 177px | 177px | 177px |
+| Label column of a side-label row | `--card-label-col` | 160px | 160px | 160px |
 | Window margin (a card is never closer to the window's edge) (written in the width rule as calc(100vw - 16px), not a custom property yet) | (none yet) | 16px | 16px | 16px |
 
 **From top to bottom:**
@@ -358,7 +358,7 @@ The one surface every floating card stands on: 492px wide, every kind (a founder
 1. **Box name**: A centred caption above the card, outside it: the name of the tile or box the card belongs to, with the box's "i" where the box has a note.
 2. **Card top padding** (12px above, `--card-padding`): The card's own padding above its first row.
 3. **Head row**: The order number inside the name cell (44px high), then the x (32px) 12px from the cell. Everything under the head starts and ends where the name cell does.
-4. **Rows** (12px above, `--space-field`): One row per field, 12px apart: a side-label row (the label in the 177px column, then the control), a label above its control (6px), a tick row (the tick and its words on one line), an optional field (the tick, then a growing box under it), a tick list (one tick per line, 12px box to box).
+4. **Rows** (12px above, `--space-field`): One row per field, 12px apart: a side-label row (the label in the 160px column, then the control), a label above its control (6px), a tick row (the tick and its words on one line), an optional field (the tick, then a growing box under it), a tick list (one tick per line, 12px box to box).
 5. **Groups** (12px above, `--space-field`): Two groups are divided by a rule, 12px either side of it.
 6. **Completed row (Activity cards)** (12px above, `--space-field`): A divider line stands above the Completed tick, 12px either side of it, and the Links (Linked to) come last, after Completed (the owner, 2026-10-15).
 7. **Card bottom padding** (12px above, `--card-padding`): The card's own padding under its last row; the height follows the contents.

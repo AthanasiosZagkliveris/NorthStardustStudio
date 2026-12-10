@@ -9,7 +9,6 @@ import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: HSE40, the Health and Safety Executive's guide to the Employers' Liability (Compulsory Insurance) Act 1969."];
-import TextBox from "../../../controls/TextBox.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
 import FoldList from "../../fields/FoldList.tsx";
 import NumberCell from "../../../controls/NumberCell.tsx";
@@ -27,6 +26,7 @@ import TextLink from "../../fields/TextLink.tsx";
 import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
+import MilestoneRows from "../../cards/MilestoneRows.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState>;
@@ -366,40 +366,18 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {plan.on && plan.type === "instalments" && plan.lines.map((line, at) => valueRow(line, what + " instalment " + (at + 1), (at + 1) + ".", "instalment", at === 0 || at === plan.lines.length - 1))}
 
                 {/* MILESTONES: two rows each -- its order number and the stage, with the "+" (the first) or the x (any other) -- then its amount, percent and date, in the Instalments' columns. */}
-                {plan.on && plan.type === "milestones" && plan.lines.flatMap((line, at) => {
-                    const label = what + " milestone " + (at + 1);
-                    return [
-                        <div className="business-capability-plan-row business-capability-plan-stage business-capability-plan-row-numbered" key={line.id + ":stage"}>
-                            <span className="business-capability-plan-order">{(at + 1) + "."}</span>
-                            <TextBox
-                                className="interview-input"
-                                aria-label={label + " title"}
-                                placeholder="A milestone, e.g. Prototype ready"
-                                disabled={disabled}
-                                value={line.title}
-                                onChange={(event) => setLine(line.id, { title: event.target.value.slice(0, 80) })}
-                            />
-                            {at === 0
-                                ? (
-                                    <AddButton shape="box" small
-                                        aria-label={"Add milestone to " + what}
-                                        title="Add milestone"
-                                        disabled={disabled || plan.lines.length >= 20}
-                                        onClick={() => set({ lines: [...plan.lines, blank()] })}
-                                    />
-                                )
-                                : (
-                                    <BusinessRemove
-                                        cell
-                                        what={label}
-                                        disabled={disabled}
-                                        onRemove={() => set({ lines: plan.lines.filter(entry => entry.id !== line.id) })}
-                                    />
-                                )}
-                        </div>,
-                        valueRow(line, label, "", "free", true, true)
-                    ];
-                })}
+                {plan.on && plan.type === "milestones" && (
+                    <MilestoneRows
+                        what={what}
+                        rows={plan.lines}
+                        placeholder="A milestone, e.g. Prototype ready"
+                        disabled={disabled}
+                        onTitle={(id, title) => setLine(id, { title })}
+                        onAdd={() => set({ lines: [...plan.lines, blank()] })}
+                        onRemove={(id) => set({ lines: plan.lines.filter(entry => entry.id !== id) })}
+                        values={(line, label) => valueRow(line, label, "", "free", true, true)}
+                    />
+                )}
 
                 {/* THE TOTAL ON THE PLAN'S COLUMNS (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"): a row of the plan's
                     grid -- "Total" in the amount's column, its figure in the % column where a percent's figure stands, its sign where theirs is --, and, while the

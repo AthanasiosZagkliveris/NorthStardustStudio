@@ -18,7 +18,7 @@ import { lookHeight } from "../componentTokens.ts";
 export const floatingCard: AssetContract = {
     name: "Floating card",
     kind: "card base",
-    summary: "The one surface every floating card stands on: 492px wide, every kind (a founder's too), 8px corners, 12px padding and 12px between everything, a height that follows its contents, an inset light and shade edge and a drop shadow, in the tint of its tile and the colours of the reading mode.",
+    summary: "The one surface every floating card stands on: 494px wide, every kind (a founder's too), 8px corners, 12px padding and 12px between everything, a height that follows its contents, an inset light and shade edge and a drop shadow, in the tint of its tile and the colours of the reading mode.",
     component: "src/components/interview/tiles/SectionTiles.tsx, the FloatingCards component",
     stylesheet: "src/styles/section-tiles.css",
     alsoStylesheets: ["src/styles/capability-edges.css", "src/styles/global.css"],
@@ -38,32 +38,32 @@ export const floatingCard: AssetContract = {
         "--theme-bg-inner", "--theme-ground-weight", "--theme-ground-paper", "--theme-line-edge", "--theme-line-accent", "--strategy-theme-hue", "--shadow-18", "--shadow-12", "--box-inset"
     ],
     geometry: {
-        cardWidth: 492,
+        cardWidth: 494,
         radius: 8,
         padding: 12,
         gap: 12,
         labelGap: 6,
         cellHeight: lookHeight("TXT.001"),
-        labelColumn: 177,
+        labelColumn: 160,
         /** A card never stands closer than this to the window's edge. */
         windowMargin: 16,
         tolerancePx: 0.6
     },
     sizes: [
-        { use: "Card width (kind card)", token: "--open-card-width", unit: "px", values: { tablet: 492, laptop: 492, desktop: 492 }, note: "at most the window less the window margin" },
+        { use: "Card width (kind card)", token: "--open-card-width", unit: "px", values: { tablet: 494, laptop: 494, desktop: 494 }, note: "at most the window less the window margin" },
         { use: "Card corners", token: "--radius-lg", unit: "px", values: { tablet: 8, laptop: 8, desktop: 8 } },
         { use: "Card padding, side, top and bottom", token: "--card-padding", unit: "px", values: { tablet: 12, laptop: 12, desktop: 12 } },
         { use: "Gap between rows, and between the box name and the card", token: "--space-field", unit: "px", values: { tablet: 12, laptop: 12, desktop: 12 } },
         { use: "Gap from a label to the control it names", token: "--space-label", unit: "px", values: { tablet: 6, laptop: 6, desktop: 6 } },
         { use: "Height of a single-line control (a cell)", token: "--control-square", unit: "px", values: { tablet: lookHeight("TXT.001"), laptop: lookHeight("TXT.001"), desktop: lookHeight("TXT.001") } },
-        { use: "Label column of a side-label row", token: "--card-label-col", unit: "px", values: { tablet: 177, laptop: 177, desktop: 177 } },
+        { use: "Label column of a side-label row", token: "--card-label-col", unit: "px", values: { tablet: 160, laptop: 160, desktop: 160 } },
         { use: "Window margin (a card is never closer to the window's edge)", unit: "px", values: { tablet: 16, laptop: 16, desktop: 16 }, note: "written in the width rule as calc(100vw - 16px), not a custom property yet" }
     ],
     anatomy: [
         { part: "Box name", note: "A centred caption above the card, outside it: the name of the tile or box the card belongs to, with the box's \"i\" where the box has a note." },
         { part: "Card top padding", note: "The card's own padding above its first row.", gapAbove: { px: 12, token: "--card-padding" } },
         { part: "Head row", note: "The order number inside the name cell (44px high), then the x (32px) 12px from the cell. Everything under the head starts and ends where the name cell does." },
-        { part: "Rows", note: "One row per field, 12px apart: a side-label row (the label in the 177px column, then the control), a label above its control (6px), a tick row (the tick and its words on one line), an optional field (the tick, then a growing box under it), a tick list (one tick per line, 12px box to box).", gapAbove: { px: 12, token: "--space-field" } },
+        { part: "Rows", note: "One row per field, 12px apart: a side-label row (the label in the 160px column, then the control), a label above its control (6px), a tick row (the tick and its words on one line), an optional field (the tick, then a growing box under it), a tick list (one tick per line, 12px box to box).", gapAbove: { px: 12, token: "--space-field" } },
         { part: "Groups", note: "Two groups are divided by a rule, 12px either side of it.", gapAbove: { px: 12, token: "--space-field" } },
         { part: "Completed row (Activity cards)", note: "A divider line stands above the Completed tick, 12px either side of it, and the Links (Linked to) come last, after Completed (the owner, 2026-10-15).", gapAbove: { px: 12, token: "--space-field" } },
         { part: "Card bottom padding", note: "The card's own padding under its last row; the height follows the contents.", gapAbove: { px: 12, token: "--card-padding" } }

@@ -59,6 +59,9 @@ const SIDEWAYS = "AI 9 s4, \"A phone in landscape\" (Records 2 s5.14)";
 
 export const RULES = [
     // ---- The parts, each drawn by its one component (owner, 2026-12-05: "define the modular parts from the existed ... components"). ----
+    { id: "floated-card-grid", rule: "a floated card's cells stand on its grid at their steps", doc: "AI 9 s4, \"One grid in a floated card\"; owner 2026-12-09: \"Use the 158 | 80 | 160 grid in every floated card\"", sizes: ["tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureFloatedCardGrid },
+    { id: "cell-over-label", rule: "no cell covers a label or its \"i\"", doc: "AI 9 s4, \"One grid in a floated card\"; owner 2026-12-09: \"Why the cells are so long, and covers the i also?\"", sizes: ["tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureFloatedCardGrid },
+    { id: "date-cell-160", rule: "every date cell is the Date step (160px)", doc: "AI 9 s4, the closed set (Date); Library 2 VAR019; owner 2026-12-09: \"Is the date here 160?\"", sizes: ["tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureFloatedCardGrid },
     { id: "title-band-owner", rule: "a layer's title band is drawn by its title part (DialogHeading, CardHead, the caption)", doc: "AI 9 s8, the tint hierarchy's Title band; s4, \"A card's title, its foot and its rows (round 13, second batch)\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
     { id: "title-band-lookalike", rule: "nothing else in a layer is painted as a title band", doc: "AI 9 s8, the tint hierarchy's Title band", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTitleBandOwner },
     { id: "tile-owner", rule: "every tile is drawn by Tile", doc: "AI 9 s6, the shared components (Tile, TileGrid, AddButton tile); owner 2026-12-05: \"each kind owned by one component\"", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureTileOwner },
