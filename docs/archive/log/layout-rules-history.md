@@ -210,3 +210,7 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 
 | Tablet or laptop 1024 x 768 | 396 x 444 | 2 | 179 | 2 | 640 x 452 | 196 | 3 |
 | Tablet 1180 x 820 (sideways) | 474 x 522 | 2 | 218 | 2 | 640 x 530 | 196 | 3 |
+
+### s13, "A strategy card's navigation", the tag's colours (replaced 2026-12-10 by the owner's words "Rails in the same card have different colours")
+
+> in the card's ground and edge colours like every rail tab (`--rail-tab-dots-width`)

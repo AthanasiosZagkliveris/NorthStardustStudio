@@ -1076,8 +1076,10 @@ table.business-relationship-table {
 
     box-shadow: var(--shadow-menu);
 
-    /* (The tag in its card's own ground: --nest-ground, the ground of the box it is attached to.) */
-    background: var(--nest-ground, var(--bg-panel));
+    /* (THE TAG IN THE LAYER'S GROUND (AI 9 s8, "Rail": "a tab in the layer's ground"; owner, 2026-12-10: "Rails in the same card have different colours"): every
+       tag in a Theme -- the Goal's, the Objective's, the Metric's -- on the Theme's own ground, --tint-theme, as the layer's page tab. It took the ground of the
+       card it is attached to (--nest-ground), and the nested cards swap two tints, so the tags of one Theme alternated. Walk row "rail-one-ground".) */
+    background: var(--tint-theme, var(--bg-panel));
 
     pointer-events: auto;
 
