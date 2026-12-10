@@ -1,0 +1,22 @@
+/*
+    A SIDE ROW WHOSE PICKER CANNOT SHOW ITS LONGEST OPTION BESIDE THE LABEL (AI 9 s4, "Column": "on a phone every picker its column"; round 9: short fields
+    label-left, cell-right "where space allows"; owner, 2026-12-10: "8-shaft floor looms" was cut on an upright phone): OptionPicker marks the row
+    (data-control-under) and the row stands as every stacked field does, the label over its control, the control in the card's column. In layer(parts), after
+    every page's and screen's own side-row rule, so no card's label column keeps it beside. Layout check "option-whole".
+*/
+.business-field-side[data-control-under] {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.business-field-side[data-control-under] > :not(:first-child) {
+    grid-column: 1;
+}
+
+/* (A link symbol that hangs out into the label's column beside the label (07-floating-cards-and-page-layout.css) stands in its control's row once the label is
+   above: there is no label column for it to hang into, as on a phone whose side labels all stand above (18-strategy-metrics-and-side-labels.css). Layout check
+   "phone-on-screen".) */
+.business-field-side[data-control-under] .business-capability-performer > :is(.business-link-symbol, .business-capability-row-spacer:not(.business-capability-row-spacer-units)) {
+    margin-left: 0;
+}
+
