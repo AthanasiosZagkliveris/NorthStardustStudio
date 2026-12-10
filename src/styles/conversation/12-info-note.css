@@ -407,11 +407,13 @@
 
 }
 
-/* Its "i" (outside the label, so its note never toggles the tick) is centred on the first line of the words, as the tick is (the same 1lh, the row set at the label's size): one centre. */
+/* Its "i" (outside the label, so its note never toggles the tick) is centred on the first line of the words, as the tick is (the same 1lh, the row set at the label's size): one centre.
+   (The line is the tick's and the "i"'s height, so neither stands above the row: at 1lh of 16px they rose 4px over it and stood 7px under their band's top, not
+   12 -- owner, 2026-12-02, "One rhythm on a phone", item 1; walk row band-content-top, Founders & Ownership, 2026-12-10.) */
 .legal-entity-switch-row{
 
     font-size:var(--font-body);
-    line-height:1;
+    line-height:max(1em, var(--size-mark));
 
 }
 
