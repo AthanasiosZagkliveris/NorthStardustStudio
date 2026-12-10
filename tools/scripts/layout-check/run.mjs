@@ -1066,7 +1066,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
             }
         }
     };
-    if (part && part !== "desktop") {
+    // ONLY THE PARTS A PULL REQUEST CHANGES (CHECK_CHANGED, parts.mjs; owner, 2026-12-10: "The idea was to create design system, to do faster the checks"):
+    // the rows whose parts its files define or draw, once in each screen group; every row where a file every part shares changed; nothing where only
+    // documents and tests changed. The nightly run (nightly.yml) walks every row at every size.
+    const changed = process.env.CHECK_CHANGED ? await import("./parts.mjs").then(parts => ({ parts, ...parts.rowsForChanges(parts.changedFiles()) })) : null;
+    if (changed) {
+        console.error("Changed: " + changed.drawn.length + " drawn files; " + (changed.all ? "a shared file, every row" : changed.rows.length + " rows") + ", at " + changed.parts.GROUP_SIZES.join(", ") + ".");
+    }
+    if ((part && part !== "desktop") || (changed && !changed.drawn.length)) {
         jobs.length = 0;
     }
     const workers = Math.max(1, Number(process.env.CHECK_WORKERS ?? 4));
@@ -1078,8 +1085,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     if (!pageFilter && walkExample && part !== "desktop") {
         const { walkRules } = await import("./walk.mjs");
         const { sizesUsed } = await import("./rules.mjs");
-        const sizesOfPart = sizesUsed().filter(size => !part || PARTS[part](size));
-        failures.push(...(await walkRules(browser, base, readFileSync(walkExample.file, "utf8"), { slow, sizes: sizesOfPart })).map(failure => ({ example: walkExample.name, ...failure })));
+        const sizesOfPart = sizesUsed().filter(size => (!part || PARTS[part](size)) && (!changed || changed.parts.GROUP_SIZES.includes(size)));
+        const picked = changed ? changed.rows.map(row => row.id) : null;
+        if (!picked || picked.length) {
+            failures.push(...(await walkRules(browser, base, readFileSync(walkExample.file, "utf8"), { slow, sizes: sizesOfPart, only: picked })).map(failure => ({ example: walkExample.name, ...failure })));
+        }
     }
     console.error("Checked " + jobs.length + " pages (" + [...new Set(jobs.map(job => job.example))].join(", ") + "), " + Math.min(workers, jobs.length) + " side by side.");
     await browser.close();
