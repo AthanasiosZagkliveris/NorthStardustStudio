@@ -43,7 +43,7 @@ describe("TitleTooltips", () => {
         act(() => { fireEvent.focusIn(fold); });
         expect(screen.queryByRole("tooltip")).toBeNull();
         act(() => { fireEvent.keyDown(document, { key: "Tab" }); fireEvent.focusIn(fold); });
-        expect(screen.getByRole("tooltip").textContent).toBe("Maximise Discover channels");
+        expect(screen.getByRole("tooltip").textContent).toBe("Click to show Discover channels");
         act(() => { fireEvent.scroll(document); });
         expect(screen.queryByRole("tooltip")).toBeNull();
     });

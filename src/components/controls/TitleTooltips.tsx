@@ -59,8 +59,8 @@ export function tipWords(text: string): string {
     }
     const rules: [RegExp, (match: RegExpExecArray) => string][] = [
         [/^(.+): what this means$/i, m => "Click to learn about " + m[1]],
-        [/^(?:minimize|fold) (.+)$/i, m => "Click to hide " + m[1]],
-        [/^(?:maximize|unfold) (.+)$/i, m => "Click to show " + m[1]],
+        [/^(?:minimi[sz]e|fold) (.+)$/i, m => "Click to hide " + m[1]],
+        [/^(?:maximi[sz]e|unfold) (.+)$/i, m => "Click to show " + m[1]],
         [/^previous (.+)$/i, m => "Click to go to the previous " + m[1]],
         [/^next (.+)$/i, m => "Click to go to the next " + m[1]],
         [/^sort$/i, () => "Click to sort"],
