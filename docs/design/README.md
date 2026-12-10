@@ -17,8 +17,8 @@ The split follows how public design systems keep their documents (GOV.UK, Carbon
 | **Which component draws each kind of thing**, with its props | Interface 1 (`interface/01-shared-components.md`) | `npm run lint:controls`, `npm run lint:cards` |
 | **Layout**: anatomy, page and screen sizes, alignment, lists and grids, tiles, dialogs, cards, dates, texts, declared exceptions | AI 9, sections 3 to 17 and 23 | the layout check (`npm run check:layout`) |
 | **Reactions** to the pointer and the keyboard | Interface 5 (`interface/05-reactions.md`); the rule in AI 9, section 6 | |
-| **Text links, pop-ups, tooltips, help texts, symbols, the tour** | Interface 6, 7, 8, 9 and 10, 11, 12 | |
-| **Text holders, free-text categories, frequency options** | Interface 2, 3, 4 | |
+| **Text links, pop-ups, tooltips, help texts, symbols, the tour** | Interface 6, 7, 8, 9 and 10, 11, 12 | Interface 6 and 9: `src/docs/interfaceDocs.test.ts` (the document is what its generator writes), and the nightly walk of the app (`interface-docs`, nightly.yml) |
+| **Text holders, free-text categories, frequency options** | Interface 2, 3, 4 | Interface 2 and 4: `src/docs/interfaceDocs.test.ts`; Interface 2 also the nightly walk of the app (`interface-docs`, nightly.yml) |
 | **How a screen is judged** (criteria and the report) | AI 2 (`../ai/02-review.md`) | |
 | **Which rule has a check** | AI 9, section 18, the rule table (`tools/scripts/layout-check/rules.mjs`) and Testing 2 (`../testing/02-layout-rule-coverage.md`, generated) | `npm run docs:coverage:check` |
 | **Open questions** on the layout | AI 9, section 20 | |

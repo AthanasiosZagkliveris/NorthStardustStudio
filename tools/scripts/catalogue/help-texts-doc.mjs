@@ -105,9 +105,13 @@ for (const [category, items] of byCategory) {
         md.push("");
     }
 }
+export const DOC = md.join("\n");
+const MAIN = process.argv.some(arg => arg.endsWith("help-texts-doc.mjs"));
+if (MAIN) {
 writeFileSync("docs/design/interface/09-help-texts.md", md.join("\n"));
 
 const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
 mkdirSync("exports", { recursive: true });
 writeFileSync("exports/The-help-texts.csv", "﻿" + [["Category", "Group", "Label", "Opens in", "Rows", "Points", "Characters", "Text"].join(","), ...list.map(row => [row.category, row.group, row.label, row.place, row.lines, row.points, row.chars, row.text].map(quote).join(","))].join("\r\n"));
 console.log(list.length + " help texts -> docs/design/interface/09-help-texts.md, exports/The-help-texts.csv");
+}
