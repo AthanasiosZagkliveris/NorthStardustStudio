@@ -3483,7 +3483,38 @@ function measureOneInkPerLabel() {
     return out;
 }
 
-export { measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid };
+/**
+ * A TEXT UNDER ITS CHOICES STANDS UNDER A LINE (AI 9 s8, "Divider lines"; owner, 2026-12-10, the Values & Principles dialog: the line under the Values' ticks was
+ * missing): where a column's choices (a band of ticks) are followed by its text holder (a numbered list or a text box, not a band), a single divider line ends the
+ * choices, flush under their band, and the text stands 12px under it (12, 1, 12: the band's own 12px, the line, the field gap).
+ */
+function measureTextUnderChoicesLine() {
+    const out = [];
+    const rule = "a text under its choices stands 12px under a divider line";
+    for (const choices of [...document.querySelectorAll(".column-tile-content.legal-entity-field > .business-segment-grid-single")].filter(node => node.getClientRects().length)) {
+        const text = choices.nextElementSibling;
+        if (!text || !text.getClientRects().length || !text.matches("textarea, .numbered-list, .legal-entity-textarea")) {
+            continue;
+        }
+        const where = (choices.parentElement.getAttribute("aria-label") ?? "column") + " choices";
+        const lines = [...choices.querySelectorAll('[data-part="line"]')].filter(line => line.getClientRects().length);
+        const line = lines[lines.length - 1];
+        const bottom = choices.getBoundingClientRect().bottom;
+        if (!line || Math.abs(line.getBoundingClientRect().bottom - bottom) > 1) {
+            out.push({ rule, where, detail: { line: line ? "not at the choices' foot" : "none" } });
+            continue;
+        }
+        const band = [...choices.querySelectorAll('[data-part="field-band"]')].filter(node => node.getClientRects().length && node.getBoundingClientRect().bottom <= line.getBoundingClientRect().top + 1).pop();
+        const above = band ? line.getBoundingClientRect().top - band.getBoundingClientRect().bottom : null;
+        const below = text.getBoundingClientRect().top - line.getBoundingClientRect().bottom;
+        if ((above !== null && Math.abs(above) > 1) || Math.abs(below - 12) > 1) {
+            out.push({ rule, where, detail: { bandToLine: above === null ? null : Math.round(above * 10) / 10, lineToText: Math.round(below * 10) / 10 } });
+        }
+    }
+    return out;
+}
+
+export { measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

@@ -10,7 +10,8 @@ const text = (value: unknown) => (typeof value === "string" ? value : "");
 /**
  * THE VALUES' KINDS, PB13, ABOVE THE VALUES (Questions 9, section 8; the owner's approval of 2026-11-20 22:08 UTC+2, "All, Values A"): the kind of value that matters
  * most in how the business works (the Competing Values Framework), each tick starting a line of the Values ("Care: ") that the founder finishes; written in by
- * itself while the Values are empty or still the app's own. The same field row and ticks as the Vision's and the Mission's choices.
+ * itself while the Values are empty or still the app's own. The same field row and ticks as the Vision's and the Mission's choices; the single divider line under
+ * them, before the Values' list (AI 9 s8, "Divider lines"; owner, 2026-12-10, the line missing under the ticks).
  */
 export default function ValuesChoices({ value, onChange, disabled = false }: {
     /** The Identity System's Purpose answer, which holds the Values and PB13. */
@@ -36,7 +37,7 @@ export default function ValuesChoices({ value, onChange, disabled = false }: {
                         />
                     </div>
                 </> }]} />
-            </> }], key: "band" }]} />
+            </> }], key: "band" }, { line: true, className: "legal-entity-org-rule" }]} />
         </SingleColumn>
     );
 }
