@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1226,6 +1226,8 @@ export async function landingPage(page, ctx) {
         }
         return out;
     });
+    // (Its notes' links -- Install, Terms, Privacy -- are their line's size: AI 9 s6, "A link in a line of text".)
+    found.push(...await page.evaluate(measureLinkInLineSize));
     return found.map(finding => ({ page: "Landing", ...finding }));
 }
 

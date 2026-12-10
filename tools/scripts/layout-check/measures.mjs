@@ -4186,6 +4186,26 @@ export function measureViewChoiceOnBand() {
     }
     return out;
 }
+/**
+ * A LINK IN A LINE OF TEXT IS THE LINE'S SIZE (AI 9 s6, "A link in a line of text"; owner, 2026-12-10, Terms and Privacy beside the copyright line): a text link
+ * standing among a paragraph's own words is drawn at the paragraph's size.
+ */
+export function measureLinkInLineSize() {
+    const rule = "a link in a line of text is the line's size";
+    const out = [];
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    for (const link of document.querySelectorAll("p > .text-link, p > .business-engagement-link, p > .notepad-text-button")) {
+        const line = link.parentElement;
+        if (!shown(link) || ![...line.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) {
+            continue;
+        }
+        const own = parseFloat(getComputedStyle(link).fontSize), around = parseFloat(getComputedStyle(line).fontSize);
+        if (Math.abs(own - around) > 0.5) {
+            out.push({ rule, where: (link.textContent ?? "").trim().slice(0, 24), detail: own + "px in a " + around + "px line" });
+        }
+    }
+    return out;
+}
 /** A CHOSEN OPTION SHOWS WHOLE (AI 9 s4, the closed set: a picker "as wide as its longest option", and on a phone "every picker its column"; owner,
  *  2026-12-10: on an upright phone "8-shaft floor looms" was cut): the words a picker or a one-option record shows (its chosen option, or the short form
  *  the picker gives where one is set) are never cut by the box or an ellipsis. */
