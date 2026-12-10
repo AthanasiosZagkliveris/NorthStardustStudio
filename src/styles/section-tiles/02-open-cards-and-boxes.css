@@ -683,11 +683,11 @@
 ========================================================== */
 .section-tile-completed {
 
-    background: var(--bg-completed-card);
+    background: var(--bg-hover);
 
     color: var(--text-completed-ink);
 
-    --glow-color: var(--line-completed);
+    --glow-color: var(--line-rule);
 
 }
 
@@ -699,11 +699,11 @@
 
 .section-tile-overlay.business-foundation > .section-tile-dialog-completed.business-foundation-card {
 
-    background: var(--bg-completed-card);
+    background: var(--bg-hover);
 
-    border-color: var(--line-completed);
+    border-color: var(--line-rule);
 
-    --glow-color: var(--line-completed);
+    --glow-color: var(--line-rule);
 
 }
 
@@ -712,9 +712,9 @@
 
     --label-color: var(--text-muted);
     --accent-ink: var(--text-completed-ink);
-    --accent-line: var(--line-completed);
-    --accent-ground: var(--bg-completed-ground);
-    --accent-ground-hover: var(--bg-completed-hover);
+    --accent-line: var(--line-rule);
+    --accent-ground: var(--bg-hover);
+    --accent-ground-hover: var(--bg-track);
     --accent-hover-ink: var(--text-completed-ink);
 
 }
@@ -722,9 +722,9 @@
 .section-tile-dialog-completed .business-capability-activity,
 .card-boxes-completed .business-capability-activity {
 
-    border-color: var(--line-completed);
+    border-color: var(--line-rule);
 
-    background: var(--bg-completed-card);
+    background: var(--bg-hover);
 
 }
 

@@ -20,9 +20,9 @@
 
     border-left:3px solid var(--line-caution);
 
-    background:var(--bg-caution-tint);
+    background:var(--bg-help);
 
-    color:var(--text-caution-ink);
+    color:var(--text-warn);
 
 }
 

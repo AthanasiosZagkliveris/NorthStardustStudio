@@ -807,9 +807,9 @@
 /* ...except a COMPLETED activity's card: it is grey (the Completed tiles' ground) wherever it floats. */
 .floating-card-host .floating-card-body > .business-capability-activity.business-capability-activity-completed {
 
-    background: var(--bg-completed-card) !important;
+    background: var(--bg-hover) !important;
 
-    --x-ground: var(--bg-completed-card);
+    --x-ground: var(--bg-hover);
 
 }
 

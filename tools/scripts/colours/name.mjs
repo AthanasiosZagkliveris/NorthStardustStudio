@@ -88,7 +88,7 @@ export function tokenColours(mode) {
     }
     const completedHue = number("completed-band-hue", 150);
     out.push(["the Completed band's ink (hue " + completedHue + ")", rgb(hsl(completedHue, ink[0], ink[1])), 1]);
-    const completed = parseColour(values.get("text-completed-ink") ?? ""), completedCard = parseColour(values.get("bg-completed-card") ?? "");
+    const completed = parseColour(values.get("text-completed-ink") ?? ""), completedCard = parseColour(values.get("bg-hover") ?? "");
     if (completed && completedCard) out.push(["the completed card's dimmed words (--completed-dim)", rgb(mix(completed, completedCard, 0.55)), 1]);
     for (const [title, hex] of capabilityColours()) {
         const colour = parseColour(hex);

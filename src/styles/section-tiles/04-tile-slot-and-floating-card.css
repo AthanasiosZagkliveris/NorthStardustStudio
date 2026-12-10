@@ -384,7 +384,7 @@
 
     border: 2px solid var(--completed-dim) !important;
 
-    background: var(--bg-completed-ground) !important;
+    background: var(--bg-hover) !important;
 
 }
 

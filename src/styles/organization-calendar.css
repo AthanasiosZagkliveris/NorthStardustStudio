@@ -467,7 +467,7 @@
 
     padding:4px 2px;
 
-    border:1px solid var(--line-calendar);
+    border:1px solid var(--line-picker);
     border-radius:var(--radius-md);
 
     background:var(--bg-surface);
@@ -601,7 +601,7 @@
 
     margin-bottom:10px;
 
-    border:1px solid var(--line-calendar);
+    border:1px solid var(--line-picker);
     border-radius:var(--radius-md);
 
     background:var(--bg-panel);
@@ -938,7 +938,7 @@
     font-size:var(--font-body);
     line-height:var(--field-line);
 
-    border:1px solid var(--line-box);
+    border:1px solid var(--line-rule);
     border-radius:var(--radius-md);
 
     background:var(--cell-fill);
@@ -1401,7 +1401,7 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
 
     padding:var(--gap-12);
 
-    border:1px solid var(--line-box);
+    border:1px solid var(--line-rule);
     border-radius:var(--radius-lg);
 
     background:var(--bg-surface);

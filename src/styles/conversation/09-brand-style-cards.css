@@ -397,7 +397,7 @@
        Theme ground and its own fill, and at 40% the worse of
        those measured 2.88:1 -- under the 3:1 a non-text
        boundary needs. At 34% the worst hue is 3.58:1. */
-    border-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-bar-edge));
+    border-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
     background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-bar)) var(--theme-ground-weight), var(--theme-ground-paper));
 
 }
@@ -450,8 +450,8 @@
 
     color:var(--text-default);
 
-    border:1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-bar-edge));
-    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-initiative)) var(--theme-ground-weight), var(--theme-ground-paper));
+    border:1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
+    background:color-mix(in srgb, hsl(var(--strategy-theme-hue, 0) var(--theme-bg-bar)) var(--theme-ground-weight), var(--theme-ground-paper));
 
 }
 
@@ -490,7 +490,7 @@
 
     /* The closed bar's own stroke, unchanged -- see
        `.roadmap-bar` above. */
-    border-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-bar-edge));
+    border-color:hsl(var(--strategy-theme-hue, 0) var(--theme-line-accent));
     background:hsl(
         var(--strategy-theme-hue, 0) 36% var(--strategy-bar-lightness, 34%)
     );

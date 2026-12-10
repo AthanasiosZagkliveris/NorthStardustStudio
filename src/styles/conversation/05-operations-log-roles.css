@@ -113,7 +113,7 @@
 
     padding:10px 14px;
 
-    background:var(--bg-retention);
+    background:var(--bg-help);
     border:1px solid var(--line-retention);
     border-radius:var(--radius-lg);
 
@@ -161,7 +161,7 @@
 
 .operational-log-delete-old-confirming{
 
-    background:var(--bg-danger-alt);
+    background:var(--bg-danger-pressed);
     border-color:var(--line-danger-alt);
 
     color:var(--text-on-fill);
@@ -201,7 +201,7 @@
 .operational-log-table th,
 .operational-log-table td{
 
-    border:1px solid var(--line-table);
+    border:1px solid var(--line-grid);
 
     padding:10px;
 
@@ -303,7 +303,7 @@
 
     background:var(--bg-panel);
 
-    color:var(--text-readonly);
+    color:var(--text-secondary);
 
 }
 
@@ -361,7 +361,7 @@
 .roles-responsibilities-table th,
 .roles-responsibilities-table td{
 
-    border:1px solid var(--line-table);
+    border:1px solid var(--line-grid);
 
     padding:10px;
 
@@ -485,7 +485,7 @@
 
     flex-direction:column;
 
-    border:1px solid var(--line-table);
+    border:1px solid var(--line-grid);
     border-radius:10px;
 
     background:var(--bg-surface);

@@ -16,7 +16,7 @@
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MODES, cardTint, modeSources } from "../../../src/styles/tokens/tokens.ts";
+import { MODES, cardTint, ladders, modeSources } from "../../../src/styles/tokens/tokens.ts";
 import { resolveMode, measureAll } from "../tokens/build.ts";
 import { rootDeclarations } from "./name.mjs";
 
@@ -167,9 +167,45 @@ function replaceBlock(text, name, body, problems) {
     return text.slice(0, a + start.length) + "\n" + body + "\n" + text.slice(b);
 }
 
+/** The ladders (tokens.ts `ladders`): per family, each mode's tones from lightest to darkest. */
+function ladderTable() {
+    const families = [...new Set(MODES.flatMap(mode => Object.keys(ladders[mode])))];
+    const out = ["| Family | Light | Dark | Sepia |", "|---|---|---|---|"];
+    for (const family of families) out.push("| " + family.charAt(0).toUpperCase() + family.slice(1) + " | " + MODES.map(mode => (ladders[mode][family] ?? []).length + ": " + (ladders[mode][family] ?? []).join(" ")).join(" | ") + " |");
+    out.push("| **All** | " + MODES.map(mode => "**" + Object.values(ladders[mode]).flat().length + " tones**").join(" | ") + " |");
+    return out.join("\n");
+}
+
+/**
+ * The register (s11): every stylesheet -- one part of the app each -- with the colour tokens it draws with. Read from the stylesheets
+ * (comments aside), so it is always the app as it is; a colour a stylesheet writes itself is in 10.4 and in the styles baseline.
+ */
+function register() {
+    const sheets = [];
+    const walk = dir => { for (const name of readdirSync(dir)) { const p = path.join(dir, name); if (statSync(p).isDirectory()) walk(p); else if (name.endsWith(".css") && !name.includes("generated")) sheets.push(p); } };
+    walk(path.join(ROOT, "src/styles"));
+    sheets.sort();
+    const colourTokens = new Set([...values.light.keys()].filter(name => cardTint[name] || /^(#|rgb|hsl)/.test(values.light.get(name) ?? "")));
+    const byToken = new Map();
+    const out = ["| Part (stylesheet) | Colour tokens it draws with |", "|---|---|"];
+    for (const file of sheets) {
+        const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const used = [...new Set([...text.matchAll(/var\(--([a-z0-9-]+)/g)].map(m => m[1]).filter(name => colourTokens.has(name)))].sort();
+        if (!used.length) continue;
+        const where = path.relative(path.join(ROOT, "src/styles"), file).replace(/\\/g, "/");
+        for (const name of used) byToken.set(name, (byToken.get(name) ?? 0) + 1);
+        out.push("| `" + where + "` | " + used.map(name => "`--" + name + "`").join(", ") + " |");
+    }
+    out.push("", "**" + byToken.size + " colour tokens** are drawn by " + (out.length - 2) + " stylesheets. The most shared: " +
+        [...byToken].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, n]) => "`--" + name + "` (" + n + ")").join(", ") + ".");
+    return out.join("\n");
+}
+
 function build(text) {
     const problems = [];
     let out = fillTables(text.replace(/\r\n/g, "\n"), problems);
+    out = replaceBlock(out, "ladders", ladderTable(), problems);
+    out = replaceBlock(out, "register", register(), problems);
     out = replaceBlock(out, "tokens", tokenList(out), problems);
     out = replaceBlock(out, "written", writtenColours(), problems);
     out = replaceBlock(out, "unpaired", unpaired(), problems);

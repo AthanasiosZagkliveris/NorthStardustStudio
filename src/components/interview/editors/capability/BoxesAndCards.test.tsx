@@ -134,7 +134,7 @@ describe("the cards of the finished activities are grey", () => {
         fireEvent.click(within(tileButton("Completed").parentElement!).getByRole("button", { name: "Done one" }));
         const card = topDialog().querySelector(".business-capability-activity")!;
         expect(card.classList.contains("business-capability-activity-completed")).toBe(true);
-        expect(css).toMatch(/\.business-capability-activity\.business-capability-activity-completed \{[^}]*border-color: var\(--line-completed\);[^}]*background: var\(--bg-completed-card\);/);
+        expect(css).toMatch(/\.business-capability-activity\.business-capability-activity-completed \{[^}]*border-color: var\(--line-rule\);[^}]*background: var\(--bg-hover\);/);
     });
 
     it("does not tint an active activity", () => {
@@ -529,8 +529,8 @@ describe("the round of small controls: the x, the Back button, the lift, the rin
     });
 
     it("gives titles and captions their own inks, softer than the theme's extremes", () => {
-        expect(colours).toMatch(/:root {[^}]*--title-ink: #303a49;/);
-        expect(colours).toMatch(/:root\[data-theme="dark"\] \{[^}]*--title-ink: #cdd1d8;[^}]*--floating-caption-ink: #cdd1d8;/);
+        expect(colours).toMatch(/:root {[^}]*--title-ink: #303339;/);
+        expect(colours).toMatch(/:root\[data-theme="dark"\] \{[^}]*--title-ink: #c8cbce;[^}]*--floating-caption-ink: #c8cbce;/);
         expect(stylesheet("colors.css")).toMatch(/\.section-tile-title\.section-tile-title,[^{]*\{[^}]*color: var\(--title-ink\);/);
     });
 

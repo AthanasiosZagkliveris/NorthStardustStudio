@@ -134,7 +134,7 @@
 
     padding-left:var(--space-cell);
 
-    border-left:1px solid var(--band-divider, var(--line-divider));
+    border-left:1px solid var(--band-divider, var(--line-rule));
 
 }
 
@@ -522,12 +522,12 @@
 
     /* THE NEUTRAL CARD GROUND (--bg-card-tint, colors.css), so the
        white boxes stand out from the card; text on it keeps 4.5:1
-       (its faint text takes --text-faint-on-tint). */
+       (its faint text takes --text-subtle). */
     background:var(--bg-card-tint);
 
     --x-ground:var(--bg-card-tint);
 
-    --text-faint:var(--text-faint-on-tint);
+    --text-faint:var(--text-subtle);
 
     display:flex;
 
@@ -734,7 +734,7 @@
 
     border-color:var(--line-danger);
 
-    color:var(--text-over);
+    color:var(--text-danger-alt);
 
     background:var(--bg-over);
 
@@ -956,7 +956,7 @@
     bottom:0;
     left:50%;
 
-    border-left:1px solid var(--band-divider, var(--line-divider));
+    border-left:1px solid var(--band-divider, var(--line-rule));
 
     transform:translateX(-0.5px);
 
@@ -1500,7 +1500,7 @@
 
     padding-bottom:4px;
 
-    border-bottom:1px solid var(--band-divider, var(--line-divider));
+    border-bottom:1px solid var(--band-divider, var(--line-rule));
 
     /* Every title row is one height, so the first lines of the two columns stand at one height whatever a row holds (the "i", a limit's note). */
     align-items:center;
@@ -1718,7 +1718,7 @@
 
         padding-left:var(--space-cell);
 
-        border-left:1px solid var(--band-divider, var(--line-divider));
+        border-left:1px solid var(--band-divider, var(--line-rule));
 
     }
 

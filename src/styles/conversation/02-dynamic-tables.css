@@ -377,7 +377,7 @@
 .dynamic-table-scroll th,
 .dynamic-table-scroll td{
 
-    border:1px solid var(--line-table);
+    border:1px solid var(--line-grid);
 
     padding:10px;
 
@@ -465,7 +465,7 @@
 
     padding:0;
 
-    border:1.5px solid var(--line-slate);
+    border:1.5px solid var(--line-quiet);
 
     border-radius:50%;
 
@@ -769,7 +769,7 @@
 
     color:var(--text-totals-ok);
 
-    background:var(--bg-totals-ok);
+    background:var(--bg-met-tint);
 
 }
 
@@ -777,7 +777,7 @@
 
     color:var(--text-danger);
 
-    background:var(--bg-totals-warn);
+    background:var(--bg-over);
 
 }
 

@@ -73,10 +73,10 @@
 
     padding:12px 16px;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
-    background:var(--bg-warm);
+    background:var(--bg-hover);
 
 }
 
@@ -474,7 +474,7 @@
 
     padding:12px 14px;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-lg);
 
     background:var(--bg-surface);
@@ -801,7 +801,7 @@
 
     padding:8px 10px;
 
-    border:1px solid var(--line-sheet);
+    border:1px solid var(--line-grid);
     border-radius:var(--radius-md);
 
     background:var(--bg-surface);

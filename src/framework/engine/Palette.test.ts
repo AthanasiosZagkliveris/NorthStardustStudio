@@ -104,7 +104,7 @@ describe("the palette's contrast", () => {
 
     /* The grounds the stylesheets mix toward the paper, and the mix
        (a theme without its own takes the light one's). */
-    const mixed = ["theme-bg-wash", "theme-bg-ground", "theme-bg-ground-alt", "theme-bg-raised", "theme-bg-pill", "theme-bg-inner", "theme-bg-hover", "theme-bg-card-wash", "theme-bg-result-wash", "theme-bg-meter", "theme-bg-bar", "theme-bg-bar-hover", "theme-bg-initiative"];
+    const mixed = ["theme-bg-wash", "theme-bg-ground", "theme-bg-ground-alt", "theme-bg-inner", "theme-bg-hover", "theme-bg-bar", "theme-bg-bar-hover"];
     const mix = (theme: Theme) => {
         const find = (pattern: RegExp) => (themeBlock(theme).match(pattern) ?? themeBlock("light").match(pattern))![1];
         const paper = find(/--theme-ground-paper: #([0-9a-f]{6});/);
@@ -133,9 +133,8 @@ describe("the palette's contrast", () => {
     };
 
     const pairs: [string, string[]][] = [
-        ["theme-text-ink", ["theme-bg-ground", "theme-bg-ground-alt", "theme-bg-inner", "theme-bg-hover", "theme-bg-wash", "theme-bg-raised", "theme-bg-pill", "theme-bg-card-wash", "theme-bg-result-wash"]],
+        ["theme-text-ink", ["theme-bg-ground", "theme-bg-ground-alt", "theme-bg-inner", "theme-bg-hover", "theme-bg-wash"]],
         ["theme-text-ink-deep", ["theme-bg-ground", "theme-bg-inner"]],
-        ["theme-text-accent-deeper", ["theme-bg-ground", "theme-bg-inner"]],
         ["theme-text-bar-ink", ["theme-bg-bar", "theme-bg-bar-hover"]]
     ];
 

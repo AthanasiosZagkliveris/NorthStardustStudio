@@ -28,7 +28,7 @@
 .floating-card-host:has(.business-capability-activity-completed) .floating-card-back.floating-card-back {
 
     --plus-fill: var(--text-completed-ink);
-    --plus-ground: var(--bg-completed-ground);
+    --plus-ground: var(--bg-hover);
 
 }
 
@@ -245,12 +245,12 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
     --link-symbol-width: 36px;
     --link-slot: calc(var(--link-symbol-width) + 8px);
 
-    /* (26% light, was 33%: the teal words of a channel's line read 3.8:1 on the warm tile grounds, 5.3 now; WCAG 1.4.3, the standards report, group A 3.) */
-    --channel-marker: hsl(172 55% 26%);
+    /* (The green ladder's tone since 2026-12-10, Interface 13 s2.1; it was hsl(172 55% 26%), and before that 33%: the teal words of a channel's line read 3.8:1 on the warm tile grounds, 5.3 now; WCAG 1.4.3, the standards report, group A 3.) */
+    --channel-marker: #0f662f;
 }
 
 :root[data-theme="dark"] {
-    --channel-marker: hsl(172 50% 58%);
+    --channel-marker: #76c788;
 }
 
 /* A category or group with no card: its line -- the text and the bullet -- in the muted ink, not faded by opacity (at .7 it read 3.0 to 3.2:1 in light and sepia;
@@ -1119,10 +1119,10 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 .floating-overlay .floating-card-item:has(.business-capability-activity-completed) :is(.floating-card-caption, .floating-card-recorded) {
 
     --info-ink: var(--text-completed-ink);
-    --info-fill: var(--bg-completed-card);
+    --info-fill: var(--bg-hover);
 
-    background: var(--bg-completed-card);
-    border-color: var(--line-completed);
+    background: var(--bg-hover);
+    border-color: var(--line-rule);
 
     color: var(--text-completed-ink);
 
