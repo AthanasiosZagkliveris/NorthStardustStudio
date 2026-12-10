@@ -573,31 +573,31 @@
 
 
 /* ==========================================================
-   THE TABLE MODE: an opaque, calm reading surface (the tiles keep their see-through look). Four tokens per theme: ground, ink (soft, never pure white or
+   THE TABLE MODE (its colours tones of the ladders, Interface 13 s2.1): an opaque, calm reading surface (the tiles keep their see-through look). Four tokens per theme: ground, ink (soft, never pure white or
    black, 7:1 or more against the ground), line (the row separators) and tint (zebra and hover). Links and bullets keep their own colours.
 ========================================================== */
 :root {
-    --table-ground: #f6f3ec;
-    --table-ink: #2a2f38;
-    --table-line: rgba(42, 47, 56, 0.16);
-    --table-tint: rgba(42, 47, 56, 0.05);
-    --table-hover: rgba(42, 47, 56, 0.1);
+    --table-ground: #fbf4ec;
+    --table-ink: #303339;
+    --table-line: rgba(48, 51, 57, 0.16);
+    --table-tint: rgba(48, 51, 57, 0.05);
+    --table-hover: rgba(48, 51, 57, 0.1);
 }
 
 :root[data-theme="dark"] {
-    --table-ground: #1d2029;
-    --table-ink: #cfd3da;
-    --table-line: rgba(207, 211, 218, 0.16);
-    --table-tint: rgba(207, 211, 218, 0.045);
-    --table-hover: rgba(207, 211, 218, 0.1);
+    --table-ground: #1a1d21;
+    --table-ink: #d9dbdd;
+    --table-line: rgba(217, 219, 221, 0.16);
+    --table-tint: rgba(217, 219, 221, 0.045);
+    --table-hover: rgba(217, 219, 221, 0.1);
 }
 
 :root[data-theme="sepia"] {
-    --table-ground: #f0e4cc;
-    --table-ink: #3d3122;
-    --table-line: rgba(61, 49, 34, 0.18);
-    --table-tint: rgba(61, 49, 34, 0.06);
-    --table-hover: rgba(61, 49, 34, 0.11);
+    --table-ground: #f1e4d4;
+    --table-ink: #3b2f25;
+    --table-line: rgba(59, 47, 37, 0.18);
+    --table-tint: rgba(59, 47, 37, 0.06);
+    --table-hover: rgba(59, 47, 37, 0.11);
 }
 
 .capability-overview-table-mode .capability-overview-scroll {

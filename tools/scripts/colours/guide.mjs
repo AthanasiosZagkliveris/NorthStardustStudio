@@ -16,7 +16,7 @@
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MODES, cardTint, modeSources } from "../../../src/styles/tokens/tokens.ts";
+import { MODES, cardTint, ladders, modeSources } from "../../../src/styles/tokens/tokens.ts";
 import { resolveMode, measureAll } from "../tokens/build.ts";
 import { rootDeclarations } from "./name.mjs";
 
@@ -167,9 +167,19 @@ function replaceBlock(text, name, body, problems) {
     return text.slice(0, a + start.length) + "\n" + body + "\n" + text.slice(b);
 }
 
+/** The ladders (tokens.ts `ladders`): per family, each mode's tones from lightest to darkest. */
+function ladderTable() {
+    const families = [...new Set(MODES.flatMap(mode => Object.keys(ladders[mode])))];
+    const out = ["| Family | Light | Dark | Sepia |", "|---|---|---|---|"];
+    for (const family of families) out.push("| " + family.charAt(0).toUpperCase() + family.slice(1) + " | " + MODES.map(mode => (ladders[mode][family] ?? []).length + ": " + (ladders[mode][family] ?? []).join(" ")).join(" | ") + " |");
+    out.push("| **All** | " + MODES.map(mode => "**" + Object.values(ladders[mode]).flat().length + " tones**").join(" | ") + " |");
+    return out.join("\n");
+}
+
 function build(text) {
     const problems = [];
     let out = fillTables(text.replace(/\r\n/g, "\n"), problems);
+    out = replaceBlock(out, "ladders", ladderTable(), problems);
     out = replaceBlock(out, "tokens", tokenList(out), problems);
     out = replaceBlock(out, "written", writtenColours(), problems);
     out = replaceBlock(out, "unpaired", unpaired(), problems);

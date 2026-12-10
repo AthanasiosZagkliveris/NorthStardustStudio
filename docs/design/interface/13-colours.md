@@ -8,6 +8,7 @@ Status: **current design**, written 2026-12-09. The colour guide of the whole ap
 
 - [1. How to read and keep this guide](#1-how-to-read-and-keep-this-guide)
 - [2. Defaults](#2-defaults-the-grounds-the-inks-and-the-effects-every-screen-starts-from)
+    - [2.1 The ladders](#21-the-ladders-the-only-colours-a-token-can-take)
 - [3. Cards](#3-cards-tiles-cards-dialogs-floating-cards-and-panels)
 - [4. Bands](#4-bands-title-section-part-field-meaning-and-the-lines-between-them)
 - [5. Rails](#5-rails-the-pages-and-sections-bullets-tabs-and-arrows)
@@ -50,13 +51,13 @@ A reading mode is four seeds (`seeds` in `tokens.ts`): the paper, the ink, the a
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| The page | The paper: the ground of every page, under every card | `--bg-page` | #ffffff | #121417 | #f4ebdd | 5.02 / 8.39 / 4.61 under text-holds, under text-faint (needs 4.5) |
+| The page | The paper: the ground of every page, under every card | `--bg-page` | #ffffff | #121417 | #f4ebdd | 5.18 / 8.39 / 4.61 under text-good, under text-subtle, under text-faint (needs 4.5) |
 | A surface | A menu, a dropdown list, a pop-up, the "i" panel, a white box | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
 | A panel | The Workbook's, Handbook's and side panels' ground | `--bg-panel` | #fafafa | #212121 | #f1e4d4 |  |
 | The neutral card ground | A card with no hue of its own (Legal Entity, Founders Profile, Brand Style, Business cards), Settings, Search | `--bg-card-tint` | #f3f4f6 | #23272c | #f3e8d8 | 5.26 / 6.83 / 4.85 under text-faint-on-tint (needs 4.5) |
-| The dimmed page under a dialog | The scrim a dialog lays over the page (a floating card lays none: `--floating-scrim` transparent) | `--bg-overlay` | rgba(0, 0, 0, 0.35) | rgba(0, 0, 0, 0.6) | rgba(40, 28, 16, 0.35) |  |
+| The dimmed page under a dialog | The scrim a dialog lays over the page (a floating card lays none: `--floating-scrim` transparent) | `--bg-overlay` | rgba(0, 0, 0, 0.35) | rgba(0, 0, 0, 0.6) | rgba(33, 28, 20, 0.35) |  |
 | The accent | The app's blue as words: links, a name under the pointer | `--text-primary` on `--bg-page` | #0b57d0 | #8ab4f8 | #3a5a78 | 6.39 / 8.76 / 6.10 on bg-page (needs 4.5) |
-| The accent as a line | The focus edge, the glow's colour (`--glow-color`) and the rails' active colour | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
+| The accent as a line | The focus edge, the glow's colour (`--glow-color`) and the rails' active colour | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
 | The accent as a fill | A chosen tick box or round, the Section band outside a coloured card | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | The focus ring's ink | The keyboard outline of every button and link: the primary line; in dark a white at 90% (`capability-edges.css`, a written colour: section 10); inside a Capability card its line accent | `--focus-ring-ink` | `var(--line-primary)` | `rgba(255, 255, 255, 0.9)` | as light |  |
 | The glow | Every hover glow and focus ring is this colour mixed with transparent: 18% (times `--hover-lift`, 1.2) under the pointer, 70% (`--focus-ring-mix`) as a ring; inside a card its own line accent | `--glow-color` | `var(--line-primary)` | as light | as light |  |
@@ -64,11 +65,11 @@ A reading mode is four seeds (`seeds` in `tokens.ts`): the paper, the ink, the a
 | A box's edge, shade | The inset shade to the bottom right | `--box-shade` | `rgba(0, 0, 0, 0.18)` | `rgba(0, 0, 0, 0.5)` | `rgba(60, 40, 20, 0.2)` |  |
 | A cell's edge, light | The lighter twin, inside an input, a picker, a text box | `--cell-light` | `rgba(255, 255, 255, 0.5)` | `rgba(255, 255, 255, 0.07)` | `rgba(255, 252, 244, 0.55)` |  |
 | A cell's edge, shade | Its shade | `--cell-shade` | `rgba(0, 0, 0, 0.12)` | `rgba(0, 0, 0, 0.45)` | `rgba(60, 40, 20, 0.14)` |  |
-| A cell's fill | The ground inside every field: a warm off-white in light, the surface in dark and sepia | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
-| A shadow | The one haze under what stands over the page (`--shadow-drop`), drops from a control (`--shadow-menu`) or grows under the pointer (`--shadow-tile-lift`) | `--shadow-ink-16` | rgba(17,24,39,.16) | rgba(0, 0, 0, 0.4) | rgba(70, 57, 44, 0.16) |  |
-| The tooltip's ground | A dark slate block in light, a light one in dark, the sepia ink in sepia (Interface 8 s4) | `--tooltip-bg` | #1f2937 | #e6e8eb | #3b2f25 | 14.68 / 14.45 / 11.95 under tooltip-text (needs 4.5) |
-| The tooltip's words |  | `--tooltip-text` | #ffffff | #111827 | #fbf5ea | 14.68 / 14.45 / 11.95 on tooltip-bg (needs 4.5) |
-| The tooltip's line |  | `--tooltip-border` | #1f2937 | #ffffff | #3b2f25 |  |
+| A cell's fill | The ground inside every field: a warm off-white in light, the surface in dark and sepia | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
+| A shadow | The one haze under what stands over the page (`--shadow-drop`), drops from a control (`--shadow-menu`) or grows under the pointer (`--shadow-tile-lift`) | `--shadow-ink-16` | rgba(22, 24, 28, 0.16) | rgba(0, 0, 0, 0.4) | rgba(73, 65, 53, 0.16) |  |
+| The tooltip's ground | A dark slate block in light, a light one in dark, the sepia ink in sepia (Interface 8 s4) | `--tooltip-bg` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 14.38 / 11.95 under tooltip-text (needs 4.5) |
+| The tooltip's words |  | `--tooltip-text` | #ffffff | #16191c | #fbf5ea | 15.57 / 14.38 / 11.95 on tooltip-bg (needs 4.5) |
+| The tooltip's line |  | `--tooltip-border` | #1d2431 | #ffffff | #3b2f25 |  |
 | A System ground's paper | What every card-tint ground is mixed toward: in sepia 62% hue, the rest this paper | `--theme-ground-paper` | #ffffff | #ffffff | #f4ebdd |  |
 | A System ground's weight | How much of the hue a ground keeps (all of it in light and dark) | `--theme-ground-weight` | 100% | 100% | 62% |  |
 
@@ -78,6 +79,24 @@ A reading mode is four seeds (`seeds` in `tokens.ts`): the paper, the ink, the a
 - **The work colours** (`src/framework/engine/WorkColours.ts`, Foundation 1 Part I): discover, define, create, decide, build, review, connect; each is drawn as the palette hue nearest to it (`workHue`), never as its own hex.
 - **The Capability colours** (`src/data/capabilities.ts`, Interface 11 s8): Foundation `#0F172A`, Value Delivery `#0D5929`, Information `#A45D0A`, Organisation `#1C4AB0`, Communication `#BB4B11`, Performance `#531FAD`; in dark their lightness is mirrored. They colour a Capability's tile, its Systems' frame and symbols, its rails and its page header (`--capability-color`, `--tile-colour`), mixed with the ink by `--capability-ink-weight`, `--capability-title-weight` and `--capability-list-ink-weight` (section 4).
 - **The Completed hue** 150 (`--completed-band-hue`) and **the action markers' hues** (Customer Channel: shared 190 to 292, resource 46 to 322, `global.css` section 7).
+
+### 2.1 The ladders: the only colours a token can take
+
+**Few colours, one ladder per family** (owner, 2026-12-10 08:57 UTC+2: "Can we limited the colours in the design system? And register specific colours along the app / pages/ parts?"; 09:00: "Optimise it as more as it is possible."; plan: the document "Fewer colours, one per part: plan"). Every colour token of a mode is one tone of one of six ladders: neutral, blue, red, orange, amber and green. Each ladder has the same lightness steps in every family (OKLab L 1, 0.985, 0.97, 0.955, 0.94, 0.92, 0.89, 0.84, 0.76, 0.68, 0.6, 0.52, 0.45, 0.38, 0.32, 0.27, 0.25, 0.23, 0.21, 0.19, 0), its family's own hue, and a chroma that fades toward white and black (sepia's greys keep its paper's warmth at every tone). Only the tones a token uses are kept. The ladders pass exactly through the seeds and the inks the owner set (the page, surface, panel and neutral card grounds, body, default and faint text, the rule line, the accent and the danger ink). A state (hover, pressed, selected, alternate, head) never shares its base's tone, a ground never the page's, surface's, panel's or card's, and every contrast pair still holds. Two sets stay outside the ladders: the seven card hues (s3) and the data colours of charts (`--bg-series-*`, `--bg-budget`, `--bg-financial-*`, `--line-financial-*`), which are categories, as other systems keep their accent or data-visualisation colours apart.
+
+Written by `node tools/scripts/colours/ladders.mjs --write` into `tokens.ts` (`ladders`); `npm run colours:ladders` (in `verify`) fails a token whose value is on no ladder of its mode. Before: 138 different colours in light, 161 in dark, 124 in sepia.
+
+<!-- colours:ladders -->
+| Family | Light | Dark | Sepia |
+|---|---|---|---|
+| Neutral | 19: #ffffff #fafafa #f3f4f6 #eff0f1 #e3e4e7 #d9dbde #c8cbcf #9498a0 #7c818a #666d7a #5f6672 #52555c #3f4249 #303339 #242424 #1d2431 #1b1d21 #16181c #000000 | 20: #ffffff #f5f5f6 #eff0f1 #e6e8eb #e3e5e8 #d9dbdd #c8cbce #acafb5 #94999e #7a7f87 #65696f #52565b #3f4348 #2f3338 #23272c #212121 #1a1d21 #16191c #121417 #000000 | 19: #ffffff #fbf5ea #f8efe0 #f4ebdd #f3e8d8 #f1e4d4 #e3d9cb #d2c9bb #b9b0a2 #85796a #7a6653 #75614e #5c5448 #494135 #3b2f25 #2c251c #262118 #211c14 #000000 |
+| Blue | 11: #f0f5ff #e8f1ff #d7e6fe #c8dcfd #adccff #85b1fc #5995fe #367aef #0b57d0 #0b4cb6 #023a94 | 7: #e0ecfe #adccff #8ab4f8 #5696fe #337aef #2563d8 #043c8f | 7: #91b5d8 #709dc8 #5885ae #416d95 #3e5f7e #3a5a78 #1a456b |
+| Red | 7: #fef2f1 #ffebe9 #ffcdc9 #fe8a85 #c2162a #b00020 #7f0917 | 6: #fdb6ac #ff9b96 #ef675b #d24d44 #b6322c #9e1616 | 3: #a34a40 #8d3837 #75201a |
+| Orange | 5: #fff2ee #d15226 #b13d10 #932f07 #732406 | 5: #f6bc9d #ee996a #e07839 #a34d0f #873d06 | 2: #9a5328 #6a2f05 |
+| Amber | 6: #fdf9f5 #fbf4ec #f4e1cc #e8c399 #ae7117 #5d3a04 | 2: #dac99b #b59532 | 1: #a0774a |
+| Green | 7: #f7fcf7 #eef8f0 #e6f5e8 #25984d #067e39 #0f662f #025122 | 6: #a6daaf #76c788 #45b164 #25984d #077e39 #0f662f | 4: #578f63 #3f774d #2a633a #144f27 |
+| **All** | **55 tones** | **46 tones** | **36 tones** |
+<!-- /colours:ladders -->
 
 ## 3. Cards: tiles, cards, dialogs, floating cards and panels
 
@@ -94,18 +113,18 @@ What a card is built of and which step each part takes is AI 9 s8 ("A card's par
 | A card's ink | The one ink every band of the card is measured from (`--card-band-ink`): the Section band itself, 24% for the title band, 18% the part band, 12% the field band | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | A card's mark | The tone of a Resource symbol, the "+" box's stroke and fill, a System mark | `--theme-mark-ink` | hue 62% 35% | hue 62% 64% | hue 55% 36% | 3.66 / 3.97 / 3.59 on theme-bg-ground (needs 3) |
 | The "+" box tone | A tile's "+" box at rest (stroke and "+"), its fill under the pointer: `hsl(hue var(--plus-fill-saturation) var(--plus-fill-lightness))` | `--plus-fill-lightness` | `38%` | `68%` | `36%` |  |
-| An empty tile | Half its ground over the page; its words, list and "+" in the muted ink; its edge at half strength (AI 9 s9) | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
-| An incomplete card's tile | The red ring and flashing glow of a card that lacks an answer (Interface 5, R11) | `--line-danger-strong` | #d01818 | #e47568 | #a8493f |  |
-| A missing field | The 2px red ring round a field the card still needs | `--line-danger-strong` | #d01818 | #e47568 | #a8493f |  |
+| An empty tile | Half its ground over the page; its words, list and "+" in the muted ink; its edge at half strength (AI 9 s9) | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
+| An incomplete card's tile | The red ring and flashing glow of a card that lacks an answer (Interface 5, R11) | `--line-danger-strong` | #c2162a | #ff9b96 | #a34a40 |  |
+| A missing field | The 2px red ring round a field the card still needs | `--line-danger-strong` | #c2162a | #ff9b96 | #a34a40 |  |
 | The tile that opened a card | Its halo: 2px and a glow in the opened card's tone (`--opener-tone`, the "+" box tone of its hue; Interface 5, R10) | `--plus-fill-saturation` | `36%` | `42%` | `34%` |  |
-| A completed card's ground | Four greys only (AI 9 s6, rule 14): the card | `--bg-completed-card` | #f8f9fa | #1f2022 | #f0e3d3 | 9.78 / 11.07 / 6.28 under text-completed-ink (needs 4.5) |
-| A completed card's cells | The cells' ground | `--bg-completed-ground` | #eef0f2 | #25272a | #e7daca |  |
-| A completed card's hover | The cell or row under the pointer | `--bg-completed-hover` | #e2e5e8 | #2e3135 | #dbcfbf |  |
-| A completed card's line | Its edge, its rules, its tab, bullets, arrows and halo | `--line-completed` | #868c95 | #6f747c | #837466 | 3.39 / 3.92 / 3.82 on bg-page (needs 3) |
-| A completed card's words | Every word in it, at 55% over its ground (`--completed-dim`) | `--text-completed-ink` | #374151 | #d1d5db | #5c4f41 | 9.78 / 11.07 / 6.28 on bg-completed-card (needs 4.5) |
-| A card a Note links to | Its calm orange ring, its glow and its tint (`--glow-noted`, `--bg-noted`) | `--line-noted` | #c05621 | #e8914a | #a8541c | 4.57 / 7.54 / 4.50 on bg-page (needs 3) |
-| A floating card's caption | The names over the dimmed page (white in light and sepia, `global.css`) | `--floating-caption-ink` | `#ffffff` | #cdd1d8 | as light |  |
-| A neutral card's box line | The 1px line of a box on the neutral ground, a remove box at rest | `--line-card` | #c9c9c9 | #4d4d4d | #c0b4a4 |  |
+| A completed card's ground | Four greys only (AI 9 s6, rule 14): the card | `--bg-completed-card` | #eff0f1 | #2f3338 | #e3d9cb | 8.82 / 9.16 / 5.34 under text-completed-ink (needs 4.5) |
+| A completed card's cells | The cells' ground | `--bg-completed-ground` | #eff0f1 | #2f3338 | #e3d9cb |  |
+| A completed card's hover | The cell or row under the pointer | `--bg-completed-hover` | #e3e4e7 | #2f3338 | #d2c9bb |  |
+| A completed card's line | Its edge, its rules, its tab, bullets, arrows and halo | `--line-completed` | #7c818a | #7a7f87 | #85796a | 3.91 / 4.58 / 3.60 on bg-page (needs 3) |
+| A completed card's words | Every word in it, at 55% over its ground (`--completed-dim`) | `--text-completed-ink` | #3f4249 | #d9dbdd | #5c5448 | 8.82 / 9.16 / 5.34 on bg-completed-card (needs 4.5) |
+| A card a Note links to | Its calm orange ring, its glow and its tint (`--glow-noted`, `--bg-noted`) | `--line-noted` | #d15226 | #ee996a | #9a5328 | 4.25 / 8.26 / 4.88 on bg-page (needs 3) |
+| A floating card's caption | The names over the dimmed page (white in light and sepia, `global.css`) | `--floating-caption-ink` | `#ffffff` | #c8cbce | as light |  |
+| A neutral card's box line | The 1px line of a box on the neutral ground, a remove box at rest | `--line-card` | #c8cbcf | #52565b | #b9b0a2 |  |
 
 ## 4. Bands: title, Section, part, field, meaning, and the lines between them
 
@@ -117,10 +136,10 @@ The step each band takes is `tintSteps` (`tokens.ts`); the band is the card's in
 | Section band's words | White on the ink, and the "i" on it outlined in white | `--text-on-fill` on `--theme-bg-ink` | #ffffff | #ffffff | #ffffff | not measured on theme-bg-ink |
 | Section band's double line | The 4px double rule that is its top edge | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
 | Title band | 24% of the ink, `--tint-step-title` (`--tint-box-title`, `--title-band`); on a phone or sideways it is laid solid on the layer's own ground | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
-| A completed card's title band | 24% of the muted ink | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
+| A completed card's title band | 24% of the muted ink | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
 | Part band | 18%, `--tint-step-part` (`--tint-part`) | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | Field band | 12%, `--tint-step-field` (`--tint-row-band`), alternating with the ground question by question; the Notes the next step | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
-| Links band | A meaning band: 12% of the links' blue | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.78 / 7.13 / 5.43 on bg-primary-tint, on bg-card-tint (needs 4.5) |
+| Links band | A meaning band: 12% of the links' blue | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.80 / 6.03 / 5.17 on bg-card-tint, on bg-primary-tint (needs 4.5) |
 | Completed band | A meaning band: 12% of hue 150 at the bands' saturation and lightness | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | The line between two bands | 1px, 70% of the card's ink over its inner ground (`--band-divider`, `--band-divider-weight`), 3:1 on the ground; only where one band's colour gives way to the next | `--band-divider-weight` | `70%` | as light | as light |  |
 | A rule | A column's vertical divider, a list's row lines, the rule under a column title: their own grey | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
@@ -133,19 +152,19 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| A bullet | Every bullet but the one the user is on (`--rail-dot`) | `--bg-rail-dot` | #b5d4f4 | #233a51 | #baccdf |  |
+| A bullet | Every bullet but the one the user is on (`--rail-dot`) | `--bg-rail-dot` | #adccff | #2f3338 | #d2c9bb |  |
 | The active bullet | Where the user is (`--rail-dot-active`) | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
-| Its bloom | The light ring round the active bullet (`--rail-bloom`) | `--bg-rail-bloom` | #c9ddf8 | #22334a | #cad6e6 |  |
-| A bullet under the pointer | (`--rail-dot-hover`) | `--bg-rail-dot-hover` | #6a9be8 | #5b8ce8 | #7996c3 |  |
-| Its ring | The thinner ring under the pointer or focus (`--rail-hover-ring`) | `--bg-rail-hover-ring` | #d3e3f9 | #2b4468 | #d8ccbc |  |
-| A page status shape | Done, started, to do on a page's bullet: 3:1 on the page (`--rail-status`) | `--bg-status-ink` | #6485bc | #4f6f96 | #627e9b |  |
-| A page status under the pointer | (`--rail-status-hover`) | `--bg-status-ink-hover` | #4f82dc | #5b8ce8 | #5e7cb0 |  |
-| A rail name | The names beside the bullets at rest | `--text-subtle` | #5f6368 | #b6b8ba | #6e5c4b | 6.05 / 9.27 / 5.39 on bg-page (needs 4.5) |
-| The active name | The page or section the user is on, bold | `--text-strong` | #1f2937 | #d6dbe3 | #3b2f25 | 14.68 / 13.27 / 10.98 on bg-page (needs 4.5) |
-| A name under the pointer |  | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.78 / 7.13 / 5.43 on bg-primary-tint, on bg-card-tint (needs 4.5) |
-| A missing page's bullet | A page that still lacks an answer | `--bg-danger-strong` | #d01818 | #d01818 | #a8493f |  |
+| Its bloom | The light ring round the active bullet (`--rail-bloom`) | `--bg-rail-bloom` | #d9dbde | #2f3338 | #e3d9cb |  |
+| A bullet under the pointer | (`--rail-dot-hover`) | `--bg-rail-dot-hover` | #5995fe | #5696fe | #709dc8 |  |
+| Its ring | The thinner ring under the pointer or focus (`--rail-hover-ring`) | `--bg-rail-hover-ring` | #d7e6fe | #043c8f | #d2c9bb |  |
+| A page status shape | Done, started, to do on a page's bullet: 3:1 on the page (`--rail-status`) | `--bg-status-ink` | #367aef | #2563d8 | #5885ae |  |
+| A page status under the pointer | (`--rail-status-hover`) | `--bg-status-ink-hover` | #0b57d0 | #5696fe | #416d95 |  |
+| A rail name | The names beside the bullets at rest | `--text-subtle` | #5f6672 | #acafb5 | #75614e | 5.78 / 8.39 / 4.97 on bg-page (needs 4.5) |
+| The active name | The page or section the user is on, bold | `--text-strong` | #1d2431 | #d9dbdd | #3b2f25 | 15.57 / 13.29 / 10.98 on bg-page (needs 4.5) |
+| A name under the pointer |  | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.80 / 6.03 / 5.17 on bg-card-tint, on bg-primary-tint (needs 4.5) |
+| A missing page's bullet | A page that still lacks an answer | `--bg-danger-strong` | #c2162a | #b6322c | #a34a40 |  |
 | A card's rail tab | The tab in the layer's ground, edged in the layer's ink (AI 9 s8, Rail) | `--theme-line-accent` | hue 45% 34% | hue 40% 67.6% | hue 34% 34% |  |
-| The rail's tooltip | The narrow labels of a dots-only rail (Interface 8) | `--tooltip-bg` | #1f2937 | #e6e8eb | #3b2f25 | 14.68 / 14.45 / 11.95 under tooltip-text (needs 4.5) |
+| The rail's tooltip | The narrow labels of a dots-only rail (Interface 8) | `--tooltip-bg` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 14.38 / 11.95 under tooltip-text (needs 4.5) |
 
 ## 6. Text: one sentence, one ink
 
@@ -157,31 +176,31 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| Body text | Prose: help texts, descriptions, the Handbook | `--text-body` | #242424 | #e3e5e8 | #3b2f25 | 14.11 / 11.90 / 9.89 on bg-card-tint, on bg-hover (needs 4.5) |
+| Body text | Prose: help texts, descriptions, the Handbook | `--text-body` | #242424 | #e3e5e8 | #3b2f25 | 13.60 / 10.08 / 9.30 on bg-hover (needs 4.5) |
 | Default text | What the user types and chooses: a field's value, an option's words, a dropdown's options, a record | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
-| Titles and captions | The page title, column titles, section headings, tile, box and dialog titles, the header's name (AI 9 s8, "Titles and captions") | `--title-ink` | #303a49 | #cdd1d8 | #3b2f25 | 11.49 / 12.04 / 10.98 on bg-page (needs 4.5) |
-| Strong text | The active rail name, a card's number on its title band, totals | `--text-strong` | #1f2937 | #d6dbe3 | #3b2f25 | 14.68 / 13.27 / 10.98 on bg-page (needs 4.5) |
-| Secondary text | An "i" panel's text, a muted label on a sepia band | `--text-secondary` | #374151 | #c7ccd4 | #5c4f41 | 10.31 / 11.44 / 6.71 on bg-page (needs 4.5) |
-| A label, neutral | The label of a field on a card with no hue (`--label-color`) | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
+| Titles and captions | The page title, column titles, section headings, tile, box and dialog titles, the header's name (AI 9 s8, "Titles and captions") | `--title-ink` | #303339 | #c8cbce | #3b2f25 | 12.66 / 11.32 / 10.98 on bg-page (needs 4.5) |
+| Strong text | The active rail name, a card's number on its title band, totals | `--text-strong` | #1d2431 | #d9dbdd | #3b2f25 | 15.57 / 13.29 / 10.98 on bg-page (needs 4.5) |
+| Secondary text | An "i" panel's text, a muted label on a sepia band | `--text-secondary` | #3f4249 | #c8cbce | #5c5448 | 10.06 / 11.32 / 6.31 on bg-page (needs 4.5) |
+| A label, neutral | The label of a field on a card with no hue (`--label-color`) | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
 | A label in the card's hue | The label of a field on a coloured card (`--label-color`), an "i" panel's point heading | `--theme-text-ink` on `--theme-bg-ground` | hue 28% 34% | hue 28% 77.9% | hue 24% 31% | 5.39 / 8.10 / 6.14 on theme-bg-ground (needs 4.5) |
 | A label on a title band | The deeper ink of the hue, where the 24% band would take the plain ink under 4.5:1 | `--theme-text-ink-deep` on `--theme-bg-ground` | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 6.48 / 8.55 / 7.05 on theme-bg-ground (needs 4.5) |
-| A note under an option | A limit ("2 max"), a reason, the competitors a Differentiation came from: small and muted | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
-| Subtle text | A rail name at rest, a header's secondary words, a calendar's weekday | `--text-subtle` | #5f6368 | #b6b8ba | #6e5c4b | 6.05 / 9.27 / 5.39 on bg-page (needs 4.5) |
+| A note under an option | A limit ("2 max"), a reason, the competitors a Differentiation came from: small and muted | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
+| Subtle text | A rail name at rest, a header's secondary words, a calendar's weekday | `--text-subtle` | #5f6672 | #acafb5 | #75614e | 5.78 / 8.39 / 4.97 on bg-page (needs 4.5) |
 | Faint text | A placeholder, a disabled control's words, a link that cannot be followed | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | Faint text on the neutral ground | The same on `--bg-card-tint` | `--text-faint-on-tint` | #5f6672 | #acafb5 | #75614e | 5.26 / 6.83 / 4.85 on bg-card-tint (needs 4.5) |
 | A link | Every text link (Interface 6) | `--text-primary` on `--bg-page` | #0b57d0 | #8ab4f8 | #3a5a78 | 6.39 / 8.76 / 6.10 on bg-page (needs 4.5) |
-| A link on a title band | (`--link-ink`) | `--text-primary-ink` | #0b3d91 | #accbfe | #223d6d |  |
-| A link on the Legal Entity's band |  | `--text-primary-deep` | #0b3f96 | #aac9fe | #234071 |  |
+| A link on a title band | (`--link-ink`) | `--text-primary-ink` | #023a94 | #adccff | #1a456b |  |
+| A link on the Legal Entity's band |  | `--text-primary-deep` | #023a94 | #adccff | #1a456b |  |
 | Words on a fill | White on the blue, red, green, navy or ink fills | `--text-on-fill` on `--bg-primary` | #ffffff | #ffffff | #ffffff | 6.39 / 5.45 / 6.68 on bg-primary (needs 4.5) |
 | An error | A missing answer, an incomplete card's line in a tile's list, the remove x | `--text-danger` | #b00020 | #ff9b96 | #8d3837 | 6.66 / 7.43 / 6.30 on bg-card-tint (needs 4.5) |
-| A warning | The header's warning, a Legal Entity's warning | `--text-warn` | #7a2e00 | #feb190 | #623623 | 9.47 / 10.46 / 8.58 on bg-page (needs 4.5) |
-| Good news | A figure that holds (the Financials) | `--text-good` | #0a7d0a | #82cb7d | #3b6f38 | 5.32 / 9.48 / 5.05 on bg-page (needs 4.5) |
-| A note on its ground | The Business Plan's notes | `--text-note` | #5c4a12 | #d7c38c | #50462a | 8.10 / 9.15 / 7.32 on bg-note (needs 4.5) |
-| Caution on its tint | A Strategy situation's caution | `--text-caution-ink` | #78350f | #feb08b | #623b28 | 8.75 / 9.14 / 7.77 on bg-caution-tint (needs 4.5) |
-| "Met" on its tint | A Legal Entity's met requirement | `--text-met-ink` | #14532d | #9cdaad | #294932 | 8.15 / 9.43 / 7.42 on bg-met-tint (needs 4.5) |
-| "Over" on its ground | A Legal Entity's figure over its limit | `--text-over` | #8a0016 | #ffb0aa | #6d2928 | 8.80 / 8.77 / 7.70 on bg-over (needs 4.5) |
-| "Short" | A Legal Entity's figure short of its need | `--text-short-ink` | #7c2d12 | #feb097 | #643628 |  |
-| The logo's word | The header's TILES, the logo's midnight blue | `--text-navy` | #0f172a | #e1e7f2 | #45392c |  |
+| A warning | The header's warning, a Legal Entity's warning | `--text-warn` | #732406 | #f6bc9d | #6a2f05 | 10.58 / 11.07 / 8.79 on bg-page (needs 4.5) |
+| Good news | A figure that holds (the Financials) | `--text-good` | #067e39 | #76c788 | #2a633a | 5.18 / 9.05 / 6.04 on bg-page (needs 4.5) |
+| A note on its ground | The Business Plan's notes | `--text-note` | #5d3a04 | #dac99b | #494135 | 9.29 / 7.76 / 7.20 on bg-note (needs 4.5) |
+| Caution on its tint | A Strategy situation's caution | `--text-caution-ink` | #732406 | #f6bc9d | #6a2f05 | 10.10 / 7.63 / 7.45 on bg-caution-tint (needs 4.5) |
+| "Met" on its tint | A Legal Entity's met requirement | `--text-met-ink` | #025122 | #a6daaf | #144f27 | 8.44 / 8.03 / 6.91 on bg-met-tint (needs 4.5) |
+| "Over" on its ground | A Legal Entity's figure over its limit | `--text-over` | #7f0917 | #fdb6ac | #75201a | 9.37 / 7.55 / 7.61 on bg-over (needs 4.5) |
+| "Short" | A Legal Entity's figure short of its need | `--text-short-ink` | #732406 | #f6bc9d | #75201a |  |
+| The logo's word | The header's TILES, the logo's midnight blue | `--text-navy` | #16181c | #e0ecfe | #494135 |  |
 | A System's title | The interview header: its Capability's colour mixed into the ink by this weight | `--capability-title-weight` | 100% | 20% | 80% |  |
 | A Capability or System row | Its colour taken toward black (light) or white (dark) by this weight, in every list of them | `--capability-list-ink-weight` | 85% | 35% | 85% |  |
 
@@ -195,11 +214,11 @@ The rules are Interface 11 (s6 fills, s8 colour, s8.1 "a symbol takes its card's
 | A symbol's own line ink | The Channel line's teal (`--channel-marker`, written in `06-floating-card-links-and-rows.css`), an empty category's faint ink (`--symbol-line-ink`) | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | A header's symbol | A System page's and the Capability description's picture in its file's colour; in dark inverted and turned back to its hue (`colors.css`) | `--capability-ink-weight` | 100% | 45% | 100% |  |
 | The icon in a button | The header tools, Export, the reading mode, the funnel, the calendar: the button's ink | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
-| The "i" at rest | An outline and a letter in the accent, no fill (`--info-fill` is the ground it stands on) | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.78 / 7.13 / 5.43 on bg-primary-tint, on bg-card-tint (needs 4.5) |
+| The "i" at rest | An outline and a letter in the accent, no fill (`--info-fill` is the ground it stands on) | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.80 / 6.03 / 5.17 on bg-card-tint, on bg-primary-tint (needs 4.5) |
 | The "i" under the pointer | Filled with the accent, its letter white | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | The "i" on a coloured card's band | Its outline and letter in the deeper ink of the hue (`--info-ink`) | `--theme-text-ink-deep` | hue 28% 30% | hue 28% 80.5% | hue 24% 28% | 6.12 / 7.74 / 6.80 on theme-bg-inner (needs 4.5) |
 | A card kind's mark | The tile symbol of an Activity or Expense (`--bg-budget`), a Partner (`--bg-add`), a Provider or Registration (`--bg-info`), a Resource (`--line-faint`) | `--bg-budget` | #4f46e5 | #4f46e5 | #4f55ad |  |
-| A striped action mark | The second colour of a striped or cross-hatched mark (`.tint-pattern-*`) | `--pattern-alt` | hsl(222 30% 12%) | hsl(40 20% 94%) | hsl(28 40% 12%) | 15.65 / 13.28 / 13.40 on bg-card-tint (needs 3) |
+| A striped action mark | The second colour of a striped or cross-hatched mark (`.tint-pattern-*`) | `--pattern-alt` | #1b1d21 | #eff0f1 | #262118 | 15.34 / 13.16 / 13.21 on bg-card-tint (needs 3) |
 | The dropdown's chevron | A drawn picture in the default ink (`--select-chevron`) | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
 
 ## 8. Controls and their states
@@ -208,27 +227,27 @@ How each state reacts is Interface 5; the colours each state takes are these. Ev
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| A field at rest | Recessed: the cell's fill, the inset shade top left and light bottom right, no stroke (Interface 5, R3) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
-| A field under the pointer | A 4px glow at 18% x 1.2 of `--glow-color`, the edge unchanged (R1) | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
-| A field with the focus | The primary edge and a 3px ring at 70% of `--glow-color` (R2) | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
+| A field at rest | Recessed: the cell's fill, the inset shade top left and light bottom right, no stroke (Interface 5, R3) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
+| A field under the pointer | A 4px glow at 18% x 1.2 of `--glow-color`, the edge unchanged (R1) | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
+| A field with the focus | The primary edge and a 3px ring at 70% of `--glow-color` (R2) | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
 | A field that cannot change | Flat, its words faint | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
-| A tick box, unticked | The cell's fill, recessed (24px, `--tick-radius`) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
+| A tick box, unticked | The cell's fill, recessed (24px, `--tick-radius`) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A tick box, ticked | Flat, filled with the choice fill (`--choice-fill`: the blue; in dark the lighter blue line), the check in `--choice-mark` (white; in dark the dark surface) | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
-| A round, unchosen | The cell's fill, its edge in the muted ink so it holds 3:1 | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
+| A round, unchosen | The cell's fill, its edge in the muted ink so it holds 3:1 | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
 | A round, chosen | The choice fill with the mark's dot in its centre | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
-| A tick box or round, disabled | Flat, at 55% (`input:disabled`) | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
+| A tick box or round, disabled | Flat, at 55% (`input:disabled`) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A locked option | Once the limit is reached ("2 max"), or a subchannel is already served, the other options lock (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor, the whole option at opacity 0.75 over the default ink; its floor is 3:1, not 4.5:1 (AI 9 s8, "Accessibility": "a locked option 3:1") | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
-| A dropdown at rest | The cell's fill, the chevron, the default ink | `--cell-fill` | `#faf9f6` | `var(--bg-surface)` | `var(--bg-surface)` |  |
+| A dropdown at rest | The cell's fill, the chevron, the default ink | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A dropdown's list | The surface, the box edge and the menu shadow | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
-| A list option under the pointer or keys | 18% of `--glow-color` | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
-| The chosen option | Its words in `--glow-color`, 28% under the pointer | `--line-primary` | #0b57d0 | #7aa7f5 | #3e5f7e | 6.39 / 7.62 / 5.66 on bg-page (needs 3) |
-| A dropdown's heading or empty line |  | `--text-muted` | #4b5563 | #bcc0c7 | #6a5745 | 6.87 / 8.23 / 5.66 on bg-card-tint (needs 4.5) |
+| A list option under the pointer or keys | 18% of `--glow-color` | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
+| The chosen option | Its words in `--glow-color`, 28% under the pointer | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
+| A dropdown's heading or empty line |  | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
 | A disabled dropdown | Its words faint, its line the card line | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | An outlined button | "+ Add", a header tool, a calendar chip: the family's ink and line on its ground; under the pointer the ground's hover step | `--accent-ink` | `var(--text-primary)` | as light | as light |  |
 | A disabled outlined button | Faint words, the card line | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | The "+" box | The card's darker tone (the "+" box tone, section 3) as its 2px stroke and "+", the ground showing; under the pointer the tone fills it (R4) | `--plus-fill-saturation` | `36%` | `42%` | `34%` |  |
 | The remove x (box) | Red outline and x on the ground; under the pointer or focus filled red, the x in the ground (`--x-red`) | `--text-danger` | #b00020 | #ff9b96 | #8d3837 | 6.66 / 7.43 / 6.30 on bg-card-tint (needs 4.5) |
-| The remove x, pressed |  | `--bg-danger-strong` | #d01818 | #d01818 | #a8493f |  |
+| The remove x, pressed |  | `--bg-danger-strong` | #c2162a | #b6322c | #a34a40 |  |
 | The in-cell x | The red x alone, a red glow under the pointer | `--text-danger` | #b00020 | #ff9b96 | #8d3837 | 6.66 / 7.43 / 6.30 on bg-card-tint (needs 4.5) |
 | An arrow button | Outlined in the family's ink; under the pointer or pressed filled with it, the arrow in the ground | `--accent-ink` | `var(--text-primary)` | as light | as light |  |
 | The colour picker | A user's own brand colour: content, never a token | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
@@ -241,193 +260,193 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 <!-- colours:tokens -->
 | Token | Group | Light | Dark | Sepia | Files that name it | In section |
 |---|---|---|---|---|---|---|
-| `--text-add` | Text | #1f9254 | #60c284 | #4d845f | 1 |  |
-| `--text-added` | Text | #166534 | #8ad49c | #33593d | **never drawn** |  |
-| `--text-black` | Text | #000 | #e8e8e8 | #2e241b | 4 |  |
+| `--text-add` | Text | #25984d | #76c788 | #578f63 | 1 |  |
+| `--text-added` | Text | #0f662f | #a6daaf | #2a633a | **never drawn** |  |
+| `--text-black` | Text | #000000 | #e6e8eb | #2c251c | 4 |  |
 | `--text-body` | Text | #242424 | #e3e5e8 | #3b2f25 | 4 | 6 |
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
-| `--text-caution-ink` | Text | #78350f | #feb08b | #623b28 | 1 | 6 |
+| `--text-caution-ink` | Text | #732406 | #f6bc9d | #6a2f05 | 1 | 6 |
 | `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 8 | 6, 8 |
-| `--text-danger-alt` | Text | #b3261e | #fe9688 | #91433a | 1 |  |
-| `--text-danger-deep` | Text | #b91c1c | #ff9588 | #95423a | 1 |  |
-| `--text-deep` | Text | #1a1a1a | #e5e5e5 | #33281f | 1 |  |
+| `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 1 |  |
+| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 1 |  |
+| `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
 | `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 60 | 6, 7, 8 |
-| `--text-completed-ink` | Text | #374151 | #d1d5db | #5c4f41 | 9 | 3 |
-| `--text-error` | Text | #444 | #c9c9c9 | #5e5143 | 1 |  |
-| `--text-error-detail` | Text | #999 | #9b9b9b | #897b6c | 1 |  |
+| `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
+| `--text-error` | Text | #3f4249 | #c8cbce | #5c5448 | 1 |  |
+| `--text-error-detail` | Text | #9498a0 | #94999e | #85796a | 1 |  |
 | `--text-faint` | Text | #666d7a | #acafb5 | #7a6653 | 20 | 6, 7, 8 |
-| `--text-flag` | Text | #9a3412 | #ffa084 | #7d4331 | **never drawn** |  |
-| `--text-good` | Text | #0a7d0a | #82cb7d | #3b6f38 | 1 | 6 |
-| `--text-holds` | Text | #15803d | #71ca86 | #40734c | **never drawn** |  |
-| `--text-met-ink` | Text | #14532d | #9cdaad | #294932 | 1 | 6 |
-| `--text-muted` | Text | #4b5563 | #bcc0c7 | #6a5745 | 44 | 3, 4, 6, 8 |
-| `--text-navy` | Text | #0f172a | #e1e7f2 | #45392c | 2 | 6 |
-| `--text-note` | Text | #5c4a12 | #d7c38c | #50462a | 1 | 6 |
+| `--text-flag` | Text | #932f07 | #ff9b96 | #8d3837 | **never drawn** |  |
+| `--text-good` | Text | #067e39 | #76c788 | #2a633a | 1 | 6 |
+| `--text-holds` | Text | #067e39 | #76c788 | #2a633a | **never drawn** |  |
+| `--text-met-ink` | Text | #025122 | #a6daaf | #144f27 | 1 | 6 |
+| `--text-muted` | Text | #52555c | #c8cbce | #5c5448 | 44 | 3, 4, 6, 8 |
+| `--text-navy` | Text | #16181c | #e0ecfe | #494135 | 2 | 6 |
+| `--text-note` | Text | #5d3a04 | #dac99b | #494135 | 1 | 6 |
 | `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
-| `--text-over` | Text | #8a0016 | #ffb0aa | #6d2928 | 1 | 6 |
+| `--text-over` | Text | #7f0917 | #fdb6ac | #75201a | 1 | 6 |
 | `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 35 | 2, 4, 5, 6, 7 |
-| `--text-primary-deep` | Text | #0b3f96 | #aac9fe | #234071 | 1 | 6 |
-| `--text-primary-ink` | Text | #0b3d91 | #accbfe | #223d6d | 2 | 6 |
-| `--text-quiet` | Text | #9ca3af | #93969b | #8e7f71 | 1 |  |
-| `--text-readonly` | Text | #3c4043 | #cbccce | #5c4e41 | 1 |  |
-| `--text-secondary` | Text | #374151 | #c7ccd4 | #5c4f41 | 13 | 6 |
-| `--text-short-ink` | Text | #7c2d12 | #feb097 | #643628 | 1 | 6 |
-| `--text-soft` | Text | #333333 | #d4d4d4 | #55483a | 3 |  |
-| `--text-strong` | Text | #1f2937 | #d6dbe3 | #3b2f25 | 15 | 5, 6 |
-| `--text-subtle` | Text | #5f6368 | #b6b8ba | #6e5c4b | 27 | 5, 6 |
-| `--text-totals-ok` | Text | #0d652d | #87d697 | #305939 | 1 |  |
-| `--text-warn` | Text | #7a2e00 | #feb190 | #623623 | 2 | 6 |
-| `--bg-add` | Backgrounds | #1f9254 | #1f9254 | #4d845f | 1 | 7 |
-| `--bg-add-tile` | Backgrounds | #fafbfc | #202021 | #f2e5d4 | **never drawn** |  |
-| `--bg-add-tint` | Backgrounds | #eafaf1 | #202522 | #ece0cf | 1 |  |
-| `--bg-budget` | Backgrounds | #4f46e5 | #4f46e5 | #4f55ad | 2 | 7 |
-| `--bg-button-hover` | Backgrounds | #eef4ff | #1c2940 | #eadecd | 1 |  |
-| `--bg-canvas-highlight` | Backgrounds | #f7f5ee | #242321 | #ecdfcf | 1 |  |
-| `--bg-capacity-ok` | Backgrounds | #f1f8f4 | #212322 | #ede0d0 | **never drawn** |  |
-| `--bg-capacity-short` | Backgrounds | #fdf6e7 | #24221e | #ede1d0 | **never drawn** |  |
-| `--bg-caution` | Backgrounds | #b45309 | #b45309 | #965d3e | 1 |  |
-| `--bg-caution-tint` | Backgrounds | #fffbeb | #22201c | #f1e5d4 | 1 |  |
-| `--bg-chart` | Backgrounds | #fcfcfb | #1d2023 | #f8f0e3 | 1 |  |
-| `--bg-danger` | Backgrounds | #b00020 | #b00020 | #8d3837 | 1 |  |
-| `--bg-danger-alt` | Backgrounds | #b3261e | #b3261e | #91433a | 1 |  |
-| `--bg-danger-deep` | Backgrounds | #b91c1c | #b91c1c | #95423a | 1 |  |
-| `--bg-danger-pressed` | Backgrounds | #932019 | #932019 | #76362e | 1 |  |
-| `--bg-danger-strong` | Backgrounds | #d01818 | #d01818 | #a8493f | 4 | 5, 8 |
-| `--bg-danger-tint` | Backgrounds | #fef2f2 | #262222 | #ecdfcf | 2 |  |
-| `--bg-danger-tint-alt` | Backgrounds | #fdecea | #2a2524 | #e7dbca | 2 |  |
-| `--bg-completed-card` | Backgrounds | #f8f9fa | #1f2022 | #f0e3d3 | 6 | 3 |
-| `--bg-completed-ground` | Backgrounds | #eef0f2 | #25272a | #e7daca | 6 | 3 |
-| `--bg-completed-hover` | Backgrounds | #e2e5e8 | #2e3135 | #dbcfbf | 3 | 3 |
-| `--bg-faint` | Backgrounds | #6b7280 | #6f7277 | #766859 | **never drawn** |  |
+| `--text-primary-deep` | Text | #023a94 | #adccff | #1a456b | 1 | 6 |
+| `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
+| `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 1 |  |
+| `--text-readonly` | Text | #3f4249 | #c8cbce | #5c5448 | 1 |  |
+| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 13 | 6 |
+| `--text-short-ink` | Text | #732406 | #f6bc9d | #75201a | 1 | 6 |
+| `--text-soft` | Text | #303339 | #d9dbdd | #494135 | 3 |  |
+| `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 15 | 5, 6 |
+| `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 27 | 5, 6 |
+| `--text-totals-ok` | Text | #0f662f | #76c788 | #2a633a | 1 |  |
+| `--text-warn` | Text | #732406 | #f6bc9d | #6a2f05 | 2 | 6 |
+| `--bg-add` | Backgrounds | #25984d | #25984d | #578f63 | 1 | 7 |
+| `--bg-add-tile` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | **never drawn** |  |
+| `--bg-add-tint` | Backgrounds | #eef8f0 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-budget` | Backgrounds | #4f46e5 | #4f46e5 | #4f55ad | 2 | 2, 7 |
+| `--bg-button-hover` | Backgrounds | #f0f5ff | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-canvas-highlight` | Backgrounds | #fbf4ec | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-capacity-ok` | Backgrounds | #eef8f0 | #2f3338 | #e3d9cb | **never drawn** |  |
+| `--bg-capacity-short` | Backgrounds | #fbf4ec | #2f3338 | #e3d9cb | **never drawn** |  |
+| `--bg-caution` | Backgrounds | #b13d10 | #a34d0f | #9a5328 | 1 |  |
+| `--bg-caution-tint` | Backgrounds | #fdf9f5 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-chart` | Backgrounds | #eff0f1 | #2f3338 | #f8efe0 | 1 |  |
+| `--bg-danger` | Backgrounds | #b00020 | #9e1616 | #8d3837 | 1 |  |
+| `--bg-danger-alt` | Backgrounds | #7f0917 | #b6322c | #75201a | 1 |  |
+| `--bg-danger-deep` | Backgrounds | #c2162a | #b6322c | #75201a | 1 |  |
+| `--bg-danger-pressed` | Backgrounds | #7f0917 | #b6322c | #75201a | 1 |  |
+| `--bg-danger-strong` | Backgrounds | #c2162a | #b6322c | #a34a40 | 4 | 5, 8 |
+| `--bg-danger-tint` | Backgrounds | #fef2f1 | #2f3338 | #e3d9cb | 2 |  |
+| `--bg-danger-tint-alt` | Backgrounds | #ffebe9 | #3f4348 | #d2c9bb | 2 |  |
+| `--bg-completed-card` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 6 | 3 |
+| `--bg-completed-ground` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 6 | 3 |
+| `--bg-completed-hover` | Backgrounds | #e3e4e7 | #2f3338 | #d2c9bb | 3 | 3 |
+| `--bg-faint` | Backgrounds | #666d7a | #65696f | #7a6653 | **never drawn** |  |
 | `--bg-financial-good` | Backgrounds | #0ca30c | #019c03 | #50934c | 1 |  |
 | `--bg-financial-grid` | Backgrounds | #e5e4e0 | #2d2d2c | #dbcebe | **never drawn** |  |
 | `--bg-financial-in` | Backgrounds | #2a78d6 | #2a78d6 | #4b75ab | 1 |  |
 | `--bg-financial-out` | Backgrounds | #eb6834 | #d25117 | #c6795d | 1 |  |
 | `--bg-financial-risk` | Backgrounds | #d03b3b | #d03b3b | #ab5651 | 1 |  |
-| `--bg-frost` | Backgrounds | rgba(255,255,255,.55) | rgba(18, 20, 23, 0.72) | rgba(244, 235, 221, 0.6) | **never drawn** |  |
+| `--bg-frost` | Backgrounds | rgba(255, 255, 255, 0.55) | rgba(18, 20, 23, 0.72) | rgba(244, 235, 221, 0.6) | **never drawn** |  |
 | `--bg-frost-60` | Backgrounds | rgba(255, 255, 255, 0.6) | rgba(26, 29, 33, 0.6) | rgba(251, 245, 234, 0.6) | 1 |  |
-| `--bg-good` | Backgrounds | #0a7d0a | #0a7d0a | #3b6f38 | **never drawn** |  |
-| `--bg-hairline` | Backgrounds | #e5e7eb | #2a2b2c | #ded1c1 | 1 |  |
-| `--bg-help` | Backgrounds | #fdf9ed | #22211e | #f0e3d3 | 3 |  |
-| `--bg-highlight` | Backgrounds | #ecfdf3 | #1e2320 | #efe2d2 | **never drawn** |  |
-| `--bg-holds` | Backgrounds | #f0fdf4 | #1f2220 | #f0e3d3 | **never drawn** |  |
-| `--bg-hover` | Backgrounds | #f5f5f5 | #232323 | #ecdfcf | 1 |  |
-| `--bg-list-hover` | Backgrounds | rgba(15, 23, 42, 0.06) | rgba(255, 255, 255, 0.06) | rgba(59, 47, 37, 0.06) | 3 |  |
-| `--bg-list-selected` | Backgrounds | rgba(15, 23, 42, 0.1) | rgba(255, 255, 255, 0.1) | rgba(59, 47, 37, 0.1) | **never drawn** |  |
-| `--bg-info` | Backgrounds | #226bc2 | #226bc2 | #41689a | 1 | 7 |
-| `--bg-met` | Backgrounds | #1f6b3a | #1f6b3a | #395f43 | 1 |  |
-| `--bg-mark-preview` | Backgrounds | #ffffff | #f4f5f7 | #ffffff | 2 |  |
-| `--bg-met-tint` | Backgrounds | #e7f6ec | #222724 | #e8dccb | 1 |  |
-| `--bg-navy` | Backgrounds | #0f172a | #444851 | #3b2f25 | **never drawn** |  |
-| `--bg-navy-hover` | Backgrounds | #1e293b | #434850 | #4a3b2e | **never drawn** |  |
-| `--bg-neutral` | Backgrounds | #f3f4f6 | #242424 | #ebdece | 2 |  |
-| `--bg-note` | Backgrounds | #fdf8ea | #23221e | #efe2d2 | 1 |  |
-| `--bg-over` | Backgrounds | #fdecee | #292425 | #e7dbcb | 1 |  |
-| `--bg-overlay` | Backgrounds | rgba(0, 0, 0, 0.35) | rgba(0, 0, 0, 0.6) | rgba(40, 28, 16, 0.35) | 5 | 2 |
-| `--bg-pace` | Backgrounds | #f8fafc | #202121 | #f0e4d3 | 1 |  |
+| `--bg-good` | Backgrounds | #067e39 | #077e39 | #3f774d | **never drawn** |  |
+| `--bg-hairline` | Backgrounds | #e3e4e7 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-help` | Backgrounds | #fdf9f5 | #2f3338 | #e3d9cb | 3 |  |
+| `--bg-highlight` | Backgrounds | #eef8f0 | #2f3338 | #e3d9cb | **never drawn** |  |
+| `--bg-holds` | Backgrounds | #f7fcf7 | #2f3338 | #e3d9cb | **never drawn** |  |
+| `--bg-hover` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-list-hover` | Backgrounds | rgba(22, 24, 28, 0.06) | rgba(255, 255, 255, 0.06) | rgba(59, 47, 37, 0.06) | 3 |  |
+| `--bg-list-selected` | Backgrounds | rgba(22, 24, 28, 0.1) | rgba(255, 255, 255, 0.1) | rgba(59, 47, 37, 0.1) | **never drawn** |  |
+| `--bg-info` | Backgrounds | #0b57d0 | #2563d8 | #416d95 | 1 | 7 |
+| `--bg-met` | Backgrounds | #0f662f | #0f662f | #2a633a | 1 |  |
+| `--bg-mark-preview` | Backgrounds | #ffffff | #f5f5f6 | #ffffff | 2 |  |
+| `--bg-met-tint` | Backgrounds | #e6f5e8 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-navy` | Backgrounds | #16181c | #3f4348 | #3b2f25 | **never drawn** |  |
+| `--bg-navy-hover` | Backgrounds | #1d2431 | #52565b | #494135 | **never drawn** |  |
+| `--bg-neutral` | Backgrounds | #f3f4f6 | #2f3338 | #e3d9cb | 2 |  |
+| `--bg-note` | Backgrounds | #fbf4ec | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-over` | Backgrounds | #ffebe9 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-overlay` | Backgrounds | rgba(0, 0, 0, 0.35) | rgba(0, 0, 0, 0.6) | rgba(33, 28, 20, 0.35) | 5 | 2 |
+| `--bg-pace` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 1 |  |
 | `--bg-page` | Backgrounds | #ffffff | #121417 | #f4ebdd | 9 | 2, 6 |
 | `--bg-panel` | Backgrounds | #fafafa | #212121 | #f1e4d4 | 13 | 2 |
 | `--bg-card-tint` | The neutral card ground | #f3f4f6 | #23272c | #f3e8d8 | 8 | 1, 2, 6 |
 | `--text-faint-on-tint` | The neutral card ground | #5f6672 | #acafb5 | #75614e | 2 | 6 |
 | `--bg-primary` | The neutral card ground | #0b57d0 | #2563d8 | #3e5f7e | 22 | 2, 4, 5, 6, 7, 8 |
-| `--bg-primary-a35` | The neutral card ground | rgba(11,87,208,.35) | rgba(11, 87, 208, 0.35) | rgba(62, 95, 126, 0.35) | 1 |  |
-| `--bg-primary-faint` | The neutral card ground | #f7faff | #202122 | #f0e4d3 | 1 |  |
-| `--bg-primary-hover` | The neutral card ground | #0847ab | #3b74e0 | #334f69 | 2 |  |
-| `--bg-primary-hover-alt` | The neutral card ground | #0847b5 | #3b74e0 | #334f69 | 1 |  |
-| `--bg-primary-selected` | The neutral card ground | #dbe9ff | #272b31 | #ece3d6 | 4 |  |
-| `--bg-primary-selected-hover` | The neutral card ground | #cfe1ff | #202f48 | #cfdaec | 2 |  |
-| `--bg-primary-tint` | The neutral card ground | #eef4ff | #222427 | #eadecd | 9 |  |
-| `--bg-primary-tint-head` | The neutral card ground | #edf4ff | #222428 | #eadecd | 1 |  |
-| `--bg-primary-tint-hover` | The neutral card ground | #eaf2ff | #232629 | #e8dccb | 3 |  |
-| `--bg-quiet` | The neutral card ground | #9ca3af | #7e8085 | #8e7f71 | 1 |  |
-| `--bg-rail-bloom` | The neutral card ground | #c9ddf8 | #22334a | #cad6e6 | 1 | 5 |
-| `--bg-rail-dot` | The neutral card ground | #b5d4f4 | #233a51 | #baccdf | 1 | 5 |
-| `--bg-rail-dot-hover` | The neutral card ground | #6a9be8 | #5b8ce8 | #7996c3 | 1 | 5 |
-| `--bg-status-ink` | The neutral card ground | #6485bc | #4f6f96 | #627e9b | 3 | 5 |
-| `--bg-status-ink-hover` | The neutral card ground | #4f82dc | #5b8ce8 | #5e7cb0 | 1 | 5 |
-| `--bg-rail-hover-ring` | The neutral card ground | #d3e3f9 | #2b4468 | #d8ccbc | 1 | 5 |
-| `--bg-remove` | The neutral card ground | #c0392b | #c0392b | #9d5045 | **never drawn** |  |
-| `--bg-remove-disabled` | The neutral card ground | #e0a29a | #a96f68 | #c9a39e | **never drawn** |  |
-| `--bg-retention` | The neutral card ground | #fff8f0 | #23211f | #f0e3d3 | 1 |  |
+| `--bg-primary-a35` | The neutral card ground | rgba(11, 87, 208, 0.35) | rgba(37, 99, 216, 0.35) | rgba(62, 95, 126, 0.35) | 1 |  |
+| `--bg-primary-faint` | The neutral card ground | #eff0f1 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-primary-hover` | The neutral card ground | #0b4cb6 | #337aef | #3a5a78 | 2 |  |
+| `--bg-primary-hover-alt` | The neutral card ground | #023a94 | #337aef | #3a5a78 | 1 |  |
+| `--bg-primary-selected` | The neutral card ground | #d7e6fe | #2f3338 | #e3d9cb | 4 |  |
+| `--bg-primary-selected-hover` | The neutral card ground | #c8dcfd | #3f4348 | #d2c9bb | 2 |  |
+| `--bg-primary-tint` | The neutral card ground | #f0f5ff | #2f3338 | #e3d9cb | 9 |  |
+| `--bg-primary-tint-head` | The neutral card ground | #e8f1ff | #3f4348 | #e3d9cb | 1 |  |
+| `--bg-primary-tint-hover` | The neutral card ground | #e8f1ff | #3f4348 | #d2c9bb | 3 |  |
+| `--bg-quiet` | The neutral card ground | #9498a0 | #7a7f87 | #85796a | 1 |  |
+| `--bg-rail-bloom` | The neutral card ground | #d9dbde | #2f3338 | #e3d9cb | 1 | 5 |
+| `--bg-rail-dot` | The neutral card ground | #adccff | #2f3338 | #d2c9bb | 1 | 5 |
+| `--bg-rail-dot-hover` | The neutral card ground | #5995fe | #5696fe | #709dc8 | 1 | 5 |
+| `--bg-status-ink` | The neutral card ground | #367aef | #2563d8 | #5885ae | 3 | 5 |
+| `--bg-status-ink-hover` | The neutral card ground | #0b57d0 | #5696fe | #416d95 | 1 | 5 |
+| `--bg-rail-hover-ring` | The neutral card ground | #d7e6fe | #043c8f | #d2c9bb | 1 | 5 |
+| `--bg-remove` | The neutral card ground | #c2162a | #b6322c | #a34a40 | **never drawn** |  |
+| `--bg-remove-disabled` | The neutral card ground | #fe8a85 | #d24d44 | #b9b0a2 | **never drawn** |  |
+| `--bg-retention` | The neutral card ground | #fdf9f5 | #2f3338 | #e3d9cb | 1 |  |
 | `--bg-series-3` | The neutral card ground | #1baf7a | #039868 | #5c9f7f | **never drawn** |  |
 | `--bg-series-4` | The neutral card ground | #eda100 | #ab7305 | #d0a364 | **never drawn** |  |
 | `--bg-series-5` | The neutral card ground | #e87ba4 | #c05781 | #c9879e | **never drawn** |  |
-| `--bg-short-tint` | The neutral card ground | #fff1ea | #272321 | #ebdece | 1 |  |
-| `--bg-strong` | The neutral card ground | #1f2937 | #3a414c | #3b2f25 | 1 |  |
-| `--tooltip-bg` | Tooltip | #1f2937 | #e6e8eb | #3b2f25 | 4 | 2, 5 |
-| `--tooltip-text` | Tooltip | #ffffff | #111827 | #fbf5ea | 4 | 2 |
-| `--tooltip-border` | Tooltip | #1f2937 | #ffffff | #3b2f25 | 4 | 2 |
+| `--bg-short-tint` | The neutral card ground | #fff2ee | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-strong` | The neutral card ground | #1d2431 | #3f4348 | #3b2f25 | 1 |  |
+| `--tooltip-bg` | Tooltip | #1d2431 | #e6e8eb | #3b2f25 | 4 | 2, 5 |
+| `--tooltip-text` | Tooltip | #ffffff | #16191c | #fbf5ea | 4 | 2 |
+| `--tooltip-border` | Tooltip | #1d2431 | #ffffff | #3b2f25 | 4 | 2 |
 | `--tooltip-shadow` | Tooltip | 0 4px 14px rgba(17, 24, 39, 0.28) | 0 6px 18px rgba(0, 0, 0, 0.7) | 0 4px 14px rgba(59, 47, 37, 0.32) | 3 |  |
 | `--bg-surface` | Tooltip | #ffffff | #1a1d21 | #fbf5ea | 41 | 2, 8 |
-| `--bg-table` | Tooltip | #d9d9d9 | #333333 | #d0c4b4 | 1 |  |
-| `--bg-table-expansion` | Tooltip | #fafbfd | #202021 | #f2e5d5 | 1 |  |
-| `--bg-table-head` | Tooltip | #f5f7fb | #222223 | #eee1d1 | 3 |  |
-| `--bg-total` | Tooltip | #f9fafb | #202121 | #f1e4d4 | 2 |  |
-| `--bg-totals-ok` | Tooltip | #e6f4ea | #232725 | #e6daca | 1 |  |
-| `--bg-totals-warn` | Tooltip | #fce8e6 | #2c2625 | #e4d8c7 | 1 |  |
-| `--bg-track` | Tooltip | #e2e2e2 | #2e2e2e | #d9cdbc | 1 |  |
-| `--bg-warm` | Tooltip | #faf9f6 | #212120 | #f0e3d3 | 1 |  |
-| `--bg-warn` | Tooltip | #fdf1e7 | #272421 | #eadecd | 1 |  |
-| `--line-add` | Lines | #1f9254 | #42ad6d | #4d845f | 1 |  |
-| `--line-add-tile` | Lines | #b7c3d0 | #4d5156 | #b9ad9d | **never drawn** |  |
-| `--line-box` | Lines | #767676 | #80868f | #8f7b66 | 5 |  |
-| `--line-calendar` | Lines | #e4e4e4 | #414141 | #dbcfbe | 1 |  |
-| `--line-capacity-ok` | Lines | #2e7d4f | #63b17f | #477155 | **never drawn** |  |
-| `--line-capacity-short` | Lines | #b7791f | #be7f28 | #9f7a4f | **never drawn** |  |
-| `--line-card` | Lines | #c9c9c9 | #4d4d4d | #c0b4a4 | 15 | 3 |
-| `--line-caution` | Lines | #b45309 | #dd7c43 | #965d3e | 1 |  |
-| `--line-chart` | Lines | #fcfcfb | #1d2023 | #f8f0e3 | 1 |  |
-| `--line-danger` | Lines | #b00020 | #f07f7a | #8d3837 | 5 |  |
-| `--line-noted` | A field or card a note links to | #c05621 | #e8914a | #a8541c | 1 | 3 |
-| `--glow-noted` | Its soft outer glow | rgba(192, 86, 33, 0.4) | rgba(232, 145, 74, 0.28) | rgba(168, 84, 28, 0.4) | 1 | 3 |
-| `--bg-noted` | Its tint | #faf2ed | #372d27 | #f4e8da | 1 | 3 |
-| `--line-danger-a18` | Its tint | rgba(176, 0, 32, .18) | rgba(240, 127, 122, 0.18) | rgba(141, 56, 55, 0.18) | **never drawn** |  |
-| `--line-danger-alt` | Its tint | #b3261e | #ec7c6e | #91433a | 1 |  |
-| `--line-danger-deep` | Its tint | #b91c1c | #eb7b6f | #95423a | **never drawn** |  |
-| `--line-danger-strong` | Its tint | #d01818 | #e47568 | #a8493f | 5 | 3 |
-| `--line-disabled` | Its tint | #9aa3ae | #83868b | #8e7f70 | **never drawn** |  |
-| `--line-capability-input` | Its tint | #767676 | #686d75 | #8f7b66 | 1 |  |
+| `--bg-table` | Tooltip | #d9dbde | #2f3338 | #d2c9bb | 1 |  |
+| `--bg-table-expansion` | Tooltip | #eff0f1 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-table-head` | Tooltip | #eff0f1 | #3f4348 | #e3d9cb | 3 |  |
+| `--bg-total` | Tooltip | #eff0f1 | #2f3338 | #f1e4d4 | 2 |  |
+| `--bg-totals-ok` | Tooltip | #e6f5e8 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-totals-warn` | Tooltip | #ffebe9 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-track` | Tooltip | #e3e4e7 | #2f3338 | #d2c9bb | 1 |  |
+| `--bg-warm` | Tooltip | #eff0f1 | #2f3338 | #e3d9cb | 1 |  |
+| `--bg-warn` | Tooltip | #fbf4ec | #2f3338 | #e3d9cb | 1 |  |
+| `--line-add` | Lines | #25984d | #45b164 | #578f63 | 1 |  |
+| `--line-add-tile` | Lines | #c8cbcf | #52565b | #b9b0a2 | **never drawn** |  |
+| `--line-box` | Lines | #7c818a | #7a7f87 | #85796a | 5 |  |
+| `--line-calendar` | Lines | #e3e4e7 | #3f4348 | #d2c9bb | 1 |  |
+| `--line-capacity-ok` | Lines | #067e39 | #45b164 | #3f774d | **never drawn** |  |
+| `--line-capacity-short` | Lines | #ae7117 | #b59532 | #a0774a | **never drawn** |  |
+| `--line-card` | Lines | #c8cbcf | #52565b | #b9b0a2 | 15 | 3 |
+| `--line-caution` | Lines | #b13d10 | #e07839 | #9a5328 | 1 |  |
+| `--line-chart` | Lines | #fafafa | #212121 | #f8efe0 | 1 |  |
+| `--line-danger` | Lines | #b00020 | #ef675b | #8d3837 | 5 |  |
+| `--line-noted` | A field or card a note links to | #d15226 | #ee996a | #9a5328 | 1 | 3 |
+| `--glow-noted` | Its soft outer glow | rgba(209, 82, 38, 0.4) | rgba(238, 153, 106, 0.28) | rgba(154, 83, 40, 0.4) | 1 | 3 |
+| `--bg-noted` | Its tint | #fbf4ec | #2f3338 | #e3d9cb | 1 | 3 |
+| `--line-danger-a18` | Its tint | rgba(176, 0, 32, 0.18) | rgba(239, 103, 91, 0.18) | rgba(141, 56, 55, 0.18) | **never drawn** |  |
+| `--line-danger-alt` | Its tint | #7f0917 | #ff9b96 | #75201a | 1 |  |
+| `--line-danger-deep` | Its tint | #c2162a | #ff9b96 | #75201a | **never drawn** |  |
+| `--line-danger-strong` | Its tint | #c2162a | #ff9b96 | #a34a40 | 5 | 3 |
+| `--line-disabled` | Its tint | #9498a0 | #7a7f87 | #85796a | **never drawn** |  |
+| `--line-capability-input` | Its tint | #7c818a | #65696f | #85796a | 1 |  |
 | `--line-divider` | Its tint | #7c818a | #7a7f87 | #85796a | 11 | 4, 6 |
-| `--line-completed` | Its tint | #868c95 | #6f747c | #837466 | 7 | 3 |
-| `--line-completed-ink` | Its tint | #374151 | #c4c8ce | #5c4f41 | **never drawn** |  |
-| `--line-faint` | Its tint | #6b7280 | #979aa0 | #766859 | 3 | 7 |
+| `--line-completed` | Its tint | #7c818a | #7a7f87 | #85796a | 7 | 3 |
+| `--line-completed-ink` | Its tint | #3f4249 | #c8cbce | #5c5448 | **never drawn** |  |
+| `--line-faint` | Its tint | #666d7a | #94999e | #7a6653 | 3 | 7 |
 | `--line-financial-balance` | Its tint | #3f3f3c | #b6b6b5 | #5b4e40 | 1 |  |
 | `--line-financial-grid` | Its tint | #e5e4e0 | #414140 | #dbcebe | 1 |  |
-| `--line-good` | Its tint | #0a7d0a | #68b562 | #3b6f38 | 1 |  |
-| `--line-grid` | Its tint | #d7d7d7 | #474747 | #cec2b2 | 2 |  |
-| `--line-group` | Its tint | #9aa0a6 | #848689 | #8c7e6f | 1 |  |
+| `--line-good` | Its tint | #067e39 | #45b164 | #3f774d | 1 |  |
+| `--line-grid` | Its tint | #d9dbde | #3f4348 | #d2c9bb | 2 |  |
+| `--line-group` | Its tint | #9498a0 | #7a7f87 | #85796a | 1 |  |
 | `--line-hairline` | Its tint | #7c818a | #7a7f87 | #85796a | 2 | 6 |
 | `--line-heading-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 1 | 6 |
-| `--line-holds` | Its tint | #15803d | #55b56e | #40734c | **never drawn** |  |
-| `--line-input-soft` | Its tint | #8a8f98 | #898b8e | #847667 | 1 |  |
-| `--line-met` | Its tint | #1f6b3a | #71ba84 | #395f43 | 2 |  |
-| `--line-navy` | Its tint | #0f172a | #cbd0db | #45392c | **never drawn** |  |
-| `--line-note` | Its tint | #e0c98a | #574b2c | #d1c49f | 1 |  |
-| `--line-pace` | Its tint | #c7d2fe | #404663 | #c6cde7 | 1 |  |
-| `--line-picker` | Its tint | #e3e6ea | #3f4042 | #ddd0c0 | 1 |  |
-| `--line-primary` | Its tint | #0b57d0 | #7aa7f5 | #3e5f7e | 46 | 2, 8 |
-| `--line-primary-a18` | Its tint | rgba(11, 87, 208, 0.18) | rgba(110, 161, 249, 0.18) | rgba(62, 95, 126, 0.18) | 1 |  |
-| `--line-primary-a22` | Its tint | rgba(11,87,208,.22) | rgba(110, 161, 249, 0.22) | rgba(62, 95, 126, 0.22) | 1 |  |
-| `--line-primary-a25` | Its tint | rgba(11, 87, 208, 0.25) | rgba(110, 161, 249, 0.25) | rgba(62, 95, 126, 0.25) | **never drawn** |  |
-| `--line-primary-soft` | Its tint | #8ab4f8 | #475874 | #95aed6 | 2 |  |
-| `--line-quiet` | Its tint | #9ca3af | #84868b | #8e7f71 | 2 |  |
-| `--line-retention` | Its tint | #f0dfc8 | #47413a | #d8ccbc | 1 |  |
+| `--line-holds` | Its tint | #067e39 | #45b164 | #3f774d | **never drawn** |  |
+| `--line-input-soft` | Its tint | #7c818a | #7a7f87 | #85796a | 1 |  |
+| `--line-met` | Its tint | #0f662f | #76c788 | #2a633a | 2 |  |
+| `--line-navy` | Its tint | #16181c | #c8cbce | #494135 | **never drawn** |  |
+| `--line-note` | Its tint | #e8c399 | #52565b | #d2c9bb | 1 |  |
+| `--line-pace` | Its tint | #c8dcfd | #3f4348 | #d2c9bb | 1 |  |
+| `--line-picker` | Its tint | #e3e4e7 | #3f4348 | #d2c9bb | 1 |  |
+| `--line-primary` | Its tint | #0b57d0 | #8ab4f8 | #3e5f7e | 46 | 2, 8 |
+| `--line-primary-a18` | Its tint | rgba(11, 87, 208, 0.18) | rgba(86, 150, 254, 0.18) | rgba(62, 95, 126, 0.18) | 1 |  |
+| `--line-primary-a22` | Its tint | rgba(11, 87, 208, 0.22) | rgba(86, 150, 254, 0.22) | rgba(62, 95, 126, 0.22) | 1 |  |
+| `--line-primary-a25` | Its tint | rgba(11, 87, 208, 0.25) | rgba(86, 150, 254, 0.25) | rgba(62, 95, 126, 0.25) | **never drawn** |  |
+| `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
+| `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 2 |  |
+| `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
 | `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 16 | 4, 6 |
-| `--line-sheet` | Its tint | #d6d3cc | #494846 | #cabeae | 6 |  |
-| `--line-short` | Its tint | #c2410c | #e17756 | #9f553e | 2 |  |
-| `--line-slate` | Its tint | #94a3b8 | #81878f | #8d7f70 | 1 |  |
-| `--line-table` | Its tint | #d9d9d9 | #464646 | #d0c4b4 | 4 |  |
-| `--line-totals` | Its tint | #c7cddb | #494b50 | #c4b8a8 | 1 |  |
-| `--line-warn` | Its tint | #e8b48f | #674a36 | #d2b39d | 1 |  |
-| `--line-warning-units` | Its tint | #f0c4cb | #613e44 | #dec3c7 | 1 |  |
-| `--shadow-08` | Shadows and their tints | rgba(0, 0, 0, .08) | rgba(0, 0, 0, 0.2) | rgba(43, 31, 19, 0.08) | **never drawn** |  |
-| `--shadow-12` | Shadows and their tints | rgb(0 0 0 / 0.12) | rgba(0, 0, 0, 0.3) | rgba(43, 31, 19, 0.12) | 3 |  |
-| `--shadow-18` | Shadows and their tints | rgba(0, 0, 0, 0.18) | rgba(0, 0, 0, 0.45) | rgba(43, 31, 19, 0.18) | 4 |  |
-| `--shadow-ink-08` | Shadows and their tints | rgba(17,24,39,.08) | rgba(0, 0, 0, 0.2) | rgba(70, 57, 44, 0.08) | 2 |  |
-| `--shadow-ink-12` | Shadows and their tints | rgba(17,24,39,.12) | rgba(0, 0, 0, 0.3) | rgba(70, 57, 44, 0.12) | 2 |  |
-| `--shadow-ink-16` | Shadows and their tints | rgba(17,24,39,.16) | rgba(0, 0, 0, 0.4) | rgba(70, 57, 44, 0.16) | 3 | 2 |
-| `--shadow-ink-18` | Shadows and their tints | rgba(17, 24, 39, .18) | rgba(0, 0, 0, 0.45) | rgba(70, 57, 44, 0.18) | 2 |  |
-| `--pattern-alt` | The second colour of a striped / cross-hatched action mark | hsl(222 30% 12%) | hsl(40 20% 94%) | hsl(28 40% 12%) | 2 | 7 |
+| `--line-sheet` | Its tint | #d9dbde | #3f4348 | #d2c9bb | 6 |  |
+| `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
+| `--line-slate` | Its tint | #9498a0 | #7a7f87 | #85796a | 1 |  |
+| `--line-table` | Its tint | #d9dbde | #3f4348 | #d2c9bb | 4 |  |
+| `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
+| `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
+| `--line-warning-units` | Its tint | #ffcdc9 | #3f4348 | #d2c9bb | 1 |  |
+| `--shadow-08` | Shadows and their tints | rgba(0, 0, 0, 0.08) | rgba(0, 0, 0, 0.2) | rgba(38, 33, 24, 0.08) | **never drawn** |  |
+| `--shadow-12` | Shadows and their tints | rgba(0, 0, 0, 0.12) | rgba(0, 0, 0, 0.3) | rgba(38, 33, 24, 0.12) | 3 |  |
+| `--shadow-18` | Shadows and their tints | rgba(0, 0, 0, 0.18) | rgba(0, 0, 0, 0.45) | rgba(38, 33, 24, 0.18) | 4 |  |
+| `--shadow-ink-08` | Shadows and their tints | rgba(22, 24, 28, 0.08) | rgba(0, 0, 0, 0.2) | rgba(73, 65, 53, 0.08) | 2 |  |
+| `--shadow-ink-12` | Shadows and their tints | rgba(22, 24, 28, 0.12) | rgba(0, 0, 0, 0.3) | rgba(73, 65, 53, 0.12) | 2 |  |
+| `--shadow-ink-16` | Shadows and their tints | rgba(22, 24, 28, 0.16) | rgba(0, 0, 0, 0.4) | rgba(73, 65, 53, 0.16) | 3 | 2 |
+| `--shadow-ink-18` | Shadows and their tints | rgba(22, 24, 28, 0.18) | rgba(0, 0, 0, 0.45) | rgba(73, 65, 53, 0.18) | 2 |  |
+| `--pattern-alt` | The second colour of a striped / cross-hatched action mark | #1b1d21 | #eff0f1 | #262118 | 2 | 7 |
 | `--theme-ground-weight` | A system ground -- a card, a tint inside it, a roadmap bar -- | 100% | 100% | 62% | 31 | 2 |
 | `--theme-ground-paper` | A system ground -- a card, a tint inside it, a roadmap bar -- | #ffffff | #ffffff | #f4ebdd | 31 | 2 |
 | `--capability-ink-weight` | A capability or system colour used as text or a thin line is | 100% | 45% | 100% | 3 | 2, 7 |
@@ -436,7 +455,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--capability-title-base` | The same for a system's title | #ffffff | var(--text-default) | var(--text-default) | 3 |  |
 | `--capability-list-ink-weight` | A capability or system row's text, in every list of them | 85% | 35% | 85% | 1 | 2, 6 |
 | `--capability-list-ink-base` | A capability or system row's text, in every list of them | #000000 | #ffffff | #000000 | 1 |  |
-| `--title-ink` | Titles and captions that tire the eye least | #303a49 | #cdd1d8 | #3b2f25 | 9 | 1, 6 |
+| `--title-ink` | Titles and captions that tire the eye least | #303339 | #c8cbce | #3b2f25 | 9 | 1, 6 |
 | `--theme-text-accent-deeper` | Card-tint family | hue 45% 26% | hue 45% 83.1% | hue 34% 25% | **never drawn** |  |
 | `--theme-text-bar-ink` | Card-tint family | hue 90% 20% | hue 45% 87% | hue 45% 21% | 1 |  |
 | `--theme-text-ink` | Card-tint family | hue 28% 34% | hue 28% 77.9% | hue 24% 31% | 15 | 6 |
@@ -484,9 +503,9 @@ Census of 2026-12-10, the example Lumen & Loom Studio, a 1366 x 900 window: 71 p
 
 | Mode | Colours read | Named by a token or a documented tone | Not named (distinct) |
 |---|---|---|---|
-| light | 7127 | 7068 | 15 |
+| light | 7127 | 7066 | 17 |
 | dark | 7127 | 7014 | 31 |
-| sepia | 7127 | 6893 | 31 |
+| sepia | 7127 | 6892 | 32 |
 
 ### 10.1 Colours the app draws that no token names
 
@@ -495,13 +514,15 @@ Each is a mix the stylesheets work out (a share of a token over a ground) or a c
 | Mode | Kind | Colour (r, g, b @ alpha) | Seen | Parts | Where |
 |---|---|---|---|---|---|
 | light | ground | 205,220,243 | 26 | th; th.settings-number-column | Settings; Notes panel |
-| light | line | 17,79,44 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
-| light | line | 137,83,19 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
-| light | ground | 18,27,45 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| light | line | 29,67,152 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| light | line | 156,68,25 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
-| light | line | 73,33,149 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
+| light | line | 16,78,43 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
+| light | line | 137,82,18 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
+| light | ground | 18,26,43 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
+| light | line | 28,66,151 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
+| light | line | 155,67,23 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
+| light | line | 72,32,148 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | light | ground | 62,81,111@24 | 2 | h1.workspace-title.review-title | Settings; Notes panel |
+| light | text | 17,24,39 | 1 | span.interview-header-system.interview-header-page-title-capitals | Capabilities |
+| light | ground | 17,24,39 | 1 | div.interview-divider | Capabilities |
 | light | ground | 231,232,234 | 1 | button.section-tile | Capabilities |
 | light | ground | 231,238,234 | 1 | button.section-tile | Capabilities |
 | light | ground | 246,239,231 | 1 | button.section-tile | Capabilities |
@@ -514,13 +535,13 @@ Each is a mix the stylesheets work out (a share of a token over a ground) or a c
 | dark | line | 187,190,196 | 6 | button.info-note-button | Identity System; Brand System; Business System › Foundation & Engagement; and 3 more |
 | dark | ground | 147,151,159 | 6 | div.interview-divider | Identity System; Brand System; Business System › Foundation & Engagement; and 3 more |
 | dark | ground | 41,28,35 | 6 | button.section-tile.section-tile-category | Business System › Infrastructure & Capability › Resources; Business System › Infrastructure & Capability › Activities; Business System › Infrastructure & Capability › Partners & Suppliers |
-| dark | line | 53,115,78 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
-| dark | line | 174,118,53 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
+| dark | line | 54,115,77 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
+| dark | line | 175,118,52 | 5 | span.status-shape.section-tile-list-shape | Capabilities |
 | dark | ground | 41,31,29 | 5 | button.section-tile.section-tile-category | Business System › Infrastructure & Capability › Resources; Business System › Infrastructure & Capability › Partners & Suppliers |
-| dark | ground | 55,62,79 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| dark | line | 65,103,186 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
-| dark | line | 192,104,59 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
-| dark | line | 109,69,184 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
+| dark | ground | 55,62,78 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
+| dark | line | 66,103,185 | 4 | span.status-shape.section-tile-list-shape | Capabilities |
+| dark | line | 193,104,58 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
+| dark | line | 110,69,183 | 3 | span.status-shape.section-tile-list-shape | Capabilities |
 | dark | ground | 62,81,111@24 | 2 | h1.workspace-title.review-title | Settings; Notes panel |
 | dark | ground | 148,151,158 | 1 | div.interview-divider | Capabilities |
 | dark | line | 187,190,196@40 | 1 | span.section-tile-title-words | Capabilities |
@@ -560,6 +581,7 @@ Each is a mix the stylesheets work out (a share of a token over a ground) or a c
 | sepia | ground | 227,229,215 | 1 | button.section-tile | Capabilities |
 | sepia | text | 22,81,40 | 1 | span.section-tile-title-words | Capabilities |
 | sepia | line | 22,81,40@40 | 1 | span.section-tile-title-words | Capabilities |
+| sepia | ground | 242,230,212 | 1 | button.section-tile | Capabilities |
 | sepia | text | 143,84,15 | 1 | span.section-tile-title-words | Capabilities |
 | sepia | line | 143,84,15@40 | 1 | span.section-tile-title-words | Capabilities |
 | sepia | ground | 229,228,228 | 1 | button.section-tile | Capabilities |
@@ -578,14 +600,14 @@ A label or line whose words were drawn in two inks (a note such as "2 max", an "
 
 | Mode | Part | Inks and their words | Seen | Where |
 |---|---|---|---|---|
-| light | td | 36,36,36 "In person, the rate "; 75,85,99 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
-| light | p in .delivery-pace | 31,41,55 "While one runs:"; 55,65,81 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
+| light | td | 36,36,36 "In person, the rate "; 82,85,92 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
+| light | p in .delivery-pace | 29,36,49 "While one runs:"; 63,66,73 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | light | p.financial-total | 80,62,111 "Total Pre-operationa"; 29,36,49 ": £279" | 2 | Business System › Financials › Cost of each Offering |
-| dark | td | 227,229,232 "In person, the rate "; 188,192,199 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
-| dark | p in .delivery-pace | 214,219,227 "While one runs:"; 199,204,212 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
+| dark | td | 227,229,232 "In person, the rate "; 200,203,206 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
+| dark | p in .delivery-pace | 217,219,221 "While one runs:"; 200,203,206 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | dark | p.financial-total | 194,183,214 "Total Pre-operationa"; 230,232,235 ": £279" | 2 | Business System › Financials › Cost of each Offering |
-| sepia | td | 59,47,37 "In person, the rate "; 106,87,69 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
-| sepia | p in .delivery-pace | 59,47,37 "While one runs:"; 92,79,65 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
+| sepia | td | 59,47,37 "In person, the rate "; 92,84,72 "Checked 15/11/2026 o" | 4 | Settings; Notes panel |
+| sepia | p in .delivery-pace | 59,47,37 "While one runs:"; 92,84,72 "Maya Chen 1.3 h a we" | 2 | Business System › Infrastructure & Capability › Capacity & Delivery |
 | sepia | p.financial-total | 74,60,98 "Total Pre-operationa"; 59,47,37 ": £279" | 2 | Business System › Financials › Cost of each Offering |
 
 ### 10.3 Words drawn dimmed
@@ -608,21 +630,21 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | Where | Colour | Declaration |
 |---|---|---|
 | `src/styles/capability-edges.css:218` | rgba(255, 255, 255, 0.9) | `--focus-ring-ink: rgba(255, 255, 255, 0.9);` |
-| `src/styles/capability-overview.css:580` | #f6f3ec | `--table-ground: #f6f3ec;` |
-| `src/styles/capability-overview.css:581` | #2a2f38 | `--table-ink: #2a2f38;` |
-| `src/styles/capability-overview.css:582` | rgba(42, 47, 56, 0.16) | `--table-line: rgba(42, 47, 56, 0.16);` |
-| `src/styles/capability-overview.css:583` | rgba(42, 47, 56, 0.05) | `--table-tint: rgba(42, 47, 56, 0.05);` |
-| `src/styles/capability-overview.css:584` | rgba(42, 47, 56, 0.1) | `--table-hover: rgba(42, 47, 56, 0.1);` |
-| `src/styles/capability-overview.css:588` | #1d2029 | `--table-ground: #1d2029;` |
-| `src/styles/capability-overview.css:589` | #cfd3da | `--table-ink: #cfd3da;` |
-| `src/styles/capability-overview.css:590` | rgba(207, 211, 218, 0.16) | `--table-line: rgba(207, 211, 218, 0.16);` |
-| `src/styles/capability-overview.css:591` | rgba(207, 211, 218, 0.045) | `--table-tint: rgba(207, 211, 218, 0.045);` |
-| `src/styles/capability-overview.css:592` | rgba(207, 211, 218, 0.1) | `--table-hover: rgba(207, 211, 218, 0.1);` |
-| `src/styles/capability-overview.css:596` | #f0e4cc | `--table-ground: #f0e4cc;` |
-| `src/styles/capability-overview.css:597` | #3d3122 | `--table-ink: #3d3122;` |
-| `src/styles/capability-overview.css:598` | rgba(61, 49, 34, 0.18) | `--table-line: rgba(61, 49, 34, 0.18);` |
-| `src/styles/capability-overview.css:599` | rgba(61, 49, 34, 0.06) | `--table-tint: rgba(61, 49, 34, 0.06);` |
-| `src/styles/capability-overview.css:600` | rgba(61, 49, 34, 0.11) | `--table-hover: rgba(61, 49, 34, 0.11);` |
+| `src/styles/capability-overview.css:580` | #fbf4ec | `--table-ground: #fbf4ec;` |
+| `src/styles/capability-overview.css:581` | #303339 | `--table-ink: #303339;` |
+| `src/styles/capability-overview.css:582` | rgba(48, 51, 57, 0.16) | `--table-line: rgba(48, 51, 57, 0.16);` |
+| `src/styles/capability-overview.css:583` | rgba(48, 51, 57, 0.05) | `--table-tint: rgba(48, 51, 57, 0.05);` |
+| `src/styles/capability-overview.css:584` | rgba(48, 51, 57, 0.1) | `--table-hover: rgba(48, 51, 57, 0.1);` |
+| `src/styles/capability-overview.css:588` | #1a1d21 | `--table-ground: #1a1d21;` |
+| `src/styles/capability-overview.css:589` | #d9dbdd | `--table-ink: #d9dbdd;` |
+| `src/styles/capability-overview.css:590` | rgba(217, 219, 221, 0.16) | `--table-line: rgba(217, 219, 221, 0.16);` |
+| `src/styles/capability-overview.css:591` | rgba(217, 219, 221, 0.045) | `--table-tint: rgba(217, 219, 221, 0.045);` |
+| `src/styles/capability-overview.css:592` | rgba(217, 219, 221, 0.1) | `--table-hover: rgba(217, 219, 221, 0.1);` |
+| `src/styles/capability-overview.css:596` | #f1e4d4 | `--table-ground: #f1e4d4;` |
+| `src/styles/capability-overview.css:597` | #3b2f25 | `--table-ink: #3b2f25;` |
+| `src/styles/capability-overview.css:598` | rgba(59, 47, 37, 0.18) | `--table-line: rgba(59, 47, 37, 0.18);` |
+| `src/styles/capability-overview.css:599` | rgba(59, 47, 37, 0.06) | `--table-tint: rgba(59, 47, 37, 0.06);` |
+| `src/styles/capability-overview.css:600` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
 | `src/styles/conversation/02-dynamic-tables.css:1153` | #000, #fff | `background:linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--colour-hue, 0` |
 | `src/styles/conversation/02-dynamic-tables.css:1158` | #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00 | `background:linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);` |
 | `src/styles/conversation/02-dynamic-tables.css:1166` | #fff | `border:2px solid #fff;` |
@@ -632,7 +654,7 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/global.css:376` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
 | `src/styles/global.css:379` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
 | `src/styles/global.css:380` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:385` | #faf9f6 | `--cell-fill: #faf9f6;` |
+| `src/styles/global.css:385` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
 | `src/styles/global.css:476` | rgba(255, 255, 255, 0.1) | `--box-light: rgba(255, 255, 255, 0.1);` |
 | `src/styles/global.css:477` | rgba(0, 0, 0, 0.5) | `--box-shade: rgba(0, 0, 0, 0.5);` |
 | `src/styles/global.css:478` | rgba(255, 255, 255, 0.07) | `--cell-light: rgba(255, 255, 255, 0.07);` |
@@ -645,9 +667,9 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/global.css:501` | rgba(0, 0, 0, 0.18) | `--box-shade: rgba(0, 0, 0, 0.18);` |
 | `src/styles/global.css:502` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
 | `src/styles/global.css:503` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
-| `src/styles/global.css:504` | #faf9f6 | `--cell-fill: #faf9f6;` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | hsl(172 55% 26%) | `--channel-marker: hsl(172 55% 26%);` |
-| `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | hsl(172 50% 58%) | `--channel-marker: hsl(172 50% 58%);` |
+| `src/styles/global.css:504` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
+| `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:768` | #ffffff | `color: #ffffff;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:781` | rgba(0, 0, 0, 0.65) | `background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:791` | rgba(0, 0, 0, 0.6) | `text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);` |
