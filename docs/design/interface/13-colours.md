@@ -261,7 +261,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-muted` | Text | #4b5563 | #bcc0c7 | #6a5745 | 44 | 3, 4, 6, 8 |
 | `--text-navy` | Text | #0f172a | #e1e7f2 | #45392c | 2 | 6 |
 | `--text-note` | Text | #5c4a12 | #d7c38c | #50462a | 1 | 6 |
-| `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 16 | 4, 6 |
+| `--text-on-fill` | Text | #ffffff | #ffffff | #ffffff | 15 | 4, 6 |
 | `--text-over` | Text | #8a0016 | #ffb0aa | #6d2928 | 1 | 6 |
 | `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 35 | 2, 4, 5, 6, 7 |
 | `--text-primary-deep` | Text | #0b3f96 | #aac9fe | #234071 | 1 | 6 |
@@ -410,7 +410,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #8ab4f8 | #475874 | #95aed6 | 2 |  |
 | `--line-quiet` | Its tint | #9ca3af | #84868b | #8e7f71 | 2 |  |
 | `--line-retention` | Its tint | #f0dfc8 | #47413a | #d8ccbc | 1 |  |
-| `--line-rule` | Its tint | #868b93 | #7a7f87 | #85796a | 17 | 4 |
+| `--line-rule` | Its tint | #868b93 | #7a7f87 | #85796a | 16 | 4 |
 | `--line-sheet` | Its tint | #d6d3cc | #494846 | #cabeae | 6 |  |
 | `--line-short` | Its tint | #c2410c | #e17756 | #9f553e | 2 |  |
 | `--line-slate` | Its tint | #94a3b8 | #81878f | #8d7f70 | 1 |  |

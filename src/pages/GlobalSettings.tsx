@@ -255,9 +255,11 @@ export default function GlobalSettings() {
     const restartBands = () => { bandAt = 0; return null; };
 
     /** A section's title with its details in an "i" (nothing is written under it). */
-    const sectionTitle = (title: string, details?: string) => restartBands() ?? (
-        <h2 className="review-group-title">
-            {title}
+    // (ON THE ONE SECTION BAND PART (AI 9 s8, "Section band": every band that opens a Section carries `.section-band`, drawn by section-band.css alone): its
+    // 48px, its words' size on every screen, its double line before it; the first, under the page's title, has none.)
+    const sectionTitle = (title: string, details?: string, first = false) => restartBands() ?? (
+        <h2 className="review-group-title section-band" data-band-first={first || undefined}>
+            <span>{title}</span>
             {details && <InfoNote label={title} points={[details]} />}
         </h2>
     );
@@ -357,7 +359,7 @@ export default function GlobalSettings() {
 
                 {plan && (
                     <section className="settings-section" aria-label="Financial plan" data-rail={railId("Financial plan")}>
-                        {sectionTitle("Financial plan")}
+                        {sectionTitle("Financial plan", undefined, true)}
                         <FinancialPlanSettings
                             value={plan}
                             legalEntity={legalEntity}
@@ -370,8 +372,8 @@ export default function GlobalSettings() {
                 {/* THE BUSINESS STAGES (owner, 2026-10-24): the stage is the Opening Date's; how long each lasts is set here, as the Assets' useful lives are. What else there is to say stands in the "i" beside the title. */}
                 <section className="settings-section" aria-label="Business stages" data-rail={railId("Business stages")}>
                     {restartBands()}
-                    <h2 className="review-group-title">
-                        Business stages
+                    <h2 className="review-group-title section-band">
+                        <span>Business stages</span>
                         <InfoNote
                             label="Business stages"
                             fullList
