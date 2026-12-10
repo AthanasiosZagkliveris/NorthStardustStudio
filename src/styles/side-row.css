@@ -20,9 +20,3 @@
     margin-left: 0;
 }
 
-/* A chosen option longer than its whole box (OptionPicker's data-value-wraps): its words go on to the next line of the box, which grows from its 44px, never
-   cut by an ellipsis. Layout check "option-whole". */
-.option-picker[data-value-wraps] > .option-picker-trigger > .option-picker-value {
-    white-space: normal;
-    text-overflow: clip;
-}

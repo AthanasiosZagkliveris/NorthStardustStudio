@@ -361,28 +361,6 @@ export default function OptionPicker({
         return () => watch.disconnect();
     }, [hug, hugWidth, fill, value]);
 
-    /* A CHOSEN OPTION LONGER THAN THE WHOLE BOX WRAPS, NEVER CUT (AI 9 s4, "Column", "A chosen option shows whole"; owner, 2026-12-10): where a place holds the
-       picker narrower than its chosen option even at its column's width (the Legal Form "Private Company Limited by Shares (Ltd)" on a tablet), the words go on
-       to a second line of the box (side-row.css). A picker with short words (shortOption) shows those instead. Measured on one line each time, on resizing too. */
-    useLayoutEffect(() => {
-        const box = containerRef.current;
-        const shown = triggerRef.current?.querySelector<HTMLElement>(".option-picker-value");
-        if (!box || !shown || shortOption) {
-            return;
-        }
-        const decide = () => {
-            box.removeAttribute("data-value-wraps");
-            box.toggleAttribute("data-value-wraps", shown.clientWidth > 0 && shown.scrollWidth > shown.clientWidth + 1);
-        };
-        decide();
-        if (typeof ResizeObserver === "undefined") {
-            return;
-        }
-        const watch = new ResizeObserver(decide);
-        watch.observe(box);
-        return () => watch.disconnect();
-    }, [shortOption, value]);
-
     // Opens downwards where there is room and upwards where there
     // is not, so the last option is never under the window edge or
     // behind the navigation bar (see useFloatingPanel).
