@@ -25,6 +25,8 @@ import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
 import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/numberInput.ts";
+import OneLabelColumn from "../cards/OneLabelColumn.tsx";
+
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
@@ -32,6 +34,9 @@ import { useItemFolds } from "../fields/useItemFolds.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { ORDERS_HELP, SECTIONS, SECTION_HUES, STREAM_HELP } from "./financialSustainabilityTexts.ts";
+
+/** A Revenue Stream card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
+const STREAM_LABELS = ".financial-stream-grid .business-field-inline > :first-child";
 
 /* The "i" of the blocks that are a Break Even or Revenue tile's whole subject: the tile's dialog heading carries it (Questions 20, section 2). */
 
@@ -274,12 +279,12 @@ export default function FinancialSustainabilityEditor({
             <CardBody parts={[{ field: labelWithCurrency(label, currency), info: info, inline: true, by: "business", control: <>
                 <div className="business-capability-price">
                     <NumberCell
-                        limits={NUMBER_LIMITS.money}
+                        limits={NUMBER_LIMITS.cardMoney}
                         aria-label={nameWithCurrency(ariaLabel, currency)}
                         placeholder={placeholder}
                         disabled={disabled}
                         value={current}
-                        onChange={(event) => onNext(limitedNumberText(event.target.value, current, NUMBER_LIMITS.money))}
+                        onChange={(event) => onNext(limitedNumberText(event.target.value, current, NUMBER_LIMITS.cardMoney))}
                     />
                 </div>
             </> }]} />
@@ -408,6 +413,8 @@ export default function FinancialSustainabilityEditor({
                         ],
                         true)}
 
+                    {/* (THE LABELS ON ONE ROW (owner, 2026-12-10: "The labels should fit in a single row"): the card's label column is its widest label and "i".) */}
+                    <OneLabelColumn labels={STREAM_LABELS} />
                     {moneyInput("Price", what + " price", stream.price,
                         (next) => changeStream(stream.id, { price: next }), "0")}
                     {listPicker("Per", what + " unit", REVENUE_UNITS, stream.unit,

@@ -138,6 +138,12 @@
     vertical-align: baseline;
 }
 
+/* (Under the pointer or the keyboard a header's earlier part also takes the link colour (owner, 2026-12-10: "On hover, the colour should also change"): the
+   deeper link ink a link on a title band takes (6.3:1 on its tint, below), beside the bold and the underline. Walk row "dialog-header-names-whole".) */
+:is(.text-link):is(button).dialog-heading-crumb:is(:hover, :focus-visible):not(:disabled) {
+    --link-ink: var(--text-primary-ink);
+}
+
 /* A LINK ON A TITLE BAND (owner, 2026-12-09, round 3: "The text colour need a review across all the app"; WCAG 2.2 1.4.3): the band's 24% tint took the
    link's blue to 3.99:1 (the Inventory's legend), so a link on a dialog's or a card's title band takes the deeper link ink (6.3:1 there). Walk row
    "text-contrast". */

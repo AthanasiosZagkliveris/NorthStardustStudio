@@ -167,7 +167,7 @@ describe("the plan on the card", () => {
         fireEvent.blur(second);
         fireEvent.change(screen.getByLabelText("Resource 1 instalment 2 percent"), { target: { value: "30" } });
         expect(planTotal()).toBe("Total105%");
-        expect(screen.getByText("The payments must total 100%")).toBeTruthy();
+        expect(screen.queryByText("The payments must total 100%")).toBeNull();
         // The amount and the percent of an instalment are one figure.
         fireEvent.change(screen.getByLabelText("Resource 1 instalment 2 amount"), { target: { value: "300" } });
         expect(slot().paymentPlan.lines[1].percent).toBe("25");
@@ -189,7 +189,7 @@ describe("the plan on the card", () => {
         fireEvent.change(screen.getByLabelText("Resource 1 milestone 2 title"), { target: { value: "Audit" } });
         fireEvent.change(screen.getByLabelText("Resource 1 milestone 2 percent"), { target: { value: "50" } });
         expect(planTotal()).toBe("Total90%");
-        expect(screen.getByText("The payments must total 100%")).toBeTruthy();
+        expect(screen.queryByText("The payments must total 100%")).toBeNull();
         expect(slot().paymentPlan.lines.map(entry => [entry.title, entry.percent])).toEqual([["Application", "40"], ["Audit", "50"]]);
         fireEvent.change(screen.getByLabelText("Resource 1 milestone 2 amount"), { target: { value: "720" } });
         expect(slot().paymentPlan.lines[1].percent).toBe("60");
@@ -201,7 +201,7 @@ describe("the plan on the card", () => {
     it("unticking keeps nothing hidden on screen, and the card is complete again", () => {
         setup({ paymentPlan: plan("milestones", [line("40", "2027-03-01")]) });
         expect(planTotal()).toBe("Total40%");
-        expect(screen.getByText("The payments must total 100%")).toBeTruthy();
+        expect(screen.queryByText("The payments must total 100%")).toBeNull();
         fireEvent.click(screen.getByRole("checkbox", { name: "Resource 1 payment plan" }));
         expect(screen.queryByText(/Total/)).toBeNull();
     });

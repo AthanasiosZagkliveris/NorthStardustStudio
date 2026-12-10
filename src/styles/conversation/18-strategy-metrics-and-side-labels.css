@@ -775,7 +775,10 @@
        card"): a longer label wraps with its "i" on its last word; the cells start at the control column. It was as wide as this card's longest label, so its
        cells started 10px later than every other card's and "Delivery Charge (£)" stood under its cell: owner, 2026-12-09, "Why the cells are so long, and
        covers the i also?".) */
-    --side-label-short:var(--card-label-col);
+    /* (THE LABELS ON ONE ROW (owner, 2026-12-10: "The labels should fit in a single row"; replaces the 160px column of 2026-12-09, whose labels wrapped):
+       the column is the card's widest label and "i", measured (OneLabelColumn, --card-own-label-col), never under the grid's label column; the money
+       cells are the Code step now (NUMBER_LIMITS.cardMoney), so no cell reaches an "i".) */
+    --side-label-short:max(var(--card-label-col), var(--card-own-label-col, 0px));
 
     grid-template-columns:var(--side-label-short) minmax(0, 1fr);
 
@@ -788,6 +791,28 @@
 .financial-stream-floating .financial-stream-grid .business-field-inline > :not(:first-child){
 
     grid-column:2;
+
+}
+
+/* (A list too wide to stand beside the label column stands under its label (OneLabelColumn, data-label-over; AI 9 s4, "Labels on one row").) */
+.financial-stream-floating .financial-stream-grid .business-field-inline[data-label-over]{
+
+    grid-template-columns:minmax(0, 1fr);
+
+    row-gap:var(--space-label);
+
+}
+
+.financial-stream-floating .financial-stream-grid .business-field-inline[data-label-over] > :not(:first-child){
+
+    grid-column:1;
+
+}
+
+/* (Each label and its "i" on one row: the column is as wide as the widest.) */
+.financial-stream-floating .financial-stream-grid .business-field-inline > :first-child{
+
+    white-space:nowrap;
 
 }
 

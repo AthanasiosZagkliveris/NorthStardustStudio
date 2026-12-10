@@ -764,7 +764,9 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
     order: -1;
     flex: none;
     align-self: center;
-    margin: 0 var(--gap-12) 0 0;
+    /* (12px to the title's words, the head's own column gap included: the margin alone, 12px, stood beside the head's 8px gap and made 20px (owner, 2026-12-10:
+       "What is the space between the back arrow next to the card's titles and the titles?"). A head with another gap names it in --title-row-gap (the Strategic Period's, 24px). Walk row "dialog-back-before-title".) */
+    margin: 0 calc(var(--gap-12) - var(--title-row-gap, 8px)) 0 0;
     padding: 0;
     border: 0;
     background: transparent;

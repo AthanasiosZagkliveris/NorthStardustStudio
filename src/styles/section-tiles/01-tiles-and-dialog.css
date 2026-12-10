@@ -992,7 +992,8 @@
 /* (A TILE'S LIST NEVER LARGER THAN ITS TITLE: where the page's tile titles take the small size (TileTitle, data-titles-small on the card -- a phone, a narrow
    tile), so do their lists; owner, 2026-11-24 10:12 UTC+2, "Check the text (titles) size on mobiles, and fix them properly".) */
 .conversation-card[data-titles-small] .section-tiles-quad .section-tile-list,
-.section-tile[data-title-small] .section-tile-list {
+.section-tile[data-title-small] .section-tile-list,
+.section-tile-slot[data-title-small] .section-tile-list {
 
     font-size: var(--font-small);
 
@@ -1388,6 +1389,37 @@
     overflow: hidden;
     white-space: normal;
     text-align: center;
+}
+
+/* (A dialog's category tile's band is ONE height, not at least one: two rows of words measured 0.6px over the rounded height and drew bands of 66 and 67px side
+   by side (owner, 2026-12-10: "Should have specific width to fit 2 rows, plus the top and down margins"). A card tile's title keeps its own rows.) */
+.section-tile-dialog:not([data-title-symbols]) .section-tile:not(.card-tile, [data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
+    height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+}
+
+/* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; AI 9 s8, "Tile anatomy": a
+   third line makes its band that much taller): where a title of words still needs three rows at the small size (TileTitle, data-title-three), every tile band of
+   the dialog is three rows and 12px, one height, the words centred in it. Rule table `dialog-tile-titles-whole`, `dialog-tile-band-two-rows`.) */
+.section-tile-dialog:not([data-title-symbols]):has(.section-tile[data-title-three]) .section-tile:not([data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
+    min-height: calc(round(up, 3 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+}
+
+.section-tile-dialog:not([data-title-symbols]):has(.section-tile[data-title-three]) .section-tile:not(.card-tile, [data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
+    height: calc(round(up, 3 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+}
+
+.section-tile-dialog:not([data-title-symbols]):has(.section-tile[data-title-three]) .section-tile > .section-tile-title > :is(.section-tile-title-lines, .section-tile-title-named) {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+/* (A DIALOG TILE'S WORD STILL WIDER THAN ITS TILE AT THE SMALL SIZE breaks inside the square, never cut or run out of it (AI 9 s8, "Tile anatomy": "in a narrower
+   tile a long word breaks inside the square (overflow-wrap: anywhere)"; owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"):
+   "INFRASTRUCTURE" in a 146px Resources tile at 1366 x 768. Set on the title, so TileFace's measure -- which sets the title's own overflow-wrap to normal --
+   still reads the word whole; data-title-breaks, TileFace. Walk row "dialog-tile-titles-whole".) */
+.section-tile-dialog:not([data-title-symbols]) .section-tile[data-title-breaks]:not(.card-tile, [data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
+    overflow-wrap: anywhere;
+    word-break: break-all;
 }
 
 }
