@@ -3556,7 +3556,7 @@ function measureTextUnderChoicesLine() {
  */
 function measurePickerWhole() {
     const out = [];
-    const rule = "a list shows its chosen option whole where its card has room";
+    const rule = "a list that hugs its options shows its chosen option whole where its card has room";
     for (const value of [...document.querySelectorAll(".section-tile-dialog .option-picker-value, .floating-card-body .option-picker-value")].filter(node => node.getClientRects().length && !node.hasAttribute("data-empty"))) {
         // (One pixel over is already an ellipsis: "Monthly" 69 in 68 showed "Mont...".)
         const cut = value.scrollWidth - value.clientWidth;
@@ -3565,7 +3565,8 @@ function measurePickerWhole() {
         }
         const picker = value.closest(".option-picker");
         const card = picker?.closest(".floating-card-body, .section-tile-dialog");
-        if (!picker || !card) {
+        // (A list that hugs its options (data-size hug, or full when alone in its row); a list at a width step keeps its step and shows "..." past it.)
+        if (!picker || !card || !picker.matches('[data-size="hug"], [data-size="full"]')) {
             continue;
         }
         // (A card with an x keeps its x column clear: its content ends 12px before the x (AI 9 s8, the x column).)
