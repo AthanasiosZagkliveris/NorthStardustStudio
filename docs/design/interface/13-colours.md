@@ -228,6 +228,8 @@ The rules are Interface 11 (s6 fills, s8 colour, s8.1 "a symbol takes its card's
 
 How each state reacts is Interface 5; the colours each state takes are these. Every control on a coloured card draws in that card's family (`--accent-ink`, `--accent-line`, `--accent-ground`: the label's ink, the line ink, the inner ground), outside one in the app's blue.
 
+**A field box stays neutral on every card** (the owner, 2026-12-10 10:52 UTC+2, asked whether the field boxes on coloured cards should take the card's hue: "Neutral"). Every input, picker, text box and dropdown cell fills with `--cell-fill` and its own edges (`--cell-light` / `--cell-shade`), whatever the card's hue; only the card's ground, bands, labels and controls take the hue. A field is the user's own words, so it reads the same on every card.
+
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
 | A field at rest | Recessed: the cell's fill, the inset shade top left and light bottom right, no stroke (Interface 5, R3) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
