@@ -280,7 +280,7 @@ The steps are owned by the library: they are the values of VAR019 (width step), 
 
 | Step | Used for (each step's width and what it holds: Library 2, VAR019) |
 |---|---|
-| Square | years and months: Useful life, Amortisation period, Target operating reserve (Library 2 TXT.SQR.001.005) |
+| Square | years and months: Useful life, Amortisation period, Target operating reserve (Library 2 TXT.SQR.001.005); 44 x 44, the value centred. Checks `square-cells`, `square-cells-centred` |
 | XS | every percent with its decimals (Ownership %, Deposit %, Milestone %, a fee %, a tax rate, an Interest Rate), a person's hours, calendar weeks (`.delivery-number`), a short quantity |
 | Code | an Allowance or a Bonus (owner, 2026-11-19), a founder's Salary (a person's pay, as an Allowance; owner, 2026-12-09, a phone's founder card: "So many different cell sizes!!!"), a Competitor's From and To (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large"), a quantity or volume up to 1,000,000.00, the activity code (measured: "10001-1234" 98px, ten digits 107px) |
 | Date | every date cell and month cell in every card, wherever it stands |

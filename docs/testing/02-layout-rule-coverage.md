@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**135 rows: 105 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 14 have neither yet.**
+**135 rows: 109 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 10 have neither yet.**
 
 ## Checked
 
@@ -16,6 +16,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s1 | Noise |  | Review (AI 2 s13): a principle judged on the screen, no one measure |
 | s1 | Related to the answers |  | Review (AI 2 s13): a principle about content, no one measure |
 | s3 | arrow 36 |  | probe: "a founder's fold arrow keeps the standard 36px size" |
+| s4 | Square | `square-cells`, `square-cells-page`, `square-cells-centred`, `square-cells-centred-page` |  |
 | s4 | XS |  | probe: "control width is a size step" |
 | s4 | Code |  | probe: "control width is a size step" |
 | s4 | Date |  | probe: "control width is a size step" |
@@ -47,6 +48,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A tile under the pointer |  | probe: the hover reactions ("a page tile grows") |
 | s4 | Spacing between list lines |  | probe: "a tile's list items are one line each ... and inside the list" |
 | s4 | A card's length (floating cards and dialogs) | `card-foot-12` | probe: "a card ends 12px above the footer at the lowest", "a card's body does not scroll on its own" |
+| s4 | A floating card beside its dialog | `card-foot-12` |  |
 | s4 | Larger symbols where a tile has the room | `resource-symbols` |  |
 | s4 | One rule for a screen's tiles | `one-tile-rule`, `one-tile-rule-layer` |  |
 | s4 | A dialog's titles that do not fit |  | probe: "a section tile's title is inside its square" |
@@ -87,6 +89,8 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A card's title, its foot and its rows (round 13, second batch) | `title-band-owner`, `card-top-band`, `dialog-titles-one-look`, `card-titles-one-look`, `layer-titles-one-look`, `box-titles-one-look` |  |
 | s4 | Cards, dialogs and Settings (round 16) | `phone-only-control`, `figures-grouped`, `dates-day-first` |  |
 | s4 | Dialogs, cards and Settings on a wider screen (round 17) | `roadmap-month-lines`, `completed-band-grey` |  |
+| s4 | The cell-size round (2026-12-09) | `payment-plan-columns`, `other-list-joined`, `founder-figures-beside`, `expense-cells-phone`, `picker-chevron-inset`, `settings-table-head-band` |  |
+| s4 | The Strategy cards (2026-12-09) | `strategy-head-name-under-label`, `strategy-one-right-edge`, `strategy-tag-edge`, `date-cell-whole`, `strategy-nested-cards` |  |
 | s4 | Settings on every screen (round 18) | `settings-section-band`, `settings-asset-band` |  |
 | s4 | Settings' columns (round 19) | `settings-one-set-of-columns`, `settings-cell-12-in` |  |
 | s4 | Settings as one sheet (round 20) | `settings-band-48`, `settings-order` |  |
@@ -141,10 +145,6 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 | AI 9 | Rule |
 |---|---|
-| s4 | Square |
-| s4 | A floating card beside its dialog |
-| s4 | The cell-size round (2026-12-09) |
-| s4 | The Strategy cards (2026-12-09) |
 | s4 | 1. Page |
 | s4 | 2. Section |
 | s4 | 2. Section |
