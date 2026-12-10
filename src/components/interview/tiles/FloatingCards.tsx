@@ -9,7 +9,7 @@ import { type SectionTile, type TileAdd, type CrumbNote, type CarouselStep, type
 import { dialogFrame, emptyHalfCentre } from "./SectionTileGeometry.tsx";
 import { paintCardEnd, useCardEndGround } from "./cardEndGround.ts";
 import { settlePage, InnerBackContext, CrumbsContext, CrumbRootContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
-import { CARD_LEVEL, CarouselArrows, LAYER_TOP_BACK_QUERY } from "./CarouselArrows.tsx";
+import { CARD_LEVEL, CarouselArrows, DialogTitleBack, LAYER_TOP_BACK_QUERY } from "./CarouselArrows.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 import { WelcomeService } from "../../../services/WelcomeService.ts";
 
@@ -659,6 +659,7 @@ export function TileDialog({
 
             </div>
 
+            {!step && <DialogTitleBack target={panel} back={back} />}
             {step && <CarouselArrows target={panel} step={{ ...step, ...(innerRail ? { items: innerRail.items, current: innerRail.current, go: innerRail.go } : {}), previous: () => { if (!innerStep.current?.(-1)) { step.previous(); } }, next: () => { if (!innerStep.current?.(1)) { step.next(); } } }} hue={hue} back={back} />}
         </div>,
         document.body

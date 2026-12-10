@@ -1,4 +1,4 @@
-import { createContext, Fragment, ReactNode, useContext, useLayoutEffect, useRef } from "react";
+import { createContext, ReactNode, useContext, useLayoutEffect, useRef } from "react";
 import InfoNote, { InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import TextLink from "../fields/TextLink.tsx";
 import { type TileAdd, type CrumbNote, type DialogRail, type FloatingItem } from "./SectionTileTypes.ts";
@@ -254,22 +254,24 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
                     ? <TextLink className="dialog-heading-title dialog-heading-crumb" title={title} onClick={goRoot}>{drawnTitle(title)}</TextLink>
                     : <span className="dialog-heading-title">{drawnTitle(title)}</span>}
                 {crumbs.length > 0 && (
-                    // (One row: where the names are too long for it, the line slides to the left -- the root keeps its place, the last name stays in view.)
+                    // (Where the names are too long for one row, the header goes on to a second row between its parts, every name whole: AI 9, "The dialog header".)
                     <span className="dialog-heading-trail">
                         <span className="dialog-heading-trail-text">
                             {crumbs.map((crumb, at) => (
-                                <Fragment key={at}>
+                                // (The slash and its name are one part, so a header too long for its row moves to the next row between parts, never after a slash.)
+                                <span key={at} className="dialog-heading-part">
                                     <span className="dialog-heading-slash" aria-hidden="true">/</span>
                                     {at < crumbs.length - 1 && crumb.go
                                         ? <TextLink className="dialog-heading-sub dialog-heading-crumb" title={crumb.name} onClick={crumb.go}>{crumb.name}</TextLink>
                                         : <span className="dialog-heading-sub dialog-heading-current" title={crumb.name} aria-current="location">{crumb.name}</span>}
-                                </Fragment>
+                                    {/* (The "i" stands in the last part, so it never takes a row of its own after the last name.) */}
+                                    {at === crumbs.length - 1 && trailing}
+                                </span>
                             ))}
                         </span>
                     </span>
                 )}
             </span>
-            {trailing}
         </span>
     );
 }

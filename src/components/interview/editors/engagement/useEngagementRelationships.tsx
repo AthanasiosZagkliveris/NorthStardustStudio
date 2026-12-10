@@ -19,6 +19,7 @@ function StageViewFromLink({ prefix, onStages }: { prefix: string; onStages: () 
 }
 import CardShell from "../../cards/CardShell.tsx";
 import CardBody from "../../cards/CardBody.tsx";
+import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import FieldLabel from "../../../controls/FieldLabel.tsx";
 import TextLink from "../../fields/TextLink.tsx";
@@ -46,6 +47,9 @@ import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx"
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { supportPromise } from "../../../../framework/engine/choices/OfferingQuestions.ts";
 import { relationshipApproachDraft, relationshipPurposeDraft } from "../../../../framework/engine/RelationshipDrafts.ts";
+/** A Relationship Type's Journey Stage and Goals headings (OneLabelColumn): each column is at least its heading, on one row. */
+const STAGE_HEAD_LABEL = ".business-relationship-stage-row[data-head] > :nth-child(1) .business-foundation-label";
+const GOALS_HEAD_LABEL = ".business-relationship-stage-row[data-head] > :nth-child(2) .business-foundation-label";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes>;
 
@@ -695,6 +699,10 @@ export function useEngagementRelationships(earlier: Earlier) {
                                             <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Journey Stage"><InfoNote label="Journey Stage" points={SECTIONS.relationships.stages} fullList /></InfoText></FieldLabel></span>
                                             <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Goals"><InfoNote label="Goals" points={SECTIONS.relationships.goals} fullList /></InfoText></FieldLabel></span>
                                             <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Approach"><InfoNote label="Approach" points={SECTIONS.relationships.approach} fullList /></InfoText></FieldLabel></span>
+                                            {/* (THE HEADS ON ONE ROW (owner, 2026-12-10: "Adjust the columns so the journey stage i could fit in a single row"): the Journey Stage and
+                                                Goals columns are at least their heading's words and "i", measured in the font they are drawn in.) */}
+                                            <OneLabelColumn labels={STAGE_HEAD_LABEL} variable="--stage-head-col" />
+                                            <OneLabelColumn labels={GOALS_HEAD_LABEL} variable="--goals-head-col" />
                                         </div>,
                                         ...offeringRows.map(interaction => {
                                             // (A row not answered yet starts with its stage's Goals: startGoals.)

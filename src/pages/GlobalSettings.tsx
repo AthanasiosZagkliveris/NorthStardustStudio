@@ -502,7 +502,7 @@ export default function GlobalSettings() {
                                             })()}
                                         </td>
                                         <td className="settings-number-column" data-label="Commission (%)">{feeCell(row.id, "commission", "Channel " + (index + 1) + " commission", NUMBER_LIMITS.percent, row.commission)}</td>
-                                        <td className="settings-number-column" data-label={labelWithCurrency("Per order", orgCurrency)}>{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.money, row.fixedFee)}</td>
+                                        <td className="settings-number-column" data-label={labelWithCurrency("Per order", orgCurrency)}>{feeCell(row.id, "fixedFee", "Channel " + (index + 1) + " fixed fee", NUMBER_LIMITS.settingsMoney, row.fixedFee)}</td>
                                         <td className="settings-number-column" data-label="Chargebacks (%)">{feeCell(row.id, "chargeback", "Channel " + (index + 1) + " risk allowance", NUMBER_LIMITS.percent, row.chargeback)}</td>
                                         <td data-label="Note">
                                             {/* (A note is read whole: it grows with its words; owner, 2026-11-29, phone round 9, point 2: the notes were cut.) */}
@@ -536,12 +536,12 @@ export default function GlobalSettings() {
                 <section className="settings-section" aria-label="Pay & tax" data-rail={railId("Pay & tax")}>
                     {sectionTitle("Pay & tax")}
                     {figureField("Employer on-cost coefficient", "Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp" : ""), settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
-                    {figureField(labelWithCurrency("Insurance per employee", orgCurrency), "An amount a month, for key-person and health cover.", settings.insurancePerEmployee, (next) => change({ insurancePerEmployee: next }), NUMBER_LIMITS.money)}
+                    {figureField(labelWithCurrency("Insurance per employee", orgCurrency), "An amount a month, for key-person and health cover.", settings.insurancePerEmployee, (next) => change({ insurancePerEmployee: next }), NUMBER_LIMITS.settingsMoney)}
                 </section>
 
                 <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>
                     {sectionTitle("Assets")}
-                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), "A purchase of one unit at or above it is CapEx; below it, OpEx.", settings.capitalisationLimit, (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.money) }), NUMBER_LIMITS.money)}
+                    {figureField(labelWithCurrency("Capitalisation limit", orgCurrency), "A purchase of one unit at or above it is CapEx; below it, OpEx.", settings.capitalisationLimit, (next) => change({ capitalisationLimit: limitedNumberText(next, settings.capitalisationLimit, NUMBER_LIMITS.settingsMoney) }), NUMBER_LIMITS.settingsMoney)}
                     <div className="settings-table-wrap">
                         <table className="settings-table settings-assets-table" aria-label="Assets">
                             <colgroup>

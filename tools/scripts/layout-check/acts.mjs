@@ -437,6 +437,47 @@ export async function bandHeights(page, ctx) {
     return found;
 }
 
+/**
+ * EVERY MONEY CELL OF SETTINGS ONE SIZE (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Library 2,
+ * VAR019): the Channel Fee Table's Per order, the Insurance per employee and the Capitalisation limit -- every cell whose label or column carries the
+ * currency -- are one width; and the fee table's column heads stand clear of each other (his screenshot: "Chargebacks (%)" over "Note").
+ */
+export async function settingsMoneyOneSize(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const found = await page.evaluate(() => {
+        const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+        const money = /\([^()]*[£$€¥₹][^()]*\)/;
+        const out = [];
+        const cells = [...document.querySelectorAll(".settings-page input.number-cell, .settings-page .number-cell input")].filter(shown).filter(input => {
+            const column = input.closest("td")?.getAttribute("data-label") ?? "";
+            const label = input.id ? document.querySelector('label[for="' + CSS.escape(input.id) + '"]')?.textContent ?? "" : "";
+            return money.test(column) || money.test(label) || money.test(input.getAttribute("aria-label") ?? "") || money.test(input.closest(".settings-field")?.textContent ?? "");
+        });
+        const widths = cells.map(input => Math.round(input.getBoundingClientRect().width));
+        if (cells.length > 1 && Math.max(...widths) - Math.min(...widths) > 1) {
+            out.push({ rule: "every money cell of Settings is one size", detail: cells.map((input, at) => (input.getAttribute("aria-label") ?? "a cell").slice(0, 28) + " " + widths[at] + "px").join(", ") });
+        }
+        // (A table laid out as a table: on a phone its rows stack, each figure under its own label, and its head row stands hidden.)
+        for (const table of [...document.querySelectorAll(".settings-page .settings-fee-table")].filter(shown).filter(table => (table.querySelector("thead")?.getBoundingClientRect().height ?? 0) > 2)) {
+            const heads = [...table.querySelectorAll("thead th")].filter(shown).map(head => {
+                const range = document.createRange();
+                range.selectNodeContents(head);
+                return { name: (head.textContent ?? "").trim().slice(0, 20), rects: [...range.getClientRects()].filter(rect => rect.width > 0) };
+            });
+            for (let at = 1; at < heads.length; at++) {
+                const before = heads[at - 1];
+                const left = Math.min(...heads[at].rects.map(rect => rect.left));
+                if (before.rects.some(rect => rect.right > left - 0.5 && heads[at].rects.some(other => other.top < rect.bottom && other.bottom > rect.top))) {
+                    out.push({ rule: "every money cell of Settings is one size", detail: before.name + " runs into " + heads[at].name });
+                }
+            }
+        }
+        return out;
+    });
+    return found.map(finding => ({ page: "Settings", ...finding }));
+}
+
 /** Settings' number cells take their width steps (owner, 2026-12-08; Library 2, VAR019): measureCellWidths on the Settings page. */
 export async function settingsCells(page, ctx) {
     await page.goto(ctx.base + "/settings");

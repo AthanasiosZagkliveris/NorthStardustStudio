@@ -1208,10 +1208,9 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     .floating-card-body .business-founder-open .business-founder-grid {
 
-        /* (The second of each pair from the card's control column: the floated card grid, owner 2026-12-09, "Use the 158 | 80 | 160 grid in every floated
-           card"; AI 9 s4, "One grid in a floated card". It was two columns as wide as their contents, 24px apart.) */
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr) !important;
-        column-gap: var(--side-label-gap);
+        /* (Two columns as wide as their contents, 24px apart: restored 2026-12-10, the grid's 160px label column had squeezed the Frequency list to "Mont...".) */
+        grid-template-columns: repeat(2, minmax(0, max-content)) !important;
+        column-gap: calc(var(--space-cell) * 2);
         row-gap: var(--space-field);
 
     }
@@ -1264,9 +1263,17 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 @container cost-fields (max-width: 599.98px) {
 
-    .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > :not(:first-child):not(.number-cell) {
+    .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > :not(:first-child):not(.number-cell, .option-picker) {
 
         width: var(--founder-cell) !important;
+
+    }
+
+    /* (A list is as wide as its longest option at the screen's text size (its sizer; Interface 1, the shared dropdown):
+       at a monitor's 18px the 108px cell cut "Monthly" to "Mont..." (owner, 2026-12-10, Maya Chen's Frequency). walk row "picker-options-whole".) */
+    .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
+
+        width: max-content;
 
     }
 

@@ -540,22 +540,17 @@ table.business-relationship-table {
 
     margin-left: 12px;
 
-    margin-right: 12px;
+    margin-right: var(--x-reserve, 56px);
 
 }
 
-/* ONE RIGHT EDGE IN A STRATEGY CARD (owner, 2026-12-09, a Goal, its Objective and its Metric marked on a laptop where their fields ended short of their x): what
-   stands under a head -- a description, the dates, Responsible, the Initiatives -- ends where the head's name cell ends, on the x's right edge, 12px inside the
-   card (AI 9 s8, "Width and the content line": content stops at the name cell's right edge). A card nested in it (an Objective in a Goal, a Metric in an
-   Objective, a Goal in a Theme) ends there too, or, where it has a rail tag (two cards or more, AI 9 s10, "A strategy card's navigation"), 44px sooner, so the
-   tag stands beside it inside its parent. walk row "strategy-one-right-edge". */
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-goal-box > .strategy-box-body > .strategy-objective-box.strategy-objective-box:has(> .strategy-card-nav-lane),
-:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-objective-box > .strategy-box-body .strategy-metric-box:not(.strategy-initiatives-box):has(> .strategy-card-nav-lane),
-.strategy-theme-dialog > .strategy-goal-card.strategy-goal-card:has(> .strategy-goal-box > .strategy-card-nav-lane) {
+/* EVERYTHING IN A STRATEGY CARD ENDS BEFORE ITS x COLUMN (AI 9 s8, "Cells end before the x column"; owner, 2026-12-10 08:21 UTC+2, a Goal, Objective and
+   Metric marked: "Each cards content should not reach the x button! I asked you to cut the excessive parts, not to extent the rest!"): the name cell, a
+   description, the dates, Responsible, the Initiatives and a nested card all end 12px before the x (the "+"'s right edge). The name cell, which ran on under
+   the x, is cut there; nothing is widened. walk row "strategy-one-right-edge". */
+:is(.strategy-theme-dialog, .strategy-goal-card) .strategy-box-head > .strategy-numbered-name {
 
     margin-right: calc(var(--x-reserve, 56px) - 12px);
-
-    width: auto;
 
 }
 
@@ -575,18 +570,18 @@ table.business-relationship-table {
 
 }
 
-/* The Theme: its description ends on its x's right edge (above); its Goals leave room for their rail tag. */
-.strategy-theme-dialog > :not(.strategy-theme-fields, .strategy-goal-card),
+/* The Theme: its description, and the Goals, end 12px before the Theme's x too. */
+.strategy-theme-dialog > :not(.strategy-theme-fields),
 .strategy-theme-fields > :not(.strategy-box-head) {
 
-    margin-right: 0;
+    margin-right: calc(var(--x-reserve, 56px) - 12px);
 
 }
 
-/* A Metric's contents under its head end on its x's right edge. */
+/* A Metric's contents under its head end 12px before its x. */
 :is(.strategy-theme-dialog, .strategy-goal-card) .strategy-metric-box:not(.strategy-initiatives-box) > :not(.strategy-box-head) {
 
-    margin-right: 0;
+    margin-right: calc(var(--x-reserve, 56px) - 12px);
 
 }
 

@@ -54,9 +54,11 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
             const answers = segmentOf(segment.id);
             const offeringIds = engagedOfferingIds(segment);
             const hue = segmentHue(segment);
-            const dialog = (title: string, info: readonly string[] | undefined, body: ReactNode, extra?: ReactNode) => (
+            // (`head`: a view's choice on the title band, after the title -- the place a stage's Table or Tiles has; owner, 2026-12-10: "Place the channels and Journey
+            // Stages in the top coloured band like the Tiles and Table".)
+            const dialog = (title: string, info: readonly string[] | undefined, body: ReactNode, extra?: ReactNode, head?: ReactNode) => (
                 <div className="column-tile-content" style={{ "--strategy-theme-hue": hue } as CSSProperties}>
-                    <DialogHeading title={title} info={info ? [...info] : undefined} band />
+                    <DialogHeading title={title} info={info ? [...info] : undefined} band>{head}</DialogHeading>
                     {/* (Its choices under the heading, in a row: the Inventory's bar, its radios.) */}
                     {extra && <div className="capability-overview-bar">{extra}</div>}
                     {body}
@@ -211,12 +213,9 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     // (Each item a link to what it names, as the other Master Tiles' items: a stage opens its tile in the dialog; owner, 2026-11-14 11:15.)
                     links: BUSINESS_JOURNEY_STAGES.map(stage => ({ box: channelTileId(segment.id, "stage-" + stage.id) })),
                     content: () => dialog("Channels & Journey", [...SECTIONS.channels.instructions, "Faded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.", "Place the tiles by Channels, or by Journey Stages to see the subchannels used at each stage."], channelTiles(segment), (
-                        // (The choice of how the tiles are placed, then the isolation note while one stands.)
-                        <>
-                            {channelViewChoice(segment)}
-                            {isolated && isolated.segmentId === segment.id && <IsolationNote kind={isolated.kind === "action" ? "shared" : "linked"} names={isolationNames()} onClear={clearIsolation} />}
-                        </>
-                    ))
+                        // (The isolation note while one stands; the choice of how the tiles are placed stands on the title band.)
+                        isolated && isolated.segmentId === segment.id ? <IsolationNote kind={isolated.kind === "action" ? "shared" : "linked"} names={isolationNames()} onClear={clearIsolation} /> : null
+                    ), channelViewChoice(segment))
                 },
                 {
                     id: segment.id + ":relationships",
