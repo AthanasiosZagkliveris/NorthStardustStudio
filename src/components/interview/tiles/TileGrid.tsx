@@ -1,6 +1,6 @@
 import { CSSProperties, ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { isPhone, useVerticalAcross } from "../../../hooks/useVerticalLayout.ts";
+import { isPhone, useSidewaysTablet, useVerticalAcross } from "../../../hooks/useVerticalLayout.ts";
 
 import { TILE_GAP, pageTileSide, useTilesAcross } from "./CardTile.tsx";
 
@@ -29,7 +29,15 @@ export default function TileGrid({ label, className, columns, threeAcross = fals
     // (TWO A ROW IN EVERY DIALOG ON A PHONE (owner, 2026-11-28 19:19 UTC+2, phone round 6, point 3: "On mobiles, when dialogue cards include tiles, place 2 per row"): the
     // Strategic Period's Themes too, whose three across cut every title on a 390px phone; elsewhere they keep their three.)
     const phoneTwo = !bare && vertical === 2 && isPhone();
-    const verticalAcross = (!threeAcross || phoneTwo) && !bare && vertical > 0 ? vertical : 0;
+    // (TWO A ROW IN A DIALOG ON A TABLET HELD SIDEWAYS (owner, 2026-12-09 18:18 UTC+2: "in dialogue cards, there should be 2 columns (not 3)"): a dialog's grid only,
+    // as the stylesheet's (07-floating-cards-and-page-layout.css); a grid on a page, the Strategy cards' three across and the Inventory keep theirs.)
+    const sideways = useSidewaysTablet();
+    const [inDialog, setInDialog] = useState(false);
+    useLayoutEffect(() => {
+        setInDialog(!!grid.current && grid.current.closest(".section-tile-dialog") !== null);
+    }, []);
+    const tabletTwo = sideways && inDialog && !threeAcross && !bare && !fill ? 2 : 0;
+    const verticalAcross = tabletTwo || ((!threeAcross || phoneTwo) && !bare && vertical > 0 ? vertical : 0);
     // (A DIALOG ON A TOUCH SCREEN KEEPS THREE ACROSS, FILLING ITS WIDTH (owner, 2026-11-26 17:04 UTC+2, the touch proposal; "keep 3 tiles per row", 2026-11-25): where the
     // page's tiles are too small for their names (under 180px, a tablet in landscape), the dialog takes at least 640px (dialogFrame) and its three tiles share it,
     // so a finger reads every title.)
