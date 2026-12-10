@@ -1105,7 +1105,8 @@ export const viewportBreakpoints: readonly Boundary[] = [
     { axis: "width", wideFrom: 1700, queries: { "min-width: 1700px": 4 } },
     // (THE SCREEN GROUPS OF THE TEXT SIZES (owner, 2026-12-08: "use this table as design system"; AI 9 s4, "Text sizes by screen group"): a phone (600px or
     // under, or under 480px tall sideways), a tablet (touch, 601px or more, 480px tall or more), a laptop, and a monitor (a mouse, 1800px or more).)
-    { axis: "width", wideFrom: 1800, queries: { "min-width: 1800px": 1 } },
+    // (A tablet held sideways ends where a monitor starts: a dialog's tiles two a row up to 1799px, 07-floating-cards-and-page-layout.css; owner, 2026-12-09 18:18 UTC+2.)
+    { axis: "width", wideFrom: 1800, queries: { "min-width: 1800px": 1, "max-width: 1799px": 1 } },
 ];
 
 export const containerBreakpoints: readonly Boundary[] = [
