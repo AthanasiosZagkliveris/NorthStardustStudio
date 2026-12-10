@@ -4,7 +4,7 @@ Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/c
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**135 rows: 109 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 10 have neither yet.**
+**135 rows: 119 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
 
 ## Checked
 
@@ -96,6 +96,16 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Settings as one sheet (round 20) | `settings-band-48`, `settings-order` |  |
 | s4 | Settings' tables, one structure (round 21) | `settings-stages` |  |
 | s4 | Settings' row Resets (round 22) | `settings-no-table-reset`, `settings-row-reset-gap` |  |
+| s4 | 1. Page | `text-group-tokens`, `text-level-weight` |  |
+| s4 | 2. Section | `text-group-tokens`, `text-level-weight` |  |
+| s4 | 2. Section | `text-group-tokens`, `text-level-weight` |  |
+| s4 | 3. Item | `text-group-tokens`, `text-level-weight` |  |
+| s4 | 4. Body | `text-group-tokens`, `text-level-weight` |  |
+| s4 | 5. Small | `text-group-tokens`, `text-level-weight` |  |
+| s4 | Phone | `text-group-tokens` |  |
+| s4 | Tablet | `text-group-tokens` |  |
+| s4 | Laptop | `text-group-tokens` |  |
+| s4 | Monitor | `text-group-tokens` |  |
 | s6 | Text box (input, textarea) |  | rule table `hover-reacts`, `hover-one` (the text box) |
 | s6 | Text holder (an image's name and description, one box) |  | rule table `hover-reacts` (the text holder) |
 | s6 | Picker |  | rule table `hover-reacts` (the picker) |
@@ -145,13 +155,3 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 | AI 9 | Rule |
 |---|---|
-| s4 | 1. Page |
-| s4 | 2. Section |
-| s4 | 2. Section |
-| s4 | 3. Item |
-| s4 | 4. Body |
-| s4 | 5. Small |
-| s4 | Phone |
-| s4 | Tablet |
-| s4 | Laptop |
-| s4 | Monitor |
