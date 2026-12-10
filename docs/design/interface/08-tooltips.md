@@ -46,7 +46,7 @@ The app's own terms keep their capitals (Offering, Resource, Status, page names)
 | The Back button (`BackButton`) | yes (rule 4: the key; rule 2 while its word is hidden) | "Click to go back, or press Escape" |
 | The Undo of a removal (`UndoToast`) | yes (rule 4: the key) | "Click to undo, or press Ctrl+Z" |
 | A header tool (`header-tool`) | no, its word is on it | (an icon-only header, under 1100px, says its word) |
-| A labelled button (`AddButton` wide, the Export buttons, Refresh) | only by rule 4 | what it does that its word does not ("Reset every group to its default years") |
+| A labelled button (`AddButton` wide, the Export buttons, Refresh) | only by rule 4 | what it does that its word does not: the key it answers to ("Exit focus (Escape)") |
 | A text link (`TextLink`) | only by rule 3 or 4 | the whole text where it is cut |
 | A dropdown cell, a date cell, a text box, a number cell | no | (its value is on it; the "i" explains the field) |
 | A tick (`TickField`) | no | (its words are the label) |
@@ -63,13 +63,11 @@ The icons' tooltips (the "i", the ×, the +, the arrows, the funnel, the fold ar
 
 | Where | Written as | Said |
 |---|---|---|
-| Focus button (header) | Show the page alone | Click to show the page alone |
-| Focus button, while on | Exit focus (Escape) | Click to exit focus, or press Escape |
+| Exit focus (the button while Focus is on; Focus itself is a Menu row with no tooltip) | Exit focus (Escape) | Click to exit focus, or press Escape |
 | Search button | Search (Ctrl+K) | Click to search, or press Ctrl+K |
 | A card a channel made, in the channel's list | Open the card created by the channel <channel> | Click to open the card created by the channel <channel> |
 | A card taken off a channel | Take it off the channel, and its card off Offering's Capability | Click to take it off the channel, and its card off Offering's Capability |
 | Settings, a group's years | Reset <group> to <n> years | Click to reset <group> to <n> years |
-| Settings, every group | Reset every group to its default years | Click to reset every group to its default years |
 | A name that opens a card or a page | Open <name> | Click to open <name> |
 | A step of the carousel | Previous <what> (←) / Next <what> (→) | Click to go to the previous <what>, or press ← |
 | A page arrow | Previous page (←) / Next page (→) | Click to go to the previous page, or press ← |

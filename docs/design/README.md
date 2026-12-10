@@ -14,11 +14,11 @@ The split follows how public design systems keep their documents (GOV.UK, Carbon
 | **Text sizes**: the type table by screen group (phone, tablet, laptop, monitor) | AI 9, section 4, "Text sizes by screen group" | the layout check's text-size rows |
 | **Each part's sizes and variants**: width steps of the cells (VAR019), the square cell, dropdowns, buttons, their states | Library 2 (`library/02-assets-library.md`, written from `src/library`) | `npm run library:check` |
 | **Each shared part's numbers** (label arrow, plus box, rails, Back, card frame...) | AI 10 (`../ai/10-layout-assets.md`, written from `src/library`) | `npm run docs:assets:check` |
-| **Which component draws each kind of thing**, with its props | Interface 1 (`interface/01-shared-components.md`) | `npm run lint:controls`, `npm run lint:cards` |
+| **Which component draws each kind of thing**, with its props | Interface 1 (`interface/01-shared-components.md`) | `npm run lint:controls`, `npm run lint:cards`; `src/docs/interfaceInStep.test.ts` (every name it quotes is in the code) |
 | **Layout**: anatomy, page and screen sizes, alignment, lists and grids, tiles, dialogs, cards, dates, texts, declared exceptions | AI 9, sections 3 to 17 and 23 | the layout check (`npm run check:layout`) |
-| **Reactions** to the pointer and the keyboard | Interface 5 (`interface/05-reactions.md`); the rule in AI 9, section 6 | |
-| **Text links, pop-ups, tooltips, help texts, symbols, the tour** | Interface 6, 7, 8, 9 and 10, 11, 12 | Interface 6 and 9: `src/docs/interfaceDocs.test.ts` (the document is what its generator writes), and the nightly walk of the app (`interface-docs`, nightly.yml) |
-| **Text holders, free-text categories, frequency options** | Interface 2, 3, 4 | Interface 2 and 4: `src/docs/interfaceDocs.test.ts`; Interface 2 also the nightly walk of the app (`interface-docs`, nightly.yml) |
+| **Reactions** to the pointer and the keyboard | Interface 5 (`interface/05-reactions.md`); the rule in AI 9, section 6 | `src/docs/interfaceInStep.test.ts` (every name it quotes is in the code) |
+| **Text links, pop-ups, tooltips, help texts, symbols, the tour** | Interface 6, 7, 8, 9 and 10, 11, 12 | Interface 6 and 9: `src/docs/interfaceDocs.test.ts` (the document is what its generator writes), and the nightly walk of the app (`interface-docs`, nightly.yml); Interface 7, 8, 10, 11 and 12: `src/docs/interfaceInStep.test.ts` (names in the code; Interface 8's tooltips said as written, its Ctrl keys the code's) |
+| **Text holders, free-text categories, frequency options** | Interface 2, 3, 4 | Interface 2 and 4: `src/docs/interfaceDocs.test.ts`; Interface 2 also the nightly walk of the app (`interface-docs`, nightly.yml); Interface 3: `src/docs/interfaceInStep.test.ts` |
 | **How a screen is judged** (criteria and the report) | AI 2 (`../ai/02-review.md`) | |
 | **Which rule has a check** | AI 9, section 18, the rule table (`tools/scripts/layout-check/rules.mjs`) and Testing 2 (`../testing/02-layout-rule-coverage.md`, generated) | `npm run docs:coverage:check` |
 | **Open questions** on the layout | AI 9, section 20 | |
