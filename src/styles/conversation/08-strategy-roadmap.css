@@ -1076,13 +1076,11 @@
 
 }
 
-/* The Interview page's own title -- the largest heading in the
-   app, and the only bold title still set with no tracking. Same
-   5% every other title carries, so the page heading and the
-   column headings beneath it are set the same way. */
+/* The Interview page's own title: as typed, so no letter spacing (AI 9 s4, "Text sizes by screen group", "1. Page": letter spacing 0, the spacing going
+   by case since 2026-12-08; it replaces the 5% bold tracking set here before). Layout check "text-level-spacing-page". */
 .interview-header-title-row h1{
 
-    letter-spacing:0.05em;
+    letter-spacing:0;
 
 }
 
