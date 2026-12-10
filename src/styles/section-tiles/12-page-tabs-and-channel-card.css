@@ -1743,17 +1743,17 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 /* THE ARROWS IN A DIALOG'S TAB (owner, 2026-12-09: "as they are in the Theme card"; CarouselArrows.tsx): the previous at the tab's top, the next under its last
    bullet, each on the bullets' middle line, 12px from them, in the tab's edge colour (the colour the arrow on the tab always took). */
-.carousel-rail.carousel-rail-tab > .carousel-rail-arrow {
+:is(.carousel-rail.carousel-rail-tab, .bullet-rail-armed) > .carousel-rail-arrow {
     align-self: center;
     color: var(--tab-edge);
     --tab-ink: var(--tab-edge);
 }
 
-.carousel-rail.carousel-rail-tab > .carousel-rail-arrow[data-direction="previous"] {
+:is(.carousel-rail.carousel-rail-tab, .bullet-rail-armed) > .carousel-rail-arrow[data-direction="previous"] {
     margin-bottom: var(--gap-12);
 }
 
-.carousel-rail.carousel-rail-tab > .carousel-rail-arrow[data-direction="next"] {
+:is(.carousel-rail.carousel-rail-tab, .bullet-rail-armed) > .carousel-rail-arrow[data-direction="next"] {
     margin-top: var(--gap-12);
 }
 
