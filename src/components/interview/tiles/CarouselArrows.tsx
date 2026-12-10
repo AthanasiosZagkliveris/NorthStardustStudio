@@ -9,6 +9,7 @@ import { isPhone, railsInBand } from "../../../hooks/useVerticalLayout.ts";
 /** Where a layer's Back stands on its title's line: an upright phone and a phone held sideways (back-button.css, the same words). */
 export const LAYER_TOP_BACK_QUERY = "(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)";
 import { createPortal } from "react-dom";
+import { fitBackWord } from "../../controls/backWord";
 
 /** The carousel arrow's box: the page arrow's (24 x 44), 10% larger. */
 const CAROUSEL_ARROW_WIDTH = 24;
@@ -454,10 +455,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
         if (!back) {
             return;
         }
-        back.classList.remove("page-top-back-short");
-        if (back.getBoundingClientRect().left < 12) {
-            back.classList.add("page-top-back-short");
-        }
+        fitBackWord(back, "page-top-back-short", 12);
     });
 
     // (THE LAYER THE BACK STANDS IN, HELD AS STATE (owner, 2026-12-03 13:11 UTC+2, his phone's Resources: "Where is the arrow and the voloured band! Already I have

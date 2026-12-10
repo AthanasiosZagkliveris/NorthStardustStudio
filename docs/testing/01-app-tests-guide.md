@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,401 tests in 221 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,401 tests in 222 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -43,8 +43,8 @@ More than four tests in five check either the screens (1,003) or the business ru
 
 | Group | Tests | Files | Where | What it protects |
 | --- | --- | --- | --- | --- |
-| Screens | 999 | 96 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
-| Business rules | 905 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
+| Screens | 1,005 | 97 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
+| Business rules | 907 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
 | Saved data and examples | 158 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
 | Design system and docs | 128 | 22 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
@@ -134,7 +134,13 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve
 
-### src/components/controls/ (6 files, 28 tests)
+### src/components/controls/ (7 files, 34 tests)
+
+#### backWord.test.ts (2)
+
+- **fitBackWord** (2)
+  - shows the arrow alone where the word would cross the edge, and the word where it fits
+  - decides again only when what it depends on moves: drawn again in the same place, the Back is left alone
 
 #### CardTitleRow.test.tsx (2)
 
@@ -158,7 +164,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - shows what was typed while it has the focus, and the grouped figure once typing ends
   - takes the commas out of a figure typed with them
 
-#### RatingScale.test.tsx (7)
+#### RatingScale.test.tsx (9)
 
 - **RatingScale** (4)
   - draws five rounds, low to high, in one named radio group with their words
@@ -169,6 +175,9 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - says the end words once for all rows and gives each row its own group
   - selectable: a ticked row shows its rating, unticking hides and clears it, and the tick works from the keyboard
   - shows what a row carries under it
+- **Boxes written again only when they change (useQuietInput)** (2)
+  - leaves a tick box and the rounds untouched when the page draws again with the same values, and still calls the newest handler
+  - writes a box again when what it shows changes
 
 #### TitleTooltips.test.tsx (10)
 
@@ -1834,13 +1843,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - the plan's Market Analysis gives each segment's market size and outlook, or says it is not covered
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (50)
+#### BusinessForecast.test.ts (51)
 
 - **the forecast's accounting conventions** (2)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
   - a company's founders are paid a salary; a grant is never capital
-- **Quillfield: an unresolved funding gap** (9)
+- **Quillfield: an unresolved funding gap** (10)
   - the Current Situation is drafted from the Business System
+  - reads the Foundation once a draw: the same sessions give the one reading until the work in hand ends (Research 12, s4)
   - the Strategy System reads the financial plan's dates
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
@@ -2454,12 +2464,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - unticks it on a Customer Engagement channel, keeping what is keyed by Offering
   - leaves an answer that holds none of them as it is
 
-### src/framework/engine/answers/ (2 files, 30 tests)
+### src/framework/engine/answers/ (2 files, 31 tests)
 
-#### EffectiveAnswers.test.ts (26)
+#### EffectiveAnswers.test.ts (27)
 
 A "start" is an answer the app fills in from an earlier one; it follows its source until the founder sets the field.
 
+- **sameTask: one answer per draw** (1)
+  - answers the same objects with the first result until the work in hand ends, then works it out anew
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
 - **the Profile's starts follow the Segment until the field is set** (1)

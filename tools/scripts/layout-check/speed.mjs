@@ -32,7 +32,7 @@ const RESTYLE_BUDGET = 250;
 // (The page, and the tile tapped on it: the first, where none is named.)
 const PAGES = [["Business System", "Foundation & Engagement"], ["Identity System", "Identity System"], ["Strategy System", "Strategy System"], ["Business System", "Infrastructure & Capability", "Resources"]];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_EXECUTABLE ? { executablePath: process.env.PW_EXECUTABLE } : {});
 const context = await browser.newContext({ ...devices["Pixel 7"] });
 const page = await context.newPage();
 // (React's commits are counted through the hook its developer tools use; the browser's own slow events through Event Timing.)

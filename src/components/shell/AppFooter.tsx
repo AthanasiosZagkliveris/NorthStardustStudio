@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { railsInBand } from "../../hooks/useVerticalLayout.ts";
 import BackButton from "../controls/BackButton.tsx";
 import AddButton from "../controls/AddButton.tsx";
+import { fitBackWord } from "../controls/backWord";
 
 interface AppFooterProps {
 
@@ -154,10 +155,7 @@ export default function AppFooter({
         if (!back) {
             return;
         }
-        back.classList.remove("page-top-back-short");
-        if (back.getBoundingClientRect().left < 12) {
-            back.classList.add("page-top-back-short");
-        }
+        fitBackWord(back, "page-top-back-short", 12);
     });
 
     // (Its word where the room left of the page holds it, else its arrow alone, its name in the tooltip.)
@@ -166,10 +164,7 @@ export default function AppFooter({
         if (!titleRow || !back) {
             return;
         }
-        back.classList.remove("interview-header-back-short");
-        if (back.getBoundingClientRect().left < 4) {
-            back.classList.add("interview-header-back-short");
-        }
+        fitBackWord(back, "interview-header-back-short", 4);
     });
 
     return (
