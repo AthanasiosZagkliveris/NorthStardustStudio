@@ -1273,7 +1273,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
        at a monitor's 18px the 108px cell cut "Monthly" to "Mont..." (owner, 2026-12-10, Maya Chen's Frequency). walk row "picker-options-whole".) */
     .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
 
-        width: max-content !important;
+        width: max-content;
         min-width: var(--founder-cell);
 
     }
