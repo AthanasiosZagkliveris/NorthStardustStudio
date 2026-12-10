@@ -6,9 +6,10 @@ import { useLayoutEffect, useRef } from "react";
  * column, as a numeric table's label column is its widest label (FinancialParts), so every cell beside one of them starts at one x. It sets
  * `--card-own-label-col` on the card (`.business-foundation-card`); the card's stylesheet gives that width to those labels. It draws nothing.
  *
- * `labels`: the labels that share the column, a selector inside the card.
+ * `labels`: the labels that share the column, a selector inside the card. `variable`: the custom property it sets, `--card-own-label-col` unless named (a
+ * table's column heads, such as a Relationship Type's Journey Stage and Goals, each set their own column's width; AI 9 s11, "The Customer Relationship table").
  */
-export default function OneLabelColumn({ labels }: { labels: string }) {
+export default function OneLabelColumn({ labels, variable = "--card-own-label-col" }: { labels: string; variable?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
     useLayoutEffect(() => {
         const card = ref.current?.closest<HTMLElement>(".business-foundation-card");
@@ -27,8 +28,8 @@ export default function OneLabelColumn({ labels }: { labels: string }) {
                 widest = Math.max(widest, range.getBoundingClientRect().width);
             }
             const next = widest > 0 ? Math.ceil(widest) + "px" : "";
-            if (card.style.getPropertyValue("--card-own-label-col") !== next) {
-                card.style.setProperty("--card-own-label-col", next);
+            if (card.style.getPropertyValue(variable) !== next) {
+                card.style.setProperty(variable, next);
             }
         };
         measure();
@@ -38,8 +39,8 @@ export default function OneLabelColumn({ labels }: { labels: string }) {
         card.querySelectorAll(labels).forEach(label => watch?.observe(label));
         return () => {
             watch?.disconnect();
-            card.style.removeProperty("--card-own-label-col");
+            card.style.removeProperty(variable);
         };
-    }, [labels]);
+    }, [labels, variable]);
     return <span ref={ref} hidden />;
 }
