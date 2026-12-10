@@ -23,7 +23,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | S |  | probe: "control width is a size step" |
 | s4 | M |  | probe: "control width is a size step" |
 | s4 | L |  | probe: "control width is a size step" |
-| s4 | Column | `expense-cells-phone` | probe: "control width is a size step" |
+| s4 | Column | `expense-cells-phone`, `option-whole`, `option-whole-page` | probe: "control width is a size step" |
 | s4 | Master tile side |  | probe: "a chapter's master tiles are min((the box's width - the gap) / 2, --quad-max-side) a side"; rule table `master-square` |
 | s4 | Rail room at each end of the rule |  | probe: "a page rail is the dots-only or the named width" |
 | s4 | A frame's padding and edge |  | probe: "a chapter of master tiles hugs them (two sides, the gap, its padding)" |

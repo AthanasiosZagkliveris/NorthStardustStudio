@@ -1030,10 +1030,12 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
-/* A founder's Skills: the kind's drop-down is 14em wide on every row -- the longest kind ("Professional / Technical Expertise") is cut with an ellipsis on its one line. */
+/* A founder's Skills: the kind's drop-down is one width on every row, as wide as the longest kind ("Professional / Technical Expertise") so a chosen kind shows
+   whole (AI 9 s4, "Column", "A chosen option shows whole", owner 2026-12-10; it was 14em, the kind cut by an ellipsis): --founder-kind-width, which a one-owner
+   card's Capital column shares (11-legal-entity.css). */
 .founders-profile .numbered-list-line-end {
 
-    width: 14em;
+    width: var(--founder-kind-width);
     min-width: 0;
 
     margin-left: auto;
