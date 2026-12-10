@@ -3459,7 +3459,10 @@ function measureDialogTileBand() {
     }
     const out = [];
     const tiles = [...dialog.querySelectorAll(".section-tile:not([data-title-alone])")].filter(tile => tile.getClientRects().length && tile.querySelector(":scope > .section-tile-title :is(.section-tile-title-lines, .section-tile-title-named)"));
-    const bands = tiles.map(tile => ({ tile, band: tile.querySelector(":scope > .section-tile-title").getBoundingClientRect().height }));
+    // (The band as it is drawn -- TileFace's --tile-title-band, from the tile's top --, not the title's box: the drawn band followed the words, one row's shorter
+    // than two rows' while the boxes were one height (owner, 2026-12-10: "The coloured title bands ... Should have specific width to fit 2 rows").)
+    const drawn = tile => parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-band")) || tile.querySelector(":scope > .section-tile-title").getBoundingClientRect().height;
+    const bands = tiles.map(tile => ({ tile, band: drawn(tile) }));
     if (bands.length > 1 && Math.max(...bands.map(b => b.band)) - Math.min(...bands.map(b => b.band)) > 1) {
         out.push({ rule: "a dialog's tile title bands are one height, two rows", detail: bands.map(b => b.tile.textContent.trim().slice(0, 16) + " " + Math.round(b.band) + "px").join(", ") });
     }
@@ -3469,6 +3472,18 @@ function measureDialogTileBand() {
         const line = parseFloat(getComputedStyle(title).lineHeight) || parseFloat(getComputedStyle(title).fontSize) * 1.45;
         if (band + 1 < 2 * line) {
             out.push({ rule: "a dialog's tile title bands are one height, two rows", detail: (title.textContent ?? "").trim().slice(0, 24) + ": band " + Math.round(band) + "px, two rows " + Math.round(2 * line) + "px" });
+        }
+        // (Its words centred in the band: the gap over them and under them one, within 2px.)
+        const range = document.createRange();
+        range.selectNodeContents(words);
+        const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
+        if (rects.length) {
+            const top = tile.getBoundingClientRect().top;
+            const over = Math.min(...rects.map(rect => rect.top)) - top;
+            const under = band - (Math.max(...rects.map(rect => rect.bottom)) - top);
+            if (Math.abs(over - under) > 2) {
+                out.push({ rule: "a dialog's tile title stands centred in its band", detail: (title.textContent ?? "").trim().slice(0, 24) + ": " + Math.round(over) + "px over, " + Math.round(under) + "px under" });
+            }
         }
         const text = (words.textContent ?? "").trim();
         if (/\s/.test(text) && words.getBoundingClientRect().height < 1.5 * line && words.scrollWidth > words.clientWidth + 1) {
@@ -3593,8 +3608,22 @@ function measureDialogBackBeforeTitle() {
     const rule = "a dialog's Back is the arrow before its title";
     const out = [];
     const name = (head.textContent ?? "").trim().slice(0, 24);
-    if (!shown(head.querySelector(".dialog-title-back"))) {
+    const arrow = head.querySelector(".dialog-title-back");
+    if (!shown(arrow)) {
         out.push({ rule, where: name, detail: "no Back before the title" });
+    } else {
+        // (12px from the arrow to the title's first letter (AI 9, "The dialog header"; owner, 2026-12-10: "What is the space between the back arrow next to the
+        // card's titles and the titles?"): it stood at 20px, the arrow's 12px margin beside the head's 8px gap.)
+        const words = head.querySelector(".dialog-heading-title, .field-group-title, .strategy-numbered-name, .strategy-name-static");
+        if (words && shown(words)) {
+            const range = document.createRange();
+            range.selectNodeContents(words);
+            const first = [...range.getClientRects()].find(rect => rect.width > 0);
+            const gap = first ? first.left - arrow.getBoundingClientRect().right : 12;
+            if (Math.abs(gap - 12) > 1) {
+                out.push({ rule, where: name, detail: "the arrow stands " + Math.round(gap) + "px before the title, not 12px" });
+            }
+        }
     }
     const overlay = dialog.closest(".section-tile-overlay") ?? dialog.parentElement;
     const foot = [...(overlay?.querySelectorAll(".section-tile-back") ?? [])].filter(shown).filter(node => !node.closest('[data-part~="dialog-title"]'));
@@ -3705,7 +3734,68 @@ function measurePageRailUnderLayer() {
         .map(node => ({ rule: "the page's rail hides with the page under a layer", detail: (node.getAttribute("aria-label") ?? node.className.toString()).slice(0, 40) + " shows" }));
 }
 
-export { measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth, measurePageRailUnderLayer };
+/**
+ * EVERY NAME OF A DIALOG'S HEADER WHOLE (owner, 2026-12-10: "there should be enough space to display that word fully"; AI 9, "The dialog header"): a header too
+ * long for its row goes on to a second row between its parts; no name is cut, squeezed or slid, and no part runs out of the title band.
+ */
+function measureDialogHeaderNamesWhole() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const out = [];
+    for (const heading of [...document.querySelectorAll(".dialog-heading")].filter(shown)) {
+        const band = heading.closest('[data-part~="dialog-title"]') ?? heading.parentElement;
+        const edge = band.getBoundingClientRect();
+        for (const part of heading.querySelectorAll(".dialog-heading-title, .dialog-heading-sub")) {
+            const name = (part.textContent ?? "").trim();
+            if (!name) {
+                continue;
+            }
+            const box = part.getBoundingClientRect();
+            if (!shown(part) || box.width < 1) {
+                out.push({ rule: "every name of a dialog's header is whole", where: name, detail: "squeezed to nothing" });
+                continue;
+            }
+            if (part.scrollWidth > part.clientWidth + 1) {
+                out.push({ rule: "every name of a dialog's header is whole", where: name, detail: "cut by " + (part.scrollWidth - part.clientWidth) + "px" });
+            }
+            if (box.left < edge.left - 0.5 || box.right > edge.right + 0.5 || box.bottom > edge.bottom + 0.5) {
+                out.push({ rule: "every name of a dialog's header is whole", where: name, detail: "runs out of the title band" });
+            }
+        }
+    }
+    return out;
+}
+
+/**
+ * A DIALOG TILE'S TITLE SHOWS WHOLE (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; AI 9 s8, "Tile anatomy"): no word runs
+ * past its tile or is cut by an ellipsis -- a word too wide takes the small size, every title of the dialog with it, and breaks inside the square where it still
+ * does not fit.
+ */
+function measureDialogTileTitlesWhole() {
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
+    if (!dialog || dialog.hasAttribute("data-title-symbols")) {
+        return [];
+    }
+    const out = [];
+    for (const tile of [...dialog.querySelectorAll(".section-tile:not(.card-tile):not([data-title-alone])")].filter(node => node.getClientRects().length)) {
+        const words = tile.querySelector(":scope > .section-tile-title > :is(.section-tile-title-lines, .section-tile-title-named)");
+        if (!words) {
+            continue;
+        }
+        const name = (words.textContent ?? "").trim().slice(0, 24);
+        const box = tile.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(words);
+        const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
+        if (words.scrollWidth > words.clientWidth + 1 || rects.some(rect => rect.left < box.left - 0.5 || rect.right > box.right + 0.5)) {
+            out.push({ rule: "a dialog tile's title shows whole", where: name, detail: "a word runs past its tile" });
+        } else if (words.scrollHeight > words.clientHeight + 2) {
+            out.push({ rule: "a dialog tile's title shows whole", where: name, detail: "cut after its second row" });
+        }
+    }
+    return out;
+}
+
+export { measureDialogTilesTwoSideways, measureTextContrast, measureOneInkPerLabel, measureSingleLineHeight, measureDialogTileBand, measureBrandHolderGaps, measureColumnDividerOneWeight, measureSidewaysTilesWhole, measurePlanTotalUnderPercent, measureAutomaticOnCellText, measurePageTitleOnChapterEdge, measureResourcesTileSymbols, measurePercentClearOfSign, measureFirstFieldUnderBand, measureResponsibleOneRow, measureFoldArrowOnLine, measureBoxSubtitle, measureTileTitleBand, measureRailOneGeometry, measureNumberOnNameLine, measurePressAreaOwn, measureRangeCellsAligned, measureTextSizes, measureHeaderNote, measureDialogTileTitles, measureTitleAlone, measureStrategyNest, measureBandRun, measureDividers, measurePhoneRail, measureLayerSideScroll, measureRowXColumn, measureTileListClear, measureTilePlusClear, measureExpenseXInside, measureStageListAligned, measureCardCellsOneEdge, measureTileOwner, measureTickBoxOwner, measureCellOwner, measureLabelOwner, measureLineOwner, measureFieldBandOwner, measurePartTints, measureTitleBandOwner, measureCompletedRow, measureScrollMarker, readPhoneTitleRow, measureStackedRows, measureCompletedBand, measureRoadmapLines, measureFiguresAndDates, measureOpener, measureRailAcross, measureResourceSymbols, measurePartPlaces, measureHeaderTitle, measureDialogSymbols, measurePageTags, measurePressArea, measureOneTileRule, measurePhoneRails, measurePhoneBackAndTitle, measurePhoneScreen, measurePhonePageLook, measureSectionBands, measureFoldArrows, measureLayer, measureTileLists, measureEnd, measureNameRows, measureDoubleLines, measureFloatTop, measureTints, measureLines, measureInfoEnabled, measureTitleArrows, measureNoteType, measureSideways, measurePhoneLayer, readPhonePage, measureCellWidths, measureDialogHeadAndRail, measureStrategyHeads, measurePaymentPlanColumns, measureOtherListJoined, measureFounderFigures, measureExpenseCells, measurePickerChevrons, measureCardFoot, measureCardCellHeight, measureLabelOverTextBox, measureLineThroughText, measureCardFigures, measureTitleBandApart, measureColumnEnds, measureColumnDividerFoot, measureRailArrowsUnderDots, measureStrategyRightEdge, measureFloatedCardGrid, measureTextUnderChoicesLine, measurePageRailLikeCarousel, measurePickerWhole, measureDialogBackBeforeTitle, measureFloatedRowsOneLine, measurePlanTypeAsDropdowns, measureDeliveryCellsOneWidth, measurePageRailUnderLayer, measureDialogHeaderNamesWhole, measureDialogTileTitlesWhole };
 /**
  * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on

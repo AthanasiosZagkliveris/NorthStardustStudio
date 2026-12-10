@@ -383,7 +383,13 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 // (The band covers the title's words alone: a symbol under them stands on the tile's body -- owner, 2026-11-30 16:48 UTC+2, round 14, "The bands should cover only the titles".)
                 const words = node.querySelector<HTMLElement>(":scope > .section-tile-title-named");
                 const wordsBox = words && words.getClientRects().length > 0 ? words.getBoundingClientRect() : null;
-                const foot = wordsBox ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
+                // (A DIALOG'S TILE WITH NO SYMBOL UNDER ITS WORDS: the band is the title's own box, two rows high in every tile of the dialog, the words centred in it
+                // -- one band height, equal gaps over and under (owner, 2026-12-10: "Should have specific width to fit 2 rows, plus the top and down margins"); it
+                // followed the words, a title of one row drawing a shorter band than one of two.)
+                const mark = node.querySelector<HTMLElement>(":scope > .section-tile-title-symbol");
+                const markShown = !!mark && mark.getBoundingClientRect().height > 0;
+                const twoRows = !!words && !markShown && !!tile.closest(".section-tile-dialog:not([data-title-symbols])");
+                const foot = wordsBox && !twoRows ? wordsBox.bottom + (parseFloat(getComputedStyle(node).paddingBottom) || 0) : node.getBoundingClientRect().bottom;
                 // (Measured where the title stands of itself: the shift a row gives it (alignTitleRows) is taken off.)
                 const shift = (parseFloat(tile.style.getPropertyValue("--tile-title-shift")) || 0) + (parseFloat(tile.style.getPropertyValue("--tile-title-push")) || 0);
                 const own = Math.round((foot - tileBox.top) / (scale || 1) - shift);
@@ -481,8 +487,9 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 node.style.width = "";
                 node.style.overflowWrap = "normal";
                 node.style.wordBreak = "normal";
-                // (A Master Tile's words stand in their clamped span (.section-tile-title-lines, round 3), which hides what runs past it: the span is measured too.)
-                const lines = node.querySelector<HTMLElement>(":scope > .section-tile-title-lines");
+                // (A Master Tile's words stand in their clamped span (.section-tile-title-lines, round 3), a dialog tile's beside its symbol in theirs
+                // (.section-tile-title-named), which hide what runs past them: the span is measured too.)
+                const lines = node.querySelector<HTMLElement>(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
                 const over = node.scrollWidth > node.clientWidth + 1 || (!!lines && lines.scrollWidth > lines.clientWidth + 1);
                 node.style.overflowWrap = "";
                 node.style.wordBreak = "";
@@ -509,13 +516,19 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             // title needs the small size, every master tile's title of the page takes it; the others are told to measure again.)
             const quad = !!node.closest(".section-tiles-quad");
             const card = quad ? tile.closest<HTMLElement>(".conversation-card") : null;
+            // (A DIALOG'S TILES THE SAME WAY (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"): a word wider than its tile --
+            // "INFRASTRUCTURE" in a Resources tile 146 to 186px wide -- takes the small size, and every tile title of the dialog with it (one size in a dialog, walk
+            // row "dialog-tile-titles-one-size"). A card tile -- a floating card's own tile, its title as typed -- keeps its rule (section 9, "Tile title").)
+            const dialogNode = !quad && !tile.classList.contains("card-tile") ? tile.closest<HTMLElement>(".section-tile-dialog") : null;
             // (Its own need changed: the page's other titles measure again, so a need that has gone -- measured while the tiles were still taking their size -- never
             // keeps the page small.)
-            if (quad && tile.hasAttribute("data-title-needs-small") !== needs) {
+            if ((quad || dialogNode) && tile.hasAttribute("data-title-needs-small") !== needs) {
                 tile.toggleAttribute("data-title-needs-small", needs);
                 announceTitlesUnified();
             }
-            const small = quad && (card ? card.querySelector(".section-tiles-quad .section-tile[data-title-needs-small]") !== null : needs);
+            const small = quad
+                ? (card ? card.querySelector(".section-tiles-quad .section-tile[data-title-needs-small]") !== null : needs)
+                : !!dialogNode && dialogNode.querySelector(".section-tile:not(.card-tile)[data-title-needs-small]") !== null;
             if (small && (fresh || !tile.hasAttribute("data-title-small"))) {
                 tile.setAttribute("data-title-small", "");
                 slotNode?.setAttribute("data-title-small", "");
@@ -524,6 +537,14 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 tile.removeAttribute("data-title-small");
                 slotNode?.removeAttribute("data-title-small");
                 fitWidth();
+            }
+            // (A dialog tile's word still wider than its tile at the small size breaks inside the square, at the end of its row (AI 9 s8, "Tile anatomy"), so the title
+            // keeps its two rows whole: "DIGITAL INFRA / STRUCTURE" in a 146px tile at 1366 x 768, never "INFRASTRUCT..." under an ellipsis.)
+            if (dialogNode) {
+                const breaks = small && wordTooWide();
+                if (tile.hasAttribute("data-title-breaks") !== breaks) {
+                    tile.toggleAttribute("data-title-breaks", breaks);
+                }
             }
             // (The key read after the size is settled: the next measure on the same inputs finds it.)
             measured = { key: [tile.clientWidth, tile.clientHeight > 0, node.className, tile.className, tile.closest(".section-tile-dialog")?.className ?? "", cardNode?.hasAttribute("data-titles-small") ?? "", node.innerHTML].join("|"), needs };
@@ -663,7 +684,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
             readOver: () => {
                 if (first) {
                     // (And its clamped span of words, which hides what runs past it: wordTooWide.)
-                    const lines = node.querySelector<HTMLElement>(":scope > .section-tile-title-lines");
+                    const lines = node.querySelector<HTMLElement>(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
                     first.over = node.scrollWidth > node.clientWidth + 1 || (!!lines && lines.scrollWidth > lines.clientWidth + 1);
                 }
             },
