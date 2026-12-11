@@ -156,7 +156,7 @@ The library system (1), the assets library with the component defaults (2), the 
 |---|---|---|---|
 | [design/library/01-library-system.md](design/library/01-library-system.md) | specification | The library system: the tables, the library, the inventory and the two logs, with the procedure to change an asset and the steps built. | 2026-11-28 |
 | [design/library/02-assets-library.md](design/library/02-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-12-11 |
-| [design/library/03-components-list.md](design/library/03-components-list.md) | generated | The components, and which fields and cards use each. | 2026-12-08 |
+| [design/library/03-components-list.md](design/library/03-components-list.md) | generated | The components, and which fields and cards use each. | 2026-12-11 |
 | [design/library/04-fields-list.md](design/library/04-fields-list.md) | generated | The fields, the add buttons and the field names. | 2026-12-08 |
 | [design/library/05-library-vs-app.md](design/library/05-library-vs-app.md) | generated | The library measured against the running app. | 2026-11-21 |
 | [design/library/06-library-log.md](design/library/06-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-11 |
