@@ -5047,3 +5047,34 @@ export function measurePageTitleNoPeriod() {
     }
     return out;
 }
+
+/**
+ * A FREE-TEXT BOX STARTS AT TWO LINES AND GROWS WITH ITS WORDS (owner, 2026-12-11: "The default space of the free text inputs?", "Check the document, how many
+ * free text input are there."; AI 9 s4 "Text boxes", Library 2 TXT.ARE.001.001): a box is as tall as its words, two lines at the least -- an image's
+ * description five (Brand Inventory) --, never taller. A one-line box (a name, a list's line) is its own kind and is not read here.
+ */
+export function measureFreeTextHeight() {
+    const rule = "a free-text box starts at two lines and grows with its words";
+    const out = [];
+    for (const box of document.querySelectorAll("textarea")) {
+        if (!box.getClientRects().length || box.rows === 1 || box.closest(".notepad, .numbered-list, [data-part~='name']")) continue;
+        const style = getComputedStyle(box);
+        if (style.visibility === "hidden" || style.display === "none") continue;
+        const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5;
+        const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        const edge = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+        const least = box.matches(".brand-image-note") ? 5 : 2;
+        // (Its words' own height: the box at no floor, read and given back.)
+        const saved = [box.style.height, box.style.minHeight, box.rows];
+        box.style.minHeight = "0px"; box.rows = 1; box.style.height = "0px";
+        const words = box.scrollHeight;
+        box.style.height = saved[0]; box.style.minHeight = saved[1]; box.rows = saved[2];
+        const want = Math.max(words, least * line + pad) + (style.boxSizing === "border-box" ? edge : 0);
+        const drawn = style.boxSizing === "border-box" ? box.offsetHeight : box.clientHeight;
+        if (drawn > want + 3) {
+            const label = box.getAttribute("aria-label") ?? box.className.toString().slice(0, 40);
+            out.push({ rule, detail: label.slice(0, 50) + ": " + Math.round(drawn) + "px, its words and " + least + " lines " + Math.round(want) + "px" });
+        }
+    }
+    return out;
+}

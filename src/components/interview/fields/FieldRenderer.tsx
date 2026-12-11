@@ -249,7 +249,7 @@ export default function FieldRenderer({
 
                     value={String(value ?? "")}
 
-                    rows={8}
+                    rows={2}
 
                     placeholder={field.placeholder}
 

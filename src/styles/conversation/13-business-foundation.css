@@ -683,31 +683,8 @@
 
 .business-foundation .business-foundation-proposition-input{
 
-    /* Sized so its BOTTOM lands on the bottom of Demographics and
-       Purchasing Power & Behavior across the card, and so the
-       Emotional and Social lists beneath it start on the same
-       line as Geographics and Market Size.
-
-       It is the height of everything the Description column puts
-       above that line, since both columns start at the same point
-       (this panel's title row is the head's height, and the head
-       and the Description are one row apart):
-
-         28px  the Description's own title line
-         28px  the parameter's label line
-          6px  label to box
-         72px  a two-row note box (2 x 27 line, 16 padding, 2 border)
-
-       A height rather than a min-height: it opens at this height
-       whatever is typed, so the two columns start level, and grows
-       only when its answer needs more room (StrategyTextArea).
-
-       The min-height is cleared first: these fields otherwise take
-       the 180px the app gives its long-form Notes fields, which is
-       what this box had silently been sitting at. */
-    min-height:0;
-
-    height:calc(28px + 28px + 6px + 72px);
+    /* (Two lines first, then its words, as every free-text box (AI 9 s4, "Text boxes"; owner, 2026-12-11: "The default space of the free text
+       inputs?"): its fixed 134px, once set to end level with a Description column beside it, stood it a third taller than its words.) */
 
     /* A THICK INNER STROKE. This is the one answer on the page
        that every other one has to serve, so its box is drawn

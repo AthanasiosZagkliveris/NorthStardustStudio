@@ -6,6 +6,7 @@ Every change to an asset of the library: added, edited, placed (and where), move
 
 | Id | Date | Asset | Change | What | Where | Note |
 |---|---|---|---|---|---|---|
+| L0696 | 2026-12-11 | TXT.001 | edited | text box: variants |  |  |
 | L0695 | 2026-12-08 | TXS.001 | edited | text: summary |  | Text sizes by screen group (owner, 2026-12-08: "use this table as design system"): fixed steps per phone, tablet, laptop, monitor |
 | L0694 | 2026-12-08 | FLD.106 | edited | page tag: variants |  | Phone rail round (PR 305): page tag and frame variants, card bands |
 | L0693 | 2026-12-08 | FRM.001 | edited | frame: variants |  | Phone rail round (PR 305): page tag and frame variants, card bands |
