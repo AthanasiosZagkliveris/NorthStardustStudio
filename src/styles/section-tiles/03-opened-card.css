@@ -138,8 +138,9 @@
 /* (The label, or the label and its "i" -- the Team's, 2026-11-16 20:22.) */
 .card-box-open .business-capability-performer-field > :is(.business-foundation-label, .business-foundation-label-info) {
 
-    /* (The label's line is centred on the first picker's: it comes down by what the picker has over a line.) */
-    margin-top: calc((var(--control-square) - 1lh) / 2);
+    /* (The label's line is centred on the first picker's: it comes down by what the picker has over a line -- the label's own line (--label-line): the
+       holder's line (1.5, 12-page-tabs-and-channel-card.css) is shorter, so 1lh measured 4px short and the words stood 2px under the picker's middle; nightly check, 2026-12-11.) */
+    margin-top: calc((var(--control-square) - var(--label-line)) / 2);
 
 }
 

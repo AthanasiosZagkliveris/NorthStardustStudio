@@ -1205,6 +1205,17 @@
 
     position: relative;
 
+    /* (The line is drawn by the run alone, top to end, in the border's own colour: one box, one weight at any screen scale (owner, 2026-12-11). The column's
+       own border is drawn clear by cardEndGround.ts, on the element.) */
+
+}
+
+/* (A dialog whose columns end above its foot holds all its content: its body does not clip, so the columns' line reaches the card's end instead of stopping
+   at the body's foot, 6px short, where a painted stub of another weight used to carry it on (owner, 2026-12-11). Check column-divider-full-length.) */
+.section-tile-dialog-body:has(.legal-entity-field[data-divider-run]) {
+
+    overflow: visible;
+
 }
 
 .legal-entity-field[data-divider-run]::after {
@@ -1212,13 +1223,13 @@
     content: "";
 
     position: absolute;
-    top: 100%;
+    top: 0;
     left: calc(-1 * var(--divider-width, 1px));
 
-    height: var(--divider-run);
+    height: calc(100% + var(--divider-run));
 
     border-left: var(--divider-width, 1px) solid;
-    border-left-color: inherit;
+    border-left-color: var(--divider-run-colour);
 
     pointer-events: none;
 
