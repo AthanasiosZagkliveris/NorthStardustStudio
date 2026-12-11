@@ -1594,12 +1594,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 }
 
-/* THE TYPEFACES OF THE TYPOGRAPHY TILE are a list under the title: each name in its own typeface at a list's reading size (the body's, 18px), not a picture's; the note under them stays small. */
+/* THE TYPEFACES OF THE TYPOGRAPHY TILE are a list under the title: each name in its own typeface, the note under them small. (Their size is the type table's
+   level 2, a dialog title's, --font-h3: owner, 2026-12-11, "These texts should have larger text size" and "the new one should be from the list!" -- the body's
+   was the list's reading size; a step larger, the item's, is the body's own on a monitor. AI 9 s4, "Text sizes by screen group".) */
 .brand-specimens {
 
     gap: var(--gap-8);
 
-    font-size: var(--font-body);
+    font-size: var(--font-h3);
     font-weight: 600;
 
 }
