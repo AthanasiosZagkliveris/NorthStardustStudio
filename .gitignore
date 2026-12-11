@@ -42,9 +42,9 @@ Desktop.ini
 # Working drafts and screenshots (not part of the app): screenshots in the repo root, and the HTML / PDF / CSV drafts of the planning documents
 /*.png
 /docs/*.pdf
-/docs/ai/*.html
-/docs/ai/*.pdf
-/docs/ai/*.csv
+/docs/11-ai/*.html
+/docs/11-ai/*.pdf
+/docs/11-ai/*.csv
 /.playwright-mcp/
 
 # Downloadable versions of the library documents (npm run library:downloads)
