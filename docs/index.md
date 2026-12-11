@@ -60,6 +60,7 @@ Status: **index**, written 2026-12-11, written by `npm run docs:index` (the subj
 - **Folders of the repository**: [ai/folder-plan](ai/05-folder-plan.md)
 - **Free texts**: [Interface 3](design/interface/03-free-text-categories.md); [Interface 2 (text holders)](design/interface/02-text-holders.md)
 - **Frequency options**: [Interface 4](design/interface/04-frequency-options.md)
+- **Funding, how it is received (schedules, Periodic as instalments)**: [Research 24](design/research/24-receiving-funding.md); [specifications, Business System](specifications/03-business-system/06-costs-funding-and-position.md)
 - **Future features**: [Questions 4](design/questions/04-specs-and-limitations.md)
 - **Future features (after Version 1)**: [Guide 3](guide/03-future-features.md)
 ## G
