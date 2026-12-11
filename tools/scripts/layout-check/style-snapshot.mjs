@@ -97,6 +97,19 @@ const newPage = async () => {
 const take = (page, rootSelector) => page.evaluate(async ([selector, props]) => {
     // (The fonts first: a box measured while a font still loads is a pixel or two short, and two runs would differ by the page's timing.)
     await document.fonts.ready;
+    // (Then the phone scroll markers: usePhonePage places each one a frame after the page changes, so on a busy CI machine a snapshot taken
+    // just after a dialog opened caught a marker mid-way -- Strategic Period, phone sideways, 228px then 162px -- and flagged a change on PRs
+    // that drew nothing. Wait until two reads a few frames apart agree, at most about a second; no marker = no wait.)
+    const markers = () => [...document.querySelectorAll(".phone-scroll-marker, .phone-scroll-marker-thumb")]
+        .map(m => { const r = m.getBoundingClientRect(); const s = getComputedStyle(m); return [r.top, r.left, r.width, r.height, s.transform, s.opacity, s.display].join(","); })
+        .join(";");
+    const frames = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 60))));
+    for (let tries = 0, before = markers(); before && tries < 12; tries++) {
+        await frames();
+        const after = markers();
+        if (after === before) break;
+        before = after;
+    }
     const root = document.querySelector(selector) ?? document.body;
     const name = element => {
         const parts = [];
