@@ -190,7 +190,9 @@
 }
 
 /* (Each part is its slash, its name and, in the last, the "i"; the parts step aside, so every slash, name and "i" is one piece of the row. The names before the
-   one shown now give way a thousand times sooner than it: it shortens only once they are down to their first letter.) */
+   one shown now give way a million times sooner than it: it shortens only once they are down to their first letter. (A thousand was not enough: flex shares the
+   shortfall by weight times width, so the name shown now still lost a fraction of a pixel and showed its "..." -- "PRE-OPERATION..." in the Activities dialog
+   at 1366 x 768, found by the probe's "an i one gap after its words", 2026-12-11.)) */
 .dialog-heading-part {
 
     display: contents;
@@ -199,7 +201,7 @@
 
 .dialog-heading-line > .dialog-heading-part > :is(.dialog-heading-title, .dialog-heading-sub) {
 
-    flex: 0 1000 auto;
+    flex: 0 1000000 auto;
 
     /* (An earlier name keeps its first letter and its "...", so it can still be seen and pressed.) */
     min-width: 1.5em;
