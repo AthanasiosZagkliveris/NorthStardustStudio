@@ -649,7 +649,7 @@ Components that belong together align as one, wherever they stand: side by side 
 currency and its frequency; a date cell and its calendar).
 
 1. **One centre line.** Their centres are on the same horizontal line, whatever their heights (the Responsible row: the tick, its words, the "i" and the dropdown cell share one middle, within 1px): a cell is 44px, a box button
-   32px, a link symbol 24px, a tick 24px, an "i" 24px; each is centred on the row's centre line, and a text on its first line.
+   32px, a link symbol 24px, a tick 24px, an "i" 24px; each is centred on the row's centre line, and a text on its first line. A tick row with an "i" beside its label (Founders invest capital) takes the row's 24px line for its label and words too, not the 18px of a tick box row, so all three share that middle (nightly, 2026-12-11; `.legal-entity-switch-row`).
 2. **Same height, same top.** Components of the same height in a row (the cells: 44px) share one top edge and one bottom edge.
 3. **One gap.** The gap between connected components is the in-row gap (12px); an "i" and a label gap are 6px (see above).
 4. **Column lines.** A connected component starts and ends on the card's column lines: the control column starts at one x in
