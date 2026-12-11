@@ -235,11 +235,13 @@ export function paintCardEnd(card: HTMLElement): void {
             field.removeAttribute("data-divider-run");
             field.style.removeProperty("--divider-run");
             field.style.removeProperty("--divider-run-colour");
+            field.style.removeProperty("border-left-color");
         }
     }
     for (const divider of dividers) {
         if (!divider.hasAttribute("data-divider-run")) {
             divider.style.setProperty("--divider-run-colour", getComputedStyle(divider).borderLeftColor);
+            divider.style.setProperty("border-left-color", "transparent");
         }
         const run = Math.max(0, Math.round((box.bottom - card.clientTop - divider.getBoundingClientRect().bottom) * 100) / 100) + "px";
         if (divider.style.getPropertyValue("--divider-run") !== run) {

@@ -1205,8 +1205,8 @@
 
     position: relative;
 
-    /* (The line is drawn by the run alone, top to end, in the border's own colour: one box, one weight at any screen scale (owner, 2026-12-11).) */
-    border-left-color: transparent !important;
+    /* (The line is drawn by the run alone, top to end, in the border's own colour: one box, one weight at any screen scale (owner, 2026-12-11). The column's
+       own border is drawn clear by cardEndGround.ts, on the element.) */
 
 }
 
