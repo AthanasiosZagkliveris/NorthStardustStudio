@@ -1,4 +1,5 @@
 import DayButton from "../../controls/DayButton.tsx";
+import { QuietInput } from "../../controls/useQuietInput.tsx";
 import { useEffect, useRef, useState } from "react";
 
 import { DatePopupHead, useDatePopup } from "./DatePopup.tsx";
@@ -249,7 +250,8 @@ export default function DateCellInput({
 
             <div className="date-cell-field" ref={cellRef}>
 
-                <input
+                {/* (Written into the page again only when it changes: QuietInput.) */}
+                <QuietInput
 
                     type="text"
 

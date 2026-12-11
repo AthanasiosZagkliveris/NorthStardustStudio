@@ -1,7 +1,8 @@
-import { FocusEvent, KeyboardEvent, startTransition, useCallback, useLayoutEffect, useRef, useState } from "react";
+import { FocusEvent, KeyboardEvent, useCallback, useLayoutEffect, useRef } from "react";
 
 import { useAutoGrow } from "../../hooks/useAutoGrow.ts";
 import { useListAutoFormat } from "../../hooks/useListAutoFormat.ts";
+import { useLettersFirst } from "./useLettersFirst";
 
 /**
  * THE TEXT FIELD: every free-text cell (a note, a description, a table cell, an answer) is this one component -- a text area that grows with its words (never scrolls inside itself) and carries the app's list writing ("- " or "1. " at the start of a line becomes a bullet or a number; Enter continues the list). What a place adds is only its class (width, font) and its wording; `grow={false}` keeps a fixed height; `maxLines` caps the growth; `list={false}` is for a name or a one-line purpose, where lists do not apply.
@@ -27,29 +28,9 @@ export default function TextField({ value, onChange, className, ariaLabel, place
     elementRef?: (element: HTMLTextAreaElement | null) => void;
 }) {
     const element = useRef<HTMLTextAreaElement | null>(null);
-    /* THE LETTERS SHOW AT ONCE, THE PAGE FOLLOWS (the speed round of 2026-12-11; Research 12, s4; owner: "Is there space to optimise it more, and make it faster?"):
-       the box shows what was typed straight away, and the change reaches the page -- every card, title and list that repeats the words -- as a transition
-       (React's startTransition): drawn as soon as the next key leaves time, never holding a key back. Each change is still handed on at once, in order, so
-       saving, undo and the words everywhere are as before. A value the page sends back that this box did not send (undo, a reset, another place) is shown. */
-    const [shown, setShown] = useState(value);
-    const sent = useRef<string[]>([]);
-    const [given, setGiven] = useState(value);
-    if (given !== value) {
-        setGiven(value);
-        if (!sent.current.includes(value) && shown !== value) {
-            setShown(value);
-        }
-    }
-    // (Once the page has drawn a value, what this box sent up to it is done with; a value it never sent clears the list.)
-    useLayoutEffect(() => {
-        const at = sent.current.indexOf(value);
-        sent.current = at >= 0 ? sent.current.slice(at + 1) : [];
-    }, [value]);
-    const change = useCallback((next: string) => {
-        setShown(next);
-        sent.current.push(next);
-        startTransition(() => onChange(next));
-    }, [onChange]);
+    // (The letters show at once, the page follows: useLettersFirst.)
+    const { shown, send } = useLettersFirst(value);
+    const change = useCallback((next: string) => send(next, () => onChange(next)), [send, onChange]);
     /* THE BOX'S WORDS ARE WRITTEN ONLY WHEN THEY DIFFER (Research 12, s4): React writes a controlled text area's default text again after every key, which
        replaces the box's inner text, and the browser then restyles the whole page (the app's `:has()` rules look inside boxes). So the box is handed its
        words here, only when they are not already in it (a reset, an undo, a list's bullet); typed letters are in it already. Written before the list
