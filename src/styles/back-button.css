@@ -258,9 +258,10 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
     }
 
     /* (THE LAYER'S OWN NAME ALONE BESIDE THE ARROW (owner, 2026-11-28, phone round 8, point 8: "Founders & Ownership ...AYA CHEN"; keep "1. Maya Chen" below): the
-       trail after the slash -- the founder, the category a dialog stands in -- is not written on a phone; the view under the title names it.) */
+       path -- the dialogs a dialog was opened from, the founder, the category a dialog stands in -- is not written on a phone; the view under the title names it.) */
 
-        [data-top-back] .dialog-heading-trail {
+        [data-top-back] .dialog-heading-part:not(.dialog-heading-part-title),
+        [data-top-back] .dialog-heading-part-title > .dialog-heading-slash {
 
         display: none;
 

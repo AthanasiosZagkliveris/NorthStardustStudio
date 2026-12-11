@@ -54,6 +54,8 @@ jobs:
         run: npm run lint:cards
       - name: Cell-width lint
         run: npm run lint:cells
+      - name: Dialog-header lint
+        run: npm run lint:dialogs
       - name: Rule rows own a document and a part
         run: npm run lint:rows
       - name: Boundaries

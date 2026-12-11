@@ -1462,3 +1462,110 @@ export async function titleMenuCard(page, ctx) {
     });
     return found.map(detail => ({ page: where, rule: TITLE_MENU_CARD, detail }));
 }
+
+/**
+ * THE PATH OF EVERY DIALOG OPENED IN A DIALOG (owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card ... Hovering on another, would
+ * make that one fully visible"; AI 9 s8, "The dialog header"): in the dialog the walk opened, each tile that opens a view or a dialog of its own (not a card) is
+ * opened in turn: what opens shows the path to it ("SALES FORECAST / HOMEWARE COLLECTION"), no Back stands anywhere (only the first level has one), each earlier
+ * part of the path shows whole under the pointer, and its first part goes back to the dialog as the walk opened it.
+ */
+export const PATH_BACK = "only a dialog's first level has a Back";
+export const PATH_NESTED = "a dialog opened in a dialog shows the path to it";
+export const PATH_HOVER = "an earlier part of a dialog's path shows whole under the pointer";
+
+export async function dialogPaths(page, ctx) {
+    const out = [];
+    const state = () => page.evaluate(() => {
+        const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+        const overlays = [...document.querySelectorAll(".section-tile-overlay")];
+        const top = overlays[overlays.length - 1];
+        const floating = !!document.querySelector(".floating-card-host, .floating-overlay");
+        if (!top) {
+            return { overlays: 0, floating, parts: [], backs: 0, deep: false };
+        }
+        const heading = top.querySelector(".dialog-heading");
+        const parts = heading ? [...heading.querySelectorAll(".dialog-heading-part")].map(part => ({ kind: (part.className.match(/dialog-heading-part-(lead|title|view)/) ?? [])[1] ?? "", name: (part.textContent ?? "").replace("/", "").trim() })) : [];
+        // (The top dialog's Backs, and a foot Back left showing under it by a dialog it covers -- "BACK" stood as a band under Social Media.)
+        const backs = [...top.querySelectorAll(".dialog-title-back, .page-top-back, .section-tile-back"), ...document.querySelectorAll(".carousel-rail-back"), ...overlays.slice(0, -1).flatMap(layer => [...layer.querySelectorAll(".section-tile-back")])].filter(shown).length;
+        // (Deeper than the first level: the header holds a way back -- a view opened in the dialog, or a dialog opened in another.)
+        const deep = !!top.querySelector(".section-tile-dialog .dialog-heading-crumb");
+        return { overlays: overlays.length, floating, parts, backs, deep };
+    });
+    const first = await state();
+    if (!first.overlays || first.floating || first.deep) {
+        return out;
+    }
+    if (first.backs === 0) {
+        out.push({ rule: PATH_BACK, where: ctx.where, detail: "the first level shows no Back" });
+    }
+    const count = await page.evaluate(() => {
+        const top = [...document.querySelectorAll(".section-tile-overlay")].pop();
+        return top ? [...top.querySelectorAll(".section-tile-dialog .section-tile:not(.card-tile)")].filter(tile => tile.getClientRects().length).length : 0;
+    });
+    for (let at = 0; at < count; at++) {
+        await page.evaluate(index => {
+            const top = [...document.querySelectorAll(".section-tile-overlay")].pop();
+            const tile = top && [...top.querySelectorAll(".section-tile-dialog .section-tile:not(.card-tile)")].filter(node => node.getClientRects().length)[index];
+            tile?.scrollIntoView({ block: "center" });
+            tile?.click();
+        }, at);
+        await page.waitForTimeout(800);
+        const now = await state();
+        if (now.floating) {
+            // (A tile that floats a card: its own Back closes it, back to the dialog.)
+            await page.evaluate(() => document.querySelector(".floating-card-host .back-button, .floating-overlay .back-button")?.click());
+            await page.waitForTimeout(500);
+            if ((await state()).floating) {
+                break;
+            }
+            continue;
+        }
+        const nested = now.overlays > first.overlays;
+        // (A dialog whose head is a card's head -- a Strategy Theme's (data-title-back) -- writes no path and keeps its Back: AI 9, "The Back only at the first level".)
+        if (nested && await page.evaluate(() => !![...document.querySelectorAll(".section-tile-overlay")].pop()?.querySelector("[data-title-back]"))) {
+            await page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay")].pop()?.querySelector(".dialog-title-back")?.click());
+            await page.waitForTimeout(600);
+            if ((await state()).overlays !== first.overlays) {
+                break;
+            }
+            continue;
+        }
+        if (!nested && !now.deep) {
+            continue;
+        }
+        const where = ctx.where + " › " + now.parts.map(part => part.name).join(" / ").slice(0, 80);
+        if (nested && !now.parts.some(part => part.kind === "lead")) {
+            out.push({ rule: PATH_NESTED, where, detail: "it shows its own name alone" });
+        }
+        if (now.backs > 0) {
+            out.push({ rule: PATH_BACK, where, detail: now.backs + " Back shown below the first level" });
+        }
+        // (Each earlier part under the pointer: whole.)
+        const earlier = await page.evaluate(() => {
+            const top = [...document.querySelectorAll(".section-tile-overlay")].pop();
+            return [...top.querySelectorAll(".dialog-heading-part > .dialog-heading-crumb")].map(link => { const box = link.getBoundingClientRect(); return { x: box.left + Math.min(box.width / 2, 8), y: box.top + box.height / 2 }; });
+        });
+        for (const [index, point] of earlier.entries()) {
+            await page.mouse.move(point.x, point.y);
+            await page.waitForTimeout(150);
+            const cut = await page.evaluate(position => {
+                const top = [...document.querySelectorAll(".section-tile-overlay")].pop();
+                const link = [...top.querySelectorAll(".dialog-heading-part > .dialog-heading-crumb")][position];
+                return link && link.matches(":hover") && link.scrollWidth > link.clientWidth + 1 ? (link.textContent ?? "").trim().slice(0, 24) : null;
+            }, index);
+            if (cut) {
+                out.push({ rule: PATH_HOVER, where, detail: "\"" + cut + "\" stays cut under the pointer" });
+            }
+        }
+        await page.mouse.move(1, 1);
+        // (Its first part goes back to the dialog the walk opened.)
+        await page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay")].pop()?.querySelector(".dialog-heading-part .dialog-heading-crumb")?.click());
+        await page.waitForTimeout(600);
+        const after = await state();
+        if (after.overlays !== first.overlays || after.deep) {
+            out.push({ rule: PATH_BACK, where, detail: "the path's first part did not go back to the first level" });
+            break;
+        }
+    }
+    return out;
+}

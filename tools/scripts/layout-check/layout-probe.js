@@ -2775,8 +2775,8 @@
                 for (const slash of heading.querySelectorAll(".dialog-heading-slash")) {
                     const before = slash.previousElementSibling;
                     const after = slash.nextElementSibling;
-                    // (The trail of views is set closer, 6px, so a long trail fits; the root title's slash is 8px.)
-                    const gap = slash.closest(".dialog-heading-trail") ? 6 : 8;
+                    // (The slashes after the first are set closer, 6px, so a long path fits; the first is 8px.)
+                    const gap = slash.matches(".dialog-heading-slash-trail") ? 6 : 8;
                     if (before && !rules.near(rect(slash).left - rect(before).right, gap, tolerance + 0.5)) {
                         fail("a header's slash is " + gap + "px after the name before it", slash, { gap: rect(slash).left - rect(before).right });
                     }
@@ -3908,7 +3908,7 @@
                     if (titleBack.left < box.left || titleBack.right > box.right || titleBack.top < box.top || titleBack.top - box.top > 120) {
                         failures.push({ rule: "a dialog's Back stands beside its title", where: title, detail: { left: titleBack.left - box.left, top: titleBack.top - box.top } });
                     }
-                } else if (!dialog.querySelector(".page-top-back")?.getClientRects().length && (back.left < box.left || back.bottom > box.bottom || back.left - box.left > 40 || box.bottom - back.bottom > 40)) {
+                } else if (!dialog.hasAttribute("data-path-deep") && !dialog.querySelector(".page-top-back")?.getClientRects().length && (back.left < box.left || back.bottom > box.bottom || back.left - box.left > 40 || box.bottom - back.bottom > 40)) {
                     failures.push({ rule: "a dialog's Back button stands at its lower left", where: title, detail: { left: back.left - box.left, bottom: box.bottom - back.bottom } });
                 }
                 const alphaOf = (element) => {

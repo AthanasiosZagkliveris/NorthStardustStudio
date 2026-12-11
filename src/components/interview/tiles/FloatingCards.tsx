@@ -1,14 +1,14 @@
 import BackButton from "../../controls/BackButton.tsx";
-import { CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { CSSProperties, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CardRecordService } from "../../../services/CardRecordService.ts";
 import { noteMomentText } from "../../notepad/Notepad.tsx";
 import { createPortal } from "react-dom";
 import { consumeKey } from "../fields/consumeKey.ts";
 import InfoNote, { InfoText } from "../fields/InfoNote.tsx";
 import { type SectionTile, type TileAdd, type CrumbNote, type CarouselStep, type FloatingItem, type DialogRail } from "./SectionTileTypes.ts";
-import { dialogFrame, emptyHalfCentre } from "./SectionTileGeometry.tsx";
+import { dialogFrame, emptyHalfCentre, plainTitle } from "./SectionTileGeometry.tsx";
 import { paintCardEnd, useCardEndGround } from "./cardEndGround.ts";
-import { settlePage, InnerBackContext, CrumbsContext, CrumbRootContext, OpenCardContext, InitialBoxContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
+import { settlePage, InnerBackContext, CrumbsContext, CrumbRootContext, OpenCardContext, InitialBoxContext, DialogLeadContext, DialogPathContext, type InnerBackApi, type Crumb } from "./DialogLevels.tsx";
 import { CARD_LEVEL, CarouselArrows, DialogTitleBack, LAYER_TOP_BACK_QUERY } from "./CarouselArrows.tsx";
 import { isPhone } from "../../../hooks/useVerticalLayout.ts";
 import { WelcomeService } from "../../../services/WelcomeService.ts";
@@ -533,6 +533,15 @@ export function TileDialog({
     });
     const back = () => (innerBack.current ? innerBack.current() : onClose());
 
+    // THE PATH (AI 9, "The dialog header"; owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card"): a dialog opened inside another
+    // shows the path to it before its title, each earlier part a way back that closes this dialog first; it and every view opened inside a dialog carry no Back
+    // of their own -- the earlier parts of the path, and Escape, go back. (An upright or sideways phone keeps its Back at the layer's top: it writes the layer's
+    // own name alone, without the path; owner, 2026-11-28, phone round 8.)
+    const before = useContext(DialogPathContext);
+    const lead = useMemo(() => before.map(part => ({ name: part.name, go: () => { onClose(); part.go?.(); } })), [before]);
+    const path = useMemo(() => [...lead, { name: plainTitle(tile.title), go: goRoot.current }, ...crumbs.map(crumb => ({ name: crumb.name, go: crumb.go }))], [lead, tile.title, crumbs]);
+    const deep = lead.length > 0 || crumbs.length > 0;
+
     // A press that starts on the dimmed backdrop and ends on it closes the dialog; one that
     // starts inside the dialog (a text drag) and ends outside never does.
     const pressedBackdrop = useRef(false);
@@ -626,6 +635,7 @@ export function TileDialog({
                 className={"section-tile-dialog business-foundation-input business-foundation-card" + (tile.channel ? " section-tile-dialog-channel" : "") + (tile.completed ? " section-tile-dialog-completed" : "")}
                 role="dialog"
                 data-tile={tile.id}
+                data-path-deep={deep ? "" : undefined}
                 aria-modal="true"
                 aria-labelledby={nameId}
                 tabIndex={-1}
@@ -641,6 +651,8 @@ export function TileDialog({
                         </div>
                     )}
                     <InnerBackContext.Provider value={innerContext.current}>
+                        <DialogLeadContext.Provider value={lead}>
+                        <DialogPathContext.Provider value={path}>
                         <CrumbsContext.Provider value={crumbs}>
                             <CrumbRootContext.Provider value={goRoot.current}>
                             <InitialBoxContext.Provider value={initialBox}>
@@ -650,6 +662,8 @@ export function TileDialog({
                             </InitialBoxContext.Provider>
                             </CrumbRootContext.Provider>
                         </CrumbsContext.Provider>
+                        </DialogPathContext.Provider>
+                        </DialogLeadContext.Provider>
                     </InnerBackContext.Provider>
                 </div>
 
@@ -659,8 +673,8 @@ export function TileDialog({
 
             </div>
 
-            {!step && <DialogTitleBack target={panel} back={back} />}
-            {step && <CarouselArrows target={panel} step={{ ...step, ...(innerRail ? { items: innerRail.items, current: innerRail.current, go: innerRail.go } : {}), previous: () => { if (!innerStep.current?.(-1)) { step.previous(); } }, next: () => { if (!innerStep.current?.(1)) { step.next(); } } }} hue={hue} back={back} />}
+            {!step && <DialogTitleBack target={panel} back={back} firstLevel={!deep} />}
+            {step && <CarouselArrows target={panel} firstLevel={!deep} step={{ ...step, ...(innerRail ? { items: innerRail.items, current: innerRail.current, go: innerRail.go } : {}), previous: () => { if (!innerStep.current?.(-1)) { step.previous(); } }, next: () => { if (!innerStep.current?.(1)) { step.next(); } } }} hue={hue} back={back} />}
         </div>,
         document.body
     );
