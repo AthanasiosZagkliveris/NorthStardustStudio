@@ -75,7 +75,7 @@ An answer that depends on another waits for it; the table below is the one list 
 | legal-form | 1 | Legal Entity › Organisation › Legal Form | Name the legal form (Other), the founders' Capital (whether it applies follows the form) | conditional |
 | legal-status | 1 | Legal Entity › Formation & Registration › Status (Registered) | Formation Date, Registration Number, extra registration numbers, Tax Identification Number, sales-tax registration | conditional |
 | funding-type | 3 | Financial Foundation › a funding source's Funding Type | loan terms (Lender, Principal, Interest, Loan Start, Repayments), equity terms (Investor, Ownership / Equity) | conditional |
-| funding-schedule | 3 | Financial Foundation › a funding source's Funding Schedule | Amount per Period and its frequency, Milestones | conditional |
+| funding-schedule | 3 | Financial Foundation › a funding source's Funding Schedule | Expected (One-time), the Instalments' number and rows, Milestones | conditional |
 | metric-unit | 4 | Goals & Objectives › a Metric's Unit (Currency) | the Metric's currency | conditional |
 
 ## The Notepad

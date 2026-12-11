@@ -6717,13 +6717,8 @@
                     "month": "",
                     "year": ""
                   },
-                  "periodAmount": "",
-                  "frequency": "monthly",
-                  "start": {
-                    "month": "",
-                    "year": ""
-                  },
-                  "periods": "",
+                  "count": "",
+                  "instalments": [],
                   "milestones": [
                     {
                       "id": "milestone-nggdpw43",
@@ -6743,8 +6738,7 @@
                       },
                       "condition": "Six-month progress report"
                     }
-                  ],
-                  "note": ""
+                  ]
                 },
                 "purpose": "Equipment and studio set-up",
                 "needIds": [
@@ -6783,15 +6777,9 @@
                     "month": "",
                     "year": ""
                   },
-                  "periodAmount": "",
-                  "frequency": "monthly",
-                  "start": {
-                    "month": "",
-                    "year": ""
-                  },
-                  "periods": "",
-                  "milestones": [],
-                  "note": ""
+                  "count": "",
+                  "instalments": [],
+                  "milestones": []
                 },
                 "purpose": "Operating runway for the first year",
                 "needIds": [
@@ -6830,15 +6818,9 @@
                     "month": "08",
                     "year": "2025"
                   },
-                  "periodAmount": "",
-                  "frequency": "monthly",
-                  "start": {
-                    "month": "",
-                    "year": ""
-                  },
-                  "periods": "",
-                  "milestones": [],
-                  "note": ""
+                  "count": "",
+                  "instalments": [],
+                  "milestones": []
                 },
                 "purpose": "Scale production for the Trade Collection",
                 "needIds": [
@@ -6877,15 +6859,9 @@
                     "month": "05",
                     "year": "2025"
                   },
-                  "periodAmount": "",
-                  "frequency": "monthly",
-                  "start": {
-                    "month": "",
-                    "year": ""
-                  },
-                  "periods": "",
-                  "milestones": [],
-                  "note": ""
+                  "count": "",
+                  "instalments": [],
+                  "milestones": []
                 },
                 "purpose": "Pre-sell the Heritage Throw limited edition in the spring; Kickstarter keeps 5% and card processing about 3–5%.",
                 "needIds": [],
@@ -6922,15 +6898,9 @@
                     "month": "04",
                     "year": "2025"
                   },
-                  "periodAmount": "",
-                  "frequency": "monthly",
-                  "start": {
-                    "month": "",
-                    "year": ""
-                  },
-                  "periods": "",
-                  "milestones": [],
-                  "note": ""
+                  "count": "",
+                  "instalments": [],
+                  "milestones": []
                 },
                 "purpose": "Fourth floor loom for workshops",
                 "needIds": [],
