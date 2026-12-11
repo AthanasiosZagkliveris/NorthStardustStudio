@@ -1513,8 +1513,9 @@ export async function dialogPaths(page, ctx) {
         await page.waitForTimeout(800);
         const now = await state();
         if (now.floating) {
-            // (A tile that floats a card: its own Back closes it, back to the dialog.)
-            await page.evaluate(() => document.querySelector(".floating-card-host .back-button, .floating-overlay .back-button")?.click());
+            // (A tile that floats a card: a press outside the card closes it, back to the dialog -- the floated card has no Back of its own.)
+            const size = page.viewportSize();
+            await page.mouse.click(4, size.height - 4);
             await page.waitForTimeout(500);
             if ((await state()).floating) {
                 break;
