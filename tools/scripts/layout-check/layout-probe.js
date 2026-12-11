@@ -1999,7 +1999,8 @@
                     const title = box.querySelector(".section-tile-title");
                     if (title) {
                         const size = parseFloat(getComputedStyle(title).fontSize);
-                        if (!rules.near(size, box.hasAttribute("data-title-small") ? 14 : 18, 0.5)) {
+                        // (A tile in a dialog keeps the item step even where its title is too long: owner, 2026-12-11, "All the tiles' titles (in dialogue cards) should have this size".)
+                        if (!rules.near(size, box.hasAttribute("data-title-small") && !box.closest(".section-tile-dialog") ? 14 : 18, 0.5)) {
                             fail("a card tile's title is 18px (14px where it is too long for its room)", box, { size });
                         }
                     }
@@ -2735,8 +2736,9 @@
             expect([...document.querySelectorAll(".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label")], h2, "a column title is the h2 size (28)");
             expect([...document.querySelectorAll(".business-capability-tiles-section > .business-engagement-section-head .field-group-title")].filter(title => !title.closest(".column-tiles-page")), h3, "a section heading is the h3 size (24)");
             expect([...document.querySelectorAll(".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title")], h3, "a dialog title is the h3 size (24), never smaller than the tile that opened it");
-            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
-            expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")], scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
+            // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; AI 9 s9 "Tile anatomy".)
+            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words), .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
+            expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")].filter(title => !title.closest(".section-tile-dialog")), scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
             expect([...document.querySelectorAll(".section-tile-list > li")].filter(line => !line.closest(".section-tile[data-title-small], .section-tile-slot[data-title-small], .conversation-card[data-titles-small] .section-tiles-quad")), body, "a tile's list is the body step");
             expect([...document.querySelectorAll(".section-tile-empty, .section-tile-add-plus")], h3, "the + of an empty section and of an add box is the h3 size (24)");
             expect([...document.querySelectorAll(".card-box-add-words")], scale("--font-small") || 14, "an add box's words are the small size (14)");
