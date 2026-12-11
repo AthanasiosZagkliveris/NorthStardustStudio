@@ -3,7 +3,7 @@
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { createFundingSource, type FinancialFoundationValue, type FundingSourceValue } from "./stored.ts";
-import { MAX_PERIODS, notNegative, parsePercent, planMonth } from "./period.ts";
+import { MAX_PERIODS, parsePercent, planMonth } from "./period.ts";
 import { fundingType, periodMonths, statusStanding } from "./lists.ts";
 
 /* ==========================================================
@@ -132,22 +132,13 @@ function fundingArrivals(
 
     switch (schedule.kind) {
 
-        case "periodic": {
-            const first = planMonth(start, schedule.start) ?? 1;
-            const step = periodMonths(schedule.frequency);
-            const periods = Math.min(MAX_PERIODS, Math.floor(parseDecimal(schedule.periods) ?? 0));
-            const each = notNegative(parseAmount(schedule.periodAmount)) ??
-                (periods > 0 ? total / periods : 0);
-            const count = Math.min(MAX_PERIODS, periods > 0 ? periods : (each > 0 ? Math.ceil(total / each) : 0));
-            // What arrives stops at the agreed total: the last period
-            // is trimmed, and any after it bring nothing.
-            let left = total > 0 ? total : each * count;
-            return Array.from({ length: count }, (_, index) => {
-                const amount = Math.max(0, Math.min(each, left));
-                left -= amount;
-                return { month: first + index * step, amount };
-            }).filter(arrival => arrival.amount > 0);
-        }
+        case "instalments":
+            return schedule.instalments
+                .map(instalment => ({
+                    month: planMonth(start, instalment.month) ?? 1,
+                    amount: Math.max(0, parseAmount(instalment.amount) ?? 0)
+                }))
+                .filter(arrival => arrival.amount > 0);
 
         case "milestone":
             return schedule.milestones.map(milestone => ({

@@ -1,5 +1,6 @@
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../cards/CardBody.tsx";
+import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
@@ -11,12 +12,13 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, type FundingSourceValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
 import CardShell from "../cards/CardShell.tsx";
 import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
+import { PlanCount, PlanPercentCell, PlanTotalRow } from "../cards/PlanParts.tsx";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 import SectionTiles, { DialogHeading, stackedFace, type FaceRow, type SectionTile } from "../tiles/SectionTiles.tsx";
@@ -180,6 +182,8 @@ export default function FinancialFoundationEditor({
     /* The Costs table's filters (by group, by Offering, by nature) and its order. */
 
     const [schedulesOpen, setSchedulesOpen] = useState<ReadonlySet<string>>(new Set());
+    // (A funding payment's percent while it is typed: its amount is the figure kept, the percent shown from it.)
+    const [percentDraft, setPercentDraft] = useState<{ id: string; text: string } | null>(null);
 
     /* Writes go to what is STORED, so an unchosen plan start stays unchosen. */
     function update(patch: Partial<FinancialFoundationValue>) {
@@ -594,99 +598,182 @@ export default function FinancialFoundationEditor({
         const schedule = source.schedule;
         const setSchedule = (patch: Partial<FundingSourceValue["schedule"]>) =>
             changeSource(source.id, { schedule: { ...schedule, ...patch } });
+        // (The source's amount: what the percents are of. Without it the amounts are typed and the percents wait.)
+        const total = parseAmount(source.amount);
+        const percentOf = (amount: string) => {
+            const value = parseAmount(amount);
+            return total === null || total <= 0 || value === null ? "" : String(Math.round(value / total * 10000) / 100);
+        };
+        const amountOf = (percent: string) => {
+            const value = parseAmount(percent);
+            return total === null || value === null ? "" : String(Math.round(total * value) / 100);
+        };
+        const rows = schedule.kind === "instalments" ? schedule.instalments : schedule.kind === "milestone" ? schedule.milestones : [];
+        const sum = total === null || total <= 0 ? 0 : Math.round(rows.reduce((all, row) => all + (parseAmount(row.amount) ?? 0), 0) / total * 10000) / 100;
 
-        // Every field here is a cell of the card's own two-column grid
-        // (.financial-funding-grid): the schedule, then what it asks,
-        // paired left then right; a list of milestones takes the row.
+        // INSTALMENTS, as the Payment Plan's (AI 9 s11, "The payment plan"): the number makes that many equal rows, the first in the first month chosen (else the
+        // plan's first), the last in the last chosen (else a month apart each); the months between follow the first and the last, evenly.
+        const between = (first: StrategyMonthValue, last: StrategyMonthValue, count: number): StrategyMonthValue[] => {
+            const from = monthOrdinal(first);
+            const to = monthOrdinal(last);
+            return Array.from({ length: count }, (_, at) => {
+                if (from === null) {
+                    return { month: "", year: "" };
+                }
+                const ordinal = to === null || to < from ? from + at : count === 1 ? from : from + Math.round((to - from) * at / (count - 1));
+                return { month: String(ordinal % 12 + 1).padStart(2, "0"), year: String(Math.floor(ordinal / 12)) };
+            });
+        };
+        const setCount = (count: string) => {
+            const n = Number(count);
+            if (count === schedule.count) {
+                return;
+            }
+            if (!(n >= 1)) {
+                setSchedule({ count: "", instalments: [] });
+                return;
+            }
+            const first = monthOrdinal(schedule.instalments[0]?.month ?? { month: "", year: "" }) !== null ? schedule.instalments[0].month : start;
+            const last = schedule.instalments.length > 1 ? schedule.instalments[schedule.instalments.length - 1].month : { month: "", year: "" };
+            const months = between(first, last, n);
+            const each = total === null ? null : Math.floor(total / n * 100) / 100;
+            setSchedule({
+                count,
+                instalments: months.map((month, at) => ({
+                    id: randomId("instalment"),
+                    amount: each === null || total === null ? "" : String(at === n - 1 ? Math.round((total - each * (n - 1)) * 100) / 100 : each),
+                    month
+                }))
+            });
+        };
+        const setInstalment = (id: string, patch: Partial<FundingInstalment>) => {
+            const next = schedule.instalments.map(row => row.id === id ? { ...row, ...patch } : row);
+            if (patch.month && next.length > 2) {
+                // (The months between follow the first and the last.)
+                const months = between(next[0].month, next[next.length - 1].month, next.length);
+                setSchedule({ instalments: next.map((row, at) => ({ ...row, month: months[at] })) });
+            } else {
+                setSchedule({ instalments: next });
+            }
+        };
+        const setMilestone = (id: string, patch: Partial<FundingSourceValue["schedule"]["milestones"][number]>) =>
+            setSchedule({ milestones: schedule.milestones.map(row => row.id === id ? { ...row, ...patch } : row) });
+
+        // A payment on the plan's columns: its amount, its percent (one figure with the amount: typing either sets the other) and its month.
+        const valueCells = (row: { id: string; amount: string; month: StrategyMonthValue }, label: string, onAmount: (amount: string) => void,
+            onMonth: (month: StrategyMonthValue) => void, monthDisabled = false) => {
+            const draft = percentDraft?.id === row.id ? percentDraft.text : null;
+            return (
+                <>
+                    <NumberCell
+                        limits={NUMBER_LIMITS.money}
+                        className="business-capability-plan-amount"
+                        aria-label={label + " amount"}
+                        placeholder={amountPlaceholder}
+                        disabled={disabled}
+                        value={row.amount}
+                        onChange={(event) => onAmount(limitedNumberText(event.target.value, row.amount, NUMBER_LIMITS.money))}
+                    />
+                    <PlanPercentCell
+                        label={label}
+                        value={draft ?? percentOf(row.amount)}
+                        disabled={disabled || total === null || total <= 0}
+                        onPercent={(percent) => {
+                            setPercentDraft({ id: row.id, text: percent });
+                            onAmount(amountOf(percent));
+                        }}
+                        onBlur={() => setPercentDraft(null)}
+                    />
+                    <MonthYearPicker
+                        hideLabel
+                        label={label + " month"}
+                        value={row.month}
+                        disabled={disabled || monthDisabled}
+                        firstYear={Number(start.year)}
+                        isAllowed={() => true}
+                        onChange={onMonth}
+                    />
+                </>
+            );
+        };
+
+        // The schedule as the Payment Plan's type: the Instalments' number over the percents, the dropdown over the months.
         return (
             <>
-                {picker(
-                    "Funding Schedule", what + " funding schedule",
-                    FUNDING_SCHEDULES, schedule.kind,
-                    (next) => setSchedule({ kind: (next || "one-time") as FundingSourceValue["schedule"]["kind"] }),
-                    "Select", explain(FUNDING_SCHEDULES)
-                )}
+                <div className="financial-funding-wide">
+                    <CardBody parts={[{ field: "Funding Schedule", info: explain(FUNDING_SCHEDULES), by: "business", control: <>
+                        <div className="business-capability-plan-type">
+                            {schedule.kind === "instalments" && <PlanCount what={what} value={schedule.count} disabled={disabled} onCount={setCount} />}
+                            <OptionPicker
+                                label={what + " funding schedule"}
+                                placeholder="Select"
+                                fill="fit"
+                                options={FUNDING_SCHEDULES.map(option => option.label)}
+                                disabled={disabled}
+                                value={FUNDING_SCHEDULES.find(option => option.id === schedule.kind)?.label ?? ""}
+                                onChange={(next) => {
+                                    const kind = FUNDING_SCHEDULES.find(option => option.label === next)?.id ?? "one-time";
+                                    // (Milestones start as two, as the Payment Plan's: a plan of one milestone is not a plan.)
+                                    setSchedule(kind === "milestone" && schedule.milestones.length === 0
+                                        ? { kind, milestones: [createMilestone(), createMilestone()] }
+                                        : { kind });
+                                }}
+                            />
+                        </div>
+                    </> }]} />
+                </div>
 
                 {schedule.kind === "one-time" && monthField(
                     "Expected", schedule.month, (next) => setSchedule({ month: next }))}
 
-                {schedule.kind === "periodic" && (
-                    <div className="business-capability-row">
-                        {textInput("Amount per Period", what + " amount per period", schedule.periodAmount,
-                            (next) => setSchedule({ periodAmount: next }), amountPlaceholder, undefined, NUMBER_LIMITS.money)}
-                        {picker("Frequency", what + " frequency", PERIOD_FREQUENCIES, schedule.frequency,
-                            (next) => setSchedule({ frequency: (next || "monthly") as FundingSourceValue["schedule"]["frequency"] }),
-                            "Select")}
-                        {monthField("Starts", schedule.start, (next) => setSchedule({ start: next }))}
-                        {textInput("Number of Periods", what + " number of periods", schedule.periods,
-                            (next) => setSchedule({ periods: next }), "e.g. 12", undefined, NUMBER_LIMITS.payments)}
+                {schedule.kind === "instalments" && schedule.instalments.length > 0 && (
+                    <div className="financial-funding-wide">
+                        <div className="financial-schedule">
+                            {/* INSTALMENTS: a row each, numbered; the first and the last month chosen, the ones between following them. */}
+                            {schedule.instalments.map((row, at) => (
+                                <div className="business-capability-plan-row business-capability-plan-row-numbered" key={row.id}>
+                                    <span className="business-capability-plan-order">{(at + 1) + "."}</span>
+                                    {valueCells(row, what + " instalment " + (at + 1),
+                                        (amount) => setInstalment(row.id, { amount }),
+                                        (month) => setInstalment(row.id, { month }),
+                                        at !== 0 && at !== schedule.instalments.length - 1)}
+                                </div>
+                            ))}
+                            <PlanTotalRow sum={sum} numbered />
+                        </div>
                     </div>
                 )}
 
                 {schedule.kind === "milestone" && (
                     <div className="financial-funding-wide">
-                        <CardBody parts={[{ field: "Milestones", by: "business", control: <>
-                            {/* Each milestone drawn by the Payment Plan's own part (MilestoneRows; owner, 2026-12-09: "milestones have already a layout at the payment
-                                plan field, and that one should be used"): its order number, the condition and the "+" or x in the card's x column; under them its
-                                amount and when, on the plan's columns. (No milestone yet: the add button alone.) */}
-                            <div className="financial-schedule">
-                                <MilestoneRows
-                                    what={what}
-                                    rows={schedule.milestones.map(milestone => ({ ...milestone, title: milestone.condition }))}
-                                    placeholder="A milestone or condition, e.g. Product launch"
-                                    disabled={disabled}
-                                    onTitle={(id, condition) => setSchedule({
-                                        milestones: schedule.milestones.map(entry => entry.id === id ? { ...entry, condition } : entry)
-                                    })}
-                                    onAdd={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
-                                    onRemove={(id) => setSchedule({ milestones: schedule.milestones.filter(entry => entry.id !== id) })}
-                                    values={(milestone, label) => (
-                                        <MilestoneValues key={milestone.id + ":values"}>
-                                            <NumberCell
-                                                limits={NUMBER_LIMITS.money}
-                                                aria-label={label + " amount"}
-                                                placeholder={amountPlaceholder}
-                                                disabled={disabled}
-                                                value={milestone.amount}
-                                                onChange={(event) => setSchedule({
-                                                    milestones: schedule.milestones.map(entry => entry.id === milestone.id
-                                                        ? { ...entry, amount: limitedNumberText(event.target.value, milestone.amount, NUMBER_LIMITS.money) } : entry)
-                                                })}
-                                            />
-                                            {/* (No percent on a funding milestone: its column stays empty, so the date stands under the plan's dates.) */}
-                                            <span aria-hidden="true" />
-                                            <MonthYearPicker
-                                                hideLabel
-                                                label={label + " expected"}
-                                                value={milestone.month}
-                                                disabled={disabled}
-                                                firstYear={Number(start.year)}
-                                                isAllowed={() => true}
-                                                onChange={(next) => setSchedule({
-                                                    milestones: schedule.milestones.map(entry => entry.id === milestone.id
-                                                        ? { ...entry, month: next } : entry)
-                                                })}
-                                            />
-                                        </MilestoneValues>
-                                    )}
-                                />
-                                {schedule.milestones.length === 0 && (
+                        <div className="financial-schedule">
+                            {/* MILESTONES, as the Payment Plan's (owner, 2026-12-09: "milestones have already a layout at the payment plan field, and that one should be
+                                used"): two rows each -- the order number and the condition, with the "+" (the first) or the x (any other) -- then its amount, percent
+                                and month, in the Instalments' columns; the Total under the percents. */}
+                            <MilestoneRows
+                                what={what}
+                                rows={schedule.milestones.map(milestone => ({ ...milestone, title: milestone.condition }))}
+                                placeholder="A milestone or condition, e.g. Product launch"
+                                disabled={disabled}
+                                onTitle={(id, condition) => setMilestone(id, { condition })}
+                                onAdd={() => setSchedule({ milestones: [...schedule.milestones, createMilestone()] })}
+                                onRemove={(id) => setSchedule({ milestones: schedule.milestones.filter(entry => entry.id !== id) })}
+                                values={(milestone, label) => (
+                                    <MilestoneValues key={milestone.id + ":values"}>
+                                        {valueCells(milestone, label, (amount) => setMilestone(milestone.id, { amount }), (month) => setMilestone(milestone.id, { month }))}
+                                    </MilestoneValues>
+                                )}
+                            />
+                            {schedule.milestones.length === 0
+                                ? (
                                     <BusinessAddButton
                                         label="Milestone"
                                         disabled={disabled}
-                                        onAdd={() => setSchedule({ milestones: [createMilestone()] })}
+                                        onAdd={() => setSchedule({ milestones: [createMilestone(), createMilestone()] })}
                                     />
-                                )}
-                            </div>
-                        </> }]} />
-                    </div>
-                )}
-
-                {schedule.kind === "other" && (
-                    <div className="business-capability-row">
-                        {textInput("How It Is Received", what + " how received", schedule.note,
-                            (next) => setSchedule({ note: next }))}
-                        {monthField("Expected", schedule.month, (next) => setSchedule({ month: next }))}
+                                )
+                                : <PlanTotalRow sum={sum} numbered />}
+                        </div>
                     </div>
                 )}
             </>
