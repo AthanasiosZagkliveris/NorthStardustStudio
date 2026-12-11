@@ -27,6 +27,7 @@ import { Scope, WARRANTY_GROUPS } from "../BusinessCapabilityModel.ts";
 import CardBody, { type CardPart } from "../../cards/CardBody.tsx";
 import OfferingsField from "../../cards/OfferingsField.tsx";
 import MilestoneRows from "../../cards/MilestoneRows.tsx";
+import { PlanCount, PlanPercentCell, PlanTotalRow } from "../../cards/PlanParts.tsx";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState>;
@@ -243,7 +244,6 @@ export function useCapabilityCardFields(earlier: Earlier) {
             }
             }
         };
-        const stepCount = (by: number) => setCount(String(Math.min(99, Math.max(1, (Number(plan.count) || 0) + by))));
         const amountOf = (percent: string) => total === null || parseAmount(percent) === null ? "" : String(Math.round(total * (parseAmount(percent) ?? 0)) / 100);
         // The percent and the amount of a payment are one figure written two ways: typing either sets the other. (The amount being typed is kept as typed.)
         const valueRow = (line: BusinessPaymentLine, label: string, order: string, mode: "free" | "balance" | "deposit" | "instalment", edge = true, spacer = false) => {
@@ -277,19 +277,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                         onBlur={() => setAmountDraft(null)}
                     />
                     {/* The percent and its sign: the cell stands under the currency's and the instalments' box, the sign after it. */}
-                    <span className="business-capability-plan-percent-cell">
-                        <NumberCell
-                            limits={NUMBER_LIMITS.percent}
-                            className="business-capability-plan-percent business-capability-years"
-                            aria-label={label + " percent"}
-                            placeholder="0"
-                            disabled={disabled}
-                            readOnly={mode === "balance"}
-                            value={line.percent}
-                            onChange={(event) => setPercent(limitedNumberText(event.target.value, line.percent, NUMBER_LIMITS.percent))}
-                        />
-                        <span className="business-capability-plan-percent-sign" aria-hidden="true">%</span>
-                    </span>
+                    <PlanPercentCell label={label} value={line.percent} disabled={disabled} readOnly={mode === "balance"} onPercent={setPercent} />
                     <DateCellInput
                         ariaLabel={label + " date"}
                         // (No Start or End date bounds the payments: the payments are the card's dates. Instalments: the first and the last are written, the ones between follow them.)
@@ -321,31 +309,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     {plan.on && (
                         <div className="business-capability-plan-type">
                             {/* INSTALMENTS: how many (two digits, 1 to 99) stands beside the type; a number makes that many rows, and a new number makes them again. */}
-                            {plan.type === "instalments" && (
-                                <NumberCell
-                                    limits={{ max: 99, decimals: 0 }}
-                                    className="business-capability-plan-count business-capability-years"
-                                    aria-label={what + " number of instalments"}
-                                    title="Number of instalments, from 1 to 99"
-                                    placeholder="No."
-                                    disabled={disabled}
-                                    value={plan.count}
-                                    onChange={(event) => setCount(event.target.value.replace(/\D/g, "").slice(0, 2))}
-                                    onKeyDown={(event) => {
-                                        // The arrows count up and down (1 to 99).
-                                        if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-                                            event.preventDefault();
-                                            stepCount(event.key === "ArrowUp" ? 1 : -1);
-                                        }
-                                    }}
-                                    onWheel={(event) => {
-                                        // The wheel too, while the box has the cursor.
-                                        if (document.activeElement === event.currentTarget && event.deltaY !== 0) {
-                                            stepCount(event.deltaY < 0 ? 1 : -1);
-                                        }
-                                    }}
-                                />
-                            )}
+                            {plan.type === "instalments" && <PlanCount what={what} value={plan.count} disabled={disabled} onCount={setCount} />}
                             <OptionPicker
                                 label={what + " payment plan type"}
                                 placeholder="Select"
@@ -382,16 +346,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                 {/* THE TOTAL ON THE PLAN'S COLUMNS (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"): a row of the plan's
                     grid -- "Total" in the amount's column, its figure in the % column where a percent's figure stands, its sign where theirs is --, and, while the
                     payments do not make 100%, the line saying so under it. Walk row "plan-total-under-percent". */}
-                {plan.on && plan.type !== "" && plan.lines.length > 0 && (
-                    <div className={"business-capability-plan-row business-capability-plan-total-row" + (plan.type === "deposit-balance" ? "" : " business-capability-plan-row-numbered") + (sum === 100 ? "" : " business-capability-alarm")}>
-                        {plan.type !== "deposit-balance" && <span aria-hidden="true" />}
-                        <span className="business-capability-plan-total-label">Total</span>
-                        <span className="business-capability-plan-percent-cell business-capability-plan-total-figure">
-                            <span className="business-capability-plan-total-value">{Number.isInteger(sum) ? sum : sum.toFixed(2)}</span>
-                            <span className="business-capability-plan-percent-sign">%</span>
-                        </span>
-                    </div>
-                )}
+                {plan.on && plan.type !== "" && plan.lines.length > 0 && <PlanTotalRow sum={sum} numbered={plan.type !== "deposit-balance"} />}
 
                 {plan.on && dateNotice !== null && dateNotice.owner === what && (
                     <p className="business-capability-total business-capability-alarm">{dateNotice.text}</p>

@@ -277,6 +277,29 @@
 
 }
 
+/* (A FUNDING SOURCE'S SCHEDULE STANDS OVER ITS MONTHS (Research 24 s8, owner 2026-12-11: "built it, similarly to the payment plan"): its label stands above
+   it, across the card, so the type's dropdown is the months' column, the Date step, for One-time and Milestones as for Instalments (the Instalments' number
+   over the percents). On an upright phone the plan's phone rule below holds. Walk row "payment-plan-columns".) */
+@media not all and (max-width: 600px) and (orientation: portrait) {
+
+    .floating-card-body .financial-funding-card .business-capability-plan-type:not(:has(> .business-capability-plan-count)) {
+
+        grid-template-columns: minmax(0, 1fr) var(--control-date);
+        justify-content: end;
+
+        width: calc(var(--control-xs) + var(--gap-12) + var(--control-date));
+        margin-left: calc(100% - var(--control-xs) - var(--gap-12) - var(--control-date));
+
+    }
+
+    .floating-card-body .financial-funding-card .business-capability-plan-type:not(:has(> .business-capability-plan-count)) > .option-picker {
+
+        grid-column: 2;
+
+    }
+
+}
+
 .business-capability-plan-percent-sign {
 
     position: absolute;

@@ -273,37 +273,6 @@
 
 /* (Its sources' tiles take the dialog's width, three in a row: owner, 2026-11-18 12:41.) */
 
-/* A source's details, and a loan's terms: one grid each, the rows
-   dissolved into it, so the fields flow across the card's width. */
-.financial-funding-grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
-
-    gap:var(--gap-12) var(--gap-16);
-
-    align-items:start;
-
-}
-
-.financial-funding-grid > .business-capability-row{
-
-    display:contents;
-
-}
-
-/* A funding source card's fields are this grid's cells, paired left
-   then right in its columns (Funding Schedule beside Expected, under
-   Funding Type and Total Amount); the standing line and a list of
-   milestones take a row of their own. */
-.financial-funding-grid > .financial-standing,
-.financial-funding-grid > .financial-funding-wide{
-
-    grid-column:1 / -1;
-
-}
-
 .business-field-inline .business-capability-total{
 
     margin:0;
