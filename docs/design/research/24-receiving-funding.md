@@ -156,6 +156,8 @@ Funding Schedule (i)   [ 4 ]  [ Instalments  v ]
 
 **The words.** "Instalments" and "Milestones" are the Payment Plan's own (one word for one thing across the app); "Periodic" and "Milestone-based" leave the list. The Funding Schedule's "i" follows: "Instalments: several payments, each with its amount and month."
 
+**Decided and proposed after (2026-12-11).** No Advance & Balance (owner, 10:11 UTC+2: "The deposit and balance work in the begining and at the end of a work. I think in this case does not need, it could be absorb by the instalments"): an advance and its balance are two Instalments. Proposed: Other removed, since none of the schemes in s3 needs it and it counts as One-time; a saved Other source would open as One-time, its note moved into Conditions. The options would then be One-time, Instalments, Milestones.
+
 **What does not change.** Every other field of the card (s6); the gaps G3 to G6 (s7). The milestones' own layout is handled with the December 11 layout round. G2 (every 6 months) needs no new option: two instalments six months apart.
 
 ## 9. Sources
