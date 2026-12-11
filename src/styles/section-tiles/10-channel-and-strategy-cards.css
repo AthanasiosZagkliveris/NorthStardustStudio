@@ -973,6 +973,22 @@ table.business-relationship-table {
 
     }
 
+    /* (Under the dates, its tick and word are a label row over its cell, no longer one cell high beside the Start: the row stands 12px under the End, as
+       every row (AI 9 s6, "One gap"); one cell high it stood 25px under -- nightly layout check, 2026-12-11, "row gap", a new Objective at 768.) */
+    .strategy-objective-box .strategy-objective-when > .business-field-side > .business-foundation-label-info {
+
+        min-height: 0;
+
+    }
+
+    /* (Its words stand a field gap over the cell, as a tick's words over any control (they are not its label: layout probe, "row gap"): the 24px tick row
+       less the words' 18px line (the global tick row, 13-tall-dialogs-and-channel-card-rhythm.css), shared above and below them, comes off the gap.) */
+    .strategy-objective-box .strategy-objective-when.strategy-objective-when > .business-field-side.business-field-side.business-field-side:has(> .business-foundation-label-info) {
+
+        gap: calc(var(--space-field) - (var(--size-mark) - 18px) / 2);
+
+    }
+
 }
 
 /* The x's ground at rest is the ground of the card it stands on (each nested card's own, --nest-ground). */

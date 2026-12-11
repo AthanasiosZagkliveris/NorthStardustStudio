@@ -3641,7 +3641,10 @@
                 if (covered) {
                     continue;
                 }
-                const crowded = centres.some(other => other.target !== target && !other.target.contains(target) && !target.contains(other.target) &&
+                // (Only a button that can be pressed crowds: a page's tile under an open dialog takes no click and is no target -- nightly check, 2026-12-11, the
+                // Differentiation's competitor links at 768 over the page's tiles.)
+                const live = other => { const hit = document.elementFromPoint(other.x, other.y); return !!hit && (hit === other.target || other.target.contains(hit)); };
+                const crowded = centres.some(other => other.target !== target && !other.target.contains(target) && !target.contains(other.target) && live(other) &&
                     Math.max(other.box.left - x, 0, x - other.box.right) ** 2 + Math.max(other.box.top - y, 0, y - other.box.bottom) ** 2 < 12 * 12);
                 if (crowded) {
                     fail("a button smaller than 24px takes the click across a 24px box, or stands clear of the others (WCAG 2.2, 2.5.8)", target, { width: box.width, height: box.height });

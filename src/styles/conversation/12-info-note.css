@@ -423,6 +423,16 @@
 
 }
 
+/* (ONE CENTRE LINE FOR THE TICK, ITS WORDS AND THE "i" (AI 9 s6, "Connected components align as one", 1): the tick row's own line is the row's 24px, not the
+   tick box rows' 18px (global label rule, 13-tall-dialogs-and-channel-card-rhythm.css), so the words, the tick and the "i" share the row's middle; at 18px the
+   words and the tick stood 3px over the "i" -- nightly layout check, 2026-12-11, "an i on its words' centre line", every width.) */
+.legal-entity-switch-row > label.legal-entity-switch,
+.legal-entity-switch-row > label.legal-entity-switch > :not(input){
+
+    line-height:var(--size-mark);
+
+}
+
 /* An optional field the user opened: its label, and at the end of
    the same line the × that sends it away again. Pushed to the
    far edge rather than sitting beside the words, so it lines up
