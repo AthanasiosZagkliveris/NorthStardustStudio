@@ -1408,6 +1408,14 @@
     height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
 }
 
+/* (EVERY DIALOG TILE TITLE ONE SIZE, THE TILE STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9
+   s4, "Text sizes by screen group", level 3 Item): a dialog's tile titles keep --font-item on every screen; a title too long for its tile takes a third row (the
+   rule below) and a word wider than the tile breaks inside it, never the small size. The small size stays the lists' alone (four listed items, data-title-small
+   on the tile); a capitals title that does not fit keeps the tighter 0.02em it took (card-tile.css). Rule table `dialog-tile-titles-item-size`.) */
+.section-tile-dialog .section-tile:not(.card-tile)[data-title-small] > .section-tile-title {
+    font-size: var(--font-item);
+}
+
 /* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; AI 9 s8, "Tile anatomy": a
    third line makes its band that much taller): where a title of words still needs three rows at the small size (TileTitle, data-title-three), every tile band of
    the dialog is three rows and 12px, one height, the words centred in it. Rule table `dialog-tile-titles-whole`, `dialog-tile-band-two-rows`.) */

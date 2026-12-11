@@ -637,13 +637,8 @@ body:not(:has(.section-tile-overlay, .floating-overlay)) .bullet-rail-armed .car
 
 }
 
-/* (And the small size with the Themes', where their titles take it: one title size in the dialog (owner, 2026-12-10, "The title on the tiles (in dialogue card)
-   is not fully presented"; walk row "dialog-tile-titles-one-size").) */
-.strategy-period-roadmap .section-tile[data-title-small] .section-tile-title {
-
-    font-size: var(--font-small);
-
-}
+/* (The Themes' titles keep the item step too, so the Roadmap's never drops to the small one: one title size in the dialog (owner, 2026-12-11: "These texts
+   should have larger text size"; walk row "dialog-tile-titles-item-size").) */
 
 .strategy-period-roadmap .section-tile {
 
