@@ -640,8 +640,9 @@ export default function OptionPicker({
             className="option-picker"
             data-size={cellStep ?? (fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step)}
             data-step-shared={stepShared}
-            /* (A paired step is held on the picker itself, as a hugging width is, so a place's "fill the row" rule never widens it past its pair.) */
-            style={cellStep ? { width: "min(100%, var(--control-" + cellStep + "))" } : hug && !alone && hugWidth > 0 ? { width: "min(100%, " + hugWidth + "px)" } : undefined}
+            /* (A paired step is held on the picker itself, as a hugging width is, so a place's "fill the row" rule never widens it past its pair; a fixed width, not
+               min(100%, ...), so a column sized by its content (a founder's grid) is as wide as the step, not its minimum.) */
+            style={cellStep ? { width: "var(--control-" + cellStep + ")", maxWidth: "100%" } : hug && !alone && hugWidth > 0 ? { width: "min(100%, " + hugWidth + "px)" } : undefined}
             ref={containerRef}
         >
 
