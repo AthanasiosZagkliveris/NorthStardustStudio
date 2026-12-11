@@ -86,7 +86,7 @@ Every change uses the existing components (`DayButton`, `AddButton`, `TextLink`,
 | C2 | The Calendar **opens on today, chosen**, its entries listed under the month | 3, 4 | S |
 | C3 | A **Today** button beside the month name, shown only when another month is in view | 3 | S |
 | C4 | The **days of the months around shown faded** (their numbers, no dots), pressable to go there; no empty row | 1 | S |
-| C5 | **One way to open an entry**: pressing any entry opens it in the day (as a note does now): a card date shows its Time and Note and an **Open page** link; the item's own Add Note and Expand all go. Only "+ Add note" adds | 5, 6 | M |
+| C5 | **One way to open an entry**: pressing any entry opens it in the day (as a note does now): a card date shows its Time and Note and an **Open page** link (since 2026-12-11 "Open card", opening the card at the date's field: AI 9 s10, "Every internal link opens the exact card"); the item's own Add Note and Expand all go. Only "+ Add note" adds | 5, 6 | M |
 | C6 | **A day says what it holds** to a screen reader ("Thursday 10 December, 2 entries"), and the **arrow keys** move between days (Home and End to the week's ends, Page Up and Down by month) | WCAG 2.2, S5, S7 | S |
 
 **Then (about 3 hours):**

@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,401 tests in 225 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,432 tests in 226 files (2,430 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -43,7 +43,7 @@ More than four tests in five check either the screens (1,003) or the business ru
 
 | Group | Tests | Files | Where | What it protects |
 | --- | --- | --- | --- | --- |
-| Screens | 1,008 | 98 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
+| Screens | 1,017 | 99 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
 | Business rules | 907 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
 | Saved data and examples | 159 | 18 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
@@ -57,7 +57,7 @@ More than four tests in five check either the screens (1,003) or the business ru
 These draw a part of the app and use it as a founder would: open a tile, tick a box, add a card, fold a band. Each test checks one rule from the specifications or the layout rules.
 
 - **Page editors** (592, `components/interview/editors/`): the Business pages (Foundation, Customer Engagement, Infrastructure & Capability, Financials), Legal Entity, Strategy and the others. Example: removing an Offering unticks it on every card that ticked it.
-- **Tiles and dialogs** (189, `tiles/`): Master Tiles, carousels, floating cards, and a walk that opens every link in both examples and a fresh Organisation.
+- **Tiles and dialogs** (198, `tiles/`): Master Tiles, carousels, floating cards, a walk that opens every link in both examples and a fresh Organisation, and each kind of internal link landing on its card and field.
 - **Fields** (57, `fields/`): tables, dropdowns, ratings, notes, date cells.
 - **Rails** (38, `rails/`) and **cards** (24, `cards/`): the side dots, the page arrows, card faces and their completeness.
 - **The rest of the frame** (92): the Menu, Notes, Calendar, header, shared controls and the Workbook's Financial Documents.
@@ -1352,7 +1352,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (10 files, 190 tests): tiles, dialogs, floating cards and the Inventory
+### src/components/interview/tiles/ (11 files, 199 tests): tiles, dialogs, floating cards and the Inventory
 
 #### AllLinks.test.tsx (3)
 
@@ -1582,6 +1582,21 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **the field status line** (2)
   - says nothing when there is nothing to say
   - says a scenario's own value, with its reset
+
+#### openPlace.test.ts (9)
+
+- **where each kind of link is sent (openPlace)** (3)
+  - a card: its page, with the card and its field to open there
+  - a field: its page, with the field to open there
+  - a setting: Settings, at its row, Back returning where the link was
+- **the page lands on the card** (5)
+  - a card link (the Calendar, Card Notes, the Glossary) opens the floating card and focuses its field
+  - a card held with its kind's prefix (a founder's) and a pair stacked (a legal expense under its requirement) still lands on its own field
+  - a field link (Search's Fields, a Note's link) to a field on a floating card opens the card first
+  - an answer link (Search's Your answers) on a floating card opens the card and focuses the answer
+  - a field in a tile's dialog: the tile that holds it is pressed
+- **the Calendar's dates name their card and field** (1)
+  - a supplier's start and end, and a legal fee
 
 #### tileLayers.test.tsx (31)
 

@@ -462,17 +462,17 @@ The chosen day's date as its title, with the AddButton Today at the title's righ
 
 ### Calendar entry
 
-One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows Open page, its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.
+One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows its link (Open card: its card at the date's field; Open Settings for a key date kept there; Open page only for a date with no card), its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.
 
 - **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/organization-calendar.css` (also `src/styles/card-title-row.css`, `src/styles/tick-cell.css`, `src/styles/notepad.css`).
-- **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (Open page, an optional Time, Notes) for a card date; the Notes' card for a note.
+- **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (the link to where the date is, an optional Time, Notes) for a card date; the Notes' card for a note.
 - **States:** closed, open, hover, focus.
 - **Used in:** every entry of a chosen day; an entry pressed in a period's list opens here, in its day.
 - **Custom properties it reads:** `--capability-color`, `--line-rule`, `--card-padding`, `--space-field`.
 
 | Variant | Where | Note |
 |---|---|---|
-| card-date | .org-calendar-task | a date a card holds: Open page, its optional Time and its own Notes |
+| card-date | .org-calendar-task | a date a card holds: Open card, its optional Time and its own Notes |
 | note | .org-calendar-day-note .notepad-note | a dated note, open: the Notes' own card (name, words, links, Date, Time, x) |
 
 | Number | Value |

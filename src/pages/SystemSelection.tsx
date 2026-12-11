@@ -16,6 +16,8 @@ import InfoNote from "../components/interview/fields/InfoNote.tsx";
 import AppHeader from "../components/shell/AppHeader";
 import AppFooter from "../components/shell/AppFooter";
 import OrganizationCalendarPanel from "../components/calendar/OrganizationCalendarPanel";
+import { openPlace as openLinkTarget } from "../components/interview/tiles/openPlace";
+import type { CalendarTask } from "../services/CalendarTaskService";
 
 import CapabilityDescriptionDialog from "../components/capabilities/CapabilityDescriptionDialog";
 import InterviewHeader from "../components/interview/editors/InterviewHeader";
@@ -549,23 +551,11 @@ export default function SystemSelection() {
     // resumes wherever the interview was last left.
     // `targetSectionNumber` is read by Conversation.tsx's own
     // loading effect.
-    function openTask(systemNumber: number, sectionNumber: number) {
-
-        const system = systems.find(candidate => candidate.number === systemNumber);
-
-        if (!system) {
-            return;
+    /** A Calendar entry's link: where its date is (its card and field; AI 9 s10). */
+    function openTask(task: CalendarTask) {
+        if (task.open) {
+            openLinkTarget(navigate, task.open);
         }
-
-        navigate("/introduction", {
-
-            state: {
-                system,
-                targetSectionNumber: sectionNumber
-            }
-
-        });
-
     }
 
     return (
