@@ -25,7 +25,7 @@ const MARKETING = [
   ["docs/marketing/01-marketing-plan.md", "proposal", "The marketing plan: who TILES is for and the message, how the competitors promote themselves, what works on a small budget, the channels in order, the stages from now to Version 1, and how to tell what works.", true],
   ["docs/marketing/02-store-text.md", "reference", "The store text: the short and the full description of TILES for Google Play and the Microsoft Store, in the owner's final wording.", true],
   ["docs/marketing/03-promo-video.md", "research", "The promotional video: where a video is shown, how a short app video is made, what the planning apps show, and a first timed script for TILES (needs further work).", true],
-  ["docs/marketing/04-pricing-strategy.md", "proposal", "The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (Identity free, one payment for the full service, paid upgrades, a licence for advisers), why it is sustainable, and the Beta questions that test it.", true],
+  ["docs/marketing/04-pricing-strategy.md", "proposal", "The pricing strategy: what LivePlan, Upmetrics, IdeaBuddy, Bizplan and others charge and how, TILES compared, the options for Version 1, the recommendation (Identity free, about £9 a month for the full service, perhaps a yearly offer, TILES Plus later, a licence for advisers), why it is sustainable, and the Beta questions that test it.", true],
 ];
 const TESTING = [
   ["docs/testing/01-app-tests-guide.md", "reference", "The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files).", false],
@@ -84,7 +84,7 @@ const DESIGN = [
   ["docs/design/questions/08-positioning-tile.md", "specification", "The Positioning tile's questions as built, by stage: control, limits, options, the help and the connections.", true],
   ["docs/design/interface/10-help-texts-guide.md", "specification", "What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check.", true],
   ["docs/design/interface/11-symbols.md", "current design", "The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads.", true],
-  ["docs/design/interface/12-first-visit-tour.md", "proposal", "The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave."],
+  ["docs/design/interface/12-first-visit-tour.md", "specification", "The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave."],
   ["docs/design/interface/13-colours.md", "current design", "The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it."],
   ["docs/design/questions/14-competitor-questions.md", "specification", "The Competitor card: every question and option, as built (K1 to K10, in the card's order, by the competitor's type).", true],
   ["docs/design/questions/15-value-proposition.md", "specification", "The Value Proposition tile: what it asks, the draft sentence it writes and the open items it lists, built in part.", true],
@@ -96,7 +96,7 @@ const DESIGN = [
   ["docs/design/questions/20-financials-and-inventory.md", "specification", "The page Financials as one chapter of Master Tiles, the Offering Economics card, the questions RV1 and FN1, and the Inventory's changes IN1 to IN5; built in part (the questions and the Offering Economics card are still to build).", true],
   ["docs/design/questions/21-strategy.md", "specification", "Strategy: SW1, the SWOT suggestions, SC1 to SC3 and the Compass draft, Themes, Goals and Metrics linked to the plan; built in part (SW1, SC1 to SC3 and the Compass draft).", true],
   ["docs/design/questions/18-channel-fees-and-sales-forecast.md", "specification", "Channel fees on Customer Engagement (the read-only Fees on a subchannel, the UK rows) and what Sales Forecast adds (Tried it, the time to buy, the market-size check); built.", true],
-  ["docs/design/research/07-delivery-and-capacity-research.md", "proposal", "Delivery and capacity: what the sources say, what the app asks today, what is missing, and seven additions in priority order; not built.", true],
+  ["docs/design/research/07-delivery-and-capacity-research.md", "research", "Delivery and capacity: what the sources say, what the app asked, what was missing, and the seven additions, built as Questions 19.", true],
   ["docs/design/questions/19-capacity-and-delivery.md", "specification", "Capacity & Delivery: the Delivery tile renamed, Research 7's seven additions on the Delivery card (DV1 to DV13), the dialog and Sustainability's check, the Lumen Workshops through the Online Store, and the decisions; built in part (Sustainability's check, section 5, is still to build).", true],
   ["docs/design/questions/10-legal-starts.md", "proposal", "Legal starts: the registrations, taxes and legal expenses the Legal Entity can start from Definition and the Business pages, by country, each with its official source; the eight decisions; stages 1 to 4 built (section 6).", true],
   ["docs/design/questions/05-auto-filled-answers.md", "reference", "Auto-filled answers: every answer the app drafts, starts, offers or works out from an earlier one (about 120): the field, the kind, its sources, the code and the document that describes it.", true],
@@ -196,7 +196,7 @@ const SPEC = [
 const PROPOSALS = [
   ["docs/proposals/workspace-d-duplicate-scenarios-compare.md", "proposal", "Workspace features D, not started: duplicate an Organisation or a card, financial scenarios, compare.", true],
   ["docs/proposals/workspace-e-founder-helpers.md", "proposal", "Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints).", true],
-  ["docs/proposals/apps-on-every-system.md", "proposal", "The app on every system, not started: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9.", true],
+  ["docs/proposals/apps-on-every-system.md", "proposal", "The app on every system, the web app built (batches 2, 3, 3b, 4a), the stores still to do: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9.", true],
 
 ];
 const ARCHIVE = [
