@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,401 tests in 222 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,401 tests in 223 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -43,7 +43,7 @@ More than four tests in five check either the screens (1,003) or the business ru
 
 | Group | Tests | Files | Where | What it protects |
 | --- | --- | --- | --- | --- |
-| Screens | 1,005 | 97 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
+| Screens | 1,007 | 98 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
 | Business rules | 907 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
 | Saved data and examples | 158 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
@@ -134,7 +134,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve
 
-### src/components/controls/ (7 files, 34 tests)
+### src/components/controls/ (8 files, 36 tests)
 
 #### backWord.test.ts (2)
 
@@ -178,6 +178,12 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 - **Boxes written again only when they change (useQuietInput)** (2)
   - leaves a tick box and the rounds untouched when the page draws again with the same values, and still calls the newest handler
   - writes a box again when what it shows changes
+
+#### TextField.test.tsx (2)
+
+- **TextField: the letters show at once, the page follows** (2)
+  - hands every change on in order, and the page draws the words
+  - keeps the newest words while the page is behind, and shows a value the page sends that it did not send (an undo)
 
 #### TitleTooltips.test.tsx (10)
 
