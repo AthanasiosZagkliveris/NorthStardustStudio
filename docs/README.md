@@ -14,22 +14,22 @@ Status: **index**, written 2026-12-11. One line per document: where it is, what 
 ## Contents
 
 1. [The standard of the documents](#1-the-standard-of-the-documents)
-2. [The app](#2-the-app-app)
-3. [The user guide](#3-the-user-guide-guide)
-4. [The design of the Foundation (`04-foundation/`, Foundation 1 and 2)](#4-the-design-of-the-foundation-designfoundation-foundation-1-and-2)
-5. [The questions (`05-questions/`, Questions 1 to 21)](#5-the-questions-designquestions-questions-1-to-21)
-6. [The interface (`06-interface/`, Interface 1 to 13)](#6-the-interface-designinterface-interface-1-to-13)
-7. [The research and the sources (`07-research/`, Research 1 to 18)](#7-the-research-and-the-sources-designresearch-research-1-to-18)
-8. [The library (`08-library/`, Library 1 to 7)](#8-the-library-designlibrary-library-1-to-7)
-9. [The records (`09-records/`, Records 1 to 4)](#9-the-records-designrecords-records-1-to-4)
-10. [The tests](#10-the-tests-testing)
-11. [Rules for the assistant](#11-rules-for-the-assistant-ai)
-12. [The specifications](#12-the-specifications-specifications)
-13. [The marketing](#13-the-marketing-marketing)
-14. [The proposals](#14-the-proposals-proposals)
-15. [The archive](#15-the-archive-archive)
+2. [The app](#2-the-app-01-app)
+3. [The user guide](#3-the-user-guide-02-guide)
+4. [The specifications](#4-the-specifications-03-specifications)
+5. [The design of the Foundation (`04-foundation/`, Foundation 1 and 2)](#5-the-design-of-the-foundation-04-foundation-foundation-1-and-2)
+6. [The questions (`05-questions/`, Questions 1 to 21)](#6-the-questions-05-questions-questions-1-to-21)
+7. [The interface (`06-interface/`, Interface 1 to 13)](#7-the-interface-06-interface-interface-1-to-13)
+8. [The research and the sources (`07-research/`, Research 1 to 24)](#8-the-research-and-the-sources-07-research-research-1-to-24)
+9. [The library (`08-library/`, Library 1 to 7)](#9-the-library-08-library-library-1-to-7)
+10. [The records (`09-records/`, Records 1 to 4)](#10-the-records-09-records-records-1-to-4)
+11. [The tests](#11-the-tests-10-testing)
+12. [Rules for the assistant](#12-rules-for-the-assistant-11-ai)
+13. [The marketing](#13-the-marketing-12-marketing)
+14. [The proposals](#14-the-proposals-13-proposals)
+15. [The archive](#15-the-archive-14-archive)
 
-The design documents are grouped by what they hold, and each folder has its own sequence from 1, in the order the app shows things (the questions run Identity, Brand, Business, Strategy). A document is cited by its folder and number, "Questions 2" or "Interface 1"; the number is in the file name and the title. Until 2026-11-21 the documents had one sequence for all the folders (1 to 55); the old numbers are in the last table here, for reading older log rows, commits and PRs. The alphabetical index of the subjects is [index.md](index.md); the index of the places in the app is [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).
+The documents stand on fourteen numbered shelves, one folder each, in the order a reader needs them: the app and its guide, the specifications of its pages, the design (Foundation, Questions, Interface), the research, the library and the records, then the tests, the assistant's rules, the marketing, the proposals and the archive. Each shelf has its own sequence from 1, in the order the app shows things (the questions run Identity, Brand, Business, Strategy). A document is cited by its shelf's name and its number, "Questions 2" or "Interface 1" (the shelf's number is left out); the number is in the file name and, on the design shelves (04 to 09), in the title. Until 2026-12-11 the shelves were `app/`, `guide/`, `specifications/`, `design/foundation/` to `design/records/`, `testing/`, `ai/`, `marketing/`, `proposals/` and `archive/`, with the design-system map at `design/README.md`. Until 2026-11-21 the documents had one sequence for all the folders (1 to 55); the old numbers are in the last table here, for reading older log rows, commits and PRs. The alphabetical index of the subjects is [index.md](index.md); the index of the places in the app is [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).
 
 ## 1. The standard of the documents
 
@@ -60,7 +60,27 @@ How a founder uses the app, step by step, and an overview of the app, its specif
 | [02-guide/02-overview.md](02-guide/02-overview.md) | reference | The app: what it is, where its guide and specifications are, and how its answers connect. | 2026-12-11 |
 | [02-guide/03-future-features.md](02-guide/03-future-features.md) | proposal | Every idea for after Version 1: an AI Assistant, Team working mode, Voice mode, more languages and countries, the other features ranked and scored, what the first version leaves out, the Business System ideas for later, and the other proposals kept for later. | 2026-12-11 |
 
-## 4. The design of the Foundation (`04-foundation/`, Foundation 1 and 2)
+## 4. The specifications (`03-specifications/`)
+
+The pages of the four Systems (Identity, Brand, Business, Strategy), the Inventory, the Workbook and the Settings.
+
+| Document | Kind | What it holds | Updated |
+|---|---|---|---|
+| [03-specifications/01-identity-system/01-definition.md](03-specifications/01-identity-system/01-definition.md) | current design | 1. Identity System, 1. Definition: the master tile with its four tiles (Organisation, Early Positioning, Mission, Vision), its layout, reactions and readers, and the extra information that is neither built nor a future feature. | 2026-12-07 |
+| [03-specifications/02-brand-system/01-brand.md](03-specifications/02-brand-system/01-brand.md) | current design | 2. Brand System: the one page, its two chapters and their tiles, what each asks, reads and writes, and the rules it follows. | 2026-11-28 |
+| [03-specifications/03-business-system/README.md](03-specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-12-07 |
+| [03-specifications/03-business-system/01-foundation.md](03-specifications/03-business-system/01-foundation.md) | specification | Page 1, Foundation & Engagement, Section 1: the Foundation. | 2026-12-07 |
+| [03-specifications/03-business-system/02-channels.md](03-specifications/03-business-system/02-channels.md) | specification | Page 1, Foundation & Engagement, Section 2, part 1: the channels. | 2026-12-07 |
+| [03-specifications/03-business-system/03-customer-relationships.md](03-specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-11-28 |
+| [03-specifications/03-business-system/04-infrastructure-and-capability.md](03-specifications/03-business-system/04-infrastructure-and-capability.md) | specification | Page 2, Section 3: Infrastructure & Capability. | 2026-12-07 |
+| [03-specifications/03-business-system/05-revenue-and-pricing.md](03-specifications/03-business-system/05-revenue-and-pricing.md) | specification | Section 4: Revenue & Pricing, drawn on the page Financials. | 2026-12-07 |
+| [03-specifications/03-business-system/06-costs-funding-and-position.md](03-specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-12-11 |
+| [03-specifications/05-inventory/README.md](03-specifications/05-inventory/README.md) | current design | The Inventory: the help tile of Infrastructure & Capability that holds every card of the page, as tiles or a table, under one funnel. | 2026-11-21 |
+| [03-specifications/04-strategy-system/01-situation-and-direction.md](03-specifications/04-strategy-system/01-situation-and-direction.md) | current design | 4. Strategy System, Situation & Direction: the four Master Tiles, the cards of the Strategic Period, what the page reads and writes, and the rules it follows. | 2026-12-07 |
+| [03-specifications/06-workbook/README.md](03-specifications/06-workbook/README.md) | current design | The Workbook: the page drawn as a dialog, and each of its sections: Business Documents, Financial Documents, Review, References and Glossary, Card Notes. | 2026-12-07 |
+| [03-specifications/07-settings/README.md](03-specifications/07-settings/README.md) | specification | Settings: the Settings screen (how it is drawn and the rule each part follows), the reading mode (Appearance) and Focus, all three in the header's Menu. | 2026-12-08 |
+
+## 5. The design of the Foundation (`04-foundation/`, Foundation 1 and 2)
 
 The single description of the Foundation capability (1) and its Part F, the card structure (2), from which the structure tables and the catalogue record are generated.
 
@@ -69,7 +89,7 @@ The single description of the Foundation capability (1) and its Part F, the card
 | [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-07 |
 | [04-foundation/02-card-structure.md](04-foundation/02-card-structure.md) | current design | Card structure: what the user can reach in each card, row by row, and why. The structure tables and the catalogue record are generated from it. | 2026-12-07 |
 
-## 5. The questions (`05-questions/`, Questions 1 to 21)
+## 6. The questions (`05-questions/`, Questions 1 to 21)
 
 How the questions work, then one document for each tile in the order the app shows them. **How they work:** 1 (the plan, the order of work and, in section 11, the form of a tile document), 2 (every question, the connections and the evidence), 3 (the flow), 4 (the first published version and what is left for later), 5 (every auto-filled answer), 6 (every question in one table with its permanent code, generated). **Identity System:** 7 (the Organisation), 8 (Positioning), 9 (Purpose & Beliefs), 10 (the legal starts). **Brand System:** 11 (the Ambassador). **Business System:** 12 (the Segment), 13 (the Profile), 14 (the Competitor), 15 (the Value Proposition), 16 (the Offering), 17 (Customer Engagement), 18 (channel fees and Sales Forecast), 19 (Capacity & Delivery), 20 (Financials and the Inventory). **Strategy System:** 21. **How to word them:** Interface 10 and, in Questions 2, sections 3 and 4.
 
@@ -97,7 +117,7 @@ How the questions work, then one document for each tile in the order the app sho
 | [05-questions/20-financials-and-inventory.md](05-questions/20-financials-and-inventory.md) | specification | The page Financials as one chapter of Master Tiles, the Offering Economics card, the questions RV1 and FN1, and the Inventory's changes IN1 to IN5; built in part (the questions and the Offering Economics card are still to build). | 2026-12-11 |
 | [05-questions/21-strategy.md](05-questions/21-strategy.md) | specification | Strategy: SW1, the SWOT suggestions, SC1 to SC3 and the Compass draft, Themes, Goals and Metrics linked to the plan; built in part (SW1, SC1 to SC3 and the Compass draft). | 2026-11-28 |
 
-## 6. The interface (`06-interface/`, Interface 1 to 13)
+## 7. The interface (`06-interface/`, Interface 1 to 13)
 
 What every screen shares, from the shared components (1) to the smallest text: the text holders (2), the free texts (3), the Frequency options (4), the reactions (5), the text links (6), the pop-ups (7), the tooltips (8), the help texts (9), the guide to what an "i" says (10), the symbols of the Capabilities and the Systems (11), the first visit (12) and the colours (13).
 
@@ -117,9 +137,9 @@ What every screen shares, from the shared components (1) to the smallest text: t
 | [06-interface/12-first-visit-tour.md](06-interface/12-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-09 |
 | [06-interface/13-colours.md](06-interface/13-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-11 |
 
-## 7. The research and the sources (`07-research/`, Research 1 to 18)
+## 8. The research and the sources (`07-research/`, Research 1 to 24)
 
-The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12) how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), what TILES lacks against the planning apps (16), the help and data pages (17), welcoming new users (18) and the competitors (23).
+The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12), how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), what TILES lacks against the planning apps (16), the help and data pages (17), welcoming new users (18), app tour videos (19), stopping layout regressions (20), calendars (21), settings (22), the competitors (23) and receiving funding (24).
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
@@ -148,7 +168,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [07-research/23-competitors.md](07-research/23-competitors.md) | research | The competitors in one document: who they are, what they charge and how popular they are, what they offer (needs, AI, working with others, languages, currencies), how they look and welcome a new person, their terms, how they promote themselves, what users praise and complain about, how large they are, and TILES compared. | 2026-12-11 |
 | [07-research/24-receiving-funding.md](07-research/24-receiving-funding.md) | research | Receiving funding: what the documents already say about funding and who owns it, how start-up funding reaches the founder in the six countries (one payment, regular payments, uneven instalments, milestones, once a year, after the spending), the Funding tile's every field and option compared, the gaps, and Periodic laid out as the Payment Plan's Instalments. | 2026-12-11 |
 
-## 8. The library (`08-library/`, Library 1 to 7)
+## 9. The library (`08-library/`, Library 1 to 7)
 
 The library system (1), the assets library with the component defaults (2), the generated lists of components and fields (3, 4), the library measured against the app (5), and its two logs (6, 7).
 
@@ -162,7 +182,7 @@ The library system (1), the assets library with the component defaults (2), the 
 | [08-library/06-library-log.md](08-library/06-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-11 |
 | [08-library/07-app-structure-log.md](08-library/07-app-structure-log.md) | log | The app structure log: every change of the tables, that is of the structure of the app, newest on top. | 2026-12-02 |
 
-## 9. The records (`09-records/`, Records 1 to 4)
+## 10. The records (`09-records/`, Records 1 to 4)
 
 The log of every change (1), what has not been done (2), and the generated catalogue record and structure tables (3, 4).
 
@@ -173,7 +193,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-07 |
 | [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-02 |
 
-## 10. The tests (`10-testing/`)
+## 11. The tests (`10-testing/`)
 
 What the app's tests check, file by file, and how they run.
 
@@ -182,7 +202,7 @@ What the app's tests check, file by file, and how they run.
 | [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-11 |
 | [10-testing/02-layout-rule-coverage.md](10-testing/02-layout-rule-coverage.md) | generated | Which written layout rule (AI 9's tables) has a check: the rule table's check ids, or the probe, the Screens comparison or a test; and the rows with none yet. | 2026-12-11 |
 
-## 11. Rules for the assistant (`11-ai/`)
+## 12. Rules for the assistant (`11-ai/`)
 
 Standing rules, references and playbooks for an AI assistant working on the project, the code map and the folder plan.
 
@@ -199,26 +219,6 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 | [11-ai/08-card-kinds.md](11-ai/08-card-kinds.md) | reference | The kinds of card, where each one's code is, how its head is built. | 2026-11-28 |
 | [11-ai/09-layout-rules.md](11-ai/09-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-11 |
 | [11-ai/10-layout-assets.md](11-ai/10-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-11 |
-
-## 12. The specifications (`03-specifications/`)
-
-The pages of the four Systems (Identity, Brand, Business, Strategy), the Inventory, the Workbook and the Settings.
-
-| Document | Kind | What it holds | Updated |
-|---|---|---|---|
-| [03-specifications/01-identity-system/01-definition.md](03-specifications/01-identity-system/01-definition.md) | current design | 1. Identity System, 1. Definition: the master tile with its four tiles (Organisation, Early Positioning, Mission, Vision), its layout, reactions and readers, and the extra information that is neither built nor a future feature. | 2026-12-07 |
-| [03-specifications/02-brand-system/01-brand.md](03-specifications/02-brand-system/01-brand.md) | current design | 2. Brand System: the one page, its two chapters and their tiles, what each asks, reads and writes, and the rules it follows. | 2026-11-28 |
-| [03-specifications/03-business-system/README.md](03-specifications/03-business-system/README.md) | index | The Business System: its five sections on three pages, the file, editor and data module of each, and what crosses between the pages. | 2026-12-07 |
-| [03-specifications/03-business-system/01-foundation.md](03-specifications/03-business-system/01-foundation.md) | specification | Page 1, Foundation & Engagement, Section 1: the Foundation. | 2026-12-07 |
-| [03-specifications/03-business-system/02-channels.md](03-specifications/03-business-system/02-channels.md) | specification | Page 1, Foundation & Engagement, Section 2, part 1: the channels. | 2026-12-07 |
-| [03-specifications/03-business-system/03-customer-relationships.md](03-specifications/03-business-system/03-customer-relationships.md) | specification | Page 1, Foundation & Engagement, Section 2, part 2: customer relationships (section 18 holds a worked example and the column rules). | 2026-11-28 |
-| [03-specifications/03-business-system/04-infrastructure-and-capability.md](03-specifications/03-business-system/04-infrastructure-and-capability.md) | specification | Page 2, Section 3: Infrastructure & Capability. | 2026-12-07 |
-| [03-specifications/03-business-system/05-revenue-and-pricing.md](03-specifications/03-business-system/05-revenue-and-pricing.md) | specification | Section 4: Revenue & Pricing, drawn on the page Financials. | 2026-12-07 |
-| [03-specifications/03-business-system/06-costs-funding-and-position.md](03-specifications/03-business-system/06-costs-funding-and-position.md) | specification | Section 5: Costs, Funding & Position, drawn on the page Financials. | 2026-12-11 |
-| [03-specifications/05-inventory/README.md](03-specifications/05-inventory/README.md) | current design | The Inventory: the help tile of Infrastructure & Capability that holds every card of the page, as tiles or a table, under one funnel. | 2026-11-21 |
-| [03-specifications/04-strategy-system/01-situation-and-direction.md](03-specifications/04-strategy-system/01-situation-and-direction.md) | current design | 4. Strategy System, Situation & Direction: the four Master Tiles, the cards of the Strategic Period, what the page reads and writes, and the rules it follows. | 2026-12-07 |
-| [03-specifications/06-workbook/README.md](03-specifications/06-workbook/README.md) | current design | The Workbook: the page drawn as a dialog, and each of its sections: Business Documents, Financial Documents, Review, References and Glossary, Card Notes. | 2026-12-07 |
-| [03-specifications/07-settings/README.md](03-specifications/07-settings/README.md) | specification | Settings: the Settings screen (how it is drawn and the rule each part follows), the reading mode (Appearance) and Focus, all three in the header's Menu. | 2026-12-08 |
 
 ## 13. The marketing (`12-marketing/`)
 
