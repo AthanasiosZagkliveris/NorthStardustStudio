@@ -103,7 +103,8 @@ export const SIZES = [...WIDTHS.map(width => [width, 1000]), [1366, 768]];
 /**
  * THE WIDE CHECK (--wide): all three reading modes (sepia too) and the screen classes of the website's profiles and of the minimum width
  * (768): Tablet 768 and 1024 wide; Laptop 1200 and wider and lower than 1250 (the 1440 x 864 and 1440 x 1024 reference cases, and 1366 x 768,
- * the common laptop); Desktop 1200 and wider and 1250 or higher. Its findings are kept in baseline-wide.json, apart from the standard baseline.
+ * the common laptop); Desktop 1200 and wider and 1250 or higher. It has no baseline (since 2026-12-11, the tests review: baseline-wide.json held 1,147 accepted
+ * findings, most gone from the app, the rest hiding sepia faults), so it lists every finding; sepia is walked each night (nightly.yml, layout-sepia).
  */
 export const WIDE_THEMES = ["light", "sepia", "dark"];
 export const WIDE_SIZES = [[768, 1024], [1024, 768], [1366, 768], [1440, 864], [1440, 1024], [1920, 1000], [1920, 1300]];
@@ -1097,7 +1098,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     // (A card made by a "+" gets a random id each run: an id -- eight letters and digits after a hyphen -- is not part of a finding's key.)
     const plain = text => text.replace(/(?<=-)[a-z0-9]{8}(?![a-z0-9])/g, "~");
     // (CHECK_BASELINE: a record of its own, kept outside the repository: the nightly run's, last night's findings; see .github/workflows/nightly.yml.)
-    const BASELINE_FILE = process.env.CHECK_BASELINE || (wide ? fileURLToPath(new URL("./baseline-wide.json", import.meta.url)) : STANDARD_BASELINE_FILE);
+    // (The wide check has no baseline of its own: without CHECK_BASELINE it lists every finding.)
+    const BASELINE_FILE = process.env.CHECK_BASELINE || (wide ? null : STANDARD_BASELINE_FILE);
+    if (!BASELINE_FILE && process.argv.includes("--write-baseline")) {
+        throw new Error("The wide check keeps no baseline: fix what it finds (a known finding is never accepted into a baseline).");
+    }
     const keyOf = failure => plain([failure.example, failure.page, failure.theme, failure.width, ...(failure.height ? [failure.height] : []), failure.rule, failure.where, failure.tile].join("|"));
     // WHAT THIS RUN COVERED (2026-11-22): the pages it opened, not the pages it found something on. A page checked with no findings had kept its old
     // entries, so the wide baseline held 2,709 entries no run found any more (all 397 under the 24px rule, and two pages since renamed). A full run
@@ -1119,7 +1124,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
         console.log("Baseline written: " + merged.size + " known findings.");
         process.exit(0);
     }
-    const known = existsSync(BASELINE_FILE) && !process.argv.includes("--no-baseline") ? new Set(JSON.parse(readFileSync(BASELINE_FILE, "utf8")).map(entry => plain(entry.key))) : null;
+    const known = BASELINE_FILE && existsSync(BASELINE_FILE) && !process.argv.includes("--no-baseline") ? new Set(JSON.parse(readFileSync(BASELINE_FILE, "utf8")).map(entry => plain(entry.key))) : null;
     const shown = known ? failures.filter(failure => !known.has(keyOf(failure))) : failures;
     shown.forEach(failure => console.log(JSON.stringify(failure)));
     if (known) {
