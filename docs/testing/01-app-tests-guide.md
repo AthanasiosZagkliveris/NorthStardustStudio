@@ -1,6 +1,6 @@
 # App tests guide
 
-Status: **reference**, written 2026-11-21. The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, grouped as screens, business rules, saved data and examples, whole pages, design system and docs, and content files. Counted on main of 2026-11-21; what to run after a change is AI 3.
+Status: **reference**, written 2026-11-21; the list of every test (from "Every test, in detail" to the end) **generated** since 2026-12-11 by `npm run docs:tests` from the tests themselves. The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, grouped as screens, business rules, saved data and examples, whole pages, design system and docs, and content files. What to run after a change is AI 3.
 
 **Contents**
 
@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,433 tests in 227 files (2,431 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+How many tests and files there are, in all and in each group and folder, is counted at the top of [Every test, in detail](#every-test-in-detail), written from the tests themselves. Two more tests are skipped on purpose and are not in that list: they rewrite the saved examples and the saved document words, and run only when asked. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -29,8 +29,9 @@ How to run them:
 | Command | What it runs | When |
 | --- | --- | --- |
 | `npm run test:changed` | only the tests that reach the files you changed | while working |
-| `npx vitest run` | every test (about 110 seconds) | before a push |
-| `npm run verify` | every test, then the code and docs checks | before a push; CI runs the same checks, plus a build, on every push |
+| `npx vitest run` | every test (about 2 minutes) | before a push |
+| `npm run docs:tests` | writes the list of every test in this guide again (about a minute) | after adding, renaming or removing a test |
+| `npm run verify` | every test, then the code and docs checks, this guide's list included | before a push; CI runs the same checks, plus a build, on every push |
 | `npx vitest run src/framework/engine/financial` | one folder or one file | when looking at one area |
 
 ### How much of the code the tests reach
@@ -39,55 +40,55 @@ Measured on 2026-11-22 with `npx vitest run --coverage` (`@vitest/coverage-v8`, 
 
 ### The six groups
 
-More than four tests in five check either the screens (1,003) or the business rules behind them (905).
+Most tests check either the screens or the business rules behind them. The count of each group is at the top of [Every test, in detail](#every-test-in-detail).
 
-| Group | Tests | Files | Where | What it protects |
-| --- | --- | --- | --- | --- |
-| Screens | 1,017 | 99 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
-| Business rules | 907 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
-| Saved data and examples | 160 | 19 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
-| Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
-| Design system and docs | 128 | 22 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
-| Content files | 63 | 1 | `src/framework/parser/` | the Systems' Markdown links resolve and their three files agree |
+| Group | Where | What it protects |
+| --- | --- | --- |
+| Screens | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
+| Business rules | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
+| Saved data and examples | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
+| Whole pages | `src/pages/` | each page opens, moves and exports as a whole |
+| Design system and docs | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
+| Content files | `src/framework/parser/` | the Systems' Markdown links resolve and their three files agree |
 
 ### What each group checks
 
-### Screens: 1,003 tests
+### Screens
 
 These draw a part of the app and use it as a founder would: open a tile, tick a box, add a card, fold a band. Each test checks one rule from the specifications or the layout rules.
 
-- **Page editors** (592, `components/interview/editors/`): the Business pages (Foundation, Customer Engagement, Infrastructure & Capability, Financials), Legal Entity, Strategy and the others. Example: removing an Offering unticks it on every card that ticked it.
-- **Tiles and dialogs** (198, `tiles/`): Master Tiles, carousels, floating cards, a walk that opens every link in both examples and a fresh Organisation, and each kind of internal link landing on its card and field.
-- **Fields** (57, `fields/`): tables, dropdowns, ratings, notes, date cells.
-- **Rails** (38, `rails/`) and **cards** (24, `cards/`): the side dots, the page arrows, card faces and their completeness.
-- **The rest of the frame** (92): the Menu, Notes, Calendar, header, shared controls and the Workbook's Financial Documents.
+- **Page editors** (`components/interview/editors/`): the Business pages (Foundation, Customer Engagement, Infrastructure & Capability, Financials), Legal Entity, Strategy and the others. Example: removing an Offering unticks it on every card that ticked it.
+- **Tiles and dialogs** (`tiles/`): Master Tiles, carousels, floating cards, a walk that opens every link in both examples and a fresh Organisation, and each kind of internal link landing on its card and field.
+- **Fields** (`fields/`): tables, dropdowns, ratings, notes, date cells.
+- **Rails** (`rails/`) and **cards** (`cards/`): the side dots, the page arrows, card faces and their completeness.
+- **The rest of the frame**: the Menu, Notes, Calendar, header, shared controls and the Workbook's Financial Documents.
 
-### Business rules: 905 tests
+### Business rules
 
 These run the app's logic without drawing anything, so they are fast and exact about numbers and words.
 
-- **Questions and choices** (161, `choices/`): what each Segment, Profile, Offering and Competitor is asked, and the Mission, Vision, Ambassador and Strategy options. Example: a Profile's questions follow its Segment's answers.
-- **Money** (132 in `financial/`): amounts, the cash flow, funding, position, contingency, the cost of each Offering, the owner's minimum pay. The forecast, payment and cost files beside the folder are counted under Everything else.
-- **Channels** (39) and **legal** (29): channel resources and fees; legal facts, starts, suggestions and the US states.
-- **Everything else in `framework/engine/`** (544): the Business Documents and forecast, demand against capacity, journey suggestions, search, statuses, card dates, the palette, labels with "&".
+- **Questions and choices** (`choices/`): what each Segment, Profile, Offering and Competitor is asked, and the Mission, Vision, Ambassador and Strategy options. Example: a Profile's questions follow its Segment's answers.
+- **Money** (`financial/`): amounts, the cash flow, funding, position, contingency, the cost of each Offering, the owner's minimum pay.
+- **Channels** and **legal**: channel resources and fees; legal facts, starts, suggestions and the US states.
+- **Everything else in `framework/engine/`**: the Business Documents and forecast, demand against capacity, journey suggestions, search, statuses, card dates, the palette, labels with "&".
 
-### Saved data and examples: 148 tests
+### Saved data and examples
 
-- **Services** (110): saving and loading an Organisation, bringing old answers up to date, and the two example businesses (Quillfield and Lumen & Loom) checked for drift and completeness.
-- **Data** (33) and **hooks** (5): the glossary places and the shared hooks.
+- **Services**: saving and loading an Organisation, bringing old answers up to date, and the two example businesses (Quillfield and Lumen & Loom) checked for drift and completeness.
+- **Data** and **hooks**: the glossary places and the shared hooks.
 
-### Whole pages: 115 tests
+### Whole pages
 
 Each page opened as a whole: Landing (importing an Organisation file), System selection, the Conversation, Review, Workbook, Settings and the export flow. `examplePages.lumen.test.tsx` and `examplePages.quillfield.test.tsx` draw every page of both examples and compare them with a saved snapshot, so an unplanned change to any page shows up.
 
-### Design system and docs: 116 tests
+### Design system and docs
 
-- **Library** (46): the design library's asset contracts, inventory and tables agree with the app.
-- **Styles** (46): every look uses the shared tokens.
-- **Docs** (17): every file, class and value a rulebook names exists in the code, and this guide lists every test file.
-- **House rules** (7, `src/test/`): no em dash in the app's text, no page found by a fixed number, and the layout probe's own rules.
+- **Library**: the design library's asset contracts, inventory and tables agree with the app.
+- **Styles**: every look uses the shared tokens.
+- **Docs**: every file, class and value a rulebook names exists in the code.
+- **House rules** (`src/test/`): no em dash in the app's text, no page found by a fixed number, and the layout probe's own rules.
 
-### Content files: 63 tests
+### Content files
 
 `contentRelations.test.ts` reads the Systems' Markdown: every Dynamic Field link reaches a real page and column (the Finance link included), every shared field name is registered, and each System's Answers, Questions and Help files list the same Sections.
 
@@ -97,10 +98,11 @@ A green run proves the logic, not the look: the simulated page has no real layou
 
 | Check | What it catches | Command |
 | --- | --- | --- |
-| Layout check | sizes, gaps, alignment and overlaps in a real browser, at 768 to 1920 wide; CI also runs it on pull requests to main and when started by hand | `npm run check:layout` (one page: `-- --pages=<Page>`) |
+| Layout check | sizes, gaps, alignment and overlaps in a real browser: the probe's desktop pages, and the rule table's walk (`tools/scripts/layout-check/rules.mjs`) on every Foundation page and layer from the phone to the widest window; on a pull request only the rows of the parts it changes, once in each screen group; every row at every size each night (`nightly.yml`); which written rule has a check is [Layout rule coverage](02-layout-rule-coverage.md) | `npm run check:layout` (one page: `-- --pages=<Page>`) |
+| Screens comparison | every element's final style on every page, against main's, at the screen sizes a pull request names | `.github/workflows/screens.yml` (on pull requests) |
 | Style lints | a colour, corner or gap outside the tokens; a shared control restyled elsewhere; unused CSS | part of `npm run verify` |
 | Import boundaries | a shared part reaching into a page or an editor | part of `npm run verify` and the pre-commit hook |
-| Docs checks | the generated parts of the rulebook out of date, a doc that breaks the documentation standard, a questions register out of step | `npm run docs:check` |
+| Docs checks | the generated parts of the rulebook out of date, a doc that breaks the documentation standard, a questions register out of step; this guide's list of every test out of step with the tests | `npm run docs:check`; `npm run docs:tests:check` |
 
 The pre-commit hook runs four checks before every commit, in about 15 seconds: the types, the import boundaries, the CSS lint and the docs checks. A failure stops the commit.
 
@@ -108,33 +110,42 @@ The full description of each layer is in `docs/ai/03-toolchain-and-verification-
 
 ### Every test, file by file
 
-Every test is listed, in its own words (tests that only repeat for another System, example or reading mode are written once), on the tab Every test, in detail and its six sub-tabs, one per group above.
+Every test is listed in its own words under [Every test, in detail](#every-test-in-detail), one part for each group above, folder by folder and file by file. The list is written from the tests themselves: after adding, renaming or removing a test, run `npm run docs:tests` and commit the guide.
 
 ## Every test, in detail
 
-The tabs under this one list all 202 test files and every test in them, one tab for each of the six groups on the Overview tab (counts and paths are in its table). Each test is written in the words the test itself uses, under the heading its file gives it.
+Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-The lists come from the full run of 21 November 2026, on the Finance link fix, now on main. Tests that differ only by System, example or reading mode are written once, with the list of what varies; each of them is still counted.
+**2,432 tests in 226 files.**
+
+| Group | Tests | Files |
+| --- | --- | --- |
+| [Screens](#screens-every-test) | 1,045 | 102 |
+| [Business rules](#business-rules-every-test) | 909 | 70 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
+| [Whole pages](#whole-pages-every-test) | 111 | 10 |
+| [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
+| [Content files](#content-files-every-test) | 63 | 1 |
 
 ## Screens: every test
 
-96 files, 1,003 tests. Each one draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would. The largest folders are the editors (one per page of the interview) and the tiles.
+102 files, 1,045 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
 #### CalendarAlone.test.tsx (8)
 
 - **the Calendar opened from the Menu, on the page it is pressed on** (8)
-  - draws nothing until it is asked for, then a side panel as the Notes panel: its title on top with the closing arrow, no handles
+  - draws nothing until it is asked for, then a side panel as the Notes panel: its title on top with the closing arrow, no handles (owner, 2026-11-22)
   - closes on Escape, and the key goes no further: the page never takes it as Back (the Notes panel's own Escape, useEscapeCloses)
   - stays open on a press outside it, as the Notes panel does
-  - holds "+ Add note" under every chosen day: a note dated that day opens in the day itself, and goes again when it closes empty
-  - opens on today, and the week starts on Monday unless Sunday is chosen
-  - moves the chosen day with the arrow keys, and names each day in full
-  - shows the month before or after when a finger swipes sideways on the month, not when it moves down
-  - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve
+  - holds "+ Add note" under every chosen day: a note dated that day opens in the day itself, and goes again when it closes empty (owner, 2026-12-06 and 2026-12-07)
+  - opens on today, and the week starts on Monday unless Sunday is chosen (Research 21 C1, C2)
+  - moves the chosen day with the arrow keys, and names each day in full (Research 21 C6)
+  - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
+  - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
 
-### src/components/controls/ (8 files, 37 tests)
+### src/components/controls/ (8 files, 38 tests)
 
 #### backWord.test.ts (2)
 
@@ -157,12 +168,14 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - gives a control with words of its own a tip for the key it answers to
   - gives no tip where the words already show the key
 
-#### NumberCell.test.tsx (3)
+#### NumberCell.test.tsx (5)
 
-- **NumberCell** (3)
+- **NumberCell** (5)
   - groups a figure of four digits or more at rest, and leaves smaller figures and words alone
   - shows what was typed while it has the focus, and the grouped figure once typing ends
   - takes the commas out of a figure typed with them
+  - takes its width step from its field, shows 2 decimals and rounds what was typed (owner, 2026-12-08)
+  - is the square box for a count of months or years
 
 #### RatingScale.test.tsx (9)
 
@@ -192,13 +205,13 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - shows a title in the app's tooltip and keeps the name of an icon with no text
   - describes, and does not rename, an element that has words of its own
   - shows nothing for what is not a pressed control, and nothing for a control that only repeats its own words
+  - raises no tip from a finger's focus however late it comes, and takes a tip away on a scroll (owner, 2026-12-03 11:00)
   - says the name of an icon that has no title
   - gives no second tip to a control that draws its own, and shows one tip at a time (owner, 2026-11-14 12:40)
   - has no tip for a control whose pop-up window is open, and takes the tip away when the window opens
   - has no tip for a dropdown cell, whose value is on it
   - gives a Back button that shows only its arrow (its word hidden in a narrow window) a tooltip
   - says the whole title of a tile whose title is cut short by an ellipsis, and nothing for one that fits
-  - raises no tip from a finger's focus however late it comes, and takes a tip away on a scroll (owner, 2026-12-03 11:00)
 
 #### Tooltip.test.tsx (2)
 
@@ -210,21 +223,24 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 
 #### BusinessCardFields.test.tsx (11)
 
-- **the business card › BusinessCard summary** (2)
-  - shows the summary only while folded
-  - puts the summary on its own row under the name
-- **the business card › BusinessCard name** (2)
-  - shows the name as text while folded and as a box once open
-  - names an unnamed folded card by its kind
-- **the missing scope › a card's fields show what it lacks exactly when its tile flashes** (2)
-  - shows what a card lacks, its Name included, once it is not a card just made
-  - is quiet while the card is a card just made and still open, and speaks when it is closed
-- **an optional field › an optional field opened by its tick box** (5)
-  - shows only its tick box and label until ticked, then the field, focused
-  - loads ticked when it already has content
-  - closes straight away when empty
-  - clears its text at once as it is unticked, marked as a removal the page can undo
-  - keeps nothing hidden, so the documents have nothing hidden to print
+- **the business card** (4)
+  - **BusinessCard summary** (2)
+    - shows the summary only while folded
+    - puts the summary on its own row under the name
+  - **BusinessCard name** (2)
+    - shows the name as text while folded and as a box once open
+    - names an unnamed folded card by its kind
+- **the missing scope** (2)
+  - **a card's fields show what it lacks exactly when its tile flashes** (2)
+    - shows what a card lacks, its Name included, once it is not a card just made
+    - is quiet while the card is a card just made and still open, and speaks when it is closed
+- **an optional field** (5)
+  - **an optional field opened by its tick box** (5)
+    - shows only its tick box and label until ticked, then the field, focused
+    - loads ticked when it already has content
+    - closes straight away when empty
+    - clears its text at once as it is unticked, marked as a removal the page can undo
+    - keeps nothing hidden, so the documents have nothing hidden to print
 
 #### CardNameInput.test.tsx (4)
 
@@ -255,7 +271,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 237 tests)
+### src/components/interview/editors/ (18 files, 240 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -281,9 +297,6 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 
 - **BrandStyleEditor as tiles** (4)
   - opens a colour's floating card from the Colours tile without an error
-  - is four large tiles: Colours, Typography with the Text Hierarchy, the Icon & Logo and the Brand Images
-  - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
-  - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 - **BrandStyleEditor limits** (1)
   - refuses a size over 120 px and anything but hex in a HEX box
 - **BrandStyleEditor cards** (3)
@@ -305,8 +318,12 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 - **BrandStyleEditor colour and typeface cards** (2)
   - sets Role and Colour beside their controls, the contrast inside the Colour's note
   - names a typeface's note Usage, as a colour's
+- **BrandStyleEditor as tiles** (4)
+  - is four large tiles: Colours, Typography with the Text Hierarchy, the Icon & Logo and the Brand Images
+  - draws every colour as a block on the Colours tile, and each colour's box in its dialog covered with it, carrying its name, role and code
+  - keeps the Text Hierarchy as its table under the typefaces, in the Typography tile's dialog
 
-#### BusinessEngagementEditor.test.tsx (26): Customer Engagement
+#### BusinessEngagementEditor.test.tsx (26)
 
 - **BusinessEngagementEditor folding** (6)
   - starts the per-Offering blocks and the page sections open (they are content)
@@ -347,7 +364,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - opens a lone type's card at once from its Offering's tile while nothing is removed (owner, 2026-11-14 13:54; kept 2026-11-16 19:18)
   - lists a removed source, and Restore brings it back; a relationship dialog lists no removed type
 
-#### BusinessFoundationEditor.test.tsx (26): Foundation (Segments, Profiles, Competitors, Offerings, Value Proposition)
+#### BusinessFoundationEditor.test.tsx (26)
 
 - **BusinessFoundationEditor folding** (4)
   - starts Profile cards collapsed but the Segment open
@@ -387,14 +404,6 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 - **BusinessFoundationEditor's Segment title (layout rules, section 9, "Tile title")** (1)
   - carries the full name as its tooltip, and is one line cut by an ellipsis that ends 12px before the x
 
-#### ChannelResourceTable.test.tsx (4)
-
-- **the Channel resources table (Customer Engagement, 1. Customer Channel)** (4)
-  - lists each channel resource with its cost, behaviour, home channel (and the others it shows in), stages and actions, read-only
-  - opens the card on 3. Infrastructure & Capability from the name, and names each action in a button
-  - is a fold of its own, open until folded, and is not drawn while the Segment has no resources
-  - lists two or more journey stages, offerings or actions one under the other, bulleted alike
-
 #### ChannelResources.test.tsx (16)
 
 - **a channel's resources, in its cell** (10)
@@ -417,15 +426,48 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 - **Typical costs are filtered by the channel's category** (1)
   - a Social Media channel is offered only the templates that fit it
 
+#### ChannelResourceTable.test.tsx (4)
+
+- **the Channel resources table (Customer Engagement, 1. Customer Channel)** (4)
+  - lists each channel resource with its cost, behaviour, home channel (and the others it shows in), stages and actions, read-only
+  - opens the card on 3. Infrastructure & Capability from the name, and names each action in a button
+  - is a fold of its own, open until folded, and is not drawn while the Segment has no resources
+  - lists two or more journey stages, offerings or actions one under the other, bulleted alike
+
 #### CountryScenarios.test.tsx (24)
 
-- **ten scenarios for each of the six countries (GB, IE, US, CA, AU, NZ), three of them the target audience** (6 × 4): for each country the same four tests
+- **ten scenarios for GB, three of them the target audience** (4)
+  - has the target audience's kinds of business in the country's classification
+  - keeps each organisation's country, legal form, activity and positioning through the answer
+  - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
+  - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
+- **ten scenarios for IE, three of them the target audience** (4)
+  - has the target audience's kinds of business in the country's classification
+  - keeps each organisation's country, legal form, activity and positioning through the answer
+  - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
+  - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
+- **ten scenarios for US, three of them the target audience** (4)
+  - has the target audience's kinds of business in the country's classification
+  - keeps each organisation's country, legal form, activity and positioning through the answer
+  - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
+  - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
+- **ten scenarios for CA, three of them the target audience** (4)
+  - has the target audience's kinds of business in the country's classification
+  - keeps each organisation's country, legal form, activity and positioning through the answer
+  - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
+  - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
+- **ten scenarios for AU, three of them the target audience** (4)
+  - has the target audience's kinds of business in the country's classification
+  - keeps each organisation's country, legal form, activity and positioning through the answer
+  - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
+  - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
+- **ten scenarios for NZ, three of them the target audience** (4)
   - has the target audience's kinds of business in the country's classification
   - keeps each organisation's country, legal form, activity and positioning through the answer
   - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
   - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
 
-#### FinancialEditors.test.tsx (16): Revenue & Pricing, Costs, Funding & Position
+#### FinancialEditors.test.tsx (16)
 
 - **FinancialFoundationEditor folding** (1)
   - draws each funding source as a tile whose card opens from it (owner, 2026-11-18 12:41: "make the Funding Sources into tiles")
@@ -437,7 +479,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - refuses an interest rate over 100%, a minus sign and more than 600 payments
 - **FinancialSustainabilityEditor number limits** (1)
   - refuses an Upfront share over 100% and letters in a price
-- **the plan's income tax setting (Settings)** (1)
+- **the plan's income tax setting (Global Settings)** (1)
   - asks for a basis, with none chosen at first, and a rate from 0 to 100 with two decimals
 - **a revenue stream's Begins & Payment and Orders & Delivery** (2)
   - stand as boxes of the shared bands, Begins & Payment then Orders & Delivery
@@ -475,23 +517,23 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - works out the Operational Contingency: OpEx a month, the target and the months to reach it
 - **the Costs and Funding Need sections with the cost nature and the cash to raise (I7)** (4)
   - is read only: the three totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed
-  - says what Settings contribute: the Opening Date, the capitalisation limit and the reserves
+  - says what the Global Settings contribute: the Opening Date, the capitalisation limit and the reserves
   - shows the Total Pre-operational Budget under the costs
   - the Establishment need is the cash to raise before the opening: the 30,000 of CapEx and its 3,000 contingency, not counted again as running costs
 - **fundingNeeds and financialPosition with a launch** (2)
   - a launch replaces the one-time costs it counts and the running months before the opening
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
-  - draws a card for each Offering: its price, direct cost, contribution, full cost with its running share, and margin
+  - draws a tile for each Offering, its full cost, price and margin, and floats its card: price, direct cost, contribution, full cost with its running share, and margin
 
-#### LegalEntityEditor.test.tsx (31)
+#### LegalEntityEditor.test.tsx (33)
 
 - **LegalEntityEditor folding** (3)
   - puts Expand all on the subsection's heading row
   - starts requirement cards folded and opens a new one
   - shows a folded requirement's name in its head and the rest under it
 - **LegalEntityEditor number limits** (2)
-  - takes ownership to three decimals, and no minus sign in capital
+  - rounds ownership to two decimals, and no minus sign in capital (owner, 2026-12-08)
   - takes a Formation Date no later than today
 - **LegalEntityEditor founders & ownership** (3)
   - asks each founder's name, ownership and capital, and no longer roles or experience
@@ -517,7 +559,8 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - opens a box for each expense, with the add box, in the Expenses sub tile of Registrations & Expenses
   - lists every expense and every founder on their tiles, no display cap (the list scrolls; owner, 2026-11-09)
   - opens Registrations & Expenses as two sub tiles: Registrations (the formation's and the tax's numbers, the requirements nested), Expenses (owner, 2026-11-19 16:52)
-  - Lumen & Loom (UK) and Quillfield (US): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line (2 tests)
+  - Lumen & Loom (UK): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line
+  - Quillfield (US): the Registrations tile lists what its dialog holds, in the dialog's order and words, with no status line
 - **LegalEntityEditor the country, the legal form and the activities (the six countries and Other)** (3)
   - lists the six countries and Other; Other opens the list of every other country
   - gives Other the four generic legal forms and the typed activities; a country of the six keeps its own
@@ -525,15 +568,18 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 - **LegalEntityEditor: a change of country empties the state and the address** (2)
   - empties the address and the state the instant the country changes, and keeps them when the same country is chosen again
   - keeps the state, the legal form and the activities when the same country is chosen again (Questions 4, section 9)
+- **the founders' ownership as the person reads it (owner, 2026-12-08: three equal owners show 33.33% and make 100%)** (2)
+  - reads equal shares typed to 2 decimals as the whole
+  - keeps a total that is really short or over
 
 #### OpeningDate.test.tsx (11)
 
 - **the Opening Date field** (4)
   - stands on the Organisation tile, in the right column before the Activities, and hands the date on
-  - is no longer a setting of Settings' financial plan
+  - is no longer a setting of the Global Settings' financial plan
   - shows the plan's first month, worked out, with nothing to pick
   - is no longer a field of the Financial Foundation page
-- **the Opening Date in Settings** (1)
+- **the Opening Date in the Global Settings** (1)
   - is kept as an ISO date, and nothing else
 - **a card split at the Opening Date (rule C1)** (6)
   - rent of 1,500 from 3 months before the opening is 4,500 before it, and runs past it
@@ -551,32 +597,6 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - adds a process after the one whose + is pressed
   - moves a process down and up
   - removes a process, and clears the last one rather than removing it
-
-#### StrategyDates.test.tsx (10)
-
-- **StrategicPeriodEditor Objective dates** (2)
-  - clears End when Start moves past it
-  - keeps End when Start stays before it
-- **StrategicRoadmapEditor Objective bars** (4)
-  - draws a bar only for a complete period that runs forwards
-  - numbers bars by their own order in the Theme, not the Theme.Goal.Objective path
-  - says the periods fall outside the Strategic Period when they do
-  - still says no Objective has a period when none does
-- **StrategicPeriodEditor Objective Responsible** (2)
-  - is the Capability cards' side-label row (label beside a dropdown that takes the row) with several founders
-  - is not shown at all with ONE founder (no label, no dropdown, no empty row), and with none
-- **the Responsible tick on a Strategy Objective** (2)
-  - is ticked by default next to the label; unticking hides the dropdown and stores responsibleOff; re-ticking brings it back empty
-  - shows no tick with ONE founder
-
-#### StrategyFoundationEditor.test.tsx (3)
-
-- **StrategyFoundationEditor data-rail markers** (1)
-  - marks every sub-section with the id the section rail expects
-- **the SWOT's starts** (1)
-  - show a rated change's line once, though the saved starts already hold it (round of 2026-11-20 18:35 UTC+2, batch C)
-- **SW2, Which of these fit you?** (1)
-  - writes a ticked suggestion into its quadrant's list and keeps the founder's own lines (Questions 21, section 10)
 
 #### roadmapTooltip.test.tsx (6)
 
@@ -603,9 +623,53 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - gives every year heading its own box and every bar a pin offset
   - places a bar on its months at both levels
 
-### src/components/interview/editors/capability/ (21 files, 259 tests): Infrastructure & Capability
+#### StrategyDates.test.tsx (10)
 
-The largest folder: the resource, activity, partner and supplier cards of the Capability pages, how they look, what they ask and how their costs are worked out.
+- **StrategicPeriodEditor Objective dates** (2)
+  - clears End when Start moves past it
+  - keeps End when Start stays before it
+- **StrategicRoadmapEditor Objective bars** (4)
+  - draws a bar only for a complete period that runs forwards
+  - numbers bars by their own order in the Theme, not the Theme.Goal.Objective path
+  - says the periods fall outside the Strategic Period when they do
+  - still says no Objective has a period when none does
+- **StrategicPeriodEditor Objective Responsible** (2)
+  - is the Capability cards' side-label row (label beside a dropdown that takes the row) with several founders
+  - is not shown at all with ONE founder -- no label, no dropdown, no empty row -- and with none
+- **the Responsible tick on a Strategy Objective** (2)
+  - is ticked by default next to the label; unticking hides the dropdown and stores responsibleOff; re-ticking brings it back empty
+  - shows no tick with ONE founder
+
+#### StrategyFoundationEditor.test.tsx (4)
+
+- **StrategyFoundationEditor data-rail markers** (1)
+  - marks every sub-section with the id the section rail expects
+- **the SWOT's starts** (1)
+  - show a rated change's line once, though the saved starts already hold it (round of 2026-11-20 18:35 UTC+2, batch C)
+- **SW2, Which of these fit you?** (1)
+  - writes a ticked suggestion into its quadrant's list and keeps the founder's own lines (Questions 21, section 10)
+- **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
+  - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
+
+### src/components/interview/editors/capability/ (21 files, 259 tests)
+
+#### activities.test.tsx (12)
+
+- **BusinessCapabilityEditor completed activities** (8)
+  - files a completed activity under the grey Completed tile, out of its category's list
+  - returns an activity to its category's active list when it is un-ticked, and files one that is ticked under Completed
+  - has no Completed tile while no activity is completed, in Infrastructure and in Offering's Capability
+  - lists every completed activity, whichever category it belongs to, as card boxes of the one Completed tile (categories first, in order)
+  - gives Offering's Capability a grey Completed tile of its own, like Infrastructure's, and takes the nested Completed box out of its Activities
+  - files an Offering's Capability activity under its Completed tile when it is ticked, and back under Activities when it is un-ticked
+  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its Completed tick, which unfreezes it
+  - draws the grey of the finished ones from the completed tokens: ground, edge and text
+- **an activity made with "Other…" under a card's Activity status** (2)
+  - is the sole founder's, as Performer and Responsibility, and starts when the card does
+  - is left for the person to assign where there are several founders
+- **an Activity's Responsible** (2)
+  - is not shown at all in an organisation with ONE founder, and he is still the responsible one
+  - is unchanged with several founders (a Responsible dropdown)
 
 #### ActivityPeriodAndResources.test.tsx (13)
 
@@ -635,13 +699,26 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - does not offer an activity that ended before the card starts (the chosen one stays)
   - with no activity the list holds only + Add
   - choosing one stores it on the card; the link symbol beside the name opens it; nothing is made
-  - - Add makes an ordinary activity (the only founder's, starting with the card), chooses it and asks its name
+  - + Add makes an ordinary activity (the only founder's, starting with the card), chooses it and asks its name
   - changing the status makes nothing and takes nothing away
   - a card at Activity with no activity chosen is incomplete
 - **an older answer's derived activities** (1)
   - the activity a card's status made is the one the card chooses now, and an ordinary activity
 
-#### BoxesAndCards.test.tsx (42): the look of the Capability boxes and cards
+#### assetCards.test.tsx (5)
+
+- **technical support** (4)
+  - **services bundled into an asset** (3)
+    - a Technical Support supplier named by the asset is linked to it; another group, or an unnamed one, is not
+    - an asset that is not costing, or not a purchase, takes no service
+    - the cost line of the service says the asset it goes into, and the asset is worth both
+  - **the asset card** (1)
+    - shows the value with its services
+- **useful life** (1)
+  - **Useful life is not asked on a card** (1)
+    - an asset card has no Useful life field, whatever it costs: the years are set under the group on Global Settings
+
+#### BoxesAndCards.test.tsx (42)
 
 - **the boxes have no stroke: an inset light and an inset shade** (2)
   - takes the border out of a box altogether and gives it the light from the top left and the shade to the bottom right, per theme
@@ -649,7 +726,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **the opened cards, their cells and the Back button have no stroke either** (2)
   - paints the border they keep (it holds the box model) in the light and the shade, side by side, so the inset shadow runs into it
   - keeps the tick boxes' own box and takes no stroke from a disabled (frozen) cell
-- **the Delivery cards take the same edges, in one block that can be taken away** (1)
+- **the Delivery cards take the same edges, in one block that can be taken away (a Workspace is an ordinary resource card now)** (1)
   - keeps them out of the general rules and gives them the same tokens in a block of their own at the foot of the edges
 - **a tile's title, with its line, stands one line higher** (1)
   - starts the list 12px under the underline: it comes up by the lift the title measured for its tile
@@ -664,7 +741,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - gives a Workspace card (a resource card with the Workspace fields) the same side-label Status row
 - **the Responsible tick row is one row at every width** (4)
   - sets the tick, its words and the dropdown on one grid row that the narrow-card rules do not stack
-  - puts Qty, Price, currency and Frequency on ONE row: the currency over the side pickers' left edge, the Frequency to the name cell's right edge, the Price between
+  - puts Qty, Price and Frequency on ONE row (the currency in the Price's label, Research 15): the Frequency over the side pickers' left edge and to the name cell's right edge, the Price between
   - lets the Frequency column give way to the room left, and puts a Per unit Frequency with its Unit under the row
   - lets the Frequency go under the row in a card too narrow for them (under 358px of content)
 - **the box name above a floating card** (3)
@@ -699,7 +776,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - multiplies the page-3 glows by one token, --hover-lift (1.2)
   - rings a focused cell one way in every mode: the primary edge and a 3px ring at the one strength, --focus-ring-mix (cell-focus.css; 70% since 2026-11-07)
   - right-aligns the numbers of page 3 and leaves the text inputs
-  - makes the section's help drop-down 480px wide
+  - opens a section's guidance in its title's 'i', not a drop-down of its own (owner, 2026-12-03)
   - gives titles and captions their own inks, softer than the theme's extremes
   - draws a Workspace card's Deposit currency as plain text where the Price row's letters are (the currency picker's inner left padding)
 - **the page-3 edges reach only the cards, their cells and the Back buttons** (1)
@@ -727,7 +804,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - reads a chosen provider's price as the engine does
   - asks a resource's Quantity at Costs only, after the Status, and keeps it hidden otherwise
 - **BusinessCapabilityEditor Frequency and Responsibility side labels** (2)
-  - sets the label beside its dropdown: Status on a Resource, Responsible on a partner (whose Frequency, like a Resource's, keeps its label above, in the cost row)
+  - sets the label beside its dropdown: Status on a Resource (its Warranty a side row too, as its End date), Responsible on a partner (whose Frequency, like a Resource's, keeps its label above, in the cost row)
   - gives the two labels one shared column (--side-label-short) and the gap --side-label-gap, label and dropdown on one centre line
 - **BusinessCapabilityEditor Offering's Capability resources as boxes** (2)
   - lays the Resource cards out as closed square boxes, numbered in order, each opening its card
@@ -760,6 +837,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - Equipment (one group in Infrastructure) says the text of Devices & Tools, not a general sentence
   - Vehicles (two groups) says one line for each
 
+#### costInGroup.test.ts (4)
+
+- **a card that changes its category or group starts its Frequency again** (4)
+  - says Select (empty) for a group that offers several, and keeps nothing of the old frequency
+  - takes the only frequency a group offers
+  - takes the unit with an only Per unit frequency
+  - says Select where there is no group
+
 #### CostOptions.test.tsx (14)
 
 - **the options of the cost model** (5)
@@ -775,7 +860,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - a supplier or partner is asked for its option from the start
 - **the cost option on the card** (5)
   - shows the Cost option, then its Billing type as text, and the choice locks the Frequency
-  - a Percentage option shows the Rate override with the default rate of Settings beside it
+  - a Percentage option shows the Rate override with the default rate of the Global Settings beside it
   - a Fixed amount shows no Rate override and offers Monthly or Annually
   - an upfront franchise fee is One-time (not shown) and asks for the amortisation period
   - a supplier's card has the Cost option above its price
@@ -798,6 +883,20 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - a Warranty is a tick on equipment, with its date in a Calendar beside it once ticked
   - a Rate override is a contract's own percent, for a % of Rev price of Royalties and of a Revenue Partner
 
+#### delivery.test.tsx (9)
+
+- **BusinessCapabilityEditor Delivery** (6)
+  - shows a person's hours with no unit after the box (the label names the hours)
+  - does not draw '(founder)' or '(external)' after a person: it is in the tooltip and the input's name
+  - lists each Offering on the Delivery tile as a link that opens THAT Offering's Delivery card alone, floating, under the caption 'Delivery'
+  - asks LC1 on Capacity & Delivery: the Legal Entity's Gaps and Cover read in once, each ticked skill with its cover, or a link to the Activities
+  - sets a Delivery card's order number at the card's padding edge: no box of its own to the left of it
+  - carries no static explanation: the paragraphs sit behind the "i" of the hours label
+- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (3)
+  - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
+  - moves a saved Constraints text once into Other, one row a sentence
+  - draws the 85% mark on every bar
+
 #### Extras.test.tsx (13)
 
 - **where an extra is offered** (3)
@@ -817,6 +916,38 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - a lessor connected to a rented vehicle shows a Qty before its price, and Road tax
   - a producer offers its minimum and duties; a people card and a founder Allowance, Commission and Bonus
   - a founder card offers Allowance, Commission and Bonus
+
+#### founders.test.tsx (24)
+
+- **BusinessCapabilityEditor founders' roles** (4)
+  - asks one Frequency for the salary and both hours
+  - shows each founder's roles from the Founders Profile, read-only
+  - reads the roles a Legal Entity saved before the Founders Profile existed
+  - points to Founders & Ownership when a founder has none
+- **BusinessCapabilityEditor founders' Responsibilities** (8)
+  - counts what is done of all of them, beside the label
+  - shows only the rate beside the label, no word before it
+  - starts a list of more than five folded, and unfolds it from its arrow
+  - keeps what is done out of the list, in a Completed fold under it that starts folded
+  - starts a list of five or fewer folded as well: every list is collapsed by default
+  - stands the numbered list at the card's content edge, and its Completed row under the Responsibilities arrow
+  - collapses the list again every time the dialog opens; toggling inside an open dialog works
+  - has no arrow and no count while there is nothing to list
+- **a Partnership / Provider's Responsible** (3)
+  - is called Responsible
+  - is not shown at all in an organisation with ONE founder: no label, no text, no empty row (he is still responsible)
+  - keeps an explicit choice among several founders, and leaves it to the user with several or none
+- **the Responsible tick on a Capability card** (5)
+  - is ticked by default, next to the label, with the dropdown (tick, then label, then dropdown)
+  - unticking removes the field for that card and clears the choice; re-ticking brings the dropdown back empty
+  - starts unticked from a stored responsibleOff, and a card without the key is ticked
+  - an unticked activity is not given the founder its single Performer would make responsible
+  - shows no tick, no label and no dropdown with ONE founder
+- **BusinessCapabilityEditor founders' share of working hours** (4)
+  - says only the share of the working hours, without repeating the delivery hours of the field above
+  - shows nothing while the working hours are blank or 0
+  - adds the month a weekly Frequency counts to (new information), still without the delivery figure
+  - lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it
 
 #### GeneratedInsurances.test.tsx (6)
 
@@ -853,9 +984,9 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - a cost paid per unit shows the ticks alone: each Offering pays it in full
   - ticking a third Offering keeps the typed shares and starts it at 0; unticking one takes its share away
 
-#### ParentChild.test.tsx (30): a card and the activity it chooses
+#### ParentChild.test.tsx (30)
 
-- **the pure rules of the card and activity choice** (3)
+- **the pure rules of the card -> activity choice** (3)
   - reads an old answer's derived activity (it named its card in sourceId) as the activity the card chooses: the same activity, now an ordinary one
   - keeps the activity a card already chose, and leaves an activity of the user's own alone
   - a card with the Status Activity and no activity chosen is incomplete: Activity is missing; choosing one completes it
@@ -934,89 +1065,6 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **a partner or supplier card has its Group** (1)
   - shows its Group, with every group of the place in the list; the group picked decides whether it is a Partner or a Supplier
 
-#### activities.test.tsx (12)
-
-- **BusinessCapabilityEditor completed activities** (8)
-  - files a completed activity under the grey Completed tile, out of its category's list
-  - returns an activity to its category's active list when it is un-ticked, and files one that is ticked under Completed
-  - has no Completed tile while no activity is completed, in Infrastructure and in Offering's Capability
-  - lists every completed activity, whichever category it belongs to, as card boxes of the one Completed tile (categories first, in order)
-  - gives Offering's Capability a grey Completed tile of its own, like Infrastructure's, and takes the nested Completed box out of its Activities
-  - files an Offering's Capability activity under its Completed tile when it is ticked, and back under Activities when it is un-ticked
-  - FREEZES a completed activity (Infrastructure's and Offering's Capability's): every field is disabled but its Completed tick, which unfreezes it
-  - draws the grey of the finished ones from the completed tokens: ground, edge and text
-- **an activity made with "Other…" under a card's Activity status** (2)
-  - is the sole founder's, as Performer and Responsibility, and starts when the card does
-  - is left for the person to assign where there are several founders
-- **an Activity's Responsible** (2)
-  - is not shown at all in an organisation with ONE founder, who is still the responsible one
-  - is unchanged with several founders (a Responsible dropdown)
-
-#### assetCards.test.tsx (5)
-
-- **technical support › services bundled into an asset** (3)
-  - a Technical Support supplier named by the asset is linked to it; another group, or an unnamed one, is not
-  - an asset that is not costing, or not a purchase, takes no service
-  - the cost line of the service says the asset it goes into, and the asset is worth both
-- **technical support › the asset card** (1)
-  - shows the value with its services
-- **useful life › Useful life is not asked on a card** (1)
-  - an asset card has no Useful life field, whatever it costs: the years are set under the group on Settings
-
-#### costInGroup.test.ts (4)
-
-- **a card that changes its category or group starts its Frequency again** (4)
-  - says Select (empty) for a group that offers several, and keeps nothing of the old frequency
-  - takes the only frequency a group offers
-  - takes the unit with an only Per unit frequency
-  - says Select where there is no group
-
-#### delivery.test.tsx (9)
-
-- **BusinessCapabilityEditor Delivery** (6)
-  - shows a person's hours with no unit after the box (the label names the hours)
-  - does not draw '(founder)' or '(external)' after a person: it is in the tooltip and the input's name
-  - lists each Offering on the Delivery tile as a link that opens THAT Offering's Delivery card alone, floating, under the caption 'Delivery'
-  - asks LC1 on Capacity & Delivery: the Legal Entity's Gaps and Cover read in once, each ticked skill with its cover, or a link to the Activities
-  - sets a Delivery card's order number at the card's padding edge: no box of its own to the left of it
-  - carries no static explanation: the paragraphs sit behind the "i" of the hours label
-- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (3)
-  - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
-  - moves a saved Constraints text once into Other, one row a sentence
-  - draws the 85% mark on every bar
-
-#### founders.test.tsx (24)
-
-- **BusinessCapabilityEditor founders' roles** (4)
-  - asks one Frequency for the salary and both hours
-  - shows each founder's roles from the Founders Profile, read-only
-  - reads the roles a Legal Entity saved before the Founders Profile existed
-  - points to Founders & Ownership when a founder has none
-- **BusinessCapabilityEditor founders' Responsibilities** (8)
-  - counts what is done of all of them, beside the label
-  - shows only the rate beside the label, no word before it
-  - starts a list of more than five folded, and unfolds it from its arrow
-  - keeps what is done out of the list, in a Completed fold under it that starts folded
-  - starts a list of five or fewer folded as well: every list is collapsed by default
-  - stands the numbered list at the card's content edge, and its Completed row under the Responsibilities arrow
-  - collapses the list again every time the dialog opens; toggling inside an open dialog works
-  - has no arrow and no count while there is nothing to list
-- **a Partnership / Provider's Responsible** (3)
-  - is called Responsible
-  - is not shown at all in an organisation with ONE founder: no label, no text, no empty row (that founder is still responsible)
-  - keeps an explicit choice among several founders, and leaves it to the user with several or none
-- **the Responsible tick on a Capability card** (5)
-  - is ticked by default, next to the label, with the dropdown (tick, then label, then dropdown)
-  - unticking removes the field for that card and clears the choice; re-ticking brings the dropdown back empty
-  - starts unticked from a stored responsibleOff, and a card without the key is ticked
-  - an unticked activity is not given the founder its single Performer would make responsible
-  - shows no tick, no label and no dropdown with ONE founder
-- **BusinessCapabilityEditor founders' share of working hours** (4)
-  - says only the share of the working hours, without repeating the delivery hours of the field above
-  - shows nothing while the working hours are blank or 0
-  - adds the month a weekly Frequency counts to (new information), still without the delivery figure
-  - lays the founder card's head out as the other cards: the number at the body's edge, the name 8px after it
-
 ### src/components/interview/editors/engagement/ (1 file, 24 tests)
 
 #### customerChannels.test.tsx (24)
@@ -1065,23 +1113,6 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - takes the user's life stage that fits where only one does, even if it was never saved
 
 ### src/components/interview/editors/legal/ (5 files, 61 tests)
-
-#### LegalExpenseCard.test.tsx (10)
-
-- **the Legal Entity expense in the value** (3)
-  - has a Date, read as an ISO date
-  - links exactly one registration: an earlier answer with several keeps the first
-  - a one-time expense falls in the month of its own date, else the month of the formation
-- **the Legal Entity expense card** (5)
-  - sets the Date straight after the name, before the Cost
-  - draws the Frequency as wide as its longest option, as the cost row's Frequency is
-  - types the Date into the expense
-  - chooses one linked registration from a dropdown; choosing another replaces it
-  - keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights
-- **what cannot be in the Formation's date** (1)
-  - says a registered company's date is not in the future, nor after the Opening Date
-- **what a registration number may hold** (1)
-  - takes digits only, no more than the country's, where its shape is digits
 
 #### earlyPositioning.test.tsx (21)
 
@@ -1132,6 +1163,23 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - gives a parent or legal guardian a minor or a young adult as the user: an adult or a senior goes
   - takes the Commercial & Professional away from a Student or Young Adult buyer
 
+#### LegalExpenseCard.test.tsx (10)
+
+- **the Legal Entity expense in the value** (3)
+  - has a Date, read as an ISO date
+  - links exactly one registration: an earlier answer with several keeps the first
+  - a one-time expense falls in the month of its own date, else the month of the formation
+- **the Legal Entity expense card** (5)
+  - sets the Date straight after the name, before the Cost
+  - draws the Frequency filling its place beside the Cost, as the cost row's Frequency in the other floated cards (owner, 2026-12-09)
+  - types the Date into the expense
+  - chooses one linked registration from a dropdown; choosing another replaces it
+  - keeps insurance out: its help sends insurance, licences and certificates to Documents & Rights
+- **what cannot be in the Formation's date** (1)
+  - says a registered company's date is not in the future, nor after the Opening Date
+- **what a registration number may hold** (1)
+  - takes digits only, no more than the country's, where its shape is digits
+
 #### positioningIds.test.ts (5)
 
 - **the ids of Early Positioning (design Questions 4): the lists the user sees, the ids a saved answer may hold, and the words of the exports agree** (5)
@@ -1165,7 +1213,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **LegalEntityEditor requirement note** (1)
   - names a requirement's note as the expenses name theirs
 
-### src/components/interview/editors/purpose/ (1 file, 4 tests): Purpose & Beliefs
+### src/components/interview/editors/purpose/ (1 file, 4 tests)
 
 #### PurposeChoices.test.tsx (4)
 
@@ -1176,7 +1224,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (12 files, 57 tests): the shared fields
+### src/components/interview/fields/ (12 files, 61 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1187,6 +1235,17 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - moves a row down and up
   - deletes a row, and clears the last one rather than removing it
 
+#### fieldMarks.test.tsx (5)
+
+- **every field knows its key** (3)
+  - from its page, its section, its card and its label, marked on its holder
+  - tells an answer from what is none of the person's answers
+  - is not recorded outside a page
+- **every control has a key, whatever draws it** (1)
+  - marks controls no label component reaches, and cards, from where they sit and what they are called
+- **a field's key, by its id** (1)
+  - stays the same when the field's label is renamed, so a link to it keeps working
+
 #### FoldAllToggle.test.tsx (5)
 
 - **FoldAllToggle** (5)
@@ -1196,13 +1255,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - offers Expand all while a nested fold is closed
   - is hidden for one card, whatever it holds
 
-#### InfoNote.test.tsx (4)
+#### InfoNote.test.tsx (5)
 
-- **InfoNote** (4)
+- **InfoNote** (5)
   - renders a Formula point and a source link
   - never links a source whose domain is not accepted
   - glues the i to the last word of its label
   - leaves a label without a note as plain text
+  - opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)
 
 #### InterviewInput.test.tsx (5)
 
@@ -1228,6 +1288,27 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - follows a line dragged to another place
   - draws each line's own end and placeholder where asked, and only the first placeholder where not
 
+#### numberInput.test.ts (16)
+
+- **limitedNumberText** (14)
+  - keeps digits and one point within the limits
+  - blocks letters
+  - blocks a minus sign
+  - blocks a second point
+  - blocks going over the maximum
+  - rounds more decimals than the field takes, typed or pasted; a whole number takes no point
+  - rounds what was typed to the field's decimals, never more than 2 (owner, 2026-12-08: 39.258 turns into 39.26)
+  - shows a decimal with exactly 2 digits and a whole number as it is (owner, 2026-12-08)
+  - picks the width step from what the field allows (Library 2, VAR019; owner, 2026-12-08)
+  - refuses pasted text the same way, whole
+  - lets a value saved before the limits be deleted a character at a time
+  - refuses anything else in place of a value saved before the limits
+  - takes averages to two decimals for monthly counts and items per order
+  - asks for the keypad that suits the box
+- **limitedHexText** (2)
+  - keeps a # and up to six hex characters
+  - blocks anything else
+
 #### OptionPicker.test.tsx (5)
 
 - **one control-sizing rule for pickers** (3)
@@ -1244,35 +1325,6 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - are named Previous page and Next page, drawn with their character as the fallback
   - let ← and → turn the page only where nothing else uses the arrows
 
-#### fieldMarks.test.tsx (5)
-
-- **every field knows its key** (3)
-  - from its page, its section, its card and its label, marked on its holder
-  - tells an answer from what is none of the person's answers
-  - is not recorded outside a page
-- **every control has a key, whatever draws it** (1)
-  - marks controls no label component reaches, and cards, from where they sit and what they are called
-- **a field's key, by its id** (1)
-  - stays the same when the field's label is renamed, so a link to it keeps working
-
-#### numberInput.test.ts (13)
-
-- **limitedNumberText** (11)
-  - keeps digits and one point within the limits
-  - blocks letters
-  - blocks a minus sign
-  - blocks a second point
-  - blocks going over the maximum
-  - blocks more decimals than allowed
-  - refuses pasted text the same way, whole
-  - lets a value saved before the limits be deleted a character at a time
-  - refuses anything else in place of a value saved before the limits
-  - takes averages to two decimals for monthly counts and items per order
-  - asks for the keypad that suits the box
-- **limitedHexText** (2)
-  - keeps a # and up to six hex characters
-  - blocks anything else
-
 #### textLinks.test.ts (2)
 
 - **the text links** (2)
@@ -1287,7 +1339,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - opens and closes a whole group
   - treats an empty group as not all open
 
-### src/components/interview/rails/ (3 files, 38 tests): the Pages and Sections rails
+### src/components/interview/rails/ (3 files, 38 tests)
 
 #### BulletRail.test.tsx (11)
 
@@ -1352,16 +1404,16 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (11 files, 199 tests): tiles, dialogs, floating cards and the Inventory
+### src/components/interview/tiles/ (11 files, 201 tests)
 
 #### AllLinks.test.tsx (3)
 
 - **every link of every tile's list** (3)
-  - opens the right card (the item that was pressed, of the kind its tile holds) under its tile's name; Back closes it and the focus is back on the item; a second press works
+  - opens the right card -- the item that was pressed, of the kind its tile holds -- under its tile's name; Back closes it and the focus is back on the item; a second press works
   - draws no list item under the + box of its tile
-  - walks the page of a fresh organisation too: every tile without a link is plain, and nothing breaks (was AllLinksFresh.test.tsx, merged 2026-12-03, Research 20 step 4)
+  - walks the page of a fresh organisation too: every tile without a link is plain, and nothing breaks
 
-#### AllTiles.test.tsx (14): the Inventory tile
+#### AllTiles.test.tsx (14)
 
 - **where a tile belongs** (2)
   - an Offering resource is filed like Infrastructure's: its category and its group, 'No category' / 'No group' while it has none
@@ -1389,12 +1441,42 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **the Inventory's smart options (owner, 2026-11-14 20:08)** (1)
   - offers a journey stage only where, with the Offering chosen, a card is used at it; a ticked one stays
 
-#### CardTile.test.tsx (1): the side of a dialog's tile
+#### capabilityFloor.test.ts (22)
+
+- **the floor** (12)
+  - a row says where it belongs and what it is connected to
+  - the Founders can be left out; a Workspace is a resource card, so it goes with the Resources
+  - a row's place and type: a channel-toned row is the Offering's 'channel' type, and there is no Channel place
+  - the categories of the channel type are those of the channel-made cards (and never the Founders)
+  - the counts of the types add up to the tiles of a place
+  - filters by place, status, payment frequency and cost range
+  - a tile lists where it belongs, then its status and cost, as plain lines (no labels, no arrows)
+  - a circle's links: an activity is seen from the card that chose it too, a Workspace card links its chosen activity and its supplier
+  - an activity a partner performs is seen from the partner's side, and from the card that chose it
+  - the Costs option isolates the tiles that have an expense; the cost order and range then apply to them
+  - can be sorted by name and by cost
+  - a cost reads as the Costs section counts it: times the quantity; a founder's pay and the Workspace's deposit are costs too
+- **the Inventory's figures (owner, 2026-11-13 12:32: "it doesn't present accurate information")** (5)
+  - a share of revenue is a percentage: no currency on its tile, last in a cost sort, in no range of money
+  - the date orders put the cards by start date, a card with none last, then by name; the cards keep their own order (owner, 2026-11-22 09:59 UTC+2)
+  - a cost in another currency says its code on its tile; a figure with pence keeps two decimals
+  - the Status sort puts the rows with no status after those with one
+  - a bought asset priced Per unit is one-time, as the Financial Foundation counts it
+- **the Inventory's remaining calls (owner, 2026-11-13 16:50)** (2)
+  - sorts the costs by frequency first -- one-time, yearly, monthly, per unit, a share of revenue --, then the amount, rows without a cost last
+  - Resources holds the channel's resources
+- **the Inventory's Journey Stages under Belongs to (owner, 2026-11-14 11:51)** (2)
+  - All (no stage ticked) keeps every card of the place
+  - a stage ticked keeps the channel cards used at it; two ticked keep either
+- **the Inventory's columns stand where a row fills them (owner, 2026-11-14 13:54)** (1)
+  - a column with nothing to show is not offered; one row filling it is enough
+
+#### CardTile.test.tsx (1)
 
 - **pageTileSide** (1)
-  - measures the first master tile shown, not a hidden Segment's (owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions)
+  - measures the first master tile shown, not a hidden Segment's
 
-#### FloatingCards.test.tsx (42)
+#### FloatingCards.test.tsx (43)
 
 - **the lists on the page tiles are real controls** (11)
   - makes each item a button of its own, the tile's own button still opening the section
@@ -1422,7 +1504,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - shows, under the Status, one line per connected card (the activity it made, the partner or provider it uses); a click opens that card above/below this one
   - shows, on a provider's card, one line per resource that uses it; a click opens that resource with the card
   - gives a Partners & Suppliers card no Category row (its tile says Partner or Supplier): its Group comes first
-  - gives an Activity card a Group under its name; changing it files the activity in that group (Infrastructure) or sets it (Offering), no Other…
+  - gives an Activity card a Group under its name; changing it files the activity in that group (Infrastructure) or sets it (Offering), no Other… under its name; changing it files the activity in that category (Infrastructure) or sets it (Offering), no Other…
   - a resource that is Partners & Suppliers picks a Group (of any of the two types) and then a Name from that group; changing the Group above clears the name
   - a resource at the status Activity shows, below its Status, the activity it chose with its category, and the link symbol that opens it
   - gives an Infrastructure resource a Category and a Group; moving it files the card there and it stays open
@@ -1434,13 +1516,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **no card is dragged: a card keeps its place, and so its number (owner, 2026-11-22 09:59 UTC+2; WCAG 2.5.7)** (2)
   - keeps the Activities in the order they were made, none draggable
   - does not make other lists draggable
-- **the point a page tile scales from** (2)
+- **the point a page tile scales from** (3)
   - is the corner, edge or centre its place in the group sets
   - moves toward the centre as far as it takes to keep the scaled tile inside a narrow card
+  - never scales from a point outside the tile, even where the tile stands outside its room (the Inventory tile jumped under the pointer)
 - **the stylesheet of the page tiles, the floating cards and the dialog ground** (4)
-  - scales a page tile to 110% on HOVER only, about its aimed corner, above its neighbours, with no motion when reduced
+  - lifts a page tile on HOVER by its shadow and grows it 4%, inside the 12px gap -- it never grows over its neighbours (owner, 2026-11-23 18:32 and 2026-11-24 04:47 UTC+2) -- with no motion when reduced
   - underlines a list item under the pointer and the focus
-  - floats every card, a founder's too, with a drop shadow, 492px wide: one width, set by the floating card alone
+  - floats every card, a founder's too, with a drop shadow, 494px wide: one width, set by the floating card alone
   - sets an Activity card's Performer and Responsible rows with their dropdowns next to the labels, 12px apart
 - **the point a page tile scales from is set once while the pointer stays** (1)
   - is not measured again when a press moves the focus: the tile (already grown) would be taken for its size and slide from under the pointer
@@ -1448,6 +1531,60 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - gives the opener back its focus WITHOUT a ring after Escape or Back, however it was opened
   - does the same for a tile opened into its dialog
   - lets no tile grow under a resting pointer after the close, until the pointer really moves
+
+#### inventoryAndChannelTiles.test.tsx (20)
+
+- **cards made from a Customer Channel** (4)
+  - a card made from a template lives in its own category and group, in the channel's colour; only blank ones stay in the Channel tile
+  - stand among the section's cards as tiles of a hue of their own: the Resources and Partners & Suppliers views, not tiles on the page
+  - open floating from their tile, as auto-generated cards: the name is the link to the channel, there is no x, and the rest is editable
+  - are not tiled in Infrastructure: a card linked from a channel stays where it is
+- **Inventory: a tile's circle and the legend's circles never add up** (1)
+  - shows the provider tile and its connected resources when its circle is pressed, even after a legend circle was pressed; the legend then clears the chip
+- **the Inventory funnel menu** (4)
+  - stands in three groups -- Show, Order, Table (the Table in the Table view only) -- with From / To only while Costs is ticked, and the tick Linked (owner, 2026-11-14 18:17)
+  - orders its blocks Include, Sort, Belongs to, then Status / Linked / Costs, all three labelled blocks folded at first, each arrow right after its label
+  - lays out the tick boxes on their label's centre line (no margin of their own)
+  - spaces its rows with the rulebook's two tokens only: 12px between blocks and around labels, 6px between ticks, label and control
+- **the Inventory table** (4)
+  - maps a card to Section, Category, Group, Cost and Frequency, one line for one cost
+  - gives every card one line: a Workspace's deposit and extras are rows of their own (owner, 2026-11-13 16:50)
+  - fills a Legal Entity expense with the funnel's names -- Section Legal, Type Legal expense --, name, cost and frequency only
+  - shows the eleven columns in order, the second cost's line dimmed with the name repeated, the links as bullets only (their text a tooltip)
+- **the lines of channel-made cards** (1)
+  - sets the line of a card a Customer Channel made (its text and bullet) in the channel teal in a category tile's list, and not the others
+- **the Channel group** (2)
+  - reads Channel in the Group column and as the last line of a tile for a card of the Customer Channel (Section, Type and Category keep their values)
+  - offers Channel as a Group under the category of the channel's cards, and narrows to them when ticked
+- **the table mode: surface, columns, sizes** (4)
+  - hides and shows the columns from the COLUMNS block (Name always shown), Status and Linked off while the Costs isolation is on
+  - sizes the table's text in three steps of the type scale with the S / M / L toggle, 14px by default below 1900 wide
+  - draws the table on an opaque calm surface per theme with a sticky heading, a band of the card's hue
+  - keeps the fixed Name column on top and opaque in every row state, its heading fixed to the left too (owner, 2026-11-12 23:54)
+
+#### openField.test.tsx (4)
+
+- **opening a field** (2)
+  - opens the field's System at its page, with the field to focus
+  - focuses and highlights the field once it is on the page
+- **the field status line** (2)
+  - says nothing when there is nothing to say
+  - says a scenario's own value, with its reset
+
+#### openPlace.test.ts (9)
+
+- **where each kind of link is sent (openPlace)** (3)
+  - a card: its page, with the card and its field to open there
+  - a field: its page, with the field to open there
+  - a setting: Settings, at its row, Back returning where the link was
+- **the page lands on the card** (5)
+  - a card link (the Calendar, Card Notes, the Glossary) opens the floating card and focuses its field
+  - a card held with its kind's prefix (a founder's) and a pair stacked (a legal expense under its requirement) still lands on its own field
+  - a field link (Search's Fields, a Note's link) to a field on a floating card opens the card first
+  - an answer link (Search's Your answers) on a floating card opens the card and focuses the answer
+  - a field in a tile's dialog: the tile that holds it is pressed
+- **the Calendar's dates name their card and field** (1)
+  - a supplier's start and end, and a legal fee
 
 #### SectionTiles.test.tsx (49)
 
@@ -1514,106 +1651,21 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **The first tile's hint (Interface 12, section 6)** (1)
   - stands above the first tile's questions once on the device, and goes with the first answer
 
-#### capabilityFloor.test.ts (21): the Inventory's rows, filters and sorts
-
-- **the floor** (12)
-  - a row says where it belongs and what it is connected to
-  - the Founders can be left out; a Workspace is a resource card, so it goes with the Resources
-  - a row's place and type: a channel-toned row is the Offering's 'channel' type, and there is no Channel place
-  - the categories of the channel type are those of the channel-made cards (and never the Founders)
-  - the counts of the types add up to the tiles of a place
-  - filters by place, status, payment frequency and cost range
-  - a tile lists where it belongs, then its status and cost, as plain lines (no labels, no arrows)
-  - a circle's links: an activity is seen from the card that chose it too, a Workspace card links its chosen activity and its supplier
-  - an activity a partner performs is seen from the partner's side, and from the card that chose it
-  - the Costs option isolates the tiles that have an expense; the cost order and range then apply to them
-  - can be sorted by name and by cost
-  - a cost reads as the Costs section counts it: times the quantity; a founder's pay and the Workspace's deposit are costs too
-- **the Inventory's figures (owner, 2026-11-13 12:32: "it doesn't present accurate information")** (5)
-  - a share of revenue is a percentage: no currency on its tile, last in a cost sort, in no range of money
-  - the date orders put the cards by start date, a card with none last, then by name; the cards keep their own order (owner, 2026-11-22 09:59 UTC+2)
-  - a cost in another currency says its code on its tile; a figure with pence keeps two decimals
-  - the Status sort puts the rows with no status after those with one
-  - a bought asset priced Per unit is one-time, as the Financial Foundation counts it
-- **the Inventory's remaining calls (owner, 2026-11-13 16:50)** (2)
-  - sorts the costs by frequency first (one-time, yearly, monthly, per unit, a share of revenue), then the amount, rows without a cost last
-  - Resources holds the channel's resources
-- **the Inventory's Journey Stages under Belongs to (owner, 2026-11-14 11:51)** (2)
-  - All (no stage ticked) keeps every card of the place
-  - a stage ticked keeps the channel cards used at it; two ticked keep either
-- **the Inventory's columns stand where a row fills them (owner, 2026-11-14 13:54)** (1)
-  - a column with nothing to show is not offered; one row filling it is enough
-
-#### inventoryAndChannelTiles.test.tsx (20)
-
-- **cards made from a Customer Channel** (4)
-  - a card made from a template lives in its own category and group, in the channel's colour; only blank ones stay in the Channel tile
-  - stand among the section's cards as tiles of a hue of their own: the Resources and Partners & Suppliers views, not tiles on the page
-  - open floating from their tile, as auto-generated cards: the name is the link to the channel, there is no x, and the rest is editable
-  - are not tiled in Infrastructure: a card linked from a channel stays where it is
-- **Inventory: a tile's circle and the legend's circles never add up** (1)
-  - shows the provider tile and its connected resources when its circle is pressed, even after a legend circle was pressed; the legend then clears the chip
-- **the Inventory funnel menu** (4)
-  - stands in three groups (Show, Order, Table; the Table in the Table view only) with From / To only while Costs is ticked, and the tick Linked (owner, 2026-11-14 18:17)
-  - orders its blocks Include, Sort, Belongs to, then Status / Linked / Costs, all three labelled blocks folded at first, each arrow right after its label
-  - lays out the tick boxes on their label's centre line (no margin of their own)
-  - spaces its rows with the rulebook's two tokens only: 12px between blocks and around labels, 6px between ticks, label and control
-- **the Inventory table** (4)
-  - maps a card to Section, Category, Group, Cost and Frequency, one line for one cost
-  - gives every card one line: a Workspace's deposit and extras are rows of their own (owner, 2026-11-13 16:50)
-  - fills a Legal Entity expense with the funnel's names (Section Legal, Type Legal expense), name, cost and frequency only
-  - shows the eleven columns in order, the second cost's line dimmed with the name repeated, the links as bullets only (their text a tooltip)
-- **the lines of channel-made cards** (1)
-  - sets the line of a card a Customer Channel made (its text and bullet) in the channel teal in a category tile's list, and not the others
-- **the Channel group** (2)
-  - reads Channel in the Group column and as the last line of a tile for a card of the Customer Channel (Section, Type and Category keep their values)
-  - offers Channel as a Group under the category of the channel's cards, and narrows to them when ticked
-- **the table mode: surface, columns, sizes** (4)
-  - hides and shows the columns from the COLUMNS block (Name always shown), Status and Linked off while the Costs isolation is on
-  - sizes the table's text in three steps of the type scale with the S / M / L toggle, 14px by default below 1900 wide
-  - draws the table on an opaque calm surface per theme with a sticky heading, a band of the card's hue
-  - keeps the fixed Name column on top and opaque in every row state, its heading fixed to the left too (owner, 2026-11-12 23:54)
-
-#### openField.test.tsx (4)
-
-- **opening a field** (2)
-  - opens the field's System at its page, with the field to focus
-  - focuses and highlights the field once it is on the page
-- **the field status line** (2)
-  - says nothing when there is nothing to say
-  - says a scenario's own value, with its reset
-
-#### openPlace.test.ts (9)
-
-- **where each kind of link is sent (openPlace)** (3)
-  - a card: its page, with the card and its field to open there
-  - a field: its page, with the field to open there
-  - a setting: Settings, at its row, Back returning where the link was
-- **the page lands on the card** (5)
-  - a card link (the Calendar, Card Notes, the Glossary) opens the floating card and focuses its field
-  - a card held with its kind's prefix (a founder's) and a pair stacked (a legal expense under its requirement) still lands on its own field
-  - a field link (Search's Fields, a Note's link) to a field on a floating card opens the card first
-  - an answer link (Search's Your answers) on a floating card opens the card and focuses the answer
-  - a field in a tile's dialog: the tile that holds it is pressed
-- **the Calendar's dates name their card and field** (1)
-  - a supplier's start and end, and a legal fee
-
-#### tileLayers.test.tsx (31)
+#### tileLayers.test.tsx (30)
 
 - **the tiles' stylesheet** (5)
   - draws every tile a true square of one size token, left-aligned in a 12px grid of the one shape
   - keeps page 3's heading and the cards' title rows in place and scrolls each card's body on its own
-  - sets the page's two cards side by side in the page's two equal columns, stacked only under 1100px
+  - sets the page's two cards side by side in the page's two equal columns, stacked where every page's chapters stack (under 900px, a portrait window or under 640px tall)
   - draws no rule down the left of a group of sections any more
   - centres the content of every dialog across it, starting at the top
-- **the page's cards and titles** (7)
+- **the page's cards and titles** (6)
   - gives each card its column title as its one label, with no head of its own, and nothing in it folds
   - lines up the first tile rows of the two cards with a heading-height row in Capability
-  - hides every title's guidance to begin with, and opens one at a time with its own arrow
-  - drops the guidance over the card, taking no room: it is absolutely positioned under the title
+  - gives each title its guidance in its own 'i' (owner, 2026-12-03: arrows that give information become an 'i'), closed to begin with, one open at a time
   - closes the guidance with Escape (the key goes no further) and with a press outside it
-  - sets the tile titles one step up the type scale, the body size (18px)
-  - sizes every title on the type scale, in a hierarchy: page 36, column title 28, dialog title and section heading 24, tile / box / card name 18
+  - sets the tile titles at the item step, in capitals' spacing (AI 9 s4, "Text sizes by screen group")
+  - sizes every text by its purpose in each screen group (owner 2026-12-08): page, chapter, dialog, item, body, small
 - **the dialog's square and backdrop** (2)
   - measures a page-wide frame from the underline of the page heading to 12px above the window's foot, over the footer's band (owner, 2026-11-12), the page card area's width, at most 92% of the window's
   - closes on a click on the dimmed backdrop, not on one inside the dialog or a drag that began inside
@@ -1625,7 +1677,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - lists each founder with the rate of their responsibilities on the Founders tile
 - **the app header over the page's layers** (2)
   - is never made inert by a dialog, though the page around it is, and the header z-order rule is in the stylesheet
-  - lets a press or an Escape in the header alone: a press there does not close a floating card, an Escape typed there with Notes open is Notes'
+  - lets a press or an Escape in the header alone: a press there does not close a floating card, an Escape typed there with Notes open is Notes’
 - **tailPlacement** (3)
   - puts the tail tile right of the last tile of a 2 x 2 square, in a third column
   - fills the first free cell of a short last row
@@ -1634,27 +1686,30 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - goes to the next and the previous card of the tile, round its ends
   - goes through the sections from an opened section, and leaves the dialog's own arrows out of sight under a card
 - **THE ROWS OF A TABLE THAT HOLD THE OPEN CARD (a Journey Stage's subchannels; owner, 2026-11-16 23:58)** (2)
-  - frames the whole row of the card now open (every cell but a channel cell spanning other rows), follows the carousel arrows, and scrolls the dialog to it
+  - frames the whole row of the card now open -- every cell but a channel cell spanning other rows --, follows the carousel arrows, and scrolls the dialog to it
   - draws one frame round the row in the links' blue, the colour a link frames its target in; the name keeps its own weight
 - **A DIALOG UNDER A FLOATING CARD (owner, 2026-11-17 00:22: "Hide it")** (1)
   - hides its rail and arrows while the card is open, whether or not the card has cards beside it, and shows them again when it closes
-- **an empty card is taken away however its layer is left (layout rules, section 11)** (2)
+- **an empty card is taken away however its layer is left (layout rules, section 11: "An empty card is taken away when it is left")** (2)
   - removes a blank card whose dialog closes with the layer under it (Escape closes every layer)
   - removes it once when it is left with Back, a layer at a time
 
 #### tileParts.test.tsx (6)
 
-- **a card tile's linked lines** (2)
-  - are named by the card each opens, and a press still says which line it was
-  - keep their numbers where no card is named
-- **only the topmost layer shows its carousel arrows** (1)
-  - hides a layer's arrows when a layer over it becomes a carousel after it is drawn (its step known later)
-- **a title stands only over what it titles** (3)
-  - puts a tile's sub-title over its lines, in capitals, centred, the lines bulleted
-  - leaves the sub-title out where nothing stands under it
-  - draws a dialog's titled section only where it holds something
+- **a card tile** (2)
+  - **a card tile's linked lines** (2)
+    - are named by the card each opens, and a press still says which line it was
+    - keep their numbers where no card is named
+- **the carousel arrows** (1)
+  - **only the topmost layer shows its carousel arrows** (1)
+    - hides a layer's arrows when a layer over it becomes a carousel after it is drawn (its step known later)
+- **the titles** (3)
+  - **a title stands only over what it titles** (3)
+    - puts a tile's sub-title over its lines, in capitals, centred, the lines bulleted
+    - leaves the sub-title out where nothing stands under it
+    - draws a dialog's titled section only where it holds something
 
-### src/components/menu/ (3 files, 26 tests): the Menu, Search and Focus
+### src/components/menu/ (3 files, 26 tests)
 
 #### FocusModeButton.test.tsx (4)
 
@@ -1698,7 +1753,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 24 tests): the Notes panel
+### src/components/notepad/ (3 files, 25 tests)
+
+#### linkDetail.test.ts (3)
+
+- **a Notepad link chip's number and name** (3)
+  - numbers a field by its System, page and section, and names it by its label, never its value
+  - names a whole card by its section, and a section by its title
+  - goes deeper inside a card list: each card's place as it is numbered, from what is saved now
 
 #### Notepad.test.tsx (20)
 
@@ -1715,7 +1777,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - makes a link of what a picked element holds
 - **a dated note** (3)
   - shows when it was recorded, automatically, and its Date tick places it on a day of the Calendar
-  - has a name on its title line, an optional Time once it has a day, and keeps its name, day and time after a reload
+  - has a name on its title line, an optional Time once it has a day, and keeps its name, day and time after a reload (owner, 2026-12-07 11:26 UTC+2)
   - writes a moment as the app writes dates and the hour
 - **notes by Organisation** (2)
   - belong to the Organisation they were written in; the open one's first, directly, with no heading (its name is the header's), the others folded with their counts, General last
@@ -1731,20 +1793,13 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **an empty note (owner, 2026-11-09: "empty notes should be removed")** (1)
   - goes when it is left, when the panel closes and when the notes are read; a note with text, a link or a date stays
 
-#### linkDetail.test.ts (3)
-
-- **a Notepad link chip's number and name** (3)
-  - numbers a field by its System, page and section, and names it by its label, never its value
-  - names a whole card by its section, and a section by its title
-  - goes deeper inside a card list: each card's place as it is numbered, from what is saved now
-
 #### notepadPlaces.test.ts (2)
 
 - **a page said in words** (2)
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (5 files, 21 tests): the header's two links, the header's save signal, the undo toast, the keyboard in a confirmation and the reload for a part from an older release
+### src/components/shell/ (5 files, 21 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1753,12 +1808,27 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - the Organisation's name opens its Foundation page
   - on the Landing page the TILES link says it is the current page, and there is no Organisation link
 
+#### confirmationFocus.test.ts (3)
+
+- **an open confirmation** (3)
+  - takes the focus, keeps Tab going round its buttons, and gives the focus back when it closes
+  - keeps the button that asked for the focus first
+  - leaves Tab alone while no confirmation is open
+
 #### SaveStatus.test.tsx (3)
 
 - **The header's saved signal** (3)
   - is shown only while an Organisation is open
   - says Saving… while a save is pending, then ✓ Saved, politely announced
   - names the reason when a save failed, in the warning style, with what to do in its tooltip
+
+#### staleChunk.test.tsx (4)
+
+- **a part of the app from an older release (a tab opened before a new release)** (4)
+  - is told by the browsers' words for a lazily loaded part that could not be fetched
+  - reloads the page once, and not again within the guard's time (no reload loop)
+  - shows no error screen for it: the page reloads itself; a second failure soon after shows the screen
+  - leaves any other error to the error screen
 
 #### UndoToast.test.tsx (8)
 
@@ -1773,22 +1843,12 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - offers nothing for an empty row removed
   - marks every × named Remove on the page, and Delete on a movable box
 
-#### confirmationFocus.test.ts (3)
-
-- **an open confirmation** (3)
-  - takes the focus, keeps Tab going round its buttons, and gives the focus back when it closes
-  - keeps the button that asked for the focus first
-  - leaves Tab alone while no confirmation is open
-
-#### staleChunk.test.tsx (4)
-
-- **a part of the app from an older release (a tab opened before a new release)** (4)
-  - is told by the browsers' words for a lazily loaded part that could not be fetched
-  - reloads the page once, and not again within the guard's time (no reload loop)
-  - shows no error screen for it: the page reloads itself; a second failure soon after shows the screen
-  - leaves any other error to the error screen
-
 ### src/components/systems/ (2 files, 3 tests)
+
+#### InterviewProgress.test.tsx (1)
+
+- **the progress line** (1)
+  - is hidden for now by ONE switch (SHOW_PROGRESS_LINE), which draws nothing, not even a gap
 
 #### systemContents.test.ts (2)
 
@@ -1796,12 +1856,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - lists the pages of a System of several pages, the chapters of one page, the master tiles of one chapter
   - leaves the System's own word off a line, and shows an abbreviation with its full words as the tooltip
 
-#### InterviewProgress.test.tsx (1)
-
-- **the progress line** (1)
-  - is hidden for now by ONE switch (SHOW\_PROGRESS\_LINE), which draws nothing, not even a gap
-
-### src/components/workbook/ (1 file, 3 tests): the Workbook's Financial Documents
+### src/components/workbook/ (1 file, 3 tests)
 
 #### FinancialDocuments.test.tsx (3)
 
@@ -1812,9 +1867,9 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 
 ## Business rules: every test
 
-70 files, 905 tests. They check the app's engine without drawing a screen: the money (costs, revenue, the forecast and its statements), the dates and stages, the choices that follow earlier answers, the channels, the legal rules, and the moving of older saves. Many tests run on the two example organisations, Lumen & Loom Studio and Quillfield Automation LLC.
+70 files, 909 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (40 files, 456 tests)
+### src/framework/engine/ (40 files, 457 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -1828,6 +1883,39 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - the classes: the hue, and the pattern past six
   - shared actions and resources take places in order, with no limit
   - a connection line is solid ink, 4px diagonal stripes against the second colour, or a cross-hatch, one part per place
+
+#### ampersandLabels.test.ts (2)
+
+- **labels and options say & (owner, 2026-10-29/30 and 2026-11-19)** (2)
+  - has no ' and ' in a label the app writes, but the sentences and names kept on purpose
+  - has no ' and ' in a title or heading the app draws
+
+#### answerReaders.test.ts (10)
+
+- **the Profile's starts from the Segment's work answers** (4)
+  - starts D3 from the work schedule, and from being retired
+  - starts E3 at the price for students, and C1 at a smartphone on the road
+  - orders D1 by the buying role (A5): a user tries it, the decider asks for a quote
+  - writes a Profile's persona line, from the parts answered
+- **the Offering's readers** (2)
+  - puts Local delivery first in O20 for customers working at home
+  - says the Support promise from O16, none with No set time
+- **the Competitors' readers** (3)
+  - opens the customers beyond a narrower competitor's reach (K2)
+  - adds the crowded market's line to K10's i at 4 or 5
+  - lays K1 to K10 side by side, a column per competitor, rows with an answer only
+- **the Strategy SWOT's starts** (1)
+  - shows a quadrant's starts until the founder edits it
+
+#### autoFilled.test.ts (4)
+
+- **P1 and P2: a source's Basis draft and what the founders' hours allow** (2)
+  - drafts the Basis from the source's own working
+  - says how many a month the founders' delivery hours allow of one Offering
+- **P9: an Objective's drafts** (1)
+  - names an Objective from each open item and each uncovered skill
+- **K15 and P7: what competitors charge** (1)
+  - keeps From and To as typed, drops an old Not known yet, and spans the Segment's competitors
 
 #### BrandInventory.test.ts (6)
 
@@ -1861,7 +1949,10 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - the plan has every section, answered
   - the financial forecast adds up, month by month and by year
 - **the Quillfield example is complete** (4)
-  - system 1 (identity), 2 (brand), 3 (business) and 4 (strategy) each have nothing missing (4 tests)
+  - system 1 (identity) has nothing missing
+  - system 2 (brand) has nothing missing
+  - system 3 (business) has nothing missing
+  - system 4 (strategy) has nothing missing
 - **the optional answers in the documents** (5)
   - the founders' profiles replace the "not covered" lines under Management
   - Skills and Cover: a skill whose activities have no one on their Team is not covered yet; none at all is not covered
@@ -1872,18 +1963,19 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - the plan's Market Analysis gives each segment's market size and outlook, or says it is not covered
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (51)
+#### BusinessForecast.test.ts (52)
 
 - **the forecast's accounting conventions** (2)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
   - a company's founders are paid a salary; a grant is never capital
-- **Quillfield: an unresolved funding gap** (10)
+- **Quillfield: an unresolved funding gap** (11)
   - the Current Situation is drafted from the Business System
   - reads the Foundation once a draw: the same sessions give the one reading until the work in hand ends (Research 12, s4)
   - the Strategy System reads the financial plan's dates
   - the Funding Need covers the whole plan
   - the loan's repayments are scheduled
-  - the gap is found: $10,700 in hand against $25,135
+  - the Financial Forecast says, under the Cash-Flow Forecast, whether each loan's repayments are counted
+  - the gap is found: $10,700 in hand against $26,681
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
@@ -1897,7 +1989,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - with a grant sought instead of a loan, the funding request speaks of no repayments
   - the Current Situation draft says the market and the competition, each Segment (Questions 21, sections 2.3 and 10)
   - SW2 offers each quadrant the suggestions its answers support (Questions 21, sections 2.3 and 10)
-  - the Funding Request says the contingency funds the Funding tile showed, from Settings (Questions 20, section 14)
+  - the Funding Request says the contingency funds the Funding tile showed, from the Global Settings (Questions 20, section 14)
   - the Financial Plan's Funding Need has a Loan repayments column only while a loan is recorded
   - the plan runs in the standard order: the request, then the financials, then the Appendix
   - the funding request states its terms, debt and equity, period and repayment
@@ -1912,11 +2004,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - the Financial Forecast PDF/Markdown is landscape, and a wide monthly forecast is one table per year
   - splitMonthlyTableByYear keeps the Opening column with Year 1 only, and each year's own subtotal
 - **the forecast statements' structure** (10)
-  - Lumen and Quillfield: the cash flow's activities each add up, and together make the net change in cash (2 tests)
+  - Lumen: the cash flow's activities each add up, and together make the net change in cash
+  - Quillfield: the cash flow's activities each add up, and together make the net change in cash
   - equipment and deposits are investing; capital, loans and drawings financing
-  - Lumen and Quillfield: the balance sheet is classified, its groups add up, and it balances (2 tests)
+  - Lumen: the balance sheet is classified, its groups add up, and it balances
+  - Quillfield: the balance sheet is classified, its groups add up, and it balances
   - a loan's next 12 months of repayments are current, the rest non-current
-  - Lumen and Quillfield: the profit and loss runs by nature down to profit before tax, then its income tax (2 tests)
+  - Lumen: the profit and loss runs by nature down to profit before tax, then its income tax
+  - Quillfield: the profit and loss runs by nature down to profit before tax, then its income tax
   - Quillfield: profit, less the owner's drawings, is the profit kept in the business
   - the quarterly view: four quarters and the year, adding up to the annual figures
 - **income tax in the forecast** (7)
@@ -1924,7 +2019,8 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - not chosen yet: the statements stay before tax, and say so
   - not chosen yet: the statements are as they were before income tax was asked
   - pass-through: no tax at business level, net profit is the profit before tax
-  - Lumen and Quillfield at 25 percent: tax on each year's profit, accrued, and paid the next year (2 tests)
+  - Lumen at 25 percent: tax on each year's profit, accrued, and paid the next year
+  - Quillfield at 25 percent: tax on each year's profit, accrued, and paid the next year
   - the Business System export says which basis is used
 
 #### BusinessStage.test.ts (10)
@@ -1940,9 +2036,10 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - sum into the ends of the windows, the Growing years counted as twelve months each
   - change what the Review says: the planning's length and the launching's months
 - **the key dates of the plan** (3)
-  - are the plan's start, the registration, the opening and the ends of the stage windows, in time order, each behind or ahead
-  - leave out a date that is missing, and the windows with no Opening Date
-  - say how far each is: today, days, months, years
+  - **the key dates** (3)
+    - are the plan's start, the registration, the opening and the ends of the stage windows, in time order, each behind or ahead
+    - leave out a date that is missing, and the windows with no Opening Date
+    - say how far each is: today, days, months, years
 
 #### CapabilityDescriptions.test.ts (1)
 
@@ -2062,7 +2159,7 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - stops a count at its maximum
   - counts Repeat Purchases Each and Units per Contract of 0 as not entered: 1
   - never gives more delivery hours than working hours
-- **the channels that bring an Offering's customers, from its sources (owner, 2026-11-12)** (2)
+- **the channels that bring an Offering's customers, from its sources (owner, 2026-11-12: "Fill it from the sources")** (2)
   - are each source's channel, once, in the sources' order; a source with no channel adds none
   - read each source's channel as saved, and keep the ticks saved before readable but not counted
 - **offeringChannelRevenue (owner, 2026-11-14 20:25)** (1)
@@ -2075,6 +2172,20 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **one owner for the build-up (Questions 20, 15.1; 2026-11-21)** (2)
   - builds a recurring Offering up as its Demand works it out: the clients of the first month to the level, in its months
   - keeps the stream's own build-up where Demand gives no months (a one-off Offering, or no cancelling), and a month-by-month list always
+
+#### demandReaders.test.ts (7)
+
+- **the typical ranges in a rate's i** (3)
+  - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
+  - gives a shop's visitors none
+  - gives the funnel's buy rate and the tenders won theirs
+- **the market-size check** (1)
+  - says the customers a year as a share of the market's band, never changing a figure
+- **the Identity answers in the source suggestions** (1)
+  - proposes Contracts or tenders where the business sells to government
+- **Ready from** (2)
+  - is asked of an Offering still an idea or being built, with its note
+  - moves Begins to the month it is ready, only while O2 says it is not
 
 #### DemandRecheck.test.ts (5)
 
@@ -2121,12 +2232,13 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - starts the help before buying from how they compare options, only where nothing else starts it (D1 → D2)
   - starts who decides to buy from the kind and size of organisation (Box 3, 1 and 2 → Box 4, 9)
 
-#### FounderPeriod.test.ts (11)
+#### FounderPeriod.test.ts (10)
 
-- **a founder's Frequency, migrated** (6)
-  - lumen and quillfield calculate what they did before, to the cent (2 tests)
-  - lumen and quillfield calculate what they did before with their Settings, to the cent (2 tests)
-  - rewrites the documents' words (skipped: a tool run only when asked, which rewrites the saved words of the documents it compares with)
+- **a founder's Frequency, migrated** (5)
+  - lumen calculates what it did before, to the cent
+  - quillfield calculates what it did before, to the cent
+  - lumen calculates what it did before with its Global Settings, to the cent
+  - quillfield calculates what it did before with its Global Settings, to the cent
   - the weekly fixture, its salary kept to the cent, calculates what it did within that
 - **migrating one founder** (5)
   - hours given a week make the monthly salary a week's
@@ -2232,6 +2344,35 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
 - **3.2: Visitors from where they buy** (1)
   - makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store
 
+#### longLists.test.ts (7)
+
+- **the Segment's long lists** (2)
+  - offers the marketplaces the Offerings' forms sell on, Other always
+  - orders the payment services by where they shop
+- **the Profile's social media (C2)** (1)
+  - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
+- **the Offering's O3, O6, O20 and O15** (3)
+  - offers O6 by the form; a saved way outside it stays, with its note
+  - orders O6 and O20 by the Segment's reach, the post and couriers first for a rural area; several countries starts O15 at One to four weeks
+  - notes customers far away for an Offering given only in person or collected
+- **K5, the competitor's channels** (1)
+  - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
+
+#### offeringEconomics.test.ts (3)
+
+- **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (3)
+  - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
+  - shares by revenue where an Offering gives no hours per sale, and where no delivery hours are known
+  - says what a sale gives where its price is below its direct cost
+
+#### offeringRemoval.test.ts (4)
+
+- **removing an Offering** (4)
+  - says which Offerings an answer no longer holds
+  - unticks it on Offering's Capability's resources, activities, partners and suppliers, with its share
+  - unticks it on a Customer Engagement channel, keeping what is keyed by Offering
+  - leaves an answer that holds none of them as it is
+
 #### OwnerMinimumPay.test.ts (5)
 
 - **the Personal Survival Budget** (3)
@@ -2255,13 +2396,29 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - gives new Segments and Themes palette colours only
 - **the palette's contrast** (4)
   - warms the grounds toward the paper in sepia only
-  - holds every label at 4.5:1 on every ground: light, dark, sepia (3 tests)
+  - holds every label at 4.5:1 on every ground, light
+  - holds every label at 4.5:1 on every ground, dark
+  - holds every label at 4.5:1 on every ground, sepia
 
 #### PartnerGroupHelp.test.ts (19)
 
 - **the partner and supplier groups carry the help text of the help-texts document** (18)
   - has fifteen groups, each with a text
-  - for each of the fifteen groups, its text is the document's, word for word (15 tests): Alliances & Networks; Goods & Equipment; Business Services; Creative & IT Services; Property, Vehicles & Facilities; Technical Support; Revenue Partners; Accreditation Bodies; Producers & Wholesalers; Logistics & Fulfilment; Contractors & Advisers; Agencies & Influencers; Venues & Organisers; Landlords, Leasing & Warehouses; Platforms & Payments
+  - Alliances & Networks: its text is the document's, word for word
+  - Goods & Equipment: its text is the document's, word for word
+  - Business Services: its text is the document's, word for word
+  - Creative & IT Services: its text is the document's, word for word
+  - Property, Vehicles & Facilities: its text is the document's, word for word
+  - Technical Support: its text is the document's, word for word
+  - Revenue Partners: its text is the document's, word for word
+  - Accreditation Bodies: its text is the document's, word for word
+  - Producers & Wholesalers: its text is the document's, word for word
+  - Logistics & Fulfilment: its text is the document's, word for word
+  - Contractors & Advisers: its text is the document's, word for word
+  - Agencies & Influencers: its text is the document's, word for word
+  - Venues & Organisers: its text is the document's, word for word
+  - Landlords, Leasing & Warehouses: its text is the document's, word for word
+  - Platforms & Payments: its text is the document's, word for word
   - is read through partnerGroupHelp, and says nothing for no group
   - keeps no dash that reads as an em dash
 - **every resource group carries the help text of the document** (1)
@@ -2349,18 +2506,19 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - stays empty with no founder among the Performers
   - is the only founder of a one-founder organisation
 - **a Partnership / Provider's Responsible** (2)
-  - is the founder of a one-founder organisation while nobody is chosen: derived, nothing written
+  - is the founder of a one-founder organisation while nobody is chosen -- derived, nothing written
   - keeps an explicit choice, and with two or more founders, or none, is what was chosen (empty until then)
 - **a Strategy Objective's Responsible** (1)
-  - is the sole founder while nobody is chosen (no field to choose in): derived, nothing written; a choice or several founders leave it as chosen
+  - is the sole founder while nobody is chosen (no field to choose in) -- derived, nothing written; a choice or several founders leave it as chosen
 - **the Responsible tick (responsibleOff): no responsible by choice** (3)
   - an unticked activity has no responsible, and the Performers rule does not give it the sole founder
   - an unticked partner or objective has none, even with one founder
   - is stored only when off: reading drops anything else, so older data is unchanged
-- **the categories of an activity › an activity's category (stage B), read from saved answers** (3)
-  - an Infrastructure activity's category is the category it is filed in; a made category is listed with its name
-  - an Offering activity saved without a category is Production; one saved with a category keeps it, and an unknown one is Production
-  - an answer saved before the nine categories: an activity whose category its place no longer has is in No category, its old category named in its description
+- **the categories of an activity** (3)
+  - **an activity's category (stage B), read from saved answers** (3)
+    - an Infrastructure activity's category is the category it is filed in; a made category is listed with its name
+    - an Offering activity saved without a category is Production; one saved with a category keeps it, and an unknown one is Production
+    - an answer saved before the nine categories: an activity whose category its place no longer has is in No category, its old category named in its description
 
 #### ReviewItems.test.ts (18)
 
@@ -2417,90 +2575,19 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - tells two lines of the same words apart by a suffix only
   - reads no Values as none
 
-#### ampersandLabels.test.ts (2)
-
-- **labels and options say & (owner, 2026-10-29/30 and 2026-11-19)** (2)
-  - has no ' and ' in a label the app writes, but the sentences and names kept on purpose
-  - has no ' and ' in a title or heading the app draws
-
-#### answerReaders.test.ts (10)
-
-- **the Profile's starts from the Segment's work answers** (4)
-  - starts D3 from the work schedule, and from being retired
-  - starts E3 at the price for students, and C1 at a smartphone on the road
-  - orders D1 by the buying role (A5): a user tries it, the decider asks for a quote
-  - writes a Profile's persona line, from the parts answered
-- **the Offering's readers** (2)
-  - puts Local delivery first in O20 for customers working at home
-  - says the Support promise from O16, none with No set time
-- **the Competitors' readers** (3)
-  - opens the customers beyond a narrower competitor's reach (K2)
-  - adds the crowded market's line to K10's i at 4 or 5
-  - lays K1 to K10 side by side, a column per competitor, rows with an answer only
-- **the Strategy SWOT's starts** (1)
-  - shows a quadrant's starts until the founder edits it
-
-#### autoFilled.test.ts (4)
-
-- **P1 and P2: a source's Basis draft and what the founders' hours allow** (2)
-  - drafts the Basis from the source's own working
-  - says how many a month the founders' delivery hours allow of one Offering
-- **P9: an Objective's drafts** (1)
-  - names an Objective from each open item and each uncovered skill
-- **K15 and P7: what competitors charge** (1)
-  - keeps From and To as typed, drops an old Not known yet, and spans the Segment's competitors
-
-#### demandReaders.test.ts (7)
-
-- **the typical ranges in a rate's i** (3)
-  - gives online shop visitors the shops' range, its reference last, and the typical figure as the placeholder
-  - gives a shop's visitors none
-  - gives the funnel's buy rate and the tenders won theirs
-- **the market-size check** (1)
-  - says the customers a year as a share of the market's band, never changing a figure
-- **the Identity answers in the source suggestions** (1)
-  - proposes Contracts or tenders where the business sells to government
-- **Ready from** (2)
-  - is asked of an Offering still an idea or being built, with its note
-  - moves Begins to the month it is ready, only while O2 says it is not
-
-#### longLists.test.ts (7)
-
-- **the Segment's long lists** (2)
-  - offers the marketplaces the Offerings' forms sell on, Other always
-  - orders the payment services by where they shop
-- **the Profile's social media (C2)** (1)
-  - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
-- **the Offering's O3, O6, O20 and O15** (3)
-  - offers O6 by the form; a saved way outside it stays, with its note
-  - orders O6 and O20 by the Segment's reach, the post and couriers first for a rural area; several countries starts O15 at One to four weeks
-  - notes customers far away for an Offering given only in person or collected
-- **K5, the competitor's channels** (1)
-  - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
-
-#### offeringEconomics.test.ts (3)
-
-- **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (3)
-  - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
-  - shares by revenue where an Offering gives no hours per sale, and where no delivery hours are known
-  - says what a sale gives where its price is below its direct cost
-
-#### offeringRemoval.test.ts (4)
-
-- **removing an Offering** (4)
-  - says which Offerings an answer no longer holds
-  - unticks it on Offering's Capability's resources, activities, partners and suppliers, with its share
-  - unticks it on a Customer Engagement channel, keeping what is keyed by Offering
-  - leaves an answer that holds none of them as it is
-
 ### src/framework/engine/answers/ (2 files, 31 tests)
+
+#### dynamicSources.test.ts (4)
+
+- **a Dynamic Field reading Revenue & Pricing** (3)
+  - lists each Revenue Stream by its Offering's name, once, in order
+  - skips a stream whose Offering is not chosen yet
+  - gives nothing for another name or another page
+- **a page's name** (1)
+  - leaves out the period placeholder
 
 #### EffectiveAnswers.test.ts (27)
 
-A "start" is an answer the app fills in from an earlier one; it follows its source until the founder sets the field.
-
-- **sameTask: one answer per draw** (1)
-  - answers the same objects with the first result until the work in hand ends, then works it out anew
 - **a field set saves that field only** (1)
   - takes the field, its ratings and its Other from the answers shown, and nothing else
 - **the Profile's starts follow the Segment until the field is set** (1)
@@ -2527,7 +2614,7 @@ A "start" is an answer the app fills in from an earlier one; it follows its sour
   - hides the physical groups only when every Offering is without one, and not when there are no Offerings
 - **1.5: lists filtered by O1 show everything until every Offering has its form** (1)
   - filters by the forms only once each Offering has one
-- **a start unticked to none stays none (owner, 2026-11-18)** (4)
+- **a start unticked to none stays none (owner, 2026-11-18: starts follow their source until edited)** (4)
   - keeps the Segment's How they pay and Who decides empty, through a reload and a change of their source
   - keeps a Profile's D1 and D3, and an Offering's O20, empty through a reload and a change of their source
   - keeps K6 empty once its starts are unticked, through the settle and a change of K5
@@ -2541,15 +2628,8 @@ A "start" is an answer the app fills in from an earlier one; it follows its sour
   - starts O15 from how they receive it
 - **a revenue stream's Per starts from the Offering's terms and form** (1)
   - says what one sale is, as Lumen's own streams say it
-
-#### dynamicSources.test.ts (4): new with the Finance link fix
-
-- **a Dynamic Field reading Revenue & Pricing** (3)
-  - lists each Revenue Stream by its Offering's name, once, in order
-  - skips a stream whose Offering is not chosen yet
-  - gives nothing for another name or another page
-- **a page's name** (1)
-  - leaves out the period placeholder
+- **sameTask: one answer per draw** (1)
+  - answers the same objects with the first result until the work in hand ends, then works it out anew
 
 ### src/framework/engine/capability/ (1 file, 6 tests)
 
@@ -2603,23 +2683,8 @@ A "start" is an answer the app fills in from an earlier one; it follows its sour
   - an answer saved before becomes one action per line, identical words kept apart
   - a new line makes an action; typing edits it
   - an action chosen in another row is the same action, and editing it edits it everywhere
-  - taking it out of a row keeps it in the others; out of the last, it is gone, and undo brings it all back
+  - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the markets
-
-#### ChannelResourceTable.test.ts (11)
-
-- **the channel resources table, derived** (11)
-  - one row per distinct card of the Segment, in the channel table's order; none for a missing card or another Segment's link
-  - the cost reads price x quantity and how often, or says why it has none
-  - Fixed or Variable by frequency, as the Financial Foundation reads it; none without a counted cost
-  - home channel, the others its actions reach, its stages in journey order, its actions by total number
-  - a resource linked to an action of another channel keeps its home, lists that channel under it, and numbers the action by the whole table
-  - Offerings: only the names the card holds, never All Offerings; none for a card with none linked or without the field
-  - an Infrastructure card (no Offerings field) has no Offerings, whatever Offerings the Segment has
-  - the summary adds up the rows: annual / 12 into the month, per-order apart, one-time apart
-  - a share of revenue reads as a percentage, every other variable cost as an amount
-  - with no channels there are no rows and no summary
-  - Lumen & Loom's first Segment: every linked card once
 
 #### ChannelResources.test.ts (18)
 
@@ -2637,13 +2702,29 @@ A "start" is an answer the app fills in from an earlier one; it follows its sour
   - cost links saved before become resources on their channel, on the same card; a category's on its first channel
   - the forecast counts each resource once, whatever channels it serves
 - **the examples' channel resources** (2)
-  - lumen and quillfield: 6 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export (2 tests)
+  - lumen: 6 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
+  - quillfield: 6 to 14 resources on its own cards, one serving a second channel, none a work tool, listed in the export
 - **the payment services' cards, made from the answers** (3)
   - appears once: each service its card on the Card channel, named after it, and a second pass makes nothing more
   - a card the founder removes stays removed while the answer stays
   - an answer gone takes its untouched card away; an edited one stays
 - **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
   - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
+
+#### ChannelResourceTable.test.ts (11)
+
+- **the channel resources table, derived** (11)
+  - one row per distinct card of the Segment, in the channel table's order; none for a missing card or another Segment's link
+  - the cost reads price x quantity and how often, or says why it has none
+  - Fixed or Variable by frequency, as the Financial Foundation reads it; none without a counted cost
+  - home channel, the others its actions reach, its stages in journey order, its actions by total number
+  - a resource linked to an action of another channel keeps its home, lists that channel under it, and numbers the action by the whole table
+  - Offerings: only the names the card holds -- never All Offerings; none for a card with none linked or without the field
+  - an Infrastructure card (no Offerings field) has no Offerings, whatever Offerings the Segment has
+  - the summary adds up the rows: annual / 12 into the month, per-order apart, one-time apart
+  - a share of revenue reads as a percentage, every other variable cost as an amount
+  - with no channels there are no rows and no summary
+  - Lumen & Loom's first Segment: every linked card once
 
 #### ChannelTableColumns.test.ts (5)
 
@@ -2656,8 +2737,6 @@ A "start" is an answer the app fills in from an earlier one; it follows its sour
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
 ### src/framework/engine/choices/ (8 files, 161 tests)
-
-These files hold the interview's questions: which are asked, in what order, which options are offered, and which answers start from earlier ones.
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -2746,7 +2825,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **O18 between businesses and O3's order from the settled pay** (2)
   - says on a business Segment that consumer cancellation rights do not apply, instead of the country's consumer rule
   - orders O3 by the Segment's settled pay: a stale invoice on a people Segment no longer puts A project or contract first
-- **O6 and O7 are ticks (2026-11-09)** (4)
+- **O6 and O7 are ticks (2026-11-09: one Offering is often delivered several ways, and given several kinds of help)** (4)
   - asks both as ticks with no limit, and reads a saved single answer as one tick
   - lets None stand alone in O7, as in O17
   - no longer offers It depends on the plan, but keeps a saved one shown and printed until it is unticked
@@ -2791,7 +2870,8 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **the Emotional and Social needs ticked and rated (Questions 13, section 10)** (3)
   - asks a person's lists of a people Segment and a business buyer's of a business one
   - keeps three ticks and their ratings, and prints them with their ratings
-  - merged options (owner, 2026-11-06): reads a merged frustration as the one kept, counted once, the higher rating kept
+  - **merged options (owner, 2026-11-06)** (1)
+    - reads a merged frustration as the one kept, counted once, the higher rating kept
 - **the needs the Value Proposition lists (owner, 2026-11-07)** (3)
   - lists each ticked need once, the strongest first, in its one word; ties keep the options' order
   - reads the business kind too, and a tick left unrated comes last
@@ -2822,7 +2902,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 #### SegmentQuestions.test.ts (39)
 
-- **the Segment's questions** (19)
+- **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
   - asks a people buyer Boxes 1 and the B2C habits, and a business buyer Box 3 and the decision
   - skips the size of a self-employed organisation and asks one industry under its sector's heading, the sector its record
@@ -2842,13 +2922,13 @@ These files hold the interview's questions: which are asked, in what order, whic
   - reads a saved answer: known questions and options only, one id for a radio
   - reads a degree saved before it became a rating as its point (Questions 12)
   - prints a rating with its point and, at an end, its word
-- **what the answers above settle (asked of no one, answered for them)** (6)
-  - makes freelancers self-employed with no size, and shows them no question about who decides
-  - takes the sizes of the scale chosen, and offers a public body only for Enterprise or Public Sector
-  - keeps the size a choice for a public body of Enterprise or Public Sector, which can be small (owner, 2026-11-08)
-  - makes a self-employed customer decide alone
-  - makes a retiree not working and retired
-  - asks the user's school stage, work and tool comfort only where the user's age calls for them
+  - **what the answers above settle (asked of no one, answered for them)** (6)
+    - makes freelancers self-employed with no size, and shows them no question about who decides
+    - takes the sizes of the scale chosen, and offers a public body only for Enterprise or Public Sector
+    - keeps the size a choice for a public body of Enterprise or Public Sector, which can be small (owner, 2026-11-08)
+    - makes a self-employed customer decide alone
+    - makes a retiree not working and retired
+    - asks the user's school stage, work and tool comfort only where the user's age calls for them
 - **who the questions are about** (1)
   - a direct buyer's customers are customers; a proxy buyer's boxes say buyers, the user's box says users
 - **what is changing, the path to purchase and where they discover (2026-11-08)** (3)
@@ -2897,7 +2977,10 @@ These files hold the interview's questions: which are asked, in what order, whic
 #### ExportRenderers.test.ts (13)
 
 - **exporting the Foundation capability** (6)
-  - Systems 1 (identity), 2 (brand), 3 (business) and 4 (strategy) each have no empty page (4 tests)
+  - System 1 (identity) has no empty page
+  - System 2 (brand) has no empty page
+  - System 3 (business) has no empty page
+  - System 4 (strategy) has no empty page
   - the custom pages carry their answers
   - the Funding Need table uses an em dash, not "n/a", for a $0 need's When
 - **the Legal Entity's address, one box of lines** (3)
@@ -2907,8 +2990,10 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **a Partnership / Provider's Responsible in the export** (2)
   - is the one founder of a one-founder organisation when nobody is chosen; a choice is kept; several founders leave it empty until chosen
   - is empty when the Responsible tick is off, even for a one-founder organisation
-- **Page 5's export, for Lumen & Loom Studio and for Quillfield Automation** (2)
-  - gives the break-even and the exhaustion month the page gives (one test each)
+- **Lumen & Loom Studio: Page 5's export** (1)
+  - gives the break-even and the exhaustion month the page gives
+- **Quillfield Automation: Page 5's export** (1)
+  - gives the break-even and the exhaustion month the page gives
 
 ### src/framework/engine/fields/ (1 file, 10 tests)
 
@@ -2931,7 +3016,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (5 files, 132 tests)
+### src/framework/engine/financial/ (5 files, 134 tests)
 
 #### Amounts.test.ts (9)
 
@@ -2961,7 +3046,7 @@ These files hold the interview's questions: which are asked, in what order, whic
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
   - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)
   - a card of no channel in the table uses its own rate, on the revenue of its Offerings
-  - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of Settings
+  - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
   - a partner commission follows the revenue of its Offerings and stops at its End date
   - finds the row of the table by the channel's name
 - **depreciation and amortisation (X1, X2)** (7)
@@ -2971,14 +3056,14 @@ These files hold the interview's questions: which are asked, in what order, whic
   - an asset with no useful life of its own or its group's is not depreciated, and it says so
   - an End date stops the line
   - an upfront franchise fee is amortised over the period the user gives, from the Opening Date: 20,000 over 8 years is 208.33 a month
-  - a franchise fee with no period of its own takes Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
+  - a franchise fee with no period of its own takes the Global Settings' years for franchise rights: 10 by default, 20,000 is 166.67 a month
 - **opening inventory (C14, X11)** (2)
   - the cash is a purchase before the opening, and it reaches COGS as units are sold: 8,000 of stock, 100 units a month at 2 is 200
   - never more than the stock held
 - **which lines are written off at the opening (X12)** (1)
   - a Startup or Pre-Operating Expense before the opening is listed; a cost from the opening is not
 - **income tax: Page 4's Plan Settings own the rate (Records 2, section 5.5.6)** (1)
-  - is the Financial Foundation's rate, whatever Settings hold
+  - is the Financial Foundation's rate, whatever the Global Settings hold
 - **the forecast with the calculated lines** (5)
   - the balance sheet balances in every month, and the cash flow ties to cash
   - shows the calculated lines: on-costs, fees, depreciation and amortisation, the opening inventory sold, the accumulated start-up row
@@ -2994,9 +3079,10 @@ These files hold the interview's questions: which are asked, in what order, whic
   - 2% of A's 6,000 and B's 4,000 is 120 and 80, whatever the 70/30 shares say
   - with no shares saved, both carry the full rate
   - a channel's share of revenue: only what each Offering sells through the expense's own subchannels
-  - fees follow where they pay (owner, 2026-11-17 09:09, option (a)): shares the revenue equally among the Purchase subchannels, none to Discover, and the uncovered own part to the payment services
-  - fees follow where they pay: charges a fee on what is paid at its subchannel, a payment service never on a marketplace sale, a commission on its source
-  - fees follow where they pay: with no fee at the Online Store, the payment service takes the Online Store's part too
+  - **fees follow where they pay (owner, 2026-11-17 09:09, option (a))** (3)
+    - shares the revenue equally among the Purchase subchannels, none to Discover, and the uncovered own part to the payment services
+    - charges a fee on what is paid at its subchannel, a payment service never on a marketplace sale, a commission on its source
+    - with no fee at the Online Store, the payment service takes the Online Store's part too
 
 #### ContingencyFunds.test.ts (10)
 
@@ -3027,20 +3113,20 @@ These files hold the interview's questions: which are asked, in what order, whic
   - reads Legal Entity expenses and Page 3 costs, with their sources
   - the page's classification is laid over a read cost, within its limits
   - costs fall in the months their frequency says
-- **recording costs once, and in the right shape** (5)
+- **recording costs once, and in the right shape** (12)
   - a Page 3 price per unit is a variable cost per unit
   - an 'Other' cost can be reclassified on Page 4
   - an old Other frequency on Page 3 is cleared (the card is incomplete till one is chosen) and its words are kept in the description
+  - **a possible duplicate needs a similar name, the same price and frequency, and the same source** (7)
+    - the same name, price and frequency in the same section is flagged, with its text
+    - the same name, price and frequency on two pages, named the same, is flagged
+    - the same name with a different amount is not flagged
+    - the same name and amount at a different frequency is not flagged
+    - Trade mark registration £220 and Trade fair stand £3,000 are not flagged
+    - similar names, same price, but unconnected sources (different pages, different names) are not flagged
+    - name similarity is conservative
   - in-kind contributions are not cash
   - only significant obligations are listed
-- **a possible duplicate needs a similar name, the same price and frequency, and the same source** (7)
-  - the same name, price and frequency in the same section is flagged, with its text
-  - the same name, price and frequency on two pages, named the same, is flagged
-  - the same name with a different amount is not flagged
-  - the same name and amount at a different frequency is not flagged
-  - Trade mark registration £220 and Trade fair stand £3,000 are not flagged
-  - similar names, same price, but unconnected sources (different pages, different names) are not flagged
-  - name similarity is conservative
 - **resource quantities** (2)
   - a count other than 1 multiplies the price; empty, 1 or 0 does not
   - a saved quantity that is not a number moves into the description
@@ -3057,7 +3143,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **guards for figures saved before the limits** (7)
   - a loan of 999999 payments is repaid in at most 600
   - a negative interest rate charges no interest, never a negative one
-  - periodic funding arrives at most 600 times
+  - a saved Periodic source becomes at most 99 instalments
   - a negative milestone, cost or capital counts as nothing
   - an ownership share is read within 0 to 100%
   - items per order below 1 count as 1
@@ -3066,7 +3152,7 @@ These files hold the interview's questions: which are asked, in what order, whic
   - run from the Plan Start for the Plan Length
   - say nothing until a Plan Start is chosen
 
-#### fundingAndPosition.test.ts (39)
+#### fundingAndPosition.test.ts (41)
 
 - **funding** (4)
   - Expected ≠ Confirmed ≠ Available: the specification's grant
@@ -3080,7 +3166,7 @@ These files hold the interview's questions: which are asked, in what order, whic
   - a cost per order is shared by the items in an order
   - runway: €6,000 against €1,000 a month lasts six months
   - founders' capital is read from the Legal Entity as available
-  - an other-currency cost stays out of the timeline
+  - a cost saved with another currency counts in the organisation's (one currency, Research 15)
 - **revenue and break even** (9)
   - a gradual build-up reaches the normal volume
   - month by month: each entry holds until the next
@@ -3091,10 +3177,12 @@ These files hold the interview's questions: which are asked, in what order, whic
   - what-if: a higher price brings break even forward
   - zero revenue is a valid model, and exhaustion is still found
   - exhaustion before break even is a financial risk
-- **fixes from the financial review** (8)
+- **fixes from the financial review** (10)
   - a loan charges interest from the month it is drawn
   - a first quarterly repayment one month after drawing carries one month's interest
-  - periodic funding stops at its total
+  - a saved Periodic source reads as its Instalments, stopping at its total
+  - a saved Other source reads as One-time, its words kept in its Conditions
+  - instalments arrive in their months, each its own amount
   - an annual cost first paid before the plan keeps its month
   - an annual charge: its cost per unit is spread with its price
   - an annual charge paid upfront arrives at the start of each year
@@ -3150,7 +3238,7 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 #### UsStates.test.ts (11)
 
-- **US\_STATES rows** (2)
+- **US_STATES rows** (2)
   - has 51 rows with unique codes, DC included, alphabetical by name
   - gives every row a checked date and at least one https source
 - **usStateOf** (2)
@@ -3193,9 +3281,9 @@ These files hold the interview's questions: which are asked, in what order, whic
 
 ## Saved data and examples: every test
 
-14 files, 150 tests. They check how an Organisation is saved, read back and moved from older saves, and that the two example organisations (Lumen & Loom Studio and Quillfield Automation LLC) are complete and read the way the app reads them.
+22 files, 174 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
-### src/data/ (5 files, 40 tests)
+### src/data/ (5 files, 41 tests)
 
 #### betaQuestionnaire.test.ts (9)
 
@@ -3217,26 +3305,9 @@ These files hold the interview's questions: which are asked, in what order, whic
   - shows the Foundation capability alone, Systems 1 to 4, in the Foundation edition
   - keeps every System in the data list, so saved answers of any System stay readable
 
-#### resourceIcons.test.ts (2)
-
-- **the Resources' symbols** (2)
-  - names a category's file from its words
-  - has a symbol for each of the nine categories, and none for a founder's own
-
-#### systemIcons.test.ts (1)
-
-- **the symbols (System, Resource, Capability)** (1)
-  - choose one drawing at every width: ranges from one width to the next, no gap
-
-#### examples/examplesFollowAppOptions.test.ts (2)
-
-- **the examples follow the app's options** (2): each example organisation records only the journey stages a channel's category usually takes (round 16).
-  - lumen-and-loom-studio.json records only the journey stages a channel's category usually takes
-  - quillfield-automation-llc.json records only the journey stages a channel's category usually takes
-
 #### glossaryPlaces.test.tsx (26)
 
-- **the Glossary's places** (26): every Glossary term points to a place that is really on its page.
+- **the Glossary's places** (26)
   - segment → 3.1 a Segment's Description is on its page
   - profile → 3.1 a Segment's Profiles is on its page
   - competitor → 3.1 a Segment's Competitors is on its page
@@ -3264,11 +3335,30 @@ These files hold the interview's questions: which are asked, in what order, whic
   - vat-registration → 1.3 Registrations, VAT is on its page
   - sic-code → 1.1 the Organisation, Activities is on its page
 
+#### resourceIcons.test.ts (2)
+
+- **the Resources' symbols** (2)
+  - names a category's file from its words
+  - has a symbol for each of the nine categories, and none for a founder's own
+
+#### systemIcons.test.ts (1)
+
+- **the symbols (System, Resource, Capability)** (1)
+  - choose one drawing at every width: ranges from one width to the next, no gap
+
+### src/data/examples/ (1 file, 2 tests)
+
+#### examplesFollowAppOptions.test.ts (2)
+
+- **the examples follow the app's options** (2)
+  - lumen-and-loom-studio.json records only the journey stages a channel's category usually takes
+  - quillfield-automation-llc.json records only the journey stages a channel's category usually takes
+
 ### src/hooks/ (2 files, 5 tests)
 
 #### useListAutoFormat.test.tsx (4)
 
-- **useListAutoFormat** (4): typed and pasted lists become real bullets and numbers.
+- **useListAutoFormat** (4)
   - turns a plain '- ' at the start of a line into a real bullet
   - normalizes every '- ' line in a pasted multi-line block into real bullets
   - keeps a renumbered run sequential when Enter inserts a new item in the middle
@@ -3279,18 +3369,19 @@ These files hold the interview's questions: which are asked, in what order, whic
 - **useScrollRules: the space under a long page's end** (1)
   - stays on where it adds nothing (a phone's page), instead of switching off and on at every change
 
-### src/services/ (13 files, 121 tests)
+### src/services/ (14 files, 126 tests)
 
-#### AppInstallService.test.ts (3)
+#### AppInstallService.test.ts (4)
 
-- **AppInstallService** (3)
+- **AppInstallService** (4)
   - offers Install once the browser fires its install prompt, and opens the browser's dialog
   - looks for a new version when the app comes back to the screen, and every hour while it stays open
   - reloads the page when no new version waits
+  - keeps the fonts for offline use as woff2 only, not their older .woff copies (Research 12, s4)
 
-#### BetaQuestionnaireService.test.ts (15)
+#### BetaQuestionnaireService.test.ts (16)
 
-- **the Beta questionnaire's parts** (10)
+- **the Beta questionnaire's parts** (11)
   - keeps every download open outside the Beta, and in it opens them once the end is saved
   - saves a part only once its required answers are given, and asks for the email once contact is allowed
   - makes each part due once, and lists the unsaved ones as waiting
@@ -3309,11 +3400,92 @@ These files hold the interview's questions: which are asked, in what order, whic
   - keeps nothing without the consent to use the answers
   - asks for the human check once its secret is set
 
+#### cardServices.test.ts (3)
+
+- **the card notes** (2)
+  - **the card notes** (1)
+    - gathers the Notes text of every card on a page, whatever the list it is in
+  - **the Brand's card notes** (1)
+    - names a colour, a typeface and an image by the id their card is opened by
+- **the card record** (1)
+  - **the record time of a card** (1)
+    - is set the first time it is asked for, kept in the organisation's document, and does not change
+
 #### ExampleOrganizations.test.ts (2)
 
 - **the example Organisations** (2)
   - names each example file by its own id and name
   - knows an example by its id, or a copy by its name, and the founder's own Organisation as none
+
+#### examples.test.ts (50)
+
+- **the examples are complete** (8)
+  - **the example Lumen & Loom Studio** (1)
+    - leaves nothing in the Review
+  - **the example Quillfield Automation LLC** (1)
+    - leaves nothing in the Review
+  - **the example Lumen & Loom Studio's key dates** (1)
+    - has the plan's start, the opening and the ends of the stage windows, in time order
+  - **the example Quillfield Automation LLC's key dates** (1)
+    - has the plan's start, the opening and the ends of the stage windows, in time order
+  - **the example Lumen & Loom Studio on the Calendar** (1)
+    - marks the key dates, the opening among them, as one kind of date
+  - **the example Quillfield Automation LLC on the Calendar** (1)
+    - marks the key dates, the opening among them, as one kind of date
+  - **the example Lumen & Loom Studio's channels** (1)
+    - names every subchannel and answers every channel its answers suggest
+  - **the example Quillfield Automation LLC's channels** (1)
+    - names every subchannel and answers every channel its answers suggest
+- **the examples match the code that reads them** (20)
+  - **the example Lumen & Loom Studio** (10)
+    - keeps 1.3 Legal Entity as the app reads it
+    - keeps 1.4 Founders Profile as the app reads it
+    - keeps 2.2 Brand Style as the app reads it
+    - keeps 3.1 Business Foundation as the app reads it
+    - keeps 3.2 Customer Engagement as the app reads it
+    - keeps 3.3 Infrastructure & Capability as the app reads it
+    - keeps 3.4 Revenue & Pricing as the app reads it
+    - keeps 3.5 Costs, Funding & Position as the app reads it
+    - keeps 4.1 Situation & Direction as the app reads it
+    - keeps 4.2 Goals & Objectives as the app reads it
+  - **the example Quillfield Automation LLC** (10)
+    - keeps 1.3 Legal Entity as the app reads it
+    - keeps 1.4 Founders Profile as the app reads it
+    - keeps 2.2 Brand Style as the app reads it
+    - keeps 3.1 Business Foundation as the app reads it
+    - keeps 3.2 Customer Engagement as the app reads it
+    - keeps 3.3 Infrastructure & Capability as the app reads it
+    - keeps 3.4 Revenue & Pricing as the app reads it
+    - keeps 3.5 Costs, Funding & Position as the app reads it
+    - keeps 4.1 Situation & Direction as the app reads it
+    - keeps 4.2 Goals & Objectives as the app reads it
+- **the examples in the browser** (3)
+  - **Reload refreshes the saved examples** (3)
+    - replaces the copy that has the example's id, keeping its name and creation time
+    - replaces an imported copy too (a new id, the example's name)
+    - brings back no example that is not among the saved ones
+- **the examples answer the Segment's questions** (19)
+  - **the example Lumen & Loom Studio** (10)
+    - keeps its Positioning answers at the manage stage
+    - keeps its Positioning answers at the grow stage
+    - answers every question asked of London Homemakers, and nothing else
+    - answers every question asked of Designers & Boutique Hotels, and nothing else
+    - answers the Profile The Considered Nester with answers that stand against its Segment
+    - answers the Profile The Hands-On Hobby Learner with answers that stand against its Segment
+    - answers the Profile The Eco Interior Designer with answers that stand against its Segment
+    - keeps the notes of The Considered Nester to what its choices do not say
+    - keeps the notes of The Hands-On Hobby Learner to what its choices do not say
+    - keeps the notes of The Eco Interior Designer to what its choices do not say
+  - **the example Quillfield Automation LLC** (9)
+    - keeps its Positioning answers at the plan stage
+    - keeps its Positioning answers at the launch stage
+    - keeps its Positioning answers at the manage stage
+    - keeps its Positioning answers at the grow stage
+    - answers every question asked of NYC Service Firms, and nothing else
+    - answers the Profile The Busy Ops Manager with answers that stand against its Segment
+    - answers the Profile The Agency Founder with answers that stand against its Segment
+    - keeps the notes of The Busy Ops Manager to what its choices do not say
+    - keeps the notes of The Agency Founder to what its choices do not say
 
 #### GlossaryService.test.ts (3)
 
@@ -3343,6 +3515,36 @@ These files hold the interview's questions: which are asked, in what order, whic
   - never resurrects a removed document from a pending write
   - parses a saved Organisation once, and again only when the stored text changes
 
+#### olderAnswers.test.ts (15)
+
+- **an income tax rate saved in the Global Settings** (3)
+  - **moving a Global Settings income tax rate into Page 4** (3)
+    - gives a plan with no basis the rate, and takes it out of the Global Settings, once
+    - keeps a plan's own basis, and makes a plan answer where there was none
+    - changes nothing where no rate was saved
+- **the two Financial pages saved in the old order** (3)
+  - **the two Financial pages change places** (3)
+    - moves an old save's two answers whole, each to the other's Section, and keeps the reader on the same page
+    - runs once: a save already in the new order is left as it is
+    - moves a page answered alone, and an organisation with no Business answers only takes the flag
+- **an Offering removed before the Business System is saved** (2)
+  - **saving the Business System after an Offering is removed** (2)
+    - unticks it on every card that pointed at it, and nowhere else
+    - changes nothing when no Offering was removed
+- **the Segment starts saved before they followed their source** (1)
+  - **the Segment's copied starts** (1)
+    - takes out each copy equal to its start, keeps a changed one and every other answer, once
+- **the Segments made from the Identity answers** (5)
+  - **the Segments the app made** (5)
+    - marks the first Segment, and the second where Positioning chose both people and businesses, once
+    - marks only the first where Positioning chose one kind of customer
+    - reads "both", as the Legal Entity's reader does
+    - runs once: a Segment moved or removed afterwards keeps what it is, by its id
+    - keeps the mark through the reader; a new Segment the user adds has none, the one a Foundation always has is the app's
+- **a notepad saved before a field was renamed** (1)
+  - **a notepad saved before a field was renamed** (1)
+    - leads its links to the fields as they are now
+
 #### OrganizationService.test.ts (7)
 
 - **Organisation format version** (6)
@@ -3371,13 +3573,6 @@ These files hold the interview's questions: which are asked, in what order, whic
   - asks again when the Terms change
   - never asks in the owner's full app
 
-#### WelcomeService.test.ts (3)
-
-- **WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 12)** (3)
-  - shows each in the web and store version until seen, then never again
-  - shows a tour again once forgotten (the Handbook's Show the tour again)
-  - never shows in the owner's full app
-
 #### TurnstileService.test.ts (3)
 
 - **the human check** (3)
@@ -3385,88 +3580,24 @@ These files hold the interview's questions: which are asked, in what order, whic
   - asks Cloudflare for a fresh token as the answers go, and leaves no widget behind
   - keeps the answers waiting when the check does not pass
 
-#### cardServices.test.ts (3)
+#### WelcomeService.test.ts (3)
 
-- **the card notes › the card notes** (1)
-  - gathers the Notes text of every card on a page, whatever the list it is in
-- **the card notes › the Brand's card notes** (1)
-  - names a colour, a typeface and an image by the id their card is opened by
-- **the card record › the record time of a card** (1)
-  - is set the first time it is asked for, kept in the organisation's document, and does not change
-
-#### examples.test.ts (51)
-
-- **the examples are complete** (8): for each example, four tests.
-  - leaves nothing in the Review
-  - its key dates: has the plan's start, the opening and the ends of the stage windows, in time order
-  - on the Calendar: marks the key dates, the opening among them, as one kind of date
-  - its channels: names every subchannel and answers every channel its answers suggest
-- **the examples match the code that reads them** (21)
-  - for each example, one test per page: keeps 1.3 Legal Entity, 1.4 Founders Profile, 2.2 Brand Style, 3.1 Business Foundation, 3.2 Customer Engagement, 3.3 Infrastructure & Capability, 3.4 Revenue & Pricing, 3.5 Costs, Funding & Position, 4.1 Situation & Direction and 4.2 Goals & Objectives as the app reads it (20 tests)
-  - updating the examples: writes the examples as the app reads them (skipped: a tool run only when asked, which rewrites the example files)
-- **the examples in the browser › Reload refreshes the saved examples** (3)
-  - replaces the copy that has the example's id, keeping its name and creation time
-  - replaces an imported copy too (a new id, the example's name)
-  - brings back no example that is not among the saved ones
-- **the examples answer the Segment's questions › the example Lumen & Loom Studio** (10)
-  - keeps its Positioning answers at the manage stage
-  - keeps its Positioning answers at the grow stage
-  - answers every question asked of London Homemakers, and nothing else
-  - answers every question asked of Designers & Boutique Hotels, and nothing else
-  - answers the Profile The Considered Nester with answers that stand against its Segment
-  - answers the Profile The Hands-On Hobby Learner with answers that stand against its Segment
-  - answers the Profile The Eco Interior Designer with answers that stand against its Segment
-  - keeps the notes of The Considered Nester to what its choices do not say
-  - keeps the notes of The Hands-On Hobby Learner to what its choices do not say
-  - keeps the notes of The Eco Interior Designer to what its choices do not say
-- **the examples answer the Segment's questions › the example Quillfield Automation LLC** (9)
-  - keeps its Positioning answers at the plan stage
-  - keeps its Positioning answers at the launch stage
-  - keeps its Positioning answers at the manage stage
-  - keeps its Positioning answers at the grow stage
-  - answers every question asked of NYC Service Firms, and nothing else
-  - answers the Profile The Busy Ops Manager with answers that stand against its Segment
-  - answers the Profile The Agency Founder with answers that stand against its Segment
-  - keeps the notes of The Busy Ops Manager to what its choices do not say
-  - keeps the notes of The Agency Founder to what its choices do not say
-
-#### olderAnswers.test.ts (15)
-
-Each heading is a change to how answers are saved; the tests check that an older save is moved to the new shape once, and nothing else changes.
-
-- **an income tax rate saved in Settings** (3)
-  - gives a plan with no basis the rate, and takes it out of Settings, once
-  - keeps a plan's own basis, and makes a plan answer where there was none
-  - changes nothing where no rate was saved
-- **the two Financial pages saved in the old order** (3)
-  - moves an old save's two answers whole, each to the other's Section, and keeps the reader on the same page
-  - runs once: a save already in the new order is left as it is
-  - moves a page answered alone, and an organisation with no Business answers only takes the flag
-- **an Offering removed before the Business System is saved** (2)
-  - unticks it on every card that pointed at it, and nowhere else
-  - changes nothing when no Offering was removed
-- **the Segment starts saved before they followed their source** (1)
-  - takes out each copy equal to its start, keeps a changed one and every other answer, once
-- **the Segments made from the Identity answers** (5)
-  - marks the first Segment, and the second where Positioning chose both people and businesses, once
-  - marks only the first where Positioning chose one kind of customer
-  - reads "both", as the Legal Entity's reader does
-  - runs once: a Segment moved or removed afterwards keeps what it is, by its id
-  - keeps the mark through the reader; a new Segment the user adds has none, the one a Foundation always has is the app's
-- **a notepad saved before a field was renamed** (1)
-  - leads its links to the fields as they are now
+- **WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 12)** (3)
+  - shows each in the web and store version until seen, then never again
+  - shows a tour again once forgotten (the Handbook's Show the tour again)
+  - never shows in the owner's full app
 
 ## Whole pages: every test
 
-10 files, 115 tests. Each one draws a whole screen of the app, as the person sees it, and presses, types and moves around it.
+10 files, 111 tests. Each page opened as a whole; the example pages are compared with a saved snapshot, so an unplanned change to any page shows up.
 
-### src/pages/ (10 files, 115 tests)
+### src/pages/ (10 files, 111 tests)
 
-#### Conversation.test.tsx (16): the interview screen
+#### Conversation.test.tsx (16)
 
 - **Conversation Escape** (3)
   - closes the Strategy confirmation and stays on the page
-  - offers Focus on an interview page only, and in focus mode leaves it before leaving the page, after a dialog has closed
+  - offers Focus on the Business System's pages only, and Escape still goes Back
   - goes Back to the current System's capability after a cross-System jump
 - **Conversation records the last place worked** (9)
   - records the System and page once the interview shows, and the card a field is focused in
@@ -3480,12 +3611,58 @@ Each heading is a change to how answers are saved; the tests check that an older
   - opens the Identity System's one page when continued at the Legal Entity
 - **What a System does: the title's drop-down (owner, 2026-12-02 10:27 UTC+2, in place of the Introduction page)** (3)
   - opens at the page, titled with the System's name, with no Introduction and no Start Interview
-  - drops what the System does from the arrow beside its name: its guiding question, then its purpose and its parts, the parts in bold
+  - opens what the System does from the 'i' beside its name (owner, 2026-12-03): its guiding question, then its purpose and its parts, the parts in bold, as bullets
   - closes it with Escape, staying on the page, and with a press outside it
-- **3. Infrastructure & Capability folds its guidance per title** (1)
-  - has no Hide Help button: each column title has its own arrow, the guidance hidden to begin with; other pages keep their button
+- **3. Infrastructure & Capability: each title's guidance is its 'i'** (1)
+  - has no Hide Help button: each column title has its own 'i' (owner, 2026-12-03), the guidance closed to begin with
 
-#### ExportFlow.test.tsx (5): the Export dialog
+#### examplePages.lumen.test.tsx (19)
+
+- **Lumen & Loom Studio** (18)
+  - Identity System › 1. Definition
+  - Identity System › 2. Purpose
+  - Identity System › 3. Legal Entity
+  - Identity System › 4. Founders Profile
+  - Brand System › 1. Ambassador
+  - Brand System › 2. Style
+  - Business System › 1. Foundation
+  - Business System › 2. Customer Engagement
+  - Business System › 3. Infrastructure & Capability
+  - Business System › 4. Revenue & Pricing MM/YY - MM/YY
+  - Business System › 5. Costs, Funding & Position MM/YY - MM/YY
+  - Strategy System › 1. Situation & Direction
+  - Strategy System › 2. Goals & Objectives MM/YY - MM/YY
+  - Strategy System › 3. Roadmap MM/YY - MM/YY
+  - Operations System › 1. Handbook
+  - Operations System › 2. Process Library
+  - Operations System › 3. Operational Log
+  - Operations System › 4. Roles & Responsibilities
+- **the Financials page** (1)
+  - draws one chapter of three Master Tiles that ask, each after what it reads (Questions 20, section 14: Cash Flow and Break-Even & Sustainability are records, in the Workbook)
+
+#### examplePages.quillfield.test.tsx (18)
+
+- **Quillfield Automation** (18)
+  - Identity System › 1. Definition
+  - Identity System › 2. Purpose
+  - Identity System › 3. Legal Entity
+  - Identity System › 4. Founders Profile
+  - Brand System › 1. Ambassador
+  - Brand System › 2. Style
+  - Business System › 1. Foundation
+  - Business System › 2. Customer Engagement
+  - Business System › 3. Infrastructure & Capability
+  - Business System › 4. Revenue & Pricing MM/YY - MM/YY
+  - Business System › 5. Costs, Funding & Position MM/YY - MM/YY
+  - Strategy System › 1. Situation & Direction
+  - Strategy System › 2. Goals & Objectives MM/YY - MM/YY
+  - Strategy System › 3. Roadmap MM/YY - MM/YY
+  - Operations System › 1. Handbook
+  - Operations System › 2. Process Library
+  - Operations System › 3. Operational Log
+  - Operations System › 4. Roles & Responsibilities
+
+#### ExportFlow.test.tsx (5)
 
 - **ExportFlow** (5)
   - draws nothing while closed
@@ -3494,24 +3671,27 @@ Each heading is a change to how answers are saved; the tests check that an older
   - writes the Markdown on Export and closes
   - starts the Operations picker again from All Processes each time the dialog opens
 
-#### GlobalSettings.test.tsx (11): Settings screen
+#### GlobalSettings.test.tsx (13)
 
-- **opening Settings** (1)
+- **opening Global Settings** (1)
   - opens from the header button, and returns to where it was opened from on Escape
-- **Settings screen** (7)
+- **the Global Settings screen** (7)
   - shows the starting values and lists the figures of the cost model
   - saves a figure at once, kept to what a number box takes
   - keeps the contingency rates: 10% for the startup fund and 4% for the operational one to begin with
   - lists only the groups that hold an asset
   - draws the Channel Fee Table's rows from the channels alone: no row while no channel names one, no add and no x (owner, 2026-11-15 16:37)
-  - resets the Channel Fee Table after asking (owner, 2026-11-15 15:54)
+  - has no table-wide Reset: a row puts back its own value from beside its name (owner, 2026-12-01 18:55 UTC+2)
   - is kept for the Organisation it belongs to
-- **the Business stages of Settings** (3)
+- **the Business stages of the Global Settings** (3)
   - lists the four stages with their durations, Planning, Launching and Managing in months, Growing in years, and the defaults to start with
-  - takes whole numbers only, keeps them, and resets one stage or all
+  - takes whole numbers only, keeps them, and resets a stage from beside its name
   - highlights the stage the business is in today, from the Opening Date, and says the rest in the "i" of the title
+- **what Search finds in Settings (Research 22, S6)** (2)
+  - every setting Search lists has its row or section on the page
+  - opens at the row a result names, its box focused
 
-#### Landing.test.tsx (9): the Landing page
+#### Landing.test.tsx (9)
 
 - **Landing import of an Organisation file** (2)
   - says plainly that a file from a newer version cannot be imported
@@ -3529,31 +3709,34 @@ Each heading is a change to how answers are saved; the tests check that an older
   - holds the Terms in one tick, and Continue works once it is ticked
   - opens no pop-up when the name is first typed
 
-#### Review.test.tsx (6): the Review
+#### Review.test.tsx (4)
 
 - **opening Review** (2)
   - opens from the header Workbook on its Review tab and stays; pressing the Workbook again there does nothing
   - returns, on Escape and on Back, to where it was opened from
-- **Review across Organisations** (4)
+- **Review across Organisations** (2)
   - shows only the open Organisation, open, with no heading of its name: the header says it (owner, 2026-11-05 and 2026-11-09)
-  - the total review has every Organisation, each open with its count; Go there selects the other one first
-  - the total review has the Landing page's header, not the selected Organisation's
   - says a count once: a group's count that repeats the Organisation's is left out, and the Capability's sub-head shows only where a group spans several
 
-#### SystemSelection.test.tsx (7): choosing a Capability and a System
+#### segmentPage.test.tsx (3)
 
-- **SystemSelection capability description and System opening** (2)
-  - selects a capability on click and opens its description dialog, which Escape closes first
-  - opens a System immediately, with no confirmation step
-- **SystemSelection capability memory** (2)
-  - starts with the capability passed back in router state
-  - starts with nothing selected when no capability is passed
+- **Foundation & Engagement** (3)
+  - shows the first Segment as one chapter of its seven tiles, and draws the other hidden
+  - opens on the same page from either section, as a note or link to Customer Engagement does
+  - shows a hidden Segment when a jump reaches a part of it
+
+#### SystemSelection.test.tsx (6)
+
+- **SystemSelection: the Capabilities as tiles** (3)
+  - is titled Capabilities, with a tile for each Capability listing its Systems
+  - opens a Capability's page of its Systems, its description in the title's 'i' (owner, 2026-12-03), the arrow keys turn its pages, and a System opens at once
+  - reopens the Capability's page that Back from a System passes, and Escape returns to the Capabilities
 - **SystemSelection continue where you left off** (3)
   - offers one line back to the last place worked, and opens it there
   - is hidden when nothing has been worked on
   - is hidden when the place no longer exists
 
-#### Workbook.test.tsx (18): the Workbook, Glossary and References
+#### Workbook.test.tsx (18)
 
 - **the Glossary** (5)
   - lists the app's terms and yours, each kind in its own colour, A to Z
@@ -3578,31 +3761,11 @@ Each heading is a change to how answers are saved; the tests check that an older
   - lists the open Organisation's terms alone, with no Organisation in the funnel, inside an Organisation
   - keeps the old addresses: /glossary, /review and /documents open the Workbook on their section
 
-#### examplePages.lumen.test.tsx (19) and examplePages.quillfield.test.tsx (18): every page of both examples, against a saved picture
-
-Each test draws one page of an example organisation and compares it with the saved snapshot (src/pages/\_\_snapshots\_\_/, one snapshot file for each example), so any change to what a page shows is noticed.
-
-- **Lumen & Loom Studio** (18) and **Quillfield Automation** (18), the same 18 pages each:
-  - Identity System › 1. Definition, 2. Purpose, 3. Legal Entity, 4. Founders Profile
-  - Brand System › 1. Ambassador, 2. Style
-  - Business System › 1. Foundation, 2. Customer Engagement, 3. Infrastructure & Capability, 4. Revenue & Pricing, 5. Costs, Funding & Position
-  - Strategy System › 1. Situation & Direction, 2. Goals & Objectives, 3. Roadmap
-  - Operations System › 1. Handbook, 2. Process Library, 3. Operational Log, 4. Roles & Responsibilities
-- **the Financials page** (1)
-  - draws one chapter of three Master Tiles that ask, each after what it reads (Questions 20, section 14: Cash Flow and Break-Even & Sustainability are records, in the Workbook)
-
-#### segmentPage.test.tsx (3): the Segment page
-
-- **Foundation & Engagement** (3)
-  - shows the first Segment as one chapter of its seven tiles, and draws the other hidden
-  - opens on the same page from either section, as a note or link to Customer Engagement does
-  - shows a hidden Segment when a jump reaches a part of it
-
 ## Design system and docs: every test
 
-20 files, 126 tests. They hold the docs to the code (every name and number a doc gives must exist in the code), the design library to its own rules, the stylesheets to their tokens and contrast, and the house rules on the app's text.
+21 files, 130 tests. The look stays on the tokens, the design library agrees with the app, the documents name only what exists, and the house rules.
 
-### src/docs/ (6 files, 25 tests): the docs agree with the code
+### src/docs/ (5 files, 23 tests)
 
 #### documentAssets.test.ts (2)
 
@@ -3647,13 +3810,7 @@ Each test draws one page of an example organisation and compares it with the sav
   - Interface 8 s4: each tooltip is said as the doc says, and its words are in the code
   - Interface 8 s5: the Ctrl keys of the table are the keys the code answers to
 
-#### testsGuide.test.ts (2)
-
-- **the tests guide** (2)
-  - lists every test file under its folder, and only those
-  - says how many test files there are
-
-### src/library/ with its subfolders (8 files, 46 tests): the design library
+### src/library/ (3 files, 20 tests)
 
 #### componentTokens.test.ts (4)
 
@@ -3672,7 +3829,7 @@ Each test draws one page of an example organisation and compares it with the sav
   - gives the plus box the sizes and the swap its stylesheet draws
   - gives the info note the disc, the hit area, the gap and the page-3 stroke its stylesheets draw
   - gives the remove x the size, the stroke, the bars and the swap its stylesheet draws
-  - gives the in-cell x its 24px target, no frame, the X in red, the growth of a fifth with a soft glow, the ring and the reduced motion (owner, 2026-11-14 12:29)
+  - gives the in-cell x its 24px target, no frame, the X in red, the growth of a quarter with a soft glow (owner, 2026-11-23 17:28 UTC+2), the ring and the reduced motion (owner, 2026-11-14 12:29)
   - gives the rails the gaps, the growth, the rings and the wide breakpoint their stylesheet draws
   - gives the back button the arrow, the gaps and the rail form its stylesheets draw
   - gives the fold arrow the size, the stroke, the triangle and the focus its stylesheets draw
@@ -3687,9 +3844,12 @@ Each test draws one page of an example organisation and compares it with the sav
   - keeps its geometry equal to its size table
   - names the WCAG 2.2 criteria that apply
 
-#### data/library.test.ts (6)
+### src/library/data/ (1 file, 7 tests)
 
-- **the assets library** (6)
+#### library.test.ts (7)
+
+- **the assets library** (7)
+  - holds a card's parts with their colour tints, each the step of the tokens it names (owner, 2026-12-08: "This bands' colour tint, should be part of the design system")
   - is sound: unique coded assets, described variables, variants that edit their own asset, requirements and placements that exist
   - holds the owner's split of the buttons: the x and the plus are one asset, the i is another
   - has the families of the owner, every component in a group, and the frame with its variants
@@ -3697,7 +3857,9 @@ Each test draws one page of an example organisation and compares it with the sav
   - has every category, and no asset twice
   - builds fields from components and cards from fields
 
-#### inventory/inventory.test.tsx (4)
+### src/library/inventory/ (1 file, 4 tests)
+
+#### inventory.test.tsx (4)
 
 - **the inventory** (4)
   - has a part for every component, tile and frame asset of the library, and for each of their variants
@@ -3705,7 +3867,9 @@ Each test draws one page of an example organisation and compares it with the sav
   - builds every component, tile and frame, and each variant, without a failure
   - builds every field from its components, and every card from its fields
 
-#### logs/diff.test.ts (6)
+### src/library/logs/ (1 file, 6 tests)
+
+#### diff.test.ts (6)
 
 - **the log difference** (6)
   - has no change when nothing changed
@@ -3715,7 +3879,9 @@ Each test draws one page of an example organisation and compares it with the sav
   - logs an edit of an asset, naming the fields that changed, and a table row change in the app log
   - logs every asset as added from an empty state
 
-#### model/check.test.ts (7)
+### src/library/model/ (1 file, 7 tests)
+
+#### check.test.ts (7)
 
 - **the library checks** (7)
   - accepts a sound library, and the x and the + as variants of one asset
@@ -3726,14 +3892,16 @@ Each test draws one page of an example organisation and compares it with the sav
   - keeps a variant inside its asset, numbered in order, with values of the asset's variables
   - rejects a requirement or a placement that points at nothing
 
-#### tables/tables.test.ts (3)
+### src/library/tables/ (1 file, 3 tests)
+
+#### tables.test.ts (3)
 
 - **the tables of the app** (3)
   - has every table, each with rows and with unique ids that start with its code
   - points from each table to an id that exists in the table above it
   - holds the four Foundation systems and the three parts of the app
 
-### src/styles/ with its subfolder (5 files, 52 tests): stylesheets and colour tokens
+### src/styles/ (4 files, 47 tests)
 
 #### layers.test.ts (1)
 
@@ -3759,10 +3927,10 @@ Each test draws one page of an example organisation and compares it with the sav
 
 #### looks.test.ts (29)
 
-The contrast tests run once for each reading mode: light, dark and sepia.
-
 - **the second colour of a patterned action mark** (4)
-  - keeps the second colour and every hue's ink at 3:1 on the surface (--bg-surface): light, dark, sepia (3 tests)
+  - keeps the second colour and every hue's ink at 3:1 on the surface (--bg-surface), light
+  - keeps the second colour and every hue's ink at 3:1 on the surface (--bg-surface), dark
+  - keeps the second colour and every hue's ink at 3:1 on the surface (--bg-surface), sepia
   - is a stripe (4px bands at 45 degrees) and a cross-hatch of it, read as --tint-fill
 - **the button colour family** (5)
   - is the app's blue out on the page
@@ -3771,10 +3939,14 @@ The contrast tests run once for each reading mode: light, dark and sepia.
   - is what the outlined buttons read, at rest and under the pointer
   - leaves no page colouring an add button of its own
 - **the neutral card ground** (4)
-  - keeps every card text at 4.5:1 on it, and differs from the white boxes: light, dark, sepia (3 tests)
+  - keeps every card text at 4.5:1 on it, and differs from the white boxes, light
+  - keeps every card text at 4.5:1 on it, and differs from the white boxes, dark
+  - keeps every card text at 4.5:1 on it, and differs from the white boxes, sepia
   - is the ground of every neutral card
 - **the completed grey** (4)
-  - holds its head text at 4.5:1 on its grounds: light, dark, sepia (3 tests)
+  - holds its head text at 4.5:1 on its grounds, light
+  - holds its head text at 4.5:1 on its grounds, dark
+  - holds its head text at 4.5:1 on its grounds, sepia
   - draws the group's head and its cards from the family (the done tag is no longer drawn: no screen renders it)
 - **the drag hand** (2)
   - is drawn, sharp at 1x and 2x, with the browser's hand as the fallback
@@ -3783,7 +3955,7 @@ The contrast tests run once for each reading mode: light, dark and sepia.
   - space their rows by --space-field, in one rule
   - put each amount on the first line of its label
 - **the Capability and System row highlight** (3)
-  - is one rule for all four kinds of row
+  - is one rule for both kinds of row
   - leaves no list its own highlight colour
   - draws every row's text through the list ink, and gives each theme its highlight
 - **one tick box** (3)
@@ -3795,16 +3967,20 @@ The contrast tests run once for each reading mode: light, dark and sepia.
 - **a radio's reaction** (1)
   - reacts under the pointer as a tick box does: its words underlined and the round's glow ring
 
-#### stylesheets.test.ts (5)
+#### stylesheets.test.ts (6)
 
 - **the stylesheets' one order** (5)
   - is imported first by main.tsx, and main.tsx imports no stylesheet of its own
   - is the only place a component imports a stylesheet from
   - holds every stylesheet, itself or through one that brings it in
   - brings every sheet into the cascade layer app, the layers declared once before any rule (Research 20, step 3)
-  - leaves no :root weight and no !important in a sheet whose screen-size rules moved into the layer screen
+  - holds no extra weight in the layer screen, and elsewhere no more than recorded (Research 20, step 3)
+- **the tint steps** (1)
+  - are taken from their tokens wherever a part is drawn in its card's ink at a step's strength
 
-#### tokens/tokens.test.ts (6)
+### src/styles/tokens/ (1 file, 6 tests)
+
+#### tokens.test.ts (6)
 
 - **the generated colour files** (6)
   - colors.generated.css is what tokens.ts produces
@@ -3814,11 +3990,11 @@ The contrast tests run once for each reading mode: light, dark and sepia.
   - holds every pair of colours that meet at its ratio, in every reading mode
   - reads every seed of every mode as a plain colour
 
-### src/test/ (3 files, 7 tests): house rules and the layout probe
+### src/test/ (3 files, 7 tests)
 
 #### layoutProbe.test.ts (4)
 
-- **the layout probe's rules** (4): the rules the layout check (npm run check:layout) measures with.
+- **the layout probe's rules** (4)
   - counts two measures as equal within the tolerance, and a hundredth over for rounding
   - groups boxes whose tops are close into one row, top to bottom
   - lists the distinct values in use, the commonest first
@@ -3837,28 +4013,75 @@ The contrast tests run once for each reading mode: light, dark and sepia.
 
 ## Content files: every test
 
-1 file, 63 tests. The one file reads the Markdown files in src/assets that the app's pages are built from, and checks that they agree with each other.
+1 file, 63 tests. The Systems' Markdown: every link reaches a real page and column, every shared field is registered, and each System's three files agree.
 
 ### src/framework/parser/ (1 file, 63 tests)
 
 #### contentRelations.test.ts (63)
 
-- **dynamic field links** (12): every Dynamic Field names a System, Section and Column that exist.
+- **dynamic field links** (12)
   - finds the links to check
-  - system-answers/14\_DataGovernanceSystemAnswer.md:23 (Data Inventory: Data Asset) resolves
-  - system-answers/17\_FinanceSystemAnswer.md:15 (Business System / Revenue & Pricing: Revenue Streams) resolves
-  - system-answers/18\_StakeholderSystemAnswer.md:23 (Stakeholder Categories: Category) resolves
-  - system-answers/18\_StakeholderSystemAnswer.md:35 (Stakeholder Register: Stakeholder) resolves
-  - system-answers/18\_StakeholderSystemAnswer.md:47 (Stakeholder Register: Stakeholder) resolves
-  - system-answers/18\_StakeholderSystemAnswer.md:59 (Stakeholder Register: Stakeholder) resolves
-  - system-answers/21\_SocialMediaSystemAnswer.md:27 (Audience Profiles: Name) resolves
-  - system-answers/22\_Metrics&ReportingSystemAnswer.md:23 (Performance Areas: Performance Area) resolves
-  - system-answers/23\_QualitySystemAnswer.md:23 (Quality Standards: Quality Area) resolves
-  - system-answers/23\_QualitySystemAnswer.md:35 (Quality Standards: Quality Area) resolves
+  - system-answers/14_DataGovernanceSystemAnswer.md:23 (Data Inventory: Data Asset) resolves
+  - system-answers/17_FinanceSystemAnswer.md:15 (Business System / Revenue & Pricing: Revenue Streams) resolves
+  - system-answers/18_StakeholderSystemAnswer.md:23 (Stakeholder Categories: Category) resolves
+  - system-answers/18_StakeholderSystemAnswer.md:35 (Stakeholder Register: Stakeholder) resolves
+  - system-answers/18_StakeholderSystemAnswer.md:47 (Stakeholder Register: Stakeholder) resolves
+  - system-answers/18_StakeholderSystemAnswer.md:59 (Stakeholder Register: Stakeholder) resolves
+  - system-answers/21_SocialMediaSystemAnswer.md:27 (Audience Profiles: Name) resolves
+  - system-answers/22_Metrics&ReportingSystemAnswer.md:23 (Performance Areas: Performance Area) resolves
+  - system-answers/23_QualitySystemAnswer.md:23 (Quality Standards: Quality Area) resolves
+  - system-answers/23_QualitySystemAnswer.md:35 (Quality Standards: Quality Area) resolves
   - lists no fixed link as known
-- **shared field suffixes** (2): the shared Field names used in the files are registered.
+- **shared field suffixes** (2)
   - reads the registry
   - name only registered Fields
-- **Answer, Questions and Help files** (49): every System has its three files, and they list the same Sections.
+- **Answer, Questions and Help files** (49)
   - every System has all three
-  - for each of the 24 Systems (01 Identity to 24 Improvement), two tests: "Questions list the same Sections" and "Help lists the same Sections, or says it is absent"
+  - 01 Identity System: Questions list the same Sections
+  - 01 Identity System: Help lists the same Sections, or says it is absent
+  - 02 Brand System: Questions list the same Sections
+  - 02 Brand System: Help lists the same Sections, or says it is absent
+  - 03 Business System: Questions list the same Sections
+  - 03 Business System: Help lists the same Sections, or says it is absent
+  - 04 Strategy System: Questions list the same Sections
+  - 04 Strategy System: Help lists the same Sections, or says it is absent
+  - 05 Client System: Questions list the same Sections
+  - 05 Client System: Help lists the same Sections, or says it is absent
+  - 06 Project System: Questions list the same Sections
+  - 06 Project System: Help lists the same Sections, or says it is absent
+  - 07 Product System: Questions list the same Sections
+  - 07 Product System: Help lists the same Sections, or says it is absent
+  - 08 Operations System: Questions list the same Sections
+  - 08 Operations System: Help lists the same Sections, or says it is absent
+  - 09 Innovation System: Questions list the same Sections
+  - 09 Innovation System: Help lists the same Sections, or says it is absent
+  - 10 Documentation System: Questions list the same Sections
+  - 10 Documentation System: Help lists the same Sections, or says it is absent
+  - 11 Research System: Questions list the same Sections
+  - 11 Research System: Help lists the same Sections, or says it is absent
+  - 12 Knowledge System: Questions list the same Sections
+  - 12 Knowledge System: Help lists the same Sections, or says it is absent
+  - 13 Asset System: Questions list the same Sections
+  - 13 Asset System: Help lists the same Sections, or says it is absent
+  - 14 Data System: Questions list the same Sections
+  - 14 Data System: Help lists the same Sections, or says it is absent
+  - 15 Governance System: Questions list the same Sections
+  - 15 Governance System: Help lists the same Sections, or says it is absent
+  - 16 People System: Questions list the same Sections
+  - 16 People System: Help lists the same Sections, or says it is absent
+  - 17 Finance System: Questions list the same Sections
+  - 17 Finance System: Help lists the same Sections, or says it is absent
+  - 18 Stakeholder System: Questions list the same Sections
+  - 18 Stakeholder System: Help lists the same Sections, or says it is absent
+  - 19 Publishing System: Questions list the same Sections
+  - 19 Publishing System: Help lists the same Sections, or says it is absent
+  - 20 Website System: Questions list the same Sections
+  - 20 Website System: Help lists the same Sections, or says it is absent
+  - 21 Social Media System: Questions list the same Sections
+  - 21 Social Media System: Help lists the same Sections, or says it is absent
+  - 22 Analytics System: Questions list the same Sections
+  - 22 Analytics System: Help lists the same Sections, or says it is absent
+  - 23 Quality System: Questions list the same Sections
+  - 23 Quality System: Help lists the same Sections, or says it is absent
+  - 24 Improvement System: Questions list the same Sections
+  - 24 Improvement System: Help lists the same Sections, or says it is absent

@@ -66,6 +66,8 @@ jobs:
         run: npm run lint:css
       - name: Documents
         run: npm run docs:check
+      - name: The tests guide lists every test
+        run: npm run docs:tests:check
       - name: Tables
         run: npm run tables:check
       - name: Library
