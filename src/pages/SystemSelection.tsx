@@ -95,6 +95,15 @@ export default function SystemSelection() {
     const shownCapabilityRef = useRef(shownCapability);
     shownCapabilityRef.current = shownCapability;
 
+    // (THE HEADER'S ORGANISATION LINK WHILE THIS PAGE IS OPEN (owner, 2026-12-11; Interface 1, "The header's two links"): pressed here, it names the Foundation
+    // again, so the page turns to it from the Capabilities too.)
+    const askedCapability = (location.state as { capability?: string } | null)?.capability;
+    useEffect(() => {
+        if (askedCapability) {
+            setActiveCapability(askedCapability);
+        }
+    }, [location.key, askedCapability]);
+
     const [openCapability, setOpenCapability] =
         useState<Capability | null>(null);
 

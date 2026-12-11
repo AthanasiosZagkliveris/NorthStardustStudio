@@ -5029,3 +5029,21 @@ export function measureDividerCardHue() {
     }
     return out;
 }
+
+/**
+ * A PAGE'S TITLE IS ITS NAME ALONE (owner, 2026-12-11: "Remove the · Feb 2025 – Jan 2028"; Questions 20 s1): no period after a page title, its words or a
+ * drawn suffix.
+ */
+export function measurePageTitleNoPeriod() {
+    const rule = "a page's title is its name, no period after it";
+    const out = [];
+    for (const title of document.querySelectorAll(".interview-header-page-title")) {
+        if (!title.getClientRects().length) continue;
+        const after = getComputedStyle(title, "::after").content;
+        const words = (title.textContent ?? "") + (after && after !== "none" && after !== "normal" ? after.replace(/^"|"$/g, "") : "");
+        if (/·\s*[A-Z][a-z]{2} \d{4}|\d{2}\/\d{2}\s*[-–]\s*\d{2}\/\d{2}|MM\/YY/.test(words)) {
+            out.push({ rule, detail: words.trim().slice(0, 60) });
+        }
+    }
+    return out;
+}
