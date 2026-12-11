@@ -3479,7 +3479,9 @@
             const dotsWidth = px("--rail-tab-dots-width"), namedWidth = px("--rail-tab-named-width"), padding = px("--rail-tab-padding");
             // (Only a rail that shows: the page's rails are hidden while a layer is open -- layout rules section 10, "The page is a layer too" -- and their places then are
             // nobody's to read; 2026-11-20, at 768 a hidden rail read a 97px gap.)
-            for (const rail of [...document.querySelectorAll("nav.bullet-rail.bullet-rail-left, nav.bullet-rail.bullet-rail-right")].filter(visible).filter(rail => getComputedStyle(rail).visibility !== "hidden")) {
+            // (And only a rail standing at a side: a rail laid as a row in the footer's band -- a tablet upright's, AI 9 s4, "A touch screen (a tablet)" -- has its
+            // dots side by side and its own band rules; nightly check, 2026-12-11, 56 findings at 768 read it as a side rail.)
+            for (const rail of [...document.querySelectorAll("nav.bullet-rail.bullet-rail-left, nav.bullet-rail.bullet-rail-right")].filter(visible).filter(rail => getComputedStyle(rail).visibility !== "hidden" && getComputedStyle(rail).flexDirection !== "row")) {
                 const box = rect(rail);
                 const style = getComputedStyle(rail);
                 const named = !rail.classList.contains("bullet-rail-compact") && Math.abs(box.width - dotsWidth) > 0.6;
