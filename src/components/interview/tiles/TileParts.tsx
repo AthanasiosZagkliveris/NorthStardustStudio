@@ -893,7 +893,6 @@ function askTitleRows(grid: HTMLElement | null | undefined) {
 }
 
 const gridsToAlign = new Set<HTMLElement>();
-const listsMeasured = new WeakMap<HTMLElement, string>();
 let alignFrame = 0;
 function alignGridLists(grid: HTMLElement) {
     const lists = Array.from(grid.querySelectorAll<HTMLElement>(":scope > * .section-tile-list")).filter(list =>
@@ -901,14 +900,6 @@ function alignGridLists(grid: HTMLElement) {
         && !list.classList.contains("section-tile-list-pairs")
         && !list.querySelector(".section-tile-list-plain, .section-tile-list-centre")
         && (!list.closest(".column-tiles-page") || list.querySelector(".section-tile-list-bullet, .section-tile-divider") !== null));
-    // (Measured again only when the lists' words, their number or the grid's width changed: taking the shared width off to measure and putting it back
-    // restyled the whole page at every key typed in a dialog.)
-    const key = [window.innerWidth, grid.clientWidth, document.fonts?.status, lists.length > 0 ? getComputedStyle(lists[0]).font : "",
-        ...lists.map(list => list.className + ":" + list.textContent)].join("\u0001");
-    if (listsMeasured.get(grid) === key) {
-        return;
-    }
-    listsMeasured.set(grid, key);
     grid.style.removeProperty("--tile-list-width");
     grid.querySelectorAll(".section-tile-list[data-shared-width]").forEach(list => list.removeAttribute("data-shared-width"));
     const widest = Math.max(0, ...lists.map(list => list.getBoundingClientRect().width));
