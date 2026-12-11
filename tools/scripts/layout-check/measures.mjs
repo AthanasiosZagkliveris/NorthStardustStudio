@@ -167,8 +167,12 @@ export function measureLayer() {
             continue;
         }
         const edge = type.getBoundingClientRect();
+        // (The cells only: a milestone's "+" and x stand in the card's x column, past the dropdowns' edge -- rule row-x-column; the Total row has no cell.)
         for (const row of [...layer.querySelectorAll(".business-capability-plan-row")].filter(shown)) {
-            const boxes = [...row.querySelectorAll("input, button, .date-cell")].filter(shown).map(node => node.getBoundingClientRect());
+            const boxes = [...row.querySelectorAll("input, .date-cell, .month-picker")].filter(shown).map(node => node.getBoundingClientRect());
+            if (!boxes.length) {
+                continue;
+            }
             const left = Math.min(...boxes.map(box => box.left)), right = Math.max(...boxes.map(box => box.right));
             if (Math.abs(left - edge.left) > 1 || right > edge.right + 1) {
                 found.push({ rule: "a payment plan's rows between the labels' and the dropdowns' edges", detail: Math.round(left - edge.left) + "px at the left, " + Math.round(right - edge.right) + "px past the right" });
@@ -4902,4 +4906,43 @@ export function measureStatusPillTickEnd() {
         if (problems.length) out.push({ rule, where: (pill.textContent ?? "").trim().slice(0, 24), detail: problems.join("; ") });
     }
     return out;
+}
+
+/** EVERY PAYMENT PLAN DRAWN AS THE PAYMENT PLAN (owner, 2026-12-11, a funding source's schedule beside a cost's Payment Plan: "Why are they different?"; AI 9 s11,
+ *  "The payment plan"): the plan's type (the Instalments' number and the dropdown) stands on its label's row, as a cost's Payment Plan does (an upright
+ *  phone, where the plan's own phone rule stacks it, aside); and every figure cell of the plan (the number, each percent) is the square of the sizes -- 2px
+ *  in at its start (09-segment-frame-and-dialogs.css, "A percent is a square") --, so its figure has the Payment Plan's room and is never cut. */
+export function measurePlanSameAsPaymentPlan() {
+    const out = [];
+    const rule = "every payment plan is drawn as the Payment Plan: its type on its label's row, its figures whole";
+    const shown = node => node && node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    const box = node => node.getBoundingClientRect();
+    const phoneUpright = matchMedia("(max-width: 600px) and (orientation: portrait)").matches;
+    for (const type of document.querySelectorAll(".business-capability-plan-type")) {
+        if (!shown(type)) {
+            continue;
+        }
+        const field = type.closest(".business-foundation-field, .card-body-field");
+        const label = field && [...field.children].find(child => !child.contains(type) && shown(child));
+        const name = (type.querySelector("[aria-label]")?.getAttribute("aria-label")) ?? "a payment plan";
+        if (label && !phoneUpright) {
+            const middle = box(label).top + box(label).height / 2;
+            if (middle < box(type).top || middle > box(type).bottom) {
+                out.push({ rule, detail: name + ": the type stands " + Math.round(box(type).top - box(label).bottom) + "px under its label's row" });
+            }
+        }
+        const plan = type.closest(".financial-funding-card, .business-capability-slot, .floating-card-body") ?? document;
+        const first = [...plan.querySelectorAll(".business-capability-plan-row")].find(row => shown(row) && box(row).top >= box(type).bottom - 1);
+        if (first && !phoneUpright && Math.abs(box(first).top - box(type).bottom - 12) > 1) {
+            out.push({ rule, detail: name + ": the first row stands " + Math.round(box(first).top - box(type).bottom) + "px under the type, the Payment Plan's 12px" });
+        }
+        for (const input of [...plan.querySelectorAll(".business-capability-plan-count, .business-capability-plan-percent-cell > .interview-input")].filter(shown)) {
+            const start = parseFloat(getComputedStyle(input).paddingLeft);
+            if (Math.abs(start - 2) > 0.5) {
+                out.push({ rule, detail: name + ": a figure cell starts " + start + "px in, the Payment Plan's 2px" });
+                break;
+            }
+        }
+    }
+    return out.slice(0, 3);
 }
