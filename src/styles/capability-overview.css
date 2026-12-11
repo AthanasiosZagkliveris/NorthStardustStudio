@@ -46,6 +46,16 @@
 
 }
 
+/* (A VIEW'S CHOICE ON A DIALOG'S TITLE BAND TAKES THE SMALL STEP (owner, 2026-12-11: "Fix their sizes so the card titles to fit in a single row" and "Whenever I
+   request a text size, the new one should be from the list!"): Channels / Journey Stages and Table / Tiles beside a dialog's title are captions, level 5 of
+   the type table (AI 9 s4, "Text sizes by screen group"), so the title keeps its one row and the choice never runs over the band's next heading. Walk row
+   "view-choice-title-one-row".) */
+.business-engagement-section-head > .capability-overview-views {
+
+    --radio-choice-size: var(--font-small);
+
+}
+
 
 
 .capability-overview button:focus-visible {
@@ -1563,8 +1573,9 @@
 /* (A VIEW'S CHOICE ON A PHONE'S TITLE BAND (owner, 2026-12-10: "Place the channels and Journey Stages in the top coloured band like the Tiles and Table"): where
    the title and the choice do not fit one row -- Channels & Journey's -- the choice takes the band's second row, at its right; the title keeps its one row and
    is never run over. A short title (a stage's, DISCOVER) keeps its choice beside it. Walk row "view-choice-on-band".) */
+/* (On every screen since 2026-12-11 (owner: "Fix their sizes so the card titles to fit in a single row"): the choice at the small step first; where the title
+   and the choice still do not fit one row, the choice takes the band's second row, the title its one row.) */
 @layer screen {
-@media (max-width: 600px) {
     .business-engagement-section-head:has(> .capability-overview-views) {
         flex-wrap: wrap;
         row-gap: var(--gap-12);
@@ -1572,5 +1583,4 @@
     .business-engagement-section-head:has(> .capability-overview-views) > :not(.capability-overview-views, .back-button) {
         flex-shrink: 0;
     }
-}
 }
