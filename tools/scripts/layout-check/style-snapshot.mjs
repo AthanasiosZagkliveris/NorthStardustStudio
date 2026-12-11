@@ -196,8 +196,10 @@ async function shootApp(page, exampleName) {
     }
 }
 /** THE DIALOGS ONE LEVEL DOWN (Research 20, step 3: rules only these draw went untested): the Strategic Period's Roadmap and each Theme, each Segment's
-    Relationship offerings, its Channels & Journey by Journey Stage with each stage's table, and each channel's first subchannel card; the light page. */
-async function shootDeep(page, exampleName) {
+    Relationship offerings, its Channels & Journey by Journey Stage with each stage's table, and each channel's first subchannel card; the light page.
+    (Four jobs, one `part` each -- strategy, relationships, stages, subchannels -- so they run side by side: as one job it took three of the five minutes
+    of a screen size, owner 2026-12-11 "Is there any way to speed up the screen comparison?".) */
+async function shootDeep(page, exampleName, part) {
     const click = async selector => {
         const target = page.locator(selector).first();
         if (!(await target.count())) return false;
@@ -232,7 +234,8 @@ async function shootDeep(page, exampleName) {
     };
     // The Strategic Period: the Roadmap and each Theme.
     const period = "button.section-tile[data-tile='strategy-foundation-3']";
-    if (await open("Strategy System", "Strategy System")) {
+    if (part === "strategy") {
+        if (!(await open("Strategy System", "Strategy System"))) return;
         await click(period);
         for (const id of await nested()) {
             if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
@@ -240,28 +243,33 @@ async function shootDeep(page, exampleName) {
             await escape();
             if (!(await page.locator(".section-tile-overlay").count())) await click(period);
         }
+        return;
     }
     // Foundation & Engagement, for each Segment.
     if (!(await open("Business System", "Foundation & Engagement"))) return;
     const segments = await page.locator("button.section-tile[data-tile$=':relationships']").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-tile")));
     for (const relationships of segments) {
         const reopen = () => click("button.section-tile[data-tile='" + relationships + "']");
-        await reopen();
-        for (const id of await nested()) {
-            // (The page opened afresh for each offering: an offering left open keeps the next one from opening.)
+        if (part === "relationships") {
+            // (From a fresh page for each Segment: the previous Segment's last dialog may still be open.)
             await open("Business System", "Foundation & Engagement");
             await reopen();
-            if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
-            await grab("Relationship > " + id);
-            // (Its relationship types' cards, opened from the dialog's links.)
-            const typeLinks = await page.locator(".section-tile-overlay .section-tile-link").count();
-            for (let l = 0; l < Math.min(typeLinks, 3); l++) {
-                await page.locator(".section-tile-overlay .section-tile-link").nth(l).evaluate(node => node.click()).catch(() => {});
-                await page.waitForTimeout(600);
-                await page.mouse.move(1, 1);
-                if (await page.locator(".floating-card-host .business-relationship-stage-row").count()) {
-                    await grab("Relationship > " + id + " | type " + l);
-                    await escape();
+            for (const id of await nested()) {
+                // (The page opened afresh for each offering: an offering left open keeps the next one from opening.)
+                await open("Business System", "Foundation & Engagement");
+                await reopen();
+                if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
+                await grab("Relationship > " + id);
+                // (Its relationship types' cards, opened from the dialog's links.)
+                const typeLinks = await page.locator(".section-tile-overlay .section-tile-link").count();
+                for (let l = 0; l < Math.min(typeLinks, 3); l++) {
+                    await page.locator(".section-tile-overlay .section-tile-link").nth(l).evaluate(node => node.click()).catch(() => {});
+                    await page.waitForTimeout(600);
+                    await page.mouse.move(1, 1);
+                    if (await page.locator(".floating-card-host .business-relationship-stage-row").count()) {
+                        await grab("Relationship > " + id + " | type " + l);
+                        await escape();
+                    }
                 }
             }
         }
@@ -271,16 +279,19 @@ async function shootDeep(page, exampleName) {
             await page.locator(".section-tile-overlay label:has-text('Journey Stages')").first().click().catch(() => {});
             await page.waitForTimeout(600);
         };
-        await open("Business System", "Foundation & Engagement");
-        await byStage();
-        await grab("Channels by stage " + channels);
-        for (const id of await nested()) {
-            if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
-            await grab("Stage > " + id);
-            await escape();
-            if (!(await page.locator(".section-tile-overlay").count())) await byStage();
+        if (part === "stages") {
+            await open("Business System", "Foundation & Engagement");
+            await byStage();
+            await grab("Channels by stage " + channels);
+            for (const id of await nested()) {
+                if (!(await click(".section-tile-overlay button.section-tile[data-tile='" + id + "']"))) continue;
+                await grab("Stage > " + id);
+                await escape();
+                if (!(await page.locator(".section-tile-overlay").count())) await byStage();
+            }
         }
         // Each channel's first subchannel card, from the dialog by channel.
+        if (part !== "subchannels") continue;
         await open("Business System", "Foundation & Engagement");
         const byChannel = () => click("button.section-tile[data-tile='" + channels + "']");
         await byChannel();
@@ -340,7 +351,7 @@ const foundationOnly = process.argv.includes("--foundation");
 const deepOnly = process.argv.includes("--deep");
 const jobs = [];
 for (const example of EXAMPLES.slice(0, 2).filter(entry => !EXAMPLE_FILTER || EXAMPLE_FILTER.some(text => entry.name.includes(text)))) {
-    jobs.push({ example, deep: true });
+    for (const part of ["relationships", "subchannels", "stages", "strategy"]) jobs.push({ example, deep: part });
     jobs.push({ example, noted: true });
     if (deepOnly) continue;
     for (const [system, names] of PAGES) {
@@ -357,6 +368,12 @@ for (const example of EXAMPLES.slice(0, 2).filter(entry => !EXAMPLE_FILTER || EX
     // the Notes panel over the first Foundation page, the Workbook and the Settings, in the light page.
     jobs.push({ example, app: true });
 }
+// THE SHARD (--shard 2/2: the second of two parts): every n-th job, so the CI draws one screen size in parts side by side (screens.yml). The jobs keep
+// their order above, longest first, so each part gets its share of the long ones.
+const [shardIndex, shardCount] = (arg("shard") ?? "1/1").split("/").map(Number);
+const shardJobs = jobs.filter((_, n) => n % shardCount === shardIndex - 1);
+jobs.length = 0;
+jobs.push(...shardJobs);
 let next = 0;
 const worker = async () => {
     while (next < jobs.length) {
@@ -372,7 +389,7 @@ const worker = async () => {
                 continue;
             }
             if (job.deep) {
-                await shootDeep(page, job.example.name);
+                await shootDeep(page, job.example.name, job.deep);
                 process.stdout.write(".");
                 continue;
             }

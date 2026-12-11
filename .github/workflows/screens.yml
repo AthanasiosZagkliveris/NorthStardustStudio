@@ -18,8 +18,10 @@ concurrency:
   group: screens-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# Seven parts side by side (2026-12-09: one job took 55 minutes once the tablets joined): each screen size its own part, the laptop one part per
-# reading mode; main, then the change, in each part. Each part fails on its own size only.
+# Fourteen parts side by side (2026-12-09: one job took 55 minutes once the tablets joined): each screen size its own part, the laptop one part per
+# reading mode; main, then the change, in each part. Each part fails on its own size only. Each of those in two halves (owner, 2026-12-11: "Is there any
+# way to speed up the screen comparison?"): --shard takes every second page job, so a size is drawn on two machines at once (Playwright's own sharding,
+# playwright.dev/docs/test-sharding); about 11 minutes a part before, about 6 after.
 jobs:
   screens:
     if: github.event_name != 'push'
@@ -28,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
+        screen:
           - { size: "phone upright", themes: "light" }
           - { size: "phone sideways", themes: "light" }
           - { size: "tablet upright", themes: "light" }
@@ -36,7 +38,8 @@ jobs:
           - { size: "laptop", themes: "light" }
           - { size: "laptop", themes: "dark" }
           - { size: "laptop", themes: "sepia" }
-    name: screens (${{ matrix.size }}, ${{ matrix.themes }})
+        shard: [1, 2]
+    name: screens (${{ matrix.screen.size }}, ${{ matrix.screen.themes }}, part ${{ matrix.shard }})
 
     steps:
       - uses: actions/checkout@v7
@@ -73,7 +76,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: exports/screens-main
-          key: screens-main-${{ steps.drawn.outputs.main }}-${{ matrix.size }}-${{ matrix.themes }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
+          key: screens-main-${{ steps.drawn.outputs.main }}-${{ matrix.screen.size }}-${{ matrix.screen.themes }}-part${{ matrix.shard }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
 
       # Main, beside the change, only where its snapshots are not kept: its own copy of the code, with the same packages when the lock file is the same.
       - name: Main beside the change
@@ -96,14 +99,14 @@ jobs:
         if: steps.drawn.outputs.drawn != '0'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --before-snapshots exports/screens-main --sizes "${{ matrix.size }}" --themes "${{ matrix.themes }}"
+        run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --before-snapshots exports/screens-main --sizes "${{ matrix.screen.size }}" --themes "${{ matrix.screen.themes }}" --shard ${{ matrix.shard }}/2
 
       - name: Keep main's snapshots
         if: steps.drawn.outputs.drawn != '0' && steps.before.outputs.cache-hit != 'true' && hashFiles('exports/screens-main/*.json') != ''
         uses: actions/cache/save@v6
         with:
           path: exports/screens-main
-          key: screens-main-${{ steps.drawn.outputs.main }}-${{ matrix.size }}-${{ matrix.themes }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
+          key: screens-main-${{ steps.drawn.outputs.main }}-${{ matrix.screen.size }}-${{ matrix.screen.themes }}-part${{ matrix.shard }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
 
       - name: Keep the list and the snapshots
         if: always()
@@ -122,7 +125,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
+        screen:
           - { size: "phone upright", themes: "light" }
           - { size: "phone sideways", themes: "light" }
           - { size: "tablet upright", themes: "light" }
@@ -130,7 +133,8 @@ jobs:
           - { size: "laptop", themes: "light" }
           - { size: "laptop", themes: "dark" }
           - { size: "laptop", themes: "sepia" }
-    name: main snapshots (${{ matrix.size }}, ${{ matrix.themes }})
+        shard: [1, 2]
+    name: main snapshots (${{ matrix.screen.size }}, ${{ matrix.screen.themes }}, part ${{ matrix.shard }})
 
     steps:
       - uses: actions/checkout@v7
@@ -148,10 +152,10 @@ jobs:
         run: |
           nohup npx vite --port 1420 --strictPort > /tmp/main.log 2>&1 &
           for i in $(seq 1 60); do curl -sf "http://localhost:1420/" > /dev/null && break; sleep 2; done
-          node tools/scripts/layout-check/screens.mjs --before http://localhost:1420 --before-snapshots exports/screens-main --snapshot-only --sizes "${{ matrix.size }}" --themes "${{ matrix.themes }}"
+          node tools/scripts/layout-check/screens.mjs --before http://localhost:1420 --before-snapshots exports/screens-main --snapshot-only --sizes "${{ matrix.screen.size }}" --themes "${{ matrix.screen.themes }}" --shard ${{ matrix.shard }}/2
 
       - name: Keep main's snapshots
         uses: actions/cache/save@v6
         with:
           path: exports/screens-main
-          key: screens-main-${{ github.sha }}-${{ matrix.size }}-${{ matrix.themes }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
+          key: screens-main-${{ github.sha }}-${{ matrix.screen.size }}-${{ matrix.screen.themes }}-part${{ matrix.shard }}-${{ hashFiles('tools/scripts/layout-check/style-snapshot.mjs', 'tools/scripts/layout-check/screens.mjs') }}
