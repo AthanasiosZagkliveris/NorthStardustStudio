@@ -2,7 +2,7 @@
 
 Status: **research**, written 2026-12-01, updated 2026-12-02 (the tour itself moved to Interface 12) and 2026-12-03 (the agreement tick boxes, section 5, and how the texts are written, section 6; owner: "Do online research regarding the app's required ticked boxes for using an app, on similar apps"). How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
 
-Related: Research 16 (the list and the batches), Research 17 (the help page), Interface 7 (pop-ups), Interface 9 and 10 (the "i"), the Handbook's App Guide (`src/data/handbook.ts`).
+Related: Research 16 (the list and the batches), Research 23 (the competitors), Research 17 (the help page), Interface 7 (pop-ups), Interface 9 and 10 (the "i"), the Handbook's App Guide (`src/data/handbook.ts`).
 
 ## Contents
 
@@ -26,14 +26,7 @@ Related: Research 16 (the list and the batches), Research 17 (the help page), In
 
 ## 2. What the planning apps do
 
-| App | First visit |
-|---|---|
-| LivePlan | A product tour video of about 2 minutes; the choice to start from an AI conversation, a spreadsheet, an accounting import or from scratch; sample plans |
-| IdeaBuddy | A Product Tour page; a setup assistant at first login (language, time zone, theme, notifications, per a third-party guide); the step-by-step Guide as the main path; templates |
-| Upmetrics | A few prompts lead to an AI-written first draft; reviewers say they "never felt stuck" |
-| Phone apps | Section guides; Startmapp asks questions and builds the plan from them |
-
-Every one gives a **clear first step** and **an example to look at**; the larger ones add a **short video**. None of the pages read shows a long screen-by-screen tour.
+Moved on 2026-12-11 to Research 23 (the competitors in one document), section 6.1: each gives a clear first step and an example to look at, and the larger ones a short video.
 
 ## 3. What TILES has today
 
@@ -61,8 +54,8 @@ What an app asks a person to tick before they use it, and how.
 - **An active step.** An agreement made by ticking a box or pressing a button is a "clickwrap"; it holds best when the person takes the step themselves, the box starts empty, and the terms are linked, clear and next to it [9][10]. Pre-ticked boxes are banned in some places and are poor practice everywhere [9][11].
 - **One box, one matter.** A box that joins unrelated matters is weak; each needs its own [9]. Consent to use personal data stands apart from the terms and is never a condition of using the service unless the service needs it [11].
 - **The terms and the privacy policy differ.** The person agrees to the terms (a contract). The privacy policy informs: the person reads it, and agreeing to the terms is never taken as consent to anything in it [11].
-- **Age.** A tick box confirming an age (self-declaration) suits low-risk services; services with risks to children need stronger checks [12][13]. Similar apps ask none at sign-up and set the age in their terms (below).
-- **What similar apps ask, read on their sign-up pages (2026-12-03).** IdeaBuddy: "By continuing, you agree to our Terms and Conditions and Privacy Policy." Notion: "By continuing, you acknowledge that you understand and agree to the Terms & Conditions and Privacy Policy." Canva: "By continuing, you agree to Canva's Terms of Use. Read our Privacy Policy." LivePlan shows none on its first sign-up step. None asks for an age: the age limit sits in the terms. Upmetrics' policy says that using the service is agreement [16].
+- **Age.** A tick box confirming an age (self-declaration) suits low-risk services; services with risks to children need stronger checks [12][13]. Similar apps ask none at sign-up and set the age in their terms (Research 23, sections 6.2 and 7).
+- **What similar apps ask, read on their sign-up pages (2026-12-03):** Research 23, section 6.2 (moved there on 2026-12-11).
 - **For TILES:** what these apps ask, the Terms of Use and the Privacy Policy, as one empty tick box beside one button that works once it is ticked (owner, 2026-12-03 06:15 UTC+2: "use the requirements, that similar apps use only"). The age of 18 stays in the Terms of Use. The Beta's consent to use the answers stays its own box in the beginning questionnaire (Research 8).
 
 ## 6. How a welcome, an invitation and a tour are written
@@ -91,7 +84,7 @@ Interface 12 applies these to the welcome, the invitation and the seventeen stop
 5. "Mobile onboarding looks nice, but it's often a bandaid for poor UX": https://dataanddesign.substack.com/p/mobile-onboarding-looks-nice-but
 6. Appcues, "User onboarding best practices" (vendor guide): https://appcues.com/blog/user-onboarding-best-practices
 7. Appcues, "Onboarding UX: 10 patterns, best practices, and real examples" (vendor guide): https://www.appcues.com/blog/user-onboarding-guide
-8. LivePlan and IdeaBuddy home pages, read 2026-11-30 (Research 16, sources 1 and 2)
+8. LivePlan and IdeaBuddy home pages, read 2026-11-30 (Research 23, sources A1 and A2)
 9. Ironclad, "Clickwrap best practices" and "6 components of clickwrap enforceability" (vendor guides): https://ironcladapp.com/journal/contract-management/clickwrap-best-practices ; https://ironcladapp.com/journal/contract-management/6-components-of-clickwrap-enforceability
 10. FindLaw, "Top 10 recommendations for creating enforceable online agreements": https://corporate.findlaw.com/business-operations/top-10-recommendations-for-creating-enforceable-online-agreements.html
 11. Information Commissioner's Office (UK), "What is valid consent?" and "How should we obtain, record and manage consent?": https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/what-is-valid-consent ; https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/how-should-we-obtain-record-and-manage-consent

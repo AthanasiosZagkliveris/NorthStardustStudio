@@ -20,20 +20,7 @@ Related: Research 10 (protecting the app), the proposal `apps-on-every-system.md
 
 ## 2. Other apps' terms
 
-Read on 2026-11-27. LivePlan's terms refused automated reading (HTTP 403), Upmetrics' page was not found, Enloop is retired; IdeaBuddy (updated 30 June 2025) and ProjectionHub were read [9][10].
-
-| Clause | IdeaBuddy | ProjectionHub | Tiles (draft) |
-|---|---|---|---|
-| Law and courts | Serbian law, Belgrade courts, no arbitration | Indiana law and courts, loser pays | Greek law and courts, own-country rights kept |
-| Your content | the company claims no ownership; uses it to run the service | the user owns it, but grants a broad, sublicensable licence | yours, on your device; we have no access |
-| Copying and reverse engineering | scraping, resale and harmful code banned | copying banned without permission | copying, reverse engineering, resale, redistribution banned, except where the law allows |
-| Not professional advice | only for AI output | none in plain words | yes, in plain words |
-| Warranty and liability | "as is"; liability capped at 12 months' fees | "as is"; a broad release | "as it is"; to the extent the law allows |
-| Minimum age | 18 (minors with a guardian) | 18 | (to add: 18) |
-| Feedback | becomes the company's property, worldwide and perpetual | none | (to add: a licence to use it to improve Tiles) |
-| Acceptance | clickwrap ("I Agree", "Start my free trial") | "must agree"; changes by continued use | (to add: tick on first use) |
-
-**What is common practice:** the home country's law and courts; "as is" with no warranty; 18 and over; acceptance by a click; the right to change the terms. **Where Tiles goes further:** the content never leaves the device, so the Terms can promise no access at all; the "not professional advice" clause is in plain words, which the two others lack.
+Moved on 2026-12-11 to Research 23 (the competitors in one document), section 7: IdeaBuddy's and ProjectionHub's terms beside the draft of Tiles, what is common practice and where Tiles goes further.
 
 ## 3. Changes to the draft Terms
 
