@@ -19,18 +19,16 @@ Two open items already point at this: Records 2, **A7** (an organisation-level c
 
 ## 2. How similar apps handle currencies
 
+The business-plan and projection apps (Upmetrics, Bizplan, ProjectionHub, Brixx) are in Research 23, section 4.6 (moved there on 2026-12-11). The bookkeeping and enterprise tools:
+
 | App | Kind | One currency or per line | Set where, and can it change | Costs in another currency | Source |
 |---|---|---|---|---|---|
-| **Upmetrics** | business plan | One per company | Company Details, "Country & Currency": choosing a country sets its currency; also Finance Forecasting > Settings. Changeable; the change "applies to all financial reports and projections" | Not offered | [1][2] |
-| **Bizplan** | business plan | One per plan | Finance > Settings: the founder types a **country** and the currency follows; changeable "at any time" | Not offered | [3] |
-| **ProjectionHub** | financial projections | One per business | Business Info, "Business Currency" (USD, EUR, GBP, INR, AUD, CAD) | Not offered | [4] |
-| **Brixx** | financial projections | One per plan | Chosen when the plan is created; shown in "the plan's inputs, reports and dashboard"; the symbol can be changed later | Not offered | [5] |
 | **OnePlan** | financial planning (enterprise) | A default currency (USD) | Advanced settings | Other currencies converted by **exchange rates the user types**, each with start and end dates | [6] |
 | **Wave** | bookkeeping | One per business | Recommended from the business's location at set-up; "cannot be changed once set"; USD and CAD only | Not in the plan's figures | [7] |
 | **QuickBooks Online** | bookkeeping | A home currency; Multicurrency is an option to turn on | Set automatically at set-up; "Once multicurrency is turned on, you can no longer change your home currency" | Each supplier or account has one currency; a bill is entered with "the exchange rate your bank provides" and converted to the home currency | [8] |
 | **Xero** | bookkeeping | A base currency; multi-currency on the higher plan only | Set "when you set up your Xero account"; users report it can be changed only by starting again | Rates fetched hourly and applied, with an override on any transaction | [9][10] |
 
-**What this shows.** Every **business-plan and projection app** read (Upmetrics, Bizplan, ProjectionHub, Brixx) keeps **one currency for the whole plan**, set once (most often from the country), with **no currency on a line**. Per-line currencies appear only in **bookkeeping** apps (QuickBooks, Xero) and in an enterprise planning tool (OnePlan), and there they always come with an **exchange rate**, so that every line is still converted into the one home currency before it is added up. No app read lets a line keep another currency and leave it out of the totals, as Tiles does today.
+**What this shows.** Every **business-plan and projection app** read keeps **one currency for the whole plan**, set once (most often from the country), with **no currency on a line** (Research 23, section 4.6). Per-line currencies appear only in **bookkeeping** apps (QuickBooks, Xero) and in an enterprise planning tool (OnePlan), and there they always come with an **exchange rate**, so that every line is still converted into the one home currency before it is added up. No app read lets a line keep another currency and leave it out of the totals, as Tiles does today.
 
 ## 3. The practice most used
 

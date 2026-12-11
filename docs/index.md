@@ -1,6 +1,6 @@
 # Index of the documents
 
-Status: **index**, written 2026-12-09, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
+Status: **index**, written 2026-12-11, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [app/02-index.md](app/02-index.md); the terms are in [app/03-glossary.md](app/03-glossary.md).
 
 ## A
 
@@ -36,7 +36,7 @@ Status: **index**, written 2026-12-09, written by `npm run docs:index` (the subj
 - **Colour map of the pages**: [Foundation 1 Part I](design/foundation/01-current-design.md)
 - **Colours (the guide: every colour by part, its token, values and contrast)**: [Interface 13](design/interface/13-colours.md); [AI 9 sections 2 and 8](ai/09-layout-rules.md)
 - **Competitor card**: [Questions 14 (as built)](design/questions/14-competitor-questions.md); [Questions 2 section 6.6](design/questions/02-questionnaire-specification.md)
-- **Competitors and what TILES lacks (business planning apps compared)**: [Research 16](design/research/16-business-planning-apps-compared.md); [Guide 3](guide/03-future-features.md)
+- **Competitors (who they are, prices, features, terms, promotion, size, TILES compared)**: [Research 23](design/research/23-competitors.md); [Research 16 (what TILES lacks)](design/research/16-business-planning-apps-compared.md); [Guide 3](guide/03-future-features.md)
 - **Components, defaults**: [Library 2, Defaults](design/library/02-assets-library.md)
 - **Components, list**: [Library 3](design/library/03-components-list.md)
 - **Components, shared**: [Interface 1](design/interface/01-shared-components.md)

@@ -30,10 +30,7 @@ A proposal from online research (official, university and standards sources; sec
 
 ### What comparable tools offer
 
-- Research 16 (2026-11-30): LivePlan, Upmetrics and IdeaBuddy all draft text with AI; generic AI text is the commonest complaint about them, so a cited, optional assistant answers that complaint (M8).
-- **LivePlan:** section-by-section writing help (ideas, rewrites, tone), suggested revenue and expense lines, and forecast-versus-actuals commentary when QuickBooks or Xero is connected [4].
-- **Upmetrics:** asks a few questions and drafts a whole plan, then rewrites, shortens, expands or translates sections; it also offers research and "business question" assistants [5].
-- **Notion AI:** general writing and summarising inside documents. Its help centre says customer data is not used to train models; providers keep data for up to 30 days on lower plans and zero days on Enterprise [6].
+- LivePlan, Upmetrics, IdeaBuddy and Notion AI: Research 23, section 4.2 (moved there on 2026-12-11). Generic AI text is the commonest complaint about them, so a cited, optional assistant answers that complaint (Research 16, M8).
 
 ### Design requirements and risks
 - **Accuracy and hallucination:** NIST AI 600-1 names "confabulation" (confident false output) as a core generative-AI risk. It recommends checking sources and citations before release and while in use [7]. For North Stardust this means: the assistant cites which of the founder's answers it used; it marks figures as "suggested" until the founder accepts them; it never adds References entries that cannot be verified; and its suggestions for Financial Forecast numbers stay apart from the founder's own figures.
@@ -55,8 +52,7 @@ A proposal from online research (official, university and standards sources; sec
 
 ### What comparable tools offer
 - **Google Docs:** roles (viewer, commenter, editor), Suggesting mode, comments, and version history with restore [15].
-- **IdeaBuddy:** invited "Guests" who view and "Buddies" who edit, with a collaborator limit on each plan [16].
-- **Upmetrics:** a shared workspace with real-time editing and secure sharing to investors and advisers [5]; **Enloop** lets you invite team members and consultants to review [17].
+- The planning apps (LivePlan, IdeaBuddy, Upmetrics, Enloop, Bizplan): Research 23, section 4.3 (moved there on 2026-12-11).
 
 ### Design requirements and risks
 - **Architecture:** real-time collaboration needs sync. The Ink & Switch "local-first" principles (fast, works offline, multi-device, collaboration, longevity, privacy, user control) describe how to add collaboration without giving up local ownership, typically using CRDT-based sync [18].
@@ -78,7 +74,7 @@ A proposal from online research (official, university and standards sources; sec
 
 ### What comparable tools offer
 - **Google Docs voice typing:** dictation in Chrome, Edge and Safari; voice editing commands only in English [21].
-- None of the planning tools reviewed (LivePlan, Upmetrics, IdeaBuddy, Enloop) presents voice input as a feature. This is a gap North Stardust could fill.
+- None of the planning tools reviewed presents voice input as a feature (Research 23, section 4.4). This is a gap North Stardust could fill.
 
 ### Design requirements and risks
 - **WCAG 2.2:** 2.5.3 Label in Name. Every control's accessible name must contain its visible label, so speech users can say what they see [22]. Also 2.1.4 Character Key Shortcuts (no single-key shortcuts that dictation could trigger by mistake) and 3.3.2 Labels or Instructions [19]. Voice mode must add to keyboard and pointer input, never replace them, and nothing may require speech [20].
@@ -98,8 +94,7 @@ A proposal from online research (official, university and standards sources; sec
 - Tax and reporting duties also differ by country. For example, UK Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000 from April 2026, falling to £30,000 in 2027 and £20,000 in 2028 [26]. Any country pack needs its own rules and dates.
 
 ### What comparable tools offer
-- **Upmetrics:** AI translation of plan sections [5].
-- **LivePlan:** SBA-style formatting for US lenders [4]. Its country support is mostly limited to currency and formatting, not legal or tax content (vendor listings).
+- The planning apps: Research 23, section 4.5 (moved there on 2026-12-11).
 
 ### Design requirements and risks
 - **Formats:** use the browser's `Intl` APIs (NumberFormat, DateTimeFormat, currency), backed by Unicode CLDR data, for numbers, dates and ISO 4217 currencies [27][28]. Store values without formatting (ISO dates, numbers in minor units plus a currency code) and format them only for display.
