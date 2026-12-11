@@ -313,7 +313,7 @@ A description text: the cell gets bigger as you type or press Enter (Description
 - Kind: Text cell: grows down as you type
 - Placed in: Cards, chapters, the Workspace
 - Fields: Notes
-- What changes: Grows with the words; Enter adds a line inside it.
+- What changes: Starts at two lines (AI 9 s4, "Text boxes"), then grows with the words; Enter adds a line inside it.
 - Height: follows the words, at least 44 px
 - Width: set by the layout
 - Text size: 18 px (body 18)
@@ -669,7 +669,7 @@ The text component: size, weight, capitals, italics and underline. A label, a ti
 
 #### TXS.001 Text
 
-By default the body text (18px, regular). Every text that is only read: a label, a title, a link, a help text, a message, a unit word. It is one component; its variants differ only in presentation: size (14, 18, 24, 28, 36), weight, capitals, italics, underline, struck through. The purpose of a text (label, title, help text, message) and its reaction (a link, a toggle) are given in the field or card that uses it. Weights: regular 400 is the ordinary reading weight; medium 500 is a touch heavier (numbers, buttons); bold 700 is clearly heavy (headings, emphasis). Semibold 600 was merged into bold, to keep three steps that can be told apart. Each variant records where its style was seen.
+By default the body text (regular; 14px on a phone, 16 on a tablet or laptop, 18 on a monitor). Every text that is only read: a label, a title, a link, a help text, a message, a unit word. It is one component; its variants differ only in presentation: size (the six steps of AI 9 s4, "Text sizes by screen group", 2026-12-08: small, body, item, h3, h2, h1, each fixed per screen group; on a monitor 14, 18, 18, 24, 28, 34), weight, capitals, italics, underline, struck through. The purpose of a text (label, title, help text, message) and its reaction (a link, a toggle) are given in the field or card that uses it. Weights: regular 400 is the ordinary reading weight; medium 500 is a touch heavier (numbers, buttons); bold 700 is clearly heavy (headings, emphasis). Semibold 600 was merged into bold, to keep three steps that can be told apart. Each variant records where its style was seen.
 
 **Kind and place**
 - Kind: Text you read

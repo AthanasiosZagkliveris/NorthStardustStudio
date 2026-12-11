@@ -344,7 +344,7 @@ export const library: Library = {
     },
     {
      "name": "code",
-     "description": "128px: 7 to 10 characters. An Allowance or a Bonus (up to 9,999,999.99, owner, 2026-11-19), a quantity or volume (up to 1,000,000.00), the activity code, a postcode.",
+     "description": "128px: 7 to 10 characters. An Allowance or a Bonus (up to 9,999,999.99, owner, 2026-11-19), every money cell of Settings (a channel's fee per order, the insurance per employee, the capitalisation limit, up to 9,999,999.99: owner, 2026-12-10, \"all the related cells (money £) should have the same size\"), a quantity or volume (up to 1,000,000.00), the activity code, a postcode.",
      "width": 128
     },
     {
