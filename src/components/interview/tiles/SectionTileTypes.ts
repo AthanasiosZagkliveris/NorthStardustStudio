@@ -3,7 +3,7 @@ import { InfoPoint } from "../fields/InfoNote.tsx";
 import type { PageStatus } from "../../../framework/engine/status/PageStatus";
 
 /**
- * One tile of a SectionTiles grid (docs/ai/09-layout-rules.md, "Section tiles
+ * One tile of a SectionTiles grid (docs/11-ai/09-layout-rules.md, "Section tiles
  * and dialog").
  */
 export interface SectionTile {

@@ -1,5 +1,5 @@
 /**
- * Keeps the colour guide (docs/design/interface/13-colours.md) equal to the code.
+ * Keeps the colour guide (docs/06-interface/13-colours.md) equal to the code.
  *
  *   npm run docs:colours          write the values into the guide
  *   npm run docs:colours:check    write nothing; fail when the guide differs from the code
@@ -21,7 +21,7 @@ import { resolveMode, measureAll } from "../tokens/build.ts";
 import { rootDeclarations } from "./name.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
-const GUIDE = "docs/design/interface/13-colours.md";
+const GUIDE = "docs/06-interface/13-colours.md";
 const HEAD = "| Part | Role | Token | Light | Dark | Sepia | Contrast |";
 
 /* ---------- What the code says ---------- */

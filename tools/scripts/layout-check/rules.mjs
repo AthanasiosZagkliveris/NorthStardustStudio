@@ -2,7 +2,7 @@
     THE RULE TABLE (Research 20, section 4, step 2, 2026-12-03): every rule the layout check holds outside the probe's own rulebook (layout-probe.js), one row
     each. A row names:
 
-      id     the rule's check id, cited by AI 9 (docs/ai/09-layout-rules.md, section 18, "The rule table") beside the rule it checks;
+      id     the rule's check id, cited by AI 9 (docs/11-ai/09-layout-rules.md, section 18, "The rule table") beside the rule it checks;
       rule   its words, as a finding names it (a row with `prefix` matches the words that start with them: "reacts on hover: tick box");
       doc    where the rule is written (AI 9 section and row, or another document);
       sizes  the screen sizes it runs at (SIZES below);

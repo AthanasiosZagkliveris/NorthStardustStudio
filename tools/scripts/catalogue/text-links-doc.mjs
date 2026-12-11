@@ -1,7 +1,7 @@
 /**
  * The list of every text link and where it appears: for each link class (src/components/interview/fields/textLinks.ts) the places in the code that draw it
  * (file and line) and what it does, and the links the walk of the app found on a page (tools/catalogue/measures/link-survey.json). Writes
- * docs/design/interface/06-text-links.md and exports/The-text-links.csv.
+ * docs/06-interface/06-text-links.md and exports/The-text-links.csv.
  *
  *   node tools/scripts/catalogue/text-links-doc.mjs
  */
@@ -66,8 +66,8 @@ out.push("");
 export const DOC = out.join("\n");
 const MAIN = process.argv.some(arg => arg.endsWith("text-links-doc.mjs"));
 if (MAIN) {
-writeFileSync("docs/design/interface/06-text-links.md", out.join("\n"));
+writeFileSync("docs/06-interface/06-text-links.md", out.join("\n"));
 mkdirSync("exports", { recursive: true });
 writeFileSync("exports/The-text-links.csv", "﻿" + csv.join("\r\n"));
-console.log("wrote docs/design/interface/06-text-links.md and exports/The-text-links.csv");
+console.log("wrote docs/06-interface/06-text-links.md and exports/The-text-links.csv");
 }

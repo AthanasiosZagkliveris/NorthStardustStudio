@@ -2,7 +2,7 @@ import InfoNote, { InfoPoint } from "../fields/InfoNote.tsx";
 
 /**
  * A card's title row (3. Infrastructure & Capability): the column title in its card, the one label the card has, and its "i", which opens the title's guidance
- * as every "i" opens its note (docs/ai/09-layout-rules.md, "A title's help is an "i""; owner, 2026-12-03: "Next to titles folded arrows should exist only if they
+ * as every "i" opens its note (docs/11-ai/09-layout-rules.md, "A title's help is an "i""; owner, 2026-12-03: "Next to titles folded arrows should exist only if they
  * provide a list like the segment. Existed arrows that provide information should change to i"). One "i": what the column is, then its guidance, one bullet each.
  */
 export default function CardTitleHelp({

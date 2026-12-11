@@ -1,5 +1,5 @@
 /*
-    THE INSTALLED APP AND ITS UPDATES (docs/proposals/apps-on-every-system.md, G3.2 and G3.4; the user guide, section 2, items 6
+    THE INSTALLED APP AND ITS UPDATES (docs/13-proposals/apps-on-every-system.md, G3.2 and G3.4; the user guide, section 2, items 6
     and 7). In a browser: whether the browser offers to install the app (Chrome and Edge fire `beforeinstallprompt`), whether this
     is an iPhone or iPad (installed through Share, Add to Home Screen), whether the app already runs installed, and whether a new
     version waits (the service worker of vite.config.ts, registered here, holds it until the founder presses Reload). Inside the

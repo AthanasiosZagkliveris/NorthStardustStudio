@@ -319,7 +319,7 @@
    words go, so nothing is pushed past the window's edge and the
    name keeps its room. */
 
-/* THE HEADER IS NEVER AFFECTED BY THE PAGE'S LAYERS (docs/ai/09-layout-rules.md, "The header over the layers"): while a dialog, a floating card or Inventory is open
+/* THE HEADER IS NEVER AFFECTED BY THE PAGE'S LAYERS (docs/11-ai/09-layout-rules.md, "The header over the layers"): while a dialog, a floating card or Inventory is open
    it stands above their scrims (which dim only the page), so the reading version, Notes, Search, Review and Reload stay in view and work, and their menus
    and panels open over the layers. */
 body:has(.section-tile-overlay) .app-header {

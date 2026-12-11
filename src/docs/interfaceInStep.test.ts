@@ -1,5 +1,5 @@
 /**
- * THE INTERFACE DOCS KEPT IN STEP WITH THE CODE (docs/design/README.md, "kept in step by").
+ * THE INTERFACE DOCS KEPT IN STEP WITH THE CODE (docs/design-system.md, "kept in step by").
  * The Interface docs written by hand (1, 3, 5, 7, 8, 10, 11, 12) say how the app reacts, pops up, names its
  * controls and answers its keys. Nothing used to fail when the code moved on and the doc did not. This test reads
  * them and fails where they part:
@@ -28,11 +28,11 @@ const SRC = codeFiles("src/");
 const SRC_TEXT = SRC.map(read).join("\n");
 const FILE_NAMES = new Set([...SRC, ...codeFiles("tools/scripts/")].map(baseName));
 const docOf = (number: string) => {
-    const name = readdirSync(new URL("docs/design/interface/", ROOT)).find(file => file.startsWith(number + "-"));
+    const name = readdirSync(new URL("docs/06-interface/", ROOT)).find(file => file.startsWith(number + "-"));
     if (!name) {
         throw new Error("Interface " + number + " is missing");
     }
-    return { name, text: read("docs/design/interface/" + name) };
+    return { name, text: read("docs/06-interface/" + name) };
 };
 const section = (text: string, number: number) => {
     const start = text.search(new RegExp("^## " + number + "\\. ", "m"));

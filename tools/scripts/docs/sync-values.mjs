@@ -19,7 +19,7 @@ const readSheet = path => readFileSync(new URL(path, styles), "utf8");
 const sheets = readdirSync(styles).filter(name => name.endsWith(".css")).map(name => ({ name, text: readListed(name, readSheet) }));
 const defs = collectDefinitions(sheets);
 
-const DOCUMENTS = ["docs/ai/09-layout-rules.md"];
+const DOCUMENTS = ["docs/11-ai/09-layout-rules.md"];
 const check = process.argv.includes("--check");
 let failed = false;
 for (const path of DOCUMENTS) {

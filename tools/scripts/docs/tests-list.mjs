@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
-const GUIDE = join(ROOT, "docs/testing/01-app-tests-guide.md");
+const GUIDE = join(ROOT, "docs/10-testing/01-app-tests-guide.md");
 const START = "## Every test, in detail";
 
 /** The six groups, by the folder a test file stands in: the first whose test answers. Their headings are the guide's anchors. */
@@ -120,12 +120,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const next = guide.slice(0, at + 1) + generated;
     if (process.argv.includes("--check")) {
         if (next !== guide) {
-            console.error("docs/testing/01-app-tests-guide.md: its list of every test is not the tests' own: run npm run docs:tests and commit the guide.");
+            console.error("docs/10-testing/01-app-tests-guide.md: its list of every test is not the tests' own: run npm run docs:tests and commit the guide.");
             process.exit(1);
         }
         console.log("The tests guide lists every test.");
     } else {
         writeFileSync(GUIDE, next);
-        console.log("Written: docs/testing/01-app-tests-guide.md, every test.");
+        console.log("Written: docs/10-testing/01-app-tests-guide.md, every test.");
     }
 }

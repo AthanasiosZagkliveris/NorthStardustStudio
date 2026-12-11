@@ -13,11 +13,11 @@ A desktop and web app (Tauri 2, React 19, TypeScript, Vite) that interviews the 
 - `npm run verify` runs the typecheck, the tests (the 40s timeout is in `vitest.config.ts`), the token, style, CSS, docs, tables and library checks in order; `npm run check:layout` (starts the dev server itself if none is running; run it alone) is the layout rulebook check.
 - `npm run tokens:check`, `npm run lint:styles`, `npm run lint:css`, `npm run docs:check`, `npm run tables:check`, `npm run library:check`.
 
-The full procedure is `docs/ai/03-toolchain-and-verification-playbook.md`.
+The full procedure is `docs/11-ai/03-toolchain-and-verification-playbook.md`.
 
 ## The documents
 
-Everything is in `docs/`; `docs/README.md` indexes it. An assistant starts with `docs/ai/README.md`; the owner starts with `docs/design/records/02-not-done-yet.md` (what is open) and `docs/design/records/01-log.md` (what changed).
+Everything is in `docs/`; `docs/README.md` indexes it. An assistant starts with `docs/11-ai/README.md`; the owner starts with `docs/09-records/02-to-do-list.md` (what is open) and `docs/09-records/01-log.md` (what changed).
 
 ## Recommended IDE setup
 
