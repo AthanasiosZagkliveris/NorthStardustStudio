@@ -2164,7 +2164,10 @@
                 if (!rules.near(rect(tile).width, box.width, tolerance) || !rules.near(rect(tile).height, box.height, tolerance)) {
                     fail("a page tile's slot is the tile's size", slot, { slot: [box.width, box.height], tile: [rect(tile).width, rect(tile).height] });
                 }
-                const parts = [...slot.querySelectorAll(".section-tile-title, .section-tile-empty, .section-tile-list, .section-tile-list > li, .section-tile-link, .section-tile-plus")].filter(visible);
+                // (A list with no room is kept at its size but not drawn (TileList, data-no-room: visibility hidden; AI 9 s4 "A tile with too little room"):
+                // nothing of it is in the square, so it is not measured -- nightly layout check, 2026-12-11, the tablet's Resources dialog, 36 findings.)
+                const drawn = element => visible(element) && getComputedStyle(element).visibility !== "hidden";
+                const parts = [...slot.querySelectorAll(".section-tile-title, .section-tile-empty, .section-tile-list, .section-tile-list > li, .section-tile-link, .section-tile-plus")].filter(drawn);
                 for (const part of parts) {
                     const inner = rect(part);
                     // (An item of a list that scrolls may lie beyond the list: the list is what must be inside the square.)
@@ -2192,7 +2195,7 @@
                     }
                     // (FOUR LISTED ITEMS, BESIDE THE "+" (owner, 2026-12-09, item 12; AI 9 s4): the list may run down beside the "+"; a line beside it ends,
                     // by its padding and its ellipsis, 12px before it.)
-                    for (const line of [...slot.querySelectorAll(".section-tile-list > li")].filter(visible)) {
+                    for (const line of [...slot.querySelectorAll(".section-tile-list > li")].filter(drawn)) {
                         const r = rect(line);
                         const list = rect(line.parentElement);
                         const end = r.right - (parseFloat(getComputedStyle(line).paddingRight) || 0);
