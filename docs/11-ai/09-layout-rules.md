@@ -102,7 +102,7 @@ below are these, made measurable.
 | `--chip-height` | 32px | a chip that stands as a row of its own: a channel expense's linked action (#12, #14 ...; owner, 2026-11-14 12:33) |
 | `--size-cell-x` | 24px | the in-cell x (`CellRemoveButton`, library BTN.XCL.001.003): its target, the X alone, no box |
 | `--hover-lift` | 1.2 | the factor of the glow a tile, a cell or a list row takes under the pointer (18% becomes 21.6%) |
-| `--completed-dim` | the Completed ink at 55% over the Completed card ground | the one text tone inside a completed card |
+| `--completed-dim` | the Completed ink at 55% over the Completed card ground (65% in sepia, whose ink stands closer to its ground: 2.69:1 in both, over the 2.5:1 a frozen card keeps) | the one text tone inside a completed card |
 | `--card-body-indent` | 44px | a card body's left edge from the head's left (the arrow's 36px plus 8px) |
 | `--side-label-gap` | 12px | a side label to its control |
 | `--side-label-short` | 160px | the SHORT side-label column (`BusinessField side`): wide enough for the tick, "Responsible" and its "i" on ONE line (22 + 8 + 100 + 8 + 22 = 160px), so the short labels of a Capability card (Frequency on a Resource, Responsible on a Partner / Provider) stand in one column and their dropdowns start at one x (see "Capability cards: short side labels") |
