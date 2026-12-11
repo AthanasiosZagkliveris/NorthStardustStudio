@@ -6,7 +6,7 @@
     not aimed at (a phone fix that moves the laptop, a band fix that breaks the Notes header) is seen before the owner sees it.
 
         node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420
-        node tools/scripts/layout-check/screens.mjs --sizes "laptop" --themes dark      (one part of the CI run: one size, one reading mode)
+        node tools/scripts/layout-check/screens.mjs --sizes "laptop" --themes dark --shard 1/2      (one part of the CI run: one size, one reading mode, half its jobs)
 
     THE SCOPE a pull request declares, in its description, one line:
 
@@ -42,6 +42,10 @@ const themesOnly = arg("themes");
 // is there -- the CI keeps it in a cache under main's commit and this script's own hash -- and taken and written there when it is not, so a pull request
 // draws only its own side.)
 const beforeDir = arg("before-snapshots");
+// (THE SHARD (owner, 2026-12-11: "Is there any way to speed up the screen comparison?"): --shard 1/2 draws the first of two parts of each size, so the CI
+// draws a size on two machines side by side (screens.yml); main and the change are drawn in the same part, so they compare place by place.)
+const shard = arg("shard");
+const shardName = shard ? "-part" + shard.replace("/", "of") : "";
 
 mkdirSync(out, { recursive: true });
 const report = [];
@@ -52,7 +56,7 @@ for (const { name, size, themes } of SIZES.filter(entry => !only || only.include
     const taken = themesOnly ?? themes;
     const files = [];
     for (const [which, url] of [["before", before], ["after", after]]) {
-        const kept = which === "before" && beforeDir ? beforeDir.replace(/\/?$/, "/") + size + "-" + taken.replace(/,/g, "-") + ".json" : null;
+        const kept = which === "before" && beforeDir ? beforeDir.replace(/\/?$/, "/") + size + "-" + taken.replace(/,/g, "-") + shardName + ".json" : null;
         if (kept && existsSync(kept)) {
             files.push(JSON.parse(readFileSync(kept, "utf8")));
             continue;
@@ -60,9 +64,9 @@ for (const { name, size, themes } of SIZES.filter(entry => !only || only.include
         if (which === "after" && process.argv.includes("--snapshot-only")) {
             continue;
         }
-        const file = kept ?? out + size + "-" + taken.replace(/,/g, "-") + "-" + which + ".json";
+        const file = kept ?? out + size + "-" + taken.replace(/,/g, "-") + shardName + "-" + which + ".json";
         if (kept) mkdirSync(beforeDir, { recursive: true });
-        execFileSync(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", taken, "--examples", "quillfield", "--out", file], { stdio: ["ignore", "ignore", "inherit"] });
+        execFileSync(process.execPath, [snapshotScript, "--base", url, "--size", size, "--themes", taken, "--examples", "quillfield", ...(shard ? ["--shard", shard] : []), "--out", file], { stdio: ["ignore", "ignore", "inherit"] });
         files.push(JSON.parse(readFileSync(file, "utf8")));
     }
     // (--snapshot-only: main's run on main itself (screens.yml, main-snapshots), keeping its snapshots for the pull requests; nothing to compare.)
@@ -85,7 +89,7 @@ for (const { name, size, themes } of SIZES.filter(entry => !only || only.include
             places.push({ scene: scene.replace(/^[^|]*\| /, ""), count: keys.length, sample: keys.slice(0, 3).map(key => key.split(">").slice(-2).join(" > ") + (x[key] && y[key] ? "" : x[key] ? " (gone)" : " (new)")) });
         }
     }
-    report.push("### " + name + " (" + size + (themesOnly ? ", " + themesOnly : "") + ")", "");
+    report.push("### " + name + " (" + size + (themesOnly ? ", " + themesOnly : "") + (shard ? ", part " + shard.replace("/", " of ") : "") + ")", "");
     if (oneSided.length) {
         report.push("Not compared, taken in one run only: " + oneSided.join("; ") + ".", "");
     }
