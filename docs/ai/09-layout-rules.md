@@ -313,7 +313,7 @@ that one should be used", "Generally, try to use existed layouts".)
 
 A floated card is `--open-card-width` (494px): 1 + 12 + 424px of cells + the x column (12 + 32) + 12 + 1. Its 424px of cells, from the name cell's left
 edge, are one grid: **the label column `--card-label-col` (160) | 12 | the XS column (80) | 12 | the Date column (160)**. Its lines, from that edge:
-cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 18px order column and 12px); they end at 160, 252 or 424.
+cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 18px order column and 12px; 44 after a link symbol that stands in its picker's row, `--link-slot`, where the row's label stands above the picker: "A chosen option shows whole" under Column, a supplier such as "Hackney Wick Maker Yard"); they end at 160, 252 or 424.
 
 - **A field is a side-label row** wherever its control is a short value (a number, a date, a list, a short text): the label in the label column, wrapping
   with its "i" on its last word, the cell from 172 at its step (above: money S, a Code figure, a percent or hours XS, every date the Date step), a list alone
@@ -601,7 +601,7 @@ Source...), the whole cell in a table cell, control to x under a
 
 ### Tiles, panels, examples and phone lists (owner, 2026-12-09, items 3, 4, 12, 17, 22, 25, 26, 27 and 30)
 
-- **Four listed items, beside the "+"** (item 12, "Tiles should be able to carry 4 listed items, not only 3"; the tile stays square): a tile's list runs down to the tile's padding beside the "+", as the symbol grid does; a line beside the "+" ends 12px clear of it, cut by its ellipsis. Check `tile-plus-clear`. **In a dialog** (owner, 2026-12-10: "In these tiles there is space for 4 listed items", Channels & Journey's Social Media showing 3 of its 5): a tile
+- **Four listed items, beside the "+"** (item 12, "Tiles should be able to carry 4 listed items, not only 3"; the tile stays square): a tile's list runs down to the tile's padding beside the "+", as the symbol grid does; a line beside the "+" ends 12px clear of it, cut by its ellipsis; where a cut line widens a list as wide as its words, every line beside the "+" is cut again (TileParts `clearPlus`; nightly check, 2026-12-10: Quillfield's Suppliers at 1366, "Lawyer" left 11px). Check `tile-plus-clear`. **In a dialog** (owner, 2026-12-10: "In these tiles there is space for 4 listed items", Channels & Journey's Social Media showing 3 of its 5): a tile
   listing four items or more whose fourth line does not fit between its band (12px under it) and its padding at the body size takes the small size, every
   tile of the dialog with it (TileParts `listCut`), so four show where the small size holds them (a 197px tile at 2040px: four 14px lines under a 66px band);
   a tile too small for four even then shows what fits (Registrations at 1920px, its circles under the list: three). A line under the list's foot is not

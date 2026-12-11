@@ -2631,7 +2631,7 @@ export function measureCardCellsOneEdge() {
 /**
  * ONE GRID IN EVERY FLOATED CARD (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated card"): the card's
  * 424px of cells, from the name cell's left edge, is the label column (160), 12, the XS column (80), 12, the Date column (160). A cell starts on a grid line
- * (0, 172 or 264; 30 after a row's number, the Payment Plan's 18px order column and its 12px gap), its width is its documented step (Library 2 VAR019) or it ends on the name cell's right edge; every date cell is
+ * (0, 172 or 264; 30 after a row's number, the Payment Plan's 18px order column and its 12px gap); 44 after a link symbol in the picker's row, its width is its documented step (Library 2 VAR019) or it ends on the name cell's right edge; every date cell is
  * the Date step (160); no cell covers a label or its "i".
  */
 export function measureFloatedCardGrid() {
@@ -2682,7 +2682,10 @@ export function measureFloatedCardGrid() {
         if (control.matches(".date-cell, .month-picker-trigger") && Math.abs(r.width - 160) > 1) {
             out.push({ rule: date, detail: what(control) + ": " + Math.round(r.width) + "px" });
         }
-        if (!near(left, STARTS)) {
+        // (A link symbol in the picker's own row, its label above (AI 9 s4, "One grid in a floated card": 44 after it, `--link-slot`): the picker starts after it.)
+        const row = control.closest(".business-capability-performer");
+        const linked = !!row && [...row.children].some(part => part !== control && !part.contains(control) && part.matches(".business-link-symbol, .business-capability-row-spacer") && shown(part) && part.getBoundingClientRect().right <= r.left + 1);
+        if (!near(left, linked ? [...STARTS, 44] : STARTS)) {
             out.push({ rule, detail: what(control) + " starts at " + Math.round(left) });
         } else if (!near(right, ENDS) && !near(r.width, STEPS) && control.getAttribute("data-size") !== "hug" && !control.closest('[data-size="hug"]') && !(control.matches(".option-picker-trigger") && control.closest(".business-founder-grid, .card-field-pairs-grid"))) {
             out.push({ rule, detail: what(control) + " " + Math.round(r.width) + "px, ending at " + Math.round(right) });

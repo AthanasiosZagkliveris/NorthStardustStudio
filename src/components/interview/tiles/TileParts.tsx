@@ -1116,22 +1116,24 @@ export function TileList({
             }
             const box = plusBox.getBoundingClientRect();
             const top = node.getBoundingClientRect().top;
-            for (const item of Array.from(node.children) as HTMLElement[]) {
-                const line = item.getBoundingClientRect();
-                // (In the list's own pixels: a dialog still opening, or a tile grown on hover, is drawn scaled.)
-                const scale = line.width > 0 ? item.offsetWidth / line.width : 1;
-                const over = (line.right - box.left) * scale + 12;
-                if (line.bottom > box.top && line.top < box.bottom && line.top - top < room && over > 0) {
-                    item.style.paddingRight = Math.ceil(over) + "px";
-                    // (A list as wide as its words grows with the padding, up to its room: the line is read again and its padding grows by what is still over.)
-                    for (let round = 0; round < 3; round += 1) {
-                        const now = item.getBoundingClientRect();
-                        const still = (now.right - box.left) * scale + 12 - (parseFloat(item.style.paddingRight) || 0);
-                        if (still <= 0.5) {
-                            break;
-                        }
-                        item.style.paddingRight = Math.ceil((parseFloat(item.style.paddingRight) || 0) + still) + "px";
+            // (A list as wide as its words grows with a line's padding, up to its room, and so moves the end of every line beside the "+", the ones cut before it
+            // too: every line is read again, and its padding grows by what is still over, until no line is over (nightly layout check, 2026-12-10: "Lawyer" cut at
+            // 38px, then "Launch web design" cut at 43px widened the list by 5px, and "Lawyer" ended 11px from the "+", Quillfield's Suppliers at 1366).)
+            for (let round = 0; round < 4; round += 1) {
+                let grew = false;
+                for (const item of Array.from(node.children) as HTMLElement[]) {
+                    const line = item.getBoundingClientRect();
+                    // (In the list's own pixels: a dialog still opening, or a tile grown on hover, is drawn scaled.)
+                    const scale = line.width > 0 ? item.offsetWidth / line.width : 1;
+                    const padding = parseFloat(item.style.paddingRight) || 0;
+                    const still = (line.right - box.left) * scale + 12 - padding;
+                    if (line.bottom > box.top && line.top < box.bottom && line.top - top < room && still > 0.5) {
+                        item.style.paddingRight = Math.ceil(padding + still) + "px";
+                        grew = true;
                     }
+                }
+                if (!grew) {
+                    break;
                 }
             }
         };

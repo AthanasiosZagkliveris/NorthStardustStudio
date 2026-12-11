@@ -24,29 +24,24 @@ The walk opens every page of the four systems, every master tile and the first t
 
 | Where | Link (text) | Kind | Colour | Weight |
 |---|---|---|---|---|
-| Business System / Customer Engagement | Small professional-services firms in New York City | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | The Stretched Operations Manager | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | The Agency Founder | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | AI Workflow Audit | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Automation Build | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Automation Care Retainer | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Collapse all | `text-link.fold-all-toggle` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | LinkedIn Premium Business | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Squarespace Core | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Calendly Standard | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Mailchimp Standard | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Referral partners (10% of a referred audit) | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Meetup and event costs | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Card and ACH processing (QuickBooks Payments) | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement | Zoom Workplace Pro | `text-link.channel-resource-open` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement / tile Social Media / card 1 | # Link an action | `text-link.notepad-text-button` | rgb(11, 87, 208) | 400 |
-| Business System / Customer Engagement / tile Social Media / card 1 | shared action | `text-link.notepad-text-button.business-channel-via-link` | rgb(11, 87, 208) | 400 |
-| Business System / Financial Foundation | Show repayment schedule | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Financial Foundation | Show as table | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Business System / Infrastructure / tile Inventory | Resource | `text-link` | rgb(11, 87, 208) | 400 |
-| Business System / Infrastructure / tile Inventory | Activity | `text-link` | rgb(11, 87, 208) | 400 |
-| Business System / Infrastructure / tile Inventory | Partner | `text-link` | rgb(11, 87, 208) | 400 |
-| Business System / Infrastructure / tile Inventory | Supplier | `text-link` | rgb(11, 87, 208) | 400 |
-| Business System / Sustainability | from Sales Forecast | `text-link.business-engagement-link.financial-cost-link` | rgb(11, 87, 208) | 400 |
-| Business System / Sustainability | Review the costs on Financial Foundation | `text-link.business-engagement-link` | rgb(11, 87, 208) | 400 |
-| Identity System / 1. Definition | Back | `back-button.back-link` | rgb(11, 87, 208) | 400 |
+| Business System / Financials / tile Funding | 1. Identity System → Definition & Purpose → Founders & Owner | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
+| Business System / Financials / tile Funding / card 1 | Show repayment schedule | `text-link.business-engagement-link` | rgb(71, 55, 98) | 400 |
+| Business System / Financials / tile Revenue Streams / card 1 | from Sales Forecast | `text-link.business-engagement-link.financial-cost-link` | rgb(80, 62, 111) | 400 |
+| Business System / Foundation & Engagement / tile Competitors | Automation agencies | `text-link` | rgb(62, 95, 111) | 400 |
+| Business System / Foundation & Engagement / tile Competitors | AI consultancies | `text-link` | rgb(62, 95, 111) | 400 |
+| Business System / Foundation & Engagement / tile Competitors | Freelance specialists | `text-link` | rgb(62, 95, 111) | 400 |
+| Business System / Foundation & Engagement / tile Competitors | DIY AI tools | `text-link` | rgb(62, 95, 111) | 400 |
+| Business System / Infrastructure / tile Activities / card 1 | Activities | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(98, 55, 73) | 400 |
+| Business System / Infrastructure / tile Capacity & Delivery | Jordan Ellis | `text-link` | rgb(111, 74, 62) | 400 |
+| Business System / Infrastructure / tile Capacity & Delivery | Accountant (CPA) | `text-link` | rgb(111, 74, 62) | 400 |
+| Business System / Infrastructure / tile Capacity & Delivery | Lawyer | `text-link` | rgb(111, 74, 62) | 400 |
+| Business System / Infrastructure / tile Capacity & Delivery | Launch web design | `text-link` | rgb(111, 74, 62) | 400 |
+| Business System / Infrastructure / tile Inventory | Resource | `text-link` | rgb(98, 65, 55) | 400 |
+| Business System / Infrastructure / tile Inventory | Activity | `text-link` | rgb(98, 65, 55) | 400 |
+| Business System / Infrastructure / tile Inventory | Partner | `text-link` | rgb(98, 65, 55) | 400 |
+| Business System / Infrastructure / tile Inventory | Supplier | `text-link` | rgb(98, 65, 55) | 400 |
+| Business System / Infrastructure / tile Partners & Suppliers / card 1 | Partners & Suppliers | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(2, 58, 148) | 400 |
+| Business System / Infrastructure / tile Resources / card 1 | Resources | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(98, 55, 73) | 400 |
+| Identity System / main | Back | `back-button.back-link` | rgb(11, 87, 208) | 400 |
+| Identity System / main / tile Organisation | Back | `back-button.back-link.dialog-title-back` | rgb(71, 55, 98) | 400 |
+| Identity System / main / tile Registrations & Expenses / card 1 | Registrations & Expenses | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(71, 55, 98) | 400 |
