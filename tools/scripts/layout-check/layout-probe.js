@@ -2664,7 +2664,10 @@
                 if (header.closest("[inert]")) {
                     fail("the header is never inert", header, {});
                 }
-                if (!at || !header.contains(at)) {
+                // (Where the page's title stands in the header -- a tablet upright, a small laptop: AI 9 s4, "The page title in the header" -- the title and the
+                // System's name drawn there are the header's own row, not a layer over it: nightly check, 2026-12-11, 76 findings at 768 with a card open.)
+                const titleRow = at && at.closest(".interview-header") && (() => { const own = at.getBoundingClientRect(); return own.top >= box.top - 1 && own.bottom <= box.bottom + 1; })();
+                if (!at || (!header.contains(at) && !titleRow)) {
                     fail("the header is never covered by a layer", header, { covering: at && (at.className || at.tagName) });
                 }
             }
