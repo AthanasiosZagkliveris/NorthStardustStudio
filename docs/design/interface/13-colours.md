@@ -124,7 +124,7 @@ What a card is built of and which step each part takes is AI 9 s8 ("A card's par
 | A completed card's cells | The cells' ground | `--bg-hover` | #eff0f1 | #2f3338 | #e3d9cb | 8.82 / 9.16 / 5.34 under text-completed-ink (needs 4.5) |
 | A completed card's hover | The cell or row under the pointer | `--bg-track` | #e3e4e7 | #2f3338 | #d2c9bb |  |
 | A completed card's line | Its edge, its rules, its tab, bullets, arrows and halo | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
-| A completed card's words | Every word in it, at 55% over its ground (`--completed-dim`) | `--text-completed-ink` | #3f4249 | #d9dbdd | #5c5448 | 8.82 / 9.16 / 5.34 on bg-hover (needs 4.5) |
+| A completed card's words | Every word in it, at 55% over its ground (65% in sepia) (`--completed-dim`) | `--text-completed-ink` | #3f4249 | #d9dbdd | #5c5448 | 8.82 / 9.16 / 5.34 on bg-hover (needs 4.5) |
 | A card a Note links to | Its calm orange ring, its glow and its tint (`--glow-noted`, `--bg-warn`) | `--line-noted` | #d15226 | #ee996a | #9a5328 | 4.25 / 8.26 / 4.88 on bg-page (needs 3) |
 | A floating card's caption | The names over the dimmed page (white in light and sepia, `global.css`) | `--floating-caption-ink` | `#ffffff` | #c8cbce | as light |  |
 | A neutral card's box line | The 1px line of a box on the neutral ground, a remove box at rest | `--line-card` | #c8cbcf | #52565b | #b9b0a2 |  |

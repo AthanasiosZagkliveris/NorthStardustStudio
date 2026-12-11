@@ -551,6 +551,15 @@
 
 }
 
+/* (In sepia, 65%: its Completed ink stands closer to its ground (5.34:1 on --bg-hover, against light's 8.82), so 55% gave the words and the "+" 2.26:1, under
+   the 2.5:1 a frozen card's text and "+" keep (layout probe, "a frozen activity's text holds 2.5:1", "the Add Performer + holds 3:1"); 65% gives 2.69:1, the
+   light reading mode's own (AI 9 s2, --completed-dim). Found by the wide check's sepia run, 2026-12-11.) */
+:root[data-theme="sepia"] .business-capability-activity-completed {
+
+    --completed-dim: color-mix(in srgb, var(--text-completed-ink) 65%, var(--bg-hover));
+
+}
+
 .business-capability-activity-completed :is(*):not(.business-capability-done, .business-capability-done *, .info-note-button, svg, path) {
 
     color: var(--completed-dim) !important;
