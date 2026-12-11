@@ -167,8 +167,12 @@ export function measureLayer() {
             continue;
         }
         const edge = type.getBoundingClientRect();
+        // (The cells only: a milestone's "+" and x stand in the card's x column, past the dropdowns' edge -- rule row-x-column; the Total row has no cell.)
         for (const row of [...layer.querySelectorAll(".business-capability-plan-row")].filter(shown)) {
-            const boxes = [...row.querySelectorAll("input, button, .date-cell")].filter(shown).map(node => node.getBoundingClientRect());
+            const boxes = [...row.querySelectorAll("input, .date-cell, .month-picker")].filter(shown).map(node => node.getBoundingClientRect());
+            if (!boxes.length) {
+                continue;
+            }
             const left = Math.min(...boxes.map(box => box.left)), right = Math.max(...boxes.map(box => box.right));
             if (Math.abs(left - edge.left) > 1 || right > edge.right + 1) {
                 found.push({ rule: "a payment plan's rows between the labels' and the dropdowns' edges", detail: Math.round(left - edge.left) + "px at the left, " + Math.round(right - edge.right) + "px past the right" });
