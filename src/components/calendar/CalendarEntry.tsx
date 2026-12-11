@@ -8,7 +8,9 @@ import type { CalendarTask } from "../../services/CalendarTaskService";
 /*
     THE CALENDAR'S ENTRY (Research 21 C9; library contract "Calendar entry", src/library/assets/calendarEntry.ts): ONE WAY TO OPEN AN ENTRY (Research 21, C5).
     Open, it is a card: a CardFrame (its 12px room, its title band, its x). Its title line is a CardTitleRow: its kind, its time (before its words, as a calendar's entry) and its name, a TextLink that opens and closes it in the day;
-    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: "Open page" for a card date, then its Time (optional, a tick) and its Notes. A note open in its day is the Notes' own card (NoteCard).
+    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: the link to where the date is (AI 9 s10: "Open card" opens its card
+    at the date's field; "Open Settings" a key date's Settings row; "Open page" only a date with no card, a Process's or a log's), then its Time (optional,
+    a tick) and its Notes. A note open in its day is the Notes' own card (NoteCard).
 */
 
 interface CalendarEntryProps {
@@ -18,15 +20,28 @@ interface CalendarEntryProps {
     onToggle: () => void;
     /** An open note's remove; a card date has none. */
     onRemove?: () => void;
-    /** A card date's page; a note has none. */
-    onOpenPage?: () => void;
+    /** Opens where the date is (the task's `open`); a note has none. */
+    onOpen?: () => void;
     onTime: (time: string) => void;
     /** A note's words, or a card date's own note. */
     text: string;
     onText: (next: string) => void;
 }
 
-export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpenPage, onTime, text, onText }: CalendarEntryProps) {
+/** What the link says: where it lands. */
+function openWords(task: CalendarTask): string {
+    switch (task.open?.kind) {
+        case "card":
+        case "field":
+            return "Open card";
+        case "setting":
+            return "Open Settings";
+        default:
+            return "Open page";
+    }
+}
+
+export default function CalendarEntry({ task, time, open, onToggle, onRemove, onOpen, onTime, text, onText }: CalendarEntryProps) {
     return (
         <CardFrame framed={open} className={"org-calendar-task" + (open ? " org-calendar-task-open" : "")} style={{ "--capability-color": task.color } as React.CSSProperties}>
 
@@ -48,7 +63,7 @@ export default function CalendarEntry({ task, time, open, onToggle, onRemove, on
             {open && (
                 <div className={"org-calendar-task-annotation" + (task.noteId ? " org-calendar-note-open" : "")}>
 
-                    {onOpenPage && <TextLink className="org-calendar-task-page" onClick={onOpenPage}>Open page</TextLink>}
+                    {onOpen && <TextLink className="org-calendar-task-page" onClick={onOpen}>{openWords(task)}</TextLink>}
 
                     {/* The time of day: optional, a tick with its label beside its cell (TickCell, as a note's). */}
                     <TimeTick ariaLabel={"Time of " + (task.name ?? task.description)} value={time ?? ""} onChange={onTime} />

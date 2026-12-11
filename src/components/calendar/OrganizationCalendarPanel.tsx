@@ -89,14 +89,10 @@ interface OrganizationCalendarPanelProps {
     onSystemOpen: (system: FrameworkSystem) => void;
 
     /**
-     * Jumps straight into a specific System's specific Section --
-     * the Calendar's own "Open" link on a task (see
-     * CalendarTaskService.ts), so someone looking at a date can go
-     * straight to whatever Table row or Operational Log entry
-     * actually produced it. Optional: the link only renders when
-     * this is provided.
+     * Opens where an entry's date is: its card and the field the date is in, a key date's field or Settings row, else its page (the task's `open`, opened by
+     * the one part every internal link uses, openPlace; AI 9 s10). Optional: the link renders only when this is provided.
      */
-    onOpenTask?: (systemNumber: number, sectionNumber: number, organizationId?: string) => void;
+    onOpenTask?: (task: CalendarTask) => void;
 
     /**
      * Reports whenever this rail's own flyout opens or closes
@@ -668,7 +664,7 @@ export default function OrganizationCalendarPanel({
                                             NotepadService.removeNote(task.noteId as string);
                                             setOpenNote(null);
                                         } : undefined}
-                                        onOpenPage={!task.noteId && onOpenTask ? () => onOpenTask(task.systemNumber, task.sectionNumber, task.organizationId) : undefined}
+                                        onOpen={!task.noteId && onOpenTask && task.open ? () => onOpenTask(task) : undefined}
                                         onTime={(time) => handleTimeChange(task, time)}
                                         text={note ? noteTitle(note) : annotation.notes ?? ""}
                                         onText={(next) => task.noteId ? NotepadService.setText(task.noteId, next) : updateAnnotation(task.taskId, { notes: next })} />

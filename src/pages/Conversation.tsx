@@ -38,7 +38,7 @@ import { offerRemovalUndo, UndoService } from "../services/UndoService";
 import { FocusModeService } from "../services/FocusModeService";
 import { useFocusMode } from "../components/menu/FocusModeButton";
 import { systems } from "../data/systems";
-import { focusField, focusText } from "../components/interview/tiles/jumpTo.ts";
+import { focusCard, focusField, focusText } from "../components/interview/tiles/jumpTo.ts";
 import { FieldPageProvider } from "../components/interview/fields/fieldMarks.tsx";
 import BulletRail from "../components/interview/rails/BulletRail";
 import PageArrow, { pageKey } from "../components/interview/fields/PageArrow";
@@ -91,8 +91,9 @@ export default function Conversation() {
     // `targetSectionNumber` and there the one field this names --
     // its card unfolded, the field scrolled to, focused and
     // highlighted (see focusField in jumpTo.ts). A search result for
-    // an answer names its text and cards instead (focusText).
-    const openingField: { key: string; anchors?: string[]; text?: string; ids?: string[] } | undefined = location.state?.focusField;
+    // an answer names its text and cards instead (focusText); a link to
+    // a card names the card and its field (focusCard; openPlace.ts).
+    const openingField: { key: string; anchors?: string[]; text?: string; ids?: string[]; card?: { ids: string[]; field?: string } } | undefined = location.state?.focusField;
 
     // Every Interview Session now belongs to a specific
     // Organization (see OrganizationService / item 6) -- read
@@ -306,9 +307,11 @@ export default function Conversation() {
             return;
         }
 
-        const timer = window.setTimeout(() => openingField.text
-            ? focusText(openingField.text, openingField.ids ?? [])
-            : focusField(openingField.key, openingField.anchors ?? []), 300);
+        const timer = window.setTimeout(() => openingField.card
+            ? focusCard(openingField.card.ids, openingField.card.field)
+            : openingField.text
+                ? focusText(openingField.text, openingField.ids ?? [])
+                : focusField(openingField.key, openingField.anchors ?? []), 300);
 
         return () => window.clearTimeout(timer);
 
