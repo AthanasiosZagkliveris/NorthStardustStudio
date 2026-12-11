@@ -998,10 +998,20 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     const exampleFilter = only("CHECK_EXAMPLES");
     // SIDE BY SIDE (CHECK_WORKERS, 4 by default): every page of every example is a job, checked in a page of its own with its example seeded afresh;
     // the findings are listed in the same order as before (by example, then page).
-    // ONE PART OF THE RUN (CHECK_PART, for CI's jobs side by side): "desktop", the probe's pages at the desktop widths; "phone", "sideways" or "laptop", the
-    // rule table's walk at those sizes ("laptop" with the windows of the landscape and Capability rules). Without it, the whole run.
+    // ONE PART OF THE RUN (CHECK_PART, for CI's jobs side by side): "desktop", the probe's pages at the desktop widths; the others, the rule table's walk at
+    // their sizes: "phone" (upright and the narrowest), "sideways", "tablet-upright", "tablet" (held sideways), "laptop" and "window" (the windows of the
+    // landscape and Capability rules). One screen group a part (2026-12-11, the tests review): a size with any layer row opens every master tile's dialog, so
+    // a size takes as long as the walk of every layer, and two or three sizes in one part made it the run's longest (about 16 minutes). Without it, the whole run.
     const part = process.env.CHECK_PART;
-    const PARTS = { desktop: () => false, phone: size => /^phone/.test(size), sideways: size => size === "sideways" || /^tablet/.test(size), laptop: size => /^(laptop|window)/.test(size) };
+    const PARTS = {
+        desktop: () => false,
+        phone: size => /^phone/.test(size),
+        sideways: size => size === "sideways",
+        "tablet-upright": size => size === "tablet-upright",
+        tablet: size => /^tablet/.test(size) && size !== "tablet-upright",
+        laptop: size => /^laptop/.test(size),
+        window: size => /^window/.test(size)
+    };
     if (part && !PARTS[part]) {
         throw new Error("CHECK_PART is one of " + Object.keys(PARTS).join(", "));
     }
@@ -1089,7 +1099,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
         const sizesOfPart = sizesUsed().filter(size => (!part || PARTS[part](size)) && (!changed || changed.parts.GROUP_SIZES.includes(size)));
         const picked = changed ? changed.rows.map(row => row.id) : null;
         if (!picked || picked.length) {
-            failures.push(...(await walkRules(browser, base, readFileSync(walkExample.file, "utf8"), { slow, sizes: sizesOfPart, only: picked })).map(failure => ({ example: walkExample.name, ...failure })));
+            failures.push(...(await walkRules(browser, base, readFileSync(walkExample.file, "utf8"), { slow, sizes: sizesOfPart, only: picked, steps: process.env.CHECK_WALK || null })).map(failure => ({ example: walkExample.name, ...failure })));
         }
     }
     console.error("Checked " + jobs.length + " pages (" + [...new Set(jobs.map(job => job.example))].join(", ") + "), " + Math.min(workers, jobs.length) + " side by side.");
