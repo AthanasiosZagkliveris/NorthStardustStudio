@@ -1135,8 +1135,9 @@ export default function Conversation() {
     const pageTitleGroup = groupOf(groupSystemNumber, currentSection.number);
     const pageTitle = pageTitleGroup
         // A page of several sections is named for them all (and a System of one such page needs no page name).
-        // (A page whose sections carry the plan's months, Financials, keeps them after its name: Questions 20, section 1, "The plan's dates stay in the page title".)
-        ? (!pageTitleGroup.inHeader ? undefined : (railPages.findIndex(page => page.id === "page-" + currentSection.number) + 1) + ". " + titleWithPeriod(pageTitleGroup.title + (/MM\/YY - MM\/YY/.test(currentSection.title) ? " MM/YY - MM/YY" : ""), titlePeriod))
+        // (A page of several sections is named by its name alone: the plan's months no longer follow Financials (owner, 2026-12-11: "Remove the · Feb 2025 –
+        // Jan 2028"; Questions 20, section 1); the period stands in the Financial Foundation, where it is chosen.)
+        ? (!pageTitleGroup.inHeader ? undefined : (railPages.findIndex(page => page.id === "page-" + currentSection.number) + 1) + ". " + pageTitleGroup.title)
         // (A page is numbered by its place in the pages rail, never by its section's number: Infrastructure & Capability is the Business System's second
         // page, its third section; owner, 2026-11-21 00:56 UTC+2, "Fix the page number of the 3. Infrastructure & Capability".)
         : effectiveAnswer?.nestedNumbering && resolvedSectionTitle
