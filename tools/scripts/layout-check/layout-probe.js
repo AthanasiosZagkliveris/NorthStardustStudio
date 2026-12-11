@@ -956,14 +956,18 @@
                     // A BAND'S EDGE: two bands of a card, each with its 12px above and below its content (the band rule, set once in the shared band style), so a
                     // field gap either side of the edge where the next band starts (the Founders & Ownership's capital switch, then its table; 2026-11-19).
                     let banded = false;
+                    // (The band's own top line, 1px where a single divider is drawn on it, stands in the edge too: 12 + line + 12.)
+                    let edgeLine = 0;
                     for (let node = item.element; node && node !== card; node = node.parentElement) {
                         const ground = getComputedStyle(node).backgroundColor;
                         const top = rect(node).top;
-                        if (!/^(transparent|rgba\([^)]*,\s*0\))$/.test(ground) && top >= above.bottom - 0.5 && top <= item.top + 0.5) {
+                        // (A band level with its columns' foot is drawn clear, its colour painted on the card's end by cardEndGround: data-end-band.)
+                        if ((!/^(transparent|rgba\([^)]*,\s*0\))$/.test(ground) || node.dataset.endBand) && top >= above.bottom - 0.5 && top <= item.top + 0.5) {
                             banded = true;
+                            edgeLine = Math.max(edgeLine, parseFloat(getComputedStyle(node).borderTopWidth) || 0);
                         }
                     }
-                    if (banded && gap >= 2 * spec.fieldGap - 1.5 && gap <= 2 * spec.fieldGap + 4.5) {
+                    if (banded && gap >= 2 * spec.fieldGap - 1.5 && gap <= 2 * spec.fieldGap + 4.5 + edgeLine) {
                         continue;
                     }
                     // A cell of a grid row stands under the row's TALLEST cell, which may be
