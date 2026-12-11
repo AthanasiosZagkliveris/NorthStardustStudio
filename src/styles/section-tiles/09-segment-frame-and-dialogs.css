@@ -669,8 +669,8 @@
 
 /* (A PAYMENT'S PERCENT KEEPS ITS SIGN'S ROOM (owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal
    point)"; Library 2, VAR019, XS 80px: 99.99 and its "%"): the figure ends before the sign that stands inside the cell (08-card-costs-and-payment-plans.css),
-   so 33.33 never runs under it. Layout check "percent-clear-of-sign".) */
-.business-capability-slot .business-capability-plan-row .business-capability-plan-percent-cell .interview-input.business-capability-years {
+   so 33.33 never runs under it; a funding source's schedule rows too (Research 24 s8). Layout check "percent-clear-of-sign".) */
+:is(.business-capability-slot, .financial-funding-card) .business-capability-plan-row .business-capability-plan-percent-cell .interview-input.business-capability-years {
 
     padding-right: calc(var(--gap-8) + 1em);
 
