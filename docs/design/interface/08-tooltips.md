@@ -46,6 +46,8 @@ The app's own terms keep their capitals (Offering, Resource, Status, page names)
 | The Back button (`BackButton`) | yes (rule 4: the key; rule 2 while its word is hidden) | "Click to go back, or press Escape" |
 | The Undo of a removal (`UndoToast`) | yes (rule 4: the key) | "Click to undo, or press Ctrl+Z" |
 | A header tool (`header-tool`) | no, its word is on it | (an icon-only header, under 1100px, says its word) |
+| The header's TILES logo and word (`app-brand`) | yes (rule 4: where it goes) | "Click to open Organisations" |
+| The Organisation's logo and name in the header (`app-header-home`, the right end's mark) | yes (rule 4: where it goes) | "Click to open Foundation" |
 | A labelled button (`AddButton` wide, the Export buttons, Refresh) | only by rule 4 | what it does that its word does not: the key it answers to ("Exit focus (Escape)") |
 | A text link (`TextLink`) | only by rule 3 or 4 | the whole text where it is cut |
 | A dropdown cell, a date cell, a text box, a number cell | no | (its value is on it; the "i" explains the field) |
