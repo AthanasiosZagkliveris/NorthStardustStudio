@@ -1,6 +1,6 @@
 # 7. Delivery and capacity: what the sources say, what the app asks, what could be added
 
-Status: **proposal**, written 2026-11-14, for the owner's decision (owner, 2026-11-14 17:44: "Do online research regarding delivery and capacity of an offering. Compare it with the Delivery dialogue and floated cards, and the Capacity dialogue card. Check if and what is missing."). Nothing here is built.
+Status: **research**, written 2026-11-14, for the owner's decision (owner, 2026-11-14 17:44: "Do online research regarding delivery and capacity of an offering. Compare it with the Delivery dialogue and floated cards, and the Capacity dialogue card. Check if and what is missing."). The seven additions were decided and built as Questions 19 (Capacity & Delivery), which owns them; Sustainability's check is still to build (Questions 19, section 5).
 
 Related: Questions 18 (Sales Forecast, seasons read from D3), Questions 16 (the Offering card, O10 and O15), Questions 20 (the Financial pages), `src/components/interview/editors/capability/useCapabilityActivityAndDelivery.tsx` (the Delivery dialog and cards), `src/framework/engine/DemandCapacity.ts` (`founderDeliveryHours`, `capacityCheck`), `src/components/interview/editors/FinancialSustainabilityEditor.tsx` ("Can the Expected Sales Be Delivered?").
 

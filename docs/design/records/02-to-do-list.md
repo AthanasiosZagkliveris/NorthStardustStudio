@@ -20,7 +20,7 @@ Status: **living list**, written 2026-10-14 (as "What has not been done yet"). T
 - [5.12 Planned connections between answers (not built)](#512-planned-connections-between-answers-not-built)
 - [5.13 Work whose design lives in another document](#513-work-whose-design-lives-in-another-document)
 - [5.14 The phone in landscape (decided 2026-11-27, built 2026-11-27)](#514-the-phone-in-landscape-decided-2026-11-27-built-2026-11-27)
-- [5.15 The app on every system (decided 2026-11-27, not built)](#515-the-app-on-every-system-decided-2026-11-27-not-built)
+- [5.15 The app on every system (decided 2026-11-27, the web app built)](#515-the-app-on-every-system-decided-2026-11-27-the-web-app-built)
 - [5.16 For the owner: reminders](#516-for-the-owner-reminders)
 
 ## The two stages
@@ -410,12 +410,13 @@ The owner's decisions of 2026-11-27 (01:48 to 04:31 UTC+2) for a phone turned to
 - **To settle with the owner:** the other pages' eighth place and the dialogs in landscape; the upright phone's Back (option 3 of 01:54, a light row under the header) and its bullets (the owner's three rules of 01:38: a set space inside the page's border, spread evenly, a least gap to the arrows).
 - **Research behind it:** Apple's HIG and Material 3 type sizes and margins, safe areas, page dots in other apps: `phone-text-sizes-research-2026-11-27.md` in the project's Library.
 
-## 5.15 The app on every system (decided 2026-11-27, not built)
+## 5.15 The app on every system (decided 2026-11-27, the web app built)
 
 The owner's decisions of 2026-11-27: every way a founder can get the app (14:35 UTC+2, "All!": the installable web app, the store apps, the desktop app); the order the web app, then Android, last the iPhone, with the work that serves several systems done once (15:00 UTC+2). What each system requires is Research 9; every requirement, grouped, and the work in batches 0 to 9 is the proposal `../../proposals/apps-on-every-system.md`. Stage (owner, 2026-11-27 19:41 and 20:16 UTC+2): the Beta and V1 are the same app in the same places, the web (installable, the iPhone through Safari's Add to Home Screen), Google Play and the Microsoft Store; V1 is the Beta with the feedback's changes and the questionnaire's lock off. No Apple purchase before income: the Apple work that needs no Mac (the iPhone icons and launch screen) is done; the Tauri phone app, the App Store and the signed desktop installers wait until after V1, when needed. Added batches: 3b, protection (Research 10: LICENSE built; Terms of Use and the in-app copyright line), and 4a, the Beta questionnaire with the download lock (every question required; offline filling, one online send; Organisation Export stays open; sealed `.tiles` export files). Estimate of 2026-11-27: about 5 to 6 weeks of work to open the Beta, Google Play about 3 weeks after (its 14-day closed test with the first founders, then review). The owner's six answers of batch 0 (the proposal, section 7) come first.
 
 - **Batch 0, the owner's answers** (2026-11-27 17:03 UTC+2): the host is his own website's (Cloudflare Pages, next to northstardust.studio, at app.northstardust.studio); Android first as the packaged web app; personal developer accounts; the Microsoft Store, yes; the store name "Tiles by North Stardust"; no Mac or iPhone yet, so the App Store waits and the iPhone uses the Home Screen app.
-- **The host** (batch 3): the Cloudflare Pages project `tiles` builds `main` on every merge (`npm run build`, output `dist`, `NODE_VERSION` 22, `VITE_EDITION` foundation); live at app.northstardust.studio since 2026-11-27 (tiles-4lg.pages.dev); its security headers and caching in `public/_headers` (the same style as the website's). Still to do: the privacy page (batch 4).
+- **The host** (batch 3): the Cloudflare Pages project `tiles` builds `main` on every merge (`npm run build`, output `dist`, `NODE_VERSION` 22, `VITE_EDITION` foundation); live at app.northstardust.studio since 2026-11-27 (tiles-4lg.pages.dev); its security headers and caching in `public/_headers` (the same style as the website's). The privacy page is live on the website, linked from the app (`PRIVACY_URL` in `src/services/TermsService.ts`).
+- **Built:** batch 2, the web package (installable app, offline files, update notice, install hint: `src/services/AppInstallService.ts`, 2026-11-27); batch 3, the host; 3b, the LICENSE and the Terms; 4a, the Beta questionnaire with its lock (`functions/api/beta.js`, Cloudflare Turnstile, live 2026-11-28); the store text (G5.3, Marketing 2). Still to do: batches 4 (the rest of the store kit) to 9.
 - **Testing on the owner's phone** (built): `npm run dev:network`, then `http://<the PC's address>:1420` on the phone, on the same Wi-Fi set to Private.
 
 

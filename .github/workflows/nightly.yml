@@ -79,6 +79,79 @@ jobs:
           } > body.md
           gh issue create --title "Nightly layout check: findings on $(date -u +%Y-%m-%d)" --body-file body.md
 
+  # THE SEPIA READING MODE (the tests review, 2026-12-11): the probe's pages at the desktop widths in sepia, the third reading mode, which layout-full
+  # leaves out (light and dark; it already runs most of its 120 minutes). Until 2026-12-11 sepia was checked only by `npm run check:layout:wide`, by hand,
+  # against baseline-wide.json: 1,147 accepted findings, most of them gone from the app, the rest (sepia contrast) hidden. Its own record, as
+  # layout-full's; with no record yet it starts from an empty one, so the first night reports every sepia finding.
+  layout-sepia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Last night's record
+        uses: actions/cache/restore@v6
+        with:
+          path: nightly-sepia-record.json
+          key: nightly-sepia-record-${{ github.run_id }}
+          restore-keys: nightly-sepia-record-
+
+      - name: Layout check, sepia
+        id: sepia
+        env:
+          CHECK_BASELINE: nightly-sepia-record.json
+          CHECK_THEMES: sepia
+          CHECK_PART: desktop
+        run: |
+          [ -f nightly-sepia-record.json ] || echo "[]" > nightly-sepia-record.json
+          node tools/scripts/layout-check/run.mjs --keep-record > layout-sepia.txt 2>&1 || (tail -n 40 layout-sepia.txt && exit 1)
+
+      - name: Keep tonight's record
+        if: always() && hashFiles('nightly-sepia-record.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: nightly-sepia-record.json
+          key: nightly-sepia-record-${{ github.run_id }}
+
+      - name: Keep the whole list
+        if: always() && hashFiles('layout-sepia.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-sepia
+          path: layout-sepia.txt
+          retention-days: 14
+
+      - name: Open an issue with the findings
+        if: failure() && steps.sepia.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The nightly layout check in the sepia reading mode found what was not there the night before (run, with the whole list: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo "New findings by rule:"
+            echo
+            grep '^{' layout-sepia.txt | node -e 'const n = {}; require("readline").createInterface({ input: process.stdin }).on("line", line => { try { const f = JSON.parse(line); n[f.rule] = (n[f.rule] ?? 0) + 1; } catch {} }).on("close", () => Object.entries(n).sort((a, b) => b[1] - a[1]).forEach(([rule, count]) => console.log("- " + count + " x " + rule)));'
+            echo
+            echo "By page and width (first 60):"
+            echo
+            grep '^{' layout-sepia.txt | head -n 60 | node -e 'require("readline").createInterface({ input: process.stdin }).on("line", line => { try { const f = JSON.parse(line); console.log("- " + f.example + " | " + f.page + " | " + f.width + (f.height ? "x" + f.height : "") + " | " + f.rule + (f.where ? " | " + String(f.where).slice(0, 80) : "")); } catch {} });'
+            echo
+            echo '```'
+            grep -v '^{' layout-sepia.txt | tail -n 20
+            echo '```'
+          } > body.md
+          gh issue create --title "Nightly layout check, sepia: findings on $(date -u +%Y-%m-%d)" --body-file body.md
+
   # THE INTERFACE DOCUMENTS FROM THE RUNNING APP (owner, 2026-12-10: "Every fix, should be part of the design system"): the text holders (Interface 2), the
   # text links found on the pages (Interface 6) and the help texts (Interface 9) are written from walks of the running app. Each night the walks run again and
   # the documents are written from them; where a document is not what is committed, the app changed without its document, and an issue says which.

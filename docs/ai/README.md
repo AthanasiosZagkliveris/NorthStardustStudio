@@ -28,7 +28,7 @@ Documents cite one another by number ("Interface 1" is `../design/interface/01-s
 ## The files
 
 **Standing rules and procedure**
-- `01-ai-collaboration-rules.md`: the standing rules (commit, never push without the owner's yes; no unrequested changes; ask or decide; what "done" requires) and how work flows.
+- `01-ai-collaboration-rules.md`: the standing rules (commit, push and merge once green without asking; no unrequested changes; ask or decide; what "done" requires) and how work flows.
 - `03-toolchain-and-verification-playbook.md`: the exact procedure (typecheck, tests, the checks, build, layout check, look) and the list of expected test failures.
 
 **Changing the screens (rules; a check enforces most of them)**
