@@ -40,8 +40,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      # (The app's build without npm run build's own tsc: the typecheck above has just run it.)
       - name: Build
-        run: npm run build
+        run: npx vite build
 
       # The style, token, CSS, documents, tables and library checks: fast, no browser, deterministic.
       - name: Tokens
@@ -74,8 +75,10 @@ jobs:
         run: npm run library:check
 
   # THE LAYOUT CHECK needs a browser, so it is its own job: on pull requests to main and when started by hand, alone on its machine (it starts the dev server itself).
-  # In four parts side by side (Research 20, step 2, 2026-12-03): the probe's desktop pages, and the rule table's walk on the phone, held sideways and on the
-  # laptop (tools/scripts/layout-check/rules.mjs). Each part fails on its own findings; the others still run.
+  # In parts side by side (Research 20, step 2, 2026-12-03): the probe's desktop pages, and the rule table's walk (tools/scripts/layout-check/rules.mjs) in
+  # each screen group on its own: the phone, held sideways, the tablet upright and sideways, the laptop and the wide windows (one group a part since
+  # 2026-12-11, the tests review: the laptop and the sideways parts, two or three groups each, took about 16 minutes). Each part fails on its own findings;
+  # the others still run.
   # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; AI 9 s18, "The rule table";
   # owner, 2026-12-10); the nightly run (nightly.yml) walks every row at every size. Started by hand, the whole check runs.
   layout:
@@ -84,8 +87,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone, sideways, laptop]
-    name: layout (${{ matrix.part }})
+        # (The phone and the laptop, the sizes with the most rows, walk their places and their pages in two jobs each: CHECK_WALK, walk.mjs. On the
+        # first run of 2026-12-11 the phone, in one job, took 12.5 minutes, every other part 9 or less.)
+        include:
+          - part: desktop
+          - { part: phone, walk: pages }
+          - { part: phone, walk: places }
+          - part: sideways
+          - part: tablet-upright
+          - part: tablet
+          - { part: laptop, walk: pages }
+          - { part: laptop, walk: places }
+          - part: window
+    name: layout (${{ matrix.part }}${{ matrix.walk && format(', {0}', matrix.walk) || '' }})
 
     steps:
       - uses: actions/checkout@v7
@@ -106,5 +120,6 @@ jobs:
         run: npm run check:layout
         env:
           CHECK_PART: ${{ matrix.part }}
+          CHECK_WALK: ${{ matrix.walk }}
           CHECK_CHANGED: ${{ github.event_name == 'pull_request' && '1' || '' }}
           CHECK_BASE: HEAD^1

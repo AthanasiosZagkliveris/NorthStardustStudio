@@ -59,7 +59,9 @@ async function foundationPages(page, base) {
     return out;
 }
 
-export async function walkRules(browser, base, example, { sizes = sizesUsed(), pages: pageFilter, slow = 1, only = null, inject = null } = {}) {
+// (`steps`: "places" or "pages" walks only that step -- CI's phone and laptop parts in two jobs each, side by side (CHECK_WALK; 2026-12-11, the tests review: the places
+// took a third of the laptop's walk); the set rows read the pages, so they stay with "pages". Without it, both.)
+export async function walkRules(browser, base, example, { sizes = sizesUsed(), pages: pageFilter, slow = 1, only = null, inject = null, steps = null } = {}) {
     const failures = [];
     for (const sizeName of sizes.filter(name => SIZES[name])) {
         const size = SIZES[sizeName];
@@ -67,7 +69,11 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
         // (A set row with `layer` reads its looks in each layer the walk opens; the others on each page.)
         const pageRows = [...rowsOf("page"), ...rowsOf("set").filter(row => !row.layer)];
         const layerRows = [...rowsOf("layer"), ...rowsOf("set").filter(row => row.layer)];
-        const placeRows = rowsOf("place");
+        const placeRows = steps === "pages" ? [] : rowsOf("place");
+        if (steps === "places") {
+            pageRows.length = 0;
+            layerRows.length = 0;
+        }
         // (A size where no row picked for this run applies (CHECK_CHANGED, parts.mjs) is not opened at all.)
         if (!pageRows.length && !layerRows.length && !placeRows.length) {
             continue;
@@ -222,7 +228,7 @@ export async function walkRules(browser, base, example, { sizes = sizesUsed(), p
                 }
             }
             // 3. The set rows: one look on every page of the size.
-            for (const row of rowsOf("set")) {
+            for (const row of steps === "places" ? [] : rowsOf("set")) {
                 const seen = facts.get(row.fact);
                 if (seen && new Set(seen.values()).size > 1) {
                     fail("every page")({ id: row.id, rule: row.rule, detail: [...seen].map(([where, look]) => where + ": " + look).join("; ") });
@@ -245,7 +251,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const failures = [];
     for (const example of EXAMPLES.filter(entry => !entry.pages && wanted.some(word => entry.name.includes(word)))) {
         const only = process.env.CHECK_RULES?.split(",").map(entry => entry.trim()).filter(Boolean) ?? null;
-        const found = await walkRules(browser, base, readFileSync(example.file, "utf8"), { ...(sizes ? { sizes } : {}), pages, slow: Number(process.env.CHECK_SLOW ?? 1), only, inject: process.env.CHECK_INJECT ?? null });
+        const found = await walkRules(browser, base, readFileSync(example.file, "utf8"), { ...(sizes ? { sizes } : {}), pages, slow: Number(process.env.CHECK_SLOW ?? 1), only, inject: process.env.CHECK_INJECT ?? null, steps: process.env.CHECK_WALK || null });
         failures.push(...found.map(failure => ({ example: example.name, ...failure })));
     }
     await browser.close();
