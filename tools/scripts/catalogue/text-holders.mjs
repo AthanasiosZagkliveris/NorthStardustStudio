@@ -91,6 +91,22 @@ async function record(where) {
 const attempt = async (name, fn) => { try { await fn(); } catch (error) { console.log("skipped " + name + ": " + String(error).slice(0, 90)); } };
 
 const PAGES = { "Identity System": [null], "Brand System": [null], "Business System": ["Foundation & Engagement", "Infrastructure", "Financials"], "Strategy System": [null] };
+// A warm-up first: on a dev server just started, the first tile dialogs load slowly and a cold walk missed three Identity tiles (138 holders, not 154;
+// nightly issue 381, 2026-12-11). Each master tile is opened once, nothing recorded, so the walk below meets every dialog already loaded.
+for (const [system, pages] of Object.entries(PAGES)) {
+    for (const name of pages) {
+        await attempt("warm-up " + system + " / " + (name ?? "main"), async () => {
+            await open(system, name);
+            const count = await page.locator(".section-tile-slot button.section-tile").count();
+            for (let i = 0; i < count; i++) {
+                await page.locator(".section-tile-slot button.section-tile").nth(i).evaluate(n => n.click());
+                await wait(900);
+                await page.keyboard.press("Escape");
+                await wait(300);
+            }
+        });
+    }
+}
 for (const [system, pages] of Object.entries(PAGES)) {
     for (const name of pages) {
         const where = system + " / " + (name ?? "main");
