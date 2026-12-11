@@ -429,21 +429,14 @@ describe("guards for figures saved before the limits", () => {
         }
     });
 
-    const periodic = (patch: Record<string, string>) => ({
+    /** A source saved with the Periodic schedule (removed 2026-12-11), read as the app reads it: into Instalments (Research 24 s8). */
+    const periodic = (patch: Record<string, string>) => asFinancialFoundationValue({ funding: [{
         ...createFundingSource("external"),
         type: "grant",
         amount: "1000000",
-        status: "approved" as const,
-        schedule: {
-            ...createFundingSource("external").schedule,
-            kind: "periodic" as const,
-            start: month(1),
-            frequency: "monthly" as const,
-            periodAmount: "",
-            periods: "",
-            ...patch
-        }
-    });
+        status: "approved",
+        schedule: { kind: "periodic", start: month(1), frequency: "monthly", periodAmount: "", periods: "", ...patch }
+    }] }).funding[0];
 
     test("a loan of 999999 payments is repaid in at most 600", () => {
         const schedule = loanSchedule(loan({ payments: "999999" }), START)!;
@@ -456,17 +449,22 @@ describe("guards for figures saved before the limits", () => {
         schedule.payments.forEach(payment => expect(payment.interest).toBeGreaterThanOrEqual(0));
     });
 
-    test("periodic funding arrives at most 600 times", () => {
-        expect(fundingStanding(periodic({ periods: "999999" }), START).future.length).toBeLessThanOrEqual(600);
-        // 600 periods of 0.01, the rest of the total folded into the last.
-        const future = fundingStanding(periodic({ periodAmount: "0.01" }), START).future;
-        expect(future.length).toBe(600);
-        expect(future.reduce((sum, arrival) => sum + arrival.amount, 0)).toBeCloseTo(1000000, 2);
+    test("a saved Periodic source becomes at most 99 instalments", () => {
+        const many = periodic({ periods: "999999" });
+        expect(many.schedule.kind).toBe("instalments");
+        expect(many.schedule.instalments).toHaveLength(99);
+        // (The 99 payments, and what the source still has beyond them.)
+        expect(fundingStanding(many, START).future.length).toBeLessThanOrEqual(100);
+        const tiny = periodic({ periodAmount: "0.01" });
+        expect(tiny.schedule.instalments).toHaveLength(99);
+        tiny.schedule.instalments.forEach(instalment => expect(instalment.amount).toBe("0.01"));
     });
 
     test("a negative milestone, cost or capital counts as nothing", () => {
         const grant = {
-            ...periodic({}),
+            ...createFundingSource("external"),
+            type: "grant",
+            status: "approved" as const,
             amount: "1000",
             schedule: {
                 ...createFundingSource("external").schedule,
