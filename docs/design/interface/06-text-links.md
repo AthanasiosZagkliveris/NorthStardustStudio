@@ -45,3 +45,4 @@ The walk opens every page of the four systems, every master tile and the first t
 | Identity System / main | Back | `back-button.back-link` | rgb(11, 87, 208) | 400 |
 | Identity System / main / tile Organisation | Back | `back-button.back-link.dialog-title-back` | rgb(71, 55, 98) | 400 |
 | Identity System / main / tile Registrations & Expenses / card 1 | Registrations & Expenses | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(71, 55, 98) | 400 |
+| Notes panel / a new note | Link a field | `text-link.notepad-text-button` | rgb(62, 81, 111) | 400 |
