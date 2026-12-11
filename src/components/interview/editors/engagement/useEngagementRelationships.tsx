@@ -455,7 +455,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                 className="capability-overview-views"
                 label="Place the tiles by"
                 group={"channel-view-" + segment.id}
-                options={[{ id: "channels", label: "Channels" }, { id: "stages", label: "Journey Stages" }]}
+                options={[{ id: "channels", label: "Channels" }, { id: "stages", label: "Journey" }]}
                 value={channelViews[segment.id] ?? "channels"}
                 onChange={(next) => setChannelViews(current => ({ ...current, [segment.id]: next as "channels" | "stages" }))}
             />
@@ -696,7 +696,7 @@ export function useEngagementRelationships(earlier: Earlier) {
                                         // THE STAGES IN THREE COLUMNS (owner, 2026-11-13 00:27): a heading row -- Journey Stage, Goals, Approach, each with its "i" --, then a row
                                         // per stage: its name (its channels in its "i"), its Goals one under another, its Approach.
                                         <div key="heads" className="business-relationship-stage-row" data-head="" role="row">
-                                            <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Journey Stage"><InfoNote label="Journey Stage" points={SECTIONS.relationships.stages} fullList /></InfoText></FieldLabel></span>
+                                            <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Journey"><InfoNote label="Journey" points={SECTIONS.relationships.stages} fullList /></InfoText></FieldLabel></span>
                                             <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Goals"><InfoNote label="Goals" points={SECTIONS.relationships.goals} fullList /></InfoText></FieldLabel></span>
                                             <span className="business-foundation-label-info" role="columnheader"><FieldLabel className="business-foundation-label"><InfoText text="Approach"><InfoNote label="Approach" points={SECTIONS.relationships.approach} fullList /></InfoText></FieldLabel></span>
                                             {/* (THE HEADS ON ONE ROW (owner, 2026-12-10: "Adjust the columns so the journey stage i could fit in a single row"): the Journey Stage and
