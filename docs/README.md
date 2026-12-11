@@ -210,7 +210,7 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 |---|---|---|---|
 | [11-ai/README.md](11-ai/README.md) | index | The map of this folder: what to read first, what to read for a task. | 2026-12-11 |
 | [11-ai/01-ai-collaboration-rules.md](11-ai/01-ai-collaboration-rules.md) | rules | Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows. | 2026-12-11 |
-| [11-ai/02-review.md](11-ai/02-review.md) | rules | The standard a screen is judged by: criteria by kind (type, spacing, controls, colour, tiles, cards, tables, windows, pages, data), how each is measured and the report (sections 1 to 12), and the checklist to tick before saying done (section 13). | 2026-12-10 |
+| [11-ai/02-review.md](11-ai/02-review.md) | rules | The standard a screen is judged by: criteria by kind (type, spacing, controls, colour, tiles, cards, tables, windows, pages, data), how each is measured and the report (sections 1 to 12), and the checklist to tick before saying done (section 13). | 2026-12-11 |
 | [11-ai/03-toolchain-and-verification-playbook.md](11-ai/03-toolchain-and-verification-playbook.md) | playbook | What to run after a change (typecheck, tests, the lints and document checks, build, layout check) and the list of expected test failures. | 2026-12-11 |
 | [11-ai/04-code-map.md](11-ai/04-code-map.md) | reference | Where things are in src: the folders and what is in each; the rules for a new file. | 2026-12-10 |
 | [11-ai/05-folder-plan.md](11-ai/05-folder-plan.md) | reference | The folders of the repository: the app files, the examples, the working files and the exports, and the documents folder. | 2026-11-28 |

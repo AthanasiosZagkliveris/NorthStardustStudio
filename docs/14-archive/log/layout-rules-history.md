@@ -239,3 +239,7 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 ### s8, "The Back stands before the title", its opening (narrowed 2026-12-11 by the owner's words "The Back arrow should appear only at the 1st dialogue card")
 
 > **The Back stands before the title** in every dialog, a tab beside it or none
+
+### s18, "The check", the runs (the wide run keeps no baseline, PR 400)
+
+> - `npm run check:layout:wide`: the three reading modes and the screen classes; its baseline is not written yet.
