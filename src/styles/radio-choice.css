@@ -11,7 +11,8 @@
 
     gap: var(--gap-16);
 
-    font-size: var(--font-body);
+    /* (Its words' size: the body's; a place that must differ names another step of the type table through the hook --radio-choice-size.) */
+    font-size: var(--radio-choice-size, var(--font-body));
 
     color: var(--text-default);
 

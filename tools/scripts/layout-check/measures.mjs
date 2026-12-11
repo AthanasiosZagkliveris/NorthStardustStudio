@@ -4637,3 +4637,82 @@ export function measureCardFrame(root) {
     }
     return found;
 }
+
+/** EVERY DIALOG TILE TITLE IS THE ITEM STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9 s8,
+ *  "Tile anatomy"): in the topmost dialog drawn with words (not its symbols), every tile title stands at --font-item, never the small step. */
+export function measureDialogTileItemSize() {
+    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!dialog || dialog.hasAttribute("data-title-symbols")) {
+        return [];
+    }
+    const item = stepSize("--font-item");
+    const out = [];
+    for (const tile of dialog.querySelectorAll(".section-tile:not(.card-tile)")) {
+        const title = tile.querySelector(":scope > .section-tile-title");
+        if (!title || !title.getClientRects().length || tile.closest(".section-tile-dialog") !== dialog) continue;
+        const size = parseFloat(getComputedStyle(title).fontSize);
+        if (Math.abs(size - item) > 0.1) {
+            out.push({ rule: "a dialog's tile titles are the item step", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, the item step " + item + "px" });
+        }
+    }
+    return out;
+}
+
+/** A VIEW'S CHOICE ON A TITLE BAND IS THE SMALL STEP AND THE TITLE KEEPS ONE ROW (owner, 2026-12-11: "Fix their sizes so the card titles to fit in a single row";
+ *  "Whenever I request a text size, the new one should be from the list!"; AI 9 s8, "The dialog header"). */
+export function measureViewChoiceTitleOneRow() {
+    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!dialog) {
+        return [];
+    }
+    const small = stepSize("--font-small");
+    const out = [];
+    const rule = "a view's choice on a title band is the small step, the title on one row";
+    for (const choice of dialog.querySelectorAll(".business-engagement-section-head > .capability-overview-views")) {
+        if (!choice.getClientRects().length) continue;
+        const head = choice.parentElement;
+        const label = choice.querySelector(".radio-choice-option");
+        const name = [...choice.querySelectorAll("label")].map(node => (node.textContent ?? "").trim()).join(" / ").slice(0, 30);
+        if (label && Math.abs(parseFloat(getComputedStyle(label).fontSize) - small) > 0.1) {
+            out.push({ rule, where: name, detail: "the choice at " + getComputedStyle(label).fontSize + ", the small step " + small + "px" });
+        }
+        const words = head.querySelector(".field-group-title, .dialog-heading-title");
+        if (words) {
+            // (Rows of the title's own words only: the "i" beside them is a box of its own, its top not a row.)
+            const walker = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
+            const tops = [];
+            for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+                if (!text.textContent.trim() || text.parentElement.closest("button, .info-note-trigger, [aria-hidden=true]")) continue;
+                const range = document.createRange();
+                range.selectNodeContents(text);
+                tops.push(...[...range.getClientRects()].filter(rect => rect.width > 1).map(rect => rect.top));
+            }
+            const lineHeight = parseFloat(getComputedStyle(words).lineHeight) || parseFloat(getComputedStyle(words).fontSize) * 1.2;
+            const rows = tops.sort((a, b) => a - b).filter((top, index, all) => index === 0 || top - all[index - 1] > lineHeight / 2).length;
+            if (rows > 1) {
+                out.push({ rule, where: name, detail: "the title \"" + (words.textContent ?? "").trim().slice(0, 30) + "\" takes " + rows + " rows" });
+            }
+        }
+    }
+    return out;
+}
+
+/** THE TYPOGRAPHY TILE'S TYPEFACE NAMES AT THE DIALOG TITLE'S STEP (owner, 2026-12-11: "These texts should have larger text size", from the list; AI 9 s13). */
+export function measureTypefaceNames() {
+    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const h3 = stepSize("--font-h3");
+    const out = [];
+    for (const name of document.querySelectorAll(".section-tile .brand-specimens > [data-card]")) {
+        if (!name.getClientRects().length) continue;
+        const size = parseFloat(getComputedStyle(name).fontSize);
+        if (Math.abs(size - h3) > 0.1) {
+            out.push({ rule: "the Typography tile's typeface names are the dialog title's step", detail: (name.textContent ?? "").trim() + ": " + size + "px, the step " + h3 + "px" });
+        }
+    }
+    return out;
+}
