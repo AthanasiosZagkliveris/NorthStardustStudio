@@ -409,7 +409,9 @@
     "Strategy System / main / tile Strategic Period",
     "Strategy System / main / tile Strategic Period / card 1",
     "Strategy System / main / tile Strategic Period / card 2",
-    "Global Settings"
+    "Global Settings",
+    "Notes panel",
+    "Notes panel / a new note"
    ]
   },
   {
@@ -496,6 +498,20 @@
    "scenes": [
     "Identity System / main / tile Registrations & Expenses / card 1",
     "Identity System / main / tile Registrations & Expenses / card 2"
+   ]
+  },
+  {
+   "tag": "button",
+   "cls": "text-link.notepad-text-button",
+   "text": "Link a field",
+   "colour": "rgb(62, 81, 111)",
+   "weight": "400",
+   "size": 18,
+   "underlined": false,
+   "spacing": "0.9px",
+   "where": "notes panel",
+   "scenes": [
+    "Notes panel / a new note"
    ]
   }
  ]

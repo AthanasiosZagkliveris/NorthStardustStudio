@@ -5,6 +5,7 @@
  *   PW_CHANNEL=msedge node tools/scripts/catalogue/fold-survey.mjs [--out FILE]
  */
 import { chromium } from "playwright";
+import { openNotesPanel } from "./notes-panel.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const arg = (name, fallback) => (process.argv.includes("--" + name) ? process.argv[process.argv.indexOf("--" + name) + 1] : fallback);
@@ -108,7 +109,7 @@ await attempt("settings", async () => {
 });
 await attempt("notes", async () => {
     await open("Identity System", null);
-    await page.getByRole("button", { name: /^Notes/i }).first().evaluate(n => n.click());
+    await openNotesPanel(page);
     await wait(700);
     await record("Notes panel");
     const add = page.getByRole("button", { name: /add note|new note|\+/i }).first();

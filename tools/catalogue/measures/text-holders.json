@@ -2058,6 +2058,44 @@
   },
   {
    "kind": "text area",
+   "cls": "interview-input.business-foundation-note",
+   "aria": "Mission",
+   "label": "Notes",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 503,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 18,
+   "chars": 530,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input.business-foundation-note",
+   "aria": "Vision",
+   "label": "Notes",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 503,
+   "size": 18,
+   "rowsAttr": 2,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 18,
+   "chars": 506,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Mission & Vision"
+   ]
+  },
+  {
+   "kind": "text area",
    "cls": "interview-input.business-foundation-note.legal-entity-address",
    "aria": "Address",
    "label": "Organisation Name",
@@ -2093,6 +2131,272 @@
    "scenes": [
     "Identity System / main / tile Organisation",
     "Identity System / main / tile Early Positioning"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "Philosophy",
+   "label": "",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 341,
+   "size": 18,
+   "rowsAttr": 12,
+   "minLines": 6,
+   "filled": true,
+   "filledLines": 12,
+   "chars": 321,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Philosophy & Manifesto"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "interview-input",
+   "aria": "Manifesto",
+   "label": "",
+   "placeholder": "",
+   "w": 294.5,
+   "h": 395,
+   "size": 18,
+   "rowsAttr": 12,
+   "minLines": 6,
+   "filled": true,
+   "filledLines": 14,
+   "chars": 408,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Philosophy & Manifesto"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Values 1",
+   "label": "What matters most in how you work?i 2 max",
+   "placeholder": "",
+   "w": 264,
+   "h": 43,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 1,
+   "chars": 23,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Values 2",
+   "label": "What matters most in how you work?i 2 max",
+   "placeholder": "",
+   "w": 264,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 36,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Values 3",
+   "label": "What matters most in how you work?i 2 max",
+   "placeholder": "",
+   "w": 264,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 39,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Values 4",
+   "label": "What matters most in how you work?i 2 max",
+   "placeholder": "",
+   "w": 264,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 35,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Values 5",
+   "label": "What matters most in how you work?i 2 max",
+   "placeholder": "",
+   "w": 264,
+   "h": 43,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 1,
+   "chars": 21,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 1",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 97,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 52,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 2",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 53,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 3",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 97,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 56,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 4",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 124,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 4,
+   "chars": 80,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 5",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 97,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 62,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 6",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 97,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 3,
+   "chars": 79,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
+   ]
+  },
+  {
+   "kind": "text area",
+   "cls": "numbered-list-input",
+   "aria": "Principles 7",
+   "label": "",
+   "placeholder": "",
+   "w": 264,
+   "h": 70,
+   "size": 18,
+   "rowsAttr": 1,
+   "minLines": null,
+   "filled": true,
+   "filledLines": 2,
+   "chars": 41,
+   "where": "tile dialog",
+   "scenes": [
+    "Identity System / main / tile Values & Principles"
    ]
   },
   {

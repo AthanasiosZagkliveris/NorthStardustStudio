@@ -18,6 +18,7 @@
  * Works in the browser's own copy of the example organisation; nothing in the project is touched.
  */
 import { chromium } from "playwright";
+import { openNotesPanel } from "./notes-panel.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const arg = (name, fallback) => (process.argv.includes("--" + name) ? process.argv[process.argv.indexOf("--" + name) + 1] : fallback);
@@ -416,7 +417,7 @@ function snapshot() {
 if (probe === "tools") {
     const note = async (tool, step, action) => { try { await action(); await wait(700); records.push({ tool, step, ...(await page.evaluate(snapshot)) }); } catch (error) { problems.push(tool + " / " + step + ": " + String(error).slice(0, 90)); } };
     await openPage("Business System", "Infrastructure");
-    await note("Notes", "open", () => page.getByRole("button", { name: /^Notes/ }).first().evaluate(n => n.click()));
+    await note("Notes", "open", () => openNotesPanel(page));
     await note("Notes", "press + Add note", () => page.getByRole("button", { name: /Add note/ }).first().evaluate(n => n.click()));
     await note("Notes", "type a note", async () => { const field = page.locator(".notepad-panel textarea, .notepad-panel input[type=text]").first(); await field.click(); await page.keyboard.type("Test note"); });
     await page.keyboard.press("Escape");
