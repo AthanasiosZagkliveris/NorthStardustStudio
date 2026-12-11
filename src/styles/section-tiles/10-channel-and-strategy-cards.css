@@ -672,7 +672,7 @@ table.business-relationship-table {
 
     align-items: center;
 
-    height: 44px;
+    height: var(--strategy-head-row, 44px);
 
     /* (One gap, 6px, from the last word to its "i".) */
     gap: var(--info-gap);
@@ -692,6 +692,9 @@ table.business-relationship-table {
 }
 
 .strategy-box-head:has(> .strategy-numbered-name) {
+
+    /* (The title row's height: the kind's word, its "i" and the 44px buttons. The title band covers this row and 12px over and under it: title-band.css.) */
+    --strategy-head-row: 44px;
 
     display: flex;
 
@@ -761,6 +764,16 @@ table.business-relationship-table {
 .strategy-head-kind {
 
     font-size: var(--font-item);
+
+}
+
+/* A THEME'S KIND IS ITS DIALOG'S TITLE (AI 9 s8, Title sizes: a dialog's title at the h3 step, a card box's title at the item step; s13, "A Strategy Theme's
+   head is its dialog's title band"): THEME takes the dialog title's size, as SEGMENT DESCRIPTION; a Goal's, an Objective's and a Metric's kind stay at the
+   item step (owner, 2026-12-11: "can you check the gaps and the titles size"; it stood at the item step, smaller than every other dialog's title; walk row
+   "theme-title-dialog-size"). */
+.strategy-theme-fields > .strategy-box-head.strategy-theme-head > .strategy-head-kind {
+
+    font-size: var(--font-h3);
 
 }
 
@@ -1240,7 +1253,9 @@ table.business-relationship-table {
 
     flex-wrap: wrap;
 
-    row-gap: var(--space-label);
+    /* (The name cell is the first field under the title band: the band's 12px under the title row, then the field's 12px (AI 9 s8, "A title band covers the
+       title, not a name"; it stood 6px under the row, on the band).) */
+    row-gap: calc(var(--rhythm-band-inset) + var(--space-field));
 
 }
 
@@ -1283,7 +1298,9 @@ table.business-relationship-table {
 
     flex-wrap: wrap;
 
-    row-gap: var(--space-label);
+    /* (The name cell is the first field under the title band: the band's 12px under the title row, then the field's 12px (AI 9 s8, "A title band covers the
+       title, not a name"; it stood 6px under the row, on the band).) */
+    row-gap: calc(var(--rhythm-band-inset) + var(--space-field));
 
 }
 
