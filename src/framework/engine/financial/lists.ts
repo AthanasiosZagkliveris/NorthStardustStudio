@@ -163,11 +163,16 @@ export function statusStanding(status: FundingStatus): "pending" | "confirmed" {
         : "pending";
 }
 
+/**
+ * HOW A SOURCE ARRIVES, ON THE PAYMENT PLAN'S PATTERN (owner, 2026-12-11 10:19 UTC+2: "so, you can built it, similarly to the payment plan"; Research 24 s8): the
+ * Payment Plan's own words for the same shapes. Periodic became Instalments (a held-back last payment or a second phase are rows of their own); Other left
+ * (no scheme of Research 24 s3 needs it; it counted as One-time); Deposit & Balance is two Instalments (owner, 10:11 UTC+2). A source saved as Periodic or
+ * Other is read into these (stored.ts).
+ */
 export const FUNDING_SCHEDULES = [
     { id: "one-time", label: "One-time", explanation: "A single payment." },
-    { id: "periodic", label: "Periodic", explanation: "A repeated amount at a set frequency." },
-    { id: "milestone", label: "Milestone-based", explanation: "Released as defined milestones or conditions are reached." },
-    { id: "other", label: "Other", explanation: "An arrangement that fits none of the above." }
+    { id: "instalments", label: "Instalments", explanation: "Several payments, each with its amount and month: the first and the last month are chosen, the ones between follow." },
+    { id: "milestone", label: "Milestones", explanation: "Released as milestones or conditions are reached." }
 ] as const;
 
 export type FundingScheduleKind = typeof FUNDING_SCHEDULES[number]["id"];

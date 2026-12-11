@@ -4375,15 +4375,9 @@
                     "month": "",
                     "year": ""
                   },
-                  "periodAmount": "",
-                  "frequency": "monthly",
-                  "start": {
-                    "month": "",
-                    "year": ""
-                  },
-                  "periods": "",
-                  "milestones": [],
-                  "note": ""
+                  "count": "",
+                  "instalments": [],
+                  "milestones": []
                 },
                 "purpose": "Covers the launch months until audits, builds and retainers pay the running costs: the Funding Gap of about $14,000, with a small buffer.",
                 "needIds": [
