@@ -457,6 +457,8 @@ The model should therefore show:
 
 ## 14. Funding Schedules
 
+How each kind of funding actually arrives in the six countries, and this section checked against it: Research 24.
+
 Funding may be received:
 
 - once,
