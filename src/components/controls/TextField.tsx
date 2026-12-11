@@ -1,4 +1,4 @@
-import { FocusEvent, KeyboardEvent, useCallback, useLayoutEffect, useRef } from "react";
+import { FocusEvent, KeyboardEvent, startTransition, useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { useAutoGrow } from "../../hooks/useAutoGrow.ts";
 import { useListAutoFormat } from "../../hooks/useListAutoFormat.ts";
@@ -27,13 +27,36 @@ export default function TextField({ value, onChange, className, ariaLabel, place
     elementRef?: (element: HTMLTextAreaElement | null) => void;
 }) {
     const element = useRef<HTMLTextAreaElement | null>(null);
-    const listAutoFormat = useListAutoFormat(value, onChange);
+    /* THE LETTERS SHOW AT ONCE, THE PAGE FOLLOWS (the speed round of 2026-12-11; Research 12, s4; owner: "Is there space to optimise it more, and make it faster?"):
+       the box shows what was typed straight away, and the change reaches the page -- every card, title and list that repeats the words -- as a transition
+       (React's startTransition): drawn as soon as the next key leaves time, never holding a key back. Each change is still handed on at once, in order, so
+       saving, undo and the words everywhere are as before. A value the page sends back that this box did not send (undo, a reset, another place) is shown. */
+    const [shown, setShown] = useState(value);
+    const sent = useRef<string[]>([]);
+    const [given, setGiven] = useState(value);
+    if (given !== value) {
+        setGiven(value);
+        if (!sent.current.includes(value) && shown !== value) {
+            setShown(value);
+        }
+    }
+    // (Once the page has drawn a value, what this box sent up to it is done with; a value it never sent clears the list.)
+    useLayoutEffect(() => {
+        const at = sent.current.indexOf(value);
+        sent.current = at >= 0 ? sent.current.slice(at + 1) : [];
+    }, [value]);
+    const change = useCallback((next: string) => {
+        setShown(next);
+        sent.current.push(next);
+        startTransition(() => onChange(next));
+    }, [onChange]);
+    const listAutoFormat = useListAutoFormat(shown, change);
     const setRefs = useCallback((node: HTMLTextAreaElement | null) => {
         element.current = node;
         listAutoFormat.textareaRef.current = node;
         elementRef?.(node);
     }, [listAutoFormat.textareaRef, elementRef]);
-    useAutoGrow(element, value, grow);
+    useAutoGrow(element, shown, grow);
     // The height of the most lines of the box's own text, its padding and its edge; past them it scrolls.
     useLayoutEffect(() => {
         const box = element.current;
@@ -45,7 +68,7 @@ export default function TextField({ value, onChange, className, ariaLabel, place
         const room = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
         box.style.maxHeight = (maxLines * line + room) + "px";
         box.style.overflowY = box.scrollHeight > box.clientHeight + 1 ? "auto" : "hidden";
-    }, [value, maxLines]);
+    }, [shown, maxLines]);
     return (
         <textarea
             ref={setRefs}
@@ -56,8 +79,8 @@ export default function TextField({ value, onChange, className, ariaLabel, place
             rows={rows}
             placeholder={placeholder}
             disabled={disabled}
-            value={value}
-            onChange={list ? listAutoFormat.onChange : (event) => onChange(event.target.value)}
+            value={shown}
+            onChange={list ? listAutoFormat.onChange : (event) => change(event.target.value)}
             onKeyDown={onKeyDown ?? (list ? listAutoFormat.onKeyDown : undefined)}
             onBlur={onBlur}
         />
