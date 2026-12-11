@@ -232,6 +232,7 @@ export const FAULTS = [
     { rules: ["title-band-title-only"], size: "laptop", css: ":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .strategy-theme-fields) > .strategy-box-head:not([data-top-title])::before { height: auto !important; bottom: -12px !important; }" },
     { rules: ["theme-title-dialog-size"], size: "laptop", css: ".strategy-theme-fields > .strategy-box-head.strategy-theme-head > .strategy-head-kind { font-size: var(--font-item) !important; }" },
     { rules: ["divider-card-hue"], size: "laptop", pages: ["Foundation & Engagement"], css: ".segment-chapter-groups::before { background: rgb(54, 68, 97) !important; }" },
+    { rules: ["page-title-no-period"], size: "laptop", pages: ["Financials"], css: ".interview-header-page-title::after { content: \" · Feb 2025 – Jan 2028\"; }" },
     { rules: ["typeface-names-size"], size: "laptop", pages: BRAND, css: ".brand-specimens { font-size: var(--font-body) !important; }" },
     { rules: ["back-arrow-12-before-title"], size: "laptop", pages: ["Strategy System"], css: "[data-title-back] > .back-button.dialog-title-back.dialog-title-back, [data-part~=\"dialog-title\"] > .back-button.dialog-title-back.dialog-title-back { margin-right: 12px !important; }" },
     { rules: ["paired-cells-one-width"], size: "laptop", pages: ["Infrastructure & Capability"], css: ".number-cell[data-step-shared] { width: 80px !important; }" },
