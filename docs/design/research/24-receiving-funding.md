@@ -116,8 +116,8 @@ What no document said before this one: how each kind of funding actually arrives
 
 | # | Gap | Weight | Recommendation |
 |---|---|---|---|
-| G1 | Periodic holds one amount for every period: a held-back last payment (Innovate UK, NSF, Horizon Europe), a second phase (Gründungszuschuss) or claims of different sizes cannot be typed | High | P1 |
-| G2 | Frequency has no every 6 months (ARCE, NSF Phase II) | Medium | P2 |
+| G1 | Periodic holds one amount for every period: a held-back last payment (Innovate UK, NSF, Horizon Europe), a second phase (Gründungszuschuss) or claims of different sizes cannot be typed | High | Instalments (s8) |
+| G2 | Frequency has no every 6 months (ARCE, NSF Phase II) | Medium | Instalments (s8): the months follow from the first and the last |
 | G3 | A grant that pays only a share of the costs is not shown as leaving the rest to be found | Low | No change: the Funding Need already counts every cost, so the rest shows as part of the gap |
 | G4 | Crowdfunding fees: the amount typed may be the pledged sum | Low | No change for the Beta |
 | G5 | Tax credits have no type of their own | Low | No change: Other Non-repayable Funding with a One-time schedule holds them |
@@ -125,17 +125,38 @@ What no document said before this one: how each kind of funding actually arrives
 
 ## 8. The proposal
 
-**P1. Periodic laid out as the Payment Plan's Instalments** (the owner's question; the existing part and its rules, AI 9 s11 "The payment plan" and "Payment plan cells and Milestones"):
+Asked by the owner on 2026-12-11 (09:28 UTC+2): "Make a proposal, that would reflects the reality, and fit the app's style." It reuses the Payment Plan as it is (AI 9 s11 "The payment plan", "Payment plan cells and Milestones"; Foundation 1 part D s13), so a funding source's schedule reads as a cost's payments do: the cost's plan says when the money leaves, the source's schedule when it arrives.
 
-- Under Funding Schedule, one row: the count of payments (XS, over the percents) and the Frequency dropdown (over the dates), as the Payment Plan's count and type.
-- That many numbered rows, each: order number, amount, percent, month (the month picker the funding milestones already use). The amount and percent are one figure of the source's amount (typing either sets the other).
-- By default equal shares and months spaced by the frequency from the first row's month; every amount and month can then be changed (patterns 3 and 7).
-- The Total row under the percents, in the alarm colour while it is not 100%.
-- It replaces Amount per Period, Starts and Number of Periods; a saved Periodic source is read into rows (its amount, start and count), nothing lost.
+**The Funding Schedule's options, as the Payment Plan's types:**
 
-**P2. "Every 6 months" added to Frequency.**
+| Option | Was | Fields | Covers (s4) |
+|---|---|---|---|
+| One-time | One-time | Expected (month) | 1 and 6: a loan, a round, crowdfunding, a tax credit |
+| **Instalments** | Periodic | The count beside the dropdown, then numbered rows: amount, percent, month; the Total under the percents | 2, 3, 4 and 7: stipends, quarterly claims, a held-back last payment, a second phase, half now and half in 6 months, tranches |
+| **Milestones** | Milestone-based | As built (`MilestoneRows`): each milestone's name, then its amount and month | 5: a stage reached, a report accepted |
+| Other | Other | How It Is Received, Expected | Anything else |
 
-One-time, Milestone-based and Other stay as they are; the milestones' layout is handled with the December 11 layout round. G3 to G6 need no change.
+**Instalments, row by row** (the Payment Plan's Instalments, with the source's months in place of the cost's dates):
+
+```
+Funding Schedule (i)   [ 4 ]  [ Instalments  v ]
+    1.  [ 3,000 ]  [ 25 % ]  [ Jan 2027 ]
+    2.  [ 3,000 ]  [ 25 % ]  [ Apr 2027 ]
+    3.  [ 3,000 ]  [ 25 % ]  [ Jul 2027 ]
+    4.  [ 3,000 ]  [ 25 % ]  [ Oct 2027 ]
+        Total                100 %
+```
+
+- The count (XS) stands over the percents and the dropdown over the months, as the Payment Plan's count and type.
+- The rows start as equal shares of the source's Total Amount; the amount and the percent are one figure (typing either sets the other).
+- The first and the last month are typed; the months between follow evenly, as the Payment Plan's dates do (monthly, quarterly, every 6 months or yearly all come from the first and last month, so no Frequency field is needed).
+- Any amount or month can then be changed: a smaller last payment (Innovate UK's 10%, NSF's $25,000), a lower second phase (Gründungszuschuss), a claim paid after the quarter.
+- The Total takes the alarm colour while the rows do not make 100%, as the Payment Plan's.
+- A source saved as Periodic opens as Instalments: its Number of Periods is the count, Starts the first month, the last month follows from its frequency, and its amount per period each row's amount. Nothing is lost.
+
+**The words.** "Instalments" and "Milestones" are the Payment Plan's own (one word for one thing across the app); "Periodic" and "Milestone-based" leave the list. The Funding Schedule's "i" follows: "Instalments: several payments, each with its amount and month."
+
+**What does not change.** Every other field of the card (s6); the gaps G3 to G6 (s7). The milestones' own layout is handled with the December 11 layout round. G2 (every 6 months) needs no new option: two instalments six months apart.
 
 ## 9. Sources
 
