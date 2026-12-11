@@ -432,7 +432,7 @@ The default holder: a one-line cell for text, in the body size, 44px high, 6px c
 
 | Variant | Name | Edits in the main asset | Own parts | Default look |
 |---|---|---|---|---|
-| TXT.ARE.001.001 | Free text | Grows with the words; Enter adds a line inside it. |  | height at least 44, type 18 (body 18), corners 6px, padding 10/8, border 1, found 282 |
+| TXT.ARE.001.001 | Free text | Starts at two lines (AI 9 s4, "Text boxes"), then grows with the words; Enter adds a line inside it. |  | height at least 44, type 18 (body 18), corners 6px, padding 10/8, border 1, found 282 |
 | TXT.NAM.001.002 | Name cell | At the top of a card; the order number is automatic and inside the cell; it wraps and grows. |  | height at least 44, type 18 (body 18), corners 6px, padding 38/8, border 1, found 138 |
 | TXT.WHL.001.003 | Whole number | Numbers only; the digit limit is set by the field. |  |  |
 | TXT.DEC.001.004 | Decimal | Numbers and the decimal point. |  |  |

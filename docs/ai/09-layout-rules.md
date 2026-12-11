@@ -544,7 +544,14 @@ A tablet held sideways keeps the laptop's layout and takes the tablet's text siz
   Entity's Main Activity and Address (side by side, one column each, the
   same size), **5 lines** for an image's description (Brand Inventory).
   One-line text boxes (a card's name, a founder's name, a registration's
-  name) wrap and grow instead of clipping.
+  name) wrap and grow instead of clipping. A box STARTS at its lines,
+  on every screen: its rows set them (2 by default, in the shared
+  TextField and InterviewInput), never a fixed height or a pixel floor
+  in a stylesheet, so a box with its own narrower padding is two lines
+  too (owner, 2026-12-11: "The default space of the free text inputs?";
+  a 180px floor and 8 or 12 rows stood Philosophy, Manifesto, First and
+  Lasting impression and the Strategic Compass tall and empty). Row
+  `free-text-two-lines`.
 
 ### Compact items
 

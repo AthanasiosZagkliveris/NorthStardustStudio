@@ -43,7 +43,7 @@ interface InterviewInputProps {
 export default function InterviewInput({
     value,
     onChange,
-    rows = 12,
+    rows = 2,
     placeholder = "",
     disabled = false,
     className = "interview-input",

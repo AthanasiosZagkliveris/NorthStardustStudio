@@ -3,11 +3,12 @@
 /* No resize handle, anywhere: every text box in the app grows with
    its text (InterviewInput, StrategyTextArea, NotesField and the
    rest), so dragging one is a second, worse way to size it. */
+/* (A free-text box starts at TWO LINES and grows with its words (AI 9 s4, "Text boxes"; Library 2 TXT.ARE.001.001; owner, 2026-12-11: "The default space of
+   the free text inputs?"): its rows give the floor, 2 by default (TextField, InterviewInput); a 180px floor here and 8 or 12 rows in two fields stood First
+   and Lasting impression, Philosophy, Manifesto and the Strategic Compass tall and empty. Walk row "free-text-two-lines".) */
 textarea{
 
     width:100%;
-
-    min-height:180px;
 
     resize:none;
 
@@ -55,11 +56,8 @@ textarea:focus{
    two lines, its padding and edge, and grows with its words (useAutoGrow); its desktop floor of 180px and its rows are a large screen's.) */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px){
 
-    textarea:not([rows="1"]){
-        height:calc(2 * 1.6em + 2 * 15px + 2px);
-
-    }
-
+    /* (Its rows give the two lines (2 by default), so a box with its own, narrower padding is not floored at this sheet's 15px one: a fixed
+       calc(2 * 1.6em + 32px) stood those 18px taller than two lines on the phone, 2026-12-11.) */
     textarea:not([rows="1"]){
 
         min-height:0;

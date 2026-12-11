@@ -1630,7 +1630,7 @@ export const library: Library = {
      "code": "TXT.ARE.001.001",
      "name": "Free text",
      "description": "A description text: the cell gets bigger as you type or press Enter (Description, Offerings, Market).",
-     "edits": "Grows with the words; Enter adds a line inside it.",
+     "edits": "Starts at two lines (AI 9 s4, \"Text boxes\"), then grows with the words; Enter adds a line inside it.",
      "values": {
       "VAR017": "text",
       "VAR014": "grows down"
