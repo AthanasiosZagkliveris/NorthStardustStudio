@@ -668,11 +668,8 @@
 
     }
 
-        .legal-entity-founders .legal-entity-founder-row + .legal-entity-founder-row {
-
-        border-top: 1px solid var(--band-divider);
-
-    }
+    /* (One line between two founders: each row's own line under it (11-legal-entity.css); a line over the next row as well drew the two together, a 2px line
+       (owner, 2026-12-11: "check for overlapping lines that aren't detected"; check no-doubled-lines).) */
 
     /* (12px, 1px, 12px between founders: the rows meet with no gap of their own; the first starts at the band's 12px.) */
 
