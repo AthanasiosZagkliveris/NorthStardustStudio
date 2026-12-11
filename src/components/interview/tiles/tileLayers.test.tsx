@@ -6,7 +6,7 @@ import { closeAllTiles, closeTile, floatingCardHost, infrastructureCard, openCar
 import { asBusinessCapabilityValue, createBusinessActivity, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils";
 import { stylesheet } from "../../../test/stylesheet";
 import SectionTiles, { dialogFrame, tailPlacement } from "./SectionTiles";
-import { OPEN_EVENT } from "./FloatingCards";
+import { OPEN_EVENT } from "./SectionTileTypes";
 
 afterEach(cleanup);
 

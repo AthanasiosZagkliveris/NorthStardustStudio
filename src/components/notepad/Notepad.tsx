@@ -617,7 +617,7 @@ export function WorkbookCardNotes() {
                             type="button"
                             className="notepad-card-note"
                             title={"Open " + note.name}
-                            onClick={() => places().then(module => module.openCard(navigate, organizationId, note.systemNumber, note.sectionNumber, note.cardId))}
+                            onClick={() => places().then(module => module.openCard(navigate, organizationId, note.systemNumber, note.sectionNumber, note.cardId, "relevant-information"))}
                         >
                             <span className="notepad-card-note-name">{note.name}</span>
                             <span className="notepad-card-note-page">{note.page}</span>

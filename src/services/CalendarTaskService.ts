@@ -28,6 +28,7 @@
  * `setTaskAnnotation`, keyed by each task's own `taskId`.
  */
 
+import type { LinkTarget } from "../types/linkTarget";
 import { StorageService } from "./StorageService";
 import { OrganizationService } from "./OrganizationService";
 import { NotepadService, noteTitle } from "./NotepadService";
@@ -285,6 +286,9 @@ export interface CalendarTask {
     /** On the user's own Calendar: the Organisation the date is from (none for the user's general notes). */
     organizationId?: string;
 
+    /** Where its link lands (AI 9 s10): the card and its field, a key date's field or setting, else its page. Opened by openPlace. */
+    open?: LinkTarget;
+
     /** For the date of a card: what the date is ("Starts", "Ends", "Warranty until") and the card's name. */
     label?: string;
     name?: string;
@@ -300,6 +304,23 @@ export interface CalendarTask {
      */
     howOften?: string;
 
+}
+
+/**
+ * Where a key date's link lands (AI 9 s10): the field it is typed in (the Organisation's Registration Date and Opening Date) or the Settings row it comes
+ * from (the Plan Start; the stages' windows, from the Opening Date and the durations in Settings).
+ */
+function keyDateTarget(key: string): LinkTarget {
+    switch (key.replace(/^key:/, "")) {
+        case "registered":
+            return { kind: "field", key: "1.1:organization/registration-date" };
+        case "opening":
+            return { kind: "field", key: "1.1:organization/opening-date" };
+        case "plan-start":
+            return { kind: "setting", label: "Plan Start" };
+        default:
+            return { kind: "setting", label: "Business stages" };
+    }
 }
 
 /**
@@ -375,6 +396,7 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
                         originLabel: `${systemNumber}.${processLibrarySection.number}`,
                         description: resolveProcessLogLabel(process.key, processes) || "Untitled Process",
                         color,
+                        open: { kind: "page", systemNumber, sectionNumber: processLibrarySection.number },
                         howOften: process.howOften
                     });
 
@@ -398,6 +420,7 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
                             originLabel: `${systemNumber}.${processLibrarySection.number}`,
                             description: `${sopDisplayId(sops, sopIndex)} · ${sopName}`,
                             color,
+                            open: { kind: "page", systemNumber, sectionNumber: processLibrarySection.number },
                             howOften: sop.howOften
                         });
 
@@ -423,7 +446,10 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             kind: entry.kind,
             noun: entry.noun,
             label: entry.label,
-            name: entry.name
+            name: entry.name,
+            open: entry.card
+                ? { kind: "card", systemNumber, sectionNumber: section.number, card: entry.card, ...(entry.field ? { field: entry.field } : {}) }
+                : { kind: "page", systemNumber, sectionNumber: section.number }
         });
         for (const section of sections) {
             const value = session.getResponse(section.number);
@@ -460,7 +486,8 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
                         sectionTitle: section.title,
                         originLabel: `${systemNumber}.${section.number}`,
                         description,
-                        color
+                        color,
+                        open: { kind: "page", systemNumber, sectionNumber: section.number }
                     });
 
                 }
@@ -521,7 +548,8 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
                             sectionTitle: section.title,
                             originLabel: `${systemNumber}.${section.number}`,
                             description,
-                            color
+                            color,
+                            open: { kind: "page", systemNumber, sectionNumber: section.number }
                         });
 
                     }
@@ -559,7 +587,8 @@ export function getCalendarTasks(organizationId: string): CalendarTask[] {
             kind: entry.kind,
             noun: entry.noun,
             label: entry.label,
-            name: entry.name
+            name: entry.name,
+            open: keyDateTarget(entry.key)
         }));
     } catch {
         // (An organization with nothing saved yet has no key dates.)
@@ -614,7 +643,7 @@ export function getUserCalendarTasks(): CalendarTask[] {
                     continue;
                 }
             }
-            tasks.push({ ...task, color, taskId: organization.id + ":" + task.taskId, organizationId: organization.id, originLabel: organization.name + " · " + task.originLabel, name: organization.name + " · " + (task.name ?? task.description) });
+            tasks.push({ ...task, color, taskId: organization.id + ":" + task.taskId, organizationId: organization.id, ...(task.open ? { open: { ...task.open, organizationId: organization.id } } : {}), originLabel: organization.name + " · " + task.originLabel, name: organization.name + " · " + (task.name ?? task.description) });
         }
     });
 
