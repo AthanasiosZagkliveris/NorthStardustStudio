@@ -8,7 +8,7 @@
     parent answer makes it invalid (a state of another country), the
     page's own rule for that answer applies, as before.
 
-    The chains are listed in docs/ai/06-framework-conventions-and-patterns.md
+    The chains are listed in docs/11-ai/06-framework-conventions-and-patterns.md
     ("Chained answers"). `frozen` chains are enforced where their fields
     are drawn (FrozenUntil, fieldMarks.tsx); `conditional` ones need
     nothing more, because the dependent fields are not drawn at all

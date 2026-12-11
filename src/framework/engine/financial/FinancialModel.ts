@@ -15,8 +15,8 @@
     other at load time.
 
     Specifications:
-    docs/specifications/03-business-system/06-costs-funding-and-position.md
-    docs/specifications/03-business-system/05-revenue-and-pricing.md
+    docs/03-specifications/03-business-system/06-costs-funding-and-position.md
+    docs/03-specifications/03-business-system/05-revenue-and-pricing.md
 
     Two decisions the specifications leave open, settled with the
     product owner:

@@ -9,7 +9,7 @@ import { type SegmentAnswers, asSegmentAnswers } from "../choices/SegmentQuestio
    Business System -- Foundation (Page 1)
 
    See AnswerType.BusinessFoundation, and the specification at
-   docs/specifications/03-business-system/01-foundation.md.
+   docs/03-specifications/03-business-system/01-foundation.md.
 
    One section, four subsections, and the Customer Segment owns all
    of them. Everything the page asks is asked ABOUT A SEGMENT, so

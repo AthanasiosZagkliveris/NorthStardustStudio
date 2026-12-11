@@ -1,5 +1,5 @@
 /**
- * THE APP'S SHORTCUT KEYS, said the way the device says them (docs/design/interface/08-tooltips.md, section 5): Ctrl+K on Windows, Linux and Android, ⌘K on a Mac,
+ * THE APP'S SHORTCUT KEYS, said the way the device says them (docs/06-interface/08-tooltips.md, section 5): Ctrl+K on Windows, Linux and Android, ⌘K on a Mac,
  * an iPad and an iPhone (Apple, Human Interface Guidelines, Keyboards). Every shortcut is a modifier and a key (WCAG 2.2, 2.1.4: no shortcut of a character alone), and
  * none is one the browser or the system keeps for itself.
  */

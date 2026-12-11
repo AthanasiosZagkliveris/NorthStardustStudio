@@ -19,13 +19,13 @@ const numbers = [];
 for (const f of files) {
     const lines = readFileSync(R + f, "utf8").replace(/\r\n/g, "\n").split("\n");
     const head = lines.slice(0, 8);
-    const isDesign = /^docs\/design\/[a-z]+\/\d\d-/.test(f);
-    const isReadme = /(^|\/)README\.md$/.test(f) && f !== "docs/design/README.md";
+    const isDesign = /^docs\/0[4-9]-[a-z]+\/\d\d-/.test(f);
+    const isReadme = /(^|\/)README\.md$/.test(f) && f !== "docs/design-system.md";
     // 1. the title
     if (!/^# \S/.test(lines[0])) problems.push(f + ": the first line is not a title");
     if (isDesign) {
-        const nn = +/\/(\d\d)-/.exec(f)[1];
-        numbers.push([/^docs\/design\/([a-z]+)\//.exec(f)[1], nn]);
+        const nn = +/\/(\d\d)-[^/]+$/.exec(f)[1];
+        numbers.push([/^docs\/(\d\d-[a-z]+)\//.exec(f)[1], nn]);
         const t = /^# (\d+)\. /.exec(lines[0]);
         if (!t || +t[1] !== nn) problems.push(f + ": the title must begin \"# " + nn + ". \" (the number of the file)");
     }
@@ -43,17 +43,22 @@ for (const f of files) {
 // 3. numbering: each design folder runs from 01 without a gap or a repeat (owner, 2026-11-21: "Every folder should have its own sequences")
 const byFolder = {};
 for (const [folder, nn] of numbers) (byFolder[folder] ??= []).push(nn);
-// (The other folders number their files the same way, without the number in the title: ai/, app/, guide/, marketing/, testing/, specifications/ and each System's folder in it.)
+// (The other folders number their files the same way, without the number in the title: 11-ai/, 01-app/, 02-guide/, 12-marketing/, 10-testing/, 03-specifications/ and each System's folder in it.)
 for (const f of files) {
-    const m = /^docs\/((?:ai|app|guide|marketing|specifications|testing)(?:\/[^/]+)*)\/(\d\d)-[^/]+$/.exec(f) ;
-    const sys = /^docs\/(specifications)\/(\d\d)-[^/]+\//.exec(f);
+    const m = /^docs\/((?:01-app|02-guide|03-specifications|10-testing|11-ai|12-marketing)(?:\/[^/]+)*)\/(\d\d)-[^/]+$/.exec(f);
+    const sys = /^docs\/(03-specifications)\/(\d\d)-[^/]+\//.exec(f);
     if (sys && !(byFolder[sys[1]] ?? []).includes(+sys[2])) (byFolder[sys[1]] ??= []).push(+sys[2]);
     if (m && !(byFolder[m[1]] ?? []).includes(+m[2])) (byFolder[m[1]] ??= []).push(+m[2]);
 }
 for (const [folder, list] of Object.entries(byFolder)) {
     list.sort((a, b) => a - b);
-    for (let n = 1; n <= list[list.length - 1]; n++) if (!list.includes(n)) problems.push((folder.includes("/") || !["foundation", "questions", "interface", "research", "library", "records"].includes(folder) ? "docs/" : "docs/design/") + folder + ": no document is numbered " + n);
-    for (let i = 1; i < list.length; i++) if (list[i] === list[i - 1]) problems.push((folder.includes("/") || !["foundation", "questions", "interface", "research", "library", "records"].includes(folder) ? "docs/" : "docs/design/") + folder + ": the number " + list[i] + " is used twice");
+    for (let n = 1; n <= list[list.length - 1]; n++) if (!list.includes(n)) problems.push("docs/" + folder + ": no document is numbered " + n);
+    for (let i = 1; i < list.length; i++) if (list[i] === list[i - 1]) problems.push("docs/" + folder + ": the number " + list[i] + " is used twice");
+}
+// 3b. the shelves: every folder of docs/ is numbered, 01 to N in reading order, without a gap or a repeat (owner, 2026-12-11: "restructure and rearrange them, in the best way as library")
+{
+    const shelves = readdirSync(R + "docs", { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
+    shelves.forEach((name, i) => { if (!new RegExp("^" + String(i + 1).padStart(2, "0") + "-[a-z]+$").test(name)) problems.push("docs/" + name + ": a shelf is named NN-name, numbered from 01 without a gap (expected " + String(i + 1).padStart(2, "0") + "-...)"); });
 }
 // 4. relative links resolve
 for (const f of files) {
@@ -66,7 +71,7 @@ for (const f of files) {
 // 5. every document is in the index (docs/README.md), but the two indexes themselves and the design chapters' READMEs, which are written with it
 const index = readFileSync(R + "docs/README.md", "utf8");
 for (const f of files) {
-    if (f === "docs/README.md" || f === "docs/index.md" || /^docs\/design\/[a-z]+\/README\.md$/.test(f)) continue;
+    if (f === "docs/README.md" || f === "docs/index.md" || /^docs\/0[4-9]-[a-z]+\/README\.md$/.test(f)) continue;
     if (!index.includes("](" + f.slice(5) + ")")) problems.push(f + ": not in the index (add it to tools/scripts/docs/write-index.mjs and run npm run docs:index)");
 }
 // 6. a long document written by hand opens with its contents (over 60 KB or more than 12 sections); an index, a log, a generated document and the archived logs are lists already
@@ -75,7 +80,7 @@ for (const f of files) {
     const lines = text.split("\n");
     const status = lines.slice(0, 8).find(l => l.startsWith("Status:")) ?? "";
     const kind = (/^Status: \*\*([^*]+)\*\*/.exec(status) ?? [])[1]?.toLowerCase() ?? "";
-    if (["index", "log", "generated"].includes(kind) || /generated/i.test(status) || lines.slice(0, 8).some(l => l.startsWith("Generated by")) || f.startsWith("docs/archive/log/") || f === "docs/README.md" || f === "docs/index.md") continue;
+    if (["index", "log", "generated"].includes(kind) || /generated/i.test(status) || lines.slice(0, 8).some(l => l.startsWith("Generated by")) || f.startsWith("docs/14-archive/log/") || f === "docs/README.md" || f === "docs/index.md") continue;
     let fence = false;
     const sections = lines.filter(l => { if (/^```/.test(l)) fence = !fence; return !fence && /^## /.test(l); }).length;
     if ((Buffer.byteLength(text) > 60 * 1024 || sections > 12) && !/^(## Contents|\*\*Contents\*\*)\s*$/m.test(text)) problems.push(f + ": a long document (" + Math.round(Buffer.byteLength(text) / 1024) + " KB, " + sections + " sections) with no contents list (docs/standard.md, section 2, item 6)");

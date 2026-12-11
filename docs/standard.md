@@ -4,26 +4,30 @@ Status: **rules**, written 2026-10-29. How a document in `docs/` is named, numbe
 
 ## 1. Where a document goes
 
-| Folder | Holds | Naming |
-|---|---|---|
-| `docs/` | The index (`README.md`), the alphabetical index of the subjects (`index.md`) and this standard | plain names |
-| `docs/app/` | The app: its contents, the index of its places, the glossary | `NN-name.md` |
-| `docs/guide/` | The user guide: how a founder uses the app, step by step, the overview of the app and its future features | `NN-name.md` |
-| `docs/design/foundation/` | The single description of the Foundation and its card structure (Foundation 1 and 2) | `NN-name.md` |
-| `docs/design/questions/` | How the questions work, then the questions of each tile in the order the app shows them (Questions 1 to 21) | `NN-name.md` |
-| `docs/design/interface/` | What every screen shares: the shared components, the texts, reactions, links, pop-ups, tooltips, help texts and what an "i" says, the symbols (Interface 1 to 11) | `NN-name.md` |
-| `docs/design/research/` | The sources, the research, the owner's data as given, the lists and classifications, the Beta questionnaire and the research of each later question (Research 1 to 13) | `NN-name.md` |
-| `docs/design/library/` | The library system, the assets library with the components' defaults, its generated lists and its two logs (Library 1 to 7) | `NN-name.md` |
-| `docs/design/records/` | The log, the to-do list, and the generated catalogue record and structure tables (Records 1 to 4) | `NN-name.md` |
-| `docs/testing/` | What the app's tests check, file by file, and how they run | `NN-name.md` |
-| `docs/marketing/` | Everything that presents TILES: the store text, the promotional video, later the screenshots plan and the founders' quotes | `NN-name.md` |
-| `docs/ai/` | Rules, references and playbooks for an AI assistant, the code map and the folder plan, with a README that maps them | `NN-name.md` |
-| `docs/specifications/NN-system/` | The pages of each System (`01-identity-system/` to `04-strategy-system/`). A System of several pages has a README (the Business System); a System of one page opens its page file with what the System holds and what crosses it | `NN-name.md` (NN is the page's place in the pages rail) |
-| `docs/specifications/05-inventory/`, `06-workbook/`, `07-settings/` | The Inventory, the Workbook (one section of the file for each of its sections) and the Settings (with Settings screen), one README each | `README.md` |
-| `docs/proposals/` | Plans still open and not started; one leaves for the archive when it is built or replaced | plain names |
-| `docs/archive/` | Finished or replaced documents, kept for their information; the older rows of every log are in `archive/log/` | plain names |
+The documents stand on fourteen numbered shelves, one folder each, in the order a reader needs them: what the app is and how it is used (01, 02), what each page asks and shows (03), the design (04 to 06), the research behind it (07), the library and the records (08, 09), how it is tested and built (10, 11), how it is presented (12), what is planned (13) and what is kept (14). A shelf is named `NN-name` (checked: 01 to 14, no gap); a document on it is cited by the shelf's name without its number ("Questions 2", "AI 9").
 
-**Numbering** (checked): each design folder has its own sequence, 1 to N with no gap or repeat, in the order the app shows things (the questions run Identity, Brand, Business, Strategy, each in the order of its pages and tiles). The number is in the file name (two digits) and in the title, and a document is cited by its folder and number ("Questions 2", "Interface 1"). A new document goes where it belongs in its folder's order, and the documents after it move up one, with every citation updated in the same change (`docs:check` finds a citation left behind by its broken link or anchor). A document that leaves the numbered set (to `proposals/` or the archive) takes a plain name and the folder closes the gap. Until 2026-11-21 the documents had one sequence for all the folders; the index lists the old numbers. The other folders number their files the same way, by the app's order or a logical one, without the number in the title: `specifications/` (the Systems in the app's order, then the Inventory, the Workbook and the Settings, and each System's pages in the app's order), `ai/` (the rules, then how to work, then the references), `app/`, `guide/` and `testing/` (checked; owner, 2026-11-21: "Number all of them"). A README keeps its name; `proposals/` go by their letter and `archive/` by date. (Owner, 2026-11-21: "Could the files be numbered and named according to the app sequence or a logical order?" and "Every folder should have its own sequences"; this replaces "Keep the numbers" of the same day.)
+| Shelf | Cited as | Holds | Naming |
+|---|---|---|---|
+| `docs/` | | The contents (`README.md`), the alphabetical index of the subjects (`index.md`), this standard and the map of the design system (`design-system.md`) | plain names |
+| `docs/01-app/` | App | The app: its contents, the index of its places, the glossary | `NN-name.md` |
+| `docs/02-guide/` | Guide | The user guide: how a founder uses the app, step by step, the overview of the app and its future features | `NN-name.md` |
+| `docs/03-specifications/NN-system/` | the page's file | The pages of each System (`01-identity-system/` to `04-strategy-system/`). A System of several pages has a README (the Business System); a System of one page opens its page file with what the System holds and what crosses it | `NN-name.md` (NN is the page's place in the pages rail) |
+| `docs/03-specifications/05-inventory/`, `06-workbook/`, `07-settings/` | the README | The Inventory, the Workbook (one section of the file for each of its sections) and the Settings (with Settings screen), one README each | `README.md` |
+| `docs/04-foundation/` | Foundation | The single description of the Foundation and its card structure | `NN-name.md` |
+| `docs/05-questions/` | Questions | How the questions work, then the questions of each tile in the order the app shows them | `NN-name.md` |
+| `docs/06-interface/` | Interface | What every screen shares: the shared components, the texts, reactions, links, pop-ups, tooltips, help texts and what an "i" says, the symbols, the first visit and the colours | `NN-name.md` |
+| `docs/07-research/` | Research | The sources, the research, the owner's data as given, the lists and classifications, the Beta questionnaire and the research behind each later decision | `NN-name.md` |
+| `docs/08-library/` | Library | The library system, the assets library with the components' defaults, its generated lists and its two logs | `NN-name.md` |
+| `docs/09-records/` | Records | The log, the to-do list, and the generated catalogue record and structure tables | `NN-name.md` |
+| `docs/10-testing/` | Testing | What the app's tests check, file by file, and which layout rule has a check | `NN-name.md` |
+| `docs/11-ai/` | AI | Rules, references and playbooks for an AI assistant, the layout rulebook, the code map and the folder plan, with a README that maps them | `NN-name.md` |
+| `docs/12-marketing/` | Marketing | Everything that presents TILES: the marketing plan, the store text, the promotional video, the pricing strategy | `NN-name.md` |
+| `docs/13-proposals/` | by name | Plans still open; one leaves for the archive when it is built or replaced | plain names |
+| `docs/14-archive/` | by name | Finished or replaced documents, kept for their information; the older rows of every log are in `14-archive/log/` | plain names |
+
+The numbers of the documents on each shelf are in the index (`README.md`), never repeated here. Until 2026-12-11 the shelves were unnumbered: `app/`, `guide/`, `specifications/`, `design/foundation/`, `design/questions/`, `design/interface/`, `design/research/`, `design/library/`, `design/records/`, `testing/`, `ai/`, `marketing/`, `proposals/` and `archive/`, and the design-system map was `design/README.md`; older log rows, commits and pull requests use those paths.
+
+**Numbering** (checked): each shelf has its own sequence, 1 to N with no gap or repeat, in the order the app shows things (the questions run Identity, Brand, Business, Strategy, each in the order of its pages and tiles). The number is in the file name (two digits) and in the title, and a document is cited by its folder and number ("Questions 2", "Interface 1"). A new document goes where it belongs in its folder's order, and the documents after it move up one, with every citation updated in the same change (`docs:check` finds a citation left behind by its broken link or anchor). A document that leaves the numbered set (to `13-proposals/` or the archive) takes a plain name and the folder closes the gap. Until 2026-11-21 the documents had one sequence for all the folders; the index lists the old numbers. The other folders number their files the same way, by the app's order or a logical one, without the number in the title: `03-specifications/` (the Systems in the app's order, then the Inventory, the Workbook and the Settings, and each System's pages in the app's order), `11-ai/` (the rules, then how to work, then the references), `01-app/`, `02-guide/` and `10-testing/` (checked; owner, 2026-11-21: "Number all of them"). A README keeps its name; `13-proposals/` go by their letter and `14-archive/` by date. (Owner, 2026-11-21: "Could the files be numbered and named according to the app sequence or a logical order?" and "Every folder should have its own sequences"; this replaces "Keep the numbers" of the same day.)
 
 **Question codes** (checked): codes are permanent ids, not positions. Never renumber; reorder freely; the register (Questions 6) shows the order. A new question takes the next free code; a retired code stays listed as retired with what replaced it. The codes are kept in `tools/scripts/docs/questions-register.mjs`, which writes Questions 6; `npm run docs:check` fails when Questions 6 is stale or when a questionnaire document (the list `CITED_DOCS` in the same script: Questions 1 to 21 without Questions 6, Interface 10 and Research 3 to 8) cites an Offering, Competitor, Purpose & Beliefs, Ambassador or Strategy code (O1, K1, PB1, BA1, SW1, SC1), or, in the documents written before Purpose & Beliefs (marked in that list), a Profile code (A1 to E3), that the register does not know; a proposed code waiting to be built is listed in the script's `CITATION_ALLOW`.
 
@@ -61,7 +65,7 @@ Each kind answers one need of the reader: to do a task, to look something up, or
 
 ## 3. How a document is written
 
-- **Present tense.** A document says what is true now. **A change is written in the log** (`design/records/01-log.md`) and nowhere else: no "since", "was changed on" or round-by-round history in a describing document.
+- **Present tense.** A document says what is true now. **A change is written in the log** (`09-records/01-log.md`) and nowhere else: no "since", "was changed on" or round-by-round history in a describing document.
 - **One owner for each fact.** A fact is written once, in the document that owns it, and the others point to it ("see Interface 1, section 3"). The owner of a topic is named in `index.md`.
 - **Sections** of a long document are numbered `## 1.`, `### 1.1`; the numbers do not change once other documents cite them (a section that moves to a new document keeps its numbers, as 5.x did in Research 3).
 - **Where the code and a document disagree, the latest dated decision wins** (owner, 2026-11-19: "the doc is the rule"; 2026-11-21: "Check how the app works at the moment and which update was the last one"). A written rule newer than the code's last change to that part makes the app the one to fix; a code change made on a later owner decision makes the document the one to fix, in the same commit, with a row in the log. Names of files, classes, properties and functions in backticks always follow the code and must exist (the document-reference test checks the documents it lists).
@@ -71,9 +75,9 @@ Each kind answers one need of the reader: to do a task, to look something up, or
 - **Decisions** the owner has not made are marked **[D]**; a rule of the first version is marked in place and the rest is a future feature (Questions 4).
 - **Generated documents** are never edited by hand; the generator and its source are named in the document.
 
-## 4. Each chapter has a README
+## 4. Each design shelf has a README
 
-`docs/design/<chapter>/README.md` is written by `npm run docs:index`: the scope of the chapter, and one row for each document (kind, what it holds, last change). The descriptions are in `tools/scripts/docs/write-index.mjs`, the one place where they are kept; `docs/README.md` and `docs/index.md` are written from the same data.
+`docs/<shelf>/README.md` on the design shelves (04 to 09) is written by `npm run docs:index`: the scope of the chapter, and one row for each document (kind, what it holds, last change). The descriptions are in `tools/scripts/docs/write-index.mjs`, the one place where they are kept; `docs/README.md` and `docs/index.md` are written from the same data.
 
 ## 5. Adding a document
 

@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { tokenColours, namesOf } from "./name.mjs";
 
-const GUIDE = new URL("../../../docs/design/interface/13-colours.md", import.meta.url);
+const GUIDE = new URL("../../../docs/06-interface/13-colours.md", import.meta.url);
 const CONTENT = /brand-mosaic|picture-box|brand-colour|colour-picker|brand-swatch/;
 const place = where => where.split(" › ").slice(0, 3).filter((part, at, all) => at === 0 || part !== all[at - 1]).join(" › ");
 const list = set => { const all = [...set]; return all.slice(0, 3).join("; ") + (all.length > 3 ? "; and " + (all.length - 3) + " more" : ""); };
@@ -86,5 +86,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const a = raw.indexOf(start), b = raw.indexOf(end);
     if (a < 0 || b < a) { console.error("The guide has no census markers."); process.exit(1); }
     writeFileSync(GUIDE, raw.slice(0, a + start.length) + "\n" + censusBlock(result) + "\n" + raw.slice(b));
-    console.log("wrote the census into docs/design/interface/13-colours.md");
+    console.log("wrote the census into docs/06-interface/13-colours.md");
 }

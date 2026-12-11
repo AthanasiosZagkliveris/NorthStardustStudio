@@ -2,7 +2,7 @@
  * THE HANDBOOK'S OWN TEXT (owner, 2026-11-22 18:58 and 19:31 UTC+2: "I want a 'workbook' (possibly different name) for the app, that would exist at the landing
  * page ... the App Guide, Specs & Limitations, and Future Features"; "Handbook sounds good"; "the extra tabs text are necessary for the app user, not the
  * founders!"): what the person using the app needs to know about the app itself -- how to use it, what it covers and where it stops, and what is planned.
- * Written to the app's user, in plain UK English. The team's own documents behind it: docs/guide/01-user-guide.md (the guide), Questions 4 (the specs and
+ * Written to the app's user, in plain UK English. The team's own documents behind it: docs/02-guide/01-user-guide.md (the guide), Questions 4 (the specs and
  * limitations) and the Overview, part 5 (the future features); a change there that the user would notice is made here too.
  */
 

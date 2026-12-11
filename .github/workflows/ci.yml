@@ -2,7 +2,7 @@
 # that need no browser (the same as npm run verify). A branch is checked once, by its pull request (until 2026-11-21 every
 # push to any branch ran too, so each pull request ran the same job twice). Pull requests and runs started by hand: the
 # layout check too, in its own job.
-# See docs/ai/03-toolchain-and-verification-playbook.md, "Continuous integration".
+# See docs/11-ai/03-toolchain-and-verification-playbook.md, "Continuous integration".
 name: CI
 
 # "on" is quoted so strict YAML 1.1 readers do not read it as true.

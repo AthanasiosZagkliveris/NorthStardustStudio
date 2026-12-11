@@ -357,7 +357,7 @@ button.option-picker-trigger:is(:focus, :focus-visible, :active):not(:disabled, 
 
 }
 
-/* THE DROP-DOWN IN AN INFRASTRUCTURE & CAPABILITY CARD takes the cells' edge there (capability-edges.css, docs/ai/09-layout-rules.md 5a "The edge of a box"): the edge painted in the cells' light and shade (--cell-edge) under its inset, the glow under the pointer, and no light or shade where it cannot be changed. (Its focus is the one ring above.) */
+/* THE DROP-DOWN IN AN INFRASTRUCTURE & CAPABILITY CARD takes the cells' edge there (capability-edges.css, docs/11-ai/09-layout-rules.md 5a "The edge of a box"): the edge painted in the cells' light and shade (--cell-edge) under its inset, the glow under the pointer, and no light or shade where it cannot be changed. (Its focus is the one ring above.) */
 .section-tile-overlay.business-capability .option-picker-trigger:not(:focus):not(.delivery-card *) {
 
     border-color: var(--cell-edge);

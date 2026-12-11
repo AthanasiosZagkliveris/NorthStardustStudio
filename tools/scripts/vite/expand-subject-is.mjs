@@ -1,5 +1,5 @@
 /**
- * A RULE THE BROWSER FILES BY ITS CLASS (the stylesheet speed-up, 2026-11-28; docs/design/research/12-app-speed.md, section 4). Chrome sorts the rules into
+ * A RULE THE BROWSER FILES BY ITS CLASS (the stylesheet speed-up, 2026-11-28; docs/07-research/12-app-speed.md, section 4). Chrome sorts the rules into
  * buckets by the id, class, attribute or tag of each selector's last compound -- the part that names the element styled -- and tries a rule only on the elements
  * of its bucket. A last compound that is a bare `:is(.a, .b)` belongs to no bucket, so Chrome tries the rule on every element of the page at every restyle
  * (Chrome's selector statistics, 2026-11-28: such rules took four fifths of the selector time).

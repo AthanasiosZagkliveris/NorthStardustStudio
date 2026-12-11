@@ -18,7 +18,7 @@
  * 154 after (Lumen & Loom, a phone slowed four times).
  *
  * The numbers move a little from run to run (the machine's other work): compare two runs on the same machine, before and after a change. Measured on
- * 2026-11-28 (docs/design/records/01-log.md): before the speed round a key took 232 to 1,608ms (the middle) and a dialog opened in 82 to 85 renders; after,
+ * 2026-11-28 (docs/09-records/01-log.md): before the speed round a key took 232 to 1,608ms (the middle) and a dialog opened in 82 to 85 renders; after,
  * 40 to 72ms and 7 to 10 renders.
  */
 import { readFileSync } from "node:fs";

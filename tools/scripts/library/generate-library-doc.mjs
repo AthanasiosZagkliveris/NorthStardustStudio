@@ -1,5 +1,5 @@
 /**
- * Writes the assets library as a document (docs/design/library/02-assets-library.md) from src/library/data.
+ * Writes the assets library as a document (docs/08-library/02-assets-library.md) from src/library/data.
  *
  *   node tools/scripts/library/generate-library-doc.mjs [--check]
  *
@@ -11,7 +11,7 @@ import { placements } from "../../../src/library/data/placements.ts";
 import { KINDS } from "../../../src/library/model/types.ts";
 import { defaultsSection } from "./defaults-doc.mjs";
 
-const file = "docs/design/library/02-assets-library.md";
+const file = "docs/08-library/02-assets-library.md";
 const cell = value => String(value ?? "").replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 const out = [];
 const say = (...lines) => out.push(...lines);

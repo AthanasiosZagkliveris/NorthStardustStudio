@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const doc = (name: string) => readFileSync("docs/design/interface/" + name, "utf8");
+const doc = (name: string) => readFileSync("docs/06-interface/" + name, "utf8");
 /** What a generator writes (its DOC), read without running its write: the generators are plain scripts, untyped. */
 const generated = async (script: string): Promise<string> => ((await import(/* @vite-ignore */ "../../tools/scripts/catalogue/" + script)) as { DOC: string }).DOC;
 

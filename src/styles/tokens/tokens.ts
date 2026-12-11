@@ -270,7 +270,7 @@ export const modeSources: Record<Mode, ModeSource> = {
         ],
         rootGroups: [
             {
-                note: "TITLES AND CAPTIONS THAT TIRE THE EYE LEAST (app-wide): the ink of a title (the page title, a column title, a section heading, a tile or box title,\na dialog title) and of a floating card's caption. Not the extremes of the theme (#111827 on white was 17.7:1, #e6e8eb on the dark page 13.8:1, the\ncaption's white on the dark scrim 20:1): a step softer, each about 10:1 to 12:1 on its ground (not over 13:1), never under 4.5:1. Body text keeps\nits own ink (--text-default). docs/ai/09-layout-rules.md, \"Titles and captions\".",
+                note: "TITLES AND CAPTIONS THAT TIRE THE EYE LEAST (app-wide): the ink of a title (the page title, a column title, a section heading, a tile or box title,\na dialog title) and of a floating card's caption. Not the extremes of the theme (#111827 on white was 17.7:1, #e6e8eb on the dark page 13.8:1, the\ncaption's white on the dark scrim 20:1): a step softer, each about 10:1 to 12:1 on its ground (not over 13:1), never under 4.5:1. Body text keeps\nits own ink (--text-default). docs/11-ai/09-layout-rules.md, \"Titles and captions\".",
                 tokens: [
                     ["title-ink", "#303339"],
                 ]
@@ -1052,7 +1052,7 @@ export interface Boundary {
 }
 
 export const viewportBreakpoints: readonly Boundary[] = [
-    // (THE TIERS (owner, 2026-11-23 23:21 UTC+2, the responsive layout approved: docs/archive/proposals/responsive-layout-2026-11-23.md, sections 4.1 and 4.5): chapters
+    // (THE TIERS (owner, 2026-11-23 23:21 UTC+2, the responsive layout approved: docs/14-archive/proposals/responsive-layout-2026-11-23.md, sections 4.1 and 4.5): chapters
     // stand side by side, with no scroll, in a landscape window 900px wide or more and 640px tall or more; any other window stacks them.)
     // (A phone turned to landscape: under 480px tall, the bands shrink; the responsive layout, section 4.5.)
     { axis: "height", wideFrom: 480, queries: { "max-height: 479px": 3, "min-height: 480px": 1 } },

@@ -21,7 +21,7 @@ export const DEMAND_COUNT_LIMITS: Record<string, NumberLimit> = {
  * The questions this page asks, and the help behind its "i"s.
  *
  * The specifications for this page
- * (docs/specifications/03-business-system/02-channels.md
+ * (docs/03-specifications/03-business-system/02-channels.md
  * and 03-customer-relationships.md) dictate the
  * wording of the HELP: the five relationship type explanations, the
  * three goal meanings, the Purpose and Approach questions, the

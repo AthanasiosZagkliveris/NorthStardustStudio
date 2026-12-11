@@ -2,7 +2,7 @@
  * THE QUESTIONS REGISTER (Questions 6): every question of the Foundation's cards, card by card in page order and box by box in the card's order, with its position,
  * its permanent code, the key it is saved under, its words, its control, its limit, when it is asked, its starting value, its options and its "i".
  *
- *   node tools/scripts/docs/questions-register.mjs           write docs/design/questions/06-questions-register.md (npm run docs:index runs it)
+ *   node tools/scripts/docs/questions-register.mjs           write docs/05-questions/06-questions-register.md (npm run docs:index runs it)
  *   node tools/scripts/docs/questions-register.mjs --check   write nothing; fail when Questions 6 differs from the code, or when a questionnaire
  *                                                             document (the list CITED_DOCS) cites a question code the register does not know
  *
@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const R = fileURLToPath(new URL("../../../", import.meta.url));
-const OUT = "docs/design/questions/06-questions-register.md";
+const OUT = "docs/05-questions/06-questions-register.md";
 const SCRIPT = "tools/scripts/docs/questions-register.mjs";
 const SOURCES = [
     "src/framework/engine/choices/SegmentQuestions.ts",
@@ -548,7 +548,7 @@ function render(cards, commit) {
         "",
         REFLECTS + "`" + commit + "` (the last commit that changed the files the questions are read from; `npm run docs:check` does not compare this line).",
         "",
-        "Related: Questions 7 (the Organisation), Questions 8 (Positioning), Questions 12 (the Segment), Questions 13 (the Profile), Questions 14 (the Competitor), Questions 15 (the Value Proposition), Questions 16 (the Offering), Questions 1, section 11 (the form of a tile document), [the standard of the documents](../../standard.md).",
+        "Related: Questions 7 (the Organisation), Questions 8 (Positioning), Questions 12 (the Segment), Questions 13 (the Profile), Questions 14 (the Competitor), Questions 15 (the Value Proposition), Questions 16 (the Offering), Questions 1, section 11 (the form of a tile document), [the standard of the documents](../standard.md).",
         "",
         "> **Codes are permanent ids, not positions (owner, 2026-11-08).** Never renumber; reorder freely; the register shows the order. A new question takes the next free code; a retired code stays listed as retired with what replaced it.",
         "",
@@ -662,7 +662,7 @@ const CITED_DOCS = [
 function citations(known) {
     const found = [];
     for (const [file, profileCodes] of CITED_DOCS) {
-        const dir = R + "docs/design/" + file.split("/")[0] + "/", name = file.split("/")[1], doc = file;
+        const dir = R + "docs/" + { questions: "05-questions", research: "07-research", interface: "06-interface" }[file.split("/")[0]] + "/", name = file.split("/")[1], doc = file;
         const shape = profileCodes ? /\b(?:O\d{1,2}|K\d{1,2}|PB\d{1,2}|BA\d{1,2}|SW\d{1,2}|SC\d{1,2}|[A-E]\d{1,2}[a-d]?)\b/g : /\b(?:O\d{1,2}|K\d{1,2}|PB\d{1,2}|BA\d{1,2}|SW\d{1,2}|SC\d{1,2})\b/g;
         readFileSync(dir + name, "utf8").replace(/\r\n/g, "\n").split("\n").forEach((line, at) => {
             if (/retired/i.test(line)) return;
@@ -697,7 +697,7 @@ async function main() {
         console.log("The questions register (Questions 6) matches the code, and the questionnaire documents cite only codes it knows.");
         return;
     }
-    // (Written with CRLF, as its neighbours in docs/design/questions are.)
+    // (Written with CRLF, as its neighbours in docs/05-questions are.)
     writeFileSync(R + OUT, text.replace(/\n/g, "\r\n"));
     console.log(OUT + " written (" + knownCodes(cards).size + " codes).");
 }

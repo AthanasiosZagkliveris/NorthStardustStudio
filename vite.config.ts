@@ -7,7 +7,7 @@ import expandSubjectIs from "./tools/scripts/vite/expand-subject-is.mjs";
 // @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
 
-// THE INSTALLABLE WEB APP (docs/proposals/apps-on-every-system.md, G3; Research 9, 3.1): the web manifest Chrome's install needs, and a
+// THE INSTALLABLE WEB APP (docs/13-proposals/apps-on-every-system.md, G3; Research 9, 3.1): the web manifest Chrome's install needs, and a
 // service worker that keeps the built files for use offline and waits for the founder's Reload before a new version takes over
 // (registered in main.tsx, announced on the Organisations screen). Off inside the Tauri build, which ships its files itself
 // (the Tauri CLI sets TAURI_ENV_PLATFORM), and in `npm run dev`, which keeps hot reload.

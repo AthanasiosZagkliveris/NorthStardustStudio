@@ -187,7 +187,7 @@ jobs:
 
       - name: The documents match the app
         id: docs
-        run: git diff --stat --exit-code docs/design/interface
+        run: git diff --stat --exit-code docs/06-interface
 
       - name: Open an issue with the documents that changed
         if: failure() && steps.docs.outcome == 'failure'
@@ -198,8 +198,8 @@ jobs:
             echo "Tonight's walk of the running app writes these Interface documents differently from main: the app changed without its document (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Run the walk and the document's generator, check the change is meant, and commit both."
             echo
             echo '```'
-            git diff --stat docs/design/interface
-            git diff docs/design/interface | head -n 80
+            git diff --stat docs/06-interface
+            git diff docs/06-interface | head -n 80
             echo '```'
           } > body.md
           gh issue create --title "Nightly: Interface documents out of step with the app on $(date -u +%Y-%m-%d)" --body-file body.md
