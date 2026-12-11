@@ -4283,10 +4283,14 @@ export function measurePaymentPlanColumns() {
             row = row.nextElementSibling;
         }
         if (!row) {
+            // (A funding source's schedule: its rows stand in the card's wide cell after the field, as the Payment Plan's after its tick (Research 24 s8).)
+            row = [...(type.closest(".financial-funding-card") ?? document.createElement("div")).querySelectorAll(".business-capability-plan-row:not(.business-capability-plan-stage):not(.business-capability-plan-total-row)")].find(shown) ?? null;
+        }
+        if (!row) {
             continue;
         }
         const percent = row.querySelector(".business-capability-plan-percent-cell > .interview-input");
-        const date = row.querySelector(".date-cell");
+        const date = row.querySelector(".date-cell, .month-picker");
         const picker = [...type.children].find(child => child.matches(".option-picker"));
         const count = [...type.children].find(child => child.matches(".business-capability-plan-count"));
         if (!percent || !date || !picker) {
