@@ -5078,3 +5078,20 @@ export function measureFreeTextHeight() {
     }
     return out;
 }
+
+export function measureApproachWordsWhole() {
+    // (A Relationship's Approach box is at least its longest word wide, so no word breaks inside itself: owner, 2026-12-11, "participant s".)
+    const rule = "a Relationship's Approach box holds its longest word whole";
+    const out = [];
+    const pen = document.createElement("canvas").getContext("2d");
+    for (const box of document.querySelectorAll(".business-relationship-stage-row > textarea")) {
+        if (!box.getClientRects().length) continue;
+        const style = getComputedStyle(box);
+        pen.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+        const room = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const words = (box.value || "").split(/[\s\-–—/]+/).filter(Boolean);
+        const longest = words.reduce((best, word) => { const w = pen.measureText(word).width; return w > best.w ? { word, w } : best; }, { word: "", w: 0 });
+        if (longest.w > room + 0.5) out.push({ rule, detail: (box.getAttribute("aria-label") ?? "Approach").slice(0, 60) + ": \"" + longest.word + "\" " + Math.round(longest.w) + "px in " + Math.round(room) + "px" });
+    }
+    return out;
+}

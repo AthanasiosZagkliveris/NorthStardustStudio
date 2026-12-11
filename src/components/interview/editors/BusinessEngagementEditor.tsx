@@ -212,7 +212,7 @@ export default function BusinessEngagementEditor(props: BusinessEngagementEditor
                     items: (BUSINESS_JOURNEY_STAGES.map(stage => pair(stage.label, String(answers.channels.filter(channel => channel.stages.includes(stage.id)).length)))),
                     // (Each item a link to what it names, as the other Master Tiles' items: a stage opens its tile in the dialog; owner, 2026-11-14 11:15.)
                     links: BUSINESS_JOURNEY_STAGES.map(stage => ({ box: channelTileId(segment.id, "stage-" + stage.id) })),
-                    content: () => dialog("Channels & Journey", [...SECTIONS.channels.instructions, "Faded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.", "Place the tiles by Channels, or by Journey Stages to see the subchannels used at each stage."], channelTiles(segment), (
+                    content: () => dialog("Channels & Journey", [...SECTIONS.channels.instructions, "Faded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.", "Place the tiles by Channels, or by Journey to see the subchannels used at each stage."], channelTiles(segment), (
                         // (The isolation note while one stands; the choice of how the tiles are placed stands on the title band.)
                         isolated && isolated.segmentId === segment.id ? <IsolationNote kind={isolated.kind === "action" ? "shared" : "linked"} names={isolationNames()} onClear={clearIsolation} /> : null
                     ), channelViewChoice(segment))
