@@ -4157,6 +4157,26 @@
             return [{ rule: "a floating card opens", where, detail: "none" }];
         }
         const box = (element) => element.getBoundingClientRect();
+        // THE CHAPTER A DIALOG COVERS, CHAPTERS ONE UNDER THE OTHER (layout rules section 8, "Placed on the first row"; the app's acrossFrom): the first chapter that
+        // still shows a row (120px) under the dialog's top as it shows, else the one it overlaps most. Read as the app reads it: a tall dialog covers both
+        // chapters, and the one it covers most was the wrong one (nightly layout check, 2026-12-11: a Segment's Profile card read against the second chapter;
+        // Infrastructure's Inventory and Completed cards, the page scrolled, against Offering's Capability).
+        const dialogChapter = () => {
+            const dialog = [...document.querySelectorAll(".section-tile-overlay:not(.floating-overlay) > .section-tile-dialog")].filter(visible).pop();
+            const chapters = [...document.querySelectorAll(".business-foundation-input[data-anchor]")].filter(frame => !frame.closest(".section-tile-overlay, .floating-card-host") && visible(frame));
+            if (!dialog || chapters.length < 2) return null;
+            const boxes = chapters.map(box);
+            const middle = (Math.min(...boxes.map(b => b.left)) + Math.max(...boxes.map(b => b.right))) / 2;
+            if (boxes.some(b => Math.abs(b.left + b.width / 2 - middle) > 1)) return null;
+            const d = box(dialog);
+            const shownTop = Math.max(d.top, document.querySelector(".interview-divider")?.getBoundingClientRect().bottom ?? 0);
+            const order = chapters.map((_c, at) => at).sort((one, other) => boxes[one].top - boxes[other].top);
+            const at = order.find(i => boxes[i].bottom > shownTop + 120);
+            if (at !== undefined) return chapters[at];
+            const overlap = i => Math.max(0, Math.min(boxes[i].bottom, d.bottom) - Math.max(boxes[i].top, d.top));
+            const most = order.filter(i => overlap(i) > 0).sort((one, other) => overlap(other) - overlap(one))[0];
+            return most !== undefined ? chapters[most] : null;
+        };
         // (The card is the visible box: a wrapper that only carries a hue is looked through.)
         let card = host.querySelector(".floating-card-body > *");
         for (let depth = 0; card && card.firstElementChild && getComputedStyle(card).boxShadow === "none" && depth < 4; depth++) {
@@ -4291,8 +4311,9 @@
             const across = frames.filter(frame => { const r = rect(frame); return cardBox.left < r.right && cardBox.right > r.left; });
             const dialogOpen = [...document.querySelectorAll(".section-tile-dialog")].filter(visible).pop();
             const overlap = frame => { if (!dialogOpen) return 0; const r = rect(frame), d = rect(dialogOpen); return Math.max(0, Math.min(r.bottom, d.bottom) - Math.max(r.top, d.top)); };
+            const covered = dialogChapter();
             const under = across.length > 1
-                ? (dialogOpen && across.some(frame => overlap(frame) > 0) ? across.reduce((best, frame) => overlap(frame) > overlap(best) ? frame : best) : across.find(frame => rect(frame).top <= cardBox.top && rect(frame).bottom > cardBox.top) ?? across[0])
+                ? (covered && across.includes(covered) ? covered : dialogOpen && across.some(frame => overlap(frame) > 0) ? across.reduce((best, frame) => overlap(frame) > overlap(best) ? frame : best) : across.find(frame => rect(frame).top <= cardBox.top && rect(frame).bottom > cardBox.top) ?? across[0])
                 : across[0];
             const row = under?.querySelector(".section-tile-slot");
             const first = host.querySelector(".floating-card-body");
@@ -4347,6 +4368,8 @@
                 anchor = beside[0];
             }
         }
+        // (Chapters one under the other, a dialog open: the card stands over the chapter the dialog covers, as the app places it.)
+        anchor = dialogChapter() ?? anchor;
         if (anchor) {
             const a = box(anchor);
             centreX = a.left + a.width / 2;
