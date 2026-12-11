@@ -4716,3 +4716,156 @@ export function measureTypefaceNames() {
     }
     return out;
 }
+
+/**
+ * EVERY TITLE'S BACK ARROW 12px BEFORE ITS TITLE (owner, 2026-12-11: "Did you check the back arrows in the title's card's? Did you include the Theme card
+ * too?"): from the arrow as drawn (.back-arrow, not the button round it) to the first word or name cell after it on its row, in every dialog, floated card
+ * and Strategy Theme head; AI 9 s8, "The dialog header".
+ */
+export function measureBackArrowBeforeTitle() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const rule = "a title's Back arrow stands 12px before the title";
+    const out = [];
+    for (const back of document.querySelectorAll(".dialog-title-back")) {
+        if (!shown(back) || !back.parentElement) continue;
+        const glyph = back.querySelector(".back-arrow") ?? back;
+        const arrow = glyph.getBoundingClientRect();
+        if (arrow.width < 1) continue;
+        const row = back.parentElement;
+        let first = null;
+        const consider = (left, box) => {
+            if (box.bottom < arrow.top || box.top > arrow.bottom || left < arrow.right - 0.5) return;
+            if (first === null || left < first) first = left;
+        };
+        const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            if (!text.textContent.trim() || back.contains(text) || !shown(text.parentElement)) continue;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            for (const box of range.getClientRects()) {
+                if (box.width >= 1) consider(box.left, box);
+            }
+        }
+        for (const cell of row.querySelectorAll("input:not([type=checkbox]):not([type=radio]), textarea")) {
+            if (!shown(cell) || !cell.value) continue;
+            const box = cell.getBoundingClientRect();
+            const style = getComputedStyle(cell);
+            consider(box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft), box);
+        }
+        if (first === null) continue;
+        const gap = first - arrow.right;
+        if (Math.abs(gap - 12) > 1) {
+            out.push({ rule, where: (row.textContent || "").trim().slice(0, 24) || row.className, detail: "the arrow stands " + gap.toFixed(1) + "px before the title, not 12px" });
+        }
+    }
+    return out;
+}
+
+/**
+ * CELLS PAIRED IN ONE STEP (owner, 2026-12-11: "Make the cells equal size", the Visitors card's Estimated and Visitors / Month, a founder's Salary and
+ * Frequency): the cells that name one pair (data-step-shared) in one card are one width; AI 9 s4, "Cells paired in one step".
+ */
+export function measurePairedCellsOneWidth() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const rule = "cells paired in one step are one width";
+    const out = [];
+    const groups = new Map();
+    for (const cell of document.querySelectorAll("[data-step-shared]")) {
+        if (!shown(cell)) continue;
+        const card = cell.closest(".business-foundation-card, .floating-card-body, .legal-entity-card, .column-tile-content") ?? document.body;
+        const key = cell.getAttribute("data-step-shared");
+        if (!groups.has(card)) groups.set(card, new Map());
+        const inCard = groups.get(card);
+        if (!inCard.has(key)) inCard.set(key, []);
+        inCard.get(key).push(cell);
+    }
+    for (const inCard of groups.values()) {
+        for (const [key, cells] of inCard) {
+            const widths = cells.map(cell => cell.getBoundingClientRect().width);
+            if (cells.length > 1 && Math.max(...widths) - Math.min(...widths) > 0.5) {
+                out.push({ rule, where: key, detail: "widths " + widths.map(width => width.toFixed(1)).join(" / ") });
+            }
+        }
+    }
+    return out;
+}
+
+/**
+ * A PROFILE'S AGE BAND ON ITS BOX'S ROW (owner, 2026-12-11, the Persona's "How old is she?" with its 25–39 under it: "Why 2 lines?"): the band stands beside
+ * the age box as its unit, its words on the box's middle; AI 9 s4, "Square".
+ */
+export function measureAgeBandOneRow() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const rule = "an age band stands beside its box, on its row";
+    const out = [];
+    for (const band of document.querySelectorAll(".business-profile-age-band")) {
+        const box = band.parentElement?.querySelector(":scope > .business-profile-age");
+        if (!shown(band) || !shown(box)) continue;
+        const a = band.getBoundingClientRect();
+        const b = box.getBoundingClientRect();
+        const middle = (a.top + a.bottom) / 2;
+        if (middle < b.top || middle > b.bottom || a.left < b.right) {
+            out.push({ rule, where: band.textContent.trim(), detail: "the band at " + Math.round(a.left) + "," + Math.round(a.top) + ", the box " + Math.round(b.left) + "-" + Math.round(b.right) + "," + Math.round(b.top) + "-" + Math.round(b.bottom) });
+        }
+    }
+    return out;
+}
+
+/**
+ * EVERY FLOATED CARD KEEPS ITS x COLUMN'S ROOM (owner, 2026-12-11: "Even if the Sales Forecast floated cards have not x (delet) button, they still should have
+ * the gap, that the other floated cards have"): a floated card's cells end where its x column begins, 12px + 32px + 12px from its right side, with an x or
+ * without one (a card the answers made); AI 9 s6, item 6, "on a card with no x, 56px". A table runs on to the card's padding (AI 9 s4, "A table card with no x").
+ */
+export function measureFloatedXRoom() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const rule = "a floated card's cells end where its x column begins, x or no x";
+    const out = [];
+    for (const card of document.querySelectorAll(".floating-card-body .column-tile-content > .business-foundation-card")) {
+        if (!shown(card)) continue;
+        const style = getComputedStyle(card);
+        const end = card.getBoundingClientRect().right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight) - 44;
+        for (const cell of card.querySelectorAll("input.interview-input:not([type=checkbox]):not([type=radio]), textarea.interview-input, .option-picker")) {
+            if (!shown(cell) || cell.closest("table, .info-note-panel, .option-picker-list")) continue;
+            const right = cell.getBoundingClientRect().right;
+            if (right > end + 1) {
+                out.push({ rule, where: (card.querySelector(".strategy-box-head")?.textContent ?? "").trim().slice(0, 24), detail: (cell.getAttribute("aria-label") ?? cell.className).slice(0, 40) + " ends " + Math.round(right - end) + "px into the x column" });
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+/**
+ * A STATUS PILL'S TICK AT ITS END (owner, 2026-12-11: "Place the tick at the end (not in front)", "Check the gaps in the Total Ownership cell"): the met tick
+ * stands last, 12px after the "i", 12px from the pill's inner right side, and the words start 12px from its inner left side; AI 9 s6, "A status pill".
+ */
+export function measureStatusPillTickEnd() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const rule = "a status pill's tick stands at its end, 12px after the i and 12px from the pill's side";
+    const out = [];
+    for (const pill of document.querySelectorAll(".legal-entity-total-met")) {
+        const tick = pill.querySelector(":scope > .legal-entity-total-tick");
+        const info = pill.querySelector(".info-note-button");
+        if (!shown(pill) || !shown(tick)) continue;
+        const box = pill.getBoundingClientRect();
+        const style = getComputedStyle(pill);
+        const inner = { left: box.left + parseFloat(style.borderLeftWidth), right: box.right - parseFloat(style.borderRightWidth) };
+        const t = tick.getBoundingClientRect();
+        const problems = [];
+        if (pill.lastElementChild !== tick && [...pill.children].indexOf(tick) < [...pill.children].findIndex(child => child.contains(info))) problems.push("the tick stands before the words");
+        if (info && shown(info) && Math.abs(t.left - info.getBoundingClientRect().right - 12) > 1) problems.push("the tick " + (t.left - info.getBoundingClientRect().right).toFixed(1) + "px after the i");
+        // (A pill drawn without its line (a phone's, no frames: AI 9 s6) has no side room to measure.)
+        const framed = parseFloat(style.paddingLeft) > 0 && !/rgba\([^)]*,\s*0\)|transparent/.test(style.borderLeftColor);
+        if (framed && Math.abs(inner.right - t.right - 12) > 1) problems.push("the tick " + (inner.right - t.right).toFixed(1) + "px from the pill's side");
+        const range = document.createRange();
+        const text = [...pill.childNodes].find(node => node.nodeType === 3 && node.textContent.trim());
+        if (text && framed) {
+            range.selectNodeContents(text);
+            const words = range.getBoundingClientRect();
+            if (Math.abs(words.left - inner.left - 12) > 1) problems.push("the words " + (words.left - inner.left).toFixed(1) + "px from the pill's side");
+        }
+        if (problems.length) out.push({ rule, where: (pill.textContent ?? "").trim().slice(0, 24), detail: problems.join("; ") });
+    }
+    return out;
+}

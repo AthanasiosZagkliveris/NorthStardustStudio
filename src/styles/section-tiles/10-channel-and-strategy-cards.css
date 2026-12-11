@@ -697,7 +697,11 @@ table.business-relationship-table {
 
     align-items: flex-start;
 
-    gap: var(--gap-12);
+    /* (Named, so a Back before the title (the Strategy Theme's head, data-title-back) takes it off its margin and stands 12px before the title: back-button.css;
+       owner, 2026-12-11: "Did you check the back arrows in the title's card's? Did you include the Theme card too?"; walk row "back-arrow-12-before-title".) */
+    --title-row-gap: var(--gap-12);
+
+    gap: var(--title-row-gap);
 
     padding: 0;
 

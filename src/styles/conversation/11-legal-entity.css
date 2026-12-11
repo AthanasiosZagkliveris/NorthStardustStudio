@@ -799,6 +799,10 @@
 
     flex:0 0 auto;
 
+    /* (At the pill's end, a symbol 12px after the "i" (the pill's 8px gap and 4px: AI 9 s6, "A status pill"; owner, 2026-12-11: "Check the gaps in the Total
+       Ownership cell"), the pill's 12px side room after it.) */
+    margin-left:calc(var(--gap-12) - var(--gap-8));
+
     width:18px;
     height:18px;
 

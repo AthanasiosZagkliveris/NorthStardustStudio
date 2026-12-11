@@ -256,12 +256,14 @@
    option, and Cancel / Month (%) beside it while it shows.) */
 :is(.business-demand-source > .business-demand-fields, .business-demand-buying) .business-demand-number[data-size="xs"]{ width:var(--control-xs); }
 :is(.business-demand-source > .business-demand-fields, .business-demand-buying) .business-demand-number[data-size="code"]{ width:var(--control-code); }
+:is(.business-demand-source > .business-demand-fields, .business-demand-buying) .business-demand-number[data-size="date"]{ width:var(--control-date); }
 :is(.business-demand-source > .business-demand-fields, .business-demand-buying) .business-demand-number[data-size="s"]{ width:var(--control-s); }
 
 /* ON THE SALES FORECAST CARD'S BANDS (owner, 2026-11-13 00:27: "their cells are by far too wide"): every input as wide as its content, short fields side by
    side, a field that does not fit beside the one before it on the next line (a picker always shows its whole text). */
 .floating-card-body .business-foundation-card :is(.business-segment-box, .legal-entity-field > .legal-entity-org-section) .business-demand-fields .business-demand-number[data-size="xs"]{ width:var(--control-xs); }
 .floating-card-body .business-foundation-card :is(.business-segment-box, .legal-entity-field > .legal-entity-org-section) .business-demand-fields .business-demand-number[data-size="code"]{ width:var(--control-code); }
+.floating-card-body .business-foundation-card :is(.business-segment-box, .legal-entity-field > .legal-entity-org-section) .business-demand-fields .business-demand-number[data-size="date"]{ width:var(--control-date); }
 .floating-card-body .business-foundation-card :is(.business-segment-box, .legal-entity-field > .legal-entity-org-section) .business-demand-fields .business-demand-number[data-size="s"]{ width:var(--control-s); }
 
 /* (A CARD'S FIGURES: each at the step its field's limits give (owner, 2026-12-08, Library 2 VAR019, number-cell.css); round 16's one Code width for a demand

@@ -16,7 +16,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s1 | Noise |  | Review (AI 2 s13): a principle judged on the screen, no one measure |
 | s1 | Related to the answers |  | Review (AI 2 s13): a principle about content, no one measure |
 | s3 | arrow 36 |  | probe: "a founder's fold arrow keeps the standard 36px size" |
-| s4 | Square | `square-cells`, `square-cells-page`, `square-cells-centred`, `square-cells-centred-page` |  |
+| s4 | Square | `age-band-one-row`, `square-cells`, `square-cells-page`, `square-cells-centred`, `square-cells-centred-page` |  |
 | s4 | XS |  | probe: "control width is a size step" |
 | s4 | Code |  | probe: "control width is a size step" |
 | s4 | Date |  | probe: "control width is a size step" |

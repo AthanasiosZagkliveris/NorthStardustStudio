@@ -54,8 +54,9 @@
 }
 
 /* A CARD MADE FROM EARLIER ANSWERS (owner, 2026-11-20 18:35 UTC+2: a Relationship or a Customer Source the answers made): no x, so no x column -- its cells take that
-   room, to the card's padding. */
-.floating-card-body .column-tile-content > .business-foundation-card.card-made-by-app,
+   room, to the card's padding. A FLOATED one keeps the x column's room as every floated card does (owner, 2026-12-11: "Even if the Sales Forecast floated cards
+   have not x (delet) button, they still should have the gap, that the other floated cards have"; AI 9 s6 item 6, "56px ... on a card with no x"): the floated
+   rule below (44px) holds for it; walk row "floated-x-room". */
 .business-foundation-card.card-made-by-app {
 
     --card-x-column: 0px;

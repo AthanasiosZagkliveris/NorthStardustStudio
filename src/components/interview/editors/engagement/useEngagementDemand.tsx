@@ -15,7 +15,7 @@ import TextLink from "../../fields/TextLink.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BusinessAddButton, BusinessEmpty, BusinessRemove, BusinessTickOption } from "../../cards/BusinessCardFields.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
-import { NUMBER_LIMITS, NumberLimit, limitedNumberText } from "../../fields/numberInput.ts";
+import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberStep } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
@@ -165,12 +165,18 @@ export function useEngagementDemand(earlier: Earlier) {
             value: string,
             onValue: (next: string) => void,
             limits: NumberLimit,
-            side = false
+            side = false,
+            paired = false
         ) {
+            // (A count of the Code step stands in one step with the Estimated picker above it, the Date step that holds "Enter a figure" (owner, 2026-12-11, the
+            // Visitors card: "Make the cells equal size"; AI 9 s4, "Cells paired in one step").)
+            const pairStep = paired && numberStep(limits) === "code";
             return (
                 <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? [help] : [...help], side: side, by: "business", control: <>
                     <NumberCell
                         limits={limits}
+                        cellStep={pairStep ? "date" : undefined}
+                        stepShared={pairStep ? "estimated" : undefined}
                         className="business-demand-number"
                         aria-label={ariaLabel}
                         placeholder={placeholder}
@@ -282,9 +288,10 @@ export function useEngagementDemand(earlier: Earlier) {
                     <OptionPicker
                         label={"How the sales are estimated, " + what}
                         placeholder={DEMAND_BY_FIGURE}
-                        /* As wide as its longest option, beside its label too (owner, 2026-12-09, a phone's Referrals card: "Cells too large"). */
-                        hug
-                        keepWidth
+                        /* The Date step, which holds its longest option, and the step of the counts under it (owner, 2026-12-11, the Visitors card: "Make the cells
+                           equal size"; AI 9 s4, "Cells paired in one step"); it was as wide as its longest option (owner, 2026-12-09, "Cells too large"). */
+                        cellStep="date"
+                        stepShared="estimated"
                         options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION]}
                         disabled={disabled}
                         value={source.calculate ? DEMAND_BY_CALCULATION : DEMAND_BY_FIGURE}
@@ -314,7 +321,8 @@ export function useEngagementDemand(earlier: Earlier) {
                             inputs: { ...source.inputs, [field.key]: next }
                         }),
                         field.kind === "percent" ? NUMBER_LIMITS.percent : DEMAND_COUNT_LIMITS[field.key] ?? NUMBER_LIMITS.volume,
-                        own
+                        own,
+                        true
                     ))
                     : numberField(
                         type.id === "repeat"
@@ -328,7 +336,8 @@ export function useEngagementDemand(earlier: Earlier) {
                         source.estimate,
                         (next) => changeSource(source.id, { estimate: next }),
                         NUMBER_LIMITS.volume,
-                        own
+                        own,
+                        true
                     )
             );
             // (THE TIME TO BUY, read only, on the Sales funnel and Contracts sources: from "Who decides to buy?" and how they decide; Questions 18, section 2.5.)

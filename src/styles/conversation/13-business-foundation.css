@@ -1336,7 +1336,9 @@
 
     display:grid;
 
+    /* (The age band, when there is one, a third column beside the box: its unit on the box's row (owner, 2026-12-11: "Why 2 lines?").) */
     grid-template-columns:minmax(0, 1fr) auto;
+    grid-auto-flow:column;
 
     align-items:center;
 
