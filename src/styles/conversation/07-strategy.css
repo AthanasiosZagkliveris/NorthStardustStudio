@@ -1146,6 +1146,14 @@
 
     }
 
+/* (A nested card's head on its title band: the name cell the first field under the band, 12px under it, as on every screen (AI 9 s8, "A title band covers the
+   title, not a name"; walk row "title-band-title-only").) */
+.strategy-theme-dialog .strategy-box-head:not([data-top-title]):has(> .strategy-numbered-name) {
+
+        row-gap: calc(var(--rhythm-band-inset) + var(--space-field));
+
+    }
+
 }
 
 }
