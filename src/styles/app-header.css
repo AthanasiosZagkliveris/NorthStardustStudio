@@ -50,7 +50,39 @@
 
     user-select: none;
 
-    pointer-events: none;
+    /* (A link to the Organisations (owner, 2026-12-11; Interface 1, "The header's two links"): its words keep their own ink, no underline.) */
+    color: inherit;
+    text-decoration: none;
+
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+}
+
+/* (THE ORGANISATION'S LOGO AND NAME, ONE LINK TO ITS FOUNDATION (owner, 2026-12-11; Interface 1, "The header's two links"): the pair as it stood, the mark
+   and the name 12px apart; the name still gives way ("...") in a narrow header.) */
+.app-header-home {
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    color: inherit;
+    text-decoration: none;
+
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+}
+
+/* (The header's two links take the app's one focus ring, 2px of --focus-ring-ink (global.css, WCAG 2.4.7); the right end's mark too.) */
+:is(.app-brand, .app-header-home, .app-brand-mark-end):focus-visible {
+
+    outline: 2px solid var(--focus-ring-ink);
+    outline-offset: 2px;
 
 }
 
@@ -200,7 +232,7 @@
 }
 
 /* (After the Organisation's name, which takes the push to the right: 24px from it.) */
-.app-header-organization-name + .save-status {
+.app-header-home + .save-status {
 
     margin-left: 24px;
     padding-left: 0;
@@ -433,6 +465,20 @@ body:has(.section-tile-overlay) .notepad-panel {
 
 }
 
+/* (The right end's mark is a link (BrandMark.tsx); its picture fills it.) */
+.app-brand-mark-picture {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    object-fit: contain;
+
+}
+
 .app-brand-mark-lead + .app-header-organization-name {
 
     margin-left: var(--gap-12);
@@ -514,7 +560,7 @@ body:has(.app-brand-mark-end[data-square]) {
 
     }
 
-        .app-header-organization-name + .save-status {
+        .app-header-home + .save-status {
 
         margin-left: auto;
 
@@ -563,7 +609,7 @@ body:has(.app-brand-mark-end[data-square]) {
 
     @media (min-width: 601px) and (max-height: 700px), (min-width: 601px) and (max-width: 1100px) {
 
-        .app-header-organization-name + .save-status {
+        .app-header-home + .save-status {
 
         margin-left: auto;
 
@@ -765,7 +811,8 @@ body:has(.app-brand-mark-end[data-square]) {
 
     @media (max-width: 600px) {
 
-        .app-header-organization-name {
+        .app-header-organization-name,
+        .app-header-home {
 
         display: none;
 
@@ -793,7 +840,8 @@ body:has(.app-brand-mark-end[data-square]) {
        (the saved signal, the Menu, the Workbook and the Organisation's mark: 240px); its rule goes; the Organisation's name gives the title its room.) */
     /* (The TILES word stays: the title stands centred, clear of it -- owner, 2026-11-25: "Here there is enough space for the Tiles word".) */
 
-        .app-header-organization-name {
+        .app-header-organization-name,
+        .app-header-home {
 
         display: none;
 

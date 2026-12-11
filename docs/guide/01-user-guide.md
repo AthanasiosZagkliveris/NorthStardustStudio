@@ -73,6 +73,8 @@ The Foundation's answers write the **Business Documents** -- the **Business Plan
 
 ## 4. The tools
 
+Press the **TILES** logo at the header's left, on any page, to go back to the Organisations. Press the Organisation's logo or name in the header to open its **Foundation** page.
+
 Two buttons stand in the header at the top of every page with an Organisation open: **Workbook** and **Menu**. On a wide window each shows its word; on a narrower one, its icon, with its name in the tooltip. **Menu** opens a list, each with its symbol: Search, Notes, Calendar, Focus, Settings and Appearance.
 
 ### 4.1 Workbook

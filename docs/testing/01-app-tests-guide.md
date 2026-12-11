@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,401 tests in 224 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,401 tests in 225 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -1729,7 +1729,14 @@ The largest folder: the resource, activity, partner and supplier cards of the Ca
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (4 files, 18 tests): the header's save signal, the undo toast, the keyboard in a confirmation and the reload for a part from an older release
+### src/components/shell/ (5 files, 21 tests): the header's two links, the header's save signal, the undo toast, the keyboard in a confirmation and the reload for a part from an older release
+
+#### AppHeader.test.tsx (3)
+
+- **The header's two links** (3)
+  - the TILES logo and word open the Organisations (the Landing page)
+  - the Organisation's name opens its Foundation page
+  - on the Landing page the TILES link says it is the current page, and there is no Organisation link
 
 #### SaveStatus.test.tsx (3)
 

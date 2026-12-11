@@ -12,7 +12,7 @@ import { WorkbookButton } from "../notepad/WorkbookButton";
 import FocusModeButton from "../menu/FocusModeButton";
 import SearchButton from "../menu/SearchButton";
 import ToolsMenu from "../menu/ToolsMenu";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 // (The edition's list, data/edition.ts.)
 import { editionSystems as systems } from "../../data/systems";
 import { USER_CALENDAR_ID } from "../../services/UserCalendar";
@@ -26,6 +26,9 @@ const NotepadPicker = lazy(() => import("../notepad/Notepad").then(module => ({ 
 const OrganizationCalendarPanel = lazy(() => import("../calendar/OrganizationCalendarPanel"));
 // (The Organisation's own mark, from its Brand System: BrandMark.tsx.)
 const BrandMark = lazy(() => import("./BrandMark"));
+
+/** Where the Organisation's logo and name lead: its Foundation's page (System Selection, opened on the Foundation capability). */
+const FOUNDATION_STATE = { capability: "foundation" };
 
 interface AppHeaderProps {
     /**
@@ -63,7 +66,9 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
             {/* THE TILES LOGO AND ITS NAME (owner, 2026-11-22 19:55 UTC+2: "Next to the Icon of the Tiles, add also the name TILES, in capital, semi bold with the
                 proper letter spacing that I have assigned for the bold text. use the Inter fond. the gap between the Icon and the Word should be 12 px"): the word
                 names the app, so the picture beside it says nothing more to a screen reader. */}
-            <div className="app-brand">
+            {/* (THE TILES LOGO GOES HOME (owner, 2026-12-11 15:35 UTC+2: "When the user click on the Tiles, the app should direct him to the landing page"): the logo
+                and its word are one link to the Organisations (Interface 1, "The header's two links"); its tip names where it goes (Interface 8, rule 4).) */}
+            <Link to="/" className="app-brand" title="Open Organisations" aria-current={location.pathname === "/" ? "page" : undefined}>
                 <img
                     src={logo}
                     alt=""
@@ -75,7 +80,7 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                     className="app-logo app-logo-dark"
                 />
                 <span className="app-brand-name">Tiles</span>
-            </div>
+            </Link>
 
             {/* THE BUTTONS AT THE HEADER'S RIGHT END (owner, 2026-11-22 18:58 UTC+2: "Place the headers button at the right side"): the Organisation's name stands
                 before the saved signal and the tools, against them (app-header.css). */}
@@ -85,10 +90,14 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                 <div className="app-header-centre">
                 {/* (THE ORGANISATION'S MARK IN FRONT OF ITS NAME (owner, 2026-11-27: "when the organisation's name and its logo icon, are displayed on the header, then
                     place the icon in front of the name"): shown while the name is; where the name gives way the mark keeps the header's right end, below.) */}
+                {/* (THE ORGANISATION'S LOGO AND NAME GO TO ITS FOUNDATION (owner, 2026-12-11 15:35 UTC+2: "His Logo, the app should direct him to the Foundation
+                    (organisation) page"): the mark and the name are one link to the Foundation's page (Interface 1, "The header's two links").) */}
+                <Link to="/assistant" state={FOUNDATION_STATE} className="app-header-home" title="Open Foundation">
                 {organizationId && <Suspense fallback={null}><BrandMark lead organizationId={organizationId} organizationName={organizationName} /></Suspense>}
-                <h1 className="app-header-organization-name" title={organizationName}>
+                <h1 className="app-header-organization-name">
                     {organizationName}
                 </h1>
+                </Link>
                 <SaveStatus />
                 </div>
             )}

@@ -3,6 +3,7 @@
 // given), at the header's right end, shown only where its picture is square and only on a phone in landscape (app-header.css). Loaded after the page is drawn
 // (AppHeader's lazy import): it reads the Brand System's saved answers.
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { systems } from "../../data/systems";
 import { StorageService } from "../../services/StorageService";
 import { AnswerType } from "../../framework/enums/AnswerType";
@@ -36,13 +37,12 @@ export default function BrandMark({ organizationId, organizationName, lead = fal
         return null;
     }
 
-    return (
+    const picture = (
         <img
-            className={"app-brand-mark" + (lead ? " app-brand-mark-lead" : " app-brand-mark-end")}
+            className={lead ? "app-brand-mark app-brand-mark-lead" : "app-brand-mark-picture"}
             src={src}
-            alt={organizationName}
-            title={organizationName}
-            data-square={square ? "" : undefined}
+            alt={lead ? "" : organizationName}
+            data-square={lead && square ? "" : undefined}
             onLoad={(event) => {
                 const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
                 const isSquare = width > 0 && height > 0 && Math.abs(width - height) <= 0.1 * Math.max(width, height);
@@ -50,6 +50,18 @@ export default function BrandMark({ organizationId, organizationName, lead = fal
                 setSquare(isSquare);
             }}
         />
+    );
+
+    // (In front of the name the mark stands inside the name's link (AppHeader); at the header's right end it is that link itself, to the Foundation's page
+    // (owner, 2026-12-11 15:35 UTC+2: "His Logo, the app should direct him to the Foundation (organisation) page"; Interface 1, "The header's two links").)
+    if (lead) {
+        return picture;
+    }
+
+    return (
+        <Link to="/assistant" state={{ capability: "foundation" }} className="app-brand-mark app-brand-mark-end" data-square={square ? "" : undefined} title="Open Foundation">
+            {picture}
+        </Link>
     );
 
 }
