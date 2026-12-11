@@ -4908,6 +4908,58 @@ export function measureStatusPillTickEnd() {
     return out;
 }
 
+/**
+ * A TITLE BAND COVERS THE TITLE, NOT A NAME (owner, 2026-12-11: "we should set a common rule for the cards that have titles and names, how their colour bands
+ * would be. Cover them both or only the title?"; AI 9 s8, "A title band covers the title, not a name"): a Theme's, a Goal's, an Objective's and a Metric's
+ * band ends 12px under its title row, the kind's words on the band's middle, and the name cell -- the first field -- stands 12px under the band, as a
+ * Segment's name under its dialog's title.
+ */
+export function measureTitleBandTitleOnly() {
+    const shown = node => node && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0 && getComputedStyle(node).visibility !== "hidden";
+    const rule = "a title band covers the title row, the name cell 12px under it";
+    const out = [];
+    for (const head of document.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .strategy-theme-fields) > .strategy-box-head:not([data-top-title])")) {
+        const name = head.querySelector(":scope > .strategy-numbered-name");
+        const kind = head.querySelector(":scope > .strategy-head-kind");
+        if (!shown(head) || !shown(name) || !shown(kind)) continue;
+        const band = getComputedStyle(head, "::before");
+        if (band.content === "none" || /rgba\(0, 0, 0, 0\)|transparent/.test(band.backgroundColor)) continue;
+        const box = head.getBoundingClientRect();
+        const top = box.top + parseFloat(band.top), bottom = top + parseFloat(band.height);
+        const words = (kind.textContent ?? "").trim().slice(0, 16);
+        const row = kind.getBoundingClientRect();
+        const gap = name.getBoundingClientRect().top - bottom;
+        if (gap < 11 || gap > 13) {
+            out.push({ rule, detail: words + ": the name cell " + Math.round(gap) + "px under the band (12)" });
+        }
+        if (Math.abs((row.top - top) - (bottom - row.bottom)) > 2) {
+            out.push({ rule, detail: words + ": the title row " + Math.round(row.top - top) + "px under the band's top, " + Math.round(bottom - row.bottom) + "px over its foot" });
+        }
+    }
+    return out;
+}
+
+/**
+ * A THEME'S TITLE IS ITS DIALOG'S TITLE (owner, 2026-12-11: "can you check the gaps and the titles size"; AI 9 s8, "Title sizes"; s13, "A Strategy Theme's
+ * head is its dialog's title band"): THEME at the h3 step as every dialog's title, a Goal's, an Objective's and a Metric's kind at the item step.
+ */
+export function measureThemeTitleDialogSize() {
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const h3 = stepSize("--font-h3"), item = stepSize("--font-item");
+    const rule = "a Theme's title is the dialog title's step, a nested card's kind the item step";
+    const out = [];
+    for (const kind of document.querySelectorAll(".strategy-box-head > .strategy-head-kind")) {
+        if (!kind.getClientRects().length || kind.closest("[data-top-title]")) continue;
+        const theme = !!kind.closest(".strategy-theme-head");
+        const want = theme ? h3 : item;
+        const size = parseFloat(getComputedStyle(kind).fontSize);
+        if (Math.abs(size - want) > 0.1) {
+            out.push({ rule, detail: (kind.textContent ?? "").trim().slice(0, 16) + ": " + size + "px, the step " + want + "px" });
+        }
+    }
+    return out;
+}
+
 /** EVERY PAYMENT PLAN DRAWN AS THE PAYMENT PLAN (owner, 2026-12-11, a funding source's schedule beside a cost's Payment Plan: "Why are they different?"; AI 9 s11,
  *  "The payment plan"): the plan's type (the Instalments' number and the dropdown) stands on its label's row, as a cost's Payment Plan does (an upright
  *  phone, where the plan's own phone rule stacks it, aside); and every figure cell of the plan (the number, each percent) is the square of the sizes -- 2px

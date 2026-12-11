@@ -163,7 +163,12 @@
     content:"";
 
     position:absolute;
-    inset:-12px;
+    /* (The band covers the TITLE ROW only -- the kind's word, its "i" and the buttons --, 12px over and under it; the name cell is the first field under the
+       band, 12px under it, as a Segment's name under its dialog's title (owner, 2026-12-11: "we should set a common rule for the cards that have titles and
+       names, how their colour bands would be. Cover them both or only the title?"; AI 9 s8, "A title band covers the title, not a name"; walk row
+       "title-band-title-only"). It ran on behind the name cell.) */
+    inset:calc(-1 * var(--rhythm-band-inset)) calc(-1 * var(--rhythm-band-inset)) auto;
+    height:calc(var(--strategy-head-row, 100%) + 2 * var(--rhythm-band-inset));
     z-index:-1;
 
     border-radius:var(--title-band-corner, 0) var(--title-band-corner, 0) 0 0;
