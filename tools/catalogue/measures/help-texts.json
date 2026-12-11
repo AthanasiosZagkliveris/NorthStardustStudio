@@ -1,6 +1,36 @@
 {
  "rows": [
   {
+   "label": "What Brand System does",
+   "place": "page",
+   "text": "How do we look, sound and feel to others?\n\nBrand makes your identity visible, so everyone who works with you presents the business the same way.\n\nIts pages:\n\nAmbassador imagines your brand as a person: how it looks, comes across and speaks, and what people feel and remember, each text starting from your Values.\nStyle sets your colours, typefaces and text sizes, your icon and logo, and your brand images.",
+   "lines": 14,
+   "points": 5,
+   "w": 540,
+   "chars": 406,
+   "scenes": [
+    "Brand System / main / page",
+    "Brand System / main / tile aesthetics",
+    "Brand System / main / tile attitude-body-language",
+    "Brand System / main / tile communication-voice",
+    "Brand System / main / tile imprint",
+    "Brand System / main / tile brand-style-colours",
+    "Brand System / main / tile brand-style-colours / card 1",
+    "Brand System / main / tile brand-style-colours / card 2",
+    "Brand System / main / tile brand-style-colours / card 3",
+    "Brand System / main / tile brand-style-colours / card 4",
+    "Brand System / main / tile brand-style-colours / card 5",
+    "Brand System / main / tile brand-style-typography",
+    "Brand System / main / tile brand-style-typography / card 1",
+    "Brand System / main / tile brand-style-typography / card 2",
+    "Brand System / main / tile brand-inventory-0",
+    "Brand System / main / tile brand-inventory-1",
+    "Brand System / main / tile brand-inventory-1 / card 1",
+    "Brand System / main / tile brand-inventory-1 / card 2",
+    "Brand System / main / tile brand-inventory-1 / card 3"
+   ]
+  },
+  {
    "label": "Aesthetics",
    "place": "tile dialog",
    "text": "Imagine your brand as a person: your Ambassador.\nWhat does the Ambassador look like?\nAttire, colours, grooming, scent, style, surroundings.",
@@ -160,7 +190,7 @@
    "label": "Icon & Logo",
    "place": "tile dialog",
    "text": "Upload your icon and logo in PNG or SVG formats, with a maximum file size of 50 KB each.\nSVG: a vector file: stays sharp at any size and is tiny, so it is the best format for a logo or icon on screen and on the web.\nPNG: a pixel image with a transparent background: use it when you only have the logo or icon as an image, at a large enough size to stay sharp.\nPDF: a vector file for print: the format printers and sign makers usually ask for, so keep one for business cards, signage and merchandise (upload the SVG or PNG here).\nChoose an icon and logo that represent your organisation clearly and consistently.\nCircle: unity, community, harmony and continuity.\nSquare: stability, structure, reliability and balance.\nRectangle: order, practicality, structure and professionalism.\nTriangle: direction, progress, strength and movement.\nHexagon: balance, connection, efficiency and structure.\nOrganic shapes: natural, friendly, creative and approachable.\nAbstract shapes: distinctive, conceptual and open to interpretation.\nThese are common visual associations, and context shapes what each one means.\nIcon vs Logo: the icon should remain recognisable at small sizes, while the logo can combine the icon with the organisation name.",
-   "lines": 44,
+   "lines": 45,
    "points": 14,
    "w": 480,
    "chars": 1228,
@@ -172,7 +202,7 @@
    "label": "Brand Images",
    "place": "tile dialog",
    "text": "Upload 2–5 images that represent the visual character of your brand, with a maximum file size of 500 KB each.\nChoose images that consistently communicate your brand's visual character, atmosphere and subject matter.\nProduct: shows what the organisation creates or offers.\nPeople: communicates human connection and relationships.\nEnvironment: establishes place, atmosphere and context.\nProcess: shows making, working or craft.\nLifestyle: shows how the brand fits into people's lives.\nDetail: highlights materials, textures, patterns or distinctive features.\nAbstract: communicates mood, ideas or visual character without a literal subject.\nEditorial: creates a considered and distinctive visual direction.\nImage selection: choose images with a recognisable visual character through subject matter, composition, lighting, colour, texture or atmosphere.\nVariety: use different subjects or perspectives while maintaining enough consistency for the collection to feel like one brand.",
-   "lines": 38,
+   "lines": 39,
    "points": 12,
    "w": 480,
    "chars": 978,
@@ -187,7 +217,7 @@
    "label": "Brand Images",
    "place": "floating card",
    "text": "Upload 2–5 images that represent the visual character of your brand, with a maximum file size of 500 KB each.\nChoose images that consistently communicate your brand's visual character, atmosphere and subject matter.\nProduct: shows what the organisation creates or offers.\nPeople: communicates human connection and relationships.\nEnvironment: establishes place, atmosphere and context.\nProcess: shows making, working or craft.\nLifestyle: shows how the brand fits into people's lives.\nDetail: highlights materials, textures, patterns or distinctive features.\nAbstract: communicates mood, ideas or visual character without a literal subject.\nEditorial: creates a considered and distinctive visual direction.\nImage selection: choose images with a recognisable visual character through subject matter, composition, lighting, colour, texture or atmosphere.\nVariety: use different subjects or perspectives while maintaining enough consistency for the collection to feel like one brand.",
-   "lines": 46,
+   "lines": 47,
    "points": 12,
    "w": 360,
    "chars": 978,
@@ -201,7 +231,7 @@
    "label": "Colours",
    "place": "tile dialog",
    "text": "Choose colours that support the character and purpose of your organisation.\nRed: energy, passion, excitement and urgency.\nOrange: enthusiasm, creativity, warmth and playfulness.\nYellow: optimism, happiness, positivity and attention.\nGreen: nature, growth, health and renewal.\nBlue: trust, stability, calm and reliability.\nPurple: creativity, luxury, mystery and sophistication.\nPink: love, care, playfulness and romance.\nBrown: natural, earthy, reliable and comforting.\nBlack: strength, sophistication, authority and elegance.\nWhite: simplicity, purity, cleanliness and openness.\nGrey: neutrality, balance, practicality and formality.\nThese are common associations, and their meaning can change with context, shade and culture.\nAs a starting point, consider a 60 / 30 / 10 distribution guide.\nMonochromatic: variations of one colour create a cohesive and controlled appearance.\nAnalogous: neighbouring colours create harmony and visual continuity.\nComplementary: opposing colours create strong contrast and visual energy.\nTriadic: three evenly spaced colours create balanced variety and visual interest.\nNeutral + Accent: neutral colours with one stronger colour create restrained designs with focused emphasis.\nPrimary + Secondary: a dominant brand colour supported by secondary colours creates recognition with visual flexibility.\nThe 60 / 30 / 10 ratio is a starting point, and the balance can change according to the application.\nAccessibility: check text/background contrast before assigning a colour to text or essential interface elements.",
-   "lines": 59,
+   "lines": 60,
    "points": 22,
    "w": 480,
    "chars": 1546,
@@ -218,7 +248,7 @@
    "label": "Colours",
    "place": "floating card",
    "text": "Choose colours that support the character and purpose of your organisation.\nRed: energy, passion, excitement and urgency.\nOrange: enthusiasm, creativity, warmth and playfulness.\nYellow: optimism, happiness, positivity and attention.\nGreen: nature, growth, health and renewal.\nBlue: trust, stability, calm and reliability.\nPurple: creativity, luxury, mystery and sophistication.\nPink: love, care, playfulness and romance.\nBrown: natural, earthy, reliable and comforting.\nBlack: strength, sophistication, authority and elegance.\nWhite: simplicity, purity, cleanliness and openness.\nGrey: neutrality, balance, practicality and formality.\nThese are common associations, and their meaning can change with context, shade and culture.\nAs a starting point, consider a 60 / 30 / 10 distribution guide.\nMonochromatic: variations of one colour create a cohesive and controlled appearance.\nAnalogous: neighbouring colours create harmony and visual continuity.\nComplementary: opposing colours create strong contrast and visual energy.\nTriadic: three evenly spaced colours create balanced variety and visual interest.\nNeutral + Accent: neutral colours with one stronger colour create restrained designs with focused emphasis.\nPrimary + Secondary: a dominant brand colour supported by secondary colours creates recognition with visual flexibility.\nThe 60 / 30 / 10 ratio is a starting point, and the balance can change according to the application.\nAccessibility: check text/background contrast before assigning a colour to text or essential interface elements.",
-   "lines": 75,
+   "lines": 77,
    "points": 22,
    "w": 360,
    "chars": 1546,
@@ -354,7 +384,7 @@
    "label": "Typography",
    "place": "tile dialog",
    "text": "Choose typefaces that support your brand's character while remaining appropriate for their intended use.\nSerif: letters with finishing strokes, often giving a traditional, editorial or refined feel. E.g. Georgia, Garamond, Times New Roman.\nSans-serif: letters without finishing strokes, often giving a modern, clear and straightforward feel. E.g. Inter, Helvetica, Arial.\nSlab serif: serif typefaces with thick, block-like finishing strokes, often giving a strong, solid and distinctive feel. E.g. Rockwell, Roboto Slab.\nScript: typefaces inspired by handwriting or calligraphy, often giving a personal, elegant or expressive feel. E.g. Pacifico, Dancing Script.\nDisplay: typefaces designed for visual impact at larger sizes, often used for headlines, titles and short statements. E.g. Bebas Neue, Abril Fatface.\nThese categories describe common visual characteristics and associations, and context shapes what each one means.\nUse complementary typefaces and prioritise readability over personality.\nSerif + Sans-serif: Georgia + Inter creates classic headings with clean, modern body text.\nDisplay + Sans-serif: Abril Fatface + Inter creates expressive headings with clear supporting text.\nSans-serif + Sans-serif: Montserrat + Open Sans creates a clean, contemporary system with subtle contrast.\nSerif + Serif: Garamond + Georgia can create an editorial feel when each has a distinct role.\nSingle typeface family: Inter Regular + Inter Bold creates a simple, consistent system from one typeface, with weight giving the contrast.\nReadability: use highly expressive typefaces selectively and prioritise clear, comfortable reading for body text and interface content.\nRecommended: use 1–2 typefaces for most brands; use 3 only when each has a clearly defined purpose.",
-   "lines": 55,
+   "lines": 57,
    "points": 15,
    "w": 480,
    "chars": 1766,
@@ -382,7 +412,7 @@
    "label": "Typography &\nText Hierarchy",
    "place": "floating card",
    "text": "Choose typefaces that support your brand's character while remaining appropriate for their intended use.\nSerif: letters with finishing strokes, often giving a traditional, editorial or refined feel. E.g. Georgia, Garamond, Times New Roman.\nSans-serif: letters without finishing strokes, often giving a modern, clear and straightforward feel. E.g. Inter, Helvetica, Arial.\nSlab serif: serif typefaces with thick, block-like finishing strokes, often giving a strong, solid and distinctive feel. E.g. Rockwell, Roboto Slab.\nScript: typefaces inspired by handwriting or calligraphy, often giving a personal, elegant or expressive feel. E.g. Pacifico, Dancing Script.\nDisplay: typefaces designed for visual impact at larger sizes, often used for headlines, titles and short statements. E.g. Bebas Neue, Abril Fatface.\nThese categories describe common visual characteristics and associations, and context shapes what each one means.\nUse complementary typefaces and prioritise readability over personality.\nSerif + Sans-serif: Georgia + Inter creates classic headings with clean, modern body text.\nDisplay + Sans-serif: Abril Fatface + Inter creates expressive headings with clear supporting text.\nSans-serif + Sans-serif: Montserrat + Open Sans creates a clean, contemporary system with subtle contrast.\nSerif + Serif: Garamond + Georgia can create an editorial feel when each has a distinct role.\nSingle typeface family: Inter Regular + Inter Bold creates a simple, consistent system from one typeface, with weight giving the contrast.\nReadability: use highly expressive typefaces selectively and prioritise clear, comfortable reading for body text and interface content.\nRecommended: use 1–2 typefaces for most brands; use 3 only when each has a clearly defined purpose.",
-   "lines": 74,
+   "lines": 76,
    "points": 15,
    "w": 360,
    "chars": 1766,
@@ -419,7 +449,7 @@
    "label": "Communication & Voice",
    "place": "tile dialog",
    "text": "How does the Ambassador sound?\nPitch, volume, pace, tone.\nWhich words and sentence style does the Ambassador use?",
-   "lines": 6,
+   "lines": 7,
    "points": 3,
    "w": 360,
    "chars": 113,
@@ -536,15 +566,18 @@
    ]
   },
   {
-   "label": "Costs",
+   "label": "Cost of each Offering",
    "place": "tile dialog",
-   "text": "Review the costs gathered from the Legal Entity and Infrastructure & Capability.\nEach cost is grouped by what it supports, how it behaves, and when it is paid; to change one, change it where it was recorded.\nCost: Money the organisation needs to spend.\nCost Group says what a cost supports; Behaviour says how it changes with activity; Frequency says when it is paid. They are three different things.",
-   "lines": 18,
+   "text": "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.\nThe costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan.\nCost: Money the organisation needs to spend.\nThe running costs that serve one Offering alone are its own; the rest are shared by the founders' delivery hours each sale takes.",
+   "lines": 21,
    "points": 4,
    "w": 360,
-   "chars": 400,
+   "chars": 495,
    "scenes": [
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs",
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
@@ -556,7 +589,10 @@
    "w": 360,
    "chars": 226,
    "scenes": [
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs",
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
@@ -568,7 +604,10 @@
    "w": 360,
    "chars": 139,
    "scenes": [
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs",
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
@@ -580,82 +619,122 @@
    "w": 360,
    "chars": 133,
    "scenes": [
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs",
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
-   "label": "Group",
+   "label": "Total Pre-operational Budget",
    "place": "tile dialog",
-   "text": "Establishment: Costs required to establish or launch the organisation.\nOperating: Ongoing costs that keep the organisation functioning, independently of any one Offering.\nOffering: Costs of creating, delivering or supporting a particular Offering.",
-   "lines": 11,
+   "text": "Capital expenditure, the assets: $0.\nStartup expenses: $2,880.\nPre-operating expenses: $5,347.",
+   "lines": 5,
    "points": 3,
    "w": 360,
-   "chars": 247,
+   "chars": 94,
    "scenes": [
     "Business System / Financials / tile financial-costs",
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
-   "label": "Launch: before the opening",
+   "label": "Running costs shared",
    "place": "tile dialog",
-   "text": "Costs dated before the Opening Date: capital expenditure (assets), startup expenses and pre-operating expenses. They make the Total Pre-operational Budget.",
+   "text": "The running costs a month, $5,347: $270 serve one Offering alone and are its own; the other $5,077 are shared.\nShared at $53 for each of the founders' 96 delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free.\nHow they are shared changes each Offering's cost, never the total profit.\nBased on: Kaplan and Anderson (2004), Time-driven activity-based costing, Harvard Business Review; CIMA (2005), Management Accounting Official Terminology.",
+   "lines": 24,
+   "points": 4,
+   "w": 360,
+   "chars": 506,
+   "scenes": [
+    "Business System / Financials / tile financial-costs",
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
+   ]
+  },
+  {
+   "label": "Direct cost",
+   "place": "floating card",
+   "text": "Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them.",
    "lines": 7,
    "points": 1,
    "w": 360,
-   "chars": 155,
+   "chars": 149,
    "scenes": [
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
-   "label": "Running costs: every month",
-   "place": "tile dialog",
-   "text": "Fixed costs that recur after the opening, as a monthly equivalent. They set the cash buffer: one-time costs plus months of running costs.",
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 137,
-   "scenes": [
-    "Business System / Financials / tile financial-costs"
-   ]
-  },
-  {
-   "label": "Cost of each sale",
-   "place": "tile dialog",
-   "text": "Variable costs that move with sales (cost of goods sold): a price per unit or a percent of revenue. They decide the break-even.",
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 127,
-   "scenes": [
-    "Business System / Financials / tile financial-costs"
-   ]
-  },
-  {
-   "label": "One-time costs after the opening",
-   "place": "tile dialog",
-   "text": "One-time costs paid from the opening on. They are in the Funding Need of their group.",
+   "label": "Contribution",
+   "place": "floating card",
+   "text": "The price less the direct cost: what one sale gives towards the running costs.",
    "lines": 5,
    "points": 1,
    "w": 360,
-   "chars": 85,
+   "chars": 78,
    "scenes": [
-    "Business System / Financials / tile financial-costs"
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
+   ]
+  },
+  {
+   "label": "Full cost",
+   "place": "floating card",
+   "text": "The direct cost and its share of the running costs for one sale.\nIts share: 15 delivery hours a sale at the rate above, and its own $92 a month over its sales.",
+   "lines": 7,
+   "points": 2,
+   "w": 360,
+   "chars": 159,
+   "scenes": [
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
+   ]
+  },
+  {
+   "label": "Margin",
+   "place": "floating card",
+   "text": "The price less the full cost, as a share of the price. A sale with a margin below nothing and a contribution above it still helps cover the running costs; the full cost is for planning and long-run pricing.",
+   "lines": 8,
+   "points": 1,
+   "w": 360,
+   "chars": 206,
+   "scenes": [
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3"
    ]
   },
   {
    "label": "Funding",
    "place": "tile dialog",
    "text": "Identify where the money will come from, how certain it is, and when it arrives.\nRecord what each source obliges: repayments, equity or conditions.\nCapital: Money contributed to the organisation, particularly by founders or investors.\nFunding: Financial resources provided by another source to support the organisation.\nLoan: Borrowed money that creates a repayment obligation.\nRevenue: Money generated through the organisation's Offerings. Capital and funding are not revenue.\nExpected, confirmed and available money are different: only money that has arrived counts as money the organisation has.",
-   "lines": 28,
+   "lines": 29,
    "points": 7,
    "w": 360,
    "chars": 598,
    "scenes": [
     "Business System / Financials / tile financial-funding",
-    "Business System / Financials / tile financial-funding / card 1",
-    "Business System / Financials / tile financial-funding / card 2"
+    "Business System / Financials / tile financial-funding / card 1"
+   ]
+  },
+  {
+   "label": "Founders' Capital",
+   "place": "tile dialog",
+   "text": "Each founder's capital, as written on Founders & Ownership: the business's first internal funding.",
+   "lines": 5,
+   "points": 1,
+   "w": 360,
+   "chars": 98,
+   "scenes": [
+    "Business System / Financials / tile financial-funding",
+    "Business System / Financials / tile financial-funding / card 1"
    ]
   },
   {
@@ -668,22 +747,20 @@
    "chars": 208,
    "scenes": [
     "Business System / Financials / tile financial-funding",
-    "Business System / Financials / tile financial-funding / card 1",
-    "Business System / Financials / tile financial-funding / card 2"
+    "Business System / Financials / tile financial-funding / card 1"
    ]
   },
   {
    "label": "Other",
    "place": "tile dialog",
-   "text": "Reward crowdfunding, friends & family, in-kind contributions and other arrangements.",
-   "lines": 5,
+   "text": "Reward crowdfunding, friends & family, in-kind contributions, funds your organisation already holds and other arrangements.",
+   "lines": 6,
    "points": 1,
    "w": 360,
-   "chars": 84,
+   "chars": 123,
    "scenes": [
     "Business System / Financials / tile financial-funding",
-    "Business System / Financials / tile financial-funding / card 1",
-    "Business System / Financials / tile financial-funding / card 2"
+    "Business System / Financials / tile financial-funding / card 1"
    ]
   },
   {
@@ -695,8 +772,7 @@
    "w": 360,
    "chars": 327,
    "scenes": [
-    "Business System / Financials / tile financial-funding / card 1",
-    "Business System / Financials / tile financial-funding / card 2"
+    "Business System / Financials / tile financial-funding / card 1"
    ]
   },
   {
@@ -736,37 +812,13 @@
    ]
   },
   {
-   "label": "Received So Far",
-   "place": "floating card",
-   "text": "How much has actually arrived. The rest counts as confirmed future money.",
-   "lines": 5,
-   "points": 1,
-   "w": 360,
-   "chars": 73,
-   "scenes": [
-    "Business System / Financials / tile financial-funding / card 2"
-   ]
-  },
-  {
-   "label": "Funding Schedule",
-   "place": "floating card",
-   "text": "One-time: A single payment.\nPeriodic: A repeated amount at a set frequency.\nMilestone-based: Released as defined milestones or conditions are reached.\nOther: An arrangement that fits none of the above.",
-   "lines": 11,
-   "points": 4,
-   "w": 360,
-   "chars": 201,
-   "scenes": [
-    "Business System / Financials / tile financial-funding / card 2"
-   ]
-  },
-  {
    "label": "Revenue Streams",
    "place": "tile dialog",
    "text": "Each Offering has its revenue stream below. For each, say how it is priced, how much sells, and when the money arrives.\nExpected sales come from Sales Forecast on Foundation & Engagement where it is filled in; otherwise enter them here. Not sure of a figure? The \"i\" beside Price, Sales Volume, and Begins and Payment says how to estimate it.\nWrite down what each figure rests on under Assumptions: lenders read those first.\nRevenue: Money generated through the organisation's Offerings.\nFunding, loans, founder capital, grants and investment are financing, and this list counts revenue only.\nRevenue may be zero at first. That is a valid model for an organisation under development.",
-   "lines": 30,
+   "lines": 31,
    "points": 6,
    "w": 360,
-   "chars": 688,
+   "chars": 683,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams",
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
@@ -777,11 +829,11 @@
   {
    "label": "Price",
    "place": "floating card",
-   "text": "Start from what competitors publish (listed on Foundation) and what clients pay today to solve the same problem.\nCheck it covers the costs of each sale and leaves enough towards the running costs: the card shows what is left from each sale.\nEnter prices on the basis chosen under Amounts in the Global Settings. If you are registered, the tax you collect is not revenue.\nAllow for discounts: launch offers and first-client prices are common.",
-   "lines": 18,
+   "text": "Start from what competitors publish (listed on Foundation) and what clients pay today to solve the same problem.\nCheck it covers the costs of each sale and leaves enough towards the running costs: the card shows what is left from each sale.\nEnter prices on the basis chosen under Amounts in Settings. If you are registered, the tax you collect is not revenue.\nAllow for discounts: launch offers and first-client prices are common.",
+   "lines": 19,
    "points": 4,
    "w": 360,
-   "chars": 441,
+   "chars": 430,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -791,11 +843,25 @@
   {
    "label": "Charged",
    "place": "floating card",
-   "text": "Per sale: paid once for each unit sold (a product, a session, an hour).\nPer project: paid once for each project or contract.\nMonthly, quarterly or annually: paid every period by each client subscribed or on a retainer.\nUse Monthly, Quarterly or Annually when customers buy every month under Sales Forecast on Foundation & Engagement.",
-   "lines": 15,
-   "points": 4,
+   "text": "Per sale: paid once for each unit sold (a product, a session, an hour).\nPer project: paid once for each project or contract.\nMonthly, quarterly or annually: paid every period by each client subscribed or on a retainer.\nUse Monthly, Quarterly or Annually when customers buy every month under Sales Forecast on Foundation & Engagement.\nIt follows the Offering's On what terms do they pay for it? on Foundation & Engagement.",
+   "lines": 19,
+   "points": 5,
    "w": 360,
-   "chars": 338,
+   "chars": 421,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "The price customers already pay",
+   "place": "floating card",
+   "text": "From the competitors that meet at least one need this Offering meets (Freelance specialists, Automation agencies, AI consultancies, DIY AI tools): their prices, lowest to highest.\nWhat customers already pay for these needs: a guide for your price, never a price the app sets.\nBased on: ICAEW, value-based pricing; Osterwalder et al. (2014), Value Proposition Design. In the References (Osterwalder et al., 2014)",
+   "lines": 19,
+   "points": 3,
+   "w": 360,
+   "chars": 411,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -806,7 +872,7 @@
    "label": "Sales Volume",
    "place": "floating card",
    "text": "Few organisations sell at the normal level from the first month: a gradual build-up over 6 to 12 months is usual.\nFor seasons (quieter summers, busy end-of-year gifts), set Build-up to Month by month and enter the months that differ.\nAllow for refunds and returns: a share of sales comes back.",
-   "lines": 13,
+   "lines": 14,
    "points": 3,
    "w": 360,
    "chars": 293,
@@ -820,10 +886,10 @@
    "label": "Expected Sales",
    "place": "floating card",
    "text": "From this Offering's Sales Forecast on Foundation & Engagement: Sales funnel: 24 prospects a month, 15% qualified, 25% of those buy: about 0.9 a month. Referrals: 1.5 referrals a month, 40% buy: about 0.6 a month. Visitors: estimated at 0 a month. Together about 1.5 a month.",
-   "lines": 12,
+   "lines": 11,
    "points": 1,
    "w": 360,
-   "chars": 280,
+   "chars": 275,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2"
@@ -839,8 +905,7 @@
    "chars": 206,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
-    "Business System / Financials / tile sustainability-revenue-streams / card 2",
-    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+    "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
   },
   {
@@ -866,8 +931,7 @@
    "chars": 60,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
-    "Business System / Financials / tile sustainability-revenue-streams / card 2",
-    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+    "Business System / Financials / tile sustainability-revenue-streams / card 2"
    ]
   },
   {
@@ -888,10 +952,24 @@
    "label": "Customer Pays",
    "place": "floating card",
    "text": "When the money is actually received, if not when the sale is made.\nIt follows the Offering's When do they pay? on Foundation & Engagement.\nUpfront: Paid in full when the sale is made.\nOn completion: Paid in full the months given after the sale.\nSplit: A share when the sale is made, the rest the months given after.\nMilestones: As Split: a share at the start, the rest the months given after, at the milestone.\nOther: Counted when the sale is made; say how under Assumptions.",
-   "lines": 24,
+   "lines": 25,
    "points": 7,
    "w": 360,
    "chars": 475,
+   "scenes": [
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "This Offering's Economics",
+   "place": "floating card",
+   "text": "One sale of this Offering, as Cost of each Offering on Costs, Funding & Position counts it: its price beside what customers already pay, its own costs, and what is left.\nBased on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing.",
+   "lines": 12,
+   "points": 2,
+   "w": 360,
+   "chars": 271,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 1",
     "Business System / Financials / tile sustainability-revenue-streams / card 2",
@@ -929,28 +1007,159 @@
    "lines": 13,
    "points": 1,
    "w": 360,
-   "chars": 344,
+   "chars": 339,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
    ]
   },
   {
-   "label": "First Month",
+   "label": "Build-up",
    "place": "floating card",
-   "text": "How many clients in the month revenue begins.",
-   "lines": 3,
+   "text": "From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a month. Sales funnel: estimated at 0 new a month. Together about 0.5 new a month. With 10% cancelling a month, they level off at about 5 active clients, reached in about 22 months.",
+   "lines": 13,
    "points": 1,
    "w": 360,
-   "chars": 45,
+   "chars": 339,
    "scenes": [
     "Business System / Financials / tile sustainability-revenue-streams / card 3"
+   ]
+  },
+  {
+   "label": "What Business System does",
+   "place": "page",
+   "text": "How do we create, deliver and capture value?\n\nBusiness shows how your business makes money: who buys and why, how you reach them, what you need to deliver, and whether the money works.\n\nIts pages:\n\nFoundation & Engagement takes one customer Segment at a time, from its Profiles, competitors, value proposition and offerings to its channels, relationship and sales forecast.\nInfrastructure & Capability lists the people, resources, activities and partners you need, and checks you have the hours and skills to deliver.\nFinancials sets your revenue, costs and funding, and works out your break-even point and how long your money lasts.\n\nYour answers write the Business Plan, the Business Model Canvas and the Financial Documents.",
+   "lines": 24,
+   "points": 7,
+   "w": 540,
+   "chars": 727,
+   "scenes": [
+    "Business System / Foundation & Engagement / page",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:customers",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:offerings / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:value-proposi",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1 / Subchannel 1: LinkedIn",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 2 / Subchannel 1: Main Website",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 3 / Subchannel 1: Newsletter",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 4 / Subchannel 1: Referral Partner",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 5",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 6",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 7",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 8",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 8 / Subchannel 1: Client Portal",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 9",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 9 / Subchannel 1: Slack",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 10",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1 / Customer Source 1: Sales funne",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2 / Customer Source 1: Other",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3 / Customer Source 1: Other",
+    "Business System / Infrastructure / page",
+    "Business System / Infrastructure / tile founders",
+    "Business System / Infrastructure / tile resources",
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand",
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop",
+    "Business System / Infrastructure / tile resources / card 5",
+    "Business System / Infrastructure / tile resources / card 6",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile resources / card 8",
+    "Business System / Infrastructure / tile resources / card 9",
+    "Business System / Infrastructure / tile activities",
+    "Business System / Infrastructure / tile activities / card 1",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile partners",
+    "Business System / Infrastructure / tile partners / card 1",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)",
+    "Business System / Infrastructure / tile resources",
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 5",
+    "Business System / Infrastructure / tile resources / card 6",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile activities",
+    "Business System / Infrastructure / tile activities / card 1",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 3",
+    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
+    "Business System / Infrastructure / tile partners",
+    "Business System / Infrastructure / tile partners / card 1",
+    "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope",
+    "Business System / Infrastructure / tile delivery",
+    "Business System / Infrastructure / tile delivery / card 1",
+    "Business System / Infrastructure / tile delivery / card 2",
+    "Business System / Infrastructure / tile delivery / card 3",
+    "Business System / Infrastructure / tile overview",
+    "Business System / Infrastructure / tile overview / card 1",
+    "Business System / Infrastructure / tile overview / card 2",
+    "Business System / Infrastructure / tile overview / card 3",
+    "Business System / Infrastructure / tile overview / card 4",
+    "Business System / Infrastructure / tile overview / card 5",
+    "Business System / Infrastructure / tile overview / card 6",
+    "Business System / Infrastructure / tile overview / card 7",
+    "Business System / Infrastructure / tile overview / card 8",
+    "Business System / Infrastructure / tile overview / card 9",
+    "Business System / Infrastructure / tile overview / card 10",
+    "Business System / Infrastructure / tile overview / card 11",
+    "Business System / Infrastructure / tile overview / card 12",
+    "Business System / Infrastructure / tile overview / card 13",
+    "Business System / Infrastructure / tile overview / card 14",
+    "Business System / Infrastructure / tile overview / card 15",
+    "Business System / Infrastructure / tile overview / card 16",
+    "Business System / Infrastructure / tile completed",
+    "Business System / Infrastructure / tile completed / card 1",
+    "Business System / Infrastructure / tile completed / card 2",
+    "Business System / Financials / page",
+    "Business System / Financials / tile sustainability-revenue-streams",
+    "Business System / Financials / tile sustainability-revenue-streams / card 1",
+    "Business System / Financials / tile sustainability-revenue-streams / card 2",
+    "Business System / Financials / tile sustainability-revenue-streams / card 3",
+    "Business System / Financials / tile financial-costs",
+    "Business System / Financials / tile financial-costs / card 1",
+    "Business System / Financials / tile financial-costs / card 2",
+    "Business System / Financials / tile financial-costs / card 3",
+    "Business System / Financials / tile financial-funding",
+    "Business System / Financials / tile financial-funding / card 1"
    ]
   },
   {
    "label": "Channels & Journey",
    "place": "tile dialog",
    "text": "Decide which channels are relevant, and which offerings each one supports.\nRecord where in the customer journey each channel is used.\nDescribe what is done through the channel at each of those stages, and what it is for.\nFaded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.\nPlace the tiles by Channels, or by Journey Stages to see the subchannels used at each stage.",
-   "lines": 21,
+   "lines": 22,
    "points": 5,
    "w": 360,
    "chars": 460,
@@ -978,7 +1187,7 @@
    "label": "Social Media",
    "place": "tile dialog",
    "text": "Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -990,7 +1199,7 @@
    "label": "Samples & Trials",
    "place": "floating card",
    "text": "Samples & Trials: Ways for customers to try it before they buy.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1002,7 +1211,7 @@
    "label": "Channel",
    "place": "floating card",
    "text": "Samples & Trials: Ways for customers to try it before they buy.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 53,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -1014,7 +1223,7 @@
    "label": "Website",
    "place": "tile dialog",
    "text": "Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1026,7 +1235,7 @@
    "label": "Email",
    "place": "tile dialog",
    "text": "Email: Communication with customers through email, including direct messages, newsletters and follow-ups.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1038,7 +1247,7 @@
    "label": "Referral & Affiliates",
    "place": "tile dialog",
    "text": "Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1050,7 +1259,7 @@
    "label": "In Person",
    "place": "floating card",
    "text": "In Person: Physical locations, meetings, events or activities where you interact directly with customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1081,7 +1290,7 @@
    "label": "Action",
    "place": "floating card",
    "text": "What is done through this channel at the selected Journey Stage, and what it is intended to achieve.\nActions should explain enough to understand both what happens and why it happens.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 182,
@@ -1096,7 +1305,7 @@
    "label": "Channel",
    "place": "floating card",
    "text": "In Person: Physical locations, meetings, events or activities where you interact directly with customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 53,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -1108,7 +1317,7 @@
    "label": "Direct Payment",
    "place": "floating card",
    "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1120,7 +1329,7 @@
    "label": "Channel",
    "place": "floating card",
    "text": "Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 53,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -1132,7 +1341,7 @@
    "label": "Online / Live",
    "place": "floating card",
    "text": "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1144,7 +1353,7 @@
    "label": "Channel",
    "place": "floating card",
    "text": "Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 53,
+   "lines": 55,
    "points": 16,
    "w": 540,
    "chars": 1697,
@@ -1156,7 +1365,7 @@
    "label": "File Delivery",
    "place": "tile dialog",
    "text": "File Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nCommunity: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1168,7 +1377,7 @@
    "label": "Community",
    "place": "tile dialog",
    "text": "Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community.\nSocial Media: Social platforms where people can discover your organisation, engage with your content and stay connected.\nWebsite: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support.\nMarketplace: Third-party platforms where customers can discover, evaluate, purchase or receive your offerings.\nIn Person: Physical locations, meetings, events or activities where you interact directly with customers.\nEmail: Communication with customers through email, including direct messages, newsletters and follow-ups.\nOnline / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms.\nDirect Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer.\nFile Delivery: Services or methods used to deliver digital files or downloadable products to customers.\nPhysical Delivery: Methods used to physically deliver products to customers, such as courier, postal service or local delivery.\nRetail & Wholesale: Shops, stockists and trade buyers who sell your offerings to their own customers, or buy them in bulk to resell.\nReferral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring.\nAdvertising: Paid adverts in the press, on the radio or TV, and outdoors.\nPrint & Mail: Printed pieces handed out, put up or posted to customers.\nSamples & Trials: Ways for customers to try it before they buy.\nOther: A channel that does not fit any of the categories above.",
-   "lines": 75,
+   "lines": 78,
    "points": 16,
    "w": 360,
    "chars": 1697,
@@ -1189,14 +1398,15 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
    "label": "How will you stand apart?",
    "place": "tile dialog",
    "text": "What the offering does differently from the competitors: where it hits exactly the blind spot they leave.\nStarted from the openings you ticked on your Competitors (What could you do differently?); change it freely.\nIt is about the offering; the result the buyer gets from it is asked on each Offering.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\nBased on: Institute for Strategy and Competitiveness (n.d.) Strategic Positioning. Boston, MA: Harvard Business School. Available at: https://www.isc.hbs.edu/strategy/business-strategy/Pages/strategic-positioning.aspx (Accessed: 25 October 2026). In the References\nAlso: Loy, T. (2007) E145 Technology Entrepreneurship, Session 6: Entrepreneurial Marketing. Stanford, CA: Stanford University. Available at: https://web.stanford.edu/class/e145/2007_fall/startup_mktg_details.shtml (Accessed: 25 October 2026). In the References",
-   "lines": 40,
+   "lines": 41,
    "points": 6,
    "w": 360,
    "chars": 954,
@@ -1205,7 +1415,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1221,7 +1432,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1237,7 +1449,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1253,7 +1466,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1269,7 +1483,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1285,7 +1500,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1301,7 +1517,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1317,7 +1534,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1332,14 +1550,15 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
    "label": "Type",
    "place": "floating card",
    "text": "Direct competitor: Offers a similar solution to the same need in your area.\nIndirect competitor: Offers a different solution but solves the same customer problem.\nSubstitute: Offers an alternative way to satisfy the exact same customer need.\nInternal solution: The customer meets the need without outside help.\nStatus quo: The customer does nothing and continues with the current situation.",
-   "lines": 20,
+   "lines": 21,
    "points": 5,
    "w": 360,
    "chars": 390,
@@ -1347,7 +1566,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1360,7 +1580,8 @@
    "chars": 29,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1373,20 +1594,36 @@
    "chars": 88,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
    "label": "What do they charge for a similar offer?",
    "place": "floating card",
    "text": "The price range customers see today, From and To in your currency. It helps you place your own price.\nBased on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method.",
-   "lines": 15,
-   "points": 3,
+   "lines": 11,
+   "points": 2,
    "w": 360,
-   "chars": 286,
+   "chars": 195,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+   ]
+  },
+  {
+   "label": "Which of the Profile's needs do they meet?",
+   "place": "floating card",
+   "text": "The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.\nBased on: Osterwalder et al. (2014), Value Proposition Design; Christensen et al. (2016), Know your customers' jobs to be done. In the References (Osterwalder et al., 2014)",
+   "lines": 16,
+   "points": 2,
+   "w": 360,
+   "chars": 351,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1401,7 +1638,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1414,7 +1652,8 @@
    "chars": 67,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1427,7 +1666,8 @@
    "chars": 104,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1440,7 +1680,8 @@
    "chars": 28,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1453,7 +1694,8 @@
    "chars": 251,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1466,20 +1708,22 @@
    "chars": 137,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
    "label": "Where are they reviewed, and how are they rated?",
    "place": "floating card",
    "text": "Tick each place they are reviewed and give their average there, to the nearest star. Most people only use a business with 4 stars or more.\n\nFor another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026).\nMarketplace: where they sell, such as Etsy, Amazon or eBay.\nApp store: Apple's App Store or Google Play.\nTrade directory: Checkatrade or TrustATrader in the UK, Angi or HomeAdvisor in the US, HomeStars in Canada.\nFood delivery app: Just Eat or Deliveroo in the UK, Grubhub in the US, SkipTheDishes in Canada, Menulog in Australia.\n1 = Poor, 5 = Excellent.",
-   "lines": 28,
+   "lines": 29,
    "points": 7,
    "w": 360,
    "chars": 615,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1492,7 +1736,8 @@
    "chars": 258,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1505,7 +1750,8 @@
    "chars": 143,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1518,7 +1764,8 @@
    "chars": 121,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1531,7 +1778,8 @@
    "chars": 75,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
    ]
   },
   {
@@ -1546,7 +1794,8 @@
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 2",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3",
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1558,7 +1807,7 @@
    "w": 360,
    "chars": 29,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1570,19 +1819,31 @@
    "w": 360,
    "chars": 88,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
    "label": "What does this alternative cost?",
    "place": "floating card",
    "text": "The price range customers see today, From and To in your currency. It helps you place your own price.\nBased on: MIT OpenCourseWare 15.818 Pricing; Penn State Extension, Choosing a pricing method.",
-   "lines": 15,
-   "points": 3,
+   "lines": 11,
+   "points": 2,
    "w": 360,
-   "chars": 286,
+   "chars": 195,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+   ]
+  },
+  {
+   "label": "Which of the Profile's needs does this alternative meet?",
+   "place": "floating card",
+   "text": "The customer needs this competitor meets, from your Profiles. The price beside each of your Offerings on Financials then counts only the competitors that meet the needs it meets.\nBased on: Osterwalder et al. (2014), Value Proposition Design; Christensen et al. (2016), Know your customers' jobs to be done. In the References (Osterwalder et al., 2014)",
+   "lines": 16,
+   "points": 2,
+   "w": 360,
+   "chars": 351,
+   "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1594,7 +1855,7 @@
    "w": 360,
    "chars": 67,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1606,31 +1867,31 @@
    "w": 360,
    "chars": 104,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
    "label": "Customer Experience",
    "place": "floating card",
    "text": "Why do customers choose this alternative, and what do they value about it?\nRead their reviews, buy from them or ask for a quote yourself, and ask people who use them.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 166,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
    "label": "Where is this alternative reviewed, and how is it rated?",
    "place": "floating card",
    "text": "Tick each place they are reviewed and give their average there, to the nearest star. Most people only use a business with 4 stars or more.\n\nFor another place, tick Other and write it. Google is where most people read reviews of local businesses (71% in 2026).\nMarketplace: where they sell, such as Etsy, Amazon or eBay.\nApp store: Apple's App Store or Google Play.\nTrade directory: Checkatrade or TrustATrader in the UK, Angi or HomeAdvisor in the US, HomeStars in Canada.\nFood delivery app: Just Eat or Deliveroo in the UK, Grubhub in the US, SkipTheDishes in Canada, Menulog in Australia.\n1 = Poor, 5 = Excellent.",
-   "lines": 28,
+   "lines": 29,
    "points": 7,
    "w": 360,
    "chars": 615,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1642,7 +1903,7 @@
    "w": 360,
    "chars": 258,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1654,7 +1915,7 @@
    "w": 360,
    "chars": 143,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1666,7 +1927,7 @@
    "w": 360,
    "chars": 121,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
@@ -1678,19 +1939,19 @@
    "w": 360,
    "chars": 72,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 3"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
    ]
   },
   {
    "label": "Current Behaviour",
    "place": "floating card",
    "text": "What do customers currently do, and what keeps them from changing?\nRead their reviews, buy from them or ask for a quote yourself, and ask people who use them.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 158,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1702,7 +1963,7 @@
    "w": 360,
    "chars": 143,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1714,7 +1975,7 @@
    "w": 360,
    "chars": 121,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1726,7 +1987,7 @@
    "w": 360,
    "chars": 39,
    "scenes": [
-    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 4"
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:competitors / card 5"
    ]
   },
   {
@@ -1747,7 +2008,7 @@
    "label": "Business Data",
    "place": "tile dialog",
    "text": "If you sell to companies, what type of organisation are they, how big, and in which sector and industry?\nAsked when the customers are businesses; for a business buyer this box comes before Geographics.\nWhere Positioning chose both, the first Segment is of people and the second of businesses; one added later asks which it is.\nYour Positioning (Identity) chose: Startups & SMBs.",
-   "lines": 16,
+   "lines": 17,
    "points": 4,
    "w": 360,
    "chars": 378,
@@ -1803,7 +2064,7 @@
    "label": "Market Size & Industry Outlook",
    "place": "tile dialog",
    "text": "How large is this group, and where is its market heading: growth, the changes that matter, how crowded it is?\nThese answers describe the market the customers belong to.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 168,
@@ -1817,7 +2078,7 @@
    "label": "How many potential customers are there?",
    "place": "tile dialog",
    "text": "Everyone in the area you serve who could buy it, if every one of them chose you (the total addressable market).\nFor a Segment of businesses, count each organisation once.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 170,
@@ -1831,7 +2092,7 @@
    "label": "Is your market growing or shrinking?",
    "place": "tile dialog",
    "text": "Where the market is heading, apart from its size: a market can be large and declining, or small and expanding fast.\n\n1: falling demand, or deep structural change. 3: flat, a saturated market. 5: an emerging market, growing fast every year.\n1 = Shrinking, 5 = Booming.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 267,
@@ -1859,7 +2120,7 @@
    "label": "How crowded is your market?",
    "place": "tile dialog",
    "text": "Red Ocean and Blue Ocean are the strategy terms of Kim and Mauborgne: a crowded market against an uncontested one.\n\n1: very few direct competitors; the niche is new. 3: many small players, none in control. 5: big established players and price wars.\n1 = Open, 5 = Crowded.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 271,
@@ -1915,7 +2176,7 @@
    "label": "Purchasing Power & Behaviour",
    "place": "tile dialog",
    "text": "How do they find, choose, buy and pay, and who decides?\nSocialising, what makes them shop, how they decide and how they share are asked about people; who decides to buy, about businesses.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 187,
@@ -1957,7 +2218,7 @@
    "label": "Who decides to buy?",
    "place": "tile dialog",
    "text": "Select all that apply.\nOne person decides: The person who uses it has the budget and the final say.\nThe team agrees: The people who use it try it and push it upward.\nA manager signs off: Needs formal approval from a manager or executive.\nSeveral departments check: IT or security, legal and finance.\nFormal procurement: A tender or a request for proposals (RFP), with strict compliance.",
-   "lines": 19,
+   "lines": 20,
    "points": 6,
    "w": 360,
    "chars": 386,
@@ -2025,7 +2286,7 @@
    "label": "How old is this person?",
    "place": "floating card",
    "text": "One age within the Segment's age group: a typical person, as you picture them.\nIf the Segment's age group changes and this age falls outside it, the age is cleared.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 164,
@@ -2077,7 +2338,7 @@
    "label": "What matters most to this person?",
    "place": "floating card",
    "text": "What they weigh when choosing between offers. Tick up to five, then rate how much each matters.\n\nFor example, a busy parent may weigh Speed and Convenience; a collector, Quality.\nAffordability: a price they can pay.\nConvenience: easy to find, buy and use.\nReputation: a name they trust.\nExpertise: deep knowledge.\nPersonalisation: made just for them.\nSafety / security: low risk, nothing goes wrong.\nValues: it stands for what they believe in.\nWrite their interests, lifestyle and hopes in the note.\n1 = Optional, 5 = Essential.",
-   "lines": 27,
+   "lines": 28,
    "points": 11,
    "w": 360,
    "chars": 528,
@@ -2090,7 +2351,7 @@
    "label": "Social & Interest Hubs",
    "place": "floating card",
    "text": "Which communities, professional networks, events and other places do they regularly visit or take part in?\nUse Notes for names: their groups, accounts, events and places.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 170,
@@ -2207,7 +2468,7 @@
    "label": "What does this person want to achieve?",
    "place": "floating card",
    "text": "The results they are after; what they weigh when choosing goes in \"What matters most\". Choose up to three, then rate each.\n\nFor example, to learn a new craft, or to win more clients.\nAccessibility: getting something hard to reach.\nDevelopment: learning something new.\nExpression: showing who they are.\nRevenue: winning customers or income.\nCompliance: meeting a requirement or staying within the rules, at work or by law.\nEfficiency: saving time or money.\nResolution: getting a specific problem fixed.\nEnjoyment: having fun or a good time.\n1 = Minor, 5 = Main.\nBased on: gains (Value Proposition Canvas). In the References (Osterwalder et al., 2014)",
-   "lines": 35,
+   "lines": 36,
    "points": 12,
    "w": 360,
    "chars": 649,
@@ -2233,7 +2494,7 @@
    "label": "What frustrates this person today?",
    "place": "floating card",
    "text": "What goes wrong with the way they do it now, before they buy from you. Choose up to three, then rate how much each bothers them.\n\nFor example, the cheap version breaks too soon, or nobody explains how to start.\nCost: too costly, or unclear prices.\nDelays: it takes too long.\nInconsistency: results vary.\nTrust: hard to find someone reliable.\nSkills gap: not knowing how, or fearing a mistake.\nCapacity: no time or staff.\nHassle: too complicated, or poor support.\n1 = Mild, 5 = Severe.\nBased on: pains (Value Proposition Canvas). In the References (Osterwalder et al., 2014)",
-   "lines": 29,
+   "lines": 30,
    "points": 11,
    "w": 360,
    "chars": 573,
@@ -2259,7 +2520,7 @@
    "label": "What might hold this person back?",
    "place": "floating card",
    "text": "Their doubts about buying from you; today's frustrations have their own question. Choose up to three, then rate each.\n\nFor example, whether a beginner can keep up, or whether you will still be there after the sale.\nCredibility: whether you can be trusted.\nOnboarding: the time to get started.\nComplexity: how hard it is to use.\nFit: whether it suits their need.\nSupport: help after buying.\nMigration: the work of leaving what they use now.\nRisk: risk or security.\nImage: what others will think of them.\nStarts with the price where the Segment's household income is rated 1; change it freely.\n1 = Minor, 5 = Blocking.",
-   "lines": 31,
+   "lines": 32,
    "points": 12,
    "w": 360,
    "chars": 616,
@@ -2272,7 +2533,7 @@
    "label": "Needs",
    "place": "floating card",
    "text": "Functional: tick and rate up to three jobs, then write their own tasks, one numbered line each; the Offerings choose from these lines.\nEmotional and Social: tick and rate up to three each, then add Notes.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 204,
@@ -2298,7 +2559,7 @@
    "label": "What does this person want to achieve?",
    "place": "floating card",
    "text": "The practical tasks this person is trying to get done, one a line, in their own words: \"furnish my home to last\", \"send an invoice in a minute\".\nStart each with a verb and keep it to their situation, as they would tell a friend; the jobs ticked above are the kind, these lines are the detail.\nYour Offerings tick these lines, so each task can be matched with what does it for them.\nBased on: Osterwalder et al., Value Proposition Design (2014), customer jobs. In the References (Osterwalder et al., 2014)",
-   "lines": 22,
+   "lines": 23,
    "points": 4,
    "w": 360,
    "chars": 504,
@@ -2311,7 +2572,7 @@
    "label": "How does this person want to feel?",
    "place": "floating card",
    "text": "The feelings that decide whether they buy. Choose up to three, then rate each.\n\nFor example, sure they chose the right supplier, or glad to work with you again.\nConfident: sure they made the right choice.\nProsperous: growing in their work.\nOptimistic: hopeful about their business.\n1 = Mild, 5 = Strong.\nBased on: Bain's Elements of Value (HBR, 2016 and 2018). In the References (Almquist, Senior and Bloch, 2016) In the References (Almquist, Cleghorn and Sherer, 2018)",
-   "lines": 24,
+   "lines": 25,
    "points": 7,
    "w": 360,
    "chars": 469,
@@ -2324,7 +2585,7 @@
    "label": "How does this person want to be seen?",
    "place": "floating card",
    "text": "The ways of being seen by others that decide whether they buy. Choose up to three, then rate each.\n\nFor example, as someone colleagues trust, or as a responsible business.\nInfluential: well connected.\nRespected: valued in their field.\n1 = Mild, 5 = Strong.\nBased on: Bain's Elements of Value (HBR, 2016 and 2018). In the References (Almquist, Senior and Bloch, 2016) In the References (Almquist, Cleghorn and Sherer, 2018)",
-   "lines": 20,
+   "lines": 21,
    "points": 6,
    "w": 360,
    "chars": 422,
@@ -2340,7 +2601,7 @@
    "lines": 24,
    "points": 4,
    "w": 360,
-   "chars": 550,
+   "chars": 545,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1",
@@ -2358,7 +2619,7 @@
    "lines": 24,
    "points": 4,
    "w": 360,
-   "chars": 550,
+   "chars": 545,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 1"
    ]
@@ -2398,7 +2659,7 @@
    "lines": 24,
    "points": 4,
    "w": 360,
-   "chars": 550,
+   "chars": 545,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 2"
    ]
@@ -2410,7 +2671,7 @@
    "lines": 24,
    "points": 4,
    "w": 360,
-   "chars": 550,
+   "chars": 545,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:demand / card 3"
    ]
@@ -2431,7 +2692,7 @@
    "label": "Active clients",
    "place": "tile dialog",
    "text": "Formula: Active clients = New clients a month ÷ Cancel%\nAt the steady level, clients joining each month equal clients leaving. Average client lifetime ≈ 1 ÷ Cancel%.\nBased on: Gupta, S. et al. (2006) ‘Modeling Customer Lifetime Value’, Journal of Service Research, 9(2), pp. 139–155. Available at: https://www.anderson.ucla.edu/sites/default/files/documents/areas/fac/marketing/JSR2006(0).pdf (Accessed: 29 September 2026). In the References",
-   "lines": 19,
+   "lines": 20,
    "points": 3,
    "w": 360,
    "chars": 441,
@@ -2443,7 +2704,7 @@
    "label": "Months to level",
    "place": "tile dialog",
    "text": "Formula: Months to 90% = ln(10) ÷ −ln(1 − Cancel%)\nThe gap to the steady level shrinks by the same share every month, so growth slows as you approach it.\nBased on: Strang, G. and Herman, E. (2016) ‘5.2 Infinite Series’, in Calculus Volume 2. Houston, TX: OpenStax, Rice University. Available at: https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series (Accessed: 29 September 2026). In the References",
-   "lines": 18,
+   "lines": 19,
    "points": 3,
    "w": 360,
    "chars": 415,
@@ -2498,7 +2759,7 @@
    "label": "What form does it take?",
    "place": "floating card",
    "text": "It refines the Type. For a Hybrid, make one Offering for each form, or choose the main one.\nOnline access: a membership area, a course platform or a subscription library.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 170,
@@ -2610,7 +2871,7 @@
    "label": "On what terms do they pay for it?",
    "place": "floating card",
    "text": "How often they pay, and on what terms. How they pay (card, invoice) is the Segment's question.\nSubscription / membership: regular payments until they cancel.\nPay as they go: they pay for what they use.\nPer session / per hour: a price for each session or hour.\nRent / hire: they pay to use it for a time, then give it back.\nCommission on each sale: a share of each sale you make for them.\nFree to them: someone else pays, such as an advertiser or a funder.\nA minimum term: write it in the Notes.",
-   "lines": 23,
+   "lines": 24,
    "points": 8,
    "w": 360,
    "chars": 494,
@@ -2721,7 +2982,7 @@
    "label": "What do your customers need to give you?",
    "place": "floating card",
    "text": "What you need from them before or during the work. The details go in the Notes.\nA place to work: a desk or a room for you to use. Access to their home or site: the work is done there, such as a repair or a fitting.\nTheir time or attendance: they must take part or be there, such as at a session or a fitting.",
-   "lines": 13,
+   "lines": 14,
    "points": 3,
    "w": 360,
    "chars": 308,
@@ -2749,7 +3010,7 @@
    "label": "Customer's Relationship",
    "place": "tile dialog",
    "text": "Choose the kind of relationship you maintain with each Customer Profile, and say why you maintain it.\nFor each Offering, record when in the journey you interact and through which of your channels.\nDescribe how you conduct that interaction, and what it should achieve.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 267,
@@ -2797,7 +3058,23 @@
    "w": 360,
    "chars": 175,
    "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3"
    ]
   },
@@ -2810,7 +3087,23 @@
    "w": 360,
    "chars": 81,
    "scenes": [
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 1",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 2",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
+    "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:relationships / card 3"
    ]
   },
@@ -2830,7 +3123,7 @@
    "label": "Value Proposition",
    "place": "tile dialog",
    "text": "Say how it meets the emotional and social needs below: those ticked on the Profiles, strongest first, then the lines of their Notes.\nA starting sentence made from your answers on this page is written in while the text is empty. It is yours: change it freely.\nBased on: Moore's positioning template, and the pains and gains of the Value Proposition Canvas. In the References (Loy, 2007) In the References (Osterwalder et al., 2014)",
-   "lines": 18,
+   "lines": 19,
    "points": 3,
    "w": 360,
    "chars": 430,
@@ -2851,10 +3144,168 @@
    ]
   },
   {
+   "label": "Infrastructure",
+   "place": "page",
+   "text": "Record the resources, activities, partners and suppliers the organisation needs to establish, operate and deliver.\nMark what each resource needs: it already exists, it is rented or bought, it comes from a partner or a supplier, it needs work, it needs looking into, or it costs money.\nGive every activity one person who is responsible for it.",
+   "lines": 15,
+   "points": 3,
+   "w": 360,
+   "chars": 342,
+   "scenes": [
+    "Business System / Infrastructure / page",
+    "Business System / Infrastructure / tile founders",
+    "Business System / Infrastructure / tile resources",
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand",
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop",
+    "Business System / Infrastructure / tile resources / card 5",
+    "Business System / Infrastructure / tile resources / card 6",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile resources / card 8",
+    "Business System / Infrastructure / tile resources / card 9",
+    "Business System / Infrastructure / tile activities",
+    "Business System / Infrastructure / tile activities / card 1",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile partners",
+    "Business System / Infrastructure / tile partners / card 1",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)",
+    "Business System / Infrastructure / tile resources",
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 5",
+    "Business System / Infrastructure / tile resources / card 6",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile activities",
+    "Business System / Infrastructure / tile activities / card 1",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 3",
+    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
+    "Business System / Infrastructure / tile partners",
+    "Business System / Infrastructure / tile partners / card 1",
+    "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope",
+    "Business System / Infrastructure / tile delivery",
+    "Business System / Infrastructure / tile delivery / card 1",
+    "Business System / Infrastructure / tile delivery / card 2",
+    "Business System / Infrastructure / tile delivery / card 3",
+    "Business System / Infrastructure / tile overview",
+    "Business System / Infrastructure / tile overview / card 1",
+    "Business System / Infrastructure / tile overview / card 2",
+    "Business System / Infrastructure / tile overview / card 3",
+    "Business System / Infrastructure / tile overview / card 4",
+    "Business System / Infrastructure / tile overview / card 5",
+    "Business System / Infrastructure / tile overview / card 6",
+    "Business System / Infrastructure / tile overview / card 7",
+    "Business System / Infrastructure / tile overview / card 8",
+    "Business System / Infrastructure / tile overview / card 9",
+    "Business System / Infrastructure / tile overview / card 10",
+    "Business System / Infrastructure / tile overview / card 11",
+    "Business System / Infrastructure / tile overview / card 12",
+    "Business System / Infrastructure / tile overview / card 13",
+    "Business System / Infrastructure / tile overview / card 14",
+    "Business System / Infrastructure / tile overview / card 15",
+    "Business System / Infrastructure / tile overview / card 16",
+    "Business System / Infrastructure / tile completed",
+    "Business System / Infrastructure / tile completed / card 1",
+    "Business System / Infrastructure / tile completed / card 2"
+   ]
+  },
+  {
+   "label": "Offering's Capability",
+   "place": "page",
+   "text": "Record what each Offering needs on top of the organisation's own infrastructure, and link it to that Offering.\nIdentify opportunities to eliminate, share, obtain for free, or source them at the best value.\nUse the results to compare offering options and make better decisions.",
+   "lines": 13,
+   "points": 3,
+   "w": 360,
+   "chars": 276,
+   "scenes": [
+    "Business System / Infrastructure / page",
+    "Business System / Infrastructure / tile founders",
+    "Business System / Infrastructure / tile resources",
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand",
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop",
+    "Business System / Infrastructure / tile resources / card 5",
+    "Business System / Infrastructure / tile resources / card 6",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile resources / card 8",
+    "Business System / Infrastructure / tile resources / card 9",
+    "Business System / Infrastructure / tile activities",
+    "Business System / Infrastructure / tile activities / card 1",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
+    "Business System / Infrastructure / tile partners",
+    "Business System / Infrastructure / tile partners / card 1",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Accountant (CPA)",
+    "Business System / Infrastructure / tile resources",
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 5",
+    "Business System / Infrastructure / tile resources / card 6",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile activities",
+    "Business System / Infrastructure / tile activities / card 1",
+    "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 3",
+    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
+    "Business System / Infrastructure / tile partners",
+    "Business System / Infrastructure / tile partners / card 1",
+    "Business System / Infrastructure / tile partners / card 1 / Partner 1: Referral partners",
+    "Business System / Infrastructure / tile partners / card 2",
+    "Business System / Infrastructure / tile partners / card 2 / Supplier 1: Freelance develope",
+    "Business System / Infrastructure / tile delivery",
+    "Business System / Infrastructure / tile delivery / card 1",
+    "Business System / Infrastructure / tile delivery / card 2",
+    "Business System / Infrastructure / tile delivery / card 3",
+    "Business System / Infrastructure / tile overview",
+    "Business System / Infrastructure / tile overview / card 1",
+    "Business System / Infrastructure / tile overview / card 2",
+    "Business System / Infrastructure / tile overview / card 3",
+    "Business System / Infrastructure / tile overview / card 4",
+    "Business System / Infrastructure / tile overview / card 5",
+    "Business System / Infrastructure / tile overview / card 6",
+    "Business System / Infrastructure / tile overview / card 7",
+    "Business System / Infrastructure / tile overview / card 8",
+    "Business System / Infrastructure / tile overview / card 9",
+    "Business System / Infrastructure / tile overview / card 10",
+    "Business System / Infrastructure / tile overview / card 11",
+    "Business System / Infrastructure / tile overview / card 12",
+    "Business System / Infrastructure / tile overview / card 13",
+    "Business System / Infrastructure / tile overview / card 14",
+    "Business System / Infrastructure / tile overview / card 15",
+    "Business System / Infrastructure / tile overview / card 16",
+    "Business System / Infrastructure / tile completed",
+    "Business System / Infrastructure / tile completed / card 1",
+    "Business System / Infrastructure / tile completed / card 2"
+   ]
+  },
+  {
    "label": "Activities",
    "place": "tile dialog",
    "text": "Add activities directly or create them from resources marked Activity.\nActivities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.\nAssign one responsible person to each activity.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 240,
@@ -2867,8 +3318,6 @@
     "Business System / Infrastructure / tile activities",
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
-    "Business System / Infrastructure / tile activities / card 2",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
    ]
@@ -2877,7 +3326,7 @@
    "label": "Activities",
    "place": "floating card",
    "text": "Add activities directly or create them from resources marked Activity.\nActivities do not record costs directly. Any resulting cost is recorded under the relevant Resource, Partner or Supplier.\nAssign one responsible person to each activity.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 240,
@@ -2885,7 +3334,6 @@
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
    ]
   },
@@ -2901,8 +3349,9 @@
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
-    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
-    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
+    "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
+    "Business System / Infrastructure / tile completed / card 1",
+    "Business System / Infrastructure / tile completed / card 2"
    ]
   },
   {
@@ -2999,7 +3448,7 @@
    "label": "Which skills does the business still need?",
    "place": "tile dialog",
    "text": "Skills the plan needs that the team lacks today. Each one's cover comes from the Team of its activities: Marketing's and Production's for marketing and making, and for the others the activities whose name says the skill (bookkeeping, a contract, the website).",
-   "lines": 10,
+   "lines": 11,
    "points": 1,
    "w": 360,
    "chars": 259,
@@ -3028,10 +3477,10 @@
    "label": "Delivered",
    "place": "floating card",
    "text": "Per unit: Done once for each unit sold (a project, a product, a session), over its Calendar Time in weeks.\nEvery month: Ongoing work for each active client every month (a retainer, a subscription). It has no Calendar Time, and it uses founders' hours first.\nMatch how customers buy under Sales Forecast on Foundation & Engagement: an Offering bought every month is delivered every month.",
-   "lines": 18,
+   "lines": 19,
    "points": 3,
    "w": 360,
-   "chars": 392,
+   "chars": 387,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1",
     "Business System / Infrastructure / tile delivery / card 2",
@@ -3042,7 +3491,7 @@
    "label": "Working Hours per Unit, by person",
    "place": "floating card",
    "text": "The working hours one unit of this Offering takes, by each person who works on it.\nFounders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.\nTo share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering.",
-   "lines": 18,
+   "lines": 19,
    "points": 3,
    "w": 360,
    "chars": 408,
@@ -3055,7 +3504,7 @@
    "label": "AI Workflow Audit unit",
    "place": "floating card",
    "text": "One unit is one sale: one project, one product, one session.\nFor a recurring Offering (a subscription or retainer), one unit is each client, each month: the hours one active client takes a month.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 195,
@@ -3094,10 +3543,10 @@
    "label": "Expected sales",
    "place": "floating card",
    "text": "Expected: 1.5 a month.\nThe expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
-   "lines": 7,
+   "lines": 6,
    "points": 2,
    "w": 360,
-   "chars": 114,
+   "chars": 109,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 1"
    ]
@@ -3106,7 +3555,7 @@
    "label": "Automation Build unit",
    "place": "floating card",
    "text": "One unit is one sale: one project, one product, one session.\nFor a recurring Offering (a subscription or retainer), one unit is each client, each month: the hours one active client takes a month.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 195,
@@ -3118,10 +3567,10 @@
    "label": "Expected sales",
    "place": "floating card",
    "text": "Expected: 0.6 a month.\nThe expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
-   "lines": 7,
+   "lines": 6,
    "points": 2,
    "w": 360,
-   "chars": 114,
+   "chars": 109,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 2"
    ]
@@ -3142,7 +3591,7 @@
    "label": "Working Hours per Client (a month), by person",
    "place": "floating card",
    "text": "The working hours one unit of this Offering takes, by each person who works on it.\nFounders' hours count against their capacity. The hours of staff, partners and suppliers are delivered, and paid for, outside it: their cost is recorded on their own card.\nTo share the work, add a Staff card under Resources › Human Resources, or a partner or supplier under Partners & Suppliers, and link it to this Offering.",
-   "lines": 18,
+   "lines": 19,
    "points": 3,
    "w": 360,
    "chars": 408,
@@ -3154,7 +3603,7 @@
    "label": "Automation Care Retainer unit",
    "place": "floating card",
    "text": "One unit is one sale: one project, one product, one session.\nFor a recurring Offering (a subscription or retainer), one unit is each client, each month: the hours one active client takes a month.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 195,
@@ -3166,10 +3615,10 @@
    "label": "Expected sales",
    "place": "floating card",
    "text": "Expected: 5 active clients.\nThe expected sales are the Offering's, from Sales Forecast on Foundation & Engagement.",
-   "lines": 7,
+   "lines": 6,
    "points": 2,
    "w": 360,
-   "chars": 119,
+   "chars": 114,
    "scenes": [
     "Business System / Infrastructure / tile delivery / card 3"
    ]
@@ -3178,7 +3627,7 @@
    "label": "Frequency",
    "place": "tile dialog",
    "text": "The period of the salary and of both hours: a week, a month or a year, whichever you know. Every calculation turns them into a month: a week's at 52 ÷ 12 ≈ 4.33 weeks a month (40 h a week is about 173 h a month), a year's divided by 12.",
-   "lines": 9,
+   "lines": 10,
    "points": 1,
    "w": 360,
    "chars": 236,
@@ -3220,47 +3669,6 @@
    "chars": 137,
    "scenes": [
     "Business System / Infrastructure / tile founders"
-   ]
-  },
-  {
-   "label": "Status",
-   "place": "floating card",
-   "text": "Exists / Free: It is already available to the organisation at no additional cost.\nPartners & Suppliers: It is supplied by a partner or a supplier, or cannot or should not be performed by the founders. Choose who.\nActivity: It can be created, developed or established internally by the founders.\nCosts: It must be purchased. Record its price and payment frequency.",
-   "lines": 18,
-   "points": 4,
-   "w": 360,
-   "chars": 363,
-   "scenes": [
-    "Business System / Infrastructure / tile overview / card 1",
-    "Business System / Infrastructure / tile overview / card 2",
-    "Business System / Infrastructure / tile overview / card 3",
-    "Business System / Infrastructure / tile overview / card 4",
-    "Business System / Infrastructure / tile overview / card 5",
-    "Business System / Infrastructure / tile overview / card 6",
-    "Business System / Infrastructure / tile overview / card 7",
-    "Business System / Infrastructure / tile overview / card 8",
-    "Business System / Infrastructure / tile overview / card 9",
-    "Business System / Infrastructure / tile overview / card 10",
-    "Business System / Infrastructure / tile overview / card 11",
-    "Business System / Infrastructure / tile overview / card 12",
-    "Business System / Infrastructure / tile overview / card 13",
-    "Business System / Infrastructure / tile overview / card 14",
-    "Business System / Infrastructure / tile overview / card 15",
-    "Business System / Infrastructure / tile overview / card 16"
-   ]
-  },
-  {
-   "label": "Group",
-   "place": "floating card",
-   "text": "Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.",
-   "lines": 6,
-   "points": 1,
-   "w": 360,
-   "chars": 119,
-   "scenes": [
-    "Business System / Infrastructure / tile overview / card 1",
-    "Business System / Infrastructure / tile overview / card 2",
-    "Business System / Infrastructure / tile overview / card 3"
    ]
   },
   {
@@ -3341,7 +3749,7 @@
    "label": "Suppliers",
    "place": "tile dialog",
    "text": "Goods & Equipment: Sellers of furniture, devices and consumables for the company, e.g. Furniture dealer, Stationery merchant, Computer reseller, Water-cooler rental.\nBusiness Services: Firms that run the administrative side, e.g. Accountant, Lawyer, Insurance broker, Payroll bureau, Business bank, Web host.\nCreative & IT Services: Freelancers and small agencies for design, branding, content or technology work, e.g. Web builder, Brand identity house, Photographer, IT support, Copywriter.\nProperty, Vehicles & Facilities: Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.\nTechnical Support: Outsourced technicians who maintain, repair and install the company's assets, e.g. Electrical engineer, Plumber, Boiler fitter, Network cabling. An installation is linked to the asset it installs.",
-   "lines": 36,
+   "lines": 37,
    "points": 5,
    "w": 360,
    "chars": 860,
@@ -3354,7 +3762,7 @@
    "label": "Suppliers",
    "place": "tile dialog",
    "text": "Producers & Wholesalers: Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller.\nContractors & Advisers: Outsourced specialists who do part of an offering's job or guide it, e.g. Dye works, Freelance developer, Product-safety adviser, Electrician.\nAgencies & Influencers: Firms and creators paid to spread the word, e.g. Marketing agency, Instagram creator, Poster press, Podcast sponsor.\nVenues & Organisers: Hosts of the places and events where you sell, e.g. Fair organiser, Exhibition hall, Show promoter.\nLandlords, Leasing & Warehouses: Owners of premises used for making or storing stock, and lessors of vehicles, e.g. Estate owner, Depot firm, Chilled-storage outfit, Van leasing specialist.\nPlatforms & Payments: Intermediaries between you and the customer who charge a fee, e.g. Online marketplace, Payment processor, App store, Reservation portal.",
-   "lines": 39,
+   "lines": 40,
    "points": 6,
    "w": 360,
    "chars": 936,
@@ -3420,7 +3828,8 @@
    "w": 360,
    "chars": 150,
    "scenes": [
-    "Business System / Infrastructure / tile resources / card 1"
+    "Business System / Infrastructure / tile resources / card 1",
+    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space"
    ]
   },
   {
@@ -3436,6 +3845,59 @@
    ]
   },
   {
+   "label": "Resources",
+   "place": "floating card",
+   "text": "Physical and digital resources the organisation needs to operate.",
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 65,
+   "scenes": [
+    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space",
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand",
+    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile resources / card 9"
+   ]
+  },
+  {
+   "label": "Status",
+   "place": "floating card",
+   "text": "Exists / Free: It is already available to the organisation at no additional cost.\nRent: It is rented through a supplier. Choose who.\nActivity: It can be created, developed or established internally by the founders.\nBuy: It is bought. Record its price.",
+   "lines": 13,
+   "points": 4,
+   "w": 360,
+   "chars": 251,
+   "scenes": [
+    "Business System / Infrastructure / tile resources / card 1 / Resource 1: Coworking Space",
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand",
+    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile resources / card 9",
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 7",
+    "Business System / Infrastructure / tile overview / card 1",
+    "Business System / Infrastructure / tile overview / card 2",
+    "Business System / Infrastructure / tile overview / card 3",
+    "Business System / Infrastructure / tile overview / card 4",
+    "Business System / Infrastructure / tile overview / card 5",
+    "Business System / Infrastructure / tile overview / card 6",
+    "Business System / Infrastructure / tile overview / card 7",
+    "Business System / Infrastructure / tile overview / card 8",
+    "Business System / Infrastructure / tile overview / card 9",
+    "Business System / Infrastructure / tile overview / card 10",
+    "Business System / Infrastructure / tile overview / card 11",
+    "Business System / Infrastructure / tile overview / card 12",
+    "Business System / Infrastructure / tile overview / card 13",
+    "Business System / Infrastructure / tile overview / card 14",
+    "Business System / Infrastructure / tile overview / card 15",
+    "Business System / Infrastructure / tile overview / card 16"
+   ]
+  },
+  {
    "label": "Utilities",
    "place": "tile dialog",
    "text": "The services the daily operation consumes, e.g. Electricity, Gas heating, Broadband line, Mobile plan.",
@@ -3444,7 +3906,8 @@
    "w": 360,
    "chars": 102,
    "scenes": [
-    "Business System / Infrastructure / tile resources / card 2"
+    "Business System / Infrastructure / tile resources / card 2",
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity"
    ]
   },
   {
@@ -3460,6 +3923,21 @@
    ]
   },
   {
+   "label": "Group",
+   "place": "floating card",
+   "text": "Owners and caretakers of the premises, and lessors of vehicles, e.g. Landlord, Coworking operator, Cleaner, Car lessor.",
+   "lines": 6,
+   "points": 1,
+   "w": 360,
+   "chars": 119,
+   "scenes": [
+    "Business System / Infrastructure / tile resources / card 2 / Resource 1: Electricity",
+    "Business System / Infrastructure / tile overview / card 1",
+    "Business System / Infrastructure / tile overview / card 2",
+    "Business System / Infrastructure / tile overview / card 3"
+   ]
+  },
+  {
    "label": "Workstation",
    "place": "tile dialog",
    "text": "The furniture and fittings of the work areas, e.g. Standing desk, Drawing table, Ergonomic chair, Filing cabinet.",
@@ -3468,7 +3946,8 @@
    "w": 360,
    "chars": 113,
    "scenes": [
-    "Business System / Infrastructure / tile resources / card 3"
+    "Business System / Infrastructure / tile resources / card 3",
+    "Business System / Infrastructure / tile resources / card 3 / Resource 1: Laptop stand"
    ]
   },
   {
@@ -3492,7 +3971,8 @@
    "w": 360,
    "chars": 155,
    "scenes": [
-    "Business System / Infrastructure / tile resources / card 4"
+    "Business System / Infrastructure / tile resources / card 4",
+    "Business System / Infrastructure / tile resources / card 4 / Resource 1: Laptop"
    ]
   },
   {
@@ -3547,7 +4027,7 @@
    "label": "Documents & Rights",
    "place": "tile dialog",
    "text": "Insurances: Policies that cover products, jobs and events, e.g. Product recall, Carriage of goods, Event cancellation, Customer default.\nLicences: Paid permissions for the offering: the right to use another's work and permits from authorities, e.g. Licensed artwork, Backing track, Patented method, Parking-bay suspension.\nRoyalties: Payments that follow the sales or use of another's creation, e.g. Author royalty, Franchise percentage, Patent share, Master-rights split.\nCertificates: Certificates, inspections and the tests behind them, needed to sell or use an offering, e.g. CE-mark testing, Organic certification, Flame trial, Food-safety swab.\nTickets & Trip Costs: The fares, stops and tolls of trips that the work requires, e.g. Coach ticket, Ferry crossing, Toll bridge, Loading-bay fee.",
-   "lines": 34,
+   "lines": 35,
    "points": 5,
    "w": 360,
    "chars": 797,
@@ -3583,7 +4063,7 @@
    "label": "Documents & Rights",
    "place": "tile dialog",
    "text": "Insurances: Policies that cover the company's liability, premises and people, e.g. Public liability, Cyber, Key person, Directors and officers.\nLicences: Paid permissions: the right to use another's work and permits from authorities, e.g. Stock photo licence, Typeface rights, Image library, Staff parking permit.\nCertificates: Certificates and inspections of the premises and the team, e.g. Gas safety certificate, Fire-risk assessment, First-aid award, Energy rating.\nTickets & Trip Costs: The fares and stops of trips that serve the whole company, e.g. Conference train fare, Hotel for a seminar, Airport taxi, Car park.",
-   "lines": 24,
+   "lines": 25,
    "points": 4,
    "w": 360,
    "chars": 623,
@@ -3604,7 +4084,7 @@
    ]
   },
   {
-   "label": "Global Settings",
+   "label": "Settings",
    "place": "settings page",
    "text": "The rates and limits the calculated lines use. Change one here and every line that uses it follows.",
    "lines": 5,
@@ -3643,7 +4123,7 @@
    "label": "Amounts",
    "place": "settings page",
    "text": "Excluding Sales Tax: Registered to collect Sales Tax: amounts exclude it. The tax collected is paid to the state and is not revenue.\nIncluding Sales Tax: Amounts are gross, as paid and charged.\nNot registered for Sales Tax: No Sales Tax is charged; Sales Tax paid on purchases is part of their cost.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 299,
@@ -3666,11 +4146,11 @@
   {
    "label": "Business stages",
    "place": "settings page",
-   "text": "Today: Planning. Planning: 2 months to the Opening Date (1 Feb 2027). Planning is meant to take 3 months.\nSet by the Opening Date and the durations below: planning before the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage.\nThe four stages are those of the US Small Business Administration's business guide.\nPlanning: How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning.\nLaunching: From the Opening Date: the first customers, the MVP, the proof that the market accepts it. The Early Positioning Statement is proved or changed within it.\nManaging: After Launching: stabilising, keeping customers, product-market fit. The Core Market Positioning stands for it.\nGrowing: After Managing: scaling and expanding into new markets. The Corporate & Portfolio Positioning looks as far ahead.",
-   "lines": 40,
+   "text": "Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning is meant to take 3 months.\nSet by the Opening Date and the durations below: planning before the opening, then launching, managing and growing, each for the time set here. Change the Opening Date, or a duration, to change the stage.\nThe four stages are those of the US Small Business Administration's business guide.\nPlanning: How long the planning is meant to take, counted back from the Opening Date (the Review says when it has run longer). A business with no Opening Date yet is planning.\nLaunching: From the Opening Date: the first customers, the MVP, the proof that the market accepts it. The Early Positioning Statement is proved or changed within it.\nManaging: After Launching: stabilising, keeping customers, product-market fit. The Core Market Positioning stands for it.\nGrowing: After Managing: scaling and expanding into new markets. The Corporate & Portfolio Positioning looks as far ahead.",
+   "lines": 42,
    "points": 7,
    "w": 360,
-   "chars": 981,
+   "chars": 980,
    "scenes": [
     "Global Settings"
    ]
@@ -3736,49 +4216,25 @@
    ]
   },
   {
-   "label": "Employer on-cost coefficient",
+   "label": "Channel Fee Table",
    "place": "settings page",
-   "text": "Added to the gross salaries, for the country. It differs by country. In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp",
-   "lines": 12,
+   "text": "What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, for the providers and marketplaces your subchannels and expense cards name, and the rows you add. Edit a rate once here.",
+   "lines": 11,
    "points": 1,
    "w": 360,
-   "chars": 313,
+   "chars": 278,
    "scenes": [
     "Global Settings"
    ]
   },
   {
-   "label": "Insurance per employee",
+   "label": "Chargebacks",
    "place": "settings page",
-   "text": "An amount a month, for key-person and health cover.",
-   "lines": 3,
+   "text": "A share of the channel's revenue set aside for the payments customers dispute and the provider takes back, with its fee. It is added to the commission in the fee line.",
+   "lines": 7,
    "points": 1,
    "w": 360,
-   "chars": 51,
-   "scenes": [
-    "Global Settings"
-   ]
-  },
-  {
-   "label": "Capitalisation limit",
-   "place": "settings page",
-   "text": "A purchase of one unit at or above it is CapEx; below it, OpEx.",
-   "lines": 3,
-   "points": 1,
-   "w": 360,
-   "chars": 63,
-   "scenes": [
-    "Global Settings"
-   ]
-  },
-  {
-   "label": "Useful Life",
-   "place": "settings page",
-   "text": "What it is: The years an asset serves the business before it is worn out, outdated or replaced.\nWhat it does: The cost (CapEx) is spread over those years, a share in each year of use.\nA group has one useful life in years; an asset of the group can have its own under it, and an empty one takes the group's.\nSource: Texas Department of Family and Protective Services (2011) ‘Appendix B: State Property Class Codes’, in Asset Management Handbook. Austin, TX: Texas DFPS. Available at: https://dfps.texas.gov/handbooks/Asset_Management/Files/ASM_px_2.asp (Accessed: 10 October 2026). In the References",
-   "lines": 25,
-   "points": 4,
-   "w": 360,
-   "chars": 598,
+   "chars": 167,
    "scenes": [
     "Global Settings"
    ]
@@ -3820,6 +4276,54 @@
    ]
   },
   {
+   "label": "Employer on-cost coefficient",
+   "place": "settings page",
+   "text": "Added to the gross salaries, for the country. It differs by country. In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp",
+   "lines": 12,
+   "points": 1,
+   "w": 360,
+   "chars": 313,
+   "scenes": [
+    "Global Settings"
+   ]
+  },
+  {
+   "label": "Insurance per employee ($)",
+   "place": "settings page",
+   "text": "An amount a month, for key-person and health cover.",
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 51,
+   "scenes": [
+    "Global Settings"
+   ]
+  },
+  {
+   "label": "Capitalisation limit ($)",
+   "place": "settings page",
+   "text": "A purchase of one unit at or above it is CapEx; below it, OpEx.",
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 63,
+   "scenes": [
+    "Global Settings"
+   ]
+  },
+  {
+   "label": "Useful Life",
+   "place": "settings page",
+   "text": "What it is: The years an asset serves the business before it is worn out, outdated or replaced.\nWhat it does: The cost (CapEx) is spread over those years, a share in each year of use.\nA group has one useful life in years; an asset of the group can have its own under it, and an empty one takes the group's.\nSource: Texas Department of Family and Protective Services (2011) ‘Appendix B: State Property Class Codes’, in Asset Management Handbook. Austin, TX: Texas DFPS. Available at: https://dfps.texas.gov/handbooks/Asset_Management/Files/ASM_px_2.asp (Accessed: 10 October 2026). In the References",
+   "lines": 26,
+   "points": 4,
+   "w": 360,
+   "chars": 598,
+   "scenes": [
+    "Global Settings"
+   ]
+  },
+  {
    "label": "Startup Contingency Fund",
    "place": "settings page",
    "text": "A share of the Total Pre-operational Budget, usually 10 to 20%. It is held when operations start. Source: NYU Entrepreneurship, The Runway Equation (2025).",
@@ -3856,15 +4360,26 @@
    ]
   },
   {
-   "label": "Channel Fee Table",
-   "place": "settings page",
-   "text": "What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, for the providers and marketplaces your subchannels and expense cards name, and the rows you add. Edit a rate once here.",
-   "lines": 10,
-   "points": 1,
-   "w": 360,
-   "chars": 278,
+   "label": "What Identity System does",
+   "place": "page",
+   "text": "Who are we, and why do we exist?\n\nIdentity sets out who your business is and what it stands for; every other System builds on it.\n\nIts pages:\n\nDefinition records your organisation, its positioning, its founders and owners, and the registrations, taxes and legal costs it needs.\nPurpose turns what you stand for into your mission and vision, your values and principles, and your philosophy and manifesto.",
+   "lines": 15,
+   "points": 5,
+   "w": 540,
+   "chars": 403,
    "scenes": [
-    "Global Settings"
+    "Identity System / main / page",
+    "Identity System / main / tile organization",
+    "Identity System / main / tile positioning",
+    "Identity System / main / tile legal-entity-founders",
+    "Identity System / main / tile legal-entity-registrations",
+    "Identity System / main / tile legal-entity-registrations / card 1",
+    "Identity System / main / tile legal-entity-registrations / card 1 / Requirement 1: Assumed Name",
+    "Identity System / main / tile legal-entity-registrations / card 2",
+    "Identity System / main / tile legal-entity-registrations / card 2 / Expense 1: Assumed Name filing",
+    "Identity System / main / tile mission-vision",
+    "Identity System / main / tile values-principles",
+    "Identity System / main / tile philosophy-manifesto"
    ]
   },
   {
@@ -3959,7 +4474,7 @@
    "label": "Authority / Name",
    "place": "tile dialog",
    "text": "The body that keeps the public register your organisation is on; on a further row, the name of that registration.\nFilled in from the country you chose; for another country, write it.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 182,
@@ -3972,7 +4487,7 @@
    "label": "Tax Identification Number (EIN)",
    "place": "tile dialog",
    "text": "The number the tax office knows the organisation by.\nIn some countries it is the registration number; in others it is issued separately when you register for tax.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 162,
@@ -4031,10 +4546,46 @@
    ]
   },
   {
+   "label": "Who do you serve first?",
+   "place": "tile dialog",
+   "text": "The customers your Mission speaks of first: your Segments.\nYour choices write the Mission's draft; change the text freely.",
+   "lines": 6,
+   "points": 2,
+   "w": 360,
+   "chars": 122,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "What do you offer them?",
+   "place": "tile dialog",
+   "text": "What you offer those customers: the Offerings of the Segments you chose.",
+   "lines": 3,
+   "points": 1,
+   "w": 360,
+   "chars": 72,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
+   "label": "What do they gain?",
+   "place": "tile dialog",
+   "text": "Why it matters to them: what they want to achieve, as ticked on their Profiles, the most chosen first.\nBased on: gains (Value Proposition Canvas). In the References (Osterwalder et al., 2014)",
+   "lines": 10,
+   "points": 2,
+   "w": 360,
+   "chars": 191,
+   "scenes": [
+    "Identity System / main / tile mission-vision"
+   ]
+  },
+  {
    "label": "Vision",
    "place": "tile dialog",
    "text": "What will be different for your customers when you succeed, and what will the business be by then?\nThink five to ten years ahead. Describe the result; the steps belong in the Strategy.\nExample: \"Every home in the UK and Ireland has one throw it keeps for life.\"",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 261,
@@ -4069,11 +4620,11 @@
   {
    "label": "What will your business be when your Vision comes true?",
    "place": "tile dialog",
-   "text": "The kind of future your Vision describes.\nYour choices put the matching Strategic Themes first on the Strategy page.",
-   "lines": 7,
-   "points": 2,
+   "text": "The kind of future your Vision describes.",
+   "lines": 3,
+   "points": 1,
    "w": 360,
-   "chars": 116,
+   "chars": 41,
    "scenes": [
     "Identity System / main / tile mission-vision"
    ]
@@ -4129,11 +4680,11 @@
   {
    "label": "Philosophy",
    "place": "tile dialog",
-   "text": "What do you believe about your trade that sets you apart? Why do you work this way?\nExplain the belief; the rules it leads to go in Principles.\nExample: \"We believe a thing made slowly is used for longer, so we make fewer and better.\"",
+   "text": "What do you believe about your trade?\nOne or two sentences that explain the belief; the rules it leads to go in Principles.\nExample: \"We believe a thing made slowly is used for longer, so we make fewer and better.\"",
    "lines": 11,
    "points": 3,
    "w": 360,
-   "chars": 234,
+   "chars": 214,
    "scenes": [
     "Identity System / main / tile philosophy-manifesto"
    ]
@@ -4141,11 +4692,11 @@
   {
    "label": "Manifesto",
    "place": "tile dialog",
-   "text": "What do you stand for, and what do you stand against?\nWrite it for your customers, in your own voice. Draw on your Values and say them in fresh words.\nExample: \"We are for things that last. We are against the throwaway gift.\"",
-   "lines": 11,
+   "text": "What do you stand for?\nWrite it for your customers, in your own voice. Draw on your Values and say them in fresh words.\nExample: \"We are for things that last, made by hand and kept for life.\"",
+   "lines": 10,
    "points": 3,
    "w": 360,
-   "chars": 225,
+   "chars": 191,
    "scenes": [
     "Identity System / main / tile philosophy-manifesto"
    ]
@@ -4166,7 +4717,7 @@
    "label": "Seller & Buyer Relationship",
    "place": "tile dialog",
    "text": "Who pays: the buyer who approves the budget; the person who uses it can be someone else.\nThe positioning statement is written for the buyers; each distinct group of them may need its own.\nB2C (Business-to-Consumer): individuals or consumers who pay for personal or family use.\nB2B (Business-to-Business): businesses, companies, freelancers or public bodies.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\nBased on: Stayman, D. (2015) ‘How to Write Market Positioning Statements’, eCornell #IMPACT, Cornell University, 20 March. Available at: https://ecornell-impact.cornell.edu/how-to-write-market-positioning-statements/ (Accessed: 25 October 2026). In the References\nAlso: Loy, T. (2007) E145 Technology Entrepreneurship, Session 6: Entrepreneurial Marketing. Stanford, CA: Stanford University. Available at: https://web.stanford.edu/class/e145/2007_fall/startup_mktg_details.shtml (Accessed: 25 October 2026). In the References",
-   "lines": 43,
+   "lines": 44,
    "points": 7,
    "w": 360,
    "chars": 1009,
@@ -4178,7 +4729,7 @@
    "label": "Audience Specialisation & Scale",
    "place": "tile dialog",
    "text": "How big the businesses you sell to are. Your Segment's size question offers the sizes that go with it.\nSolopreneurs & Freelancers: individual professionals (immediate decision, need for low cost or self-service).\nStartups & SMBs: small and medium-sized or rapidly growing companies (need for speed, flexibility and an immediate solution).\nMid-Market: medium-sized businesses with structured departments (need for workflows, roles and scale).\nEnterprise or Public Sector: multinationals or public bodies (multi-month sales or tender cycle, need for maximum security).\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\nBased on: U.S. Small Business Administration (n.d.) Market research and competitive analysis. Available at: https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis (Accessed: 25 October 2026). In the References",
-   "lines": 42,
+   "lines": 43,
    "points": 7,
    "w": 360,
    "chars": 938,
@@ -4190,7 +4741,7 @@
    "label": "Buyer's category",
    "place": "tile dialog",
    "text": "What the buyer buys for. It tells the buyer who pays from the person who uses it, whatever the buyer's life stage or scale.\nDirect Buyers: purchasing exclusively for their own personal use.\nProxy Buyers: purchasing exclusively on behalf of someone else (a gift, a parent buying for a child, an employer buying for its staff).\nDual-Intent Buyers: purchasing a single offering to be used by themselves and their dependents (a family plan, a shared tier).\nFor Proxy and Dual-Intent Buyers the questions about the end user follow.\nAt this stage (Planning): choose one. When the stage changes (the Opening Date), an answer over the limit goes back to empty.\nBased on: The Open University (n.d.) ‘3.4 Business decision makers’, in Understanding your customers. Milton Keynes: The Open University (OpenLearn). Available at: https://www.open.edu/openlearn/money-business/understanding-your-customers/content-section-3.4 (Accessed: 26 October 2026). In the References",
-   "lines": 43,
+   "lines": 44,
    "points": 7,
    "w": 360,
    "chars": 958,
@@ -4223,15 +4774,47 @@
    ]
   },
   {
+   "label": "What matters most in how you work?",
+   "place": "tile dialog",
+   "text": "The kind of value your business holds to in its daily work.\nEach choice starts a line of your Values; finish it in your own words.\nBased on: Cameron, K. S. and Quinn, R. E. (2011), Diagnosing and Changing Organizational Culture (the Competing Values Framework), University of Michigan.",
+   "lines": 13,
+   "points": 3,
+   "w": 360,
+   "chars": 285,
+   "scenes": [
+    "Identity System / main / tile values-principles"
+   ]
+  },
+  {
    "label": "Principles",
    "place": "tile dialog",
-   "text": "For each value, what do you always do, and what do you always avoid?\nOne rule a line, beginning \"We …\".\nExample: \"We remake any piece with a fault, at no cost, within a year.\"",
+   "text": "What do you always do?\nFor each value, one rule a line under it, beginning \"We always …\".\nExample: \"We remake any piece with a fault, at no cost, within a year.\"",
    "lines": 9,
    "points": 3,
    "w": 360,
-   "chars": 175,
+   "chars": 161,
    "scenes": [
     "Identity System / main / tile values-principles"
+   ]
+  },
+  {
+   "label": "What Strategy System does",
+   "place": "page",
+   "text": "Where are we going, and how will we get there?\n\nStrategy turns your plan into a direction you can follow and review.\n\nIts pages:\n\nSituation & Direction drafts where your business stands today, suggests your strengths, weaknesses, opportunities and threats, and sets the way you will move towards your Vision.\nThe Strategic Period turns each Theme into Goals and Objectives with dates, owners and measures.\nThe Roadmap shows what happens when.",
+   "lines": 17,
+   "points": 6,
+   "w": 540,
+   "chars": 442,
+   "scenes": [
+    "Strategy System / main / page",
+    "Strategy System / main / tile strategy-foundation-0",
+    "Strategy System / main / tile strategy-foundation-1",
+    "Strategy System / main / tile strategy-foundation-2",
+    "Strategy System / main / tile strategy-foundation-3",
+    "Strategy System / main / tile strategy-foundation-3 / card 1",
+    "Strategy System / main / tile strategy-foundation-3 / card 2",
+    "Strategy System / main / tile strategy-foundation-3 / card 3",
+    "Strategy System / main / tile strategy-foundation-3 / card 4"
    ]
   },
   {
@@ -4285,11 +4868,11 @@
   {
    "label": "How could these changes affect you?",
    "place": "tile dialog",
-   "text": "1 = Threat, 5 = Opportunity; 3 = little effect either way.\n\nHow each change could help or hurt your business. The changes your Segments named start ticked.\nBased on: Aguilar (1967), Scanning the business environment (the external scan behind PESTLE).",
-   "lines": 11,
-   "points": 3,
+   "text": "1 = Threat, 5 = Opportunity; 3 = little effect either way.\n\nHow each change could help or hurt your business. The changes your Segments named start ticked.\nA change rated 4 or 5 is written into your Opportunities, one rated 1 or 2 into your Threats.\nBased on: Aguilar (1967), Scanning the business environment (the external scan behind PESTLE).",
+   "lines": 15,
+   "points": 4,
    "w": 360,
-   "chars": 250,
+   "chars": 344,
    "scenes": [
     "Strategy System / main / tile strategy-foundation-1"
    ]
@@ -4298,7 +4881,7 @@
    "label": "Strategic Compass",
    "place": "tile dialog",
    "text": "Where do you want your organisation to be heading, and what do you want it to build, become, or achieve over the long term?\nChoose a time horizon far enough ahead to give your strategy direction, yet close enough for your organisation to make meaningful decisions about.\nThe Vision is the goal; the Compass is the route.: A future in which every small professional firm can use automation and AI as safely and confidently as a large one. Ten years from now, Quillfield is a trusted name for practical automation among small firms across the north-east United States: a small team of automation specialists, a library of proven and well-documented workflows, and hundreds of client firms whose staff spend their days on skilled work. Success means clients who stay for years, recommend us to their peers and never feel locked in.",
-   "lines": 33,
+   "lines": 34,
    "points": 3,
    "w": 360,
    "chars": 828,
@@ -4310,7 +4893,7 @@
    "label": "Where will growth come from in this period?",
    "place": "tile dialog",
    "text": "The direction your sales grow in during this period: Ansoff's four directions, plus a first launch for a business yet to sell.\nBased on: Ansoff (1957), Strategies for diversification.",
-   "lines": 8,
+   "lines": 9,
    "points": 2,
    "w": 360,
    "chars": 183,
@@ -4322,7 +4905,7 @@
    "label": "What will this period's strategy mainly do?",
    "place": "tile dialog",
    "text": "Match what is inside your business with what is outside it, then choose where the effort goes.\nYour gaps are your SWOT's Weaknesses. Your SWOT suggests a start; change it freely.\nBased on: Weihrich (1982), The TOWS matrix: a tool for situational analysis.",
-   "lines": 12,
+   "lines": 13,
    "points": 3,
    "w": 360,
    "chars": 255,
@@ -4350,7 +4933,7 @@
    "label": "Themes",
    "place": "tile dialog",
    "text": "Growth & Market: Focus on expanding the organisation's customer base, market presence, reach, or overall scale.\nCustomers & Experience: Focus on acquiring, retaining, understanding, and creating greater value for customers, including improving their overall experience.\nProducts & Innovation: Focus on developing, improving, expanding, or innovating the organisation's products, services, offerings, or intellectual property.\nRevenue & Financial Sustainability: Focus on building sustainable revenue, improving profitability, managing costs, strengthening cash flow, and achieving financial stability.\nBrand & Positioning: Focus on strengthening brand recognition, differentiation, reputation, market positioning, and the organisation's relationship with its audience.\nOperations & Capability: Focus on improving operational efficiency and developing the people, systems, technology, resources, and capabilities required to execute the strategy.\nPartnerships & Expansion: Focus on developing strategic partnerships, entering new markets or locations, and creating new opportunities through external relationships.",
-   "lines": 35,
+   "lines": 36,
    "points": 7,
    "w": 480,
    "chars": 1113,
