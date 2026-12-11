@@ -59,7 +59,7 @@ async function foundationPages(page, base) {
     return out;
 }
 
-// (`steps`: "places" or "pages" walks only that step -- CI's laptop part in two jobs side by side (CHECK_WALK; 2026-12-11, the tests review: the places
+// (`steps`: "places" or "pages" walks only that step -- CI's phone and laptop parts in two jobs each, side by side (CHECK_WALK; 2026-12-11, the tests review: the places
 // took a third of the laptop's walk); the set rows read the pages, so they stay with "pages". Without it, both.)
 export async function walkRules(browser, base, example, { sizes = sizesUsed(), pages: pageFilter, slow = 1, only = null, inject = null, steps = null } = {}) {
     const failures = [];

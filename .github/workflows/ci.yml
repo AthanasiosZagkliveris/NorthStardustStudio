@@ -85,10 +85,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # (The laptop, the size with the most rows, walks its places and its pages in two jobs: CHECK_WALK, walk.mjs.)
+        # (The phone and the laptop, the sizes with the most rows, walk their places and their pages in two jobs each: CHECK_WALK, walk.mjs. On the
+        # first run of 2026-12-11 the phone, in one job, took 12.5 minutes, every other part 9 or less.)
         include:
           - part: desktop
-          - part: phone
+          - { part: phone, walk: pages }
+          - { part: phone, walk: places }
           - part: sideways
           - part: tablet-upright
           - part: tablet
