@@ -4,8 +4,8 @@ import { parseAmount } from "./Amounts.ts";
 import { asObject, asText, randomId } from "../answers/Readers.ts";
 import { type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { COST_NATURES, type CostNature } from "./natures.ts";
-import { COST_BEHAVIOURS, COST_FREQUENCIES, COST_GROUPS, FUNDING_CATEGORIES, FUNDING_NEED_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, LOAN_METHODS, PERIOD_FREQUENCIES, type CostBehaviour, type CostFrequency, type CostGroup, type FundingCategory, type FundingNeedCategory, type FundingScheduleKind, type FundingStatus, type LoanMethod, type PeriodFrequency } from "./lists.ts";
-import { PLAN_YEAR_CHOICES, asList, asMonth, asTextList, oneOf } from "./period.ts";
+import { COST_BEHAVIOURS, COST_FREQUENCIES, COST_GROUPS, FUNDING_CATEGORIES, FUNDING_NEED_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, LOAN_METHODS, PERIOD_FREQUENCIES, periodMonths, type CostBehaviour, type CostFrequency, type CostGroup, type FundingCategory, type FundingNeedCategory, type FundingScheduleKind, type FundingStatus, type LoanMethod, type PeriodFrequency } from "./lists.ts";
+import { PLAN_YEAR_CHOICES, asList, asMonth, asTextList, monthOrdinal, oneOf } from "./period.ts";
 
 /* ==========================================================
    Page 4 -- what is stored
@@ -104,17 +104,14 @@ export interface FundingSourceValue {
     received: string;
     schedule: {
         kind: FundingScheduleKind;
-        /** One-time: when. Other: when, if known. */
+        /** One-time: when. */
         month: StrategyMonthValue;
-        /** Periodic. */
-        periodAmount: string;
-        frequency: PeriodFrequency;
-        start: StrategyMonthValue;
-        periods: string;
-        /** Milestone-based. */
+        /** Instalments: how many, as typed (1 to 99). */
+        count: string;
+        /** Instalments: each payment's amount and month (the first and the last chosen, the ones between following them). */
+        instalments: FundingInstalment[];
+        /** Milestones. */
         milestones: { id: string; amount: string; month: StrategyMonthValue; condition: string }[];
-        /** Other: how it is received. */
-        note: string;
     };
     purpose: string;
     /** Ids of the Funding Needs this addresses. */
@@ -233,6 +230,13 @@ export function createMilestone() {
     return { id: randomId("milestone"), amount: "", month: { ...EMPTY_MONTH }, condition: "" };
 }
 
+/** One payment of a source's Instalments. */
+export interface FundingInstalment {
+    id: string;
+    amount: string;
+    month: StrategyMonthValue;
+}
+
 export function createFundingSource(category: FundingCategory): FundingSourceValue {
     return {
         id: randomId("funding"),
@@ -246,12 +250,9 @@ export function createFundingSource(category: FundingCategory): FundingSourceVal
         schedule: {
             kind: "one-time",
             month: { ...EMPTY_MONTH },
-            periodAmount: "",
-            frequency: "monthly",
-            start: { ...EMPTY_MONTH },
-            periods: "",
-            milestones: [],
-            note: ""
+            count: "",
+            instalments: [],
+            milestones: []
         },
         purpose: "",
         needIds: [],
@@ -282,6 +283,59 @@ const CATEGORY_IDS = FUNDING_CATEGORIES.map(entry => entry.id);
 const STATUS_IDS = FUNDING_STATUSES.map(entry => entry.id);
 
 const SCHEDULE_IDS = FUNDING_SCHEDULES.map(entry => entry.id);
+
+/** A month a number of months after another (both as the plan stores them). */
+function monthAfter(month: StrategyMonthValue, months: number): StrategyMonthValue {
+    const first = monthOrdinal(month);
+    if (first === null) {
+        return { ...EMPTY_MONTH };
+    }
+    const ordinal = first + months;
+    return { month: String(ordinal % 12 + 1).padStart(2, "0"), year: String(Math.floor(ordinal / 12)) };
+}
+
+/**
+ * A source's schedule as saved, read into today's (Research 24 s8): One-time, Instalments, Milestones. A Periodic source (removed 2026-12-11) becomes its
+ * Instalments: its Number of Periods the count, Starts the first month, each a period after the one before, its amount per period each payment's (the last
+ * trimmed so they stop at the source's amount, as Periodic counted them). An Other source becomes One-time at its month (its words go to Conditions).
+ */
+function readSchedule(saved: Record<string, unknown>, sourceAmount: string): FundingSourceValue["schedule"] {
+    const kind = asText(saved.kind);
+    const milestones = asList(saved.milestones).map(item => {
+        const milestone = asObject(item);
+        return {
+            id: asText(milestone.id) || randomId("milestone"),
+            amount: asText(milestone.amount),
+            month: asMonth(milestone.month),
+            condition: asText(milestone.condition)
+        };
+    });
+    if (kind === "periodic") {
+        const total = parseAmount(sourceAmount) ?? 0;
+        const periods = Math.min(99, Math.floor(parseAmount(asText(saved.periods)) ?? 0));
+        const each = parseAmount(asText(saved.periodAmount)) ?? (periods > 0 ? total / periods : 0);
+        const count = Math.min(99, periods > 0 ? periods : (each > 0 && total > 0 ? Math.ceil(total / each) : 0));
+        const step = periodMonths(oneOf(saved.frequency, PERIOD_IDS, "monthly"));
+        const start = asMonth(saved.start);
+        let left = total > 0 ? total : each * count;
+        const instalments = Array.from({ length: count }, (_, at) => {
+            const amount = Math.max(0, Math.min(each, left));
+            left -= amount;
+            return { id: randomId("instalment"), amount: amount > 0 ? String(Math.round(amount * 100) / 100) : "", month: monthAfter(start, at * step) };
+        });
+        return { kind: "instalments", month: { ...EMPTY_MONTH }, count: count > 0 ? String(count) : "", instalments, milestones };
+    }
+    return {
+        kind: kind === "other" ? "one-time" : oneOf(saved.kind, SCHEDULE_IDS, "one-time"),
+        month: asMonth(saved.month),
+        count: asText(saved.count).replace(/\D/g, "").slice(0, 2),
+        instalments: asList(saved.instalments).slice(0, 99).map(item => {
+            const instalment = asObject(item);
+            return { id: asText(instalment.id) || randomId("instalment"), amount: asText(instalment.amount), month: asMonth(instalment.month) };
+        }),
+        milestones
+    };
+}
 
 const PERIOD_IDS = PERIOD_FREQUENCIES.map(entry => entry.id);
 
@@ -435,27 +489,11 @@ function parseFinancialFoundation(value: unknown): FinancialFoundationValue {
                     ? row.status as FundingStatus
                     : "",
                 received: asText(row.received),
-                schedule: {
-                    kind: oneOf(schedule.kind, SCHEDULE_IDS, "one-time"),
-                    month: asMonth(schedule.month),
-                    periodAmount: asText(schedule.periodAmount),
-                    frequency: oneOf(schedule.frequency, PERIOD_IDS, "monthly"),
-                    start: asMonth(schedule.start),
-                    periods: asText(schedule.periods),
-                    milestones: asList(schedule.milestones).map(item => {
-                        const milestone = asObject(item);
-                        return {
-                            id: asText(milestone.id) || randomId("milestone"),
-                            amount: asText(milestone.amount),
-                            month: asMonth(milestone.month),
-                            condition: asText(milestone.condition)
-                        };
-                    }),
-                    note: asText(schedule.note)
-                },
+                schedule: readSchedule(schedule, asText(row.amount)),
                 purpose: asText(row.purpose),
                 needIds: asTextList(row.needIds),
-                conditions: asText(row.conditions),
+                // (A source saved with the Other schedule (removed 2026-12-11) keeps its "How It Is Received" words in its Conditions.)
+                conditions: [asText(row.conditions), asText(schedule.kind) === "other" ? asText(schedule.note) : ""].filter(text => text.trim() !== "").join("\n"),
                 equity: asText(row.equity),
                 loan: {
                     rate: asText(loan.rate),

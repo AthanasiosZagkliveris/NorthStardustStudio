@@ -441,7 +441,34 @@ describe("fixes from the financial review", () => {
         expect(schedule.payments[0].interest).toBeCloseTo(120, 6);
     });
 
-    test("periodic funding stops at its total", () => {
+    test("a saved Periodic source reads as its Instalments, stopping at its total", () => {
+        const grant = asFinancialFoundationValue({ funding: [{
+            ...createFundingSource("external"),
+            type: "grant",
+            amount: "10000",
+            status: "approved",
+            schedule: { kind: "periodic", start: month(1), frequency: "quarterly", periodAmount: "1000", periods: "12" }
+        }] }).funding[0];
+        expect(grant.schedule.kind).toBe("instalments");
+        expect(grant.schedule.count).toBe("12");
+        expect(grant.schedule.instalments.map(instalment => instalment.month)).toEqual([month(1), month(4), month(7), month(10), month(1, 2028), month(4, 2028), month(7, 2028), month(10, 2028), month(1, 2029), month(4, 2029), month(7, 2029), month(10, 2029)]);
+        const future = fundingStanding(grant, START).future;
+        expect(future.reduce((sum, arrival) => sum + arrival.amount, 0)).toBe(10000);
+        expect(future).toHaveLength(10);
+    });
+
+    test("a saved Other source reads as One-time, its words kept in its Conditions", () => {
+        const source = asFinancialFoundationValue({ funding: [{
+            ...createFundingSource("other"),
+            conditions: "Repay if the shop closes.",
+            schedule: { kind: "other", month: month(5), note: "Paid when needed" }
+        }] }).funding[0];
+        expect(source.schedule.kind).toBe("one-time");
+        expect(source.schedule.month).toEqual(month(5));
+        expect(source.conditions).toBe("Repay if the shop closes.\nPaid when needed");
+    });
+
+    test("instalments arrive in their months, each its own amount", () => {
         const grant = {
             ...createFundingSource("external"),
             type: "grant",
@@ -449,15 +476,16 @@ describe("fixes from the financial review", () => {
             status: "approved" as const,
             schedule: {
                 ...createFundingSource("external").schedule,
-                kind: "periodic" as const,
-                start: month(1),
-                frequency: "monthly" as const,
-                periodAmount: "1000",
-                periods: "12"
+                kind: "instalments" as const,
+                count: "3",
+                instalments: [
+                    { id: "a", amount: "4500", month: month(1) },
+                    { id: "b", amount: "4500", month: month(4) },
+                    { id: "c", amount: "1000", month: month(7) }
+                ]
             }
         };
-        const future = fundingStanding(grant, START).future;
-        expect(future.reduce((sum, arrival) => sum + arrival.amount, 0)).toBe(10000);
+        expect(fundingStanding(grant, START).future).toEqual([{ month: 1, amount: 4500 }, { month: 4, amount: 4500 }, { month: 7, amount: 1000 }]);
     });
 
     test("an annual cost first paid before the plan keeps its month", () => {
