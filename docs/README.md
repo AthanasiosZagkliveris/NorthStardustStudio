@@ -57,7 +57,7 @@ How a founder uses the app, step by step, and an overview of the app, its specif
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [guide/01-user-guide.md](guide/01-user-guide.md) | playbook | The user guide: how a founder uses the app step by step: the Organisations screen, the Foundation with its Identity and Business Systems, and the tools (Workbook, Notes, Search, Settings, Focus, the reading modes, the Calendar). | 2026-12-11 |
-| [guide/02-overview.md](guide/02-overview.md) | reference | The app: what it is, where its guide and specifications are, and how its answers connect. | 2026-12-07 |
+| [guide/02-overview.md](guide/02-overview.md) | reference | The app: what it is, where its guide and specifications are, and how its answers connect. | 2026-12-11 |
 | [guide/03-future-features.md](guide/03-future-features.md) | proposal | Every idea for after Version 1: an AI Assistant, Team working mode, Voice mode, more languages and countries, the other features ranked and scored, what the first version leaves out, the Business System ideas for later, and the other proposals kept for later. | 2026-12-11 |
 
 ## 4. The design of the Foundation (`design/foundation/`, Foundation 1 and 2)
@@ -129,7 +129,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [design/research/04-age-limits-by-activity.md](design/research/04-age-limits-by-activity.md) | research | Age limits by activity and country: which kinds of business are connected with a minimum age (direct or possible) in the six countries, with sources and status. | 2026-11-28 |
 | [design/research/05-positioning-categories.md](design/research/05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-11-28 |
 | [design/research/06-positioning-sources.md](design/research/06-positioning-sources.md) | research | The sources behind each positioning list of Research 5, what has none, and the pages checked. | 2026-11-28 |
-| [design/research/07-delivery-and-capacity-research.md](design/research/07-delivery-and-capacity-research.md) | research | Delivery and capacity: what the sources say, what the app asked, what was missing, and the seven additions, built as Questions 19. | 2026-11-21 |
+| [design/research/07-delivery-and-capacity-research.md](design/research/07-delivery-and-capacity-research.md) | research | Delivery and capacity: what the sources say, what the app asked, what was missing, and the seven additions, built as Questions 19. | 2026-12-11 |
 | [design/research/08-beta-questionnaire.md](design/research/08-beta-questionnaire.md) | specification | The Beta questionnaire: the 27 questions in three moments (before, as each System is completed, at the first document), each with how it helps and its i; how the answers show what to improve; why these questions; how it is built. | 2026-12-11 |
 | [design/research/09-kinds-of-app-and-systems.md](design/research/09-kinds-of-app-and-systems.md) | research | The kinds of app (web, installable web, store-packaged, web view, native) and what each system and store requires of an app (Android, iPhone and iPad, Windows, macOS, Linux), matched to Tiles. | 2026-11-28 |
 | [design/research/10-protecting-the-app.md](design/research/10-protecting-the-app.md) | research | Protecting the app from copying and digging: what a web app exposes, the ways to protect it (obfuscation, WebAssembly, integrity checks, a server, store integrity), the law (EU copyright, trade secrets), a recommendation in layers, and the GitHub check minutes. | 2026-11-28 |
@@ -169,7 +169,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [design/records/01-log.md](design/records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-11 |
-| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-08 |
+| [design/records/02-to-do-list.md](design/records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-11 |
 | [design/records/03-catalogue-record.md](design/records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-07 |
 | [design/records/04-structure-tables.md](design/records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-02 |
 
@@ -188,8 +188,8 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [ai/README.md](ai/README.md) | index | The map of this folder: what to read first, what to read for a task. | 2026-11-28 |
-| [ai/01-ai-collaboration-rules.md](ai/01-ai-collaboration-rules.md) | rules | Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows. | 2026-11-28 |
+| [ai/README.md](ai/README.md) | index | The map of this folder: what to read first, what to read for a task. | 2026-12-11 |
+| [ai/01-ai-collaboration-rules.md](ai/01-ai-collaboration-rules.md) | rules | Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows. | 2026-12-11 |
 | [ai/02-review.md](ai/02-review.md) | rules | The standard a screen is judged by: criteria by kind (type, spacing, controls, colour, tiles, cards, tables, windows, pages, data), how each is measured and the report (sections 1 to 12), and the checklist to tick before saying done (section 13). | 2026-12-10 |
 | [ai/03-toolchain-and-verification-playbook.md](ai/03-toolchain-and-verification-playbook.md) | playbook | What to run after a change (typecheck, tests, the lints and document checks, build, layout check) and the list of expected test failures. | 2026-12-11 |
 | [ai/04-code-map.md](ai/04-code-map.md) | reference | Where things are in src: the folders and what is in each; the rules for a new file. | 2026-12-10 |
@@ -239,7 +239,7 @@ Plans that are still open and not started; each leaves for the archive when it i
 |---|---|---|---|
 | [proposals/workspace-d-duplicate-scenarios-compare.md](proposals/workspace-d-duplicate-scenarios-compare.md) | proposal | Workspace features D, not started: duplicate an Organisation or a card, financial scenarios, compare. | 2026-11-28 |
 | [proposals/workspace-e-founder-helpers.md](proposals/workspace-e-founder-helpers.md) | proposal | Workspace features E, not started: helpers for founders (what would it take, the lender-ready check, the one-pager, glossary hints). | 2026-11-28 |
-| [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, the web app built (batches 2, 3, 3b, 4a), the stores still to do: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-12-01 |
+| [proposals/apps-on-every-system.md](proposals/apps-on-every-system.md) | proposal | The app on every system, the web app built (batches 2, 3, 3b, 4a), the stores still to do: every requirement for the web app, Android and the iPhone, grouped by the work they share, and the work in batches 0 to 9. | 2026-12-11 |
 
 ## 15. The archive (`archive/`)
 
@@ -258,6 +258,7 @@ Documents that are finished or replaced; each is kept for its information.
 | [archive/log/log-archive-2026-11-11-to-17.md](archive/log/log-archive-2026-11-11-to-17.md) | archive | Older rows of the log (Records 1): sections 4.1 and 4.4 from 2026-11-11 to 2026-11-17. | 2026-11-21 |
 | [archive/log/log-archive-2026-11-18-to-21.md](archive/log/log-archive-2026-11-18-to-21.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-18 to 2026-11-21. | 2026-11-28 |
 | [archive/log/log-archive-2026-11-22-to-28.md](archive/log/log-archive-2026-11-22-to-28.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-22 to 2026-11-28. | 2026-12-01 |
+| [archive/log/log-archive-2026-11-29-to-12-05.md](archive/log/log-archive-2026-11-29-to-12-05.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-29 to 2026-12-05. | 2026-12-11 |
 | [archive/log/layout-rules-history.md](archive/log/layout-rules-history.md) | archive | The history of the layout rules (AI 9): the words a later decision replaced and the old citation map, moved out on 2026-12-09 so AI 9 holds the rules in force only. | 2026-12-11 |
 | [archive/proposals/card-links.md](archive/proposals/card-links.md) | archive | Proposal: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources could link to each activity group (formerly Questions 14; not built). | 2026-11-28 |
 | [archive/proposals/cost-section-proposal.md](archive/proposals/cost-section-proposal.md) | archive | Proposal: what the Cost section should record (the page was built afterwards). | 2026-11-28 |
