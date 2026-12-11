@@ -206,7 +206,7 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 
 ### 6.2 What similar apps do
 
-No business planning app publishes its feedback questionnaire. LivePlan asks guided questions about the business to build the forecast and offers a personal onboarding call [B8]; IdeaBuddy opens with a setup assistant (from a third-party guide). Start-ups commonly use the Sean Ellis question with two or three follow-ups [B6][B7]. TILES's questionnaire is its own design.
+What the business planning apps ask at the start, and that none publishes its feedback questionnaire: Research 23, section 6.1 (moved there on 2026-12-11). Start-ups commonly use the Sean Ellis question with two or three follow-ups [B6][B7]. TILES's questionnaire is its own design.
 
 ### 6.3 TILES checked
 

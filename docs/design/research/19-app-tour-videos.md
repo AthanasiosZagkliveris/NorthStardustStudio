@@ -53,7 +53,7 @@ Related: Interface 12 (the tour the videos show), Research 18 (the welcome), Res
 | Canva, product tour | under a minute [8][14] | Templates, editing and export, one after another |
 | Duolingo, demo | about 30 to 42 seconds (sources differ) [8] | The app's own screens, fast cuts |
 | Notion, demos | a set of short tours, one per feature [15] | "Start tour" walkthroughs; 30 to 90 seconds each |
-| LivePlan, product tour | about 2 minutes (Research 16) | The screens with a voice explaining them |
+| LivePlan, product tour | about 2 minutes (Research 23, section 6.1) | The screens with a voice explaining them |
 
 What they share: the app itself on screen, one idea per scene, a visible pointer or highlight, short text, and a length well under 2 minutes for each part. Interactive in-app tours (Research 18) add a step count ("2 of 9"), a highlight on one part, and a way to skip; most people skip tutorials, and in-context help works best [16].
 

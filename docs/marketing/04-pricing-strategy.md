@@ -2,7 +2,7 @@
 
 Status: **proposal**, written 2026-12-01. What the business planning apps closest to TILES charge and how, who they serve and how popular they are, TILES compared, the pricing options for Version 1 and the one recommended, and how the Beta questionnaire tests it. Asked by the owner on 2026-12-01 (15:03 UTC+2): "Do online research regarding other similar apps ... check their prices and charging system, popularity (sales), and target audience, and features. After that, we need to compare with mine, and figure out a pricing strategy." TILES is free during the Beta (the Terms of Use). Revised the same day (owner, 15:08 UTC+2, on "The business documents are not the core service but an output!"): the price now follows the service, not the export. Revised 2026-12-02 (owner, 2026-12-01 21:24 and 2026-12-02 00:11 UTC+2: no one-off price; 00:13: "Compare what my app does/offers/tools/modes/etc, with the others. Check the others prices, and where we should stand"): a feature-by-feature comparison, and a monthly or yearly price.
 
-Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the competitors and TILES's advantages), Research 8, section 1 (E9, the questionnaire's price question), `proposals/apps-on-every-system.md` (the stores).
+Related: `marketing/01-marketing-plan.md` (the channels), Research 23 (the competitors, their prices and TILES compared), Research 16 (what TILES lacks), Research 8, section 1 (E9, the questionnaire's price question), `proposals/apps-on-every-system.md` (the stores).
 
 ## Contents
 
@@ -17,49 +17,15 @@ Related: `marketing/01-marketing-plan.md` (the channels), Research 16 (the compe
 
 ## 1. What the competitors charge
 
-Prices in US dollars, as listed in 2026; sources disagree often, and several sites showed sale prices, so each is a range. Popularity is shown by what is published (user counts are rare; review counts are a rough sign of reach).
-
-| App | Billing | Price | Audience | Popularity | Main features |
-|---|---|---|---|---|---|
-| **LivePlan** | Subscription, monthly or yearly; per company | Standard $20 a month ($15 yearly), Premium $40 ($30 yearly); a money-back window (35 or 60 days, by source); no free tier | Founders needing a plan for a bank or the SBA; advisers, lenders, educators | "Over 1.5M businesses served"; 4.5 of 5 from about 200 reviews on Capterra; its content site Bplans about 1.5M visits a month | Guided plan, AI writing, linked statements, funding-readiness review, pitch, dashboards and accounting links (Premium) [1][2] |
-| **Upmetrics** | Subscription, monthly or yearly | Premium $19 a month (about $14 yearly), Professional $49; 15-day refund | Formal plans on a smaller budget | "Thousands of users"; about 115 reviews on Capterra, 4.7 on G2 (29 reviews) | AI drafts, 400+ sample plans, 7-year forecast, pitch deck [3][4] |
-| **IdeaBuddy** | Subscription, monthly or yearly; once a lifetime deal | Dreamer $15, Founder $20, Team $25 a month (lower yearly); a lifetime deal reported at $145–195; 15-day free trial | First-time founders at the idea stage; schools and incubators | About 80 reviews on Capterra; "#1 for ideation" (Forbes, its own claim) | Guide, Idea Plan canvas, validation, financial plan, AI help [5][6] |
-| **Bizplan** | Subscription, or once | $29 a month, $249 a year, or **$349 once** (lifetime) | Start-ups raising money | Not published | Drag-and-drop plan, forecasting, investor sharing [7] |
-| **ProjectionHub** | **Once per projection**, or yearly | $99–119 a projection; $199–599 a year | Financial projections for loans | Not published | Projections and loan formats [7] |
-| **Enloop** | Subscription | $11–24 a month yearly, $20–40 monthly; reported closed to new sign-ups | A fast automated draft | Low | Automated plan and score [7] |
-| **PlanGuru** | Subscription | $83–99 a month | Accountants and finance work | Not published | Budgeting and forecasting [7] |
+Moved on 2026-12-11 to Research 23 (the competitors in one document), section 3: billing, prices, popularity and the main paid features of LivePlan, Upmetrics, IdeaBuddy, Bizplan, ProjectionHub, Enloop, PlanGuru and the others.
 
 ## 2. What the prices show
 
-- **Most charge a monthly subscription**, $15 to $40, with half off for a year paid at once. That suits a business that plans every month (dashboards, actuals); it is the commonest complaint from founders who write one plan (Research 16, section 5).
-- **One-off prices exist** where the job is done once: Bizplan's $349 lifetime, ProjectionHub's $99–119 per projection, IdeaBuddy's lifetime deal of about $150–200.
-- **Free tiers are thin:** most give a trial of 15 to 35 days or one idea; none is free in full.
-- **The price follows a server's cost:** every competitor keeps the plans online, runs AI and accounting links, and pays for it monthly.
+Moved on 2026-12-11 to Research 23, section 3 (what the prices show).
 
 ## 3. TILES compared
 
-Feature by feature against the entry plan of the three closest apps (prices checked again on 2026-12-02 [9][10][11]; TILES as live, Research 16, section 6).
-
-| What a founder gets | LivePlan Standard ($20 a month, $15 yearly) | Upmetrics Premium ($19 a month, about $14 yearly) | IdeaBuddy Dreamer to Founder ($15 to $20 a month) | TILES |
-|---|---|---|---|---|
-| A guided start, no blank page | Sections with AI drafting | AI first draft | Step-by-step Guide | Questions with options, filtered by earlier answers and the country |
-| Who the business is: purpose, values, brand | A short company summary | A short summary | A short summary | Identity (Definition, Purpose, Founders, Registrations) and Brand (Ambassador, Style) |
-| Customers, competitors, value proposition, offerings | Yes | Yes | Yes | Yes, for each Segment, with SWOT and Profiles |
-| Channels, relationship, sales forecast | Partly | Partly | Partly | Yes, for each Segment |
-| Resources, activities, partners, capacity to deliver | No | No | No | Yes, with the hours and skills check |
-| Forecast with three linked statements | Yes (strongest) | Yes, 7 years | Lighter | Yes, with funding request, financial plan, stress test and survival budget |
-| Strategy: SWOT, goals, roadmap | Milestones | SWOT and strategy | Partly | Situation & Direction, Themes, Goals, Objectives, Roadmap |
-| Business Model Canvas | Idea Canvas | Yes | Idea Plan | Written from the answers |
-| Legal set-up for the country | No (US-centred) | No | No | Registrations, taxes and legal costs for six countries |
-| Help beside each step | Yes, with videos | Yes | Yes | An "i" everywhere, from listed official and academic sources |
-| Export | PDF, Word | PDF, Word | PDF, Word, Excel | PDF, Markdown, CSV (Word planned) |
-| AI writing | Yes | Yes | Yes | Not yet (planned, opt-in) |
-| Working with others | Premium | Team plans | Team plan | Not yet (planned) |
-| Actuals, dashboards, accounting links | Premium ($40) | Professional ($49) | No | Not yet (planned) |
-| Sample plans | 550+ | 400+ | Templates | Two full examples |
-| Privacy | Plans on their servers | On their servers | On their servers | On the device, no account, no tracking |
-| Devices | Web, online | Web, online | Web, online | Phone, tablet, computer; installs; works offline |
-| Reading comfort | Light | Light | Light | Light, Sepia, Dark, Auto; text sizes; keyboard shortcuts; WCAG 2.2 AA |
+The feature-by-feature table against the entry plans of LivePlan, Upmetrics and IdeaBuddy moved on 2026-12-11 to Research 23, section 11.2.
 
 **Where TILES stands:** at the level of the **entry plans** for planning depth, and beyond them in breadth (Identity, Brand, capacity, the legal set-up, strategy) and in privacy, offline use and reading comfort. It sits **below the premium plans** ($30 to $49), which charge for AI, collaboration, actuals and accounting links that TILES does not have yet. And it costs far less to run: the plan lives on the founder's device.
 
@@ -104,16 +70,6 @@ Read together with E7 (how much they would miss TILES): the amounts of those who
 
 ## 8. Sources
 
-1. LivePlan, home and pricing pages, read 2026-11-30 (Research 16, source 1)
-2. Capterra, LivePlan: https://www.capterra.com/p/142049/LivePlan/
-3. Upmetrics, "Upmetrics vs LivePlan" (vendor-written): https://upmetrics.co/blog/upmetrics-vs-liveplan ; Startup Savant, Upmetrics review: https://startupsavant.com/service-reviews/upmetrics
-4. Capterra, Upmetrics: https://www.capterra.com/p/171456/Business-Plan-Software/
-5. G2, IdeaBuddy: https://www.g2.com/products/ideabuddy/reviews ; Capterra, IdeaBuddy: https://www.capterra.com/p/204342/IdeaBuddy/
-6. IdeaBuddy, "Best business plan software review (2026 update)" (vendor-written): https://ideabuddy.com/blog/best-business-plan-software/ ; Airyzing, IdeaBuddy review: https://airyzing.com/ideabuddy-review/
-7. Fit Small Business, "Best business plan software": https://fitsmallbusiness.com/best-business-plan-software/ ; Fortunly, "Best business plan software": https://fortunly.com/business/best-business-plan-software/ ; Seed Angels, "Business plan software, 8 tools compared": https://seedangels.ai/blog/business-plan-software
-8. SurveyMonkey, "Gabor-Granger vs. Van Westendorp": https://www.surveymonkey.com/market-research/resources/gabor-granger-vs-van-westendorp/
-9. Capterra, LivePlan pricing: https://www.capterra.com/p/142049/LivePlan/pricing/ ; Ecommerce Paradise, "LivePlan pricing 2026": https://ecommerceparadise.com/liveplan-pricing-2026-why-the-real-price-is-30-not-15/
-10. Capterra, Upmetrics pricing: https://www.capterra.com/p/171456/Business-Plan-Software/pricing/ ; TrustRadius, Upmetrics pricing: https://www.trustradius.com/products/upmetrics/pricing
-11. Capterra, IdeaBuddy pricing: https://www.capterra.com/p/204342/IdeaBuddy/pricing/
+Sources 1 to 7 and 9 to 11 (the competitors' prices) moved on 2026-12-11 to Research 23, section 12, as P1 to P7 and P9 to P11.
 
-Prices come from review and comparison sites that often disagree and age quickly; each is to be checked on the vendor's own page before it is quoted outside this document.
+8. SurveyMonkey, "Gabor-Granger vs. Van Westendorp": https://www.surveymonkey.com/market-research/resources/gabor-granger-vs-van-westendorp/

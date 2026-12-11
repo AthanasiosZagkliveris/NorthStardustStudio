@@ -2,7 +2,7 @@
 
 Status: **proposal**, written 2026-12-01. Where and how to promote TILES on a small budget, what the apps closest to it do, the message, the channels in order of priority, the plan from now to Version 1, and how the other marketing documents fit in. Asked by the owner on 2026-12-01 (11:10 UTC+2): "Do online research and think the best ways to promote, and where the app. Check also, how the other apps did. Combine these information with the others from the marketing promoting files. Restructure and update the files."
 
-Related: `marketing/02-store-text.md` (the words in the stores), `marketing/03-promo-video.md` (the video), Research 16 (the competitors and TILES's advantages), Research 17 (the help and data pages), Research 18 (the welcome), `proposals/apps-on-every-system.md` (the stores), Records 2, 5.16 (the owner's reminders).
+Related: `marketing/02-store-text.md` (the words in the stores), `marketing/03-promo-video.md` (the video), Research 23 (the competitors and TILES's advantages), Research 17 (the help and data pages), Research 18 (the welcome), `proposals/apps-on-every-system.md` (the stores), Records 2, 5.16 (the owner's reminders).
 
 ## Contents
 
@@ -20,7 +20,7 @@ Related: `marketing/02-store-text.md` (the words in the stores), `marketing/03-p
 
 - **Who:** people starting a business, alone or with a small team, who need a clear plan and are new to planning (the audience of Questions 4); first in the United Kingdom, Ireland, the United States, Canada, Australia and New Zealand, and useful anywhere.
 - **Where they already are:** searching for "how to write a business plan", "startup costs", "break-even"; in founder communities and local groups; at business support services (enterprise agencies, libraries' business centres, small business development centres); in enterprise courses at universities and colleges; on LinkedIn.
-- **The message, from Research 16's advantages:**
+- **The message, from TILES's advantages (Research 23, section 11.4):**
   1. Specific questions with options, filtered by your earlier answers and your country: no blank page.
   2. Your plan stays on your device: no account, works offline.
   3. Explanations from trusted, listed sources.
@@ -30,14 +30,7 @@ Related: `marketing/02-store-text.md` (the words in the stores), `marketing/03-p
 
 ## 2. How the competitors promote themselves
 
-| App | What they do | What TILES can take from it |
-|---|---|---|
-| **LivePlan** | A content site, Bplans, with free articles and sample plans, said to bring about 1.5 million visitors a month into the product [1]; partner pages for small business development centres, lenders, educators and accelerators; comparison pages against ChatGPT, Excel, templates and competitors; webinars; review badges and user counts (Research 16, source 1) | Useful free content from the "i" texts and the Glossary; pages for the bodies that advise founders |
-| **Upmetrics** | 400+ sample plans found through search; a free resources page (e-books, checklists, templates); an affiliate programme paying 30% recurring [2]; Product Hunt launches; "alternatives" pages | Free resources; an affiliate programme only once TILES has a price |
-| **IdeaBuddy** | Free small AI tools (name, slogan, value proposition generators); partnerships with accelerators and student programmes [3]; a lifetime deal on AppSumo; review badges (Capterra, G2, Forbes); solution pages for incubators and business schools (Research 16, source 2) | Small free tools; partnerships with programmes for founders and students |
-| **Phone apps** | Store listings alone; few reviews | The stores need ratings and screenshots to work |
-
-**What they share:** free help that ranks in search, partnerships with the people who advise founders, review sites, and a launch on Product Hunt.
+Moved on 2026-12-11 to Research 23 (the competitors in one document), section 8: what LivePlan, Upmetrics, IdeaBuddy and the phone apps do. **What TILES can take from it:** useful free content from the "i" texts and the Glossary, and pages for the bodies that advise founders (LivePlan); free resources, and an affiliate programme only once TILES has a price (Upmetrics); small free tools, and partnerships with programmes for founders and students (IdeaBuddy); ratings and screenshots in the stores (the phone apps).
 
 ## 3. What works on a small budget
 
@@ -105,9 +98,8 @@ The help page and the data page stay in Research 17, the welcome in Research 18 
 
 ## 9. Sources
 
-1. Leveling Up, "How Bplans created a content production process" (podcast notes): https://www.levelingup.com/?p=4227
-2. Upmetrics, Affiliate Program: https://upmetrics.co/affiliate
-3. IdeaBuddy, "Partnership with Kickstart Global": https://ideabuddy.com/blog/partnership-with-kickstart-global
+Sources 1 to 3 (how the competitors promote themselves) moved on 2026-12-11 to Research 23, section 12, as K1 to K3.
+
 4. Setapp, "How to advertise an app without paid ads in 2026": https://setapp.com/how-to/advertise-app-without-paid-ads
 5. Superapp, "How to promote an app (2026): the no-budget playbook": https://superapp.dev/blog/how-to-get-users-for-your-app-the-complete-guide-to-65kmonth
 6. Postiv, "How to promote your app with $0: LinkedIn organic playbook": https://postiv.ai/blog/promote-app-without-budget

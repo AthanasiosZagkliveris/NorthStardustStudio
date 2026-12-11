@@ -2,7 +2,7 @@
 
 Status: **reference**, written 2026-12-01. The words of TILES on Google Play and the Microsoft Store (the short and the full description), in the owner's final wording of 2026-11-28 (15:37 UTC+2); moved here from the apps plan (G5.3) when the marketing folder was made (owner, 2026-12-01 04:00 UTC+2: "make a folder and name it promoting or marketing. There we should have all the documents, regarding the promo").
 
-Related: `marketing/01-marketing-plan.md` (the plan this text serves), `proposals/apps-on-every-system.md` (G5, the store kit), `marketing/03-promo-video.md`, Research 16 (what competitors say).
+Related: `marketing/01-marketing-plan.md` (the plan this text serves), `proposals/apps-on-every-system.md` (G5, the store kit), `marketing/03-promo-video.md`, Research 23 (what competitors say).
 
 The same text for Google Play and the Microsoft Store: plain text, the titles in capitals on their own lines (the stores show no Markdown). About 530 words, 3,100 characters (Google Play allows 4,000; the Microsoft Store 10,000).
 

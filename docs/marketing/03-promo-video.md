@@ -2,7 +2,7 @@
 
 Status: **research**, written 2026-12-01. How short app videos are made and where they are shown, what the stores ask for, and a first plan and script for a TILES video. Needs further work before recording (owner, 2026-12-01 04:00 UTC+2: "Video - Same process with the above. Also, this part would need further work."). Asked with the welcome research (Research 18).
 
-Related: `marketing/01-marketing-plan.md` (where the video is used), `marketing/02-store-text.md` (the words the video echoes), Research 16 (M2 and the batch B2), Research 18 (the welcome).
+Related: `marketing/01-marketing-plan.md` (where the video is used), `marketing/02-store-text.md` (the words the video echoes), Research 16 (M2 and the batch B2), Research 23 (the competitors' tours), Research 18 (the welcome).
 
 ## Contents
 
@@ -35,9 +35,7 @@ Related: `marketing/01-marketing-plan.md` (where the video is used), `marketing/
 
 ## 3. What the planning apps show
 
-- LivePlan links a product tour of about 2 minutes from its home page (Research 16, source 1).
-- IdeaBuddy has a Product Tour page (Research 16, source 2).
-- Both show the screens with a voice explaining them; neither uses actors.
+Moved on 2026-12-11 to Research 23 (the competitors in one document), section 6.1: LivePlan's and IdeaBuddy's product tours.
 
 ## 4. A first plan for TILES
 
