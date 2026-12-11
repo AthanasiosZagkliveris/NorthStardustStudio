@@ -17,7 +17,7 @@ Status: **reference**, written 2026-11-21. The app's tests: where they are, how 
 
 ### Where they are and how they run
 
-The app has 2,401 tests in 223 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
+The app has 2,401 tests in 224 files (2,399 pass, 2 are skipped on purpose: they rewrite the saved examples and the saved document words, and run only when asked), counted on the first-visit build of 2026-12-03. Most test files sit beside the file they test and carry its name with `.test.ts` or `.test.tsx` added, so `FinancialModel.ts` is tested by `FinancialModel.test.ts` next to it. The house-rule tests and the shared test helpers are in src/test/.
 
 They are written with Vitest and come in two kinds:
 
@@ -43,9 +43,9 @@ More than four tests in five check either the screens (1,003) or the business ru
 
 | Group | Tests | Files | Where | What it protects |
 | --- | --- | --- | --- | --- |
-| Screens | 1,007 | 98 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
+| Screens | 1,008 | 98 | `src/components/` | every card, tile, field, rail and dialog draws and behaves as specified |
 | Business rules | 907 | 70 | `src/framework/engine/` | the questions, choices, money, legal and channel logic gives the right answers |
-| Saved data and examples | 158 | 17 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
+| Saved data and examples | 159 | 18 | `src/services/`, `src/data/`, `src/hooks/` | saving, loading, old answers and the two example businesses |
 | Whole pages | 115 | 10 | `src/pages/` | each page opens, moves and exports as a whole |
 | Design system and docs | 128 | 22 | `src/library/`, `src/styles/`, `src/docs/`, `src/test/` | the look stays on the tokens; the docs name only what exists |
 | Content files | 63 | 1 | `src/framework/parser/` | the Systems' Markdown links resolve and their three files agree |
@@ -74,7 +74,7 @@ These run the app's logic without drawing anything, so they are fast and exact a
 ### Saved data and examples: 148 tests
 
 - **Services** (110): saving and loading an Organisation, bringing old answers up to date, and the two example businesses (Quillfield and Lumen & Loom) checked for drift and completeness.
-- **Data** (33) and **hooks** (4): the glossary places and the shared hooks.
+- **Data** (33) and **hooks** (5): the glossary places and the shared hooks.
 
 ### Whole pages: 115 tests
 
@@ -134,7 +134,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve
 
-### src/components/controls/ (8 files, 36 tests)
+### src/components/controls/ (8 files, 37 tests)
 
 #### backWord.test.ts (2)
 
@@ -179,11 +179,12 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
   - leaves a tick box and the rounds untouched when the page draws again with the same values, and still calls the newest handler
   - writes a box again when what it shows changes
 
-#### TextField.test.tsx (2)
+#### TextField.test.tsx (3)
 
-- **TextField: the letters show at once, the page follows** (2)
+- **TextField: the letters show at once, the page follows** (3)
   - hands every change on in order, and the page draws the words
   - keeps the newest words while the page is behind, and shows a value the page sends that it did not send (an undo)
+  - leaves the box's inner text alone while typing, so the page is not restyled at every key
 
 #### TitleTooltips.test.tsx (10)
 
@@ -3236,7 +3237,7 @@ These files hold the interview's questions: which are asked, in what order, whic
   - vat-registration → 1.3 Registrations, VAT is on its page
   - sic-code → 1.1 the Organisation, Activities is on its page
 
-### src/hooks/ (1 file, 4 tests)
+### src/hooks/ (2 files, 5 tests)
 
 #### useListAutoFormat.test.tsx (4)
 
@@ -3245,6 +3246,11 @@ These files hold the interview's questions: which are asked, in what order, whic
   - normalizes every '- ' line in a pasted multi-line block into real bullets
   - keeps a renumbered run sequential when Enter inserts a new item in the middle
   - keeps the cursor at the end of a pasted numbered block whose renumbering adds a digit
+
+#### useScrollRules.test.tsx (1)
+
+- **useScrollRules: the space under a long page's end** (1)
+  - stays on where it adds nothing (a phone's page), instead of switching off and on at every change
 
 ### src/services/ (13 files, 121 tests)
 

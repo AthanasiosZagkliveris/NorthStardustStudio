@@ -143,7 +143,7 @@ describe("the lists on the page tiles are real controls", () => {
         fireEvent.mouseDown(second);
         fireEvent.click(second);
         expect(screen.getAllByRole("dialog")).toHaveLength(2);
-        expect(floatingCardHost()!.textContent).toContain("Second");
+        expect([...floatingCardHost()!.querySelectorAll("textarea")].map(box => box.value)).toContain("Second");
         expect(floatingCardHost()!.querySelectorAll(".floating-card-item")).toHaveLength(1);
         // A press on empty space closes the card alone; the dialog stays.
         fireEvent.mouseDown(document.body);

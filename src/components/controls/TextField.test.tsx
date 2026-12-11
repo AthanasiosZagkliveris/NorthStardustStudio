@@ -38,4 +38,21 @@ describe("TextField: the letters show at once, the page follows", () => {
         expect(box.value).toBe("a");
     });
 
+    it("leaves the box's inner text alone while typing, so the page is not restyled at every key", () => {
+        function Page() {
+            const [words, setWords] = useState("start");
+            return <TextField ariaLabel="Note" list={false} value={words} onChange={setWords} />;
+        }
+        render(<Page />);
+        const box = screen.getByRole("textbox", { name: "Note" }) as HTMLTextAreaElement;
+        expect(box.value).toBe("start");
+        const watch = new MutationObserver(() => undefined);
+        watch.observe(box, { childList: true, characterData: true, subtree: true });
+        fireEvent.change(box, { target: { value: "start a" } });
+        fireEvent.change(box, { target: { value: "start ab" } });
+        expect(box.value).toBe("start ab");
+        expect(watch.takeRecords()).toEqual([]);
+        watch.disconnect();
+    });
+
 });

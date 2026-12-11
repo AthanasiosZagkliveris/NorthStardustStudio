@@ -50,6 +50,16 @@ export default function TextField({ value, onChange, className, ariaLabel, place
         sent.current.push(next);
         startTransition(() => onChange(next));
     }, [onChange]);
+    /* THE BOX'S WORDS ARE WRITTEN ONLY WHEN THEY DIFFER (Research 12, s4): React writes a controlled text area's default text again after every key, which
+       replaces the box's inner text, and the browser then restyles the whole page (the app's `:has()` rules look inside boxes). So the box is handed its
+       words here, only when they are not already in it (a reset, an undo, a list's bullet); typed letters are in it already. Written before the list
+       writing places the cursor. */
+    useLayoutEffect(() => {
+        const box = element.current;
+        if (box && box.value !== shown) {
+            box.value = shown;
+        }
+    }, [shown]);
     const listAutoFormat = useListAutoFormat(shown, change);
     const setRefs = useCallback((node: HTMLTextAreaElement | null) => {
         element.current = node;
@@ -79,7 +89,6 @@ export default function TextField({ value, onChange, className, ariaLabel, place
             rows={rows}
             placeholder={placeholder}
             disabled={disabled}
-            value={shown}
             onChange={list ? listAutoFormat.onChange : (event) => change(event.target.value)}
             onKeyDown={onKeyDown ?? (list ? listAutoFormat.onKeyDown : undefined)}
             onBlur={onBlur}

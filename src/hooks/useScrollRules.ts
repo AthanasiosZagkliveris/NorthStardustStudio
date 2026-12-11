@@ -45,6 +45,13 @@ export default function useScrollRules() {
 
         let frame = 0;
 
+        // (Each scroller's bottom padding just before its reserve was set; forgotten on resize, as the screen's rules may change it.)
+        let paddingBefore = new WeakMap<HTMLElement, number>();
+
+        function bottomPadding(node: HTMLElement): number {
+            return parseFloat(getComputedStyle(node).paddingBottom) || 0;
+        }
+
         function mark() {
             frame = 0;
             const reserve = window.innerHeight * 0.25;
@@ -56,8 +63,14 @@ export default function useScrollRules() {
                 }
                 const end = dialog.offsetTop + dialog.offsetHeight;
                 if (end > layer.clientHeight + 2) {
-                    layer.setAttribute("data-reserve", "");
-                    layer.style.setProperty("--reserve-end", end + reserve + "px");
+                    // (Written only when it changes: writing the same value again still makes the browser restyle the whole page, at every key typed.)
+                    if (!layer.hasAttribute("data-reserve")) {
+                        layer.setAttribute("data-reserve", "");
+                    }
+                    const at = end + reserve + "px";
+                    if (layer.style.getPropertyValue("--reserve-end") !== at) {
+                        layer.style.setProperty("--reserve-end", at);
+                    }
                 } else if (layer.hasAttribute("data-reserve")) {
                     layer.removeAttribute("data-reserve");
                     layer.style.removeProperty("--reserve-end");
@@ -70,12 +83,18 @@ export default function useScrollRules() {
                 const total = isPage ? (document.scrollingElement?.scrollHeight ?? 0) : scroller.scrollHeight;
                 const room = isPage ? window.innerHeight : scroller.clientHeight;
                 const has = node.hasAttribute("data-reserve");
-                const without = has ? total - reserve : total;
-                const needs = without > room + 2;
+                // (What the reserve really adds where it is on: the padding now less the padding before it was set. A phone's page keeps none, so taking a quarter
+                // of the window off there switched the reserve off and on again at every key typed, and the whole page was restyled each time.)
+                const carrier = node.matches(".floating-card-host") ? (node.querySelector<HTMLElement>(".floating-card-stack") ?? node) : node;
+                const before = paddingBefore.get(node);
+                const added = has ? (before === undefined ? reserve : Math.max(0, bottomPadding(carrier) - before)) : 0;
+                const needs = total - added > room + 2;
                 if (needs !== has) {
                     if (needs) {
+                        paddingBefore.set(node, bottomPadding(carrier));
                         node.setAttribute("data-reserve", "");
                     } else {
+                        paddingBefore.delete(node);
                         node.removeAttribute("data-reserve");
                     }
                 }
@@ -89,14 +108,19 @@ export default function useScrollRules() {
         }
 
         document.addEventListener("wheel", onWheel, { passive: false });
-        window.addEventListener("resize", later);
+        function resized() {
+            paddingBefore = new WeakMap();
+            later();
+        }
+
+        window.addEventListener("resize", resized);
         const observer = new MutationObserver(later);
         observer.observe(document.body, { childList: true, subtree: true });
         later();
 
         return () => {
             document.removeEventListener("wheel", onWheel);
-            window.removeEventListener("resize", later);
+            window.removeEventListener("resize", resized);
             observer.disconnect();
             if (frame !== 0) {
                 window.cancelAnimationFrame(frame);
