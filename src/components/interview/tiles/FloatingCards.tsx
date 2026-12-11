@@ -47,7 +47,6 @@ function headerOwnsEscape(event: KeyboardEvent): boolean {
  * ASKS THE PAGE'S TILES TO OPEN SOMETHING: a card of a tile (`card`, floating) or a section inside a tile's dialog (`tile` and `box`). A card that is linked to another
  * (a Legal expense to its registration, a registration to its expense) says so with this; the tiles that hold it answer.
  */
-export const OPEN_EVENT = "section-tiles:open";
 
 
 /** Closes every dialog and floating card of the page tiles (a card opened from another one, the parent and its child, starts afresh). */

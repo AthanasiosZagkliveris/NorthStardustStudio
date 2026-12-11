@@ -19,6 +19,7 @@
 export type OpenPage = (path?: readonly string[]) => void;
 
 import { revealSegmentOf } from "./segmentPage.ts";
+import { OPEN_EVENT, type OpenRequest } from "./SectionTileTypes.ts";
 
 const STEP_MS = 60;
 const GIVE_UP_MS = 4000;
@@ -166,6 +167,105 @@ export function jumpTo(path: readonly string[]) {
 }
 
 /*
+    A LINK LANDS ON ITS CARD (owner, 2026-12-11: "I have already said to fix the internal links, to open the cards, on the specific parts"; AI 9 s10,
+    "Every internal link opens the exact card"): a card that floats (a Resource, an Activity, a Partner or Supplier, a Founder, an Expense: AI 9 s8, "One
+    way to present a card") is not on the page until it is opened, so a link to it, or to a field or an answer on it, asks the page's tiles for the card
+    (OPEN_EVENT, the same way a press on its box opens it), then lands on the field. A card is named by its id as saved or with its kind's prefix, as the
+    tile holds it ("founder-<id>").
+*/
+
+/** The card a page tile holds by this id, or null. */
+function heldCard(id: string): string | null {
+    for (const tile of document.querySelectorAll<HTMLElement>("[data-tile][data-holds]")) {
+        const token = (tile.dataset.holds ?? "").split(/\s+/).find(held => held === id || held.endsWith("-" + id));
+        if (token) {
+            return token;
+        }
+    }
+    return null;
+}
+
+/** Whether a field's key is on the card of this id (its first segment the id, or the id after its anchor's prefix: "legal-expense-<id>"). */
+function onCard(key: string, card: string): boolean {
+    const first = key.replace(/^[^:]*:/, "").split("/")[0];
+    return first === card || first.endsWith("-" + card);
+}
+
+/** The open floating card of this id, or null. */
+function floatingCard(card: string): HTMLElement | null {
+    const field = [...document.querySelectorAll<HTMLElement>(".floating-card-host [data-field-key]")].find(element => onCard(element.dataset.fieldKey ?? "", card));
+    return field?.closest<HTMLElement>(".floating-card-host") ?? null;
+}
+
+/** The first of `ids` (innermost first) that a page tile holds, asked for as a floating card where it is not open yet; null where no tile holds one. */
+function openHeldCard(ids: readonly string[]): string | null {
+    for (const id of ids) {
+        const card = heldCard(id);
+        if (card) {
+            if (!floatingCard(card)) {
+                document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { card } }));
+            }
+            return card;
+        }
+    }
+    return null;
+}
+
+/** The path segments of a field key that can name a card ("3.3:professional-lawyer/end-date" names "professional-lawyer"), innermost first. */
+function keyCards(key: string): string[] {
+    return key.replace(/^[^:]*:/, "").split("/").slice(0, -1).reverse();
+}
+
+/**
+ * Opens a card on the page open now and lands on it: the floating card asked for from its tile, then, where `field` names one of its fields (the end of its
+ * key: "end-date", "payment-plan"), that field scrolled to, focused and framed; else the card itself framed. A card that is not drawn as a floating card is
+ * jumped to (jumpTo). Waits for the page as long as a jump does.
+ */
+export function focusCard(ids: readonly string[], field?: string) {
+
+    const started = Date.now();
+    let jumped = false;
+    let floatedAt: number | null = null;
+
+    const attempt = () => {
+
+        const card = openHeldCard(ids);
+        const host = card ? floatingCard(card) : null;
+
+        if (host) {
+            // (A pair stacked, a parent and its child, holds two cards: the field is the one on this card.)
+            const fields = [...host.querySelectorAll<HTMLElement>("[data-field-key]")];
+            const own = fields.filter(element => onCard(element.dataset.fieldKey ?? "", card as string));
+            const ending = (end: string) => own.find(element => (element.dataset.fieldKey ?? "").endsWith(end)) ?? null;
+            const target = field ? ending("/" + field) ?? ending("-" + field) : null;
+            floatedAt ??= Date.now();
+            // (A card of another kind or status that does not show the field: the card itself, once it has drawn.)
+            if (target || !field || Date.now() - floatedAt > STEP_MS * 10) {
+                const shown = target ?? own[0] ?? host;
+                land(getComputedStyle(shown).display === "contents" ? (shown.firstElementChild as HTMLElement | null) ?? shown : shown);
+                if (target) {
+                    controlOf(target)?.focus({ preventScroll: true });
+                }
+                return;
+            }
+        } else if (!card && !jumped && ids.length > 0 && Date.now() - started > STEP_MS * 10) {
+            // (No tile holds it: a card drawn on the page itself, jumped to by its anchor.)
+            jumped = true;
+            jumpTo(ids);
+            return;
+        }
+
+        if (Date.now() - started <= GIVE_UP_MS) {
+            window.setTimeout(attempt, STEP_MS);
+        }
+
+    };
+
+    window.setTimeout(attempt, STEP_MS);
+
+}
+
+/*
     OPENING ONE FIELD (Review's "Go there", search results, the lender
     check, "Changed in scenario"): the card it sits in is jumped to as
     above -- folds opened from the inside out -- and then the field
@@ -186,18 +286,58 @@ function controlOf(field: HTMLElement): HTMLElement | null {
     return field.matches(controls) ? field : field.querySelector<HTMLElement>(controls);
 }
 
+/** A page section's key ("1.3:formation-registration"): the part of the open dialog that the section's rail names, else null. */
+function sectionInDialog(key: string): HTMLElement | null {
+    const path = key.replace(/^[^:]*:/, "").split("/");
+    if (path.length !== 1) {
+        return null;
+    }
+    const token = CSS.escape(path[0]);
+    return document.querySelector<HTMLElement>('.section-tile-dialog [data-rail="' + token + '"], .section-tile-dialog [data-anchor~="' + token + '"]');
+}
+
+/** The page tile whose key holds the field's ("1.1:organization" holds "1.1:organization/opening-date"), the nearest first; null where none does. */
+function tileHolding(key: string): HTMLElement | null {
+    let best: HTMLElement | null = null;
+    for (const tile of document.querySelectorAll<HTMLElement>("button.section-tile[data-field-key]")) {
+        const own = tile.dataset.fieldKey ?? "";
+        if (key.startsWith(own + "/") && own.length > (best?.dataset.fieldKey ?? "").length) {
+            best = tile;
+        }
+    }
+    // (A section of a page that a tile stands for: the tile its rail names, "formation-registration".)
+    const section = key.replace(/^[^:]*:/, "").split("/")[0];
+    return best ?? document.querySelector<HTMLElement>('button.section-tile[data-rail="' + CSS.escape(section) + '"]');
+}
+
 /** Scrolls to, focuses and highlights the field `key` names on the page open now. */
 export function focusField(key: string, anchors: readonly string[] = []) {
 
-    if (anchors.length > 0) {
-        jumpTo(anchors);
-    }
-
     const started = Date.now();
+    let jumped = false;
+    let pressed = false;
 
     const attempt = () => {
 
-        const field = findField(key);
+        const field = findField(key) ?? (pressed ? sectionInDialog(key) : null);
+
+        // (A field on a floating card: the card is asked for first, AI 9 s10; else the cards on the way are unfolded, once.)
+        if (!field && openHeldCard([...anchors, ...keyCards(key)]) === null && !jumped && anchors.length > 0 && Date.now() - started > STEP_MS * 5) {
+            jumped = true;
+            jumpTo(anchors);
+        }
+
+        // (A field in a tile's dialog, drawn only while it is open: the tile whose key holds the field's is pressed, once.)
+        if (!field && !pressed && !jumped && Date.now() - started > STEP_MS * 5) {
+            const tile = tileHolding(key);
+            if (tile) {
+                pressed = true;
+                if (!tile.closest(".section-tile-dialog") && document.querySelector(".section-tile-dialog, .floating-card-host")) {
+                    document.dispatchEvent(new CustomEvent("section-tiles:close"));
+                }
+                window.setTimeout(() => tile.click(), STEP_MS);
+            }
+        }
 
         if (field) {
             if (revealSegmentOf(field) && Date.now() - started <= GIVE_UP_MS) {
@@ -221,6 +361,12 @@ export function focusField(key: string, anchors: readonly string[] = []) {
 
         if (Date.now() - started <= GIVE_UP_MS) {
             window.setTimeout(attempt, STEP_MS);
+        } else if (pressed) {
+            // (The dialog the tile opened, where nothing in it names the field: the dialog itself is framed.)
+            const dialog = document.querySelector<HTMLElement>(".section-tile-dialog");
+            if (dialog) {
+                land(dialog);
+            }
         }
 
     };
@@ -278,7 +424,15 @@ export function focusText(text: string, ids: readonly string[] = []) {
 
     const attempt = () => {
 
-        const cards = ids.map(cardWithId);
+        // (An answer on a floating card: the card is asked for from its tile, then the answer is looked for in it; AI 9 s10.)
+        const held = openHeldCard(ids);
+        const host = held ? floatingCard(held) : null;
+        if (held && !host && Date.now() - started <= GIVE_UP_MS) {
+            window.setTimeout(attempt, STEP_MS);
+            return;
+        }
+
+        const cards = host ? [host] : ids.map(cardWithId);
         const innermost = cards.find((card): card is HTMLElement => card !== null) ?? null;
         if (revealSegmentOf(innermost) && Date.now() - started <= GIVE_UP_MS) {
             window.setTimeout(attempt, STEP_MS);
@@ -289,6 +443,12 @@ export function focusText(text: string, ids: readonly string[] = []) {
         if (control) {
             land(control);
             control.focus({ preventScroll: true });
+            return;
+        }
+
+        // (An answer in a tile's dialog, which is drawn only while open: the page's tiles are opened in turn until one shows it; AI 9 s10.)
+        if (!held && !innermost && Date.now() - started > STEP_MS * 5 && document.querySelector("button.section-tile[data-tile]")) {
+            void findInTiles(text);
             return;
         }
 
@@ -311,4 +471,34 @@ export function focusText(text: string, ids: readonly string[] = []) {
 
     window.setTimeout(attempt, STEP_MS * 2);
 
+}
+
+/** One step for a dialog to open or close. */
+const settle = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms));
+
+/** Opens the page's tiles one by one, as a reader would, and lands on the first control in a dialog that holds `text`; the page is left as it was where none does. */
+async function findInTiles(text: string): Promise<void> {
+    const ids = [...document.querySelectorAll<HTMLElement>("button.section-tile[data-tile]")].map(tile => tile.dataset.tile ?? "");
+    for (const id of ids) {
+        const tile = document.querySelector<HTMLElement>("button.section-tile[data-tile=\"" + CSS.escape(id) + "\"]");
+        if (!tile) {
+            continue;
+        }
+        document.dispatchEvent(new CustomEvent("section-tiles:close"));
+        await settle(STEP_MS);
+        revealSegmentOf(tile);
+        tile.click();
+        let dialog: HTMLElement | null = null;
+        for (let waited = 0; !dialog && waited < 1000; waited += STEP_MS) {
+            await settle(STEP_MS);
+            dialog = document.querySelector<HTMLElement>(".section-tile-dialog[data-tile=\"" + CSS.escape(id) + "\"]");
+        }
+        const control = dialog ? controlHolding(text, dialog) : null;
+        if (control) {
+            land(control);
+            control.focus({ preventScroll: true });
+            return;
+        }
+    }
+    document.dispatchEvent(new CustomEvent("section-tiles:close"));
 }

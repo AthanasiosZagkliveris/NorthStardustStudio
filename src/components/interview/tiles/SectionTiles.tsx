@@ -6,7 +6,8 @@ import { type SectionTile, type TileLink, type TileAdd, type OpenRequest, type F
 import { masterSide, measureAgainNextFrame, setTilesPage, setTilesPageWidth, fitHeading, unifyHeadings, cardsFloatOnly, revealSection, sectionAnchor, otherColumn, acrossFrom, gridColumns, tailPlacement, tileName, plainTitle, CHANNEL_TILE_HUE } from "./SectionTileGeometry.tsx";
 import { restoreFocus, trackPointer, OpenCardContext, InitialBoxContext, StackUnderContext } from "./DialogLevels.tsx";
 import { TileFace, TileLinks, TilePlus, useTileAim } from "./TileParts.tsx";
-import { OPEN_EVENT, FloatingCards, TileDialog } from "./FloatingCards.tsx";
+import { FloatingCards, TileDialog } from "./FloatingCards.tsx";
+import { OPEN_EVENT } from "./SectionTileTypes.ts";
 import { footerBandHeight, isPhone, masterAcross, useMasterAcross, verticalAcross } from "../../../hooks/useVerticalLayout.ts";
 
 export * from "./SectionTileTypes.ts";
