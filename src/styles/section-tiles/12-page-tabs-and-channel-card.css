@@ -864,7 +864,8 @@ main.conversation-content[data-reserve],
 
 .section-tile-overlay:has(.carousel-rail-back) .section-tile-back,
 .section-tile-dialog:has(.dialog-title-back) .section-tile-back,
-body:has(.floating-overlay) .section-tile-dialog .section-tile-back {
+body:has(.floating-overlay) .section-tile-dialog .section-tile-back,
+.section-tile-overlay:has(~ .section-tile-overlay) .section-tile-back {
 
     display: none;
 
@@ -875,9 +876,26 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-back {
 .section-tile-overlay:has(.carousel-rail-back) .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))),
 .section-tile-dialog:has(.dialog-title-back) > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))),
 body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))),
-.section-tile-dialog:has(> .page-top-back) > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))) {
+.section-tile-dialog:has(> .page-top-back) > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))),
+.section-tile-overlay:has(~ .section-tile-overlay) .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))) {
 
     display: none;
+
+}
+
+/* (THE BACK ONLY AT THE FIRST LEVEL (owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card"; AI 9, "The dialog header"): a view opened
+   inside a dialog, or a dialog opened inside another (data-path-deep), has no Back -- the earlier parts of its path go back -- so its foot holds none either. A
+   dialog covered by the one opened inside it shows no Back under that one (above: it stood as a "BACK" band under Social Media). A phone, upright or held
+   sideways (the complement of LAYER_TOP_BACK_QUERY below), keeps its Back at the layer's top: it writes the layer's own name without the path. Walk row
+   "dialog-path-back-first".) */
+@media (min-width: 601px) and (orientation: portrait), (min-width: 601px) and (min-height: 480px), (orientation: landscape) and (min-height: 480px) {
+
+    .section-tile-dialog[data-path-deep] .section-tile-back,
+    .section-tile-dialog[data-path-deep] > .section-tile-dialog-foot:not(:has(> :not(.section-tile-back))) {
+
+        display: none;
+
+    }
 
 }
 

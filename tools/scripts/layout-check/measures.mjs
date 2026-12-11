@@ -2932,11 +2932,11 @@ export function measureDialogHeadAndRail() {
     const style = "a dialog's header is one style: every part the title's size, the part shown now bold, the parts before it links";
     const line = [...dialog.querySelectorAll(".dialog-heading-line")].find(shown);
     if (line) {
-        const title = line.querySelector(":scope > .dialog-heading-title");
-        const subs = [...line.querySelectorAll(".dialog-heading-sub")].filter(shown);
+        // (The path in its order: the dialogs it was opened from, the title, the views opened in it.)
+        const parts = [...line.querySelectorAll(".dialog-heading-title, .dialog-heading-sub")].filter(shown);
+        const title = line.querySelector(".dialog-heading-title") ?? parts[0];
         const size = node => Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10;
         const weight = node => parseFloat(getComputedStyle(node).fontWeight);
-        const parts = [title, ...subs].filter(Boolean);
         for (const part of parts) {
             if (size(part) !== size(title)) {
                 out.push({ rule: style, detail: (part.textContent ?? "").trim().slice(0, 24) + " " + size(part) + "px, the title " + size(title) + "px" });
@@ -2960,7 +2960,8 @@ export function measureDialogHeadAndRail() {
         const back = "a dialog's Back is the arrow before its title, and its tab holds its arrows";
         // (The tab's own dialog: the one in its overlay -- a dialog opened over it, the Roadmap, keeps its Back at its foot.)
         const own = tab.closest(".section-tile-overlay")?.querySelector(":scope > .section-tile-dialog") ?? dialog;
-        const head = own === dialog ? dialog.querySelector('[data-part~="dialog-title"]') : null;
+        // (Only the first level has a Back: a view opened in a dialog, or a dialog opened in another, goes back by its path; AI 9, "The Back only at the first level".)
+        const head = own === dialog && !dialog.hasAttribute("data-path-deep") ? dialog.querySelector('[data-part~="dialog-title"]') : null;
         if (head && shown(head)) {
             const arrow = head.querySelector(":scope > .dialog-title-back");
             if (!arrow) {
@@ -3997,7 +3998,8 @@ export function measureDialogBackBeforeTitle() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(shown).pop();
     const head = dialog?.querySelector('[data-part~="dialog-title"]');
-    if (!dialog || !shown(head) || [...document.querySelectorAll(".floating-card-host")].some(shown)) {
+    // (Only the first level has a Back: deeper, the path goes back; AI 9, "The Back only at the first level"; walk row "dialog-path-back-first".)
+    if (!dialog || !shown(head) || dialog.hasAttribute("data-path-deep") || [...document.querySelectorAll(".floating-card-host")].some(shown)) {
         return [];
     }
     const rule = "a dialog's Back is the arrow before its title";
@@ -4130,31 +4132,59 @@ export function measurePageRailUnderLayer() {
 }
 
 /**
- * EVERY NAME OF A DIALOG'S HEADER WHOLE (owner, 2026-12-10: "there should be enough space to display that word fully"; AI 9, "The dialog header"): a header too
- * long for its row goes on to a second row between its parts; no name is cut, squeezed or slid, and no part runs out of the title band.
+ * A DIALOG'S PATH ON ONE ROW (owner, 2026-12-11: "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default
+ * ... The last (current) one should covered as the last option"; AI 9 s8, "The dialog header"): the names of a dialog's path stand on one row, inside the title
+ * band; the part shown now is whole, or cut only once every part before it is down to its first letter and "...".
  */
-export function measureDialogHeaderNamesWhole() {
+export function measureDialogPathOneRow() {
+    const rule = "a dialog's path stands on one row, the part shown now whole";
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
     const out = [];
-    for (const heading of [...document.querySelectorAll(".dialog-heading")].filter(shown)) {
-        const band = heading.closest('[data-part~="dialog-title"]') ?? heading.parentElement;
-        const edge = band.getBoundingClientRect();
-        for (const part of heading.querySelectorAll(".dialog-heading-title, .dialog-heading-sub")) {
-            const name = (part.textContent ?? "").trim();
-            if (!name) {
-                continue;
+    for (const heading of [...document.querySelectorAll(".section-tile-dialog .dialog-heading")].filter(shown)) {
+        const names = [...heading.querySelectorAll(".dialog-heading-title, .dialog-heading-sub")].filter(shown);
+        if (names.length < 2) {
+            continue;
+        }
+        const where = names.map(name => (name.textContent ?? "").trim()).join(" / ").slice(0, 80);
+        const middles = names.map(name => { const box = name.getBoundingClientRect(); return (box.top + box.bottom) / 2; });
+        if (Math.max(...middles) - Math.min(...middles) > 2) {
+            out.push({ rule, where, detail: "the path takes more than one row" });
+        }
+        const current = names[names.length - 1];
+        const cut = node => node.scrollWidth > node.clientWidth + 1;
+        if (cut(current)) {
+            const room = names.slice(0, -1).filter(name => !name.matches(":hover, :focus-visible"))
+                .find(name => name.getBoundingClientRect().width > parseFloat(getComputedStyle(name).minWidth || "0") + 1);
+            if (room) {
+                out.push({ rule, where, detail: "the part shown now is cut while \"" + (room.textContent ?? "").trim().slice(0, 24) + "\" before it is not shortened" });
             }
-            const box = part.getBoundingClientRect();
-            if (!shown(part) || box.width < 1) {
-                out.push({ rule: "every name of a dialog's header is whole", where: name, detail: "squeezed to nothing" });
-                continue;
+        }
+        const band = (heading.closest('[data-part~="dialog-title"]') ?? heading.parentElement).getBoundingClientRect();
+        for (const name of names) {
+            const box = name.getBoundingClientRect();
+            if (box.left < band.left - 0.5 || box.right > band.right + 0.5 || box.bottom > band.bottom + 0.5) {
+                out.push({ rule, where, detail: "\"" + (name.textContent ?? "").trim().slice(0, 24) + "\" runs out of the title band" });
             }
-            if (part.scrollWidth > part.clientWidth + 1) {
-                out.push({ rule: "every name of a dialog's header is whole", where: name, detail: "cut by " + (part.scrollWidth - part.clientWidth) + "px" });
-            }
-            if (box.left < edge.left - 0.5 || box.right > edge.right + 0.5 || box.bottom > edge.bottom + 0.5) {
-                out.push({ rule: "every name of a dialog's header is whole", where: name, detail: "runs out of the title band" });
-            }
+        }
+    }
+    return out;
+}
+
+/**
+ * EVERY DIALOG HEADER DRAWN BY THE SHARED PART (owner, 2026-12-11: "any update should be part of the design system. I can see that, there are dialogue cards,
+ * that do not follow it"; AI 9 s8, "The dialog header"): a dialog's title band is DialogHeading's (`.business-engagement-section-head`), and its words are the
+ * heading's; the reports' bar (ReportFrame) holds no title. lint:dialogs checks the same in the code.
+ */
+export function measureDialogHeaderShared() {
+    const rule = "a dialog's header is drawn by the shared part";
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+    const out = [];
+    for (const band of [...document.querySelectorAll('.section-tile-dialog [data-part~="dialog-title"]')].filter(shown)) {
+        if (band.matches(".capability-overview-bar")) {
+            continue;
+        }
+        if (!band.matches(".business-engagement-section-head") || !band.querySelector(":scope > :is(.field-group-title, .business-foundation-label-info)")) {
+            out.push({ rule, where: (band.textContent ?? "").trim().slice(0, 40), detail: "a title band not drawn by DialogHeading" });
         }
     }
     return out;

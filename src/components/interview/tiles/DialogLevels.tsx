@@ -164,6 +164,19 @@ export const CrumbsContext = createContext<readonly Crumb[] | null>(null);
 /** The way back to the dialog's own content, from its title in the header (the views opened inside it close). */
 export const CrumbRootContext = createContext<(() => void) | null>(null);
 
+/** One part of the path a dialog shows before its own title: a dialog it was opened from, or a view open in that dialog ("Sales Forecast" before
+ *  "Homeware Collection"), and the way back to it (the dialogs opened after it close). */
+interface PathPart {
+    name: string;
+    go?: () => void;
+}
+
+/** THE PATH BEFORE A DIALOG'S TITLE (AI 9, "The dialog header"): what a dialog opened inside another dialog shows before its own title. Empty at the first level. */
+export const DialogLeadContext = createContext<readonly PathPart[]>([]);
+
+/** The whole path of the dialog a component stands in (its lead, its title, its open views): what a dialog opened inside it shows before its own title. */
+export const DialogPathContext = createContext<readonly PathPart[]>([]);
+
 
 /** What a box inside a dialog calls to open a card it made floating (TileDialog's `onOpenCard`). */
 // (`siblings`: the cards of the box it was opened from, the ones its arrows and rail go through; layout-rules section 10, "Carousel arrows".)
@@ -225,11 +238,12 @@ export function DialogHeading({ title, info, noteSize, band, stacked, fold, lead
 }
 
 
-/** The heading's words: the title, the views opened after it, its "i". */
+/** The heading's words: the dialogs it was opened from, the title, the views opened after it, its "i". */
 function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoint[]; noteSize?: "standard" | "wide" | "double" }) {
     const crumbs = useContext(CrumbsContext);
     const goRoot = useContext(CrumbRootContext);
-    if (!crumbs || crumbs.length === 0) {
+    const lead = useContext(DialogLeadContext);
+    if ((!crumbs || crumbs.length === 0) && lead.length === 0) {
         return info
             ? (
                 <span className="business-foundation-label-info">
@@ -242,35 +256,32 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
             )
             : <span className="field-group-title business-foundation-subhead">{drawnTitle(title)}</span>;
     }
-    const note = [...crumbs].reverse().find(crumb => crumb.note)?.note ?? (info ? { label: title, points: info } : null);
+    const views = crumbs ?? [];
+    const note = [...views].reverse().find(crumb => crumb.note)?.note ?? (info ? { label: title, points: info } : null);
     const trailing = note ? <InfoNote label={note.label} points={note.points} fullList size={noteSize} /> : null;
+    // (THE PATH, ON ONE ROW (owner, 2026-12-11: "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default.
+    // Hovering on another, would make that one fully visible. The last (current) one should covered as the last option."; AI 9, "The dialog header"): the
+    // dialogs this one was opened from (DialogLeadContext), its title, and the views opened inside it, each after a slash. The part shown now is bold and whole;
+    // the parts before it are regular links back to their views (owner, 2026-12-09), and they shorten with "..." first where the row is too short.)
+    const parts: { name: string; go?: () => void; kind: "lead" | "title" | "view" }[] = [
+        ...lead.map(part => ({ name: drawnTitle(part.name), go: part.go, kind: "lead" as const })),
+        { name: drawnTitle(title), go: views.length > 0 ? goRoot ?? undefined : undefined, kind: "title" as const },
+        ...views.map(crumb => ({ name: crumb.name, go: crumb.go, kind: "view" as const }))
+    ];
+    const last = parts.length - 1;
     return (
         <span className="business-foundation-label-info dialog-heading">
             <span className="field-group-title business-foundation-subhead dialog-heading-line">
-                {/* (THE HEADER IS ONE STYLE AT EVERY DEPTH, the title's (owner, 2026-12-09: "All the dialogue cards headers should look the same, as deeper the user goes"):
-                    the part shown now is bold, the parts before it regular, each a link back to its view -- "In bold should be the current part of the dialogue card, not
-                    the 1st one ... The user could hover over the other (previous) parts, and click on them to visit them". AI 9, "The dialog header".) */}
-                {goRoot
-                    ? <TextLink className="dialog-heading-title dialog-heading-crumb" title={title} onClick={goRoot}>{drawnTitle(title)}</TextLink>
-                    : <span className="dialog-heading-title">{drawnTitle(title)}</span>}
-                {crumbs.length > 0 && (
-                    // (Where the names are too long for one row, the header goes on to a second row between its parts, every name whole: AI 9, "The dialog header".)
-                    <span className="dialog-heading-trail">
-                        <span className="dialog-heading-trail-text">
-                            {crumbs.map((crumb, at) => (
-                                // (The slash and its name are one part, so a header too long for its row moves to the next row between parts, never after a slash.)
-                                <span key={at} className="dialog-heading-part">
-                                    <span className="dialog-heading-slash" aria-hidden="true">/</span>
-                                    {at < crumbs.length - 1 && crumb.go
-                                        ? <TextLink className="dialog-heading-sub dialog-heading-crumb" title={crumb.name} onClick={crumb.go}>{crumb.name}</TextLink>
-                                        : <span className="dialog-heading-sub dialog-heading-current" title={crumb.name} aria-current="location">{crumb.name}</span>}
-                                    {/* (The "i" stands in the last part, so it never takes a row of its own after the last name.) */}
-                                    {at === crumbs.length - 1 && trailing}
-                                </span>
-                            ))}
-                        </span>
+                {parts.map((part, at) => (
+                    // (The slash and its name are one part; the "i" stands in the last part, after the name shown now.)
+                    <span key={at} className={"dialog-heading-part dialog-heading-part-" + part.kind + (at === last ? " dialog-heading-part-current" : "")}>
+                        {at > 0 && <span className={"dialog-heading-slash" + (at > 1 ? " dialog-heading-slash-trail" : "")} aria-hidden="true">/</span>}
+                        {at < last && part.go
+                            ? <TextLink className={(part.kind === "title" ? "dialog-heading-title" : "dialog-heading-sub") + " dialog-heading-crumb"} title={part.name} onClick={part.go}>{part.name}</TextLink>
+                            : <span className={(part.kind === "title" ? "dialog-heading-title" : "dialog-heading-sub") + (at === last ? " dialog-heading-current" : "")} title={part.name} aria-current={at === last ? "location" : undefined}>{part.name}</span>}
+                        {at === last && trailing}
                     </span>
-                )}
+                ))}
             </span>
         </span>
     );

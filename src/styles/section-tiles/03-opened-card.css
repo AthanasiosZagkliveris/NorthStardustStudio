@@ -145,14 +145,30 @@
 }
 
 /* ==========================================================
-   THE DIALOG HEADER (DialogHeading): "6. Digital Infrastructure / Software (i)" on ONE line -- the views opened inside
-   the dialog follow the title after a slash, the slash 8px either side, the names the title's size, regular, muted;
-   a long header cuts the names with an ellipsis, the "i" stays after them.
+   THE DIALOG HEADER (DialogHeading): the PATH on ONE row (owner, 2026-12-11: "All the dialogue titles, should be in the same row") -- the dialogs this one
+   was opened from, its title, and the views opened inside it, each after a slash: "RESOURCES / DIGITAL INFRASTRUCTURE / SOFTWARE & WEB (i)", "SALES FORECAST /
+   HOMEWARE COLLECTION". The part shown now is bold and whole ("The last (current) one has to be fully visible by default"); where the row is too short, the parts
+   before it shorten first, each to its first letters and "...", and the current one gives way only after them ("The last (current) one should covered as the
+   last option"). A part under the pointer or the keyboard shows whole ("Hovering on another, would make that one fully visible"). AI 9, "The dialog header";
+   walk row "dialog-path-one-row".
 ========================================================== */
 .dialog-heading {
 
     min-width: 0;
     max-width: 100%;
+
+}
+
+.dialog-heading.business-foundation-label-info {
+
+    display: flex;
+
+    flex-wrap: nowrap;
+
+    align-items: center;
+
+    /* (The "i" brings its own 8px.) */
+    gap: 0;
 
 }
 
@@ -162,16 +178,56 @@
 
     display: flex;
 
-    /* A long header stays on ONE row (its names slide to the left: .dialog-heading-trail). */
     flex-wrap: nowrap;
 
     align-items: center;
 
     min-width: 0;
+    max-width: 100%;
+
+    white-space: nowrap;
 
 }
 
-.dialog-heading-title {
+/* (Each part is its slash, its name and, in the last, the "i"; the parts step aside, so every slash, name and "i" is one piece of the row. The names before the
+   one shown now give way a thousand times sooner than it: it shortens only once they are down to their first letter.) */
+.dialog-heading-part {
+
+    display: contents;
+
+}
+
+.dialog-heading-line > .dialog-heading-part > :is(.dialog-heading-title, .dialog-heading-sub) {
+
+    flex: 0 1000 auto;
+
+    /* (An earlier name keeps its first letter and its "...", so it can still be seen and pressed.) */
+    min-width: 1.5em;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+}
+
+.dialog-heading-line > .dialog-heading-part-current > :is(.dialog-heading-title, .dialog-heading-sub) {
+
+    flex-shrink: 1;
+
+    min-width: 0;
+
+}
+
+/* (Under the pointer or the keyboard an earlier name shows whole: the others give way for it, the current one last.) */
+.dialog-heading-line > .dialog-heading-part > .dialog-heading-crumb:is(:hover, :focus-visible) {
+
+    flex-shrink: 0;
+
+    overflow: visible;
+
+}
+
+.dialog-heading-part > .info-note {
 
     flex: none;
 
@@ -189,15 +245,18 @@
 
 }
 
+/* (The slashes after the first are set closer, 6px, so a long path fits.) */
+.dialog-heading-slash.dialog-heading-slash-trail {
+
+    margin-inline: 6px;
+
+}
+
 /* (ONE STYLE AT EVERY DEPTH (owner, 2026-12-09: "All the dialogue cards headers should look the same, as deeper the user goes"; "In bold should be the current part
    of the dialogue card, not the 1st one"): every name is the title's size, case and ink; the part shown now is bold (the title's weight), the parts before it regular,
    each a text link back to its view (TextLink, its reaction: bold and underlined under the pointer; text-links.css, "the dialog header's parts"). walk row
    "dialog-header-one-style".) */
 .dialog-heading-sub {
-
-    flex: 0 1 auto;
-
-    min-width: 0;
 
     font-size: inherit;
     line-height: inherit;
@@ -207,7 +266,7 @@
 
 }
 
-.dialog-heading-line:has(.dialog-heading-crumb) > .dialog-heading-title,
+.dialog-heading-title.dialog-heading-crumb,
 .dialog-heading-sub.dialog-heading-crumb {
 
     font-weight: 400;
@@ -220,55 +279,6 @@
 
 }
 
-.dialog-heading-trail {
-
-    flex: 0 1 auto;
-
-    min-width: 0;
-
-    overflow: hidden;
-
-    white-space: nowrap;
-
-    /* (Right to left, so that a trail too long for the row is cut at its LEFT, and its last name stays in view.) */
-    direction: rtl;
-    text-overflow: ellipsis;
-    text-align: left;
-
-}
-
-.dialog-heading-trail-text {
-
-    direction: ltr;
-    unicode-bidi: isolate;
-
-}
-
-.dialog-heading-trail .dialog-heading-slash {
-
-    margin-inline: 6px;
-
-}
-
-.dialog-heading-sub:last-child {
-
-    flex-shrink: 1;
-
-}
-
-.dialog-heading.business-foundation-label-info {
-
-    display: flex;
-
-    flex-wrap: nowrap;
-
-    align-items: center;
-
-    /* (The "i" brings its own 8px.) */
-    gap: 0;
-
-}
-
 /* A row that spans a Partner's grid (the Responsible under the Price and Frequency) never sets the columns: its width is theirs. */
 .card-box-open .business-capability-cost-grid-wide > .business-capability-cost-after {
 
@@ -277,59 +287,3 @@
 
 }
 
-.dialog-heading .dialog-heading-title {
-
-    flex: none;
-
-    white-space: nowrap;
-
-}
-
-.dialog-heading .dialog-heading-slash {
-
-    flex: none;
-
-}
-
-
-/* (A HEADER TOO LONG FOR ITS ROW goes on to a second row, every name whole (owner, 2026-12-10: "there should be enough space to display that word fully";
-   AI 9, "The dialog header"): the root's name and each slash-and-name part (.dialog-heading-part) are whole pieces, and the header moves to the next row
-   between them, never after a slash. Nothing is cut by an ellipsis, so no part slides under the pointer; the parts before the one shown now still take the
-   links' reaction, and the link colour (text-links.css). It stood cut ("/ IGITAL INFRASTRUCTURE"), the root's name squeezed to nothing. Walk row
-   "dialog-header-names-whole".) */
-.dialog-heading.business-foundation-label-info:has(> .dialog-heading-line .dialog-heading-crumb) {
-
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 0;
-
-}
-
-/* (The line, the trail and its text step aside, so the names and the "i" after them are one row of pieces: the "i" follows the last name, one gap after it.) */
-.dialog-heading.business-foundation-label-info > .dialog-heading-line:has(.dialog-heading-crumb),
-.dialog-heading-line:has(.dialog-heading-crumb) :is(.dialog-heading-trail, .dialog-heading-trail-text) {
-
-    display: contents;
-
-}
-
-.dialog-heading-line:has(.dialog-heading-crumb) .dialog-heading-part {
-
-    display: inline-flex;
-    /* (Centred, so the "i" in the last part stands on its name's centre line.) */
-    align-items: center;
-    flex: none;
-    max-width: 100%;
-    white-space: nowrap;
-
-}
-
-.dialog-heading-line > .dialog-heading-title.dialog-heading-crumb,
-.dialog-heading-part > :is(.dialog-heading-crumb, .dialog-heading-current) {
-
-    flex: none;
-    max-width: none;
-    overflow: visible;
-    text-overflow: clip;
-
-}

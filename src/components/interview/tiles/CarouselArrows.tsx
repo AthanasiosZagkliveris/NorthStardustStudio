@@ -195,7 +195,7 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
  * dialog in a list; the foot's Back hides while it is there (12-page-tabs-and-channel-card.css). An upright phone or tablet and a phone held sideways keep their
  * own Back at the layer's top, as CarouselArrows does. walk row "dialog-title-back".
  */
-export function DialogTitleBack({ target, back }: { target: RefObject<HTMLElement | null>; back: () => void }) {
+export function DialogTitleBack({ target, back, firstLevel = true }: { target: RefObject<HTMLElement | null>; back: () => void; /** The first level of a dialog: a view opened inside it, or a dialog opened inside another, has no Back beside its title (AI 9, "The dialog header"). */ firstLevel?: boolean }) {
     const [layer, setLayer] = useState<HTMLElement | null>(null);
     useLayoutEffect(() => {
         if (target.current !== layer) {
@@ -215,10 +215,11 @@ export function DialogTitleBack({ target, back }: { target: RefObject<HTMLElemen
     }, []);
     const topBack = typeof window !== "undefined" && railsInBand() && window.innerWidth > 600 && window.matchMedia?.("(orientation: portrait)").matches === true;
     const head = !phoneBack && !topBack && layer ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"], [data-title-back]') : null;
-    return head ? createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, head) : null;
+    // (A head that is a card's head (a Strategy Theme's, data-title-back) writes no path: its Back stays, the one way back drawn.)
+    return head && (firstLevel || head.hasAttribute("data-title-back")) ? createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, head) : null;
 }
 
-export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { target: RefObject<HTMLElement | null>; step: CarouselStep; hue: number; back?: () => void; /** The tab's side where the layer is as wide as the page (the Workbook's panel: at the left, as a System page's page tab). */ side?: "left" | "right" }) {
+export function CarouselArrows({ target, step, hue, back, firstLevel = true, side: fixedSide }: { target: RefObject<HTMLElement | null>; step: CarouselStep; hue: number; back?: () => void; /** The first level of a dialog (DialogTitleBack): deeper, the path is the way back and no Back stands beside the title. */ firstLevel?: boolean; /** The tab's side where the layer is as wide as the page (the Workbook's panel: at the left, as a System page's page tab). */ side?: "left" | "right" }) {
     const [at, setAt] = useState<{ left: number; right: number; top: number; edge: number; leftEdge: number; side: "left" | "right"; titleTop: number; tab: { bg: string; edge: string; ink: string } | null } | null>(null);
 
     // The tab's colours follow the reading mode (light, sepia, dark, auto) while the layer stays open: measured again when it changes.
@@ -500,7 +501,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
     const titleHead = !phoneBack && !topBack && layer ? layer.querySelector<HTMLElement>('[data-part~="dialog-title"], [data-title-back]') : null;
     return (
         <>
-            {titleHead && back && createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, titleHead)}
+            {titleHead && back && (firstLevel || titleHead.hasAttribute("data-title-back")) && createPortal(<BackButton className="back-link dialog-title-back" onClick={back} aria-label="Back" />, titleHead)}
             {!alone && !armsInRail && <NavArrow
                 // (Standing in the tab's list, the arrow takes the tab's edge colour as its fill, as it did before the list ran on round it; owner, 2026-11-10: "The
                 // carousel arrow in the card tag, fill colour used to be like its wire".)
@@ -559,7 +560,7 @@ export function CarouselArrows({ target, step, hue, back, side: fixedSide }: { t
             )}
             {/* (A TABLET IN PORTRAIT: the layer's Back at its top, left of it, as the page's (owner, 2026-11-25: "The back arrow should not be next to the
                 navigation arrow. Place it on the top part of the page to align to the top card's edge"; back-button.css, .page-top-back).) */}
-            {back && topBack && target.current && createPortal(<BackButton className="back-link page-top-back" onClick={back} />, target.current)}
+            {back && firstLevel && topBack && target.current && createPortal(<BackButton className="back-link page-top-back" onClick={back} />, target.current)}
             {back && phoneBack && layer && createPortal(<LayerTopBack layer={layer} onClick={back} />, layer)}
         </>
     );
