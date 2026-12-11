@@ -1551,11 +1551,15 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
    adjust the hue accordingly; general rule"): the channel card tints its parts with 12% of its label colour, the hue at 28% saturation and 34% lightness;
    every card and dialog does the same in its own hue. A section's title band is that colour itself, a box's title band 24% of it with the colour as its bar,
    a question band 12% of it. Set where the hue is (the card, the dialog), so each takes its own. */
+/* (A Segment chapter's middle line too (owner, 2026-12-11: "What is the colour of this vertical dividing line? Have you assign also colours (to related card's
+   colour tint) to the lines?"): the frame holding the two groups of tiles is no card, so its line took --band-divider as worked out at the root, in the default
+   blue hue (220), not the chapter's (Interface 13 s6; walk row "divider-card-hue").) */
 .business-foundation-card,
 .section-tile-dialog,
 .legal-entity-card,
 .floating-card-body,
-.first-visit-card {
+.first-visit-card,
+.segment-chapter-groups {
   --card-band-ink: hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink));
   --tint-row-band: color-mix(in srgb, var(--card-band-ink) var(--tint-step-field), transparent);
   --tint-box-title: color-mix(in srgb, var(--card-band-ink) var(--tint-step-title), transparent);
@@ -1572,7 +1576,7 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 }
 
 /* (In the dark the bands are dark, so the light line is the card's ink, lighter than them.) */
-:root[data-theme="dark"] :is(.business-foundation-card, .section-tile-dialog, .legal-entity-card, .floating-card-body, .first-visit-card) {
+:root[data-theme="dark"] :is(.business-foundation-card, .section-tile-dialog, .legal-entity-card, .floating-card-body, .first-visit-card, .segment-chapter-groups) {
   --band-divider: var(--card-band-ink);
 }
 

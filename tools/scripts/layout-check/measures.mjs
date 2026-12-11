@@ -4968,3 +4968,34 @@ export function measurePlanSameAsPaymentPlan() {
     }
     return out.slice(0, 3);
 }
+
+/**
+ * A LINE TAKES ITS CARD'S HUE (owner, 2026-12-11: "What is the colour of this vertical dividing line? Have you assign also colours (to related card's colour
+ * tint) to the lines?"; Interface 13 s6, AI 9 s8 "Divider lines"): a Segment chapter's middle line is `--band-divider` in the chapter's own hue, as every line
+ * between two bands; it took the root's default blue (220) where the chapter is brown (14).
+ */
+export function measureDividerCardHue() {
+    const rule = "a dividing line takes its card's hue";
+    const hueOf = colour => {
+        const probe = document.createElement("span"); probe.style.color = colour; document.body.append(probe);
+        const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1; const ctx = canvas.getContext("2d"); ctx.fillStyle = getComputedStyle(probe).color; ctx.fillRect(0, 0, 1, 1); probe.remove();
+        const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map(v => v / 255);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b); if (max - min < 0.02) return null;
+        const d = max - min; let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        return (h * 60 + 360) % 360;
+    };
+    const out = [];
+    for (const groups of document.querySelectorAll(".segment-chapter-groups")) {
+        if (!groups.getClientRects().length) continue;
+        const want = parseFloat(getComputedStyle(groups).getPropertyValue("--strategy-theme-hue"));
+        const line = getComputedStyle(groups, "::before");
+        if (line.content === "none" || !Number.isFinite(want)) continue;
+        const hue = hueOf(line.backgroundColor);
+        if (hue === null) continue;
+        const off = Math.min(Math.abs(hue - want), 360 - Math.abs(hue - want));
+        if (off > 25) {
+            out.push({ rule, detail: "the Segment chapter's middle line at hue " + Math.round(hue) + ", the chapter's " + want });
+        }
+    }
+    return out;
+}
