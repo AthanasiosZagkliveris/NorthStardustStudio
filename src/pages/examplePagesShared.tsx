@@ -29,7 +29,11 @@ const SYSTEMS = ["identity", "brand", "business", "strategy", "operations"];
 /** The words a person reads on the page: its text, its fields' values, with the spaces evened out. */
 function pageWords(container: HTMLElement): string {
     const values = [...container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input:not([type=checkbox]):not([type=radio]), textarea")].map(field => field.value).filter(Boolean);
-    return (container.textContent ?? "").replace(/\s+/g, " ").trim() + "\n[fields] " + values.join(" | ");
+    // (A text box's words are part of the page's text, where they stand; the box holds them as its value, not as inner text: TextField.)
+    const copy = container.cloneNode(true) as HTMLElement;
+    const boxes = [...container.querySelectorAll("textarea")];
+    copy.querySelectorAll("textarea").forEach((box, index) => { box.textContent = boxes[index].value; });
+    return (copy.textContent ?? "").replace(/\s+/g, " ").trim() + "\n[fields] " + values.join(" | ");
 }
 
 let selected = "";

@@ -14,6 +14,9 @@ function Harness() {
 
 afterEach(cleanup);
 
+/** What a cell shows: a text box's value, or plain text. */
+const shown = (cell: HTMLElement) => cell instanceof HTMLTextAreaElement ? cell.value : cell.textContent;
+
 describe("LegalEntityEditor registrations", () => {
 
     function Registered() {
@@ -45,12 +48,12 @@ describe("LegalEntityEditor registrations", () => {
 
         fireEvent.click(screen.getByRole("button", { name: "Remove registration number" }));
         // (The authority is the country's, shown as text; the next number moves up.)
-        expect(screen.getByLabelText("Registration Authority").textContent).toBe("Companies House");
+        expect(shown(screen.getByLabelText("Registration Authority"))).toBe("Companies House");
         expect((screen.getByLabelText("Registration Number") as HTMLInputElement).value).toBe("UK00004012345");
         expect(screen.queryByRole("button", { name: "Remove registration number 1" })).toBeNull();
 
         fireEvent.click(screen.getByRole("button", { name: "Remove registration number" }));
-        expect(screen.getByLabelText("Registration Authority").textContent).toBe("Companies House");
+        expect(shown(screen.getByLabelText("Registration Authority"))).toBe("Companies House");
         expect((screen.getByLabelText("Registration Number") as HTMLInputElement).value).toBe("");
 
     });
@@ -159,7 +162,7 @@ describe("LegalEntityEditor expense links", () => {
             fireEvent.click(arrow);
         }
 
-        expect(screen.getByLabelText("Registration Authority").textContent).toBe("Companies House");
+        expect(shown(screen.getByLabelText("Registration Authority"))).toBe("Companies House");
 
     });
 
