@@ -486,17 +486,22 @@ export function useFoundationSubsections(earlier: Earlier) {
                 : outcome ? withStageLine(question.info, stageLimitLine(asked.stage, stageMax ?? null))
                     : [...question.info];
             return (
-                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio && !question.rating ? <span className="business-foundation-tick-note">{max + " max"}</span> : question.number && ageRange ? <span className="business-foundation-tick-note">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span> : undefined, control: <>
+                <CardBody key={question.id} parts={[{ pair: true, fullList: true, infoLead: !!question.rating, field: label, info: info, labelNote: max !== undefined && !radio && !question.rating ? <span className="business-foundation-tick-note">{max + " max"}</span> : undefined, control: <>
                     {question.number
                         // (A number stands beside its label, on the label's line, at the right end of the band: see .business-profile-age.)
+                        // (Its age band stands beside the box as its unit, on the same row, not under the label (owner, 2026-12-11, the Persona's age: "Why 2
+                        // lines?"; AI 9 s4, "Square": the unit beside its box; walk row "age-band-one-row").)
                         ? (
-                            <ProfileAgeCell
-                                label={label}
-                                disabled={disabled}
-                                value={chosen[0] ?? ""}
-                                onType={(typed) => put(typed ? { ...settle({ ...saved, [question.id]: [typed] }), [question.id]: [typed] } : settle({ ...saved, [question.id]: [] }))}
-                                onDone={() => write(shown)}
-                            />
+                            <>
+                                <ProfileAgeCell
+                                    label={label}
+                                    disabled={disabled}
+                                    value={chosen[0] ?? ""}
+                                    onType={(typed) => put(typed ? { ...settle({ ...saved, [question.id]: [typed] }), [question.id]: [typed] } : settle({ ...saved, [question.id]: [] }))}
+                                    onDone={() => write(shown)}
+                                />
+                                {ageRange && <span className="business-foundation-tick-note business-profile-age-band">{ageRange[1] >= 130 ? ageRange[0] + " or older" : ageRange[0] + "–" + (ageRange[1] - 1)}</span>}
+                            </>
                         )
                         : question.rating && !question.many
                             // A degree (the end user's online comfort, A8): a rating from 1 to 5, as the Segment's; pressing the chosen round again clears it.

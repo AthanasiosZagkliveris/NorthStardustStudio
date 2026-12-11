@@ -20,7 +20,10 @@
 
     display: flex;
     align-items: center;
-    gap: var(--gap-16);
+    /* (Named, so the Back before the bar's first words takes it off its margin and stands 12px before them: back-button.css; owner, 2026-12-11: "Did you check
+       the back arrows in the title's card's?"; walk row "back-arrow-12-before-title".) */
+    --title-row-gap: var(--gap-16);
+    gap: var(--title-row-gap);
 
 }
 
@@ -1583,4 +1586,20 @@
     .business-engagement-section-head:has(> .capability-overview-views) > :not(.capability-overview-views, .back-button) {
         flex-shrink: 0;
     }
+}
+
+/* (A narrow Inventory's bar keeps its Back first, before the count on the bar's first row, 12px before it: in the screen layer, where the title Back's own
+   order is set (back-button.css). Owner, 2026-12-11: "Did you check the back arrows in the title's card's?"; walk row "back-arrow-12-before-title".) */
+@layer screen {
+
+    @container capability-overview (max-width: 899.98px) {
+
+        .capability-overview-bar[data-part~="dialog-title"] > .back-button.dialog-title-back.dialog-title-back {
+
+            order: -4;
+
+        }
+
+    }
+
 }

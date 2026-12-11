@@ -845,6 +845,8 @@ body {
    the controls inside tables.
 ========================================================== */
 
+:where(.option-picker[data-size="code"]) { width: min(100%, var(--control-code)); }
+:where(.option-picker[data-size="date"]) { width: min(100%, var(--control-date)); }
 :where(.option-picker[data-size="s"]) { width: min(100%, var(--control-s)); }
 :where(.option-picker[data-size="m"]) { width: min(100%, var(--control-m)); }
 :where(.option-picker[data-size="l"]) { width: min(100%, var(--control-l)); }

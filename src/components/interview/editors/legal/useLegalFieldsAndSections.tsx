@@ -883,12 +883,6 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                                     aria-hidden="true"
                                 />
                             )}
-                            {ownershipComplete && (
-                                <span
-                                    className="legal-entity-total-tick"
-                                    aria-hidden="true"
-                                />
-                            )}
                             {ownershipOver && (
                                 <span
                                     className="legal-entity-total-alert"
@@ -898,6 +892,14 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                             <InfoText text={"Total Ownership: " + percent(totalOwnership) + "%"}>
                                 <InfoNote label="Total ownership" points={TOTAL_OWNERSHIP_HELP} />
                             </InfoText>
+                            {/* (The tick at the pill's end, after the words and their "i" (owner, 2026-12-11: "Place the tick at the end (not in front)"; AI 9 s6,
+                                "A status pill"; walk row "status-pill-tick-end").) */}
+                            {ownershipComplete && (
+                                <span
+                                    className="legal-entity-total-tick"
+                                    aria-hidden="true"
+                                />
+                            )}
                             {ownershipShort && (
                                 <span className="legal-entity-total-said">
                                     {percent(100 - totalOwnership)}% still to allocate

@@ -4153,6 +4153,13 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+    /* (The age band beside the box, its unit on the box's row: owner, 2026-12-11, the Persona's "How old is she?": "Why 2 lines?"; AI 9 s4, "Square".) */
+    .floating-card-body .business-foundation-card .legal-entity-pair:has(> .business-profile-age-band) {
+
+        grid-template-columns: var(--card-label-col) auto minmax(0, 1fr);
+
+    }
+
     .floating-card-body .business-foundation-card .legal-entity-pair > .business-profile-age {
 
         justify-self: start;

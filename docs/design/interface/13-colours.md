@@ -559,21 +559,21 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | Where | Colour | Declaration |
 |---|---|---|
 | `src/styles/capability-edges.css:218` | rgba(255, 255, 255, 0.9) | `--focus-ring-ink: rgba(255, 255, 255, 0.9);` |
-| `src/styles/capability-overview.css:590` | #fbf4ec | `--table-ground: #fbf4ec;` |
-| `src/styles/capability-overview.css:591` | #303339 | `--table-ink: #303339;` |
-| `src/styles/capability-overview.css:592` | rgba(48, 51, 57, 0.16) | `--table-line: rgba(48, 51, 57, 0.16);` |
-| `src/styles/capability-overview.css:593` | rgba(48, 51, 57, 0.05) | `--table-tint: rgba(48, 51, 57, 0.05);` |
-| `src/styles/capability-overview.css:594` | rgba(48, 51, 57, 0.1) | `--table-hover: rgba(48, 51, 57, 0.1);` |
-| `src/styles/capability-overview.css:598` | #1a1d21 | `--table-ground: #1a1d21;` |
-| `src/styles/capability-overview.css:599` | #d9dbdd | `--table-ink: #d9dbdd;` |
-| `src/styles/capability-overview.css:600` | rgba(217, 219, 221, 0.16) | `--table-line: rgba(217, 219, 221, 0.16);` |
-| `src/styles/capability-overview.css:601` | rgba(217, 219, 221, 0.045) | `--table-tint: rgba(217, 219, 221, 0.045);` |
-| `src/styles/capability-overview.css:602` | rgba(217, 219, 221, 0.1) | `--table-hover: rgba(217, 219, 221, 0.1);` |
-| `src/styles/capability-overview.css:606` | #f1e4d4 | `--table-ground: #f1e4d4;` |
-| `src/styles/capability-overview.css:607` | #3b2f25 | `--table-ink: #3b2f25;` |
-| `src/styles/capability-overview.css:608` | rgba(59, 47, 37, 0.18) | `--table-line: rgba(59, 47, 37, 0.18);` |
-| `src/styles/capability-overview.css:609` | rgba(59, 47, 37, 0.06) | `--table-tint: rgba(59, 47, 37, 0.06);` |
-| `src/styles/capability-overview.css:610` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
+| `src/styles/capability-overview.css:593` | #fbf4ec | `--table-ground: #fbf4ec;` |
+| `src/styles/capability-overview.css:594` | #303339 | `--table-ink: #303339;` |
+| `src/styles/capability-overview.css:595` | rgba(48, 51, 57, 0.16) | `--table-line: rgba(48, 51, 57, 0.16);` |
+| `src/styles/capability-overview.css:596` | rgba(48, 51, 57, 0.05) | `--table-tint: rgba(48, 51, 57, 0.05);` |
+| `src/styles/capability-overview.css:597` | rgba(48, 51, 57, 0.1) | `--table-hover: rgba(48, 51, 57, 0.1);` |
+| `src/styles/capability-overview.css:601` | #1a1d21 | `--table-ground: #1a1d21;` |
+| `src/styles/capability-overview.css:602` | #d9dbdd | `--table-ink: #d9dbdd;` |
+| `src/styles/capability-overview.css:603` | rgba(217, 219, 221, 0.16) | `--table-line: rgba(217, 219, 221, 0.16);` |
+| `src/styles/capability-overview.css:604` | rgba(217, 219, 221, 0.045) | `--table-tint: rgba(217, 219, 221, 0.045);` |
+| `src/styles/capability-overview.css:605` | rgba(217, 219, 221, 0.1) | `--table-hover: rgba(217, 219, 221, 0.1);` |
+| `src/styles/capability-overview.css:609` | #f1e4d4 | `--table-ground: #f1e4d4;` |
+| `src/styles/capability-overview.css:610` | #3b2f25 | `--table-ink: #3b2f25;` |
+| `src/styles/capability-overview.css:611` | rgba(59, 47, 37, 0.18) | `--table-line: rgba(59, 47, 37, 0.18);` |
+| `src/styles/capability-overview.css:612` | rgba(59, 47, 37, 0.06) | `--table-tint: rgba(59, 47, 37, 0.06);` |
+| `src/styles/capability-overview.css:613` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
 | `src/styles/conversation/02-dynamic-tables.css:1153` | #000, #fff | `background:linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--colour-hue, 0` |
 | `src/styles/conversation/02-dynamic-tables.css:1158` | #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00 | `background:linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);` |
 | `src/styles/conversation/02-dynamic-tables.css:1166` | #fff | `border:2px solid #fff;` |

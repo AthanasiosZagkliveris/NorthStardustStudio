@@ -26,15 +26,20 @@ const NumberCell = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInp
     inputMode?: "numeric" | "decimal";
     /** The field's limits (numberInput.ts): they give the cell its width step, its keyboard and its rounding. */
     limits?: NumberLimit;
-}>(function NumberCell({ kind = "decimal", inputMode, limits, className, value, onChange, onFocus, onBlur, ...rest }, ref) {
+    /** ONE STEP WITH ITS PAIR (owner, 2026-12-11: "Make the cells equal size"): a cell the owner pairs with a picker takes the pair's step, a step that holds both
+     *  (Library 2, VAR019; AI 9 s4, "Cells paired in one step"); `stepShared` names the pair for the walk row "paired-cells-one-width". */
+    cellStep?: "code" | "date";
+    stepShared?: string;
+}>(function NumberCell({ kind = "decimal", inputMode, limits, cellStep, stepShared, className, value, onChange, onFocus, onBlur, ...rest }, ref) {
     const [typing, setTyping] = useState(false);
-    const step = limits ? numberStep(limits) : undefined;
+    const step = cellStep ?? (limits ? numberStep(limits) : undefined);
     return (
         <input
             ref={ref}
             type="text"
             data-part="cell figure"
             data-size={step}
+            data-step-shared={stepShared}
             inputMode={inputMode ?? (limits ? numberInputMode(limits) : kind === "int" ? "numeric" : "decimal")}
             {...rest}
             value={typing ? value : groupedFigure(typeof value === "string" ? shownNumberText(value) : value)}

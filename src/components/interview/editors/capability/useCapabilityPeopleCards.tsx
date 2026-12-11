@@ -251,6 +251,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             founder's cells on a phone: "So many different cell sizes!!!").) */}
                         <NumberCell
                             limits={NUMBER_LIMITS.moneyExtra}
+                            stepShared="salary-frequency"
                             aria-label={nameWithCurrency(founderLabel + " salary " + per, organisationCurrency)}
                             placeholder={"Salary " + per}
                             disabled={disabled}
@@ -264,7 +265,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     <CardBody parts={[{ field: "Frequency", info: DELIVERY_HELP.period, keyLabel: "frequency", by: "business", control: <>
                         <OptionPicker
                             label={founderLabel + " frequency of salary and hours"}
-                            hug
+                            /* The Salary's Code step, which holds "Annually" (owner, 2026-12-11: "Make the cells equal size"; AI 9 s4, "Cells paired in one step"). */
+                            cellStep="code"
+                            stepShared="salary-frequency"
                             placeholder="Monthly"
                             options={FOUNDER_FREQUENCIES.map(frequency => frequency.label)}
                             disabled={disabled}

@@ -8,6 +8,7 @@
 .number-cell[data-size="square"] { width: var(--control-square); max-width: 100%; padding-left: 4px; padding-right: 4px; text-align: center; }
 .number-cell[data-size="xs"] { width: var(--control-xs); max-width: 100%; }
 .number-cell[data-size="code"] { width: var(--control-code); max-width: 100%; }
+.number-cell[data-size="date"] { width: var(--control-date); max-width: 100%; }
 .number-cell[data-size="s"] { width: var(--control-s); max-width: 100%; }
 
 /* THE NUMBER CELL'S HEIGHT: every single-line cell of a card is --card-cell-height (44px) high (AI 9 s11, "Every cell of a card is `--card-cell-height`

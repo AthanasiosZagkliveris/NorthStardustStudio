@@ -125,6 +125,11 @@ interface OptionPickerProps {
     /** A hugging picker keeps its longest option's width even when it stands alone in its row (the funnel window's Status and Frequency), instead of taking the row. */
     keepWidth?: boolean;
 
+    /** ONE STEP WITH ITS PAIR (owner, 2026-12-11: "Make the cells equal size"): the picker takes a cell's width step (Code 128, Date 160) that holds its widest
+     *  option, the same step as the number cell it is paired with (AI 9 s4, "Cells paired in one step"); `stepShared` names the pair for the walk row. */
+    cellStep?: "code" | "date";
+    stepShared?: string;
+
     /** On a phone a kept width gives way: the picker takes its column, as every picker on a phone does (AI 9 s4, "Column"; round 10). */
     phoneFill?: boolean;
 
@@ -221,6 +226,8 @@ export default function OptionPicker({
 
     hug = false,
     keepWidth = false,
+    cellStep,
+    stepShared,
     phoneFill = false,
 
     fill = false,
@@ -621,7 +628,7 @@ export default function OptionPicker({
 
     if (sole !== null) {
         return (
-            <div className="option-picker option-picker-record" data-size={fill === "fit" ? "fit" : fill ? "fill" : hug ? "hug" : step} ref={containerRef}>
+            <div className="option-picker option-picker-record" data-size={cellStep ?? (fill === "fit" ? "fit" : fill ? "fill" : hug ? "hug" : step)} data-step-shared={stepShared} ref={containerRef}>
                 <span className="option-picker-record-value" role="textbox" aria-readonly="true" aria-label={label + ": " + sole} title={sole}>{sole}</span>
             </div>
         );
@@ -631,8 +638,11 @@ export default function OptionPicker({
 
         <div
             className="option-picker"
-            data-size={fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step}
-            style={hug && !alone && hugWidth > 0 ? { width: "min(100%, " + hugWidth + "px)" } : undefined}
+            data-size={cellStep ?? (fill === "fit" ? "fit" : fill ? "fill" : hug && alone ? "full" : hug ? "hug" : step)}
+            data-step-shared={stepShared}
+            /* (A paired step is held on the picker itself, as a hugging width is, so a place's "fill the row" rule never widens it past its pair; a fixed width, not
+               min(100%, ...), so a column sized by its content (a founder's grid) is as wide as the step, not its minimum.) */
+            style={cellStep ? { width: "var(--control-" + cellStep + ")", maxWidth: "100%" } : hug && !alone && hugWidth > 0 ? { width: "min(100%, " + hugWidth + "px)" } : undefined}
             ref={containerRef}
         >
 
