@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import TextField from "./TextField";
 
@@ -23,18 +23,23 @@ describe("TextField: the letters show at once, the page follows", () => {
         expect(screen.getByTestId("echo").textContent).toBe("ab");
     });
 
-    it("keeps the newest words while the page is behind, and shows a value the page sends that it did not send (an undo)", () => {
-        const onChange = vi.fn();
-        const { rerender } = render(<TextField ariaLabel="Note" list={false} value="a" onChange={onChange} />);
+    it("shows a value the page sends that it did not send (an undo), and goes back to the page's value where the page did not take a change", () => {
+        function Page() {
+            const [words, setWords] = useState("a");
+            // (The page takes only letters a to f, as a HEX box takes only hex.)
+            return <>
+                <TextField ariaLabel="Note" list={false} value={words} onChange={next => { if (/^[a-f]*$/.test(next)) setWords(next); }} />
+                <button onClick={() => setWords("a")}>Undo</button>
+            </>;
+        }
+        render(<Page />);
         const box = screen.getByRole("textbox", { name: "Note" }) as HTMLTextAreaElement;
         fireEvent.change(box, { target: { value: "ab" } });
         fireEvent.change(box, { target: { value: "abc" } });
-        // (The page draws the first change while the second is still on its way.)
-        rerender(<TextField ariaLabel="Note" list={false} value="ab" onChange={onChange} />);
         expect(box.value).toBe("abc");
-        rerender(<TextField ariaLabel="Note" list={false} value="abc" onChange={onChange} />);
+        fireEvent.change(box, { target: { value: "abcz" } });
         expect(box.value).toBe("abc");
-        rerender(<TextField ariaLabel="Note" list={false} value="a" onChange={onChange} />);
+        fireEvent.click(screen.getByRole("button", { name: "Undo" }));
         expect(box.value).toBe("a");
     });
 

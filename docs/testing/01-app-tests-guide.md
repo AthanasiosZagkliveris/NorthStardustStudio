@@ -183,7 +183,7 @@ The lists come from the full run of 21 November 2026, on the Finance link fix, n
 
 - **TextField: the letters show at once, the page follows** (3)
   - hands every change on in order, and the page draws the words
-  - keeps the newest words while the page is behind, and shows a value the page sends that it did not send (an undo)
+  - shows a value the page sends that it did not send (an undo), and goes back to the page's value where the page did not take a change
   - leaves the box's inner text alone while typing, so the page is not restyled at every key
 
 #### TitleTooltips.test.tsx (10)
