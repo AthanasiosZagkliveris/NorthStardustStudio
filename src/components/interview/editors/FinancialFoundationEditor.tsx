@@ -697,10 +697,9 @@ export default function FinancialFoundationEditor({
             );
         };
 
-        // The schedule as the Payment Plan's type: the Instalments' number over the percents, the dropdown over the months.
+        // The schedule as the Payment Plan's type, on its label's row as the Payment Plan's: the Instalments' number over the percents, the dropdown over the months.
         return (
             <>
-                <div className="financial-funding-wide">
                     <CardBody parts={[{ field: "Funding Schedule", info: explain(FUNDING_SCHEDULES), by: "business", control: <>
                         <div className="business-capability-plan-type">
                             {schedule.kind === "instalments" && <PlanCount what={what} value={schedule.count} disabled={disabled} onCount={setCount} />}
@@ -721,7 +720,6 @@ export default function FinancialFoundationEditor({
                             />
                         </div>
                     </> }]} />
-                </div>
 
                 {schedule.kind === "one-time" && monthField(
                     "Expected", schedule.month, (next) => setSchedule({ month: next }))}
