@@ -733,6 +733,11 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     padding-left: 1em;
 
+    /* (A ROW AT LEAST 24PX HIGH, as a tile list's row (AI 9 s12, "Target size, WCAG 2.2 SC 2.5.8"): each competitor is a link, and at the list's 1.3 line
+       two links stood 20.8px apart, each a target under 24px crowding the next; nightly check, 2026-12-11, 68 findings. A 24px row keeps every link's
+       middle 12px clear of the next.) */
+    min-height: var(--size-mark);
+
 }
 
 .business-foundation-tick-source-list > span::before {
