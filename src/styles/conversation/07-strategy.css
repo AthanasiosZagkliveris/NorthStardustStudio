@@ -17,14 +17,8 @@
    action.
 ========================================================== */
 
-.strategy-prose{
-
-    /* Fills the column rather than sitting at the 2-line
-       default: this column holds one long answer and nothing
-       else (a Long text: eight lines, as every one). */
-    min-height:calc(8lh + 22px);
-
-}
+/* (A strategy column's long answer (Current Situation, Strategic Compass) starts at two lines and grows as every free-text box (AI 9 s4, "Text boxes";
+   owner, 2026-12-11: "The default space of the free text inputs?"): its eight-line floor stood the Compass 214px tall over its words.) */
 
 .strategy-note{
 
