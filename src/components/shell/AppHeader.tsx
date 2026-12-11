@@ -18,6 +18,7 @@ import { editionSystems as systems } from "../../data/systems";
 import { USER_CALENDAR_ID } from "../../services/UserCalendar";
 import { OrganizationService } from "../../services/OrganizationService";
 import UndoToast from "./UndoToast";
+import { openPlace } from "../interview/tiles/openPlace";
 
 /* The Notes panel and the Calendar's rail are loaded when an Organisation is open, after the page is drawn: they read the whole
    engine (every System's questions, the documents, the forecast), which the Landing page and the first paint do not need. */
@@ -126,12 +127,7 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                         onCapabilityOpen={() => undefined}
                         onCapabilitySelect={() => undefined}
                         onSystemOpen={() => undefined}
-                        onOpenTask={(systemNumber, sectionNumber) => {
-                            const system = systems.find(candidate => candidate.number === systemNumber);
-                            if (system) {
-                                navigate("/introduction", { state: { system, targetSectionNumber: sectionNumber } });
-                            }
-                        }}
+                        onOpenTask={(task) => task.open && openPlace(navigate, task.open, { pathname: location.pathname, state: location.state })}
                     />
                 </Suspense>, layer)
             )}
@@ -148,14 +144,7 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                         onCapabilityOpen={() => undefined}
                         onCapabilitySelect={() => undefined}
                         onSystemOpen={() => undefined}
-                        onOpenTask={(systemNumber, sectionNumber, owner) => {
-                            // (A date of an Organisation opens that Organisation, on the page it comes from.)
-                            const system = systems.find(candidate => candidate.number === systemNumber);
-                            if (owner && system) {
-                                OrganizationService.setSelected(owner);
-                                navigate("/introduction", { state: { system, targetSectionNumber: sectionNumber } });
-                            }
-                        }}
+                        onOpenTask={(task) => task.open && openPlace(navigate, task.open, { pathname: location.pathname, state: location.state })}
                     />
                 </Suspense>, layer)
             )}

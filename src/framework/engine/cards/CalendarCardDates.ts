@@ -45,7 +45,22 @@ export interface CardDate {
     name: string;
     /** What the date is: "Starts", "Ends", "Warranty until", "Payment 2". */
     label: string;
+    /** The card that holds the date (its id), and the field of the card the date is in (the end of its key: "end-date"); a link opens them (AI 9 s10). */
+    card?: string;
+    field?: string;
 }
+
+/** The field of a card each kind of date is in. */
+const FIELD_OF: Partial<Record<CardDateKind, string>> = {
+    "legal-expense": "date",
+    start: "start-date",
+    end: "end-date",
+    warranty: "warranty",
+    payment: "payment-plan",
+    "activity-start": "start-date",
+    "activity-end": "end-date",
+    "founder-start": "start-date"
+};
 
 const named = (name: string, fallback: string) => name.trim() || fallback;
 
@@ -54,7 +69,7 @@ export function capabilityCardDates(capability: BusinessCapabilityValue, legalEx
     const dates: CardDate[] = [];
     const add = (id: string, date: string, kind: CardDateKind, noun: string, name: string, label: string) => {
         if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            dates.push({ key: id + ":" + kind + ":" + label, date, kind, noun, name, label });
+            dates.push({ key: id + ":" + kind + ":" + label, date, kind, noun, name, label, card: id, field: FIELD_OF[kind] });
         }
     };
 
@@ -105,7 +120,7 @@ export function legalEntityCardDates(entity: LegalEntityValue): CardDate[] {
     const dates: CardDate[] = [];
     for (const expense of entity.expenses) {
         if (expense.date && /^\d{4}-\d{2}-\d{2}$/.test(expense.date)) {
-            dates.push({ key: expense.id + ":legal-expense:Fee due", date: expense.date, kind: "legal-expense", noun: "Expense", name: named(expense.name, "Unnamed expense"), label: "Fee due" });
+            dates.push({ key: expense.id + ":legal-expense:Fee due", date: expense.date, kind: "legal-expense", noun: "Expense", name: named(expense.name, "Unnamed expense"), label: "Fee due", card: expense.id, field: FIELD_OF["legal-expense"] });
         }
     }
     return dates;
