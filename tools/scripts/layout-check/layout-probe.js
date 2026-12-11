@@ -956,14 +956,18 @@
                     // A BAND'S EDGE: two bands of a card, each with its 12px above and below its content (the band rule, set once in the shared band style), so a
                     // field gap either side of the edge where the next band starts (the Founders & Ownership's capital switch, then its table; 2026-11-19).
                     let banded = false;
+                    // (The band's own top line, 1px where a single divider is drawn on it, stands in the edge too: 12 + line + 12.)
+                    let edgeLine = 0;
                     for (let node = item.element; node && node !== card; node = node.parentElement) {
                         const ground = getComputedStyle(node).backgroundColor;
                         const top = rect(node).top;
-                        if (!/^(transparent|rgba\([^)]*,\s*0\))$/.test(ground) && top >= above.bottom - 0.5 && top <= item.top + 0.5) {
+                        // (A band level with its columns' foot is drawn clear, its colour painted on the card's end by cardEndGround: data-end-band.)
+                        if ((!/^(transparent|rgba\([^)]*,\s*0\))$/.test(ground) || node.dataset.endBand) && top >= above.bottom - 0.5 && top <= item.top + 0.5) {
                             banded = true;
+                            edgeLine = Math.max(edgeLine, parseFloat(getComputedStyle(node).borderTopWidth) || 0);
                         }
                     }
-                    if (banded && gap >= 2 * spec.fieldGap - 1.5 && gap <= 2 * spec.fieldGap + 4.5) {
+                    if (banded && gap >= 2 * spec.fieldGap - 1.5 && gap <= 2 * spec.fieldGap + 4.5 + edgeLine) {
                         continue;
                     }
                     // A cell of a grid row stands under the row's TALLEST cell, which may be
@@ -1995,7 +1999,8 @@
                     const title = box.querySelector(".section-tile-title");
                     if (title) {
                         const size = parseFloat(getComputedStyle(title).fontSize);
-                        if (!rules.near(size, box.hasAttribute("data-title-small") ? 14 : 18, 0.5)) {
+                        // (A tile in a dialog keeps the item step even where its title is too long: owner, 2026-12-11, "All the tiles' titles (in dialogue cards) should have this size".)
+                        if (!rules.near(size, box.hasAttribute("data-title-small") && !box.closest(".section-tile-dialog") ? 14 : 18, 0.5)) {
                             fail("a card tile's title is 18px (14px where it is too long for its room)", box, { size });
                         }
                     }
@@ -2731,8 +2736,9 @@
             expect([...document.querySelectorAll(".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label")], h2, "a column title is the h2 size (28)");
             expect([...document.querySelectorAll(".business-capability-tiles-section > .business-engagement-section-head .field-group-title")].filter(title => !title.closest(".column-tiles-page")), h3, "a section heading is the h3 size (24)");
             expect([...document.querySelectorAll(".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title")], h3, "a dialog title is the h3 size (24), never smaller than the tile that opened it");
-            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
-            expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")], scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
+            // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; AI 9 s9 "Tile anatomy".)
+            expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words), .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
+            expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")].filter(title => !title.closest(".section-tile-dialog")), scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
             expect([...document.querySelectorAll(".section-tile-list > li")].filter(line => !line.closest(".section-tile[data-title-small], .section-tile-slot[data-title-small], .conversation-card[data-titles-small] .section-tiles-quad")), body, "a tile's list is the body step");
             expect([...document.querySelectorAll(".section-tile-empty, .section-tile-add-plus")], h3, "the + of an empty section and of an add box is the h3 size (24)");
             expect([...document.querySelectorAll(".card-box-add-words")], scale("--font-small") || 14, "an add box's words are the small size (14)");

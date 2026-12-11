@@ -1205,6 +1205,17 @@
 
     position: relative;
 
+    /* (The line is drawn by the run alone, top to end, in the border's own colour: one box, one weight at any screen scale (owner, 2026-12-11). The column's
+       own border is drawn clear by cardEndGround.ts, on the element.) */
+
+}
+
+/* (A dialog whose columns end above its foot holds all its content: its body does not clip, so the columns' line reaches the card's end instead of stopping
+   at the body's foot, 6px short, where a painted stub of another weight used to carry it on (owner, 2026-12-11). Check column-divider-full-length.) */
+.section-tile-dialog-body:has(.legal-entity-field[data-divider-run]) {
+
+    overflow: visible;
+
 }
 
 .legal-entity-field[data-divider-run]::after {
@@ -1212,13 +1223,13 @@
     content: "";
 
     position: absolute;
-    top: 100%;
+    top: 0;
     left: calc(-1 * var(--divider-width, 1px));
 
-    height: var(--divider-run);
+    height: calc(100% + var(--divider-run));
 
     border-left: var(--divider-width, 1px) solid;
-    border-left-color: inherit;
+    border-left-color: var(--divider-run-colour);
 
     pointer-events: none;
 
@@ -1395,6 +1406,14 @@
    by side (owner, 2026-12-10: "Should have specific width to fit 2 rows, plus the top and down margins"). A card tile's title keeps its own rows.) */
 .section-tile-dialog:not([data-title-symbols]) .section-tile:not(.card-tile, [data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
     height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
+}
+
+/* (EVERY DIALOG TILE TITLE ONE SIZE, THE TILE STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9
+   s4, "Text sizes by screen group", level 3 Item): a dialog's tile titles keep --font-item on every screen; a title too long for its tile takes a third row (the
+   rule below) and a word wider than the tile breaks inside it, never the small size. The small size stays the lists' alone (four listed items, data-title-small
+   on the tile); a capitals title that does not fit keeps the tighter 0.02em it took (card-tile.css). Rule table `dialog-tile-titles-item-size`.) */
+.section-tile-dialog .section-tile:not(.card-tile)[data-title-small] > .section-tile-title {
+    font-size: var(--font-item);
 }
 
 /* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; AI 9 s8, "Tile anatomy": a

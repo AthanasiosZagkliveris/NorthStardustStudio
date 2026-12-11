@@ -3612,30 +3612,132 @@ export function measureSidewaysTilesWhole() {
 export function measureColumnDividerOneWeight() {
     const out = [];
     const rule = "a column's divider keeps one weight to the card's end";
+    const full = "a column's divider is one line from its top to the card's end";
     for (const field of [...document.querySelectorAll(".legal-entity-field[data-divider-run]")].filter(node => node.getClientRects().length)) {
         const own = getComputedStyle(field);
         const run = getComputedStyle(field, "::after");
         const card = field.closest(".section-tile-dialog, .floating-card-body");
         const name = (field.querySelector(".field-label")?.textContent ?? "").trim().slice(0, 24);
-        if (run.content === "none" || run.borderLeftWidth !== own.borderLeftWidth || run.borderLeftColor !== own.borderLeftColor) {
-            out.push({ rule, detail: name + ": its run is not its own border (" + run.borderLeftWidth + " " + run.borderLeftColor + ")" });
+        // (ONE BOX (owner, 2026-12-11: "Another line that I have requested many times to be fixed"): the run is the whole line, top to end, in the border's own
+        // colour and width; the column's own border is drawn clear under it, so no second box of another weight shows at any screen scale.)
+        const colour = field.style.getPropertyValue("--divider-run-colour").trim();
+        if (run.content === "none" || run.borderLeftWidth !== own.borderLeftWidth || !colour || run.borderLeftColor === "rgba(0, 0, 0, 0)" || parseFloat(run.top) !== 0) {
+            out.push({ rule, detail: name + ": its line is not one run from its top (" + run.borderLeftWidth + " " + run.borderLeftColor + ", top " + run.top + ")" });
             continue;
         }
-        if (card) {
-            const end = card.getBoundingClientRect().bottom - card.clientTop;
-            const reach = field.getBoundingClientRect().bottom + parseFloat(run.height);
-            if (Math.abs(end - reach) > 1) {
-                out.push({ rule, detail: name + ": its run ends " + (reach - end).toFixed(1) + "px from the card's end" });
+        if (!/rgba\([^)]*,\s*0\)$|transparent/.test(own.borderLeftColor)) {
+            out.push({ rule, detail: name + ": its own border shows under the run (" + own.borderLeftColor + ")" });
+        }
+        if (!card) {
+            continue;
+        }
+        const end = card.getBoundingClientRect().bottom - card.clientTop;
+        const reach = field.getBoundingClientRect().top + parseFloat(run.height);
+        if (Math.abs(end - reach) > 1) {
+            out.push({ rule: full, detail: name + ": its line ends " + (reach - end).toFixed(1) + "px from the card's end" });
+        }
+        // (And nothing between the column and the card cuts it: the dialog's scrolling body clipped it 6px over the card's end, where a painted stub of another
+        // weight carried it on.)
+        for (let box = field.parentElement; box && box !== card; box = box.parentElement) {
+            const style = getComputedStyle(box);
+            if (style.overflowY !== "visible" && box.getBoundingClientRect().bottom < end - 1) {
+                out.push({ rule: full, detail: name + ": its line is cut " + (end - box.getBoundingClientRect().bottom).toFixed(1) + "px over the card's end by " + String(box.className).split(" ")[0] });
+                break;
             }
         }
     }
-    // (And the divider's pixel in a card's end ground is painted in its own colour, under the run (owner, 2026-12-10, "This is still here"): left unpainted, the gap
-    // between the two columns' grounds showed the card's paler ground as a pale line wherever the run fell short. One painted layer per run, the run over it.)
+    // (NO HAIRLINE AT THE COLUMNS' FOOT (owner, 2026-12-11, Mission & Vision: "There is a faint hairline"): two tinted columns that end level, above the card's
+    // end, are each drawn clear and their colour painted from their top to the card's end in one paint; a colour painted from a band's foot met the band inside
+    // one screen pixel at 125% and 150% and left a pale line across the column.)
     for (const card of document.querySelectorAll(".section-tile-dialog[data-end-ground], .floating-card-body[data-end-ground]")) {
-        const runs = [...card.querySelectorAll(".legal-entity-field[data-divider-run]")].filter(node => node.getClientRects().length && node.closest(".section-tile-dialog, .floating-card-body") === card);
-        const painted = (card.style.backgroundSize.match(/(^|, )1px calc\(100% - [\d.]+px\)/g) ?? []).length;
-        if (runs.length && painted < runs.length) {
-            out.push({ rule, detail: runs.length + " divider(s) run on, " + painted + " painted under them: the gap between the grounds shows" });
+        if (!card.getClientRects().length) continue;
+        const tinted = colour => colour && !/rgba\([^)]*,\s*0\)$|\/\s*0\)$|transparent/.test(colour);
+        const layers = (card.style.backgroundImage.match(/linear-gradient\(/g) ?? []).length;
+        const painted = [...card.querySelectorAll("[data-end-band]")].filter(band => band.closest(".section-tile-dialog, .floating-card-body") === card);
+        const lowest = Math.max(...painted.map(band => band.getBoundingClientRect().bottom), -Infinity);
+        const level = [...card.querySelectorAll(".legal-entity-field + .legal-entity-field[data-divider-run]")].filter(node => node.closest(".section-tile-dialog, .floating-card-body") === card);
+        if (!level.length) continue;
+        // (Every tinted band ending level with the columns' foot must be one of those drawn clear.)
+        const columnFoot = level[0].getBoundingClientRect().bottom;
+        for (const band of card.querySelectorAll(".legal-entity-org-section, .business-foundation-field.optional-field.band-note")) {
+            if (band.closest(".section-tile-dialog, .floating-card-body") !== card || !band.getClientRects().length) continue;
+            const r = band.getBoundingClientRect();
+            if (Math.abs(r.bottom - columnFoot) > 1 || r.width < card.getBoundingClientRect().width * 0.3) continue;
+            if (band.dataset.endBand === undefined && tinted(getComputedStyle(band).backgroundColor)) {
+                out.push({ rule: "two columns' colours run on from their top, no line at their foot", detail: (band.textContent ?? "").trim().slice(0, 24) + ": its colour is painted from its foot (" + layers + " layer(s))" });
+            }
+        }
+        void lowest;
+    }
+    return out;
+}
+
+/** EVERY LINE ONE OF ITS WEIGHTS, NONE DOUBLED BY ACCIDENT (owner, 2026-12-11: "Check the thickness of the dividing lines across the app. Also, check for
+ *  overlapping lines that aren't detected"; AI 9 s8, "Divider lines"): in the topmost layer every line -- a border of a part, or a part drawn as a line -- is
+ *  1px, the grouped table's heavier rule 2px, or a double rule (two 1px lines); and no two lines of different parts run side by side within 3px of each other
+ *  (one shows as a thicker or doubled line), unless they are the two lines of one double rule. Controls (cells, pickers, ticks, buttons, the x) and tiles keep
+ *  their own edges and are not lines. */
+export function measureLineWeights() {
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!layer) {
+        return [];
+    }
+    const out = [];
+    const SKIP = "input, textarea, select, button, [role=button], [role=radio], [role=checkbox], [role=switch], [role=listbox], [role=option], [role=tooltip], [role=dialog]:not(.section-tile-dialog), .option-picker, .number-cell, .section-tile, .tick-box, .rail, .bullet-rail, .carousel-arrows, a, svg, label, .info-popover, .rating-scale, .roadmap-scale, .roadmap-years, .roadmap-quarters, .roadmap-year, .roadmap-quarter, .roadmap-year-lines";
+    const seen = colour => colour && !/rgba\([^)]*,\s*0\)$|\/\s*0\)$|transparent/.test(colour);
+    const lines = [];
+    const top = layer.getBoundingClientRect();
+    for (const el of [layer, ...layer.querySelectorAll("*")]) {
+        if (!el.getClientRects().length || (el !== layer && el.closest(SKIP))) continue;
+        const style = getComputedStyle(el);
+        const box = el.getBoundingClientRect();
+        if (box.width < 1 || box.height < 1 || box.bottom < top.top || box.top > top.bottom) continue;
+        const name = (typeof el.className === "string" && el.className ? el.className.split(" ")[0] : el.tagName.toLowerCase());
+        const grouped = !!el.closest("[data-follows], .capability-overview-table");
+        for (const side of ["Top", "Bottom", "Left", "Right"]) {
+            const width = parseFloat(style["border" + side + "Width"]);
+            const kind = style["border" + side + "Style"];
+            if (!width || kind === "none" || kind === "hidden" || !seen(style["border" + side + "Color"])) continue;
+            const across = side === "Top" || side === "Bottom";
+            // (The weights: 1px; a grouped table's heavier rule 2px and its 3px double (AI 9 s11, "The lines of a grouped table"); a card or dialog frame's 1px.)
+            // (And the double rule before a Section band, two 1px lines in 4px (its own top edge, section-band.css), and a part's 4px colour bar down its left
+            // edge (a box title's, a table row's, a figure's answer: AI 9 s8, "Title band"; s11, "Table mode").)
+            const allowed = width <= 1.01 || (grouped && (width <= 2.01 || (kind === "double" && width <= 3.01))) || (kind === "double" && width <= 4.01) || (side === "Left" && kind === "solid" && Math.abs(width - 4) < 0.01);
+            if (!allowed) {
+                out.push({ rule: "every line is one of its weights", detail: name + " " + side.toLowerCase() + " " + width + "px " + kind });
+            }
+            const at = side === "Top" ? box.top : side === "Bottom" ? box.bottom - width : side === "Left" ? box.left : box.right - width;
+            lines.push({ el, name, across, at, width, from: across ? box.left : box.top, to: across ? box.right : box.bottom, double: el.matches(".business-capability-card-rule-double, [data-part=\"line\"][data-double], .section-band") });
+        }
+        // (A part drawn as a line: a box 3px or thinner, filled.)
+        const thin = Math.min(box.width, box.height);
+        if (thin <= 3 && Math.max(box.width, box.height) > 40 && seen(style.backgroundColor) && style.backgroundImage === "none") {
+            const across = box.height <= 3;
+            if (thin > 1.01 && !el.closest("[data-follows], .capability-overview-table")) {
+                out.push({ rule: "every line is one of its weights", detail: name + " drawn " + thin.toFixed(1) + "px" });
+            }
+            lines.push({ el, name, across, at: across ? box.top : box.left, width: thin, from: across ? box.left : box.top, to: across ? box.right : box.bottom, double: false });
+        }
+    }
+    const said = new Set();
+    for (let i = 0; i < lines.length; i++) {
+        for (let j = i + 1; j < lines.length; j++) {
+            const a = lines[i];
+            const b = lines[j];
+            if (a.across !== b.across || a.el === b.el && a.double) continue;
+            if (a.el.contains(b.el) && b.double || b.el.contains(a.el) && a.double) continue;
+            const overlap = Math.min(a.to, b.to) - Math.max(a.from, b.from);
+            if (overlap < 24) continue;
+            const [first, second] = a.at <= b.at ? [a, b] : [b, a];
+            const gap = second.at - (first.at + first.width);
+            // (On the same pixel they are one line; touching or within 3px they show as one thicker line or two.)
+            if (Math.abs(second.at - first.at) < 0.05 && Math.abs(a.width - b.width) < 0.05) continue;
+            if (gap > -0.95 && gap <= 3) {
+                const key = first.name + "|" + second.name + "|" + Math.round(first.at);
+                if (said.has(key)) continue;
+                said.add(key);
+                out.push({ rule: "no two lines run side by side", detail: first.name + " and " + second.name + ", " + gap.toFixed(1) + "px apart, " + Math.round(overlap) + "px long" });
+            }
         }
     }
     return out;
@@ -4538,4 +4640,83 @@ export function measureCardFrame(root) {
         }
     }
     return found;
+}
+
+/** EVERY DIALOG TILE TITLE IS THE ITEM STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9 s8,
+ *  "Tile anatomy"): in the topmost dialog drawn with words (not its symbols), every tile title stands at --font-item, never the small step. */
+export function measureDialogTileItemSize() {
+    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!dialog || dialog.hasAttribute("data-title-symbols")) {
+        return [];
+    }
+    const item = stepSize("--font-item");
+    const out = [];
+    for (const tile of dialog.querySelectorAll(".section-tile:not(.card-tile)")) {
+        const title = tile.querySelector(":scope > .section-tile-title");
+        if (!title || !title.getClientRects().length || tile.closest(".section-tile-dialog") !== dialog) continue;
+        const size = parseFloat(getComputedStyle(title).fontSize);
+        if (Math.abs(size - item) > 0.1) {
+            out.push({ rule: "a dialog's tile titles are the item step", detail: (tile.getAttribute("aria-label") ?? "").split(",")[0].slice(0, 28) + ": " + size + "px, the item step " + item + "px" });
+        }
+    }
+    return out;
+}
+
+/** A VIEW'S CHOICE ON A TITLE BAND IS THE SMALL STEP AND THE TITLE KEEPS ONE ROW (owner, 2026-12-11: "Fix their sizes so the card titles to fit in a single row";
+ *  "Whenever I request a text size, the new one should be from the list!"; AI 9 s8, "The dialog header"). */
+export function measureViewChoiceTitleOneRow() {
+    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
+    if (!dialog) {
+        return [];
+    }
+    const small = stepSize("--font-small");
+    const out = [];
+    const rule = "a view's choice on a title band is the small step, the title on one row";
+    for (const choice of dialog.querySelectorAll(".business-engagement-section-head > .capability-overview-views")) {
+        if (!choice.getClientRects().length) continue;
+        const head = choice.parentElement;
+        const label = choice.querySelector(".radio-choice-option");
+        const name = [...choice.querySelectorAll("label")].map(node => (node.textContent ?? "").trim()).join(" / ").slice(0, 30);
+        if (label && Math.abs(parseFloat(getComputedStyle(label).fontSize) - small) > 0.1) {
+            out.push({ rule, where: name, detail: "the choice at " + getComputedStyle(label).fontSize + ", the small step " + small + "px" });
+        }
+        const words = head.querySelector(".field-group-title, .dialog-heading-title");
+        if (words) {
+            // (Rows of the title's own words only: the "i" beside them is a box of its own, its top not a row.)
+            const walker = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
+            const tops = [];
+            for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+                if (!text.textContent.trim() || text.parentElement.closest("button, .info-note-trigger, [aria-hidden=true]")) continue;
+                const range = document.createRange();
+                range.selectNodeContents(text);
+                tops.push(...[...range.getClientRects()].filter(rect => rect.width > 1).map(rect => rect.top));
+            }
+            const lineHeight = parseFloat(getComputedStyle(words).lineHeight) || parseFloat(getComputedStyle(words).fontSize) * 1.2;
+            const rows = tops.sort((a, b) => a - b).filter((top, index, all) => index === 0 || top - all[index - 1] > lineHeight / 2).length;
+            if (rows > 1) {
+                out.push({ rule, where: name, detail: "the title \"" + (words.textContent ?? "").trim().slice(0, 30) + "\" takes " + rows + " rows" });
+            }
+        }
+    }
+    return out;
+}
+
+/** THE TYPOGRAPHY TILE'S TYPEFACE NAMES AT THE DIALOG TITLE'S STEP (owner, 2026-12-11: "These texts should have larger text size", from the list; AI 9 s13). */
+export function measureTypefaceNames() {
+    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
+    const h3 = stepSize("--font-h3");
+    const out = [];
+    for (const name of document.querySelectorAll(".section-tile .brand-specimens > [data-card]")) {
+        if (!name.getClientRects().length) continue;
+        const size = parseFloat(getComputedStyle(name).fontSize);
+        if (Math.abs(size - h3) > 0.1) {
+            out.push({ rule: "the Typography tile's typeface names are the dialog title's step", detail: (name.textContent ?? "").trim() + ": " + size + "px, the step " + h3 + "px" });
+        }
+    }
+    return out;
 }
