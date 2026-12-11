@@ -313,7 +313,7 @@ that one should be used", "Generally, try to use existed layouts".)
 
 A floated card is `--open-card-width` (494px): 1 + 12 + 424px of cells + the x column (12 + 32) + 12 + 1. Its 424px of cells, from the name cell's left
 edge, are one grid: **the label column `--card-label-col` (160) | 12 | the XS column (80) | 12 | the Date column (160)**. Its lines, from that edge:
-cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 18px order column and 12px); they end at 160, 252 or 424.
+cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 18px order column and 12px; 44 after a link symbol that stands in its picker's row, `--link-slot`, where the row's label stands above the picker: "A chosen option shows whole" under Column, a supplier such as "Hackney Wick Maker Yard"); they end at 160, 252 or 424.
 
 - **A field is a side-label row** wherever its control is a short value (a number, a date, a list, a short text): the label in the label column, wrapping
   with its "i" on its last word, the cell from 172 at its step (above: money S, a Code figure, a percent or hours XS, every date the Date step), a list alone
