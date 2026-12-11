@@ -146,7 +146,7 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 }
 
 /* (Under the pointer or the keyboard a header's earlier part also takes the link colour (owner, 2026-12-10: "On hover, the colour should also change"): the
-   deeper link ink a link on a title band takes (6.3:1 on its tint, below), beside the bold and the underline. Walk row "dialog-header-names-whole".) */
+   deeper link ink a link on a title band takes (6.3:1 on its tint, below), beside the bold and the underline. Walk row "dialog-path-hover".) */
 :is(.text-link):is(button).dialog-heading-crumb:is(:hover, :focus-visible):not(:disabled) {
     --link-ink: var(--text-primary-ink);
 }

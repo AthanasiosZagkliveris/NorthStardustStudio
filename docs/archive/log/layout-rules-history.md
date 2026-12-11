@@ -228,3 +228,14 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 ### s2, the `--founder-marker` row (replaced 2026-12-10 by the owner's words "what is the space between the number and the name (general in the app, the number order and the cards name)")
 
 > a single-digit head number in tabular figures (18.3px) plus the head's 8px gap, so the number stands exactly 8px before the name;
+
+
+## Moved on 2026-12-11
+
+### s8, "The dialog header", a header too long for its row (replaced 2026-12-11 by the owner's words "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default")
+
+> Where the header is too long for its row it goes on to a second row between its parts, every name whole, a slash always beside the name after it (owner, 2026-12-10: "there should be enough space to display that word fully"; it stood cut, "/ IGITAL INFRASTRUCTURE", the root's name squeezed to nothing), and the "i" follows the last name. Rule table `dialog-header-one-style`, `dialog-header-names-whole`.
+
+### s8, "The Back stands before the title", its opening (narrowed 2026-12-11 by the owner's words "The Back arrow should appear only at the 1st dialogue card")
+
+> **The Back stands before the title** in every dialog, a tab beside it or none
