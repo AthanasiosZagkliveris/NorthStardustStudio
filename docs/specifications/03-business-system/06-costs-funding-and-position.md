@@ -459,39 +459,18 @@ The model should therefore show:
 
 How each kind of funding actually arrives in the six countries, and this section checked against it: Research 24.
 
-Funding may be received:
-
-- once,
-- periodically,
-- in instalments, or
-- when specific milestones are reached.
-
-Support:
+**As built since 2026-12-11 (owner, 10:19 UTC+2: "so, you can built it, similarly to the payment plan"; Research 24 s8):** the schedule takes the Payment Plan's shapes and words (AI 9 s11, "The payment plan"), drawn by the same parts (`PlanParts.tsx`, `MilestoneRows`).
 
 #### One-time
-A single payment.
+A single payment: its Expected month.
 
-#### Periodic
-A repeated amount at a defined frequency.
+#### Instalments
+Several payments: the number of instalments beside the type (1 to 99), then a numbered row each, its amount, its percent of the source's amount (one figure: typing either sets the other) and its month; the first and the last month are chosen, the ones between follow them evenly. A new number makes the rows again, equal. The Total stands under the percents, in the alarm colour while it is not 100%. A held-back last payment or a second phase is a row's own amount. (Was Periodic, with one amount for every period; a saved Periodic source opens as its Instalments, nothing lost.)
 
-Parameters:
+#### Milestones
+Funding released when a defined condition or milestone is reached: two milestones to start, each its condition, then its amount, percent and month on the Instalments' columns; the Total under the percents. (Was Milestone-based.)
 
-- Amount
-- Frequency
-- Start Date
-- End Date or Number of Periods
-
-#### Milestone-based
-Funding is released when a defined condition or milestone is reached.
-
-Parameters:
-
-- Amount
-- Expected Date
-- Milestone / Condition
-
-#### Other
-For arrangements that do not fit the above.
+Other (removed 2026-12-11) counted as One-time: a saved Other source opens as One-time at its month, its words in its Conditions. Deposit & Balance is not offered: an advance and its balance are two Instalments (owner, 2026-12-11 10:11 UTC+2).
 
 The system should calculate resulting availability over time.
 
