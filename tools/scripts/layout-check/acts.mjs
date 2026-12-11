@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureThemeTitleDialogSize } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1391,6 +1391,16 @@ export async function strategyNest(page, ctx, measure = measureStrategyNest) {
 /** ONE GROUND FOR A THEME'S RAIL TAGS (rail-one-ground): the same Theme cards, opened as strategyNest opens them, their tags measured by measureRailOneGround. */
 export async function strategyRailGround(page, ctx) {
     return strategyNest(page, ctx, measureRailOneGround);
+}
+
+/** A TITLE BAND COVERS THE TITLE, NOT A NAME (title-band-title-only) and THEME AT THE DIALOG TITLE'S STEP (theme-title-dialog-size): the Theme cards opened as
+ *  strategyNest opens them, every head measured. */
+export async function strategyTitleBand(page, ctx) {
+    return strategyNest(page, ctx, measureTitleBandTitleOnly);
+}
+
+export async function strategyThemeTitleSize(page, ctx) {
+    return strategyNest(page, ctx, measureThemeTitleDialogSize);
 }
 
 /** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; AI 9 s12, "The
