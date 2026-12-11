@@ -283,5 +283,6 @@ export const FAULTS = [
     { rules: ["title-i-one-place"], size: "laptop", pages: IDENTITY, js: () => document.querySelectorAll(":is([data-part~='dialog-title'], [data-part~='card-title'], [data-part~='layer-title']) .info-note").forEach(note => { if (note.parentElement.textContent.trim().length % 2) note.style.setProperty("margin-left", "32px", "important"); }) },
     { rules: ["settings-cell-12-in"], size: "laptop", css: ".settings-page td { padding-left: 28px !important; }" },
     { rules: ["free-text-two-lines"], size: "laptop", pages: IDENTITY, css: "textarea:not([rows='1']) { min-height: 180px !important; }" },
-    { rules: ["approach-words-whole"], size: "laptop", pages: ENGAGEMENT, css: ".business-relationship-stage-row { --stage-col: 220px !important; }" }
+    { rules: ["approach-words-whole"], size: "laptop", pages: ENGAGEMENT, css: ".business-relationship-stage-row { --stage-col: 220px !important; }" },
+    { rules: ["dialog-tile-four-items"], size: "window-2040x1110", pages: ENGAGEMENT, css: ".section-tile-dialog .section-tile-slot:not(.card-tile-slot) .section-tile-list { max-height: 76px !important; }" }
 ];

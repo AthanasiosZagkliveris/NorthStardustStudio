@@ -37,10 +37,14 @@ function wordWidth(element: HTMLElement, word: string): number {
     return wordCanvas.measureText(shown).width;
 }
 
+/** How far a dialog tile's list may run into the tile's bottom padding: its letters stay over 12px clear (AI 9 s4, "Four listed items"; owner, 2026-12-11). */
+const DIALOG_LIST_INTO_PADDING = 2;
+
 /**
  * A MEASURED VALUE WRITTEN ONLY WHERE IT CHANGES (owner, 2026-12-02 07:58 UTC+2: "when opening a tile, many parts flicker"): every write to an element's style
  * makes the browser work out the page's styles again, and the tiles measure many times as a screen settles, mostly to the same values.
  */
+
 export function writeIfChanged(element: HTMLElement, property: string, value: string): void {
     if (element.style.getPropertyValue(property) !== value) {
         element.style.setProperty(property, value);
@@ -520,7 +524,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 }
                 const line = parseFloat(getComputedStyle(list).lineHeight) || 0;
                 // (The list's room from the title's band -- 12px under it (AI 9 s8) -- to the tile's padding: the list itself may not stand there yet.)
-                const room = tile.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0) - tile.clientTop - node.getBoundingClientRect().bottom - 12;
+                const room = tile.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0) - tile.clientTop - node.getBoundingClientRect().bottom - 12 + DIALOG_LIST_INTO_PADDING;
                 return line > 0 && room < 4 * line - 0.5;
             };
             // (A tile not shown -- another Segment's chapter, behind the carousel -- measures nothing and needs nothing: it never makes the page's titles small.)
@@ -1188,7 +1192,12 @@ export function TileList({
             // (A card tile's circles (its marks, at its foot) keep their own room: the list ends 4px above them, AI 9 s9 "Card tiles".)
             const circles = node.closest(".card-tile-slot")?.querySelector<HTMLElement>(":scope > .card-tile-symbols") ?? null;
             const foot = circles && circles.getClientRects().length > 0 ? Math.min(tileFoot - 12, circles.getBoundingClientRect().top - 4) : tileFoot - 12;
-            const room = plusBox ? Math.max(rowRoom, Math.floor(foot - node.getBoundingClientRect().top)) : rowRoom;
+            // (A DIALOG TILE'S FOURTH ITEM (owner, 2026-12-11: "Try to fit 4 listed items in the tiles"; AI 9 s4, "Four listed items, beside the '+'"): its list
+            // runs to 2px inside the tile's padding, its last row's letters still over 12px clear of the edge, its underline inside its 24px row, so no 4px under
+            // it -- four 24px rows in a 197px Channels & Journey tile (94px to the padding), never three.)
+            const dialogList = !!node.closest(".section-tile-dialog") && !node.closest(".card-tile-slot");
+            const room = dialogList ? Math.max(rowRoom, Math.floor(tileFoot - 12 + DIALOG_LIST_INTO_PADDING - node.getBoundingClientRect().top) + 4)
+                : plusBox ? Math.max(rowRoom, Math.floor(foot - node.getBoundingClientRect().top)) : rowRoom;
             node.style.height = "auto";
             node.style.maxHeight = "none";
             node.removeAttribute("data-symbols");

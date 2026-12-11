@@ -4246,7 +4246,8 @@ export function measureDialogTileFourItems() {
         // (To the tile's padding, or 4px above its circles at its foot -- a Registrations tile's marks (AI 9 s9, "Card tiles").)
         const circles = [...slot.querySelectorAll(".card-tile-symbols")].find(node => node.getClientRects().length);
         const foot = Math.min(box.bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0), circles ? circles.getBoundingClientRect().top - 4 : Infinity);
-        const room = foot - (title ? title.getBoundingClientRect().bottom : box.top) - 12;
+        // (Its list may run 2px into the padding, its letters still over 12px clear: owner, 2026-12-11, "Try to fit 4 listed items in the tiles".)
+        const room = foot - (title ? title.getBoundingClientRect().bottom : box.top) - 12 + (circles ? 0 : 2);
         const bottom = Math.min(list.getBoundingClientRect().bottom, box.bottom) + 0.5;
         const shown = [...list.children].filter(item => item.getBoundingClientRect().height > 0 && item.getBoundingClientRect().bottom <= bottom).length;
         const name = (tile.textContent ?? "").trim().slice(0, 20);
