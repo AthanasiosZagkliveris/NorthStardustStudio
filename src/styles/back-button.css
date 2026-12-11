@@ -497,6 +497,15 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
     }
 
+    /* (That line is the one line under the title: a box section's lead rule standing straight under it (EngagementBoxes `lead`, a Sales Forecast's or a Revenue
+       Stream's first box) is not drawn, or the two met as a 2px line (owner, 2026-12-11: "check for overlapping lines that aren't detected"; check
+       no-doubled-lines).) */
+        body [data-top-back] .business-engagement-section-head:has([data-top-title], :scope[data-top-title]) + .legal-entity-grid > .legal-entity-field:first-child > .legal-entity-group-rule:first-child {
+
+        display: none;
+
+    }
+
     }
 }
 

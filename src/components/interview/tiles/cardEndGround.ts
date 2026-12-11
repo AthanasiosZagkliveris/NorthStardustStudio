@@ -81,9 +81,12 @@ export function paintCardEnd(card: HTMLElement): void {
             last = band;
         }
     }
-    // A band drawn clear by an earlier paint that is no longer the last gets its colour back.
+    // (The bands that end level with the last, side by side: two columns ending together, each carried on to the card's end in its own colour.)
+    const levelBands = last ? bands.filter(band => Math.abs(band.getBoundingClientRect().bottom - lowest) <= 1) : [];
+    const sideBySide = levelBands.length > 1;
+    // A band drawn clear by an earlier paint that is no longer the last (nor one of the level columns) gets its colour back.
     for (const band of card.querySelectorAll<HTMLElement>("[data-end-band]")) {
-        if (band !== last && band.closest(".section-tile-dialog, .floating-card-body") === card) {
+        if (band !== last && !(sideBySide && levelBands.includes(band)) && band.closest(".section-tile-dialog, .floating-card-body") === card) {
             restoreBand(band);
         }
     }
@@ -181,44 +184,65 @@ export function paintCardEnd(card: HTMLElement): void {
     // right's clear, and the left's tint was painted the card's whole width under both, a strip under the right column's Notes. Each column's last band is
     // carried on to the card's end under itself alone, the outer ones out to the card's sides; a clear one leaves the card's own ground.)
     if (!alone) {
-        const level = bands.filter(band => Math.abs(band.getBoundingClientRect().bottom - lowest) <= 1).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        const level = levelBands.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
         layers.length = 0;
         positions.length = 0;
         sizes.length = 0;
+        // (NO HAIRLINE AT THE COLUMNS' FOOT, AT ANY SCALE (owner, 2026-12-11, Mission & Vision and the Value Proposition's needs: "There is a faint
+        // hairline"): each column's colour was painted from its band's foot, and on a screen scaled to 125% or 150% the band (a see-through tint) and the
+        // colour under it met inside one screen pixel, a pale line between them. Each level band is drawn clear and its colour painted from its TOP down to the
+        // card's end, as one paint: no edge is left at its foot. Where the band stands under an opaque line (its own top border) the colour starts under the
+        // middle of that line, so the band's top edge is hidden too. Check column-foot-seam.)
         level.forEach((band, index) => {
             const colour = band.dataset.endBand ?? getComputedStyle(band).backgroundColor;
             if (!isTinted(colour)) {
+                if (band.dataset.endBand !== undefined) {
+                    restoreBand(band);
+                }
                 return;
             }
             const r = band.getBoundingClientRect();
+            const style = getComputedStyle(band);
+            const width = parseFloat(style.borderTopWidth) || 0;
+            const lined = width >= 1 && style.borderTopStyle !== "none" && !/\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(style.borderTopColor);
+            const top = Math.round(((lined ? r.top + width / 2 : r.top) - box.top - card.clientTop) * 100) / 100;
+            if (band.dataset.endBand === undefined) {
+                band.dataset.endBand = colour;
+                band.style.setProperty("background-color", CLEAR, "important");
+            }
             const left = index === 0 ? 0 : Math.round((r.left - box.left - card.clientLeft) * 10) / 10;
             const right = index === level.length - 1 ? card.clientWidth : Math.round((r.right - box.left - card.clientLeft) * 10) / 10;
             layers.push("linear-gradient(" + colour + ", " + colour + ")");
-            positions.push(left + "px " + from + "px");
-            sizes.push((right - left) + "px calc(100% - " + from + "px)");
+            positions.push(left + "px " + top + "px");
+            sizes.push((right - left) + "px calc(100% - " + top + "px)");
         });
-        // (NO PALE LINE BETWEEN THE TWO GROUNDS (owner, 2026-12-10, "This is still here"): the columns' grounds leave the divider's pixel unpainted, and where its
-        // run below (the ::after further down) was missing or short, the card's paler ground showed there as a thin pale line. That pixel is painted in the
-        // divider's own colour, under the run, so the line keeps its colour whatever the run does. Check column-divider-one-weight.)
-        for (const divider of dividers) {
-            const style = getComputedStyle(divider);
-            const left = Math.round((divider.getBoundingClientRect().left - box.left - card.clientLeft) * 10) / 10;
-            layers.unshift("linear-gradient(" + style.borderLeftColor + ", " + style.borderLeftColor + ")");
-            positions.unshift(left + "px " + from + "px");
-            sizes.unshift(style.borderLeftWidth + " calc(100% - " + from + "px)");
+        if (!layers.length) {
+            layers.push("none");
+            positions.push("0 0");
+            sizes.push("auto");
         }
     }
     // (THE DIVIDER CARRIES ON AS ITSELF (owner, 2026-12-09, round 3, the Value Proposition's needs: "the divider gets thin halfway"): a line painted in the
     // card's ground under the column's border fell between two screen pixels at a ratio of 1.25 or 1.5, thinner and paler from the last band's foot down. The
     // column's own border runs on instead -- its ::after, a border of the same width and colour, down to the card's end (01-tiles-and-dialog.css,
     // [data-divider-run]) --, drawn on the same pixel as the border above it. Check column-divider-one-weight.)
+    // (ONE LINE FROM TOP TO END (owner, 2026-12-11, the Value Proposition's needs, reported many times: "Another line that I have requested many times to be
+    // fixed"): the border above and its run below were two boxes, and at 125% the run fell beside the border's screen pixel, a line of another weight from
+    // the columns' foot down. The run is now the whole line, from the column's top to the card's end, and the column's own border is drawn clear under it
+    // (its colour kept in --divider-run-colour): one box, one weight. Check column-divider-full-length.)
     for (const field of card.querySelectorAll<HTMLElement>("[data-divider-run]")) {
         if (!dividers.includes(field)) {
             field.removeAttribute("data-divider-run");
             field.style.removeProperty("--divider-run");
+            field.style.removeProperty("--divider-run-colour");
+            field.style.removeProperty("border-left-color");
         }
     }
     for (const divider of dividers) {
+        if (!divider.hasAttribute("data-divider-run")) {
+            divider.style.setProperty("--divider-run-colour", getComputedStyle(divider).borderLeftColor);
+            divider.style.setProperty("border-left-color", "transparent");
+        }
         const run = Math.max(0, Math.round((box.bottom - card.clientTop - divider.getBoundingClientRect().bottom) * 100) / 100) + "px";
         if (divider.style.getPropertyValue("--divider-run") !== run) {
             divider.style.setProperty("--divider-run", run);
