@@ -754,9 +754,11 @@
     /* (A PHONE HELD SIDEWAYS, ITS TITLE IN THE HEADER (owner, 2026-12-03: the "i" sits after its title; layout rules section 4, "A phone in landscape"): the title's
        line is a row there too, as upright, so the "i" stands after the page's name, its gap beside it, and never before the name touching it. layout check,
        "header-note-after-title".) */
+    /* (A System's name standing alone (Identity, Brand, Strategy) is the same row: its "i" stood 2px over the name's last letter, the 8px row gap taken back
+       from a line that had none -- 2026-12-12, the phone and tablet review.) */
     @media (orientation: landscape) and (max-height: 479px) {
 
-        .interview-header h1:has(> .interview-header-page-title) {
+        .interview-header h1:has(> :is(.interview-header-page-title, .interview-header-system)) {
 
         display:flex;
         align-items:center;
