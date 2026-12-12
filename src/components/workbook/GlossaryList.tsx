@@ -176,6 +176,8 @@ export default function GlossaryList({ organizationIds, target, onCitation }: {
                         { name: "Letters", options: ranges.length > 1 ? ranges.map(range => range.label) : [] }
                     ] : undefined}
                     label="Choose which terms show"
+                    // (All first, as every tick list of the Handbook and the Workbook; owner, 2026-12-12. Not with the folded categories.)
+                    allOption={organisations.length === 0}
                     onToggle={(option) => kinds.includes(option)
                         ? setOff(current => toggled(current, option))
                         : organisations.includes(option)

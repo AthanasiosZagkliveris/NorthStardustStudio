@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -7,7 +7,8 @@ import { OrganizationService } from "../../services/OrganizationService";
 import { clearFieldRegistry } from "../../framework/engine/fields/FieldKeys";
 import { BusinessField } from "../interview/cards/BusinessCardFields";
 import { FieldPageProvider } from "../interview/fields/fieldMarks";
-import { NotepadPanel, NotepadPicker, linkFor, noteMomentText } from "./Notepad";
+import { NotepadPanel, NotepadPicker, WorkbookCardNotes, linkFor, noteMomentText } from "./Notepad";
+import { CardNotesService } from "../../services/CardNotesService";
 import ToolsMenu from "../menu/ToolsMenu";
 
 /** Notes in the Menu (ToolsMenu.tsx). */
@@ -425,6 +426,31 @@ describe("an empty note (owner, 2026-11-09: \"empty notes should be removed\")",
         ] }));
         NotepadService.use(LocalNotepadStore);
         expect(NotepadService.notes().map(note => note.id)).toEqual(["n2"]);
+    });
+
+});
+
+describe("the Workbook's Card Notes funnel (owner, 2026-12-12: \"Add an All tick box\")", () => {
+
+    it("is headed by All, ticked at first; a page ticked shows that page alone; All brings every page back", () => {
+        const organization = OrganizationService.create("Lumen");
+        OrganizationService.setSelected(organization.id);
+        const note = (cardId: string, page: string, text: string) => ({ cardId, name: cardId, page, text, systemNumber: 1, sectionNumber: 3 });
+        const spy = vi.spyOn(CardNotesService, "collect").mockReturnValue([note("Entity", "1.3 Legal Entity", "Filed in May"), note("Style", "2.2 Style", "Warm tones")] as never);
+        render(<MemoryRouter><WorkbookCardNotes /></MemoryRouter>);
+        act(() => { fireEvent.click(screen.getByRole("button", { name: "Choose the pages whose card notes show" })); });
+        const tick = (name: string) => screen.getByRole("checkbox", { name }) as HTMLInputElement;
+        expect(tick("All").checked).toBe(true);
+        expect(screen.getByText("Filed in May")).toBeTruthy();
+        expect(screen.getByText("Warm tones")).toBeTruthy();
+        act(() => { fireEvent.click(tick("2.2 Style")); });
+        expect(tick("All").checked).toBe(false);
+        expect(screen.queryByText("Filed in May")).toBeNull();
+        expect(screen.getByText("Warm tones")).toBeTruthy();
+        act(() => { fireEvent.click(tick("All")); });
+        expect(tick("All").checked).toBe(true);
+        expect(screen.getByText("Filed in May")).toBeTruthy();
+        spy.mockRestore();
     });
 
 });

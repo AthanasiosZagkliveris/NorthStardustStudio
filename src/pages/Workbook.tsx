@@ -450,6 +450,7 @@ export default function Workbook() {
                                 off={lettersOff}
                                 options={ranges.map(range => range.label)}
                                 label="Choose which letter ranges show"
+                                allOption
                                 onToggle={(option) => setLettersOff(current => toggled(current, option))}
                             />
                         </WorkbookTools>
