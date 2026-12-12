@@ -698,6 +698,19 @@
 
 }
 
+/* (THE COMPLETED AS A MASTER TILE ON A MONITOR (AI 9 s12, "Master tiles on a monitor"; owner, 2026-12-12): its title band as every master tile's, in the grey of the
+   Completed dialog's band (title-band.css: 24% of the muted ink), the line under it 30% of the same ink; its ground stays the grey above.) */
+.section-tiles-completed[data-master] .section-tile.section-tile-completed {
+
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--text-muted) 30%, transparent), color-mix(in srgb, var(--text-muted) 30%, transparent)),
+        linear-gradient(color-mix(in srgb, var(--text-muted) var(--tint-step-title), transparent), color-mix(in srgb, var(--text-muted) var(--tint-step-title), transparent));
+    background-size: 100% 1px, 100% var(--tile-title-band, 0px);
+    background-position: 0 calc(var(--tile-title-band, -2px) - 1px), 0 0;
+    background-repeat: no-repeat;
+
+}
+
 .section-tile-completed .section-tile-list {
 
     color: var(--text-completed-ink);
