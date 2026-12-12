@@ -6,7 +6,8 @@
 
         npm run docs:tests          writes it (about a minute: Vitest collects every file)
         npm run docs:tests:check    fails where the guide is not what it would write (npm run verify and CI)
-        node tools/scripts/docs/tests-list.mjs --from list.json [--check]   from a list already collected (npx vitest list --json=list.json)
+        node tools/scripts/docs/tests-list.mjs --from list.json [--check]   from a list already collected (npx vitest list --json=list.json), or from
+                                                                            a run's report (npx vitest run --reporter=json --outputFile.json=list.json; CI)
 */
 
 import { execFileSync } from "node:child_process";
@@ -34,6 +35,11 @@ function collect(from) {
     let list;
     if (from) {
         list = JSON.parse(readFileSync(from, "utf8"));
+        // (Or the report of the run itself (vitest run --reporter=json): CI writes it beside the unit tests, so the tests are not collected twice; the same
+        // tests, the same words; owner, 2026-12-12, "other smart and efficient ways to optimise and speed up the checks".)
+        if (list.testResults) {
+            list = list.testResults.flatMap(file => file.assertionResults.map(test => ({ file: file.name, name: [...test.ancestorTitles, test.title].join(" > ") })));
+        }
     } else {
         const dir = mkdtempSync(join(tmpdir(), "tests-list-"));
         try {

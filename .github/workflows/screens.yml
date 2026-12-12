@@ -14,7 +14,7 @@ name: Screens
     branches: [main]
   workflow_dispatch:
 
-# (checks: read, for the last run of each part on the head before: tools/scripts/ci/since-green.mjs.)
+# (checks: read, for the last run of each part on the heads before: tools/scripts/ci/plan.mjs.)
 permissions:
   contents: read
   checks: read
@@ -28,22 +28,47 @@ concurrency:
 # way to speed up the screen comparison?"): --shard takes every second page job, so a size is drawn on two machines at once (Playwright's own sharding,
 # playwright.dev/docs/test-sharding); about 11 minutes a part before, about 6 after.
 jobs:
-  screens:
+  # ONLY THE PARTS WITH WORK (owner, 2026-12-12: "do also online research regarding other smart and efficient ways to optimise and speed up the checks"):
+  # 20 jobs run at once on the owner's plan, so a part with nothing to draw is not started (tools/scripts/ci/plan.mjs; AI 3, "Continuous integration",
+  # "Only the parts with work"): none where the change draws nothing (documents, tests, workflows, tools outside the checks: owner, 2026-12-10, "Is there
+  # any way to speed it up?"); after main moves, a part green before keeps its result unless both sides meet ("After main moves").
+  plan:
     if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Plan the parts
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/scripts/ci/plan.mjs screens
+
+  screens:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix:
-        screen:
-          - { size: "phone upright", themes: "light" }
-          - { size: "phone sideways", themes: "light" }
-          - { size: "tablet upright", themes: "light" }
-          - { size: "tablet sideways", themes: "light" }
-          - { size: "laptop", themes: "light" }
-          - { size: "laptop", themes: "dark" }
-          - { size: "laptop", themes: "sepia" }
-        shard: [1, 2]
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: screens (${{ matrix.screen.size }}, ${{ matrix.screen.themes }}, part ${{ matrix.shard }})
 
     steps:
@@ -51,56 +76,22 @@ jobs:
         with:
           fetch-depth: 0
 
-      # NOTHING DRAWN CHANGED, NOTHING TO COMPARE (owner, 2026-12-10: "Is there any way to speed it up?"): a pull request whose files are documents, tests,
-      # workflows or tools outside the checks draws what main draws (parts.mjs, the files no row reads); it passes at once.
-      - name: Does the change draw?
+      # (Main's commit, for its kept snapshots.)
+      - name: Main's commit
         id: drawn
-        run: |
-          # (Main as the pull request's merge commit holds it, its first parent: main fetched later can be newer, and a commit it gained would show as this
-          # change's; 2026-12-12, PR 431 failed twice on PRs 428 and 425 that way.)
-          base=$(git rev-parse HEAD^1)
-          drawn=$(git diff --name-only "$base" HEAD | node -e 'const NOT = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//]; let n = 0; require("readline").createInterface({ input: process.stdin }).on("line", file => { if (file && !NOT.some(p => p.test(file))) n += 1; }).on("close", () => console.log(n));')
-          echo "main=$base" >> "$GITHUB_OUTPUT"
-          [ "$drawn" = "0" ] && echo "No drawn file changed: the screens are main's." >> "$GITHUB_STEP_SUMMARY" || true
-          echo "drawn=$drawn" >> "$GITHUB_OUTPUT"
+        # (Main as the pull request's merge commit holds it, its first parent: main fetched later can be newer, and a commit it gained would show as this
+        # change's; 2026-12-12, PR 431 failed twice on PRs 428 and 425 that way.)
+        run: echo "main=$(git rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v7
-        if: steps.drawn.outputs.drawn != '0'
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
-        if: steps.drawn.outputs.drawn != '0'
-
-      # AFTER MAIN MOVES (owner, 2026-12-12: "Does the check understand if the change in the main effect the other tasks?"): a push that only took main in,
-      # on a head this part passed, draws again only where the pull request and main's new commits meet (parts.mjs --both); else that green result stands.
-      # The playbook, "Continuous integration", "After main moves".
-      - name: Green before main was taken in?
-        if: steps.drawn.outputs.drawn != '0'
-        id: green
-        env:
-          EVENT_ACTION: ${{ github.event.action }}
-          BEFORE: ${{ github.event.before }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          BASE_REF: ${{ github.base_ref }}
-          JOB_NAME: screens (${{ matrix.screen.size }}, ${{ matrix.screen.themes }}, part ${{ matrix.shard }})
-          GITHUB_TOKEN: ${{ github.token }}
-          CHECK_BASE: HEAD^1
-          CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          since=$(node tools/scripts/ci/since-green.mjs)
-          if [ -n "$since" ] && [ "$(node tools/scripts/layout-check/parts.mjs --both "$since")" = "reuse" ]; then
-            echo "reuse=true" >> "$GITHUB_OUTPUT"
-            echo "Main taken in on ${since:0:7}, green there; main's new commits and this change meet nowhere: that result stands." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - run: npx playwright install --with-deps chromium
-        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
 
       # MAIN'S SNAPSHOTS, KEPT: main drawn once for each of its commits (and each version of the snapshot script), then read by every pull request on it.
       - name: Main's snapshots
-        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
         id: before
         uses: actions/cache/restore@v6
         with:
@@ -109,13 +100,12 @@ jobs:
 
       # Main, beside the change, only where its snapshots are not kept: its own copy of the code, with the same packages when the lock file is the same.
       - name: Main beside the change
-        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true' && steps.before.outputs.cache-hit != 'true'
+        if: steps.before.outputs.cache-hit != 'true'
         run: |
           git worktree add ../base "${{ steps.drawn.outputs.main }}"
           if cmp -s package-lock.json ../base/package-lock.json; then cp -al node_modules ../base/; else (cd ../base && npm ci); fi
 
       - name: Start the change (and main where needed)
-        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
         run: |
           nohup npx vite --port 1420 --strictPort > /tmp/after.log 2>&1 &
           ports=1420
@@ -125,13 +115,12 @@ jobs:
           done
 
       - name: Compare the screens
-        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --before-snapshots exports/screens-main --sizes "${{ matrix.screen.size }}" --themes "${{ matrix.screen.themes }}" --shard ${{ matrix.shard }}/2
 
       - name: Keep main's snapshots
-        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true' && steps.before.outputs.cache-hit != 'true' && hashFiles('exports/screens-main/*.json') != ''
+        if: steps.before.outputs.cache-hit != 'true' && hashFiles('exports/screens-main/*.json') != ''
         uses: actions/cache/save@v6
         with:
           path: exports/screens-main
