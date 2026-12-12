@@ -326,11 +326,11 @@
     color: var(--text-default);
 
     font: inherit;
-    /* THE TILE TITLE'S SIZE AND SPACING (AI 9 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; capitals 0.05em, a phone 0): the tile's own
+    /* THE TILE TITLE'S SIZE AND SPACING (AI 9 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; the bold tracking, 0.05em, on every screen (AI 9 s6)): the tile's own
        size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it (TileFace; AI 9 s8). */
     font-size: var(--font-item);
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--bold-tracking);
     text-align: center;
 
     cursor: pointer;
@@ -1366,7 +1366,7 @@
 
         .section-tile-title:where(:not(.section-tile[data-title-small] .section-tile-title, .section-tiles-completed[data-squeezed] .section-tile-title)) {
 
-        letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+        letter-spacing: var(--bold-tracking);
 
     }
 
