@@ -2080,6 +2080,50 @@ export function measureCompletedRow() {
 }
 
 /**
+ * INVENTORY AND COMPLETED AS MASTER TILES ON A MONITOR (AI 9 s12, "Master tiles on a monitor"; owner, 2026-12-12: "When there is space (monitor) the inventory and
+ * Completed tiles should get the size and style (coloured bands) of the other tiles in the page"): in the monitor group (1800px and over), with the chapters side by
+ * side and a whole master tile's room between the cards and the footer's band (12px clear of each), both are master tiles -- the page tile's side, square, their
+ * title band the master tiles' height; anywhere else they stay the band's rectangles (44px high).
+ */
+export function measureCompletedRowMaster() {
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const row = [...document.querySelectorAll(".section-tiles-completed")].find(node => shown(node) && !node.closest(".section-tile-overlay"));
+    const footer = document.querySelector(".workspace-footer")?.getBoundingClientRect();
+    const cards = [...document.querySelectorAll(".answer-columns.business-capability > .business-foundation-card")].filter(shown);
+    if (!row || !footer || footer.height === 0 || cards.length < 2) {
+        return [];
+    }
+    const masters = cards.flatMap(card => [...card.querySelectorAll(".section-tile-slot > .section-tile")]).filter(shown);
+    const own = [...row.querySelectorAll(".section-tile-slot > .section-tile")].filter(shown);
+    if (!masters.length || !own.length) {
+        return [];
+    }
+    const side = masters[0].getBoundingClientRect().width;
+    const stacked = Math.abs(cards[0].getBoundingClientRect().left - cards[1].getBoundingClientRect().left) < 4;
+    const cardsBottom = Math.max(...cards.map(card => card.getBoundingClientRect().bottom));
+    const fits = matchMedia("(min-width: 1800px)").matches && !stacked && Math.floor(footer.top - 12 - (cardsBottom + 12)) >= side;
+    const band = tile => Math.round(parseFloat(tile.style.getPropertyValue("--tile-title-band")) || 0);
+    const masterBand = band(masters[0]);
+    const names = ["Inventory", "Completed"];
+    const RULE = "on a monitor with a master tile's room under the chapters, Inventory and Completed are master tiles (side, square, title band); else the band's rectangles";
+    const found = [];
+    own.forEach((tile, at) => {
+        const box = tile.getBoundingClientRect();
+        const name = names[at] ?? "tile";
+        if (fits) {
+            if (Math.abs(box.width - side) > 1 || Math.abs(box.height - side) > 1 || tile.hasAttribute("data-title-alone")) {
+                found.push({ rule: RULE, detail: name + " " + Math.round(box.width) + "x" + Math.round(box.height) + ", master tile " + Math.round(side) + (tile.hasAttribute("data-title-alone") ? ", drawn as its title alone" : "") });
+            } else if (Math.abs(band(tile) - masterBand) > 1) {
+                found.push({ rule: RULE, detail: name + "'s title band " + band(tile) + "px, the master tiles' " + masterBand + "px" });
+            }
+        } else if (box.height > 45) {
+            found.push({ rule: RULE, detail: name + " " + Math.round(box.width) + "x" + Math.round(box.height) });
+        }
+    });
+    return found;
+}
+
+/**
  * THE TITLE BAND PART (owner, 2026-12-05: "define the modular parts from the existed ... dialogue and floated cards", "a check per part"): read by its look,
  * not its class. On the top layer (a dialog, a floating card), the band painted from the layer's top edge must be drawn by a title part -- an element the
  * owner components mark (`DialogHeading`, `CardHead`, `StrategyHead`, the floating card's caption, the dialog's own name, the report's bar:

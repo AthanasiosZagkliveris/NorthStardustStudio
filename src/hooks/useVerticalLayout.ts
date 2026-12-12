@@ -9,6 +9,8 @@ import { useEffect, useState } from "react";
 // stand side by side only in a landscape window 900px wide or more and 640px tall or more; a narrower, portrait or shorter window stacks them.)
 export const VERTICAL_QUERY = "(max-width: 900px), (orientation: portrait), (max-height: 639px)";
 export const PHONE_QUERY = "(max-width: 600px)";
+/** THE MONITOR SCREEN GROUP (AI 9 s4, "Text sizes by screen group": 1800px and over, any pointer; the same line in global.css and tokens.ts). */
+export const MONITOR_QUERY = "(min-width: 1800px)";
 /** A TABLET HELD SIDEWAYS (a touch screen 601 to 1799px wide in landscape, 480px tall or more): the laptop's layout with the tablet's text, and a dialog's tiles two a row
  * (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)"; AI 9 s4; the same words in
  * 07-floating-cards-and-page-layout.css). */

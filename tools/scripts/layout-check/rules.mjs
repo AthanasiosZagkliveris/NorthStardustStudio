@@ -32,6 +32,8 @@ export const SIZES = {
     "window-1920x950": { width: 1920, height: 950 },
     // (The owner's laptop as the app sees it (2551px at 125%): a dialog's tab shows its names there.)
     "window-2040x1110": { width: 2040, height: 1110 },
+    // (A monitor with room under the chapters: the Inventory and Completed as master tiles, AI 9 s12.)
+    "window-2560x1440": { width: 2560, height: 1440 },
     "window-1536x730": { width: 1536, height: 730 },
     "window-1440x770": { width: 1440, height: 770 },
     "window-1366x640": { width: 1366, height: 640 },
@@ -330,7 +332,8 @@ export const RULES = [
     { id: "dialog-symbol", rule: "a dialog tile's symbol is at most 48px, centred, 12px clear of its \"+\"", doc: "AI 9 s4, \"A dialog tile's symbol\"", sizes: ["phone", "sideways"], on: "layer", by: measures.measureDialogSymbols },
     { id: "part-places", rule: "the page's rails at the sides where the chapters stand side by side, in the footer's band where they stack", doc: "AI 9 s4, \"One place per part per screen size\"; \"A touch screen (a tablet)\"", sizes: ["phone", "laptop", "tablet", "tablet-upright"], on: "page", by: measures.measurePartPlaces },
     { id: "tablet-back", rule: "a tablet upright's Back stands left of the page, at its first card's top", doc: "AI 9 s4, \"One place per part per screen size\"; \"A touch screen (a tablet)\"", sizes: ["tablet-upright"], on: "page", by: measures.measurePartPlaces },
-    { id: "completed-row-columns", rule: "Inventory and Completed stand under the two middle columns of tiles, their edges on theirs", doc: "AI 9 s4, \"One place per part per screen size\"; \"A touch screen (a tablet)\"", sizes: ["phone", "laptop", "tablet", "tablet-upright"], on: "page", by: measures.measureCompletedRow },
+    { id: "completed-row-columns", rule: "Inventory and Completed stand under the two middle columns of tiles, their edges on theirs", doc: "AI 9 s4, \"One place per part per screen size\"; \"A touch screen (a tablet)\"", sizes: ["phone", "laptop", "tablet", "tablet-upright", "window-2560x1440"], on: "page", by: measures.measureCompletedRow },
+    { id: "completed-row-master-monitor", rule: "on a monitor with a master tile's room under the chapters, Inventory and Completed are master tiles (side, square, title band); else the band's rectangles", doc: "AI 9 s12, \"Master tiles on a monitor\" (owner, 2026-12-12: \"When there is space (monitor) the inventory and Completed tiles should get the size and style (coloured bands) of the other tiles in the page\")", sizes: ["laptop", "window-2040x1110", "window-2560x1440"], on: "page", by: measures.measureCompletedRowMaster },
     { id: "header-note-after-title", rule: "a page title's \"i\" stands after its words, 6px from them", doc: SECTION_BAND, sizes: ["phone", "sideways"], on: "page", by: measures.measureHeaderNote },
     { id: "header-title", rule: "the page title in the header, the Organisation's name hidden, its square mark before the buttons", doc: "AI 9 s4, \"The page title in the header\"", sizes: ["laptop", "window-1366x640", "tablet", "tablet-upright"], on: "page", by: measures.measureHeaderTitle },
     { id: "rail-across", rule: "a rail too long for the window lies across the footer's band, by its middle", doc: "AI 9 s4, \"A rail too long for the window\"", sizes: ["laptop", "laptop-small", "window-1366x640", "tablet"], on: "page", by: measures.measureRailAcross },
