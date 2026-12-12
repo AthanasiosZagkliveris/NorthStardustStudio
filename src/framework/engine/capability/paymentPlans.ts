@@ -57,6 +57,14 @@ export function unitsCap(quantity: string): number | null {
     return count >= 1 ? count : null;
 }
 
+/** Units typed of a resource measured in hours, metres, litres or kWh: digits and one point, never more than the card's Qty (owner, 2026-12-12: units take
+ *  decimals only where the unit can be split). */
+export function cappedMeasure(typed: string, quantity: string): string {
+    const kept = businessDecimalText(typed);
+    const cap = parseAmount(quantity);
+    return kept !== "" && kept !== "." && cap !== null && cap > 0 && Number(kept) > cap ? String(cap) : kept;
+}
+
 /** Units typed for a resource or a performer, kept whole and never more than the card holds. */
 export function cappedUnits(typed: string, quantity: string): string {
     const digits = typed.replace(/\D/g, "").slice(0, 6);

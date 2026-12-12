@@ -9,7 +9,7 @@
 /* THE COST ROW of a Resource, Partner or Provider card: ONE row, [Qty] [Price ......] [currency] ... [Frequency] -- the labels (Qty, Price, Frequency) above their
    cells, the currency with none, on the cells' line. The currency's left edge is the side-label pickers' (Status's, Responsible's: the label column, 164px, and
    its 12px), the Frequency (hugging its longest option) ends at the name cell's right edge, the Price takes what is left: 12px from the Qty, 12px from the
-   currency. The Qty is as wide as its label allows, not under --qty-w (56px: three digits and the cell's padding). Under 358px of content the Frequency goes under. */
+   currency. The Qty is --qty-w, the XS step (80px: a whole count of 4 digits, or 999.99 of hours, metres, litres or kWh; owner, 2026-12-12). Under 358px of content the Frequency goes under. */
 .card-box-open .business-capability-cost-grid {
 
     grid-template-columns: minmax(0, 1fr);
@@ -22,7 +22,7 @@
 
     /* The Frequency's left edge is the side pickers' (the label column, 164px, and its 12px = 176px): Qty 56 + 12 + Price 96 + 12. */
     --cost-x: calc(var(--card-side-label, var(--side-label-short)) + var(--side-label-gap));
-    --qty-w: 56px;
+    --qty-w: var(--control-xs);
 
     display: grid;
 
@@ -67,7 +67,7 @@
 
 .business-capability-cost-grid-quantity .business-capability-cost-row:has(.business-capability-frequency-unit) {
 
-    grid-template-columns: var(--qty-w) var(--space-cell) calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)) var(--space-cell) max-content;
+    grid-template-columns: var(--qty-w) var(--space-cell) max(calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)), var(--control-code)) var(--space-cell) max-content;
 
 }
 

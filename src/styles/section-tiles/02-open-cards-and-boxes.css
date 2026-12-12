@@ -420,9 +420,11 @@
 
 }
 
+/* The place of a resource's units in a row whose resource has none: the units cell's own step, XS (Library 2, VAR019; NUMBER_LIMITS.rowCount), so the
+   dropdowns of a list end at one x. */
 .business-capability-row-spacer-units {
 
-    width: 56px;
+    width: var(--control-xs);
 
 }
 

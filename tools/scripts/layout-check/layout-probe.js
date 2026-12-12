@@ -2808,7 +2808,7 @@
 
         // 17i. THE OPENED CARD (docs/11-ai/09-layout-rules.md, "The opened card"): 480px at most; nothing stretched -- a currency hugging its code, a
         //      picker hugging its longest option (never across the card); the COST ROW ([Qty] [Price] [currency] ... [Frequency]): the Qty as wide as
-        //      its label's column (56px), 12px between Qty, Price and currency, the currency's left edge the side pickers' (Status's, Responsible's),
+        //      its label's column (the XS step, 80px), 12px between Qty, Price and currency, the currency's left edge the side pickers' (Status's, Responsible's),
         //      the Frequency's right edge the name cell's.
         {
             const onCardGrid = node => {
@@ -2830,8 +2830,9 @@
                     // cell at its own step from the control column; checked by the walk's "floated-card-grid". The rules below are the opened card's own row.)
                     if (/ quantity$/.test(label) && !onCardGrid(input)) {
                         const column = input.closest(".business-foundation-field");
-                        if (!rules.near(width, 56, tolerance + 0.5) || (column && !rules.near(width, rect(column).width, tolerance + 0.5))) {
-                            fail("a card's Qty is as wide as its label's column (56px)", input, { width, column: column ? rect(column).width : null });
+                        // (The XS step, 80px: 4 whole digits or 999.99 of a unit that can be split; owner, 2026-12-12, AI 9 s4 "Units and counts".)
+                        if (!rules.near(width, 80, tolerance + 0.5) || (column && !rules.near(width, rect(column).width, tolerance + 0.5))) {
+                            fail("a card's Qty is as wide as its label's column (the XS step, 80px)", input, { width, column: column ? rect(column).width : null });
                         }
                         if (column && column.querySelector(".field-label") && column.querySelector(".field-label").textContent.trim() !== "Qty") {
                             fail("a Resource's Qty field is labelled Qty", input, { label: column.querySelector(".field-label").textContent });
@@ -2863,7 +2864,9 @@
                     if (name && frequency && !stacked && !rules.near(rect(frequency).right, edgeRight, tolerance + 0.75)) {
                         fail("the Frequency's right edge is the name cell's", frequency, { frequency: rect(frequency).right, name: edgeRight });
                     }
-                    if (side && frequency && !stacked && !rules.near(rect(frequency).left, rect(side).left, tolerance + 0.75)) {
+                    // (With a Qty the Price keeps the Code step and the Frequency follows it 12px after, past the side pickers' edge: AI 9 s11, the cost row, owner
+                    // 2026-12-12. The 12px after the Price is checked below.)
+                    if (side && frequency && !stacked && !qty && !rules.near(rect(frequency).left, rect(side).left, tolerance + 0.75)) {
                         fail("the Frequency's left edge is the side pickers' (Status's, Responsible's)", frequency, { frequency: rect(frequency).left, side: rect(side).left });
                     }
                     if (price && frequency && !stacked && !rules.near(rect(frequency).left - rect(price).right, spec.fieldGap, tolerance + 0.75)) {
