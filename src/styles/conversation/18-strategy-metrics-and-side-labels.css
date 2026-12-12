@@ -247,9 +247,16 @@
    take their labels above too. Side labels stay only on a run of
    short single values that ALL take them, held in a parent of their
    own marked .business-field-run (a Founder's Salary and Hours) --
-   there they line up on the one side-label column. */
+   there they line up on the one side-label column.
+   (Not in a Funding Source's floated card, whose every short field is
+   already a side-label row on the card's grid (AI 9 s4, "One grid in a
+   floated card"): a One-time schedule's Expected beside it took the
+   Funding Schedule's dropdown under its label, where Instalments and
+   Milestones keep it on the label's row (owner, 2026-12-12: "On funding
+   why the one time has different lay out?"). Walk row
+   "plan-same-as-payment-plan".) */
 :is(:has(> .fold-card-head):has(.business-foundation-field:not(.business-field-inline)) .business-field-inline:not(.business-field-run *),
-:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline){
+:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *){
 
     grid-template-columns:minmax(0, 1fr);
 
@@ -258,7 +265,7 @@
 }
 
 :is(:has(> .fold-card-head):has(.business-foundation-field:not(.business-field-inline)) .business-field-inline:not(.business-field-run *),
-:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline) > :not(:first-child){
+:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *) > :not(:first-child){
 
     grid-column:1;
 
