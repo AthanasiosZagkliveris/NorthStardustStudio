@@ -2855,7 +2855,8 @@
                     const qty = row.querySelector("input[aria-label$=' quantity']");
                     const frequency = [...row.querySelectorAll(".option-picker-trigger")].filter(trigger => /payment frequency/.test(trigger.getAttribute("aria-label") || "")).pop();
                     // The side pickers (Status's, Responsible's) of the card: where the Frequency's left edge stands (the currency is in the Price's label, Research 15).
-                    const side = card.querySelector(".business-field-side .option-picker-trigger, .business-field-side .business-capability-automatic");
+                    // (A side row whose list stands under its label (data-control-under, side-row.css) has no picker beside a label: it is not one of them.)
+                    const side = card.querySelector(".business-field-side:not([data-control-under]) .option-picker-trigger, .business-field-side:not([data-control-under]) .business-capability-automatic");
                     const stacked = frequency && price && rect(frequency).top > rect(price).bottom + 4;
                     // (In a card of bands too: what stands in a band ends at the name cell's right edge, the x column clear; owner's screenshot, 2026-11-19 00:45 UTC+2.)
                     const edgeRight = name && rect(name).right;
