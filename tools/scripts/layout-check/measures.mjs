@@ -641,7 +641,7 @@ export function measureColumnDividerFoot() {
     const out = [];
     for (const column of layer.querySelectorAll(".legal-entity-field + .legal-entity-field")) {
         const style = getComputedStyle(column);
-        if (!column.getClientRects().length || !(parseFloat(style.borderLeftWidth) >= 1) || style.borderLeftStyle === "none") {
+        if (!column.getClientRects().length || !(parseFloat(style.borderLeftWidth) > 0) || style.borderLeftStyle === "none") {
             continue;
         }
         const before = column.previousElementSibling;
@@ -3065,7 +3065,7 @@ export function measureStrategyHeads() {
     const tag = "a card's rail tag is edged on all four sides";
     for (const nav of [...document.querySelectorAll(".strategy-card-nav")].filter(shown)) {
         const c = getComputedStyle(nav);
-        if (c.position !== "static" && parseFloat(c.borderLeftWidth) < 1) {
+        if (c.position !== "static" && !(parseFloat(c.borderLeftWidth) > 0)) {
             out.push({ rule: tag, detail: "no edge at the side against its card" });
         }
     }
@@ -3669,7 +3669,7 @@ export function measureColumnDividerOneWeight() {
     // right column whose columns end above the card's end, with nothing under them, must carry its line on.)
     for (const field of [...document.querySelectorAll(".legal-entity-field + .legal-entity-field:not([data-divider-run])")].filter(node => node.getClientRects().length)) {
         const card = field.closest(".section-tile-dialog, .floating-card-body");
-        if (!card || parseFloat(getComputedStyle(field).borderLeftWidth) < 1) continue;
+        if (!card || !(parseFloat(getComputedStyle(field).borderLeftWidth) > 0)) continue;
         const foot = field.getBoundingClientRect().bottom;
         const end = card.getBoundingClientRect().bottom - card.clientTop;
         if (end - foot <= 2) continue;

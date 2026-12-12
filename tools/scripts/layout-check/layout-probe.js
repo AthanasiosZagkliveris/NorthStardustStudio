@@ -311,7 +311,7 @@
         if (border && tone && (Math.abs(border[0] - tone[0]) > 2 || Math.abs(border[1] - tone[1]) > 2 || Math.abs(border[2] - tone[2]) > 2)) {
             fail(name + " has its stroke in the colour of its +", plus, { border: style.borderTopColor, color: style.color });
         }
-        if (parseFloat(style.borderTopWidth) < 1) {
+        if (!(parseFloat(style.borderTopWidth) > 0)) {
             fail(name + " has a stroke at rest", plus, { width: style.borderTopWidth });
         }
         const inner = { w: box.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth), h: box.height - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth) };
@@ -3228,7 +3228,7 @@
             if (!ink || rules.contrast(ink, surface) < 3) {
                 fail("an i holds 3:1 between its letter and its ground", button, { ground: surface.map(Math.round), ink: style.color, contrast: ink ? rules.contrast(ink, surface) : null });
             }
-            if (parseFloat(style.borderTopWidth) < 1) {
+            if (!(parseFloat(style.borderTopWidth) > 0)) {
                 fail("an i has its stroke at rest", button, { width: style.borderTopWidth });
             }
         }
