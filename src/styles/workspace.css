@@ -779,17 +779,11 @@
 
 }
 
-/* (The Capabilities' and the Systems' tiles in the master tiles' type: their titles in capitals, as every master tile's, and from 250px a side their lists at the body
-   step, as data-large gives a page's master tiles.) */
+/* (The Capabilities' and the Systems' tiles in the master tiles' type: their titles in capitals, as every master tile's; their lists take every tile list's small
+   step, .section-tile-list.) */
 .capability-tiles .section-tile-slot > .section-tile .section-tile-title {
 
     text-transform: uppercase;
-
-}
-
-.capability-tiles .section-tile-list {
-
-    font-size: var(--font-body);
 
 }
 
