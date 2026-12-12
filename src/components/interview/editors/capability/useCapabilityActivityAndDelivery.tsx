@@ -252,7 +252,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                             disabled={disabled}
                                             value={people[id] ?? ""}
                                             onChange={(event) => {
-                                                const count = cappedUnits(limitedNumberText(event.target.value, people[id] ?? "", NUMBER_LIMITS.rowCount), holds[id] ?? "");
+                                                const count = limitedNumberText(cappedUnits(event.target.value, holds[id] ?? ""), people[id] ?? "", NUMBER_LIMITS.rowCount);
                                                 onPeople(count === "" ? Object.fromEntries(Object.entries(people).filter(([key]) => key !== id)) : { ...people, [id]: count });
                                             }}
                                         />
@@ -417,7 +417,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                                 title={slot.cost.unit || "unit"}
                                                 disabled={disabled}
                                                 value={entry.units}
-                                                onChange={(event) => setRows(rows.map((row, at) => at === position ? { ...row, units: cappedUnits(limitedNumberText(event.target.value, row.units, NUMBER_LIMITS.rowCount), slot.quantity) } : row))}
+                                                onChange={(event) => setRows(rows.map((row, at) => at === position ? { ...row, units: limitedNumberText(cappedUnits(event.target.value, slot.quantity), row.units, NUMBER_LIMITS.rowCount) } : row))}
                                             />
                                         )}
                                         {slot
