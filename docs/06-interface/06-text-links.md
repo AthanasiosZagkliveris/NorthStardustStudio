@@ -27,10 +27,12 @@ The walk opens every page of the four systems, every master tile and the first t
 | Business System / Financials / tile Funding | 1. Identity System → Definition & Purpose → Founders & Owner | `text-link.business-engagement-link` | rgb(80, 62, 111) | 400 |
 | Business System / Financials / tile Funding / card 1 | Show repayment schedule | `text-link.business-engagement-link` | rgb(71, 55, 98) | 400 |
 | Business System / Financials / tile Revenue Streams / card 1 | from Sales Forecast | `text-link.business-engagement-link.financial-cost-link` | rgb(80, 62, 111) | 400 |
+| Business System / Foundation & Engagement / tile Channels &Journey / card 1 | Channels & Journey | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 84, 98) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | Automation agencies | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | AI consultancies | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | Freelance specialists | `text-link` | rgb(62, 95, 111) | 400 |
 | Business System / Foundation & Engagement / tile Competitors | DIY AI tools | `text-link` | rgb(62, 95, 111) | 400 |
+| Business System / Foundation & Engagement / tile Sales Forecast / card 1 | Sales Forecast | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 84, 98) | 400 |
 | Business System / Infrastructure / tile Activities / card 1 | Activities | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(98, 55, 73) | 400 |
 | Business System / Infrastructure / tile Capacity & Delivery | Jordan Ellis | `text-link` | rgb(111, 74, 62) | 400 |
 | Business System / Infrastructure / tile Capacity & Delivery | Accountant (CPA) | `text-link` | rgb(111, 74, 62) | 400 |
@@ -44,5 +46,6 @@ The walk opens every page of the four systems, every master tile and the first t
 | Business System / Infrastructure / tile Resources / card 1 | Resources | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(98, 55, 73) | 400 |
 | Identity System / main | Back | `back-button.back-link` | rgb(11, 87, 208) | 400 |
 | Identity System / main / tile Organisation | Back | `back-button.back-link.dialog-title-back` | rgb(71, 55, 98) | 400 |
-| Identity System / main / tile Registrations & Expenses / card 1 | Registrations & Expenses | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(71, 55, 98) | 400 |
+| Identity System / main / tile Registrations & Expenses / card 1 | Registrations & Expenses | `text-link.dialog-heading-title.dialog-heading-crumb` | rgb(2, 58, 148) | 400 |
 | Notes panel / a new note | Link a field | `text-link.notepad-text-button` | rgb(62, 81, 111) | 400 |
+| Strategy System / main / tile Strategic Period / card 1 | Strategic Period | `text-link.dialog-heading-sub.dialog-heading-crumb` | rgb(55, 64, 98) | 400 |
