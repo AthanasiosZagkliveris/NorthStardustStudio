@@ -56,9 +56,11 @@ jobs:
       - name: Does the change draw?
         id: drawn
         run: |
-          base=$(git merge-base HEAD "origin/${{ github.base_ref || 'main' }}")
+          # (Main as the pull request's merge commit holds it, its first parent: main fetched later can be newer, and a commit it gained would show as this
+          # change's; 2026-12-12, PR 431 failed twice on PRs 428 and 425 that way.)
+          base=$(git rev-parse HEAD^1)
           drawn=$(git diff --name-only "$base" HEAD | node -e 'const NOT = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//]; let n = 0; require("readline").createInterface({ input: process.stdin }).on("line", file => { if (file && !NOT.some(p => p.test(file))) n += 1; }).on("close", () => console.log(n));')
-          echo "main=$(git rev-parse "origin/${{ github.base_ref || 'main' }}")" >> "$GITHUB_OUTPUT"
+          echo "main=$base" >> "$GITHUB_OUTPUT"
           [ "$drawn" = "0" ] && echo "No drawn file changed: the screens are main's." >> "$GITHUB_STEP_SUMMARY" || true
           echo "drawn=$drawn" >> "$GITHUB_OUTPUT"
 
@@ -109,7 +111,7 @@ jobs:
       - name: Main beside the change
         if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true' && steps.before.outputs.cache-hit != 'true'
         run: |
-          git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
+          git worktree add ../base "${{ steps.drawn.outputs.main }}"
           if cmp -s package-lock.json ../base/package-lock.json; then cp -al node_modules ../base/; else (cd ../base && npm ci); fi
 
       - name: Start the change (and main where needed)
