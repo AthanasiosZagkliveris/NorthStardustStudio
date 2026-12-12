@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,436 tests in 228 files.**
+**2,437 tests in 228 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,049 | 104 |
+| [Screens](#screens-every-test) | 1,050 | 104 |
 | [Business rules](#business-rules-every-test) | 909 | 70 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-104 files, 1,049 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+104 files, 1,050 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -145,7 +145,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
 
-### src/components/controls/ (8 files, 38 tests)
+### src/components/controls/ (8 files, 39 tests)
 
 #### backWord.test.ts (2)
 
@@ -168,14 +168,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a control with words of its own a tip for the key it answers to
   - gives no tip where the words already show the key
 
-#### NumberCell.test.tsx (5)
+#### NumberCell.test.tsx (6)
 
-- **NumberCell** (5)
+- **NumberCell** (6)
   - groups a figure of four digits or more at rest, and leaves smaller figures and words alone
   - shows what was typed while it has the focus, and the grouped figure once typing ends
   - takes the commas out of a figure typed with them
   - takes its width step from its field, shows 2 decimals and rounds what was typed (owner, 2026-12-08)
   - is the square box for a count of months or years
+  - takes a row's count of 4 digits in the XS cell of every percent
 
 #### RatingScale.test.tsx (9)
 

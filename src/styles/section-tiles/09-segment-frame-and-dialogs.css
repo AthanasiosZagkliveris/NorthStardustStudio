@@ -645,6 +645,23 @@
 
 }
 
+/* (THE TICK AND ITS WORDS ON THE CELL'S CENTRE LINE, A WRAPPED LABEL HANGING BELOW (AI 9 s5, "The mid-line rule": "Text beside a control has its first line
+   centred on the control's centre line. A second line hangs below", "A tick box is centred on its words' first line"; owner, 2026-12-12, a supplier's
+   "Service charge (£)" centred as a block, its first line 12px over the cell's middle): the row is laid from its top, and the tick and its words come down by
+   what the cell has over their line. Check "tick-row-first-line".) */
+:is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline:has(> .optional-field-body :is(input:not([type="checkbox"], [type="radio"]), .option-picker, .date-cell)) {
+
+    align-items: start;
+
+}
+
+:is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline:has(> .optional-field-body :is(input:not([type="checkbox"], [type="radio"]), .option-picker, .date-cell)) > .optional-field-head > .tick-field {
+
+    /* (The tick's own line, its words' 24px: the head's line is the holder's, shorter on a phone (21px), and measured from it the words stood 2px low.) */
+    margin-top: calc((var(--control-square) - 1lh) / 2);
+
+}
+
 :is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline > .optional-field-body {
 
     width: auto;
