@@ -33,7 +33,7 @@ export default function ResponsibilityFilter({
 }: {
     /** ALL FIRST, AND THE DEFAULT (owner, 2026-11-23 16:19 UTC+2: "Fix the Total review filter, add an ALL option, as default, and when the user click on another
      *  option then it would appear only that one"): an "All" tick heads the list; while All is ticked, a tick on one option shows that one alone; after that, ticks
-     *  add and take away; the last one taken away is All again (as the Calendar's lists, MultiPicker). */
+     *  add and take away; the last one taken away is All again (as the Calendar's lists, MultiPicker). With `sets`, All heads every set, and each set is its own choice under it. */
     allOption?: boolean;
     /** The options under folded categories (owner, 2026-11-10: "place the options under folded categories"): each a FoldHead, closed at first,
      *  its count the options ticked; given, they take the place of `options`. */
@@ -124,24 +124,31 @@ export default function ResponsibilityFilter({
                         })}</div>
                         : allOption
                             ? (() => {
-                                const all = options.every(option => !off.has(option));
+                                // (With sets, All heads them all, the 1px line between one set and the next as before; owner, 2026-12-12: the Glossary's.)
+                                const every = (sets ?? [options]).flat();
+                                const all = every.every(option => !off.has(option));
                                 return [
-                                    <TickField key=" all" className="responsibility-filter-option" checked={all} onChange={() => options.filter(option => off.has(option)).forEach(onToggle)}>
+                                    <TickField key=" all" className="responsibility-filter-option" checked={all} onChange={() => every.filter(option => off.has(option)).forEach(onToggle)}>
                                         <span>All</span>
                                     </TickField>,
-                                    ...options.map(option => (
-                                        <TickField key={option} className="responsibility-filter-option" checked={!all && !off.has(option)} onChange={() => {
-                                            if (all) {
-                                                options.filter(other => other !== option).forEach(onToggle);
-                                            } else if (!off.has(option) && options.filter(other => !off.has(other)).length === 1) {
-                                                options.filter(other => other !== option).forEach(onToggle);
-                                            } else {
-                                                onToggle(option);
-                                            }
-                                        }}>
-                                            <span>{option}</span>
-                                        </TickField>
-                                    ))
+                                    ...(sets ?? [options]).filter(set => set.length > 0).flatMap((set, at) => [
+                                        ...(at > 0 ? [<hr key={"rule-" + at} className="responsibility-filter-rule" />] : []),
+                                        ...set.map(option => (
+                                            <TickField key={option} className="responsibility-filter-option" checked={!all && !off.has(option)} onChange={() => {
+                                                // (Each set is its own choice: a tick from All shows that one alone among its set; the last one of a set taken away
+                                                // brings its set back whole.)
+                                                if (all) {
+                                                    set.filter(other => other !== option).forEach(onToggle);
+                                                } else if (!off.has(option) && set.filter(other => !off.has(other)).length === 1) {
+                                                    set.filter(other => other !== option && off.has(other)).forEach(onToggle);
+                                                } else {
+                                                    onToggle(option);
+                                                }
+                                            }}>
+                                                <span>{option}</span>
+                                            </TickField>
+                                        ))
+                                    ])
                                 ];
                             })()
                             : (sets ?? [options]).filter(set => set.length > 0).map((set, at) => [

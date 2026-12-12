@@ -85,8 +85,8 @@ Everything you have written and everything the app explains, on one page.
 2. **Business Documents**: the Business Plan and the Business Model Canvas, a tab each (section 3.5). **Export**, at the right of the title, downloads the one shown.
 3. **Financial Documents**: the Financial Forecast, the Funding Request and the Financial Plan, a tab each, with the same Export.
 4. **Review**: Still open, Worth a second look, Missing from the documents and Key dates. "Go there" opens the page or card an item is about.
-5. **Glossary**: every term from A to Z, the app's words in blue (with their meaning and sources) and the names you gave in terracotta (with "Open the …"). The funnel chooses the kinds and the letter ranges.
-6. **Card Notes**: the Notes field of every card, page by page. The funnel chooses the pages; press a note to open its card.
+5. **Glossary**: every term from A to Z, the app's words in blue (with their meaning and sources) and the names you gave in terracotta (with "Open the …"). The funnel chooses the kinds and the letter ranges, All first.
+6. **Card Notes**: the Notes field of every card, page by page. The funnel chooses the pages, All first; press a note to open its card.
 
 A citation in the Glossary, or a source in an "i", opens the **Handbook's References** (the Organisations screen's book: section 2).
 

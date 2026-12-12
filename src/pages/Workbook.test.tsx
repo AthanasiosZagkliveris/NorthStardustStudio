@@ -89,30 +89,38 @@ describe("the Glossary", () => {
         expect([...names].sort((one, other) => one.localeCompare(other, "en-GB", { sensitivity: "base" }))).toEqual(names);
     });
 
-    it("shows either kind, or both, through the funnel", () => {
+    it("shows either kind, or both, through the funnel, All first (owner, 2026-12-12)", () => {
         open();
         fireEvent.click(screen.getByRole("button", { name: "Choose which terms show" }));
-        fireEvent.click(screen.getByRole("checkbox", { name: "App terms" }));
+        const tick = (name: string) => screen.getByRole("checkbox", { name }) as HTMLInputElement;
+        expect(tick("All").checked).toBe(true);
+        // (While All is ticked, a tick on one shows that one alone.)
+        fireEvent.click(tick("Your terms"));
         expect(document.querySelector(".glossary-entry-app")).toBeNull();
         expect(document.querySelector(".glossary-entry-yours")).toBeTruthy();
-        fireEvent.click(screen.getByRole("checkbox", { name: "Your terms" }));
-        expect(screen.getByText("No terms to show: the funnel leaves them all out.")).toBeTruthy();
+        expect(tick("All").checked).toBe(false);
+        fireEvent.click(tick("App terms"));
+        expect(document.querySelector(".glossary-entry-app")).toBeTruthy();
+        expect(tick("All").checked).toBe(true);
+        fireEvent.click(tick("App terms"));
+        fireEvent.click(tick("All"));
+        expect(document.querySelector(".glossary-entry-app")).toBeTruthy();
+        expect(document.querySelector(".glossary-entry-yours")).toBeTruthy();
     });
 
-    it("has ONE funnel: the kinds of term first, then the letter ranges", () => {
+    it("has ONE funnel: All, the kinds of term, then the letter ranges", () => {
         open();
         // (In the title's row, with the section's other buttons: WorkbookTools.)
         expect(document.querySelectorAll(".workbook-head .workbook-tools .funnel-box, .workbook-head .workbook-tools [aria-label^='Choose']")).toHaveLength(1);
         fireEvent.click(screen.getByRole("button", { name: "Choose which terms show" }));
         const options = screen.getAllByRole("checkbox").map(box => box.getAttribute("aria-label") ?? box.closest("label")?.textContent ?? "");
-        expect(options.slice(0, 2).join("|")).toMatch(/App terms.*\|.*Your terms/);
-        // A letter range ticked off hides its terms, and leaves the kinds alone.
-        const ranges = options.slice(2);
-        if (ranges.length > 0) {
+        expect(options.slice(0, 3).join("|")).toMatch(/^All\|App terms\|Your terms$/);
+        // A letter range ticked from All shows that range alone.
+        if (options.length > 3) {
             const before = document.querySelectorAll(".glossary-entry").length;
-            fireEvent.click(screen.getAllByRole("checkbox")[2]);
+            fireEvent.click(screen.getAllByRole("checkbox")[3]);
             expect(document.querySelectorAll(".glossary-entry").length).toBeLessThan(before);
-            expect(document.querySelector(".glossary-entry-app")).toBeTruthy();
+            expect(document.querySelectorAll(".glossary-entry").length).toBeGreaterThan(0);
         }
     });
 
@@ -128,21 +136,25 @@ describe("the Glossary", () => {
         expect(document.querySelectorAll(".references-entry")).toHaveLength(Object.keys(SOURCES).length);
     });
 
-    it("shows the References under the letter ranges ticked in their funnel", () => {
+    it("shows the References under the letter ranges ticked in their funnel, All first (owner, 2026-12-12)", () => {
         openHandbook("References");
         fireEvent.click(screen.getByRole("button", { name: "Choose which letter ranges show" }));
         // (The ranges follow how many references there are: 39 since 2026-11-10, when the "Based on:" works joined them.)
-        const ranges = screen.getAllByRole("checkbox");
-        expect(ranges.length).toBeGreaterThanOrEqual(2);
+        const ticks = screen.getAllByRole("checkbox") as HTMLInputElement[];
+        const name = (box: HTMLInputElement) => (box.getAttribute("aria-label") ?? (box.closest("label")?.textContent ?? "")).trim();
+        expect(name(ticks[0])).toBe("All");
+        expect(ticks[0].checked).toBe(true);
+        expect(ticks.length).toBeGreaterThanOrEqual(3);
         const all = document.querySelectorAll(".references-entry").length;
-        const first = ranges[0].getAttribute("aria-label") ?? (ranges[0].closest("label")?.textContent ?? "");
-        const second = (ranges[1].getAttribute("aria-label") ?? (ranges[1].closest("label")?.textContent ?? "")).trim();
-        fireEvent.click(ranges[0]);
+        const second = name(ticks[2]);
+        // (While All is ticked, the first range ticked shows that range alone.)
+        fireEvent.click(ticks[1]);
         const left = [...document.querySelectorAll(".references-entry")].map(node => (node.textContent ?? "").charAt(0).toLocaleUpperCase("en-GB"));
-        expect(first).toBeTruthy();
         expect(left.length).toBeGreaterThan(0);
         expect(left.length).toBeLessThan(all);
-        expect(left.every(letter => letter >= second.charAt(0))).toBe(true);
+        expect(left.every(letter => letter < second.charAt(0))).toBe(true);
+        fireEvent.click(screen.getByRole("checkbox", { name: "All" }));
+        expect(document.querySelectorAll(".references-entry")).toHaveLength(all);
     });
 
 });

@@ -583,7 +583,7 @@ export function NotepadPicker() {
 
 /**
  * THE CARD NOTES (the Workbook page's first tab, owner 2026-11-09): the Notes text of every card of the open Organisation, one row each
- * (the card's name, the page it stands on, the text), under a funnel that chooses which pages show (at the end of the row under the
+ * (the card's name, the page it stands on, the text), under a funnel that chooses which pages show, All first (at the end of the row under the
  * tabs, where the Glossary's funnel stands; only where there is more than one page). A press opens the card on its page.
  */
 export function WorkbookCardNotes() {
@@ -603,6 +603,8 @@ export function WorkbookCardNotes() {
                         off={off}
                         options={pages}
                         label="Choose the pages whose card notes show"
+                        // (ALL FIRST (owner, 2026-12-12: "Add an All tick box that should work as the total Review"): the total review's All, layout rules 12.)
+                        allOption
                         onToggle={(page) => setOff(current => { const next = new Set(current); if (!next.delete(page)) { next.add(page); } return next; })}
                     />
                 </WorkbookTools>
