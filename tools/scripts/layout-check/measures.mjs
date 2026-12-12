@@ -1721,7 +1721,8 @@ export function measureHeaderTitle() {
 export function measureHeaderNote() {
     const found = [];
     const rule = "a page title's \"i\" stands after its words, 6px from them";
-    const title = document.querySelector(".interview-header h1 > .interview-header-page-title");
+    // (The page's name, or the System's name where it stands alone: Identity, Brand, Strategy -- 2026-12-12, its "i" 2px over the name held sideways.)
+    const title = document.querySelector(".interview-header h1 > .interview-header-page-title") ?? document.querySelector(".interview-header h1 > .interview-header-system");
     const note = document.querySelector(".interview-header h1 > .info-note");
     if (!title || !note || !title.getClientRects().length || !note.getClientRects().length) {
         return found;
