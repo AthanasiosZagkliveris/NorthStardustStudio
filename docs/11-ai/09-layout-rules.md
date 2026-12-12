@@ -507,10 +507,10 @@ The owner, 2026-12-08 (12:57 to 13:45 UTC+2, the Claude doc "Text sizes in TILES
 
 | Level | Purpose | Token | Phone | Tablet | Laptop | Monitor | Weight | Case | Letter spacing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1. Page | Page title | `--font-h1` | 20 | 26 | 30 | 34 | Bold 700 (the page's name standing alone too); the page's name after the System's name Regular 400 (01-interview.css) | As typed | 0 |
+| 1. Page | Page title | `--font-h1` | 20 | 26 | 30 | 34 | Bold 700 (the page's name standing alone too); the page's name after the System's name Regular 400 (01-interview.css) | As typed | 0.05em (bold, s6 "Tracking follows weight"); the page's name after the System's 0 |
 | 2. Section | Chapter title | `--font-h2` | 18 | 22 | 26 | 28 | Semi-bold 600 | Capitals | 0.05em |
-| 2. Section | Dialog and floating card title | `--font-h3` | 18 | 20 | 22 | 24 | Bold 700 | A dialog's in capitals, as its tile's (owner, 2026-12-09 11:13 UTC+2: "The titles on the Tiles should be in capital"); a floating card's as typed | A dialog's 0.05em; a floating card's 0 |
-| 3. Item | Card and list title, section band title, tile title | `--font-item` | 16 | 16 | 18 | 18 | Semi-bold 600 | Bands and tiles in capitals | Capitals 0.05em (a phone's tile title 0) |
+| 2. Section | Dialog and floating card title | `--font-h3` | 18 | 20 | 22 | 24 | Bold 700 | A dialog's in capitals, as its tile's (owner, 2026-12-09 11:13 UTC+2: "The titles on the Tiles should be in capital"); a floating card's as typed | 0.05em (bold) |
+| 3. Item | Card and list title, section band title, tile title | `--font-item` | 16 | 16 | 18 | 18 | Semi-bold 600 | Bands and tiles in capitals | 0.05em (semi-bold), on every screen |
 | 4. Body | Question, field label, answer, option, typed text; button words | `--font-body` | 14 | 16 | 16 | 18 | Regular 400 (buttons 600) | As typed (buttons in capitals) | 0 (buttons 0.1em, Library 2 TXS.BMC.001.006) |
 | 5. Small | Captions (dates, counts, status, the "i"), add-button words; lists inside tiles, page and dialog tiles alike (owner, 2026-12-12: "These text should not be part of the body text, but the smallest"); the step a tile title drops to | `--font-small` | 12 | 12 | 14 | 14 | Regular 400 | As typed | 0 |
 
@@ -869,7 +869,7 @@ differs.
 
 ### Tracking follows weight
 
-(At rest, the titles of section 4's "Text sizes by screen group" take its spacing by case, 2026-12-08: a page, dialog, layer or card title as typed has none, a title in capitals 0.05em, button words 0.1em. What follows stands for text that goes bold under the pointer.)
+**Any bold text gets the spacing** (owner, 2026-12-12: "Any bold text should get spacing"; it replaces 2026-12-08's "a title as typed has none"): every text drawn at weight 600 or more, title or not, in capitals or as typed, on every screen, stands at least 0.05em apart (`--bold-tracking`); button words 0.1em. No place sets it to 0 or tighter (the small tile title's 0.02em and a phone's tile title 0 are gone). Rule table `bold-tracking`, `bold-tracking-page` (every bold text on every page and layer, phone, sideways, tablet, laptop, monitor).
 
 Text that goes bold under the pointer (`--hover-bold`) gets 0.05em of tracking ON TOP of what the element already has (`--bold-tracking` added to `--rest-tracking`: a button's 0.1em, none elsewhere), as the Capability and System list always did; text that is bold by default has the same. Spacing comes with bold only: the lit rail item is wider than the others, never tighter. A bullet under the pointer is only underlined. Every CSS rule that sets a bold weight (600 and up) or `--hover-bold` sets `letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking))` with it, unless it states its own tracking (the uppercase labels keep theirs); `strong`, `b`, `th` and `h1`-`h6` carry it by default. A glyph (a chip's ×) is not text and takes none. A row that holds bold text on hover must be sized for the wider text (one line, no re-wrap).
 
