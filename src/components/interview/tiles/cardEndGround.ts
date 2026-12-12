@@ -54,6 +54,14 @@ function restoreBand(band: HTMLElement): void {
     delete band.dataset.endBand;
 }
 
+/** The card's own column line taken away (no single divider, or the card no longer ends under its columns). */
+function clearColumnLine(card: HTMLElement): void {
+    card.removeAttribute("data-column-line");
+    for (const name of ["--column-line-top", "--column-line-left", "--column-line-colour", "--column-line-width"]) {
+        card.style.removeProperty(name);
+    }
+}
+
 export function paintCardEnd(card: HTMLElement): void {
     const box = card.getBoundingClientRect();
     // (And any box of see-through tint as wide as the card or half of it -- a Brand card's Notes, a band this list does not name: a card made full length shows
@@ -122,6 +130,7 @@ export function paintCardEnd(card: HTMLElement): void {
                 inner.style.removeProperty("background-image");
                 delete inner.dataset.endGround;
             }
+            clearColumnLine(card);
             return;
         }
         if (host.dataset.endGround !== undefined) {
@@ -144,6 +153,7 @@ export function paintCardEnd(card: HTMLElement): void {
             inner.style.removeProperty("background-image");
             delete inner.dataset.endGround;
         }
+        clearColumnLine(card);
         return;
     }
     // Where the colour starts, down the page: the middle of the last band's own divider line, when it stands alone under one (nothing beside it ends with it);
@@ -255,6 +265,26 @@ export function paintCardEnd(card: HTMLElement): void {
         if (!divider.hasAttribute("data-divider-run")) {
             divider.setAttribute("data-divider-run", "");
         }
+    }
+    // (THE CARD DRAWS THE LINE (owner, 2026-12-12, the Value Proposition's needs, after PR 419: "Why does not behave my app?"): the column's run is its own
+    // ::after reaching out of the column, and in the installed app on his laptop (Chrome, 150%) nothing of it was painted past the column's foot, though every
+    // headless check saw it. A line drawn by the card itself, from the column's top to the card's foot (bottom: 0), is inside the card's own box: nothing
+    // between can cut it and no length is measured. One divider: the card's ::before (01-tiles-and-dialog.css, [data-column-line]); more than one keep their
+    // runs. Check column-divider-full-length.)
+    const single = dividers.length === 1 && getComputedStyle(card).position !== "static" ? dividers[0] : null;
+    if (single) {
+        const r = single.getBoundingClientRect();
+        const top = Math.round((r.top - box.top - card.clientTop) * 100) / 100 + "px";
+        const left = Math.round((r.left - box.left - card.clientLeft) * 100) / 100 + "px";
+        const colour = single.style.getPropertyValue("--divider-run-colour");
+        const width = getComputedStyle(single).borderLeftWidth;
+        if (card.style.getPropertyValue("--column-line-top") !== top) card.style.setProperty("--column-line-top", top);
+        if (card.style.getPropertyValue("--column-line-left") !== left) card.style.setProperty("--column-line-left", left);
+        if (card.style.getPropertyValue("--column-line-colour") !== colour) card.style.setProperty("--column-line-colour", colour);
+        if (card.style.getPropertyValue("--column-line-width") !== width) card.style.setProperty("--column-line-width", width);
+        if (!card.hasAttribute("data-column-line")) card.setAttribute("data-column-line", "");
+    } else if (card.hasAttribute("data-column-line")) {
+        clearColumnLine(card);
     }
     const image = layers.join(", ");
     if (card.style.backgroundImage !== image) {

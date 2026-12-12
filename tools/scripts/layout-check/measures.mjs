@@ -3709,6 +3709,31 @@ export function measureColumnDividerOneWeight() {
         // (ONE BOX (owner, 2026-12-11: "Another line that I have requested many times to be fixed"): the run is the whole line, top to end, in the border's own
         // colour and width; the column's own border is drawn clear under it, so no second box of another weight shows at any screen scale.)
         const colour = field.style.getPropertyValue("--divider-run-colour").trim();
+        // (THE CARD DRAWS IT (owner, 2026-12-12, after PR 419: "Why does not behave my app?"): a run reaching out of its column was not painted past the column's
+        // foot in the installed app (Chrome, 150%), though every headless walk saw it. A card's one divider is the card's own ::before, from the column's top to
+        // the card's foot, inside the card's box; a run that reaches out of its column fails.)
+        const single = card && [...card.querySelectorAll(".legal-entity-field[data-divider-run]")].filter(node => node.closest(".section-tile-dialog, .floating-card-body") === card).length === 1;
+        if (single && run.content !== "none" && parseFloat(run.height) > field.getBoundingClientRect().height + 1) {
+            out.push({ rule: full, detail: name + ": its line reaches " + (parseFloat(run.height) - field.getBoundingClientRect().height).toFixed(1) + "px out of its column (not painted there in Chrome at 150%); the card draws it" });
+            continue;
+        }
+        if (single && card.hasAttribute("data-column-line")) {
+            const line = getComputedStyle(card, "::before");
+            const box = card.getBoundingClientRect();
+            const r = field.getBoundingClientRect();
+            const top = box.top + card.clientTop + parseFloat(line.top);
+            const bottom = top + parseFloat(line.height);
+            const left = box.left + card.clientLeft + parseFloat(line.left);
+            if (line.content === "none" || line.borderLeftWidth !== own.borderLeftWidth || !colour || line.borderLeftColor === "rgba(0, 0, 0, 0)") {
+                out.push({ rule, detail: name + ": the card's line is not drawn in the border's width and colour (" + line.borderLeftWidth + " " + line.borderLeftColor + ")" });
+            } else if (Math.abs(top - r.top) > 1 || Math.abs(left - r.left) > 0.5 || Math.abs(bottom - (box.bottom - card.clientTop)) > 1) {
+                out.push({ rule: full, detail: name + ": the card's line runs " + top.toFixed(1) + "-" + bottom.toFixed(1) + " at " + left.toFixed(1) + ", its column " + r.top.toFixed(1) + " at " + r.left.toFixed(1) + ", the card's end " + (box.bottom - card.clientTop).toFixed(1) });
+            }
+            if (!/rgba\([^)]*,\s*0\)$|transparent/.test(own.borderLeftColor)) {
+                out.push({ rule, detail: name + ": its own border shows under the card's line (" + own.borderLeftColor + ")" });
+            }
+            continue;
+        }
         if (run.content === "none" || run.borderLeftWidth !== own.borderLeftWidth || !colour || run.borderLeftColor === "rgba(0, 0, 0, 0)" || parseFloat(run.top) !== 0) {
             out.push({ rule, detail: name + ": its line is not one run from its top (" + run.borderLeftWidth + " " + run.borderLeftColor + ", top " + run.top + ")" });
             continue;
