@@ -11,8 +11,8 @@ What was covered: every page of the four systems, every master tile opened, ever
 | Category (system / page) | Help texts | Rows | Characters |
 |---|---|---|---|
 | Brand System / main page | 44 | 2 to 77 | 23 to 1766 |
-| Business System / Financials | 34 | 2 to 31 | 22 to 683 |
-| Business System / Foundation & Engagement | 144 | 2 to 78 | 24 to 1697 |
+| Business System / Financials | 34 | 2 to 33 | 22 to 683 |
+| Business System / Foundation & Engagement | 144 | 2 to 79 | 24 to 1697 |
 | Business System / Infrastructure | 60 | 2 to 40 | 20 to 936 |
 | Global Settings | 23 | 2 to 42 | 17 to 980 |
 | Identity System / main page | 35 | 3 to 44 | 41 to 1009 |
@@ -22,8 +22,8 @@ What was covered: every page of the four systems, every master tile opened, ever
 
 | Opens in | Help texts | Rows | Characters |
 |---|---|---|---|
-| tile dialog | 169 | 2 to 78 | 20 to 1766 |
-| floating card | 158 | 2 to 78 | 22 to 1766 |
+| tile dialog | 169 | 2 to 79 | 20 to 1766 |
+| floating card | 158 | 2 to 79 | 22 to 1766 |
 | page | 6 | 13 to 24 | 276 to 727 |
 | settings page | 23 | 2 to 42 | 17 to 980 |
 
@@ -222,7 +222,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
-| Body Language | tile dialog | 8 | 3 | 126 | How does the Ambassador stand and move? How does the Ambassador behave? Posture, facial expressions, gestures, personal space. |
+| Body Language | tile dialog | 9 | 3 | 126 | How does the Ambassador stand and move? How does the Ambassador behave? Posture, facial expressions, gestures, personal space. |
 | Energy | tile dialog | 5 | 2 | 70 | 1 = Calm, 5 = Energetic. The pace and movement your Ambassador brings. |
 | Expression | tile dialog | 5 | 2 | 71 | 1 = Reserved, 5 = Expressive. How openly your Ambassador shows feeling. |
 | How does your Ambassador come across? | tile dialog | 6 | 2 | 88 | How your Ambassador stands, moves and reacts. Your character choice starts both ratings. |
@@ -231,7 +231,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
-| Icon & Logo | tile dialog | 45 | 14 | 1228 | Upload your icon and logo in PNG or SVG formats, with a maximum file size of 50 KB each. SVG: a vector file: stays sharp at any size and is tiny, so it is the b... |
+| Icon & Logo | tile dialog | 47 | 14 | 1228 | Upload your icon and logo in PNG or SVG formats, with a maximum file size of 50 KB each. SVG: a vector file: stays sharp at any size and is tiny, so it is the b... |
 
 **brand-inventory-1**
 
@@ -244,11 +244,11 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
-| Colour | floating card | 21 | 4 | 468 | With white 14.4:1 (AAA) · with black 1.5:1 (not for text) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is against... |
-| Colour | floating card | 21 | 4 | 469 | With white 5.2:1 (AA) · with black 4.0:1 (large text only) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is agains... |
-| Colour | floating card | 21 | 4 | 468 | With white 1.1:1 (not for text) · with black 19.4:1 (AAA) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is against... |
-| Colour | floating card | 21 | 4 | 467 | With white 7.1:1 (AAA) · with black 3.0:1 (not for text) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is against ... |
-| Colour | floating card | 21 | 4 | 469 | With white 5.4:1 (AA) · with black 3.9:1 (large text only) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is agains... |
+| Colour | floating card | 23 | 4 | 468 | With white 14.4:1 (AAA) · with black 1.5:1 (not for text) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is against... |
+| Colour | floating card | 23 | 4 | 469 | With white 5.2:1 (AA) · with black 4.0:1 (large text only) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is agains... |
+| Colour | floating card | 23 | 4 | 468 | With white 1.1:1 (not for text) · with black 19.4:1 (AAA) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is against... |
+| Colour | floating card | 23 | 4 | 467 | With white 7.1:1 (AAA) · with black 3.0:1 (not for text) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is against ... |
+| Colour | floating card | 23 | 4 | 469 | With white 5.4:1 (AA) · with black 3.9:1 (large text only) Formula: Contrast = (L_lighter + 0.05) ÷ (L_darker + 0.05) How readable text in this colour is agains... |
 | Colours | floating card | 77 | 22 | 1546 | Choose colours that support the character and purpose of your organisation. Red: energy, passion, excitement and urgency. Orange: enthusiasm, creativity, warmth... |
 | Colours | tile dialog | 60 | 22 | 1546 | Choose colours that support the character and purpose of your organisation. Red: energy, passion, excitement and urgency. Orange: enthusiasm, creativity, warmth... |
 | Role | floating card | 3 | 1 | 70 | Use for the most frequently occurring and recognisable brand elements. |
@@ -265,7 +265,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Role | floating card | 3 | 1 | 62 | Use for body text, interface content and product descriptions. |
 | Text Hierarchy | tile dialog | 26 | 8 | 630 | Use larger sizes for more important headings, and smaller sizes for longer text to keep it comfortable to read. H1: Title, 36–48 px: the title of a page or docu... |
 | Typography | tile dialog | 57 | 15 | 1766 | Choose typefaces that support your brand's character while remaining appropriate for their intended use. Serif: letters with finishing strokes, often giving a t... |
-| Typography & Text Hierarchy | floating card | 76 | 15 | 1766 | Choose typefaces that support your brand's character while remaining appropriate for their intended use. Serif: letters with finishing strokes, often giving a t... |
+| Typography & Text Hierarchy | floating card | 77 | 15 | 1766 | Choose typefaces that support your brand's character while remaining appropriate for their intended use. Serif: letters with finishing strokes, often giving a t... |
 
 **communication-voice**
 
@@ -317,7 +317,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | External | tile dialog | 10 | 3 | 208 | Non-repayable: Grants, subsidies and awards: nothing to repay, though often with conditions. Equity: Investment in exchange for a share of ownership. Debt: Loan... |
 | Founders' Capital | tile dialog | 5 | 1 | 98 | Each founder's capital, as written on Founders & Ownership: the business's first internal funding. |
 | Funding | tile dialog | 29 | 7 | 598 | Identify where the money will come from, how certain it is, and when it arrives. Record what each source obliges: repayments, equity or conditions. Capital: Mon... |
-| Loan repayment | floating card | 22 | 3 | 520 | Formula: Payment = P × r ÷ (1 − (1 + r)^−n) (annuity); equal-principal: P ÷ n plus interest A fixed payment that covers interest and repays the loan over n peri... |
+| Loan repayment | floating card | 23 | 3 | 520 | Formula: Payment = P × r ÷ (1 − (1 + r)^−n) (annuity); equal-principal: P ÷ n plus interest A fixed payment that covers interest and repays the loan over n peri... |
 | Loan Start | floating card | 2 | 1 | 26 | When the loan is paid out. |
 | Other | tile dialog | 6 | 1 | 123 | Reward crowdfunding, friends & family, in-kind contributions, funds your organisation already holds and other arrangements. |
 | Repayment Method | floating card | 10 | 2 | 208 | Equal payments: The same payment every time; the interest part shrinks as the loan is repaid. Equal principal: The same amount of principal every time, plus tha... |
@@ -328,7 +328,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Active Clients | floating card | 13 | 1 | 339 | From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a ... |
-| Begins & Payment | floating card | 21 | 4 | 472 | Revenue begins after the sales cycle, the time from first contact to a signed sale: for services to businesses it is often 4 to 12 weeks. One sale often leads t... |
+| Begins & Payment | floating card | 23 | 4 | 472 | Revenue begins after the sales cycle, the time from first contact to a signed sale: for services to businesses it is often 4 to 12 weeks. One sale often leads t... |
 | Build-up | floating card | 11 | 3 | 206 | Steady from the start: The expected volume from the month revenue begins. Gradual build-up: Starts lower and grows evenly to the expected volume. Month by month... |
 | Build-up | floating card | 13 | 1 | 339 | From this Offering's Sales Forecast on Foundation & Engagement: Other: estimated at 0.3 new a month. Referrals: 0.5 referrals a month, 40% buy: about 0.2 new a ... |
 | Charged | floating card | 19 | 5 | 421 | Per sale: paid once for each unit sold (a product, a session, an hour). Per project: paid once for each project or contract. Monthly, quarterly or annually: pai... |
@@ -338,7 +338,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Months to Normal | floating card | 3 | 1 | 60 | How many months it takes to grow evenly to the normal level. |
 | Price | floating card | 19 | 4 | 430 | Start from what competitors publish (listed on Foundation) and what clients pay today to solve the same problem. Check it covers the costs of each sale and leav... |
 | Rest After | floating card | 2 | 1 | 22 | Months after the sale. |
-| Revenue Streams | tile dialog | 31 | 6 | 683 | Each Offering has its revenue stream below. For each, say how it is priced, how much sells, and when the money arrives. Expected sales come from Sales Forecast ... |
+| Revenue Streams | tile dialog | 33 | 6 | 683 | Each Offering has its revenue stream below. For each, say how it is priced, how much sells, and when the money arrives. Expected sales come from Sales Forecast ... |
 | Sales Volume | floating card | 14 | 3 | 293 | Few organisations sell at the normal level from the first month: a gradual build-up over 6 to 12 months is usual. For seasons (quieter summers, busy end-of-year... |
 | The price customers already pay | floating card | 19 | 3 | 411 | From the competitors that meet at least one need this Offering meets (Freelance specialists, Automation agencies, AI consultancies, DIY AI tools): their prices,... |
 | This Offering's Economics | floating card | 12 | 2 | 271 | One sale of this Offering, as Cost of each Offering on Costs, Funding & Position counts it: its price beside what customers already pay, its own costs, and what... |
@@ -351,22 +351,22 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Action | floating card | 9 | 2 | 182 | What is done through this channel at the selected Journey Stage, and what it is intended to achieve. Actions should explain enough to understand both what happe... |
-| Channel | floating card | 55 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
-| Channel | floating card | 55 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
-| Channel | floating card | 55 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
-| Channel | floating card | 55 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
+| Channel | floating card | 56 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
+| Channel | floating card | 56 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
+| Channel | floating card | 56 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
+| Channel | floating card | 56 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
 | Channels & Journey | tile dialog | 22 | 5 | 453 | Decide which channels are relevant, and which offerings each one supports. Record where in the customer journey each channel is used. Describe what is done thro... |
-| Community | tile dialog | 78 | 16 | 1697 | Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community. Social Media: Social platforms ... |
-| Direct Payment | floating card | 78 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
-| Email | tile dialog | 78 | 16 | 1697 | Email: Communication with customers through email, including direct messages, newsletters and follow-ups. Social Media: Social platforms where people can discov... |
-| File Delivery | tile dialog | 78 | 16 | 1697 | File Delivery: Services or methods used to deliver digital files or downloadable products to customers. Social Media: Social platforms where people can discover... |
-| In Person | floating card | 78 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
+| Community | tile dialog | 79 | 16 | 1697 | Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community. Social Media: Social platforms ... |
+| Direct Payment | floating card | 79 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
+| Email | tile dialog | 79 | 16 | 1697 | Email: Communication with customers through email, including direct messages, newsletters and follow-ups. Social Media: Social platforms where people can discov... |
+| File Delivery | tile dialog | 79 | 16 | 1697 | File Delivery: Services or methods used to deliver digital files or downloadable products to customers. Social Media: Social platforms where people can discover... |
+| In Person | floating card | 79 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
 | Journey Stage | floating card | 10 | 2 | 188 | Journey Stage determines where in the customer journey the channel is relevant. Do not combine Purchase and Delivery. Payment and delivery may happen through co... |
-| Online / Live | floating card | 78 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
-| Referral & Affiliates | tile dialog | 78 | 16 | 1697 | Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring. Social Media: Social platforms where pe... |
-| Samples & Trials | floating card | 78 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
-| Social Media | tile dialog | 78 | 16 | 1697 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
-| Website | tile dialog | 78 | 16 | 1697 | Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support. Social Media: Social platforms wh... |
+| Online / Live | floating card | 79 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
+| Referral & Affiliates | tile dialog | 79 | 16 | 1697 | Referral & Affiliates: People and partners who send customers to you and are rewarded for the sales or leads they bring. Social Media: Social platforms where pe... |
+| Samples & Trials | floating card | 79 | 16 | 1697 | Samples & Trials: Ways for customers to try it before they buy. Social Media: Social platforms where people can discover your organisation, engage with your con... |
+| Social Media | tile dialog | 79 | 16 | 1697 | Social Media: Social platforms where people can discover your organisation, engage with your content and stay connected. Community: Spaces where people gather t... |
+| Website | tile dialog | 79 | 16 | 1697 | Website: Your organisation's own website and pages, used to present information, offerings, transactions, delivery or support. Social Media: Social platforms wh... |
 
 **segment-qf3n8d2w:competitors**
 
@@ -387,7 +387,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | How could each change affect them? | floating card | 6 | 2 | 121 | How each change could help or hurt them. The changes and their examples are your Segment's. 1 = Threat, 5 = Opportunity. |
 | How could each change affect this alternative? | floating card | 6 | 2 | 121 | How each change could help or hurt them. The changes and their examples are your Segment's. 1 = Threat, 5 = Opportunity. |
 | How do they do on what matters most to your customers? | floating card | 8 | 3 | 143 | Rate each from what their customers say and what you have seen. The darker the band, the more of your Profiles chose it. 1 = Weak, 5 = Strong. |
-| How do they reach customers? | floating card | 11 | 2 | 251 | Tick each channel they use to find customers, then which ones. The lists are your Profiles', so the openings below show the channels they leave free. Write thei... |
+| How do they reach customers? | floating card | 12 | 2 | 251 | Tick each channel they use to find customers, then which ones. The lists are your Profiles', so the openings below show the channels they leave free. Write thei... |
 | How does doing nothing do on what matters most to your customers? | floating card | 8 | 3 | 143 | Rate each from what their customers say and what you have seen. The darker the band, the more of your Profiles chose it. 1 = Weak, 5 = Strong. |
 | How does this alternative do on what matters most to your customers? | floating card | 8 | 3 | 143 | Rate each from what their customers say and what you have seen. The darker the band, the more of your Profiles chose it. 1 = Weak, 5 = Strong. |
 | How easy do they make each stage for customers? | floating card | 11 | 3 | 258 | Where their customers are let down along the way, and where it goes smoothly. The values below say what falls short; this says where. To find out, look at their... |
@@ -420,7 +420,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
-| Business Data | tile dialog | 17 | 4 | 378 | If you sell to companies, what type of organisation are they, how big, and in which sector and industry? Asked when the customers are businesses; for a business... |
+| Business Data | tile dialog | 18 | 4 | 378 | If you sell to companies, what type of organisation are they, how big, and in which sector and industry? Asked when the customers are businesses; for a business... |
 | Challenges & Problems | floating card | 7 | 2 | 124 | What problems, difficulties, or frustrations does the customer face? Use Notes for what goes wrong for them, in their words. |
 | Geographics | tile dialog | 10 | 3 | 190 | Where do they live, work or operate? Where most of your customers are. Once you are managing or growing, and for customers in one place or one country: the kind... |
 | Goals & Desires | floating card | 6 | 2 | 110 | What does the customer want to achieve, experience, or have? Use Notes for what they want, in their own words. |
@@ -447,7 +447,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Specific Personal Information | floating card | 6 | 2 | 104 | What are their age, job level and role in buying? Use Notes for a name, a job title and where they live. |
 | What does this person want to achieve? | floating card | 36 | 12 | 649 | The results they are after; what they weigh when choosing goes in "What matters most". Choose up to three, then rate each. For example, to learn a new craft, or... |
 | What does this person want to achieve? | floating card | 23 | 4 | 504 | The practical tasks this person is trying to get done, one a line, in their own words: "furnish my home to last", "send an invoice in a minute". Start each with... |
-| What frustrates this person today? | floating card | 30 | 11 | 573 | What goes wrong with the way they do it now, before they buy from you. Choose up to three, then rate how much each bothers them. For example, the cheap version ... |
+| What frustrates this person today? | floating card | 31 | 11 | 573 | What goes wrong with the way they do it now, before they buy from you. Choose up to three, then rate how much each bothers them. For example, the cheap version ... |
 | What is changing most for your customers? | tile dialog | 26 | 8 | 516 | The changes that affect your customers most. Choose up to two. Each Competitor is rated on how every one of these could affect it, the ones ticked here first. T... |
 | What is this person's job level? | floating card | 15 | 4 | 303 | Senior executive: the chief executive, a C-level or a vice president. Trainees and interns: Specialist / team member. It starts the role in buying: an owner or ... |
 | What is this person's role in buying? | floating card | 10 | 2 | 185 | The five buying-centre roles credited to Webster and Wind (1972). "Uses it" is the person who uses the offering day to day; the one who pays and the one who dec... |
@@ -460,7 +460,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Where do your customers live or work? | tile dialog | 6 | 2 | 113 | 1 is countryside or remote places, 3 the suburbs and towns around a city, 5 a city centre. 1 = Rural, 5 = Urban. |
 | Where do your customers usually shop? | tile dialog | 10 | 2 | 200 | Where most of their purchases start and finish. Choose Both online & in shops when they mix the two about equally. A marketplace is a site that sells many selle... |
 | Which communities does this person belong to? | floating card | 6 | 2 | 78 | Where they ask, read and recommend. Write the names of the groups in the note. |
-| Which devices does this person use? | floating card | 6 | 2 | 107 | The devices they use to find and buy. The Segment's choice of where they buy starts this; change it freely. |
+| Which devices does this person use? | floating card | 7 | 2 | 107 | The devices they use to find and buy. The Segment's choice of where they buy starts this; change it freely. |
 | Which events does this person attend? | floating card | 6 | 2 | 103 | The kinds of events a typical person of the Segment goes to. Write the names of the events in the note. |
 | Which industry are your customers in? | tile dialog | 17 | 3 | 372 | Each industry under its sector, as the official schemes (SIC and NACE, NAICS, ANZSIC) name their sections. The sector follows from the industry. If they work in... |
 | Which social media does this person use? | floating card | 5 | 2 | 69 | The platforms they actually use, if any. Tick Other to write another. |
@@ -476,7 +476,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Automation Build | tile dialog | 24 | 4 | 545 | For each Offering, estimate under Sales Forecast where its customers come from and how many buy. Where this Offering’s customers come from, and so how many sale... |
 | Automation Care Retainer | tile dialog | 24 | 4 | 545 | For each Offering, estimate under Sales Forecast where its customers come from and how many buy. Where this Offering’s customers come from, and so how many sale... |
 | Cancel / Month (%) | tile dialog | 5 | 1 | 100 | The share of active clients who cancel each month. At 5%, a client stays about 20 months on average. |
-| Customers Buy | tile dialog | 17 | 3 | 415 | One sale at a time: Each sale is paid for once: a product, a session, a project. Every month, until they cancel: A subscription, membership or retainer. The sou... |
+| Customers Buy | tile dialog | 19 | 3 | 415 | One sale at a time: Each sale is paid for once: a product, a session, a project. Every month, until they cancel: A subscription, membership or retainer. The sou... |
 | Months to level | tile dialog | 19 | 3 | 415 | Formula: Months to 90% = ln(10) ÷ −ln(1 − Cancel%) The gap to the steady level shrinks by the same share every month, so growth slows as you approach it. Based ... |
 | Sales Forecast | tile dialog | 24 | 4 | 545 | For each Offering, estimate under Sales Forecast where its customers come from and how many buy. Where this Offering’s customers come from, and so how many sale... |
 
@@ -502,7 +502,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | What form does it take? | floating card | 9 | 2 | 170 | It refines the Type. For a Hybrid, make one Offering for each form, or choose the main one. Online access: a membership area, a course platform or a subscriptio... |
 | What help do you give after they buy? | floating card | 10 | 3 | 207 | The help that comes with it after the sale: tick each kind you give. None stands alone: ticking it clears the others. Tick Other to write another: each becomes ... |
 | When do they pay? | floating card | 2 | 1 | 24 | When the money comes in. |
-| Which conditions of sale apply? | floating card | 8 | 3 | 143 | The terms your customers agree to. Between businesses, your contract terms set the cancellation rules. For an age limit, write it in the Notes. |
+| Which conditions of sale apply? | floating card | 9 | 3 | 143 | The terms your customers agree to. Between businesses, your contract terms set the cancellation rules. For an age limit, write it in the Notes. |
 | Which of their worries does it answer? | floating card | 11 | 2 | 222 | The doubts that stop your customers buying from you, as your Profiles say. A worry left unanswered shows as an open item on the Value Proposition. Support is an... |
 | Which of what matters most to your customers does it do best? | floating card | 11 | 2 | 227 | The first you tick is the main benefit. The same list as "What matters most" on your Profiles and Competitors, so they can be compared. The Segment's Differenti... |
 
@@ -521,7 +521,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Open items | tile dialog | 5 | 1 | 102 | Gaps between what your customers want and what your Offerings give. Each one is a reminder to look at. |
-| Value Proposition | tile dialog | 10 | 3 | 210 | Define a clear, concise Value Proposition for each Customer Segment. State the specific problem you solve and the key benefits you provide. Explain what makes y... |
+| Value Proposition | tile dialog | 11 | 3 | 210 | Define a clear, concise Value Proposition for each Customer Segment. State the specific problem you solve and the key benefits you provide. Explain what makes y... |
 | Value Proposition | tile dialog | 19 | 3 | 430 | Say how it meets the emotional and social needs below: those ticked on the Profiles, strongest first, then the lines of their Notes. A starting sentence made fr... |
 
 **the page itself**
@@ -586,7 +586,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Partners | tile dialog | 13 | 2 | 313 | Revenue Partners: Parties who sell for you or send customers, and take a cut of each sale, e.g. Boutique stockist, Distributor, Referral partner, Affiliate blog... |
 | Partners & Suppliers | floating card | 5 | 1 | 78 | Add Partners & Suppliers directly or create them from Resources or Activities. |
 | Partners & Suppliers | tile dialog | 5 | 1 | 78 | Add Partners & Suppliers directly or create them from Resources or Activities. |
-| Suppliers | tile dialog | 37 | 5 | 860 | Goods & Equipment: Sellers of furniture, devices and consumables for the company, e.g. Furniture dealer, Stationery merchant, Computer reseller, Water-cooler re... |
+| Suppliers | tile dialog | 39 | 5 | 860 | Goods & Equipment: Sellers of furniture, devices and consumables for the company, e.g. Furniture dealer, Stationery merchant, Computer reseller, Water-cooler re... |
 | Suppliers | tile dialog | 40 | 6 | 936 | Producers & Wholesalers: Producers and wholesalers that sell the materials and parts in the product, e.g. Wool mill, Box maker, Fabric importer, Flour miller. C... |
 | Weeks to deliver | floating card | 6 | 1 | 138 | From your order to its arrival. Capacity & Delivery adds it to the Calendar Time of the Offerings it serves, and says when to order ahead. |
 
@@ -629,7 +629,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
 | Affiliate network or influencer commission | settings page | 2 | 1 | 17 | The default rate. |
-| Amounts | settings page | 13 | 3 | 299 | Excluding Sales Tax: Registered to collect Sales Tax: amounts exclude it. The tax collected is paid to the state and is not revenue. Including Sales Tax: Amount... |
+| Amounts | settings page | 14 | 3 | 299 | Excluding Sales Tax: Registered to collect Sales Tax: amounts exclude it. The tax collected is paid to the state and is not revenue. Including Sales Tax: Amount... |
 | Business stages | settings page | 42 | 7 | 980 | Today: Planning. Planning: 1 month to the Opening Date (1 Feb 2027). Planning is meant to take 3 months. Set by the Opening Date and the durations below: planni... |
 | Capitalisation limit ($) | settings page | 3 | 1 | 63 | A purchase of one unit at or above it is CapEx; below it, OpEx. |
 | Channel Fee Table | settings page | 11 | 1 | 278 | What each channel takes of its sales: revenue x (commission + chargeback allowance) + the fixed fee x orders. The rows shown are your Legal Entity country's, fo... |
@@ -735,7 +735,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 
 | Label | Opens in | Rows | Points | Characters | Text |
 |---|---|---|---|---|---|
-| Current Situation | tile dialog | 17 | 3 | 344 | What do you sell, and who uses it? (3. Business System → Foundation & Engagement: Offerings and Customer Segments) How do people discover and reach you? (3. Bus... |
+| Current Situation | tile dialog | 19 | 3 | 344 | What do you sell, and who uses it? (3. Business System → Foundation & Engagement: Offerings and Customer Segments) How do people discover and reach you? (3. Bus... |
 | Refresh | tile dialog | 3 | 1 | 51 | Filled in from the Business System. Edit it freely. |
 
 **strategy-foundation-1**
@@ -763,7 +763,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Metric | tile dialog | 3 | 1 | 64 | Measures that provide evidence of progress toward the Objective. |
 | Objective | tile dialog | 3 | 1 | 68 | Specific, measurable, and time-bound milestones that support a Goal. |
 | Strategic Period | tile dialog | 11 | 3 | 190 | Choose a start and an end: three to five years. Name 3 to 5 Strategic Themes: broad areas the organisation intends to develop during the strategic period. Say b... |
-| Theme | tile dialog | 8 | 1 | 231 | A broad area the organisation intends to develop during the Strategic Period (for example Financial Stability, or a Recurring Client Base). A Theme holds Goals;... |
+| Theme | tile dialog | 10 | 1 | 231 | A broad area the organisation intends to develop during the Strategic Period (for example Financial Stability, or a Recurring Client Base). A Theme holds Goals;... |
 | Themes | tile dialog | 36 | 7 | 1113 | Growth & Market: Focus on expanding the organisation's customer base, market presence, reach, or overall scale. Customers & Experience: Focus on acquiring, reta... |
 
 **the page itself**
