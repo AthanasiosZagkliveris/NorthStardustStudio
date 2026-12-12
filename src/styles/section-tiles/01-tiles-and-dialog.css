@@ -826,8 +826,10 @@
 
 }
 
-/* (A phone's tile with no room for its list too: its band the same two lines, its words centred in it.) */
-.section-tiles-quad .section-tile:not([data-title-alone]) > .section-tile-title:has(> .section-tile-title-lines) {
+/* (A phone's tile with no room for its list too: its band the same two lines, its words centred in it. The Inventory and Completed as master tiles on a
+   monitor too: AI 9 s12.) */
+.section-tiles-quad .section-tile:not([data-title-alone]) > .section-tile-title:has(> .section-tile-title-lines),
+.section-tiles-completed[data-master] .section-tiles .section-tile:not([data-title-alone]) > .section-tile-title:has(> .section-tile-title-lines) {
 
     display: flex;
     flex-direction: column;
@@ -847,7 +849,8 @@
 
 }
 
-.section-tiles-quad .section-tile > .section-tile-title > .section-tile-title-lines {
+.section-tiles-quad .section-tile > .section-tile-title > .section-tile-title-lines,
+.section-tiles-completed[data-master] .section-tiles .section-tile > .section-tile-title > .section-tile-title-lines {
 
     display: -webkit-box;
     -webkit-box-orient: vertical;
