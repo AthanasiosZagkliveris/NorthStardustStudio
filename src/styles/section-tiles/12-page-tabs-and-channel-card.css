@@ -488,7 +488,7 @@ main.conversation-content[data-reserve],
 
     color: var(--text-strong, var(--text-default));
 
-    letter-spacing: normal;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
 }
 

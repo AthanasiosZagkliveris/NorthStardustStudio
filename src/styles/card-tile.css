@@ -252,9 +252,10 @@ button.card-tile-symbol[aria-pressed="true"] {
     text-transform: uppercase;
 }
 
-/* (A capitals title that had to drop to the small size is set a little tighter, so "PARTNERS & PROVIDERS" stays on its one line.) */
+/* (A capitals title that had to drop to the small size keeps the bold tracking as every bold text (AI 9 s6, "Tracking follows weight"; owner, 2026-12-12:
+   "Any bold text should get spacing").) */
 .section-tile[data-title-small] .section-tile-title {
-    letter-spacing: 0.02em;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 }
 
 /* The circles are pointers. */

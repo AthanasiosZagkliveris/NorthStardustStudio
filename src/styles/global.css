@@ -761,8 +761,8 @@ body {
   margin: 0;
   font-size: var(--font-body);
   font-weight: 700;
-  /* (Spacing by case, AI 9 s4, "Text sizes by screen group", 2026-12-08: a title as typed has none; one in capitals takes 0.05em, the caps title below.) */
-  letter-spacing: 0;
+  /* (Bold, so the bold tracking: AI 9 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing".) */
+  letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
   line-height: var(--label-line);
   color: var(--text-color);
 }
