@@ -5105,6 +5105,26 @@ export function measureFreeTextHeight() {
     return out;
 }
 
+export function measureHyphenWordsWhole() {
+    // (A folded list's wrapping line never breaks a hyphenated word at its hyphen: owner, 2026-12-12, "Market / Pop-" + "up" in a Relationship's Journey.)
+    const rule = "a folded list's line keeps a hyphenated word whole";
+    const out = [];
+    for (const line of document.querySelectorAll(".business-capability-card-link.fold-list-line-wrap")) {
+        if (!line.getClientRects().length) continue;
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const text = node.data;
+            for (const match of text.matchAll(/\p{L}-\u2060?(?=\p{L})/gu)) {
+                const at = (from, to) => { const range = document.createRange(); range.setStart(node, from); range.setEnd(node, to); return range.getClientRects()[0]; };
+                const before = at(match.index, match.index + 1);
+                const after = at(match.index + match[0].length, match.index + match[0].length + 1);
+                if (before && after && after.top > before.top + before.height / 2) out.push({ rule, detail: "\"" + text.trim().slice(0, 60) + "\" breaks at its hyphen" });
+            }
+        }
+    }
+    return out;
+}
+
 export function measureApproachWordsWhole() {
     // (A Relationship's Approach box is at least its longest word wide, so no word breaks inside itself: owner, 2026-12-11, "participant s".)
     const rule = "a Relationship's Approach box holds its longest word whole";
