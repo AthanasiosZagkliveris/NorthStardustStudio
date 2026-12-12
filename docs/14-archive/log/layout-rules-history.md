@@ -243,3 +243,33 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 ### s18, "The check", the runs (the wide run keeps no baseline, PR 400)
 
 > - `npm run check:layout:wide`: the three reading modes and the screen classes; its baseline is not written yet.
+
+## Moved on 2026-12-12
+
+The label and cell rules gathered into one table, AI 9 s5, "Labels and cells" (owner, 2026-12-12: "Unify the rules, so they could be easily accessible and readable, as part of the design system"). Each bold name below stays in AI 9 as a pointer to its row.
+
+### s4, "One grid in a floated card", "A field is a side-label row" (now s5, "Labels and cells", rows "A side-label row" and "A label above its control")
+
+> - **A field is a side-label row** wherever its control is a short value (a number, a date, a list, a short text): the label in the label column, wrapping
+>   with its "i" on its last word, the cell from 172 at its step (above: money S, a Code figure, a percent or hours XS, every date the Date step), a list alone
+>   in its row to 424 (rule 6 of "The shared components"). Open text (Notes, a Purpose) and a tick list keep their label above, across the 424.
+
+### s6, "The shared components", "A label over its control or beside it" (now s5, "Labels and cells")
+
+> - **A label over its control or beside it**: over, with 6px, for a wide control (a text, a list, a tick list, a field under "Links"); beside, in the label column (as wide as the widest label), for a single short cell.
+
+### s8, "A field on one row, its cell at its step" (now s5, "Labels and cells", rows "A side-label row" and "Label, cell and unit on one row")
+
+> - **A field on one row, its cell at its step** (owner, 2026-11-19 13:34 UTC+2: "I have said it already; check the input and drop-down cells to ensure they are the proper size. If it is possible, make the fields align horizontally, to save space"; 13:45, of the Infrastructure Partners & Suppliers card: "This is the proper layout for the floated cards"): a field's label -- a side label or a tick and its words -- its cell and its unit stand on ONE row wherever the card holds them: the label in the card's label column (`--card-label-col`), the cell after it at its step (`numberStep`: money S, a volume Code, a percent, hours or months XS; a dropdown as wide as its longest option), the unit after the cell ("☑ Allowance (£) [cell] a month"; Price (£) and its Frequency on one row). A money field's currency is never a unit after the cell: its symbol is in the label, "Allowance (£)", as on every money field and money column heading (Research 15 item 1). An extra -- an Allowance, a Commission, a Bonus, a space's charge -- takes up to 9,999,999.99 (`NUMBER_LIMITS.moneyExtra`), so its cell is the Code step and the tick, the cell and the unit hold one row of a 494px card; the "Hours a month they can give" of a Partner, Supplier or Staff card is a side-label row, its cell XS. A field goes under its label only where the card is too narrow for the row. The founder's Working Hours and Delivery Hours stay side by side (rule 6 of "Floating cards"). The probe fails a number cell wider than its step and a field under its label that would fit on its row.
+
+### s7, s8 and s11, the label column's width (177px, corrected to 160px: `--card-label-col: 160px` in global.css since the floated-card grid, owner 2026-12-09, "change the 158 to 160")
+
+> - "177px, the width of the tick, "Responsible" and its "i""
+> - "`--side-label-short`, 177px"
+> - "177px"
+> - "Status's, Responsible's: the label column `--side-label-short`, 177px, and its 12px gap"
+> - "The Resource's Status label column is 177px: the Status picker is 212px, the longest option ends in an ellipsis there"
+> - "`--activity-label-column`, = `--card-label-col`, 177px"
+> - "177px"
+> - "`--side-label-short` 177px for the card"
+> - "177px, the label column of every side-label row, so Start date, Group, Team, Responsible and Frequency start their cells at one x on every Business card"

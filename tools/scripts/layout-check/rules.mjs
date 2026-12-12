@@ -86,6 +86,8 @@ export const RULES = [
     { id: "stage-list-aligned", rule: "a journey stage's actions share one left edge, each cost beside its name", doc: "AI 9 s11, \"The Customer Relationship table\"; owner, 2026-12-09, item 27", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measureStageListAligned },
     { id: "card-cells-one-edge", rule: "a card's cells and plain values start at one left edge", doc: "AI 9 s11, \"A card's cells start at one left edge\"; owner, 2026-12-09, item 30", sizes: ["phone", "phone-narrow", "sideways", "laptop"], on: "layer", by: measures.measureCardCellsOneEdge },
     { id: "range-cells-aligned", rule: "a price's From cell starts where the Type list does, From and To one width", doc: "AI 9 s11, \"A card's cells start at one left edge\"; owner, 2026-12-09, item 6", sizes: ["phone", "phone-narrow", "sideways", "laptop", "window-1920x950"], on: "layer", by: measures.measureRangeCellsAligned },
+    { id: "own-label-column-one-line", rule: "a measured label column holds each label on one line", doc: "AI 9 s5, \"Labels and cells\", \"A measured label column\" (owner, 2026-12-10: \"The labels should fit in a single row\")", sizes: ["sideways", "tablet-upright", "tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureOwnLabelColumnOneLine },
+    { id: "unticked-no-cell", rule: "an unticked field shows no cell", doc: "AI 9 s5, \"Labels and cells\", \"A tick and its words as the label\" (Library 2, the Tick cell: \"unticked, no cell\")", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureUntickedNoCell },
     { id: "tile-plus-clear", rule: "nothing in a tile meets its +", doc: "AI 9 s9, \"Four listed items, beside the +\"; owner, 2026-12-09, items 12 and 22", sizes: ["phone", "sideways", "laptop", "window-1920x950"], on: "page", by: measures.measureTilePlusClear },
     { id: "tile-plus-clear-layer", rule: "nothing in a tile meets its +", doc: "AI 9 s9, \"Four listed items, beside the +\"; owner, 2026-12-09, items 12 and 22", sizes: ["phone", "sideways", "laptop", "window-1920x950"], on: "layer", by: measures.measureTilePlusClear },
     { id: "tile-list-clear", rule: "a tile's list stands under its title", doc: "AI 9 s6, the tile (title, then what it includes); nightly 2026-12-05: lists over titles at 1366x768", sizes: [...RHYTHM_SIZES, "window-1366x768"], on: "layer", by: measures.measureTileListClear },
@@ -434,6 +436,18 @@ export function sizesUsed() {
  * run.mjs at the desktop widths), the Screens comparison of every pull request (screens.mjs), or a test.
  */
 export const COVERED = {
+    // (AI 9 s5, "Labels and cells": each row's checks.)
+    "A side-label row": "rule table `floated-card-grid`, `cell-over-label`, `label-beside-clear`",
+    "Label, cell and unit on one row": "probe: \"text beside a control on its centre line\"; rule table `floated-card-grid`",
+    "A label above its control": "rule table `label-over-6`, `label-over-text-box`, `option-whole`",
+    "A label on its cell's centre line": "probe: \"text beside a control on its centre line\", \"an i on its words' centre line\"",
+    "A long label": "rule table `cell-over-label`, `label-beside-clear`",
+    "A measured label column": "rule table `own-label-column-one-line`, `range-cells-aligned`",
+    "A tick and its words as the label": "probe: \"a tick and its cell stand on one row\"; rule table `responsible-one-row`, `unticked-no-cell`",
+    "Cells start at one left edge": "rule table `card-cells-one-edge`, `range-cells-aligned`",
+    "Names in a row, centred": "rule table `name-middle`, `number-on-name-line`",
+    "Rows with their labels above": "rule table `floated-rows-one-line`, `expense-cells-phone`",
+    "On an upright phone": "rule table `label-beside-clear`, `phone-words-on-screen`, `card-cells-one-edge`",
     "Proximity": "probe: \"label gap (6) and row gap (12, or 24 across a dividing rule) in every card\" (AI 9 s18, Rules checked)",
     "Right-sized controls": "probe: \"control width is a size step\"",
     "Readability": "probe: \"a tile's list text holds 4.5:1 on the tile\", \"a box name over a floating card holds 4.5:1\"",
