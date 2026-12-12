@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,438 tests in 228 files.**
+**2,440 tests in 229 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,051 | 104 |
+| [Screens](#screens-every-test) | 1,053 | 105 |
 | [Business rules](#business-rules-every-test) | 909 | 70 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-104 files, 1,051 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+105 files, 1,053 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1411,7 +1411,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - scrolls a field reached under the band clear of it, 8px below
   - leaves a field that is already clear where it is
 
-### src/components/interview/tiles/ (11 files, 201 tests)
+### src/components/interview/tiles/ (12 files, 203 tests)
 
 #### AllLinks.test.tsx (3)
 
@@ -1477,6 +1477,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a stage ticked keeps the channel cards used at it; two ticked keep either
 - **the Inventory's columns stand where a row fills them (owner, 2026-11-14 13:54)** (1)
   - a column with nothing to show is not offered; one row filling it is enough
+
+#### cardEndGround.test.ts (2)
+
+- **a column's divider on any screen scale** (2)
+  - is drawn by the card to its end when the border reports 1px
+  - is drawn by the card to its end when the border reports 0.666667px
 
 #### CardTile.test.tsx (1)
 
