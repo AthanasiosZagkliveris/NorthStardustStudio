@@ -1111,6 +1111,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
     "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile partners",
@@ -1158,11 +1159,11 @@
   {
    "label": "Channels & Journey",
    "place": "tile dialog",
-   "text": "Decide which channels are relevant, and which offerings each one supports.\nRecord where in the customer journey each channel is used.\nDescribe what is done through the channel at each of those stages, and what it is for.\nFaded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.\nPlace the tiles by Channels, or by Journey Stages to see the subchannels used at each stage.",
+   "text": "Decide which channels are relevant, and which offerings each one supports.\nRecord where in the customer journey each channel is used.\nDescribe what is done through the channel at each of those stages, and what it is for.\nFaded channels and subchannels stand ready to add: those your Foundation answers suggest list what they suggest, and pressing any of them adds it.\nPlace the tiles by Channels, or by Journey to see the subchannels used at each stage.",
    "lines": 22,
    "points": 5,
    "w": 360,
-   "chars": 460,
+   "chars": 453,
    "scenes": [
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels",
     "Business System / Foundation & Engagement / tile segment-qf3n8d2w:channels / card 1",
@@ -3036,7 +3037,7 @@
    ]
   },
   {
-   "label": "Journey Stage",
+   "label": "Journey",
    "place": "floating card",
    "text": "When in the customer journey does the interaction take place? Each stage chosen is answered separately, because the Approach is individual to each.",
    "lines": 7,
@@ -3189,6 +3190,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
     "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile partners",
@@ -3268,6 +3270,7 @@
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
     "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile partners",
@@ -3318,6 +3321,8 @@
     "Business System / Infrastructure / tile activities",
     "Business System / Infrastructure / tile activities / card 1",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
    ]
@@ -3334,6 +3339,7 @@
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates"
    ]
   },
@@ -3349,6 +3355,7 @@
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Contract templates",
     "Business System / Infrastructure / tile activities / card 2 / Activity 1: Investigate passwo",
     "Business System / Infrastructure / tile activities / card 1 / Activity 1: Build component li",
+    "Business System / Infrastructure / tile activities / card 2 / Activity 1: LinkedIn content p",
     "Business System / Infrastructure / tile activities / card 3 / Activity 1: Proposal templates",
     "Business System / Infrastructure / tile completed / card 1",
     "Business System / Infrastructure / tile completed / card 2"

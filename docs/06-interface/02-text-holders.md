@@ -12,12 +12,12 @@ What was covered: every page of the four Foundation systems, every master tile o
 
 | Kind | Style (class) | How many | Type size (px) | Default rows | Rows with the example | Width (px) |
 |---|---|---|---|---|---|---|
-| text area | `interview-input.business-foundation-note` | 82 | 18 | 2 | 2 to 18 | 121 to 614 |
+| text area | `interview-input.business-foundation-note` | 82 | 18 | 2 | 2 to 18 | 155 to 614 |
 | text area | `numbered-list-input` | 57 | 18 | 1 | 1 to 4 | 175.5 to 583.5 |
-| text area | `interview-input` | 4 | 18 | 6 | 6 to 14 | 294.5 to 614 |
+| text area | `interview-input` | 4 | 18 | 2 | 2 to 14 | 294.5 to 614 |
 | text area | `interview-input.strategy-note` | 3 | 18 | 2 | 2 | 360 to 500 |
 | text field | `interview-input` | 2 | 18 | 1 | 1 | 211 to 336 |
-| text area | `interview-input.strategy-prose` | 2 | 18 | 8 | 8 to 14 | 614 |
+| text area | `interview-input.strategy-prose` | 2 | 18 | 2 | 8 to 14 | 614 |
 | text area | `interview-input.business-foundation-proposition-input` | 1 | 18 | 2 | 8 | 614 |
 | text area | `interview-input.notes-field` | 1 | 18 | 1 | 5 | 614 |
 | text area | `interview-input.settings-fee-note` | 1 | 18 | 1 | 1 | 272 |
@@ -35,8 +35,8 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Brand System / main / tile Colours / card 2 | floating card | text area | Notes | Secondary A usage | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 125 |
 | Brand System / main / tile Communication & Voice | tile dialog | text area | Notes | Communication & Voice | `interview-input.business-foundation-note` | 18, 614 x 206 | 2 | 7 | 421 |
 | Brand System / main / tile Icon & Logo | tile dialog | text area | Notes | Icon and logo description | `interview-input.business-foundation-note` | 18, 614 x 152 | 2 | 5 | 317 |
-| Brand System / main / tile Imprint | tile dialog | text area | First impression | First impression | `interview-input` | 18, 614 x 180 | 6 | 6 | 74 |
-| Brand System / main / tile Imprint | tile dialog | text area | First impression | Lasting impression | `interview-input` | 18, 614 x 180 | 6 | 6 | 264 |
+| Brand System / main / tile Imprint | tile dialog | text area | First impression | First impression | `interview-input` | 18, 614 x 71 | 2 | 2 | 74 |
+| Brand System / main / tile Imprint | tile dialog | text area | First impression | Lasting impression | `interview-input` | 18, 614 x 152 | 2 | 5 | 264 |
 | Brand System / main / tile Typography &Text HierarchyManr / card 1 | floating card | text area | Notes | Primary usage | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 76 |
 | Brand System / main / tile Typography &Text HierarchyManr / card 2 | floating card | text area | Notes | Secondary usage | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 108 |
 | Business System / Financials / tile Funding / card 1 | floating card | text field | Lender | SBA Microloan provider | `interview-input` | 18, 211 x 44 | 1 | 1 | 56 |
@@ -60,17 +60,17 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 opportunities and threats notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 149 |
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 insights | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 147 |
 | Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Purpose of Personal Assistance for AI Workflow Audit | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 138 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Discover, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 121 x 341 | 2 | 12 | 98 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Evaluation, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 121 x 314 | 2 | 11 | 102 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Purchase, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 121 x 206 | 2 | 7 | 66 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Delivery, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 121 x 233 | 2 | 8 | 69 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Support & Follow Up, AI Workflow Audit, Personal Assistan | `interview-input.business-foundation-note` | 18, 121 x 206 | 2 | 7 | 65 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Discover, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 233 | 2 | 8 | 98 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Evaluation, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 233 | 2 | 8 | 102 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Purchase, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 152 | 2 | 5 | 66 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Delivery, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 179 | 2 | 6 | 69 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Support & Follow Up, AI Workflow Audit, Personal Assistan | `interview-input.business-foundation-note` | 18, 155 x 152 | 2 | 5 | 65 |
 | Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Purpose of Dedicated Support for Automation Build | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 145 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Discover, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 121 x 206 | 2 | 7 | 61 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Evaluation, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 121 x 206 | 2 | 7 | 64 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Purchase, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 121 x 206 | 2 | 7 | 53 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Delivery, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 121 x 287 | 2 | 10 | 84 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Support & Follow Up, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 121 x 206 | 2 | 7 | 68 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Discover, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 155 x 179 | 2 | 6 | 61 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Evaluation, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 155 x 179 | 2 | 6 | 64 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Purchase, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 155 x 179 | 2 | 6 | 53 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Delivery, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 155 x 206 | 2 | 7 | 84 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 2 | floating card | text area | Purposei | Approach for Support & Follow Up, Automation Build, Dedicated Support | `interview-input.business-foundation-note` | 18, 155 x 152 | 2 | 5 | 68 |
 | Business System / Foundation & Engagement / tile Offerings / card 1 | floating card | text area | Notes | Segment 1, Offering 1 description: Function notes | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 96 |
 | Business System / Foundation & Engagement / tile Offerings / card 1 | floating card | text area | Notes | Segment 1, Offering 1 description: Customer Benefit notes | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 109 |
 | Business System / Foundation & Engagement / tile Offerings / card 1 | floating card | text area | Notes | Segment 1, Offering 1 description: Content & Scope notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 164 |
@@ -139,8 +139,8 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Identity System / main / tile Mission & Vision | tile dialog | text area | Notes | Vision | `interview-input.business-foundation-note` | 18, 294.5 x 503 | 2 | 18 | 506 |
 | Identity System / main / tile Organisation | tile dialog | text area | Organisation Name | Address | `interview-input.business-foundation-note.legal-entity-address` | 18, 295 x 98 | 2 | 3 | 43 |
 | Identity System / main / tile Organisation (+1 more) | tile dialog | text area | Notes | Notes | `interview-input.business-foundation-note` | 18, 614 x 233 | 2 | 8 | 499 |
-| Identity System / main / tile Philosophy & Manifesto | tile dialog | text area | - | Philosophy | `interview-input` | 18, 294.5 x 341 | 6 | 12 | 321 |
-| Identity System / main / tile Philosophy & Manifesto | tile dialog | text area | - | Manifesto | `interview-input` | 18, 294.5 x 395 | 6 | 14 | 408 |
+| Identity System / main / tile Philosophy & Manifesto | tile dialog | text area | - | Philosophy | `interview-input` | 18, 294.5 x 314 | 2 | 11 | 321 |
+| Identity System / main / tile Philosophy & Manifesto | tile dialog | text area | - | Manifesto | `interview-input` | 18, 294.5 x 395 | 2 | 14 | 408 |
 | Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 1 | `numbered-list-input` | 18, 264 x 43 | 1 | 1 | 23 |
 | Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 2 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 36 |
 | Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 3 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 39 |
@@ -153,8 +153,8 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 5 | `numbered-list-input` | 18, 264 x 97 | 1 | 3 | 62 |
 | Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 6 | `numbered-list-input` | 18, 264 x 97 | 1 | 3 | 79 |
 | Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 7 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 41 |
-| Strategy System / main / tile Current Situation | tile dialog | text area | Summary | Current situation analysis | `interview-input.strategy-prose` | 18, 614 x 395 | 8 | 14 | 720 |
-| Strategy System / main / tile Strategic Compass | tile dialog | text area | Direction | Strategic compass | `interview-input.strategy-prose` | 18, 614 x 238 | 8 | 8 | 523 |
+| Strategy System / main / tile Current Situation | tile dialog | text area | Summary | Current situation analysis | `interview-input.strategy-prose` | 18, 614 x 395 | 2 | 14 | 720 |
+| Strategy System / main / tile Strategic Compass | tile dialog | text area | Direction | Strategic compass | `interview-input.strategy-prose` | 18, 614 x 233 | 2 | 8 | 523 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Strategic Theme 1 description | `interview-input.business-foundation-note` | 18, 570 x 98 | 2 | 3 | 139 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Goal 1 description | `interview-input.strategy-note` | 18, 500 x 72 | 2 | 2 | 84 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Objective 1 description | `interview-input.strategy-note` | 18, 430 x 72 | 2 | 2 | 76 |

@@ -355,7 +355,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Channel | floating card | 55 | 16 | 1697 | In Person: Physical locations, meetings, events or activities where you interact directly with customers. Social Media: Social platforms where people can discov... |
 | Channel | floating card | 55 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
 | Channel | floating card | 55 | 16 | 1697 | Online / Live: Live digital interactions or experiences delivered through online meeting, streaming or communication platforms. Social Media: Social platforms w... |
-| Channels & Journey | tile dialog | 22 | 5 | 460 | Decide which channels are relevant, and which offerings each one supports. Record where in the customer journey each channel is used. Describe what is done thro... |
+| Channels & Journey | tile dialog | 22 | 5 | 453 | Decide which channels are relevant, and which offerings each one supports. Record where in the customer journey each channel is used. Describe what is done thro... |
 | Community | tile dialog | 78 | 16 | 1697 | Community: Spaces where people gather to discuss, participate, share knowledge and interact with your organisation or community. Social Media: Social platforms ... |
 | Direct Payment | floating card | 78 | 16 | 1697 | Direct Payment: Methods customers use to pay your organisation directly, such as cash, card or bank transfer. Social Media: Social platforms where people can di... |
 | Email | tile dialog | 78 | 16 | 1697 | Email: Communication with customers through email, including direct messages, newsletters and follow-ups. Social Media: Social platforms where people can discov... |
@@ -513,7 +513,7 @@ Listed, never failed (Interface 10, 3.6). The budget is 160 characters a point; 
 | Approach | floating card | 5 | 1 | 81 | How will you use this interaction to maintain the relationship with the customer? |
 | Customer's Relationship | tile dialog | 13 | 3 | 267 | Choose the kind of relationship you maintain with each Customer Profile, and say why you maintain it. For each Offering, record when in the journey you interact... |
 | Goals | floating card | 9 | 3 | 175 | Get: Attract and convert suitable customers. Keep: Maintain satisfaction and encourage continued engagement. Grow: Develop the relationship through additional o... |
-| Journey Stage | floating card | 7 | 1 | 147 | When in the customer journey does the interaction take place? Each stage chosen is answered separately, because the Approach is individual to each. |
+| Journey | floating card | 7 | 1 | 147 | When in the customer journey does the interaction take place? Each stage chosen is answered separately, because the Approach is individual to each. |
 | Purpose | floating card | 3 | 1 | 65 | Why do you maintain this type of relationship with this customer? |
 
 **segment-qf3n8d2w:value-proposi**
