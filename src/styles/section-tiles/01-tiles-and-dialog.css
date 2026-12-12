@@ -326,11 +326,11 @@
     color: var(--text-default);
 
     font: inherit;
-    /* THE TILE TITLE'S SIZE AND SPACING (AI 9 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; capitals 0.05em, a phone 0): the tile's own
+    /* THE TILE TITLE'S SIZE AND SPACING (AI 9 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; the bold tracking, 0.05em, on every screen (AI 9 s6)): the tile's own
        size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it (TileFace; AI 9 s8). */
     font-size: var(--font-item);
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--bold-tracking);
     text-align: center;
 
     cursor: pointer;
@@ -1366,7 +1366,7 @@
 
         .section-tile-title:where(:not(.section-tile[data-title-small] .section-tile-title, .section-tiles-completed[data-squeezed] .section-tile-title)) {
 
-        letter-spacing: 0;
+        letter-spacing: var(--bold-tracking);
 
     }
 
@@ -1422,7 +1422,7 @@
 /* (EVERY DIALOG TILE TITLE ONE SIZE, THE TILE STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9
    s4, "Text sizes by screen group", level 3 Item): a dialog's tile titles keep --font-item on every screen; a title too long for its tile takes a third row (the
    rule below) and a word wider than the tile breaks inside it, never the small size. The small size stays the lists' alone (four listed items, data-title-small
-   on the tile); a capitals title that does not fit keeps the tighter 0.02em it took (card-tile.css). Rule table `dialog-tile-titles-item-size`.) */
+   on the tile); a capitals title that does not fit keeps the bold tracking, 0.05em (card-tile.css; AI 9 s6, "Tracking follows weight"). Rule table `dialog-tile-titles-item-size`.) */
 .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] > .section-tile-title {
     font-size: var(--font-item);
 }

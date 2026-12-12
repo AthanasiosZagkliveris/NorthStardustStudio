@@ -849,7 +849,7 @@ html.action-picking .business-channel-table textarea[data-pick-hover]{
     font-size:var(--font-item);
     font-weight:600;
 
-    letter-spacing:0;
+    letter-spacing:calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     line-height:28px;
 

@@ -186,9 +186,10 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         /* (ONE TITLE STYLE FOR EVERY TOP (owner, 2026-12-03 11:08 UTC+2, Activities' dialog and its card: "Same name, bold both, same card colour, but the text has
            different spacing and colour! Fix it!!!!"; the Colours card's title the same): a floating card's caption took the card's ink and 0.02em, a dialog's
-           title the titles' ink and the bold 0.05em; every layer's title now takes the titles' ink, and no added spacing, as the page's title (spacing by case: AI 9 s4, 2026-12-08).) */
+           title the titles' ink and the bold 0.05em; every layer's title now takes the titles' ink and, bold as the page's title, the bold tracking (AI 9 s6, "Tracking follows weight", 2026-12-12).) */
         color: var(--card-ink, var(--title-ink, var(--text-default)));
-        letter-spacing: 0;
+        /* (Bold, so the bold tracking: AI 9 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing".) */
+        letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     }
 
