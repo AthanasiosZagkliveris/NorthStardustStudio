@@ -13,7 +13,7 @@ import NotesField from "../../fields/NotesField.tsx";
 import { writtenInNames, writtenInRows } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { SKILLS, SKILLS_HELP, skillCover, skillGroups, skillsOf, teamNames } from "../../../../framework/engine/capability/skills.ts";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
-import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { asFinancialFoundationValue, moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
@@ -410,14 +410,16 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                         {anyUnits && !hasUnits && <span className="business-capability-row-spacer business-capability-row-spacer-units" aria-hidden="true" />}
                                         {slot && hasUnits && (
                                             <NumberCell
-                                                limits={NUMBER_LIMITS.rowCount}
+                                                limits={businessUnitIsMeasured(slot.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.rowCount}
                                                 className="business-capability-people"
                                                 aria-label={what + " units of " + nameOf(slot)}
                                                 placeholder="1"
                                                 title={slot.cost.unit || "unit"}
                                                 disabled={disabled}
                                                 value={entry.units}
-                                                onChange={(event) => setRows(rows.map((row, at) => at === position ? { ...row, units: limitedNumberText(cappedUnits(event.target.value, slot.quantity), row.units, NUMBER_LIMITS.rowCount) } : row))}
+                                                onChange={(event) => setRows(rows.map((row, at) => at === position ? { ...row, units: businessUnitIsMeasured(slot.cost.unit)
+                                                    ? limitedNumberText(cappedMeasure(event.target.value, slot.quantity), row.units, NUMBER_LIMITS.measured)
+                                                    : limitedNumberText(cappedUnits(event.target.value, slot.quantity), row.units, NUMBER_LIMITS.rowCount) } : row))}
                                             />
                                         )}
                                         {slot

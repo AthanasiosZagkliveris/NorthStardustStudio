@@ -72,17 +72,18 @@ export const NUMBER_LIMITS = {
     ownership: { max: 100, decimals: 2 },
     /** Prospects, referrals or visitors a month: an average, so 1.5 is fine. */
     perMonth: { max: 1_000_000, decimals: 2 },
-    bidsPerYear: { max: 10_000, decimals: 0 },
+    /** Bids a year: a whole count of 4 digits, XS (owner, 2026-12-12: "Agreed", the units cells' sizes). */
+    bidsPerYear: { max: 9_999, decimals: 0 },
     /** Times each, units per contract. */
-    perItem: { max: 10_000, decimals: 0 },
+    perItem: { max: 9_999, decimals: 0 },
     /** The units of a resource an activity takes, and the people of a Team row that stands for several: a whole count of 4 digits (up to 9,999), the XS cell
      *  of every percent (owner, 2026-12-12: "On the resources, the units input cell should be a 4 digit (same size as the %)"; Library 2, VAR019, XS 80px). */
     rowCount: { max: 9_999, decimals: 0 },
     /** How many at once -- customers in one session, units in a batch: whole counts in the XS cell, as the card's other number cells (owner, 2026-12-10:
      *  "All the cells same size, change the last one"). */
-    atOnce: { max: 10_000, decimals: 0 },
-    /** Items in an average order. */
-    itemsPerOrder: { max: 10_000, decimals: 2 },
+    atOnce: { max: 9_999, decimals: 0 },
+    /** Items in an average order: an average, so 2 decimals, up to 99.99, XS (owner, 2026-12-12). */
+    itemsPerOrder: { max: 99.99, decimals: 2 },
     /** Sales, clients or units a month. */
     volume: { max: 1_000_000, decimals: 2 },
     money: { max: 1_000_000_000, decimals: 2 },
@@ -109,7 +110,10 @@ export const NUMBER_LIMITS = {
     /** A useful life or an amortisation period: whole years, in the square box (Library 2, TXT.SQR.001.005: years; owner, 2026-10-15 and 2026-12-08). */
     years: { max: 100, decimals: 0, unit: "years" },
     weeks: { max: 520, decimals: 1 },
-    quantity: { max: 1_000_000, decimals: 2 },
+    /** A Resource's or a Partner's Qty: a whole count of 4 digits, XS (owner, 2026-12-12: "Agreed"); a unit that can be split takes `measured`. */
+    quantity: { max: 9_999, decimals: 0 },
+    /** A count of hours, metres, litres or kWh (businessUnitIsMeasured): up to 999.99, so still the XS cell (owner, 2026-12-12). */
+    measured: { max: 999.99, decimals: 2 },
     /** A text size in the Text Hierarchy: whole pixels, "px" beside the box, in the square box (AI 9 s4, Heights, "Square"). */
     pixels: { max: 120, decimals: 0, unit: "px" }
 } satisfies Record<string, NumberLimit>;

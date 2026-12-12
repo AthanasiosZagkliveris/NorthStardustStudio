@@ -207,9 +207,9 @@ describe("the Responsible tick row is one row at every width", () => {
     });
 
     it("puts Qty, Price and Frequency on ONE row (the currency in the Price's label, Research 15): the Frequency over the side pickers' left edge and to the name cell's right edge, the Price between", () => {
-        expect(css).toMatch(/.business-capability-cost-row {[^}]*--cost-x: calc\(var\(--card-side-label, var\(--side-label-short\)\) \+ var\(--side-label-gap\)\);[^}]*--qty-w: 56px;/);
+        expect(css).toMatch(/.business-capability-cost-row {[^}]*--cost-x: calc\(var\(--card-side-label, var\(--side-label-short\)\) \+ var\(--side-label-gap\)\);[^}]*--qty-w: var\(--control-xs\);/);
         expect(css).toMatch(/\.business-capability-cost-row \{[^}]*grid-template-columns: calc\(var\(--cost-x\) - var\(--space-cell\)\) var\(--space-cell\) minmax\(0, 1fr\);/);
-        expect(css).toMatch(/\.business-capability-cost-grid-quantity \.business-capability-cost-row \{[^}]*grid-template-columns: var\(--qty-w\) var\(--space-cell\) calc\(var\(--cost-x\) - var\(--qty-w\) - 2 \* var\(--space-cell\)\) var\(--space-cell\) minmax\(0, 1fr\);/);
+        expect(css).toMatch(/\.business-capability-cost-grid-quantity \.business-capability-cost-row \{[^}]*grid-template-columns: var\(--qty-w\) var\(--space-cell\) max\(calc\(var\(--cost-x\) - var\(--qty-w\) - 2 \* var\(--space-cell\)\), var\(--control-code\)\) var\(--space-cell\) minmax\(0, 1fr\);/);
         expect(css).not.toContain("business-capability-cost-currency");
     });
 
