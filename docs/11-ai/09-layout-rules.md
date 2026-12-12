@@ -287,7 +287,7 @@ The steps are owned by the library: they are the values of VAR019 (width step), 
 | S | every other money cell (up to 1,000,000,000.00: a Price, a Principal, a Capital), short pickers (Status, Role, Responsible), the Number column of a Name / Number list |
 | M | pickers whose longest option needs it (OptionPicker) |
 | L | pickers whose longest option needs it (OptionPicker picks S, M or L itself) |
-| Column | text fields and pickers that fill their column (Country, State / Region, the Address); on a phone every picker and text, from the control column to the name cell's right edge (round 10). **A chosen option shows whole** (owner, 2026-12-10: "8-shaft floor looms" cut on an upright phone): where a side row's picker cannot show its longest option (a hugging picker) or its chosen one (a picker that fits its column) beside the label, its label stands above it and the picker takes the column; where even the column is narrower than the chosen option, the box keeps its one line ("picker one line") and shows the option's short words (OptionPicker `shortOption`: the Legal Form "Private Company Limited by Shares (Ltd)" shows "Ltd" on a tablet, `legalFormShort`), the full name in the list and the tooltip; a founder's Skills kind is as wide as its longest kind (OptionPicker, side-row.css, `--founder-kind-width`). Checks `option-whole`, `option-whole-page` |
+| Column | text fields and pickers that fill their column (Country, State / Region, the Address); on a phone every picker and text, from the control column to the name cell's right edge (round 10). **A chosen option shows whole** (owner, 2026-12-10: "8-shaft floor looms" cut on an upright phone): where a side row's picker cannot show its longest option (a hugging picker), or its longest option in its short words (a picker that fits its column), beside the label, its label stands above it and the picker takes the column. **The same field keeps the same layout in every card of its kind** (owner, 2026-12-12, a supplier's Group, "Property, Vehicles & Facilities" under its label while "Business Services" stood beside it: "same fields should have the same layout"): the choice is made from the list, never from the option chosen, and a picker that fits its column shows a chosen option too long for its box by its short words (its own `shortOption`, else its words before the first comma, `optionLead`: "Property"), the full name in the list and the tooltip. Where even the column is narrower than the chosen option, the box keeps its one line ("picker one line") and shows the option's short words (OptionPicker `shortOption`: the Legal Form "Private Company Limited by Shares (Ltd)" shows "Ltd" on a tablet, `legalFormShort`), the full name in the list and the tooltip; a founder's Skills kind is as wide as its longest kind (OptionPicker, side-row.css, `--founder-kind-width`). Checks `option-whole`, `option-whole-page`, `field-one-layout` |
 
 **Decimals** (owner, 2026-12-08): a decimal always shows exactly 2 digits (5.5 shows as 5.50; a whole number stays whole); a typed 39.258 turns into 39.26 when the cell is left; a value the app works out keeps its full precision underneath, so three equal owners show 33.33% each and make 100%. No field takes more than 2 decimals. Percents keep their decimals because rates on money need them (VAT 5.5%, 13.5%, 25.5%; card fees 3.15%; interest in 0.25 steps): they take XS, not the square.
 
@@ -313,7 +313,7 @@ that one should be used", "Generally, try to use existed layouts".)
 
 A floated card is `--open-card-width` (494px): 1 + 12 + 424px of cells + the x column (12 + 32) + 12 + 1. Its 424px of cells, from the name cell's left
 edge, are one grid: **the label column `--card-label-col` (160) | 12 | the XS column (80) | 12 | the Date column (160)**. Its lines, from that edge:
-cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 18px order column and 12px; 44 after a link symbol that stands in its picker's row, `--link-slot`, where the row's label stands above the picker: "A chosen option shows whole" under Column, a supplier such as "Hackney Wick Maker Yard"); they end at 160, 252 or 424.
+cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 18px order column and 12px; 44 after a link symbol that stands in its picker's row, `--link-slot`, where the row's label stands above the picker: "A chosen option shows whole" under Column); they end at 160, 252 or 424.
 
 - **A field is a side-label row** wherever its control is a short value (a number, a date, a list, a short text): the label in the label column, wrapping
   with its "i" on its last word, the cell from 172 at its step (above: money S, a Code figure, a percent or hours XS, every date the Date step), a list alone
@@ -653,7 +653,9 @@ and Business Foundation's lower sections keep their own page layouts.
 - **Text beside a control** has its first line centred on the control's
   centre line (a side label, "px" after a box, the words of a fixed list
   row). A second line hangs below.
-- **A tick box** is centred on its words' first line.
+- **A tick box** is centred on its words' first line. A tick row with its cell beside it (a supplier's Deposit, Service charge and
+  Commercial property tax; a founder's Allowance) lays its tick and words' first line on the cell's centre line, a wrapped label
+  hanging below, never the label's block centred on the cell (owner, 2026-12-12, "Service charge (£)"; check `tick-row-first-line`).
 - **An "i"** follows its words' last word at 6px (`--info-gap`, one rule for every "i"), on that line's centre
   (glued to the last word, `.info-note-glue`); after a badge, on the
   badge's centre.

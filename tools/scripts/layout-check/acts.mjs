@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureThemeTitleDialogSize } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1580,4 +1580,71 @@ export async function dialogPaths(page, ctx) {
         }
     }
     return out;
+}
+
+/** EVERY PARTNER'S AND SUPPLIER'S CARD (owner, 2026-12-12: "same fields should have the same layout", a supplier's Group under its label in one card and beside
+ *  it in the next; and "the alignment regarding the cells and their labels", its Service charge): the walk opens dialogs, not their floated cards, so this
+ *  place opens every card listed in each Partners & Suppliers tile and requires each field one layout in all of them (field-one-layout), and every tick row's
+ *  tick on its cell's centre line (tick-row-first-line). */
+export const FIELD_ONE_LAYOUT = "a field keeps one layout in every card of its kind";
+export const TICK_ROW_FIRST_LINE = "a tick and its words' first line stand on their cell's centre line";
+
+async function partnerCards(ctx, look) {
+    const where = "Business System › Infrastructure & Capability › Partners & Suppliers";
+    const page = await ctx.freshPage();
+    const found = [];
+    try {
+        await seedExample(page, ctx.base, ctx.example);
+        if (!(await openPage(page, ctx.base, "Business System", "Infrastructure & Capability"))) {
+            return [{ page: where, rule: FIELD_ONE_LAYOUT, detail: "the page did not open" }];
+        }
+        await page.waitForTimeout(600);
+        const tileList = () => [...document.querySelectorAll(".section-tile")].filter(tile => !tile.closest(".section-tile-overlay") && /^Partners & Suppliers/.test(tile.getAttribute("aria-label") ?? ""));
+        // (Each card from its tile afresh: closing a floated card can close its dialog too.)
+        const openTile = async (at) => {
+            for (let tries = 0; tries < 4 && await page.locator(".section-tile-overlay, .floating-card-host").count(); tries++) {
+                await page.keyboard.press("Escape");
+                await page.waitForTimeout(400);
+            }
+            await page.evaluate(`(${tileList.toString()})()[${at}]?.click()`);
+            await page.waitForTimeout(1200);
+            return page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay .section-tile-link")].filter(link => link.getClientRects().length).map(link => link.textContent.trim()));
+        };
+        const tiles = await page.evaluate(`(${tileList.toString()})().length`);
+        for (let at = 0; at < tiles; at++) {
+            const names = await openTile(at);
+            if (process.env.CHECK_VERBOSE) console.error("partner cards", tiles, at, names.join(", "));
+            for (const [index, name] of names.entries()) {
+                if (index > 0) {
+                    await openTile(at);
+                }
+                await page.evaluate(i => [...document.querySelectorAll(".section-tile-overlay .section-tile-link")].filter(link => link.getClientRects().length)[i]?.click(), index);
+                await page.waitForTimeout(800);
+                found.push(...(await look(page, where + " › " + name)));
+            }
+        }
+    } finally {
+        await page.context().close();
+    }
+    return found;
+}
+
+export async function fieldOneLayout(_page, ctx) {
+    const seen = new Map();
+    await partnerCards(ctx, async (page, where) => {
+        const rows = await page.evaluate(measureSideRowLayouts);
+        if (process.env.CHECK_VERBOSE) console.error(where, JSON.stringify(rows));
+        for (const row of rows) {
+            const entry = seen.get(row.label) ?? new Map();
+            entry.set(where, row.under ? "under its label" : "beside its label");
+            seen.set(row.label, entry);
+        }
+        return [];
+    });
+    return [...seen].filter(([, looks]) => new Set(looks.values()).size > 1).map(([label, looks]) => ({ page: "Business System › Infrastructure & Capability › Partners & Suppliers", rule: FIELD_ONE_LAYOUT,
+        detail: label + ": " + [...looks].map(([where, look]) => where.split(" › ").pop() + " " + look).join("; ") }));
+}
+
+export async function tickRowFirstLine(_page, ctx) {
+    return partnerCards(ctx, async (page, where) => (await page.evaluate(measureTickRowFirstLine)).map(found => ({ page: where, ...found })));
 }

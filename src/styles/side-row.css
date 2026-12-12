@@ -1,7 +1,8 @@
 /*
     A SIDE ROW WHOSE PICKER CANNOT SHOW ITS LONGEST OPTION BESIDE THE LABEL (AI 9 s4, "Column": "on a phone every picker its column"; round 9: short fields
     label-left, cell-right "where space allows"; owner, 2026-12-10: "8-shaft floor looms" was cut on an upright phone): OptionPicker marks the row
-    (data-control-under) and the row stands as every stacked field does, the label over its control, the control in the card's column. In layer(parts), after
+    (data-control-under) -- decided from the picker's list, never from the option chosen, so a field keeps one layout in every card of its kind (owner,
+    2026-12-12; a fitting picker measures its options' short words, optionLead) -- and the row stands as every stacked field does, the label over its control, the control in the card's column. In layer(parts), after
     every page's and screen's own side-row rule, so no card's label column keeps it beside. Layout check "option-whole".
 */
 .business-field-side[data-control-under] {
