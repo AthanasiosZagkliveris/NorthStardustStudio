@@ -162,7 +162,7 @@ export function paintCardEnd(card: HTMLElement): void {
     const lastStyle = getComputedStyle(last);
     const line = parseFloat(lastStyle.borderTopWidth) || 0;
     const alone = !bands.some(band => band !== last && Math.abs(band.getBoundingClientRect().bottom - lowest) <= 1);
-    const underLine = alone && line >= 1 && lastStyle.borderTopStyle !== "none" && !/\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(lastStyle.borderTopColor);
+    const underLine = alone && line > 0 && lastStyle.borderTopStyle !== "none" && !/\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(lastStyle.borderTopColor);
     // (NO SEAM AT ANY SCALE (owner, 2026-11-29 17:05 UTC+2, phone round 11: "check again the hairlines" -- a phone at 2.625 device pixels a CSS pixel showed a
     // line where a last band with no divider of its own met the colour painted under it): a last band that stands alone is drawn clear and the colour painted
     // from its top, under it, so the band and the colour under it have no edge between them.)
@@ -183,9 +183,12 @@ export function paintCardEnd(card: HTMLElement): void {
     }
     // A vertical divider that ends with the last band (the right column's own left border, as the Value Proposition's needs) runs on to the card's end, through
     // the colour it divides (owner, 2026-11-09: "the vertical divide lines should reach ... the end of its sections (and colour varied part)").
+    // (ANY DRAWN WIDTH (owner, 2026-12-12 22:14 UTC+2, the Value Proposition's needs once more): Chrome reports a 1px line on a screen at 150% as the one screen
+    // pixel it draws, 0.666667px; ">= 1" found no divider there, so the column kept its own border, stopping at its foot, on his laptop only. A line is any
+    // width above 0. Check: cardEndGround.test.ts.)
     const dividers = [...card.querySelectorAll<HTMLElement>(".legal-entity-field + .legal-entity-field")].filter(field => {
         const r = field.getBoundingClientRect();
-        return parseFloat(getComputedStyle(field).borderLeftWidth) >= 1 && Math.abs(r.bottom - lowest) <= 1 && field.closest(".section-tile-dialog, .floating-card-body") === card;
+        return parseFloat(getComputedStyle(field).borderLeftWidth) > 0 && Math.abs(r.bottom - lowest) <= 1 && field.closest(".section-tile-dialog, .floating-card-body") === card;
     });
     const layers = ["linear-gradient(to bottom, transparent " + from + "px, " + ground + " " + from + "px)"];
     const positions = ["0 0"];
@@ -219,7 +222,7 @@ export function paintCardEnd(card: HTMLElement): void {
             const r = band.getBoundingClientRect();
             const style = getComputedStyle(band);
             const width = parseFloat(style.borderTopWidth) || 0;
-            const lined = width >= 1 && style.borderTopStyle !== "none" && !/\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(style.borderTopColor);
+            const lined = width > 0 && style.borderTopStyle !== "none" && !/\/\s*0?\.\d+\)$|rgba\([^)]*,\s*0?\.\d+\)$/.test(style.borderTopColor);
             const top = Math.round(((lined ? r.top + width / 2 : r.top) - box.top - card.clientTop) * 100) / 100;
             if (band.dataset.endBand === undefined) {
                 band.dataset.endBand = colour;
