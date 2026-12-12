@@ -5263,6 +5263,8 @@ export function measureTickRowFirstLine() {
         const tick = row.querySelector(":scope > .optional-field-head input[type=checkbox]");
         const cell = [...row.querySelectorAll(":scope > .optional-field-body :is(input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)")].find(shown);
         if (!shown(row) || !tick || !cell || !shown(tick)) continue;
+        // (A head laid over its cell -- an activity's Resources on a phone, its list under its label -- has no shared line to keep.)
+        if (cell.getBoundingClientRect().top >= tick.getBoundingClientRect().bottom) continue;
         const off = middle(tick) - middle(cell);
         if (Math.abs(off) > 1) {
             const label = (row.querySelector(".field-label")?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30);
