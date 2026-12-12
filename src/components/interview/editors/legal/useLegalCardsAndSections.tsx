@@ -90,6 +90,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                     {/* The number is what registers the organization: it is always asked, and giving it makes the status Registered. */}
                     {expenseSymbol("formation-registration-number", true)}
                     <CardNameInput
+                        oneLine
                         ariaLabel="Registration Number"
                         // The shape this country issues, where
                         // that is something to say with confidence.
@@ -169,6 +170,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                         </FieldLabel>
                     </span>
                     <CardNameInput
+                        oneLine
                         ariaLabel={(profile.taxIdName
                                     ? "Tax Identification Number (" + profile.taxIdName + ")"
                                     : "Tax Identification Number")}
@@ -215,6 +217,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                         {entity.tax.consumptionTaxStatus === "yes" && expenseSymbol("tax-consumption-number", true)}
                         {entity.tax.consumptionTaxStatus === "yes" && (
                             <CardNameInput
+                                oneLine
                                 ariaLabel={profile.consumptionTax + " Number"}
                                 placeholder={profile.consumptionTax + " Number"}
                                 disabled={disabled}

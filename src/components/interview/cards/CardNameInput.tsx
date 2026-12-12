@@ -18,14 +18,37 @@ import TextField from "../../controls/TextField.tsx";
  * line break becomes a space. It opens one line high, the height of
  * the text input it replaces, and keeps that input's classes -- the
  * same box, the same focus ring.
+ *
+ * `oneLine`: a code (a registration or tax number) keeps ONE line, never wraps,
+ * and slides inside its box where it is longer than the box: a text input (owner, 2026-12-12,
+ * a registration number wrapped onto two lines on a phone: "keep it in a single
+ * line"; AI 9 s4, "A phone's colours, dialogs and cards (round 6)": a one-line
+ * cell keeps its one line).
  */
-export default function CardNameInput({ ariaLabel, placeholder, disabled = false, value, onChange }: {
+export default function CardNameInput({ ariaLabel, placeholder, disabled = false, value, onChange, oneLine = false }: {
     ariaLabel: string;
     placeholder: string;
     disabled?: boolean;
     value: string;
     onChange: (value: string) => void;
+    oneLine?: boolean;
 }) {
+    if (oneLine) {
+        // (A text input, not the growing textarea: an input keeps its words inside its padding, so a code that slides
+        // under the box's link symbol (the 44px room at its right) stays clear of it -- a one-line textarea drew its words under the symbol.)
+        return (
+            <input
+                type="text"
+                className="interview-input strategy-name-input card-name-input card-name-one-line"
+                data-part="cell text"
+                aria-label={ariaLabel}
+                placeholder={placeholder}
+                disabled={disabled}
+                value={value}
+                onChange={(event) => onChange(event.target.value)}
+            />
+        );
+    }
     return (
         <TextField
             className="interview-input strategy-name-input card-name-input"
