@@ -7,6 +7,7 @@
 
         node tools/scripts/layout-check/parts.mjs              lists each row's files
         node tools/scripts/layout-check/parts.mjs --changed    lists the rows the branch's changes (against origin/main) run
+        node tools/scripts/layout-check/parts.mjs --both SHA   after main was taken in on the green head SHA: "redraw" or "reuse" (screens.yml)
         node tools/scripts/layout-check/parts.mjs --check      fails where a row cites no document or reads no part (npm run lint:rows)
 */
 
@@ -27,11 +28,14 @@ export const SHARED = [
     /^src\/library\//,
     /^src\/components\/controls\//,
     /^src\/(main|App)\.tsx$/,
-    /^tools\/scripts\/layout-check\/(walk|run|rules|measures|acts|parts)\.mjs$/,
+    /^tools\/scripts\/layout-check\/(walk|run|parts)\.mjs$/,
     /^package(-lock)?\.json$/,
     /^vite\.config\.ts$/,
     /^index\.html$/,
 ];
+
+/** The checks' own files, read row by row: an edit to a row or to a measure or act reaches only the rows that use it (checkEdits). */
+const CHECK_FILES = /^tools\/scripts\/layout-check\/(rules|measures|acts)\.mjs$/;
 
 /** Files no row reads: a change to them alone runs no layout row. */
 const NOT_DRAWN = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//, /^public\/(?!.*\.css$)/];
@@ -116,20 +120,117 @@ export function filesOf(by) {
     return list;
 }
 
+const lines = command => execSync(command, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n").map(line => line.trim()).filter(Boolean);
+
 /** The files the branch changes, against main. */
 export function changedFiles(base = process.env.CHECK_BASE ?? "origin/main") {
-    return execSync("git diff --name-only " + base + "...HEAD", { cwd: ROOT, encoding: "utf8" }).split("\n").map(line => line.trim()).filter(Boolean);
+    return lines("git diff --name-only " + base + "...HEAD");
 }
 
-/** The rows a set of changed files runs: every row where a shared file changed; else the rows whose parts changed; none for documents and tests alone. */
-export function rowsForChanges(files) {
+/** The branch's own change as two commits, from and to (the fork from main, the branch's head), for checkEdits. */
+const branchRange = (base = process.env.CHECK_BASE ?? "origin/main", head = process.env.CHECK_PR_HEAD || "HEAD") => ({ from: lines("git merge-base " + base + " " + head)[0], to: head });
+
+/**
+    WHAT AN EDIT TO THE CHECKS REACHES (owner, 2026-12-12: "do also online research regarding other smart and efficient ways to optimise and speed up the
+    checks"): nearly every fix adds its row to rules.mjs and its measure to measures.mjs, so reading those files as shared ran every row on nearly every pull
+    request. Read row by row instead: a changed row line of RULES, and every changed function or constant of measures.mjs and acts.mjs, then the rows whose
+    measure (with its helpers, textOf) names one. A change outside those (an import, the sizes, a constant of the table) is everything: null.
+*/
+function checkEdits(ranges) {
+    const ids = new Set();
+    const names = new Set();
+    for (const { from, to } of ranges) {
+        for (const file of lines("git diff --name-only " + from + " " + to).filter(file => CHECK_FILES.test(file))) {
+            const text = (() => { try { return execSync("git show " + to + ":" + file, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n"); } catch { return null; } })();
+            if (!text) continue;
+            const changed = [];
+            for (const line of execSync("git diff -U0 " + from + " " + to + " -- " + file, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n")) {
+                const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/.exec(line);
+                if (!hunk) continue;
+                const start = Number(hunk[1]);
+                const count = hunk[2] === undefined ? 1 : Number(hunk[2]);
+                // (Lines only taken away: the line after them is where they were.)
+                for (let n = start; n < start + Math.max(count, 1); n += 1) changed.push(n);
+            }
+            if (file.endsWith("rules.mjs")) {
+                const first = text.findIndex(line => line.startsWith("export const RULES = ["));
+                const last = text.findIndex((line, index) => index > first && line.startsWith("];"));
+                const covered = text.findIndex(line => line.startsWith("export const COVERED = {"));
+                for (const n of changed) {
+                    const line = text[n - 1] ?? "";
+                    const id = /^ {4}\{ id: "([^"]+)"/.exec(line);
+                    if (n - 1 > first && n - 1 < last && (id || /^\s*(\/\/.*)?$/.test(line))) {
+                        if (id) ids.add(id[1]);
+                    } else if (!(covered >= 0 && n - 1 >= covered) && !/^\s*(\/\/.*|\*.*|\/\*.*)?$/.test(line)) {
+                        if (process.env.PARTS_DEBUG) console.error("everything: " + file + ":" + n + " " + line);
+                        return null;
+                    }
+                }
+            } else {
+                const starts = text.map((line, index) => [index, /^(?:export )?(?:async )?(?:function|const|let) (\w+)/.exec(line)?.[1]]).filter(([, name]) => name);
+                for (const n of changed) {
+                    const owner = starts.filter(([index]) => index <= n - 1).pop();
+                    if (!owner) {
+                        // (Comments, and the import lines: a name taken in is used by a function that changed with it.)
+                        if (/^\s*(\/\/.*|\*.*|\/\*.*)?$|^import /.test(text[n - 1] ?? "")) continue;
+                        if (process.env.PARTS_DEBUG) console.error("everything: " + file + ":" + n + " " + text[n - 1]);
+                        return null;
+                    }
+                    names.add(owner[1]);
+                }
+            }
+        }
+    }
+    const word = name => new RegExp("\\b" + name + "\\b");
+    return RULES.filter(row => ids.has(row.id) || (row.by && typeof row.by !== "string" && [...names].some(name => row.by.name === name || word(name).test(textOf(row.by)))));
+}
+
+/**
+    The rows a set of changed files runs: every row where a shared file changed; else the rows whose parts changed, and the rows an edit to the checks
+    reaches (`ranges`: the commits the files changed between; without them an edit to the checks runs every row); none for documents and tests alone.
+*/
+export function rowsForChanges(files, ranges = null) {
     const drawn = files.filter(file => !NOT_DRAWN.some(pattern => pattern.test(file)));
-    if (drawn.some(file => SHARED.some(pattern => pattern.test(file)))) {
+    const edited = drawn.some(file => CHECK_FILES.test(file)) ? (ranges ? checkEdits(ranges) : null) : [];
+    if (edited === null || drawn.some(file => SHARED.some(pattern => pattern.test(file)))) {
         return { all: true, rows: RULES, drawn };
     }
     // (A row whose measure reads every control of a kind, whatever part draws it (`parts: "shared"`), runs on any change the app draws.)
-    const rows = RULES.filter(row => row.parts === "shared" ? drawn.length > 0 : !row.by || typeof row.by !== "string" && filesOf(row.by).some(file => drawn.includes(file)));
+    const app = drawn.filter(file => !CHECK_FILES.test(file));
+    const rows = RULES.filter(row => edited.includes(row) || (row.parts === "shared" ? app.length > 0 : !row.by || typeof row.by !== "string" && filesOf(row.by).some(file => app.includes(file))));
     return { all: false, rows, drawn };
+}
+
+/**
+    AFTER MAIN WAS TAKEN IN (owner, 2026-12-12: "Does the check understand if the change in the main effect the other tasks, or it requires all the open
+    requests to rerun blindly?"): a pull request green on its last head re-checks only what both its own change and main's new commits reach. `since` is the
+    green head; main's side is everything main gained since that head left it, with whatever the merge itself changed (a conflict resolved), so it is never
+    smaller than what came in. The rows: those both sides run (a shared file on one side gives the other side's rows). The screens are drawn again where
+    the rows meet, or both sides change the same drawn file, or one side changes a file every part shares while the other draws anything.
+*/
+function mainSince(since, head = process.env.CHECK_PR_HEAD || "HEAD^2", main = process.env.CHECK_BASE || "HEAD^1") {
+    const fork = lines("git merge-base " + since + " " + main)[0];
+    const files = [...new Set([...lines("git diff --name-only " + fork + " " + main), ...lines("git diff --name-only " + since + " " + head)])].sort();
+    return { files, ranges: [{ from: fork, to: main }, { from: since, to: head }] };
+}
+
+function bothSides(prFiles, mainSide, prRanges = [branchRange()]) {
+    const pr = rowsForChanges(prFiles, prRanges);
+    const main = rowsForChanges(mainSide.files, mainSide.ranges);
+    const ids = new Set(main.rows.map(row => row.id));
+    const rows = pr.drawn.length && main.drawn.length ? pr.rows.filter(row => ids.has(row.id)) : [];
+    const sameFiles = pr.drawn.filter(file => main.drawn.includes(file) && !CHECK_FILES.test(file));
+    const shared = side => side.drawn.some(file => SHARED.some(pattern => pattern.test(file)));
+    const app = side => side.drawn.some(file => !CHECK_FILES.test(file));
+    const redraw = rows.length > 0 || sameFiles.length > 0 || (shared(pr) && app(main)) || (shared(main) && app(pr));
+    return { all: false, rows, drawn: redraw ? pr.drawn : [], sameFiles, redraw };
+}
+
+/** The rows this run checks: the branch's own (CHECK_CHANGED), or, after main was taken in on a green head (CHECK_SINCE_GREEN), those both sides reach. */
+export function rowsForRun() {
+    const files = changedFiles();
+    const since = process.env.CHECK_SINCE_GREEN;
+    return since ? { since, ...bothSides(files, mainSince(since)) } : rowsForChanges(files, [branchRange()]);
 }
 
 /** Rows that cite no document, or whose measure reads no part of the app. */
@@ -156,9 +257,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
         problems.forEach(problem => console.error(problem));
         console.log(problems.length ? problems.length + " rows not owned by a document and a part." : "Every row cites its document and reads its parts (" + RULES.length + " rows).");
         process.exit(problems.length ? 1 : 0);
+    } else if (process.argv.includes("--both")) {
+        // (node parts.mjs --both <green head>: "redraw" or "reuse", for the screen comparison; screens.yml.)
+        const since = process.argv[process.argv.indexOf("--both") + 1];
+        const result = bothSides(changedFiles(), mainSince(since));
+        console.error("Since " + since + ": " + result.rows.length + " rows and " + result.sameFiles.length + " drawn files on both sides.");
+        console.log(result.redraw ? "redraw" : "reuse");
     } else if (process.argv.includes("--changed")) {
         const files = changedFiles();
-        const { all, rows, drawn } = rowsForChanges(files);
+        const { all, rows, drawn } = rowsForChanges(files, [branchRange()]);
         console.log(files.length + " files changed, " + drawn.length + " drawn; " + (all ? "a shared file: every row" : rows.length + " rows") + ": " + rows.map(row => row.id).join(" "));
     } else {
         for (const row of RULES) {
