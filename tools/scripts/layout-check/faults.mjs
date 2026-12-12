@@ -234,6 +234,8 @@ export const FAULTS = [
     { rules: ["title-band-hugs-row"], size: "laptop", css: ".strategy-box-head:has(> .strategy-numbered-name) { --strategy-head-row: 44px !important; }" },
     { rules: ["title-band-title-only"], size: "laptop", css: ":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .strategy-theme-fields) > .strategy-box-head:not([data-top-title])::before { height: auto !important; bottom: -12px !important; }" },
     { rules: ["theme-title-dialog-size"], size: "laptop", css: ".strategy-theme-fields > .strategy-box-head.strategy-theme-head > .strategy-head-kind { font-size: var(--font-item) !important; }" },
+    // (A divider the paint never marks: its line stops at the columns' foot (owner, 2026-12-12). The check once read only marked dividers and missed it.)
+    { rules: ["column-divider-full-length"], size: "window-2040x1110", pages: ENGAGEMENT, js: "const set = Element.prototype.setAttribute; Element.prototype.setAttribute = function (name, value) { if (name === 'data-divider-run') return; return set.call(this, name, value); }; for (const field of document.querySelectorAll('[data-divider-run]')) { field.removeAttribute('data-divider-run'); field.style.removeProperty('border-left-color'); }" },
     { rules: ["divider-card-hue"], size: "laptop", pages: ["Foundation & Engagement"], css: ".segment-chapter-groups::before { background: rgb(54, 68, 97) !important; }" },
     { rules: ["page-title-no-period"], size: "laptop", pages: ["Financials"], css: ".interview-header-page-title::after { content: \" · Feb 2025 – Jan 2028\"; }" },
     { rules: ["typeface-names-size"], size: "laptop", pages: BRAND, css: ".brand-specimens { font-size: var(--font-body) !important; }" },
