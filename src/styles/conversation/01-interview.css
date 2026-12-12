@@ -681,6 +681,7 @@
 
         font-size:var(--font-h1);
         font-weight:700;
+        letter-spacing:calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     }
 
