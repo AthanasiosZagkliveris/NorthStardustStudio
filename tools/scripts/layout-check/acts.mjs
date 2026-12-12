@@ -1629,8 +1629,8 @@ export async function dialogPaths(page, ctx) {
 export const FIELD_ONE_LAYOUT = "a field keeps one layout in every card of its kind";
 export const TICK_ROW_FIRST_LINE = "a tick and its words' first line stand on their cell's centre line";
 
-async function partnerCards(ctx, look) {
-    const where = "Business System › Infrastructure & Capability › Partners & Suppliers";
+async function partnerCards(ctx, look, kind = "Partners & Suppliers") {
+    const where = "Business System › Infrastructure & Capability › " + kind;
     const page = await ctx.freshPage();
     const found = [];
     try {
@@ -1639,18 +1639,18 @@ async function partnerCards(ctx, look) {
             return [{ page: where, rule: FIELD_ONE_LAYOUT, detail: "the page did not open" }];
         }
         await page.waitForTimeout(600);
-        const tileList = () => [...document.querySelectorAll(".section-tile")].filter(tile => !tile.closest(".section-tile-overlay") && /^Partners & Suppliers/.test(tile.getAttribute("aria-label") ?? ""));
+        const tileList = "[...document.querySelectorAll('.section-tile')].filter(tile => !tile.closest('.section-tile-overlay') && (tile.getAttribute('aria-label') ?? '').startsWith(" + JSON.stringify(kind) + "))";
         // (Each card from its tile afresh: closing a floated card can close its dialog too.)
         const openTile = async (at) => {
             for (let tries = 0; tries < 4 && await page.locator(".section-tile-overlay, .floating-card-host").count(); tries++) {
                 await page.keyboard.press("Escape");
                 await page.waitForTimeout(400);
             }
-            await page.evaluate(`(${tileList.toString()})()[${at}]?.click()`);
+            await page.evaluate(`${tileList}[${at}]?.click()`);
             await page.waitForTimeout(1200);
             return page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay .section-tile-link")].filter(link => link.getClientRects().length).map(link => link.textContent.trim()));
         };
-        const tiles = await page.evaluate(`(${tileList.toString()})().length`);
+        const tiles = await page.evaluate(`${tileList}.length`);
         for (let at = 0; at < tiles; at++) {
             const names = await openTile(at);
             if (process.env.CHECK_VERBOSE) console.error("partner cards", tiles, at, names.join(", "));
@@ -1686,7 +1686,9 @@ export async function fieldOneLayout(_page, ctx) {
 }
 
 export async function tickRowFirstLine(_page, ctx) {
-    return partnerCards(ctx, async (page, where) => (await page.evaluate(measureTickRowFirstLine)).map(found => ({ page: where, ...found })));
+    const look = async (page, where) => (await page.evaluate(measureTickRowFirstLine)).map(found => ({ page: where, ...found }));
+    // (An activity's Resources row too: its head as tall as its dropdown put the words 5px low; owner, 2026-12-12, "Why the alignment is broken?".)
+    return [...await partnerCards(ctx, look), ...await partnerCards(ctx, look, "Activities")];
 }
 
 export const CODE_CELL_ONE_LINE = "a code cell keeps one line";
