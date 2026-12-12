@@ -167,11 +167,11 @@
 
 }
 
-/* (THE PAGE TITLE'S SPACING GOES BY CASE (AI 9 s4, "Text sizes by screen group", owner 2026-12-08: "use this table as design system"; it replaces the bold
-   tracking of 2026-11-24 here): the System's or the Capability's name, typed as it is, has none.) */
+/* (THE PAGE TITLE IS BOLD, SO IT TAKES THE BOLD TRACKING (AI 9 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing"): the
+   System's or the Capability's name, typed as it is, 0.05em.) */
 .interview-header-system{
 
-    letter-spacing:0;
+    letter-spacing:calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
 }
 
@@ -204,6 +204,7 @@
 .interview-header h1.interview-header-page-only > .interview-header-page-title{
 
     font-weight:700;
+    letter-spacing:calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
 }
 
@@ -680,6 +681,7 @@
 
         font-size:var(--font-h1);
         font-weight:700;
+        letter-spacing:calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     }
 

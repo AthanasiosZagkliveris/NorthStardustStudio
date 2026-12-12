@@ -744,7 +744,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 .picture-box-code {
 
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
 }
 

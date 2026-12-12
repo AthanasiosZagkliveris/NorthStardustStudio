@@ -841,18 +841,17 @@ export function measureTextGroup() {
 
 /** THE TYPE TABLE'S WEIGHT, CASE AND SPACING (AI 9 s4, "Text sizes by screen group", the columns after the sizes): a page title bold 700 as typed; a chapter
  *  title semi-bold 600 in capitals 0.05em; a dialog's title bold 700 in capitals 0.05em; a floating card's title bold 700 as typed; a band's and a tile's title
- *  semi-bold 600 in capitals 0.05em (a phone's tile title 0); a field label regular 400 as typed. */
+ *  semi-bold 600 in capitals 0.05em; a field label regular 400 as typed. */
 export function measureTextLook() {
-    const phone = matchMedia("(max-width: 600px), (orientation: landscape) and (max-height: 479px)").matches;
     const shown = node => node.getClientRects().length > 0 && !node.closest("[hidden], [aria-hidden='true']") && getComputedStyle(node).visibility !== "hidden";
     const own = node => [...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim());
     const looks = [
         // (The System's name bold, and the page's name standing alone; the page's name after the System's regular: the type table's "1. Page" row.)
-        ["1. Page", ".interview-header h1 > .interview-header-system", { weight: [700], caps: false, spacing: 0 }],
-        ["1. Page, the page's name", ".interview-header h1 > .interview-header-page-title", { weight: [700], caps: null, spacing: 0, after: [400] }],
+        ["1. Page", ".interview-header h1 > .interview-header-system", { weight: [700], caps: false, spacing: 0.05 }],
+        ["1. Page, the page's name", ".interview-header h1 > .interview-header-page-title", { weight: [700], caps: null, spacing: 0.05, after: [400], afterSpacing: 0 }],
         ["2. Section, chapter", ".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label", { weight: [600], caps: true, spacing: 0.05 }],
         ["2. Section, dialog", ".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title:not([data-top-back] *)", { weight: [700], caps: true, spacing: 0.05 }],
-        ["3. Item, tile", ".section-tile:not(.card-tile) > .section-tile-title:not(.card-box-add-words)", { weight: [600], caps: true, spacing: phone ? 0 : 0.05 }],
+        ["3. Item, tile", ".section-tile:not(.card-tile) > .section-tile-title:not(.card-box-add-words)", { weight: [600], caps: true, spacing: 0.05 }],
         ["4. Body, label", ".field-label:not(.business-engagement-section-head *, .section-band *, .section-band-stacked *, [data-top-back] [data-top-title] *, [data-part~='dialog-title'] *, .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child *, th *, [role='columnheader'] *)", { weight: [400], caps: false, spacing: 0 }],
     ];
     const out = [];
@@ -874,8 +873,9 @@ export function measureTextLook() {
                 out.push({ rule: "every text is its level's case", detail: level + ": " + name + (caps ? " is in capitals" : " is not in capitals") });
                 break;
             }
-            if (Math.abs(spacing - want.spacing) > 0.011) {
-                out.push({ rule: "every text is its level's letter spacing", detail: level + ": " + name + " is " + spacing + "em, the table " + want.spacing + "em" });
+            const wantSpacing = afterSystem ? want.afterSpacing : want.spacing;
+            if (Math.abs(spacing - wantSpacing) > 0.011) {
+                out.push({ rule: "every text is its level's letter spacing", detail: level + ": " + name + " is " + spacing + "em, the table " + wantSpacing + "em" });
                 break;
             }
         }
@@ -5353,6 +5353,32 @@ export function measureCodeCellOneLine() {
         // (A text input, never a wrapping box: its words slide inside its padding, clear of the link symbol in the box's right 44px.)
         if (box.tagName !== "INPUT" || drawn > oneLine + 2) {
             out.push({ rule, detail: (box.getAttribute("aria-label") ?? "code").slice(0, 50) + ": " + box.tagName.toLowerCase() + ", " + Math.round(drawn) + "px, one line " + Math.round(oneLine) + "px" });
+        }
+    }
+    return out;
+}
+
+/** TRACKING FOLLOWS WEIGHT (AI 9 s6, "Tracking follows weight"; owner 2026-12-12: "Any bold text should get spacing"): every text drawn bold (weight 600 and up)
+ *  stands at least --bold-tracking (0.05em) wider than at rest. Only elements holding words of their own; a glyph (×, a symbol, an arrow) is not text. */
+export function measureBoldTracking() {
+    const out = [];
+    const shown = node => node.getClientRects().length > 0 && !node.closest("[hidden], [aria-hidden='true']") && getComputedStyle(node).visibility !== "hidden";
+    const words = node => [...node.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim();
+    const seen = new Set();
+    for (const node of document.body.querySelectorAll("*")) {
+        // (The "i" of a help note is a symbol, not a word (Interface 10, s5), as a chip's ×.)
+        if (node.closest("svg, script, style, input, textarea, select, option, .info-note-button")) continue;
+        const text = words(node);
+        if (!/[\p{L}\p{N}]/u.test(text)) continue;
+        const style = getComputedStyle(node);
+        if (parseInt(style.fontWeight, 10) < 600 || !shown(node)) continue;
+        const size = parseFloat(style.fontSize);
+        const tracking = style.letterSpacing === "normal" ? 0 : parseFloat(style.letterSpacing);
+        if (tracking + 0.05 < 0.05 * size) {
+            const key = (node.className && typeof node.className === "string" ? node.className.split(" ")[0] : node.tagName) + ":" + text.slice(0, 24);
+            if (seen.has(key)) continue;
+            seen.add(key);
+            out.push({ rule: "every bold text carries the bold tracking (0.05em on top of its rest)", detail: text.slice(0, 32) + " (" + node.tagName.toLowerCase() + (typeof node.className === "string" && node.className ? "." + node.className.trim().split(/\s+/).join(".") : "") + ") " + size + "px bold " + style.fontWeight + " at " + tracking + "px" });
         }
     }
     return out;
