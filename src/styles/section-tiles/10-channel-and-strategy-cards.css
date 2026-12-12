@@ -672,7 +672,7 @@ table.business-relationship-table {
 
     align-items: center;
 
-    height: var(--strategy-head-row, 44px);
+    height: var(--strategy-head-row, var(--size-box-button));
 
     /* (One gap, 6px, from the last word to its "i".) */
     gap: var(--info-gap);
@@ -693,8 +693,11 @@ table.business-relationship-table {
 
 .strategy-box-head:has(> .strategy-numbered-name) {
 
-    /* (The title row's height: the kind's word, its "i" and the 44px buttons. The title band covers this row and 12px over and under it: title-band.css.) */
-    --strategy-head-row: 44px;
+    /* (The title row's height: the kind's word, its "i" and the head buttons, which are the box buttons (--size-box-button, 32px). The title band covers
+       this row and 12px over and under it, as every dialog's and card's band hugs its title row (AI 9 s8, "A title band covers the title, not a name"; owner,
+       2026-12-12: "They should follow the design system"). It was 44px around 32px buttons, so the band stood 12px taller than its row; walk row
+       "title-band-hugs-row".) */
+    --strategy-head-row: var(--size-box-button);
 
     display: flex;
 
@@ -751,12 +754,26 @@ table.business-relationship-table {
 
 }
 
-/* The x of a head stands on its name cell's centre line; the number and the kind label are the name's size. */
+/* (A layer's own head on a phone, [data-top-title] -- the Theme's, which carries its name on its band (round 24) -- keeps its 44px row and its buttons 6px down:
+   only a card's title band hugs its row.) */
+.strategy-box-head[data-top-title]:has(> .strategy-numbered-name) {
+
+    --strategy-head-row: 44px;
+
+}
+
+.strategy-box-head[data-top-title]:has(> .strategy-numbered-name) > :is(.strategy-box-actions, .strategy-box-tiles) {
+
+    margin-top: 6px;
+
+}
+
+/* The head's buttons fill its title row (--strategy-head-row, their own height), so they stand 12px under the band's top and 12px over its foot. */
 .strategy-box-head:has(> .strategy-numbered-name) > .strategy-box-actions {
 
     padding-block: 0;
 
-    margin-top: 6px;
+    margin-top: 0;
 
 }
 
@@ -1275,7 +1292,7 @@ table.business-relationship-table {
 
     margin-left: auto;
 
-    margin-top: 6px;
+    margin-top: 0;
 
 }
 

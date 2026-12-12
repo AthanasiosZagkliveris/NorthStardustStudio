@@ -229,6 +229,7 @@ export const FAULTS = [
     { rules: ["dialog-tile-titles-one-size"], size: "laptop", pages: ["Strategy System"], css: ".strategy-period-roadmap .section-tile-title { font-size: 31px !important; }" },
     { rules: ["dialog-tile-titles-item-size"], size: "laptop", pages: ["Strategy System"], css: ".section-tile-dialog .section-tile[data-title-small] > .section-tile-title { font-size: var(--font-small) !important; }" },
     { rules: ["view-choice-title-one-row"], size: "laptop", pages: ["Foundation & Engagement"], css: ".business-engagement-section-head > .capability-overview-views { --radio-choice-size: var(--font-h3); } .business-engagement-section-head:has(> .capability-overview-views) { flex-wrap: nowrap !important; }" },
+    { rules: ["title-band-hugs-row"], size: "laptop", css: ".strategy-box-head:has(> .strategy-numbered-name) { --strategy-head-row: 44px !important; }" },
     { rules: ["title-band-title-only"], size: "laptop", css: ":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .strategy-theme-fields) > .strategy-box-head:not([data-top-title])::before { height: auto !important; bottom: -12px !important; }" },
     { rules: ["theme-title-dialog-size"], size: "laptop", css: ".strategy-theme-fields > .strategy-box-head.strategy-theme-head > .strategy-head-kind { font-size: var(--font-item) !important; }" },
     { rules: ["divider-card-hue"], size: "laptop", pages: ["Foundation & Engagement"], css: ".segment-chapter-groups::before { background: rgb(54, 68, 97) !important; }" },
