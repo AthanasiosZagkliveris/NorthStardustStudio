@@ -582,6 +582,8 @@ export async function checkDialogLevel(page, where) {
                 }
             }
             tile.scrollIntoView({ block: "nearest" });
+            document.querySelectorAll("[data-check-frame]").forEach(node => node.removeAttribute("data-check-frame"));
+            frame?.setAttribute("data-check-frame", "");
             return { title: tile.getAttribute("aria-label")?.split(",")[0] ?? "", frame: frame ? frame.getBoundingClientRect().top : null };
         }, at);
         if (!read || read.frame === null) {
@@ -590,11 +592,25 @@ export async function checkDialogLevel(page, where) {
         // (by the pointer, on the title: a click on a list line opens that line's card)
         await page.locator(".section-tiles-quad .section-tile:visible").nth(at).click({ position: { x: 60, y: 30 } }).catch(() => {});
         await page.waitForTimeout(700);
-        const top = await page.evaluate(() => {
-            const dialog = [...document.querySelectorAll(".section-tile-dialog, .floating-card-host")].find(node => node.getBoundingClientRect().width > 0);
-            return dialog && dialog.matches(".section-tile-dialog") ? dialog.getBoundingClientRect().top : null;
+        // The dialog and its frame read together, once the dialog has stood still for two frames: read apart (the frame before the click), a
+        // page still settling on a slower machine put the dialog 5px under a frame that had moved with it (nightly issue 430, sepia, 2026-12-12).
+        const { top, frameNow } = await page.evaluate(async () => {
+            const read = () => {
+                const dialog = [...document.querySelectorAll(".section-tile-dialog, .floating-card-host")].find(node => node.getBoundingClientRect().width > 0);
+                const frame = document.querySelector("[data-check-frame]");
+                return { top: dialog && dialog.matches(".section-tile-dialog") ? dialog.getBoundingClientRect().top : null, frameNow: frame ? frame.getBoundingClientRect().top : null };
+            };
+            const frame = () => new Promise(done => requestAnimationFrame(() => done()));
+            let last = read();
+            for (let tries = 0, still = 0; tries < 60 && still < 2; tries++) {
+                await frame();
+                const now = read();
+                still = now.top === last.top && now.frameNow === last.frameNow ? still + 1 : 0;
+                last = now;
+            }
+            return last;
         });
-        const frame = read.frame;
+        const frame = frameNow ?? read.frame;
         if (top !== null && Math.abs(top - Math.max(frame, 0)) > 1 && top > frame) {
             failures.push({ page: where, width: 1920, rule: "every dialog opens at its frame's top", detail: read.title + ": the dialog's top " + Math.round(top) + ", the frame's " + Math.round(frame) });
         }
