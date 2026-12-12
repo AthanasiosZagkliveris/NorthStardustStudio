@@ -12,6 +12,7 @@ import App, { loadPageFor } from "./App";
 import { installTextLinkMarquee } from "./components/interview/fields/textLinks.ts";
 import { installFocusClearOfStickyTitle } from "./components/interview/stickyFocus.ts";
 import { installConfirmationFocus } from "./components/shell/confirmationFocus.ts";
+import { installStrayKeyFocus } from "./components/shell/strayKeyFocus.ts";
 import { ErrorBoundary } from "./components/shell/ErrorBoundary";
 import { isStalePartError, reloadForStalePart } from "./components/shell/staleChunk.ts";
 import { ThemeService } from "./services/ThemeService";
@@ -29,6 +30,7 @@ BetaQuestionnaireService.start();
 installTextLinkMarquee();
 installFocusClearOfStickyTitle();
 installConfirmationFocus();
+installStrayKeyFocus();
 
 // A PART FROM AN OLDER RELEASE that Vite's preloader could not fetch (a tab opened before a new release): the page reloads itself once, as the new
 // release, before the part is needed (staleChunk.ts); a second failure soon after goes on to the error screen.

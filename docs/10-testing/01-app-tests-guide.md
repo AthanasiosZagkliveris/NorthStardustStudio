@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,432 tests in 226 files.**
+**2,434 tests in 227 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,045 | 102 |
+| [Screens](#screens-every-test) | 1,047 | 103 |
 | [Business rules](#business-rules-every-test) | 909 | 70 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-102 files, 1,045 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+103 files, 1,047 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1799,7 +1799,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (5 files, 21 tests)
+### src/components/shell/ (6 files, 23 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1829,6 +1829,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reloads the page once, and not again within the guard's time (no reload loop)
   - shows no error screen for it: the page reloads itself; a second failure soon after shows the screen
   - leaves any other error to the error screen
+
+#### strayKeyFocus.test.ts (2)
+
+- **no focus ring from a lone Shift or Print Screen (AI 9 s6)** (2)
+  - gives a pressed control its focus back without the ring after Shift or Print Screen
+  - leaves the ring to the keyboard, and a text box alone
 
 #### UndoToast.test.tsx (8)
 
