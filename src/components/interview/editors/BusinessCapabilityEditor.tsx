@@ -1,4 +1,4 @@
-import { BAND_QUERY } from "../../../hooks/useVerticalLayout.ts";
+import { BAND_QUERY, MONITOR_QUERY } from "../../../hooks/useVerticalLayout.ts";
 import { toneHue } from "../tiles/CardTile.tsx";
 import { asBusinessEngagementValue } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { offeringChannelRevenue, offeringMonthlyRevenue, offeringPayingRevenue, referralOnly } from "../../../framework/engine/DemandCapacity.ts";
@@ -85,7 +85,15 @@ export default function BusinessCapabilityEditor(props: BusinessCapabilityEditor
             // (ALWAYS THE FOOTER'S BUTTONS NOW (owner, 2026-11-23 20:58 and 21:57 UTC+2: "The footing should have minimum space for a button (Inventory, add chapter,
             // completed)"; "the inventory and completed tiles are off place"): the page follows its tiles, so the room under the cards is no longer kept for squares;
             // on a wide screen the row is the band's two buttons, level with Back, whatever the window's height.)
-            const squares = false && !stacked && !!footerBox && !!tiles && pageSide > 0 && columnsLeft.length >= 2 && squareSide >= 150;
+            // (MASTER TILES ON A MONITOR (owner, 2026-12-12 07:44 UTC+2, his 2040 x 1110 screen: "When there is space (monitor) the inventory and Completed tiles should
+            // get the size and style (coloured bands) of the other tiles in the page"; AI 9 s12, "Master tiles on a monitor"): in the monitor screen group (AI 9 s4),
+            // where a whole master tile fits between the cards and the footer's band, 12px clear of each, they are master tiles: the page tile's side, square, their
+            // title on its band. Short of that room, and on every other screen, they stay the band's rectangles.)
+            const monitor = typeof window.matchMedia === "function" && window.matchMedia(MONITOR_QUERY).matches;
+            const squares = monitor && !stacked && !!footerBox && !!tiles && pageSide > 0 && columnsLeft.length >= 2 && squareSide >= pageSide;
+            // (Marked while they are master tiles: their title band is the master tiles' two lines, the Completed's band its grey -- 01-tiles-and-dialog.css,
+            // 02-open-cards-and-boxes.css.)
+            row.toggleAttribute("data-master", squares);
             row.style.removeProperty("--completed-width");
             if (tiles) {
                 tiles.style.gridTemplateColumns = "";
