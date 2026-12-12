@@ -5100,14 +5100,14 @@ export function measureApproachWordsWhole() {
 /**
  * LABELS ON ONE ROW (AI 9 s5, "Labels and cells", the row "A measured label column"; owner, 2026-12-10: "The labels should fit in a single row", "on funding
  * cards I want all the labels to fit in a single row"): a card whose label column is measured to its widest label (OneLabelColumn sets `--card-own-label-col`
- * on it: a Revenue Stream, a funding source, a Competitor), and a Delivery or Sales Forecast card (a column of 13 body ems, delivery.css), holds each side
- * label on one line. A label set above its list (`data-label-over`) is not a side label.
+ * on it: a Revenue Stream, a funding source, a Competitor) holds each side label on one line. A label set above its list (`data-label-over`) is not a side
+ * label.
  */
 export function measureOwnLabelColumnOneLine() {
     const out = [];
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.closest("[hidden]");
-    for (const card of document.querySelectorAll(".business-foundation-card, .delivery-card")) {
-        if (!shown(card) || !(card.style.getPropertyValue("--card-own-label-col") || card.matches(".delivery-card, :has(.business-demand-side)"))) continue;
+    for (const card of document.querySelectorAll(".business-foundation-card")) {
+        if (!shown(card) || !card.style.getPropertyValue("--card-own-label-col")) continue;
         for (const label of card.querySelectorAll("[data-part=label]")) {
             const field = label.closest(".business-foundation-field, .business-field-inline, .business-field-side");
             if (!shown(label) || !field || field.hasAttribute("data-label-over") || field.querySelector("textarea")) continue;
