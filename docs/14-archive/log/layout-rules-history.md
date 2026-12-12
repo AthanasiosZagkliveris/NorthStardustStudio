@@ -273,3 +273,17 @@ The label and cell rules gathered into one table, AI 9 s5, "Labels and cells" (o
 > - "177px"
 > - "`--side-label-short` 177px for the card"
 > - "177px, the label column of every side-label row, so Start date, Group, Team, Responsible and Frequency start their cells at one x on every Business card"
+
+### s4, "Text sizes by screen group", lists inside tiles (replaced 2026-12-12 by the owner's words "These text should not be part of the body text, but the smallest")
+
+> | 4. Body | Question, field label, answer, option, typed text; button words; lists inside tiles | `--font-body` | 14 | 16 | 16 | 18 | ...
+>
+> | 5. Small | Captions (dates, counts, status, the "i"), add-button words; the step a tile title drops to | `--font-small` | 12 | 12 | 14 | 14 | ...
+
+### s4, "Four listed items, beside the '+'", in a dialog (the body step it named is gone; TileParts `listCut` removed)
+
+> a tile listing four items or more whose fourth line does not fit between its band (12px under it) and its padding at the body size takes the small size for its list, every tile's list of the dialog with it, the titles keeping the item step (TileParts `listCut`; owner, 2026-12-11), so four show where the small size holds them;
+
+### s8, "The type scale" on Infrastructure & Capability (list text moved from the body step to the small step)
+
+> `--font-small` (captions, a title that dropped a size), `--font-body` (list text, labels, fields)
