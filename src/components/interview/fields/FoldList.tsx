@@ -43,6 +43,15 @@ export function FoldListGroup({ children }: { children: ReactNode }) {
 }
 
 /**
+ * A HYPHENATED WORD KEPT WHOLE (owner, 2026-12-12: "Market / Pop-" + "up" broke in a Relationship's Journey; "There is space to place the Pop-Up word in
+ * the row below"): a word joiner (U+2060, drawn as nothing, so the app's font needs no glyph for it) after each hyphen between two letters, so a line breaks
+ * before the whole word, never at its hyphen. A word wider than its column still breaks (`overflow-wrap: anywhere`).
+ */
+export function hyphenKept(text: string): string {
+    return text.replace(/(\p{L})-(?=\p{L})/gu, "$1-\u2060");
+}
+
+/**
  * One line of a FoldList: its kind as a letter or a mark before it where it has one (R. Resource), then its words or its link -- one line cut by an ellipsis,
  * or, with `wrap`, its whole words over as many lines as they need; `nested` sets it in by the kind's column (a subchannel under its channel).
  */
@@ -50,7 +59,7 @@ export function FoldListLine({ kind, title, wrap = false, nested = false, bullet
     return (
         <p className={"business-capability-activity-line business-capability-card-link" + (wrap ? " fold-list-line-wrap" : "") + (nested ? " fold-list-line-nested" : "") + (bullet ? " fold-list-line-bullet" : "")} title={title}>
             {kind !== undefined && <span className="business-capability-card-link-kind" aria-hidden="true">{kind}</span>}
-            {children}
+            {typeof children === "string" ? hyphenKept(children) : children}
         </p>
     );
 }
