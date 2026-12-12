@@ -662,6 +662,14 @@
 
 }
 
+/* (The head lays its tick from its top, so that margin is the only thing that brings it down: an activity's Resources head is as tall as its dropdown and
+   centred its tick as well, and the two together put the words 5px under the dropdown's centre line (owner, 2026-12-12: "Why the alignment is broken?").) */
+:is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline:has(> .optional-field-body :is(input:not([type="checkbox"], [type="radio"]), .option-picker, .date-cell)) > .optional-field-head {
+
+    align-items: flex-start;
+
+}
+
 :is(.business-capability-slot, .business-founder-open) .business-foundation-field.optional-field-inline > .optional-field-body {
 
     width: auto;
