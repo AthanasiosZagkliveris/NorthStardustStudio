@@ -44,7 +44,7 @@
 
 }
 
-/* The units of a resource an activity takes: a square cell of two digits, the resource's picker taking the room that frees. */
+/* The units of a resource an activity takes: a whole count of 4 digits in the XS cell of every percent (NUMBER_LIMITS.rowCount), the resource's picker taking the rest of the row. */
 .business-capability-resource-row .interview-input.interview-input.business-capability-people {
 
     flex: none;

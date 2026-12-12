@@ -1146,7 +1146,7 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 .business-capability-cost-grid-quantity .business-capability-cost-row {
 
-    grid-template-columns: var(--qty-w) var(--space-cell) calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)) var(--space-cell) minmax(0, 1fr);
+    grid-template-columns: var(--qty-w) var(--space-cell) max(calc(var(--cost-x) - var(--qty-w) - 2 * var(--space-cell)), var(--control-code)) var(--space-cell) minmax(0, 1fr);
 
 }
 
