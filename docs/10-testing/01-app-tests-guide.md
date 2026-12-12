@@ -1821,7 +1821,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the Beta pop-ups' Notes** (2)
   - are not in Before you start
-  - end a System's pop-up
+  - are not in a System's pop-up
 
 #### confirmationFocus.test.ts (3)
 

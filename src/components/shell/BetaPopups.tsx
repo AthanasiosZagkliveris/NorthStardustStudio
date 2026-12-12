@@ -12,7 +12,7 @@ import TextField from "../controls/TextField.tsx";
 import TickField from "../controls/TickField.tsx";
 import FieldRow from "../interview/fields/FieldRow.tsx";
 import InfoNote, { InfoText } from "../interview/fields/InfoNote.tsx";
-import { BusinessTicks, OptionalNote } from "../interview/cards/BusinessCardFields.tsx";
+import { BusinessTicks } from "../interview/cards/BusinessCardFields.tsx";
 import { SingleColumn } from "../interview/editors/foundation/shared.tsx";
 import FittingRadioChoice from "../interview/editors/foundation/FittingRadioChoice.tsx";
 import { FirstVisitTitle } from "./FirstVisitCard.tsx";
@@ -39,8 +39,8 @@ import FieldBand from "../interview/tiles/FieldBand.tsx";
 /*
     THE BETA QUESTIONNAIRE'S POP-UPS (Research 8, section 2; version 2). Each part is one long card under the app's header, which it never covers: the beginning
     ("Before you start", Interface 12, section 3), each System as it is completed ("Identity is complete"), and the end ("About your time with TILES"), then
-    "Foundation is complete!" between the last System and the end. Each question stands in its own band with the app's own controls and its "i"; the Notes (not at the beginning) end
-    every pop-up, and Save stands at the end of the card, working once every required answer is given. Closed without Save (Escape, or a press on the shade),
+    "Foundation is complete!" between the last System and the end. Each question stands in its own band with the app's own controls and its "i" (no Notes: they are
+    the founder's own tool), and Save stands at the end of the card, working once every required answer is given. Closed without Save (Escape, or a press on the shade),
     a part waits under "Questions waiting".
 */
 
@@ -257,14 +257,6 @@ function BetaPopup({ part, onClose }: { part: BetaPart; onClose: () => void }) {
             </FieldBand>
         );
         at += 1;
-    }
-    // (No Notes at the beginning, Research 8, section 1.)
-    if (part !== "beginning") {
-        bands.push(
-            <FieldBand key="notes" tint={at % 2 === 1}>
-                <OptionalNote label="Notes" value={record.notes[part] ?? ""} onChange={text => BetaQuestionnaireService.notes(part, text)} />
-            </FieldBand>
-        );
     }
 
     return (

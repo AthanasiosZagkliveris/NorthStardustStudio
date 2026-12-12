@@ -18,7 +18,7 @@ function openPart(part: "beginning" | "identity") {
     act(() => BetaQuestionnaireService.open(part));
 }
 
-// Research 8, section 1: a notes box ends every pop-up except "Before you start" (owner, 2026-12-12).
+// Research 8, section 1: no pop-up has the app's Notes, the founder's own tool (owner, 2026-12-12).
 describe("the Beta pop-ups' Notes", () => {
 
     it("are not in Before you start", () => {
@@ -27,10 +27,10 @@ describe("the Beta pop-ups' Notes", () => {
         expect(screen.queryByText("Notes")).toBeNull();
     });
 
-    it("end a System's pop-up", () => {
+    it("are not in a System's pop-up", () => {
         openPart("identity");
         expect(screen.getByRole("dialog", { name: "Identity is complete" })).toBeTruthy();
-        expect(screen.getByText("Notes")).toBeTruthy();
+        expect(screen.queryByText("Notes")).toBeNull();
     });
 
 });
