@@ -142,9 +142,9 @@ body {
        --font-h2     chapter title                                18 / 22 / 26 / 28
        --font-h3     dialog and floating card title               18 / 20 / 22 / 24
        --font-item   card and list title, section band, tile title  16 / 16 / 18 / 18
-       --font-body   body: question, label, answer, option, typed text; button words; lists inside tiles
+       --font-body   body: question, label, answer, option, typed text; button words
                                                                   14 / 16 / 16 / 18
-       --font-small  captions (dates, counts, status, the "i") and add-button words; the step a tile title drops to where it does not fit (AI 9 s8)
+       --font-small  captions (dates, counts, status, the "i"), add-button words, lists inside tiles; the step a tile title drops to where it does not fit (AI 9 s8)
                                                                   12 / 12 / 14 / 14
      The laptop's are the defaults (a screen that names no pointer is read as a laptop). */
   --font-h1: 1.875rem;
