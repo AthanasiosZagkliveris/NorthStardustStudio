@@ -700,7 +700,7 @@ export default function FinancialFoundationEditor({
         // The schedule as the Payment Plan's type, on its label's row as the Payment Plan's: the Instalments' number over the percents, the dropdown over the months.
         return (
             <>
-                    <CardBody parts={[{ field: "Funding Schedule", info: explain(FUNDING_SCHEDULES), by: "business", control: <>
+                    <CardBody parts={[{ field: "Funding Schedule", info: explain(FUNDING_SCHEDULES), by: "business", inline: true, control: <>
                         <div className="business-capability-plan-type">
                             {schedule.kind === "instalments" && <PlanCount what={what} value={schedule.count} disabled={disabled} onCount={setCount} />}
                             <OptionPicker
