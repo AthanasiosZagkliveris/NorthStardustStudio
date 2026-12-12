@@ -1204,7 +1204,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers a legal requirement by its name alone, and asks the authority with no placeholder
 - **LegalEntityEditor requirement type and free-text numbers** (2)
   - offers plain Type options beside the reference, the country's usual kinds in the Type's note, and Other for a legal form not listed
-  - asks registration and tax numbers as free text that wraps, not one-line inputs
+  - asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: "keep it in a single line")
 - **LegalEntityEditor VAT note** (2)
   - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source
   - gives no figure where none is verified

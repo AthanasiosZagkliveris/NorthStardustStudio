@@ -5271,3 +5271,23 @@ export function measureTickRowFirstLine() {
     }
     return out;
 }
+
+export function measureCodeCellOneLine() {
+    // (A code -- a registration, tax or VAT number -- keeps one line in its cell: owner, 2026-12-12, "keep it in a single line".)
+    const rule = "a code cell keeps one line";
+    const out = [];
+    for (const box of document.querySelectorAll(".card-name-input.card-name-one-line")) {
+        if (!box.getClientRects().length) continue;
+        const style = getComputedStyle(box);
+        const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5;
+        const pad = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        const edge = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+        const oneLine = Math.max(line + pad + (style.boxSizing === "border-box" ? edge : 0), parseFloat(style.minHeight) || 0);
+        const drawn = style.boxSizing === "border-box" ? box.offsetHeight : box.clientHeight;
+        // (A text input, never a wrapping box: its words slide inside its padding, clear of the link symbol in the box's right 44px.)
+        if (box.tagName !== "INPUT" || drawn > oneLine + 2) {
+            out.push({ rule, detail: (box.getAttribute("aria-label") ?? "code").slice(0, 50) + ": " + box.tagName.toLowerCase() + ", " + Math.round(drawn) + "px, one line " + Math.round(oneLine) + "px" });
+        }
+    }
+    return out;
+}

@@ -202,7 +202,7 @@ describe("LegalEntityEditor requirement type and free-text numbers", () => {
 
     });
 
-    it("asks registration and tax numbers as free text that wraps, not one-line inputs", () => {
+    it("asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: \"keep it in a single line\")", () => {
 
         render(<Harness />);
         const empty = asLegalEntityValue({ organisation: { country: "GB" }, tax: { consumptionTaxStatus: "yes" } });
@@ -213,7 +213,7 @@ describe("LegalEntityEditor requirement type and free-text numbers", () => {
         }
         render(<Numbers />);
         for (const name of ["Registration Number", /^Tax Identification Number/, "VAT Number"]) {
-            expect(screen.getByRole("textbox", { name }).tagName).toBe("TEXTAREA");
+            expect(screen.getByRole("textbox", { name }).tagName).toBe("INPUT");
         }
 
     });

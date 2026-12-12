@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1687,4 +1687,34 @@ export async function fieldOneLayout(_page, ctx) {
 
 export async function tickRowFirstLine(_page, ctx) {
     return partnerCards(ctx, async (page, where) => (await page.evaluate(measureTickRowFirstLine)).map(found => ({ page: where, ...found })));
+}
+
+export const CODE_CELL_ONE_LINE = "a code cell keeps one line";
+
+/** The Legal Entity's numbers (registration, tax, VAT, additional numbers) keep one line: Identity System › Registrations & Expenses › Registrations, opened
+ *  on a fresh page (the walk's own layer step opens a dialog's first tile only where it stacks a new layer; owner, 2026-12-12: "keep it in a single line"). */
+export async function codeCellOneLine(_page, ctx) {
+    const where = "Identity System › Registrations & Expenses › Registrations";
+    const page = await ctx.freshPage();
+    try {
+        await seedExample(page, ctx.base, ctx.example);
+        if (!(await openPage(page, ctx.base, "Identity System", "Identity System"))) {
+            return [{ page: where, rule: CODE_CELL_ONE_LINE, detail: "the page did not open" }];
+        }
+        await page.waitForTimeout(600);
+        for (const name of ["Registrations & Expenses", "Registrations"]) {
+            await page.evaluate(wanted => {
+                const layer = [...document.querySelectorAll(".section-tile-overlay")].pop() ?? document;
+                const tile = [...layer.querySelectorAll(".section-tile")].find(node => node.getClientRects().length && (node.getAttribute("aria-label") ?? "").split(",")[0].trim() === wanted);
+                tile?.scrollIntoView({ block: "center" });
+                tile?.click();
+            }, name);
+            await page.waitForTimeout(1100);
+        }
+        const found = await page.evaluate(measureCodeCellOneLine);
+        const seen = await page.locator(".card-name-one-line").count();
+        return seen ? found.map(finding => ({ page: where, ...finding })) : [{ page: where, rule: CODE_CELL_ONE_LINE, detail: "no number box found" }];
+    } finally {
+        await page.context().close();
+    }
 }

@@ -108,8 +108,9 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                     ))}
                 />
 
-                {/* Free text, not a figure: a long one wraps and grows. */}
+                {/* Free text, not a figure, kept on one line like every number (owner, 2026-12-12: "keep it in a single line"). */}
                 <CardNameInput
+                    oneLine
                     ariaLabel={noun + " " + (index + 1)}
                     placeholder="Number"
                     disabled={disabled}
