@@ -1,10 +1,10 @@
 # 2. Layout rule coverage
 
-Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from AI 9 (`docs/11-ai/09-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of AI 9's tables in sections 1, 3, 4 and 6; the tokens of section 2 are checked by `npm run tokens:check`.
+Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from AI 9 (`docs/11-ai/09-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of AI 9's tables in sections 1, 3, 4, 5 and 6; the tokens of section 2 are checked by `npm run tokens:check`.
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
-**135 rows: 119 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
+**146 rows: 130 have a check that measures the rule; 16 are guarded by the Screens comparison only (a change to them fails a pull request that does not name it, but nothing measures the rule itself); 0 have neither yet.**
 
 ## Checked
 
@@ -106,6 +106,17 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | Tablet | `text-group-tokens` |  |
 | s4 | Laptop | `text-group-tokens` |  |
 | s4 | Monitor | `text-group-tokens` |  |
+| s5 | A side-label row |  | rule table `floated-card-grid`, `cell-over-label`, `label-beside-clear` |
+| s5 | Label, cell and unit on one row |  | probe: "text beside a control on its centre line"; rule table `floated-card-grid` |
+| s5 | A label above its control |  | rule table `label-over-6`, `label-over-text-box`, `option-whole` |
+| s5 | A label on its cell's centre line |  | probe: "text beside a control on its centre line", "an i on its words' centre line" |
+| s5 | A long label |  | rule table `cell-over-label`, `label-beside-clear` |
+| s5 | A measured label column | `own-label-column-one-line` | rule table `own-label-column-one-line`, `range-cells-aligned` |
+| s5 | A tick and its words as the label | `unticked-no-cell` | probe: "a tick and its cell stand on one row"; rule table `responsible-one-row`, `unticked-no-cell` |
+| s5 | Cells start at one left edge |  | rule table `card-cells-one-edge`, `range-cells-aligned` |
+| s5 | Names in a row, centred |  | rule table `name-middle`, `number-on-name-line` |
+| s5 | Rows with their labels above |  | rule table `floated-rows-one-line`, `expense-cells-phone` |
+| s5 | On an upright phone |  | rule table `label-beside-clear`, `phone-words-on-screen`, `card-cells-one-edge` |
 | s6 | Text box (input, textarea) |  | rule table `hover-reacts`, `hover-one` (the text box) |
 | s6 | Text holder (an image's name and description, one box) |  | rule table `hover-reacts` (the text holder) |
 | s6 | Picker |  | rule table `hover-reacts` (the picker) |
