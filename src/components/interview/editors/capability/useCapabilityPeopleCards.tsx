@@ -11,7 +11,7 @@ import { ReactNode } from "react";
 import { legalFormOptions } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerLegal.ts";
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
-import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessDecimalText, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
+import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessDecimalText, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { founderDeliveryHours, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
 import { parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
@@ -872,12 +872,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                             field: (
                                 <CardBody parts={[{ field: "Qty", by: "business", control: <>
                                     <NumberCell
-                                        limits={NUMBER_LIMITS.quantity}
+                                        limits={businessUnitIsMeasured(partner.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.quantity}
                                         aria-label={(partner.name.trim() || "Entry " + number) + " quantity"}
                                         placeholder="1"
                                         disabled={disabled}
                                         value={partner.quantity}
-                                        onChange={(event) => change({ quantity: businessQuantityText(event.target.value, partner.cost.unit) })}
+                                        onChange={(event) => change({ quantity: limitedNumberText(businessQuantityText(event.target.value, partner.cost.unit), partner.quantity, businessUnitIsMeasured(partner.cost.unit) ? NUMBER_LIMITS.measured : NUMBER_LIMITS.quantity) })}
                                     />
                                 </> }]} />
                             )

@@ -20,7 +20,7 @@ export { businessResponsibleId, businessAutoResponsibleId, responsibleIsOff, str
 export { partnerKindOf, partnerNoun, partnerCategoryLabel, givesWorkingHours, LEAD_TIME_GROUPS, PARTNER_CATEGORIES, LEGACY_PARTNER_GROUP, partnerGroupHelp, BUSINESS_PARTNER_GROUPS, groupHelpPoints, FOUNDERS_OWNERS_HELP } from "../capability/partnerGroups.ts";
 export { activityCategoryLabel, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_ACTIVITY_GROUPS, UNASSIGNED_CATEGORY, DERIVED_ACTIVITY_CATEGORY, BUSINESS_DERIVED_ACTIVITY_CATEGORY, activityGroupsOf, BUSINESS_PREOPERATIONAL_TYPES } from "../capability/activityGroups.ts";
 export { offeringGroupsOf, BUSINESS_OFFERING_RESOURCE_GROUPS, normalCostOf, soleUnitOf, unitsOf, GROUP_UNITS, frequencyIdsOf, BUSINESS_COST_FREQUENCIES, GROUP_FREQUENCIES, validCostOption, costOptionOf, costOptionsOf, COST_OPTIONS, INSURANCE_OPTIONS, costWithOption, optionFrequenciesOf, billingOf, BILLING_TYPES } from "../capability/costOptions.ts";
-export { cappedUnits, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
+export { cappedUnits, cappedMeasure, unitsCap, resourcesStartingTooLate, activityLastDay, activityDateIssues, activityPeriod, PAYMENT_DAY, timeToIso, isoToTime, paymentPlanIncomplete, paymentPlanLines, instalmentLines, equalPercents, paymentPlanTotal, asPaymentPlan, isoDateText, businessDecimalText, BUSINESS_PAYMENT_PLANS, emptyPaymentPlan } from "../capability/paymentPlans.ts";
 export { type FounderResponsibility, type BusinessCapabilityValue, type BusinessActivityValue, type BusinessActivityResource, type BusinessResourceSlotValue, type BusinessStatusRow, type BusinessPaymentPlan, type BusinessPaymentLine, type BusinessExtrasValue, type BusinessExtraKey, BUSINESS_EXTRAS, type BusinessCostValue, type BusinessCategoryValue, type BusinessPartnerValue, type BusinessActivityCategoryValue, type BusinessResourceSubsectionValue, type BusinessFounderValue, type BusinessWorkspaceValue, type BusinessCostOption, type BillingType, type SupplierConnections, type BusinessResourceKind } from "../capability/types.ts";
 
 /* ==================================================================
@@ -532,13 +532,18 @@ export function resourceUnitCount(quantity: string, frequency: string, purchase 
 /** The units a Qty may count with decimals; any other unit takes whole numbers. */
 const BUSINESS_DECIMAL_UNITS = ["hour", "metre", "litre", "kWh"] as const;
 
+/** A unit that can be split -- an hour, a metre, a litre, a kWh -- so its counts take 2 decimals (owner, 2026-12-12); every other unit is counted whole. */
+export function businessUnitIsMeasured(unit = ""): boolean {
+    const named = unit.trim().toLowerCase();
+    return BUSINESS_DECIMAL_UNITS.some(entry => entry.toLowerCase() === named);
+}
+
 /**
  * What a Qty box keeps of what was typed: whole digits, or digits and
  * one "." where the unit is an hour, a metre, a litre or kWh.
  */
 export function businessQuantityText(text: string, unit = ""): string {
-    const named = unit.trim().toLowerCase();
-    return BUSINESS_DECIMAL_UNITS.some(entry => entry.toLowerCase() === named)
+    return businessUnitIsMeasured(unit)
         ? businessDecimalText(text)
         : text.replace(/\D/g, "");
 }

@@ -145,7 +145,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
 
-### src/components/controls/ (8 files, 38 tests)
+### src/components/controls/ (8 files, 39 tests)
 
 #### backWord.test.ts (2)
 
@@ -168,14 +168,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a control with words of its own a tip for the key it answers to
   - gives no tip where the words already show the key
 
-#### NumberCell.test.tsx (5)
+#### NumberCell.test.tsx (6)
 
-- **NumberCell** (5)
+- **NumberCell** (6)
   - groups a figure of four digits or more at rest, and leaves smaller figures and words alone
   - shows what was typed while it has the focus, and the grouped figure once typing ends
   - takes the commas out of a figure typed with them
   - takes its width step from its field, shows 2 decimals and rounds what was typed (owner, 2026-12-08)
   - is the square box for a count of months or years
+  - takes a row's count of 4 digits in the XS cell of every percent
 
 #### RatingScale.test.tsx (9)
 
