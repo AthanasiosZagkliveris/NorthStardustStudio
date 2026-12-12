@@ -1224,7 +1224,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (12 files, 61 tests)
+### src/components/interview/fields/ (13 files, 63 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1254,6 +1254,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - opens and closes the nested folds with the cards
   - offers Expand all while a nested fold is closed
   - is hidden for one card, whatever it holds
+
+#### FoldList.test.ts (2)
+
+- **hyphenKept** (2)
+  - joins a hyphen to the letter after it
+  - leaves a hyphen that does not stand between two letters
 
 #### InfoNote.test.tsx (5)
 
