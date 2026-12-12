@@ -417,8 +417,9 @@
 
     list-style: none;
 
-    /* (A list inside a tile is the small step on every tile, page or dialog, 12 / 12 / 14 / 14 (AI 9 s4, "Text sizes by screen group"; owner, 2026-12-12:
-       "These text should not be part of the body text, but the smallest").) */
+    /* (A list inside a dialog's tile is the small step, 12 / 12 / 14 / 14; a master tile's list, a page's or a chapter's, the next step up, the body step,
+       14 / 16 / 16 / 18: the rule just below (AI 9 s4, "Text sizes by screen group"; owner, 2026-12-12: "Keep the text in the listed dialogue tiles as it
+       is", "At the Master Tiles (chapter) use the next larger text type").) */
     font-size: var(--font-small);
     font-weight: 400;
     letter-spacing: 0;
@@ -431,6 +432,14 @@
     text-align: left;
 
     color: var(--text-muted);
+
+}
+
+/* (A MASTER TILE'S LIST IS THE BODY STEP: every tile not inside a dialog, a page's and a chapter's tiles (Founders, Activities, a Segment's Competitors,
+   Offerings, Channels & Journey, Relationship, Sales Forecast; the Capabilities' and the Systems' tiles), 14 / 16 / 16 / 18 (AI 9 s4).) */
+.section-tile-list:not(.section-tile-dialog *) {
+
+    font-size: var(--font-body);
 
 }
 
@@ -1362,7 +1371,7 @@
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    /* (Its list the phone's small step (12px), as every tile list's on every screen.) */
+    /* (A master tile's list the phone's body step (14px), a dialog tile's the small step (12px), as on every screen.) */
 
         .section-tile-title:where(:not(.section-tile[data-title-small] .section-tile-title, .section-tiles-completed[data-squeezed] .section-tile-title)) {
 
