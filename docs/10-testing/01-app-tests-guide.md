@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,432 tests in 226 files.**
+**2,433 tests in 226 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,045 | 102 |
+| [Screens](#screens-every-test) | 1,046 | 102 |
 | [Business rules](#business-rules-every-test) | 909 | 70 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-102 files, 1,045 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+102 files, 1,046 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1753,7 +1753,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 25 tests)
+### src/components/notepad/ (3 files, 26 tests)
 
 #### linkDetail.test.ts (3)
 
@@ -1762,7 +1762,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names a whole card by its section, and a section by its title
   - goes deeper inside a card list: each card's place as it is numbered, from what is saved now
 
-#### Notepad.test.tsx (20)
+#### Notepad.test.tsx (21)
 
 - **the notepad** (4)
   - belongs to the person, not to an Organisation: kept under its own key, newest first
@@ -1792,6 +1792,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - holds the person's own notes, not the card notes (owner, 2026-11-09: the Card Notes are the Workbook page's)
 - **an empty note (owner, 2026-11-09: "empty notes should be removed")** (1)
   - goes when it is left, when the panel closes and when the notes are read; a note with text, a link or a date stays
+- **the Workbook's Card Notes funnel (owner, 2026-12-12: "Add an All tick box")** (1)
+  - is headed by All, ticked at first; a page ticked shows that page alone; All brings every page back
 
 #### notepadPlaces.test.ts (2)
 
@@ -3740,10 +3742,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **the Glossary** (5)
   - lists the app's terms and yours, each kind in its own colour, A to Z
-  - shows either kind, or both, through the funnel
-  - has ONE funnel: the kinds of term first, then the letter ranges
+  - shows either kind, or both, through the funnel, All first (owner, 2026-12-12)
+  - has ONE funnel: All, the kinds of term, then the letter ranges
   - cites an app term in the Harvard style, and the citation opens its full reference
-  - shows the References under the letter ranges ticked in their funnel
+  - shows the References under the letter ranges ticked in their funnel, All first (owner, 2026-12-12)
 - **the References' letter ranges** (4)
   - cut today's 27 references into A–I (15) and K–Z (12)
   - make three ranges of 45 references, about 15 each, from A to Z
