@@ -3664,6 +3664,43 @@ export function measureColumnDividerOneWeight() {
     const out = [];
     const rule = "a column's divider keeps one weight to the card's end";
     const full = "a column's divider is one line from its top to the card's end";
+    // (EVERY COLUMN DIVIDER, NOT ONLY THE MARKED ONES (owner, 2026-12-12, the Value Proposition's needs again: "Why this is still like this?"): this check read
+    // only the dividers that already carried a run, so a divider the paint never marked -- its line stopping at the columns' foot -- was never looked at. Every
+    // right column whose columns end above the card's end, with nothing under them, must carry its line on.)
+    for (const field of [...document.querySelectorAll(".legal-entity-field + .legal-entity-field:not([data-divider-run])")].filter(node => node.getClientRects().length)) {
+        const card = field.closest(".section-tile-dialog, .floating-card-body");
+        if (!card || parseFloat(getComputedStyle(field).borderLeftWidth) < 1) continue;
+        const foot = field.getBoundingClientRect().bottom;
+        const end = card.getBoundingClientRect().bottom - card.clientTop;
+        if (end - foot <= 2) continue;
+        const under = [...card.querySelectorAll("*")].some(node => !node.contains(field) && node.getClientRects().length && node.getBoundingClientRect().height > 0 && node.getBoundingClientRect().top >= foot - 0.5 && node.getBoundingClientRect().bottom <= end + 0.5);
+        if (under) continue;
+        out.push({ rule: full, detail: (field.querySelector(".field-label")?.textContent ?? "").trim().slice(0, 24) + ": its line stops at the columns' foot, " + (end - foot).toFixed(1) + "px over the card's end" });
+    }
+    // (NO STRIP OF THE CARD'S OWN GROUND UNDER THE LINE (owner, 2026-12-12, the same report: the "faint" line from the longer list down is the card's lighter
+    // ground showing in a 1px gap the two columns' colours left between them, under the line): the colours painted under two tinted columns meet, or overlap,
+    // under the divider, so where the line falls between two screen pixels (125%, 150%) nothing lighter shows beside it.)
+    for (const card of document.querySelectorAll(".section-tile-dialog[data-end-ground], .floating-card-body[data-end-ground]")) {
+        if (!card.getClientRects().length) continue;
+        const spans = card.style.backgroundPosition.split(",").map((position, index) => {
+            const x = parseFloat(position);
+            const width = parseFloat(card.style.backgroundSize.split(",")[index] ?? "");
+            return Number.isFinite(x) && Number.isFinite(width) && /linear-gradient\(\s*(rgb|color|#|hsl|oklch)/.test(card.style.backgroundImage.split(/,\s*(?=linear-gradient)/)[index] ?? "") ? [x, x + width] : null;
+        }).filter(Boolean);
+        if (spans.length < 2) continue;
+        const box = card.getBoundingClientRect();
+        for (const field of card.querySelectorAll(".legal-entity-field[data-divider-run]")) {
+            if (field.closest(".section-tile-dialog, .floating-card-body") !== card) continue;
+            const left = field.getBoundingClientRect().left - box.left - card.clientLeft;
+            const right = left + parseFloat(getComputedStyle(field).borderLeftWidth);
+            const before = spans.some(([, to]) => Math.abs(to - left) <= 2);
+            const after = spans.some(([from]) => Math.abs(from - right) <= 2);
+            const covered = spans.some(([from, to]) => from <= left + 0.01 && to >= right - 0.01);
+            if (before && after && !covered) {
+                out.push({ rule: "the columns' colours meet under their divider", detail: (field.querySelector(".field-label")?.textContent ?? "").trim().slice(0, 24) + ": the card's own ground shows under its line (" + left.toFixed(1) + "-" + right.toFixed(1) + "px)" });
+            }
+        }
+    }
     for (const field of [...document.querySelectorAll(".legal-entity-field[data-divider-run]")].filter(node => node.getClientRects().length)) {
         const own = getComputedStyle(field);
         const run = getComputedStyle(field, "::after");

@@ -185,6 +185,11 @@ export function paintCardEnd(card: HTMLElement): void {
     // carried on to the card's end under itself alone, the outer ones out to the card's sides; a clear one leaves the card's own ground.)
     if (!alone) {
         const level = levelBands.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        // (THE COLOURS MEET UNDER THE DIVIDER (owner, 2026-12-12, the Value Proposition's needs: "Why this is still like this?"): each column's colour stopped at
+        // its own band's side, and the divider's 1px between the two bands kept the card's own, lighter ground; where the line fell between two screen pixels,
+        // or did not run on, that strip showed as a pale line. Each column's colour now runs on to the next column's band, under the line. Check
+        // column-ground-under-divider.)
+        const sides = level.map(band => Math.round((band.getBoundingClientRect().left - box.left - card.clientLeft) * 10) / 10);
         layers.length = 0;
         positions.length = 0;
         sizes.length = 0;
@@ -211,7 +216,7 @@ export function paintCardEnd(card: HTMLElement): void {
                 band.style.setProperty("background-color", CLEAR, "important");
             }
             const left = index === 0 ? 0 : Math.round((r.left - box.left - card.clientLeft) * 10) / 10;
-            const right = index === level.length - 1 ? card.clientWidth : Math.round((r.right - box.left - card.clientLeft) * 10) / 10;
+            const right = index === level.length - 1 ? card.clientWidth : Math.max(Math.round((r.right - box.left - card.clientLeft) * 10) / 10, sides[index + 1]);
             layers.push("linear-gradient(" + colour + ", " + colour + ")");
             positions.push(left + "px " + top + "px");
             sizes.push((right - left) + "px calc(100% - " + top + "px)");
@@ -370,6 +375,10 @@ export function useCardEndGround(root: RefObject<HTMLElement | null>, active = t
             // painted -- stretched to its page's height once the page is laid out -- kept the divider's run measured on its first, shorter box, and from there down
             // the gap between the two columns' grounds showed as a pale line. Observing a box again does nothing, so every card is simply observed each run.)
             cards.forEach(card => resize?.observe(card));
+            // (AND EACH COLUMN THAT CARRIES A RUN (owner, 2026-12-12, the Value Proposition's needs: "Why this is still like this?"): a column that changes
+            // height inside a card that keeps its own -- its text set again once the fonts arrive, a list grown or shortened -- left the run measured on its old
+            // foot, and the line stopped short of the card's end. The columns are watched too, and the paint runs again when the fonts are in.)
+            cards.forEach(card => card.querySelectorAll<HTMLElement>("[data-divider-run]").forEach(field => resize?.observe(field)));
             mutation?.takeRecords();
         };
         const later = () => {
@@ -393,12 +402,14 @@ export function useCardEndGround(root: RefObject<HTMLElement | null>, active = t
         now();
         mutation?.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "open", "aria-expanded"] });
         window.addEventListener("resize", later);
+        document.fonts?.addEventListener?.("loadingdone", later);
         return () => {
             cancelAnimationFrame(frame);
             cancelAnimationFrame(fresh);
             resize?.disconnect();
             mutation?.disconnect();
             window.removeEventListener("resize", later);
+            document.fonts?.removeEventListener?.("loadingdone", later);
         };
     }, [root, active]);
 }
