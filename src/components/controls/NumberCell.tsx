@@ -1,4 +1,5 @@
 import { ChangeEvent, FocusEvent, InputHTMLAttributes, forwardRef, useState } from "react";
+import { FILL_OFF } from "./fillOff.ts";
 import { numberInputMode, numberStep, roundedNumberText, shownNumberText, type NumberLimit } from "./numberInput.ts";
 
 /**
@@ -37,6 +38,7 @@ const NumberCell = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInp
         <input
             ref={ref}
             type="text"
+            {...FILL_OFF}
             data-part="cell figure"
             data-size={step}
             data-step-shared={stepShared}

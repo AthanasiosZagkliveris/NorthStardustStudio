@@ -1,5 +1,10 @@
 import { InputHTMLAttributes, ReactElement, Ref, useLayoutEffect, useRef } from "react";
 
+import { FILL_OFF } from "./fillOff.ts";
+
+/** The boxes one does not type into: they take no FILL_OFF. */
+const NOT_TYPED = new Set(["checkbox", "radio", "range", "file", "button", "submit", "reset", "hidden", "color", "image"]);
+
 type InputProps = InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTMLInputElement> };
 
 /**
@@ -32,7 +37,9 @@ export function useQuietInput(props: InputProps): ReactElement {
             given[key] = value;
         }
     }
-    const element = <input {...(given as InputProps)} />;
+    // (A box one types into is not a login field: FILL_OFF, fillOff.ts. A tick, a choice or a rating round takes none.)
+    const typed = !NOT_TYPED.has(String(given.type ?? "text"));
+    const element = typed ? <input {...FILL_OFF} {...(given as InputProps)} /> : <input {...(given as InputProps)} />;
     previous.current = { shown, element };
     return element;
 }

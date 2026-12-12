@@ -12,6 +12,7 @@ import NumberedListInput from "../../components/interview/fields/NumberedListInp
 import OptionPicker from "../../components/interview/fields/OptionPicker";
 import BulletRail from "../../components/interview/rails/BulletRail";
 import type { RailItem } from "../../components/interview/rails/railItems";
+import { FILL_OFF } from "../../components/controls/fillOff.ts";
 
 /**
  * THE INVENTORY OF COMPONENTS: every component asset of the library (src/library/data/library.ts),
@@ -55,7 +56,7 @@ function ColourBox() {
     const [hex, setHex] = useState("#3e847a");
     return (
         <div className="date-cell-field brand-colour-cell">
-            <input className="interview-input brand-hex-input" placeholder="#000000" aria-label="Hex" value={hex} onChange={(event) => setHex(event.target.value)} />
+            <input {...FILL_OFF} className="interview-input brand-hex-input" placeholder="#000000" aria-label="Hex" value={hex} onChange={(event) => setHex(event.target.value)} />
             <ColourPicker ariaLabel="Colour picker" value={hex} onChange={setHex} />
         </div>
     );
@@ -126,11 +127,11 @@ export const parts: Record<string, (text?: string) => ReactNode> = {
     "DRP.001": () => <Box><Picker label="Choice" options={["Annually", "Monthly", "Quarterly"]} /></Box>,
     "DRP.SRC.001.001": () => <Box><Picker label="Currency" options={["USD", "EUR", "GBP"]} /></Box>,
     "TIK.001": () => <Box><label><input type="checkbox" className="brand-tick-box" defaultChecked /> End date</label></Box>,
-    "TXT.001": () => <Box><input className="interview-input" defaultValue="Text box" aria-label="Text box" /></Box>,
-    "TXT.ARE.001.001": () => <Box><textarea className="interview-input" defaultValue="A text area that grows with its words." aria-label="Text area" rows={2} /></Box>,
-    "TXT.WHL.001.003": () => <Box><input className="interview-input" inputMode="numeric" defaultValue="12" aria-label="Whole number" /></Box>,
-    "TXT.DEC.001.004": () => <Box><input className="interview-input" inputMode="decimal" defaultValue="12.5" aria-label="Decimal" /></Box>,
-    "TXT.SQR.001.005": () => <Box><input className="interview-input" inputMode="numeric" defaultValue="40" aria-label="Percent" style={{ width: 44, height: 44, paddingLeft: 4, paddingRight: 4, textAlign: "center" }} /> % <span style={{ marginLeft: 16 }} /> <input className="interview-input" inputMode="numeric" defaultValue="5" aria-label="Years" style={{ width: 44, height: 44, paddingLeft: 4, paddingRight: 4, textAlign: "center" }} /> years <span style={{ marginLeft: 16 }} /> <input className="interview-input" inputMode="numeric" defaultValue="3" aria-label="Months" style={{ width: 44, height: 44, paddingLeft: 4, paddingRight: 4, textAlign: "center" }} /> months</Box>,
+    "TXT.001": () => <Box><input {...FILL_OFF} className="interview-input" defaultValue="Text box" aria-label="Text box" /></Box>,
+    "TXT.ARE.001.001": () => <Box><textarea {...FILL_OFF} className="interview-input" defaultValue="A text area that grows with its words." aria-label="Text area" rows={2} /></Box>,
+    "TXT.WHL.001.003": () => <Box><input {...FILL_OFF} className="interview-input" inputMode="numeric" defaultValue="12" aria-label="Whole number" /></Box>,
+    "TXT.DEC.001.004": () => <Box><input {...FILL_OFF} className="interview-input" inputMode="decimal" defaultValue="12.5" aria-label="Decimal" /></Box>,
+    "TXT.SQR.001.005": () => <Box><input {...FILL_OFF} className="interview-input" inputMode="numeric" defaultValue="40" aria-label="Percent" style={{ width: 44, height: 44, paddingLeft: 4, paddingRight: 4, textAlign: "center" }} /> % <span style={{ marginLeft: 16 }} /> <input {...FILL_OFF} className="interview-input" inputMode="numeric" defaultValue="5" aria-label="Years" style={{ width: 44, height: 44, paddingLeft: 4, paddingRight: 4, textAlign: "center" }} /> years <span style={{ marginLeft: 16 }} /> <input {...FILL_OFF} className="interview-input" inputMode="numeric" defaultValue="3" aria-label="Months" style={{ width: 44, height: 44, paddingLeft: 4, paddingRight: 4, textAlign: "center" }} /> months</Box>,
     "TXT.NAM.001.002": () => <Box><Name /></Box>,
     "LST.001": () => <Box><EditableList /></Box>,
     "DAT.001": () => <Box><Date /></Box>,

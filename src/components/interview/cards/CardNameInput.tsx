@@ -1,4 +1,5 @@
 import TextField from "../../controls/TextField.tsx";
+import { FILL_OFF } from "../../controls/fillOff.ts";
 
 /**
  * A card's name, asked in its head: an Activity, a resource, a
@@ -39,6 +40,7 @@ export default function CardNameInput({ ariaLabel, placeholder, disabled = false
         return (
             <input
                 type="text"
+                {...FILL_OFF}
                 className="interview-input strategy-name-input card-name-input card-name-one-line"
                 data-part="cell text"
                 aria-label={ariaLabel}
