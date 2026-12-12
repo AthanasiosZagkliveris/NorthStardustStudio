@@ -78,6 +78,12 @@
 
     padding: var(--gap-12);
 
+    /* (Its rows on the filter card's one 32px pitch, AI 9 s12, "One 32px pitch": a row 32px, nothing between rows -- the help box's 8px gap and the
+       menu row's own 8px above and below had stood them 51px apart; owner, 2026-12-12: "Check the gap in the list". layout check, "title-menu-pitch".) */
+    gap: 0;
+    --menu-option-height: var(--size-box-button);
+    --menu-option-padding-block: 0;
+
     translate: -50% 0;
 
     border: 1px solid hsl(var(--strategy-theme-hue, 0) var(--theme-line-edge));

@@ -1836,11 +1836,11 @@
                             fail("a tile's list has no '+N more' item: it scrolls", list, { text: list.textContent });
                         }
                         for (const item of items) {
-                            // (A tile's list is secondary text, the body step; the small step where its title took it, never larger than its title: AI 9 s4, "Text sizes
-                            // by screen group", 2026-12-08.)
-                            const wanted = item.closest(".section-tile[data-title-small], .section-tile-slot[data-title-small], .conversation-card[data-titles-small] .section-tiles-quad") ? small : (tokenPx("--font-body") || 16);
+                            // (A tile's list is the small step on every tile: AI 9 s4, "Text sizes by screen group"; owner, 2026-12-12, "These text should not be part
+                            // of the body text, but the smallest".)
+                            const wanted = small;
                             if (!rules.near(parseFloat(getComputedStyle(item).fontSize), wanted, 0.5)) {
-                                fail("a tile's list is the body step (the small step under a small title)", item, { size: getComputedStyle(item).fontSize, wanted });
+                                fail("a tile's list is the small step", item, { size: getComputedStyle(item).fontSize, wanted });
                             }
                             // (An item whose text carries a forced break -- "Cooling & Air" / "Conditioning" -- is two lines, each cut by its own ellipsis; no other item breaks.)
                             const broken = item.querySelectorAll(".section-tile-list-line").length;
@@ -2745,7 +2745,7 @@
             // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; AI 9 s9 "Tile anatomy".)
             expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words), .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
             expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")].filter(title => !title.closest(".section-tile-dialog")), scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
-            expect([...document.querySelectorAll(".section-tile-list > li")].filter(line => !line.closest(".section-tile[data-title-small], .section-tile-slot[data-title-small], .conversation-card[data-titles-small] .section-tiles-quad")), body, "a tile's list is the body step");
+            expect([...document.querySelectorAll(".section-tile-list > li")], scale("--font-small") || 14, "a tile's list is the small step");
             expect([...document.querySelectorAll(".section-tile-empty, .section-tile-add-plus")], h3, "the + of an empty section and of an add box is the h3 size (24)");
             expect([...document.querySelectorAll(".card-box-add-words")], scale("--font-small") || 14, "an add box's words are the small size (14)");
             expect([...document.querySelectorAll(".section-tile-dialog .business-capability-subhead")], body, "a subcategory heading is the body size (18)");

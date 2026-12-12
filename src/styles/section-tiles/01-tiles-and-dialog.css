@@ -51,21 +51,12 @@
 
 }
 
-/* The type of the four tiles: every tile title is the body step (18px), on every kind of tile; from 250px a side their list is the body step (18px), under it 14px. */
 /* ONE ALIGNMENT FOR THE BULLETED LISTS OF A GROUP (TileList, TileParts.tsx; layout rules section 8, "Tile anatomy"): the grid's widest bulleted list sets the
    width of every one of them, still centred under its title, so the bullets of a row stand at one place in every tile. */
 .section-tile-list[data-shared-width],
 .column-tiles-page .section-tile-list[data-shared-width] {
 
     width: var(--tile-list-width, fit-content);
-
-}
-
-/* (A master tile's list is the body step at every size: the type follows the window's tier (the fluid tokens, global.css), not the tile -- owner,
-   2026-11-23 23:21 UTC+2, the responsive layout approved; it was 18px from 250px a side and 14px under.) */
-.section-tiles-quad .section-tile-list {
-
-    font-size: var(--font-body);
 
 }
 
@@ -426,8 +417,9 @@
 
     list-style: none;
 
-    /* (A list inside a tile is secondary text: the body step on every screen, 14 / 16 / 16 / 18 (AI 9 s4, "Text sizes by screen group", 2026-12-08).) */
-    font-size: var(--font-body);
+    /* (A list inside a tile is the small step on every tile, page or dialog, 12 / 12 / 14 / 14 (AI 9 s4, "Text sizes by screen group"; owner, 2026-12-12:
+       "These text should not be part of the body text, but the smallest").) */
+    font-size: var(--font-small);
     font-weight: 400;
     letter-spacing: 0;
     /* ONE ROW OF A TILE'S LIST IS AT LEAST 24PX (WCAG 2.2, 2.5.8 Target Size (Minimum), Level AA: a row that is a link is a target 24px high, clear of the
@@ -992,16 +984,6 @@
 
 }
 
-/* (A TILE'S LIST NEVER LARGER THAN ITS TITLE: where the page's tile titles take the small size (TileTitle, data-titles-small on the card -- a phone, a narrow
-   tile), so do their lists; owner, 2026-11-24 10:12 UTC+2, "Check the text (titles) size on mobiles, and fix them properly".) */
-.conversation-card[data-titles-small] .section-tiles-quad .section-tile-list,
-.section-tile[data-title-small] .section-tile-list,
-.section-tile-slot[data-title-small] .section-tile-list {
-
-    font-size: var(--font-small);
-
-}
-
 /* (AN EMPTY CATEGORY'S SYMBOL IS FAINT (owner, 2026-11-24 10:38 UTC+2: "when a resource is empty, make the icon's colour faint"): drawn in the faint text colour, as
    an empty category's name is; under the pointer it grows as every symbol does.) */
 .section-tile-list[data-symbols] > li.section-tile-list-empty .section-tile-list-fallback {
@@ -1354,7 +1336,7 @@
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-    /* (Its list the phone's body step (14px), as on every screen; a page whose titles took the small step takes it for its lists too: the rule above.) */
+    /* (Its list the phone's small step (12px), as every tile list's on every screen.) */
 
         .section-tile-title:where(:not(.section-tile[data-title-small] .section-tile-title, .section-tiles-completed[data-squeezed] .section-tile-title)) {
 

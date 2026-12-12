@@ -221,6 +221,8 @@ export const FAULTS = [
     // ---- The places outside the System pages. ----
     { rules: ["plan-milestone-rows"], size: "laptop", css: ".business-capability-plan-row.business-capability-plan-stage { margin-right: 0 !important; }" },
     { rules: ["title-menu-card"], size: "laptop", css: ".card-title-block > .card-title-help[role=\"menu\"] { left: 0 !important; right: 0 !important; width: auto !important; translate: none !important; background: var(--bg-help) !important; }" },
+    { rules: ["title-menu-pitch"], size: "laptop", css: ".card-title-block > .card-title-help[role=\"menu\"] { gap: 8px !important; --menu-option-padding-block: 8px !important; --menu-option-height: auto !important; }" },
+    { rules: ["stray-key-no-ring"], size: "laptop", js: "if (!window.proveStrayKey) { window.proveStrayKey = true; addEventListener('keydown', event => { if (event.key === 'Shift' || event.key === 'PrintScreen') event.stopImmediatePropagation(); }, true); }" },
     { rules: ["panels-over-layers"], size: "laptop", css: "body:has(.section-tile-overlay) :is(.notepad-panel, .org-calendar-panel) { z-index: 29 !important; } body::after { content: none !important; }" },
     { rules: ["strategy-nested-cards"], size: "laptop", css: ".strategy-metric-box > .strategy-box-head::before { content: none !important; }" },
     { rules: ["strategy-nested-cards"], size: "laptop", css: ".section-tile-dialog:has(.strategy-theme-dialog) { padding-top: 12px !important; }" },
