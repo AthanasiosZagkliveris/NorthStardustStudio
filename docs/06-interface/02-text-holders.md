@@ -12,11 +12,11 @@ What was covered: every page of the four Foundation systems, every master tile o
 
 | Kind | Style (class) | How many | Type size (px) | Default rows | Rows with the example | Width (px) |
 |---|---|---|---|---|---|---|
-| text area | `interview-input.business-foundation-note` | 82 | 18 | 2 | 2 to 18 | 155 to 614 |
-| text area | `numbered-list-input` | 57 | 18 | 1 | 1 to 4 | 175.5 to 583.5 |
+| text area | `interview-input.business-foundation-note` | 82 | 18 | 2 | 2 to 20 | 155 to 614 |
+| text area | `numbered-list-input` | 57 | 18 | 1 | 1 to 4 | 175 to 583 |
 | text area | `interview-input` | 4 | 18 | 2 | 2 to 14 | 294.5 to 614 |
 | text area | `interview-input.strategy-note` | 3 | 18 | 2 | 2 | 360 to 500 |
-| text field | `interview-input` | 2 | 18 | 1 | 1 | 211 to 336 |
+| text field | `interview-input` | 2 | 18 | 1 | 1 | 206 to 336 |
 | text area | `interview-input.strategy-prose` | 2 | 18 | 2 | 8 to 14 | 614 |
 | text area | `interview-input.business-foundation-proposition-input` | 1 | 18 | 2 | 8 | 614 |
 | text area | `interview-input.notes-field` | 1 | 18 | 1 | 5 | 614 |
@@ -39,7 +39,7 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Brand System / main / tile Imprint | tile dialog | text area | First impression | Lasting impression | `interview-input` | 18, 614 x 152 | 2 | 5 | 264 |
 | Brand System / main / tile Typography &Text HierarchyManr / card 1 | floating card | text area | Notes | Primary usage | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 76 |
 | Brand System / main / tile Typography &Text HierarchyManr / card 2 | floating card | text area | Notes | Secondary usage | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 108 |
-| Business System / Financials / tile Funding / card 1 | floating card | text field | Lender | SBA Microloan provider | `interview-input` | 18, 211 x 44 | 1 | 1 | 56 |
+| Business System / Financials / tile Funding / card 1 | floating card | text field | Lender | SBA Microloan provider | `interview-input` | 18, 206 x 44 | 1 | 1 | 56 |
 | Business System / Financials / tile Funding / card 1 | floating card | text area | Purpose | SBA Microloan purpose | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 137 |
 | Business System / Financials / tile Funding / card 1 | floating card | text area | Conditions | SBA Microloan conditions | `interview-input.business-foundation-note` | 18, 424 x 152 | 2 | 5 | 201 |
 | Business System / Financials / tile Revenue Streams / card 1 | floating card | text area | Assumptions | Revenue Stream 1 assumptions | `interview-input.business-foundation-note` | 18, 424 x 152 | 2 | 5 | 214 |
@@ -47,11 +47,11 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 description: Offerings notes | `interview-input.business-foundation-note` | 18, 424 x 152 | 2 | 5 | 187 |
 | Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 description: Market notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 33 |
 | Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 description: Customer Acquisition notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 79 |
-| Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Offeringsi | Where are they reviewed, and how are they rated? Other 1 | `numbered-list-input` | 18, 175.5 x 43 | 1 | 1 | 13 |
+| Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Offeringsi | Where are they reviewed, and how are they rated? Other 1 | `numbered-list-input` | 18, 175 x 43 | 1 | 1 | 13 |
 | Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 description: Customer Experience notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 23 |
 | Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 strengths and weaknesses notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 159 |
 | Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 opportunities and threats notes | `interview-input.business-foundation-note` | 18, 424 x 179 | 2 | 6 | 203 |
-| Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 insights | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 133 |
+| Business System / Foundation & Engagement / tile Competitors / card 1 | floating card | text area | Notes | Segment 1, Competitor 1 insights | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 133 |
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 description: Offerings notes | `interview-input.business-foundation-note` | 18, 424 x 233 | 2 | 8 | 304 |
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 description: Market notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 67 |
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 description: Customer Acquisition notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 70 |
@@ -60,7 +60,7 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 opportunities and threats notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 149 |
 | Business System / Foundation & Engagement / tile Competitors / card 2 | floating card | text area | Notes | Segment 1, Competitor 2 insights | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 147 |
 | Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Purpose of Personal Assistance for AI Workflow Audit | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 138 |
-| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Discover, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 233 | 2 | 8 | 98 |
+| Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Discover, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 260 | 2 | 9 | 98 |
 | Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Evaluation, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 233 | 2 | 8 | 102 |
 | Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Purchase, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 152 | 2 | 5 | 66 |
 | Business System / Foundation & Engagement / tile Customer'sRelationship / card 1 | floating card | text area | Purposei | Approach for Delivery, AI Workflow Audit, Personal Assistance | `interview-input.business-foundation-note` | 18, 155 x 179 | 2 | 6 | 69 |
@@ -92,92 +92,92 @@ What was covered: every page of the four Foundation systems, every master tile o
 | Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | Notes | Segment 1, Profile 1 Goals & Desires notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 54 |
 | Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | Notes | Segment 1, Profile 1 Challenges & Problems notes | `interview-input.business-foundation-note` | 18, 424 x 152 | 2 | 5 | 178 |
 | Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | Notes | Segment 1, Profile 1 Objections notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 151 |
-| Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 1 1 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 35 |
-| Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 1 2 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 25 |
-| Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 1 3 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 37 |
+| Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 1 1 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 35 |
+| Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 1 2 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 25 |
+| Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 1 3 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 37 |
 | Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | Notes | Emotional needs notes for Segment 1, Profile 1 | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 33 |
 | Business System / Foundation & Engagement / tile Segment Description / card 1 | floating card | text area | Notes | Social needs notes for Segment 1, Profile 1 | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 61 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 description: Specific Personal Information notes | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 89 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 description: Psychographics notes | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 98 |
-| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Specific Personal Informationi | Which communities does this person belong to? Other 1 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 26 |
+| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Specific Personal Informationi | Which communities does this person belong to? Other 1 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 26 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 description: Social & Interest Hubs notes | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 90 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 description: Information & Shopping Habits notes | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 105 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 Goals & Desires notes | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 117 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 Challenges & Problems notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 141 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Segment 1, Profile 2 Objections notes | `interview-input.business-foundation-note` | 18, 424 x 125 | 2 | 4 | 146 |
-| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 2 1 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 24 |
-| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 2 2 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 35 |
-| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 2 3 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 37 |
+| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 2 1 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 24 |
+| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 2 2 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 35 |
+| Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | What kind of job does this person need done?i | Functional needs for Segment 1, Profile 2 3 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 37 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Emotional needs notes for Segment 1, Profile 2 | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 43 |
 | Business System / Foundation & Engagement / tile Segment Description / card 2 | floating card | text area | Notes | Social needs notes for Segment 1, Profile 2 | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 50 |
 | Business System / Foundation & Engagement / tile Value Proposition | tile dialog | text area | Statement | Value Proposition for NYC Service Firms | `interview-input.business-foundation-proposition-input` | 18, 614 x 233 | 2 | 8 | 488 |
-| Business System / Infrastructure / tile Capacity & Delivery (+2 more) | tile dialog | text area | Which skills does the business still need?i | Which skills does the business still need? Other 1 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 29 |
+| Business System / Infrastructure / tile Capacity & Delivery (+2 more) | tile dialog | text area | Which skills does the business still need?i | Which skills does the business still need? Other 1 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 29 |
 | Business System / Infrastructure / tile Capacity & Delivery (+2 more) | tile dialog | text area | Notes | Skills notes | `interview-input.notes-field` | 18, 614 x 152 | 1 | 5 | 289 |
-| Business System / Infrastructure / tile Capacity & Delivery / card 1 | floating card | text area | What can hold up delivery?i | AI Workflow Audit what can hold up delivery, other 1 | `numbered-list-input` | 18, 393.5 x 70 | 1 | 2 | 48 |
-| Business System / Infrastructure / tile Capacity & Delivery / card 1 | floating card | text area | What can hold up delivery?i | AI Workflow Audit what can hold up delivery, other 2 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 29 |
-| Business System / Infrastructure / tile Capacity & Delivery / card 2 | floating card | text area | What can hold up delivery?i | Automation Build what can hold up delivery, other 1 | `numbered-list-input` | 18, 393.5 x 70 | 1 | 2 | 66 |
-| Business System / Infrastructure / tile Capacity & Delivery / card 2 | floating card | text area | What can hold up delivery?i | Automation Build what can hold up delivery, other 2 | `numbered-list-input` | 18, 393.5 x 43 | 1 | 1 | 14 |
-| Business System / Infrastructure / tile Capacity & Delivery / card 2 | floating card | text area | What can hold up delivery?i | Automation Build what can hold up delivery, other 3 | `numbered-list-input` | 18, 393.5 x 70 | 1 | 2 | 43 |
+| Business System / Infrastructure / tile Capacity & Delivery / card 1 | floating card | text area | What can hold up delivery?i | AI Workflow Audit what can hold up delivery, other 1 | `numbered-list-input` | 18, 393 x 70 | 1 | 2 | 48 |
+| Business System / Infrastructure / tile Capacity & Delivery / card 1 | floating card | text area | What can hold up delivery?i | AI Workflow Audit what can hold up delivery, other 2 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 29 |
+| Business System / Infrastructure / tile Capacity & Delivery / card 2 | floating card | text area | What can hold up delivery?i | Automation Build what can hold up delivery, other 1 | `numbered-list-input` | 18, 393 x 70 | 1 | 2 | 66 |
+| Business System / Infrastructure / tile Capacity & Delivery / card 2 | floating card | text area | What can hold up delivery?i | Automation Build what can hold up delivery, other 2 | `numbered-list-input` | 18, 393 x 43 | 1 | 1 | 14 |
+| Business System / Infrastructure / tile Capacity & Delivery / card 2 | floating card | text area | What can hold up delivery?i | Automation Build what can hold up delivery, other 3 | `numbered-list-input` | 18, 393 x 70 | 1 | 2 | 43 |
 | Business System / Infrastructure / tile Completed / card 1 | floating card | text area | Notes | Activity 1 description | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 114 |
 | Business System / Infrastructure / tile Completed / card 2 | floating card | text area | Notes | Activity 2 description | `interview-input.business-foundation-note` | 18, 424 x 98 | 2 | 3 | 101 |
 | Business System / Infrastructure / tile Inventory / card 1 | floating card | text area | Notes | Resource 1 description | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 37 |
 | Business System / Infrastructure / tile Inventory / card 2 | floating card | text area | Notes | Resource 2 description | `interview-input.business-foundation-note` | 18, 424 x 71 | 2 | 2 | 62 |
 | Global Settings | settings page | text field | - | Channel 2 | `interview-input` | 18, 336 x 44 | 1 | 1 | 12 |
 | Global Settings | settings page | text area | - | Channel 2 note | `interview-input.settings-fee-note` | 18, 272 x 44 | 1 | 1 | 14 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Rolesi | Founder 1 roles 1 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 31 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Rolesi | Founder 1 roles 2 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 19 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Relevant Industry Experiencei | Founder 1 relevant industry experience | `interview-input.business-foundation-note` | 18, 614 x 125 | 2 | 4 | 266 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Rolesi | Founder 1 roles 1 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 31 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Rolesi | Founder 1 roles 2 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 19 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Relevant Industry Experiencei | Founder 1 relevant industry experience | `interview-input.business-foundation-note` | 18, 614 x 152 | 2 | 5 | 266 |
 | Identity System / main / tile Founders & Ownership | tile dialog | text area | Management Experiencei | Founder 1 management experience | `interview-input.business-foundation-note` | 18, 614 x 98 | 2 | 3 | 176 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Key Achievementsi | Founder 1 key achievements 1 | `numbered-list-input` | 18, 583.5 x 97 | 1 | 3 | 137 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Key Achievementsi | Founder 1 key achievements 2 | `numbered-list-input` | 18, 583.5 x 70 | 1 | 2 | 100 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 1 | `numbered-list-input` | 18, 250.5 x 43 | 1 | 1 | 25 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 2 | `numbered-list-input` | 18, 250.5 x 70 | 1 | 2 | 48 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 3 | `numbered-list-input` | 18, 250.5 x 70 | 1 | 2 | 35 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 4 | `numbered-list-input` | 18, 250.5 x 43 | 1 | 1 | 26 |
-| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 5 | `numbered-list-input` | 18, 250.5 x 70 | 1 | 2 | 51 |
-| Identity System / main / tile Mission & Vision | tile dialog | text area | Notes | Mission | `interview-input.business-foundation-note` | 18, 294.5 x 503 | 2 | 18 | 530 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Key Achievementsi | Founder 1 key achievements 1 | `numbered-list-input` | 18, 583 x 97 | 1 | 3 | 137 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Key Achievementsi | Founder 1 key achievements 2 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 100 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 1 | `numbered-list-input` | 18, 250 x 43 | 1 | 1 | 25 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 2 | `numbered-list-input` | 18, 250 x 97 | 1 | 3 | 48 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 3 | `numbered-list-input` | 18, 250 x 70 | 1 | 2 | 35 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 4 | `numbered-list-input` | 18, 250 x 70 | 1 | 2 | 26 |
+| Identity System / main / tile Founders & Ownership | tile dialog | text area | Skills, Expertise & Qualificationsi | Founder 1 skills entry 5 | `numbered-list-input` | 18, 250 x 70 | 1 | 2 | 51 |
+| Identity System / main / tile Mission & Vision | tile dialog | text area | Notes | Mission | `interview-input.business-foundation-note` | 18, 294.5 x 557 | 2 | 20 | 530 |
 | Identity System / main / tile Mission & Vision | tile dialog | text area | Notes | Vision | `interview-input.business-foundation-note` | 18, 294.5 x 503 | 2 | 18 | 506 |
 | Identity System / main / tile Organisation | tile dialog | text area | Organisation Name | Address | `interview-input.business-foundation-note.legal-entity-address` | 18, 295 x 98 | 2 | 3 | 43 |
 | Identity System / main / tile Organisation (+1 more) | tile dialog | text area | Notes | Notes | `interview-input.business-foundation-note` | 18, 614 x 233 | 2 | 8 | 499 |
 | Identity System / main / tile Philosophy & Manifesto | tile dialog | text area | - | Philosophy | `interview-input` | 18, 294.5 x 314 | 2 | 11 | 321 |
 | Identity System / main / tile Philosophy & Manifesto | tile dialog | text area | - | Manifesto | `interview-input` | 18, 294.5 x 395 | 2 | 14 | 408 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 1 | `numbered-list-input` | 18, 264 x 43 | 1 | 1 | 23 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 2 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 36 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 3 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 39 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 4 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 35 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 5 | `numbered-list-input` | 18, 264 x 43 | 1 | 1 | 21 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 1 | `numbered-list-input` | 18, 264 x 97 | 1 | 3 | 52 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 2 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 53 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 3 | `numbered-list-input` | 18, 264 x 97 | 1 | 3 | 56 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 4 | `numbered-list-input` | 18, 264 x 124 | 1 | 4 | 80 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 5 | `numbered-list-input` | 18, 264 x 97 | 1 | 3 | 62 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 6 | `numbered-list-input` | 18, 264 x 97 | 1 | 3 | 79 |
-| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 7 | `numbered-list-input` | 18, 264 x 70 | 1 | 2 | 41 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 1 | `numbered-list-input` | 18, 263.5 x 43 | 1 | 1 | 23 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 2 | `numbered-list-input` | 18, 263.5 x 70 | 1 | 2 | 36 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 3 | `numbered-list-input` | 18, 263.5 x 70 | 1 | 2 | 39 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 4 | `numbered-list-input` | 18, 263.5 x 70 | 1 | 2 | 35 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | What matters most in how you work?i 2 max | Values 5 | `numbered-list-input` | 18, 263.5 x 43 | 1 | 1 | 21 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 1 | `numbered-list-input` | 18, 263.5 x 97 | 1 | 3 | 52 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 2 | `numbered-list-input` | 18, 263.5 x 70 | 1 | 2 | 53 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 3 | `numbered-list-input` | 18, 263.5 x 97 | 1 | 3 | 56 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 4 | `numbered-list-input` | 18, 263.5 x 124 | 1 | 4 | 80 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 5 | `numbered-list-input` | 18, 263.5 x 97 | 1 | 3 | 62 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 6 | `numbered-list-input` | 18, 263.5 x 97 | 1 | 3 | 79 |
+| Identity System / main / tile Values & Principles | tile dialog | text area | - | Principles 7 | `numbered-list-input` | 18, 263.5 x 70 | 1 | 2 | 41 |
 | Strategy System / main / tile Current Situation | tile dialog | text area | Summary | Current situation analysis | `interview-input.strategy-prose` | 18, 614 x 395 | 2 | 14 | 720 |
 | Strategy System / main / tile Strategic Compass | tile dialog | text area | Direction | Strategic compass | `interview-input.strategy-prose` | 18, 614 x 233 | 2 | 8 | 523 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Strategic Theme 1 description | `interview-input.business-foundation-note` | 18, 570 x 98 | 2 | 3 | 139 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Goal 1 description | `interview-input.strategy-note` | 18, 500 x 72 | 2 | 2 | 84 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Objective 1 description | `interview-input.strategy-note` | 18, 430 x 72 | 2 | 2 | 76 |
-| Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | - | Objective 1 initiative 1 | `numbered-list-input` | 18, 373.5 x 70 | 1 | 2 | 66 |
-| Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | - | Objective 1 initiative 2 | `numbered-list-input` | 18, 373.5 x 70 | 1 | 2 | 52 |
-| Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | - | Objective 1 initiative 3 | `numbered-list-input` | 18, 373.5 x 43 | 1 | 1 | 30 |
+| Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | - | Objective 1 initiative 1 | `numbered-list-input` | 18, 373 x 70 | 1 | 2 | 66 |
+| Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | - | Objective 1 initiative 2 | `numbered-list-input` | 18, 373 x 70 | 1 | 2 | 52 |
+| Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | - | Objective 1 initiative 3 | `numbered-list-input` | 18, 373 x 43 | 1 | 1 | 30 |
 | Strategy System / main / tile Strategic Period / card 2 | tile dialog | text area | Description | Metric 1 description | `interview-input.strategy-note` | 18, 360 x 72 | 2 | 2 | 46 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 1 | `numbered-list-input` | 18, 583.5 x 70 | 1 | 2 | 70 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 2 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 64 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 3 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 66 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 4 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 46 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 1 | `numbered-list-input` | 18, 583.5 x 70 | 1 | 2 | 66 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 2 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 61 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 3 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 47 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 4 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 42 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 1 | `numbered-list-input` | 18, 583.5 x 70 | 1 | 2 | 77 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 2 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 58 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 3 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 59 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 4 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 50 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 5 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 37 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 6 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 38 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 1 | `numbered-list-input` | 18, 583.5 x 70 | 1 | 2 | 68 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 2 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 66 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 3 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 64 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 4 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 52 |
-| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 5 | `numbered-list-input` | 18, 583.5 x 43 | 1 | 1 | 38 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 1 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 70 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 2 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 64 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 3 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 66 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Strengths | Strengths 4 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 46 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 1 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 66 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 2 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 61 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 3 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 47 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Weaknesses | Weaknesses 4 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 42 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 1 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 77 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 2 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 58 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 3 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 59 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 4 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 50 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 5 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 37 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Opportunities | Opportunities 6 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 38 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 1 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 68 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 2 | `numbered-list-input` | 18, 583 x 70 | 1 | 2 | 66 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 3 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 64 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 4 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 52 |
+| Strategy System / main / tile SWOT Analysis | tile dialog | text area | Threats | Threats 5 | `numbered-list-input` | 18, 583 x 43 | 1 | 1 | 38 |
