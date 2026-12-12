@@ -4941,6 +4941,32 @@ export function measureTitleBandTitleOnly() {
 }
 
 /**
+ * A TITLE BAND HUGS ITS TITLE ROW (owner, 2026-12-12: "Does the Theme/Goal, Objective, Initiatives, Metrics title coloured bands have the same [height] as the
+ * other cards?", then "They should follow the design system"; AI 9 s8, "A title band covers the title, not a name"): a nested Strategy card's band is its title
+ * row's tallest part (the kind's word, the "i", the tiles symbol, the "+" and the x) with 12px over and under it, as every dialog's band is its title's row and
+ * 12px. The row stood 44px round 32px buttons, so these bands were 68px against the dialogs' 52px.
+ */
+export function measureTitleBandHugsRow() {
+    const shown = node => node && node.getClientRects().length > 0 && node.getBoundingClientRect().height > 0 && getComputedStyle(node).visibility !== "hidden";
+    const rule = "a title band is its title row's tallest part and 12px over and under it";
+    const out = [];
+    for (const head of document.querySelectorAll(":is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .strategy-theme-fields) > .strategy-box-head:not([data-top-title])")) {
+        const kind = head.querySelector(":scope > .strategy-head-kind");
+        if (!shown(head) || !shown(kind)) continue;
+        const band = getComputedStyle(head, "::before");
+        if (band.content === "none" || /rgba\(0, 0, 0, 0\)|transparent/.test(band.backgroundColor)) continue;
+        const parts = [...head.querySelectorAll(":scope > .strategy-head-kind .strategy-head-kind-name, :scope > .strategy-head-kind button, :scope > .strategy-box-tiles, :scope > .strategy-box-actions > *, :scope > button")].filter(shown);
+        const tallest = Math.max(...parts.map(part => part.getBoundingClientRect().height));
+        const height = parseFloat(band.height);
+        const want = tallest + 24;
+        if (Math.abs(height - want) > 1) {
+            out.push({ rule, detail: (kind.textContent ?? "").trim().slice(0, 16) + ": band " + Math.round(height) + "px, its row's tallest part " + Math.round(tallest) + "px + 24 = " + Math.round(want) + "px" });
+        }
+    }
+    return out;
+}
+
+/**
  * A THEME'S TITLE IS ITS DIALOG'S TITLE (owner, 2026-12-11: "can you check the gaps and the titles size"; AI 9 s8, "Title sizes"; s13, "A Strategy Theme's
  * head is its dialog's title band"): THEME at the h3 step as every dialog's title, a Goal's, an Objective's and a Metric's kind at the item step.
  */
@@ -5075,6 +5101,26 @@ export function measureFreeTextHeight() {
         if (drawn > want + 3) {
             const label = box.getAttribute("aria-label") ?? box.className.toString().slice(0, 40);
             out.push({ rule, detail: label.slice(0, 50) + ": " + Math.round(drawn) + "px, its words and " + least + " lines " + Math.round(want) + "px" });
+        }
+    }
+    return out;
+}
+
+export function measureHyphenWordsWhole() {
+    // (A folded list's wrapping line never breaks a hyphenated word at its hyphen: owner, 2026-12-12, "Market / Pop-" + "up" in a Relationship's Journey.)
+    const rule = "a folded list's line keeps a hyphenated word whole";
+    const out = [];
+    for (const line of document.querySelectorAll(".business-capability-card-link.fold-list-line-wrap")) {
+        if (!line.getClientRects().length) continue;
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const text = node.data;
+            for (const match of text.matchAll(/\p{L}-\u2060?(?=\p{L})/gu)) {
+                const at = (from, to) => { const range = document.createRange(); range.setStart(node, from); range.setEnd(node, to); return range.getClientRects()[0]; };
+                const before = at(match.index, match.index + 1);
+                const after = at(match.index + match[0].length, match.index + match[0].length + 1);
+                if (before && after && after.top > before.top + before.height / 2) out.push({ rule, detail: "\"" + text.trim().slice(0, 60) + "\" breaks at its hyphen" });
+            }
         }
     }
     return out;
