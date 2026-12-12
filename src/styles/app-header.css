@@ -921,6 +921,7 @@ body:has(.app-brand-mark-end[data-square]) {
         .interview-header h1 > .interview-header-page-title {
 
         font-weight: 700;
+        letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     }
 
