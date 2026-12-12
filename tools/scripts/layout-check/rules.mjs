@@ -88,6 +88,8 @@ export const RULES = [
     { id: "stage-list-aligned", rule: "a journey stage's actions share one left edge, each cost beside its name", doc: "AI 9 s11, \"The Customer Relationship table\"; owner, 2026-12-09, item 27", sizes: ["phone", "phone-narrow"], on: "layer", by: measures.measureStageListAligned },
     { id: "card-cells-one-edge", rule: "a card's cells and plain values start at one left edge", doc: "AI 9 s11, \"A card's cells start at one left edge\"; owner, 2026-12-09, item 30", sizes: ["phone", "phone-narrow", "sideways", "laptop"], on: "layer", by: measures.measureCardCellsOneEdge },
     { id: "range-cells-aligned", rule: "a price's From cell starts where the Type list does, From and To one width", doc: "AI 9 s11, \"A card's cells start at one left edge\"; owner, 2026-12-09, item 6", sizes: ["phone", "phone-narrow", "sideways", "laptop", "window-1920x950"], on: "layer", by: measures.measureRangeCellsAligned },
+    { id: "own-label-column-one-line", rule: "a measured label column holds each label on one line", doc: "AI 9 s5, \"Labels and cells\", \"A measured label column\" (owner, 2026-12-10: \"The labels should fit in a single row\")", sizes: ["sideways", "tablet-upright", "tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureOwnLabelColumnOneLine },
+    { id: "unticked-no-cell", rule: "an unticked field shows no cell", doc: "AI 9 s5, \"Labels and cells\", \"A tick and its words as the label\" (Library 2, the Tick cell: \"unticked, no cell\")", sizes: RHYTHM_SIZES, on: "layer", by: measures.measureUntickedNoCell },
     { id: "tile-plus-clear", rule: "nothing in a tile meets its +", doc: "AI 9 s9, \"Four listed items, beside the +\"; owner, 2026-12-09, items 12 and 22", sizes: ["phone", "sideways", "laptop", "window-1920x950"], on: "page", by: measures.measureTilePlusClear },
     { id: "tile-plus-clear-layer", rule: "nothing in a tile meets its +", doc: "AI 9 s9, \"Four listed items, beside the +\"; owner, 2026-12-09, items 12 and 22", sizes: ["phone", "sideways", "laptop", "window-1920x950"], on: "layer", by: measures.measureTilePlusClear },
     { id: "tile-list-clear", rule: "a tile's list stands under its title", doc: "AI 9 s6, the tile (title, then what it includes); nightly 2026-12-05: lists over titles at 1366x768", sizes: [...RHYTHM_SIZES, "window-1366x768"], on: "layer", by: measures.measureTileListClear },
@@ -168,6 +170,7 @@ export const RULES = [
     { id: "no-doubled-lines", rule: "no two lines run side by side", doc: "AI 9 s8, \"Divider lines\" (owner, 2026-12-11: \"check for overlapping lines that aren't detected\")", sizes: ["phone", "sideways", "laptop", "window-2040x1110"], on: "layer", by: measures.measureLineWeights },
     { id: "dialog-tile-titles-item-size", rule: "a dialog's tile titles are the item step", doc: "AI 9 s8, \"Tile anatomy\" (owner, 2026-12-11: \"All the tiles' titles (in dialogue cards) should have this size\")", sizes: ["phone", "sideways", "tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureDialogTileItemSize },
     { id: "approach-words-whole", rule: "a Relationship's Approach box holds its longest word whole", doc: "AI 9 s4, \"A Relationship's stages\" (owner, 2026-12-11: \"Remove the word Stages from these cards, and adjust the headings/titles and the column spacing (Customer's Relationship)\")", sizes: ["phone", "sideways", "tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureApproachWordsWhole },
+    { id: "hyphen-words-whole", rule: "a folded list's line keeps a hyphenated word whole", doc: "AI 9 s6, \"A folded list on a card is one component\" (owner, 2026-12-12: \"There is space to place the Pop-Up word in the row below\")", sizes: ["phone", "sideways", "tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureHyphenWordsWhole },
     { id: "view-choice-title-one-row", rule: "a view's choice on a title band is the small step, the title on one row", doc: "AI 9 s8, \"The dialog header\" (owner, 2026-12-11: \"Fix their sizes so the card titles to fit in a single row\")", sizes: ["phone", "sideways", "tablet", "laptop", "window-2040x1110"], on: "layer", by: measures.measureViewChoiceTitleOneRow },
     { id: "title-band-title-only", rule: "a title band covers the title row, the name cell 12px under it", doc: "AI 9 s8, \"A title band covers the title, not a name\" (owner, 2026-12-11: \"we should set a common rule for the cards that have titles and names, how their colour bands would be. Cover them both or only the title?\")", sizes: ["phone", "sideways", "laptop", "window-2040x1110"], on: "place", by: acts.strategyTitleBand },
     { id: "title-band-hugs-row", rule: "a title band is its title row's tallest part and 12px over and under it", doc: "AI 9 s8, \"A title band covers the title, not a name\" (owner, 2026-12-12: \"They should follow the design system\", the Strategy cards' bands 68px against the dialogs' 52px)", sizes: ["sideways", "tablet", "laptop", "window-2040x1110"], on: "place", by: acts.strategyTitleBandHugsRow },
@@ -434,6 +437,18 @@ export function sizesUsed() {
  * run.mjs at the desktop widths), the Screens comparison of every pull request (screens.mjs), or a test.
  */
 export const COVERED = {
+    // (AI 9 s5, "Labels and cells": each row's checks.)
+    "A side-label row": "rule table `floated-card-grid`, `cell-over-label`, `label-beside-clear`",
+    "Label, cell and unit on one row": "probe: \"text beside a control on its centre line\"; rule table `floated-card-grid`",
+    "A label above its control": "rule table `label-over-6`, `label-over-text-box`, `option-whole`",
+    "A label on its cell's centre line": "probe: \"text beside a control on its centre line\", \"an i on its words' centre line\"",
+    "A long label": "rule table `cell-over-label`, `label-beside-clear`",
+    "A measured label column": "rule table `own-label-column-one-line`, `range-cells-aligned`",
+    "A tick and its words as the label": "probe: \"a tick and its cell stand on one row\"; rule table `responsible-one-row`, `unticked-no-cell`",
+    "Cells start at one left edge": "rule table `card-cells-one-edge`, `range-cells-aligned`",
+    "Names in a row, centred": "rule table `name-middle`, `number-on-name-line`",
+    "Rows with their labels above": "rule table `floated-rows-one-line`, `expense-cells-phone`",
+    "On an upright phone": "rule table `label-beside-clear`, `phone-words-on-screen`, `card-cells-one-edge`",
     "Proximity": "probe: \"label gap (6) and row gap (12, or 24 across a dividing rule) in every card\" (AI 9 s18, Rules checked)",
     "Right-sized controls": "probe: \"control width is a size step\"",
     "Readability": "probe: \"a tile's list text holds 4.5:1 on the tile\", \"a box name over a floating card holds 4.5:1\"",
