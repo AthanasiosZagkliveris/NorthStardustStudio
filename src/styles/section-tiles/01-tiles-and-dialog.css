@@ -939,6 +939,32 @@
 
 /* (With its title: the words at the top, as on every tile, in the small size and wrapping whole words; the symbol centred in the room under them.) */
 /* (Every title takes two lines' room, its words at its foot, growing upward as every tile's title does: the symbols stand at one height across the dialog.) */
+/* (THE CARD DRAWS ITS COLUMNS' LINE (owner, 2026-12-12, the Value Proposition's needs, after PR 419: "Why does not behave my app?"): a column's ::after
+   reaching out of the column was not painted past the column's foot in the installed app (Chrome, 150%). Where one divider runs on, the card draws it: its
+   own ::before, from the column's top (--column-line-top, set by cardEndGround.ts) to the card's foot, at the column's edge, in the border's own width and
+   colour, over the columns' bands (only on a card that is positioned). The column's run is not drawn there. Check column-divider-full-length.) */
+:is(.section-tile-dialog, .floating-card-body)[data-column-line]::before {
+
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+    top: var(--column-line-top);
+    bottom: 0;
+    left: var(--column-line-left);
+
+    border-left: var(--column-line-width, 1px) solid var(--column-line-colour);
+
+    pointer-events: none;
+
+}
+
+:is(.section-tile-dialog, .floating-card-body)[data-column-line] .legal-entity-field[data-divider-run]::after {
+
+    content: none;
+
+}
+
 .section-tile-dialog[data-symbol-layout="named"] .section-tile-title > .section-tile-title-named {
 
     display: flex;
