@@ -5355,3 +5355,50 @@ export function measureCodeCellOneLine() {
     }
     return out;
 }
+
+/** AN EMPTY TILE'S "+" IS QUIET (owner, 2026-12-12: "The + button at the unused tiles looks still strong"; AI 9 s9, "A tile not used yet"; Interface 13 s3, "An
+ *  empty tile's +"): in the topmost layer (or the page), every "+" of a tile with no card in it, at rest, draws its stroke and its cross in the rule grey
+ *  (--line-rule), holds 3:1 on its tile's ground (WCAG 1.4.11) and stands softer on it than a full tile's "+" on its own. */
+export function measureEmptyTilePlus() {
+    const RULE = "an empty tile's \"+\" is quiet: the rule grey, 3:1, softer than a full tile's";
+    const parse = value => {
+        const m = /rgba?\(([^)]+)\)/.exec(value);
+        if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+        const c = /color\(srgb ([^)]+)\)/.exec(value);
+        if (c) { const p = c[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1]; }
+        return null;
+    };
+    const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
+    const root = layer ?? document.querySelector("main") ?? document.body;
+    const probe = document.createElement("span");
+    probe.style.color = "var(--line-rule)";
+    document.documentElement.append(probe);
+    const grey = getComputedStyle(probe).color;
+    probe.remove();
+    const pluses = [...root.querySelectorAll(".section-tile-slot > .plus-box")].filter(plus => shown(plus) && !plus.matches(":hover, :focus-visible"));
+    const strength = plus => {
+        const ground = parse(getComputedStyle(plus.parentElement.querySelector(":scope > .section-tile")).backgroundColor);
+        const ink = parse(getComputedStyle(plus).borderTopColor);
+        return ground && ink ? ratio(ink, ground) : null;
+    };
+    const full = pluses.filter(plus => !plus.parentElement.classList.contains("section-tile-slot-empty")).map(strength).filter(Boolean);
+    const found = [];
+    for (const plus of pluses.filter(node => node.parentElement.classList.contains("section-tile-slot-empty"))) {
+        const name = (plus.getAttribute("aria-label") ?? "a \"+\"").slice(0, 60);
+        const style = getComputedStyle(plus);
+        if (style.borderTopColor !== grey || getComputedStyle(plus, "::before").backgroundColor !== grey) {
+            found.push({ rule: RULE, detail: name + ": " + style.borderTopColor + ", not the rule grey " + grey });
+        }
+        const r = strength(plus);
+        if (r !== null && r + 0.005 < 3) {
+            found.push({ rule: RULE, detail: name + ": " + r.toFixed(2) + ":1 on its tile, needs 3" });
+        }
+        if (r !== null && full.length && r >= Math.min(...full)) {
+            found.push({ rule: RULE, detail: name + ": " + r.toFixed(2) + ":1, as strong as a full tile's (" + Math.min(...full).toFixed(2) + ")" });
+        }
+    }
+    return found;
+}
