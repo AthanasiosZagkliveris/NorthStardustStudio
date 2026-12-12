@@ -1,7 +1,7 @@
 /*
     WHICH LAYOUT RULE HAS A CHECK (Research 20, section 4, step 2: "Every AI 9 row has a check id, or a note why a picture covers it").
 
-    Reads every row of the tables of AI 9 (docs/11-ai/09-layout-rules.md) sections 1, 3, 4 and 6 -- the Tokens of section 2 are checked by `npm run tokens:check`,
+    Reads every row of the tables of AI 9 (docs/11-ai/09-layout-rules.md) sections 1, 3, 4, 5 and 6 -- the Tokens of section 2 are checked by `npm run tokens:check`,
     the open questions of section 20 are not rules yet -- and names, for each, the rows of the rule table (rules.mjs) whose `doc` quotes it, and what
     rules.mjs's COVERED says of it (the probe's rulebook, the Screens comparison, a test). A row with neither is listed under "No check yet".
 
@@ -30,7 +30,7 @@ export function ai9Rows(text = readFileSync(new URL("docs/11-ai/09-layout-rules.
             return;
         }
         const name = line.split("|")[1].trim();
-        if (["1", "3", "4", "6"].includes(section) && name) {
+        if (["1", "3", "4", "5", "6"].includes(section) && name) {
             rows.push([section, name]);
         }
     });
@@ -58,7 +58,7 @@ export function write() {
     const lines = [
         "# 2. Layout rule coverage",
         "",
-        "Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from AI 9 (`docs/11-ai/09-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of AI 9's tables in sections 1, 3, 4 and 6; the tokens of section 2 are checked by `npm run tokens:check`.",
+        "Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from AI 9 (`docs/11-ai/09-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of AI 9's tables in sections 1, 3, 4, 5 and 6; the tokens of section 2 are checked by `npm run tokens:check`.",
         "",
         "Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. \"Elsewhere\" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.",
         "",

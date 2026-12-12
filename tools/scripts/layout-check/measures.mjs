@@ -5096,3 +5096,54 @@ export function measureApproachWordsWhole() {
     }
     return out;
 }
+
+/**
+ * LABELS ON ONE ROW (AI 9 s5, "Labels and cells", the row "A measured label column"; owner, 2026-12-10: "The labels should fit in a single row", "on funding
+ * cards I want all the labels to fit in a single row"): a card whose label column is measured to its widest label (OneLabelColumn sets `--card-own-label-col`
+ * on it: a Revenue Stream, a funding source, a Competitor), and a Delivery or Sales Forecast card (a column of 13 body ems, delivery.css), holds each side
+ * label on one line. A label set above its list (`data-label-over`) is not a side label.
+ */
+export function measureOwnLabelColumnOneLine() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.closest("[hidden]");
+    for (const card of document.querySelectorAll(".business-foundation-card, .delivery-card")) {
+        if (!shown(card) || !(card.style.getPropertyValue("--card-own-label-col") || card.matches(".delivery-card, :has(.business-demand-side)"))) continue;
+        for (const label of card.querySelectorAll("[data-part=label]")) {
+            const field = label.closest(".business-foundation-field, .business-field-inline, .business-field-side");
+            if (!shown(label) || !field || field.hasAttribute("data-label-over") || field.querySelector("textarea")) continue;
+            const words = label.getBoundingClientRect();
+            const cell = [...field.querySelectorAll(".date-cell, .option-picker, input:not([type=checkbox]), .business-capability-static-value")].find(node => {
+                if (!shown(node)) return false;
+                const box = node.getBoundingClientRect();
+                return box.left >= words.right - 1 && box.top < words.bottom - 1 && box.bottom > words.top + 1;
+            });
+            if (!cell) continue;
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const tops = new Set([...range.getClientRects()].filter(box => box.width > 0.5).map(box => Math.round(box.top + box.height / 2)));
+            const lines = [...tops].sort((a, b) => a - b).filter((top, at, all) => at === 0 || top - all[at - 1] > 4).length;
+            if (lines > 1) out.push({ rule: "a measured label column holds each label on one line", detail: "\"" + (label.textContent ?? "").trim().slice(0, 32) + "\" on " + lines + " lines" });
+        }
+    }
+    return out;
+}
+
+/**
+ * AN UNTICKED FIELD SHOWS NO CELL (AI 9 s5, "Labels and cells", the row "A tick and its words as the label"; Library 2, the Tick cell: "unticked, no cell";
+ * s11, "End date is optional": "the date field shows once ticked"): an optional field (`OptionalField`) or a tick cell (`TickCell`) whose tick is off draws
+ * its tick and words only.
+ */
+export function measureUntickedNoCell() {
+    const out = [];
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.closest("[hidden]");
+    const off = box => box && !box.checked;
+    for (const field of document.querySelectorAll(".optional-field")) {
+        if (!shown(field) || !off(field.querySelector(":scope > .optional-field-head input[type=checkbox]"))) continue;
+        if (shown(field.querySelector(":scope > .optional-field-body"))) out.push({ rule: "an unticked field shows no cell", detail: "\"" + (field.querySelector(":scope > .optional-field-head")?.textContent ?? "").trim().slice(0, 32) + "\"" });
+    }
+    for (const field of document.querySelectorAll(".tick-cell")) {
+        if (!shown(field) || !off(field.querySelector(":scope > .tick-cell-label input[type=checkbox]"))) continue;
+        if ([...field.children].some(child => !child.matches(".tick-cell-label") && shown(child))) out.push({ rule: "an unticked field shows no cell", detail: "\"" + (field.textContent ?? "").trim().slice(0, 32) + "\"" });
+    }
+    return out;
+}
