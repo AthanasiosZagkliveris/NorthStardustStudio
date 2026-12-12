@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1719,4 +1719,42 @@ export async function codeCellOneLine(_page, ctx) {
     } finally {
         await page.context().close();
     }
+}
+
+/**
+ * EVERY FUNDING SOURCE'S SCHEDULE AS THE PAYMENT PLAN, WHATEVER ITS KIND (owner, 2026-12-12: "On funding why the one time has different lay out?"; AI 9 s11,
+ * "The payment plan"): the walk opens a dialog's first card only -- the example's first Funding Source is Milestones -- so a One-time schedule, whose
+ * Expected beside it took the general "labels above among labels above" rule and put the dropdown under its label, was never measured. In the Funding
+ * dialog this opens each Funding Source's floated card in turn and measures its schedule (measurePlanSameAsPaymentPlan), naming the card.
+ */
+export const FUNDING_EVERY_KIND = "every Funding Source's schedule, of any kind, is drawn as the Payment Plan";
+export async function fundingSchedules(page) {
+    const sources = () => page.evaluate(() => {
+        const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
+        return layer ? [...layer.querySelectorAll(".section-tile")].filter(t => t.getClientRects().length && /^Funding Source \d/.test(t.getAttribute("aria-label") ?? "")).length : 0;
+    });
+    const out = [];
+    const count = await sources();
+    for (let at = 0; at < count; at++) {
+        const name = await page.evaluate(index => {
+            // (Every Funding Source tile of the page's dialogs: an open floated card is itself a layer, and the dialog's tiles beside it stay pressable.)
+            const node = [...document.querySelectorAll(".section-tile-overlay .section-tile")].filter(t => t.getClientRects().length && /^Funding Source \d/.test(t.getAttribute("aria-label") ?? ""))[index];
+            node?.scrollIntoView({ block: "center" });
+            node?.click();
+            return (node?.getAttribute("aria-label") ?? "").split(",")[0];
+        }, at);
+        await page.waitForTimeout(1000);
+        const found = await page.evaluate(() => {
+            const type = document.querySelector(".floating-card-body .business-capability-plan-type");
+            type?.scrollIntoView({ block: "center" });
+            return type ? null : [];
+        });
+        if (!found) {
+            await page.waitForTimeout(200);
+            for (const finding of await page.evaluate(measurePlanSameAsPaymentPlan)) {
+                out.push({ rule: FUNDING_EVERY_KIND, detail: name + ": " + finding.detail });
+            }
+        }
+    }
+    return out.slice(0, 3);
 }
