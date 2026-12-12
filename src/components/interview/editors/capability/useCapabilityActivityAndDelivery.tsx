@@ -244,7 +244,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                     {/* A performer that stands for several people (a team): how many. */}
                                     {onPeople && id !== "" && (unitsCapOf(holds[id] ?? "") ?? 1) > 1 && (
                                         <NumberCell
-                                            limits={NUMBER_LIMITS.perItem}
+                                            limits={NUMBER_LIMITS.rowCount}
                                             className="business-capability-people"
                                             aria-label={what + " team " + (position + 1) + " people"}
                                             placeholder="1"
@@ -252,7 +252,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                             disabled={disabled}
                                             value={people[id] ?? ""}
                                             onChange={(event) => {
-                                                const count = cappedUnits(event.target.value, holds[id] ?? "");
+                                                const count = cappedUnits(limitedNumberText(event.target.value, people[id] ?? "", NUMBER_LIMITS.rowCount), holds[id] ?? "");
                                                 onPeople(count === "" ? Object.fromEntries(Object.entries(people).filter(([key]) => key !== id)) : { ...people, [id]: count });
                                             }}
                                         />
@@ -410,14 +410,14 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                         {anyUnits && !hasUnits && <span className="business-capability-row-spacer business-capability-row-spacer-units" aria-hidden="true" />}
                                         {slot && hasUnits && (
                                             <NumberCell
-                                                limits={NUMBER_LIMITS.perItem}
+                                                limits={NUMBER_LIMITS.rowCount}
                                                 className="business-capability-people"
                                                 aria-label={what + " units of " + nameOf(slot)}
                                                 placeholder="1"
                                                 title={slot.cost.unit || "unit"}
                                                 disabled={disabled}
                                                 value={entry.units}
-                                                onChange={(event) => setRows(rows.map((row, at) => at === position ? { ...row, units: cappedUnits(event.target.value, slot.quantity) } : row))}
+                                                onChange={(event) => setRows(rows.map((row, at) => at === position ? { ...row, units: cappedUnits(limitedNumberText(event.target.value, row.units, NUMBER_LIMITS.rowCount), slot.quantity) } : row))}
                                             />
                                         )}
                                         {slot

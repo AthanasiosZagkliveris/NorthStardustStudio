@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import NumberCell, { groupedFigure } from "./NumberCell.tsx";
-import { NUMBER_LIMITS } from "./numberInput.ts";
+import { NUMBER_LIMITS, limitedNumberText, numberStep } from "./numberInput.ts";
 
 function Box({ start }: { start: string }) {
     const [value, setValue] = useState(start);
@@ -62,5 +62,12 @@ describe("NumberCell", () => {
         const box = screen.getByLabelText("Months");
         expect(box.getAttribute("data-size")).toBe("square");
         expect(box.getAttribute("inputmode")).toBe("numeric");
+    });
+    it("takes a row's count of 4 digits in the XS cell of every percent", () => {
+        // (Owner, 2026-12-12: "On the resources, the units input cell should be a 4 digit (same size as the %)".)
+        render(<NumberCell aria-label="Units" limits={NUMBER_LIMITS.rowCount} value="8" onChange={() => undefined} />);
+        expect(screen.getByLabelText("Units").getAttribute("data-size")).toBe(numberStep(NUMBER_LIMITS.percent));
+        expect(limitedNumberText("9999", "999", NUMBER_LIMITS.rowCount)).toBe("9999");
+        expect(limitedNumberText("10000", "1000", NUMBER_LIMITS.rowCount)).toBe("1000");
     });
 });

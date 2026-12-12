@@ -75,6 +75,9 @@ export const NUMBER_LIMITS = {
     bidsPerYear: { max: 10_000, decimals: 0 },
     /** Times each, units per contract. */
     perItem: { max: 10_000, decimals: 0 },
+    /** The units of a resource an activity takes, and the people of a Team row that stands for several: a whole count of 4 digits (up to 9,999), the XS cell
+     *  of every percent (owner, 2026-12-12: "On the resources, the units input cell should be a 4 digit (same size as the %)"; Library 2, VAR019, XS 80px). */
+    rowCount: { max: 9_999, decimals: 0 },
     /** How many at once -- customers in one session, units in a batch: whole counts in the XS cell, as the card's other number cells (owner, 2026-12-10:
      *  "All the cells same size, change the last one"). */
     atOnce: { max: 10_000, decimals: 0 },
