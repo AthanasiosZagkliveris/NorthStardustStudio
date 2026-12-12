@@ -25,7 +25,7 @@ The rules:
 - **Short, clear and one thing per question;** every option gives useful information (no "Not sure", no "Somewhere else").
 - **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened come from the plan and are shown on the last screen, where they can be corrected.
 - **Three pop-ups, each sent as it is answered:** the beginning, the end of each System, and the end, once all four Systems are complete; so answers arrive part by part, also from founders who stop halfway.
-- **A notes box ends every pop-up,** optional, the app's own Notes field: anything else the founder wants to say. No other open question.
+- **A notes box ends every pop-up except the beginning,** optional, the app's own Notes field: anything else the founder wants to say. No other open question. The beginning has no notes box (owner, 2026-12-12: "No need Notes at the Before you start").
 
 **Two numbers.** "#" counts every question in the order asked; a follow-up shown only after one answer takes its parent's number and a point (B2.1) (1 to 27). "No." counts within its part: **B** the beginning, **ID** Identity, **BR** Brand, **BU** Business, **ST** Strategy, **E** the end.
 
@@ -100,7 +100,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 | 26 | E8 | Was TILES more useful than what you used before? (shown when an app, a template or an adviser was chosen in B2) | Rating | 1 Less useful to 5 Far more useful | Where TILES stands against the alternatives founders know |
 | 27 | E9 | What would you pay each month for TILES? (shown unless B1 is "A course or practice") | Slider, one amount a month | From a little under the planned price to the top of the competitors' entry plans, in the Organisation's currency, in whole units: £8 to £30, €9 to €35, and 10 to 40 for USD, CAD, AUD and NZD with the currency's own symbol; any other currency in US dollars. The amount shows as the founder moves it; the handle appears at the first touch, so nothing is chosen in advance | The most a founder would pay each month, after weighing what TILES did for them; read with B2.1 against the apps they know, it sets the monthly price (`12-marketing/04-pricing-strategy.md`) |
 
-**In all:** 6 at the beginning (B2.1 only after a planning app, B5 optional); 12 across the four Systems (ID 4, BR 1, BU 5, ST 2); 9 at the end; and an optional notes box in every pop-up. Every question is a rating except where a rating cannot answer: who the plan is for, past planning, the apps used, where the founder heard of TILES, the features, the monthly price (a slider) and the two ticks of consent and contact.
+**In all:** 6 at the beginning (B2.1 only after a planning app, B5 optional); 12 across the four Systems (ID 4, BR 1, BU 5, ST 2); 9 at the end; and an optional notes box in every pop-up but the beginning. Every question is a rating except where a rating cannot answer: who the plan is for, past planning, the apps used, where the founder heard of TILES, the features, the monthly price (a slider) and the two ticks of consent and contact.
 
 ## 2. How they are shown
 
