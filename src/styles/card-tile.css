@@ -211,8 +211,8 @@ button.card-tile-symbol[aria-pressed="true"] {
    (WCAG 1.4.11; light 3.45, dark 3.71, sepia 3.49), the grey a completed card's marks take too (Interface 13 s3). Drawn by colour, never by opacity. Under the
    pointer or the focus it fills as every "+" does. Walk row "empty-tile-plus".) */
 .section-tile-slot-empty .plus-box:not(:hover):not(:focus-visible) {
-    border-color: var(--line-rule);
-    color: var(--line-rule);
+    /* (The control's own hook, its stroke and cross tone: 04-tile-slot-and-floating-card.css draws with it.) */
+    --plus-fill: var(--line-rule);
 }
 
 .section-tile-slot-empty:not(:hover) > .section-tile:not(:focus-visible) {
