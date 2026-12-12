@@ -189,13 +189,23 @@ jobs:
         id: docs
         run: git diff --stat --exit-code docs/06-interface
 
+      # The whole change, records and documents, printed between markers: it is what goes into main, applied as it is (git apply). A walk on
+      # another machine does not reproduce it: its browser measures some boxes half a pixel or a row apart, so documents walked elsewhere never
+      # matched this job and the issue came back every night (issues 396 and 422, 2026-12-12).
+      - name: The whole change
+        if: failure() && steps.docs.outcome == 'failure'
+        run: |
+          echo "----- BEGIN INTERFACE PATCH -----"
+          git diff docs/06-interface tools/catalogue/measures
+          echo "----- END INTERFACE PATCH -----"
+
       - name: Open an issue with the documents that changed
         if: failure() && steps.docs.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "Tonight's walk of the running app writes these Interface documents differently from main: the app changed without its document (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Run the walk and the document's generator, check the change is meant, and commit both."
+            echo "Tonight's walk of the running app writes these Interface documents differently from main: the app changed without its document (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Take the patch from the run's step \"The whole change\" (between its BEGIN and END lines), check the change is meant, and apply it as it is (git apply): do not walk again on another machine, whose browser measures differently."
             echo
             echo '```'
             git diff --stat docs/06-interface

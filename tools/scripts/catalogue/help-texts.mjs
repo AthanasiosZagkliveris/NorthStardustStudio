@@ -69,9 +69,6 @@ async function collectHelp() {
 }
 async function record(where) {
     try {
-        // The web fonts first: Inter loads with font-display swap, and a box measured in the fallback font reads other widths and rows, so the
-        // nightly walk and a local walk disagreed by half pixels and whole rows (nightly issues 396 and 422, 2026-12-12).
-        await page.evaluate(() => document.fonts.ready);
         const rows = await collectHelp();
         console.log(new Date().toISOString().slice(11, 19) + "  " + where + ": " + rows.length);
         for (const row of rows) {
