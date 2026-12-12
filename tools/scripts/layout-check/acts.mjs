@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureThemeTitleDialogSize } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1398,6 +1398,10 @@ export async function strategyRailGround(page, ctx) {
  *  strategyNest opens them, every head measured. */
 export async function strategyTitleBand(page, ctx) {
     return strategyNest(page, ctx, measureTitleBandTitleOnly);
+}
+
+export async function strategyTitleBandHugsRow(page, ctx) {
+    return strategyNest(page, ctx, measureTitleBandHugsRow);
 }
 
 export async function strategyThemeTitleSize(page, ctx) {
