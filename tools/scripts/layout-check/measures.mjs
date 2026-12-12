@@ -5237,3 +5237,37 @@ export function measureUntickedNoCell() {
     }
     return out;
 }
+
+/**
+ * A FIELD'S LAYOUT IN A FLOATED CARD (AI 9 s4, "Column", "A chosen option shows whole"; owner, 2026-12-12, a supplier's Group: "same fields should have the
+ * same layout"): each side-label row shown, by its label, and whether it stands beside its label or under it. The act compares every card of a kind.
+ */
+export function measureSideRowLayouts() {
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    return [...document.querySelectorAll(".floating-card-host .business-field-side")].filter(shown).map(row => ({
+        label: (row.querySelector(".field-label")?.textContent ?? "").replace(/\s+/g, " ").trim(),
+        under: row.hasAttribute("data-control-under") || getComputedStyle(row).gridTemplateColumns.split(" ").filter(Boolean).length < 2
+    })).filter(row => row.label);
+}
+
+/**
+ * A TICK ROW'S WORDS ON ITS CELL'S CENTRE LINE (AI 9 s5, "The mid-line rule": text beside a control has its first line centred on the control's centre line, a
+ * second line hangs below; a tick box is centred on its words' first line; owner, 2026-12-12, a supplier's "Service charge (£)"): in a floated card, every
+ * ticked row with its cell beside it has the tick's middle on the cell's, within 1px.
+ */
+export function measureTickRowFirstLine() {
+    const out = [];
+    const shown = node => node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+    const middle = node => { const box = node.getBoundingClientRect(); return (box.top + box.bottom) / 2; };
+    for (const row of document.querySelectorAll(".floating-card-host .optional-field-inline")) {
+        const tick = row.querySelector(":scope > .optional-field-head input[type=checkbox]");
+        const cell = [...row.querySelectorAll(":scope > .optional-field-body :is(input:not([type=checkbox], [type=radio]), .option-picker, .date-cell)")].find(shown);
+        if (!shown(row) || !tick || !cell || !shown(tick)) continue;
+        const off = middle(tick) - middle(cell);
+        if (Math.abs(off) > 1) {
+            const label = (row.querySelector(".field-label")?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30);
+            out.push({ rule: "a tick and its words' first line stand on their cell's centre line", detail: label + ": the tick is " + Math.round(off) + "px off the cell's middle" });
+        }
+    }
+    return out;
+}

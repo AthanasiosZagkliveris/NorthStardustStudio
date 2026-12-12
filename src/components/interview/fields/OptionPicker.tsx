@@ -63,6 +63,16 @@ export function controlNeed(trigger: HTMLElement): number {
 }
 
 /**
+ * AN OPTION'S SHORT WORDS WHERE ITS PICKER GIVES NONE (a picker that fits its column, `fill="fit"`; AI 9 s4, "Column", "A chosen option shows whole"; owner,
+ * 2026-12-12, a supplier's Group "Property, Vehicles & Facilities": "same fields should have the same layout"): its words before the first comma, the full
+ * name in the list and the tooltip. An option without a comma is its own short words.
+ */
+export function optionLead(option: string): string {
+    const lead = option.split(",")[0].trim();
+    return lead || option;
+}
+
+/**
  * One option's height: 18px text at 1.5, plus 8px of padding above
  * and below. Kept here because the list's own height is measured in
  * options rather than in pixels.
@@ -246,6 +256,9 @@ export default function OptionPicker({
 }: OptionPickerProps) {
 
     const [open, setOpen] = useState(false);
+    // (The words the box shows where the chosen option's full words do not fit: the picker's own short words, else, in a picker that fits its column, its lead
+    // words (optionLead). The list keeps `shortOption` alone: a fitting picker's list shows every option whole, as wide as its longest.)
+    const boxShort = shortOption ?? (fill === "fit" ? optionLead : undefined);
 
     // ONE OPTION IS A RECORD, NOT A CHOICE (owner, 2026-11-14 14:21: "When a drop-down field has only one option, it does not need to be presented as a
     // drop-down, but simply as a record ... Make it a rule"): the option is shown as the field's value, read only, and is the saved answer; a second option
@@ -325,13 +338,13 @@ export default function OptionPicker({
 
     /* A SIDE ROW TAKES ITS LABEL ABOVE WHERE ITS PICKER'S LONGEST OPTION DOES NOT FIT BESIDE IT (AI 9 s4, "Column": "on a phone every picker its column";
        round 9: short fields label-left, cell-right "where space allows"; owner, 2026-12-10: "8-shaft floor looms" cut on an upright phone): a hugging picker (its longest option) or a
-       picker that fits its column (its chosen option) in a side-label row (.business-field-side) that needs more than the room beside the label marks the row, and side-row.css stacks it, the picker in the
+       picker that fits its column (its longest option in its short words; owner, 2026-12-12: "same fields should have the same layout") in a side-label row (.business-field-side) that needs more than the room beside the label marks the row, and side-row.css stacks it, the picker in the
        card's column under its label. The label column is read while the row stands side by side, so the mark is taken off again where the room grows. */
     const sideLabel = useRef(0);
     useLayoutEffect(() => {
         const box = containerRef.current;
         const row = box?.closest<HTMLElement>(".business-field-side");
-        // (A hugging picker needs its longest option; one that fits its column (`fill="fit"`) needs its chosen option, so that one is never cut either.)
+        // (A hugging picker needs its longest option; one that fits its column (`fill="fit"`) its longest option's short words, so no chosen one is ever cut.)
         const fits = fill === "fit";
         if (!box || !row || !(hug ? hugWidth > 0 : fits)) {
             return;
@@ -340,9 +353,21 @@ export default function OptionPicker({
             if (hug) {
                 return hugWidth;
             }
+            // (A picker that fits its column needs its widest option IN ITS SHORT WORDS, whichever is chosen, so every card of a kind lays the field out the
+            // same way (owner, 2026-12-12: "same fields should have the same layout"); the box then shows the chosen option's short words where its full ones
+            // do not fit. Measured on the sizers marked data-lead.)
             const trigger = triggerRef.current;
             const value = trigger?.querySelector<HTMLElement>(".option-picker-value");
-            return trigger && value ? trigger.offsetWidth - value.clientWidth + value.scrollWidth : 0;
+            if (!trigger || !value) {
+                return 0;
+            }
+            let widest = 0;
+            trigger.querySelectorAll<HTMLElement>(".option-picker-sizer[data-lead]").forEach(span => {
+                const range = document.createRange();
+                range.selectNodeContents(span);
+                widest = Math.max(widest, typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect().width : 0);
+            });
+            return trigger.offsetWidth - value.clientWidth + widest;
         };
         const decide = () => {
             const style = getComputedStyle(row);
@@ -366,7 +391,7 @@ export default function OptionPicker({
         const watch = new ResizeObserver(decide);
         watch.observe(row);
         return () => watch.disconnect();
-    }, [hug, hugWidth, fill, value]);
+    }, [hug, hugWidth, fill, optionsKey]);
 
     // Opens downwards where there is room and upwards where there
     // is not, so the last option is never under the window edge or
@@ -601,7 +626,7 @@ export default function OptionPicker({
     // (The chosen option in the box: its short words where the full ones do not fit the box.)
     useLayoutEffect(() => {
         const shown = triggerRef.current?.querySelector<HTMLElement>(".option-picker-value");
-        if (!shortOption || !shown) {
+        if (!boxShort || !shown) {
             return;
         }
         shown.removeAttribute("data-short");
@@ -662,10 +687,10 @@ export default function OptionPicker({
                 onKeyDown={onTriggerKeyDown}
             >
                 <span className="option-picker-value" data-empty={tight && value.trim().length === 0 ? "" : undefined}>
-                    {shortOption && value.trim() !== ""
+                    {boxShort && value.trim() !== ""
                         // (The chosen option in the box as in the list: its short words where its full ones do not fit, never the full words cut after ": ";
                         // owner, 2026-12-06, a Linked registration's "UK Trade Mark (LUMEN & LOOM): …", "Why is there the colon and dots?".)
-                        ? <><span className="option-picker-option-full">{display}</span><span className="option-picker-option-short" aria-hidden="true">{shortOption(display)}</span></>
+                        ? <><span className="option-picker-option-full">{display}</span><span className="option-picker-option-short" aria-hidden="true">{boxShort(display)}</span></>
                         : display}
                 </span>
 
@@ -683,9 +708,14 @@ export default function OptionPicker({
                         className="option-picker-sizer"
                         key={option}
                         aria-hidden="true"
+                        data-lead={fill === "fit" && (!boxShort || boxShort(option) === option) ? "" : undefined}
                     >
                         {option}
                     </span>
+                ))}
+                {/* (An option's short words, where they differ: what a fitting picker in a side row needs beside its label, data-lead.) */}
+                {fill === "fit" && boxShort && [...new Set(options.map(option => boxShort(option)).filter((lead, index) => lead !== options[index]))].map(lead => (
+                    <span className="option-picker-sizer" key={"lead:" + lead} aria-hidden="true" data-lead="">{lead}</span>
                 ))}
 
             </button>
