@@ -243,3 +243,20 @@ The owner's go of 2026-12-09 15:11 UTC+2 on the report "Touch and mouse: one des
 ### s18, "The check", the runs (the wide run keeps no baseline, PR 400)
 
 > - `npm run check:layout:wide`: the three reading modes and the screen classes; its baseline is not written yet.
+
+
+## Moved on 2026-12-12
+
+### s4, "Text sizes by screen group", lists inside tiles (replaced 2026-12-12 by the owner's words "These text should not be part of the body text, but the smallest")
+
+> | 4. Body | Question, field label, answer, option, typed text; button words; lists inside tiles | `--font-body` | 14 | 16 | 16 | 18 | ...
+>
+> | 5. Small | Captions (dates, counts, status, the "i"), add-button words; the step a tile title drops to | `--font-small` | 12 | 12 | 14 | 14 | ...
+
+### s4, "Four listed items, beside the '+'", in a dialog (the body step it named is gone; TileParts `listCut` removed)
+
+> a tile listing four items or more whose fourth line does not fit between its band (12px under it) and its padding at the body size takes the small size for its list, every tile's list of the dialog with it, the titles keeping the item step (TileParts `listCut`; owner, 2026-12-11), so four show where the small size holds them;
+
+### s8, "The type scale" on Infrastructure & Capability (list text moved from the body step to the small step)
+
+> `--font-small` (captions, a title that dropped a size), `--font-body` (list text, labels, fields)

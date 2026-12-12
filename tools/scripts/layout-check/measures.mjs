@@ -2895,7 +2895,8 @@ export function measureTextSizes() {
         ["item", ".section-tile:not(.card-tile, [data-title-small]) > .section-tile-title:not(.card-box-add-words, .section-tile-dialog[data-symbol-layout] *, .section-tiles-completed[data-squeezed] *)"],
         // (A band's words: whatever element an editor puts them in, section-band.css's "Its words"; the band box itself is not text.)
         ["item", ":is(.section-band, .section-band-stacked):not([data-top-back] *) :not(button, button *, svg, svg *, .info-note, .info-note *)"],
-        ["body", ".section-tile:not([data-title-small]) .section-tile-list > li:not(.conversation-card[data-titles-small] *)"],
+        // (Every tile's list, page or dialog, at the small step: owner, 2026-12-12, "These text should not be part of the body text, but the smallest".)
+        ["small", ".section-tile-list > li"],
         ["body", ".field-label:not(.business-engagement-section-head *, .section-band *, .section-band-stacked *, [data-top-back] [data-top-title] *)"],
         ["small", ".floating-card-recorded, .save-status-text"],
     ];
@@ -4226,9 +4227,9 @@ export function measureDialogTileTitlesWhole() {
  */
 export function measureDialogTileFourItems() {
     // (AI 9 s4, "Four listed items, beside the '+'"; owner, 2026-12-10: "In these tiles there is space for 4 listed items" -- Social Media's tile in Channels &
-    // Journey showed 3 of its 5.) A dialog tile listing four items or more shows four where its room holds four lines; where four lines do not fit at the body
-    // size, the dialog takes the small size.
-    const rule = "a dialog tile with four items or more shows four where they fit, taking the small size for them";
+    // Journey showed 3 of its 5.) A dialog tile listing four items or more shows four where its room holds four lines (its list at the small step, as every
+    // tile's since 2026-12-12).
+    const rule = "a dialog tile with four items or more shows four where they fit";
     const out = [];
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
     if (!dialog) {
@@ -4253,8 +4254,6 @@ export function measureDialogTileFourItems() {
         const name = (tile.textContent ?? "").trim().slice(0, 20);
         if (shown < 4 && room >= 4 * line - 0.5) {
             out.push({ rule, where: name, detail: "shows " + shown + " of " + list.children.length + " with room for four lines" });
-        } else if (shown < 4 && !tile.hasAttribute("data-title-small")) {
-            out.push({ rule, where: name, detail: "shows " + shown + " at the body size, not taking the small size" });
         }
     }
     return out;
