@@ -1412,6 +1412,8 @@ export async function strategyThemeTitleSize(page, ctx) {
  *  filter and sort window"; AI 9 s4): the Segments' list opens in the card's tint, not the help box's neutral ground, its chosen row in the card's accent, not
  *  the app's blue, and as wide as its longest option with its 12px inside. */
 export const TITLE_MENU_CARD = "a chapter title's list is the drop-down card: the card's tint, as wide as its longest option";
+export const TITLE_MENU_PITCH = "a chapter title's list stands on the filter card's one 32px pitch: 32px rows, nothing between them";
+export const STRAY_KEY_RING = "a lone Shift or Print Screen after a pointer press draws no focus ring";
 
 export async function titleMenuCard(page, ctx) {
     const where = "Business System › Foundation & Engagement › the Segments' list";
@@ -1447,7 +1449,7 @@ export async function titleMenuCard(page, ctx) {
     const found = await page.evaluate(() => {
         const menu = document.querySelector(".card-title-block > .card-title-help[role=\"menu\"]");
         if (!menu) {
-            return ["the list did not open"];
+            return [{ rule: "card", detail: "the list did not open" }];
         }
         const out = [];
         const probe = document.createElement("div");
@@ -1473,9 +1475,43 @@ export async function titleMenuCard(page, ctx) {
         if (width > longest + room + 2) {
             out.push(Math.round(width) + "px wide, its longest option needs " + Math.round(longest + room) + "px");
         }
-        return out;
+        const found = out.map(detail => ({ rule: "card", detail }));
+        // (AI 9 s12, "One 32px pitch": every row 32px, each row's top on the one before's foot.)
+        const boxes = options.map(option => option.getBoundingClientRect());
+        boxes.forEach((box, at) => {
+            if (Math.abs(box.height - 32) > 0.5) {
+                found.push({ rule: "pitch", detail: "row " + (at + 1) + " is " + box.height.toFixed(1) + "px tall, not 32px" });
+            }
+            if (at > 0 && Math.abs(box.top - boxes[at - 1].bottom) > 0.5) {
+                found.push({ rule: "pitch", detail: (box.top - boxes[at - 1].bottom).toFixed(1) + "px between rows " + at + " and " + (at + 1) });
+            }
+        });
+        return found;
     });
-    return found.map(detail => ({ page: where, rule: TITLE_MENU_CARD, detail }));
+    const out = found.map(({ rule, detail }) => ({ page: where, rule: rule === "pitch" ? TITLE_MENU_PITCH : TITLE_MENU_CARD, detail }));
+    if (found.some(({ detail }) => detail === "the list did not open")) {
+        return out;
+    }
+    // THE RING OF A LONE KEY (strayKeyFocus.ts; owner, 2026-12-12, "Why is a wireframe appearing around different components?"): the list closed by a press
+    // outside it, the arrow pressed with the pointer, then Shift (the screenshot keys) and Print Screen: the arrow keeps the focus, with no ring.
+    const size = page.viewportSize();
+    for (const key of ["Shift", "PrintScreen"]) {
+        await page.mouse.click(4, size.height - 4);
+        await page.waitForTimeout(200);
+        const arrowNow = page.locator(".card-title-block button.label-arrow[aria-controls]").first();
+        await arrowNow.click();
+        await page.waitForTimeout(200);
+        await page.keyboard.press(key);
+        await page.waitForTimeout(100);
+        const ring = await page.evaluate(() => {
+            const active = document.activeElement;
+            return active?.matches(".label-arrow") ? (active.matches(":focus-visible") ? getComputedStyle(active).outlineStyle + " " + getComputedStyle(active).outlineWidth : "") : "the arrow lost the focus";
+        });
+        if (ring) {
+            out.push({ page: where, rule: STRAY_KEY_RING, detail: key + ": " + ring });
+        }
+    }
+    return out;
 }
 
 /**
