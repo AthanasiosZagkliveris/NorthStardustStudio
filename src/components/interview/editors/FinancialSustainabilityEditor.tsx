@@ -919,9 +919,11 @@ export default function FinancialSustainabilityEditor({
             return at < 0 ? null : <div className="column-tile-content financial-page financial-stream-floating">{streamCard(shownStreams[at], at, true)}</div>;
         }
     };
-    // (THE ONE CHAPTER OF FINANCIALS, THREE MASTER TILES THAT ASK (Questions 20, section 14): Revenue Streams, Costs, Funding, in the 2 x 2, its fourth place empty
-    // (layout rules section 23).)
-    const chapterTilesShown = joined ? [revenueTile, ...joined.get(JOINED_CHAPTER_KEY)] : [revenueTile];
+    // (THE ONE CHAPTER OF FINANCIALS, THREE MASTER TILES THAT ASK (Questions 20, section 14), in the 2 x 2, its fourth place empty (layout rules section 23):
+    // Cost of each Offering first, then Revenue Streams, then Funding (owner, 2026-12-13 22:16 UTC+2, "Start working on the costs and pricing"; documents plan
+    // part 3: a price is set knowing its cost; replaces the order of 2026-11-12, Revenue Streams first).)
+    const [costTile, ...laterTiles] = joined ? joined.get(JOINED_CHAPTER_KEY) : [];
+    const chapterTilesShown = costTile ? [costTile, revenueTile, ...laterTiles] : [revenueTile];
     return (
         <div className="answer-columns business-foundation business-engagement business-capability column-tiles-page" style={{ "--answer-column-count": 1 } as CSSProperties}>
             {chapter(frameTitle, SECTION_HUES["sustainability-revenue"] ?? 0, chapterTilesShown)}
