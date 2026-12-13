@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,452 tests in 232 files.**
+**2,453 tests in 232 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
 | [Business rules](#business-rules-every-test) | 917 | 71 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 175 | 23 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 176 | 23 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -3323,7 +3323,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-23 files, 175 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+23 files, 176 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (5 files, 41 tests)
 
@@ -3416,15 +3416,16 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the side panel opened last stands on top** (1)
   - the Calendar opened over the Notes is on top; closed, the Notes are again
 
-### src/services/ (14 files, 126 tests)
+### src/services/ (14 files, 127 tests)
 
-#### AppInstallService.test.ts (4)
+#### AppInstallService.test.ts (5)
 
-- **AppInstallService** (4)
+- **AppInstallService** (5)
   - offers Install once the browser fires its install prompt, and opens the browser's dialog
   - looks for a new version when the app comes back to the screen, and every hour while it stays open
   - reloads the page when no new version waits
   - keeps the fonts for offline use as woff2 only, not their older .woff copies (Research 12, s4)
+  - leaves the industry code lists out of the install and stores each the first time it is read (Research 12, s4)
 
 #### BetaQuestionnaireService.test.ts (16)
 
