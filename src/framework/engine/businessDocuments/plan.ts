@@ -17,7 +17,7 @@ import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERIN
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { demandBasis, details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
-import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown } from "../financial/FinancialModel.ts";
+import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
@@ -66,7 +66,18 @@ function executiveSummary(f: Foundation): ExportBlock[] {
             (outlook.breakEvenMonth !== null ? ", breaking even in " + planMonthLabel(f.financial.planStart, outlook.breakEvenMonth) + "." : ".")
         : "";
 
+    // THE SUMMARY OPENS WITH THE PROBLEM (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require): each Segment's customers'
+    // challenges, as typed on its Profiles (the pains of the Value Proposition Canvas), then who the business is and what it offers.
+    const problems = f.segments.map(segment => ({
+        name: segment.name.trim(),
+        challenges: segment.profiles.map(profile => text(profile.challenges)).filter(Boolean).join(" ")
+    })).filter(entry => entry.challenges);
+    const problem = problems.length === 1
+        ? labelled("The problem", problems[0].challenges)
+        : labelledList("The problem", problems.map(entry => (entry.name ? entry.name + ": " : "") + entry.challenges));
+
     return [
+        ...problem,
         ...paragraph([opening, offer].filter(Boolean).join(" ")),
         ...labelled("Mission", text(f.definition.mission)),
         ...labelled("Vision", text(f.definition.vision)),
@@ -268,17 +279,30 @@ function marketingBlocks(f: Foundation): ExportBlock[] {
         ];
     });
 
-    /* The sales forecast's basis: how each Offering's customers come. */
+    /*
+     * EXPECTED SALES AS A TABLE (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require): each Offering's sales a month at the
+     * normal level, its price and its revenue a month, the figures Sustainability and Each Offering's Economics hold; then how each Offering's sales are worked
+     * out, its customer sources that bring none left out.
+     */
+    const salesRows = f.outlook.streams.filter(entry => entry.price !== null && entry.volume > 0).map(entry => [
+        offeringName(f.foundationValue, entry.stream.offeringId) || "Unnamed Offering",
+        String(Math.round(entry.volume * 10) / 10),
+        priceShown(entry.price ?? 0, deliveryShare(entry.stream), f.format),
+        f.format(entry.revenue)
+    ]);
     const forecast = Object.entries(f.engagement.demand).filter(([, entry]) => hasDemand(entry)).map(([offeringId, entry]) => {
         const result = demandResult(entry);
-        const basis = demandBasis(result, entry.assumptions);
+        const bringing = result.sources.filter(source => source.expected !== null && source.expected > 0);
+        const basis = demandBasis({ ...result, sources: bringing }, entry.assumptions);
         return (offeringName(f.foundationValue, offeringId) || "An Offering") + ": " +
-            (result.expected === null ? "demand not yet estimated." : result.working) +
+            (result.expected === null ? "demand not yet estimated." : bringing.map(source => source.label + ": " + source.working + ".").join(" ")) +
             (basis ? " " + basis : "");
     });
     return [
         ...bySegment,
-        ...(forecast.length > 0 ? [heading("Expected Sales"), ...list(forecast)] : []),
+        ...(salesRows.length > 0 || forecast.length > 0 ? [heading("Expected Sales")] : []),
+        ...table(["Offering", "Sales a month", "Price", "Revenue a month"], salesRows),
+        ...(forecast.length > 0 ? [heading("How the Sales Are Worked Out", 2), ...list(forecast)] : []),
         ...brandVoiceBlocks(f)
     ];
 }

@@ -150,4 +150,28 @@ describe("each figure says what it counts", () => {
         expect(appendix).not.toMatch(/herringbone-throw\.png/);
     });
 
+
+    test.each([["Lumen & Loom Studio", lumenText], ["Quillfield Automation", quillfieldText]])("%s: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics", (_, text) => {
+        const { text: documents } = documentsOf(JSON.parse(text) as Example);
+        const sales = documents.slice(documents.indexOf("### Expected Sales"));
+        expect(sales).toMatch(/^\| Offering \| Sales a month \| Price \| Revenue a month \|/m);
+        const rows = sales.split("\n").filter(line => line.startsWith("| ")).slice(2).filter(line => !line.startsWith("| ---")).slice(0, 2);
+        rows.forEach(row => {
+            const [offering, count, price] = row.split(" | ").map(cell => cell.replace(/^\| /, ""));
+            // The same Offering, price and sales in Each Offering's Economics.
+            expect(documents).toMatch(new RegExp("\\| " + escape(offering) + " \\| " + escape(price) + " \\|.*\\| " + escape(count) + " \\|"));
+        });
+        expect(sales).toContain("#### How the Sales Are Worked Out");
+    });
+
+
+    test("the Executive Summary opens with the problem: each Segment's challenges, as typed on its Profiles", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        const summary = documents.slice(documents.indexOf("## 1. Executive Summary"), documents.indexOf("## 2. "));
+        const problem = summary.indexOf("The problem");
+        expect(problem).toBeGreaterThan(-1);
+        expect(summary.indexOf("Mass-market textiles look generic and pill quickly")).toBeGreaterThan(problem);
+        expect(summary.indexOf("Mass-market textiles look generic and pill quickly")).toBeLessThan(summary.indexOf("was founded by"));
+    });
+
 });
