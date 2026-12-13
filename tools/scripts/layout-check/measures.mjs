@@ -5660,3 +5660,42 @@ export function measurePhoneChapterTitles() {
     }
     return found;
 }
+
+/**
+ * A founder's card and a Delivery card on an upright phone: each side label on one line where a Date cell still fits beside the column, and every cell
+ * starting at one x (owner, 2026-12-13: "Review the cells size", "Also the columns layout", "Fix the columns"; AI 9 s5, "A measured label column";
+ * s11, "A card's cells start at one left edge").
+ */
+export function measureMeasuredColumnCards() {
+    const RULE = "a founder's and a Delivery card's labels stand on one line and their cells start at one x";
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    const found = [];
+    // (A founder's floated card keeps its pairs with their labels above, AI 9 s5 "Rows with their labels above"; a row whose list is too wide stands under
+    // its label, data-label-over.)
+    for (const card of document.querySelectorAll(".business-foundation-card.business-founder-open:not(.floating-card-body *), .business-foundation-card.delivery-card")) {
+        if (!shown(card)) continue;
+        const name = card.classList.contains("delivery-card") ? "Delivery" : "Founder";
+        const rows = [...card.querySelectorAll(".business-founder-grid > .business-foundation-field, .business-field-side, .delivery-person")].filter(shown).filter(row => !row.hasAttribute("data-label-over"));
+        const lefts = new Set();
+        for (const row of rows) {
+            const label = row.firstElementChild;
+            const cell = row.querySelector(":scope > input.number-cell, :scope > .number-cell, :scope > .date-cell, :scope > .option-picker, :scope > * > input.number-cell");
+            // (A list that stands under its label, too wide to stand beside it, is not on the column.)
+            if (cell && shown(cell) && !(label && cell.getBoundingClientRect().top >= label.getBoundingClientRect().bottom - 1)) lefts.add(Math.round(cell.getBoundingClientRect().left));
+            if (!label || window.innerWidth < 360) continue;
+            const words = label.querySelector("label, .field-label") ?? label;
+            const line = parseFloat(getComputedStyle(words).lineHeight) || 24;
+            const range = document.createRange();
+            range.selectNodeContents(words);
+            const tops = new Set([...range.getClientRects()].filter(rect => rect.width > 1).map(rect => Math.round(rect.top)));
+            // (Only a label whose words fit the column on one line: one wider than the column at its cap wraps, AI 9 s5 "A long label".)
+            label.style.whiteSpace = "nowrap";
+            const natural = (() => { const r = document.createRange(); r.selectNodeContents(label); return r.getBoundingClientRect().width; })();
+            label.style.whiteSpace = "";
+            const room = cell && shown(cell) ? cell.getBoundingClientRect().left - label.getBoundingClientRect().left - 12 : Infinity;
+            if (natural <= room + 1 && tops.size > 1 && words.getBoundingClientRect().height > line * 1.5) found.push({ rule: RULE, detail: name + ": \"" + (words.textContent ?? "").trim().slice(0, 30) + "\" runs on " + tops.size + " lines" });
+        }
+        if (lefts.size > 1) found.push({ rule: RULE, detail: name + ": cells start at " + [...lefts].join(", ") + "px" });
+    }
+    return found;
+}

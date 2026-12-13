@@ -27,6 +27,7 @@ import TextLink from "../../fields/TextLink.tsx";
 import { SECTIONS, DELIVERY_HELP, FOUNDER_FREQUENCIES, HOURS_PER_MONTH_HELP, formatHours, Scope, costInGroup, blankSlot } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import CardBody from "../../cards/CardBody.tsx";
+import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import SourceNote from "../../fields/SourceNote.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 
@@ -244,6 +245,9 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     currency, so it is named in the label, not asked. */
                 { section: "costs", parts: [{ shared: <>
                 <div className="business-founder-fields">
+                {/* (The founder's label column is its widest label and "i", the ticks' words included, so on an upright phone each label stands on one line
+                    where the cells still fit: AI 9 s5, "A measured label column"; owner, 2026-12-13, "Review the cells size", "Also the columns layout".) */}
+                <OneLabelColumn labels=".business-founder-grid > .business-foundation-field > :first-child, .optional-field > :first-child" variable="--phone-label-col" />
                 <div className="business-founder-grid">
 
                     <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", control: <>

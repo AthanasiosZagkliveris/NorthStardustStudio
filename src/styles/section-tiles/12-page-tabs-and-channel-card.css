@@ -1809,3 +1809,35 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 }
 
 }
+
+/* (A FOUNDER'S AND A DELIVERY'S LABELS ON ONE LINE ON AN UPRIGHT PHONE (owner, 2026-12-13, the Founders card: "Review the cells size", "Also the columns layout"; AI 9 s5, "A
+   measured label column"): the card's label column is its widest label and "i" (OneLabelColumn, --phone-label-col: read on an upright phone only, so a wider screen keeps its own column), never under the phone's 112px, and
+   never so wide that a Date cell (160px, AI 9 s4) and its 12px no longer fit beside it inside the 16px gutters; "Working Hours", "Delivery Hours" and
+   "Allowance ($)" stood on two lines in 112px. Check `measured-column-cards`.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .business-foundation-card:is(.business-founder-open:not(.floating-card-body *), .delivery-card) {
+
+        --card-label-col: clamp(112px, var(--phone-label-col, 0px), 100vw - var(--gap-16, 16px) * 2 - var(--gap-12) - 160px);
+        /* (Its Start date's side label on the same column, so every cell starts at one x: AI 9 s11.) */
+        --side-label-short: var(--card-label-col);
+
+    }
+
+    /* (A Delivery card holds no date: its widest cell is the Code step, 128px (AI 9 s4), so its column may run to that.) */
+    .business-foundation-card.delivery-card {
+
+        --card-label-col: clamp(112px, var(--phone-label-col, 0px), 100vw - var(--gap-16, 16px) * 2 - var(--gap-12) - 128px);
+
+    }
+
+    /* (A Delivery card's side fields and its people's hours on that one column: Delivered's "Per unit", Calendar Time and each person's cell started at
+       three x's, 206, 206 and 136px (owner, 2026-12-13, Delivery: "Fix the columns"; AI 9 s11, "A card's cells start at one left edge").) */
+    .business-foundation-card.delivery-card :is(.business-field-side, .delivery-person) {
+
+        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
+
+    }
+
+
+}
