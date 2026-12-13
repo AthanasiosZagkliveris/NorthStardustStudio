@@ -1333,9 +1333,12 @@ export function readPhonePage() {
     const divider = document.querySelector(".interview-divider");
     const header = document.querySelector(".interview-header");
     const rule = divider && divider.offsetWidth > 0 ? divider : header && parseFloat(getComputedStyle(header).borderBottomWidth) > 0 ? header : null;
-    const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
+    const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name, .answer-columns.business-capability .business-capability-tiles-section:not(.segment-chapter, .segment-chapter *) > .tiles-frame-head .field-group-title")]
+        // (A System page's chapter title on a phone (Definition, Purpose...): its letters are the first row, as a Segment's name is -- its 28px line box stands
+        // 3px over them.)
+        .map(tile => { if (!tile.matches(".field-group-title")) return tile.getBoundingClientRect(); const words = document.createRange(); words.selectNodeContents(tile); return words.getBoundingClientRect(); }).filter(box => box.width > 0);
     const span = [...document.querySelectorAll(".interview-header h1 > span")].find(node => node.getClientRects().length > 0 && node.textContent.trim());
-    const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
+    const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title, .answer-columns.business-capability .business-capability-tiles-section:not(.segment-chapter, .segment-chapter *) > .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
     return {
         emptyBand: drawn && !holds,
         reserve,
@@ -5629,4 +5632,31 @@ export function measureTileWordsWhole() {
         }
     }
     return out;
+}
+
+/**
+ * On an upright phone a System page's chapter title (Definition, Purpose, Ambassador, Style...) stands over its tiles, at the start, at the chapter
+ * step and in capitals, as a Segment's name (owner, 2026-12-13: "Add section titles/bands ( Definition, Purpose, Ambassador, style, etc.)";
+ * AI 9 s4, "A phone's page of chapters"). Each chapter of tiles with a title must show it, its words left of the tiles' middle.
+ */
+export function measurePhoneChapterTitles() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    if (document.querySelector(".section-tile-dialog, .floating-card-item")) return [];
+    const RULE = "a System page's chapter title stands over its tiles on an upright phone, at the start, in capitals";
+    const found = [];
+    for (const section of document.querySelectorAll(".conversation-card .answer-columns.business-capability .business-capability-tiles-section")) {
+        if (!shown(section) || section.closest(".segment-chapter")) continue;
+        const head = section.querySelector(":scope > .tiles-frame-head");
+        const title = head?.querySelector(".field-group-title");
+        if (!title || !(title.textContent ?? "").trim()) continue;
+        const name = title.textContent.trim().slice(0, 30);
+        if (!shown(head)) { found.push({ rule: RULE, detail: `"${name}": its chapter title is hidden` }); continue; }
+        const tiles = section.querySelector(".section-tiles-quad, .section-tile-slot");
+        const words = title.getBoundingClientRect();
+        const style = getComputedStyle(title);
+        if (style.textTransform !== "uppercase") found.push({ rule: RULE, detail: `"${name}": not in capitals` });
+        if (tiles && words.left > tiles.getBoundingClientRect().left + 1) found.push({ rule: RULE, detail: `"${name}": starts ${Math.round(words.left - tiles.getBoundingClientRect().left)}px after the tiles` });
+        if (tiles && words.bottom > tiles.getBoundingClientRect().top + 0.5) found.push({ rule: RULE, detail: `"${name}": stands over its tiles` });
+    }
+    return found;
 }
