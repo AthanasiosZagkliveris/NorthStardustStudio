@@ -1333,9 +1333,12 @@ export function readPhonePage() {
     const divider = document.querySelector(".interview-divider");
     const header = document.querySelector(".interview-header");
     const rule = divider && divider.offsetWidth > 0 ? divider : header && parseFloat(getComputedStyle(header).borderBottomWidth) > 0 ? header : null;
-    const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name")].map(tile => tile.getBoundingClientRect()).filter(box => box.width > 0);
+    const tiles = [...document.querySelectorAll(".section-tiles-quad .section-tile, .business-foundation-input:has(.section-tiles-quad) > .card-title-block .answer-column-label-text, .segment-chapter:not([hidden]) .tiles-frame-head .business-foundation-frame-name, .answer-columns.business-capability .business-capability-tiles-section:not(.segment-chapter, .segment-chapter *) > .tiles-frame-head .field-group-title")]
+        // (A System page's chapter title on a phone (Definition, Purpose...): its letters are the first row, as a Segment's name is -- its 28px line box stands
+        // 3px over them.)
+        .map(tile => { if (!tile.matches(".field-group-title")) return tile.getBoundingClientRect(); const words = document.createRange(); words.selectNodeContents(tile); return words.getBoundingClientRect(); }).filter(box => box.width > 0);
     const span = [...document.querySelectorAll(".interview-header h1 > span")].find(node => node.getClientRects().length > 0 && node.textContent.trim());
-    const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
+    const heads = [...document.querySelectorAll(".business-foundation-input .answer-column-label, .segment-chapter:not([hidden]) .tiles-frame-head .field-group-title, .answer-columns.business-capability .business-capability-tiles-section:not(.segment-chapter, .segment-chapter *) > .tiles-frame-head .field-group-title")].filter(node => node.getClientRects().length > 0);
     return {
         emptyBand: drawn && !holds,
         reserve,
