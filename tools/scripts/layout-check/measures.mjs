@@ -4238,7 +4238,7 @@ export function measurePlanTypeAsDropdowns() {
         const picker = type.querySelector(":scope > .option-picker");
         const card = type.closest(".floating-card-body");
         const box = picker?.getBoundingClientRect();
-        const above = [...card.querySelectorAll(".business-field-inline > .option-picker, .business-field-side > .option-picker")].filter(shown)
+        const above = [...card.querySelectorAll(".business-field-inline > .option-picker, .business-field-side > .option-picker, .business-capability-performer > .option-picker")].filter(shown)
             .filter(node => node !== picker && !node.closest(".business-capability-plan-type") && node.getBoundingClientRect().bottom <= box.top + 1)
             .sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom)[0];
         if (!box || !above) {
