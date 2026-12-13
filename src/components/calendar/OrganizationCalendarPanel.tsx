@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import AddButton from "../controls/AddButton.tsx";
+import { useTopSidePanel } from "../../hooks/useTopSidePanel";
 import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
@@ -241,6 +242,7 @@ export default function OrganizationCalendarPanel({
     // (Alone, Escape closes it -- and only it, as the Notes panel's: the key goes no further, so the interview page does not take it as Back. System
     // Selection's own Escape closes the whole rail there, through closeSignal.)
     useEscapeCloses(activeTab !== null, () => setActiveTab(null), () => suppressCloseForFlyout);
+    useTopSidePanel("calendar", activeTab !== null);
 
     const panelRef = useRef<HTMLElement | null>(null);
     // (Its head's rule level with the page title's: useRuleLevel.)

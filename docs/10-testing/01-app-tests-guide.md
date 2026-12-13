@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,451 tests in 231 files.**
+**2,452 tests in 232 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
 | [Business rules](#business-rules-every-test) | 917 | 71 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 175 | 23 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -3323,7 +3323,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-22 files, 174 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+23 files, 175 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
 ### src/data/ (5 files, 41 tests)
 
@@ -3396,7 +3396,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lumen-and-loom-studio.json records only the journey stages a channel's category usually takes
   - quillfield-automation-llc.json records only the journey stages a channel's category usually takes
 
-### src/hooks/ (2 files, 5 tests)
+### src/hooks/ (3 files, 6 tests)
 
 #### useListAutoFormat.test.tsx (4)
 
@@ -3410,6 +3410,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **useScrollRules: the space under a long page's end** (1)
   - stays on where it adds nothing (a phone's page), instead of switching off and on at every change
+
+#### useTopSidePanel.test.tsx (1)
+
+- **the side panel opened last stands on top** (1)
+  - the Calendar opened over the Notes is on top; closed, the Notes are again
 
 ### src/services/ (14 files, 126 tests)
 

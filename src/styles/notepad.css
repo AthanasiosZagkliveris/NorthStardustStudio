@@ -310,6 +310,11 @@
 
 }
 
+/* (The side panel opened last stands on top, AI 9 s10: the Calendar opened over the open Notes lowers them under it, z 27; useTopSidePanel.) */
+:root[data-top-panel="calendar"] .notepad-panel {
+    z-index: 26;
+}
+
 /* ---------- Picking a field or card ---------- */
 
 .notepad-pick-banner {

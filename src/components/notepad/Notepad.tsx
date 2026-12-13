@@ -1,6 +1,7 @@
 import { KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import FoldHead from "../controls/FoldHead";
 import { useRuleLevel } from "../../hooks/useRuleLevel";
+import { useTopSidePanel } from "../../hooks/useTopSidePanel";
 import ChipOpen from "../controls/ChipOpen.tsx";
 import SuggestionOption from "../controls/SuggestionOption.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
@@ -376,6 +377,27 @@ function NoteGroup({ group, focusNoteIds }: { group: NoteGroupValue; focusNoteId
     );
 }
 
+/**
+ * A new note in view where it is typed (owner, 2026-12-13: "When tapping to create a note, the card should get at that level"): its text box
+ * takes the focus without the browser's own jump, the card scrolls into the list's view, and again once a phone's keyboard has opened and
+ * shrunk the window (visualViewport), so it stands above the keyboard. AI 9 s10.
+ */
+export function showNewNote(panel: HTMLElement | null, id: string): void {
+    const card = panel?.querySelector<HTMLElement>(`[data-note-id="${id}"]`);
+    if (!card) {
+        return;
+    }
+    card.querySelector<HTMLTextAreaElement>(".notepad-note-text")?.focus({ preventScroll: true });
+    const show = () => card.scrollIntoView?.({ block: "nearest" });
+    show();
+    const viewport = window.visualViewport;
+    if (viewport) {
+        const again = () => { show(); viewport.removeEventListener("resize", again); };
+        viewport.addEventListener("resize", again);
+        window.setTimeout(() => viewport.removeEventListener("resize", again), 1000);
+    }
+}
+
 /** The panel: every note, newest first, by Organization, with its links (the Card Notes are the Workbook page's, WorkbookCardNotes). */
 export function NotepadPanel() {
 
@@ -387,6 +409,7 @@ export function NotepadPanel() {
     // (Its head's rule level with the page title's: useRuleLevel.)
     const head = useRef<HTMLDivElement | null>(null);
     useRuleLevel(head, view.open);
+    useTopSidePanel("notes", view.open);
 
     if (!view.open) {
         return null;
@@ -408,8 +431,8 @@ export function NotepadPanel() {
             <div className="notepad-list">
                 <AddButton className="notepad-add"
                     onClick={() => {
-                        NotepadService.addNote(OrganizationService.getSelected() ?? "");
-                        window.setTimeout(() => panel.current?.querySelector<HTMLTextAreaElement>(".notepad-note-text")?.focus(), 0);
+                        const id = NotepadService.addNote(OrganizationService.getSelected() ?? "");
+                        window.setTimeout(() => showNewNote(panel.current, id), 0);
                     }}
                 >
                     + Add note
