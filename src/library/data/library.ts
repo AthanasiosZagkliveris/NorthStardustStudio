@@ -703,7 +703,8 @@ export const library: Library = {
    "lookNotes": [
     "merged by the owner's decision (owner, 2026-10-15): info height 22, type 18, corners 50%, padding 0/0, border 1; found 70 times (12.3% of the default's 567); largest difference 4.0px",
     "enlarged, by the owner's decision (owner, 2026-10-15): from 22px to 24px, the WCAG 2.5.8 minimum, so that it no longer needs the spacing exception (567 found at 22px).",
-    "walk of the running app 2026-10-16: the info button (info-note-button) is 22 by 22px today (816 found); the owner's decision is 24px."
+    "walk of the running app 2026-10-16: the info button (info-note-button) is 22 by 22px today (816 found); the owner's decision is 24px.",
+    "one size on every screen, by the owner's decision (owner, 2026-12-13: \"make them smaller to fit the body text, but keep the reaction space as it is\", then \"If the other controls do not change size per device, then, just adjust the i, and use that one everywhere\"): the circle is 16px (--info-disc: the laptop's body text, as other apps draw their \"i\" beside their words; the radio's round), its letter 12px (--info-letter); the press area stays 24 by 24px (--size-mark, the ::after), 44px on a touch screen (--press-area). The 24 above is the press area."
    ],
    "group": "CTRL.ACT",
    "kind": "Button, round: shows a note",

@@ -558,6 +558,15 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
+/* Under an option whose words end in an "i", the competitors stand clear of the "i"'s press area: the disc is 16px (--info-disc) but takes the click
+   across 24px (--size-mark), half the difference below it, so the first competitor's link starts under that room, not inside it (Design 2 s12,
+   "Target size"; layout check 2026-12-13, the "i" made one 16px size). */
+:has(> .info-note-glue) > .business-foundation-tick-source {
+
+    padding-top: calc((var(--size-mark) - var(--info-disc)) / 2);
+
+}
+
 .business-foundation-tick-note {
 
     margin-left: 0;

@@ -2,7 +2,7 @@ import { focusByKeyboard, settle } from "../helpers.mjs";
 
 /**
  * Info note, the "i" (src/library/assets/infoNote.ts). At rest, in each
- * variant (plain, tinted, page-3), hue and ground: the 22px round disc, the
+ * variant (plain, tinted, page-3), hue and ground: the 16px round disc, the
  * 24px hit area, the 6px gap after the label's last word, the disc on the
  * label line's centre, the letter (small size, bold, italic), the stroke and
  * the colours of the variant, and the letter's contrast. With the real
@@ -99,7 +99,7 @@ function measureRestInPage() {
             gap: noteRect.left - wordRect.right,
             centreOffset: buttonRect.top + buttonRect.height / 2 - (lineRect.top + lineRect.height / 2),
             fontSize: parseFloat(style.fontSize),
-            expectedFontSize: (() => { const probe = document.createElement("span"); probe.style.fontSize = "var(--font-small)"; document.body.appendChild(probe); const value = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return value; })(),
+            expectedFontSize: (() => { const probe = document.createElement("span"); probe.style.fontSize = "var(--info-letter)"; document.body.appendChild(probe); const value = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return value; })(),
             fontWeight: style.fontWeight,
             fontStyle: style.fontStyle,
             label: button.getAttribute("aria-label"),
@@ -123,7 +123,7 @@ export async function run(page, contract, where, check) {
         check(m.hit.width === g.hitArea && m.hit.height === g.hitArea, at, "hit area " + g.hitArea + "px (::after)", m.hit.width + " x " + m.hit.height);
         check(Math.abs(m.gap - g.gap) <= g.tolerancePx, at, "the \"i\" stands " + g.gap + "px after the last word", m.gap.toFixed(2) + "px");
         check(Math.abs(m.centreOffset) <= g.centreTolerancePx, at, "the \"i\" is on the label line's centre", m.centreOffset.toFixed(2) + "px");
-        check(Math.abs(m.fontSize - m.expectedFontSize) <= 0.01 && m.fontWeight === String(g.fontWeight) && m.fontStyle === "italic", at, "the letter is the small size, bold, italic", m.fontSize + " " + m.fontWeight + " " + m.fontStyle);
+        check(Math.abs(m.fontSize - m.expectedFontSize) <= 0.01 && m.fontWeight === String(g.fontWeight) && m.fontStyle === "italic", at, "the letter is 12px, bold, italic", m.fontSize + " " + m.fontWeight + " " + m.fontStyle);
         check(m.label.endsWith(": what this means") && m.haspopup === "dialog" && m.expanded === "false", at, "named, aria-haspopup dialog, collapsed", m.label + " " + m.haspopup + " " + m.expanded);
         const expected = EXPECTED[m.variant];
         const rest = await page.evaluate(readInPage, { sampleIndex: m.index, expected: expected.rest });

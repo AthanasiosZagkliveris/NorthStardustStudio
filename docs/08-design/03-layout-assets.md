@@ -73,13 +73,13 @@ A square button with a drawn plus that adds a card or a row. A swap of two colou
 
 ### Info note
 
-A 24px round "i" after a label that opens a note. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.
+A round "i" after a label that opens a note, a 16px circle on every screen with a 24px press area. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.
 
 - **Kind:** round button. **Code:** `src/components/interview/fields/InfoNote.tsx`. **Stylesheet:** `src/styles/conversation.css` (also `src/styles/section-tiles.css`, `src/styles/cards/capability-edges.css`, `src/styles/global.css`).
-- **Parts:** button (24px disc with a stroke); the letter i (bold italic, small size); an invisible 24px hit area (::after).
+- **Parts:** button (a 16px disc with a stroke); the letter i (bold italic, 12px); an invisible 24px hit area (::after).
 - **States:** rest, hover, focus, open.
 - **Used in:** after the label of nearly every field and every section or column title; dialog headers and the box names over a floating card; a tick box's label (outside it).
-- **Custom properties it reads:** `--info-gap`, `--font-small`, `--line-primary`, `--text-primary`, `--bg-surface`, `--bg-primary`, `--text-on-fill`, `--theme-line-accent`, `--info-ink`, `--info-fill`, `--glow-color`, `--strategy-theme-hue`.
+- **Custom properties it reads:** `--info-gap`, `--info-disc`, `--info-letter`, `--line-primary`, `--text-primary`, `--bg-surface`, `--bg-primary`, `--text-on-fill`, `--theme-line-accent`, `--info-ink`, `--info-fill`, `--glow-color`, `--strategy-theme-hue`.
 
 | Variant | Where | Note |
 |---|---|---|
@@ -89,12 +89,12 @@ A 24px round "i" after a label that opens a note. A swap of two colours under th
 
 | Number | Value |
 |---|---|
-| disc | 24 |
+| disc | 16 |
 | hitArea | 24 |
 | gap | 6 |
 | strokePlain | 1 |
 | strokePage3 | 1.5 |
-| fontSizeVar | 14 |
+| fontSizeVar | 12 |
 | fontWeight | 700 |
 | centreTolerancePx | 0.6 |
 | tolerancePx | 0.5 |

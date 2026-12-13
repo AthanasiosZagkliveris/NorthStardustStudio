@@ -596,13 +596,17 @@
 
     display: block;
 
+    /* (The arrow keeps its share of the disc, 14 of 24px, in the "i"'s 16px disc: --info-disc, owner, 2026-12-13.) */
+    width: calc(var(--info-disc) * 14 / 24);
+    height: calc(var(--info-disc) * 14 / 24);
+
 }
 
 /* (A channel's Reset beside its name box: the box gives it room on its line.) */
 :root .settings-page .settings-fee-table td:first-child:has(> .row-reset-button) > .interview-input.interview-input {
 
     display: inline-block;
-    width: calc(100% - var(--size-mark) - var(--info-gap, 6px));
+    width: calc(100% - var(--info-disc) - var(--info-gap, 6px));
 
     vertical-align: middle;
 

@@ -237,6 +237,7 @@ export const RULES = [
     { id: "double-4px", rule: "a double line is two 1px lines, 4px in all", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },
     { id: "section-band-48", rule: "every Section band is 48px", doc: SECTION_BAND, sizes: ["phone"], on: "layer", by: measures.measureLines },
     { id: "info-answers", rule: "every \"i\" answers a tap", doc: "Interface 9 s5; owner 2026-12-03", sizes: ["phone", "laptop"], on: "layer", by: measures.measureInfoEnabled },
+    { id: "info-one-size", rule: "every \"i\" is one 16px circle with a 12px letter, its press area 24px", doc: "Design 2 s5, an \"i\" one size on every screen; Design 7 BTN.002 (owner, 2026-12-13)", sizes: ["phone", "tablet-upright", "laptop", "window-1920x950"], on: "layer", by: measures.measureInfoOneSize },
     { id: "section-band-height", rule: "a section band is 48px tall", doc: PHONE_RHYTHM + ", item 10", sizes: ["phone"], on: "layer", by: measures.measureSectionBands },
     { id: "section-band-no-line", rule: "no line runs across a section band", doc: PHONE_RHYTHM + ", item 10", sizes: ["phone"], on: "layer", by: measures.measureSectionBands },
     { id: "fold-arrow-line", rule: "a list's arrow on its words' centre line", doc: PHONE_RHYTHM + ", item 11; Design 2 s6, \"The label arrow\"", sizes: ["phone"], on: "layer", by: measures.measureFoldArrows },
