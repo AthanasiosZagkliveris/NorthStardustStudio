@@ -408,7 +408,7 @@ export function sustainability(
         signals.push({
             tone: "risk",
             title: "Financial Risk",
-            text: "Available resources are expected to be exhausted in " +
+            text: "With the funding available or confirmed, the cash is expected to run out in " +
                 planMonthLabel(start, exhaustionMonth ?? 1) + ", before break even in " +
                 planMonthLabel(start, breakEvenMonth ?? 1) +
                 ". Additional funding, lower costs, earlier revenue, higher prices or greater volume may be needed."
