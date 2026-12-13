@@ -3735,7 +3735,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (Sideways a page of tiles fits the window, AI 9 s10: a System page's chapter titles shown upright stay hidden there, the two chapters side by side.) */
     @media (orientation: landscape) and (max-height: 479px) {
 
-        .answer-columns.business-capability .business-capability-tiles-section > .tiles-frame-head {
+        .answer-columns.business-capability .business-capability-tiles-section:not(.segment-chapter, .segment-chapter *) > .tiles-frame-head {
 
         display: none;
 
