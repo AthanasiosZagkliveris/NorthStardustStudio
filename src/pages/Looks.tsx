@@ -5,6 +5,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import { looks, type Look } from "../library/inventory/looks.generated.ts";
 import "../styles/library.css";
+import { FILL_OFF } from "../components/controls/fillOff.ts";
 
 const MODES = ["light", "dark", "sepia"] as const;
 
@@ -25,9 +26,9 @@ function styleOf(look: Look): CSSProperties {
 function sampleOf(look: Look): ReactNode {
     const style = styleOf(look);
     switch (look.type) {
-        case "text area": return <textarea className="interview-input" style={style} rows={2} defaultValue="A text area that grows with its words." aria-label="text area" />;
-        case "text box": return <input className="interview-input" style={style} defaultValue="Text box" aria-label="text box" />;
-        case "number box": return <input className="interview-input" style={style} inputMode="decimal" defaultValue="12" aria-label="number box" />;
+        case "text area": return <textarea {...FILL_OFF} className="interview-input" style={style} rows={2} defaultValue="A text area that grows with its words." aria-label="text area" />;
+        case "text box": return <input {...FILL_OFF} className="interview-input" style={style} defaultValue="Text box" aria-label="text box" />;
+        case "number box": return <input {...FILL_OFF} className="interview-input" style={style} inputMode="decimal" defaultValue="12" aria-label="number box" />;
         case "date cell": return <span className="date-cell" style={style}>01/01/2027</span>;
         case "dropdown": return <button type="button" className="option-picker-trigger interview-input" style={style}>Annually</button>;
         case "tick box": return <input type="checkbox" className="brand-tick-box" style={{ width: look.height ?? undefined, height: look.height ?? undefined }} defaultChecked aria-label="tick box" />;

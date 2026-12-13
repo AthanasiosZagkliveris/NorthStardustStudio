@@ -62,6 +62,8 @@ jobs:
         run: npm run lint:cells
       - name: Dialog-header lint
         run: npm run lint:dialogs
+      - name: Fill-off lint (no password-manager icon on cells)
+        run: npm run lint:fill
       - name: Rule rows own a document and a part
         run: npm run lint:rows
       - name: Boundaries

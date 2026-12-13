@@ -8,6 +8,7 @@ import { fieldLocation } from "../interview/tiles/openField";
 import { consumeKey } from "../interview/fields/consumeKey";
 import { PALETTE } from "../../framework/engine/Palette";
 import type { WorkbookState } from "../notepad/WorkbookButton";
+import { FILL_OFF } from "../controls/fillOff.ts";
 
 type Navigate = ReturnType<typeof useNavigate>;
 
@@ -178,7 +179,7 @@ export default function SearchDialog({
                     aria-autocomplete="list"
                     aria-activedescendant={flat.length > 0 ? listId + "-" + active : undefined}
                     placeholder="Search pages, answers and terms"
-                    autoComplete="off"
+                    {...FILL_OFF}
                     spellCheck={false}
                     value={query}
                     onChange={(event) => {
