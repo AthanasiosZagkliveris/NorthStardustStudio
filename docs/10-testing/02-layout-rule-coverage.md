@@ -64,7 +64,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A touch screen | `press-area-own`, `press-area` |  |
 | s4 | The page title in the header | `header-title` |  |
 | s4 | A phone | `phone-layer-under-header` |  |
-| s4 | A phone's page of chapters | `phone-only-tiles-coloured` |  |
+| s4 | A phone's page of chapters | `phone-chapter-titles`, `phone-only-tiles-coloured` |  |
 | s4 | A phone's band, arrows and Back | `phone-rail-even`, `phone-one-no-arrows`, `phone-page-rail-even`, `phone-page-one-no-arrows` |  |
 | s4 | The phone rail | `phone-rail-parts`, `phone-rail-line`, `phone-rail-inset`, `phone-rail-spread`, `phone-rail-gaps`, `phone-rail-clear`, `phone-layer-rail-parts`, `phone-layer-rail-line`, `phone-layer-rail-inset`, `phone-layer-rail-spread`, `phone-layer-rail-gaps`, `phone-layer-rail-clear` |  |
 | s4 | A phone's title row, band and scrolling | `phone-top-band-height`, `phone-top-band-height-page`, `phone-notes-head`, `phone-title-gaps`, `phone-title-button`, `phone-scroll-marker`, `phone-layer-scroll-marker`, `phone-title-place` |  |

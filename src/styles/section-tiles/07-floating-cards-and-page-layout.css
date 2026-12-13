@@ -3077,9 +3077,14 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (Point 7: a Segment's name 12px from the chapter's top and from its tiles -- its label arrow's 44px press area stands over that room, as a chapter's heading's does
        (point 7 of round 4); half its 28px line less half the 44px, and the 4px the line keeps round its letters.) */
 
-        .conversation-card .segment-chapter .business-capability-section > .tiles-frame-head {
+        .conversation-card :is(.segment-chapter .business-capability-section, .answer-columns.business-capability .business-capability-tiles-section) > .tiles-frame-head {
 
         margin-block: calc(var(--font-h2) * 0.78 - var(--press-area, 44px) / 2 - 4px);
+
+        /* (A System page's chapter title -- Definition, Purpose, Ambassador, Style -- shown again on a phone, at the start as a Segment's name stands
+           (owner, 2026-12-13: "Add section titles/bands ( Definition, Purpose, Ambassador, style, etc.)"; AI 9 s4, "A phone's page of chapters".) */
+        justify-content: start;
+        text-align: start;
 
         /* (The row the press area's height with or without the arrow, the name on its middle line: a lone Segment's row was the words' own line, its name 1px
            under the header (the layout check's "first row 12px under the title's rule", 2026-12-06). On the row, not the title: a title taller than a line and a
@@ -3269,7 +3274,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-        .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title) > * {
+        .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title, .business-capability-tiles-section > .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title, .business-capability-tiles-section > .tiles-frame-head .field-group-title) > * {
         letter-spacing: var(--bold-tracking);
 
         text-transform: uppercase;
@@ -3717,9 +3722,20 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-        .answer-columns.business-capability .tiles-frame-head:not(.business-foundation-frame-head),
+        .answer-columns.business-capability .tiles-frame-head:not(.business-foundation-frame-head, .business-capability-tiles-section > .tiles-frame-head),
     .answer-columns.business-capability .business-capability-heading-spacer,
     .capability-systems-frame > .tiles-frame-head:where(:not(.column-tile-content .business-engagement-section-head:has(.strategy-plan-dates))) {
+
+        display: none;
+
+    }
+
+    }
+
+    /* (Sideways a page of tiles fits the window, AI 9 s10: a System page's chapter titles shown upright stay hidden there, the two chapters side by side.) */
+    @media (orientation: landscape) and (max-height: 479px) {
+
+        .answer-columns.business-capability .business-capability-tiles-section > .tiles-frame-head {
 
         display: none;
 
@@ -3953,7 +3969,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
 
-.conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title) > * {
+.conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title, .business-capability-tiles-section > .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title, .business-capability-tiles-section > .tiles-frame-head .field-group-title) > * {
 
         /* (The chapter step, upright and sideways: AI 9 s4, "Text sizes by screen group", 2026-12-08.) */
         font-size: var(--font-h2);

@@ -5630,3 +5630,30 @@ export function measureTileWordsWhole() {
     }
     return out;
 }
+
+/**
+ * On an upright phone a System page's chapter title (Definition, Purpose, Ambassador, Style...) stands over its tiles, at the start, at the chapter
+ * step and in capitals, as a Segment's name (owner, 2026-12-13: "Add section titles/bands ( Definition, Purpose, Ambassador, style, etc.)";
+ * AI 9 s4, "A phone's page of chapters"). Each chapter of tiles with a title must show it, its words left of the tiles' middle.
+ */
+export function measurePhoneChapterTitles() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
+    if (document.querySelector(".section-tile-dialog, .floating-card-item")) return [];
+    const RULE = "a System page's chapter title stands over its tiles on an upright phone, at the start, in capitals";
+    const found = [];
+    for (const section of document.querySelectorAll(".conversation-card .answer-columns.business-capability .business-capability-tiles-section")) {
+        if (!shown(section) || section.closest(".segment-chapter")) continue;
+        const head = section.querySelector(":scope > .tiles-frame-head");
+        const title = head?.querySelector(".field-group-title");
+        if (!title || !(title.textContent ?? "").trim()) continue;
+        const name = title.textContent.trim().slice(0, 30);
+        if (!shown(head)) { found.push({ rule: RULE, detail: `"${name}": its chapter title is hidden` }); continue; }
+        const tiles = section.querySelector(".section-tiles-quad, .section-tile-slot");
+        const words = title.getBoundingClientRect();
+        const style = getComputedStyle(title);
+        if (style.textTransform !== "uppercase") found.push({ rule: RULE, detail: `"${name}": not in capitals` });
+        if (tiles && words.left > tiles.getBoundingClientRect().left + 1) found.push({ rule: RULE, detail: `"${name}": starts ${Math.round(words.left - tiles.getBoundingClientRect().left)}px after the tiles` });
+        if (tiles && words.bottom > tiles.getBoundingClientRect().top + 0.5) found.push({ rule: RULE, detail: `"${name}": stands over its tiles` });
+    }
+    return found;
+}
