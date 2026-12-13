@@ -40,7 +40,7 @@ import SectionTiles, { DialogHeading, OPEN_EVENT, type OpenRequest, type Section
 import CardBoxes, { type CardBox } from "../../cards/CardBoxes.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import FoldList, { FoldListGroup, FoldListLine } from "../../fields/FoldList.tsx";
-import { SECTIONS, GOAL_OPTIONS, STAGE_LABELS, relativeInformationFor, channelChoices } from "../BusinessEngagementModel.ts";
+import { SECTIONS, GOAL_OPTIONS, STAGE_LABELS, relativeInformationFor, channelChoices, ALL_OFFERINGS_LABEL } from "../BusinessEngagementModel.ts";
 
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
@@ -335,8 +335,11 @@ export function useEngagementRelationships(earlier: Earlier) {
                 content: () => {
                     const tileId = channelTileId(segment.id, "stage-" + stage.id);
                     const openCard = (channelId: string) => document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: tileId, card: channelId } }));
+                    // (Every Offering ticked one by one reads "All Offerings" too, as the card's own tick does: owner, 2026-12-13, "why at the zoom, are all
+                    // the offerings idividually, and not just All?")
                     const offeringsOf = (channel: BusinessChannelValue) => channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS)
-                        ? ["All Offerings"]
+                        || (segment.offerings.length > 1 && segment.offerings.every(offering => channel.offerings.includes(offering.id)))
+                        ? [ALL_OFFERINGS_LABEL]
                         : channel.offerings.map(id => segment.offerings.find(offering => offering.id === id)?.name.trim() || "Unnamed Offering");
                     // (Each action of the stage on a subchannel, as a record: its number in the page's order, its words, the places it is shared in, the expenses
                     // linked to it with their costs.)

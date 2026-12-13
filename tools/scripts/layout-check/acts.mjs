@@ -1801,3 +1801,40 @@ export async function settingsValuesOneColumn(page, ctx) {
     });
     return found.map(item => ({ page: "Settings", ...item }));
 }
+
+const STAGE_OFFERINGS = "a journey stage's subchannel has its Offerings beside its name, \"All Offerings\" when every one is ticked";
+
+/** A journey stage's table on an upright phone (owner, 2026-12-13, Discover: "Place them next to the subchannels"; "why at the zoom, are all the offerings
+ *  idividually, and not just All?"): Channels & Journey by Journey, its first stage; each subchannel's Offerings start on its name's line, after it. */
+export async function stageOfferingsBeside(page, ctx) {
+    const where = "Business System › Channels & Journey › Journey";
+    if (!(await openPage(page, ctx.base, "Business System", "Foundation & Engagement"))) {
+        return [{ page: where, rule: STAGE_OFFERINGS, detail: "the page did not open" }];
+    }
+    await page.waitForTimeout(600);
+    const found = await page.evaluate(async rule => {
+        const wait = ms => new Promise(done => setTimeout(done, ms));
+        const tile = [...document.querySelectorAll("button.section-tile")].find(node => /^Channels & Journey/.test(node.getAttribute("aria-label") ?? ""));
+        if (!tile) return [{ rule, detail: "no Channels & Journey tile" }];
+        tile.click();
+        await wait(900);
+        const radio = [...document.querySelectorAll(".section-tile-overlay label, .section-tile-overlay input")].find(node => /journey/i.test(node.textContent || node.value || ""));
+        radio?.click();
+        await wait(900);
+        const layer = [...document.querySelectorAll(".section-tile-overlay")].pop();
+        [...layer.querySelectorAll("button.section-tile")].find(node => node.getClientRects().length)?.click();
+        await wait(1200);
+        const out = [];
+        const rows = [...document.querySelectorAll("table.capability-overview-table[data-record] tbody tr")].filter(row => row.getClientRects().length);
+        if (!rows.length) return [{ rule, detail: "no stage table" }];
+        for (const row of rows) {
+            const name = row.querySelector(".capability-overview-name");
+            const offerings = row.querySelector("td[data-col=\"offerings\"]");
+            if (!name || !offerings) continue;
+            const n = name.getBoundingClientRect(), o = offerings.getBoundingClientRect();
+            if (Math.abs(o.top - n.top) > 4 || o.left < n.left + 1) out.push({ rule, detail: (name.textContent ?? "").trim().slice(0, 24) + ": its Offerings stand at " + Math.round(o.left) + ", " + Math.round(o.top) + ", not beside its name" });
+        }
+        return out;
+    }, STAGE_OFFERINGS);
+    return found.map(item => ({ page: where, ...item }));
+}

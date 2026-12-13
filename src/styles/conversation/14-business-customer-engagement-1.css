@@ -1846,7 +1846,9 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         position: absolute;
         top: calc(-1 * var(--gap-12) / 2);
         left: calc(-1 * var(--gap-12));
-        right: calc(-1 * var(--gap-12));
+        /* (Side to side, through the card's x column, as the line over the stage: owner, 2026-12-13, an Offering's journey: "Fix the lines and layout
+           system"; AI 9 s8, lines edge to edge. Check `stage-lines-side-to-side`.) */
+        right: calc(-1 * (var(--gap-12) + var(--card-x-column, 44px)));
 
         height: 1px;
 
@@ -2129,5 +2131,85 @@ table[data-record] td[data-col="actions"] .channel-resource-numbered > li + li .
         }
 
     }
+
+}
+
+/* (A SUBCHANNEL'S OFFERINGS BESIDE ITS NAME ON AN UPRIGHT PHONE (owner, 2026-12-13, Discover: "No need to have an idividual row for the offerings. Place them
+   next to the subchannels"): the subchannel's name in the card's label column and its Offerings beside it on its line, as the desktop table's Subchannel and
+   Offerings columns stand side by side; its expenses under them, then its Actions, each over the band's line. Check `stage-offerings-beside`.) */
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr {
+
+        display: grid;
+        /* (The name 12px in from the row's side, so its offerings start where a card's cells start, 12px after the label column.) */
+        grid-template-columns: calc(var(--gap-12) + var(--card-label-col, 112px)) minmax(0, 1fr);
+        column-gap: var(--gap-12);
+        padding-right: var(--gap-12);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > :is(td[data-col="channel"], td[data-col="actions"]) {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > th[data-col="subchannel"] {
+
+        display: contents;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > th[data-col="subchannel"] > .capability-overview-name {
+
+        grid-column: 1;
+        align-self: start;
+        padding-left: var(--gap-12);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > th[data-col="subchannel"] > .capability-overview-name,
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > th[data-col="subchannel"] > .capability-overview-name * {
+
+        white-space: normal;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > th[data-col="subchannel"] > .stage-record-expenses {
+
+        grid-column: 1 / -1;
+        order: 1;
+        margin-inline: 0 calc(-1 * var(--gap-12));
+        padding-inline: var(--gap-12);
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="offerings"] {
+
+        grid-column: 2;
+        display: block;
+        margin-top: 0;
+        padding-top: 0;
+        padding-left: 0;
+        border-top: 0;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="offerings"]::before {
+
+        content: none;
+
+    }
+
+    .section-tile-overlay table.capability-overview-table[data-record] tbody tr > td[data-col="actions"] {
+
+        order: 2;
+
+    }
+
+}
 
 }
