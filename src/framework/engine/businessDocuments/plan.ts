@@ -615,10 +615,17 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
                     : "Nothing: with the funding sought, cash stays above zero" + (soughtRepaid ? ", its repayments included" : "")
                 : ""]
         ]),
-        ...titled("Use of Funds", table(["Need", "Amount", "When"], [
-            ...position.needs.map(need => [need.label, format(need.amount), need.when]),
-            ["Total", format(position.need), ""]
+        // EACH USE WITH ITS SHARE, AND THE MILESTONES THE MONEY REACHES (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require):
+        // the shares of the funding need, then the opening, the break even and the lowest cash with the funding sought, all from the plan's own months.
+        ...titled("Use of Funds", table(["Need", "Amount", "Share", "When"], [
+            ...position.needs.map(need => [need.label, format(need.amount), shareOf(need.amount, position.need), need.when]),
+            ["Total", format(position.need), position.need > 0.005 ? "100%" : "", ""]
         ])),
+        ...titled("Milestones", table(["Milestone", "Month"], [
+            ["The opening, the Establishment need paid", position.needs.find(need => need.id === "establishment")?.when.replace(/^(By|Before) /, "") ?? ""],
+            ["Break even", f.outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, f.outlook.breakEvenMonth) : ""],
+            ["The lowest cash, with the funding sought", position.sought && position.gap > 0.005 ? position.sought.lowestLabel : ""]
+        ].filter(row => row[1]))),
         // Before the opening and after it: the contingency funds, worked out from the Global Settings' rates and target (Questions 20, section 14).
         ...(f.funds ? [
             ...titled("Cash to Raise Before the Opening", table(["Part", "Amount"], [
@@ -665,6 +672,11 @@ type FundingSource = ReturnType<typeof allFunding>[number];
  * Foundation page records: a loan's rate and repayments, an investor's
  * share. "" when none is recorded.
  */
+/** An amount's share of a total, as a whole percent; "" with no total. */
+function shareOf(amount: number, total: number): string {
+    return total > 0.005 ? Math.round(amount / total * 100) + "%" : "";
+}
+
 /** Why the Establishment need is more than the cash to raise before the opening: the one-time costs paid at or after it. */
 function establishmentNote(f: Foundation, establishment: number, format: (amount: number) => string): ExportBlock[] {
     const later = establishment - (f.funds?.cashToRaise ?? 0);

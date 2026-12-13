@@ -174,4 +174,14 @@ describe("each figure says what it counts", () => {
         expect(summary.indexOf("Mass-market textiles look generic and pill quickly")).toBeLessThan(summary.indexOf("was founded by"));
     });
 
+
+    test("the Funding Request gives each use of funds its share, and the milestones the money reaches (Lumen)", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
+        expect(documents).toMatch(/^\| Establishment \| £7,717 \| 13% \| By Apr 2025 \|/m);
+        expect(documents).toMatch(/^\| Total \| £60,183 \| 100% \|/m);
+        expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
+        expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
+    });
+
 });
