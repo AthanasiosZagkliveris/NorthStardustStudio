@@ -20,7 +20,7 @@ describe("a card's title row places its x itself (owner, 2026-12-07)", () => {
     });
 
     it("pushes the x to the right end of the line, on the title's middle (card-title-row.css)", () => {
-        const css = readFileSync("src/styles/card-title-row.css", "utf8").replace(/\s+/g, "");
+        const css = readFileSync("src/styles/cards/card-title-row.css", "utf8").replace(/\s+/g, "");
         expect(css).toContain(".card-x-row>.card-title-remove{margin-left:auto;align-self:center;}");
     });
 

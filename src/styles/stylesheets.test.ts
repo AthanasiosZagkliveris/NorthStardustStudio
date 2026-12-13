@@ -13,7 +13,7 @@ const root = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, root), "utf8");
 const LIST = "src/styles/stylesheets.ts";
 const ORDER = "src/styles/app.css";
-const DEV_ONLY = "src/styles/library.css";
+const DEV_ONLY = "src/styles/pages/library.css";
 
 function filesUnder(folder: string, pattern: RegExp): string[] {
     return readdirSync(new URL(folder + "/", root), { recursive: true })

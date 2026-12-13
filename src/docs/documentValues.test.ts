@@ -11,7 +11,7 @@ import { sheetSource } from "../test/stylesheet.ts";
 
 const NOT_DEFINED: string[] = [];
 
-const names = Object.keys(import.meta.glob("../styles/*.css")).map(path => path.split("/").pop() as string);
+const names = Object.keys(import.meta.glob(["../styles/*.css", "../styles/{controls,cards,shell,pages}/*.css"])).map(path => path.split("/").pop() as string);
 const sheets = names.map(name => ({ name, text: sheetSource(name) }));
 const defs = collectDefinitions(sheets);
 // (a built path, not a literal: Vite turns new URL("literal", import.meta.url) into an asset URL)

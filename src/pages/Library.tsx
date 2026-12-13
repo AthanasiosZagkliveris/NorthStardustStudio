@@ -3,7 +3,7 @@ import "./Conversation";
 
 import { galleries } from "../library/gallery";
 import { assets } from "../library";
-import "../styles/library.css";
+import "../styles/pages/library.css";
 
 /**
  * THE LIBRARY GALLERY (development only; App.tsx mounts /library only in

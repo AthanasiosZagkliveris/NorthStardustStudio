@@ -10,6 +10,7 @@ Status: **reference**, written 2026-10-22. Where the app's files, the examples a
 | The desktop shell | `src-tauri/` (its icons in `icons/`, made by `npm run icons` from the logo files in `icon-source/`) | yes (the desktop build) |
 | The page and its settings | `index.html`, `public/`, `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `tsconfig.node.json` | yes (the build reads them) |
 | The test and check settings | `vitest.config.ts` | no |
+| **The stylesheets** | `src/styles/`: `app.css` (every sheet, in its one order and layer), the tokens and generated sheets at the top; then one folder per part, as the components: `controls/` (buttons, cells, pickers, arrows), `cards/` (frame, title band, bands, rows), `shell/` (header, rails, Notes, Calendar, menus), `pages/` (Landing, Settings, Workbook, the Capability pages); `conversation/` and `section-tiles/` hold the System pages' and the tiles' sheets behind their index sheets. A sheet is named by its own name in the tests and tools (`inStyles`, `topSheets` in `tools/scripts/lint/css-imports.ts`) | yes |
 | **Tests** | `src/**/*.test.*` and `src/test/` | no |
 | **The component library** | `src/library/`; its gallery is reached only by `npm run dev` (`import.meta.env.DEV` in `App.tsx`) and is absent from the build | no (development only) |
 | **The examples** | `src/data/examples/` (two organisations; the app loads them through `services/ExampleOrganizations.ts`); one copy only (`examples.test.ts` updates it) | yes (they are the demo data) |

@@ -9,7 +9,7 @@ export const calendarDayList: AssetContract = {
     kind: "calendar part",
     summary: "The chosen day's date as its title, with the AddButton Today at the title's right end while another day or month is in view; then the day's entries (Calendar entry) in time order, or \"Nothing on this date.\"; then \"+ Add note\" last.",
     component: "src/components/calendar/CalendarDayList.tsx",
-    stylesheet: "src/styles/organization-calendar.css",
+    stylesheet: "src/styles/shell/organization-calendar.css",
     parts: [
         "title (the date in the reader's format; Today at its right end)",
         "entries (Calendar entry, by time), or the empty line",

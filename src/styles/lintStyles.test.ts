@@ -77,7 +77,7 @@ describe("the style lint's rules", () => {
 describe("the stylesheets", () => {
 
     // Every stylesheet of src/styles: the glob lists the names (a plain CSS import is an empty module in the test runner, and so is a raw one), the files are read from disk.
-    const names = Object.keys(import.meta.glob("./*.css")).sort().map(path => path.replace("./", ""));
+    const names = Object.keys(import.meta.glob(["./*.css", "./{controls,cards,shell,pages}/*.css"])).map(path => path.split("/").pop() as string).sort();
     const files = names.map(name => ({ name, text: sheetSource(name) }));
     const baseline = baselineFile as Baseline;
 

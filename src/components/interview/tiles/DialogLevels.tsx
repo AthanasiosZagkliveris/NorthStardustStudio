@@ -206,7 +206,7 @@ export function DialogHeading({ title, info, noteSize, band, stacked, fold, lead
     info?: InfoPoint[];
     noteSize?: "standard" | "wide" | "double";
     /** THE TITLE BAND PART (owner, 2026-12-05: "define the modular parts from the existed ... dialogue and floated cards"): the heading draws its own head row,
-        the one element a dialog's title band (src/styles/title-band.css) is laid on (`data-part="dialog-title"`); `stacked`: a purpose pair's column head,
+        the one element a dialog's title band (src/styles/cards/title-band.css) is laid on (`data-part="dialog-title"`); `stacked`: a purpose pair's column head,
         a Section band on a phone (section-band.css); `children`: what stands on the title's row after it (a view's choice). */
     band?: boolean;
     stacked?: boolean;

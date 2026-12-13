@@ -23,8 +23,8 @@ export const rails: AssetContract = {
     kind: "navigation rail",
     summary: "The Pages and Sections rails: a column of items, each a bullet and a label in one button. Rest, lit and hover looks; in a tab of the one rail geometry: bullets only (the name a tooltip) in the 53px tab, labels inline in the 388px named tab only where it fits beside the frame and every label is whole (layout rules section 10, \"One rail for every layer\").",
     component: "src/components/interview/rails/BulletRail.tsx",
-    stylesheet: "src/styles/bullet-rail.css",
-    alsoStylesheets: ["src/styles/status-shape.css", "src/styles/global.css"],
+    stylesheet: "src/styles/shell/bullet-rail.css",
+    alsoStylesheets: ["src/styles/controls/status-shape.css", "src/styles/global.css"],
     parts: ["nav (the rail)", "list (18px between items)", "item button (label, 12px gap, bullet; 2px padding above and below)", "bullet (a plain dot, or a page status shape)", "label (a tooltip in the dots-only tab; inline, one 16px row, in the named tab)"],
     states: ["rest", "hover", "focus", "open"],
     variants: [

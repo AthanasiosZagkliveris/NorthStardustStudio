@@ -11,7 +11,7 @@ export const cellRemoveX: AssetContract = {
     kind: "remove button",
     summary: "A frameless X inside a cell, at its right end, that removes what the cell holds (an action line of a stage, a linked action of an expense). It grows 20% with a soft red glow under the pointer and the focus.",
     component: "src/components/controls/CellRemoveButton.tsx",
-    stylesheet: "src/styles/remove-button.css",
+    stylesheet: "src/styles/controls/remove-button.css",
     alsoStylesheets: ["src/styles/global.css", "src/styles/components.generated.css"],
     parts: ["button (the 24px target, no frame)", "two bars (::before, ::after) turned +45 and -45 degrees, drawn from the middle"],
     states: ["rest", "hover", "focus", "disabled"],

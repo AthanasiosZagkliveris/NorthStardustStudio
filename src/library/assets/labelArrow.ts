@@ -11,7 +11,7 @@ export const labelArrow: AssetContract = {
     kind: "fold arrow",
     summary: "One frameless triangle beside a label or a title that shows or hides what belongs to it. Outline at rest, filled under the pointer and the keyboard focus; right while hidden, down while open.",
     component: "src/components/interview/fields/FoldArrow.tsx",
-    stylesheet: "src/styles/label-arrow.css",
+    stylesheet: "src/styles/controls/label-arrow.css",
     parts: ["button (the hit area)", "triangle (svg polygon, 2px line inside its edge)"],
     states: ["rest", "hover", "focus", "closed", "open"],
     variants: [

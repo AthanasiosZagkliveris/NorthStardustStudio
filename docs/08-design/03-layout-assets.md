@@ -10,7 +10,7 @@ Written from the asset contracts in `src/library`; the library runner (`npm run 
 
 One frameless triangle beside a label or a title that shows or hides what belongs to it. Outline at rest, filled under the pointer and the keyboard focus; right while hidden, down while open.
 
-- **Kind:** fold arrow. **Code:** `src/components/interview/fields/FoldArrow.tsx`. **Stylesheet:** `src/styles/label-arrow.css`.
+- **Kind:** fold arrow. **Code:** `src/components/interview/fields/FoldArrow.tsx`. **Stylesheet:** `src/styles/controls/label-arrow.css`.
 - **Parts:** button (the hit area); triangle (svg polygon, 2px line inside its edge).
 - **States:** rest, hover, focus, closed, open.
 - **Used in:** chapter titles of 3. Infrastructure & Capability; a founder's Responsibilities and Completed; a card's Links; the Initiatives of an Objective.
@@ -75,7 +75,7 @@ A square button with a drawn plus that adds a card or a row. A swap of two colou
 
 A 24px round "i" after a label that opens a note. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.
 
-- **Kind:** round button. **Code:** `src/components/interview/fields/InfoNote.tsx`. **Stylesheet:** `src/styles/conversation.css` (also `src/styles/section-tiles.css`, `src/styles/capability-edges.css`, `src/styles/global.css`).
+- **Kind:** round button. **Code:** `src/components/interview/fields/InfoNote.tsx`. **Stylesheet:** `src/styles/conversation.css` (also `src/styles/section-tiles.css`, `src/styles/cards/capability-edges.css`, `src/styles/global.css`).
 - **Parts:** button (24px disc with a stroke); the letter i (bold italic, small size); an invisible 24px hit area (::after).
 - **States:** rest, hover, focus, open.
 - **Used in:** after the label of nearly every field and every section or column title; dialog headers and the box names over a floating card; a tick box's label (outside it).
@@ -110,7 +110,7 @@ A 24px round "i" after a label that opens a note. A swap of two colours under th
 
 A 32px square with a drawn X that removes a card or a row. Red stroke and X at rest, filled red under the pointer and the focus; it never changes size.
 
-- **Kind:** remove button. **Code:** `src/components/interview/cards/BusinessCardFields.tsx (RemoveButton) and the other cards that use .strategy-box-remove`. **Stylesheet:** `src/styles/remove-button.css` (also `src/styles/section-tiles.css`, `src/styles/global.css`).
+- **Kind:** remove button. **Code:** `src/components/interview/cards/BusinessCardFields.tsx (RemoveButton) and the other cards that use .strategy-box-remove`. **Stylesheet:** `src/styles/controls/remove-button.css` (also `src/styles/section-tiles.css`, `src/styles/global.css`).
 - **Parts:** button (the square, 2px stroke); two bars (::before, ::after) turned +45 and -45 degrees, drawn from the middle of the box.
 - **States:** rest, hover, focus, disabled.
 - **Used in:** every card's delete and every row's remove (performers, milestones, costs, partners ...); the older removes that share its look: profile cards, brand holder clear, legal entity field remove.
@@ -143,7 +143,7 @@ A 32px square with a drawn X that removes a card or a row. Red stroke and X at r
 
 A frameless X inside a cell, at its right end, that removes what the cell holds (an action line of a stage, a linked action of an expense). It grows 20% with a soft red glow under the pointer and the focus.
 
-- **Kind:** remove button. **Code:** `src/components/controls/CellRemoveButton.tsx`. **Stylesheet:** `src/styles/remove-button.css` (also `src/styles/global.css`, `src/styles/components.generated.css`).
+- **Kind:** remove button. **Code:** `src/components/controls/CellRemoveButton.tsx`. **Stylesheet:** `src/styles/controls/remove-button.css` (also `src/styles/global.css`, `src/styles/components.generated.css`).
 - **Parts:** button (the 24px target, no frame); two bars (::before, ::after) turned +45 and -45 degrees, drawn from the middle.
 - **States:** rest, hover, focus, disabled.
 - **Used in:** the action lines of a channel's journey stages and the linked actions (#12, #14 ...) of a channel's expense, on a subchannel's card (owner, 2026-11-14 12:38); never a card's or a row's own x: that is the framed Remove x.
@@ -172,7 +172,7 @@ A frameless X inside a cell, at its right end, that removes what the cell holds 
 
 The Pages and Sections rails: a column of items, each a bullet and a label in one button. Rest, lit and hover looks; in a tab of the one rail geometry: bullets only (the name a tooltip) in the 53px tab, labels inline in the 388px named tab only where it fits beside the frame and every label is whole (layout rules section 10, "One rail for every layer").
 
-- **Kind:** navigation rail. **Code:** `src/components/interview/rails/BulletRail.tsx`. **Stylesheet:** `src/styles/bullet-rail.css` (also `src/styles/status-shape.css`, `src/styles/global.css`).
+- **Kind:** navigation rail. **Code:** `src/components/interview/rails/BulletRail.tsx`. **Stylesheet:** `src/styles/shell/bullet-rail.css` (also `src/styles/controls/status-shape.css`, `src/styles/global.css`).
 - **Parts:** nav (the rail); list (18px between items); item button (label, 12px gap, bullet; 2px padding above and below); bullet (a plain dot, or a page status shape); label (a tooltip in the dots-only tab; inline, one 16px row, in the named tab).
 - **States:** rest, hover, focus, open.
 - **Used in:** the Pages rail (left) and the Sections rail (right) beside the interview card.
@@ -211,7 +211,7 @@ The Pages and Sections rails: a column of items, each a bullet and a label in on
 
 The way back out of a dialog or card: a left-pointing triangle and the word Back. Plain at rest; the card's tint, thickened, under the pointer and the focus.
 
-- **Kind:** navigation button. **Code:** `src/components/interview/tiles/SectionTiles.tsx (the dialog foot's .section-tile-back, the rail tab's .carousel-rail-back`. **Stylesheet:** `src/styles/section-tiles.css` (also `src/styles/label-arrow.css`, `src/styles/global.css`).
+- **Kind:** navigation button. **Code:** `src/components/interview/tiles/SectionTiles.tsx (the dialog foot's .section-tile-back, the rail tab's .carousel-rail-back`. **Stylesheet:** `src/styles/section-tiles.css` (also `src/styles/controls/label-arrow.css`, `src/styles/global.css`).
 - **Parts:** button; back-arrow (a solid left-pointing triangle, 0.8em high); the word Back (capitals in the rail form).
 - **States:** rest, hover, focus.
 - **Used in:** the foot of every section dialog; the rail tab beside a dialog's card.
@@ -245,7 +245,7 @@ The way back out of a dialog or card: a left-pointing triangle and the word Back
 
 The standard 36px fold arrow: an outlined triangle, right while folded and down while open, filled under the pointer and the keyboard focus (no ground, no ring under the pointer); a primary stroke on the button under the keyboard focus.
 
-- **Kind:** fold arrow. **Code:** `src/components/interview/fields/FoldArrow.tsx`. **Stylesheet:** `src/styles/fold-arrow.css` (also `src/styles/card-folding.css`).
+- **Kind:** fold arrow. **Code:** `src/components/interview/fields/FoldArrow.tsx`. **Stylesheet:** `src/styles/controls/fold-arrow.css` (also `src/styles/cards/card-folding.css`).
 - **Parts:** button (36px square, 1px stroke, transparent at rest); triangle (::before, an outlined mask from the button's middle, filled under the pointer).
 - **States:** rest, hover, focus, open, closed.
 - **Used in:** every folding card, group and section head; the Segment card's arrow column, the Relationship Type rows, the Customer Engagement reference rows.
@@ -274,7 +274,7 @@ The standard 36px fold arrow: an outlined triangle, right while folded and down 
 
 A drawn dropdown: a 44px trigger in one of the standard widths (or hugging its widest option) with a chevron, and a floating list of 43px options exactly as wide as the trigger.
 
-- **Kind:** dropdown. **Code:** `src/components/interview/fields/OptionPicker.tsx`. **Stylesheet:** `src/styles/option-picker.css` (also `src/styles/global.css`, `src/styles/conversation.css`).
+- **Kind:** dropdown. **Code:** `src/components/interview/fields/OptionPicker.tsx`. **Stylesheet:** `src/styles/controls/option-picker.css` (also `src/styles/global.css`, `src/styles/conversation.css`).
 - **Parts:** trigger (button.interview-input with the value, a hidden copy of every option, and a drawn chevron); list (role listbox, floating under the trigger); option (role option; the chosen one bold, aria-selected).
 - **States:** rest, hover, focus, open, disabled.
 - **Used in:** every choice of one value on the Foundation pages and in the cards; frequencies, statuses, types, currencies, countries (searchable); ONE OPTION IS A RECORD (owner, 2026-11-14 14:21): with a single option it shows that option read only (.option-picker-record, the read-only value's look, the field's height) and saves it; a second option makes it a dropdown again. An optional link keeps its dropdown (keepChoice), as does an option that does something (+ Add, Other...).
@@ -318,7 +318,7 @@ A drawn dropdown: a 44px trigger in one of the standard widths (or hugging its w
 
 The one surface every floating card stands on: 494px wide, every kind (a founder's too), 8px corners, 12px padding and 12px between everything, a height that follows its contents, an inset light and shade edge and a drop shadow, in the tint of its tile and the colours of the reading mode.
 
-- **Kind:** card base. **Code:** `src/components/interview/tiles/SectionTiles.tsx, the FloatingCards component`. **Stylesheet:** `src/styles/section-tiles.css` (also `src/styles/capability-edges.css`, `src/styles/global.css`).
+- **Kind:** card base. **Code:** `src/components/interview/tiles/SectionTiles.tsx, the FloatingCards component`. **Stylesheet:** `src/styles/section-tiles.css` (also `src/styles/cards/capability-edges.css`, `src/styles/global.css`).
 - **Parts:** host (a dialog over the page, which is neither darkened nor inert, placed by its tile); stack (one card, or a parent above its child); item (the box name, then the card); caption (the box name, with the box's "i"); body (the card: its ground, edge and shadow).
 - **States:** rest, open.
 - **Used in:** every floating card on the Foundation pages (Identity, Brand, Business, Strategy); the Resource, Activity, Partner, Provider, Founder, Legal Entity and Brand cards.
@@ -379,7 +379,7 @@ The one surface every floating card stands on: 494px wide, every kind (a founder
 
 A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 over them. Alone, the rounds fill the width under the question; in a group, the right half beside each row's words.
 
-- **Kind:** choice control. **Code:** `src/components/controls/RatingScale.tsx, RatingScaleGroup.tsx, RatingScaleEnds.tsx`. **Stylesheet:** `src/styles/rating-scale.css` (also `src/styles/radio-choice.css`).
+- **Kind:** choice control. **Code:** `src/components/controls/RatingScale.tsx, RatingScaleGroup.tsx, RatingScaleEnds.tsx`. **Stylesheet:** `src/styles/controls/rating-scale.css` (also `src/styles/controls/radio-choice.css`).
 - **Parts:** the row's words, or a tick and its words (a group's row); the track: five radio rounds, spread evenly; the numbers 1 to 5, once per group, each over its round.
 - **States:** rest, hover, focus, disabled.
 - **Used in:** the Segment card: household income, gender mix, kind of area, online comfort (and the end user's), market growth, crowding (Questions 12); the Profile card: B1 and E1 to E3, the Emotional and Social needs (Questions 13); the Competitor card: K4 and K6 to K9, K8 and K9 banded (Questions 14).
@@ -410,7 +410,7 @@ A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 ove
 
 The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded; one day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down; a sideways swipe changes the month.
 
-- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarMonth.tsx`. **Stylesheet:** `src/styles/organization-calendar.css`.
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarMonth.tsx`. **Stylesheet:** `src/styles/shell/organization-calendar.css`.
 - **Parts:** month line (NavArrow, the month and year, NavArrow); weekday names (seven, from the week's first day); days (DayButton, 42: the month's own and the faded days around it; today ringed, the chosen one filled; up to three dots and a "+N").
 - **States:** rest, hover, focus.
 - **Used in:** an Organisation's Calendar; Your Calendar on the Organisations screen.
@@ -442,7 +442,7 @@ The month in view with its arrows, seven weekday names from the week's first day
 
 The chosen day's date as its title, with the AddButton Today at the title's right end while another day or month is in view; then the day's entries (Calendar entry) in time order, or "Nothing on this date."; then "+ Add note" last.
 
-- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarDayList.tsx`. **Stylesheet:** `src/styles/organization-calendar.css`.
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarDayList.tsx`. **Stylesheet:** `src/styles/shell/organization-calendar.css`.
 - **Parts:** title (the date in the reader's format; Today at its right end); entries (Calendar entry, by time), or the empty line; "+ Add note" (AddButton), last.
 - **States:** rest, open.
 - **Used in:** an Organisation's Calendar; Your Calendar on the Organisations screen.
@@ -464,7 +464,7 @@ The chosen day's date as its title, with the AddButton Today at the title's righ
 
 One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows its link (Open card: its card at the date's field; Open Settings for a key date kept there; Open page only for a date with no card), its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.
 
-- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/organization-calendar.css` (also `src/styles/card-title-row.css`, `src/styles/tick-cell.css`, `src/styles/notepad.css`).
+- **Kind:** calendar part. **Code:** `src/components/calendar/CalendarEntry.tsx`. **Stylesheet:** `src/styles/shell/organization-calendar.css` (also `src/styles/cards/card-title-row.css`, `src/styles/controls/tick-cell.css`, `src/styles/shell/notepad.css`).
 - **Parts:** title line (CardTitleRow: kind, time, name; an open note's x last); open part (the link to where the date is, an optional Time, Notes) for a card date; the Notes' card for a note.
 - **States:** closed, open, hover, focus.
 - **Used in:** every entry of a chosen day; an entry pressed in a period's list opens here, in its day.
@@ -491,7 +491,7 @@ One entry of a day: closed, a row; open, a card with 12px room on every side, it
 
 The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.
 
-- **Kind:** card. **Code:** `src/components/controls/CardFrame.tsx`. **Stylesheet:** `src/styles/card-frame.css` (also `src/styles/title-band.css`, `src/styles/card-title-row.css`).
+- **Kind:** card. **Code:** `src/components/controls/CardFrame.tsx`. **Stylesheet:** `src/styles/cards/card-frame.css` (also `src/styles/cards/title-band.css`, `src/styles/cards/card-title-row.css`).
 - **Parts:** frame (its edge and ground, the kind's); title row on its band (CardHead, or CardTitleRow for a card with no fold, number or name cell), the frame's first child; body (CardBody: fields, bands, lines, Notes).
 - **States:** rest, open, closed.
 - **Used in:** every card of every page (CardShell, the Activity card); an open Calendar entry.
@@ -524,7 +524,7 @@ The box every card stands in. It owns the card's room, 12px inside its edge on e
 
 An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart; unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus; unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.
 
-- **Kind:** field part. **Code:** `src/components/controls/TickCell.tsx`. **Stylesheet:** `src/styles/tick-cell.css`.
+- **Kind:** field part. **Code:** `src/components/controls/TickCell.tsx`. **Stylesheet:** `src/styles/controls/tick-cell.css`.
 - **Parts:** tick; label; cell (while ticked: open; unticked: closed).
 - **States:** closed, open, hover, focus.
 - **Used in:** a note's Date and Time (Notes panel and a Calendar day); a Calendar card date's Time.

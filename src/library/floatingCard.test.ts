@@ -9,7 +9,7 @@ import { SCREEN_CLASSES } from "./contract.ts";
    every screen class), and its parts must name properties that exist. */
 
 const floatingCard = assets.find(asset => asset.name === "Floating card")!;
-const names = Object.keys(import.meta.glob("../styles/*.css")).map(path => path.split("/").pop() as string);
+const names = Object.keys(import.meta.glob(["../styles/*.css", "../styles/{controls,cards,shell,pages}/*.css"])).map(path => path.split("/").pop() as string);
 const defs = collectDefinitions(names.map(name => ({ name, text: sheetSource(name) })));
 
 describe("the floating card base's contract", () => {

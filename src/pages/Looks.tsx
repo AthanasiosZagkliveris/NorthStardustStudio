@@ -4,7 +4,7 @@ import "./Conversation";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import { looks, type Look } from "../library/inventory/looks.generated.ts";
-import "../styles/library.css";
+import "../styles/pages/library.css";
 import { FILL_OFF } from "../components/controls/fillOff.ts";
 
 const MODES = ["light", "dark", "sepia"] as const;

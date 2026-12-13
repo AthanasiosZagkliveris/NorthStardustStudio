@@ -10,15 +10,13 @@
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compareWithBaseline, lintStyles, toBaseline } from "./styles.ts";
-import { readSheet } from "./css-imports.ts";
+import { readSheet, topSheets } from "./css-imports.ts";
 
 const styles = new URL("../../../src/styles/", import.meta.url);
 const baselineUrl = new URL("./styles-baseline.json", import.meta.url);
 
-const files = readdirSync(styles)
-    .filter(name => name.endsWith(".css"))
-    .sort()
-    .map(name => ({ name, text: readSheet(name, path => readFileSync(new URL(path, styles), "utf8")) }));
+const files = topSheets(folder => readdirSync(new URL(folder ? folder + "/" : "./", styles)))
+    .map(([name, at]) => ({ name, text: readSheet(at, path => readFileSync(new URL(path, styles), "utf8")) }));
 const findings = lintStyles(files);
 
 if (process.argv.includes("--write-baseline")) {
