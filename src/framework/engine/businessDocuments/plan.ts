@@ -17,7 +17,7 @@ import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERIN
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { demandBasis, details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
-import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf } from "../financial/FinancialModel.ts";
+import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown } from "../financial/FinancialModel.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
 import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts";
@@ -51,7 +51,7 @@ function executiveSummary(f: Foundation): ExportBlock[] {
             : "";
 
     const offer = offerings.length
-        ? (opening ? "It" : f.name) + " offers " + joinNames(offerings) + (segments.length ? " to " + joinNames(segments.map(midSentence)) : "") + "."
+        ? (opening ? "It" : f.name) + " offers " + joinNames(offerings) + (segments.length ? " to " + joinNames(segments) : "") + "."
         : "";
 
     const money = position.need > 0
@@ -115,16 +115,6 @@ function bulletCell(items: string[] | undefined): string {
 /** A level-2 heading and what is under it, or nothing when nothing is. */
 function titled2(title: string, blocks: ExportBlock[]): ExportBlock[] {
     return blocks.length === 0 ? [] : [heading(title, 2), ...blocks];
-}
-
-/**
- * A name as it reads mid-sentence: "Small professional-services firms"
- * becomes "small professional-services firms"; a word in capitals
- * (NYC, UK) or a proper name after the first word keeps them.
- */
-function midSentence(name: string): string {
-    const trimmed = name.trim();
-    return /^[A-Z][a-z]/.test(trimmed) ? trimmed.charAt(0).toLowerCase() + trimmed.slice(1) : trimmed;
 }
 
 /** Prose that may run to several paragraphs, one block each. */
@@ -224,7 +214,7 @@ function marketBlocks(f: Foundation): ExportBlock[] {
 function offeringBlocks(f: Foundation): ExportBlock[] {
     return [
         ...f.segments.flatMap(segment => [
-            heading("For " + (midSentence(segment.name) || "an unnamed segment")),
+            heading("For " + (segment.name.trim() || "an unnamed segment")),
             ...labelled("Value proposition", segment.valueProposition),
             ...table(["Offering", "Type", "What it does", "Customer benefit", "Price", "Pricing model"], segment.offerings.map(offering => {
                 const stream = f.revenuePage.streams.find(entry => entry.offeringId === offering.id);
@@ -789,7 +779,7 @@ function economicsBlocks(f: Foundation): ExportBlock[] {
             : "The running costs, " + f.format(economics.running) + " a month, are each Offering's own where they serve it alone; the rest are shared by each Offering's revenue."),
         ...table(["Offering", "Price", "Direct cost", "Contribution", "Full cost", "Margin", "Sales a month"], rows.map(row => [
             offeringName(f.foundationValue, row.offeringId) || "Unnamed Offering",
-            f.format(row.price ?? 0),
+            priceShown(row.price ?? 0, row.delivery, f.format),
             f.format(row.direct),
             row.contribution === null ? "" : f.format(row.contribution),
             f.format(row.full),

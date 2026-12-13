@@ -15,7 +15,7 @@ import { offeringStartsById } from "../../../framework/engine/answers/EffectiveA
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
-import { chargeOf, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createRevenueStream, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
+import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createRevenueStream, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -696,7 +696,7 @@ export default function FinancialSustainabilityEditor({
                     info: ["One sale of this Offering, as Cost of each Offering on Costs, Funding & Position counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
                     body: (
                         <FigureTiles tiles={[
-                            { label: "Price", value: format(own.price), ...(competitorsRange ? { detail: "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") } : {}) },
+                            { label: "Price", value: priceShown(own.price, own.delivery, format), ...(competitorsRange ? { detail: "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") } : {}) },
                             { label: "Direct cost", value: format(own.direct) },
                             { label: "Contribution", value: own.contribution === null ? "—" : format(own.contribution), ...(below ? { tone: "risk" as const, detail: "Each sale costs more than its price." } : {}) },
                             { label: "Full cost", value: format(own.full), detail: "Running costs " + format(own.runningOfOne) },

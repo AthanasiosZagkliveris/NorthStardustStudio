@@ -157,7 +157,9 @@ const QUESTIONS: readonly ProfileQuestion[] = [
     },
     {
         id: "c4", box: "hubs", label: "Which events does {s} attend?", many: true,
-        options: [{ id: "market", label: "Market / pop-up" }, { id: "fair", label: "Trade fair / exhibition" }, { id: "workshop", label: "Workshop / class" }, { id: "talk", label: "Talk / conference" }, OTHER], other: true,
+        // (Named as the In Person channels a founder adds for them, so a Profile's events, a Competitor's and the founder's own channels read alike: owner,
+        // 2026-12-13, "Values, and texts should be the same".)
+        options: [{ id: "market", label: "Market / Pop-up" }, { id: "fair", label: "Trade Fair / Exhibition" }, { id: "workshop", label: "Workshop / Class" }, { id: "talk", label: "Talk / Conference" }, OTHER], other: true,
         info: ["The kinds of events a typical person of the Segment goes to.", "Write the names of the events in the note."]
     },
     // C1 opens Information & Shopping Habits (owner, 2026-11-08, P8): the devices they find and buy on are a shopping habit, not a place they meet (the code stays C1).
@@ -505,7 +507,7 @@ export function profileQuestionsOf(box: ProfileBox, segment: SegmentAnswers, con
 }
 
 /**
- * The options a question offers a Profile: a business Segment's Profile is not offered a Market / pop-up, a consumer's event (C4; owner, 2026-11-08), nor the
+ * The options a question offers a Profile: a business Segment's Profile is not offered a Market / Pop-up, a consumer's event (C4; owner, 2026-11-08), nor the
  * goal Enjoyment, a person's own (E1; 2026-11-08).
  */
 export function profileOptionsOf(question: ProfileQuestion, context: SegmentContext): ProfileQuestion["options"] {

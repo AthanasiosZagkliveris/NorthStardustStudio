@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,456 tests in 233 files.**
+**2,458 tests in 233 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 917 | 71 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
+| [Business rules](#business-rules-every-test) | 922 | 72 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 176 | 23 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -1895,7 +1895,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-71 files, 917 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+72 files, 922 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 462 tests)
 
@@ -2668,6 +2668,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
+### src/framework/engine/businessDocuments/ (1 file, 5 tests)
+
+#### documentsAsTyped.test.ts (5)
+
+- **the documents print what the app holds** (5)
+  - Lumen & Loom Studio: typed names keep their capitals
+  - Quillfield Automation: typed names keep their capitals
+  - Lumen & Loom Studio: each Offering's price as typed is in every row that prices it
+  - Quillfield Automation: each Offering's price as typed is in every row that prices it
+  - the check finds a changed name and a hidden price (it is not run on nothing)
+
 ### src/framework/engine/capability/ (1 file, 6 tests)
 
 #### skills.test.ts (6)
@@ -3323,9 +3334,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-24 files, 179 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+23 files, 176 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
-### src/data/ (6 files, 44 tests)
+### src/data/ (5 files, 41 tests)
 
 #### betaQuestionnaire.test.ts (9)
 
@@ -3339,13 +3350,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - rates only the documents and tools opened, and leaves out a group with none
   - counts an answer only when it fits its question
   - sets E9's range by the Organisation's currency, US dollars for any other
-
-#### deviceWords.test.ts (3)
-
-- **words that fit the device** (3)
-  - reads Click as Tap on a touch screen, and keeps it with a pointer
-  - shows no shortcut, key, hover or click in the Handbook on a touch screen
-  - keeps the keyboard shortcuts with a mouse or a trackpad
 
 #### edition.test.ts (3)
 
@@ -3882,7 +3886,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists only custom properties its stylesheet reads
   - gives the label arrow the shape its stylesheet draws
   - gives the plus box the sizes and the swap its stylesheet draws
-  - gives the info note its 16px disc, the 24px hit area, the gap and the page-3 stroke its stylesheets draw
+  - gives the info note the disc, the hit area, the gap and the page-3 stroke its stylesheets draw
   - gives the remove x the size, the stroke, the bars and the swap its stylesheet draws
   - gives the in-cell x its 24px target, no frame, the X in red, the growth of a quarter with a soft glow (owner, 2026-11-23 17:28 UTC+2), the ring and the reduced motion (owner, 2026-11-14 12:29)
   - gives the rails the gaps, the growth, the rings and the wide breakpoint their stylesheet draws

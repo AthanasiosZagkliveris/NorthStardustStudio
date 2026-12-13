@@ -165,6 +165,8 @@ The decisions below are as built on 2026-11-17 and 2026-11-18; the chapter as it
 
 ## 9. Phrases for the Business Plan
 
+**The documents print what the app holds** (owner, 2026-12-13: "Values, and texts should be the same"; the documents are an output, built by the app's code from the answers, with no AI and no internet). A name the founder typed (a Segment, Profile, Offering, Competitor or funding source) is printed exactly as typed, never with its capitals changed. A figure reads the same in every document and on the page that holds it: where a figure adds something to a typed one, the typed one stays in view ("£184 (£180 + £4 delivery)": the price with its share of the delivery charge, `priceShown`). One thing has one label across the app (a Competitor's channels, K5, are named as the channel categories). An option's words may start with a small letter inside a sentence, as written English does. The app may hold answers the documents do not print. Check: `documentsAsTyped.test.ts`, on both examples.
+
 | Answer | Option → phrase |
 |---|---|
 | RV1 (plan) | cost-plus → its costs plus a margin; market → the prices of similar offers; value → its worth to customers; launch → a launch price to win first customers |

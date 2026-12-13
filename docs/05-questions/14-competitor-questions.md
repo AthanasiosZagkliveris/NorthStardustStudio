@@ -137,7 +137,7 @@ This follows the type rules already built for the text boxes: a substitute has n
   - Community: the Profile's own list (C3): Facebook Group, Discord, Reddit, Slack, Meetup
   - Website
   - Marketplace: Etsy, Amazon, eBay, Not On The High Street, Upwork, Fiverr (no Profile question to compare with; recorded only)
-  - In person: the Profile's own list (C4): Market / pop-up, Trade fair / exhibition, Workshop / class, Talk / conference
+  - In person: the Profile's own list (C4): Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Talk / Conference
   - Email
   - Online / live
   - Shops or wholesalers
