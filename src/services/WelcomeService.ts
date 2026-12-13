@@ -1,5 +1,5 @@
 /*
-    WHAT THE FIRST VISIT SHOWS ONCE ON A DEVICE (Interface 12, sections 2 and 9): the invitation to the tour, the Organisations tour, the Capabilities tour, and the
+    WHAT THE FIRST VISIT SHOWS ONCE ON A DEVICE (Interface 11, sections 2 and 9): the invitation to the tour, the Organisations tour, the Capabilities tour, and the
     two hints on the spot (the first tile's, the first document's). The welcome itself is the Terms' agreement (TermsService). What was seen is kept on this
     device; storage that cannot be read means it is shown again next time. The Handbook's "Show the tour again" forgets both tours.
 */

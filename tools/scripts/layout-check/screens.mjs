@@ -26,7 +26,7 @@ const after = arg("after") ?? "http://localhost:1420";
 const out = fileURLToPath(new URL("../../../exports/screens/", import.meta.url));
 const snapshotScript = fileURLToPath(new URL("./style-snapshot.mjs", import.meta.url));
 
-/** The screen sizes of the layout rules (AI 9, section 4): their name in the scope line, the window, the reading modes taken. The tablets (2026-12-06,
+/** The screen sizes of the layout rules (Design 2, section 4): their name in the scope line, the window, the reading modes taken. The tablets (2026-12-06,
  *  Research 20): 768 x 1024 upright and 1024 x 768 sideways, the sizes between a phone and a laptop where a change aimed at either can land unseen. */
 const SIZES = [
     { name: "phone upright", size: "412x915", themes: "light" },

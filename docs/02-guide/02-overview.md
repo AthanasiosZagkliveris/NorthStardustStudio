@@ -33,7 +33,7 @@ Each page and screen has its specification under `docs/03-specifications/`:
 | Settings, Appearance (the reading modes), Focus | [settings](../03-specifications/07-settings/README.md), [Settings](../03-specifications/07-settings/README.md#the-settings-screen) |
 | The Inventory | [inventory](../03-specifications/05-inventory/README.md) |
 
-The questions are in `docs/05-questions/` (their register: Questions 6); the layout is the rulebook's (`docs/11-ai/09-layout-rules.md`).
+The questions are in `docs/05-questions/` (their register: Questions 6); the layout is the rulebook's (`docs/08-design/02-layout-rules.md`).
 
 ## 4. How the answers connect
 

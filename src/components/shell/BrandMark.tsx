@@ -53,7 +53,7 @@ export default function BrandMark({ organizationId, organizationName, lead = fal
     );
 
     // (In front of the name the mark stands inside the name's link (AppHeader); at the header's right end it is that link itself, to the Foundation's page
-    // (owner, 2026-12-11 15:35 UTC+2: "His Logo, the app should direct him to the Foundation (organisation) page"; Interface 1, "The header's two links").)
+    // (owner, 2026-12-11 15:35 UTC+2: "His Logo, the app should direct him to the Foundation (organisation) page"; Design 4, "The header's two links").)
     if (lead) {
         return picture;
     }

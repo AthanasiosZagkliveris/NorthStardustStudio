@@ -1,5 +1,5 @@
 /*
-    THE LAYOUT PROBE: measured in the page itself (docs/11-ai/09-layout-rules.md).
+    THE LAYOUT PROBE: measured in the page itself (docs/08-design/02-layout-rules.md).
 
     Loaded into an open page of the app (see run.mjs), it adds
     window.__layoutProbe with these calls (and checkWithTiles, checkFloating):
@@ -162,11 +162,11 @@
        swatch and its HEX, a list row's control beside its ×, a name typed
        with its suggestions. The group is the column. */
     const GROUPS = ".business-capability-price, .brand-colour-row, .legal-entity-number-row, .business-channel-resource-head, .strategy-metric-unit-currency, .suggested-input, .business-capability-quantity-price, .business-capability-performer, .business-channel-pick, .brand-image-text, .financial-milestone, .financial-schedule-row, .financial-cost-row, .legal-entity-founders, .strategy-period-box .month-picker, .strategy-objective-period .month-picker";
-    // Every card and section box (docs/11-ai/09-layout-rules.md, "Cards and section boxes").
+    // Every card and section box (docs/08-design/02-layout-rules.md, "Cards and section boxes").
     // (Heads whose title band runs 12px under them (title-band.css): the first field stands the card's 12px under the band, 24px under the head's content.)
     const BANDED_HEADS = ".brand-style-card > .strategy-box-head, .floating-card-body .financial-funding-card > .strategy-box-head, :is(.strategy-goal-box, .strategy-objective-box) > .strategy-box-head.strategy-card-head-flat:not([data-top-title]), .strategy-metric-box:not(.strategy-initiatives-box) > .strategy-box-head:not([data-top-title]), .strategy-theme-fields > .strategy-box-head.strategy-theme-head:first-child";
     const CARDS = ".legal-entity-section, .legal-entity-card, .business-foundation-card, .business-capability-activity, .financial-need-card, .financial-offering-cost-card, .financial-cost-row, .strategy-theme-box, .strategy-theme-panel, .strategy-goal-box, .strategy-objective-box, .strategy-metric-box, .roadmap-theme-box";
-    // The add buttons that span their list of cards (docs/11-ai/09-layout-rules.md,
+    // The add buttons that span their list of cards (docs/08-design/02-layout-rules.md,
     // "Card-list add buttons"): an explicit list, not every add.
     const CARD_LIST_ADDS = ["+ Add legal requirement", "+ Add expense", "+ Add Profile", "+ Add Competitor", "+ Add Offering"];
     const GRIDS = ".founders-profile-row, .business-capability-cost-grid, .business-founder-grid, .card-field-pairs-grid, .legal-entity-grid, .strategy-metric-fields";
@@ -329,7 +329,7 @@
     }
 
     /**
-     * The rulebook's checks (docs/11-ai/09-layout-rules.md). `spec` holds the
+     * The rulebook's checks (docs/08-design/02-layout-rules.md). `spec` holds the
      * values: { nameFromNumber, tolerance }.
      */
     /**
@@ -481,7 +481,7 @@
                 if (!control || !visible(control) || cell.classList.contains("business-field-inline") || cell.classList.contains("business-field-side") || cell.classList.contains("legal-entity-field-side") || cell.matches(".business-capability-cost-after:has(> .business-field-side), .legal-entity-tax-row, .legal-entity-registrations, .legal-entity-field-wide:has(.legal-entity-number-row), .legal-entity-field:has(> .numbered-list), .legal-entity-side-row, .founders-profile-row, .legal-entity-audience > .legal-entity-field + .legal-entity-field, .legal-entity-grid-requirement > *, .legal-entity-grid-expense-card > .legal-entity-field-wide, .founders-profile .founder-band, .business-segment-grid-single > .legal-entity-field")) {
                     continue;
                 }
-                // DECLARED (docs/11-ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Text holders and side cells"): in a box of bands (the Segment and Profile cards) a label with its cell beside it has the cell at the right end of the band, level with the label; `npm run check:card` measures it.
+                // DECLARED (docs/08-design/02-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Text holders and side cells"): in a box of bands (the Segment and Profile cards) a label with its cell beside it has the cell at the right end of the band, level with the label; `npm run check:card` measures it.
                 const pairLabel = control.closest(".business-segment-box .legal-entity-pair")?.querySelector(".field-label");
                 if (pairLabel && visible(pairLabel) && rect(pairLabel).top < rect(control).bottom && rect(pairLabel).bottom > rect(control).top && rect(pairLabel).right <= rect(control).left) {
                     continue;
@@ -491,7 +491,7 @@
                 if (founderLabel && !founderLabel.contains(control) && rect(founderLabel).right <= rect(control).left + 0.5 && rect(founderLabel).top < rect(control).bottom && rect(founderLabel).bottom > rect(control).top) {
                     continue;
                 }
-                // (A floated card's field on the card's grid (AI 9 s4, "One grid in a floated card", 2026-12-09): a side-label row, its label in the label
+                // (A floated card's field on the card's grid (Design 2 s4, "One grid in a floated card", 2026-12-09): a side-label row, its label in the label
                 // column and its cell from the control column; the walk's "floated-card-grid" measures it.)
                 const gridRow = cell.closest(".floating-card-body") ? control.closest(".business-foundation-field, .business-field-inline, .business-field-side") : null;
                 const gridLabel = gridRow && cell.contains(gridRow) && getComputedStyle(gridRow).display === "grid" ? gridRow.firstElementChild : null;
@@ -623,7 +623,7 @@
         for (const card of [...document.querySelectorAll(CARD + ", .legal-entity-section")].filter(visible).filter(box => !box.matches(".business-founder-unframed"))) {
             const frame = rect(card);
             for (const child of card.querySelectorAll("input, textarea, button, .option-picker, .notepad-chip, img, table")) {
-                // (A tablet upright's Back stands left of the page at the first card's top, outside the dialog by design: AI 9 s4, "A touch screen (a tablet)".)
+                // (A tablet upright's Back stands left of the page at the first card's top, outside the dialog by design: Design 2 s4, "A touch screen (a tablet)".)
                 if (!visible(child) || child.matches(".page-top-back") || child.closest(".info-note-panel, .option-picker-list, .notepad-suggestions, .numbered-list-suggestions, .option-picker-sizer")) {
                     continue;
                 }
@@ -906,7 +906,7 @@
                     if (item.unchecked) {
                         continue;
                     }
-                    // DECLARED (docs/11-ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Three levels" and "Flush"): a box of bands (the Segment and Profile cards) stacks its questions as bands that follow each other with no gap, each with its own padding, not as fields a row gap apart; `npm run check:card` measures those bands.
+                    // DECLARED (docs/08-design/02-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Three levels" and "Flush"): a box of bands (the Segment and Profile cards) stacks its questions as bands that follow each other with no gap, each with its own padding, not as fields a row gap apart; `npm run check:card` measures those bands.
                     // (The Profile's Needs are bands of the same grid, outside a box: since their Emotional and Social notes became the shared Notes,
                     // 2026-11-05, a box's text stands over the next band's question as in every box.)
                     // (The Value Proposition's bands, 2026-11-09: a section of bands straight in its full-width grid, as the Needs are in theirs.)
@@ -1064,7 +1064,7 @@
             if (!headParts.length || !under.length) {
                 continue;
             }
-            // (A body that starts with a field band flush under the head (AI 9 s8, "Flush"; a founder's Roles): the band's own 12px inside it is the gap, checked by the
+            // (A body that starts with a field band flush under the head (Design 2 s8, "Flush"; a founder's Roles): the band's own 12px inside it is the gap, checked by the
             // walk's band-content-top row, so no gap stands between the head and the band.)
             const firstBand = [...card.querySelectorAll('[data-part~="field-band"]')].find(visible);
             if (firstBand && rules.near(rect(firstBand).top, Math.max(...headParts.map(part => part.bottom)), 1)) {
@@ -1162,7 +1162,7 @@
             }
         }
 
-        // 16d. EVERY TILE IS A SQUARE, AT EVERY WIDTH (docs/11-ai/09-layout-rules.md, section 23; owner, 2026-11-09: "Does not matter the screen's width, the tiles
+        // 16d. EVERY TILE IS A SQUARE, AT EVERY WIDTH (docs/08-design/02-layout-rules.md, section 23; owner, 2026-11-09: "Does not matter the screen's width, the tiles
         //      should always be squares"): a master tile on a page, a sub tile, a card tile and an add box inside a dialog; width equals height within 1px.
         //      (The Inventory and Completed row's rectangles are no tiles of a grid: section 12.)
         for (const tile of [...document.querySelectorAll(".section-tile")].filter(visible)) {
@@ -1174,7 +1174,7 @@
             }
         }
 
-        // 16c. THE ARROWS NEVER MOVE, AND THE TAB'S LIST FLOWS ROUND THEM (docs/11-ai/09-layout-rules.md, section 10, "Carousel arrows" and "Page tab"): the two arrows
+        // 16c. THE ARROWS NEVER MOVE, AND THE TAB'S LIST FLOWS ROUND THEM (docs/08-design/02-layout-rules.md, section 10, "Carousel arrows" and "Page tab"): the two arrows
         //      stand level with each other, and no line of the page tab lies under an arrow (the line that would reach it continues after it).
         {
             const arrows = [...document.querySelectorAll(".page-arrow.carousel-arrow")].filter(visible).filter(arrow => getComputedStyle(arrow).display !== "none");
@@ -1192,7 +1192,7 @@
             }
         }
 
-        // 16e. A PAGE RAIL'S ARROW IS CENTRED ON ITS RAIL (docs/11-ai/09-layout-rules.md, "Rails and arrows": "Each arrow is centred on its rail"; owner, 2026-11-26
+        // 16e. A PAGE RAIL'S ARROW IS CENTRED ON ITS RAIL (docs/08-design/02-layout-rules.md, "Rails and arrows": "Each arrow is centred on its rail"; owner, 2026-11-26
         //      18:02 UTC+2, the right arrow 23px off its rail at 1366 x 640, where the rail stands against a chapter that ends short): where the chapters stand side
         //      by side, a page rail's arrow and its bullets share one centre across.
         if (window.matchMedia("(min-width: 900.02px) and (orientation: landscape) and (min-height: 640px)").matches) {
@@ -1677,7 +1677,7 @@
             });
         }
 
-        // 17. SECTION TILES (docs/11-ai/09-layout-rules.md, "Section tiles and dialog"): every
+        // 17. SECTION TILES (docs/08-design/02-layout-rules.md, "Section tiles and dialog"): every
         //     tile is a true square of the one size -- a third of its group's width less the
         //     two gaps (--section-tile-size, never under --section-tile-min), so three across
         //     fill the group -- the tiles of a group are 12px apart and left-aligned, the
@@ -1754,7 +1754,7 @@
                         }
                         void lines;
                     }
-                    // TILE ANATOMY (docs/11-ai/09-layout-rules.md, "Tile anatomy"): the title is centred across the
+                    // TILE ANATOMY (docs/08-design/02-layout-rules.md, "Tile anatomy"): the title is centred across the
                     // square, its first line's centre one third down it (--tile-title-top), underlined by a rule
                     // of its own (a 1px bottom border on the title element); under it the list of what the
                     // section includes (small, muted, bulleted, one line each, inside the square) or, for an
@@ -1772,15 +1772,15 @@
                     if (aside > 2) {
                         fail("a section tile's title is centred across its square", tile, { aside });
                     }
-                    // THE TITLE'S FIRST LINE STANDS 24px FROM THE SQUARE'S TOP (+ the tile's 1px edge) on every tile of every size (docs/11-ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21): a title of two lines keeps its first line there.
+                    // THE TITLE'S FIRST LINE STANDS 24px FROM THE SQUARE'S TOP (+ the tile's 1px edge) on every tile of every size (docs/08-design/02-layout-rules.md, the tile and card pattern folded in on 2026-11-21): a title of two lines keeps its first line there.
                     // (A dialog's small tiles have it 12px from the top, so four lines of the list fit above the tile's foot: owner, 2026-11-09.)
                     // (A title moved down to end on its row's line (round 14, --tile-title-shift) is measured where it stands of itself.)
                     const firstFromTop = titleBox.top - box.top - (parseFloat(getComputedStyle(tile).getPropertyValue("--tile-title-shift")) || 0);
                     // (A page's square tile holds its title in a band two lines high, 12px under the square's top, the words centred in it (owner, 2026-12-09, round 3:
-                    // "It should be enough to cover 2 rows. The gap above the text should be the same as below it"; AI 9 s8, "Tile anatomy"; row tile-title-band-two-lines).)
+                    // "It should be enough to cover 2 rows. The gap above the text should be the same as below it"; Design 2 s8, "Tile anatomy"; row tile-title-band-two-lines).)
                     const banded = !!title.querySelector(":scope > .section-tile-title-lines") && getComputedStyle(title).display === "flex";
                     const wantedTop = banded || tile.closest(".section-tile-dialog") ? 13 : 25;
-                    // (A tile too small for any line of its list shows none, and its title stands alone on the tile's middle (AI 9 s4, round 14: "a title standing alone
+                    // (A tile too small for any line of its list shows none, and its title stands alone on the tile's middle (Design 2 s4, round 14: "a title standing alone
                     // on its tile's middle keeps its own place and band"): the 1366 x 768 window's dialog tiles. The list's checks then have nothing drawn to measure.)
                     const listHidden = !!listOfTile && getComputedStyle(listOfTile).visibility === "hidden";
                     if (!listHidden && Math.abs(firstFromTop - wantedTop) > 2.5) {
@@ -1836,7 +1836,7 @@
                             fail("a tile's list has no '+N more' item: it scrolls", list, { text: list.textContent });
                         }
                         for (const item of items) {
-                            // (A dialog tile's list is the small step, a master tile's the body step: AI 9 s4, "Text sizes by screen group"; owner, 2026-12-12, "Keep the
+                            // (A dialog tile's list is the small step, a master tile's the body step: Design 2 s4, "Text sizes by screen group"; owner, 2026-12-12, "Keep the
                             // text in the listed dialogue tiles as it is", "At the Master Tiles (chapter) use the next larger text type".)
                             const wanted = item.closest(".section-tile-dialog") ? small : (tokenPx("--font-body") || 16);
                             if (!rules.near(parseFloat(getComputedStyle(item).fontSize), wanted, 0.5)) {
@@ -1961,7 +1961,7 @@
                 }
                 void root;
             }
-            // CARD TILES (docs/11-ai/09-layout-rules.md, "Card tiles"): every grid of cards (a dialog's, the Inventory overlay's) is the ONE card tile (CardTile.tsx),
+            // CARD TILES (docs/08-design/02-layout-rules.md, "Card tiles"): every grid of cards (a dialog's, the Inventory overlay's) is the ONE card tile (CardTile.tsx),
             // squares of the page tile's own side, 12px apart from the left; the add box half the side, last in the flow, named "Add <item>"; titles 18px unless
             // they are too long for their room (14px); the tile lists at least one line.
             for (const grid of [...document.querySelectorAll(".card-tile-grid")].filter(visible)) {
@@ -2069,7 +2069,7 @@
                     }
                 }
             }
-            // THE ONE SHAPE (docs/11-ai/09-layout-rules.md, "Tile grids"): every group of tiles on the page is a row of up
+            // THE ONE SHAPE (docs/08-design/02-layout-rules.md, "Tile grids"): every group of tiles on the page is a row of up
             // to 3, exactly 4 a 2 x 2 square, 5 or more two rows (ceil(n / 2) across) -- where the group is wide
             // enough for that many at the tile size (a narrow group wraps to fewer across).
             for (const group of [...document.querySelectorAll(".section-tiles")].filter(visible)) {
@@ -2155,7 +2155,7 @@
             }
         }
 
-        // 17j. A PAGE TILE'S SLOT (docs/11-ai/09-layout-rules.md, "Tile anatomy", "Reactions"): the tile's button, its list (a button an
+        // 17j. A PAGE TILE'S SLOT (docs/08-design/02-layout-rules.md, "Tile anatomy", "Reactions"): the tile's button, its list (a button an
         //      item) and, on the tiles that take new cards, the "+" box all stand INSIDE the square -- nothing of the tile
         //      overflows it; the "+" box is a 36px square 12px from the square's lower right with the list clear of it; the
         //      slot is the tile's size (it is what scales); and at 150% (the hover) the tile stays inside its card's
@@ -2169,7 +2169,7 @@
                 if (!rules.near(rect(tile).width, box.width, tolerance) || !rules.near(rect(tile).height, box.height, tolerance)) {
                     fail("a page tile's slot is the tile's size", slot, { slot: [box.width, box.height], tile: [rect(tile).width, rect(tile).height] });
                 }
-                // (A list with no room is kept at its size but not drawn (TileList, data-no-room: visibility hidden; AI 9 s4 "A tile with too little room"):
+                // (A list with no room is kept at its size but not drawn (TileList, data-no-room: visibility hidden; Design 2 s4 "A tile with too little room"):
                 // nothing of it is in the square, so it is not measured -- nightly layout check, 2026-12-11, the tablet's Resources dialog, 36 findings.)
                 const drawn = element => visible(element) && getComputedStyle(element).visibility !== "hidden";
                 const parts = [...slot.querySelectorAll(".section-tile-title, .section-tile-empty, .section-tile-list, .section-tile-list > li, .section-tile-link, .section-tile-plus")].filter(drawn);
@@ -2198,7 +2198,7 @@
                     if (!rules.near(box.right - p.right, spec.cardPadding, tolerance + 1) || !rules.near(box.bottom - p.bottom, spec.cardPadding, tolerance + 1)) {
                         fail("a tile's + box stands at its lower right, 12px from the edges", plus, { right: box.right - p.right, bottom: box.bottom - p.bottom });
                     }
-                    // (FOUR LISTED ITEMS, BESIDE THE "+" (owner, 2026-12-09, item 12; AI 9 s4): the list may run down beside the "+"; a line beside it ends,
+                    // (FOUR LISTED ITEMS, BESIDE THE "+" (owner, 2026-12-09, item 12; Design 2 s4): the list may run down beside the "+"; a line beside it ends,
                     // by its padding and its ellipsis, 12px before it.)
                     for (const line of [...slot.querySelectorAll(".section-tile-list > li")].filter(drawn)) {
                         const r = rect(line);
@@ -2249,7 +2249,7 @@
             window.scrollTo(0, windowY);
         }
 
-        // 17b. THE TITLE ARROW (docs/11-ai/09-layout-rules.md, "The title arrow"): the column title is
+        // 17b. THE TITLE ARROW (docs/08-design/02-layout-rules.md, "The title arrow"): the column title is
         //      the one label of its card, the card's first row (12px of padding above it, no head
         //      row of its own, nothing in the card folds); the arrow beside it is 24px or more to
         //      hit, 8px after the title's text, centred on the title's line, its glyph the
@@ -2341,7 +2341,7 @@
             }
         }
 
-        // 17d. THE WORKSPACE FORM (docs/11-ai/09-layout-rules.md, "The Workspace dialog"): one CARD (the shared
+        // 17d. THE WORKSPACE FORM (docs/08-design/02-layout-rules.md, "The Workspace dialog"): one CARD (the shared
         //      glass ground, 12px padding, 560px wide at most) centred in its dialog and at its top, holding
         //      one form on two columns: a label column as wide as the widest label (no more than 2px
         //      over) and the control column 12px after it; every label at one x, every control at one x,
@@ -2525,7 +2525,7 @@
                 // the card; the labels of a row never touch.
                 const grid = card.querySelector(".business-founder-grid");
                 if (grid) {
-                    // (EACH CELL AT ITS OWN STEP (owner, 2026-12-08; Library 2 VAR019): a number cell the step its field's limits give (Salary S, hours XS), the
+                    // (EACH CELL AT ITS OWN STEP (owner, 2026-12-08; Design 7 VAR019): a number cell the step its field's limits give (Salary S, hours XS), the
                     // Frequency as wide as its longest option (hug). Replaces round 14's one --founder-cell width for all four.)
                     const rootStyle = getComputedStyle(document.documentElement);
                     const stepWidth = { square: "--control-square", xs: "--control-xs", code: "--control-code", s: "--control-s" };
@@ -2657,7 +2657,7 @@
             }
         }
 
-        // 17e2. THE HEADER STANDS ABOVE THE LAYERS (docs/11-ai/09-layout-rules.md, "The header over the layers"): with a dialog or floating card open the app header
+        // 17e2. THE HEADER STANDS ABOVE THE LAYERS (docs/08-design/02-layout-rules.md, "The header over the layers"): with a dialog or floating card open the app header
         //       is not inert, not covered (the element at its centre is the header's own) and not dimmed.
         {
             const header = document.querySelector(".app-header");
@@ -2667,7 +2667,7 @@
                 if (header.closest("[inert]")) {
                     fail("the header is never inert", header, {});
                 }
-                // (Where the page's title stands in the header -- a tablet upright, a small laptop: AI 9 s4, "The page title in the header" -- the title and the
+                // (Where the page's title stands in the header -- a tablet upright, a small laptop: Design 2 s4, "The page title in the header" -- the title and the
                 // System's name drawn there are the header's own row, not a layer over it: nightly check, 2026-12-11, 76 findings at 768 with a card open.)
                 const titleRow = at && at.closest(".interview-header") && (() => { const own = at.getBoundingClientRect(); return own.top >= box.top - 1 && own.bottom <= box.bottom + 1; })();
                 if (!at || (!header.contains(at) && !titleRow)) {
@@ -2676,7 +2676,7 @@
             }
         }
 
-        // 17f. THE CONTENT OF A DIALOG IS CENTRED, AT THE TOP (docs/11-ai/09-layout-rules.md, "Section tiles and
+        // 17f. THE CONTENT OF A DIALOG IS CENTRED, AT THE TOP (docs/08-design/02-layout-rules.md, "Section tiles and
         //      dialog"): the block of a dialog's content -- a grid of tiles or boxes (its boxes left-aligned
         //      inside the block), the open card, the workspace card, a founder's cards, an empty message --
         //      is centred across the dialog's body (the same room left and right) and starts at the top,
@@ -2720,7 +2720,7 @@
             }
         }
 
-        // 17g. TITLE SIZES OF PAGE 3 (docs/11-ai/09-layout-rules.md, "Title sizes"): the type scale only, and a
+        // 17g. TITLE SIZES OF PAGE 3 (docs/08-design/02-layout-rules.md, "Title sizes"): the type scale only, and a
         //      hierarchy -- page title 36, column title 28, dialog title and section heading 24, tile and
         //      box titles, subcategory headings and card names 18 (14 in a card box under 120px).
         {
@@ -2742,7 +2742,7 @@
             expect([...document.querySelectorAll(".business-capability > .business-foundation-card:not(.section-tile-dialog) .answer-column-label")], h2, "a column title is the h2 size (28)");
             expect([...document.querySelectorAll(".business-capability-tiles-section > .business-engagement-section-head .field-group-title")].filter(title => !title.closest(".column-tiles-page")), h3, "a section heading is the h3 size (24)");
             expect([...document.querySelectorAll(".section-tile-dialog-body > div > .business-engagement-section-head .field-group-title")], h3, "a dialog title is the h3 size (24), never smaller than the tile that opened it");
-            // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; AI 9 s9 "Tile anatomy".)
+            // (A dialog's tiles keep the item step even where a title is too long: owner, 2026-12-11; Design 2 s9 "Tile anatomy".)
             expect([...document.querySelectorAll(".section-tile:not(.card-tile):not([data-title-small]) .section-tile-title:not(.card-box-add-words), .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] .section-tile-title:not(.card-box-add-words)")].filter(title => !title.closest(".section-tile-add, .section-tile-diagram, .section-tiles-completed[data-squeezed]")), item, "a tile or box title is the item step");
             expect([...document.querySelectorAll(".section-tile[data-title-small] .section-tile-title")].filter(title => !title.closest(".section-tile-dialog")), scale("--font-small") || 14, "a title too long for its room is the small size (14), that title only");
             expect([...document.querySelectorAll(".section-tile-dialog .section-tile-list > li")], scale("--font-small") || 14, "a dialog tile's list is the small step");
@@ -2762,7 +2762,7 @@
             }
         }
 
-        // 17h. THE DIALOG HEADER (docs/11-ai/09-layout-rules.md, "The dialog header"): the views opened in a dialog follow the title
+        // 17h. THE DIALOG HEADER (docs/08-design/02-layout-rules.md, "The dialog header"): the views opened in a dialog follow the title
         //      on the SAME line, after a slash (8px either side), the names regular and muted; one line high; a fixed
         //      subcategory has no head row of its own (an Other one keeps its name box).
         {
@@ -2807,7 +2807,7 @@
             }
         }
 
-        // 17i. THE OPENED CARD (docs/11-ai/09-layout-rules.md, "The opened card"): 480px at most; nothing stretched -- a currency hugging its code, a
+        // 17i. THE OPENED CARD (docs/08-design/02-layout-rules.md, "The opened card"): 480px at most; nothing stretched -- a currency hugging its code, a
         //      picker hugging its longest option (never across the card); the COST ROW ([Qty] [Price] [currency] ... [Frequency]): the Qty as wide as
         //      its label's column (the XS step, 80px), 12px between Qty, Price and currency, the currency's left edge the side pickers' (Status's, Responsible's),
         //      the Frequency's right edge the name cell's.
@@ -2827,11 +2827,11 @@
                     if (!visible(input)) continue;
                     const label = (input.getAttribute("aria-label") || "").toLowerCase();
                     const width = rect(input).width;
-                    // (A floated card's cost row stands on the card's grid (AI 9 s4, "One grid in a floated card", 2026-12-09): each field a side-label row, its
+                    // (A floated card's cost row stands on the card's grid (Design 2 s4, "One grid in a floated card", 2026-12-09): each field a side-label row, its
                     // cell at its own step from the control column; checked by the walk's "floated-card-grid". The rules below are the opened card's own row.)
                     if (/ quantity$/.test(label) && !onCardGrid(input)) {
                         const column = input.closest(".business-foundation-field");
-                        // (The XS step, 80px: 4 whole digits or 999.99 of a unit that can be split; owner, 2026-12-12, AI 9 s4 "Units and counts".)
+                        // (The XS step, 80px: 4 whole digits or 999.99 of a unit that can be split; owner, 2026-12-12, Design 2 s4 "Units and counts".)
                         if (!rules.near(width, 80, tolerance + 0.5) || (column && !rules.near(width, rect(column).width, tolerance + 0.5))) {
                             fail("a card's Qty is as wide as its label's column (the XS step, 80px)", input, { width, column: column ? rect(column).width : null });
                         }
@@ -2865,7 +2865,7 @@
                     if (name && frequency && !stacked && !rules.near(rect(frequency).right, edgeRight, tolerance + 0.75)) {
                         fail("the Frequency's right edge is the name cell's", frequency, { frequency: rect(frequency).right, name: edgeRight });
                     }
-                    // (With a Qty the Price keeps the Code step and the Frequency follows it 12px after, past the side pickers' edge: AI 9 s11, the cost row, owner
+                    // (With a Qty the Price keeps the Code step and the Frequency follows it 12px after, past the side pickers' edge: Design 2 s11, the cost row, owner
                     // 2026-12-12. The 12px after the Price is checked below.)
                     if (side && frequency && !stacked && !qty && !rules.near(rect(frequency).left, rect(side).left, tolerance + 0.75)) {
                         fail("the Frequency's left edge is the side pickers' (Status's, Responsible's)", frequency, { frequency: rect(frequency).left, side: rect(side).left });
@@ -2886,7 +2886,7 @@
             }
         }
 
-        // 17c. PAGE 3 SCROLLS IN ITS CARDS (docs/11-ai/09-layout-rules.md, "Section tiles and dialog"): with the
+        // 17c. PAGE 3 SCROLLS IN ITS CARDS (docs/08-design/02-layout-rules.md, "Section tiles and dialog"): with the
         //      two cards side by side (a window from 1212px wide, 560px high) the PAGE does not scroll
         //      and its heading, the footer and each card's title row stay put; each card's body
         //      (.card-scroll) scrolls on its own below the title row (its clip edge is under the
@@ -2928,7 +2928,7 @@
             }
         }
 
-        // 18. THE ACTIVITY CARD (docs/11-ai/09-layout-rules.md, 5a "The Activity card"): the Performer's label and its dropdown on one line, 12px apart, the dropdown
+        // 18. THE ACTIVITY CARD (docs/08-design/02-layout-rules.md, 5a "The Activity card"): the Performer's label and its dropdown on one line, 12px apart, the dropdown
         //     running to the right edge of the name cell above it; the "+" (first row) or the x (the rows after) in the x's column, the x's size
         //     (32px), centred on the dropdown; the Responsible's dropdown at the Performer's x; Completed's tick at the other ticks' x; a child
         //     has no name cell and no x; a finished activity is frozen but for its Completed tick.
@@ -3036,7 +3036,7 @@
                 fail("a parent says ONE thing under its Status: Open Activity “...”", card, { lines: lines.length });
             }
         }
-        // 18c. THE OPENED CARD'S COLUMNS (docs/11-ai/09-layout-rules.md, 5a "The opened card's columns"): in a Resource / Activity / Partner / Provider card
+        // 18c. THE OPENED CARD'S COLUMNS (docs/08-design/02-layout-rules.md, 5a "The opened card's columns"): in a Resource / Activity / Partner / Provider card
         //      everything under the head starts at the name cell's LEFT edge (the number stands in the marker column) and ends at its RIGHT edge
         //      (the x column stays right, empty but for an Activity's "+" / x beside a performer); a picker that fills (Status, Responsible, Provider)
         //      and the Description's text box end exactly there; the number stands at the card's padding edge; nothing clips.
@@ -3193,7 +3193,7 @@
         //      by shapes (an arrow, an x) is not text.
         if (document.querySelector(".answer-columns.business-capability, .section-tile-overlay.business-capability")) {
             // (The steps as the window draws them: since the responsive layout (2026-11-23) the tokens are fluid -- --font-body 16px at 768 to 18px at 1536 and wider
-            // (AI 9 s4, "Sizes by screen") -- so a text on --font-body at 1366 is 17.1px and on the scale. The fixed numbers were the desktop's alone and flagged it.)
+            // (Design 2 s4, "Sizes by screen") -- so a text on --font-body at 1366 is 17.1px and on the scale. The fixed numbers were the desktop's alone and flagged it.)
             const probe = document.createElement("span");
             document.body.appendChild(probe);
             const scale = ["--font-small", "--font-body", "--font-item", "--font-h3", "--font-h2", "--font-h1"].map(token => {
@@ -3234,7 +3234,7 @@
             }
         }
 
-        // 21. ONE QUESTION PER BAND (docs/11-ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "One band pattern"): in a box of bands (the Foundation page's cards and dialogs, on the page or in a dialog) each band
+        // 21. ONE QUESTION PER BAND (docs/08-design/02-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "One band pattern"): in a box of bands (the Foundation page's cards and dialogs, on the page or in a dialog) each band
         // holds one question -- one labelled field row, the outermost in the band -- so the tints alternate question by question. `npm run check:card` measures it on the floating cards too.
         // (A band of a SECTION -- page 3's cards, data-section -- holds its section's questions, the card's thin line between them: owner, 2026-11-18 21:45 and 22:00
         // UTC+2; layout rules section 11, "Page 3's cards in bands".)
@@ -3284,7 +3284,7 @@
                 const alpha = /\/\s*([\d.]+)\s*\)$/.exec(ground) ?? /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/.exec(ground);
                 return alpha ? parseFloat(alpha[1]) > 0 : true;
             };
-            // (A title band: a section's or a box's head, a box title (AI 9 s8 "Box title"), or a band on the opaque section fill -- a Funding source's name.)
+            // (A title band: a section's or a box's head, a box title (Design 2 s8 "Box title"), or a band on the opaque section fill -- a Funding source's name.)
             // (A dividing rule is no title, though its line is an opaque colour in dark: the Early Positioning's group rule over "Audience Specialisation", nightly 2026-12-09.)
             const isTitle = node => !node.matches(".business-capability-card-rule, .business-capability-card-rule-double") && node.matches(".business-engagement-section-head, .business-section-band, .business-segment-box > .legal-entity-org-section:first-child, .legal-entity-org-section:has(> .business-box-subtitle)") || (!node.matches(".business-capability-card-rule, .business-capability-card-rule-double") && /^rgb\(/.test(getComputedStyle(node).backgroundColor));
             const parents = new Set([...document.querySelectorAll(".legal-entity-org-section")].filter(visible).map(band => band.parentElement));
@@ -3402,7 +3402,7 @@
         }
 
         // C. A layer's tab (its bullets and names) is edged in the layer's own edge colour, at full strength, and stands behind its layer.
-        // (Not a rail drawn as the footer's band, side to side at the window's foot: a tablet upright's, AI 9 s4, "A touch screen (a tablet)".)
+        // (Not a rail drawn as the footer's band, side to side at the window's foot: a tablet upright's, Design 2 s4, "A touch screen (a tablet)".)
         const inBand = tab => { const box = rect(tab); return box.width >= window.innerWidth - 1 && box.bottom >= window.innerHeight - 1; };
         for (const tab of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(visible).filter(tab => !inBand(tab))) {
             const style = getComputedStyle(tab);
@@ -3448,7 +3448,7 @@
                 if (Math.abs(box.width - wanted) > 1) {
                     fail("every tab is the dots-only width or, named, hugs its own names lit", tab, { width: box.width, wanted, named });
                 }
-                // (A dots-only tab's sides count its padding from the edge's outer side, its 1px edge included (AI 9 s10, "Two kinds of width", round 3): its
+                // (A dots-only tab's sides count its padding from the edge's outer side, its 1px edge included (Design 2 s10, "Two kinds of width", round 3): its
                 // 53px holds the 12px dot whole between them.)
                 const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]) + (!named && (side === "Left" || side === "Right") ? parseFloat(style["border" + side + "Width"]) || 0 : 0));
                 if (pads.some(value => Math.abs(value - padding) > 0.6)) {
@@ -3487,7 +3487,7 @@
             const dotsWidth = px("--rail-tab-dots-width"), namedWidth = px("--rail-tab-named-width"), padding = px("--rail-tab-padding");
             // (Only a rail that shows: the page's rails are hidden while a layer is open -- layout rules section 10, "The page is a layer too" -- and their places then are
             // nobody's to read; 2026-11-20, at 768 a hidden rail read a 97px gap.)
-            // (And only a rail standing at a side: a rail laid as a row in the footer's band -- a tablet upright's, AI 9 s4, "A touch screen (a tablet)" -- has its
+            // (And only a rail standing at a side: a rail laid as a row in the footer's band -- a tablet upright's, Design 2 s4, "A touch screen (a tablet)" -- has its
             // dots side by side and its own band rules; nightly check, 2026-12-11, 56 findings at 768 read it as a side rail.)
             for (const rail of [...document.querySelectorAll("nav.bullet-rail.bullet-rail-left, nav.bullet-rail.bullet-rail-right")].filter(visible).filter(rail => getComputedStyle(rail).visibility !== "hidden" && getComputedStyle(rail).flexDirection !== "row")) {
                 const box = rect(rail);
@@ -3498,7 +3498,7 @@
                     fail("a page rail is the dots-only or the named width", rail, { width: box.width, widths: [dotsWidth, namedWidth, own] });
                 }
                 const nameSide = rail.classList.contains("bullet-rail-left") ? "Left" : "Right";
-                // (A dots-only tab that holds the page arrows counts its sides from the edge's outer side, its 1px edge included, as a carousel tab does (AI 9
+                // (A dots-only tab that holds the page arrows counts its sides from the edge's outer side, its 1px edge included, as a carousel tab does (Design 2
                 // s10, "Carousel arrows", the page tab, 2026-12-09).)
                 const armed = !named && rail.classList.contains("bullet-rail-armed");
                 const pads = ["Top", "Right", "Bottom", "Left"].map(side => parseFloat(style["padding" + side]) + (armed && (side === "Left" || side === "Right") ? parseFloat(style["border" + side + "Width"]) || 0 : 0));
@@ -3735,7 +3735,7 @@
     }
 
     /**
-     * EVERY SECTION TILE'S DIALOG (docs/11-ai/09-layout-rules.md, "Section tiles and
+     * EVERY SECTION TILE'S DIALOG (docs/08-design/02-layout-rules.md, "Section tiles and
      * dialog"): the sections of 3. Infrastructure & Capability are drawn only
      * while their tile's dialog is open, so the check opens each tile in turn,
      * unfolds everything in the dialog ("Expand all", then any arrow still
@@ -3934,7 +3934,7 @@
                 }
             }
             failures.push(...check(spec).filter(failure => !/^(a section tile|section tiles)/.test(failure.rule)).map(failure => ({ ...failure, tile: title })));
-            // The boxes inside the dialog, level by level (docs/11-ai/09-layout-rules.md, "Card boxes"): the dialog is only a GRID to choose from
+            // The boxes inside the dialog, level by level (docs/08-design/02-layout-rules.md, "Card boxes"): the dialog is only a GRID to choose from
             // (a section's SUBCATEGORY boxes -- Utilities, Workstation, Equipment, Digital Infrastructure, Offering's Partners & Suppliers:
             // every one -- and the CARD boxes of a list: the first three of each). A box that leads to ONE card, or to none (a blank card is
             // made), or a card box, closes the grid and opens that card as a FLOATING card on its section part: it is checked as a floating
@@ -4147,7 +4147,7 @@
     }
 
     /**
-     * A FLOATING CARD (docs/11-ai/09-layout-rules.md, "Floating cards"): one card alone over the dimmed, inert page -- a role=dialog
+     * A FLOATING CARD (docs/08-design/02-layout-rules.md, "Floating cards"): one card alone over the dimmed, inert page -- a role=dialog
      * with a drop shadow, a Back button under it, 480px wide (a founder's: the founder card width), centred over its
      * anchor (the page's card area, the card of the page the tile stands in, or the tile's group) and wholly in the window.
      * `anchor` says which. Returns the failures found, each naming `where`.
@@ -4198,7 +4198,7 @@
         if (!card || getComputedStyle(card).boxShadow === "none") {
             fail("a floating card has a drop shadow", { shadow: card && getComputedStyle(card).boxShadow });
         }
-        // A FLOATING CARD DOES NOT DARKEN THE PAGE BEHIND IT (docs/11-ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21).
+        // A FLOATING CARD DOES NOT DARKEN THE PAGE BEHIND IT (docs/08-design/02-layout-rules.md, the tile and card pattern folded in on 2026-11-21).
         if (overlay && !/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(overlay).backgroundColor) && !document.querySelector(".section-tile-dialog")) {
             fail("a floating card does not darken the page behind it", { background: getComputedStyle(overlay).backgroundColor });
         }
@@ -4251,7 +4251,7 @@
         // (A card taller than the window is wholly in it as far as the window goes: it extends down and scrolls in its host. So is a card standing level with
         // the dialog beside it whose layer scrolls: it scrolls until its foot stands on the dialog's -- FloatingCards, data-level, 2026-12-03.)
         const levelScrolls = host.hasAttribute("data-level") && !!host.parentElement && host.parentElement.scrollHeight > host.parentElement.clientHeight + 1;
-        // (A card longer than the room under its start runs on past the window's foot, the window scrolling it (AI 9 s8, "A card's length", owner 2026-11-26
+        // (A card longer than the room under its start runs on past the window's foot, the window scrolling it (Design 2 s8, "A card's length", owner 2026-11-26
         // 18:01 UTC+2: "continue after the screen's end"): it is in the window as long as what scrolls it can bring its foot into view.)
         let scroller = host;
         while (scroller && !(/(auto|scroll)/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight + 1)) scroller = scroller.parentElement;
@@ -4289,7 +4289,7 @@
         // ITS ARROWS STAND 12px FROM THE CARD ITSELF, AND ITS RAIL'S TAB TOUCHES IT (layout rules section 10, "Carousel arrows stand CAROUSEL_ARROW_GAP (12px) from the
         // card or dialog", "Page tab": a rail stands in a tab touching the frame; the owner's screenshots of 2026-11-19, a financial card stood 13px off its own box).
         {
-            // (An arrow in the footer's band -- a tablet held upright, where the rails and their arrows lie in the band at the window's edges (AI 9 s4, "A touch screen
+            // (An arrow in the footer's band -- a tablet held upright, where the rails and their arrows lie in the band at the window's edges (Design 2 s4, "A touch screen
             // (a tablet)") -- stands by the band, not by the card.)
             const inFooterBand = arrow => { for (let up = arrow.parentElement, i = 0; up && i < 5; up = up.parentElement, i++) { const box = rect(up); if (box.width >= window.innerWidth - 1 && box.bottom >= window.innerHeight - 1) return true; } return false; };
             const arrows = [...document.querySelectorAll(".carousel-arrow")].filter(visible).filter(arrow => !inFooterBand(arrow)).map(rect);

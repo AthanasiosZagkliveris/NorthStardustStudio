@@ -161,7 +161,7 @@ describe("Landing storage warning", () => {
 
 });
 
-describe("Landing welcome (Interface 12, section 3)", () => {
+describe("Landing welcome (Interface 11, section 3)", () => {
 
     afterEach(() => vi.restoreAllMocks());
 

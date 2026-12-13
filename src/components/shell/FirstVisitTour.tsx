@@ -14,7 +14,7 @@ import { OrganizationService } from "../../services/OrganizationService.ts";
 import { isExampleOrganization } from "../../services/ExampleOrganizations.ts";
 
 /*
-    THE FIRST VISIT'S INVITATION AND ITS TWO TOURS (Interface 12, sections 2 to 5 and 8). One shared tour: each stop highlights a real part of the screen inside the
+    THE FIRST VISIT'S INVITATION AND ITS TWO TOURS (Interface 11, sections 2 to 5 and 8). One shared tour: each stop highlights a real part of the screen inside the
     focus halo, the rest under the dialogs' shade, with its card beside it; the founder moves on by using the highlighted part, and nothing else answers. The
     card and the shade go the moment the part is pressed (a box being typed in keeps its card), and the next stop shows once what it opened is done. Escape closes
     what is open, as everywhere, and ends the tour when nothing is; it never goes Back. Each tour shows once on the device (WelcomeService); the Handbook's
@@ -197,7 +197,7 @@ const union = (boxes: Box[]): Box => {
     return { x, y, w: Math.max(...boxes.map(b => b.x + b.w)) - x, h: Math.max(...boxes.map(b => b.y + b.h)) - y };
 };
 
-/** Where the card stands (Interface 12, section 8): beside the part on the first side with room that covers no other control; under it in the header; to the left of an open Menu; under or over it on a phone. */
+/** Where the card stands (Interface 11, section 8): beside the part on the first side with room that covers no other control; under it in the header; to the left of an open Menu; under or over it on a phone. */
 function place(part: Box, card: { w: number; h: number }, menu: Box | null, phone: boolean) {
     const W = window.innerWidth, H = window.innerHeight;
     const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
@@ -236,7 +236,7 @@ interface Layout {
     card: { left: number; top: number; side: string; arrow: number } | null;
 }
 
-/** The invitation (Interface 12, section 3): a message with no buttons; a click or a tap anywhere begins. */
+/** The invitation (Interface 11, section 3): a message with no buttons; a click or a tap anywhere begins. */
 function Invitation({ onBegin }: { onBegin: () => void }) {
     const words = stopWords(INVITATION, isTouch());
     const dialog = useRef<HTMLDivElement | null>(null);
@@ -361,7 +361,7 @@ export default function FirstVisitTour() {
                 return;
             }
             const target = stop.target(memo.current);
-            // (A stop whose part is missing for a while is skipped: Interface 12, section 9, tests.)
+            // (A stop whose part is missing for a while is skipped: Interface 11, section 9, tests.)
             if (!target && !pressed) {
                 memo.current.missing = (memo.current.missing as number ?? 0) + 1;
                 if ((memo.current.missing as number) > 20) {
@@ -470,7 +470,7 @@ export default function FirstVisitTour() {
         };
     }, [tour, index, layout, end]);
 
-    // THE TOOLTIPS STAY HIDDEN WHILE A CARD SHOWS (Interface 12, section 8).
+    // THE TOOLTIPS STAY HIDDEN WHILE A CARD SHOWS (Interface 11, section 8).
     useEffect(() => {
         document.documentElement.classList.toggle("first-visit-tour-on", !!layout?.card);
         return () => document.documentElement.classList.remove("first-visit-tour-on");

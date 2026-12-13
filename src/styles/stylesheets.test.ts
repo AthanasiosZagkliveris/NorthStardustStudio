@@ -127,7 +127,7 @@ describe("the stylesheets' one order", () => {
 
 /*
     EVERY PART'S TINT IS A STEP OF THE TINT HIERARCHY, WRITTEN AS ITS TOKEN (owner, 2026-12-05: "Do not forget to apply the proper colour tint on each part of
-    the tile or card"; AI 9 section 8, "Every tint has a reason"): a part drawn in its card's or dialog's ink -- var(--card-band-ink), or the hue's
+    the tile or card"; Design 2 section 8, "Every tint has a reason"): a part drawn in its card's or dialog's ink -- var(--card-band-ink), or the hue's
     hsl(... var(--theme-bg-ink)) -- takes its strength from var(--tint-step-<kind>) (tokens.ts, tintSteps), never a number written in the sheet, so the
     steps have one owner and the layout check measures the same ones.
 */

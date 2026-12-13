@@ -1,5 +1,5 @@
 /*
-    THE LAYOUT CHECK (docs/11-ai/09-layout-rules.md): every Foundation page,
+    THE LAYOUT CHECK (docs/08-design/02-layout-rules.md): every Foundation page,
     every card unfolded, at 1920, 1366 and 768, in light and dark,
     checked by layout-probe.js against the rulebook. Any failure fails.
 
@@ -11,7 +11,7 @@
                                                      "playwright" package)
 
     or, from an agent's Playwright browser tool, paste the body of
-    runLayoutCheck with `page` bound (see docs/11-ai/09-layout-rules.md, "Run
+    runLayoutCheck with `page` bound (see docs/08-design/02-layout-rules.md, "Run
     the check").
 
     It prints the failures as JSON lines, and exits 1 if there are any.
@@ -175,7 +175,7 @@ export async function seedExample(page, base, exampleText) {
 }
 
 /**
- * ONE SET OF REACTIONS PER KIND OF ELEMENT (docs/11-ai/09-layout-rules.md,
+ * ONE SET OF REACTIONS PER KIND OF ELEMENT (docs/08-design/02-layout-rules.md,
  * "Interactions"): up to `sample` of each kind on the page is hovered,
  * and what changes is compared with the kind's rule. A kind that does not
  * react, or reacts differently, fails.
@@ -195,9 +195,9 @@ export const REACTIONS = [
     { kind: "add button", selector: ".strategy-add-button:not(:disabled)", property: "backgroundColor", on: "self" },
     // A card's ×: its ground.
     { kind: "remove", selector: ".strategy-box-remove:not(:disabled)", property: "backgroundColor", on: "self", same: true },
-    // An item of a page tile's list: underlined (its line drawn in, from none at rest; AI 9 s6, added 2026-12-03, Research 20 step 2).
+    // An item of a page tile's list: underlined (its line drawn in, from none at rest; Design 2 s6, added 2026-12-03, Research 20 step 2).
     { kind: "list item", selector: "button.section-tile-link", property: "textDecorationColor", on: "self" },
-    // The "i": a swap, filled with its tint (AI 9 s6, "\"i\" of a coloured card"; added 2026-12-03).
+    // The "i": a swap, filled with its tint (Design 2 s6, "\"i\" of a coloured card"; added 2026-12-03).
     { kind: "i", selector: ".info-note-button:not(:disabled)", property: "backgroundColor", on: "self" },
 ];
 
@@ -241,7 +241,7 @@ export async function checkReactions(page, where, sample = 3) {
 }
 
 /**
- * THE ONE x (docs/11-ai/09-layout-rules.md, "Interactions"): every remove
+ * THE ONE x (docs/08-design/02-layout-rules.md, "Interactions"): every remove
  * button looks as a Legal Entity card's does, at rest, under the pointer
  * and focused -- its square, edge, corners, ground, colour, ring and its
  * drawn X (the two bars). The look of one x, in those three states.
@@ -314,7 +314,7 @@ async function checkRemoveLook(page, where, reference, sample = 12) {
 }
 
 /**
- * THE REAL MOUSE ON THE LIST ITEMS OF THE PAGE TILES (3. Infrastructure & Capability; docs/11-ai/09-layout-rules.md, "The page tile's slot"): every
+ * THE REAL MOUSE ON THE LIST ITEMS OF THE PAGE TILES (3. Infrastructure & Capability; docs/08-design/02-layout-rules.md, "The page tile's slot"): every
  * list item of every tile of a group's FIRST ROW, with the page scrolled to its top, is pressed with real mouse events (move, down, up -- not a
  * scripted click). A tile grows to 150% under the pointer; the press moves the focus; the old code measured the tile again then (the tile already
  * grown, its transition still on its first frame), took another origin and slid the tile under the pointer between the press and the release, so
@@ -324,7 +324,7 @@ async function checkRemoveLook(page, where, reference, sample = 12) {
  * keeps its ring, and still no tile grown.
  */
 /**
- * THE TOOLTIPS OF THE PAGE ARROWS AND THE RAILS' BULLETS (Interface 8; owner, 2026-11-10 06:23, 2026-11-21 01:01 and 01:04, and 16:02 UTC+2: "Tooltips should have the
+ * THE TOOLTIPS OF THE PAGE ARROWS AND THE RAILS' BULLETS (Interface 7; owner, 2026-11-10 06:23, 2026-11-21 01:01 and 01:04, and 16:02 UTC+2: "Tooltips should have the
  * same style, and use the same rules about how and where they appear"): under the real pointer, each shown arrow's and bullet's tip is the app's one tooltip
  * (.app-tooltip; no rail draws a tip of its own), stands in the one place -- its bottom 6px over the trigger's top, its left edge on the trigger's left edge (moved
  * in only by the window's 8px margin), or 6px under the trigger where the window has no room above -- and its text is never underlined.
@@ -853,7 +853,7 @@ export async function runLayoutCheck(page, { base = "http://localhost:1420", pro
             if (await runsOn("checkLongRail", name)) {
                 failures.push(...await tagged("checkLongRail", await checkLongRail(page, base, system + " › " + name)));
             }
-            // THE ARROWS' AND THE RAILS' TOOLTIPS, beside their triggers and never underlined (Interface 8), at a wide and a narrow window.
+            // THE ARROWS' AND THE RAILS' TOOLTIPS, beside their triggers and never underlined (Interface 7), at a wide and a narrow window.
             for (const [width, height] of (await runsOn("checkTooltips", name)) ? [[1920, 1100], [1366, 768]] : []) {
                 await page.setViewportSize({ width, height });
                 await page.waitForTimeout(300);

@@ -1,5 +1,5 @@
 /**
- * NO FOCUS RING FROM A LONE SHIFT OR PRINT SCREEN (AI 9 s6, "Every focus ring reads 3:1"; owner, 2026-12-12: "Why is a wireframe appearing around
+ * NO FOCUS RING FROM A LONE SHIFT OR PRINT SCREEN (Design 2 s6, "Every focus ring reads 3:1"; owner, 2026-12-12: "Why is a wireframe appearing around
  * different components?"). A control pressed with the pointer keeps the focus without a ring. The browser draws its ring (:focus-visible) as soon as
  * any key is pressed while it holds the focus, and Shift (the Windows screenshot keys, Win+Shift+S) and Print Screen count as keys. So the
  * control last pressed showed the keyboard ring with no keyboard in use. A lone modifier or Print Screen is not keyboard use (React Aria's

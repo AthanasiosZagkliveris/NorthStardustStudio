@@ -1,5 +1,5 @@
 /*
-    THE COLOUR CENSUS (Interface 13, "Colours"; owner, 2026-12-09: "Document properly, all the colours for the whole app" ... "I meant check the whole app,
+    THE COLOUR CENSUS (Design 5, "Colours"; owner, 2026-12-09: "Document properly, all the colours for the whole app" ... "I meant check the whole app,
     so to have a guide to follow and refer"): opens every place, every page of every Foundation System, every master tile's dialog and the first card in it,
     in each reading mode, and reads every colour the app draws there -- the words' ink, the grounds, the lines, the symbols' fill and stroke -- as the browser
     computed it. Each colour is then named by the token that gives it (src/styles/tokens/tokens.ts, the card-tint families for the seven palette hues), and

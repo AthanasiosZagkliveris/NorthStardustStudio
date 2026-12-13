@@ -46,7 +46,7 @@ Each requirement has a code, the routes it serves, and who does it: **C** Claude
 
 | Code | Requirement | Serves | Who |
 |---|---|---|---|
-| G1.1 | Phone and desktop layouts from 320px (AI 9, section 23); the phone in landscape (Records 2, 5.14) | all | C (built, landscape not built) |
+| G1.1 | Phone and desktop layouts from 320px (Design 2, section 23); the phone in landscape (Records 2, 5.14) | all | C (built, landscape not built) |
 | G1.2 | Touch: 44px targets, no hover look on tap | all | C (built) |
 | G1.3 | WCAG 2.2 AA | all | C (V1 in Records 2) |
 | G1.4 | Works with no connection once loaded (no call to a server for the interview) | all | C (true today; kept by a test) |

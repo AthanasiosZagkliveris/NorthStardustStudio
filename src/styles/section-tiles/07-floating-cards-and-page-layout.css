@@ -544,7 +544,7 @@
 
 }
 
-/* (A chapter title: the chapter step, in capitals at 0.05em (AI 9 s4, "Text sizes by screen group", 2026-12-08); it stood at 28px with 1.4px on every screen.) */
+/* (A chapter title: the chapter step, in capitals at 0.05em (Design 2 s4, "Text sizes by screen group", 2026-12-08); it stood at 28px with 1.4px on every screen.) */
 .tiles-frame-head .field-group-title {
 
     font-size: var(--font-h2);
@@ -927,7 +927,7 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 /* A LEGAL EXPENSE CARD (owner, 2026-12-09 11:05 UTC+2: "Place the date field horizontal. Place the cost and Frequency under the Date, giving them the
    proper space, like they are in other floating cards"; it replaces 2026-11-09's Date | Cost | Frequency row): the card's two columns, the label column
-   (--card-label-col) and the rest, as a resource card's cost row (AI 9 s11, "The cost row"). The Date is a side-label row, its label in the label column and
+   (--card-label-col) and the rest, as a resource card's cost row (Design 2 s11, "The cost row"). The Date is a side-label row, its label in the label column and
    its cell, at its own width, at the column's edge; under it the Cost, its label over its cell, in the label column, and the Frequency, its label over its
    list, from the column's edge to the content's right edge -- so the Date's cell and the Frequency start at one x. */
 .floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card {
@@ -963,7 +963,7 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 }
 
 /* (ITS RESPONSIBLE ROW IS ONE ROW, ITS CELL BESIDE ITS LABEL (owner, 2026-12-09, round 3: "At the responsibility field, its layout should be horizontal. Its cell
-   next to its label"; AI 9 s8, "The Responsible tick row is ONE ROW at every width"): the tick and its words in the card's label column, the picker from the
+   next to its label"; Design 2 s8, "The Responsible tick row is ONE ROW at every width"): the tick and its words in the card's label column, the picker from the
    column's edge, as the Date row above it -- the narrow card's rule put the picker under its label. Walk row "responsible-one-row".) */
 .floating-card-body .legal-entity-grid-card.legal-entity-grid-expense-card > .business-field-inline.business-field-inline {
 
@@ -981,7 +981,7 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
-/* (ITS DATE 12px UNDER THE TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; AI 9 s3, "Head to body: 12px", from the head's lowest
+/* (ITS DATE 12px UNDER THE TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; Design 2 s3, "Head to body: 12px", from the head's lowest
    edge): the Date's row, the first under the head, keeps 12px over its cell as under it. It stood on the band's line since the Date
    took its own row. Walk row "first-field-under-band".) */
 @media (min-width: 601px) and (not (max-height: 479px)) {
@@ -1171,10 +1171,10 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
 }
 
-/* A FUNDING SOURCE'S FLOATED CARD ON THE CARD'S GRID (owner, 2026-12-09: "Also here." on the Funding card; AI 9 s4, "One grid in a floated card"): its
+/* A FUNDING SOURCE'S FLOATED CARD ON THE CARD'S GRID (owner, 2026-12-09: "Also here." on the Funding card; Design 2 s4, "One grid in a floated card"): its
    short fields -- Funding Type, Provider, Total Amount, Status, Received So Far, Funding Schedule, Expected -- are side-label rows: the label in the label
    column, the cell from the control column at its own step (an amount the S step, a month the Date step), a list alone in its row to the name cell's edge
-   (AI 9 s4 rule 6). Open text (Purpose, Conditions) and a list of ticks (Linked Funding Need) keep their label above. Walk row "floated-card-grid". */
+   (Design 2 s4 rule 6). Open text (Purpose, Conditions) and a list of ticks (Linked Funding Need) keep their label above. Walk row "floated-card-grid". */
 @media (min-width: 601px) and (not (max-height: 479px)) {
 
     .floating-card-body .financial-funding-floating .business-capability-row:has(> .business-foundation-field) {
@@ -1214,7 +1214,7 @@ body:has(.floating-overlay) .section-tile-overlay:not(.floating-overlay) > .caro
 
     }
 
-    /* (A list too wide to stand beside the label column stands under its label (OneLabelColumn, data-label-over; AI 9 s4, "Labels on one row").) */
+    /* (A list too wide to stand beside the label column stands under its label (OneLabelColumn, data-label-over; Design 2 s4, "Labels on one row").) */
     .floating-card-body .financial-funding-floating .business-foundation-field[data-label-over] {
 
         grid-template-columns: minmax(0, 1fr);
@@ -1596,7 +1596,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 /* THE TYPEFACES OF THE TYPOGRAPHY TILE are a list under the title: each name in its own typeface, the note under them small. (Their size is the type table's
    level 2, a dialog title's, --font-h3: owner, 2026-12-11, "These texts should have larger text size" and "the new one should be from the list!" -- the body's
-   was the list's reading size; a step larger, the item's, is the body's own on a monitor. AI 9 s4, "Text sizes by screen group".) */
+   was the list's reading size; a step larger, the item's, is the body's own on a monitor. Design 2 s4, "Text sizes by screen group".) */
 .brand-specimens {
 
     gap: var(--gap-8);
@@ -2089,7 +2089,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     
 
-    /* (Each figure at its own step (AI 9, "A floating card's number cells at their width step"): number-cell.css, from the field's limits.) */
+    /* (Each figure at its own step (Design 2, "A floating card's number cells at their width step"): number-cell.css, from the field's limits.) */
     
 
     
@@ -2700,7 +2700,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     }
 
     /* (A cost's row, Qty, Price (£) and Frequency, side by side as on the desktop, each label over its cell (owner, 2026-12-13 07:34 UTC+2: "Also, Qty,
-       Costs/Price, and Frequency next to each other"; 08:16: "The cost part, fix it as I mentioned earlier"; AI 9 s11, "The cost row"): the desktop's grid,
+       Costs/Price, and Frequency next to each other"; 08:16: "The cost part, fix it as I mentioned earlier"; Design 2 s11, "The cost row"): the desktop's grid,
        03-opened-card.css and the cost-fields container. Walk row "cost-row-phone".) */
 
     /* (Where the row leaves the Frequency less than 108px after the Qty and the Price (a 360px phone), the Frequency goes under them, its label over its list
@@ -3082,7 +3082,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
         margin-block: calc(var(--font-h2) * 0.78 - var(--press-area, 44px) / 2 - 4px);
 
         /* (A System page's chapter title -- Definition, Purpose, Ambassador, Style -- shown again on a phone, at the start as a Segment's name stands
-           (owner, 2026-12-13: "Add section titles/bands ( Definition, Purpose, Ambassador, style, etc.)"; AI 9 s4, "A phone's page of chapters".) */
+           (owner, 2026-12-13: "Add section titles/bands ( Definition, Purpose, Ambassador, style, etc.)"; Design 2 s4, "A phone's page of chapters".) */
         justify-content: start;
         text-align: start;
 
@@ -3325,7 +3325,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
     /* (A row whose label carries its own tick, not the Responsible: the tick, the words and the "i" on one line, its control under them from the card's left
        edge to the name cell's right edge, as a Notes' box under its tick (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment"). The Responsible
        is ONE ROW, its list beside its words at the label column's edge (owner, 2026-12-13 07:33 UTC+2: "Responsibility should be horizontal layout, in the
-       same row cell and label"; AI 9 s8). Walk row "responsible-one-row".) */
+       same row cell and label"; Design 2 s8). Walk row "responsible-one-row".) */
 
         :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field, .business-responsible):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
 
@@ -3732,7 +3732,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (Sideways a page of tiles fits the window, AI 9 s10: a System page's chapter titles shown upright stay hidden there, the two chapters side by side.) */
+    /* (Sideways a page of tiles fits the window, Design 2 s10: a System page's chapter titles shown upright stay hidden there, the two chapters side by side.) */
     @media (orientation: landscape) and (max-height: 479px) {
 
         .answer-columns.business-capability .business-capability-tiles-section:not(.segment-chapter, .segment-chapter *) > .tiles-frame-head {
@@ -3971,7 +3971,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title, .business-capability-tiles-section > .tiles-frame-head .field-group-title), .conversation-card :is(.business-foundation-input:has(.section-tiles-quad) .answer-column-label, .segment-chapter .tiles-frame-head .field-group-title, .business-capability-tiles-section > .tiles-frame-head .field-group-title) > * {
 
-        /* (The chapter step, upright and sideways: AI 9 s4, "Text sizes by screen group", 2026-12-08.) */
+        /* (The chapter step, upright and sideways: Design 2 s4, "Text sizes by screen group", 2026-12-08.) */
         font-size: var(--font-h2);
         font-weight: 600;
 
@@ -4098,7 +4098,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 }
 
 /* THE OTHER FLOATED CARDS ON THE CARD'S GRID (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card", then "change the 158 to 160" and "make
-   the cards 2 px larger"; AI 9 s4, "One grid in a floated card"). Walk row "floated-card-grid".
+   the cards 2 px larger"; Design 2 s4, "One grid in a floated card"). Walk row "floated-card-grid".
    - A Profile's age: the label in the label column, the cell from the control column (the age's cell stood at the band's right end).
    - A Competitor's or an Offering's Type stays as before the grid, its list starting where the From cell starts (owner, 2026-12-09, item 6: "From, and To.
      Their cells need alignment"; walk row "range-cells-aligned").
@@ -4119,7 +4119,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (The age band beside the box, its unit on the box's row: owner, 2026-12-11, the Persona's "How old is she?": "Why 2 lines?"; AI 9 s4, "Square".) */
+    /* (The age band beside the box, its unit on the box's row: owner, 2026-12-11, the Persona's "How old is she?": "Why 2 lines?"; Design 2 s4, "Square".) */
     .floating-card-body .business-foundation-card .legal-entity-pair:has(> .business-profile-age-band) {
 
         grid-template-columns: var(--card-label-col) auto minmax(0, 1fr);
@@ -4132,7 +4132,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (THE MID-LINE RULE ON THE GRID (AI 9 s6, "The mid-line rule": text beside a control has its FIRST line on the control's centre line, a second line hangs
+    /* (THE MID-LINE RULE ON THE GRID (Design 2 s6, "The mid-line rule": text beside a control has its FIRST line on the control's centre line, a second line hangs
        below): in the 160px label column a long label wraps on a monitor ("Calendar Time (weeks)" at 18px), so a side-label row stands its label and its cell on
        their first baselines -- one line centred on the cell as before, a wrapped label's first line there and its second below. A row with a list to
        pick from keeps its centre line: a picker's own baseline stands lower than its box's middle; a one-choice record is words, so it stands like a box.) */
@@ -4148,7 +4148,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 }
 
 /* (AN EXPENSE'S COST AND FREQUENCY SIDE BY SIDE ON A PHONE, AS ON THE DESKTOP (owner, 2026-12-13 07:34 UTC+2, his phone: "Also, Qty, Costs/Price, and Frequency
-   next to each other"; AI 9 s5, "Rows with their labels above"; AI 9 s11, "The cost row"): under the Date's row, the Cost, its label over its cell, a figure
+   next to each other"; Design 2 s5, "Rows with their labels above"; Design 2 s11, "The cost row"): under the Date's row, the Cost, its label over its cell, a figure
    at the Code step, and the Frequency, its label over its list, to the name cell's right edge; one band holds the two. The card's label column is the Code step
    on a phone, so the Date's, the Responsible's and the Linked registration's cells start where the Frequency starts. Walk row "expense-cells-phone".) */
 @layer screen {

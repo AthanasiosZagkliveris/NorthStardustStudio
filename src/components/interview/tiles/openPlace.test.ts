@@ -7,7 +7,7 @@ import { capabilityCardDates, legalEntityCardDates } from "../../../framework/en
 import { asBusinessCapabilityValue, asLegalEntityValue } from "../../../framework/engine/answers/AnswerUtils";
 
 /*
-    EVERY INTERNAL LINK OPENS THE EXACT CARD (AI 9 s10; owner, 2026-12-11: "I have already said to fix the internal links, to open the cards, on the
+    EVERY INTERNAL LINK OPENS THE EXACT CARD (Design 2 s10; owner, 2026-12-11: "I have already said to fix the internal links, to open the cards, on the
     specific parts"). One test for each kind of link: where openPlace sends it, and that the page then opens the card its tile holds and lands on the field.
 */
 

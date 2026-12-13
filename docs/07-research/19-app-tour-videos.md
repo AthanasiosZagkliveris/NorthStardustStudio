@@ -1,8 +1,8 @@
 # 19. App tour videos
 
-Status: **research**, written 2026-12-03. What the research says about app tour videos: how long they last, how fast people read, picture quality, captions, and how other apps' tours look. It compares the two preview videos of the first visit (introduction, Terms of Use, the beginning questions and both tours of Interface 12) and says what was changed in them. Asked by the owner on 2026-12-03: "Do online research regarding app tour videos, videos quality, best durations, and proper or average reading time per word. Check for other information, and how other app tours last or look like. Make a document, compare it with these videos, and do all the necessary changes to improve them."
+Status: **research**, written 2026-12-03. What the research says about app tour videos: how long they last, how fast people read, picture quality, captions, and how other apps' tours look. It compares the two preview videos of the first visit (introduction, Terms of Use, the beginning questions and both tours of Interface 11) and says what was changed in them. Asked by the owner on 2026-12-03: "Do online research regarding app tour videos, videos quality, best durations, and proper or average reading time per word. Check for other information, and how other app tours last or look like. Make a document, compare it with these videos, and do all the necessary changes to improve them."
 
-Related: Interface 12 (the tour the videos show), Research 18 (the welcome), Research 8 (the beginning questions), `12-marketing/03-promo-video.md` (the 60-second promotional video, a separate piece).
+Related: Interface 11 (the tour the videos show), Research 18 (the welcome), Research 8 (the beginning questions), `12-marketing/03-promo-video.md` (the 60-second promotional video, a separate piece).
 
 ## Contents
 
@@ -42,7 +42,7 @@ Related: Interface 12 (the tour the videos show), Research 18 (the welcome), Res
 
 - **Many people watch muted**, so the words on screen carry the message [13].
 - **Captions stay visible and short** (at most two lines at a time) and never cover the part being shown [12].
-- **A video with no sound** needs a text alternative that says the same (WCAG 2.2, 1.2.1) [11]. Interface 12 holds every stop's words and serves as it.
+- **A video with no sound** needs a text alternative that says the same (WCAG 2.2, 1.2.1) [11]. Interface 11 holds every stop's words and serves as it.
 - **Moving content that plays on its own** for more than 5 seconds next to other content needs a way to pause it (WCAG 2.2, 2.2.2) [10]. A video player's own controls cover this.
 
 ## 5. How other apps' tours look
@@ -76,7 +76,7 @@ What they share: the app itself on screen, one idea per scene, a visible pointer
 
 **Where the time goes:** reading the 16 tour cards takes about 51 seconds of each video (1 minute 41 seconds at the research pace); the introduction, the Terms and the beginning questions take 15 seconds; the clicks, typing and pages opening take the rest.
 
-**Chapters (the same on both):** 1. Welcome 0:00; 2. Before you start 0:08; 3. The invitation 0:15; 4. The Organisations tour 0:20; 5. The Capabilities tour 1:11; the end 2:07. (Recorded again on 2026-12-03 after the Foundation tiles change, with the welcome card that holds the Terms, the questionnaire's title, the invitation and the stops of Interface 12.)
+**Chapters (the same on both):** 1. Welcome 0:00; 2. Before you start 0:08; 3. The invitation 0:15; 4. The Organisations tour 0:20; 5. The Capabilities tour 1:11; the end 2:07. (Recorded again on 2026-12-03 after the Foundation tiles change, with the welcome card that holds the Terms, the questionnaire's title, the invitation and the stops of Interface 11.)
 
 ## 7. What was changed
 
@@ -84,7 +84,7 @@ What they share: the app itself on screen, one idea per scene, a visible pointer
 2. **Idle time cut:** the pointer moves in 0.45 s (was 0.7), typing runs at 60 ms a letter (was 85), and the pauses after each page opens are shorter (for example the Workbook 2 s, was 3; the folded help 2.2 s, was 3.5). The Terms show for 3 s, enough to see the message and "I agree".
 3. **No blank opening:** recording starts once the app is on screen.
 4. **Sharper picture:** the browser's own frames at the screen's pixels, 30 frames a second, coded with VP9 at constant quality after recording. The laptop text is crisper because it is no longer scaled down; the phone looks the same as before. Both files are four to five times smaller.
-5. **Unchanged:** the card words, the stops and their order (Interface 12, waiting for the owner's D1 and D2), the chapter labels, the pointer, the press ripple and the key hint.
+5. **Unchanged:** the card words, the stops and their order (Interface 11, waiting for the owner's D1 and D2), the chapter labels, the pointer, the press ripple and the key hint.
 
 ## 8. Choices for the owner
 

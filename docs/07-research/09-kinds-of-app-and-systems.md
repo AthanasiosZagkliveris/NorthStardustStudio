@@ -27,7 +27,7 @@ What the app is and does, read from Guide 2, Guide 3, Records 2 and the code on 
 | **Data** | Every answer stays on the founder's device, in the browser's storage (IndexedDB and localStorage: `IndexedDbStorage.ts`, `LocalOrganizationStore.ts`). No account, no server. Export and Import move an Organisation as a file. | Each install keeps its own copy: a phone and a laptop do not share answers until there is sync (Guide 3, section 2). Storage that the system may clear is the main risk (section 3.1). |
 | **Exports** | PDF and CSV of the documents. | Every kind of app can save a file; on a phone the file goes to Downloads or the share sheet. |
 | **Platform features used** | One: opening a link outside the app (`@tauri-apps/plugin-opener`, the desktop app only). Nothing else of the system. | The app is a web app at heart; it needs no native feature. This matters for Apple's review (section 3.3). |
-| **Screens** | Desktop and phone layouts from 320px wide (AI 9, section 23; Records 2, 5.14); WCAG 2.2 AA. | The same layout serves every kind of app below. |
+| **Screens** | Desktop and phone layouts from 320px wide (Design 2, section 23; Records 2, 5.14); WCAG 2.2 AA. | The same layout serves every kind of app below. |
 | **Later** (Guide 3) | Accounts and encrypted sync, team mode, an optional AI assistant, more countries. | Sync needs a server whatever the kind of app; a store app with accounts must let the user delete the account in the app (Apple, section 3.3). |
 
 **In one line:** Tiles is a local-first web app with no native needs; any kind of app that shows a modern web page can carry it, and the choice is about reach, storage safety, cost and review rules.

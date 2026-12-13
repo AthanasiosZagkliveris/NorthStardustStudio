@@ -17,7 +17,7 @@
    action.
 ========================================================== */
 
-/* (A strategy column's long answer (Current Situation, Strategic Compass) starts at two lines and grows as every free-text box (AI 9 s4, "Text boxes";
+/* (A strategy column's long answer (Current Situation, Strategic Compass) starts at two lines and grows as every free-text box (Design 2 s4, "Text boxes";
    owner, 2026-12-11: "The default space of the free text inputs?"): its eight-line floor stood the Compass 214px tall over its words.) */
 
 .strategy-note{
@@ -87,7 +87,7 @@
 
 }
 
-/* (A CARD'S NUMBER ON ITS TITLE BAND in the strong text colour, as the name the app writes beside it (AI 9 s8, "A card's title"): the muted ink stood at
+/* (A CARD'S NUMBER ON ITS TITLE BAND in the strong text colour, as the name the app writes beside it (Design 2 s8, "A card's title"): the muted ink stood at
    4.0:1 on the band's 24% tint (owner, 2026-12-09, round 3, "The text colour need a review"; WCAG 2.2 1.4.3; walk row "text-contrast").) */
 [data-part~="card-title"] > .strategy-box-number{
 
@@ -824,7 +824,7 @@
         letter-spacing: 0.05em;
         line-height: 28px;
 
-        /* (In capitals, as on the laptop and as every dialog title (AI 9 s4, the type table: owner, 2026-12-09 11:13 UTC+2); owner, 2026-12-13 07:42 UTC+2,
+        /* (In capitals, as on the laptop and as every dialog title (Design 2 s4, the type table: owner, 2026-12-09 11:13 UTC+2); owner, 2026-12-13 07:42 UTC+2,
            his phone's Theme beside the laptop's: "Check the title style".) */
         text-transform: uppercase;
 
@@ -832,7 +832,7 @@
 
     }
 
-    /* (THE THEME'S BAND IS EVERY TOP BAND (owner, 2026-12-13 07:42 UTC+2: "Also check the high of the bands, specially the Theme"; AI 9 s8, "A title band covers
+    /* (THE THEME'S BAND IS EVERY TOP BAND (owner, 2026-12-13 07:42 UTC+2: "Also check the high of the bands, specially the Theme"; Design 2 s8, "A title band covers
        the title, not a name"; s4, "A phone's title row, band and scrolling"): its title row the caption's 28px line, its buttons no taller than it (their room
        overlapping the band's 12px), the band over the row alone, 54px from the layer's top with its rule (title-band.css), the name cell 12px under it as a
        Goal's. It ran on behind the name cell, 122px.) */
@@ -860,7 +860,7 @@
     }
 
     /* (NO FRAME, NO GROUND, NO ROUNDED BAND IN A THEME ON AN UPRIGHT PHONE (owner, 2026-12-13 07:42 UTC+2, his phone's Theme: "the in card rail, does not need to
-       have a background fill, the coloured bands have rounded corners"; AI 9 s4, "Phone: NO frames anywhere"): an Objective's in-card rail stands on the card's
+       have a background fill, the coloured bands have rounded corners"; Design 2 s4, "Phone: NO frames anywhere"): an Objective's in-card rail stands on the card's
        ground with no shadow under it (the laptop's tag keeps its edge and shadow, `strategy-tag-edge`), and a nested card's title band (a Goal's, an Objective's,
        a Metric's, the Initiatives') runs square from side to side, as the cards have no corners here (its corner: title-band.css). Check `theme-phone-flat`.) */
         .strategy-theme-dialog .strategy-card-nav {
@@ -1073,7 +1073,7 @@
     }
 
         /* (An objective's Start and End keep the desktop's layout on a phone too, the Responsible beside them, its tick and words over its list (owner,
-           2026-12-13 07:44 UTC+2: "change the layout dates and responsibility to match the laptop"; AI 9 s13, "A Theme's dates and Responsible"): the
+           2026-12-13 07:44 UTC+2: "change the layout dates and responsibility to match the laptop"; Design 2 s13, "A Theme's dates and Responsible"): the
            objective's top container query, 10-channel-and-strategy-cards.css.) */
 
         /* (Under its ticked label, as every ticked field on a phone: it stood above "Responsible"; owner, 2026-12-06, "check the proper order of each field
@@ -1179,7 +1179,7 @@
 
     }
 
-/* (A nested card's head on its title band: the name cell the first field under the band, 12px under it, as on every screen (AI 9 s8, "A title band covers the
+/* (A nested card's head on its title band: the name cell the first field under the band, 12px under it, as on every screen (Design 2 s8, "A title band covers the
    title, not a name"; walk row "title-band-title-only").) */
 .strategy-theme-dialog .strategy-box-head:not([data-top-title]):has(> .strategy-numbered-name) {
 
@@ -1195,7 +1195,7 @@
 
 @media (max-width: 600px) and (orientation: portrait) {
 
-/* (The Responsible beside the dates, as on the desktop: AI 9 s13, "A Theme's dates and Responsible".) */
+/* (The Responsible beside the dates, as on the desktop: Design 2 s13, "A Theme's dates and Responsible".) */
 
 }
 

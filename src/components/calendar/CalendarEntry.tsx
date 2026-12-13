@@ -8,7 +8,7 @@ import type { CalendarTask } from "../../services/CalendarTaskService";
 /*
     THE CALENDAR'S ENTRY (Research 21 C9; library contract "Calendar entry", src/library/assets/calendarEntry.ts): ONE WAY TO OPEN AN ENTRY (Research 21, C5).
     Open, it is a card: a CardFrame (its 12px room, its title band, its x). Its title line is a CardTitleRow: its kind, its time (before its words, as a calendar's entry) and its name, a TextLink that opens and closes it in the day;
-    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: the link to where the date is (AI 9 s10: "Open card" opens its card
+    an open note's x at the line's right end, placed by CardTitleRow as every card's. Open: the link to where the date is (Design 2 s10: "Open card" opens its card
     at the date's field; "Open Settings" a key date's Settings row; "Open page" only a date with no card, a Process's or a log's), then its Time (optional,
     a tick) and its Notes. A note open in its day is the Notes' own card (NoteCard).
 */

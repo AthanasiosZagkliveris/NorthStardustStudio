@@ -255,7 +255,7 @@
 
 }
 
-/* (A number cell takes its own width step from its field: number-cell.css, Library 2 VAR019; owner, 2026-12-08. Its column grows to it.) */
+/* (A number cell takes its own width step from its field: number-cell.css, Design 7 VAR019; owner, 2026-12-08. Its column grows to it.) */
 .business-founder-open .business-founder-grid .interview-input:not(.number-cell, .option-picker-trigger) {
 
     width: var(--founder-cell);
@@ -263,7 +263,7 @@
 
 }
 
-/* (The Frequency: as wide as its longest option, OptionPicker `hug`; owner, 2026-12-08, Library 2 VAR019.) */
+/* (The Frequency: as wide as its longest option, OptionPicker `hug`; owner, 2026-12-08, Design 7 VAR019.) */
 
 /* The lists (roles, responsibilities): hanging markers, line height 1.45 (as a tile title's), 6px
    (--space-row) from one item to the next. */
@@ -420,7 +420,7 @@
 
 }
 
-/* The place of a resource's units in a row whose resource has none: the units cell's own step, XS (Library 2, VAR019; NUMBER_LIMITS.rowCount), so the
+/* The place of a resource's units in a row whose resource has none: the units cell's own step, XS (Design 7, VAR019; NUMBER_LIMITS.rowCount), so the
    dropdowns of a list end at one x. */
 .business-capability-row-spacer-units {
 
@@ -476,7 +476,7 @@
     /* (On the type scale: the number is text like the rest of the row.) */
     font-size: var(--font-body);
 
-    /* (A card number's look, tabular at 0.05em, so "1." and "2." are one width and the words after it start 12px on (AI 9 s2, "A number stands 12px before
+    /* (A card number's look, tabular at 0.05em, so "1." and "2." are one width and the words after it start 12px on (Design 2 s2, "A number stands 12px before
        what it numbers").) */
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.05em;
@@ -646,7 +646,7 @@
 
 }
 
-/* (A DIALOG'S TITLE IN CAPITALS, AS ITS TILE'S (owner, 2026-12-09 11:13 UTC+2, the Current Situation dialog: "The titles on the Tiles should be in capital"; AI 9
+/* (A DIALOG'S TITLE IN CAPITALS, AS ITS TILE'S (owner, 2026-12-09 11:13 UTC+2, the Current Situation dialog: "The titles on the Tiles should be in capital"; Design 2
    s4, "Text sizes by screen group", the dialog title's case): a dialog is its tile opened, so its title is the tile's, in capitals with the capitals' 0.05em, on
    every screen; the "i" stays as drawn. A floating card's title -- a name the founder typed -- stays as typed. The layout check, "every dialog title has one look".) */
 /* (The 0.05em read at each part's own size -- inherited from the head, it was 0.05em of the head's 16px.) */
@@ -674,7 +674,7 @@
 
 }
 
-/* (A label that stands in a title's band -- the Strategic Period's "Financial Plan:" -- keeps the one label look: AI 9 s6, "One label look, for every label".) */
+/* (A label that stands in a title's band -- the Strategic Period's "Financial Plan:" -- keeps the one label look: Design 2 s6, "One label look, for every label".) */
 .section-tile-dialog [data-part~="dialog-title"]:not(.capability-overview-bar) :is(.info-note, .info-note *, [data-part~="label"], [data-part~="label"] *) {
 
     text-transform: none;
@@ -698,7 +698,7 @@
 
 }
 
-/* (THE COMPLETED AS A MASTER TILE ON A MONITOR (AI 9 s12, "Master tiles on a monitor"; owner, 2026-12-12): its title band as every master tile's, in the grey of the
+/* (THE COMPLETED AS A MASTER TILE ON A MONITOR (Design 2 s12, "Master tiles on a monitor"; owner, 2026-12-12): its title band as every master tile's, in the grey of the
    Completed dialog's band (title-band.css: 24% of the muted ink), the line under it 30% of the same ink; its ground stays the grey above.) */
 .section-tiles-completed[data-master] .section-tile.section-tile-completed {
 

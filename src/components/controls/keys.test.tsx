@@ -5,7 +5,7 @@ import BackButton from "./BackButton";
 import { isShortcut, keyLabel, keyShortcuts } from "./keys";
 import TitleTooltips, { tipWords } from "./TitleTooltips";
 
-describe("the shortcut keys (Interface 8, section 5)", () => {
+describe("the shortcut keys (Interface 7, section 5)", () => {
 
     afterEach(() => {
         cleanup();

@@ -1,21 +1,21 @@
 /**
- * THE INTERFACE DOCS KEPT IN STEP WITH THE CODE (docs/design-system.md, "kept in step by").
- * The Interface docs written by hand (1, 3, 5, 7, 8, 10, 11, 12) say how the app reacts, pops up, names its
+ * THE INTERFACE DOCS KEPT IN STEP WITH THE CODE (docs/08-design/01-design-system-map.md, "kept in step by").
+ * The Interface docs written by hand (Interface 2, 4, 6, 7, 9, 10, 11, and the shared components, Design 4) say how the app reacts, pops up, names its
  * controls and answers its keys. Nothing used to fail when the code moved on and the doc did not. This test reads
  * them and fails where they part:
  * 1. every name a doc quotes in backticks (a component, a file, a class, a token, a data- or aria- attribute) is in the code;
- * 2. Interface 8 s1: every name pattern of the table is turned into a "Click to ..." sentence by tipWords;
- * 3. Interface 8 s4: every tooltip "Written as" is said exactly as the doc's "Said" column, and its words are in the code
+ * 2. Interface 7 s1: every name pattern of the table is turned into a "Click to ..." sentence by tipWords;
+ * 3. Interface 7 s4: every tooltip "Written as" is said exactly as the doc's "Said" column, and its words are in the code
  *    (built from the code's strings; a one-word piece only beside a piece the code joins, "Sort " + "all tiles");
- * 4. Interface 8 s5: the Ctrl keys of the table are the keys the code answers to (isShortcut), no more and no fewer.
- * (Interface 13 is written by `npm run docs:colours`; 2, 4, 6 and 9 are generated and compared on their own.)
+ * 4. Interface 7 s5: the Ctrl keys of the table are the keys the code answers to (isShortcut), no more and no fewer.
+ * (Design 5 is written by `npm run docs:colours`; Interface 1, 3, 5 and 8 are generated and compared on their own.)
  */
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { tipWords } from "../components/controls/TitleTooltips";
 
 const ROOT = new URL("../../", import.meta.url);
-const BY_HAND = ["01", "03", "05", "07", "08", "10", "11", "12"];
+const BY_HAND = ["02", "04", "06", "07", "09", "10", "11", "design/04"];
 
 /** The code files under a folder (tests left out), as paths from the repository's root. */
 const codeFiles = (folder: string): string[] => readdirSync(new URL(folder, ROOT), { recursive: true })
@@ -27,12 +27,14 @@ const baseName = (file: string) => file.split("/").pop() ?? file;
 const SRC = codeFiles("src/");
 const SRC_TEXT = SRC.map(read).join("\n");
 const FILE_NAMES = new Set([...SRC, ...codeFiles("tools/scripts/")].map(baseName));
+/** An Interface doc by its number ("07"), or a design-system doc as "design/04" (docs/08-design/). */
 const docOf = (number: string) => {
-    const name = readdirSync(new URL("docs/06-interface/", ROOT)).find(file => file.startsWith(number + "-"));
+    const [folder, nn] = number.startsWith("design/") ? ["docs/08-design/", number.slice(7)] : ["docs/06-interface/", number];
+    const name = readdirSync(new URL(folder, ROOT)).find(file => file.startsWith(nn + "-"));
     if (!name) {
-        throw new Error("Interface " + number + " is missing");
+        throw new Error(folder + nn + " is missing");
     }
-    return { name, text: read("docs/06-interface/" + name) };
+    return { name, text: read(folder + name) };
 };
 const section = (text: string, number: number) => {
     const start = text.search(new RegExp("^## " + number + "\\. ", "m"));
@@ -145,9 +147,9 @@ describe("the Interface docs are in step with the code", () => {
         expect(missing).toEqual([]);
     });
 
-    it("Interface 8 s1: every name pattern becomes a \"Click to ...\" sentence", () => {
+    it("Interface 7 s1: every name pattern becomes a \"Click to ...\" sentence", () => {
         const plain: string[] = [];
-        for (const [names] of rows(section(docOf("08").text, 1))) {
+        for (const [names] of rows(section(docOf("07").text, 1))) {
             if (!/\bX\b/.test(names) || names.includes("...")) {
                 continue;
             }
@@ -160,10 +162,10 @@ describe("the Interface docs are in step with the code", () => {
         expect(plain).toEqual([]);
     });
 
-    it("Interface 8 s4: each tooltip is said as the doc says, and its words are in the code", () => {
+    it("Interface 7 s4: each tooltip is said as the doc says, and its words are in the code", () => {
         const wrong: string[] = [];
         const absent: string[] = [];
-        for (const [where, written, said] of rows(section(docOf("08").text, 4))) {
+        for (const [where, written, said] of rows(section(docOf("07").text, 4))) {
             if (!said) {
                 continue;
             }
@@ -182,8 +184,8 @@ describe("the Interface docs are in step with the code", () => {
         expect(absent).toEqual([]);
     });
 
-    it("Interface 8 s5: the Ctrl keys of the table are the keys the code answers to", () => {
-        const documented = rows(section(docOf("08").text, 5))
+    it("Interface 7 s5: the Ctrl keys of the table are the keys the code answers to", () => {
+        const documented = rows(section(docOf("07").text, 5))
             .map(([key]) => /^Ctrl\+(\S+)/.exec(key)?.[1].toLowerCase())
             .filter((key): key is string => Boolean(key))
             .sort();

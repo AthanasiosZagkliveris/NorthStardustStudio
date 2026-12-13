@@ -10,8 +10,8 @@ export interface NumberLimit {
     max: number;
     /** Digits after the point; 0 for a whole number. Default 2, never more (owner, 2026-12-08: "A decimal should appear only 2 digits"). */
     decimals?: number;
-    /** A count of years or months, or a size in pixels, its unit standing beside the box: with up to 3 whole characters it is the square box (Library 2,
-     *  TXT.SQR.001.005; AI 9 s4, Heights, "Square": "the Text Hierarchy's px boxes"). */
+    /** A count of years or months, or a size in pixels, its unit standing beside the box: with up to 3 whole characters it is the square box (Design 7,
+     *  TXT.SQR.001.005; Design 2 s4, Heights, "Square": "the Text Hierarchy's px boxes"). */
     unit?: "years" | "months" | "px";
     // No box takes a minus sign.
 }
@@ -20,7 +20,7 @@ export interface NumberLimit {
 const decimalsOf = (limits: NumberLimit): number => Math.min(limits.decimals ?? 2, 2);
 
 /**
- * THE WIDTH STEP of a number box (Library 2, VAR019 width step; AI 9 s4): picked by what its field allows, never by its page
+ * THE WIDTH STEP of a number box (Design 7, VAR019 width step; Design 2 s4): picked by what its field allows, never by its page
  * (owner, 2026-12-08). The characters are the digits of its largest value, and the point with its decimals: a count of years or
  * months of up to 3 whole characters is the square; XS to six characters ("100.00"); Code to ten ("9999999.99"); S beyond.
  */
@@ -77,7 +77,7 @@ export const NUMBER_LIMITS = {
     /** Times each, units per contract. */
     perItem: { max: 9_999, decimals: 0 },
     /** The units of a resource an activity takes, and the people of a Team row that stands for several: a whole count of 4 digits (up to 9,999), the XS cell
-     *  of every percent (owner, 2026-12-12: "On the resources, the units input cell should be a 4 digit (same size as the %)"; Library 2, VAR019, XS 80px). */
+     *  of every percent (owner, 2026-12-12: "On the resources, the units input cell should be a 4 digit (same size as the %)"; Design 7, VAR019, XS 80px). */
     rowCount: { max: 9_999, decimals: 0 },
     /** How many at once -- customers in one session, units in a batch: whole counts in the XS cell, as the card's other number cells (owner, 2026-12-10:
      *  "All the cells same size, change the last one"). */
@@ -91,10 +91,10 @@ export const NUMBER_LIMITS = {
      *  its unit stand on one row (layout rules section 8, "A field on one row, its cell at its step"; owner, 2026-11-19 13:34 UTC+2). */
     moneyExtra: { max: 9_999_999, decimals: 2 },
     /** A Settings amount -- a channel's fee per order, the insurance per employee, the capitalisation limit: up to 9,999,999.99, the Code step, so every money
-     *  cell of Settings is one size (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Library 2, VAR019). */
+     *  cell of Settings is one size (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Design 7, VAR019). */
     settingsMoney: { max: 9_999_999, decimals: 2 },
     /** A floated card's amount -- a Revenue Stream's Price and Delivery Charge, a funding source's Total (or Principal) Amount and Received So Far: up to
-     *  9,999,999.99, the Code step, as Settings' money cells (owner, 2026-12-10: "The price cells needs to get smaller (like the settings)"; Library 2, VAR019). */
+     *  9,999,999.99, the Code step, as Settings' money cells (owner, 2026-12-10: "The price cells needs to get smaller (like the settings)"; Design 7, VAR019). */
     cardMoney: { max: 9_999_999, decimals: 2 },
     /** A competitor's price for a similar offer, From and To (K15): a price a start-up compares with its own, up to 9,999,999.99, so its cells are the Code step
      *  and the range stands on one row (owner, 2026-12-09: "From, and To. Their cells need alignment, and they seem too large."). */
@@ -107,14 +107,14 @@ export const NUMBER_LIMITS = {
     /** Number of payments or periods. */
     payments: { max: 600, decimals: 0 },
     months: { max: 60, decimals: 0, unit: "months" },
-    /** A useful life or an amortisation period: whole years, in the square box (Library 2, TXT.SQR.001.005: years; owner, 2026-10-15 and 2026-12-08). */
+    /** A useful life or an amortisation period: whole years, in the square box (Design 7, TXT.SQR.001.005: years; owner, 2026-10-15 and 2026-12-08). */
     years: { max: 100, decimals: 0, unit: "years" },
     weeks: { max: 520, decimals: 1 },
     /** A Resource's or a Partner's Qty: a whole count of 4 digits, XS (owner, 2026-12-12: "Agreed"); a unit that can be split takes `measured`. */
     quantity: { max: 9_999, decimals: 0 },
     /** A count of hours, metres, litres or kWh (businessUnitIsMeasured): up to 999.99, so still the XS cell (owner, 2026-12-12). */
     measured: { max: 999.99, decimals: 2 },
-    /** A text size in the Text Hierarchy: whole pixels, "px" beside the box, in the square box (AI 9 s4, Heights, "Square"). */
+    /** A text size in the Text Hierarchy: whole pixels, "px" beside the box, in the square box (Design 2 s4, Heights, "Square"). */
     pixels: { max: 120, decimals: 0, unit: "px" }
 } satisfies Record<string, NumberLimit>;
 

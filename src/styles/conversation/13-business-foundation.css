@@ -683,7 +683,7 @@
 
 .business-foundation .business-foundation-proposition-input{
 
-    /* (Two lines first, then its words, as every free-text box (AI 9 s4, "Text boxes"; owner, 2026-12-11: "The default space of the free text
+    /* (Two lines first, then its words, as every free-text box (Design 2 s4, "Text boxes"; owner, 2026-12-11: "The default space of the free text
        inputs?"): its fixed 134px, once set to end level with a Description column beside it, stood it a third taller than its words.) */
 
     /* A THICK INNER STROKE. This is the one answer on the page
@@ -1192,7 +1192,7 @@
 
     background:var(--tint-box-title, color-mix(in srgb, var(--bg-primary) 14%, transparent));
 
-    /* (Its bar, and the light line at its foot where its 24% gives way to the field band under it: AI 9 s8, "A light line between two bands".) */
+    /* (Its bar, and the light line at its foot where its 24% gives way to the field band under it: Design 2 s8, "A light line between two bands".) */
     box-shadow:inset 4px 0 0 var(--card-band-ink, var(--bg-primary)), inset 0 -1px 0 var(--band-divider, var(--line-rule));
 
     --info-fill:transparent;
@@ -1200,7 +1200,7 @@
 }
 
 /* A subsection title (a box in a one-column card: the Profile's and the Competitor's) in the size of its section's title, the body size (owner, 2026-11-04);
-   in a card title's weight and tracking (600, 0.05em; AI 9 s11, "Title sizes": 600 on tiles and boxes), under its Section band's words, never heavier
+   in a card title's weight and tracking (600, 0.05em; Design 2 s11, "Title sizes": 600 on tiles and boxes), under its Section band's words, never heavier
    (owner, 2026-12-06, an Offering's Purchase & Delivery under Terms & Service: "Text hierarchy"). */
 .business-segment-grid.business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child .business-foundation-label{
 
@@ -1411,7 +1411,7 @@
 
     display:grid;
     /* (The tick in the card's label column, the dropdown from the control column to the name cell's edge: the floated card grid, owner 2026-12-09, "Use the
-       158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated card". It was two equal halves.) */
+       158 | 80 | 160 grid in every floated card"; Design 2 s4, "One grid in a floated card". It was two equal halves.) */
     grid-template-columns:var(--card-label-col) minmax(0, 1fr) var(--card-x-column);
     align-items:center;
 
@@ -1769,7 +1769,7 @@
 
     /* (Wherever a two-column purpose dialog stands its columns one under the other (900px and narrower, a tablet held upright too), each column takes its
        own height: the equal rows that keep the side-by-side columns level stretched Mission's Notes band 175px past its text at 768px. The rhythm table,
-       "a band's content stands 12px over its foot" (AI 9 s3, "Card body").) */
+       "a band's content stands 12px over its foot" (Design 2 s3, "Card body").) */
     @media (max-width: 900px) {
 
         .section-tile-dialog-body > .column-tile-content > .legal-entity-grid-pairs.purpose-pair {
@@ -2000,7 +2000,7 @@
 
     }
 
-/* A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3: "ok, so in design system, that style would reflects the sub section"; AI 9 s8, "A card's parts,
+/* A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3: "ok, so in design system, that style would reflects the sub section"; Design 2 s8, "A card's parts,
    their use and their tint": the title band's "a box's title, with its 4px bar"): Finding & Choosing and Buying & Paying, the two halves of Purchasing Power &
    Behaviour, stand in a box title's band -- the 24% tint, the 4px bar in the card's ink, the light line at its foot -- in its words' style (600, capitals,
    0.05em, the title ink), with no "i" and no Notes; the bands under it alternate afresh. Was: a bold title as typed in a field band, one-off. Walk row

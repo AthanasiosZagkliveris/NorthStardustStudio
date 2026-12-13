@@ -7,7 +7,7 @@ import type { CardAsks, CardSays } from "../../data/firstVisit.ts";
 const bullets = (items: readonly string[], key: string) => <ListStatic key={key} marker="bullet" lines={items.map((text, at) => ({ key: key + at, text }))} />;
 
 /**
- * THE PARTS OF EVERY FIRST-VISIT CARD (Interface 12, section 8; owner, 2026-12-03 07:02 UTC+2: "define information from actions"): the title on the title band, in
+ * THE PARTS OF EVERY FIRST-VISIT CARD (Interface 11, section 8; owner, 2026-12-03 07:02 UTC+2: "define information from actions"): the title on the title band, in
  * the middle; what it says in the band under it, sentences and bulleted lists; what it asks set apart in the boxed line of the Capability's core principle
  * (`capability-description-principle`, no label). One drawing for the welcome, the invitation, the questionnaire's title and the tour's cards.
  */

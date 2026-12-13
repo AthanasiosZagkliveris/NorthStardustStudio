@@ -137,7 +137,7 @@ The order inside phase 7, revenue and pricing before costs and funding, follows 
 
 (It was Questions 1, section 11 until 2026-11-21; the number is retired.) The form every document about a tile or a card takes (so that one can be read like the others), the list of the tiles and the document each one has, and what is still missing.
 
-Related: Questions 12 (the Segment), Questions 13 (the Profile), Questions 7 (the Organisation), Questions 8 (Positioning), Interface 10 (what an "i" says), Questions 6 (the questions register: every question by card and position, with its code), Questions 2 (the design these documents refine), Interface 1 (the shared components).
+Related: Questions 12 (the Segment), Questions 13 (the Profile), Questions 7 (the Organisation), Questions 8 (Positioning), Interface 9 (what an "i" says), Questions 6 (the questions register: every question by card and position, with its code), Questions 2 (the design these documents refine), Design 4 (the shared components).
 
 ### 11.1 The form
 
@@ -150,14 +150,14 @@ A tile document is **one document for one tile or card**, in this order:
    - **Control:** one choice (a radio), ticks (with the limit), a number, a date, a picker, a text box;
    - **Asked when:** the conditions, from Identity and from the tile's own earlier answers;
    - **Options:** the words of each option (what is in brackets or after a colon is in the "i");
-   - **The "i" says:** the help text, in the structure of Interface 10;
+   - **The "i" says:** the help text, in the structure of Interface 9;
    - **Connections:** *Comes from* (what it takes), *Read by (built)* and *Read by (not built yet)*.
 4. **What changes when an answer above changes:** what is removed and what is kept (the rule of every tile: an answer to a question no longer asked, or to an option no longer offered, is removed on the next choice).
 5. **Decided, and still to decide:** the owner's decisions with their dates, and what is open.
 
 **Codes are permanent ids, not positions (owner, 2026-11-08).** Never renumber; reorder freely; the register (Questions 6) shows the order. A new question takes the next free code; a retired code stays listed as retired with what replaced it. A tile document lists its questions in the card's order under their codes; the code map in `tools/scripts/docs/questions-register.mjs` gets one line for a new question, and `npm run docs:index` rewrites Questions 6.
 
-**Where the words are kept.** The words of a built tile are kept in one place in the code (the Segment: `src/framework/engine/choices/SegmentQuestions.ts`; the Profile: `src/framework/engine/choices/ProfileQuestions.ts`; the Competitor: `src/framework/engine/choices/CompetitorQuestions.ts`; the Offering, with the Value Proposition's draft and open items: `src/framework/engine/choices/OfferingQuestions.ts`), and the document is made from them; where the two differ, the most recent owner decision wins. How a floating card of questions is built (the engine file, the parts, the three levels, the notes) is in `docs/11-ai/09-layout-rules.md`, section 8 ("A floating card of questions").
+**Where the words are kept.** The words of a built tile are kept in one place in the code (the Segment: `src/framework/engine/choices/SegmentQuestions.ts`; the Profile: `src/framework/engine/choices/ProfileQuestions.ts`; the Competitor: `src/framework/engine/choices/CompetitorQuestions.ts`; the Offering, with the Value Proposition's draft and open items: `src/framework/engine/choices/OfferingQuestions.ts`), and the document is made from them; where the two differ, the most recent owner decision wins. How a floating card of questions is built (the engine file, the parts, the three levels, the notes) is in `docs/08-design/02-layout-rules.md`, section 8 ("A floating card of questions").
 
 ### 11.2 Where each tile stands
 

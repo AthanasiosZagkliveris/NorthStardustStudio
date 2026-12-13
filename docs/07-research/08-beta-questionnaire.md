@@ -31,7 +31,7 @@ The rules:
 
 ### The beginning
 
-At the first visit, in one pop-up with the welcome (Interface 12 proposes it after the Organisations tour, with no greeting of its own): the greeting "Welcome to TILES" and its lines, then the band "Before you start" with the questions. It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
+At the first visit, in one pop-up with the welcome (Interface 11 proposes it after the Organisations tour, with no greeting of its own): the greeting "Welcome to TILES" and its lines, then the band "Before you start" with the questions. It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
 
 | # | No. | Question | Control | Options | How it helps |
 |---|---|---|---|---|---|
@@ -104,12 +104,12 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ## 2. How they are shown
 
-- **The pop-ups** (approved by the owner on 2026-12-02, 02:55 UTC+2: "pop up windows looks good"), each the app's P6 confirmation (Interface 7) in its default colours, with the app's own controls: **the beginning** opens with "Welcome to TILES" (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System** with "Congratulations!"; **the Foundation complete** message and **the end** as above.
+- **The pop-ups** (approved by the owner on 2026-12-02, 02:55 UTC+2: "pop up windows looks good"), each the app's P6 confirmation (Interface 6) in its default colours, with the app's own controls: **the beginning** opens with "Welcome to TILES" (B1 to B5, with B2.1 under B2 when a planning app is chosen); **the end of each System** with "Congratulations!"; **the Foundation complete** message and **the end** as above.
   - **One long card:** the shade starts under the app's header, which is never covered; a card shorter than that space stands in its middle, a longer one starts at its top and runs on down, the page scrolling. On a tablet or a computer the card is up to 720px wide, on a phone the window less 16px each side; its padding 28px (20px on a phone).
   - **The greeting:** the app's largest heading size (--font-h1), in its blue, a blue line under it, its short lines under that in the blue too.
   - **Bands:** each part starts with a heading band in the app's blue (the section band); its questions stand in the app's question bands as the Positioning and Ambassador cards draw them (SingleColumn), every other one tinted, each question's label with its dividing line under it; the bands and their lines run from side to side of the card, the words 12px in (the band rule).
-  - **The controls, as in every dialog and floating card:** a radio choice as the stacked radio list; a multiple choice as the tick list with its limit note ("3 max"); a rating group with its words in the left half and its rounds in the right half, the numbers once over them; a single rating across the width (Interface 1, Rating Scale). A row of rounds stands on the **first line** of its words, also where the words take two lines or more (the mid-line rule), and every "i" is glued to its last word. Text lines 1.5 apart.
-  - **Every question has its "i"**, which holds what the ends of a rating mean and any detail; no instruction stands in the card itself (the tools are introduced on their own, Interface 12).
+  - **The controls, as in every dialog and floating card:** a radio choice as the stacked radio list; a multiple choice as the tick list with its limit note ("3 max"); a rating group with its words in the left half and its rounds in the right half, the numbers once over them; a single rating across the width (Design 4, Rating Scale). A row of rounds stands on the **first line** of its words, also where the words take two lines or more (the mid-line rule), and every "i" is glued to its last word. Text lines 1.5 apart.
+  - **Every question has its "i"**, which holds what the ends of a rating mean and any detail; no instruction stands in the card itself (the tools are introduced on their own, Interface 11).
   - **Save** stands only at the end of the card, no Later or Next (owner, 2026-12-02 01:53 and 02:21), drawn as the app's disabled button until every required answer is given.
   - Samples in Light, Sepia and Dark, on phone, tablet and computer, were shown to the owner on 2026-12-02 and approved.
 - **A pop-up closed without saving** waits under one line, "Questions waiting", in the Handbook's menu; nothing is asked ahead of its moment, and nothing is kept in a tab of its own.
@@ -125,7 +125,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ## 4. The "i" of each question
 
-Each question carries an "i", as every question in the app does (Interface 10: at most three points of at most 160 characters; what it means first, then why it is asked).
+Each question carries an "i", as every question in the app does (Interface 9: at most three points of at most 160 characters; what it means first, then why it is asked).
 
 | # | No. | Its "i" |
 |---|---|---|
@@ -171,9 +171,9 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
 | **What TILES does for founders** | E1, E2 | An average under 3.5 on a row | The document rated lowest (E1); the help rated highest (E2) becomes the marketing message, the lowest is improved |
 | **What to build next** | E4 | The three features chosen most | The order of Guide 3 |
-| **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The tour (Interface 12) and the help (Research 17) |
+| **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The tour (Interface 11) and the help (Research 17) |
 | **Reading and access** | E6 | An average under 3.5 on a row | The row that is low: the wording (Understanding), the contrast and colours, the text sizes, the reading modes, or the length of a session (After a session); checked against WCAG 2.2 AA |
-| **The tools** | E3, and the tools opened from the summary of use | A tool used by few, or rated under 3.5 | Show it in the tour (Interface 12), or improve it |
+| **The tools** | E3, and the tools opened from the summary of use | A tool used by few, or rated under 3.5 | Show it in the tour (Interface 11), or improve it |
 | **Is TILES needed** | E7 | Fewer than 40% rating 5 (with at least 30 answers) | What those rating 5 value most (E2) is what to strengthen; their profile (B1, B2, the plan's details) is the audience to market to |
 | **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan. B2.1's 1-to-10 experience of an "Other" app is read on its own (its median, with the app's monthly price), never averaged with E8's 1-to-5 | For first-timers, explanations and examples first; an "Other" app named often joins the comparison of the pricing strategy |
 | **What it is worth** | E9 | The median amount, above all of those rating 5 in E7; the amount most founders still accept | The price range for the pricing strategy |
@@ -260,7 +260,7 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
   - `multi`: ticks, with an optional most (`TickField`);
   - `scale`: 1 to 5 (`RatingScale`), its two ends named, or a group of rows (`RatingScaleGroup`);
   - `text`: a short answer (`TextField`);
-  - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency (E9), a new control in the style of the Rating Scale (owner, 2026-12-02 01:38: "review the app's style, and use a slider to match with it"): the track drawn as the radio's recess (radio-choice.css), the part up to the handle in the radio's blue, the handle a round of the radio's size with its ring and glow, the lowest and highest amounts at the two ends in the small type of the Rating Scale's end words (rating-scale.css), the chosen amount over the handle in body type; no handle until the first touch or key, so nothing is chosen in advance; the arrow keys move by one unit, Page Up and Page Down by five; a screen reader says the amount and its currency; listed in Interface 1 beside the Rating Scale;
+  - `slider`: one amount between a lowest and a highest value, in whole units of the Organisation's currency (E9), a new control in the style of the Rating Scale (owner, 2026-12-02 01:38: "review the app's style, and use a slider to match with it"): the track drawn as the radio's recess (radio-choice.css), the part up to the handle in the radio's blue, the handle a round of the radio's size with its ring and glow, the lowest and highest amounts at the two ends in the small type of the Rating Scale's end words (rating-scale.css), the chosen amount over the handle in body type; no handle until the first touch or key, so nothing is chosen in advance; the arrow keys move by one unit, Page Up and Page Down by five; a screen reader says the amount and its currency; listed in Design 4 beside the Rating Scale;
   - `appsUsed`: ticks of known apps, and "Other" as one row of three cells: the name (text), what it cost a month (figure, optional, 0 for a free app) and the experience of it (a rating 1 to 10) (B2.1).
 - **When** it is asked: the part of section 1, from the founder's own Organisations; nothing is asked twice.
 - **Per device or per Organisation:** the beginning (B1 to B5) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked when the first Organisation completes all four Systems, and the facts from the plan are that Organisation's. An adviser with several client plans on one device answers each part once.

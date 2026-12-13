@@ -249,13 +249,13 @@
    own marked .business-field-run (a Founder's Salary and Hours) --
    there they line up on the one side-label column.
    (Not in a Funding Source's floated card, whose every short field is
-   already a side-label row on the card's grid (AI 9 s4, "One grid in a
+   already a side-label row on the card's grid (Design 2 s4, "One grid in a
    floated card"): a One-time schedule's Expected beside it took the
    Funding Schedule's dropdown under its label, where Instalments and
    Milestones keep it on the label's row (owner, 2026-12-12: "On funding
    why the one time has different lay out?"). Walk row
    "plan-same-as-payment-plan". Nor a Responsible row, ONE ROW at every
-   width: AI 9 s8; owner, 2026-12-13.) */
+   width: Design 2 s8; owner, 2026-12-13.) */
 :is(:has(> .fold-card-head):has(.business-foundation-field:not(.business-field-inline)) .business-field-inline:not(.business-field-run *),
 :has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *, .business-responsible){
 
@@ -689,7 +689,7 @@
 .financial-stream-grid .business-field-inline > .business-foundation-label,
 .financial-stream-grid .business-field-inline > .business-foundation-label-info{
 
-    /* (A label longer than the grid's label column wraps, its "i" held to its last word (AI 9 s4, "One grid in a floated card"; round 10, "a long label wraps
+    /* (A label longer than the grid's label column wraps, its "i" held to its last word (Design 2 s4, "One grid in a floated card"; round 10, "a long label wraps
        with its 'i' on its last word"): nowrap cut "Delivery Charge (£)" and its "i" under the cell.) */
     white-space:normal;
 
@@ -748,7 +748,7 @@
 
 .financial-stream-floating .financial-stream-grid .business-field-inline{
 
-    /* (The card's label column of the floated card grid (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated
+    /* (The card's label column of the floated card grid (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; Design 2 s4, "One grid in a floated
        card"): a longer label wraps with its "i" on its last word; the cells start at the control column. It was as wide as this card's longest label, so its
        cells started 10px later than every other card's and "Delivery Charge (£)" stood under its cell: owner, 2026-12-09, "Why the cells are so long, and
        covers the i also?".) */
@@ -771,7 +771,7 @@
 
 }
 
-/* (A list too wide to stand beside the label column stands under its label (OneLabelColumn, data-label-over; AI 9 s4, "Labels on one row").) */
+/* (A list too wide to stand beside the label column stands under its label (OneLabelColumn, data-label-over; Design 2 s4, "Labels on one row").) */
 .financial-stream-floating .financial-stream-grid .business-field-inline[data-label-over]{
 
     grid-template-columns:minmax(0, 1fr);
@@ -793,7 +793,7 @@
 
 }
 
-/* (A date cell is the Date step wherever it stands (AI 9 s4, the closed set; owner, 2026-12-09: "Is the date here 160?"): it stood stretched to the column, 242px.) */
+/* (A date cell is the Date step wherever it stands (Design 2 s4, the closed set; owner, 2026-12-09: "Is the date here 160?"): it stood stretched to the column, 242px.) */
 .financial-stream-floating .financial-stream-grid .business-field-inline > :is(.date-cell, .month-picker){
 
     justify-self:start;

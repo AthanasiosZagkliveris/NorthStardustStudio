@@ -799,7 +799,7 @@
 
     flex:0 0 auto;
 
-    /* (At the pill's end, a symbol 12px after the "i" (the pill's 8px gap and 4px: AI 9 s6, "A status pill"; owner, 2026-12-11: "Check the gaps in the Total
+    /* (At the pill's end, a symbol 12px after the "i" (the pill's 8px gap and 4px: Design 2 s6, "A status pill"; owner, 2026-12-11: "Check the gaps in the Total
        Ownership cell"), the pill's 12px side room after it.) */
     margin-left:calc(var(--gap-12) - var(--gap-8));
 
@@ -1435,7 +1435,7 @@
 
 
 /* THE WIDTH OF A SKILL'S KIND: the longest kind, "Professional / Technical Expertise", with the drop-down's padding and chevron (measured 295px at the 16px
-   body, 327px at 18px: 18.5 body sizes hold it in every screen group), so a chosen kind shows whole (AI 9 s4, "Column", "A chosen option shows whole"). */
+   body, 327px at 18px: 18.5 body sizes hold it in every screen group), so a chosen kind shows whole (Design 2 s4, "Column", "A chosen option shows whole"). */
 .founders-profile, .founders-profile-sole-row {
 
     --founder-kind-width: calc(18.5 * var(--font-body));
@@ -1679,7 +1679,7 @@
 }
 
 /* A DOUBLE RULE BEFORE EVERY SECTION BAND (owner, 2026-12-03, a Segment's DEMOGRAPHICS: "Check all the section parts, almost all of them look randomly wrong!";
-   2026-12-05, the laptop's MARKET SIZE & INDUSTRY OUTLOOK and PURCHASING POWER & BEHAVIOUR; AI 9 s8, the tint hierarchy: "only it has a double line before it"):
+   2026-12-05, the laptop's MARKET SIZE & INDUSTRY OUTLOOK and PURCHASING POWER & BEHAVIOUR; Design 2 s8, the tint hierarchy: "only it has a double line before it"):
    a Segment description's box opens on a Section band, so the line between two boxes of a column is the shared double rule, on every screen. */
 .business-segment-grid:not(.business-segment-grid-single) > .legal-entity-field > .legal-entity-group-rule:has(+ .business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child){
 
@@ -1879,7 +1879,7 @@
 
 }
 
-/* (THE ARROW AND "Primary" ON THE LINE'S MIDDLE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; AI 9 s5, "The
+/* (THE ARROW AND "Primary" ON THE LINE'S MIDDLE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; Design 2 s5, "The
    mid-line rule"): the label is a row one line high, standing on the line's top, its arrow and words centred in it -- so the arrow's middle is the words' line's
    middle on every screen, and "SIC 13921" after it, on the same line box, keeps its baseline. The arrow hung on "middle" (the font's x-height) with a nudge of
    0.15em: right at a phone's 14px (kept there), 5px low at a laptop's 16px. Walk row "fold-arrow-on-line".) */
@@ -1931,7 +1931,7 @@
 
 /* (A SECTION'S DOUBLE LINE ON THE BAND BEFORE IT, ACROSS TWO GRIDS (2026-12-02, the phone rhythm check: Capacity & Delivery's last band, then 12px of the card's
    ground, then SKILLS' double line): where a grid ends on a band and the next grid opens with a section's double line, the line stands at once under the band, as it
-   does inside one grid (PURCHASING). docs/11-ai/09-layout-rules.md, section 4, "One rhythm on a phone, checked"; phone-rhythm.mjs, "two bands meet on one line".) */
+   does inside one grid (PURCHASING). docs/08-design/02-layout-rules.md, section 4, "One rhythm on a phone, checked"; phone-rhythm.mjs, "two bands meet on one line".) */
 
 /* (BANDS MEET, ONE LINE BETWEEN TWO FIELDS (owner, 2026-12-03 02:51 UTC+2, SWOT Analysis: "Why this gap?"): two groups of banded fields one after the other --
    SWOT's Strengths and Weaknesses, the Imprint's impressions, a Competitor's changes, Capacity's Skills -- meet with no gap, so one band ends where the next

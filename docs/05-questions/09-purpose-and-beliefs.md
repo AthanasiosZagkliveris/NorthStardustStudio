@@ -2,7 +2,7 @@
 
 Status: **specification**, written 2026-11-09. How the Identity System's six texts (Mission, Vision, Values, Principles, Philosophy, Manifesto) become one chapter, "Purpose & Beliefs", of three pair tiles, and, for each text, the guiding questions, the control, the length, the "i" and the connections. **Built 2026-11-09** as the owner decided (section 6): the chapter, its three pair tiles, the page name and the "i" of the six texts; the saved keys stay as they are. Not built: the Positioning note beside the Mission (section 6, 7) and the codes in the register (section 5).
 
-Related: Questions 1, section 11 (the form of a tile document), Interface 10 (what an "i" says), Questions 2 (4.1, the wording rules; 8.1, the page as built; 8.6a, the Review), Questions 8 (Positioning, which comes before), Questions 6 (the questions register and the code rule), Research 1 (the source rule).
+Related: Questions 1, section 11 (the form of a tile document), Interface 9 (what an "i" says), Questions 2 (4.1, the wording rules; 8.1, the page as built; 8.6a, the Review), Questions 8 (Positioning, which comes before), Questions 6 (the questions register and the code rule), Research 1 (the source rule).
 
 ## 1. Purpose and scope
 
@@ -48,7 +48,7 @@ The keys are made from the column titles of `src/assets/system-answers/01_Identi
 
 ## 3. The six texts
 
-Each entry follows Questions 1, section 11. The "i" follows Interface 10, 3.2: the guiding questions first (the owner's prompts, revised here and approved, section 6, 3; the app says them in its affirmative voice), then how to answer, then one example; each point at most 160 characters. The examples use the project's example business Lumen & Loom (a textile maker selling gifts).
+Each entry follows Questions 1, section 11. The "i" follows Interface 9, 3.2: the guiding questions first (the owner's prompts, revised here and approved, section 6, 3; the app says them in its affirmative voice), then how to answer, then one example; each point at most 160 characters. The examples use the project's example business Lumen & Loom (a textile maker selling gifts).
 
 ### 3.1 Mission (proposed code PB1)
 
@@ -207,7 +207,7 @@ Added 2026-11-12 (owner approved, D1). In the Mission & Vision dialog, in the Vi
 
 - **Mission or Vision.** Mission is now and concrete; Vision is later and a result [BDC; KU-CTB]. The Mission's "i" sends the future to the Vision, and the Vision's "i" sends the steps to the Strategy.
 - **Values or Principles.** A value says what matters ("Craft"); a principle says what you do about it ("We finish every piece by hand"). Each principle should follow from a value; a value with no principle is a sign it is not yet kept.
-- **Philosophy or Manifesto.** Both are prose about beliefs: the Philosophy explains to a reader of the plan, the Manifesto declares to the public. Interface 10's one-owner rule applies to facts, so the Manifesto may echo the others in its voice; its "i" asks it not to copy the Mission.
+- **Philosophy or Manifesto.** Both are prose about beliefs: the Philosophy explains to a reader of the plan, the Manifesto declares to the public. Interface 9's one-owner rule applies to facts, so the Manifesto may echo the others in its voice; its "i" asks it not to copy the Mission.
 - **With the cards that come later.** The Organisation's Description owns what the business makes; the Positioning owns whom it sells to and how it differs; "What customers care about" (L1) owns the customer's priorities. None of the six asks them again.
 
 ## 5. Codes

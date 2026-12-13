@@ -36,7 +36,7 @@ describe("the second colour of a patterned action mark", () => {
     for (const theme of ["light", "dark", "sepia"] as Theme[]) {
         it("keeps the second colour and every hue's ink at 3:1 on the surface (--bg-surface), " + theme, () => {
             const block = themeBlock(theme);
-            // (A tone of the neutral ladder since 2026-12-10, Interface 13 s2.1: a hex, no longer an hsl().)
+            // (A tone of the neutral ladder since 2026-12-10, Design 5 s2.1: a hex, no longer an hsl().)
             const alt = block.match(/--pattern-alt: (#[0-9a-f]{6});/);
             const mark = block.match(/--theme-mark-ink: (\d+)% (\d+)%;/);
             const paper = block.match(/--bg-surface: (#[0-9a-f]{6});/);

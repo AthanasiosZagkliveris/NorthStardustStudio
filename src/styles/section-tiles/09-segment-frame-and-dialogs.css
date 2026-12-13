@@ -43,7 +43,7 @@
 
 }
 
-/* The card's first band under its title band (a Competitor's or an Offering's Type) holds its field 12px under the band, as every field under a title band (docs/11-ai/09-layout-rules.md, round 16). */
+/* The card's first band under its title band (a Competitor's or an Offering's Type) holds its field 12px under the band, as every field under a title band (docs/08-design/02-layout-rules.md, round 16). */
 /* (A wider screen's: a phone's caption stands above the card, its first band already 12px under it.) */
 @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {
 
@@ -645,7 +645,7 @@
 
 }
 
-/* (THE TICK AND ITS WORDS ON THE CELL'S CENTRE LINE, A WRAPPED LABEL HANGING BELOW (AI 9 s5, "The mid-line rule": "Text beside a control has its first line
+/* (THE TICK AND ITS WORDS ON THE CELL'S CENTRE LINE, A WRAPPED LABEL HANGING BELOW (Design 2 s5, "The mid-line rule": "Text beside a control has its first line
    centred on the control's centre line. A second line hangs below", "A tick box is centred on its words' first line"; owner, 2026-12-12, a supplier's
    "Service charge (£)" centred as a block, its first line 12px over the cell's middle): the row is laid from its top, and the tick and its words come down by
    what the cell has over their line. Check "tick-row-first-line".) */
@@ -694,7 +694,7 @@
 }
 
 /* (A PAYMENT'S PERCENT KEEPS ITS SIGN'S ROOM (owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal
-   point)"; Library 2, VAR019, XS 80px: 99.99 and its "%"): the figure ends before the sign that stands inside the cell (08-card-costs-and-payment-plans.css),
+   point)"; Design 7, VAR019, XS 80px: 99.99 and its "%"): the figure ends before the sign that stands inside the cell (08-card-costs-and-payment-plans.css),
    so 33.33 never runs under it; a funding source's schedule rows too (Research 24 s8). Layout check "percent-clear-of-sign".) */
 :is(.business-capability-slot, .financial-funding-card) .business-capability-plan-row .business-capability-plan-percent-cell .interview-input.business-capability-years {
 

@@ -544,7 +544,7 @@ table.business-relationship-table {
 
 }
 
-/* EVERYTHING IN A STRATEGY CARD ENDS BEFORE ITS x COLUMN (AI 9 s8, "Cells end before the x column"; owner, 2026-12-10 08:21 UTC+2, a Goal, Objective and
+/* EVERYTHING IN A STRATEGY CARD ENDS BEFORE ITS x COLUMN (Design 2 s8, "Cells end before the x column"; owner, 2026-12-10 08:21 UTC+2, a Goal, Objective and
    Metric marked: "Each cards content should not reach the x button! I asked you to cut the excessive parts, not to extent the rest!"): the name cell, a
    description, the dates, Responsible, the Initiatives and a nested card all end 12px before the x (the "+"'s right edge). The name cell, which ran on under
    the x, is cut there; nothing is widened. walk row "strategy-one-right-edge". */
@@ -694,7 +694,7 @@ table.business-relationship-table {
 .strategy-box-head:has(> .strategy-numbered-name) {
 
     /* (The title row's height: the kind's word, its "i" and the head buttons, which are the box buttons (--size-box-button, 32px). The title band covers
-       this row and 12px over and under it, as every dialog's and card's band hugs its title row (AI 9 s8, "A title band covers the title, not a name"; owner,
+       this row and 12px over and under it, as every dialog's and card's band hugs its title row (Design 2 s8, "A title band covers the title, not a name"; owner,
        2026-12-12: "They should follow the design system"). It was 44px around 32px buttons, so the band stood 12px taller than its row; walk row
        "title-band-hugs-row".) */
     --strategy-head-row: var(--size-box-button);
@@ -784,7 +784,7 @@ table.business-relationship-table {
 
 }
 
-/* A THEME'S KIND IS ITS DIALOG'S TITLE (AI 9 s8, Title sizes: a dialog's title at the h3 step, a card box's title at the item step; s13, "A Strategy Theme's
+/* A THEME'S KIND IS ITS DIALOG'S TITLE (Design 2 s8, Title sizes: a dialog's title at the h3 step, a card box's title at the item step; s13, "A Strategy Theme's
    head is its dialog's title band"): THEME takes the dialog title's size, as SEGMENT DESCRIPTION; a Goal's, an Objective's and a Metric's kind stay at the
    item step (owner, 2026-12-11: "can you check the gaps and the titles size"; it stood at the item step, smaller than every other dialog's title; walk row
    "theme-title-dialog-size"). */
@@ -911,7 +911,7 @@ table.business-relationship-table {
 
         grid-template-rows: auto auto;
 
-        /* (12px, the in-row cell gap (AI 9 s5), so the Responsible keeps its place beside the dates on a 360px phone: owner, 2026-12-13.) */
+        /* (12px, the in-row cell gap (Design 2 s5), so the Responsible keeps its place beside the dates on a 360px phone: owner, 2026-12-13.) */
         column-gap: var(--space-cell);
 
         row-gap: var(--space-field);
@@ -1006,7 +1006,7 @@ table.business-relationship-table {
     }
 
     /* (Under the dates, its tick and word are a label row over its cell, no longer one cell high beside the Start: the row stands 12px under the End, as
-       every row (AI 9 s6, "One gap"); one cell high it stood 25px under -- nightly layout check, 2026-12-11, "row gap", a new Objective at 768.) */
+       every row (Design 2 s6, "One gap"); one cell high it stood 25px under -- nightly layout check, 2026-12-11, "row gap", a new Objective at 768.) */
     .strategy-objective-box .strategy-objective-when > .business-field-side > .business-foundation-label-info {
 
         min-height: 0;
@@ -1107,7 +1107,7 @@ table.business-relationship-table {
     align-items: center;
 
     /* (ONE RAIL GEOMETRY (owner, 2026-12-09, round 3: "All the rail tags should be the same component. following the same gaps, sizes, and rules, under the
-       same design system"; AI 9 s10, "One rail for every layer"): the page tab's padding (--rail-tab-padding) and its 18px between lines (--rail-dot-gap),
+       same design system"; Design 2 s10, "One rail for every layer"): the page tab's padding (--rail-tab-padding) and its 18px between lines (--rail-dot-gap),
        the arrows taking a line's place as in the page tab. Was 12px padding and 12px / 14px gaps. Walk row "rail-one-geometry".) */
     gap: var(--rail-dot-gap);
 
@@ -1128,7 +1128,7 @@ table.business-relationship-table {
 
     box-shadow: var(--shadow-menu);
 
-    /* (THE TAG IN THE LAYER'S GROUND (AI 9 s8, "Rail": "a tab in the layer's ground"; owner, 2026-12-10: "Rails in the same card have different colours"): every
+    /* (THE TAG IN THE LAYER'S GROUND (Design 2 s8, "Rail": "a tab in the layer's ground"; owner, 2026-12-10: "Rails in the same card have different colours"): every
        tag in a Theme -- the Goal's, the Objective's, the Metric's -- on the Theme's own ground, --tint-theme, as the layer's page tab. It took the ground of the
        card it is attached to (--nest-ground), and the nested cards swap two tints, so the tags of one Theme alternated. Walk row "rail-one-ground".) */
     background: var(--tint-theme, var(--bg-panel));
@@ -1272,7 +1272,7 @@ table.business-relationship-table {
 
     flex-wrap: wrap;
 
-    /* (The name cell is the first field under the title band: the band's 12px under the title row, then the field's 12px (AI 9 s8, "A title band covers the
+    /* (The name cell is the first field under the title band: the band's 12px under the title row, then the field's 12px (Design 2 s8, "A title band covers the
        title, not a name"; it stood 6px under the row, on the band).) */
     row-gap: calc(var(--rhythm-band-inset) + var(--space-field));
 
@@ -1317,7 +1317,7 @@ table.business-relationship-table {
 
     flex-wrap: wrap;
 
-    /* (The name cell is the first field under the title band: the band's 12px under the title row, then the field's 12px (AI 9 s8, "A title band covers the
+    /* (The name cell is the first field under the title band: the band's 12px under the title row, then the field's 12px (Design 2 s8, "A title band covers the
        title, not a name"; it stood 6px under the row, on the band).) */
     row-gap: calc(var(--rhythm-band-inset) + var(--space-field));
 

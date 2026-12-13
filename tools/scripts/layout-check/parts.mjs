@@ -18,7 +18,7 @@ import { RULES } from "./rules.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 
-/** One size in each screen group (AI 9 s4, "Text sizes by screen group": Phone, upright and on its side; Tablet, upright and sideways; Laptop; Monitor). */
+/** One size in each screen group (Design 2 s4, "Text sizes by screen group": Phone, upright and on its side; Tablet, upright and sideways; Laptop; Monitor). */
 export const GROUP_SIZES = ["phone", "sideways", "tablet-upright", "tablet", "laptop", "window-1920x950"];
 
 /** Files every part shares: a change to one of them runs every row. */
@@ -242,7 +242,7 @@ export function unowned() {
             out.push(row.id + ": its measure is not exported (rules.mjs names a function measures.mjs or acts.mjs does not export)");
             continue;
         }
-        if (!/\b(AI \d+ s\d+|Library \d+|Interface \d+|Questions \d+|Records \d+|Research \d+|docs\/)/.test(row.doc)) {
+        if (!/\b(AI \d+ s\d+|Design \d+|Library \d+|Interface \d+|Questions \d+|Records \d+|Research \d+|docs\/)/.test(row.doc)) {
             out.push(row.id + ": its doc cites no document section");
         }
         if (typeof row.by !== "string" && row.parts !== "shared" && !filesOf(row.by).length) {

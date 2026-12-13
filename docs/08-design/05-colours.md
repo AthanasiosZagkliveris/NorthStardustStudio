@@ -1,4 +1,4 @@
-# 13. The colours
+# 5. The colours
 
 Status: **current design**, written 2026-12-09. The colour guide of the whole app: every colour by the part it paints (Cards, Bands, Rails, Text, Icons, Controls, Defaults), with its role, its token, its value in light, dark and sepia, and the contrast it holds; then every colour token; then what the census of the running app found against this guide.
 
@@ -21,7 +21,7 @@ Status: **current design**, written 2026-12-09. The colour guide of the whole ap
 
 ## 1. How to read and keep this guide
 
-- **One owner per fact** (the design system map, `../design-system.md`). The colour VALUES are owned by the token source, `src/styles/tokens/tokens.ts` (`npm run tokens` writes `colors.generated.css`, the DTCG export and the contrast report from it). The STEPS a part is tinted at are `tintSteps` in the same file. The RULES for where a part's tint and line go are AI 9, section 8 ("Every tint has a reason", "A card's parts, their use and their tint"). How a control REACTS (glow, ring, fill) is Interface 5. This guide owns the map from each part of the screen to its colour, and points to those owners rather than repeating them.
+- **One owner per fact** (the design system map, `../08-design/01-design-system-map.md`). The colour VALUES are owned by the token source, `src/styles/tokens/tokens.ts` (`npm run tokens` writes `colors.generated.css`, the DTCG export and the contrast report from it). The STEPS a part is tinted at are `tintSteps` in the same file. The RULES for where a part's tint and line go are Design 2, section 8 ("Every tint has a reason", "A card's parts, their use and their tint"). How a control REACTS (glow, ring, fill) is Interface 4. This guide owns the map from each part of the screen to its colour, and points to those owners rather than repeating them.
 - **The Light, Dark, Sepia and Contrast cells of every table below are written by the code** (`npm run docs:colours`, `tools/scripts/colours/guide.mjs`), from the first token named in the row; `npm run docs:colours:check` (in `docs:check`) fails when they differ from it. Change a colour in `tokens.ts`, never here. Auto is not a fourth set: it draws dark or light, as the system says.
 - **A value written `hue S% L%`** is a card-tint family: the card's own hue (one of the seven palette hues, section 8) completed with this saturation and lightness (`hsl(var(--strategy-theme-hue) var(--theme-…))`). A value in backticks is a stylesheet declaration, as written.
 - **Contrast** is the token's lowest measured pair in each mode, light / dark / sepia, and what it was measured on (WCAG 2.2: words 4.5:1, 1.4.3; lines, marks and rings 3:1, 1.4.11). A card-tint family is measured on all seven hues, the worst shown. Empty: the token is in no measured pair (section 10 lists those).
@@ -35,14 +35,14 @@ What each says, so nothing is lost and nothing is said twice. They stay the owne
 |---|---|
 | `src/styles/tokens/tokens.ts` | Every colour token in light, dark and sepia, the seven card-tint families (hue x role x mode), the four seeds of a mode (paper, ink, accent, neutral), the measured pairs, the tint steps (Section 100, Title 24, Part 18, Field 12, Meaning 12). The one source. |
 | `src/styles/tokens/contrast-report.md` (generated) | All 609 pairs in the three modes, each with its ratio; all hold. |
-| AI 9 s2, "Tokens" (`../11-ai/09-layout-rules.md`) | The neutral card ground `--bg-card-tint`; the edge of a box and of a cell (`--box-light` / `--box-shade`, `--cell-light` / `--cell-shade`); the cell's fill `--cell-fill`; the "+" box tone; the drop shadows; `--card-band-ink`, `--tint-row-band`, `--tint-box-title`; `--completed-dim`; the floating card's caption ink; and the rule "Text holds its contrast where it is drawn" (round 3, PR 322). |
-| AI 9 s6, "Shared components and states" | The completed card in four greys (rule 14), what stands with a card takes its tone (rule 15), the focus ring, the press area. |
-| AI 9 s8, "Section tiles and dialog" | The tint hierarchy, the parts table (Title band 24%, Section band the ink, Part band 18%, Field band 12%, Meaning band 12%, Card ground, Nested card, Rail, Divider line), the band divider, the card's end colour, titles and captions (`--title-ink`), the "i" of a coloured card. |
+| Design 2 s2, "Tokens" (`../08-design/02-layout-rules.md`) | The neutral card ground `--bg-card-tint`; the edge of a box and of a cell (`--box-light` / `--box-shade`, `--cell-light` / `--cell-shade`); the cell's fill `--cell-fill`; the "+" box tone; the drop shadows; `--card-band-ink`, `--tint-row-band`, `--tint-box-title`; `--completed-dim`; the floating card's caption ink; and the rule "Text holds its contrast where it is drawn" (round 3, PR 322). |
+| Design 2 s6, "Shared components and states" | The completed card in four greys (rule 14), what stands with a card takes its tone (rule 15), the focus ring, the press area. |
+| Design 2 s8, "Section tiles and dialog" | The tint hierarchy, the parts table (Title band 24%, Section band the ink, Part band 18%, Field band 12%, Meaning band 12%, Card ground, Nested card, Rail, Divider line), the band divider, the card's end colour, titles and captions (`--title-ink`), the "i" of a coloured card. |
 | Foundation 1, Part I (`../04-foundation/01-current-design.md`) | The work colours (what the user does decides the card's hue), "The band hues inside a card": every band in the card's own hue, Links in the links' blue, Completed in hue 150. |
-| Interface 5, "The reactions" | The glow (18%), the ring (70%, `--focus-ring-mix`), the recess, the fill of the "+" family, the halo, the error glow, the deactivated and completed looks, the landing frame. |
-| Interface 8, "The tooltips", s4 | The tooltip's ground, words and line, mixed with the card's hue over a card. |
-| Interface 11, "The symbols", s6 and s8 | A symbol's three fills (18%, 40%, solid), the six Capability colours with their contrast, the rule that a symbol takes its card's hue, the dark mode's mirrored lightness. |
-| Library 2, VAR002 (`../08-library/02-assets-library.md`) | Whether an asset takes the card tint or stays neutral; the box button, the "i", the Add card tile and the tick box as library parts. |
+| Interface 4, "The reactions" | The glow (18%), the ring (70%, `--focus-ring-mix`), the recess, the fill of the "+" family, the halo, the error glow, the deactivated and completed looks, the landing frame. |
+| Interface 7, "The tooltips", s4 | The tooltip's ground, words and line, mixed with the card's hue over a card. |
+| Interface 10, "The symbols", s6 and s8 | A symbol's three fills (18%, 40%, solid), the six Capability colours with their contrast, the rule that a symbol takes its card's hue, the dark mode's mirrored lightness. |
+| Design 7, VAR002 (`../08-design/07-assets-library.md`) | Whether an asset takes the card tint or stays neutral; the box button, the "i", the Add card tile and the tick box as library parts. |
 | `src/styles/colors.css` | The rules that are not tokens: the documents' light paper in every mode, the symbols' mask over the card's ink, the headers' symbols inverted in dark, the titles' ink. |
 | `src/styles/global.css`, sections 6 and 7 | The edges and fills by mode (box, cell, "+" tone), the glow and focus ring, the choice fill, the importance tints, the action markers' hues, the colour family a button is drawn in (`--accent-*`). |
 
@@ -68,7 +68,7 @@ A reading mode is four seeds (`seeds` in `tokens.ts`): the paper, the ink, the a
 | A cell's edge, shade | Its shade | `--cell-shade` | `rgba(0, 0, 0, 0.12)` | `rgba(0, 0, 0, 0.45)` | `rgba(60, 40, 20, 0.14)` |  |
 | A cell's fill | The ground inside every field: a warm off-white in light, the surface in dark and sepia | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A shadow | The one haze under what stands over the page (`--shadow-drop`), drops from a control (`--shadow-menu`) or grows under the pointer (`--shadow-tile-lift`) | `--shadow-ink-16` | rgba(22, 24, 28, 0.16) | rgba(0, 0, 0, 0.4) | rgba(73, 65, 53, 0.16) |  |
-| The tooltip's ground | A dark slate block in light, a light one in dark, the sepia ink in sepia (Interface 8 s4) | `--tooltip-bg` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 14.38 / 11.95 under tooltip-text (needs 4.5) |
+| The tooltip's ground | A dark slate block in light, a light one in dark, the sepia ink in sepia (Interface 7 s4) | `--tooltip-bg` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 14.38 / 11.95 under tooltip-text (needs 4.5) |
 | The tooltip's words |  | `--tooltip-text` | #ffffff | #16191c | #fbf5ea | 15.57 / 14.38 / 11.95 on tooltip-bg (needs 4.5) |
 | The tooltip's line |  | `--tooltip-border` | #1d2431 | #ffffff | #3b2f25 |  |
 | A System ground's paper | What every card-tint ground is mixed toward: in sepia 62% hue, the rest this paper | `--theme-ground-paper` | #ffffff | #ffffff | #f4ebdd |  |
@@ -78,7 +78,7 @@ A reading mode is four seeds (`seeds` in `tokens.ts`): the paper, the ink, the a
 
 - **The palette**, seven soft hues (`src/framework/engine/Palette.ts`): sky 200, periwinkle 228, teal 172, sage 130, lavender 262, rose 335, terracotta 14. Every card, Segment and Theme hue is one of them; the card-tint pairs are measured on all seven.
 - **The work colours** (`src/framework/engine/WorkColours.ts`, Foundation 1 Part I): discover, define, create, decide, build, review, connect; each is drawn as the palette hue nearest to it (`workHue`), never as its own hex.
-- **The Capability colours** (`src/data/capabilities.ts`, Interface 11 s8): Foundation `#0F172A`, Value Delivery `#0D5929`, Information `#A45D0A`, Organisation `#1C4AB0`, Communication `#BB4B11`, Performance `#531FAD`; in dark their lightness is mirrored. They colour a Capability's tile, its Systems' frame and symbols, its rails and its page header (`--capability-color`, `--tile-colour`), mixed with the ink by `--capability-ink-weight`, `--capability-title-weight` and `--capability-list-ink-weight` (section 4).
+- **The Capability colours** (`src/data/capabilities.ts`, Interface 10 s8): Foundation `#0F172A`, Value Delivery `#0D5929`, Information `#A45D0A`, Organisation `#1C4AB0`, Communication `#BB4B11`, Performance `#531FAD`; in dark their lightness is mirrored. They colour a Capability's tile, its Systems' frame and symbols, its rails and its page header (`--capability-color`, `--tile-colour`), mixed with the ink by `--capability-ink-weight`, `--capability-title-weight` and `--capability-list-ink-weight` (section 4).
 - **The Completed hue** 150 (`--completed-band-hue`) and **the action markers' hues** (Customer Channel: shared 190 to 292, resource 46 to 322, `global.css` section 7).
 
 ### 2.1 The ladders: the only colours a token can take
@@ -103,12 +103,12 @@ Written by `node tools/scripts/colours/ladders.mjs --write` into `tokens.ts` (`l
 
 ## 3. Cards: tiles, cards, dialogs, floating cards and panels
 
-What a card is built of and which step each part takes is AI 9 s8 ("A card's parts, their use and their tint"). The colours:
+What a card is built of and which step each part takes is Design 2 s8 ("A card's parts, their use and their tint"). The colours:
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
 | A card's ground | The card's hue on paper (0% of its ink): every page tile, card, dialog and floating card of a hue | `--theme-bg-ground` | hue 62% 96% | hue 28% 17.2% | hue 62% 96% | 5.39 / 8.10 / 6.14 under theme-text-ink (needs 4.5) |
-| A nested card's ground | A card inside a card takes the other of its hue's two tints (AI 9 s8, "Nested cards swap two tints"); a floating card's and an "+" box's ground | `--theme-bg-inner` | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 5.09 / 7.33 / 5.92 under theme-text-ink (needs 4.5) |
+| A nested card's ground | A card inside a card takes the other of its hue's two tints (Design 2 s8, "Nested cards swap two tints"); a floating card's and an "+" box's ground | `--theme-bg-inner` | hue 62% 92% | hue 28% 19.4% | hue 62% 92% | 5.09 / 7.33 / 5.92 under theme-text-ink (needs 4.5) |
 | A card's alternate ground | The Sales Forecast's answer box (its bar on it) | `--theme-bg-ground-alt` | hue 62% 95% | hue 28% 17.8% | hue 62% 95% | 5.31 / 7.88 / 6.09 under theme-text-ink (needs 4.5) |
 | A card's wash | The faintest ground: a Strategy result box, a journey stage | `--theme-bg-wash` | hue 62% 98% | hue 28% 16.1% | hue 62% 98% | 5.54 / 8.40 / 6.25 under theme-text-ink (needs 4.5) |
 | A table's head row, a hovered row | The ground's hover tint | `--theme-bg-hover` | hue 62% 88% | hue 28% 21.6% | hue 62% 88% | 4.81 / 6.61 / 5.71 under theme-text-ink (needs 4.5) |
@@ -116,12 +116,12 @@ What a card is built of and which step each part takes is AI 9 s8 ("A card's par
 | A card's ink | The one ink every band of the card is measured from (`--card-band-ink`): the Section band itself, 24% for the title band, 18% the part band, 12% the field band | `--theme-bg-ink` | hue 28% 34% | hue 28% 34% | hue 24% 33% |  |
 | A card's mark | The tone of a Resource symbol, the "+" box's stroke and fill, a System mark | `--theme-mark-ink` | hue 62% 35% | hue 62% 64% | hue 55% 36% | 3.66 / 3.97 / 3.59 on theme-bg-ground (needs 3) |
 | The "+" box tone | A tile's "+" box at rest (stroke and "+"), its fill under the pointer: `hsl(hue var(--plus-fill-saturation) var(--plus-fill-lightness))` | `--plus-fill-lightness` | `38%` | `68%` | `36%` |  |
-| An empty tile | Half its ground over the page; its words and list in the muted ink; its edge at half strength (AI 9 s9) | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
+| An empty tile | Half its ground over the page; its words and list in the muted ink; its edge at half strength (Design 2 s9) | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
 | An empty tile's "+" | Its stroke and cross at rest: the least contrast that still holds 3:1 on the empty tile of every hue (owner, 2026-12-12: "using the least possible contrast"); the next tone down fails. Under the pointer it fills as every "+" does (walk rows `empty-tile-plus`, `empty-tile-plus-layer`) | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
-| An incomplete card's tile | The red ring and flashing glow of a card that lacks an answer (Interface 5, R11) | `--line-danger-strong` | #c2162a | #ff9b96 | #a34a40 |  |
+| An incomplete card's tile | The red ring and flashing glow of a card that lacks an answer (Interface 4, R11) | `--line-danger-strong` | #c2162a | #ff9b96 | #a34a40 |  |
 | A missing field | The 2px red ring round a field the card still needs | `--line-danger-strong` | #c2162a | #ff9b96 | #a34a40 |  |
-| The tile that opened a card | Its halo: 2px and a glow in the opened card's tone (`--opener-tone`, the "+" box tone of its hue; Interface 5, R10) | `--plus-fill-saturation` | `36%` | `42%` | `34%` |  |
-| A completed card's ground | Four greys only (AI 9 s6, rule 14): the card | `--bg-hover` | #eff0f1 | #2f3338 | #e3d9cb | 8.82 / 9.16 / 5.34 under text-completed-ink (needs 4.5) |
+| The tile that opened a card | Its halo: 2px and a glow in the opened card's tone (`--opener-tone`, the "+" box tone of its hue; Interface 4, R10) | `--plus-fill-saturation` | `36%` | `42%` | `34%` |  |
+| A completed card's ground | Four greys only (Design 2 s6, rule 14): the card | `--bg-hover` | #eff0f1 | #2f3338 | #e3d9cb | 8.82 / 9.16 / 5.34 under text-completed-ink (needs 4.5) |
 | A completed card's cells | The cells' ground | `--bg-hover` | #eff0f1 | #2f3338 | #e3d9cb | 8.82 / 9.16 / 5.34 under text-completed-ink (needs 4.5) |
 | A completed card's hover | The cell or row under the pointer | `--bg-track` | #e3e4e7 | #2f3338 | #d2c9bb |  |
 | A completed card's line | Its edge, its rules, its tab, bullets, arrows and halo | `--line-rule` | #7c818a | #7a7f87 | #85796a | 3.56 / 3.73 / 3.51 on bg-card-tint (needs 3) |
@@ -152,7 +152,7 @@ The step each band takes is `tintSteps` (`tokens.ts`); the band is the card's in
 
 ## 5. Rails: the pages' and sections' bullets, tabs and arrows
 
-The rail component owns all geometry (AI 9 s10). Outside a Capability colour the rail is the app's blue; on a Capability's pages every bullet, ring and arrow takes `--capability-color` at the same shares (dot 38%, bloom 28%, `bullet-rail.css`); a card's own rail takes the card's tone (AI 9 s6, rule 15).
+The rail component owns all geometry (Design 2 s10). Outside a Capability colour the rail is the app's blue; on a Capability's pages every bullet, ring and arrow takes `--capability-color` at the same shares (dot 38%, bloom 28%, `bullet-rail.css`); a card's own rail takes the card's tone (Design 2 s6, rule 15).
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
@@ -167,16 +167,16 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 | The active name | The page or section the user is on, bold | `--text-strong` | #1d2431 | #d9dbdd | #3b2f25 | 15.57 / 13.29 / 10.98 on bg-page (needs 4.5) |
 | A name under the pointer |  | `--text-primary` | #0b57d0 | #8ab4f8 | #3a5a78 | 5.80 / 6.03 / 5.17 on bg-card-tint, on bg-primary-tint (needs 4.5) |
 | A missing page's bullet | A page that still lacks an answer | `--bg-danger-strong` | #c2162a | #b6322c | #a34a40 | 6.10 / 6.03 / 5.82 under text-on-fill (needs 4.5) |
-| A card's rail tab | The tab in the layer's ground, edged in the layer's ink (AI 9 s8, Rail) | `--theme-line-accent` | hue 45% 34% | hue 40% 67.6% | hue 34% 34% |  |
-| The rail's tooltip | The narrow labels of a dots-only rail (Interface 8) | `--tooltip-bg` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 14.38 / 11.95 under tooltip-text (needs 4.5) |
+| A card's rail tab | The tab in the layer's ground, edged in the layer's ink (Design 2 s8, Rail) | `--theme-line-accent` | hue 45% 34% | hue 40% 67.6% | hue 34% 34% |  |
+| The rail's tooltip | The narrow labels of a dots-only rail (Interface 7) | `--tooltip-bg` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 14.38 / 11.95 under tooltip-text (needs 4.5) |
 
 ## 6. Text: one sentence, one ink
 
 **Every colour from its root chapter card** (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in the cards and tiles should have a card's colour tint"; "All the colours should be related to their root chapter card!"). This rule governs every row of this guide inside a coloured part. Wherever a part is drawn in a hue of its own (`--strategy-theme-hue`, given on the part), everything in it draws in that hue: its dialogs, tiles and floating cards; its titles (dialog, column, card, section, tile), a card's written name and number, its Back arrow, rails and "i"; its labels, values, tile lines and links. Three things keep their own colours: the field boxes and the words typed or picked in them stay neutral (owner, 2026-12-10, "Neutral", s8); the meaning colours stay (a missing field's or a remove x's red, a met total's green, a Channel's green mark on the lines it made); and a completed card keeps its state's ink (s3). It is built once, in `src/styles/colors.css` ("A coloured card's words in its own hue"): inside a coloured part the neutral inks are named again in the hue. The strong, body, default, secondary, muted, subtle and title inks become the hue's deep ink `--theme-text-ink-deep` (`--card-ink`), which holds 4.5:1 on a title band's 24% tint as on the card; a link on a band takes it too. A label and a link elsewhere take the hue's text ink `--theme-text-ink`, so a label never looks like the words around it (walk row `label-owner`), in sepia on a band too. A part with no hue keeps the neutral inks. The walk checks every word and mark of every layer (`card-hue`, phone and laptop) and their contrast (`text-contrast`) in the three modes. The founder's, PSC register's and Trade mark's labels had taken the Legal Entity's teal wherever they stood; they now take their card's hue.
 
-**One sentence, one ink** (owner, 2026-12-09, the Aesthetics dialog: mixed inks inside one label): every word of a label, an option or a title is drawn in ONE ink. The last word held to its "i" (`.info-note-glue`) and a bold or slanted word take their sentence's ink. The "i", a link and the muted line under an option are separate parts and keep their own. The rule's owner is AI 9 s2, "One sentence, one ink" (next to "Text holds its contrast where it is drawn"); the walk checks it (`one-ink-per-label`, `one-ink-per-label-page`).
+**One sentence, one ink** (owner, 2026-12-09, the Aesthetics dialog: mixed inks inside one label): every word of a label, an option or a title is drawn in ONE ink. The last word held to its "i" (`.info-note-glue`) and a bold or slanted word take their sentence's ink. The "i", a link and the muted line under an option are separate parts and keep their own. The rule's owner is Design 2 s2, "One sentence, one ink" (next to "Text holds its contrast where it is drawn"); the walk checks it (`one-ink-per-label`, `one-ink-per-label-page`).
 
-**Text holds its contrast where it is drawn** (AI 9 s2, round 3): 4.5:1 on the ground the words are drawn on, the tints composed (3:1 for large words). On a title band a card's number takes the strong ink, a link `--text-primary-ink`, an "i" or a label in the card's hue `--theme-text-ink-deep`; in sepia muted words and neutral labels on a band take `--text-secondary`.
+**Text holds its contrast where it is drawn** (Design 2 s2, round 3): 4.5:1 on the ground the words are drawn on, the tints composed (3:1 for large words). On a title band a card's number takes the strong ink, a link `--text-primary-ink`, an "i" or a label in the card's hue `--theme-text-ink-deep`; in sepia muted words and neutral labels on a band take `--text-secondary`.
 
 **Readable and easy on the eye** (owner, 2026-12-10 07:06 UTC+2, his pick "Soften light text, lift the faint ones" on the review of this guide against WCAG 2.2 AA: "The contrast should balance readability and keep the eye relaxed"): body and default text sit near 15:1 on the page, not near black on white (Material keeps body text near 15.8:1, m2.material.io "Dark theme" and "Text legibility"); faint text keeps about 5:1 on its ground, and lines and marks about 3.5:1, so neither passes by a hair. Light changed (rule | was | now): `--text-body` #111 (18.88) | #242424 (15.52); `--text-default` #111827 (17.74) | #1d2431 (15.57); `--text-faint` #6b7280 (4.83) | #666d7a (5.21); `--text-subtle` #666d7a (4.73) | #5f6672 (5.26); `--line-rule`, `--line-rule`, `--line-rule`, `--line-rule` #868b93 (3.11 on the neutral card) | #7c818a (3.56); `--theme-mark-ink` lightness 38% (3.16) | 35% (3.66). Dark (body 12 to 15:1 on a near-black page) and sepia (10 to 11:1) stay as they were.
 
@@ -184,7 +184,7 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 |---|---|---|---|---|---|---|
 | Body text | Prose: help texts, descriptions, the Handbook | `--text-body` | #242424 | #e3e5e8 | #3b2f25 | 13.60 / 10.08 / 9.30 on bg-hover (needs 4.5) |
 | Default text | What the user types and chooses: a field's value, an option's words, a dropdown's options, a record | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
-| Titles and captions | The page title and the header's name; on a part with no hue, column titles, section headings, tile, box and dialog titles (AI 9 s8, "Titles and captions"). In a coloured part they take its deep ink ("Every colour from its root chapter card", above) | `--title-ink` | #303339 | #c8cbce | #3b2f25 | 12.66 / 11.32 / 10.98 on bg-page (needs 4.5) |
+| Titles and captions | The page title and the header's name; on a part with no hue, column titles, section headings, tile, box and dialog titles (Design 2 s8, "Titles and captions"). In a coloured part they take its deep ink ("Every colour from its root chapter card", above) | `--title-ink` | #303339 | #c8cbce | #3b2f25 | 12.66 / 11.32 / 10.98 on bg-page (needs 4.5) |
 | Strong text | The active rail name, a card's number on its title band, totals | `--text-strong` | #1d2431 | #d9dbdd | #3b2f25 | 15.57 / 13.29 / 10.98 on bg-page (needs 4.5) |
 | Secondary text | An "i" panel's text, a muted label on a sepia band | `--text-secondary` | #3f4249 | #c8cbce | #5c5448 | 10.06 / 11.32 / 6.31 on bg-page (needs 4.5) |
 | A label, neutral | The label of a field on a card with no hue (`--label-color`) | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
@@ -194,7 +194,7 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 | Subtle text | A rail name at rest, a header's secondary words, a calendar's weekday | `--text-subtle` | #5f6672 | #acafb5 | #75614e | 5.26 / 6.83 / 4.85 on bg-card-tint (needs 4.5) |
 | Faint text | A placeholder, a disabled control's words, a link that cannot be followed | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
 | Faint text on the neutral ground | The same on `--bg-card-tint` | `--text-subtle` | #5f6672 | #acafb5 | #75614e | 5.26 / 6.83 / 4.85 on bg-card-tint (needs 4.5) |
-| A link | Every text link (Interface 6) | `--text-primary` on `--bg-page` | #0b57d0 | #8ab4f8 | #3a5a78 | 6.39 / 8.76 / 6.10 on bg-page (needs 4.5) |
+| A link | Every text link (Interface 5) | `--text-primary` on `--bg-page` | #0b57d0 | #8ab4f8 | #3a5a78 | 6.39 / 8.76 / 6.10 on bg-page (needs 4.5) |
 | A link on a title band | (`--link-ink`) | `--text-primary-ink` | #023a94 | #adccff | #1a456b |  |
 | A link on the Legal Entity's band |  | `--text-primary-ink` | #023a94 | #adccff | #1a456b |  |
 | Words on a fill | White on the blue, red, green, navy or ink fills | `--text-on-fill` on `--bg-primary` | #ffffff | #ffffff | #ffffff | 6.39 / 5.45 / 6.68 on bg-primary (needs 4.5) |
@@ -212,7 +212,7 @@ The rail component owns all geometry (AI 9 s10). Outside a Capability colour the
 
 ## 7. Icons: symbols, header icons and marks
 
-The rules are Interface 11 (s6 fills, s8 colour, s8.1 "a symbol takes its card's hue"); the icon in a button is 24px and drawn in its button's ink (`currentColor`).
+The rules are Interface 10 (s6 fills, s8 colour, s8.1 "a symbol takes its card's hue"); the icon in a button is 24px and drawn in its button's ink (`currentColor`).
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
@@ -229,13 +229,13 @@ The rules are Interface 11 (s6 fills, s8 colour, s8.1 "a symbol takes its card's
 
 ## 8. Controls and their states
 
-How each state reacts is Interface 5; the colours each state takes are these. Every control on a coloured card draws in that card's family (`--accent-ink`, `--accent-line`, `--accent-ground`: the label's ink, the line ink, the inner ground), outside one in the app's blue.
+How each state reacts is Interface 4; the colours each state takes are these. Every control on a coloured card draws in that card's family (`--accent-ink`, `--accent-line`, `--accent-ground`: the label's ink, the line ink, the inner ground), outside one in the app's blue.
 
 **A field box stays neutral on every card** (the owner, 2026-12-10 10:52 UTC+2, asked whether the field boxes on coloured cards should take the card's hue: "Neutral"). Every input, picker, text box and dropdown cell fills with `--cell-fill` and its own edges (`--cell-light` / `--cell-shade`), whatever the card's hue; only the card's ground, bands, labels and controls take the hue. A field is the user's own words, so it reads the same on every card.
 
 | Part | Role | Token | Light | Dark | Sepia | Contrast |
 |---|---|---|---|---|---|---|
-| A field at rest | Recessed: the cell's fill, the inset shade top left and light bottom right, no stroke (Interface 5, R3) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
+| A field at rest | Recessed: the cell's fill, the inset shade top left and light bottom right, no stroke (Interface 4, R3) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A field under the pointer | A 4px glow at 18% x 1.2 of `--glow-color`, the edge unchanged (R1) | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
 | A field with the focus | The primary edge and a 3px ring at 70% of `--glow-color` (R2) | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
 | A field that cannot change | Flat, its words faint | `--text-faint` | #666d7a | #acafb5 | #7a6653 | 5.21 / 8.39 / 4.61 on bg-page (needs 4.5) |
@@ -244,7 +244,7 @@ How each state reacts is Interface 5; the colours each state takes are these. Ev
 | A round, unchosen | The cell's fill, its edge in the muted ink so it holds 3:1 | `--text-muted` | #52555c | #c8cbce | #5c5448 | 6.78 / 9.22 / 6.16 on bg-card-tint (needs 4.5) |
 | A round, chosen | The choice fill with the mark's dot in its centre | `--bg-primary` | #0b57d0 | #2563d8 | #3e5f7e | 6.39 / 5.45 / 6.68 under text-on-fill (needs 4.5) |
 | A tick box or round, disabled | Flat, at 55% (`input:disabled`) | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
-| A locked option | Once the limit is reached ("2 max"), or a subchannel is already served, the other options lock (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor, the whole option at opacity 0.75 over the default ink; its floor is 3:1, not 4.5:1 (AI 9 s8, "Accessibility": "a locked option 3:1") | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
+| A locked option | Once the limit is reached ("2 max"), or a subchannel is already served, the other options lock (`.business-foundation-tick-blocked`, `.radio-choice-option-locked`): the not-allowed cursor, the whole option at opacity 0.75 over the default ink; its floor is 3:1, not 4.5:1 (Design 2 s8, "Accessibility": "a locked option 3:1") | `--text-default` | #1d2431 | #e6e8eb | #3b2f25 | 15.57 / 15.03 / 10.98 on bg-page (needs 4.5) |
 | A dropdown at rest | The cell's fill, the chevron, the default ink | `--cell-fill` | `#fdf9f5` | `var(--bg-surface)` | `var(--bg-surface)` |  |
 | A dropdown's list | The surface, the box edge and the menu shadow | `--bg-surface` | #ffffff | #1a1d21 | #fbf5ea | 15.52 / 13.40 / 11.95 under text-body (needs 4.5) |
 | A list option under the pointer or keys | 18% of `--glow-color` | `--line-primary` | #0b57d0 | #8ab4f8 | #3e5f7e | 6.39 / 8.76 / 5.66 on bg-page (needs 3) |
@@ -542,7 +542,7 @@ A label or line whose words were drawn in two inks (a note such as "2 max", an "
 
 ### 10.3 Words drawn dimmed
 
-Words whose ink is faded by an opacity (a disabled control aside). A locked option at 75% is the documented locked state (section 8, AI 9 s8 "Accessibility", 3:1); anything else here breaks the guide.
+Words whose ink is faded by an opacity (a disabled control aside). A locked option at 75% is the documented locked state (section 8, Design 2 s8 "Accessibility", 3:1); anything else here breaks the guide.
 
 | Mode | Part | Opacity | Example | Seen | Where |
 |---|---|---|---|---|---|
@@ -554,7 +554,7 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 
 ### 10.4 Colours written outside the token source
 
-`tokens.ts` says "no rule names a colour of its own", yet these declarations write a colour themselves (written by `npm run docs:colours`). The box and cell edges, the cell's fill and the caption ink are documented values (AI 9 s2) that live in `global.css` instead of the tokens; the Capability page's table colours, the Channel line's teal, the dark focus ring and the image caption's white and shade are not in any document but this one; the colour picker's spectrum is the picker itself.
+`tokens.ts` says "no rule names a colour of its own", yet these declarations write a colour themselves (written by `npm run docs:colours`). The box and cell edges, the cell's fill and the caption ink are documented values (Design 2 s2) that live in `global.css` instead of the tokens; the Capability page's table colours, the Channel line's teal, the dark focus ring and the image caption's white and shade are not in any document but this one; the colour picker's spectrum is the picker itself.
 
 <!-- colours:written -->
 | Where | Colour | Declaration |
@@ -619,13 +619,13 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 
 | Where | The document says | The code does |
 |---|---|---|
-| AI 9 s8, "A light line between two bands" | "30% of the card's ink in its light tone" | 70% (`--band-divider-weight`, owner 2026-12-03 11:06 UTC+2: "The divide lines should make some contrast so to be seen"), as `global.css` and the parts table say; the 30% sentence was not updated |
-| Library 2, TIK (the tick box), "line corrected 2026-10-16" | "the drawn tick box has a 2px line in the text colour (the fill when ticked)" | no stroke: the cell's fill, recessed (`--cell-inset-recess`), ticked flat in `--choice-fill` (`global.css`, "ONE TICK BOX"; Interface 5, R3) |
+| Design 2 s8, "A light line between two bands" | "30% of the card's ink in its light tone" | 70% (`--band-divider-weight`, owner 2026-12-03 11:06 UTC+2: "The divide lines should make some contrast so to be seen"), as `global.css` and the parts table say; the 30% sentence was not updated |
+| Design 7, TIK (the tick box), "line corrected 2026-10-16" | "the drawn tick box has a 2px line in the text colour (the fill when ticked)" | no stroke: the cell's fill, recessed (`--cell-inset-recess`), ticked flat in `--choice-fill` (`global.css`, "ONE TICK BOX"; Interface 4, R3) |
 | `tokens.ts`, header | "Every colour the stylesheets draw with is one of these tokens; no rule names a colour of its own" | 10.4 lists the declarations that do |
-| AI 9 s2, `--floating-scrim` / `--floating-caption-ink` | one token, "per theme" | two owners: the light value `#ffffff` in `global.css`, the dark value `#cdd1d8` in `tokens.ts` |
-| AI 9 s8, "Accessibility" ("Text 4.5:1 (a locked option 3:1)") and "Options" ("a limit ... locks the rest") | a locked option is the default ink at 75% opacity and holds 3:1 | as documented; but its colour is a fade, not a token, so no token pair measures it (10.3). The owner reported these options as dimmed in the dark Aesthetics dialog on 2026-12-09: the rule stands until he changes it |
-| AI 9 s2, "One sentence, one ink" | every word of a label or option in one ink | fixed in PR 323 (an option's last word held to its "i" took the label's hue, "Warm & honest"); the census after it finds three lines where a label and its figure stand in two inks (10.2: a Settings rate and its check date, the Capacity pace, a Financials total): the owner's call whether a label and its figure count as one sentence |
-| `tokens.ts`, `tintSteps` / AI 9 s8 | every band at a step of `tintSteps`, never a written number | the importance bands (`--tint-importance-1` to `-4`, 14 to 44%) and a completed card's title band (24% of `--text-muted`) write their shares in `global.css` and `title-band.css` |
+| Design 2 s2, `--floating-scrim` / `--floating-caption-ink` | one token, "per theme" | two owners: the light value `#ffffff` in `global.css`, the dark value `#cdd1d8` in `tokens.ts` |
+| Design 2 s8, "Accessibility" ("Text 4.5:1 (a locked option 3:1)") and "Options" ("a limit ... locks the rest") | a locked option is the default ink at 75% opacity and holds 3:1 | as documented; but its colour is a fade, not a token, so no token pair measures it (10.3). The owner reported these options as dimmed in the dark Aesthetics dialog on 2026-12-09: the rule stands until he changes it |
+| Design 2 s2, "One sentence, one ink" | every word of a label or option in one ink | fixed in PR 323 (an option's last word held to its "i" took the label's hue, "Warm & honest"); the census after it finds three lines where a label and its figure stand in two inks (10.2: a Settings rate and its check date, the Capacity pace, a Financials total): the owner's call whether a label and its figure count as one sentence |
+| `tokens.ts`, `tintSteps` / Design 2 s8 | every band at a step of `tintSteps`, never a written number | the importance bands (`--tint-importance-1` to `-4`, 14 to 44%) and a completed card's title band (24% of `--text-muted`) write their shares in `global.css` and `title-band.css` |
 
 ## 11. The register: every part and the colours it draws with
 

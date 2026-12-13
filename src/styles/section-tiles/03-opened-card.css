@@ -149,7 +149,7 @@
    was opened from, its title, and the views opened inside it, each after a slash: "RESOURCES / DIGITAL INFRASTRUCTURE / SOFTWARE & WEB (i)", "SALES FORECAST /
    HOMEWARE COLLECTION". The part shown now is bold and whole ("The last (current) one has to be fully visible by default"); where the row is too short, the parts
    before it shorten first, each to its first letters and "...", and the current one gives way only after them ("The last (current) one should covered as the
-   last option"). A part under the pointer or the keyboard shows whole ("Hovering on another, would make that one fully visible"). AI 9, "The dialog header";
+   last option"). A part under the pointer or the keyboard shows whole ("Hovering on another, would make that one fully visible"). Design 2, "The dialog header";
    walk row "dialog-path-one-row".
 ========================================================== */
 .dialog-heading {

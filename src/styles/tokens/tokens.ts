@@ -270,7 +270,7 @@ export const modeSources: Record<Mode, ModeSource> = {
         ],
         rootGroups: [
             {
-                note: "TITLES AND CAPTIONS THAT TIRE THE EYE LEAST (app-wide): the ink of a title (the page title, a column title, a section heading, a tile or box title,\na dialog title) and of a floating card's caption. Not the extremes of the theme (#111827 on white was 17.7:1, #e6e8eb on the dark page 13.8:1, the\ncaption's white on the dark scrim 20:1): a step softer, each about 10:1 to 12:1 on its ground (not over 13:1), never under 4.5:1. Body text keeps\nits own ink (--text-default). docs/11-ai/09-layout-rules.md, \"Titles and captions\".",
+                note: "TITLES AND CAPTIONS THAT TIRE THE EYE LEAST (app-wide): the ink of a title (the page title, a column title, a section heading, a tile or box title,\na dialog title) and of a floating card's caption. Not the extremes of the theme (#111827 on white was 17.7:1, #e6e8eb on the dark page 13.8:1, the\ncaption's white on the dark scrim 20:1): a step softer, each about 10:1 to 12:1 on its ground (not over 13:1), never under 4.5:1. Body text keeps\nits own ink (--text-default). docs/08-design/02-layout-rules.md, \"Titles and captions\".",
                 tokens: [
                     ["title-ink", "#303339"],
                 ]
@@ -657,7 +657,7 @@ export const modeSources: Record<Mode, ModeSource> = {
 
 /* ladders:begin (written by tools/scripts/colours/ladders.mjs --write) */
 /**
- * The colour ladders (Interface 13 s2.1): every opaque token of a mode, outside the card hues and the data colours, is one of
+ * The colour ladders (Design 5 s2.1): every opaque token of a mode, outside the card hues and the data colours, is one of
  * these tones. `npm run tokens` fails a value that is not.
  */
 export const ladders: Record<Mode, Record<string, readonly string[]>> = {
@@ -959,7 +959,7 @@ const allPairs: readonly Pair[] = [
     mark("pattern-alt", "bg-card-tint", "the second colour of a striped mark on the neutral card ground")
 ];
 
-/** Each pair once: tokens merged on the ladders (Interface 13 s2.1) left some pairs twice. */
+/** Each pair once: tokens merged on the ladders (Design 5 s2.1) left some pairs twice. */
 export const pairs: readonly Pair[] = allPairs.filter((pair, at) => allPairs.findIndex(other => (other.id ?? other.ink + " on " + other.ground) === (pair.id ?? pair.ink + " on " + pair.ground)) === at);
 
 const tintText = (ink: string, ground: string): TintPair => ({
@@ -994,7 +994,7 @@ export const corners = { "radius-sm": 4, "radius-md": 6, "radius-lg": 8 } as con
 
 /**
  * THE TINT STEPS (owner, 2026-12-03: "Every colour tint should exist for a reason, and define the app's style, and the part in a card"; 2026-12-05: "Do not
- * forget to apply the proper colour tint on each part of the tile or card"; AI 9 section 8, "Every tint has a reason"): how much of its card's or dialog's
+ * forget to apply the proper colour tint on each part of the tile or card"; Design 2 section 8, "Every tint has a reason"): how much of its card's or dialog's
  * ink each kind of part is drawn in, as a percentage. Every part's tint is one of these, written var(--tint-step-<kind>) in the stylesheets (a test
  * fails a literal), and the layout check reads the same steps from here to measure every part on screen.
  */
@@ -1012,7 +1012,7 @@ export const tintSteps = {
 } as const;
 
 /**
- * THE RHYTHM TABLE (AI 9 s3, "Card body", the one vertical rhythm; owner, 2026-12-05: "think how the app could use its systems to auto generate its design,
+ * THE RHYTHM TABLE (Design 2 s3, "Card body", the one vertical rhythm; owner, 2026-12-05: "think how the app could use its systems to auto generate its design,
  * using rules, modular parts, and components"): what stands between one part of a card or dialog and the next, in px. One owner: `npm run tokens`
  * writes each as --rhythm-<name>, the stylesheets' by-use names (--space-label, --space-field, --card-padding, --section-band-height) take them from
  * there, and the layout check reads the same custom properties, so a gap is written once.
@@ -1074,7 +1074,7 @@ export const viewportBreakpoints: readonly Boundary[] = [
     { axis: "width", wideFrom: 1101, queries: { "max-width: 1100px": 1 } },
     { axis: "width", wideFrom: 1501, queries: { "max-width: 1500px": 4, "min-width: 1501px": 1 } },
     { axis: "width", wideFrom: 1700, queries: { "min-width: 1700px": 4 } },
-    // (THE SCREEN GROUPS OF THE TEXT SIZES (owner, 2026-12-08: "use this table as design system"; AI 9 s4, "Text sizes by screen group"): a phone (600px or
+    // (THE SCREEN GROUPS OF THE TEXT SIZES (owner, 2026-12-08: "use this table as design system"; Design 2 s4, "Text sizes by screen group"): a phone (600px or
     // under, or under 480px tall sideways), a tablet (touch, 601px or more, 480px tall or more), a laptop, and a monitor (a mouse, 1800px or more).)
     // (A tablet held sideways ends where a monitor starts: a dialog's tiles two a row up to 1799px, 07-floating-cards-and-page-layout.css; owner, 2026-12-09 18:18 UTC+2.)
     { axis: "width", wideFrom: 1800, queries: { "min-width: 1800px": 1, "max-width: 1799px": 1 } },
@@ -1083,7 +1083,7 @@ export const viewportBreakpoints: readonly Boundary[] = [
 export const containerBreakpoints: readonly Boundary[] = [
     { axis: "width", wideFrom: 280, queries: { "min-width: 280px": 1 } },
     { axis: "width", wideFrom: 300, queries: { "max-width: 299.98px": 1 } },
-    // (A Theme's Responsible beside its dates down to a 360px phone's objective: the dates' column, 12px and a list of 8em -- owner, 2026-12-13, AI 9 s13.)
+    // (A Theme's Responsible beside its dates down to a 360px phone's objective: the dates' column, 12px and a list of 8em -- owner, 2026-12-13, Design 2 s13.)
     { axis: "width", wideFrom: 334, queries: { "max-width: 333.98px": 1 } },
     { axis: "width", wideFrom: 340, queries: { "max-width: 339.98px": 1 } },
     { axis: "width", wideFrom: 358, queries: { "max-width: 357.98px": 1 } },

@@ -743,7 +743,7 @@ export function useCapabilitySections(earlier: Earlier) {
         const filled = args.categories;
         const big = (category: ViewCategory) => category.cards.length >= CATEGORY_TILE_MIN_CARDS;
         // (A RESOURCES TILE IS ITS NINE SYMBOLS, A NEW CARD OR NOT (owner, 2026-12-09, round 3: the tile listed ten lines, "No category" among them, past its foot;
-        // AI 9 s9, "Four listed items" and the symbol grid "always"): the cards still to be filed have no symbol, so their line would turn the grid into a list of
+        // Design 2 s9, "Four listed items" and the symbol grid "always"): the cards still to be filed have no symbol, so their line would turn the grid into a list of
         // ten; they stand in the tile's dialog, under "No category", and the new card opens floating as before.)
         const lined = args.id === "resources" ? filled.filter(category => category.id !== NO_CATEGORY) : filled;
         return {

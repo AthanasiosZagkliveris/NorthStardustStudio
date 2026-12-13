@@ -1076,7 +1076,7 @@
 
 }
 
-/* The Interview page's own title: as typed, so no letter spacing (AI 9 s4, "Text sizes by screen group", "1. Page": letter spacing 0, the spacing going
+/* The Interview page's own title: as typed, so no letter spacing (Design 2 s4, "Text sizes by screen group", "1. Page": letter spacing 0, the spacing going
    by case since 2026-12-08; it replaces the 5% bold tracking set here before). Layout check "text-level-spacing-page". */
 .interview-header-title-row h1{
 

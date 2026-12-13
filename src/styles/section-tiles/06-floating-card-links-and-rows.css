@@ -237,7 +237,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
-/* ---------- THE MARKS OF A TILE'S LIST LINES (docs/11-ai/09-layout-rules.md, "Marks on the lines of a tile's list") ---------- */
+/* ---------- THE MARKS OF A TILE'S LIST LINES (docs/08-design/02-layout-rules.md, "Marks on the lines of a tile's list") ---------- */
 
 /* The teal of a Customer Channel's cards (CHANNEL_TILE_HUE, 172). */
 :root {
@@ -245,7 +245,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
     --link-symbol-width: 36px;
     --link-slot: calc(var(--link-symbol-width) + 8px);
 
-    /* (The green ladder's tone since 2026-12-10, Interface 13 s2.1; it was hsl(172 55% 26%), and before that 33%: the teal words of a channel's line read 3.8:1 on the warm tile grounds, 5.3 now; WCAG 1.4.3, the standards report, group A 3.) */
+    /* (The green ladder's tone since 2026-12-10, Design 5 s2.1; it was hsl(172 55% 26%), and before that 33%: the teal words of a channel's line read 3.8:1 on the warm tile grounds, 5.3 now; WCAG 1.4.3, the standards report, group A 3.) */
     --channel-marker: #0f662f;
 }
 
@@ -339,7 +339,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
 }
 
-/* (Only once ticked, with its dropdown beside it: unticked, the row is as tall as its tick box (AI 9 s3, "Card body"), so its band keeps 12px under the tick --
+/* (Only once ticked, with its dropdown beside it: unticked, the row is as tall as its tick box (Design 2 s3, "Card body"), so its band keeps 12px under the tick --
    it stood 22px under it on a laptop and a tablet, a Completed activity's Resources. The rhythm table, "a band's content stands 12px over its foot".) */
 .card-box-open .business-capability-activity-fields > .optional-field-inline:has(select, .option-picker, .date-cell, textarea, input:not([type="checkbox"], [type="radio"])) > .optional-field-head {
 
@@ -1031,7 +1031,7 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 }
 
 /* A founder's Skills: the kind's drop-down is one width on every row, as wide as the longest kind ("Professional / Technical Expertise") so a chosen kind shows
-   whole (AI 9 s4, "Column", "A chosen option shows whole", owner 2026-12-10; it was 14em, the kind cut by an ellipsis): --founder-kind-width, which a one-owner
+   whole (Design 2 s4, "Column", "A chosen option shows whole", owner 2026-12-10; it was 14em, the kind cut by an ellipsis): --founder-kind-width, which a one-owner
    card's Capital column shares (11-legal-entity.css). */
 .founders-profile .numbered-list-line-end {
 

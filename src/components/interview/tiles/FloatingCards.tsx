@@ -54,7 +54,7 @@ export const CLOSE_TILES_EVENT = "section-tiles:close";
 
 
 /**
- * FLOATING CARDS (docs/11-ai/09-layout-rules.md, "Floating cards"): one card alone -- a founder's, a resource's, an activity's, a
+ * FLOATING CARDS (docs/08-design/02-layout-rules.md, "Floating cards"): one card alone -- a founder's, a resource's, an activity's, a
  * partner's, the Workspace form -- or a PAIR stacked (a parent card above its child), over the dimmed page (inert), each with its box
  * name centred above it (the caption, on the backdrop, outside the card), a drop shadow, and a Back button under the stack. Escape,
  * Back and a click on the dimmed space close it. It stands centred over its anchor: the card of the page it belongs to
@@ -471,7 +471,7 @@ export function TileDialog({
     const stepLevels = useRef<(((direction: 1 | -1) => boolean) | null)[]>([]);
     const railLevels = useRef<(DialogRail | null)[]>([]);
     const [innerRail, setInnerRail] = useState<DialogRail | null>(null);
-    // (THE FIRST TILE'S HINT (Interface 12, section 6): once on a device, above the first tile's questions; seen as it shows, gone with the first answer.)
+    // (THE FIRST TILE'S HINT (Interface 11, section 6): once on a device, above the first tile's questions; seen as it shows, gone with the first answer.)
     const [firstHint, setFirstHint] = useState(() => WelcomeService.mustShow("tile-hint"));
     useEffect(() => {
         if (!firstHint) {
@@ -532,7 +532,7 @@ export function TileDialog({
     });
     const back = () => (innerBack.current ? innerBack.current() : onClose());
 
-    // THE PATH (AI 9, "The dialog header"; owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card"): a dialog opened inside another
+    // THE PATH (Design 2, "The dialog header"; owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card"): a dialog opened inside another
     // shows the path to it before its title, each earlier part a way back that closes this dialog first; it and every view opened inside a dialog carry no Back
     // of their own -- the earlier parts of the path, and Escape, go back. (An upright or sideways phone keeps its Back at the layer's top: it writes the layer's
     // own name alone, without the path; owner, 2026-11-28, phone round 8.)

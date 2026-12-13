@@ -327,7 +327,7 @@ export default function StrategicPeriodEditor({
         view: true,
         // (Its name alone: the Roadmap is drawn in its dialog, and its tile has no list.)
         items: [],
-        // (Its dialog's title on the title band on a wider screen, as every dialog's: AI 9 round 17, "Every dialog's first heading takes the title band"; a
+        // (Its dialog's title on the title band on a wider screen, as every dialog's: Design 2 round 17, "Every dialog's first heading takes the title band"; a
         // phone's Roadmap is the diagram alone, its Back at its top left: rounds 11 and 15.)
         content: () => <div className="column-tile-content"><RoadmapTitle />{roadmap()}</div>
     }] : [];

@@ -1,7 +1,7 @@
 /**
  * THE CELL-WIDTH LINT (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes according to their use and
- * place. If every cell has its own size, the app would lack of design consistency"): a cell takes its width step from what it holds (Library 2,
- * VAR019 width step; AI 9 s4), drawn by its own stylesheet. A rule in any other stylesheet that sets a cell's width (width, min-width,
+ * place. If every cell has its own size, the app would lack of design consistency"): a cell takes its width step from what it holds (Design 7,
+ * VAR019 width step; Design 2 s4), drawn by its own stylesheet. A rule in any other stylesheet that sets a cell's width (width, min-width,
  * max-width, flex-basis, inline-size) is a page writing its own size: this lint fails it.
  *
  *   npm run lint:cells             fail on a finding beyond the baseline
@@ -26,7 +26,7 @@ const CELLS = {
 
 /** What sets a width. */
 const WIDTH = /^(width|min-width|max-width|flex-basis|inline-size|min-inline-size|max-inline-size)$/;
-/** What lets the cell fill its column or its track, or lets it shrink in it (AI 9 s4: "a control that fills its column, its container, or one track of the grid"): not a size of its own. */
+/** What lets the cell fill its column or its track, or lets it shrink in it (Design 2 s4: "a control that fills its column, its container, or one track of the grid"): not a size of its own. */
 const FILL = /^(100%|auto|0|0px|none|min-content|max-content|fit-content|stretch|unset|initial|inherit)(\s*!important)?$/;
 
 function listCss(dir) {
@@ -110,7 +110,7 @@ for (const file of listCss(STYLES)) {
         for (const part of splitTop(rule.selector, char => char === ",")) {
             // (A rule that only restates the step its cell's data-size names -- [data-size="xs"] { width: var(--control-xs) } -- is the cell's own step, not a page's size.)
             const size = /\[data-size="(square|xs|code|s)"\]/.exec(part)?.[1];
-            // (A picker's place may choose one of the steps, never a size of its own: option-picker.css, "A place sets only its width"; Library 2 VAR019.)
+            // (A picker's place may choose one of the steps, never a size of its own: option-picker.css, "A place sets only its width"; Design 7 VAR019.)
             const picker = /option-picker|month-picker/.test(part);
             const properties = declared
                 .filter(match => !(size && new RegExp("^var\\(--control-" + size + "\\b[^)]*\\)(\\s*!important)?$").test(match[2].trim())))
@@ -144,7 +144,7 @@ let known = new Set();
 try { known = new Set(JSON.parse(readFileSync(BASELINE, "utf8"))); } catch { /* none */ }
 const newer = unique.filter(finding => !known.has(finding.key));
 const gone = [...known].filter(key => !unique.some(finding => finding.key === key));
-newer.forEach(finding => console.error("A page sets the width of a " + finding.cell + ": " + finding.key + " (line " + finding.line + "). A cell takes its width step from its field (Library 2, VAR019)."));
+newer.forEach(finding => console.error("A page sets the width of a " + finding.cell + ": " + finding.key + " (line " + finding.line + "). A cell takes its width step from its field (Design 7, VAR019)."));
 if (gone.length) {
     console.log(gone.length + " baseline entr" + (gone.length === 1 ? "y is" : "ies are") + " no longer needed: remove " + (gone.length === 1 ? "it" : "them") + " from cell-widths-baseline.json.");
 }

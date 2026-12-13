@@ -9456,7 +9456,7 @@
   },
   "tint-step": {
     "$type": "number",
-    "$description": "How much of its card's ink each kind of part is drawn in, 0 to 1 (AI 9 section 8, \"Every tint has a reason\").",
+    "$description": "How much of its card's ink each kind of part is drawn in, 0 to 1 (Design 2 section 8, \"Every tint has a reason\").",
     "section": {
       "$value": 1
     },
@@ -9475,7 +9475,7 @@
   },
   "rhythm": {
     "$type": "dimension",
-    "$description": "What stands between one part of a card or dialog and the next (AI 9 section 3, \"Card body\", the one vertical rhythm).",
+    "$description": "What stands between one part of a card or dialog and the next (Design 2 section 3, \"Card body\", the one vertical rhythm).",
     "label-to-cell": {
       "$value": {
         "value": 6,

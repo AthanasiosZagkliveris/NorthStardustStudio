@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
  * lowest and a highest, in whole units, in the style of the Rating Scale. Its track is the radio's recess, the part up to the handle the radio's blue, the
  * handle a round of the radio's size with its ring and glow (amount-slider.css); the two ends in the small type of the rating's numbers, the chosen amount over
  * the handle. There is no handle until the first touch or key, so nothing is chosen in advance. The arrow keys move by one, Page Up and Page Down by five; a
- * screen reader says the amount with its currency. The one control of its kind (Interface 1, beside the Rating Scale).
+ * screen reader says the amount with its currency. The one control of its kind (Design 4, beside the Rating Scale).
  */
 export default function AmountSlider({ label, value, low, high, symbol, currencyName, onChange, disabled }: {
     /** What is chosen, for a screen reader. */

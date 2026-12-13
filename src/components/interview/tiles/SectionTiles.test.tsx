@@ -438,7 +438,7 @@ describe("a section tile's dialog", () => {
         render(<Harness initial={twoInEach()} />);
         openTile("Utilities");
         const dialog = topDialog();
-        // (The foot's Back; where the dialog's tab stands beside it, the Back before the title answers instead and the foot's is hidden: AI 9, "The dialog header".)
+        // (The foot's Back; where the dialog's tab stands beside it, the Back before the title answers instead and the foot's is hidden: Design 2, "The dialog header".)
         const back = dialog.querySelector<HTMLElement>(".section-tile-back")!;
         expect(dialog.lastElementChild?.contains(back)).toBe(true);
         expect(dialog.querySelector(".section-tile-dialog-body")!.compareDocumentPosition(back) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -929,7 +929,7 @@ describe("the slide of a long title", () => {
 
 });
 
-describe("The first tile's hint (Interface 12, section 6)", () => {
+describe("The first tile's hint (Interface 11, section 6)", () => {
 
     afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 

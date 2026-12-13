@@ -4,7 +4,7 @@ import { installStrayKeyFocus } from "./strayKeyFocus";
 
 installStrayKeyFocus(document);
 
-describe("no focus ring from a lone Shift or Print Screen (AI 9 s6)", () => {
+describe("no focus ring from a lone Shift or Print Screen (Design 2 s6)", () => {
 
     afterEach(() => {
         document.body.innerHTML = "";

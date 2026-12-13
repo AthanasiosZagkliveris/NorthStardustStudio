@@ -192,12 +192,12 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
 }
 
 /**
- * THE BACK BEFORE A DIALOG'S TITLE, FOR A DIALOG WITH NO CAROUSEL (owner, 2026-12-10: the Roadmap kept "◀ BACK" at its foot, "keep the app consistent!"; AI 9,
+ * THE BACK BEFORE A DIALOG'S TITLE, FOR A DIALOG WITH NO CAROUSEL (owner, 2026-12-10: the Roadmap kept "◀ BACK" at its foot, "keep the app consistent!"; Design 2,
  * "The Back stands before the title"): where the layer has a title band, its Back is the arrow alone at the band's start, as CarouselArrows places it for a
  * dialog in a list; the foot's Back hides while it is there (12-page-tabs-and-channel-card.css). An upright phone or tablet and a phone held sideways keep their
  * own Back at the layer's top, as CarouselArrows does. walk row "dialog-title-back".
  */
-export function DialogTitleBack({ target, back, firstLevel = true }: { target: RefObject<HTMLElement | null>; back: () => void; /** The first level of a dialog: a view opened inside it, or a dialog opened inside another, has no Back beside its title (AI 9, "The dialog header"). */ firstLevel?: boolean }) {
+export function DialogTitleBack({ target, back, firstLevel = true }: { target: RefObject<HTMLElement | null>; back: () => void; /** The first level of a dialog: a view opened inside it, or a dialog opened inside another, has no Back beside its title (Design 2, "The dialog header"). */ firstLevel?: boolean }) {
     const [layer, setLayer] = useState<HTMLElement | null>(null);
     useLayoutEffect(() => {
         if (target.current !== layer) {
@@ -369,7 +369,7 @@ export function CarouselArrows({ target, step, hue, back, firstLevel = true, sid
         return () => observer?.disconnect();
     }, [target]);
 
-    // THE ARROWS NEVER MOVE and THE TAB'S LIST FLOWS ROUND THE ARROW (docs/11-ai/09-layout-rules.md, section 10, "Page tab"; owner, 2026-11-09: "If the bullets are a lot,
+    // THE ARROWS NEVER MOVE and THE TAB'S LIST FLOWS ROUND THE ARROW (docs/08-design/02-layout-rules.md, section 10, "Page tab"; owner, 2026-11-09: "If the bullets are a lot,
     // they should continue after the arrow"): both arrows stand at the middle of the layer; where the tab stands under an arrow, its lines run in order at their own
     // pitch and the arrow takes exactly one line's place among them -- the line that would reach it continues right after it, one line's gap on each side -- the list
     // set down by less than one pitch (`shift`) so that the gaps above and below the arrow are the list's own.
@@ -447,7 +447,7 @@ export function CarouselArrows({ target, step, hue, back, firstLevel = true, sid
 
     // (THE ARROWS IN THE RAIL (owner, 2026-12-09: "place the carousel rail arrows in the rail, as they are in the Theme card"): where a dialog's tab stands beside it
     // (not where the rails stand in the footer's band: a phone, upright or sideways, and a touch screen), its previous arrow stands at the tab's top and its next at its foot, as a card's tag
-    // has them (CardNav); the dots no longer make room for an arrow beside the layer. AI 9, "Carousel arrows".)
+    // has them (CardNav); the dots no longer make room for an arrow beside the layer. Design 2, "Carousel arrows".)
     const armsInRail = !!at?.tab && !!step.go && !!step.items && step.items.length > 1 && !isPhone() && !railsInBand();
     // (The one placement of every rail: useRailSlot, shared with the page's rails.)
     const slot = useRailSlot(railRef, () => at ? { left: at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH, right: (at.side === "left" ? at.left : window.innerWidth - at.right - CAROUSEL_ARROW_WIDTH) + CAROUSEL_ARROW_WIDTH, top: at.top - 22, bottom: at.top + 22 } : null, !!at?.tab && !covered && !isPhone() && !armsInRail);

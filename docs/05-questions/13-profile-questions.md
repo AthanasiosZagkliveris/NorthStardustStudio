@@ -557,17 +557,17 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
 **Wording made simpler (owner, 2026-11-05: "Improve the wording to something more simple and concise. Add extra explanations, information and details in their i").** Built in `ProfileQuestions.ts`, the ids unchanged:
 - E1 "What does she want to achieve?" (was "What are her main goals?"); E2 "What frustrates her today?" (was "... about how it is done now?"); E3 "What might hold her back?" (was "What might stop her buying from you?"); the Social needs "How does she want to be seen?" (was "How does she want others to see her?").
 - Kept: B1 "What matters most to her?" (five words, and the name the Competitor card's values and K10 refer to) and "How does she want to feel?" (already short).
-- Each "i" now says what belongs there, how it differs from its neighbour (E1 from B1, E3 from E2), and one example, each point within 160 characters (Interface 10).
+- Each "i" now says what belongs there, how it differs from its neighbour (E1 from B1, E3 from E2), and one example, each point within 160 characters (Interface 9).
 - The Emotional and Social needs' notes are the shared Notes (`OptionalNote`, titled "Notes") under their ticks, one line a need, kept as the list the Value Proposition reads; what a tick already says is not repeated there (the examples trimmed). Functional stays the numbered list the Offerings pick from.
 
-**Wording reviewed (owner, 2026-11-04: "Improve the wording on the profile card"; Questions 2, section 4; Interface 10).** Built in `ProfileQuestions.ts`, the ids unchanged:
+**Wording reviewed (owner, 2026-11-04: "Improve the wording on the profile card"; Questions 2, section 4; Interface 9).** Built in `ProfileQuestions.ts`, the ids unchanged:
 - A2's "i": "Asked when the Segment's gender mix leans one way (any point but 3); it starts from the mix. Change it freely." (was two points, the second "Nothing reads it but the note", an internal fact).
 - A1's "i": "One age within the Segment's age group: a typical person, as you picture them." and "If the Segment's age group changes and this age falls outside it, the age is cleared."
 - B1's "i": "Tick up to five things they weigh when choosing, then rate how much each matters." and "Write their interests, lifestyle and hopes in the note." (was "... stay in the note"; the first point replaced 2026-11-05, see B1).
 - C3's and C4's "i": "Write the names of the groups / events in the note." (was "... stay in the note").
 - C4's options in sentence case after the slash: Market / pop-up, Trade fair / exhibition, Workshop / class, Talk / conference.
 - E3's "i": its start "where the Segment's household income is rated 1".
-- Every rated question's "i" now starts with what 1 and 5 mean ("1 = Optional, 5 = Essential."), the numbers standing over the rounds (Interface 1, Rating Scale).
+- Every rated question's "i" now starts with what 1 and 5 mean ("1 = Optional, 5 = Essential."), the numbers standing over the rounds (Design 4, Rating Scale).
 
 - **Starts (built (owner, 2026-11-17; the open decisions and gaps, Group 4c)):** a Segment of students (Why are your customers not working? Student) starts The price or their budget, as the lowest household income does.
 ## 8. Dropped, merged or left to the note
@@ -635,7 +635,7 @@ The owner asked (2026-11-03) whether the three Needs lists could be choices inst
 
 ## 11. Psychographics and Motivations ticked and rated (owner 2026-11-04; built 2026-11-04)
 
-The owner asked that B1 (Psychographics) and E1 to E3 (Motivations) use both ticks and the five rounds: the App User ticks what applies, then rates each ticked item (`RatingScaleGroup` with `selectable`, Interface 1). The ids, the lists and the saved ticks stay; an existing tick starts unrated. **As built:** the ratings are kept as `<id>-rating`, one "option:point" each (`ProfileQuestions.ts`); an untick takes its rating with it; the documents and the exports print each tick with its rating, the highest first ("Speed (5/5); Affordability (3/5); Support").
+The owner asked that B1 (Psychographics) and E1 to E3 (Motivations) use both ticks and the five rounds: the App User ticks what applies, then rates each ticked item (`RatingScaleGroup` with `selectable`, Design 4). The ids, the lists and the saved ticks stay; an existing tick starts unrated. **As built:** the ratings are kept as `<id>-rating`, one "option:point" each (`ProfileQuestions.ts`); an untick takes its rating with it; the documents and the exports print each tick with its rating, the highest first ("Speed (5/5); Affordability (3/5); Support").
 
 | Question | Ticks | Rating of each ticked item | Why these words |
 |---|---|---|---|

@@ -179,7 +179,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
             BetaQuestionnaireService.open("end");
         }
     };
-    // (An example has no downloads: it stays inside TILES (Interface 12, section 7).)
+    // (An example has no downloads: it stays inside TILES (Interface 11, section 7).)
     const example = EDITION === "foundation" && isExampleOrganization(organizationId, OrganizationService.getSummary(organizationId)?.name);
 
     if (!loaded) {

@@ -6,7 +6,7 @@ Part F is Foundation 2 (card structure). The catalogue tool (`tools/scripts/cata
 
 The other documents of the project, with what each holds, are listed in `docs/README.md`; the map of the app is `docs/01-app/01-contents.md`. Every change is written in the log (Records 1) and nowhere else.
 
-Other current Markdown documents in the project that this one points to and does not repeat: `docs/11-ai/09-layout-rules.md` (the measured layout rulebook and the automatic check), `docs/11-ai/08-card-kinds.md`, `docs/01-app/01-contents.md`, `docs/03-specifications/03-business-system/*.md` (the page specifications), `docs/11-ai/07-framework-dsl-grammar.md` and `docs/11-ai/06-framework-conventions-and-patterns.md` (the framework).
+Other current Markdown documents in the project that this one points to and does not repeat: `docs/08-design/02-layout-rules.md` (the measured layout rulebook and the automatic check), `docs/11-ai/08-card-kinds.md`, `docs/01-app/01-contents.md`, `docs/03-specifications/03-business-system/*.md` (the page specifications), `docs/11-ai/07-framework-dsl-grammar.md` and `docs/11-ai/06-framework-conventions-and-patterns.md` (the framework).
 
 ## Contents
 
@@ -63,8 +63,8 @@ Every chapter of the Foundation is drawn as Master Tiles, the two Financial page
 
 | Subject | File |
 |---|---|
-| Layout tokens, sizes, alignment, interactions, the automatic layout check | `docs/11-ai/09-layout-rules.md` |
-| Tile and card pattern | `docs/11-ai/09-layout-rules.md` (sections 6 and 8 to 10) |
+| Layout tokens, sizes, alignment, interactions, the automatic layout check | `docs/08-design/02-layout-rules.md` |
+| Tile and card pattern | `docs/08-design/02-layout-rules.md` (sections 6 and 8 to 10) |
 | Card kinds | `docs/11-ai/08-card-kinds.md` |
 | Page specifications (Business System) | `docs/03-specifications/03-business-system/` |
 | Where each part of the app is | `docs/01-app/01-contents.md` |
@@ -74,7 +74,7 @@ Every chapter of the Foundation is drawn as Master Tiles, the two Financial page
 
 This part records every kind of element the Foundation capability is built from, by layer, so that nothing is missing when the asset library is written (Records 2). It is checked for structure and exports; runtime behaviour is not checked line by line, and the document-reference test checks that every file, class and custom property named here exists. Paths: `I/` is `src/components/interview/`, `C/` is `src/components/`. The files of `I/` are in its folders `cards/`, `editors/`, `fields/`, `rails/` and `tiles/`, the rest of `C/` in `shell/`, `menu/`, `calendar/`, `notepad/`, `systems/`, `workbook/` and `references/`, and the shared controls in `C/controls/` (see `docs/11-ai/04-code-map.md`).
 
-Global rules that apply to every element (the sizes and states are in the rulebook `docs/11-ai/09-layout-rules.md` and in the contracts under `src/library`): an "i" stands 6px after its label's last word (`--info-gap`); text that goes bold under the pointer, or is bold by default, is 0.05em wider (`--bold-tracking`); a wired button (the "i", the "+" box, the remove x, an "Add ..." button) has no fill at rest.
+Global rules that apply to every element (the sizes and states are in the rulebook `docs/08-design/02-layout-rules.md` and in the contracts under `src/library`): an "i" stands 6px after its label's last word (`--info-gap`); text that goes bold under the pointer, or is bold by default, is 0.05em wider (`--bold-tracking`); a wired button (the "i", the "+" box, the remove x, an "Add ..." button) has no fill at rest.
 
 ### C.0 The owner's vocabulary
 
@@ -291,7 +291,7 @@ Tile dialogs (`SectionTiles.tsx`): header with a trail and Back (`DialogHeading`
 - **In code, not named in `08-card-kinds.md`:** `SubTiles`, `PictureBoxes`, `CardBoxes`, `SectionView`, `SubcategoryBoxes`, `AddTile`, `CardNav`, `BoxActions`, `FoldAllToggle`, `FigureTiles`, `CashTimelineChart`, the System's description pop-up, the status line, Focus mode, the undo toast, the Notepad, the search dialog, the Inventory funnel, "Completed".
 - **Named in documents, not in code:** "Master Tile", "Chapter" and "help tile" are the owner's words and have no code counterpart. "Marker column" is gone, as `08-card-kinds.md` says.
 - **Unused:** `InterviewProgress` is switched off.
-- **Near-duplicates (the shared components are in Interface 1):** the two funnels (`CapabilityOverview`, `CalendarFunnel`); the confirmation-dialog markup repeated in six places; `business-channel-table` and `business-relationship-table`; the three rails (`BulletRail`, `CardNav`, the dialog rail); several "empty note" classes.
+- **Near-duplicates (the shared components are in Design 4):** the two funnels (`CapabilityOverview`, `CalendarFunnel`); the confirmation-dialog markup repeated in six places; `business-channel-table` and `business-relationship-table`; the three rails (`BulletRail`, `CardNav`, the dialog rail); several "empty note" classes.
 
 
 ## Part D. Cost model
@@ -1023,7 +1023,7 @@ Colour = what the user does in the section (work type). The code applies these w
 | Lavender `#cfc6e6` | Review | Examine, validate and refine what has been created |
 | Teal `#3fb5b0` | Connect | Items that come from, or link to, another section |
 
-**The band hues inside a card** (owner, 2026-11-18 23:56 and 2026-11-19 01:08 UTC+2: the app's shared band saturation and lightness, `--theme-bg-ink`, varying only the hue, at a card band's strength, 12%): the card's own hue (its tile's work colour) for its bands; the **Links** band the links' blue (`--text-primary`); the **Completed** band hue **150** (a green no page-3 card is drawn in; `--completed-band-hue`). Which strength each part of a card takes (section, title, part, field band) is the tint hierarchy: docs/11-ai/09-layout-rules.md section 8, "Every tint has a reason" (2026-12-03).
+**The band hues inside a card** (owner, 2026-11-18 23:56 and 2026-11-19 01:08 UTC+2: the app's shared band saturation and lightness, `--theme-bg-ink`, varying only the hue, at a card band's strength, 12%): the card's own hue (its tile's work colour) for its bands; the **Links** band the links' blue (`--text-primary`); the **Completed** band hue **150** (a green no page-3 card is drawn in; `--completed-band-hue`). Which strength each part of a card takes (section, title, part, field band) is the tint hierarchy: docs/08-design/02-layout-rules.md section 8, "Every tint has a reason" (2026-12-03).
 
 ### Systems and sections
 

@@ -11,7 +11,7 @@ import { definedProperties, extractReferences, missingReferences, type Code } fr
    it to ALLOWED with the reason. */
 
 const DOCUMENTS = [
-    "docs/11-ai/09-layout-rules.md",
+    "docs/08-design/02-layout-rules.md",
     "docs/03-specifications/03-business-system/04-infrastructure-and-capability.md",
     "docs/04-foundation/01-current-design.md",
     "docs/04-foundation/02-card-structure.md",

@@ -169,7 +169,7 @@ export function useEngagementDemand(earlier: Earlier) {
             paired = false
         ) {
             // (A count of the Code step stands in one step with the Estimated picker above it, the Date step that holds "Enter a figure" (owner, 2026-12-11, the
-            // Visitors card: "Make the cells equal size"; AI 9 s4, "Cells paired in one step").)
+            // Visitors card: "Make the cells equal size"; Design 2 s4, "Cells paired in one step").)
             const pairStep = paired && numberStep(limits) === "code";
             return (
                 <CardBody key={label} parts={[{ field: label, info: typeof help === "string" ? [help] : [...help], side: side, by: "business", control: <>
@@ -289,7 +289,7 @@ export function useEngagementDemand(earlier: Earlier) {
                         label={"How the sales are estimated, " + what}
                         placeholder={DEMAND_BY_FIGURE}
                         /* The Date step, which holds its longest option, and the step of the counts under it (owner, 2026-12-11, the Visitors card: "Make the cells
-                           equal size"; AI 9 s4, "Cells paired in one step"); it was as wide as its longest option (owner, 2026-12-09, "Cells too large"). */
+                           equal size"; Design 2 s4, "Cells paired in one step"); it was as wide as its longest option (owner, 2026-12-09, "Cells too large"). */
                         cellStep="date"
                         stepShared="estimated"
                         options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION]}

@@ -12,16 +12,16 @@ const doc = (name: string) => readFileSync("docs/06-interface/" + name, "utf8");
 const generated = async (script: string): Promise<string> => ((await import(/* @vite-ignore */ "../../tools/scripts/catalogue/" + script)) as { DOC: string }).DOC;
 
 describe("the generated Interface documents match the code", () => {
-    it("Interface 2, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)", async () => {
-        expect(doc("02-text-holders.md")).toBe(await generated("text-holders-doc.mjs"));
+    it("Interface 1, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)", async () => {
+        expect(doc("01-text-holders.md")).toBe(await generated("text-holders-doc.mjs"));
     });
-    it("Interface 4, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)", async () => {
-        expect(doc("04-frequency-options.md")).toBe(await generated("frequency-options.mjs"));
+    it("Interface 3, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)", async () => {
+        expect(doc("03-frequency-options.md")).toBe(await generated("frequency-options.mjs"));
     });
-    it("Interface 6, the text links (node tools/scripts/catalogue/text-links-doc.mjs)", async () => {
-        expect(doc("06-text-links.md")).toBe(await generated("text-links-doc.mjs"));
+    it("Interface 5, the text links (node tools/scripts/catalogue/text-links-doc.mjs)", async () => {
+        expect(doc("05-text-links.md")).toBe(await generated("text-links-doc.mjs"));
     });
-    it("Interface 9, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)", async () => {
-        expect(doc("09-help-texts.md")).toBe(await generated("help-texts-doc.mjs"));
+    it("Interface 8, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)", async () => {
+        expect(doc("08-help-texts.md")).toBe(await generated("help-texts-doc.mjs"));
     });
 });

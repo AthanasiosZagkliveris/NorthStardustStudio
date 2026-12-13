@@ -1,13 +1,13 @@
 import { useLayoutEffect, useRef } from "react";
 
 /**
- * ONE LABEL COLUMN FOR A CARD'S SIDE LABELS (AI 9 s11, "A card's cells start at one left edge"; owner, 2026-12-09, a Competitor's From and To: "Their cells
+ * ONE LABEL COLUMN FOR A CARD'S SIDE LABELS (Design 2 s11, "A card's cells start at one left edge"; owner, 2026-12-09, a Competitor's From and To: "Their cells
  * need alignment"): a card whose side labels are each as wide as their words (a Competitor's Type, its price's From) takes the widest of them as its label
  * column, as a numeric table's label column is its widest label (FinancialParts), so every cell beside one of them starts at one x. It sets
  * `--card-own-label-col` on the card (`.business-foundation-card`); the card's stylesheet gives that width to those labels. It draws nothing.
  *
  * `labels`: the labels that share the column, a selector inside the card. `variable`: the custom property it sets, `--card-own-label-col` unless named (a
- * table's column heads, such as a Relationship Type's Journey Stage and Goals, each set their own column's width; AI 9 s11, "The Customer Relationship table").
+ * table's column heads, such as a Relationship Type's Journey Stage and Goals, each set their own column's width; Design 2 s11, "The Customer Relationship table").
  */
 export default function OneLabelColumn({ labels, variable = "--card-own-label-col" }: { labels: string; variable?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
@@ -42,7 +42,7 @@ export default function OneLabelColumn({ labels, variable = "--card-own-label-co
                 card.style.setProperty(variable, next);
             }
             // (A LIST TOO WIDE TO STAND BESIDE THE COLUMN STANDS UNDER ITS LABEL (owner, 2026-12-10: "The labels should fit in a single row", with a picker's
-            // words never cut, AI 9 s4 "Labels on one row"; s11, "A label over its control or beside it": over for a wide control): where the column leaves a
+            // words never cut, Design 2 s4 "Labels on one row"; s11, "A label over its control or beside it": over for a wide control): where the column leaves a
             // list too little room for what it shows -- a loan's Status, "Requested / Applied", beside "Interest Rate (% a year)" -- that row takes its label
             // above, the list from the card's label edge. Read with the row beside its label.)
             for (const label of card.querySelectorAll<HTMLElement>(labels)) {

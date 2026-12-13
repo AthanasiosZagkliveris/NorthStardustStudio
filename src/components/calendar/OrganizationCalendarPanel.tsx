@@ -92,7 +92,7 @@ interface OrganizationCalendarPanelProps {
 
     /**
      * Opens where an entry's date is: its card and the field the date is in, a key date's field or Settings row, else its page (the task's `open`, opened by
-     * the one part every internal link uses, openPlace; AI 9 s10). Optional: the link renders only when this is provided.
+     * the one part every internal link uses, openPlace; Design 2 s10). Optional: the link renders only when this is provided.
      */
     onOpenTask?: (task: CalendarTask) => void;
 

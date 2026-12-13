@@ -2,7 +2,7 @@
 
 Status: **contents**, written 2026-10-12. How the app is entered, its Systems and pages, where the figures and dates come from, and where things are in the code. The alphabetical list of places is `02-index.md`; the terms are in `03-glossary.md`; the contents of the documents are `docs/README.md`.
 
-What each part of the app is for and what it holds is below. The rules of layout are in `11-ai/09-layout-rules.md`; the cost rules are in `04-foundation/01-current-design.md` (the cost model parts). Where each component is, and which are shared: `11-ai/04-code-map.md` and `06-interface/01-shared-components.md`. The page-by-page content of the Business System is in `03-specifications/03-business-system/`.
+What each part of the app is for and what it holds is below. The rules of layout are in `08-design/02-layout-rules.md`; the cost rules are in `04-foundation/01-current-design.md` (the cost model parts). Where each component is, and which are shared: `11-ai/04-code-map.md` and `08-design/04-shared-components.md`. The page-by-page content of the Business System is in `03-specifications/03-business-system/`.
 
 ## How the app is entered
 
@@ -37,7 +37,7 @@ What each part of the app is for and what it holds is below. The rules of layout
 - **Currency**: every total is in the organisation's currency (the registered country's); a card in another currency is listed and flagged, not counted.
 
 ## The pattern
-Tiles open a dialog; a dialog lists card boxes; a card box opens a floating card; a card links to the cards it is connected to (R. Resource, A. Activity, P. Partner, S. Supplier). The arrows beside the last-opened card or section step through its list. A floating card of questions has one width, one content line and one double rule between its sections (`11-ai/09-layout-rules.md`, section 8); `npm run check:card` audits one.
+Tiles open a dialog; a dialog lists card boxes; a card box opens a floating card; a card links to the cards it is connected to (R. Resource, A. Activity, P. Partner, S. Supplier). The arrows beside the last-opened card or section step through its list. A floating card of questions has one width, one content line and one double rule between its sections (`08-design/02-layout-rules.md`, section 8); `npm run check:card` audits one.
 
 ## Where things are in the code
 - Pages and editors: `src/components/interview/editors/*Editor.tsx`; the page shell `src/pages/Conversation.tsx`; the other screens in `src/pages/` (`Landing.tsx`, `SystemSelection.tsx`, `Workbook.tsx`, `GlobalSettings.tsx`, `ExportFlow.tsx`, `CapabilityGenerator.tsx`, and the Library's `Library.tsx`, `Inventory.tsx`, `Looks.tsx`); the routes are in `src/App.tsx`. Which sections make one page: `src/framework/engine/PageGroups.ts`; the System content: `src/assets/system-answers/`.

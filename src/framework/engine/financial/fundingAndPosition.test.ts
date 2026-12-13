@@ -684,7 +684,7 @@ describe("a funding source saved under Internal", () => {
 
 describe("the Funding Type list in groups", () => {
     // (Every group of a list with headings has its heading, the first one too: owner, 2026-12-13 08:27 UTC+2, "Whenever there is a drop down card with
-    // categories, difine them"; AI 9 s6, "Picker options".)
+    // categories, difine them"; Design 2 s6, "Picker options".)
     test("every type of a category that groups its types has a heading", async () => {
         const { FUNDING_TYPES } = await import("./lists.ts");
         for (const category of FUNDING_CATEGORIES) {

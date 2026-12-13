@@ -1,12 +1,12 @@
 /**
- * The defaults section of the assets library document (docs/08-library/02-assets-library.md, "Defaults"; it was Library 2,
+ * The defaults section of the assets library document (docs/08-design/07-assets-library.md, "Defaults"; it was Design 7,
  * Component defaults, until 2026-11-21): the default look of each
  * component and variant (the most used one measured), the looks merged into it and the looks kept for the
  * owner, each default checked against the text hierarchy of the app (14, 18, 24, 28, 36) and against the
  * target sizes of WCAG 2.2 (24px minimum, 44px enhanced), with the sources.
  *
- * generate-library-doc.mjs calls defaultsSection(library) and writes it at the end of Library 2. The looks merged and kept are
- * not repeated here: Library 2 lists them under each asset.
+ * generate-library-doc.mjs calls defaultsSection(library) and writes it at the end of Design 7. The looks merged and kept are
+ * not repeated here: Design 7 lists them under each asset.
  */
 export function defaultsSection(library) {
 const out = [];
@@ -25,7 +25,7 @@ say("### Reference sizes", "",
     "| Touch target, physical | 1cm by 1cm | [Nielsen Norman Group](https://www.nngroup.com/articles/touch-target-size/) | A search summary; the article gives no pixel value |",
     "| Text input height | 40px (Carbon medium, default; 32 small, 48 large); USWDS 2.5rem (40px) | [IBM Carbon, text input](https://carbondesignsystem.com/components/text-input/usage/); USWDS compiled CSS | Carbon from its documentation; USWDS from compiled CSS |",
     "| Text field height, Material | 56dp (Compose default) | developer reports, not the M3 specification | Weak; check m3.material.io |",
-    "| Text hierarchy of this app | 14 small, 18 body, 24 h3, 28 h2, 36 h1 | docs/11-ai/09-layout-rules.md, Title sizes | The app's own rule |", "",
+    "| Text hierarchy of this app | 14 small, 18 body, 24 h3, 28 h2, 36 h1 | docs/08-design/02-layout-rules.md, Title sizes | The app's own rule |", "",
     "The measured controls of this app are 44 to 45px high (text inputs), 32px (x and plus), 24px (the i and the tick box): the text inputs are above the 40px of the design systems, and the i and the tick box meet the 24px minimum. The reference sources are accepted by the owner.", "");
 
 say("### Defaults, component by component", "",

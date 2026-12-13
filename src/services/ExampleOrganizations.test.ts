@@ -4,7 +4,7 @@ import lumen from "../data/examples/lumen-and-loom-studio.json";
 import quillfield from "../data/examples/quillfield-automation-llc.json";
 import { EXAMPLE_ORGANIZATIONS, isExampleOrganization } from "./ExampleOrganizations";
 
-/** The examples' ids and names, kept in ExampleOrganizations.ts, are the example files' own (Interface 12, section 7). */
+/** The examples' ids and names, kept in ExampleOrganizations.ts, are the example files' own (Interface 11, section 7). */
 describe("the example Organisations", () => {
 
     it("names each example file by its own id and name", () => {

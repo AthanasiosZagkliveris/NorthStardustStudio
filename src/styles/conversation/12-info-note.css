@@ -303,7 +303,7 @@
     margin:0;
 
     font-size:var(--font-body);
-    /* 1.5 in every note: the line spacing WCAG 1.4.8 and the British Dyslexia Association's style guide ask for (Interface 10, section 5). */
+    /* 1.5 in every note: the line spacing WCAG 1.4.8 and the British Dyslexia Association's style guide ask for (Interface 9, section 5). */
     line-height:1.5;
 
     color:var(--text-secondary);
@@ -423,7 +423,7 @@
 
 }
 
-/* (ONE CENTRE LINE FOR THE TICK, ITS WORDS AND THE "i" (AI 9 s6, "Connected components align as one", 1): the tick row's own line is the row's 24px, not the
+/* (ONE CENTRE LINE FOR THE TICK, ITS WORDS AND THE "i" (Design 2 s6, "Connected components align as one", 1): the tick row's own line is the row's 24px, not the
    tick box rows' 18px (global label rule, 13-tall-dialogs-and-channel-card-rhythm.css), so the words, the tick and the "i" share the row's middle; at 18px the
    words and the tick stood 3px over the "i" -- nightly layout check, 2026-12-11, "an i on its words' centre line", every width.) */
 .legal-entity-switch-row > label.legal-entity-switch,
@@ -556,7 +556,7 @@
 }
 
 /* A WRITTEN TEXT IN A NOTE (InfoNote `text`; owner, 2026-12-03: "give them the proper spacing to keep them readable"): its paragraphs and lists 12px apart, half a
-   line more than the 1.5 line spacing inside them, so a paragraph's end is seen (WCAG 1.4.8: paragraphs at least 1.5 times the line spacing apart; Interface 10,
+   line more than the 1.5 line spacing inside them, so a paragraph's end is seen (WCAG 1.4.8: paragraphs at least 1.5 times the line spacing apart; Interface 9,
    section 5). */
 .info-note-paragraph + .info-note-paragraph,
 .info-note-lead + .info-note-paragraph{
@@ -578,13 +578,13 @@
    Ownership and Capital labels on the second, their cells on the third; no frame, ground or round corners -- the founders stand on the band, a line between one
    and the next.) */
 /* (A FOUNDER'S OWNERSHIP AND CAPITAL BESIDE THEIR LABELS ON A PHONE (owner, 2026-11-29 17:49 UTC+2, phone round 11: "Check how the % cells should look like.
-   Check if the fields could be horizontally aligned"; AI 9, "A field on one row, its cell at its step"): the name on the first row beside its x, then "Ownership %"
+   Check if the fields could be horizontally aligned"; Design 2, "A field on one row, its cell at its step"): the name on the first row beside its x, then "Ownership %"
    in the label column with its cell at the percent's step (XS), then "Capital (£)" with its cell at the money's step, both from the controls' x.) */
 
 /* (THE PAGE TITLE'S "i", ONE STYLE (owner, 2026-12-03 10:46 to 11:04 UTC+2, his phone: Identity System, FOUNDATION, Strategy System, Infrastructure &
    Capability: "the replaced arrows by i, do not follow the colour cards tint"; layout rules section 8, "Every tint has a reason": an "i" is drawn in its own
    ground's ink): the title's "i" takes the title's own ink, the header's, as a card's "i" takes its card's (capability-edges.css), never the links' blue that
-   stood on Identity and Strategy and not on FOUNDATION; 6px after the words, as a label's "i" (Interface 10, section 5), not the row's 8px and 6px more.) */
+   stood on Identity and Strategy and not on FOUNDATION; 6px after the words, as a label's "i" (Interface 9, section 5), not the row's 8px and 6px more.) */
 .interview-header h1 > .info-note{
 
     margin-left:calc(6px - var(--interview-title-gap, 0px));
@@ -870,7 +870,7 @@
     @media (max-width: 600px) and (orientation: portrait) {
 
     /* (EACH FIGURE BESIDE ITS LABEL (round 9, short fields label-left and cell-right; owner, 2026-12-09: "The capital cell could fit next to its label"): the
-       Ownership % on the second row, the Capital on the third, each cell at its step (AI 9 s4: a percent XS, a Capital S) from the cells' column. Layout check
+       Ownership % on the second row, the Capital on the third, each cell at its step (Design 2 s4: a percent XS, a Capital S) from the cells' column. Layout check
        "founder-figures-beside".) */
 
         .legal-entity-founders .legal-entity-founder-row > .legal-entity-founder-share:not(.interview-input) {

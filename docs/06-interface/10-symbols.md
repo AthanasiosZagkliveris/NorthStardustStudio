@@ -1,8 +1,8 @@
-# 11. The symbols of the Capabilities, the Systems and the Resources
+# 10. The symbols of the Capabilities, the Systems and the Resources
 
 Status: **current design**, written 2026-11-26. The 39 symbols of the app (6 Capabilities, 24 Systems, 9 Resource categories): how they are drawn, their sizes, lines, corners, tints, gaps and colours, the drawing each one uses at each size, and the files the app reads. Sections 1 to 10 hold for all 39; section 11 adds what is particular to the Resources. The names follow the owner's renaming of 2026-11-26 (Value Delivery, Information, Organisation, Communication, Performance; Product, Data, Analytics), and so do the eight file names (2026-11-27; the download set of 10.2 keeps the old names until it is written out again).
 
-Related: Interface 1 (shared components), layout-rules (`11-ai/09-layout-rules.md`, sections 8 and 9: the symbol under a tile's title), Records 1 (the log).
+Related: Design 4 (shared components), layout-rules (`08-design/02-layout-rules.md`, sections 8 and 9: the symbol under a tile's title), Records 1 (the log).
 
 > **Approved (owner, 2026-11-26 02:35 UTC+2):** "Great, all these icons are approved." The drawings below are the approved set; a change to one goes through the owner first.
 >
@@ -23,7 +23,7 @@ The app shows a symbol in four places:
 
 A symbol stands beside words that already name it, so it is decorative for a screen reader: hidden on a tile (`aria-hidden`, section 8.1), `alt=""` in a header (WCAG 2.2, 1.1.1).
 
-Under the pointer a tile's symbol grows 10% and stands on a tile of its own, 2px larger all round, in the card's ink, the symbol inverted on it; its tooltip stands 6px above that tile, on its left edge. The layout rules own the hover tile (`11-ai/09-layout-rules.md`, section 4, "Larger symbols where a tile has the room"), Interface 8 the tip.
+Under the pointer a tile's symbol grows 10% and stands on a tile of its own, 2px larger all round, in the card's ink, the symbol inverted on it; its tooltip stands 6px above that tile, on its left edge. The layout rules own the hover tile (`08-design/02-layout-rules.md`, section 4, "Larger symbols where a tile has the room"), Interface 7 the tip.
 
 ## 2. The grid
 

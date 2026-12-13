@@ -71,7 +71,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
 
                 <div className="legal-entity-number-row">
 
-                    {/* A name keeps one line (AI 9 s7, "Name / Number list"). */}
+                    {/* A name keeps one line (Design 2 s7, "Name / Number list"). */}
                     {/* The authority is the country's own, filled in for the user and shown as text: nothing to mistype. Only a country the app does not know leaves it to be written. */}
                     <FrozenUntil answered={placeChosen} hint={placeHint}>
                         {ownAuthority
@@ -505,7 +505,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                                     options={[...LEGAL_ENTITY_EXPENSE_FREQUENCIES]}
                                     /* From the label column's edge to the content's right edge, under the Date's cell, as a resource card's cost row's Frequency (owner,
                                        2026-12-09 11:05 UTC+2, "like they are in other floating cards"); on a phone, beside its label, it takes its column, as the Cost
-                                       does (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; AI 9 s4, "Column"). */
+                                       does (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; Design 2 s4, "Column"). */
                                     hug
                                     phoneFill
                                     disabled={disabled}

@@ -45,7 +45,7 @@ export default function Landing() {
     const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
 
     // The App's single User Name (one per App, not per
-    // Organization) -- freely editable at any time. (The first-run Preferences pop-up it once opened is gone: Interface 12, section 9; owner,
+    // Organization) -- freely editable at any time. (The first-run Preferences pop-up it once opened is gone: Interface 11, section 9; owner,
     // 2026-12-02 18:01 UTC+2: "remove the whole message". Dates stay day first until changed in a Calendar's funnel.)
     const [userName, setUserName] = useState(() => PreferencesService.getUserName());
 
@@ -94,7 +94,7 @@ export default function Landing() {
         OrganizationService.setSelected(selected);
         setSelectedId(selected);
 
-        // (THE EXAMPLES, always there and fresh at each start, in the web and store version: Interface 12, section 7.)
+        // (THE EXAMPLES, always there and fresh at each start, in the web and store version: Interface 11, section 7.)
         let live = true;
         if (EDITION === "foundation") {
             void keepExampleOrganizations().then(changed => {
@@ -159,7 +159,7 @@ export default function Landing() {
         return () => { live = false; };
     }, []);
 
-    // THE WELCOME, which holds the Terms of Use, agreed once on a device (Interface 12, section 3; TermsService): its one tick, then Continue.
+    // THE WELCOME, which holds the Terms of Use, agreed once on a device (Interface 11, section 3; TermsService): its one tick, then Continue.
     const [termsOpen, setTermsOpen] = useState(() => TermsService.mustAsk());
     const [termsTicked, setTermsTicked] = useState(false);
 
@@ -312,7 +312,7 @@ export default function Landing() {
 
     }
 
-    /** An example is kept inside the app: no Export, no x (Interface 12, section 7). */
+    /** An example is kept inside the app: no Export, no x (Interface 11, section 7). */
     const selectedIsExample = EDITION === "foundation" && isExampleOrganization(selectedId ?? undefined, organizations.find(organization => organization.id === selectedId)?.name);
 
     /** An Organisation's arrow: it is selected, and its Capabilities open. */
@@ -551,9 +551,9 @@ export default function Landing() {
 
       </section>
 
-      {/* THE WELCOME (Interface 12, sections 3 and 8; owner, 2026-12-03 04:49 UTC+2: "The first 2 cards could be combined to a single one"): what TILES is, then
+      {/* THE WELCOME (Interface 11, sections 3 and 8; owner, 2026-12-03 04:49 UTC+2: "The first 2 cards could be combined to a single one"): what TILES is, then
           the Terms of Use and the Privacy Policy as one tick in a band of its own, then Continue, which works once the box is ticked; ticking and Continue are the
-          agreement. The app's P6 message (Interface 7), closed only by Continue, in the first visit's card parts. */}
+          agreement. The app's P6 message (Interface 6), closed only by Continue, in the first visit's card parts. */}
       {termsOpen && (
 
         <div className="confirmation-overlay">

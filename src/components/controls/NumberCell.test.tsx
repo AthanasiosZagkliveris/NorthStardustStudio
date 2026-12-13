@@ -12,7 +12,7 @@ function Box({ start }: { start: string }) {
 afterEach(cleanup);
 
 describe("NumberCell", () => {
-    it("is not a login field: autocomplete off and every password manager's opt-out (AI 9 s6, \"Cells are not login fields\")", () => {
+    it("is not a login field: autocomplete off and every password manager's opt-out (Design 2 s6, \"Cells are not login fields\")", () => {
         render(<Box start="" />);
         const box = screen.getByLabelText("Price (GBP)");
         expect(box.getAttribute("autocomplete")).toBe("off");

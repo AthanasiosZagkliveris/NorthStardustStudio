@@ -1,11 +1,11 @@
 /*
-    THE SECTION BAND, ONE PART (owner, 2026-12-05: "Why do not we use a modular way?"; AI 9 s8, the tint hierarchy's Section band): every band that opens a
+    THE SECTION BAND, ONE PART (owner, 2026-12-05: "Why do not we use a modular way?"; Design 2 s8, the tint hierarchy's Section band): every band that opens a
     Section of a card or dialog carries `.section-band`, whichever editor builds it, and this sheet alone draws it. It comes in layer(parts), after `screen`
     (app.css), so no page's or screen's rule changes it: a fix here is a fix everywhere, and a place that needs it otherwise is a part of its own, not a rule
     over this one.
 
     The band: the card's ink, side to side as its place lays it; its words white, light capitals, on its middle, 12px from its left; 48px tall (50px was
-    the wider screens' and 44px the fold heads' before 2026-12-05); its words the item step (AI 9 s4, "Text sizes by screen group": 16 / 16 / 18 / 18). Its double line (two 1px lines, 4px) is its own top edge,
+    the wider screens' and 44px the fold heads' before 2026-12-05); its words the item step (Design 2 s4, "Text sizes by screen group": 16 / 16 / 18 / 18). Its double line (two 1px lines, 4px) is its own top edge,
     so no place draws one by hand; the first section, with nothing but its layer's title above it, has none (orderBands marks it `data-band-first`).
 */
 
@@ -31,7 +31,7 @@
     background-clip:padding-box;
     color:var(--text-on-fill);
 
-    /* (Its foot: the light line where its colour gives way to the band under it (AI 9 s8, "A light line between two bands"; owner, 2026-12-06, an Offering's
+    /* (Its foot: the light line where its colour gives way to the band under it (Design 2 s8, "A light line between two bands"; owner, 2026-12-06, an Offering's
        Terms & Service over its Purchase & Delivery title: "Divider between different coloured bands"), drawn inside it so nothing moves.) */
     box-shadow:inset 0 -1px 0 var(--band-divider, var(--line-rule));
 

@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 /**
- * THE FIELD BAND: one question, or one group of fields, a band from side to side of its card or dialog (AI 9 s8, the tint hierarchy's field band; s3, "Card
+ * THE FIELD BAND: one question, or one group of fields, a band from side to side of its card or dialog (Design 2 s8, the tint hierarchy's field band; s3, "Card
  * body", the rhythm table's band inset). The one part that draws a field row: its 12px in, its light line to the band above, its tint at the field step
  * (`--tint-step-field`), alternating band by band -- `orderBands` (cardEndGround.ts) sets the run on screen, `tint` is only where it starts. `note` is the
  * Notes band, the next step of the run. The layout check `field-band-owner` fails a band in a layer that this component did not draw (owner, 2026-12-05:

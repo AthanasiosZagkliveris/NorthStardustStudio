@@ -51,7 +51,7 @@
 
 /* (A VIEW'S CHOICE ON A DIALOG'S TITLE BAND TAKES THE SMALL STEP (owner, 2026-12-11: "Fix their sizes so the card titles to fit in a single row" and "Whenever I
    request a text size, the new one should be from the list!"): Channels / Journey Stages and Table / Tiles beside a dialog's title are captions, level 5 of
-   the type table (AI 9 s4, "Text sizes by screen group"), so the title keeps its one row and the choice never runs over the band's next heading. Walk row
+   the type table (Design 2 s4, "Text sizes by screen group"), so the title keeps its one row and the choice never runs over the band's next heading. Walk row
    "view-choice-title-one-row".) */
 .business-engagement-section-head > .capability-overview-views {
 
@@ -227,7 +227,7 @@
 
 }
 
-/* The orders are the dropdown's options: the body size, regular, no capitals, one 32px row each (the chosen one bold with the bold tracking, AI 9 s6). */
+/* The orders are the dropdown's options: the body size, regular, no capitals, one 32px row each (the chosen one bold with the bold tracking, Design 2 s6). */
 .strategy-sort-menu-wide .menu-option {
 
     --menu-option-height: var(--size-box-button);
@@ -373,7 +373,7 @@
 }
 
 /* ==========================================================
-   THE FUNNEL'S VERTICAL RHYTHM (docs/11-ai/09-layout-rules.md, "One rhythm in the funnel"): two tokens of the layout rulebook and nothing else.
+   THE FUNNEL'S VERTICAL RHYTHM (docs/08-design/02-layout-rules.md, "One rhythm in the funnel"): two tokens of the layout rulebook and nothing else.
    --space-field (12px): the menu's padding; between its blocks (Include, Belongs to, Status / Frequency, Costs, Sort); between a block's label and its
    first row, and above a label; between a block's sub-lists (Type, Category, Group); between the fields of the Status / Frequency / Costs blocks.
    --space-label (6px): between rows of ticks, from a select's or an input's label to its control, between the two cost-order buttons and the two
@@ -585,7 +585,7 @@
 
 
 /* ==========================================================
-   THE TABLE MODE (its colours tones of the ladders, Interface 13 s2.1): an opaque, calm reading surface (the tiles keep their see-through look). Four tokens per theme: ground, ink (soft, never pure white or
+   THE TABLE MODE (its colours tones of the ladders, Design 5 s2.1): an opaque, calm reading surface (the tiles keep their see-through look). Four tokens per theme: ground, ink (soft, never pure white or
    black, 7:1 or more against the ground), line (the row separators) and tint (zebra and hover). Links and bullets keep their own colours.
 ========================================================== */
 :root {
@@ -1530,7 +1530,7 @@
 
 }
 
-/* (THE JOURNEY TABLE'S LINES ON AN UPRIGHT PHONE, ONE KIND FROM SIDE TO SIDE (AI 9 s8, "Divider lines": a line runs from side to side of its card; owner, 2026-12-06,
+/* (THE JOURNEY TABLE'S LINES ON AN UPRIGHT PHONE, ONE KIND FROM SIDE TO SIDE (Design 2 s8, "Divider lines": a line runs from side to side of its card; owner, 2026-12-06,
    a Discover table on his phone: "Check the tables", "It seems it is used different thickness lines"): a subchannel's rows hold their 12px inside each cell, so
    the light line over its Offerings and Actions runs to the sides as the line between two subchannels does; the line over a subchannel's expenses is that 1px
    light line too (it stood 2px in the table's darker ink), and the lines between its expenses and between its actions take the same light line.) */

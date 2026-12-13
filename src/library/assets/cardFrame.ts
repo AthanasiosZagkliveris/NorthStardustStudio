@@ -1,7 +1,7 @@
 import type { AssetContract } from "../contract.ts";
 
 /**
- * The card frame (CardFrame.tsx, card-frame.css; AI 9 s3, "The card frame"; owner, 2026-12-07 09:45 UTC+2: "Should not all the cards, automatically (as part
+ * The card frame (CardFrame.tsx, card-frame.css; Design 2 s3, "The card frame"; owner, 2026-12-07 09:45 UTC+2: "Should not all the cards, automatically (as part
  * of the design/modular system) have specific (12px, etc) margins?"): the one box every card stands in. Data only; the layout walk's rows card-frame-owner,
  * card-frame-room, card-frame-x and card-frame-band measure every card of every layer against it.
  */

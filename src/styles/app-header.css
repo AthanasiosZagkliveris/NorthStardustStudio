@@ -50,7 +50,7 @@
 
     user-select: none;
 
-    /* (A link to the Organisations (owner, 2026-12-11; Interface 1, "The header's two links"): its words keep their own ink, no underline.) */
+    /* (A link to the Organisations (owner, 2026-12-11; Design 4, "The header's two links"): its words keep their own ink, no underline.) */
     color: inherit;
     text-decoration: none;
 
@@ -60,7 +60,7 @@
 
 }
 
-/* (THE ORGANISATION'S LOGO AND NAME, ONE LINK TO ITS FOUNDATION (owner, 2026-12-11; Interface 1, "The header's two links"): the pair as it stood, the mark
+/* (THE ORGANISATION'S LOGO AND NAME, ONE LINK TO ITS FOUNDATION (owner, 2026-12-11; Design 4, "The header's two links"): the pair as it stood, the mark
    and the name 12px apart; the name still gives way ("...") in a narrow header.) */
 .app-header-home {
 
@@ -319,7 +319,7 @@
    words go, so nothing is pushed past the window's edge and the
    name keeps its room. */
 
-/* THE HEADER IS NEVER AFFECTED BY THE PAGE'S LAYERS (docs/11-ai/09-layout-rules.md, "The header over the layers"): while a dialog, a floating card or Inventory is open
+/* THE HEADER IS NEVER AFFECTED BY THE PAGE'S LAYERS (docs/08-design/02-layout-rules.md, "The header over the layers"): while a dialog, a floating card or Inventory is open
    it stands above their scrims (which dim only the page), so the reading version, Notes, Search, Review and Reload stay in view and work, and their menus
    and panels open over the layers. */
 body:has(.section-tile-overlay) .app-header {
@@ -415,7 +415,7 @@ body:has(.section-tile-overlay) .notepad-panel {
 
         padding-right: 8px;
 
-        /* (The page title, wherever it stands: the h1 step of its screen group (AI 9 s4, "Text sizes by screen group", 2026-12-08).) */
+        /* (The page title, wherever it stands: the h1 step of its screen group (Design 2 s4, "Text sizes by screen group", 2026-12-08).) */
         font-size: var(--font-h1);
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -916,7 +916,7 @@ body:has(.app-brand-mark-end[data-square]) {
 
     }
 
-    /* (The page's name stands alone there, so it is the page title: Bold 700, as the System's name is (AI 9 s4, "Text sizes by screen group", "1. Page").
+    /* (The page's name stands alone there, so it is the page title: Bold 700, as the System's name is (Design 2 s4, "Text sizes by screen group", "1. Page").
        Layout check "text-level-weight-page".) */
         .interview-header h1 > .interview-header-page-title {
 

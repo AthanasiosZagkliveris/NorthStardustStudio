@@ -38,7 +38,7 @@ import FieldBand from "../interview/tiles/FieldBand.tsx";
 
 /*
     THE BETA QUESTIONNAIRE'S POP-UPS (Research 8, section 2; version 2). Each part is one long card under the app's header, which it never covers: the beginning
-    ("Before you start", Interface 12, section 3), each System as it is completed ("Identity is complete"), and the end ("About your time with TILES"), then
+    ("Before you start", Interface 11, section 3), each System as it is completed ("Identity is complete"), and the end ("About your time with TILES"), then
     "Foundation is complete!" between the last System and the end. Each question stands in its own band with the app's own controls and its "i" (no Notes: they are
     the founder's own tool), and Save stands at the end of the card, working once every required answer is given. Closed without Save (Escape, or a press on the shade),
     a part waits under "Questions waiting".

@@ -10,7 +10,7 @@ type Navigate = (to: string, options?: { state?: unknown }) => void;
 type From = { pathname: string; state?: unknown };
 
 /**
- * OPENS AN INTERNAL LINK WHERE IT POINTS (AI 9 s10, "Every internal link opens the exact card"; LinkTarget, types/linkTarget.ts): its Organisation first
+ * OPENS AN INTERNAL LINK WHERE IT POINTS (Design 2 s10, "Every internal link opens the exact card"; LinkTarget, types/linkTarget.ts): its Organisation first
  * where another is open, then the page, and on it the card or the field (the page lands there: Conversation.tsx hands the state to focusCard or focusField,
  * jumpTo.ts). The one way every link of the app opens a place.
  */

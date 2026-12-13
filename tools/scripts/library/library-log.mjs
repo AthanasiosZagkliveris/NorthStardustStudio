@@ -1,5 +1,5 @@
 /**
- * The library checker and the two logs (docs/08-library/01-library-system.md, sections 5 and 6).
+ * The library checker and the two logs (docs/08-design/06-library-system.md, sections 5 and 6).
  *
  *   node tools/scripts/library/library-check.mjs          npm run library:check
  *       checks the library (codes, uniqueness, variables, variants, requirements, placements),
@@ -7,8 +7,8 @@
  *       library). Fails when the library has problems or a change has no log entry.
  *
  *   node tools/scripts/library/library-log.mjs log [--note "why"]     npm run library:log
- *       writes the entries of every unlogged change to the library log (docs/08-library/06-library-log.md)
- *       and the app structure log (docs/08-library/07-app-structure-log.md), then stores the state as
+ *       writes the entries of every unlogged change to the library log (docs/08-design/11-library-log.md)
+ *       and the app structure log (docs/08-design/12-app-structure-log.md), then stores the state as
  *       the last logged one (src/library/logs/snapshot.json).
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -19,8 +19,8 @@ import { checkLibrary, driftOf } from "../../../src/library/model/check.ts";
 import { diffState, emptyState, stateOf } from "../../../src/library/logs/diff.ts";
 
 const snapshotFile = "src/library/logs/snapshot.json";
-const libraryLog = "docs/08-library/06-library-log.md";
-const appLog = "docs/08-library/07-app-structure-log.md";
+const libraryLog = "docs/08-design/11-library-log.md";
+const appLog = "docs/08-design/12-app-structure-log.md";
 const mode = process.argv[2] === "log" ? "log" : "check";
 const note = process.argv.includes("--note") ? process.argv[process.argv.indexOf("--note") + 1] : "";
 const today = new Date().toISOString().slice(0, 10);
@@ -57,11 +57,11 @@ function append(file, title, intro, header, prefix, rows) {
 
 if (mode === "log") {
     if (problems.length) { console.error(problems.length + " problems in the library; fix them before logging:\n" + problems.slice(0, 20).join("\n")); process.exit(1); }
-    append(libraryLog, "The library log",
+    append(libraryLog, "11. The library log",
         "Every change to an asset of the library: added, edited, placed (and where), moved (from where to where), removed. Written by `npm run library:log` from the difference between the library and its last logged state; do not edit by hand.",
         "| Id | Date | Asset | Change | What | Where | Note |\n|---|---|---|---|---|---|---|", "L",
         libraryEntries.map(e => [e.date, e.asset, e.change, e.what, e.where ?? "", note]));
-    append(appLog, "The app structure log",
+    append(appLog, "12. The app structure log",
         "Every change of the tables, that is, of the structure of the app: a placement placed, moved or removed (and where), a row of a table added, changed or removed. A placement of a component that is not in the library is marked. Written by `npm run library:log`; do not edit by hand.",
         "| Id | Date | Change | Where | Asset | Not in the library | What | Note |\n|---|---|---|---|---|---|---|---|", "A",
         appEntries.map(e => [e.date, e.change, e.where, e.asset ?? "", e.notInLibrary ? "yes" : "", e.what, note]));

@@ -172,7 +172,7 @@ export default function BulletRail({
 
             {head}
 
-            {/* (The first page has no previous arrow (Interface 8, "The navigation arrows"); its place is kept, so the bullets stand where they do on every page.) */}
+            {/* (The first page has no previous arrow (Interface 7, "The navigation arrows"); its place is kept, so the bullets stand where they do on every page.) */}
             {arms && <NavArrow className="page-arrow carousel-rail-arrow" direction="previous" label={"Previous " + arms.what} title={"Previous " + arms.what + " (←)"} disabled={arms.previousDisabled} onClick={arms.previous} {...(arms.previousDisabled ? { "aria-hidden": true, tabIndex: -1, style: { visibility: "hidden" } } : {})} />}
 
             <ol className="bullet-rail-list">

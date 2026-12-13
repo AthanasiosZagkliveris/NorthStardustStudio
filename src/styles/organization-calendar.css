@@ -1226,7 +1226,7 @@
 }
 
 /* AN OPEN ENTRY IS A CARD (owner, 2026-12-07 09:45 UTC+2: "Does the calendar, and its cards, follow the style rules? Should not all the cards ... have
-   specific (12px, etc) margins?"; AI 9 s4 round 13, the title band; s8, the tint hierarchy): the card's room on every side (--card-padding, 12px), its title
+   specific (12px, etc) margins?"; Design 2 s4 round 13, the title band; s8, the tint hierarchy): the card's room on every side (--card-padding, 12px), its title
    line on a band of its own colour at a title's 24%, from side to side and from the card's top edge, its x 12px from the top and right edges (CardTitleRow),
    the rule where the band meets the body, then its fields 12px apart. A closed entry stays a row of the day's list. */
 .org-calendar-task.org-calendar-task-open > .org-calendar-task-line{
@@ -1541,7 +1541,7 @@ body:has(.org-calendar-panel-open) .workspace-footer .back-link{
         align-items: center;
         align-content: start;
         column-gap: var(--gap-12);
-        /* (The month row 12px under the head's rule, the app's gap (AI 9 s4); it stood 20px; owner, 2026-12-06, "Gaps on the calendar".) */
+        /* (The month row 12px under the head's rule, the app's gap (Design 2 s4); it stood 20px; owner, 2026-12-06, "Gaps on the calendar".) */
         padding-top: var(--gap-12);
         /* (The days on the page's 16px gutter, the Back's and the funnel's edges; they stood 20px in.) */
         padding-inline: var(--gap-16);

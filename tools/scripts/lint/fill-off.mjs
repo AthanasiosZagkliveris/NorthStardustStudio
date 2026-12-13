@@ -1,5 +1,5 @@
 /**
- * THE FILL-OFF LINT (owner, 2026-12-12: "Why do I get a password for Bitwarden on these kind of cells?"; AI 9 s6, "Cells are not login fields"): every cell one
+ * THE FILL-OFF LINT (owner, 2026-12-12: "Why do I get a password for Bitwarden on these kind of cells?"; Design 2 s6, "Cells are not login fields"): every cell one
  * types an answer into carries FILL_OFF (src/components/controls/fillOff.ts), so no password manager offers to fill it. An <input> or <textarea> drawn in src
  * without `{...FILL_OFF}` fails here, but for the boxes one does not type into (a tick, a choice, a slider, a file). `QuietInput` adds FILL_OFF itself.
  *
@@ -59,7 +59,7 @@ if (!quiet.includes("{...FILL_OFF}")) {
 }
 
 if (findings.length > 0) {
-    console.error("Cells a password manager could take for a login field (AI 9 s6, \"Cells are not login fields\"):\n" + findings.join("\n"));
+    console.error("Cells a password manager could take for a login field (Design 2 s6, \"Cells are not login fields\"):\n" + findings.join("\n"));
     process.exit(1);
 }
 console.log("lint:fill: every typed cell carries FILL_OFF.");

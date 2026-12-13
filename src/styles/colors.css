@@ -31,7 +31,7 @@
 }
 
 /* THE SYMBOLS TAKE THEIR CARD'S HUE (owner, 2026-11-26 21:32 UTC+2: "Make a rule, and fix it on the root of all the icons, that they take the hue of their cards";
-   Interface 11, section 8.1). A symbol on a tile (TileParts, SymbolMark) is a mask of its file over its card's ink: the card's own colour where the card has one
+   Interface 10, section 8.1). A symbol on a tile (TileParts, SymbolMark) is a mask of its file over its card's ink: the card's own colour where the card has one
    (--tile-colour: a Capability's tile and its Systems' frame), else the card's mark ink, its hue (--strategy-theme-hue) in the reading mode's mark tone
    (--theme-mark-ink: a Resource in Infrastructure or in the Offering); a line may name its own (--symbol-line-ink: the Channel's teal, an empty category's faint
    ink -- contrast test, 2026-11-26 22:20 UTC+2: the text ink is neutral, so it could not carry the card's hue). The file's tints are opacities and its cut-outs holes, so a mask keeps both: the tints are the ink at 18% and 40%, and the
@@ -92,7 +92,7 @@
 }
 
 /* TITLES AND CAPTIONS THAT TIRE THE EYE LEAST (app-wide): the ink of a title (the page title, a column title, a section heading, a tile or box title,
-   a dialog title) and of a floating card's caption (--title-ink and --floating-caption-ink, in the tokens). docs/11-ai/09-layout-rules.md, "Titles and captions". */
+   a dialog title) and of a floating card's caption (--title-ink and --floating-caption-ink, in the tokens). docs/08-design/02-layout-rules.md, "Titles and captions". */
 .conversation-card h1,
 .app-header-organization-name.app-header-organization-name {
 
@@ -101,7 +101,7 @@
 }
 
 /* A COLOURED CARD'S WORDS IN ITS OWN HUE (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints"; "The titles in
-   the cards and tiles should have a card's colour tint"; a founder's card, a PSC register, a Trade mark: "Is it cards colour tint?"; Interface 13 s6): wherever a
+   the cards and tiles should have a card's colour tint"; a founder's card, a PSC register, a Trade mark: "Is it cards colour tint?"; Design 5 s6): wherever a
    part is drawn in a hue of its own (--strategy-theme-hue, given on the part itself), its field labels take that hue's text ink and its titles -- a dialog's, a
    column's, a card's, a section's, a tile's -- and its Back the hue's deeper ink, which holds 4.5:1 on a title band's 24% tint as on the card. A part with no hue
    keeps the neutral inks. Zero weight (:where), so a place that names its own ink (a completed card, a neutral band) keeps it. Walk row "card-hue". */
@@ -113,7 +113,7 @@
     --link-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink));
     /* (EVERY NEUTRAL INK IN THE PART, THE PART'S HUE (owner, 2026-12-10: "All the colours should be related to their root chapter card!"): the neutral text tokens
        are named again inside it, so every rule that draws with them -- a tile's lines, a value, a total, a heading -- draws in the hue: the strong and body inks
-       and the muted and subtle inks as the hue's deep ink (the hue's text ink is the labels' own look, Interface 13 s6; walk row "label-owner"). The faint (disabled) ink and the meaning colours (a missing field's red, a total's
+       and the muted and subtle inks as the hue's deep ink (the hue's text ink is the labels' own look, Design 5 s6; walk row "label-owner"). The faint (disabled) ink and the meaning colours (a missing field's red, a total's
        green) keep their own. The field boxes take the neutral inks back below.) */
     --title-ink: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));
     --text-strong: hsl(var(--strategy-theme-hue) var(--theme-text-ink-deep));

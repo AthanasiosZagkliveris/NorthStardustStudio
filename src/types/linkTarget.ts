@@ -1,5 +1,5 @@
 /**
- * WHERE AN INTERNAL LINK LANDS (AI 9 s10, "Every internal link opens the exact card"; owner, 2026-12-11: "I have already said to fix the internal links,
+ * WHERE AN INTERNAL LINK LANDS (Design 2 s10, "Every internal link opens the exact card"; owner, 2026-12-11: "I have already said to fix the internal links,
  * to open the cards, on the specific parts"): never a page alone where a card or a field holds what the link names. Opened by ONE part, openPlace
  * (components/interview/tiles/openPlace.ts), for the Calendar, Search, the Notes and the Workbook alike.
  *

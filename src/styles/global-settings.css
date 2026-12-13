@@ -355,7 +355,7 @@
 }
 
 /* ---- ROUND THREE ---- */
-/* (A figure's width and padding come from its width step: number-cell.css, Library 2 VAR019; owner, 2026-12-08.) */
+/* (A figure's width and padding come from its width step: number-cell.css, Design 7 VAR019; owner, 2026-12-08.) */
 
 /* (The drop-downs of the page are as wide as their words need: OptionPicker `hug`.) */
 
@@ -502,7 +502,7 @@
    Equipment, etc.), give them a different colour tint band like the cards"; "check if the app on mobile or tablet follows the style"): each section's name
    on the section band, as a dialog's; each group of assets (Workstation, Equipment, Intangible Assets) on the question band of a card, 12% of the band's ink.) */
 /* (The band itself -- its ink, its white light capitals at the item step, its 48px, its double line -- is the one section band part, `.section-band`
-   (section-band.css, AI 9 s8); here only its place: side to side of the sheet, its words 12px in.) */
+   (section-band.css, Design 2 s8); here only its place: side to side of the sheet, its words 12px in.) */
 .settings-page .review-group-title {
 
     box-sizing: border-box;
@@ -744,7 +744,7 @@
 
     }
 
-    /* (Its "i" 6px after the title's last word, as every "i" (AI 9 s6, "The mid-line rule", --info-gap): the row's 12px is the arrow's gap to the words.) */
+    /* (Its "i" 6px after the title's last word, as every "i" (Design 2 s6, "The mid-line rule", --info-gap): the row's 12px is the arrow's gap to the words.) */
 
         .settings-page > .review-title > .info-note {
 
@@ -834,7 +834,7 @@
 
     @media (max-width: 600px) and (orientation: portrait) {
 
-    /* THE BANDS AND LINES OF THE PAGE (AI 9 s8, "Every tint has a reason" and "Divider lines"; owner, 2026-12-06, "On Settings, the lines and coloured bands
+    /* THE BANDS AND LINES OF THE PAGE (Design 2 s8, "Every tint has a reason" and "Divider lines"; owner, 2026-12-06, "On Settings, the lines and coloured bands
        system, needs improvement, and a logic!"): a section opens with its solid band, its double line its own top edge (none on the first), flush under the
        section above; every row is a band from side to side with 12px over and under its content, every second one at the field step (`data-band`,
        GlobalSettings.tsx), one light line (--band-divider) between two rows; a group of assets is a box title at the title step, the run starting again under
@@ -1550,7 +1550,7 @@
 
     /* (A figure cell keeps its width step: the column (the shared grid's unit, 144 to 148px) less 12px on each side left 124px, so the Per order (£) cell,
        the Code step, stood 4px narrower than the page's other money cells (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should
-       have the same size"; Library 2 VAR019). It stands 12px in from its column's left, as every cell, with no padding after it. Walk row
+       have the same size"; Design 7 VAR019). It stands 12px in from its column's left, as every cell, with no padding after it. Walk row
        "settings-money-one-size".) */
         .settings-page .settings-fee-table td.settings-number-column {
 
@@ -1578,7 +1578,7 @@
 @layer app {
 
 /* A TABLE'S COLUMN HEADINGS ARE A ROW OF THEIR OWN (owner, 2026-12-09, Settings' Assets: "the labels are not recognised (Assets, Cost, Frequency, etc). Use the
-   document for the coloured bands"; AI 9 s8, the tint hierarchy, Card ground: "a table's column-head row (the ground's hover tint)"): the head row of every
+   document for the coloured bands"; Design 2 s8, the tint hierarchy, Card ground: "a table's column-head row (the ground's hover tint)"): the head row of every
    Settings table on the ground's hover tint, side to side, as Capability's tables have it. walk row "settings-table-head-band". */
 .settings-page .settings-table thead th {
 
@@ -1611,7 +1611,7 @@
 /* (EVERY VALUE ON AN UPRIGHT PHONE STARTS ON THE ONE CONTROL COLUMN (owner, 2026-12-13, Settings on his phone: "fix the columns layout and cells alignment";
    as 2026-12-02's "Why 2 columns?" for a stage's Duration): a figure's box -- a royalty, a pay or asset setting, a Channel Fee Table figure, an asset's
    useful life -- starts at the control column's left edge, 168px from the right, where the Plan Start, the dates and the lists start, so the page's values
-   read down one line; each box keeps its own width step (AI 9 s4, Library 2). Check `settings-values-one-column`.) */
+   read down one line; each box keeps its own width step (Design 2 s4, Design 7). Check `settings-values-one-column`.) */
 @layer screen {
 
     @media (max-width: 600px) and (orientation: portrait) {

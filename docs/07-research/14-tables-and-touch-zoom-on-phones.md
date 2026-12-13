@@ -2,7 +2,7 @@
 
 Status: **research**, written 2026-11-29. The ways a table can be shown on a phone, the ways people zoom a timeline with their fingers, what the sources recommend, and what was built in Tiles. Asked by the owner on 2026-11-29 (17:23 to 17:24 UTC+2): "Fix the table properly! Compare it with the desktop's. Also, do online research for how a table should look like, best practices"; "Check, different layout for tables, and different tables (nested, pivot, etc) do a wider research"; and (17:14) "we need to create a function, so the user could zoom in, by using his fingers. Do online research for the most common, popular and easy ways".
 
-Related: AI 9, section 4, "A phone's cards and dialogs after the desktop (round 10)" and the round 11 row; Records 1, the log of 2026-11-29.
+Related: Design 2, section 4, "A phone's cards and dialogs after the desktop (round 10)" and the round 11 row; Records 1, the log of 2026-11-29.
 
 ## Contents
 

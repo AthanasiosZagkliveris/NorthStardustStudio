@@ -3,7 +3,7 @@
 /* No resize handle, anywhere: every text box in the app grows with
    its text (InterviewInput, StrategyTextArea, NotesField and the
    rest), so dragging one is a second, worse way to size it. */
-/* (A free-text box starts at TWO LINES and grows with its words (AI 9 s4, "Text boxes"; Library 2 TXT.ARE.001.001; owner, 2026-12-11: "The default space of
+/* (A free-text box starts at TWO LINES and grows with its words (Design 2 s4, "Text boxes"; Design 7 TXT.ARE.001.001; owner, 2026-12-11: "The default space of
    the free text inputs?"): its rows give the floor, 2 by default (TextField, InterviewInput); a 180px floor here and 8 or 12 rows in two fields stood First
    and Lasting impression, Philosophy, Manifesto and the Strategic Compass tall and empty. Walk row "free-text-two-lines".) */
 textarea{

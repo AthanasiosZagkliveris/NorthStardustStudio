@@ -11,7 +11,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Activities (Business) | Business › 2 Infrastructure & Capability › Infrastructure and Offering's Capability › Activities | Section 3; Foundation 2 |
 | Activities (Organisation) | Identity System › Definition › Organisation (the activity and its code) | Questions 7; Research 3, 5.7 |
 | Ambassador | Brand › Brand System, the first frame: Aesthetics, Body Language, Communication & Voice, Imprint | Foundation 1, B.1 |
-| Assets library | Not in the app's build: a gallery of the components, reached only by `npm run dev` (`/library`, `/library/inventory`, `/library/looks`) | Library 1 and 2 |
+| Assets library | Not in the app's build: a gallery of the components, reached only by `npm run dev` (`/library`, `/library/inventory`, `/library/looks`) | Design 6 and 7 |
 
 ## B
 

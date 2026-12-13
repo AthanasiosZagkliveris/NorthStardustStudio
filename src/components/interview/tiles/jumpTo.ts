@@ -167,8 +167,8 @@ export function jumpTo(path: readonly string[]) {
 }
 
 /*
-    A LINK LANDS ON ITS CARD (owner, 2026-12-11: "I have already said to fix the internal links, to open the cards, on the specific parts"; AI 9 s10,
-    "Every internal link opens the exact card"): a card that floats (a Resource, an Activity, a Partner or Supplier, a Founder, an Expense: AI 9 s8, "One
+    A LINK LANDS ON ITS CARD (owner, 2026-12-11: "I have already said to fix the internal links, to open the cards, on the specific parts"; Design 2 s10,
+    "Every internal link opens the exact card"): a card that floats (a Resource, an Activity, a Partner or Supplier, a Founder, an Expense: Design 2 s8, "One
     way to present a card") is not on the page until it is opened, so a link to it, or to a field or an answer on it, asks the page's tiles for the card
     (OPEN_EVENT, the same way a press on its box opens it), then lands on the field. A card is named by its id as saved or with its kind's prefix, as the
     tile holds it ("founder-<id>").
@@ -321,7 +321,7 @@ export function focusField(key: string, anchors: readonly string[] = []) {
 
         const field = findField(key) ?? (pressed ? sectionInDialog(key) : null);
 
-        // (A field on a floating card: the card is asked for first, AI 9 s10; else the cards on the way are unfolded, once.)
+        // (A field on a floating card: the card is asked for first, Design 2 s10; else the cards on the way are unfolded, once.)
         if (!field && openHeldCard([...anchors, ...keyCards(key)]) === null && !jumped && anchors.length > 0 && Date.now() - started > STEP_MS * 5) {
             jumped = true;
             jumpTo(anchors);
@@ -424,7 +424,7 @@ export function focusText(text: string, ids: readonly string[] = []) {
 
     const attempt = () => {
 
-        // (An answer on a floating card: the card is asked for from its tile, then the answer is looked for in it; AI 9 s10.)
+        // (An answer on a floating card: the card is asked for from its tile, then the answer is looked for in it; Design 2 s10.)
         const held = openHeldCard(ids);
         const host = held ? floatingCard(held) : null;
         if (held && !host && Date.now() - started <= GIVE_UP_MS) {
@@ -446,7 +446,7 @@ export function focusText(text: string, ids: readonly string[] = []) {
             return;
         }
 
-        // (An answer in a tile's dialog, which is drawn only while open: the page's tiles are opened in turn until one shows it; AI 9 s10.)
+        // (An answer in a tile's dialog, which is drawn only while open: the page's tiles are opened in turn until one shows it; Design 2 s10.)
         if (!held && !innermost && Date.now() - started > STEP_MS * 5 && document.querySelector("button.section-tile[data-tile]")) {
             void findInTiles(text);
             return;

@@ -161,7 +161,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### keys.test.tsx (5)
 
-- **the shortcut keys (Interface 8, section 5)** (5)
+- **the shortcut keys (Interface 7, section 5)** (5)
   - says Ctrl on Windows and ⌘ on an Apple device
   - answers to Ctrl or ⌘ with the key, and to no other modifier
   - says a key in a tooltip as 'or press'
@@ -171,7 +171,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### NumberCell.test.tsx (7)
 
 - **NumberCell** (7)
-  - is not a login field: autocomplete off and every password manager's opt-out (AI 9 s6, "Cells are not login fields")
+  - is not a login field: autocomplete off and every password manager's opt-out (Design 2 s6, "Cells are not login fields")
   - groups a figure of four digits or more at rest, and leaves smaller figures and words alone
   - shows what was typed while it has the focus, and the grouped figure once typing ends
   - takes the commas out of a figure typed with them
@@ -1307,7 +1307,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - rounds more decimals than the field takes, typed or pasted; a whole number takes no point
   - rounds what was typed to the field's decimals, never more than 2 (owner, 2026-12-08: 39.258 turns into 39.26)
   - shows a decimal with exactly 2 digits and a whole number as it is (owner, 2026-12-08)
-  - picks the width step from what the field allows (Library 2, VAR019; owner, 2026-12-08)
+  - picks the width step from what the field allows (Design 7, VAR019; owner, 2026-12-08)
   - refuses pasted text the same way, whole
   - lets a value saved before the limits be deleted a character at a time
   - refuses anything else in place of a value saved before the limits
@@ -1662,7 +1662,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - slides a title cut by an ellipsis to its end while the pointer is over its tile, and back when it leaves
   - does not move a title that fits; one that is cut slides whatever the motion setting (it moves only under the pointer, and is the one way to read it)
   - keeps the title's box: the slide is a scroll, so its size and place are the same
-- **The first tile's hint (Interface 12, section 6)** (1)
+- **The first tile's hint (Interface 11, section 6)** (1)
   - stands above the first tile's questions once on the device, and goes with the first answer
 
 #### tileLayers.test.tsx (30)
@@ -1678,7 +1678,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lines up the first tile rows of the two cards with a heading-height row in Capability
   - gives each title its guidance in its own 'i' (owner, 2026-12-03: arrows that give information become an 'i'), closed to begin with, one open at a time
   - closes the guidance with Escape (the key goes no further) and with a press outside it
-  - sets the tile titles at the item step, with the bold tracking (AI 9 s4, "Text sizes by screen group"; s6, "Tracking follows weight")
+  - sets the tile titles at the item step, with the bold tracking (Design 2 s4, "Text sizes by screen group"; s6, "Tracking follows weight")
   - sizes every text by its purpose in each screen group (owner 2026-12-08): page, chapter, dialog, item, body, small
 - **the dialog's square and backdrop** (2)
   - measures a page-wide frame from the underline of the page heading to 12px above the window's foot, over the footer's band (owner, 2026-11-12), the page card area's width, at most 92% of the window's
@@ -1854,7 +1854,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### strayKeyFocus.test.ts (2)
 
-- **no focus ring from a lone Shift or Print Screen (AI 9 s6)** (2)
+- **no focus ring from a lone Shift or Print Screen (Design 2 s6)** (2)
   - gives a pressed control its focus back without the ring after Shift or Print Screen
   - leaves the ring to the keyboard, and a text box alone
 
@@ -3629,7 +3629,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### WelcomeService.test.ts (3)
 
-- **WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 12)** (3)
+- **WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 11)** (3)
   - shows each in the web and store version until seen, then never again
   - shows a tour again once forgotten (the Handbook's Show the tour again)
   - never shows in the owner's full app
@@ -3752,7 +3752,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - has no label above the box: the words inside it say what is asked and why, and name it for a screen reader
 - **Landing storage warning** (1)
   - asks for an Export when the browser will not keep the data, and says nothing when it will
-- **Landing welcome (Interface 12, section 3)** (2)
+- **Landing welcome (Interface 11, section 3)** (2)
   - holds the Terms in one tick, and Continue works once it is ticked
   - opens no pop-up when the name is first typed
 
@@ -3826,7 +3826,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - read the code (the check is not run on nothing)
   - find a name the code lacks
   - take a family of properties (--theme-) as found when one starts with it
-  - docs/11-ai/09-layout-rules.md names only custom properties, classes and files the code has
+  - docs/08-design/02-layout-rules.md names only custom properties, classes and files the code has
   - docs/03-specifications/03-business-system/04-infrastructure-and-capability.md names only custom properties, classes and files the code has
   - docs/04-foundation/01-current-design.md names only custom properties, classes and files the code has
   - docs/04-foundation/02-card-structure.md names only custom properties, classes and files the code has
@@ -3844,18 +3844,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### interfaceDocs.test.ts (4)
 
 - **the generated Interface documents match the code** (4)
-  - Interface 2, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)
-  - Interface 4, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)
-  - Interface 6, the text links (node tools/scripts/catalogue/text-links-doc.mjs)
-  - Interface 9, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)
+  - Interface 1, the text holders (node tools/scripts/catalogue/text-holders-doc.mjs)
+  - Interface 3, the Frequency options (npx vite-node tools/scripts/catalogue/frequency-options.mjs)
+  - Interface 5, the text links (node tools/scripts/catalogue/text-links-doc.mjs)
+  - Interface 8, the help texts (node tools/scripts/catalogue/help-texts-doc.mjs)
 
 #### interfaceInStep.test.ts (4)
 
 - **the Interface docs are in step with the code** (4)
   - every name they quote is in the code
-  - Interface 8 s1: every name pattern becomes a "Click to ..." sentence
-  - Interface 8 s4: each tooltip is said as the doc says, and its words are in the code
-  - Interface 8 s5: the Ctrl keys of the table are the keys the code answers to
+  - Interface 7 s1: every name pattern becomes a "Click to ..." sentence
+  - Interface 7 s4: each tooltip is said as the doc says, and its words are in the code
+  - Interface 7 s5: the Ctrl keys of the table are the keys the code answers to
 
 ### src/library/ (3 files, 20 tests)
 

@@ -120,7 +120,7 @@ export const FAULTS = [
     { rules: ["phone-back-24"], size: "phone", pages: IDENTITY, css: ".back-arrow { width: 32px !important; height: 32px !important; }" },
     { rules: ["phone-layer-title-h2"], size: "phone", pages: IDENTITY, css: "[data-top-title], [data-top-title] * { font-size: 30px !important; }" },
     { rules: ["phone-rail-even"], size: "phone", pages: IDENTITY, js: "document.querySelectorAll('.carousel-rail').forEach(rail => { const dot = rail.querySelector('.bullet-rail-item'); if (dot) dot.style.transform = 'translateX(-10px)'; });" },
-    // (THE PHONE RAIL, ONE PART (AI 9 s4, "The phone rail"): each of its rows broken the way a slip would -- an arrow dropped, a bullet off the line, an arrow
+    // (THE PHONE RAIL, ONE PART (Design 2 s4, "The phone rail"): each of its rows broken the way a slip would -- an arrow dropped, a bullet off the line, an arrow
     // moved in, the bullets bunched to one arrow, a bullet against an arrow, a layer running under its rail held sideways.)
     { rules: ["phone-rail-parts"], size: "phone", pages: INFRASTRUCTURE, css: ".bullet-rails .page-arrow[data-direction=\"previous\"] { display: none !important; }" },
     { rules: ["phone-rail-line"], size: "phone", pages: INFRASTRUCTURE, css: ".bullet-rails .bullet-rail-dot { translate: 0 -5px !important; }" },

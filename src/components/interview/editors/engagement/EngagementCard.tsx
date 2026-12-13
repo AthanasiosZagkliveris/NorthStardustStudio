@@ -85,7 +85,7 @@ export function EngagementSection({ title, info, fold, extra, children }: {
 /**
  * The boxes of a section, the shared double rule between one box and the next. `lead`: the boxes stand at once under the card's title band, so the first box's
  * title band (the title's own 24%) is parted from it by the same line (owner, 2026-12-09, item 10: "Apply the coloured-bands design system to every card", the
- * Revenue Streams title band running into the Price band; AI 9 s8, "A card's parts": a divider line between two bands, two bands of one tint never touching).
+ * Revenue Streams title band running into the Price band; Design 2 s8, "A card's parts": a divider line between two bands, two bands of one tint never touching).
  */
 export function EngagementBoxes({ children, lead = false }: { children: ReactNode[]; lead?: boolean }) {
     const boxes = children.filter(Boolean);

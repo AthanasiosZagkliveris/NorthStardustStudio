@@ -496,7 +496,7 @@ body:not(:has(.section-tile-overlay, .floating-overlay)) .bullet-rail-armed .car
 
 /* THE START OVER THE END (owner, 2026-12-09: "Fix the Date fields, the layout seems broken ... Make sure they get part of the design system"; the same pair as an
    Objective's, owner 2026-11-12: "their drop down cells align properly"): the labels in one column, the two cells starting at one x, each cell the date step
-   (--control-date, AI 9 s4 "Sizes: the closed set", Date 160), never narrower -- the picker's 160px held its label too, so the cell kept what the label left
+   (--control-date, Design 2 s4 "Sizes: the closed set", Date 160), never narrower -- the picker's 160px held its label too, so the cell kept what the label left
    and cut the date ("Apr 2..."). */
 .strategy-period-column .strategy-period-box {
 
@@ -628,7 +628,7 @@ body:not(:has(.section-tile-overlay, .floating-overlay)) .bullet-rail-armed .car
 /* Its name alone, in capitals, in a dialog tile's title size (layout rules section 4, "Sizes by screen": a dialog tile's title 16px at 1024 to 18px at 1536 and
    wider -- the body step, as the Themes' tiles beside it; owner, 2026-12-08: "Did you check their text size?"). It was a first heading's size (31px at 1024 x
    768), twice the Themes', so the word was cut to "ROA..." in its 143px tile; a phone had it in the tiles' size since round 6. Since 2026-12-08 a tile's title is
-   the item step on every screen (AI 9 s4, "Text sizes by screen group"), the Themes' too. */
+   the item step on every screen (Design 2 s4, "Text sizes by screen group"), the Themes' too. */
 .strategy-period-roadmap .section-tile-title {
 
     font-size: var(--font-item);

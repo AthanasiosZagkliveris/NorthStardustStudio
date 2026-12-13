@@ -1,5 +1,5 @@
 /**
- * THE KEYBOARD STAYS IN AN OPEN CONFIRMATION (Interface 7, P6; WCAG 2.2 AA, 2.4.3 Focus Order and 2.1.2 No Keyboard Trap): while a confirmation is
+ * THE KEYBOARD STAYS IN AN OPEN CONFIRMATION (Interface 6, P6; WCAG 2.2 AA, 2.4.3 Focus Order and 2.1.2 No Keyboard Trap): while a confirmation is
  * open (`.confirmation-dialog`, every one in the app), Tab and Shift+Tab go round its own buttons and fields and never reach the page behind it.
  * Opened, it takes the focus if nothing inside it has it (its button with autoFocus keeps it); closed, the focus goes back to what had it before,
  * where that is still on the page. One rule for every confirmation, set once here, so no confirmation needs its own (rules at source).
