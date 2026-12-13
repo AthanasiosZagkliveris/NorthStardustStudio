@@ -204,4 +204,15 @@ describe("each figure says what it counts", () => {
         expect(documents).not.toContain("Instagram (Social Media)");
     });
 
+
+    test("the Business Plan's Financial Documents part opens with the key figures, the same as the Funding Request's (Lumen)", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
+        expect(part).toMatch(/^\| Figure \| Amount \|/m);
+        expect(part).toMatch(/^\| Funding need \| £60,183 \|/m);
+        expect(part).toMatch(/^\| Funding gap \| £14,183 \|/m);
+        expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(documents).toContain("- Funding need: £60,183");
+    });
+
 });

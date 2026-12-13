@@ -1003,6 +1003,26 @@ export function financialPlan(sessions: FoundationSessions): ExportContent {
     ]);
 }
 
+/**
+ * THE PLAN'S FINANCIAL SUMMARY (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require, each figure the same in every document):
+ * one table of the figures a reader looks for first, each as the Funding Request and the Financial Plan state it, then where each is set out in full.
+ */
+function financialSummaryBlocks(f: Foundation): ExportBlock[] {
+    const { format, position, outlook } = f;
+    return [
+        ...table(["Figure", "Amount"], [
+            ["Funding need", position.need > 0.005 ? format(position.need) : ""],
+            ["Available or confirmed", position.need > 0.005 ? format(position.availableNow + position.confirmedFuture) : ""],
+            ["Funding gap", position.gap > 0.005 ? format(position.gap) : ""],
+            ["Amount sought", position.pending > 0.005 ? format(position.pending) : ""],
+            ["Expected revenue a month, at the normal level", outlook.expectedRevenue > 0 ? format(outlook.expectedRevenue) : ""],
+            ["Fixed costs a month", outlook.inputs.fixed > 0 ? format(outlook.inputs.fixed) : ""],
+            ["Break even", outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, outlook.breakEvenMonth) : ""]
+        ].filter(row => row[1])),
+        ...paragraph("The Funding Request, the Financial Plan and the Financial Forecast are the Financial Documents of the Workbook, each written from the same answers as this plan.")
+    ];
+}
+
 export function businessPlan(sessions: FoundationSessions, options: { gaps?: boolean } = {}): ExportContent {
 
     const f = readFoundation(sessions, { wholeOnly: true });
@@ -1018,7 +1038,7 @@ export function businessPlan(sessions: FoundationSessions, options: { gaps?: boo
         ["Strategy and Milestones", strategyBlocks(f)],
         ["Risks", riskBlocks(f)],
         // (THE FINANCIALS ARE THE FINANCIAL DOCUMENTS (Questions 20, section 14; owner, 2026-11-20 20:46 UTC+2): the plan names where they are, one owner per fact.)
-        ["Financial Documents", paragraph("The Funding Request, the Financial Plan and the Financial Forecast are the Financial Documents of the Workbook, each written from the same answers as this plan.")],
+        ["Financial Documents", financialSummaryBlocks(f)],
         ["Appendix", appendixBlocks(f)]
     ];
 
