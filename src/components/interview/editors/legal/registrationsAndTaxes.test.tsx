@@ -15,7 +15,7 @@ function Harness() {
 afterEach(cleanup);
 
 /** What a cell shows: a text box's value, or plain text. */
-const shown = (cell: HTMLElement) => cell instanceof HTMLTextAreaElement ? cell.value : cell.textContent;
+const shown = (cell: HTMLElement) => cell instanceof HTMLTextAreaElement || cell instanceof HTMLInputElement ? cell.value : cell.textContent;
 
 describe("LegalEntityEditor registrations", () => {
 
