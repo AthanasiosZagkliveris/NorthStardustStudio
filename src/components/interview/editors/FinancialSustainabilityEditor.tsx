@@ -691,16 +691,30 @@ export default function FinancialSustainabilityEditor({
                     return [];
                 }
                 const below = own.contribution !== null && own.contribution < 0;
+                // (PRICING LINES (owner, 2026-12-13 22:16 UTC+2, "Start working on the costs and pricing"; documents plan part 3, P1): where the price stands against
+                // the full cost, and what one delivery hour of this Offering earns against what an hour of the shared running costs takes.)
+                const short = own.price < own.full - 0.005 ? own.full - own.price : 0;
+                const hourly = own.contribution !== null && own.hours !== null && own.hours > 0 ? own.contribution / own.hours : null;
+                const marketDetail = competitorsRange ? "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") : "";
                 return [{
                     key: "economics", title: "This Offering's Economics",
                     info: ["One sale of this Offering, as Cost of each Offering on Costs, Funding & Position counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
                     body: (
                         <FigureTiles tiles={[
-                            { label: "Price", value: priceShown(own.price, own.delivery, format), ...(competitorsRange ? { detail: "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") } : {}) },
+                            {
+                                label: "Price", value: priceShown(own.price, own.delivery, format),
+                                ...(short > 0 ? { tone: "risk" as const } : {}),
+                                ...(short > 0 || marketDetail ? { detail: [short > 0 ? format(short) + " below the full cost" : "", marketDetail].filter(Boolean).join(" · ") } : {})
+                            },
                             { label: "Direct cost", value: format(own.direct) },
                             { label: "Contribution", value: own.contribution === null ? "—" : format(own.contribution), ...(below ? { tone: "risk" as const, detail: "Each sale costs more than its price." } : {}) },
                             { label: "Full cost", value: format(own.full), detail: "Running costs " + format(own.runningOfOne) },
                             { label: "Margin", value: own.margin === null ? "—" : Math.round(own.margin * 100) + "%", ...(own.margin !== null && own.margin < 0 ? { tone: "risk" as const } : {}) },
+                            ...(hourly !== null && economics.rate !== null ? [{
+                                label: "Earned a delivery hour", value: format(hourly),
+                                detail: "An hour of running costs " + format(economics.rate),
+                                ...(hourly < economics.rate ? { tone: "risk" as const } : {})
+                            }] : []),
                             { label: recurring ? "Active " + capitalized(plural(unit, 2)) : "Sales a month", value: formatUnits(Math.round(own.sales * 10) / 10) }
                         ]} />
                     )
