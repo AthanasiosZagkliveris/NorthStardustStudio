@@ -27,6 +27,8 @@ import {
 import { railId } from "../rails/railItems.ts";
 import { inwardOrigin } from "../tiles/CardTile.tsx";
 import ThumbBlock from "../tiles/ThumbBlock.tsx";
+import { deviceText } from "../../../data/deviceWords.ts";
+import { useTouch } from "../../controls/touch.ts";
 
 interface BrandInventoryEditorProps {
 
@@ -882,6 +884,8 @@ function DropZone({
 
 }) {
 
+    const touch = useTouch();
+
     const inputRef = useRef<HTMLInputElement | null>(null);
 
     const [dragging, setDragging] = useState(false);
@@ -942,7 +946,7 @@ function DropZone({
                         {asset
                             ? <AssetPreviewImage dataUrl={asset.dataUrl} />
                             : <span className="brand-asset-empty" aria-hidden="true">
-                                {dragging ? "Drop to upload" : "Drag or click"}
+                                {dragging ? "Drop to upload" : deviceText({ pointer: "Drag or click", touch: "Tap to choose" }, touch)}
                               </span>}
 
                     </button>

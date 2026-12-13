@@ -31,6 +31,8 @@ import { PreferencesService } from "../../services/PreferencesService";
 
 import TextLink from "../interview/fields/TextLink.tsx";
 import { useNotepad } from "./useNotepad";
+import { deviceText } from "../../data/deviceWords.ts";
+import { useTouch } from "../controls/touch.ts";
 export { useNotepad } from "./useNotepad";
 export { WorkbookButton, openWorkbook, type WorkbookState } from "./WorkbookButton";
 
@@ -115,6 +117,8 @@ function hashQuery(box: HTMLTextAreaElement): { query: string; start: number } |
  */
 export function NoteCard({ note, focused, onClose }: { note: Note; focused: boolean; onClose?: () => void }) {
 
+
+    const touch = useTouch();
     const navigate = useNavigate();
     const [suggestions, setSuggestions] = useState<Awaited<ReturnType<Places["findPlaces"]>> | null>(null);
     const [active, setActive] = useState(0);
@@ -322,7 +326,7 @@ export function NoteCard({ note, focused, onClose }: { note: Note; focused: bool
                         aria-pressed={picking}
                         onClick={() => NotepadService.pick(picking ? null : note.id)}
                     >
-                        {picking ? "Picking: click a field or card" : "Link a field"}
+                        {picking ? deviceText("Picking: click a field or card", touch) : "Link a field"}
                     </TextLink>
                 )}
             </div>

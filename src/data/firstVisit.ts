@@ -1,3 +1,5 @@
+import { tapped } from "./deviceWords.ts";
+
 /*
     THE WORDS OF THE FIRST VISIT (Interface 11, sections 3 to 5; their wording of 2026-12-03, owner 10:08 UTC+2: "every organisation has its own calendar. Check the
     wording, keep it simple, easily readable, and understandable"). The welcome, the invitation and each stop of the two tours: what it says (the information,
@@ -16,18 +18,6 @@ export interface StopWords {
     asks: CardAsks;
     /** On a phone, where it differs beyond Click to Tap. */
     phone?: { says?: CardSays; asks?: CardAsks };
-}
-
-/** Click reads Tap on a phone (Interface 11, section 5, last paragraph). */
-export function tapped<T extends CardSays | CardAsks>(words: T): T {
-    const swap = (text: string) => text.replace(/Click/g, "Tap").replace(/click/g, "tap");
-    if (words === undefined) {
-        return words;
-    }
-    if (typeof words === "string") {
-        return swap(words) as T;
-    }
-    return (words as readonly (string | readonly string[])[]).map(part => typeof part === "string" ? swap(part) : part.map(swap)) as unknown as T;
 }
 
 /** A stop's words on this device. */
