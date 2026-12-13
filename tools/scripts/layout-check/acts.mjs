@@ -1778,3 +1778,26 @@ export async function phoneNotesHead(page, ctx) {
     await page.keyboard.press("Escape").catch(() => {});
     return found.map(item => ({ page: "System Selection › Notes", ...item }));
 }
+
+/**
+ * On an upright phone every value of Settings starts on the one control column: a figure's box, a list, a written value (owner, 2026-12-13: "fix the
+ * columns layout and cells alignment"; 2026-12-02: "Why 2 columns?"). A name cell or a note that runs the block's width is not a value of a row.
+ */
+export async function settingsValuesOneColumn(page, ctx) {
+    await page.goto(ctx.base + "/settings");
+    await page.waitForTimeout(900);
+    const found = await page.evaluate(() => {
+        const RULE = "every value of Settings starts on the one control column";
+        const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
+        const page = document.querySelector(".settings-page");
+        if (!page) return [{ rule: RULE, detail: "no Settings page" }];
+        const width = page.getBoundingClientRect().width;
+        const values = [...page.querySelectorAll("input.number-cell, .option-picker-trigger, .option-picker > button")].filter(shown)
+            .filter(node => node.getBoundingClientRect().width < width * 0.7);
+        const lefts = values.map(node => Math.round(node.getBoundingClientRect().left));
+        const column = lefts.sort((one, other) => lefts.filter(x => x === other).length - lefts.filter(x => x === one).length)[0];
+        return values.filter(node => Math.abs(node.getBoundingClientRect().left - column) > 1)
+            .map(node => ({ rule: RULE, detail: (node.getAttribute("aria-label") ?? node.textContent ?? "a value").trim().slice(0, 30) + " starts at " + Math.round(node.getBoundingClientRect().left) + "px, the column at " + column + "px" }));
+    });
+    return found.map(item => ({ page: "Settings", ...item }));
+}
