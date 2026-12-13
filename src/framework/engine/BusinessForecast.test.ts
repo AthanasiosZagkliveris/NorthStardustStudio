@@ -425,7 +425,10 @@ describe("Quillfield: the documents tie together", () => {
         const { blocks } = businessModelCanvasData(all);
         const everything = Object.values(blocks).flat();
         everything.forEach(entry => expect(entry, entry).not.toContain(") ("));
-        expect(blocks.partners).toContain("Freelance developer (for Automation Build)");
+        // A few short items a block: the partners by kind, the channels by kind, the costs by main group (Questions 20, section 9).
+        expect(blocks.partners.map(entry => entry.split(":")[0])).toEqual(["Professionals", "Providers"]);
+        expect(blocks.partners.join(" ")).toContain("Freelance developer (Automation Build)");
+        expect(blocks.channels).toContain("Social Media: LinkedIn, X (Twitter)");
         expect(blocks.activities).toEqual(["Deliver AI Workflow Audit", "Deliver Automation Build", "Deliver Automation Care Retainer",
             "Marketing and sales through social media, website, email, referral & affiliates, in person, online / live, file delivery, community and samples & trials"]);
         // The relationships are their own block, not repeated as activities.
@@ -445,9 +448,10 @@ describe("Quillfield: the documents tie together", () => {
         expect(resources).not.toMatch(/Electricity|AI model and API usage|Coworking Space/);
         expect(blocks.costs).toContain("Founder pay (owner's drawings): Jordan Ellis ($4,500 a month)");
         // $45 of running costs on each month’s retainer (the card or ACH fee is a calculated percent of revenue now, not a cost per unit).
-        expect(blocks.costs).toContain("Variable costs: $45 per client a month (Automation Care Retainer)");
+        expect(blocks.costs.filter(entry => entry.startsWith("Costs of each sale: "))).toHaveLength(1);
+        expect(blocks.costs.join(" ")).toContain("$45 per client a month (Automation Care Retainer)");
         // The audit’s $40 of AI usage (the payment fees and the referral fees are calculated percents of the audit’s revenue).
-        expect(blocks.costs).toContain("Variable costs: $40 per project (AI Workflow Audit)");
+        expect(blocks.costs.join(" ")).toContain("$40 per project (AI Workflow Audit)");
         expect(blocks.costs.join(" ")).not.toMatch(/[.][0-9][0-9]/);
         expect(blocks.revenue).toContain("AI Workflow Audit (NYC Service Firms): $2,500 per project, one-time");
         expect(blocks.revenue).toContain("Automation Care Retainer (NYC Service Firms): $1,200 per client a month, recurring");

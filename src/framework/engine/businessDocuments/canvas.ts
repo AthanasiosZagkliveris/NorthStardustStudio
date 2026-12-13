@@ -33,6 +33,11 @@ type CanvasBlockId = typeof CANVAS_BLOCKS[number]["id"];
  * developer (overflow)" and "for Automation Build" make "Freelance
  * developer (overflow, for Automation Build)".
  */
+/** "Kind: names", or the names alone with no kind. */
+function withColon(kind: string, names: string): string {
+    return kind.trim() ? kind.trim() + ": " + names : names;
+}
+
 function withBrackets(name: string, note: string): string {
     const base = name.trim();
     if (!note) {
@@ -58,12 +63,19 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     const offeringsFor = (ids: string[]) => offeringNames(f.foundationValue, ids) || "an Offering";
 
     const engaged = [...capability.professionals, ...capability.providers].filter(isEngaged);
+    // A CANVAS BLOCK HOLDS A FEW SHORT ITEMS (Questions 20, section 9; Strategyzer: a crystal-clear canvas; owner, 2026-12-13: documents cover what real
+    // ones require): the partners by kind, each kind one line, an Offering's own partner with its Offering in brackets.
+    const kindLine = (kind: string, names: string[]) => names.length > 0 ? kind + ": " + names.join(", ") : "";
     const partners = [
-        ...capability.professionals.filter(isEngaged).map(partner => withBrackets(partner.name, "professional")),
-        ...capability.providers.filter(isEngaged).map(partner => withBrackets(partner.name, "provider")),
-        ...capability.offering.professionals.map(partner => withBrackets(partner.name, "for " + offeringsFor(partner.offeringIds))),
-        ...capability.offering.providers.map(partner => withBrackets(partner.name, "for " + offeringsFor(partner.offeringIds)))
-    ].filter(entry => entry && !entry.startsWith("("));
+        kindLine("Professionals", [
+            ...capability.professionals.filter(isEngaged).map(partner => partner.name.trim()),
+            ...capability.offering.professionals.map(partner => withBrackets(partner.name, offeringsFor(partner.offeringIds)))
+        ].filter(Boolean)),
+        kindLine("Providers", [
+            ...capability.providers.filter(isEngaged).map(partner => partner.name.trim()),
+            ...capability.offering.providers.map(partner => withBrackets(partner.name, offeringsFor(partner.offeringIds)))
+        ].filter(entry => entry && !entry.startsWith("(")))
+    ].filter(Boolean);
     const partnerIds = new Set([...engaged, ...capability.offering.professionals, ...capability.offering.providers].map(partner => partner.id));
     const partnerNames = [...engaged, ...capability.offering.professionals, ...capability.offering.providers]
         .map(partner => partner.name.trim().toLowerCase()).filter(Boolean);
@@ -160,8 +172,10 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
         })).filter(Boolean);
     });
 
-    const channelLines = [...new Set(f.engagement.segments.flatMap(entry =>
-        entry.channels.filter(channel => channel.name.trim()).map(channel => withBrackets(channel.name, channel.category))))];
+    // The channels by kind, each kind one line: "Social Media: Instagram, Pinterest".
+    const allChannels = f.engagement.segments.flatMap(entry => entry.channels.filter(channel => channel.name.trim()));
+    const channelLines = [...new Set(allChannels.map(channel => channel.category))].map(category =>
+        withColon(category, [...new Set(allChannels.filter(channel => channel.category === category).map(channel => channel.name.trim()))].join(", ")));
 
     const segments = f.segments.map(segment =>
         segment.name.trim() + (segment.profiles.some(profile => profile.name.trim())
@@ -174,20 +188,29 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     const oneTime = counted
         .filter(line => line.frequency === "one-time" && !paidBeforePlan(line, f.financial.planStart))
         .reduce((sum, line) => sum + scheduledAmount(line), 0);
+    const monthlyOf = (line: typeof counted[number]) => line.frequency === "one-time" ? 0 : monthlyEquivalent(line.amount ?? 0, line.frequency);
+    // The costs by main group: the founders' pay as one line, then the largest other running costs, then each sale's own costs in one line.
+    const isFounderPay = (line: typeof counted[number]) => /^(salary|owner-pay)-/.test(line.id);
+    const founderPay = counted.filter(line => isScheduled(line) && isFounderPay(line)).reduce((sum, line) => sum + monthlyOf(line), 0);
+    const founderLines = counted.filter(line => isScheduled(line) && isFounderPay(line) && monthlyOf(line) > 0);
+    // One founder: the line as the costs name it ("Salary: Maya Chen", "Founder pay (owner's drawings): Jordan Ellis"); several: one line for all.
+    const founderPayName = founderLines.length === 1 ? costName(f, founderLines[0])
+        : founderLines.some(line => costName(f, line).includes("owner's drawings")) ? "Founders' pay (owner's drawings)" : "Founders' pay";
     const largest = [...counted]
-        .filter(line => isScheduled(line))
-        .map(line => ({ line, monthly: line.frequency === "one-time" ? 0 : monthlyEquivalent(line.amount ?? 0, line.frequency) }))
+        .filter(line => isScheduled(line) && !isFounderPay(line))
+        .map(line => ({ line, monthly: monthlyOf(line) }))
         .filter(entry => entry.monthly > 0)
         .sort((a, b) => b.monthly - a.monthly)
-        .slice(0, 5);
+        .slice(0, 2);
+    const variable = f.outlook.streams.filter(entry => entry.variable > 0.005)
+        .map(entry => format(entry.variable) + " " + perUnit(entry.stream) + " (" + (offeringName(f.foundationValue, entry.stream.offeringId) || "an Offering") + ")");
 
     const costs = [
         "Fixed costs: " + format(f.outlook.inputs.fixed) + " a month",
         ...(oneTime > 0 ? ["One-time costs in the plan: " + format(oneTime)] : []),
+        ...(founderPay > 0.005 ? [withBrackets(founderPayName, format(founderPay) + " a month")] : []),
         ...largest.map(entry => withBrackets(costName(f, entry.line), format(entry.monthly) + " a month")),
-        ...f.outlook.streams.filter(entry => entry.variable > 0.005)
-            .map(entry => "Variable costs: " + format(entry.variable) + " " + perUnit(entry.stream) +
-                " (" + (offeringName(f.foundationValue, entry.stream.offeringId) || "an Offering") + ")")
+        ...(variable.length > 0 ? ["Costs of each sale: " + variable.join("; ")] : [])
     ];
 
     /* Revenue: each stream, from the segment it comes from, as it is

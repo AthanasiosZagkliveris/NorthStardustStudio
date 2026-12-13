@@ -11,6 +11,7 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-12-06, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-13 | **The Business Model Canvas keeps a few short items a block** (owner: documents cover what real ones require; Strategyzer: a crystal-clear canvas): channels by kind (Lumen: 32 lines become 11), partners by kind, costs by main group (the founders' pay one line, Lumen £5,400 a month; each sale's own costs one line). Questions 20 s9. |
 | 2026-12-13 | **The Business Plan names the channels by kind** (owner: "Is it necessary to mention all the subchannels?"; real plans group them): Marketing and Sales has a row a channel category (Lumen's London Homemakers: 22 channel rows become one row a kind); each channel in full moves to the Appendix, "Channels in Full". Questions 20 s9. |
 | 2026-12-13 | **The PDF documents open with a contents list** (owner: documents cover what real ones require; real plans open with one): every numbered section linked to its heading, then a new page. Questions 20 s9. |
 | 2026-12-13 | **The Funding Request shows each use of funds' share and the milestones** (owner: documents cover what real ones require): a Share column in Use of Funds (Lumen: Establishment 13%, Operating 66%, Offering 21%) and a Milestones table (the opening, the break even, the lowest cash with the funding sought). Questions 20 s9. |
