@@ -895,7 +895,7 @@ export function fundingRequest(sessions: FoundationSessions): ExportContent {
     return financialDocument(f, "Funding Request", [["Funding Request", fundingRequestBlocks(f)], ["Financial Projections", projectionBlocks(f)]]);
 }
 
-/** THE FINANCIAL PLAN, a Financial Document: the costs and the funding, the revenue, the break even with its Stress Test, the capacity, then the costs in full. */
+/** THE FINANCIAL PLAN, a Financial Document: the costs and the funding, the revenue, the break even with its Stress Test, each Offering's economics, then the costs in full (the capacity is the Business Plan's, in its Operations). */
 export function financialPlan(sessions: FoundationSessions): ExportContent {
     const f = readFoundation(sessions, { wholeOnly: true });
     const asDocument = { costName: (line: CostLine) => costName(f, line), omitCosts: true };
