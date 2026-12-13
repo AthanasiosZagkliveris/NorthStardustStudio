@@ -39,6 +39,7 @@ import { planMonthLabel } from "../../../../framework/engine/financial/Financial
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { LEAD_TIME_WEEKS, SENDING_WEEKS } from "../../../../framework/engine/choices/OfferingQuestions.ts";
+import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 
 type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapabilityCardFields> & ReturnType<typeof useCapabilityPeopleCards>;
 
@@ -995,6 +996,9 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     components only: SingleColumn, EngagementBoxes, EngagementBox.) */}
                 {/* (THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered, who does it and how long, how many at once, what can hold it up,
                     then the results -- while one runs and at the expected sales -- once every answer they read is given.) */}
+                {/* (One label column, the card's widest side label and "i", its people's names included: AI 9 s5, "A measured label column"; owner, 2026-12-13,
+                    Delivery: "Fix the columns".) */}
+                <OneLabelColumn labels=".business-field-side > :first-child, .delivery-person > :first-child" variable="--phone-label-col" />
                 <CardBody parts={[{ column: true, boxes: [
                         { key: "what", title: "What Is Delivered", bands: [
                             <Fragment key="delivered">

@@ -111,7 +111,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s5 | A label above its control |  | rule table `label-over-6`, `label-over-text-box`, `option-whole` |
 | s5 | A label on its cell's centre line |  | probe: "text beside a control on its centre line", "an i on its words' centre line" |
 | s5 | A long label |  | rule table `cell-over-label`, `label-beside-clear` |
-| s5 | A measured label column | `own-label-column-one-line` | rule table `own-label-column-one-line`, `range-cells-aligned` |
+| s5 | A measured label column | `own-label-column-one-line`, `measured-column-cards` | rule table `own-label-column-one-line`, `range-cells-aligned` |
 | s5 | A tick and its words as the label | `unticked-no-cell` | probe: "a tick and its cell stand on one row"; rule table `responsible-one-row`, `unticked-no-cell` |
 | s5 | Cells start at one left edge |  | rule table `card-cells-one-edge`, `range-cells-aligned` |
 | s5 | Names in a row, centred |  | rule table `name-middle`, `number-on-name-line` |

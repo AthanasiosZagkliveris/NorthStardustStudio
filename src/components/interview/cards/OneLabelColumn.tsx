@@ -23,6 +23,10 @@ export default function OneLabelColumn({ labels, variable = "--card-own-label-co
                 if (!label.getClientRects().length) {
                     continue;
                 }
+                // (Its words on one line while measured, whatever the column does with them: a label wrapped in a narrow column read narrower than its words.)
+                const wrap = label.style.whiteSpace;
+                label.style.whiteSpace = "nowrap";
+                label.querySelectorAll<HTMLElement>("*").forEach(part => part.style.setProperty("white-space", "nowrap"));
                 const range = document.createRange();
                 range.selectNodeContents(label);
                 // (And its parts' own boxes: an "i" on a touch screen is a wider press area than its letter -- "Months to Normal i" 175px, its words' range 166px, on a
@@ -30,6 +34,8 @@ export default function OneLabelColumn({ labels, variable = "--card-own-label-co
                 const left = label.getBoundingClientRect().left;
                 const parts = Array.from(label.querySelectorAll<HTMLElement>("*")).filter(part => part.getClientRects().length > 0).map(part => part.getBoundingClientRect().right - left);
                 widest = Math.max(widest, range.getBoundingClientRect().width, ...parts);
+                label.style.whiteSpace = wrap;
+                label.querySelectorAll<HTMLElement>("*").forEach(part => part.style.removeProperty("white-space"));
             }
             const next = widest > 0 ? Math.ceil(widest) + "px" : "";
             if (card.style.getPropertyValue(variable) !== next) {
