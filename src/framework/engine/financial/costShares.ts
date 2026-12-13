@@ -4,20 +4,20 @@
  * (a common-size statement); planning apps group costs and drill from a group to its lines (Brixx).
  */
 
-export interface CostShare {
+interface CostShare {
     name: string;
     amount: number;
     /** Its share of the total, 0 to 1. */
     share: number;
 }
 
-export interface CostShares {
+interface CostShares {
     rows: CostShare[];
     total: number;
 }
 
 /** How many costs are named before the rest are put together. */
-export const COST_SHARES_NAMED = 5;
+const COST_SHARES_NAMED = 5;
 
 /** The running costs a month, the largest first, with their shares; costs of nothing are left out. */
 export function costShares(costs: { name: string; amount: number }[], named: number = COST_SHARES_NAMED): CostShares {
