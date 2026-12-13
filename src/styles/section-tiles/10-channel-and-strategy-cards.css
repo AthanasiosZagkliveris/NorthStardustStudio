@@ -911,7 +911,8 @@ table.business-relationship-table {
 
         grid-template-rows: auto auto;
 
-        column-gap: var(--gap-24);
+        /* (12px, the in-row cell gap (AI 9 s5), so the Responsible keeps its place beside the dates on a 360px phone: owner, 2026-12-13.) */
+        column-gap: var(--space-cell);
 
         row-gap: var(--space-field);
 
@@ -980,8 +981,9 @@ table.business-relationship-table {
 
 }
 
-/* Narrower still, where the Responsible no longer fits beside the dates at their full width (a Start or End cell and a Responsible cell of 8em and more): under them, its label still over its cell. */
-@container objective-top (max-width: 395.98px) {
+/* Narrower still, where the Responsible no longer fits beside the dates at their full width (a Start or End cell, 12px and a Responsible cell of 8em: 334px,
+   under a 360px phone's objective): under them, its label still over its cell. */
+@container objective-top (max-width: 333.98px) {
 
     .strategy-objective-box .strategy-objective-when {
 

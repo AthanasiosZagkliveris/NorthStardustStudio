@@ -1080,10 +1080,12 @@ export const viewportBreakpoints: readonly Boundary[] = [
 export const containerBreakpoints: readonly Boundary[] = [
     { axis: "width", wideFrom: 280, queries: { "min-width: 280px": 1 } },
     { axis: "width", wideFrom: 300, queries: { "max-width: 299.98px": 1 } },
+    // (A Theme's Responsible beside its dates down to a 360px phone's objective: the dates' column, 12px and a list of 8em -- owner, 2026-12-13, AI 9 s13.)
+    { axis: "width", wideFrom: 334, queries: { "max-width: 333.98px": 1 } },
     { axis: "width", wideFrom: 340, queries: { "max-width: 339.98px": 1 } },
     { axis: "width", wideFrom: 358, queries: { "max-width: 357.98px": 1 } },
     { axis: "width", wideFrom: 360, queries: { "max-width: 359.98px": 1 } },
-    { axis: "width", wideFrom: 396, queries: { "min-width: 396px": 2, "max-width: 395.98px": 1 } },
+    { axis: "width", wideFrom: 396, queries: { "min-width: 396px": 2, "max-width: 395.98px": 2 } },
     { axis: "width", wideFrom: 464, queries: { "max-width: 463.98px": 1 } },
     { axis: "width", wideFrom: 480, queries: { "max-width: 479px": 1 } },
     { axis: "width", wideFrom: 520, queries: { "max-width: 519.98px": 1 } },

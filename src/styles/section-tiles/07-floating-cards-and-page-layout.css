@@ -2096,7 +2096,7 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     /* (A Revenue Stream's fields as on the desktop: every label in the label column, beside its answer, wrapping onto a second line where it is long.) */
 
-    :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
+    :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field, .business-responsible):has(> .business-foundation-label-info > .business-foundation-tick-inline) > * {
 
         grid-column: 1 !important;
         grid-row: auto;
@@ -3326,11 +3326,12 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A row whose label carries its own tick (Responsible): the tick, the words and the "i" on one line, its picker under them from the card's left edge to the
-       name cell's right edge, as a Notes' box under its tick -- the tick and the words are wider than the label column, so beside them the picker started 12px
-       after the other controls (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment").) */
+    /* (A row whose label carries its own tick, not the Responsible: the tick, the words and the "i" on one line, its control under them from the card's left
+       edge to the name cell's right edge, as a Notes' box under its tick (owner, 2026-11-30 07:22 UTC+2, phone round 13: "Fix the alignment"). The Responsible
+       is ONE ROW, its list beside its words at the label column's edge (owner, 2026-12-13 07:33 UTC+2: "Responsibility should be horizontal layout, in the
+       same row cell and label"; AI 9 s8). Walk row "responsible-one-row".) */
 
-        :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
+        :is(.floating-card-host, .section-tile-overlay) .business-foundation-field:not(.optional-field, .business-responsible):has(> .business-foundation-label-info > .business-foundation-tick-inline) {
 
         grid-template-columns: minmax(0, 1fr);
         row-gap: var(--gap-6);

@@ -1097,7 +1097,8 @@ export function ResponsibleField({
             label="Responsible"
             side={layout === "side"}
             inline={layout === "inline"}
-            className={className}
+            // (The one mark of a Responsible row, so a phone keeps it ONE ROW like every other width: AI 9 s8, "The Responsible tick row is ONE ROW at every width".)
+            className={["business-responsible", className].filter(Boolean).join(" ")}
             info={info}
             fieldId="Responsibility"
             tick={{ on: !off, onChange: (on) => onOff(!on), disabled, ariaLabel: what + " has a responsible" }}
