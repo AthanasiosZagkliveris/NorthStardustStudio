@@ -5699,3 +5699,21 @@ export function measureMeasuredColumnCards() {
     }
     return found;
 }
+
+/** An Offering's journey on an upright phone: the lines between a stage's parts run side to side, through the card's x column, as the line over the stage
+ *  (owner, 2026-12-13: "Fix the lines and layout system"). */
+export function measureStageLinesSideToSide() {
+    const RULE = "an Offering's journey: the lines between a stage's parts run side to side";
+    const found = [];
+    for (const label of document.querySelectorAll(".business-relationship-stage-row:not([data-head]) > .business-relationship-stage-label")) {
+        if (!label.getClientRects().length) continue;
+        const line = getComputedStyle(label, "::before");
+        if (line.content === "none") continue;
+        const section = label.closest(".legal-entity-org-section") ?? label.closest(".business-foundation-card");
+        const box = label.getBoundingClientRect(), side = section.getBoundingClientRect();
+        const right = box.right - parseFloat(line.right);
+        const left = box.left + parseFloat(line.left);
+        if (Math.abs(right - side.right) > 1 || Math.abs(left - side.left) > 13) found.push({ rule: RULE, detail: (label.textContent ?? "").trim().slice(0, 20) + ": its line runs " + Math.round(left) + " to " + Math.round(right) + ", the card " + Math.round(side.left) + " to " + Math.round(side.right) });
+    }
+    return found;
+}
