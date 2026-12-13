@@ -25,13 +25,13 @@ The rules:
 - **Short, clear and one thing per question;** every option gives useful information (no "Not sure", no "Somewhere else").
 - **Nothing the app already knows is asked:** the country, the business stage, the number of founders, who the business sells to, the Systems completed and the documents opened come from the plan and are shown on the last screen, where they can be corrected.
 - **Three pop-ups, each sent as it is answered:** the beginning, the end of each System, and the end, once all four Systems are complete; so answers arrive part by part, also from founders who stop halfway.
-- **A notes box ends every pop-up,** optional, the app's own Notes field: anything else the founder wants to say. No other open question.
+- **Every pop-up ends with its last question and Save.** The app's Notes are the founder's own tool for their plan, so the questionnaire has none (owner, 2026-12-12: "No need Notes at the Before you start", "The Questionnaire is for me (the app developer), the Notes is for the app user!").
 
 **Two numbers.** "#" counts every question in the order asked; a follow-up shown only after one answer takes its parent's number and a point (B2.1) (1 to 27). "No." counts within its part: **B** the beginning, **ID** Identity, **BR** Brand, **BU** Business, **ST** Strategy, **E** the end.
 
 ### The beginning
 
-At the first visit, in one pop-up with the welcome (Interface 12 proposes it after the Organisations tour, with no greeting of its own): the greeting "Welcome to TILES" and its lines, then the band "Before you start" with the questions. It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered, then the notes box. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
+At the first visit, in one pop-up with the welcome (Interface 12 proposes it after the Organisations tour, with no greeting of its own): the greeting "Welcome to TILES" and its lines, then the band "Before you start" with the questions. It ends with the consent (B4) and the permission to contact (B5), since every part is sent as soon as it is answered. The questions set the context every later answer is read in: who the plan is for, how much planning the founder has done, and how they found TILES.
 
 | # | No. | Question | Control | Options | How it helps |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ At the first visit, in one pop-up with the welcome (Interface 12 proposes it aft
 
 ### The Systems
 
-When all of a System's pages are defined, a congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", with that System's questions. Asked once for each System, in the app's order. A System not completed is never asked about. Its answers, the notes and that System's active time are sent as soon as it is done.
+When all of a System's pages are defined, a congratulations message, heading "Identity is complete" and the line "Well done. A few quick questions about this part.", with that System's questions. Asked once for each System, in the app's order. A System not completed is never asked about. Its answers and that System's active time are sent as soon as it is done.
 
 **What we need to learn** from each System is whether the founder can now do, in their own business, what the System is there for (its purpose, as its Introduction states it, `src/assets/systems-introduction.md`). So each question asks directly whether the founder can do one real task, in plain words, never the app's own names for its parts (section 6.1). Every rating runs from **1 Not yet to 5 Fully**, so the Systems can be compared from release to release.
 
@@ -82,7 +82,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 
 ### The end
 
-**When all four Systems are complete** (every page defined), two messages follow. **First, a message with no questions:** the greeting "Congratulations!", then "Foundation is complete!" and "Your Business and Financial Documents are ready.", and one button, "Open my documents"; the documents' tiles flash, and during the Beta the documents open only then (section 3). **Then the end**, greeting "About your time with TILES" and the line "Your answers shape what comes next.": it opens **when the founder closes the first document they opened**, so the documents can be judged, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each under its heading band: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then the Notes and Save. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price.
+**When all four Systems are complete** (every page defined), two messages follow. **First, a message with no questions:** the greeting "Congratulations!", then "Foundation is complete!" and "Your Business and Financial Documents are ready.", and one button, "Open my documents"; the documents' tiles flash, and during the Beta the documents open only then (section 3). **Then the end**, greeting "About your time with TILES" and the line "Your answers shape what comes next.": it opens **when the founder closes the first document they opened**, so the documents can be judged, or, if they open none, **at their next visit**, without E1. The questions follow one line of thought, in four groups, each under its heading band: **what TILES did for you** (E1 to E3), **what it could do next** (E4), **how it felt** (E5 to E7), and **how it compares, and what it is worth** (E8, E9); then Save. Each group moves from the specific to the general: the documents, then the help, then the tools; the feelings, then the ease of use, then how much TILES would be missed; the apps used before, then the price.
 
 | # | No. | Question | Control | Scale or options | How it helps |
 |---|---|---|---|---|---|
@@ -100,7 +100,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
 | 26 | E8 | Was TILES more useful than what you used before? (shown when an app, a template or an adviser was chosen in B2) | Rating | 1 Less useful to 5 Far more useful | Where TILES stands against the alternatives founders know |
 | 27 | E9 | What would you pay each month for TILES? (shown unless B1 is "A course or practice") | Slider, one amount a month | From a little under the planned price to the top of the competitors' entry plans, in the Organisation's currency, in whole units: £8 to £30, €9 to €35, and 10 to 40 for USD, CAD, AUD and NZD with the currency's own symbol; any other currency in US dollars. The amount shows as the founder moves it; the handle appears at the first touch, so nothing is chosen in advance | The most a founder would pay each month, after weighing what TILES did for them; read with B2.1 against the apps they know, it sets the monthly price (`12-marketing/04-pricing-strategy.md`) |
 
-**In all:** 6 at the beginning (B2.1 only after a planning app, B5 optional); 12 across the four Systems (ID 4, BR 1, BU 5, ST 2); 9 at the end; and an optional notes box in every pop-up. Every question is a rating except where a rating cannot answer: who the plan is for, past planning, the apps used, where the founder heard of TILES, the features, the monthly price (a slider) and the two ticks of consent and contact.
+**In all:** 6 at the beginning (B2.1 only after a planning app, B5 optional); 12 across the four Systems (ID 4, BR 1, BU 5, ST 2); 9 at the end. Every question is a rating except where a rating cannot answer: who the plan is for, past planning, the apps used, where the founder heard of TILES, the features, the monthly price (a slider) and the two ticks of consent and contact.
 
 ## 2. How they are shown
 
@@ -109,7 +109,7 @@ When all of a System's pages are defined, a congratulations message, heading "Id
   - **The greeting:** the app's largest heading size (--font-h1), in its blue, a blue line under it, its short lines under that in the blue too.
   - **Bands:** each part starts with a heading band in the app's blue (the section band); its questions stand in the app's question bands as the Positioning and Ambassador cards draw them (SingleColumn), every other one tinted, each question's label with its dividing line under it; the bands and their lines run from side to side of the card, the words 12px in (the band rule).
   - **The controls, as in every dialog and floating card:** a radio choice as the stacked radio list; a multiple choice as the tick list with its limit note ("3 max"); a rating group with its words in the left half and its rounds in the right half, the numbers once over them; a single rating across the width (Interface 1, Rating Scale). A row of rounds stands on the **first line** of its words, also where the words take two lines or more (the mid-line rule), and every "i" is glued to its last word. Text lines 1.5 apart.
-  - **Every question has its "i"**, which holds what the ends of a rating mean and any detail; no instruction stands in the card itself (the tools are introduced on their own, Interface 12). The optional notes are the app's Notes, its tick field with its "i".
+  - **Every question has its "i"**, which holds what the ends of a rating mean and any detail; no instruction stands in the card itself (the tools are introduced on their own, Interface 12).
   - **Save** stands only at the end of the card, no Later or Next (owner, 2026-12-02 01:53 and 02:21), drawn as the app's disabled button until every required answer is given.
   - Samples in Light, Sepia and Dark, on phone, tablet and computer, were shown to the owner on 2026-12-02 and approved.
 - **A pop-up closed without saving** waits under one line, "Questions waiting", in the Handbook's menu; nothing is asked ahead of its moment, and nothing is kept in a tab of its own.
@@ -164,18 +164,18 @@ The answers arrive in the database (section 8.3). Once a month during the Beta, 
 | What to look at | Questions | When it says "improve this" | What to improve |
 |---|---|---|---|
 | **Identity** | ID1 to ID4 | An average under 3.5, or one founder in five rating 1 or 2 | The part the low question tests: Definition (ID1), Purpose (ID2), Registrations & Expenses for the countries where ID3 is low, the founders' profiles (ID4) |
-| **Brand** | BR1 | The same | The Ambassador or the Style, read with the time per page and the notes |
+| **Brand** | BR1 | The same | The Ambassador or the Style, read with the time per page |
 | **Business** | BU1 to BU5 | The same, for each question | The page the low question tests: Foundation, Customer Engagement, Infrastructure & Capability, Capacity & Delivery, or the Financial pages |
 | **Strategy** | ST1, ST2 | The same | Situation & Direction, or the Roadmap |
 | **Time in each System** | Active time per page answered, and the "i" texts opened | Never by itself: it explains the rows above | Where a System's questions flag a part, a long time there confirms it |
 | **Where people stop** | The Systems completed and the documents opened, from the plan | Many founders stop before a System | The System where they stop, before the ones after it |
 | **What TILES does for founders** | E1, E2 | An average under 3.5 on a row | The document rated lowest (E1); the help rated highest (E2) becomes the marketing message, the lowest is improved |
-| **What to build next** | E4 | The three features chosen most, and the notes | The order of Guide 3 |
-| **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The parts named in the notes; then the tour (Interface 12) and the help (Research 17) |
+| **What to build next** | E4 | The three features chosen most | The order of Guide 3 |
+| **How it felt** | E5 | An average under 3.5 on a row; or a fall from one release to the next | The tour (Interface 12) and the help (Research 17) |
 | **Reading and access** | E6 | An average under 3.5 on a row | The row that is low: the wording (Understanding), the contrast and colours, the text sizes, the reading modes, or the length of a session (After a session); checked against WCAG 2.2 AA |
 | **The tools** | E3, and the tools opened from the summary of use | A tool used by few, or rated under 3.5 | Show it in the tour (Interface 12), or improve it |
 | **Is TILES needed** | E7 | Fewer than 40% rating 5 (with at least 30 answers) | What those rating 5 value most (E2) is what to strengthen; their profile (B1, B2, the plan's details) is the audience to market to |
-| **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan. B2.1's 1-to-10 experience of an "Other" app is read on its own (its median, with the app's monthly price), never averaged with E8's 1-to-5 | What that alternative does better, read in the notes; for first-timers, explanations and examples first; an "Other" app named often joins the comparison of the pricing strategy |
+| **What you used before** | B2, B2.1, E8 | An average under 3.5 against one kind of alternative; most founders on their first plan. B2.1's 1-to-10 experience of an "Other" app is read on its own (its median, with the app's monthly price), never averaged with E8's 1-to-5 | For first-timers, explanations and examples first; an "Other" app named often joins the comparison of the pricing strategy |
 | **What it is worth** | E9 | The median amount, above all of those rating 5 in E7; the amount most founders still accept | The price range for the pricing strategy |
 | **The marketing** | B1, B2, B3 | The channel that brings the most founders, and the most who complete a System | Where to spend time (`12-marketing/01-marketing-plan.md`, section 6) |
 
@@ -266,7 +266,7 @@ TILES will charge by the month (owner, 2026-12-02 00:19 UTC+2). E9 is a slider w
 - **Per device or per Organisation:** the beginning (B1 to B5) is asked once on the device. Each System's questions are asked once, for the first Organisation that completes that System. The end is asked when the first Organisation completes all four Systems, and the facts from the plan are that Organisation's. An adviser with several client plans on one device answers each part once.
 - **Ticks keep their order:** for E4 the answer records the order in which the ticks were made, so the report can tell a first choice from a third; the screen shows nothing more.
 - **The price** of E9 keeps the amount and the currency's code; the report converts each to pounds at the month's rate to read them on one scale.
-- **Required:** every question, **except** the notes and the permission to contact with its email (B5): consent to contact must be freely given (GDPR, Research 11, section 1).
+- **Required:** every question, **except** the permission to contact with its email (B5): consent to contact must be freely given (GDPR, Research 11, section 1).
 
 ### 8.2 Where it opens
 
@@ -292,6 +292,6 @@ What is built: the list, the screen, the lock, the waiting and sending on the de
 ### 8.5 Build order
 
 1. **Built 2026-12-03.** The list of section 1 and its tests (every number unique; every required question has its kind's answer shape); `BETA_QUESTIONNAIRE_VERSION` 2, which sets aside the answers kept on the device for version 1, so the two never mix.
-2. **Built 2026-12-03** (`components/shell/BetaPopups.tsx`, the slider `controls/AmountSlider.tsx`). The three pop-ups (section 2), "Questions waiting", the notes box, and sending each part with its random number.
+2. **Built 2026-12-03** (`components/shell/BetaPopups.tsx`, the slider `controls/AmountSlider.tsx`). The three pop-ups (section 2), "Questions waiting", and sending each part with its random number.
 3. **Built 2026-12-03** (`pages/Workbook.tsx`, `components/workbook/BusinessDocumentsView.tsx`). The documents hidden until all four Systems are complete, "Your documents are ready" and the flashing tiles; the end after the first document is closed, or at the next visit without E1.
 4. **Not built yet.** The monthly report script (section 5), and the privacy policy's update.
