@@ -18,26 +18,28 @@ import { lookHeight } from "../componentTokens.ts";
 export const infoNote: AssetContract = {
     name: "Info note",
     kind: "round button",
-    summary: "A 24px round \"i\" after a label that opens a note. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.",
+    summary: "A round \"i\" after a label that opens a note, a 16px circle on every screen with a 24px press area. A swap of two colours under the pointer (the disc filled, the letter in the ground colour); it never changes size.",
     component: "src/components/interview/fields/InfoNote.tsx",
     stylesheet: "src/styles/conversation.css",
     alsoStylesheets: ["src/styles/section-tiles.css", "src/styles/cards/capability-edges.css", "src/styles/global.css"],
-    parts: ["button (24px disc with a stroke)", "the letter i (bold italic, small size)", "an invisible 24px hit area (::after)"],
+    parts: ["button (a 16px disc with a stroke)", "the letter i (bold italic, 12px)", "an invisible 24px hit area (::after)"],
     states: ["rest", "hover", "focus", "open"],
     variants: [
         { id: "plain", context: "page", note: "the base look: blue stroke and letter on a white disc, in a label outside any card of a hue" },
         { id: "tinted", context: "hue", note: "inside a card or tile of a hue: stroke and letter in the card's tint (section-tiles.css)" },
         { id: "page-3", context: "answer-columns business-capability", note: "the page-3 card look: ground fill, 1.5px stroke, letter in --info-ink, a full swap on hover, focus and open (capability-edges.css)" }
     ],
-    tokens: ["--info-gap", "--font-small", "--line-primary", "--text-primary", "--bg-surface", "--bg-primary", "--text-on-fill", "--theme-line-accent", "--info-ink", "--info-fill", "--glow-color", "--strategy-theme-hue"],
+    tokens: ["--info-gap", "--info-disc", "--info-letter", "--line-primary", "--text-primary", "--bg-surface", "--bg-primary", "--text-on-fill", "--theme-line-accent", "--info-ink", "--info-fill", "--glow-color", "--strategy-theme-hue"],
     geometry: {
-        disc: lookHeight("BTN.002"),
+        /** The circle, one size on every screen (--info-disc; owner, 2026-12-13). */
+        disc: 16,
+        /** The press area: --size-mark, 24px (BTN.002's height), the invisible ::after. */
         hitArea: lookHeight("BTN.002"),
         /** The gap from the label's last word to the disc. */
         gap: 6,
         strokePlain: 1,
         strokePage3: 1.5,
-        fontSizeVar: 14,
+        fontSizeVar: 12,
         fontWeight: 700,
         /** The disc's centre against the label line's centre. */
         centreTolerancePx: 0.6,

@@ -209,6 +209,12 @@ body {
   --space-column: var(--space-card);
   /* The "i" to the last word of its label: one gap for every "i". */
   --info-gap: 6px;
+  /* THE "i" IS ONE SIZE ON EVERY SCREEN, AS THE OTHER MARKS ARE (owner, 2026-12-13: "make them smaller to fit the body text, but keep the reaction space as
+     it is", then "If the other controls do not change size per device, then, just adjust the i, and use that one everywhere"; Design 7 BTN.002): a 16px
+     circle (the laptop's body text, as other apps draw it beside their words; the radio's round, --size-radio) with a 12px letter (the type table's caption
+     step); its press area stays --size-mark, 24px (--press-area on a touch screen), the invisible ::after of .info-note-button. */
+  --info-disc: 16px;
+  --info-letter: 12px;
   /* The gap between a tile's title and its list, and between a list's
      bullet and its text. */
   --tile-list-gap: 8px;

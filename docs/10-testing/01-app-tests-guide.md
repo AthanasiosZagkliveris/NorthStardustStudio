@@ -3875,7 +3875,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists only custom properties its stylesheet reads
   - gives the label arrow the shape its stylesheet draws
   - gives the plus box the sizes and the swap its stylesheet draws
-  - gives the info note the disc, the hit area, the gap and the page-3 stroke its stylesheets draw
+  - gives the info note its 16px disc, the 24px hit area, the gap and the page-3 stroke its stylesheets draw
   - gives the remove x the size, the stroke, the bars and the swap its stylesheet draws
   - gives the in-cell x its 24px target, no frame, the X in red, the growth of a quarter with a soft glow (owner, 2026-11-23 17:28 UTC+2), the ring and the reduced motion (owner, 2026-11-14 12:29)
   - gives the rails the gaps, the growth, the rings and the wide breakpoint their stylesheet draws

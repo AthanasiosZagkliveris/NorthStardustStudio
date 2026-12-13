@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes } from "react";
 /**
  * THE ROW'S RESET (owner, 2026-12-01 18:55 UTC+2: "no more reset all button, but only next to each row. It would appear next to the name, with a symbol button and
  * a tooltip over hovering, only when a value has changed"): the one symbol that puts a row's value back to the app's own. It stands after the row's name (and its
- * "i"), 6px from it (--info-gap), in the "i"'s family: the same 24px disc, ring and fill under the pointer, a turning arrow in place of the letter: the Improvement System's round arrow (src/assets/system-icons/24-improvement.svg) turned back, as Reload's turns forward (owner, 2026-12-01 22:13 UTC+2, round 24). It is shown only
+ * "i"), 6px from it (--info-gap), in the "i"'s family: the same 16px disc (--info-disc; its press area 24px), ring and fill under the pointer, a turning arrow in place of the letter: the Improvement System's round arrow (src/assets/system-icons/24-improvement.svg) turned back, as Reload's turns forward (owner, 2026-12-01 22:13 UTC+2, round 24). It is shown only
  * while the row differs from the app's value; its name says what it puts back ("Reset Planning to 3 months"), and the app's tooltip says it under the pointer.
  */
 export default function RowResetButton({ label, className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {

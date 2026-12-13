@@ -94,7 +94,7 @@
 }
 
 /* AN "i" ON ITS WORDS' CENTRE LINE: from the top of the line, down by
-   half of what the line has over the 24px button, so its middle is
+   half of what the line has over the drawn circle (--info-disc), so its middle is
    the line's -- where the words' middle is, whatever the line height. */
 .info-note-glue > .info-note,
 .business-engagement-reference-name-row > span > .info-note,
@@ -103,14 +103,14 @@
 
     vertical-align:top;
 
-    margin-top:calc((1lh - var(--size-mark)) / 2);
+    margin-top:calc((1lh - var(--info-disc)) / 2);
 
 }
 
 .info-note-button{
 
-    width:var(--size-mark);
-    height:var(--size-mark);
+    width:var(--info-disc);
+    height:var(--info-disc);
 
     display:inline-flex;
     align-items:center;
@@ -128,7 +128,7 @@
     color:var(--text-primary);
 
     font:inherit;
-    font-size:var(--font-small);
+    font-size:var(--info-letter);
     font-weight:700;
     font-style:italic;
     line-height:1;
@@ -147,8 +147,9 @@
 
 }
 
-/* 22px is under the 24px SC 2.5.8 asks of a target, so the button
-   claims the rest as invisible padding rather than growing the
+/* The circle is drawn at one 16px (--info-disc), under the
+   24px SC 2.5.8 asks of a target, so the button claims the rest as
+   invisible padding (::after, --size-mark) rather than growing the
    disc and pushing the label's line taller. */
 /* An "i" that follows a tick box's label in a label row stands on the row's centre line: the tick, its words, the "i" and the cell beside them share one middle (the middle alignment leaves the disc 1.5px under it). */
 .business-foundation-label-info > .info-note{
@@ -419,7 +420,7 @@
 
 .legal-entity-switch-row > .info-note{
 
-    margin-top:calc((1lh - var(--size-mark)) / 2);
+    margin-top:calc((1lh - var(--info-disc)) / 2);
 
 }
 

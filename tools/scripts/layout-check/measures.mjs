@@ -5717,3 +5717,34 @@ export function measureStageLinesSideToSide() {
     }
     return found;
 }
+
+/**
+ * EVERY "i" IS ONE SIZE ON EVERY SCREEN, ITS PRESS AREA 24px (owner, 2026-12-13: "Why i does not have a standard size, but between 22-24", then "make them
+ * smaller to fit the body text, but keep the reaction space as it is" and "just adjust the i, and use that one everywhere"; Design 7 BTN.002; Design 2 s5):
+ * each shown "i" is a circle of --info-disc (16px) with its letter at --info-letter (12px), and its ::after takes the press across at least --size-mark (24px).
+ */
+export function measureInfoOneSize() {
+    const out = [];
+    const root = getComputedStyle(document.documentElement);
+    const want = parseFloat(root.getPropertyValue("--info-disc")) || 16;
+    const letter = parseFloat(root.getPropertyValue("--info-letter")) || 12;
+    const press = parseFloat(root.getPropertyValue("--size-mark")) || 24;
+    const seen = new Set();
+    for (const button of document.querySelectorAll(".info-note-button")) {
+        if (!button.getClientRects().length || getComputedStyle(button).visibility === "hidden") continue;
+        const box = button.getBoundingClientRect();
+        const style = getComputedStyle(button);
+        const after = getComputedStyle(button, "::after");
+        const hit = Math.min(parseFloat(after.width) || 0, parseFloat(after.height) || 0);
+        const size = parseFloat(style.fontSize);
+        const isReset = button.classList.contains("row-reset-button");
+        const key = Math.round(box.width * 10) / 10 + "x" + Math.round(box.height * 10) / 10 + " letter " + size + " press " + hit;
+        const wrong = Math.abs(box.width - want) > 0.5 || Math.abs(box.height - want) > 0.5 || hit < press - 0.5 || (!isReset && Math.abs(size - letter) > 0.1);
+        if (wrong && !seen.has(key)) {
+            seen.add(key);
+            const near = button.closest("[class]:not(.info-note):not(.info-note-button)")?.className.toString().split(" ")[0] ?? "";
+            out.push({ rule: "every \"i\" is one 16px circle with a 12px letter, its press area 24px", detail: "want " + want + "/" + letter + "/" + press + ", found " + key + " beside " + (button.getAttribute("aria-label") ?? near).slice(0, 40) + " (" + near + ")" });
+        }
+    }
+    return out;
+}

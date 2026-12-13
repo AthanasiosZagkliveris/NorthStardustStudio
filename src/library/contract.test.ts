@@ -54,14 +54,15 @@ describe("the asset contracts", () => {
     });
 
 
-    it("gives the info note the disc, the hit area, the gap and the page-3 stroke its stylesheets draw", () => {
+    it("gives the info note its 16px disc, the 24px hit area, the gap and the page-3 stroke its stylesheets draw", () => {
         const note = assets.find(asset => asset.name === "Info note")!;
         const g = note.geometry;
         const conversation = stylesheet("conversation.css");
-        expect(conversation).toContain(".info-note-button{ width:var(--size-mark); height:var(--size-mark);");
-        expect(conversation).toContain("width:var(--size-mark); height:var(--size-mark);");
-        expect(stylesheet("components.generated.css")).toContain("--size-mark: " + g.disc + "px;");
-        expect(g.hitArea).toBe(g.disc);
+        expect(conversation).toContain(".info-note-button{ width:var(--info-disc); height:var(--info-disc);");
+        expect(stylesheet("global.css")).toContain("--info-disc: " + g.disc + "px;");
+        expect(stylesheet("global.css")).toContain("--info-letter: " + g.fontSizeVar + "px;");
+        expect(conversation).toContain("width:max(var(--size-mark), var(--press-area)); height:max(var(--size-mark), var(--press-area));");
+        expect(stylesheet("components.generated.css")).toContain("--size-mark: " + g.hitArea + "px;");
         expect(conversation).toContain("margin-left:var(--info-gap, " + g.gap + "px);");
         expect(stylesheet("global.css")).toContain("--info-gap: " + g.gap + "px;");
         expect(stylesheet("capability-edges.css")).toContain("border: " + g.strokePage3 + "px solid var(--info-ink);");
