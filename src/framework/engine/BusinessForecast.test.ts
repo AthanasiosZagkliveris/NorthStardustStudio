@@ -336,8 +336,9 @@ describe("Quillfield: the documents tie together", () => {
         expect(part("## 7. Management and Organisation")).toContain("Legal form: Sole Proprietorship");
         expect(part("## 6. Operations")).toContain("### Licences and Registrations");
         expect(part("## 2. Company Description")).not.toContain("Legal Structure");
-        // What the answers do not collect is said, not made up.
-        expect(part("## 4. Products and Services")).toContain("### Intellectual Property and Product Lifecycle\n\nNot covered by the Foundation answers.");
+        // What the answers do not collect is left out, never made up.
+        expect(part("## 4. Products and Services")).not.toContain("Intellectual Property and Product Lifecycle");
+        expect(planMd).not.toContain("Not covered by the Foundation answers.");
         // Each founder's profile is, from the Founders Profile.
         expect(part("## 7. Management and Organisation")).toContain("### Founder Profiles");
         expect(part("## 7. Management and Organisation")).not.toContain("Experience and CVs");
@@ -519,17 +520,17 @@ describe("Quillfield: the documents tie together", () => {
         expect(planMd).toContain("### Capacity");
     });
 
-    test("Risks does not repeat the SWOT's threats and weaknesses, and points to it", () => {
+    test("Risks names the SWOT's weaknesses and threats themselves", () => {
         const swot = planMd.slice(planMd.indexOf("### SWOT Analysis"), planMd.indexOf("### Strategic Themes"));
         expect(swot).toContain("Larger agencies packaging low-cost automation offers for small firms");
         expect(swot).toContain("A single founder's capacity limits how many builds can run at once");
 
         const risks = planMd.slice(planMd.indexOf("## 9. Risks"), planMd.indexOf("## 10. Financial Documents"));
-        expect(risks).toContain("See SWOT: Weaknesses and Threats");
-        expect(risks).not.toContain("Larger agencies packaging low-cost automation offers for small firms");
-        expect(risks).not.toContain("A single founder's capacity limits how many builds can run at once");
-        expect(risks).not.toContain("### External Threats");
-        expect(risks).not.toContain("### Internal Weaknesses");
+        expect(risks).not.toContain("See SWOT");
+        expect(risks).toContain("### Internal Weaknesses");
+        expect(risks).toContain("### External Threats");
+        expect(risks).toContain("Larger agencies packaging low-cost automation offers for small firms");
+        expect(risks).toContain("A single founder's capacity limits how many builds can run at once");
         // What is not in the SWOT stays: the financial signals.
         expect(risks).toContain("### Financial Signals");
         expect(risks).toContain("Funding Dependency:");

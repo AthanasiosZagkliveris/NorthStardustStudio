@@ -274,7 +274,7 @@ function uncoveredSkills(input: ReviewInput): ReviewItem[] {
 
 function missing(input: ReviewInput): ReviewItem[] {
 
-    const plan = businessPlan(foundationSessions(input));
+    const plan = businessPlan(foundationSessions(input), { gaps: true });
     const items: ReviewItem[] = [];
 
     for (const section of plan.sections ?? []) {

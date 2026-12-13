@@ -155,7 +155,7 @@ The owner, 2026-11-16 20:25: "capacity and capability should be unified, and the
 - **Notes:** one shared Notes field (`NotesField`), with no placeholder.
 - **Saved as** `skillsNeeded` (the ticked ids), `skillsOther` (the rows) and `skillsNotes` on the Business Capability answer (`src/framework/engine/capability/skills.ts`).
 - **Read once from the old answer.** While `skillsNeeded` has never been saved, every reader takes the Founders Profile's `teamGaps` as Other rows, one a sentence, and `teamCover` as the Notes; the page saves that the first time it can write, where that text is there (a page opened fresh is left as it is). `teamGaps` and `teamCover` are kept as legacy keys, read only.
-- **Readers:** the Business Plan's "Skills and Cover" (each skill with its cover or "not covered yet", then the Notes; "Not covered by the Foundation answers." when there is nothing); the Business System's export (Offering's Capability, after Delivery); the Review (one item per skill not covered yet, linked to Capacity & Delivery). The Founders Profile's export holds the founders alone.
+- **Readers:** the Business Plan's "Skills and Cover" (each skill with its cover or "not covered yet", then the Notes; left out when there is nothing); the Business System's export (Offering's Capability, after Delivery); the Review (one item per skill not covered yet, linked to Capacity & Delivery). The Founders Profile's export holds the founders alone.
 - **The code LC1** is this document's. Questions 6 registers the Foundation's cards only (page 1 of the Business System, the Organisation and the Positioning), so LC1 is not in it.
 
 ## 10. Built 2026-11-17: the band, the card, and what can hold up delivery

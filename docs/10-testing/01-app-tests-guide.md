@@ -1982,13 +1982,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - system 3 (business) has nothing missing
   - system 4 (strategy) has nothing missing
 - **the optional answers in the documents** (5)
-  - the founders' profiles replace the "not covered" lines under Management
+  - the founders' profiles fill Management; with none, the part with nothing to say is left out
   - Skills and Cover: a skill whose activities have no one on their Team is not covered yet; none at all is not covered
   - every achievement reaches the plan, and untyped skills come last, as written
   - a Legal Entity's roles and experience saved before the Founders Profile reach the plan unopened
   - the Identity System's export: the Legal Entity's owners, then each founder's profile
 - **the industry outlook in the documents** (2)
-  - the plan's Market Analysis gives each segment's market size and outlook, or says it is not covered
+  - the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out
   - the Business System's export carries it
 
 #### BusinessForecast.test.ts (52)
@@ -2028,7 +2028,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the documents' formatting: whole amounts, one date format, bold labels
   - the forecast tables: no all-zero lines, year subtotals by month
   - each financial signal is said once, and capacity once
-  - Risks does not repeat the SWOT's threats and weaknesses, and points to it
+  - Risks names the SWOT's weaknesses and threats themselves
   - the Financial Forecast PDF/Markdown is landscape, and a wide monthly forecast is one table per year
   - splitMonthlyTableByYear keeps the Opening column with Year 1 only, and each year's own subtotal
 - **the forecast statements' structure** (10)
