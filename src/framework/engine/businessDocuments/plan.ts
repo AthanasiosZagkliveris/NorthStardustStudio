@@ -255,19 +255,45 @@ function offeringBlocks(f: Foundation): ExportBlock[] {
     ];
 }
 
+/** The Journey stages by their names ("Discover", "Support & Follow Up"), as the page says them. */
+function stageNames(stages: readonly string[]): string {
+    return stages.map(stage => BUSINESS_JOURNEY_STAGES.find(candidate => candidate.id === stage)?.label ?? stage).join(", ");
+}
+
+/** A Segment's channels by category, in the order the categories first appear: the channels' names, and every stage any of them serves, in the Journey's order. */
+function channelKinds(channels: readonly { name: string; category: string; stages: readonly string[] }[]): string[][] {
+    const kinds = [...new Set(channels.map(channel => channel.category))];
+    return kinds.map(kind => {
+        const of = channels.filter(channel => channel.category === kind);
+        const stages = new Set(of.flatMap(channel => channel.stages));
+        return [kind, of.map(channel => channel.name).join(", "), stageNames(BUSINESS_JOURNEY_STAGES.map(stage => stage.id).filter(id => stages.has(id)))];
+    });
+}
+
+/** Each Segment's channels in full: the channel, its category, the Offerings it carries and the stages it serves (the Business Plan's Appendix). */
+function channelsInFull(f: Foundation): ExportBlock[] {
+    return f.engagement.segments.flatMap(entry => {
+        const segment = f.segments.find(candidate => candidate.id === entry.segmentId);
+        const offering = (id: string) => segment?.offerings.find(candidate => candidate.id === id)?.name.trim() ?? "";
+        const rows = entry.channels.filter(channel => channel.name.trim()).map(channel => [
+            channel.name,
+            channel.category,
+            channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) ? "All Offerings" : channel.offerings.map(offering).filter(Boolean).join(", "),
+            stageNames(channel.stages)
+        ]);
+        return rows.length > 0 ? [heading(segment?.name.trim() || "Segment", 2), ...table(["Channel", "Category", "Carries", "Used for"], rows)] : [];
+    });
+}
+
 function marketingBlocks(f: Foundation): ExportBlock[] {
     const bySegment = f.engagement.segments.flatMap(entry => {
         const segment = f.segments.find(candidate => candidate.id === entry.segmentId);
         const offering = (id: string) => segment?.offerings.find(candidate => candidate.id === id)?.name.trim() ?? "";
         return [
             heading(segment?.name.trim() || "Segment"),
-            ...table(["Channel", "Category", "Carries", "Used for"], entry.channels.filter(channel => channel.name.trim()).map(channel => [
-                channel.name,
-                channel.category,
-                channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) ? "All Offerings" : channel.offerings.map(offering).filter(Boolean).join(", "),
-                // The stages by their names ("Discover", "Support & Follow Up"), as the page says them.
-                channel.stages.map(stage => BUSINESS_JOURNEY_STAGES.find(candidate => candidate.id === stage)?.label ?? stage).join(", ")
-            ])),
+            // CHANNELS BY KIND IN THE BODY (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require): a row a channel category,
+            // its channels named in it and the stages they serve together; each channel in full is in the Appendix.
+            ...table(["Kind", "Channels", "Used for"], channelKinds(entry.channels.filter(channel => channel.name.trim()))),
             // (The list the page shows: offeringRelationshipsFor.)
             ...list((segment ? offeringRelationshipsFor(entry, segment, segmentIdentityOf(f.legalEntity.organisation)) : []).flatMap(relationship => relationship.types.map(typeId => {
                 const type = relationshipTypeLabel(typeId) || typeId;
@@ -841,7 +867,7 @@ function appendixBlocks(f: Foundation): ExportBlock[] {
     const shown = new Set(pictures.filter(block => block.kind === "subheading").map(block => block.text === "Logo & Icon" ? "Icon & Logo" : block.text));
     const style = [...demote(withoutParts(brandStyleBlocks(f.brandStyleValue), shown)), ...pictures];
     // (The costs in full are the Financial Plan's, a Financial Document: Questions 20, section 14.)
-    return titled("Brand Style Guide", style);
+    return [...titled("Channels in Full", channelsInFull(f)), ...titled("Brand Style Guide", style)];
 }
 
 /**

@@ -184,4 +184,15 @@ describe("each figure says what it counts", () => {
         expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
     });
 
+
+    test("Marketing and Sales names the channels by kind; each channel in full is in the Appendix (Lumen)", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        const marketing = documents.slice(documents.indexOf("## 5. Marketing and Sales"), documents.indexOf("## 6. "));
+        expect(marketing).toMatch(/^\| Kind \| Channels \| Used for \|/m);
+        expect(marketing).toMatch(/^\| Social Media \| Instagram, Pinterest/m);
+        expect(marketing).not.toContain("| Channel | Category | Carries | Used for |");
+        const appendix = documents.slice(documents.indexOf("### Channels in Full"));
+        expect(appendix).toMatch(/^\| Instagram \| Social Media \| All Offerings \| Discover, Evaluation, Support & Follow Up \|/m);
+    });
+
 });

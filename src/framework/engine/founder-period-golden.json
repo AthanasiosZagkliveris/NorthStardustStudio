@@ -2,17 +2,17 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £1,800 | 160 | 128 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Freelance weaving tutor |\n| Oliver Grant |  | £1,800 | 160 | 48 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; DPD Local (courier); Royal Mail Tracked 48 |\n| Priya Shah |  | £1,800 | 160 | 40 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Set up repair service; Accountant; Lawyer; Hackney Wick Maker Yard; Hackney Sparks; FlameGuard Finishing; Shopify Payments; SumUp in-person card fees |\n\n",
     "forecast": "16ec62ab23356:15507",
-    "plan": "1f32598bde6bfa:150490",
+    "plan": "cb10a1cbd9a55:151439",
     "exported": "17fd6ea3188fb1:53053",
-    "planSettings": "62b6682f42743:150486",
+    "planSettings": "39b0e335472e4:151435",
     "forecastSettings": "d95a1834ea0e0:17246"
   },
   "quillfield": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Jordan Ellis |  | £4,500 | 160 | 96 | Register business name (completed); Open a business bank account (completed); Contract templates; Write privacy policy; Launch the website with booking; Set up bookkeeping; Investigate password vault; Build component library; Create audit guide; Define handover pack; Set up monitoring; LinkedIn content plan; Start the monthly newsletter; Publish three case studies; Proposal templates; Recruit referral partners; Accountant (CPA); Lawyer; Launch web design; Brooklyn coworking; Referral partners; Freelance developer; QuickBooks Payments |\n\n",
     "forecast": "e7fed932c9419:11838",
-    "plan": "1b2eceea1a527f:72931",
+    "plan": "116a88f37d6402:73404",
     "exported": "1034eeead592cc:40275",
-    "planSettings": "ba0d78abfc269:72931",
+    "planSettings": "13869f4e79cd2b:73404",
     "forecastSettings": "166cdc8f0cdae7:11717"
   },
   "lumen-weekly": {
@@ -2398,7 +2398,7 @@
       0,
       0
     ],
-    "planShape": "bef3c2c84bcc7:147246",
+    "planShape": "c0ab2a9b8ebd0:148195",
     "planNumbers": [
       64,
       2,
