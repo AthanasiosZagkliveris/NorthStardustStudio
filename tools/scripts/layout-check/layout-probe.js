@@ -837,14 +837,14 @@
                     return null;
                 }
                 const first = glyphs[0], last = glyphs[glyphs.length - 1];
-                // The head of an optional field or the Completed row (a tick, the words, the 24px "i"): its row is what the box stands 6px under, not the words' line.
+                // The head of an optional field or the Completed row (a tick, the words, the "i"): its row is what the box stands 6px under, not the words' line.
                 const head = label.closest(".optional-field-head, .business-capability-done");
                 if (head) {
                     const row = rect(head);
                     const mark = head.querySelector(".info-note-button");
                     return { top: Math.min(row.top, mark ? rect(mark).top : row.top), bottom: Math.max(row.bottom, mark ? rect(mark).bottom : row.bottom), left: Math.min(...glyphs.map(g => g.left)), right: Math.max(...glyphs.map(g => g.right)) };
                 }
-                // An "i" in the label (24px, taller than the words' line) is part of its last line: the box stands 6px under it.
+                // An "i" in the label (it can stand taller than the words' line) is part of its last line: the box stands 6px under it.
                 const mark = label.querySelector(".info-note-button");
                 const markBox = mark && visible(mark) ? rect(mark) : null;
                 return { top: Math.min(first.top + first.height / 2 - line / 2, markBox ? markBox.top : Infinity), bottom: Math.max(last.top + last.height / 2 + line / 2, markBox ? markBox.bottom : -Infinity), left: Math.min(...glyphs.map(g => g.left)), right: Math.max(...glyphs.map(g => g.right)) };
@@ -1053,7 +1053,7 @@
                 if (next.matches(".business-card-summary")) {
                     continue;
                 }
-                // (An "i" or a tick box is 24px and stands on its row's centre line: it may rise above a row of words, so it does not count for where the body starts.)
+                // (An "i" or a tick box stands on its row's centre line: it may rise above a row of words, so it does not count for where the body starts.)
                 bodyParts.push(...[next, ...next.querySelectorAll("*")].filter(element => visible(element) && !element.closest(".info-note") && !element.matches("input[type=checkbox]")).map(rect));
             }
             // Only what stands UNDER the head: a column set beside it (a
@@ -3215,13 +3215,15 @@
                 }
             }
         }
-        // 19. THE "i" of a coloured card: the ground of its surface (opaque), a stroke and its letter in the darker tint, 3:1 between them, 24px (the library's contract for the "i").
+        // 19. THE "i" of a coloured card: the ground of its surface (opaque), a stroke and its letter in the darker tint, 3:1 between them, its one size, 16px
+        //     (--info-disc; owner, 2026-12-13; the library's contract for the "i").
+        const infoDisc = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--info-disc")) || 16;
         for (const button of [...document.querySelectorAll(".business-capability .info-note-button, .business-capability.info-note-button")].filter(visible)) {
             const style = getComputedStyle(button);
             const ground = rules.parseColor(style.backgroundColor);
             const ink = rules.parseColor(style.color);
-            if (!rules.near(rect(button).width, 24, 0.75) || !rules.near(rect(button).height, 24, 0.75)) {
-                fail("an i keeps its size (24px)", button, { width: rect(button).width, height: rect(button).height });
+            if (!rules.near(rect(button).width, infoDisc, 0.75) || !rules.near(rect(button).height, infoDisc, 0.75)) {
+                fail("an i keeps its size (16px)", button, { width: rect(button).width, height: rect(button).height });
             }
             if (button.getAttribute("aria-expanded") === "true" || button.matches(":hover, :focus-visible")) continue;
             // (An "i" has no background of its own: it stands on the ground of its surface, so that is the ground measured.)
