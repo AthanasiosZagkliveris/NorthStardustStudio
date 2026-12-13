@@ -175,9 +175,10 @@ describe("the optional answers in the documents", () => {
         return session;
     };
 
-    test("the founders' profiles replace the \"not covered\" lines under Management", () => {
+    test("the founders' profiles fill Management; with none, the part with nothing to say is left out", () => {
         const plain = partOf(planOf({ ...base(), identity: withoutProfile() }), "## 7. Management and Organisation");
-        expect(plain).toContain("### Experience and CVs\n\nNot covered by the Foundation answers.");
+        expect(plain).not.toContain("### Experience and CVs");
+        expect(plain).not.toContain("Not covered by the Foundation answers.");
         expect(plain).not.toContain("Capability Gaps");
         expect(plain).not.toContain("### Founder Profiles");
 
@@ -216,7 +217,7 @@ describe("the optional answers in the documents", () => {
         expect(partOf(planOf({ ...base(), business: noMarketing }), "## 7. Management and Organisation")).toContain("- Marketing & social media: not covered yet\n");
 
         const none = withAnswer(3, "business", AnswerType.BusinessCapability, value => ({ ...value, skillsNeeded: [], skillsOther: [], skillsNotes: "" }));
-        expect(partOf(planOf({ ...base(), business: none }), "## 7. Management and Organisation")).toContain("### Skills and Cover\n\nNot covered by the Foundation answers.");
+        expect(partOf(planOf({ ...base(), business: none }), "## 7. Management and Organisation")).not.toContain("### Skills and Cover");
     });
 
     test("every achievement reaches the plan, and untyped skills come last, as written", () => {
@@ -309,8 +310,8 @@ describe("the industry outlook in the documents", () => {
     // A rating since 2026-11-04 (Questions 12): the documents print its point and, at an end, its words.
     const trend = "5";
 
-    test("the plan's Market Analysis gives each segment's market size and outlook, or says it is not covered", () => {
-        expect(market(withOutlook(""))).toContain("### Market Size and Industry Outlook\n\nNot covered by the Foundation answers.");
+    test("the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out", () => {
+        expect(market(withOutlook(""))).not.toContain("### Market Size and Industry Outlook");
         const given = market(withOutlook(trend));
         expect(given).not.toContain("Not covered by the Foundation answers.");
         expect(given).toContain("Is your market growing or shrinking?: 5 of 5 (Booming)");

@@ -467,7 +467,7 @@ function strategyBlocks(f: Foundation): ExportBlock[] {
         [monthName(value.start), monthName(value.end)].filter(Boolean).join(" – ");
     const bullets = bulletCell;
     // (Opportunities and Threats as the Strategy page shows them: the market's starts while a quadrant was never edited; swotStartsOf.)
-    const shown = withRatedLines(strategySwotShown(foundation, swotStartsOf(f)), foundation.changeEffects);
+    const shown = swotShownOf(f);
     const swot = (id: "strengths" | "weaknesses" | "opportunities" | "threats") => shown[id];
 
     /* Every Objective, numbered as the Strategy System numbers them. */
@@ -526,6 +526,11 @@ function strategyBlocks(f: Foundation): ExportBlock[] {
     ];
 }
 
+/** The SWOT as the Strategy page shows it: the market's starts while a quadrant was never edited (swotStartsOf), its rated lines. */
+function swotShownOf(f: Foundation) {
+    return withRatedLines(strategySwotShown(f.strategyFoundation, swotStartsOf(f)), f.strategyFoundation.changeEffects);
+}
+
 function riskBlocks(f: Foundation): ExportBlock[] {
     // Both Financial pages raise some of the same signals ("Funding
     // Dependency"): each is said once, here.
@@ -538,12 +543,11 @@ function riskBlocks(f: Foundation): ExportBlock[] {
             }
         });
     const signals = [...byTitle.values()];
-    // The External Threats and Internal Weaknesses already read under
-    // the SWOT table (Strategy and Milestones): pointed to, not repeated.
-    const hasSwot = (f.strategyFoundation.swot.threats?.length ?? 0) > 0 ||
-        (f.strategyFoundation.swot.weaknesses?.length ?? 0) > 0;
+    // A real plan's risks are named, not pointed to (Questions 20, section 9): the SWOT's Weaknesses and Threats, as the Strategy page shows them.
+    const shown = swotShownOf(f);
     return [
-        ...(hasSwot ? paragraph("See SWOT: Weaknesses and Threats, under Strategy and Milestones.") : []),
+        ...titled("Internal Weaknesses", list((shown.weaknesses ?? []).map(text).filter(Boolean))),
+        ...titled("External Threats", list((shown.threats ?? []).map(text).filter(Boolean))),
         ...titled("Financial Signals", list(signals.map(signal => signal.title + ": " + signal.text)))
     ];
 }
@@ -763,8 +767,22 @@ function projectionBlocks(f: Foundation): ExportBlock[] {
 }
 
 /** What a standard plan section asks for and the Foundation answers do not collect: said, never made up. */
+const NOT_COVERED = "Not covered by the Foundation answers.";
 function notCovered(title: string): ExportBlock[] {
-    return [heading(title), ...paragraph("Not covered by the Foundation answers.")];
+    return [heading(title), ...paragraph(NOT_COVERED)];
+}
+
+/**
+ * A PART WITH NOTHING TO SAY IS LEFT OUT (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require, efficiently): a heading whose
+ * only words are "Not covered by the Foundation answers." is dropped from the document. The Review still lists each one, from businessPlan(..., { gaps: true }).
+ */
+function withoutGaps(blocks: ExportBlock[]): ExportBlock[] {
+    return blocks.filter((block, index) => {
+        const next = blocks[index + 1];
+        const gapHeading = block.kind === "subheading" && next?.kind === "paragraph" && next.text === NOT_COVERED;
+        const gapText = block.kind === "paragraph" && block.text === NOT_COVERED && blocks[index - 1]?.kind === "subheading";
+        return !gapHeading && !gapText;
+    });
 }
 
 /** The Appendix: the costs in full, and the brand's style guide -- its colours, type and hierarchy, then its pictures. */
@@ -898,7 +916,7 @@ function financialDocument(f: Foundation, title: string, parts: [string, ExportB
         documentSubtitle: "Figures are estimates over a " + planLength(f.financial) + "-month plan from " + planMonthLabel(f.financial.planStart, 1) + ".",
         documentMeta: coverLines(f),
         documentLogo: brandPictures(f.brandInventoryValue).logo,
-        sections: parts.map(([heading, blocks], index) => section(index + 1, heading, blocks.length > 0 ? blocks : paragraph("Not answered yet.")))
+        sections: parts.filter(([, blocks]) => blocks.length > 0).map(([heading, blocks], index) => section(index + 1, heading, blocks))
     };
 }
 
@@ -923,7 +941,7 @@ export function financialPlan(sessions: FoundationSessions): ExportContent {
     ]);
 }
 
-export function businessPlan(sessions: FoundationSessions): ExportContent {
+export function businessPlan(sessions: FoundationSessions, options: { gaps?: boolean } = {}): ExportContent {
 
     const f = readFoundation(sessions, { wholeOnly: true });
 
@@ -952,8 +970,10 @@ export function businessPlan(sessions: FoundationSessions): ExportContent {
             "Figures are estimates over a " + planLength(f.financial) + "-month plan from " + planMonthLabel(f.financial.planStart, 1) + ".",
         documentMeta: coverLines(f),
         documentLogo: brandPictures(f.brandInventoryValue).logo,
-        sections: parts.map(([title, blocks], index) => section(index + 1, title,
-            blocks.length > 0 ? blocks : paragraph("Not answered yet.")))
+        sections: parts
+            .map(([title, blocks]) => [title, options.gaps ? blocks : withoutGaps(blocks)] as const)
+            .filter(([, blocks]) => blocks.length > 0)
+            .map(([title, blocks], index) => section(index + 1, title, [...blocks]))
     };
 
 }
