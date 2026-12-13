@@ -38,7 +38,8 @@ function collect(from) {
         // (Or the report of the run itself (vitest run --reporter=json): CI writes it beside the unit tests, so the tests are not collected twice; the same
         // tests, the same words; owner, 2026-12-12, "other smart and efficient ways to optimise and speed up the checks".)
         if (list.testResults) {
-            list = list.testResults.flatMap(file => file.assertionResults.map(test => ({ file: file.name, name: [...test.ancestorTitles, test.title].join(" > ") })));
+            // (A test skipped on purpose (skipIf, a writer run by hand) is not in `vitest list`: left out here too.)
+            list = list.testResults.flatMap(file => file.assertionResults.filter(test => !["skipped", "pending", "todo"].includes(test.status)).map(test => ({ file: file.name, name: [...test.ancestorTitles, test.title].join(" > ") })));
         }
     } else {
         const dir = mkdtempSync(join(tmpdir(), "tests-list-"));
