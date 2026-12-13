@@ -643,7 +643,7 @@ const CITED_DOCS = [
     ["questions/13-profile-questions.md", true],
     ["questions/07-organisation-tile.md", true],
     ["questions/08-positioning-tile.md", true],
-    ["interface/10-help-texts-guide.md", true],
+    ["interface/09-help-texts-guide.md", true],
     ["questions/14-competitor-questions.md", true],
     ["questions/15-value-proposition.md", true],
     ["questions/16-offering-questions.md", true],

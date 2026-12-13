@@ -1,5 +1,5 @@
 /**
- * The colour ladders (Interface 13 s2.1): the few colours every token is drawn from.
+ * The colour ladders (Design 5 s2.1): the few colours every token is drawn from.
  *
  * Each reading mode has six families -- neutral, blue, red, orange, amber, green -- and each
  * family is one ladder of tones: the same OKLab lightness steps in every family, the
@@ -49,7 +49,7 @@ const FAMILY = {
 };
 const taper = L => Math.max(0, Math.min(1, (1 - L) / 0.3, L / 0.3));
 
-/** The tokens a ladder passes through exactly: the four seeds of a mode and the inks set by the owner (Interface 13 s6). */
+/** The tokens a ladder passes through exactly: the four seeds of a mode and the inks set by the owner (Design 5 s6). */
 export const ANCHORS = ["bg-page", "bg-surface", "bg-panel", "bg-card-tint", "text-body", "text-default", "text-faint", "text-subtle", "line-rule", "text-primary", "bg-primary", "text-danger"];
 
 export function ladders(mode) {
@@ -177,7 +177,7 @@ export function offLadder(ladderSet, sources = { resolveMode }) {
 if (process.argv[1].endsWith("ladders.mjs") && process.argv.includes("--check")) {
     const { ladders: written } = await import("../../../src/styles/tokens/tokens.ts");
     const misses = offLadder(written);
-    if (misses.length) { console.error("Colours on no ladder (Interface 13 s2.1):\n  " + misses.join("\n  ")); process.exit(1); }
+    if (misses.length) { console.error("Colours on no ladder (Design 5 s2.1):\n  " + misses.join("\n  ")); process.exit(1); }
     console.log("Every colour token is on its mode's ladder (" + ["light", "dark", "sepia"].map(m => m + " " + Object.values(written[m]).flat().length).join(", ") + " tones).");
 } else if (process.argv[1].endsWith("ladders.mjs")) {
     const write = process.argv.includes("--write");
@@ -207,12 +207,12 @@ if (process.argv[1].endsWith("ladders.mjs") && process.argv.includes("--check"))
             }
             if (extra.length) {
                 const at = block.lastIndexOf("        ]\n    }");
-                block = block.slice(0, at) + "            {\n                note: \"On this mode's ladder (Interface 13 s2.1): tones that differ from light's.\",\n                tokens: [\n" + extra.join("\n") + "\n                ]\n            },\n" + block.slice(at);
+                block = block.slice(0, at) + "            {\n                note: \"On this mode's ladder (Design 5 s2.1): tones that differ from light's.\",\n                tokens: [\n" + extra.join("\n") + "\n                ]\n            },\n" + block.slice(at);
             }
             parts[i + 1] = block;
         });
         let joined = parts.join("");
-        const block = "/* ladders:begin (written by tools/scripts/colours/ladders.mjs --write) */\n/**\n * The colour ladders (Interface 13 s2.1): every opaque token of a mode, outside the card hues and the data colours, is one of\n * these tones. `npm run tokens` fails a value that is not.\n */\nexport const ladders: Record<Mode, Record<string, readonly string[]>> = " +
+        const block = "/* ladders:begin (written by tools/scripts/colours/ladders.mjs --write) */\n/**\n * The colour ladders (Design 5 s2.1): every opaque token of a mode, outside the card hues and the data colours, is one of\n * these tones. `npm run tokens` fails a value that is not.\n */\nexport const ladders: Record<Mode, Record<string, readonly string[]>> = " +
             JSON.stringify(Object.fromEntries(["light", "dark", "sepia"].map(m => { const usedBy = f => new Set([...solved[m].result].filter(([n]) => solved[m].fam.get(n) === f).map(([, v]) => rgbHex(v))); return [m, Object.fromEntries(Object.entries(solved[m].lad).map(([f, steps]) => [f, steps.filter(hex => usedBy(f).has(hex))]).filter(([, steps]) => steps.length))]; })), null, 4).replace(/"([a-z]+)":/g, "$1:") + ";\n/* ladders:end */\n";
         joined = /\/\* ladders:begin[\s\S]*?ladders:end \*\/\n/.test(joined) ? joined.replace(/\/\* ladders:begin[\s\S]*?ladders:end \*\/\n/, block) : joined.replace("export const cardTint", block + "\nexport const cardTint");
         writeFileSync(file, joined);

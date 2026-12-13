@@ -171,7 +171,7 @@ interface PathPart {
     go?: () => void;
 }
 
-/** THE PATH BEFORE A DIALOG'S TITLE (AI 9, "The dialog header"): what a dialog opened inside another dialog shows before its own title. Empty at the first level. */
+/** THE PATH BEFORE A DIALOG'S TITLE (Design 2, "The dialog header"): what a dialog opened inside another dialog shows before its own title. Empty at the first level. */
 export const DialogLeadContext = createContext<readonly PathPart[]>([]);
 
 /** The whole path of the dialog a component stands in (its lead, its title, its open views): what a dialog opened inside it shows before its own title. */
@@ -195,7 +195,7 @@ export const InitialBoxContext = createContext<string | null>(null);
 
 
 /**
- * A DIALOG'S TITLE (docs/11-ai/09-layout-rules.md, "The dialog header"): the section's heading, and -- on the SAME
+ * A DIALOG'S TITLE (docs/08-design/02-layout-rules.md, "The dialog header"): the section's heading, and -- on the SAME
  * line -- each view shown inside it after a slash: "6. Digital Infrastructure / Software", "Utilities / Electricity /
  * Studio electricity". The title keeps the title style; the slash (8px either side) and the names are the same size, regular,
  * muted; the "i" note stands after the last name (the nearest one that has a note), and a long header cuts the names with an
@@ -260,7 +260,7 @@ function HeadingWords({ title, info, noteSize }: { title: string; info?: InfoPoi
     const note = [...views].reverse().find(crumb => crumb.note)?.note ?? (info ? { label: title, points: info } : null);
     const trailing = note ? <InfoNote label={note.label} points={note.points} fullList size={noteSize} /> : null;
     // (THE PATH, ON ONE ROW (owner, 2026-12-11: "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default.
-    // Hovering on another, would make that one fully visible. The last (current) one should covered as the last option."; AI 9, "The dialog header"): the
+    // Hovering on another, would make that one fully visible. The last (current) one should covered as the last option."; Design 2, "The dialog header"): the
     // dialogs this one was opened from (DialogLeadContext), its title, and the views opened inside it, each after a slash. The part shown now is bold and whole;
     // the parts before it are regular links back to their views (owner, 2026-12-09), and they shorten with "..." first where the row is too short.)
     const parts: { name: string; go?: () => void; kind: "lead" | "title" | "view" }[] = [

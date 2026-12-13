@@ -27,7 +27,7 @@
     font: inherit;
     font-size: var(--link-size, var(--font-body)) !important;
     font-weight: 400 !important;
-    /* (A link drawn as a button starts from no tracking of its own -- not a button's 10% -- so it has the bold's letter spacing alone, as Interface 6 says: it stood at
+    /* (A link drawn as a button starts from no tracking of its own -- not a button's 10% -- so it has the bold's letter spacing alone, as Interface 5 says: it stood at
        0.15em, letter-spaced, on every link button; owner's screenshots, 2026-11-19 00:45 UTC+2, the 2026-11-19 reconciliation.) */
     --rest-tracking: 0em;
     letter-spacing: var(--bold-tracking) !important;
@@ -38,7 +38,7 @@
     transition: text-indent 0s;
 }
 
-/* (A LINK IN A LINE OF TEXT IS THE LINE'S SIZE (owner, 2026-12-10: Terms and Privacy 14px beside "(c) 2026 North Stardust" at 12px on a phone; AI 9 s6,
+/* (A LINK IN A LINE OF TEXT IS THE LINE'S SIZE (owner, 2026-12-10: Terms and Privacy 14px beside "(c) 2026 North Stardust" at 12px on a phone; Design 2 s6,
    "A link in a line of text"): a link standing in a paragraph's words takes the paragraph's size -- a caption's note, its Install, Terms and Privacy, a muted
    note's link -- through the links' own hook, never a rule of the place's. A link on its own keeps the body size. Rule table `link-in-line-size`.) */
 p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-text-button, .legal-entity-name-link, .business-capability-link, .business-capability-child-name, .business-capability-responsibility-link):is(button, a, span) {
@@ -119,7 +119,7 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 
 /* ON A COLOURED BAND the link takes the deeper blue (the shared band, .legal-entity-org-band: 12% of the card's ink over the card): the default blue fell
    to 4.2:1 there; the deeper one keeps 4.5:1 or more (WCAG 2.2 AA; found by the card audit, 2026-11-10). In a part drawn in a hue of its own, the hue's deep
-   ink (owner, 2026-12-10: "All the colours should be related to their root chapter card!"; Interface 13 s6). */
+   ink (owner, 2026-12-10: "All the colours should be related to their root chapter card!"; Design 5 s6). */
 .legal-entity-org-band :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-text-button, .legal-entity-name-link, .business-capability-link, .business-capability-child-name, .business-capability-responsibility-link):is(button, a, span) {
     color: var(--card-ink, var(--text-primary-ink)) !important;
 }
@@ -136,7 +136,7 @@ p > :is(.text-link, .business-engagement-link, .channel-resource-open, .notepad-
 
 /* THE DIALOG HEADER'S PARTS (owner, 2026-12-09: "The user could hover over the other (previous) parts, and click on them to visit them. Hovering over reaction."): the
    title and the names before the one shown now are links back to their views; they keep the header's one style -- the title's size and ink, regular at rest -- and
-   take the links' reaction under the pointer (bold and underlined). AI 9, "The dialog header". */
+   take the links' reaction under the pointer (bold and underlined). Design 2, "The dialog header". */
 :is(.text-link):is(button).dialog-heading-crumb {
     --link-ink: var(--title-ink);
     --link-size: 1em;

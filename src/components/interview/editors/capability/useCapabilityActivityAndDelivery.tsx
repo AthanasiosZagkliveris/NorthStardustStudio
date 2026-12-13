@@ -996,7 +996,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     components only: SingleColumn, EngagementBoxes, EngagementBox.) */}
                 {/* (THE ORDER A FOUNDER THINKS IN (owner, 2026-11-18 10:38): what is delivered, who does it and how long, how many at once, what can hold it up,
                     then the results -- while one runs and at the expected sales -- once every answer they read is given.) */}
-                {/* (One label column, the card's widest side label and "i", its people's names included: AI 9 s5, "A measured label column"; owner, 2026-12-13,
+                {/* (One label column, the card's widest side label and "i", its people's names included: Design 2 s5, "A measured label column"; owner, 2026-12-13,
                     Delivery: "Fix the columns".) */}
                 <OneLabelColumn labels=".business-field-side > :first-child, .delivery-person > :first-child" variable="--phone-label-col" />
                 <CardBody parts={[{ column: true, boxes: [
@@ -1137,7 +1137,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         (sessions || batches) && { key: "at-once", title: "How Many at Once", bands: [
                             /* DV6, customers in one session: a class, a workshop, an event (Questions 19; owner, 2026-11-17). */
                             /* (A side-label row as the card's other numbers: the label in the label column, wrapping with its "i", the cell at its step
-                                beside it; owner, 2026-12-09, "Make the field's layout horizontal"; AI 9 s4, "One grid in a floated card".) */
+                                beside it; owner, 2026-12-09, "Make the field's layout horizontal"; Design 2 s4, "One grid in a floated card".) */
                             sessions && (
                     <CardBody parts={[{ field: "Customers in one session", info: DELIVERY_HELP.perSession, side: true, by: "business", control: <>
                         <NumberCell
@@ -1213,7 +1213,7 @@ batches && (
                     return (
                         <>
                             {/* (Beside their labels, each cell as wide as its content -- the picker its longest option, the units a count (XS): owner, 2026-12-09, "The
-                                drop-down cell is too long. Check if its largest option, could fit next to its label" and "It could fit also, next to its label"; AI 9 s4,
+                                drop-down cell is too long. Check if its largest option, could fit next to its label" and "It could fit also, next to its label"; Design 2 s4,
                                 a count is XS. "Which supplier?" below the same.) */}
                             <CardBody parts={[{ field: "Which one?", info: DELIVERY_HELP.equipment, side: true, by: "business", control: <>
                                 {owned.length === 0

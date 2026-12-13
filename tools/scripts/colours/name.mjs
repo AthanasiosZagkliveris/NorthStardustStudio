@@ -1,5 +1,5 @@
 /*
-    NAMES A DRAWN COLOUR BY ITS TOKEN (Interface 13, "Colours"): every colour of src/styles/tokens/tokens.ts in a reading mode, the plain tokens and each
+    NAMES A DRAWN COLOUR BY ITS TOKEN (Design 5, "Colours"): every colour of src/styles/tokens/tokens.ts in a reading mode, the plain tokens and each
     card-tint family in the seven palette hues, as the browser draws it (0-255), and the token or tokens a colour read from the app matches.
 */
 import { readFileSync, readdirSync, statSync } from "node:fs";

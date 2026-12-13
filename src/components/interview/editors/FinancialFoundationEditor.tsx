@@ -611,7 +611,7 @@ export default function FinancialFoundationEditor({
         const rows = schedule.kind === "instalments" ? schedule.instalments : schedule.kind === "milestone" ? schedule.milestones : [];
         const sum = total === null || total <= 0 ? 0 : Math.round(rows.reduce((all, row) => all + (parseAmount(row.amount) ?? 0), 0) / total * 10000) / 100;
 
-        // INSTALMENTS, as the Payment Plan's (AI 9 s11, "The payment plan"): the number makes that many equal rows, the first in the first month chosen (else the
+        // INSTALMENTS, as the Payment Plan's (Design 2 s11, "The payment plan"): the number makes that many equal rows, the first in the first month chosen (else the
         // plan's first), the last in the last chosen (else a month apart each); the months between follow the first and the last, evenly.
         const between = (first: StrategyMonthValue, last: StrategyMonthValue, count: number): StrategyMonthValue[] => {
             const from = monthOrdinal(first);

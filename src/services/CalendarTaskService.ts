@@ -286,7 +286,7 @@ export interface CalendarTask {
     /** On the user's own Calendar: the Organisation the date is from (none for the user's general notes). */
     organizationId?: string;
 
-    /** Where its link lands (AI 9 s10): the card and its field, a key date's field or setting, else its page. Opened by openPlace. */
+    /** Where its link lands (Design 2 s10): the card and its field, a key date's field or setting, else its page. Opened by openPlace. */
     open?: LinkTarget;
 
     /** For the date of a card: what the date is ("Starts", "Ends", "Warranty until") and the card's name. */
@@ -307,7 +307,7 @@ export interface CalendarTask {
 }
 
 /**
- * Where a key date's link lands (AI 9 s10): the field it is typed in (the Organisation's Registration Date and Opening Date) or the Settings row it comes
+ * Where a key date's link lands (Design 2 s10): the field it is typed in (the Organisation's Registration Date and Opening Date) or the Settings row it comes
  * from (the Plan Start; the stages' windows, from the Opening Date and the durations in Settings).
  */
 function keyDateTarget(key: string): LinkTarget {

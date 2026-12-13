@@ -1,6 +1,6 @@
 /*
     THE NUMBER CELL'S WIDTH STEP (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes according to
-    their use and place"; Library 2, VAR019 width step; AI 9 s4): NumberCell sets data-size from its field's limits (numberStep), and this is
+    their use and place"; Design 7, VAR019 width step; Design 2 s4): NumberCell sets data-size from its field's limits (numberStep), and this is
     the one rule that turns it into a width. A page never writes a number cell's width (lint:cells). It comes in layer(parts), after `screen`
     (app.css), so no page's or screen's rule changes it. A cell that fills the rest of its row on a phone (a price range's From and To) does
     so with its flex basis, which the width does not override.
@@ -11,7 +11,7 @@
 .number-cell[data-size="date"] { width: var(--control-date); max-width: 100%; }
 .number-cell[data-size="s"] { width: var(--control-s); max-width: 100%; }
 
-/* THE NUMBER CELL'S HEIGHT: every single-line cell of a card is --card-cell-height (44px) high (AI 9 s11, "Every cell of a card is `--card-cell-height`
+/* THE NUMBER CELL'S HEIGHT: every single-line cell of a card is --card-cell-height (44px) high (Design 2 s11, "Every cell of a card is `--card-cell-height`
    (44px) high"), whatever the text size of the screen group: the text sizes of 2026-12-08 left a cell its padding and its line only (41px on a laptop,
    38px on a phone). Nightly layout check, "a founder's cells each at their width step and 45px high" and "control width is a size step". */
 .number-cell { min-height: var(--card-cell-height); }

@@ -1,6 +1,6 @@
 # 2. Layout rule coverage
 
-Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from AI 9 (`docs/11-ai/09-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of AI 9's tables in sections 1, 3, 4, 5 and 6; the tokens of section 2 are checked by `npm run tokens:check`.
+Status: **generated**, written 2026-12-03, by `node tools/scripts/layout-check/coverage.mjs` from Design 2 (`docs/08-design/02-layout-rules.md`) and the rule table (`tools/scripts/layout-check/rules.mjs`); do not edit it by hand. Which written layout rule has a check (Research 20, section 4, step 2). The rows are the rows of Design 2's tables in sections 1, 3, 4, 5 and 6; the tokens of section 2 are checked by `npm run tokens:check`.
 
 Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on every page and layer at the sizes the row names. "Elsewhere" names the probe's rulebook (`layout-probe.js`, the desktop widths), the Screens comparison of every pull request (`screens.mjs`: every element's final style at phone upright, sideways and laptop against main), or a test.
 
@@ -8,9 +8,9 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 ## Checked
 
-| AI 9 | Rule | Check ids | Elsewhere |
+| Design 2 | Rule | Check ids | Elsewhere |
 |---|---|---|---|
-| s1 | Proximity |  | probe: "label gap (6) and row gap (12, or 24 across a dividing rule) in every card" (AI 9 s18, Rules checked) |
+| s1 | Proximity |  | probe: "label gap (6) and row gap (12, or 24 across a dividing rule) in every card" (Design 2 s18, Rules checked) |
 | s1 | Right-sized controls |  | probe: "control width is a size step" |
 | s1 | Readability |  | probe: "a tile's list text holds 4.5:1 on the tile", "a box name over a floating card holds 4.5:1" |
 | s1 | Noise |  | Review (AI 2 s13): a principle judged on the screen, no one measure |
@@ -143,7 +143,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 ## Guarded by the Screens comparison only
 
-| AI 9 | Rule | Why a measure is not needed, or what is still to write |
+| Design 2 | Rule | Why a measure is not needed, or what is still to write |
 |---|---|---|
 | s4 | Page width (the title rule) | a computed width; every change shows at the five Screens sizes |
 | s4 | A frame's head (its title) | one token (--section-head-height), checked by tokens:check |
@@ -164,5 +164,5 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 
 ## No check yet
 
-| AI 9 | Rule |
+| Design 2 | Rule |
 |---|---|

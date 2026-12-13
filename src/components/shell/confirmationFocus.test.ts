@@ -10,7 +10,7 @@ function press(shiftKey = false) {
     return event.defaultPrevented;
 }
 
-/** The keyboard stays in an open confirmation (Interface 7, P6; WCAG 2.2, 2.1.2 and 2.4.3). */
+/** The keyboard stays in an open confirmation (Interface 6, P6; WCAG 2.2, 2.1.2 and 2.4.3). */
 describe("an open confirmation", () => {
     beforeAll(() => installConfirmationFocus(document));
 

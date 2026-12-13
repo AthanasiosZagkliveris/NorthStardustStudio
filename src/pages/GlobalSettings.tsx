@@ -246,7 +246,7 @@ export default function GlobalSettings() {
         }
     }
 
-    /* THE FIELD BANDS' RUN (AI 9 s8, "Every tint has a reason": a field band at 12%, alternating with the ground question by question, the first under any title
+    /* THE FIELD BANDS' RUN (Design 2 s8, "Every tint has a reason": a field band at 12%, alternating with the ground question by question, the first under any title
        untinted; owner, 2026-12-06, "On Settings, the lines and coloured bands system, needs improvement, and a logic!"): every row of the page takes the next step
        of the run as it is drawn (`data-band="on"` every second row), and a section's title or a group of assets starts the run again. The upright phone paints it
        (global-settings.css); the wider screens' tables keep their rows. */
@@ -255,7 +255,7 @@ export default function GlobalSettings() {
     const restartBands = () => { bandAt = 0; return null; };
 
     /** A section's title with its details in an "i" (nothing is written under it). */
-    // (ON THE ONE SECTION BAND PART (AI 9 s8, "Section band": every band that opens a Section carries `.section-band`, drawn by section-band.css alone): its
+    // (ON THE ONE SECTION BAND PART (Design 2 s8, "Section band": every band that opens a Section carries `.section-band`, drawn by section-band.css alone): its
     // 48px, its words' size on every screen, its double line before it; the first, under the page's title, has none.)
     const sectionTitle = (title: string, details?: string, first = false) => restartBands() ?? (
         <h2 className="review-group-title section-band" data-band-first={first || undefined}>
@@ -481,7 +481,7 @@ export default function GlobalSettings() {
                                         <td>
                                             {/* (A FEE THE APP KEEPS IS A REPORT (owner, 2026-12-09: "For the Channel Fees, in App Fees ( not added by the user), their name cells
                                                 should not be editable. Their names should be as report. Also, their Notes' structure need improvement, and cannot be editable."):
-                                                its name and its note are text the app fills in (AI 9, "Text the app fills in"); a row the user made keeps its cells.) */}
+                                                its name and its note are text the app fills in (Design 2, "Text the app fills in"); a row the user made keeps its cells.) */}
                                             {appFees.some(entry => entry.id === row.id)
                                                 ? <span className="legal-entity-readonly-text settings-fee-name">{row.channel}</span>
                                                 : (

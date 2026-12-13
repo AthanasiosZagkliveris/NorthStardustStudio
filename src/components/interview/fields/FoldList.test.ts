@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { hyphenKept } from "./FoldList.tsx";
 
-// (AI 9 s6, "A folded list on a card is one component": a wrapping line keeps a hyphenated word whole; owner, 2026-12-12, "Market / Pop-" + "up".)
+// (Design 2 s6, "A folded list on a card is one component": a wrapping line keeps a hyphenated word whole; owner, 2026-12-12, "Market / Pop-" + "up".)
 describe("hyphenKept", () => {
     it("joins a hyphen to the letter after it", () => {
         expect(hyphenKept("Market / Pop-up")).toBe("Market / Pop-⁠up");

@@ -45,7 +45,7 @@ export interface CardDate {
     name: string;
     /** What the date is: "Starts", "Ends", "Warranty until", "Payment 2". */
     label: string;
-    /** The card that holds the date (its id), and the field of the card the date is in (the end of its key: "end-date"); a link opens them (AI 9 s10). */
+    /** The card that holds the date (its id), and the field of the card the date is in (the end of its key: "end-date"); a link opens them (Design 2 s10). */
     card?: string;
     field?: string;
 }

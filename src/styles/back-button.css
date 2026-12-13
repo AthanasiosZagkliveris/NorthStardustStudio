@@ -186,9 +186,9 @@ body:has(.section-tile-overlay .page-top-back) .conversation-card > .page-top-ba
 
         /* (ONE TITLE STYLE FOR EVERY TOP (owner, 2026-12-03 11:08 UTC+2, Activities' dialog and its card: "Same name, bold both, same card colour, but the text has
            different spacing and colour! Fix it!!!!"; the Colours card's title the same): a floating card's caption took the card's ink and 0.02em, a dialog's
-           title the titles' ink and the bold 0.05em; every layer's title now takes the titles' ink and, bold as the page's title, the bold tracking (AI 9 s6, "Tracking follows weight", 2026-12-12).) */
+           title the titles' ink and the bold 0.05em; every layer's title now takes the titles' ink and, bold as the page's title, the bold tracking (Design 2 s6, "Tracking follows weight", 2026-12-12).) */
         color: var(--card-ink, var(--title-ink, var(--text-default)));
-        /* (Bold, so the bold tracking: AI 9 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing".) */
+        /* (Bold, so the bold tracking: Design 2 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing".) */
         letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
 
     }
@@ -671,7 +671,7 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
         }
 
         /* (A dialog's title is in capitals (02-open-cards-and-boxes.css, "A dialog's title in capitals"), so at the top it keeps the capitals' 0.05em: spacing by
-           case, AI 9 s4.) */
+           case, Design 2 s4.) */
         .section-tile-dialog [data-part~="dialog-title"]:not(.section-band-stacked, .capability-overview-bar)[data-top-title],
         .section-tile-dialog [data-part~="dialog-title"]:not(.section-band-stacked, .capability-overview-bar) :is([data-top-title], [data-top-title] :is(.field-group-title, .business-foundation-subhead, .field-group-title *)):not(.info-note, .info-note *, [data-part~="label"], [data-part~="label"] *) {
 
@@ -792,7 +792,7 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
 @layer screen {
 
-    /* (A CARD THE APP MAKES, AS A PHONE'S TOP LAYER: ITS TITLE BAND 12px ROUND ITS WORDS (owner, 2026-12-09, a phone's Referrals card: "Fix the gaps"; AI 9 s8, a
+    /* (A CARD THE APP MAKES, AS A PHONE'S TOP LAYER: ITS TITLE BAND 12px ROUND ITS WORDS (owner, 2026-12-09, a phone's Referrals card: "Fix the gaps"; Design 2 s8, a
        band's words 12px inside it, the phone rhythm's "a band's content stands 12px under its top"): its number and static name are words, not a cell, so the
        number keeps the name's line, not a cell's 44px, and the card adds no room of its own over the head -- the layer's 12px is the band's. Layout check
        "band-content-top".) */
@@ -822,7 +822,7 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
 
 }
 
-/* (A TITLE ROW'S BUTTONS NO TALLER THAN ITS LINE (AI 9 s4, "A phone's title row, band and scrolling": "a button beside the title never taller than the title's
+/* (A TITLE ROW'S BUTTONS NO TALLER THAN ITS LINE (Design 2 s4, "A phone's title row, band and scrolling": "a button beside the title never taller than the title's
    line"): the Inventory's 32px funnel stood 4px past the title's 28px line, so its band was 58px beside every other top band's 54px (owner, 2026-12-13
    08:38 UTC+2: "Why bands have different high?"; check `phone-top-band-height`). It keeps its size and press area, its room overlapping the band's 12px.) */
 @layer screen {

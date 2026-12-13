@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { WelcomeService } from "./WelcomeService";
 
-describe("WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 12)", () => {
+describe("WelcomeService (the invitation, the tours and the first-time hints, each once on a device: Interface 11)", () => {
 
     beforeEach(() => localStorage.clear());
 

@@ -51,7 +51,7 @@ import { OrganizationService } from "../services/OrganizationService";
 import { continuePlace, systemPages, systemProgress, type ContinuePlace } from "../services/ProgressService";
 import type { PageStatus } from "../framework/engine/status/PageStatus";
 
-/** The sizes a symbol is drawn at (Interface 11, section 3: the ladder). */
+/** The sizes a symbol is drawn at (Interface 10, section 3: the ladder). */
 const SYMBOL_LADDER = [20, 24, 36, 48, 66, 84, 120];
 
 export default function SystemSelection() {
@@ -95,7 +95,7 @@ export default function SystemSelection() {
     const shownCapabilityRef = useRef(shownCapability);
     shownCapabilityRef.current = shownCapability;
 
-    // (THE HEADER'S ORGANISATION LINK WHILE THIS PAGE IS OPEN (owner, 2026-12-11; Interface 1, "The header's two links"): pressed here, it names the Foundation
+    // (THE HEADER'S ORGANISATION LINK WHILE THIS PAGE IS OPEN (owner, 2026-12-11; Design 4, "The header's two links"): pressed here, it names the Foundation
     // again, so the page turns to it from the Capabilities too.)
     const askedCapability = (location.state as { capability?: string } | null)?.capability;
     useEffect(() => {
@@ -346,7 +346,7 @@ export default function SystemSelection() {
                         const gap = Math.round(12 * fits / side);
                         // (Where the page's first row of tiles starts -- the chapter's edge, padding and head, 61px under its line -- less where this one starts.)
                         // (THE SYMBOL ON ITS OWN DRAWN SIZE (owner, 2026-12-03: "once you scaled that much the system tiles, check if you can use different size of the
-                        // icons"; Interface 11, section 3, the ladder): the drawn size nearest the 40% of the tile the symbol takes, so a grown tile shows the drawing made
+                        // icons"; Interface 10, section 3, the ladder): the drawn size nearest the 40% of the tile the symbol takes, so a grown tile shows the drawing made
                         // for its size, never one scaled past it (2026-11-26 22:39: "Use the larger versions, do not scale up the existed icons!").)
                         const mark = SYMBOL_LADDER.reduce((best, step) => Math.abs(step - fits * 0.4) < Math.abs(best - fits * 0.4) ? step : best);
                         grow = { gap, lift: Math.round(chapterTop + 61 - (level - gap / 2 - fits)), mark };
@@ -551,7 +551,7 @@ export default function SystemSelection() {
     // resumes wherever the interview was last left.
     // `targetSectionNumber` is read by Conversation.tsx's own
     // loading effect.
-    /** A Calendar entry's link: where its date is (its card and field; AI 9 s10). */
+    /** A Calendar entry's link: where its date is (its card and field; Design 2 s10). */
     function openTask(task: CalendarTask) {
         if (task.open) {
             openLinkTarget(navigate, task.open);

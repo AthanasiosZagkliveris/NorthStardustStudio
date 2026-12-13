@@ -28,23 +28,23 @@ One-line definitions, so that terminology is the same in every document and Skil
 
 **Page** — one screen of a System, with its title and rails. **Chapter** — a frame on a page that holds Master Tiles. *Owner: Foundation 1, C.0.*
 
-**Master Tile / Tile** — the square on a page that opens a dialog (the page tile), and the other tile drawings (a section tile in a dialog, a category tile, a card tile); all are drawn by one `Tile` component. A **Diagram tile** is a Master Tile that stands for a drawing (the Roadmap). *Owner: `09-layout-rules.md`; Interface 1.*
+**Master Tile / Tile** — the square on a page that opens a dialog (the page tile), and the other tile drawings (a section tile in a dialog, a category tile, a card tile); all are drawn by one `Tile` component. A **Diagram tile** is a Master Tile that stands for a drawing (the Roadmap). *Owner: `02-layout-rules.md`; Design 4.*
 
-**Card / Floating card** — a card is an opened tile; a floating card is a card placed over the page (a placement, not a type); every floating card shares one width, content line and double rule between its sections. A card of a completed activity is grey. *Owner: `08-card-kinds.md`, `09-layout-rules.md`.*
+**Card / Floating card** — a card is an opened tile; a floating card is a card placed over the page (a placement, not a type); every floating card shares one width, content line and double rule between its sections. A card of a completed activity is grey. *Owner: `08-card-kinds.md`, `02-layout-rules.md`.*
 
-**Help tile** — a tile that holds no information of its own and only filters and presents records: the **Inventory** (every card with its cost, as tiles or a table, with a filter and sort window) and **Completed**. They stand in the footer band of the Business page Infrastructure & Capability (2 in the pages rail). *Owner: `09-layout-rules.md`, section 12.*
+**Help tile** — a tile that holds no information of its own and only filters and presents records: the **Inventory** (every card with its cost, as tiles or a table, with a filter and sort window) and **Completed**. They stand in the footer band of the Business page Infrastructure & Capability (2 in the pages rail). *Owner: `02-layout-rules.md`, section 12.*
 
-**Rail / page tab** — the bullets and page tags at the side of a page (Pages on the left, Sections on the right), and the tab that holds them with the Back button. *Owner: `09-layout-rules.md`.*
+**Rail / page tab** — the bullets and page tags at the side of a page (Pages on the left, Sections on the right), and the tab that holds them with the Back button. *Owner: `02-layout-rules.md`.*
 
-**Reading mode** — light, sepia, dark or auto, chosen in the header's Menu, under Appearance. **Token** — a named colour or size in `src/styles/tokens/tokens.ts`, generated into the stylesheets; the colours are tokens per mode. *Owner: `09-layout-rules.md`, section 2.*
+**Reading mode** — light, sepia, dark or auto, chosen in the header's Menu, under Appearance. **Token** — a named colour or size in `src/styles/tokens/tokens.ts`, generated into the stylesheets; the colours are tokens per mode. *Owner: `02-layout-rules.md`, section 2.*
 
-**Shared component** — a control or part drawn once and used everywhere (`AddButton`, `RemoveButton`, `NavArrow`, `FoldArrow`, `RadioChoice`, `TextLink`, `OptionPicker` and the rest); a look is a token or a global rule, never one page's own. *Owner: Interface 1.*
+**Shared component** — a control or part drawn once and used everywhere (`AddButton`, `RemoveButton`, `NavArrow`, `FoldArrow`, `RadioChoice`, `TextLink`, `OptionPicker` and the rest); a look is a token or a global rule, never one page's own. *Owner: Design 4.*
 
-**Tooltip** — a dark label above a pressed control that says in one sentence, beginning "Click to ...", what a click does. *Owner: Interface 8.*
+**Tooltip** — a dark label above a pressed control that says in one sentence, beginning "Click to ...", what a click does. *Owner: Interface 7.*
 
-**Layout check** — the automatic check of every Foundation page against the rulebook (`npm run check:layout`), with a baseline of known findings. *Owner: `09-layout-rules.md`, section 18.* **Card audit** — the check of one floating card against the card pattern: its width, content line and double rule (`npm run check:card`). *Owner: `09-layout-rules.md`.*
+**Layout check** — the automatic check of every Foundation page against the rulebook (`npm run check:layout`), with a baseline of known findings. *Owner: `02-layout-rules.md`, section 18.* **Card audit** — the check of one floating card against the card pattern: its width, content line and double rule (`npm run check:card`). *Owner: `02-layout-rules.md`.*
 
-**Library / contract / placement** — the assets library records every asset once with its variants and a contract (`src/library`); a placement says where an asset stands in the app; two logs record the changes. *Owner: Library 1.*
+**Library / contract / placement** — the assets library records every asset once with its variants and a contract (`src/library`); a placement says where an asset stands in the app; two logs record the changes. *Owner: Design 6.*
 
 **Settings** — the per-organization settings in the header (Financial plan, Business stages, Pay & tax, Assets, Rates, Reserve, Channel Fee Table). *Owner: Foundation 1, Part D 6.*
 

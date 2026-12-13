@@ -306,7 +306,7 @@ export function openLink(navigate: Navigate, link: NoteLink): void {
 
 /**
  * Opens a saved card: its page, then the card itself, and its field where `fieldEnd` names one (the end of its key), as every internal link opens a card
- * (openPlace, AI 9 s10). The Card notes, the Glossary's own terms and a setting's cards open their cards this way.
+ * (openPlace, Design 2 s10). The Card notes, the Glossary's own terms and a setting's cards open their cards this way.
  */
 export function openCard(navigate: Navigate, organizationId: string, systemNumber: number, sectionNumber: number, cardId: string, fieldEnd?: string): void {
     openPlace(navigate, cardId

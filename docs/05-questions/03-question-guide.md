@@ -2,7 +2,7 @@
 
 Status: **proposal**, written 2026-10-23. The Identity questions, the Segment card (Questions 12) and the Profile card in part (Questions 13) are built; the trees below are the design they came from, and the banners say where the built questions differ. This is the guide to the questions as a **flow**: which answer leads to which question, which questions are the key branches, what happens when the answer is "both" or "other", in what order to ask so that the user answers as little as possible, and why each question matters to the user. It answers the owner's review of 2026-10-23. Questions 1 is the plan, Questions 2 holds the lists, wording, connection map, evidence, decisions and the counts of questions (Appendix B); this document holds the logic between them. Its Business page numbers are the old ones (`03-specifications/03-business-system/README.md`, "The old page numbers").
 
-> **Superseded by Questions 7, 8 and 12 to 16 and Interface 10 where they differ; kept as the record of 2026-10-26.**
+> **Superseded by Questions 7, 8 and 12 to 16 and Interface 9 where they differ; kept as the record of 2026-10-26.**
 
 > **First published version (owner, 2026-10-29):** English only; UK, Ireland, USA, Canada, Australia, New Zealand and Other; single-sided; B2C and/or B2B; the buyer's category separate from the buyer's life stage. **Questions 4 governs** where it differs from this document. Everything described here that the first version does not contain (B2G, G2B, multi-sided markets, other countries, accessibility, caregiving and the rest) is a future feature: Questions 4. Age limits are checked on the Offering (O12) and the Review (Questions 16; O12 is not built yet). Contents of the documents: `docs/README.md`; index: `docs/index.md`; glossary: `docs/01-app/03-glossary.md`.
 
@@ -293,7 +293,7 @@ The test for every question: *what does the user get for answering?* "Limited" m
 
 ## 8. Writing a new question
 
-The checklist for a new question is in Questions 2, section 4.1 (the wording and what a new question needs); what its "i" says is Interface 10.
+The checklist for a new question is in Questions 2, section 4.1 (the wording and what a new question needs); what its "i" says is Interface 9.
 
 ## 9. Decisions for the owner
 

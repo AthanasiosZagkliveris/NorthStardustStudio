@@ -131,7 +131,7 @@ Every term from A to Z, in two kinds (`GlossaryList.tsx`):
 - **The app's words**, in blue, each with its meaning and its sources (`src/data/glossary.ts`) and, where a page or a document says it, its **places**: a place on a page opens that page at its tile; a place in a Financial Document (the break even, the contribution margin, the cash runway, the funding gap) opens the Workbook's Financial Documents at its tab (`document`; "Workbook, Financial Documents").
 - **The names the founder gave**, in terracotta (an Organisation, a Segment, an Offering, a card), each with "Open the …"; shown in an Organisation's Workbook only (the Handbook's Glossary holds the app's terms alone).
 
-The funnel chooses the kinds and the letter ranges. Its "i": "Every word the app uses and every name you gave, from A to Z. The funnel shows either kind, or both, and the letter ranges." Wording: UK English, affirmative (the help texts' rules, Interface 10).
+The funnel chooses the kinds and the letter ranges. Its "i": "Every word the app uses and every name you gave, from A to Z. The funnel shows either kind, or both, and the letter ranges." Wording: UK English, affirmative (the help texts' rules, Interface 9).
 
 ### Where it is in the code
 
@@ -143,7 +143,7 @@ The Workbook's last section, with an Organisation open: the Notes field of every
 
 > **Keep this document true:** whoever changes what a card note holds or where a press leads changes this file in the same commit, with a row in the log.
 
-- **What it lists:** each card's Notes that holds text (a card's last field; layout rules, section 7, rule 11), under its page and its card's name (`CardNotesService`, `WorkbookCardNotes`; Interface 3).
+- **What it lists:** each card's Notes that holds text (a card's last field; layout rules, section 7, rule 11), under its page and its card's name (`CardNotesService`, `WorkbookCardNotes`; Interface 2).
 - **The funnel** chooses the pages shown.
 - **A press** on a note opens its card, on its page, floating where the card floats (layout rules, section 8, "One way to present a card").
 - **Kept apart:** the Notes panel of the header holds the person's own notes, each linked to a page, card or field; it is not this section (layout rules, section 7, "Notes (the side window)").

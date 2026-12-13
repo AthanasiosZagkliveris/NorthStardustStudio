@@ -10,17 +10,17 @@ Elsewhere in `docs/`:
 - `../09-records/01-log.md`: every change, newest on top, and the only place a change is written; `../09-records/02-to-do-list.md`: what is still open.
 - `../14-archive/`: proposals that were written and not built, and finished plans; nothing there is a rule.
 
-Documents cite one another by number ("Interface 1" is `../06-interface/01-shared-components.md`); the number is in the file name, whatever the folder.
+Documents cite one another by number ("Design 4" is `../08-design/04-shared-components.md`); the number is in the file name, whatever the folder.
 
 ## Read first, by task
 
 | If you are going to... | Read first | Then |
 |---|---|---|
 | Do any work at all (every session) | `01-ai-collaboration-rules.md`, `03-toolchain-and-verification-playbook.md` | |
-| Open, update or merge a pull request | `11-github-process.md` | `03-toolchain-and-verification-playbook.md`, "Continuous integration" |
-| Change or add something on screen (a table, tile, card, page, control) | `02-review.md` (section 13, the checklist), then grep `09-layout-rules.md` for the name of the thing | `08-card-kinds.md`, `10-layout-assets.md`; from `../06-interface/`: `01-shared-components.md` (use the shared components), `05-reactions.md`, `08-tooltips.md`, `07-popups.md` |
-| Judge or review a screen | `02-review.md` (sections 1 to 12, the standard and how to measure it; section 13, the list to tick) | `09-layout-rules.md` |
-| Change the Customer Engagement page | `09-layout-rules.md`, section 11 | `08-card-kinds.md` |
+| Open, update or merge a pull request | `09-github-process.md` | `03-toolchain-and-verification-playbook.md`, "Continuous integration" |
+| Change or add something on screen (a table, tile, card, page, control) | `02-review.md` (section 13, the checklist), then grep `../08-design/02-layout-rules.md` for the name of the thing | `08-card-kinds.md`; from `../08-design/`: `03-layout-assets.md`, `04-shared-components.md` (use the shared components); from `../06-interface/`: `04-reactions.md`, `07-tooltips.md`, `06-popups.md` |
+| Judge or review a screen | `02-review.md` (sections 1 to 12, the standard and how to measure it; section 13, the list to tick) | `../08-design/02-layout-rules.md` |
+| Change the Customer Engagement page | `../08-design/02-layout-rules.md`, section 11 | `08-card-kinds.md` |
 | Write or edit a System's content (the Markdown under `src/assets`) | `07-framework-dsl-grammar.md` | `06-framework-conventions-and-patterns.md` |
 | Change the framework's code (parser, model, engine, export, notes) | `06-framework-conventions-and-patterns.md` | `04-code-map.md` |
 | Find where something is in `src` | `04-code-map.md` | `../01-app/01-contents.md`, `05-folder-plan.md` (the folders outside `src`) |
@@ -30,12 +30,12 @@ Documents cite one another by number ("Interface 1" is `../06-interface/01-share
 
 **Standing rules and procedure**
 - `01-ai-collaboration-rules.md`: the standing rules (commit, push and merge once green without asking; no unrequested changes; ask or decide; what "done" requires) and how work flows.
-- `11-github-process.md`: the GitHub process, step by step (branch, pull request, checks, taking `main` in, merge, after the merge), each step pointing to the document that owns its rule.
+- `09-github-process.md`: the GitHub process, step by step (branch, pull request, checks, taking `main` in, merge, after the merge), each step pointing to the document that owns its rule.
 - `03-toolchain-and-verification-playbook.md`: the exact procedure (typecheck, tests, the checks, build, layout check, look) and the list of expected test failures.
 
 **Changing the screens (rules; a check enforces most of them)**
-- `09-layout-rules.md`: the measured rulebook of the Foundation pages (tokens, the closed set of sizes, alignment, the reactions per kind, the Inventory) and the automatic layout check that must pass; it also holds how tiles, frames, cards, rails (the page tab) and dialogs are built, the pattern of a floating card of questions (section 8, checked by `npm run check:card`), and the Customer Engagement tables, the Channel resources table and the action markers (section 11).
-- `10-layout-assets.md`: the generated numbers of each shared part (rulebook section 19), written from the contracts under `src/library` by `npm run docs:assets`.
+- `../08-design/02-layout-rules.md` (Design 2): the measured rulebook of the Foundation pages (tokens, the closed set of sizes, alignment, the reactions per kind, the Inventory) and the automatic layout check that must pass; it also holds how tiles, frames, cards, rails (the page tab) and dialogs are built, the pattern of a floating card of questions (section 8, checked by `npm run check:card`), and the Customer Engagement tables, the Channel resources table and the action markers (section 11).
+- `../08-design/03-layout-assets.md` (Design 3): the generated numbers of each shared part (rulebook section 19), written from the contracts under `src/library` by `npm run docs:assets`.
 - `08-card-kinds.md`: the kinds of card, where each one's code is and how its head is built.
 - `02-review.md`: the standard a screen is judged by (type, spacing, controls, colour, tiles, cards, tables, pop-up windows, pages, data), how each is measured and the form of the report (sections 1 to 12), and the checklist to tick before saying done (section 13).
 

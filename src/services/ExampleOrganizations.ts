@@ -21,7 +21,7 @@ export const EXAMPLE_ORGANIZATIONS: readonly { id: string; name: string }[] = [
 ];
 
 /**
- * Whether an Organisation is one of the examples (Interface 12, section 7): by its id, or a copy by its name. An example is kept inside the app: it has no x, no
+ * Whether an Organisation is one of the examples (Interface 11, section 7): by its id, or a copy by its name. An example is kept inside the app: it has no x, no
  * Export and no downloads, and it is back to its original the next time TILES opens.
  */
 export function isExampleOrganization(id?: string, name?: string): boolean {
@@ -29,7 +29,7 @@ export function isExampleOrganization(id?: string, name?: string): boolean {
 }
 
 /**
- * THE EXAMPLES, ALWAYS THERE AND FRESH AT EACH START (Interface 12, section 7; owner, 2026-12-02 17:53 UTC+2: "The examples are part of the app, the user could
+ * THE EXAMPLES, ALWAYS THERE AND FRESH AT EACH START (Interface 11, section 7; owner, 2026-12-02 17:53 UTC+2: "The examples are part of the app, the user could
  * edit them while he is using the app, but he cannot download them or save the changes"): each example missing from this device is added, after the founder's
  * own Organisations, and each one there is put back to its original. Returns whether the list changed.
  */

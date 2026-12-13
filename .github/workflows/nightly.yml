@@ -152,8 +152,8 @@ jobs:
           } > body.md
           gh issue create --title "Nightly layout check, sepia: findings on $(date -u +%Y-%m-%d)" --body-file body.md
 
-  # THE INTERFACE DOCUMENTS FROM THE RUNNING APP (owner, 2026-12-10: "Every fix, should be part of the design system"): the text holders (Interface 2), the
-  # text links found on the pages (Interface 6) and the help texts (Interface 9) are written from walks of the running app. Each night the walks run again and
+  # THE INTERFACE DOCUMENTS FROM THE RUNNING APP (owner, 2026-12-10: "Every fix, should be part of the design system"): the text holders (Interface 1), the
+  # text links found on the pages (Interface 5) and the help texts (Interface 8) are written from walks of the running app. Each night the walks run again and
   # the documents are written from them; where a document is not what is committed, the app changed without its document, and an issue says which.
   # (A pull request checks the documents against the committed records: src/docs/interfaceDocs.test.ts.)
   interface-docs:

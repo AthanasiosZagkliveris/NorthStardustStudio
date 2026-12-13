@@ -119,7 +119,7 @@ jobs:
   # each screen group on its own: the phone, held sideways, the tablet upright and sideways, the laptop and the wide windows (one group a part since
   # 2026-12-11, the tests review: the laptop and the sideways parts, two or three groups each, took about 16 minutes). Each part fails on its own findings;
   # the others still run.
-  # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; AI 9 s18, "The rule table";
+  # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; Design 2 s18, "The rule table";
   # owner, 2026-12-10); the nightly run (nightly.yml) walks every row at every size. Started by hand, the whole check runs.
   layout:
     runs-on: ubuntu-latest
@@ -161,7 +161,7 @@ jobs:
 
   # ONE RESULT FOR THE BRANCH RULE (owner, 2026-12-13: "Make all the changes and updates to GitHub and the doc"): main's branch rule requires this check,
   # which always reports on a pull request, whether the plan started no part, some or all; it fails when the plan or any part failed or was cancelled
-  # (AI 11, 4.1; AI 3, "Continuous integration").
+  # (AI 9, 4.1; AI 3, "Continuous integration").
   layout-result:
     needs: [plan, layout]
     if: always() && github.event_name == 'pull_request'

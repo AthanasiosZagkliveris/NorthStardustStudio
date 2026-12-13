@@ -1,5 +1,5 @@
 /*
-    WRITES THE CENSUS INTO THE COLOUR GUIDE (Interface 13, section 10): reads what census.mjs found in the running app and writes, between
+    WRITES THE CENSUS INTO THE COLOUR GUIDE (Design 5, section 10): reads what census.mjs found in the running app and writes, between
     <!-- colours:census --> and <!-- /colours:census -->, how many colours were read and named, the colours no token names, the lines of words that mix
     inks (one sentence, one ink) and the words drawn dimmed. A user's own colours (the Brand colours, a colour picker) are content and left out.
 
@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { tokenColours, namesOf } from "./name.mjs";
 
-const GUIDE = new URL("../../../docs/06-interface/13-colours.md", import.meta.url);
+const GUIDE = new URL("../../../docs/08-design/05-colours.md", import.meta.url);
 const CONTENT = /brand-mosaic|picture-box|brand-colour|colour-picker|brand-swatch/;
 const place = where => where.split(" › ").slice(0, 3).filter((part, at, all) => at === 0 || part !== all[at - 1]).join(" › ");
 const list = set => { const all = [...set]; return all.slice(0, 3).join("; ") + (all.length > 3 ? "; and " + (all.length - 3) + " more" : ""); };
@@ -69,7 +69,7 @@ export function censusBlock(result) {
     }
     if (Object.values(mixed).every(m => !m.size)) out.push("| all | none | | | |");
     out.push("", "### 10.3 Words drawn dimmed", "");
-    out.push("Words whose ink is faded by an opacity (a disabled control aside). A locked option at 75% is the documented locked state (section 8, AI 9 s8 \"Accessibility\", 3:1); anything else here breaks the guide.", "");
+    out.push("Words whose ink is faded by an opacity (a disabled control aside). A locked option at 75% is the documented locked state (section 8, Design 2 s8 \"Accessibility\", 3:1); anything else here breaks the guide.", "");
     out.push("| Mode | Part | Opacity | Example | Seen | Where |", "|---|---|---|---|---|---|");
     for (const [mode, entries] of Object.entries(dimmed)) {
         for (const e of [...entries.values()].sort((a, b) => b.n - a.n)) out.push("| " + mode + " | " + e.part + " | " + e.dim + "% | " + cell(e.sample) + " | " + e.n + " | " + cell(list(e.where)) + " |");
@@ -86,5 +86,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const a = raw.indexOf(start), b = raw.indexOf(end);
     if (a < 0 || b < a) { console.error("The guide has no census markers."); process.exit(1); }
     writeFileSync(GUIDE, raw.slice(0, a + start.length) + "\n" + censusBlock(result) + "\n" + raw.slice(b));
-    console.log("wrote the census into docs/06-interface/13-colours.md");
+    console.log("wrote the census into docs/08-design/05-colours.md");
 }

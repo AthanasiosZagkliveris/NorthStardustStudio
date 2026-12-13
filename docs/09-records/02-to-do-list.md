@@ -34,7 +34,7 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 ## Open now
 
-**The questionnaire build** (Beta; the planned reads V1): built are the Segment card's questions (Questions 12), the Profile card's questions A1 to A3, A5, B1, C1 to C4, D1, D2 and E1 to E3 (Questions 13), and the Organisation and Positioning tiles (Questions 7 and 8). Not built: the Profile's A4 (kind of business) and A6 (specialised needs), the proposed Profiles by age term (the B2B ones by buying role and the end user's part of a Proxy or Dual-Intent Profile are built, Questions 13, section 2), and every read of the Segment's and Profile's answers listed as "Read by (not built yet)" in Questions 12 and 13 (section 5.12). What else is left of the first version is Questions 4; where each tile stands is Questions 1, section 11. The help texts follow Interface 10 (a proposal: only its size budget is built).
+**The questionnaire build** (Beta; the planned reads V1): built are the Segment card's questions (Questions 12), the Profile card's questions A1 to A3, A5, B1, C1 to C4, D1, D2 and E1 to E3 (Questions 13), and the Organisation and Positioning tiles (Questions 7 and 8). Not built: the Profile's A4 (kind of business) and A6 (specialised needs), the proposed Profiles by age term (the B2B ones by buying role and the end user's part of a Proxy or Dual-Intent Profile are built, Questions 13, section 2), and every read of the Segment's and Profile's answers listed as "Read by (not built yet)" in Questions 12 and 13 (section 5.12). What else is left of the first version is Questions 4; where each tile stands is Questions 1, section 11. The help texts follow Interface 9 (a proposal: only its size budget is built).
 
 **The road**: the Tile System is built but for the items of 5.3 (Beta); the clean-up and optimisation (5.6) are V1. Batches D and E (5.4) and the extraction (5.7) **(owner decides)**: Beta, V1 or after.
 
@@ -42,11 +42,11 @@ The two stages as defined on 2026-11-27. An item marked **(owner decides)** is o
 
 **Waiting for the owner**: the generated cards' inputs beyond "adding, not removing"; the open decisions of 5.8; the sizes and gaps that are not on a step (5.6).
 
-**To unify**: the Legal Entity cards' own CSS (`legal-entity-*`) stays: a merge into the shared card was tried and put back, because the shared card's classes move the number, the name gap and the ground. The Inventory grid's columns come from the stylesheet and stay. The other places once thought to be copies are not (`01-shared-components.md`, "What is hand-made, read one by one").
+**To unify**: the Legal Entity cards' own CSS (`legal-entity-*`) stays: a merge into the shared card was tried and put back, because the shared card's classes move the number, the name gap and the ground. The Inventory grid's columns come from the stylesheet and stay. The other places once thought to be copies are not (`04-shared-components.md`, "What is hand-made, read one by one").
 
 **Not looked at in a browser**: the Process library and Operational log pages (not reachable in this version of the app); the tooltips of the Roadmap bars, the action symbols and the noted fields. The tests cover them.
 
-**The phone in landscape** (Beta): decided and built on 2026-11-27 (section 5.14; its rules in AI 9, section 4, "A phone in landscape"); open points there.
+**The phone in landscape** (Beta): decided and built on 2026-11-27 (section 5.14; its rules in Design 2, section 4, "A phone in landscape"); open points there.
 
 **The app on every system** (decided 2026-11-27; Beta and V1): section 5.15.
 
@@ -105,12 +105,12 @@ Suggested order: `planOutcomes`, then D1 and D3, then D4 and D2; E1 after D3; E2
 
 ## 5.5 Business System requirements (proposal)
 
-From the analysis in Research 2, R10. Must (M) is the Beta, should (S) Version 1; the could (C) and new ideas with no place before Version 1 (A6, F4, F5, C5, C9, C10, C15, I3, I5, I8) moved to Guide 3, section 9, on 2026-11-27, X1 and X2 are with the extraction (5.7); A1 (the 320px minimum width, 2026-11-22) and A2 (one set of breakpoints: the screen tiers of the responsive layout, 2026-11-23, AI 9, section 4) are done. Each requirement has an id, a priority (**M** must, **S** should, **C** could) and a state (**Gap** missing today, **Fix** exists but is wrong or unused, **New** a new idea, **Decision** waits for the owner). The findings table is Research 2, R10.1.
+From the analysis in Research 2, R10. Must (M) is the Beta, should (S) Version 1; the could (C) and new ideas with no place before Version 1 (A6, F4, F5, C5, C9, C10, C15, I3, I5, I8) moved to Guide 3, section 9, on 2026-11-27, X1 and X2 are with the extraction (5.7); A1 (the 320px minimum width, 2026-11-22) and A2 (one set of breakpoints: the screen tiers of the responsive layout, 2026-11-23, Design 2, section 4) are done. Each requirement has an id, a priority (**M** must, **S** should, **C** could) and a state (**Gap** missing today, **Fix** exists but is wrong or unused, **New** a new idea, **Decision** waits for the owner). The findings table is Research 2, R10.1.
 
 ### 5.5.0 Starting points
 
 - **Users:** early-stage entrepreneurs, one person to a small team, often freelancers working from home. English only.
-- **Screens:** from a phone (320 px) to a wide monitor, in the tiers of the layout rules (AI 9, sections 4 and 23).
+- **Screens:** from a phone (320 px) to a wide monitor, in the tiers of the layout rules (Design 2, sections 4 and 23).
 - **Accessibility:** WCAG 2.2 AA.
 - **Principle:** keep the existing layout, style and structure; add content and logic; reuse existing components.
 - **Activities** record dates, performers and resources. They carry no cost. **Performers** are founders or partners/suppliers.
@@ -261,7 +261,7 @@ Moved to Guide 3, section 9, on 2026-11-27 (after Version 1). The Current Situat
 
 The plans of 2026-10-14 for the clean-up round, the library automation and its sizes are in `../archive/plans/2026-10-14-cleanup-and-library-plans.md` (sections 5.6, 5.11, 5.12, 5.13 and 5.14 there; code comments and scripts cite them by those numbers). Built: the rulebook reconciled; the layout check's probe corrected and its baseline rewritten; the CSS clean-up (dead rules, tokens gathered, the big sheets split into folders); the token source and generator (`npm run tokens`); the style lint with a baseline (`npm run lint:styles`) and the CSS lints (`npm run lint:css`); the library with its contracts, gallery and runner (`npm run library`); the generated documents; the shared components. **Left (V1):**
 
-- **The sync between the app and the tables (step 7 of `docs/08-library/01-library-system.md`, not built; moved here from section 6 of that document):**
+- **The sync between the app and the tables (step 7 of `docs/08-design/06-library-system.md`, not built; moved here from section 6 of that document):**
 
   **How a change in the app reaches the table (step 7; not built).** A sync reads the app, compares what it finds with the table, and for every difference updates the table and writes the app structure log entry. It runs on demand for the whole app, and in watch mode during development: when a file in src changes and the dev server reloads, the sync re-reads the pages that file affects and updates the table within seconds. That is the "real time".
 
@@ -272,9 +272,9 @@ The plans of 2026-10-14 for the clean-up round, the library automation and its s
   **Later.** Once an asset has replaced the old one (phase 3), the app is built from the library for that asset, and the sync then finds the asset where the library put it.
 
 - The values of old 5.14 that are not on a step (gaps of 10, 14, 18, 20px and others; corners of 1, 2, 3, 7, 10, 12px; three window and container boundaries drawn twice) wait for the owner: each joins a step, becomes a step, or stays a literal in the lint's baseline.
-- The library: asset by asset, each with its contract, gallery entry and page code changed to use it (step 5), the style-reading tests converted as each asset gets its contract, then the page check last (step 6) with its baseline rewritten; the sync (`01-library-system.md`, step 7).
+- The library: asset by asset, each with its contract, gallery entry and page code changed to use it (step 5), the style-reading tests converted as each asset gets its contract, then the page check last (step 6) with its baseline rewritten; the sync (`06-library-system.md`, step 7).
 - Optimisation, measured before and after: load (`Conversation`, `Landing` and the registry chunks; the two examples already load on demand; every editor is in one chunk), run (the biggest editors re-render on every key: profile first, memoise only where the profile shows it), code (files over 2,000 lines such as `FinancialModel.ts`, `AnswerBusinessCapability.ts` and `Conversation.tsx`; duplicated helpers; the non-tile paths under `asTiles` in four editors (5.3); the Operations and social-media branches in `Conversation`). The old figures (a bundle of 662 KB, 1.07 MB of CSS, 1,355 tests) are of 2026-10-14 and must be measured again. Bundle-size limits have no official value: the limit is a choice to make after the first measurement. Target for interaction: "good" Interaction to Next Paint is 200 ms or less (web.dev).
-- **What is left of the review of 2026-11-21** (`../14-archive/proposals/app-review-2026-11-21.md`, archived 2026-11-27; its ids): R1, the 37 merged branches deleted and GitHub's "Automatically delete head branches" turned on (the owner said yes; waits for the PC); S2, the editors split by page with `lazy()` (only before a hosted web version) **(owner decides)**; S4, the `!important` rules brought down one sheet at a time; C1, the ten files over 1,200 lines split by topic, one per pull request; C2, the old non-tile layout under `asTiles` (5.3); C4, the tool majors (Vite 8, Vitest 5, TypeScript 7, `@vitejs/plugin-react` 6, `jsdom` 31) on their own branch, and the two Tauri packages; L1, the wide check's findings fixed by rule at the shared component, the 24 px target first; L3, the wide check made to find the same things twice, then its baseline rewritten; D1, the layout rules (AI 9) split by subject.
+- **What is left of the review of 2026-11-21** (`../14-archive/proposals/app-review-2026-11-21.md`, archived 2026-11-27; its ids): R1, the 37 merged branches deleted and GitHub's "Automatically delete head branches" turned on (the owner said yes; waits for the PC); S2, the editors split by page with `lazy()` (only before a hosted web version) **(owner decides)**; S4, the `!important` rules brought down one sheet at a time; C1, the ten files over 1,200 lines split by topic, one per pull request; C2, the old non-tile layout under `asTiles` (5.3); C4, the tool majors (Vite 8, Vitest 5, TypeScript 7, `@vitejs/plugin-react` 6, `jsdom` 31) on their own branch, and the two Tauri packages; L1, the wide check's findings fixed by rule at the shared component, the 24 px target first; L3, the wide check made to find the same things twice, then its baseline rewritten; D1, the layout rules (Design 2) split by subject.
 
 
 ## 5.7 Extraction into the new app: what the audit found
@@ -326,17 +326,17 @@ The confirmed problems that a diagnostic found and no turn has fixed (it was `do
 
 For the owner to decide, or work not done: V1. Each item leaves this list when done and the log records it.
 
-**Pop-ups and tooltips (Interface 7, 25)**
+**Pop-ups and tooltips (Interface 6, 25)**
 - P2's panels are 260px wide today for the calendar and the colour card; a menu is as wide as its longest line. One width for every P2 panel would be simpler: say if wanted.
 - A P4 tip is not announced to a screen reader except by the control's own label; the label already says it.
 
-**Free texts (Interface 3, 17)**
+**Free texts (Interface 2, 17)**
 - The character limits (60, 200, 600, 1000) and one component for each free-text category are not built.
-- The tile text is decided at 8 rows by default; Interface 2 shows 6 today.
+- The tile text is decided at 8 rows by default; Interface 1 shows 6 today.
 
-**Library (Library 1, 10, 11, 12)**
+**Library (Design 6, 10, 11, 12)**
 - Step 7 of the library plan (the sync of the app to the tables, with a watch mode) is not built.
-- The hand-written rows of Library 6 (L0653 to L0659) and Library 7 (A0029 to A0034) hold facts the log does not (tipWords, aria-pressed, label-arrow.css, MultiPicker).
+- The hand-written rows of Design 11 (L0653 to L0659) and Design 12 (A0029 to A0034) hold facts the log does not (tipWords, aria-pressed, label-arrow.css, MultiPicker).
 
 **The design record (Foundation 1, Research 1 and 2)**
 - Part F of Foundation 1 is Foundation 2; its repeated template for each card could be reduced, but the catalogue tool reads its table shapes.
@@ -350,8 +350,8 @@ For the owner to decide, or work not done: V1. Each item leaves this list when d
 - Questions 2 is about 180 KB (sections 6 to 15 remain after section 5 became Research 3); Questions 7, 8, 12 and 13 are the tile documents taken out of it (Questions 1, section 11).
 
 **Added by the review of the docs folder (2026-10-29)**
-- `docs/11-ai/09-layout-rules.md`: section 8 says a dropdown list is exactly the width of its cell, section 10 says it is as wide as its longest option; the tile title in section 8 (a multi-line title) disagrees with `.section-tile-title` (nowrap, ellipsis).
-- Section 6 of `09-layout-rules.md` (Interactions) holds rows that Interface 5 lacks (a parent's status line, a child's name, the Add button, a text holder): move them into Interface 5, then keep one text.
+- `docs/08-design/02-layout-rules.md`: section 8 says a dropdown list is exactly the width of its cell, section 10 says it is as wide as its longest option; the tile title in section 8 (a multi-line title) disagrees with `.section-tile-title` (nowrap, ellipsis).
+- Section 6 of `02-layout-rules.md` (Interactions) holds rows that Interface 4 lacks (a parent's status line, a child's name, the Add button, a text holder): move them into Interface 4, then keep one text.
 - `src/library/assets/floatingCard.ts` (its Reflow line) still cites "docs/design/05, 5.8" and the 768px floor, which the 320 px minimum width replaced (2026-11-22); the generated section 19 of the rulebook repeats it.
 
 **Left by the first-version build of the Organisation and Positioning tiles (2026-10-29)**
@@ -359,7 +359,7 @@ For the owner to decide, or work not done: V1. Each item leaves this list when d
 - The Country question lists the six and Other: a saved organisation of another country opens as Other with its country chosen. The legal-form wording and documents that follow the country's form (capital, the "limited company" phrase) still follow the profile of that country where the app has one.
 - The routing of the outcome for the user into the second Profile (P9, P17) is a future feature (Guide 3, section 8.2, item 13).
 - The Canadian classification file (`src/data/classifications/ca-naics-2022.json`) has 694 industries and 923 Canadian industries; Statistics Canada publishes 695 and 922. Check it against the official structure file (Research 3, 5.7).
-- The card scan `tools/catalogue/scans/quillfield-1920-light.json` is not written by any script of the repository; it still names page 2 "2. Organisation" (two rows of Records 4, twelve of Library 3). A script for it is not built.
+- The card scan `tools/catalogue/scans/quillfield-1920-light.json` is not written by any script of the repository; it still names page 2 "2. Organisation" (two rows of Records 4, twelve of Design 8). A script for it is not built.
 
 ## 5.12 Planned connections between answers (not built)
 
@@ -391,13 +391,13 @@ Each line points to the one place its design lives; the item leaves this list wh
 | Delivery and capacity additions not yet on the cards | [Research 7](../07-research/07-delivery-and-capacity-research.md) and [Questions 19](../05-questions/19-capacity-and-delivery.md) (its status names the built parts) | Built in part | V1 **(owner decides)** |
 | The Strategy's Current Situation lines (the market, the competition, the capacity check) | [Questions 21](../05-questions/21-strategy.md), section 10 (from section 2.3) | Not built | V1 |
 | The phases of the questionnaire still open (Direction, Ambassador, the Journey rebuild, Initiatives and Activities) | [Questions 1](../05-questions/01-questionnaire-plan.md), section 10 | Built in part | V1 **(owner decides)** |
-| The free-text character limits and one component per category | [Interface 3](../06-interface/03-free-text-categories.md) | Proposal | V1 |
-| The help texts' structure beyond the size budget | [Interface 10](../06-interface/10-help-texts-guide.md) | Built in part | V1 |
-| The library's sync of the app to the tables (step 7) | [Library 1](../08-library/01-library-system.md), section 7, and section 5.6 above | Not built | V1 **(owner decides)** |
+| The free-text character limits and one component per category | [Interface 2](../06-interface/02-free-text-categories.md) | Proposal | V1 |
+| The help texts' structure beyond the size budget | [Interface 9](../06-interface/09-help-texts-guide.md) | Built in part | V1 |
+| The library's sync of the app to the tables (step 7) | [Design 6](../08-design/06-library-system.md), section 7, and section 5.6 above | Not built | V1 **(owner decides)** |
 
 ## 5.14 The phone in landscape (decided 2026-11-27, built 2026-11-27)
 
-The owner's decisions of 2026-11-27 (01:48 to 04:31 UTC+2) for a phone turned to landscape (844 x 390, an iPhone with its safe areas: 47px at each side, 21px at the foot), worked out on mock-ups (the project's Library: `phone-landscape-2x4`, `five-titles-12px`, `sideways-A-next-tile`, `segments-case1` to `segments-case3`, `segment-name-moving`, `next-segment-button-measured`, all 2026-11-27). Stage: Beta. When it is built, its rules move to AI 9, section 23 ("A phone in landscape"), and this section goes.
+The owner's decisions of 2026-11-27 (01:48 to 04:31 UTC+2) for a phone turned to landscape (844 x 390, an iPhone with its safe areas: 47px at each side, 21px at the foot), worked out on mock-ups (the project's Library: `phone-landscape-2x4`, `five-titles-12px`, `sideways-A-next-tile`, `segments-case1` to `segments-case3`, `segment-name-moving`, `next-segment-button-measured`, all 2026-11-27). Stage: Beta. When it is built, its rules move to Design 2, section 23 ("A phone in landscape"), and this section goes.
 
 - **No footer band.** The page rail stands at the right side, upright: "▲", the bullets, "▼" (NavArrow `vertical`); pressing an arrow or a bullet moves between the pages (01:51, 03:15).
 - **The tiles:** a page's master tiles in 2 rows of 4, two chapters side by side; no chapter frames, a hairline (the ink at 40%) between the chapters (02:09). Tile 138px, set by the height: 390 - 56 header - 21 home bar - 12 - 12 = 289, two rows and one 12px gap; 1px is left. No room is kept for a tile to grow: a phone has no hover (03:04).
@@ -405,7 +405,7 @@ The owner's decisions of 2026-11-27 (01:48 to 04:31 UTC+2) for a phone turned to
 - **The header:** 56px; 12px between its items (04:20). The page's symbol and title start at the first tile column's left edge (03:56). A line in the header stands over the tiles' hairline: the page title at its left, the open Segment's name at its right, with no arrows (03:34); with two Segments or more the label arrow follows the name and drops the Segments' list, as on a wider window (owner, 2026-11-27). The saved tick stays, before the buttons (04:31). The buttons keep the side margin: the first button's right edge on the tiles' right edge would put the last 14px into the 47px safe area (811 against 797px), so they stay at the margin (04:03).
 - **A long Segment name** (the user names it) slides left now and then, its front hiding behind the line (04:14). To settle with the owner: slide once when the Segment opens and when pressed, and stay still under "reduce motion" (WCAG 2.2.2).
 - **Back** leaves the header and stands at the bottom left, its foot level with the foot of the last row of tiles, its left edge under the logo's (03:25, 03:39).
-- **The eighth place** (beside Sales Forecast on Foundation & Engagement): the square "+ Add Segment" tile, as on a wider window (AI 9, section 9, "Add Card"). Owner, 2026-11-27 ("Now, what I did on the segment, apply it for the mobile"): this replaces the decisions of 03:39 to 04:31 (the wide "+ Add Segment" button, the other Segment's flat tile for two Segments, the SEGMENTS card with "1 of 3" for three or more). The Segments are chosen with the label arrow after the Segment's name, which drops their list (AI 9, section 6, "The label arrow"); there is no Segments rail on any window; the name is written in the Segment Description's name cell.
+- **The eighth place** (beside Sales Forecast on Foundation & Engagement): the square "+ Add Segment" tile, as on a wider window (Design 2, section 9, "Add Card"). Owner, 2026-11-27 ("Now, what I did on the segment, apply it for the mobile"): this replaces the decisions of 03:39 to 04:31 (the wide "+ Add Segment" button, the other Segment's flat tile for two Segments, the SEGMENTS card with "1 of 3" for three or more). The Segments are chosen with the label arrow after the Segment's name, which drops their list (Design 2, section 6, "The label arrow"); there is no Segments rail on any window; the name is written in the Segment Description's name cell.
 - **Built (2026-11-27, phone round 4):** chapters side by side as 2 x 2s, the side set by the height; the page rail upright at the right; Back at the bottom left; no footer band; 12px tile titles; the Segment's name beside the page title in the header; Add Segment in the eighth place. Not built: the long Segment name's slide (it ends in "…"), the title's left edge on the first tile column on pages without Segments. The Inventory and Completed row stands under the chapters until the owner places it.
 - **To settle with the owner:** the other pages' eighth place and the dialogs in landscape; the upright phone's Back (option 3 of 01:54, a light row under the header) and its bullets (the owner's three rules of 01:38: a set space inside the page's border, spread evenly, a least gap to the arrows).
 - **Research behind it:** Apple's HIG and Material 3 type sizes and margins, safe areas, page dots in other apps: `phone-text-sizes-research-2026-11-27.md` in the project's Library.

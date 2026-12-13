@@ -1,8 +1,8 @@
 # 18. Welcoming new users
 
-Status: **research**, written 2026-12-01, updated 2026-12-02 (the tour itself moved to Interface 12) and 2026-12-03 (the agreement tick boxes, section 5, and how the texts are written, section 6; owner: "Do online research regarding the app's required ticked boxes for using an app, on similar apps"). How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
+Status: **research**, written 2026-12-01, updated 2026-12-02 (the tour itself moved to Interface 11) and 2026-12-03 (the agreement tick boxes, section 5, and how the texts are written, section 6; owner: "Do online research regarding the app's required ticked boxes for using an app, on similar apps"). How apps welcome a person on the first visit, what the research says works, what the planning apps closest to TILES do, what TILES already has, and how a welcome could work in TILES (Research 16, item M2, batch B2). Asked by the owner on 2026-12-01 (04:00 UTC+2): "M2 3-step welcome - Do online research and check also how the other app do it. keep notes and make a document. think how that could work in my app."
 
-Related: Research 16 (the list and the batches), Research 23 (the competitors), Research 17 (the help page), Interface 7 (pop-ups), Interface 9 and 10 (the "i"), the Handbook's App Guide (`src/data/handbook.ts`).
+Related: Research 16 (the list and the batches), Research 23 (the competitors), Research 17 (the help page), Interface 6 (pop-ups), Interface 8 and 9 (the "i"), the Handbook's App Guide (`src/data/handbook.ts`).
 
 ## Contents
 
@@ -45,7 +45,7 @@ Moved on 2026-12-11 to Research 23 (the competitors in one document), section 6.
 
 ## 4. The tour for TILES
 
-The first visit and the tour built from this research are Interface 12 (`../06-interface/12-first-visit-tour.md`).
+The first visit and the tour built from this research are Interface 11 (`../06-interface/11-first-visit-tour.md`).
 
 ## 5. The agreement tick boxes
 
@@ -67,7 +67,7 @@ What an app asks a person to tick before they use it, and how.
 - **Few steps:** long tours are skipped, so each step earns its place [23].
 - **Clarity first:** short help text is read only when every word serves it [24].
 
-Interface 12 applies these to the welcome, the invitation and the seventeen stops.
+Interface 11 applies these to the welcome, the invitation and the seventeen stops.
 
 ## 7. Notes kept along the way
 

@@ -1,5 +1,5 @@
 // The assets library, seeded once by tools/scripts/library/seed-library.mjs from the catalogue (docs/09-records/04-structure-tables.md).
-// From now on the library is the source: it is changed by the procedure of docs/08-library/01-library-system.md (check, library, library log, inventory, placement, app log).
+// From now on the library is the source: it is changed by the procedure of docs/08-design/06-library-system.md (check, library, library log, inventory, placement, app log).
 
 import type { Library } from "../model/types.ts";
 
@@ -330,11 +330,11 @@ export const library: Library = {
   {
    "code": "VAR019",
    "name": "width step",
-   "description": "How wide a cell is. The width is picked by what the cell holds, never by the page: a number cell by the characters its field allows (its digits, the decimal point and up to 2 decimals), a dropdown by its longest option, a date cell always the same. Steps of AI 9 s4, owned here (owner, 2026-12-08: one cell-size system for the whole app; research: GOV.UK, USWDS, Baymard, Microsoft Dynamics 365, Atlassian).",
+   "description": "How wide a cell is. The width is picked by what the cell holds, never by the page: a number cell by the characters its field allows (its digits, the decimal point and up to 2 decimals), a dropdown by its longest option, a date cell always the same. Steps of Design 2 s4, owned here (owner, 2026-12-08: one cell-size system for the whole app; research: GOV.UK, USWDS, Baymard, Microsoft Dynamics 365, Atlassian).",
    "values": [
     {
      "name": "square",
-     "description": "44px, a square: a whole number of up to 3 characters with its unit beside it, years or months (Useful life, Amortisation period, Target operating reserve). Library 2 TXT.SQR.001.005 (owner, 2026-10-15; percents moved to XS, owner, 2026-12-08).",
+     "description": "44px, a square: a whole number of up to 3 characters with its unit beside it, years or months (Useful life, Amortisation period, Target operating reserve). Design 7 TXT.SQR.001.005 (owner, 2026-10-15; percents moved to XS, owner, 2026-12-08).",
      "width": 44
     },
     {
@@ -369,11 +369,11 @@ export const library: Library = {
     },
     {
      "name": "hug",
-     "description": "Exactly as wide as the longest option with its padding and chevron: a dropdown marked to hug beside its label (AI 9 s4, the hug exception)."
+     "description": "Exactly as wide as the longest option with its padding and chevron: a dropdown marked to hug beside its label (Design 2 s4, the hug exception)."
     },
     {
      "name": "column",
-     "description": "Fills its column: free text, a name, an address, a country; on a phone also every dropdown, from the control column to the name cell's right edge (AI 9 round 10)."
+     "description": "Fills its column: free text, a name, an address, a country; on a phone also every dropdown, from the control column to the name cell's right edge (Design 2 round 10)."
     }
    ]
   }
@@ -1082,7 +1082,7 @@ export const library: Library = {
    "name": "text",
    "category": "component",
    "group": "READ.TXT",
-   "summary": "By default the body text (regular; 14px on a phone, 16 on a tablet or laptop, 18 on a monitor). Every text that is only read: a label, a title, a link, a help text, a message, a unit word. It is one component; its variants differ only in presentation: size (the six steps of AI 9 s4, \"Text sizes by screen group\", 2026-12-08: small, body, item, h3, h2, h1, each fixed per screen group; on a monitor 14, 18, 18, 24, 28, 34), weight, capitals, italics, underline, struck through. The purpose of a text (label, title, help text, message) and its reaction (a link, a toggle) are given in the field or card that uses it. Weights: regular 400 is the ordinary reading weight; medium 500 is a touch heavier (numbers, buttons); bold 700 is clearly heavy (headings, emphasis). Semibold 600 was merged into bold, to keep three steps that can be told apart. Each variant records where its style was seen.",
+   "summary": "By default the body text (regular; 14px on a phone, 16 on a tablet or laptop, 18 on a monitor). Every text that is only read: a label, a title, a link, a help text, a message, a unit word. It is one component; its variants differ only in presentation: size (the six steps of Design 2 s4, \"Text sizes by screen group\", 2026-12-08: small, body, item, h3, h2, h1, each fixed per screen group; on a monitor 14, 18, 18, 24, 28, 34), weight, capitals, italics, underline, struck through. The purpose of a text (label, title, help text, message) and its reaction (a link, a toggle) are given in the field or card that uses it. Weights: regular 400 is the ordinary reading weight; medium 500 is a touch heavier (numbers, buttons); bold 700 is clearly heavy (headings, emphasis). Semibold 600 was merged into bold, to keep three steps that can be told apart. Each variant records where its style was seen.",
    "variables": [
     "VAR001",
     "VAR003",
@@ -1630,7 +1630,7 @@ export const library: Library = {
      "code": "TXT.ARE.001.001",
      "name": "Free text",
      "description": "A description text: the cell gets bigger as you type or press Enter (Description, Offerings, Market).",
-     "edits": "Starts at two lines (AI 9 s4, \"Text boxes\"), then grows with the words; Enter adds a line inside it.",
+     "edits": "Starts at two lines (Design 2 s4, \"Text boxes\"), then grows with the words; Enter adds a line inside it.",
      "values": {
       "VAR017": "text",
       "VAR014": "grows down"

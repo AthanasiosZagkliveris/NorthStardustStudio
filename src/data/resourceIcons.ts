@@ -1,8 +1,8 @@
 /**
  * THE RESOURCES' SYMBOLS (owner, 2026-11-23 23:21 UTC+2, the responsive layout approved: docs/14-archive/proposals/responsive-layout-2026-11-23.md, section 4.4): one
- * symbol for each of the nine Resource categories (approved 2026-11-26; Interface 11, section 11): one adaptive SVG each, its eight drawings (20 to 120px)
+ * symbol for each of the nine Resource categories (approved 2026-11-26; Interface 10, section 11): one adaptive SVG each, its eight drawings (20 to 120px)
  * chosen inside the file by the size it is shown at. A Resources tile too small to list its categories shows these instead (TileList, data-symbols), and its
- * dialog where the titles do not fit, each named in its tooltip; drawn by SymbolMark in their card's hue (Interface 11, section 8.1), in Infrastructure and the Offering alike.
+ * dialog where the titles do not fit, each named in its tooltip; drawn by SymbolMark in their card's hue (Interface 10, section 8.1), in Infrastructure and the Offering alike.
  *
  * Icons live in assets/resource-icons, one SVG per category, named after it ("documents-rights.svg" for "Documents & Rights").
  */
@@ -31,7 +31,7 @@ const iconTexts = import.meta.glob(
 
 /**
  * AN EMPTY CATEGORY'S SYMBOL IS DRAWN EMPTY (owner, 2026-11-28 19:25 UTC+2, phone round 6, point 7: "The icons do not follow the rules. Empty one should look
- * empty"; Interface 11, section 11): the same drawing with its lines alone -- every fill (the solid parts and the 18% and 40% tints) taken out, a tint that has
+ * empty"; Interface 10, section 11): the same drawing with its lines alone -- every fill (the solid parts and the 18% and 40% tints) taken out, a tint that has
  * no line of its own not drawn --, so a category with no card reads as empty beside one that holds cards, which keeps its fills. Made once from the file itself.
  */
 export function emptySymbol(svg: string): string {

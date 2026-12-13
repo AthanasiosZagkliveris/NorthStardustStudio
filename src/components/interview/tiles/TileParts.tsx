@@ -37,7 +37,7 @@ function wordWidth(element: HTMLElement, word: string): number {
     return wordCanvas.measureText(shown).width;
 }
 
-/** How far a dialog tile's list may run into the tile's bottom padding: its letters stay over 12px clear (AI 9 s4, "Four listed items"; owner, 2026-12-11). */
+/** How far a dialog tile's list may run into the tile's bottom padding: its letters stay over 12px clear (Design 2 s4, "Four listed items"; owner, 2026-12-11). */
 const DIALOG_LIST_INTO_PADDING = 2;
 
 /**
@@ -233,7 +233,7 @@ export function announceTitlesUnified(): void {
 }
 
 /**
- * A SYMBOL IN ITS CARD'S HUE (owner, 2026-11-26 21:32 UTC+2: "Make a rule, and fix it on the root of all the icons, that they take the hue of their cards"; Interface 11,
+ * A SYMBOL IN ITS CARD'S HUE (owner, 2026-11-26 21:32 UTC+2: "Make a rule, and fix it on the root of all the icons, that they take the hue of their cards"; Interface 10,
  * section 8.1): every symbol on a tile -- a Capability's, a System's, a Resource's -- is drawn as a mask of its file over its card's ink (colors.css, .symbol-mark), never
  * as a picture in a colour of its own. Its words are said by the title or the line beside it, so the symbol itself is hidden from assistive technology.
  */
@@ -340,7 +340,7 @@ function titleSignature(node: HTMLElement, tile: HTMLElement): string {
 }
 
 /**
- * A TILE'S TITLE (docs/11-ai/09-layout-rules.md, "Tile anatomy"): its last line stands on the line one third
+ * A TILE'S TITLE (docs/08-design/02-layout-rules.md, "Tile anatomy"): its last line stands on the line one third
  * down the square, so a long title grows upward. The room above that line holds three lines of the title
  * size at the usual tile; where a title does not fit it (a narrow tile, a long word), it drops to the small
  * size of the type scale -- that title only -- so its first line stays 12px or more from the square's top.
@@ -552,7 +552,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                 slotNode?.removeAttribute("data-title-small");
                 fitWidth();
             }
-            // (A dialog tile's word still wider than its tile at the small size breaks inside the square, at the end of its row (AI 9 s8, "Tile anatomy"), so the title
+            // (A dialog tile's word still wider than its tile at the small size breaks inside the square, at the end of its row (Design 2 s8, "Tile anatomy"), so the title
             // keeps its two rows whole: "DIGITAL INFRA / STRUCTURE" in a 146px tile at 1366 x 768, never "INFRASTRUCT..." under an ellipsis.)
             if (dialogNode) {
                 const breaks = small && wordTooWide();
@@ -560,7 +560,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
                     tile.toggleAttribute("data-title-breaks", breaks);
                 }
                 // (A TITLE OF WORDS STILL MORE THAN TWO ROWS AT THE SMALL SIZE ("TRADE & / HOSPITALITY / GROWTH" in a 185px tile at 1440 x 900; owner, 2026-12-10:
-                // "The title on the tiles (in dialogue card) is not fully presented"): a third row makes the band that much taller, as a Master Tile's (AI 9 s8,
+                // "The title on the tiles (in dialogue card) is not fully presented"): a third row makes the band that much taller, as a Master Tile's (Design 2 s8,
                 // "Tile anatomy"), every band of the dialog with it -- one height (01-tiles-and-dialog.css). Read from the words' whole height, whatever rows show.)
                 const words = node.querySelector<HTMLElement>(":scope > :is(.section-tile-title-lines, .section-tile-title-named)");
                 const wordsLine = words ? parseFloat(getComputedStyle(words).lineHeight) || 0 : 0;
@@ -770,7 +770,7 @@ export function TileTitle({ children, className }: { children: ReactNode; classN
 }
 
 /**
- * WHAT A SECTION INCLUDES, under its tile's title (docs/11-ai/09-layout-rules.md, "Tile anatomy"): a
+ * WHAT A SECTION INCLUDES, under its tile's title (docs/08-design/02-layout-rules.md, "Tile anatomy"): a
  * bulleted list in small muted text, one line per item cut by an ellipsis; it holds every item and scrolls
  * (a thin themed scrollbar) where they are more than the room under the title. On a page tile the items that lead
  * somewhere are real controls (`links`: a button each, underlined under the pointer and the focus, opening
@@ -1172,10 +1172,10 @@ export function TileList({
             // it (owner, 2026-11-24 01:59 UTC+2, the symbols' "+" clearance), cut by its ellipsis.)
             const plusBox = node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile-plus, .plus-box") ?? null;
             const tileFoot = (node.closest(".section-tile-slot")?.querySelector<HTMLElement>(".section-tile") ?? layer).getBoundingClientRect().bottom;
-            // (A card tile's circles (its marks, at its foot) keep their own room: the list ends 4px above them, AI 9 s9 "Card tiles".)
+            // (A card tile's circles (its marks, at its foot) keep their own room: the list ends 4px above them, Design 2 s9 "Card tiles".)
             const circles = node.closest(".card-tile-slot")?.querySelector<HTMLElement>(":scope > .card-tile-symbols") ?? null;
             const foot = circles && circles.getClientRects().length > 0 ? Math.min(tileFoot - 12, circles.getBoundingClientRect().top - 4) : tileFoot - 12;
-            // (A DIALOG TILE'S FOURTH ITEM (owner, 2026-12-11: "Try to fit 4 listed items in the tiles"; AI 9 s4, "Four listed items, beside the '+'"): its list
+            // (A DIALOG TILE'S FOURTH ITEM (owner, 2026-12-11: "Try to fit 4 listed items in the tiles"; Design 2 s4, "Four listed items, beside the '+'"): its list
             // runs to 2px inside the tile's padding, its last row's letters still over 12px clear of the edge, its underline inside its 24px row, so no 4px under
             // it -- four 24px rows in a 197px Channels & Journey tile (94px to the padding), never three.)
             const dialogList = !!node.closest(".section-tile-dialog") && !node.closest(".card-tile-slot");

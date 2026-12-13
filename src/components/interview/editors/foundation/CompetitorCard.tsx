@@ -180,7 +180,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     {amount("to", "To")}
                 </div>
                 {/* (From's cell starts where the Type's does: the card's side labels share one column, the widest of their words (owner, 2026-12-09: "Their
-                    cells need alignment"; AI 9 s11, "A card's cells start at one left edge").) */}
+                    cells need alignment"; Design 2 s11, "A card's cells start at one left edge").) */}
                 <OneLabelColumn labels={COMPETITOR_SIDE_LABELS} />
             </>
         );

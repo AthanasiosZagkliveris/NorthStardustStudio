@@ -542,8 +542,8 @@
 @layer app {
 
     /* AN EXAMPLE'S ROW (owner, 2026-12-09, item 17: "Should not be in editable cells ... Should not have numbering order. After their name should have an example
-       indication. Their style should be different to look like they are examples"; Interface 12 s7): its name plain text where a number would start, muted, as
-       what is shown and not yet one's own (the faded suggestion's ink, AI 9 s9); "Example" after it in the small italic note a limit uses ("3 max"). */
+       indication. Their style should be different to look like they are examples"; Interface 11 s7): its name plain text where a number would start, muted, as
+       what is shown and not yet one's own (the faded suggestion's ink, Design 2 s9); "Example" after it in the small italic note a limit uses ("3 max"). */
     .organization-name-text {
 
         flex: 0 1 auto;

@@ -3,7 +3,7 @@ import { NUMBER_LIMITS, limitedNumberText } from "../fields/numberInput.ts";
 
 /**
  * THE PAYMENT PLAN'S PARTS, SHARED (owner, 2026-12-11 10:19 UTC+2: "so, you can built it, similarly to the payment plan"; Research 24 s8): a cost's Payment Plan
- * and a funding source's schedule draw their count, their percent cells and their Total with these, on the plan's columns (AI 9 s11, "The payment plan";
+ * and a funding source's schedule draw their count, their percent cells and their Total with these, on the plan's columns (Design 2 s11, "The payment plan";
  * 08-card-costs-and-payment-plans.css, "PAYMENT PLAN ROWS"). A payment row is `.business-capability-plan-row`: [amount] [percent] [date or month].
  */
 

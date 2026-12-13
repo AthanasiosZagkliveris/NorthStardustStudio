@@ -76,7 +76,7 @@ function HandbookText({ parts, label }: { parts: readonly HandbookPart[]; label:
 }
 
 /**
- * What the Glossary's and the References' titles' "i" says (Interface 10, 3.3: a page title's note, at most three points of at most 160
+ * What the Glossary's and the References' titles' "i" says (Interface 9, 3.3: a page title's note, at most three points of at most 160
  * characters; an option's meaning as "Name: meaning"). What the tab is, how to use it, and what its two colours or its style mean:
  * nothing of it repeats the title. (The Card Notes and the Review carry no "i", as before.)
  */

@@ -2,7 +2,7 @@
 
 Status: **research**, written 2026-12-03. Why fixed layout faults keep coming back although more than 2,000 tests pass, what the sources recommend for catching faults on the screen, how the tests and checks of Tiles can be optimised or merged, and the plan. Asked by the owner on 2026-12-03 (14:21 to 14:22 UTC+2): "Already you pass every time more than 2000 tests!"; "I have told you already, to do online research for the best ways and practices to deal with it. Also, to check if you can optimise, or merge them!"
 
-Related: AI 9 (layout rules), the tests guide (`docs/10-testing/01-app-tests-guide.md`), Research 12 (app speed, which set the two test groups), Records 1, the log of 2026-12-03.
+Related: Design 2 (layout rules), the tests guide (`docs/10-testing/01-app-tests-guide.md`), Research 12 (app speed, which set the two test groups), Records 1, the log of 2026-12-03.
 
 ## Contents
 
@@ -20,7 +20,7 @@ Measured on main, 2026-12-03:
 |---|---|---|
 | Unit and component tests | 2,369 in 217 files, about 285 s of file time | They check what the app **does** (a value is saved, a text shows, a button opens a card). They run in jsdom, which lays nothing out: no sizes, no gaps, no colours. A missing band or a Back arrow in the wrong place passes all of them. |
 | Layout check rules | 92 distinct rules in `tools/scripts/layout-check/` | The only checks that look at the screen, in a real browser. They measure only what a rule names, so a fault in a place no rule covers passes. |
-| Rules in AI 9 | about 180 table rows | Roughly half of the written layout rules have no check. |
+| Rules in Design 2 | about 180 table rows | Roughly half of the written layout rules have no check. |
 | Stylesheets | 90 files, 54,382 lines | |
 | `:root:root` (raised weight) | 207 | A rule made heavier so that it wins over another rule. Every such rule can win in a place it was not meant for. |
 | `!important` | 372 | The same, stronger. |
@@ -47,7 +47,7 @@ The test run was already split in two groups on 2026-11-11 (logic in plain Node,
 |---|---|---|
 | `AllLinks.test.tsx` and `AllLinksFresh.test.tsx` | 2 files, 3 tests, about 17 s; each renders the whole app | One file, one render: about 8 s saved. |
 | `examplePages.lumen` and `examplePages.quillfield` | 37 text snapshots, about 26 s | Kept: they check the examples' words, which pictures do not. |
-| Layout checks, `phone-rhythm.mjs`, `wide-passes.mjs`, `run.mjs` | 92 rules spread over 3 files and 30 functions; each rule runs only on the pages it was written for | **Merged into one rule table**: each AI 9 rule a row (its id, the elements it applies to, the measure), and one walker that opens every page, card, dialog, the Notes and the Workbook at phone upright, phone sideways and laptop, and runs every row on what it finds. A rule written once is then checked everywhere. |
+| Layout checks, `phone-rhythm.mjs`, `wide-passes.mjs`, `run.mjs` | 92 rules spread over 3 files and 30 functions; each rule runs only on the pages it was written for | **Merged into one rule table**: each Design 2 rule a row (its id, the elements it applies to, the measure), and one walker that opens every page, card, dialog, the Notes and the Workbook at phone upright, phone sideways and laptop, and runs every row on what it finds. A rule written once is then checked everywhere. |
 | The layout CI job | about 20 minutes | With the walker opening each layer once for all rules (today several checks open the same layers again), and the picture comparison (P1) in the same walk, expected about the same time or less. |
 
 The 2,369 tests are not the problem and are not cut for the sake of a number: they keep the answers, the documents and the saving correct. What is missing is the screen.
@@ -57,7 +57,7 @@ The 2,369 tests are not the problem and are not cut for the sake of a number: th
 | Step | What | Done when |
 |---|---|---|
 | 1 | **Screen comparison (P1), built 2026-12-03**: every page, every card and dialog opened, the dialogs one level down (added 2026-12-05: the Strategy Roadmap and Themes, the Relationship offerings, the Journey Stage tables), the Landing page, the Notes panel, the Workbook and the Settings, at 412 × 915 (phone upright), 915 × 412 (sideways), 768 × 1024 and 1024 × 768 (the tablets, added 2026-12-06) and 1440 × 900 (laptop), the Quillfield example, main and the change side by side in CI (`.github/workflows/screens.yml`). Taken as the final style of every element (`style-snapshot.mjs`) rather than as pictures: two machines draw text a pixel apart, so pictures need baselines made on the CI machine, while styles are the same everywhere, compare against main with no stored baseline, and name the element and the property that changed. A pull request names the sizes it changes ("Screens: phone upright"); another size changing fails it. | A deliberate phone-only change to the Notes title (left to centre) was listed as the one change, on phone upright only, and failed a pull request that named only the laptop (2026-12-03). |
-| 2 | **One rule table (section 3), built 2026-12-03**: the rules moved into `tools/scripts/layout-check/rules.mjs`, one walker (`walk.mjs`), then the AI 9 rows without a check added, each reported item first; what is checked and what is not yet is generated in `docs/10-testing/02-layout-rule-coverage.md`. | Every AI 9 row has a check id, or a note why a picture covers it. |
+| 2 | **One rule table (section 3), built 2026-12-03**: the rules moved into `tools/scripts/layout-check/rules.mjs`, one walker (`walk.mjs`), then the Design 2 rows without a check added, each reported item first; what is checked and what is not yet is generated in `docs/10-testing/02-layout-rule-coverage.md`. | Every Design 2 row has a check id, or a note why a picture covers it. |
 | 3 | **Cascade layers (P4), done 2026-12-05**: the layer order declared once; the phone rules moved into a `screen` layer, and their `:root:root` and `!important` removed as each file moves, step 1's pictures showing nothing changed. | No `:root:root` and no `!important` left in moved files. |
 | 4 | **Merge `AllLinks` and `AllLinksFresh`, done 2026-12-03**: one file, `AllLinks.test.tsx`. | One file, the same 3 checks. |
 

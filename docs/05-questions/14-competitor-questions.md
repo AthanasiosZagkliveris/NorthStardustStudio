@@ -36,7 +36,7 @@ Each question is asked inside the band of its box, above the box's text, and the
 - An answer to a question no longer asked, or to an option no longer offered, is removed on the next choice.
 - A slash joins similar things and "or" joins different things. Spelling is UK English.
 
-**Controls.** K4 and K6 to K9 use the Rating Scale (K6 with a tick per row, ending in Other), a shared control (`RatingScale` and `RatingScaleGroup` in `src/components/controls/`, Interface 1): five radio rounds in a row from 1 to 5, the numbers said once over the rounds and what 1 and 5 mean in the question's "i", after what the options mean and before the reference (2026-11-16), the chosen round pressed again to clear it. K5 is a tick per channel; once a channel that has sub-channels is ticked, a dropdown (`OptionPicker`) of them, one per row, with a "+" to add a row and an × to remove one.
+**Controls.** K4 and K6 to K9 use the Rating Scale (K6 with a tick per row, ending in Other), a shared control (`RatingScale` and `RatingScaleGroup` in `src/components/controls/`, Design 4): five radio rounds in a row from 1 to 5, the numbers said once over the rounds and what 1 and 5 mean in the question's "i", after what the options mean and before the reference (2026-11-16), the chosen round pressed again to clear it. K5 is a tick per channel; once a channel that has sub-channels is ticked, a dropdown (`OptionPicker`) of them, one per row, with a "+" to add a row and an × to remove one.
 
 **What the type asks.** The questions are written for a rival business, and three of the five types are not one. The wording follows the type as `COMPETITOR_TYPE_QUESTIONS` does for the text boxes; the stored answer and the options stay the same.
 
@@ -233,7 +233,7 @@ For Internal solution and Status quo the box stays text only: it asks about the 
   - Substitute: "How does this alternative do on what matters most to your customers?"
   - Internal solution: "How does doing it themselves do on what matters most to your customers?"
   - Status quo: "How does doing nothing do on what matters most to your customers?" For example, Affordability can be a 5, because doing nothing is free. (doc only)
-- **Rows:** every value of L1 (owner, 2026-11-04: "place all the options, but in a hierarchy order depending on the profiles what matters most. Also, highlight the options according to the profile"): ordered by the highest B1 rating among the Segment's Profiles (Essential first), then by how many Profiles tick it, then L1's order (`competitorValueRows`). Each row a Profile ticks carries a band of one colour whose step is only the number of Profiles that chose it, not their ratings (owner, 2026-11-04): 1 Profile the lightest, then 2, 3, and 4 or more the darkest (`bandTone`, `valueProfiles`; the tokens `--tint-importance-1` to `-4`, Interface 1). With one Profile in the Segment every chosen row has the same light band; an unchosen row has none. No Other. The list L1:
+- **Rows:** every value of L1 (owner, 2026-11-04: "place all the options, but in a hierarchy order depending on the profiles what matters most. Also, highlight the options according to the profile"): ordered by the highest B1 rating among the Segment's Profiles (Essential first), then by how many Profiles tick it, then L1's order (`competitorValueRows`). Each row a Profile ticks carries a band of one colour whose step is only the number of Profiles that chose it, not their ratings (owner, 2026-11-04): 1 Profile the lightest, then 2, 3, and 4 or more the darkest (`bandTone`, `valueProfiles`; the tokens `--tint-importance-1` to `-4`, Design 4). With one Profile in the Segment every chosen row has the same light band; an unchosen row has none. No Other. The list L1:
   - Affordability
   - Speed
   - Convenience
@@ -395,9 +395,9 @@ Each row keeps the current question and proposes another way to answer it, with 
 - **A clear opening** (owner, 2026-11-06; built): a value a Profile of the Segment rates 5 (Essential) in B1 and every Competitor of the Segment (at least one, each having rated it) rates 1 or 2 in K8. Its option comes first in K10 on each of those Competitors, and the Review says, under Worth a second look, with Go there to the Competitors tile: "every Competitor in [Segment] is weak on [value], which your Profiles rate Essential. It could be your clearest way to stand out." (`clearOpenings`, `ReviewItems.ts`, tested). Read live as the ratings change.
 - Not built, rejected (owner, 2026-11-06): a Review check of a marketplace seller with a slow delivery (K5 against K7): how a competitor delivers cannot be checked from outside, and the check would be a guess.
 - K10 shows its first six options (the values by their score first) and any already ticked (`shownOpenings`; owner, 2026-11-05: thirteen options under "3 max" were too many).
-- K10's options and the draft in a natural voice, the value, stage or change in small letters inside a sentence (owner, 2026-11-04; Questions 2, section 4; Interface 10).
+- K10's options and the draft in a natural voice, the value, stage or change in small letters inside a sentence (owner, 2026-11-04; Questions 2, section 4; Interface 9).
 - A rating shows the numbers 1 to 5 over its rounds; what 1 and 5 mean is the first line of the question's "i" (owner, 2026-11-04: an end word could stand over two rounds).
-- The ratings use one shared control, the Rating Scale (`RatingScale`, `RatingScaleGroup`: five radio rounds from low to high, Interface 1) (2026-11-04).
+- The ratings use one shared control, the Rating Scale (`RatingScale`, `RatingScaleGroup`: five radio rounds from low to high, Design 4) (2026-11-04).
 - The Type shown on each competitor's small tile (2026-11-04).
 - Degree and comfort questions use the 1 to 5 rating unless named ranges exist: K4 (2026-11-04).
 - No "Not sure" options (2026-11-02); no "Other" unless another answer can exist (2026-11-04).

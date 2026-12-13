@@ -163,7 +163,7 @@ describe("the page's cards and titles", () => {
         expect(screen.queryByRole("dialog", { name: "Infrastructure" })).toBeNull();
     });
 
-    it("sets the tile titles at the item step, with the bold tracking (AI 9 s4, \"Text sizes by screen group\"; s6, \"Tracking follows weight\")", () => {
+    it("sets the tile titles at the item step, with the bold tracking (Design 2 s4, \"Text sizes by screen group\"; s6, \"Tracking follows weight\")", () => {
         expect(stylesheet("section-tiles.css")).toMatch(/\.section-tile \{[^}]*font-size: var\(--font-item\);[^}]*letter-spacing: var\(--bold-tracking\);/);
     });
 

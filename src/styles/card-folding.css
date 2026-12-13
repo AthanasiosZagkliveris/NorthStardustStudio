@@ -98,7 +98,7 @@
 /* THE NUMBER STARTS WHERE THE BODY STARTS, AND THE NAME FOLLOWS IT AT
    ONE GAP: "1." at the same x as the labels and fields under the head
    (--card-body-indent), only as wide as its digits, and the name 8px
-   after it on every card (docs/11-ai/09-layout-rules.md, the card head). */
+   after it on every card (docs/08-design/02-layout-rules.md, the card head). */
 .fold-card-head > .legal-entity-card-number {
 
     /* Only as wide as its digits: the name follows it at the one 8px gap. */
@@ -305,7 +305,7 @@
 
 }
 
-/* (ONE LINE WITH ITS NUMBER (owner, 2026-12-09, round 3: "all the name input have alignment problems between the order number and the name/text"; AI 9 s5,
+/* (ONE LINE WITH ITS NUMBER (owner, 2026-12-09, round 3: "all the name input have alignment problems between the order number and the name/text"; Design 2 s5,
    "The mid-line rule"): a name's box is one single-line control high (--card-name-line, the number's own height), its first line in its middle, so the "1."
    beside it and the name's words share one middle -- its 7.5px padding left it 41px high, its words 3px above the number's. Walk row "number-on-name-line".) */
 textarea.interview-input.card-name-input {

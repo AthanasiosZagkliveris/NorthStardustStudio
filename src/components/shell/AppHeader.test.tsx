@@ -32,7 +32,7 @@ function renderAt(path: string, organizationName?: string) {
     );
 }
 
-// Interface 1, "The header's two links" (owner, 2026-12-11).
+// Design 4, "The header's two links" (owner, 2026-12-11).
 describe("The header's two links", () => {
 
     it("the TILES logo and word open the Organisations (the Landing page)", () => {

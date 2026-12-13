@@ -93,7 +93,7 @@
 }
 
 /* (Its head keeps the number and the written name side by side, not one over the other, so the 12px between them is the head's own gap and the name
-   takes no inset of its own (owner, 2026-12-10: "what is the space between the number and the name (general in the app)"; AI 9 s2, `--list-number-gap`;
+   takes no inset of its own (owner, 2026-12-10: "what is the space between the number and the name (general in the app)"; Design 2 s2, `--list-number-gap`;
    walk row "number-gap-12"). It stood 34px: the head's 8px and the stacked name's inset.) */
 .section-tile-overlay.business-capability .section-tile-dialog .business-foundation-card.business-founder-open.business-founder-unframed > .strategy-box-head {
 
@@ -733,7 +733,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     padding-left: 1em;
 
-    /* (A ROW AT LEAST 24PX HIGH, as a tile list's row (AI 9 s12, "Target size, WCAG 2.2 SC 2.5.8"): each competitor is a link, and at the list's 1.3 line
+    /* (A ROW AT LEAST 24PX HIGH, as a tile list's row (Design 2 s12, "Target size, WCAG 2.2 SC 2.5.8"): each competitor is a link, and at the list's 1.3 line
        two links stood 20.8px apart, each a target under 24px crowding the next; nightly check, 2026-12-11, 68 findings. A 24px row keeps every link's
        middle 12px clear of the next.) */
     min-height: var(--size-mark);
@@ -809,7 +809,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* A PHONE'S EXPENSE x INSIDE ITS CARD, THE "+" IN ITS COLUMN (owner, 2026-12-09, item 26, the phone's Direct Payment: the Expense's x stood outside its card, in the
-   card's x column; "+ and x in one column matching the other x buttons"; AI 9 s11, "A delete x of a block stands at its top right corner, 12px from both
+   card's x column; "+ and x in one column matching the other x buttons"; Design 2 s11, "A delete x of a block stands at its top right corner, 12px from both
    edges"): upright on a phone the x stands in the expense's card, 12px from its top and right edges, and the Expenses' "+" ends at the same edge, over it.
    Wider screens keep the x column. Layout check "expense-x-inside". */
 @layer screen {
@@ -854,7 +854,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
 }
 
-/* COST OF EACH OFFERING'S CARD: ITS GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; AI 9 s4, round 16: "Fields under a layer's title band
+/* COST OF EACH OFFERING'S CARD: ITS GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; Design 2 s4, round 16: "Fields under a layer's title band
    stand 12px under it"; "One margin: 12px"): the figure tiles stand 12px under the title band, and a card with no x (nothing to remove: its figures are
    gathered) keeps the card's 12px on the right like every card's, as a founder's card with no x does above. Layout check "card-figures-gaps". */
 @layer screen {
@@ -880,7 +880,7 @@ label:has(> input[type="checkbox"]) > :not(input) {
 }
 
 /* A BRAND CARD (A COLOUR'S, A TYPEFACE'S, AN IMAGE'S) AND A FINANCIALS CARD (AN OFFERING'S COST, A FUNDING SOURCE, A FOUNDER'S CAPITAL) RUN DOWN TO THE DIALOG'S FOOT WITH ITS HOLDER (owner, 2026-12-09, item 7: a floated card's gaps, its
-   "Recorded" note; AI 9 s8, "The lower edges on one level", 2026-12-03): FloatingCards lengthens the card's holder to stand level with the dialog beside it;
+   "Recorded" note; Design 2 s8, "The lower edges on one level", 2026-12-03): FloatingCards lengthens the card's holder to stand level with the dialog beside it;
    the card itself now fills that holder, its end in its last band's colour (cardEndGround.ts), so no empty room stands between the card and its "Recorded"
    note. Layout check "card-foot-12". */
 @layer screen {

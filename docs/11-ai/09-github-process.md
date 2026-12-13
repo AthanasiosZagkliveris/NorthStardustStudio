@@ -8,13 +8,13 @@ This file is the route; it holds no rule of its own. Each step names the documen
 
 1. **One item, one pull request.** Each reported item, or a group the owner sent together, is its own short pull request off the latest `main`; never add to a long-running one (AI 1, "Always").
 2. **Branch from the latest `main`** (`git fetch origin main`, branch from `origin/main`). One session edits the owner's folder at a time; a cloud session works on its own branch.
-3. **Docs first, then code, then checks**: the rule in its owning document, the change in the shared part, a row of the rule table for every newly reported item (AI 9 s18, "The rule table"; `docs/design-system.md`).
+3. **Docs first, then code, then checks**: the rule in its owning document, the change in the shared part, a row of the rule table for every newly reported item (Design 2 s18, "The rule table"; `docs/08-design/01-design-system-map.md`).
 
 ## 2. Before pushing
 
 1. **Verify** in the order of AI 3, "Verify a change, in order": the typecheck, the tests the change touches, `npm run verify`'s fast checks, a look at the screens it changes. Long runs (the full layout check, the screens) run on GitHub, not on the owner's computer (AI 3, "Continuous integration").
 2. **Write the log row** (Records 1, the only place a change is written) and run `npm run docs:index` (AI 1, "Always").
-3. **Commit** with a message that says what changed and cites the rule ("AI 9 s11").
+3. **Commit** with a message that says what changed and cites the rule ("Design 2 s11").
 
 ## 3. The pull request
 
@@ -23,7 +23,7 @@ This file is the route; it holds no rule of its own. Each step names the documen
    - what changed and the rule it follows, by document and section;
    - the line `Screens: phone upright, phone sideways, laptop` naming only the sizes meant to change, or `Screens: none` (AI 3, "The screen comparison").
 2. **The checks start by themselves** (AI 3, "Continuous integration"): `verify` (about 4 to 6 minutes), then a small `plan` job each for `layout` and `screens` that starts only the parts with work: layout in up to nine parts, only the rows the change reaches; screens in up to fourteen, only where the change draws (AI 3, "Only the parts with work"). Twenty jobs run at once on the owner's plan; the rest wait their turn. Each workflow ends with one result check, `layout result` and `screens result`, green when every part it started is green or none was needed.
-3. **Read every check.** A red check is real: triage it (AI 3, "How to triage a red result"), fix it on the same branch and push again. Never skip, disable or baseline a known finding to turn it green (AI 3; AI 9 s18). After screens, open each place its summary lists and check it is the change meant.
+3. **Read every check.** A red check is real: triage it (AI 3, "How to triage a red result"), fix it on the same branch and push again. Never skip, disable or baseline a known finding to turn it green (AI 3; Design 2 s18). After screens, open each place its summary lists and check it is the change meant.
 
 ## 4. When `main` moves
 

@@ -105,7 +105,7 @@ interface InfoNoteProps {
      * A WRITTEN TEXT instead of points: a System's or a Capability's description, opened from its title (owner, 2026-12-03: "Existed arrows that provide
      * information should change to i ... All the help texts from i, should have the same style"). Paragraphs are parted by a blank line; a paragraph whose
      * lines all start "- " (or "• ") is a bulleted list ("If a text has a list of orders or information, use bullet points"); **bold** runs are drawn bold. Drawn in the
-     * note's own type and spacing (Interface 10, section 5).
+     * note's own type and spacing (Interface 9, section 5).
      */
     text?: string;
 

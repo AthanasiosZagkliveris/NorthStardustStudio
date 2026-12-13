@@ -412,7 +412,7 @@ export function OptionalField({
     fieldId?: string;
     /** The control beside the label (on the same line, in the next column) rather than under it. */
     inline?: boolean;
-    /** The part it is (`data-part`): "note" for the Notes, which stand as the next field band of the run (AI 9 s8; OptionalNote). */
+    /** The part it is (`data-part`): "note" for the Notes, which stand as the next field band of the run (Design 2 s8; OptionalNote). */
     part?: string;
     /** Whether the field holds anything: it then loads ticked. */
     filled: boolean;
@@ -1097,7 +1097,7 @@ export function ResponsibleField({
             label="Responsible"
             side={layout === "side"}
             inline={layout === "inline"}
-            // (The one mark of a Responsible row, so a phone keeps it ONE ROW like every other width: AI 9 s8, "The Responsible tick row is ONE ROW at every width".)
+            // (The one mark of a Responsible row, so a phone keeps it ONE ROW like every other width: Design 2 s8, "The Responsible tick row is ONE ROW at every width".)
             className={["business-responsible", className].filter(Boolean).join(" ")}
             info={info}
             fieldId="Responsibility"

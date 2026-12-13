@@ -227,7 +227,7 @@ export default function SectionTiles({
                 if (hug && box.getBoundingClientRect().width > 0 && side >= 120 && beside.length === 0 && !pair) {
                     hug.style.setProperty("width", Math.ceil(2 * side + 12 + extra) + "px", "important");
                     hug.style.maxWidth = "100%";
-                    // (WHERE A FIRST CHAPTER STANDS (owner, 2026-12-09, round 3: page titles start on the first chapter card's edge; AI 9 s13, "A page of one
+                    // (WHERE A FIRST CHAPTER STANDS (owner, 2026-12-09, round 3: page titles start on the first chapter card's edge; Design 2 s13, "A page of one
                     // chapter ... stands at the left"): while chapters stand side by side, a chapter alone stands where the first of two centred chapters would,
                     // its left edge under the title's words, as the Brand System's first chapter -- the Strategy System's stood 41px left of its title.)
                     const area = hug.parentElement;
@@ -758,7 +758,7 @@ export default function SectionTiles({
 }
 
 /**
- * A PAGE TILE (docs/11-ai/09-layout-rules.md, "Tile anatomy" and "Reactions"): the tile's own button (title, the "+" of an empty
+ * A PAGE TILE (docs/08-design/02-layout-rules.md, "Tile anatomy" and "Reactions"): the tile's own button (title, the "+" of an empty
  * section), the list of what it includes as real controls laid over it, and -- on the tiles that take new cards -- a "+"
  * box at the lower right. They stand in one slot, the grid item, which is what scales on hover and focus: 150%, the other
  * tiles staying where they are, from the corner (or edge) that keeps it inside its card.

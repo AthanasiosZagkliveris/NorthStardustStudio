@@ -2,18 +2,18 @@
 
 Status: **research**, written 2026-11-29. How similar apps handle currencies, the practice most used, how the country of registration sets the currency in the six countries of the first version, how an occasional cost paid in another currency can fit, and a recommendation for removing the currency field and its list of currencies. Nothing in the app is changed by this document. Asked by the owner on 2026-11-29 (17:51 UTC+2): "Do online research, and check: 1. Similar apps how they deal with the currencies. 2. Generally best and the most popular ways. 3. How the country of registration ... effects the selection of a currency in the app. 4. If a few specific expenses are related to other currencies ... how these expenses (currency) could fit in the app. 5. The idea is to remove the currency field, and all the different currency options."
 
-Related: the Business System's specifications (README, item 5; Section 3, section 10; Section 5, "Currency"), Identity System Definition (Country), Interface 1 (`CurrencyPicker`), Research 2 (R10.5, "Currency override"), Records 2 (A7, I9), Questions 4 section 3 (the six countries).
+Related: the Business System's specifications (README, item 5; Section 3, section 10; Section 5, "Currency"), Identity System Definition (Country), Design 4 (`CurrencyPicker`), Research 2 (R10.5, "Currency override"), Records 2 (A7, I9), Questions 4 section 3 (the six countries).
 
 ## 1. What the app does today
 
 | Place | What it shows | Where it is written |
 |---|---|---|
 | The Legal Entity's **Country** | Sets the organisation's currency (`countryCurrency`, one currency per country in `COUNTRIES`, 188 countries). Changing the country changes the currency. | Identity System Definition, Country; Business System README, item 5 |
-| The **cost row** of a Resource, Partner, Supplier or Provider card and of Delivery's resources (Section 3, Infrastructure & Capability) | `[Qty] [Price] [currency] ... [Frequency]`: a searchable dropdown of **144 currency codes** (every currency of the 188 countries), defaulting to the organisation's | Section 3, section 10; AI 9, "The cost row"; Interface 1, `CurrencyPicker` |
+| The **cost row** of a Resource, Partner, Supplier or Provider card and of Delivery's resources (Section 3, Infrastructure & Capability) | `[Qty] [Price] [currency] ... [Frequency]`: a searchable dropdown of **144 currency codes** (every currency of the 188 countries), defaulting to the organisation's | Section 3, section 10; Design 2, "The cost row"; Design 4, `CurrencyPicker` |
 | A **money Metric** of the Strategic Period (Strategy System) | The same picker beside a Currency Unit | AI 6, `metric-unit` |
 | The **Channel Fee Table** (Global Settings) | Each provider row has its own currency for its fixed fee per order; a fixed fee in another currency is left out of the totals, with a note | Settings README, "What a row is"; `foreignFixedFee` |
 | The **Financials' Costs** and every total | In the organisation's currency. A price in another currency is listed, flagged "Other currency: not counted", and **left out of every total**: there are no exchange rates | Section 5, "Currency" |
-| Labels that cannot be changed | Show the currency's mark in the label: "Salary (£)", read aloud as "Salary (GBP)" (`labelWithCurrency`, `nameWithCurrency`) | Interface 1; `Currencies.ts` |
+| Labels that cannot be changed | Show the currency's mark in the label: "Salary (£)", read aloud as "Salary (GBP)" (`labelWithCurrency`, `nameWithCurrency`) | Design 4; `Currencies.ts` |
 
 Two open items already point at this: Records 2, **A7** (an organisation-level currency, or a stated rate for cards of another currency) and **I9** (Inventory totals per currency). Today a founder who picks another currency on a card makes that cost **vanish from the totals**: the Funding Need and the Break Even are then too low, without the founder noticing unless they read the flag.
 
@@ -59,7 +59,7 @@ Typical cases: a software subscription billed in US dollars to a UK founder, a s
 | Way | What the founder does | For | Against |
 |---|---|---|---|
 | **A. Typed in the home currency** | Types what the cost comes to in their own currency, as the bank statement or the card shows it; the "i" of Price says so | What every business-plan app does (section 2); what every tax authority accepts (section 4: the bank's rate is accepted); no new field; every cost counted | The founder converts once by hand; a rate change is not followed |
-| B. Original amount and a rate | Ticks "Paid in another currency", types the amount and a rate; the app converts | What QuickBooks and OnePlan do [6][8] | Three more fields on a row the phone already wraps (AI 9, the cost row); a rate the founder must still find |
+| B. Original amount and a rate | Ticks "Paid in another currency", types the amount and a rate; the app converts | What QuickBooks and OnePlan do [6][8] | Three more fields on a row the phone already wraps (Design 2, the cost row); a rate the founder must still find |
 | C. Rates fetched live | Picks a currency; the app fetches the day's rate | What Xero does [9] | A rate service and the network for every page; figures that move day to day in a plan that is an estimate; Xero keeps it for its higher plan |
 
 **The exchange risk** (the rate moving after the plan is made) is the same kind of uncertainty as any estimated cost: the Global Settings' contingency rates already cover estimates, and the founder can price a foreign cost a little higher. Nothing more is needed for a plan.
@@ -70,14 +70,14 @@ Typical cases: a software subscription billed in US dollars to a UK founder, a s
 
 1. **The currency's symbol stands in the label of every money field** (owner, 2026-11-29 19:03 UTC+2: "Also place next to the cost/price or salary the relative currency symbol"; one way for every field (owner, 2026-11-30 07:16 UTC+2: "Use the currency symbol. Generally keep consistency on presenting similar fields", then "In the label")): the organisation's symbol (£, €, $, CA$, A$, NZ$; `currencyMark`) after the label, "Price (£)", "Deposit (£)", "Salary (£)", "Capitalisation limit (£)", and in a money column's heading, "Cost (£)" (`labelWithCurrency`); a screen reader hears the code, "Price (GBP)" (`nameWithCurrency`). The code itself is never shown, in a label, a heading or a placeholder. The cost row becomes `[Qty] [Price (£)] [Frequency]`: the currency picker goes, and the Frequency takes the room it leaves.
 2. **A money Metric** of the Strategic Period shows the organisation's currency in its Unit's label, "Unit (£)", with no picker.
-3. **The "i" of Price** gains one point: "A cost paid in another currency: type what it comes to in [pounds], as your bank shows it." (Interface 9, wording for the owner.)
+3. **The "i" of Price** gains one point: "A cost paid in another currency: type what it comes to in [pounds], as your bank shows it." (Interface 8, wording for the owner.)
 4. **The Channel Fee Table's** row currency follows the row's country, so a fixed fee is no longer left out for being foreign.
 5. **The rule "Other currency: not counted"** goes, with `CurrencyPicker`, `CURRENCY_CODES` and `CURRENCY_SEARCH_ALIASES`; Records 2 **A7** and **I9** are closed by it.
 6. **Answers already saved with another currency** (the Beta opened on 2026-11-28, so very few): the amount is kept and counted in the organisation's currency from then on. The owner may prefer a one-time Review item listing those cards.
 
 **Why.** It is what every business-plan app read does (section 2), what the law of all six countries expects (section 4), it ends the costs that drop silently out of the totals (section 1), and it removes a field from the busiest row of the app. Way B can be added later, if the Beta founders ask for it (Research 8 could ask); it is written here as a future option, not planned.
 
-**What it changes, for a later brief** (code waits for the owner's decision): `useCapabilityCardFields.tsx` (the cost row), `StrategicPeriodEditor.tsx` (the Metric), `fields/CurrencyPicker.tsx`, `financial/Currencies.ts`, the "Other currency" checks in the Financials and the Inventory, `foreignFixedFee` (Global Settings), and the documents that describe them: Section 3 section 10, Section 5 "Currency", the Settings README, AI 9 (the cost row), Interface 1, Library 2 and 4 (FLD.011), Research 2 (R10.5).
+**What it changes, for a later brief** (code waits for the owner's decision): `useCapabilityCardFields.tsx` (the cost row), `StrategicPeriodEditor.tsx` (the Metric), `fields/CurrencyPicker.tsx`, `financial/Currencies.ts`, the "Other currency" checks in the Financials and the Inventory, `foreignFixedFee` (Global Settings), and the documents that describe them: Section 3 section 10, Section 5 "Currency", the Settings README, Design 2 (the cost row), Design 4, Design 7 and 9 (FLD.011), Research 2 (R10.5).
 
 ## 7. What the owner decided
 

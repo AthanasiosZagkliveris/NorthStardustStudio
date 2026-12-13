@@ -167,7 +167,7 @@
 
 }
 
-/* (THE PAGE TITLE IS BOLD, SO IT TAKES THE BOLD TRACKING (AI 9 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing"): the
+/* (THE PAGE TITLE IS BOLD, SO IT TAKES THE BOLD TRACKING (Design 2 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing"): the
    System's or the Capability's name, typed as it is, 0.05em.) */
 .interview-header-system{
 
@@ -200,7 +200,7 @@
 
 }
 
-/* (The page's name alone is the page title: Bold 700 (AI 9 s4, "Text sizes by screen group", "1. Page"); regular only after the System's name.) */
+/* (The page's name alone is the page title: Bold 700 (Design 2 s4, "Text sizes by screen group", "1. Page"); regular only after the System's name.) */
 .interview-header h1.interview-header-page-only > .interview-header-page-title{
 
     font-weight:700;
@@ -574,7 +574,7 @@
 
 /* (A phone in landscape draws its Back arrow at 24px too, in the header: "The back arrow a phone app draws", below.) */
 
-/* THE PAGE TITLE ON A PHONE (owner, 2026-11-24 03:14 UTC+2: "Check the Title's text size"): the page title's step, --font-h1 (20px on a phone: AI 9 s4, "Text
+/* THE PAGE TITLE ON A PHONE (owner, 2026-11-24 03:14 UTC+2: "Check the Title's text size"): the page title's step, --font-h1 (20px on a phone: Design 2 s4, "Text
    sizes by screen group", 2026-12-08), as a phone in landscape draws it in the header (app-header.css); a name longer than its row ends in an ellipsis. */
 @media (max-width: 600px){
 

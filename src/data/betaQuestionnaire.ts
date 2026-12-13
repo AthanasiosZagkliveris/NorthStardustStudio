@@ -74,7 +74,7 @@ const B2_PLANNING_APP = "With a planning app";
 
 export const BETA_QUESTIONS: BetaQuestion[] = [
 
-    // The beginning: once on the device, after the welcome (Interface 12, section 3).
+    // The beginning: once on the device, after the welcome (Interface 11, section 3).
     {
         number: 1, code: "B1", part: "beginning", kind: "single", words: "Who is this plan for?",
         options: ["My own business", "Someone else's business (I advise, mentor or teach)", "A course or practice"],

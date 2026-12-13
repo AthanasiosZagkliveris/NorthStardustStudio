@@ -1,8 +1,8 @@
 # 21. Calendars
 
-Status: **research**, written 2026-12-07; C1 to C9 built the same day (the owner chose steps 1 and 2: User Guide 4.7, AI 9 s10 and s15), C10 and C11 not yet. How the most used online calendars look and work, what the TILES Calendar is and does today (gathered from the documents and the code into one place), the two compared, and a proposal of what to fix, change and optimise, in priority order. Asked by the owner on 2026-12-07 (07:27 UTC+2): "Do online research, and describe how the most popular and common online calendars look like. Check if there is already a file in the docs folder, for the app's calendar. Get all the information, combine the information from the research and create a new document. Compare that document with the current calendar design and function. Check what could be improved, change, optimised. Report back with a proposal."
+Status: **research**, written 2026-12-07; C1 to C9 built the same day (the owner chose steps 1 and 2: User Guide 4.7, Design 2 s10 and s15), C10 and C11 not yet. How the most used online calendars look and work, what the TILES Calendar is and does today (gathered from the documents and the code into one place), the two compared, and a proposal of what to fix, change and optimise, in priority order. Asked by the owner on 2026-12-07 (07:27 UTC+2): "Do online research, and describe how the most popular and common online calendars look like. Check if there is already a file in the docs folder, for the app's calendar. Get all the information, combine the information from the research and create a new document. Compare that document with the current calendar design and function. Check what could be improved, change, optimised. Report back with a proposal."
 
-Related: Guide 1 s4.7 (how a founder uses the Calendar), AI 9 s6 (a card's x), s10 (the side panels, the funnel), s13 (a phone's Calendar, round 13) and s15 (dates, the Calendar's lists, notes), Interface 1 (`DayButton`, `CardTitleRow`), Interface 5 (the day buttons' reactions), Interface 7 (the Calendar as a layer, its funnel as a panel).
+Related: Guide 1 s4.7 (how a founder uses the Calendar), Design 2 s6 (a card's x), s10 (the side panels, the funnel), s13 (a phone's Calendar, round 13) and s15 (dates, the Calendar's lists, notes), Design 4 (`DayButton`, `CardTitleRow`), Interface 4 (the day buttons' reactions), Interface 6 (the Calendar as a layer, its funnel as a panel).
 
 ## Contents
 
@@ -16,7 +16,7 @@ Related: Guide 1 s4.7 (how a founder uses the Calendar), AI 9 s6 (a card's x), s
 
 ## 1. How the research was done
 
-There was no Calendar document in `docs/`: its rules are spread over the User Guide (4.7), the layout rules (AI 9 s6, s10, s13, s15), Interface 1, 5 and 7, and the code (`src/components/calendar/`, `CalendarCardDates.ts`, `CalendarTaskService.ts`, `CalendarPeriods.ts`, `organization-calendar.css`). Section 4 gathers them. The common calendars were read from their makers' help pages and from reports of their latest designs: Google Calendar (web and Android, Material 3 Expressive, 2025), Apple Calendar (iOS 18), Microsoft Outlook, and the PatternFly design system's month calendar guidance (S1 to S7). Two pages could not be read (SAP Fiori, React Aria); nothing below rests on them.
+There was no Calendar document in `docs/`: its rules are spread over the User Guide (4.7), the layout rules (Design 2 s6, s10, s13, s15), Design 4, Interface 4 and 6, and the code (`src/components/calendar/`, `CalendarCardDates.ts`, `CalendarTaskService.ts`, `CalendarPeriods.ts`, `organization-calendar.css`). Section 4 gathers them. The common calendars were read from their makers' help pages and from reports of their latest designs: Google Calendar (web and Android, Material 3 Expressive, 2025), Apple Calendar (iOS 18), Microsoft Outlook, and the PatternFly design system's month calendar guidance (S1 to S7). Two pages could not be read (SAP Fiori, React Aria); nothing below rests on them.
 
 ## 2. How the common calendars look and work
 
@@ -49,11 +49,11 @@ There was no Calendar document in `docs/`: its rules are spread over the User Gu
 
 ## 4. The TILES Calendar today
 
-- **Where:** Menu > Calendar. On an Organisation's page it opens that Organisation's Calendar as a side panel at the left (Notes opens at the right); on the Organisations screen it opens **Your Calendar**, every Organisation's dates laid over your own general notes (Guide 1 s4.7, AI 9 s10). On an upright phone it is one full layer: Back at the left, the title in the middle, the funnel at the right (AI 9 s13, round 13).
-- **What it lists:** every date the cards hold (`CalendarCardDates.ts`): Key dates, Warranty ends, Payment due, Contract or supply ends, Activity deadline, Legal fee, Starts, and (not recommended, so off unless chosen in the list) Activity starts and Founder starts; and the user's dated notes (AI 9 s15).
-- **The month:** a 7 by 6 grid of `DayButton`s (Interface 1), the week starting on **Sunday**, the trailing cells **blank**; up to three dots per day in the System's colour, then "+N"; today framed and bold, the chosen day with a 2px line (Interface 5). The month name between two arrows.
-- **The funnel** (`FunnelButton`, AI 9 s10): Show (Month, Today, Tomorrow, This week, Next week, This month, This year, Xmas, or a period of your own: **Other**), Dates (the kinds), Include (the cards they come from) or Calendars (on Your Calendar: User and each Organisation), Date presentation (DD/MM or MM/DD). A period lists its entries under the month.
-- **A day:** nothing is chosen when it opens. Pressing a day lists its entries under the month: a card date's kind and name (a link to its page), its own **Add Note** (a Time and a Note under it; shown on hover, always on touch), "Expand all" over two card dates or more; a dated note ("Note", its time, its first line) opens in the day to change its words and time, its x on its title line (`CardTitleRow`, AI 9 s6); "+ Add note" under the day makes a dated note in the day itself; an empty one goes when it closes (2026-12-06 and 2026-12-07).
+- **Where:** Menu > Calendar. On an Organisation's page it opens that Organisation's Calendar as a side panel at the left (Notes opens at the right); on the Organisations screen it opens **Your Calendar**, every Organisation's dates laid over your own general notes (Guide 1 s4.7, Design 2 s10). On an upright phone it is one full layer: Back at the left, the title in the middle, the funnel at the right (Design 2 s13, round 13).
+- **What it lists:** every date the cards hold (`CalendarCardDates.ts`): Key dates, Warranty ends, Payment due, Contract or supply ends, Activity deadline, Legal fee, Starts, and (not recommended, so off unless chosen in the list) Activity starts and Founder starts; and the user's dated notes (Design 2 s15).
+- **The month:** a 7 by 6 grid of `DayButton`s (Design 4), the week starting on **Sunday**, the trailing cells **blank**; up to three dots per day in the System's colour, then "+N"; today framed and bold, the chosen day with a 2px line (Interface 4). The month name between two arrows.
+- **The funnel** (`FunnelButton`, Design 2 s10): Show (Month, Today, Tomorrow, This week, Next week, This month, This year, Xmas, or a period of your own: **Other**), Dates (the kinds), Include (the cards they come from) or Calendars (on Your Calendar: User and each Organisation), Date presentation (DD/MM or MM/DD). A period lists its entries under the month.
+- **A day:** nothing is chosen when it opens. Pressing a day lists its entries under the month: a card date's kind and name (a link to its page), its own **Add Note** (a Time and a Note under it; shown on hover, always on touch), "Expand all" over two card dates or more; a dated note ("Note", its time, its first line) opens in the day to change its words and time, its x on its title line (`CardTitleRow`, Design 2 s6); "+ Add note" under the day makes a dated note in the day itself; an empty one goes when it closes (2026-12-06 and 2026-12-07).
 - **A repeating date's time** asks once whether to set it on every occurrence (Daily, Monthly, Semi-Annually).
 - **Accessibility:** the day buttons are real buttons with the shared focus ring; their names are the day number alone, and the arrow keys do not move between days.
 
@@ -76,7 +76,7 @@ There was no Calendar document in `docs/`: its rules are spread over the User Gu
 
 ## 6. The proposal
 
-Every change uses the existing components (`DayButton`, `AddButton`, `TextLink`, `RemoveButton` through `CardTitleRow`, `FunnelButton`, `RadioChoice`), the tints and gaps of AI 9, and the same behaviour on laptop, tablet and phone unless said.
+Every change uses the existing components (`DayButton`, `AddButton`, `TextLink`, `RemoveButton` through `CardTitleRow`, `FunnelButton`, `RadioChoice`), the tints and gaps of Design 2, and the same behaviour on laptop, tablet and phone unless said.
 
 **First, the faults and the quick matches (about 3 hours with the checks):**
 
@@ -86,7 +86,7 @@ Every change uses the existing components (`DayButton`, `AddButton`, `TextLink`,
 | C2 | The Calendar **opens on today, chosen**, its entries listed under the month | 3, 4 | S |
 | C3 | A **Today** button beside the month name, shown only when another month is in view | 3 | S |
 | C4 | The **days of the months around shown faded** (their numbers, no dots), pressable to go there; no empty row | 1 | S |
-| C5 | **One way to open an entry**: pressing any entry opens it in the day (as a note does now): a card date shows its Time and Note and an **Open page** link (since 2026-12-11 "Open card", opening the card at the date's field: AI 9 s10, "Every internal link opens the exact card"); the item's own Add Note and Expand all go. Only "+ Add note" adds | 5, 6 | M |
+| C5 | **One way to open an entry**: pressing any entry opens it in the day (as a note does now): a card date shows its Time and Note and an **Open page** link (since 2026-12-11 "Open card", opening the card at the date's field: Design 2 s10, "Every internal link opens the exact card"); the item's own Add Note and Expand all go. Only "+ Add note" adds | 5, 6 | M |
 | C6 | **A day says what it holds** to a screen reader ("Thursday 10 December, 2 entries"), and the **arrow keys** move between days (Home and End to the week's ends, Page Up and Down by month) | WCAG 2.2, S5, S7 | S |
 
 **Then (about 3 hours):**

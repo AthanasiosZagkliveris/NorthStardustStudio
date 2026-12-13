@@ -10,7 +10,7 @@
 
 /* ==========================================================
    Section tiles and their dialog (SectionTiles.tsx,
-   docs/11-ai/09-layout-rules.md "Section tiles and dialog")
+   docs/08-design/02-layout-rules.md "Section tiles and dialog")
 
    A section of 3. Infrastructure & Capability is a tile: a true
    square (--section-tile-size) with the section's name at a third of
@@ -326,8 +326,8 @@
     color: var(--text-default);
 
     font: inherit;
-    /* THE TILE TITLE'S SIZE AND SPACING (AI 9 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; the bold tracking, 0.05em, on every screen (AI 9 s6)): the tile's own
-       size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it (TileFace; AI 9 s8). */
+    /* THE TILE TITLE'S SIZE AND SPACING (Design 2 s4, "Text sizes by screen group": the item step, 16 / 16 / 18 / 18; the bold tracking, 0.05em, on every screen (Design 2 s6)): the tile's own
+       size, which its title takes; a title that does not fit drops to the small step, every master tile of the page with it (TileFace; Design 2 s8). */
     font-size: var(--font-item);
     font-weight: 600;
     letter-spacing: var(--bold-tracking);
@@ -418,7 +418,7 @@
     list-style: none;
 
     /* (A list inside a dialog's tile is the small step, 12 / 12 / 14 / 14; a master tile's list, a page's or a chapter's, the next step up, the body step,
-       14 / 16 / 16 / 18: the rule just below (AI 9 s4, "Text sizes by screen group"; owner, 2026-12-12: "Keep the text in the listed dialogue tiles as it
+       14 / 16 / 16 / 18: the rule just below (Design 2 s4, "Text sizes by screen group"; owner, 2026-12-12: "Keep the text in the listed dialogue tiles as it
        is", "At the Master Tiles (chapter) use the next larger text type").) */
     font-size: var(--font-small);
     font-weight: 400;
@@ -436,7 +436,7 @@
 }
 
 /* (A MASTER TILE'S LIST IS THE BODY STEP: every tile not inside a dialog, a page's and a chapter's tiles (Founders, Activities, a Segment's Competitors,
-   Offerings, Channels & Journey, Relationship, Sales Forecast; the Capabilities' and the Systems' tiles), 14 / 16 / 16 / 18 (AI 9 s4).) */
+   Offerings, Channels & Journey, Relationship, Sales Forecast; the Capabilities' and the Systems' tiles), 14 / 16 / 16 / 18 (Design 2 s4).) */
 .section-tile-list:not(.section-tile-dialog *) {
 
     font-size: var(--font-body);
@@ -825,7 +825,7 @@
 }
 
 /* A MASTER TILE'S TITLE BAND HOLDS TWO LINES, ITS WORDS CENTRED IN IT (owner, 2026-12-09, round 3: "fix all the coloured bands size. It should be enough to cover
-   2 rows. The gap above the text should be the same as below it. The tile's title should be centered."; AI 9 s8, "Tile anatomy"): the band is 12px, two lines'
+   2 rows. The gap above the text should be the same as below it. The tile's title should be centered."; Design 2 s8, "Tile anatomy"): the band is 12px, two lines'
    room, 12px, on every Master Tile, and the words -- one line or two -- stand on the middle of the two lines' room, across and down. So every band of a size is
    one height and a row's titles need no shift. A third line, where a title needs one, makes its band that much taller. Was: the first line 24px under the tile's
    top and the band ending 4px under the last line, a one-line title standing low. Walk row "tile-title-band-two-lines". */
@@ -836,7 +836,7 @@
 }
 
 /* (A phone's tile with no room for its list too: its band the same two lines, its words centred in it. The Inventory and Completed as master tiles on a
-   monitor too: AI 9 s12.) */
+   monitor too: Design 2 s12.) */
 .section-tiles-quad .section-tile:not([data-title-alone]) > .section-tile-title:has(> .section-tile-title-lines),
 .section-tiles-completed[data-master] .section-tiles .section-tile:not([data-title-alone]) > .section-tile-title:has(> .section-tile-title-lines) {
 
@@ -873,7 +873,7 @@
 }
 
 
-/* THE PHONE (600px and under; layout rules section 23, "The phone"; owner, 2026-11-22 09:52 UTC+2): a tile's title at the phone's item step (16px; AI 9 s4, "Text
+/* THE PHONE (600px and under; layout rules section 23, "The phone"; owner, 2026-11-22 09:52 UTC+2): a tile's title at the phone's item step (16px; Design 2 s4, "Text
    sizes by screen group", 2026-12-08), dropping to the small step where its longest word does not fit (TileFace), in capitals with no added tracking, its words whole -- never cut at a letter ("ORGANI / SATION" at 18px in a 136px tile). Measured on every
    page at 390 and 360 wide: every master tile's title fits. The chapter's heading keeps its words whole too. */
 @media (max-width: 600px), (orientation: landscape) and (max-height: 479px) {
@@ -1126,7 +1126,7 @@
 
 }
 
-/* (A tile that is its title alone has its words on the tile's middle line (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): the
+/* (A tile that is its title alone has its words on the tile's middle line (owner, 2026-12-08, "Why Roadmap is not centered"; Design 2, "The mid-line rule"): the
    title kept the 12px under it that a title takes over its band's line, so the words stood 6px over the middle. With no line, no room under it.) */
 .section-tile[data-title-alone] > .section-tile-title,
 .section-tile-dialog .section-tile[data-title-alone] > .section-tile-title {
@@ -1428,15 +1428,15 @@
     height: calc(round(up, 2 * var(--section-tile-line-height) * 1em, 1px) + var(--gap-12));
 }
 
-/* (EVERY DIALOG TILE TITLE ONE SIZE, THE TILE STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9
+/* (EVERY DIALOG TILE TITLE ONE SIZE, THE TILE STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; Design 2
    s4, "Text sizes by screen group", level 3 Item): a dialog's tile titles keep --font-item on every screen; a title too long for its tile takes a third row (the
    rule below) and a word wider than the tile breaks inside it, never the small size. The small size stays the lists' alone (four listed items, data-title-small
-   on the tile); a capitals title that does not fit keeps the bold tracking, 0.05em (card-tile.css; AI 9 s6, "Tracking follows weight"). Rule table `dialog-tile-titles-item-size`.) */
+   on the tile); a capitals title that does not fit keeps the bold tracking, 0.05em (card-tile.css; Design 2 s6, "Tracking follows weight"). Rule table `dialog-tile-titles-item-size`.) */
 .section-tile-dialog .section-tile:not(.card-tile)[data-title-small] > .section-tile-title {
     font-size: var(--font-item);
 }
 
-/* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; AI 9 s8, "Tile anatomy": a
+/* (A THIRD ROW, EVERY BAND OF THE DIALOG WITH IT (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; Design 2 s8, "Tile anatomy": a
    third line makes its band that much taller): where a title of words still needs three rows at the small size (TileTitle, data-title-three), every tile band of
    the dialog is three rows and 12px, one height, the words centred in it. Rule table `dialog-tile-titles-whole`, `dialog-tile-band-two-rows`.) */
 .section-tile-dialog:not([data-title-symbols]):has(.section-tile[data-title-three]) .section-tile:not([data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
@@ -1452,7 +1452,7 @@
     line-clamp: 3;
 }
 
-/* (A DIALOG TILE'S WORD STILL WIDER THAN ITS TILE AT THE SMALL SIZE breaks inside the square, never cut or run out of it (AI 9 s8, "Tile anatomy": "in a narrower
+/* (A DIALOG TILE'S WORD STILL WIDER THAN ITS TILE AT THE SMALL SIZE breaks inside the square, never cut or run out of it (Design 2 s8, "Tile anatomy": "in a narrower
    tile a long word breaks inside the square (overflow-wrap: anywhere)"; owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"):
    "INFRASTRUCTURE" in a 146px Resources tile at 1366 x 768. Set on the title, so TileFace's measure -- which sets the title's own overflow-wrap to normal --
    still reads the word whole; data-title-breaks, TileFace. Walk row "dialog-tile-titles-whole".) */

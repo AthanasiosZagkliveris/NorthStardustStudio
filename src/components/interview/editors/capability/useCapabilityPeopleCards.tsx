@@ -246,12 +246,12 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 { section: "costs", parts: [{ shared: <>
                 <div className="business-founder-fields">
                 {/* (The founder's label column is its widest label and "i", the ticks' words included, so on an upright phone each label stands on one line
-                    where the cells still fit: AI 9 s5, "A measured label column"; owner, 2026-12-13, "Review the cells size", "Also the columns layout".) */}
+                    where the cells still fit: Design 2 s5, "A measured label column"; owner, 2026-12-13, "Review the cells size", "Also the columns layout".) */}
                 <OneLabelColumn labels=".business-founder-grid > .business-foundation-field > :first-child, .optional-field > :first-child" variable="--phone-label-col" />
                 <div className="business-founder-grid">
 
                     <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", control: <>
-                        {/* (A founder's salary is a person's pay, as an Allowance or a Bonus: up to 9,999,999.99, the Code step (AI 9 s4; owner, 2026-12-09, a
+                        {/* (A founder's salary is a person's pay, as an Allowance or a Bonus: up to 9,999,999.99, the Code step (Design 2 s4; owner, 2026-12-09, a
                             founder's cells on a phone: "So many different cell sizes!!!").) */}
                         <NumberCell
                             limits={NUMBER_LIMITS.moneyExtra}
@@ -269,7 +269,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                     <CardBody parts={[{ field: "Frequency", info: DELIVERY_HELP.period, keyLabel: "frequency", by: "business", control: <>
                         <OptionPicker
                             label={founderLabel + " frequency of salary and hours"}
-                            /* The Salary's Code step, which holds "Annually" (owner, 2026-12-11: "Make the cells equal size"; AI 9 s4, "Cells paired in one step"). */
+                            /* The Salary's Code step, which holds "Annually" (owner, 2026-12-11: "Make the cells equal size"; Design 2 s4, "Cells paired in one step"). */
                             cellStep="code"
                             stepShared="salary-frequency"
                             placeholder="Monthly"

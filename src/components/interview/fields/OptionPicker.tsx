@@ -63,7 +63,7 @@ export function controlNeed(trigger: HTMLElement): number {
 }
 
 /**
- * AN OPTION'S SHORT WORDS WHERE ITS PICKER GIVES NONE (a picker that fits its column, `fill="fit"`; AI 9 s4, "Column", "A chosen option shows whole"; owner,
+ * AN OPTION'S SHORT WORDS WHERE ITS PICKER GIVES NONE (a picker that fits its column, `fill="fit"`; Design 2 s4, "Column", "A chosen option shows whole"; owner,
  * 2026-12-12, a supplier's Group "Property, Vehicles & Facilities": "same fields should have the same layout"): its words before the first comma, the full
  * name in the list and the tooltip. An option without a comma is its own short words.
  */
@@ -128,7 +128,7 @@ interface OptionPickerProps {
     /**
      * As wide as its widest option exactly, rather than the size step
      * that holds it: a side-label picker's allowed exception (a
-     * Competitor's or an Offering's Type, docs/11-ai/09-layout-rules.md).
+     * Competitor's or an Offering's Type, docs/08-design/02-layout-rules.md).
      */
     hug?: boolean;
 
@@ -136,17 +136,17 @@ interface OptionPickerProps {
     keepWidth?: boolean;
 
     /** ONE STEP WITH ITS PAIR (owner, 2026-12-11: "Make the cells equal size"): the picker takes a cell's width step (Code 128, Date 160) that holds its widest
-     *  option, the same step as the number cell it is paired with (AI 9 s4, "Cells paired in one step"); `stepShared` names the pair for the walk row. */
+     *  option, the same step as the number cell it is paired with (Design 2 s4, "Cells paired in one step"); `stepShared` names the pair for the walk row. */
     cellStep?: "code" | "date";
     stepShared?: string;
 
-    /** On a phone a kept width gives way: the picker takes its column, as every picker on a phone does (AI 9 s4, "Column"; round 10). */
+    /** On a phone a kept width gives way: the picker takes its column, as every picker on a phone does (Design 2 s4, "Column"; round 10). */
     phoneFill?: boolean;
 
     /**
      * Fills the column it stands in, and asks for exactly the width its widest option (with the words of
      * `sizeFor`) needs: pickers that all `fill` one column make it as wide as the widest of them, and
-     * are every one that wide (the Workspace form: docs/11-ai/09-layout-rules.md). `"fit"` fills the column too but asks for
+     * are every one that wide (the Workspace form: docs/08-design/02-layout-rules.md). `"fit"` fills the column too but asks for
      * nothing: its own options never widen it (a longer one ends in an ellipsis).
      */
     fill?: boolean | "fit";
@@ -336,7 +336,7 @@ export default function OptionPicker({
 
     }, [optionsKey, hug]);
 
-    /* A SIDE ROW TAKES ITS LABEL ABOVE WHERE ITS PICKER'S LONGEST OPTION DOES NOT FIT BESIDE IT (AI 9 s4, "Column": "on a phone every picker its column";
+    /* A SIDE ROW TAKES ITS LABEL ABOVE WHERE ITS PICKER'S LONGEST OPTION DOES NOT FIT BESIDE IT (Design 2 s4, "Column": "on a phone every picker its column";
        round 9: short fields label-left, cell-right "where space allows"; owner, 2026-12-10: "8-shaft floor looms" cut on an upright phone): a hugging picker (its longest option) or a
        picker that fits its column (its longest option in its short words; owner, 2026-12-12: "same fields should have the same layout") in a side-label row (.business-field-side) that needs more than the room beside the label marks the row, and side-row.css stacks it, the picker in the
        card's column under its label. The label column is read while the row stands side by side, so the mark is taken off again where the room grows. */

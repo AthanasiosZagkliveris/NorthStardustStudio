@@ -20,7 +20,7 @@ export const LEGAL_FORM_OTHER = "Other (not listed)";
 
 /**
  * How LEGAL_FORM_OTHER is SHOWN: a picker option holds no bracketed
- * note (docs/11-ai/09-layout-rules.md), and the field that follows it names
+ * note (docs/08-design/02-layout-rules.md), and the field that follows it names
  * the form. What is saved stays LEGAL_FORM_OTHER.
  */
 export const OTHER_OPTION = "Other";
@@ -31,7 +31,7 @@ export function shownOther(value: string): string {
 }
 
 /**
- * A LEGAL FORM'S SHORT WORDS, shown in its box where the full name does not fit the column (OptionPicker's shortOption; AI 9 s4, "Column", "A chosen option
+ * A LEGAL FORM'S SHORT WORDS, shown in its box where the full name does not fit the column (OptionPicker's shortOption; Design 2 s4, "Column", "A chosen option
  * shows whole"; owner, 2026-12-10): the abbreviation in its brackets ("Private Company Limited by Shares (Ltd)" is "Ltd"), else the name before a bracketed
  * note ("Avoin yhtiö (general partnership)" is "Avoin yhtiö"). The list and the tooltip keep the full name.
  */

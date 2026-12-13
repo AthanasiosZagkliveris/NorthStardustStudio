@@ -1,4 +1,4 @@
-# 1. The library system: tables, library, inventory and logs
+# 6. The library system: tables, library, inventory and logs
 
 Status: **specification**, written 2026-10-15. Approved by the owner on 2026-10-15; steps 1 to 6 (section 7) are built, step 7 (the sync) is not. It records the owner's requirements as stated in chat, and how they are met, step by step. The starting data is the catalogue (the card scan, the probes and Foundation 1 Part F), printed in Records 3 and 7.
 
@@ -33,7 +33,7 @@ Every variable has an id, a name and a description (VAR followed by a three-digi
 
 Categories of asset: **component**, **field** (a label with its components), **card type** (made of fields and components), **tile** (master tile, tile, open tile, add tile), **frame** (chapter, page, dialog view).
 
-**Every asset is unique.** An asset's key is its code. If the same asset appears more than once in the scan it is one asset, and the places it appears are recorded as placements, not as copies. Where one asset has more than one look, those looks are listed with their counts and the owner decides which is the default; the others become variants or are retired (the defaults are in Library 2).
+**Every asset is unique.** An asset's key is its code. If the same asset appears more than once in the scan it is one asset, and the places it appears are recorded as placements, not as copies. Where one asset has more than one look, those looks are listed with their counts and the owner decides which is the default; the others become variants or are retired (the defaults are in Design 7).
 
 ## 4. Adding or changing something: the order
 
@@ -65,7 +65,7 @@ The owner's decision: **the app changes the table.** The table follows the app i
 
 **The sync between the app and the tables is not built** (step 7 of section 7): what it would do, how it would tell the three cases apart and what it would read are proposals, kept in `docs/09-records/02-to-do-list.md`, section 5.6.
 
-**Checker (built).** `npm run library:check` holds a snapshot of the last logged state of the library and the tables, lists every difference, classifies it, and fails when a change has no log entry. `npm run library:log` writes the entries (Library 6 and 7) and stores the state.
+**Checker (built).** `npm run library:check` holds a snapshot of the last logged state of the library and the tables, lists every difference, classifies it, and fails when a change has no log entry. `npm run library:log` writes the entries (Design 11 and 12) and stores the state.
 
 ## 6a. From the library to the app: one source for a size
 
@@ -73,9 +73,9 @@ The size of a component is written once, in the library (the look of the asset o
 
 1. **The tokens.** `src/library/componentTokens.ts` reads the looks and gives the custom properties the stylesheets read with var(): the height of a cell (--card-cell-height, from TXT.001), of a box button (--size-box-button, BTN.001), of a mark (--size-mark, BTN.002, which TIK.001 and BTN.007 must equal), the square number (--control-square), the corners of a cell (--box-radius), the wide add button (--add-button-height), the tool button, the fold arrow (--fold-arrow-size) and the card symbol. `npm run library:tokens` writes them into `src/styles/components.generated.css`; no other stylesheet defines them. Two components that share a size and disagree in the library stop the generator.
 2. **The contracts.** The older asset contracts of `src/library/assets` (plus box, info note, remove x, fold arrow, dropdown, floating card) take their sizes from the same place, so a size is not written twice there either.
-3. **The comparison.** `npm run library:compare` (`tools/scripts/library/app-compare.mjs`) puts the library's look of every component beside what the walk of the running app measured, and writes `docs/08-library/05-library-vs-app.md`; with the flag check it fails when the app differs from the library and the difference is not a known one. The walk is `tools/scripts/catalogue/app-crawl.mjs`.
+3. **The comparison.** `npm run library:compare` (`tools/scripts/library/app-compare.mjs`) puts the library's look of every component beside what the walk of the running app measured, and writes `docs/08-design/10-library-vs-app.md`; with the flag check it fails when the app differs from the library and the difference is not a known one. The walk is `tools/scripts/catalogue/app-crawl.mjs`.
 
-The library holds the looks (sizes, corners, type); the React components that draw them, and which of them are shared, are in Interface 1 (`docs/06-interface/01-shared-components.md`). A shared component that has no asset of its own (for example `FittingRadioChoice` or `OptionalNote`) is not in the library and not in the logs. The floating card's contract is in `src/library/assets/floatingCard.ts`; its pattern and `npm run check:card` are in `docs/11-ai/09-layout-rules.md`, section 8 ("A floating card of questions").
+The library holds the looks (sizes, corners, type); the React components that draw them, and which of them are shared, are in Design 4 (`docs/08-design/04-shared-components.md`). A shared component that has no asset of its own (for example `FittingRadioChoice` or `OptionalNote`) is not in the library and not in the logs. The floating card's contract is in `src/library/assets/floatingCard.ts`; its pattern and `npm run check:card` are in `docs/08-design/02-layout-rules.md`, section 8 ("A floating card of questions").
 
 To change a size: change the look in the library (section 4), run `npm run library:tokens`, walk the app and run the comparison. A component that differs is fixed in the stylesheet at the root (the one rule that draws it), not by a rule on top of it.
 

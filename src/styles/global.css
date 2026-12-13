@@ -134,7 +134,7 @@ body {
      its 44px logo and buttons with 10px above and below --, 56px on a phone turned to landscape (app-header.css); every band and panel under it reads it. */
   --app-header-height: 64px;
 
-  /* THE TEXT SIZES, ONE PER PURPOSE AND SCREEN GROUP (owner, 2026-12-08 12:57 to 13:45 UTC+2, "use this table as design system"; AI 9 s4 "Text sizes by
+  /* THE TEXT SIZES, ONE PER PURPOSE AND SCREEN GROUP (owner, 2026-12-08 12:57 to 13:45 UTC+2, "use this table as design system"; Design 2 s4 "Text sizes by
      screen group"): fixed steps, no longer sliding with the window. The groups: a phone (600px wide or under, or on its side 479px tall or under), a tablet
      (a touch screen wider), a laptop (a mouse, 601 to 1799px) and a monitor (a mouse, 1800px and wider). In rem, so the page's zoom and the user's own font
      size scale them (WCAG 1.4.4). Each token is a purpose:
@@ -144,7 +144,7 @@ body {
        --font-item   card and list title, section band, tile title  16 / 16 / 18 / 18
        --font-body   body: question, label, answer, option, typed text; button words; lists inside master tiles
                                                                   14 / 16 / 16 / 18
-       --font-small  captions (dates, counts, status, the "i"), add-button words, lists inside dialog tiles; the step a tile title drops to where it does not fit (AI 9 s8)
+       --font-small  captions (dates, counts, status, the "i"), add-button words, lists inside dialog tiles; the step a tile title drops to where it does not fit (Design 2 s8)
                                                                   12 / 12 / 14 / 14
      The laptop's are the defaults (a screen that names no pointer is read as a laptop). */
   --font-h1: 1.875rem;
@@ -179,7 +179,7 @@ body {
                      field grid's columns, a pair row, a list's cells) */
 
 /* THE TINTS (owner, 2026-11-04): one family, the app's blue. The cards' alternating question band is the lightest; the importance bands of a
-   rating group (the Competitor's K8, Interface 1) step darker by how many Profiles chose a row (1, 2, 3, 4 or more), the same shades for every banded question. */
+   rating group (the Competitor's K8, Design 4) step darker by how many Profiles chose a row (1, 2, 3, 4 or more), the same shades for every banded question. */
 :root {
   --tint-row-band: color-mix(in srgb, var(--bg-primary) 6%, transparent);
   --tint-importance-1: color-mix(in srgb, var(--bg-primary) 14%, transparent);
@@ -228,7 +228,7 @@ body {
      its text (the default 12px gap). */
   --list-number-gap: 12px;
   /* A NUMBER STANDS 12PX BEFORE WHAT IT NUMBERS (owner, 2026-12-10: "what is the space between the number and the name (general in the app, the number order and
-     the cards name)"; AI 9 s2): a card's order number drawn inside its name cell stands --number-inset in, and the typed words start one figure-and-period
+     the cards name)"; Design 2 s2): a card's order number drawn inside its name cell stands --number-inset in, and the typed words start one figure-and-period
      and the 12px gap after it; a name written as words (no cell) starts that figure and gap after a number on
      the card's edge. The figure is the number's own size (--font-body, every card number's; "1." in tabular figures at 0.05em is that wide), so the gap holds
      at the phone's smaller text as at the laptop's, and beside a name written larger. Walk row "number-gap-12". */
@@ -552,7 +552,7 @@ body {
 }
 
 /* (A LABEL OVER ITS TEXT BOX IS 6PX FROM IT BY ITS LETTERS (owner, 2026-12-09, item 23: "Free-text label to box gap", the phone's Imprint First and Lasting
-   impression; AI 9 s3, "A label is 6px from its control", --space-label): the label's line is no taller than its letters, as a field's label over its cell
+   impression; Design 2 s3, "A label is 6px from its control", --space-label): the label's line is no taller than its letters, as a field's label over its cell
    on the Capability page (capability-overview.css, 1.15), so the 6px is the gap the eye reads, not 6px under a 28px line. Every screen. Layout check
    "label-over-text-box". A free-text box only: a label beside a cell (a Competitor's From and To) keeps its line, so its words stay on the
    cell's centre line.) */
@@ -761,7 +761,7 @@ body {
   margin: 0;
   font-size: var(--font-body);
   font-weight: 700;
-  /* (Bold, so the bold tracking: AI 9 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing".) */
+  /* (Bold, so the bold tracking: Design 2 s6, "Tracking follows weight"; owner, 2026-12-12: "Any bold text should get spacing".) */
   letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
   line-height: var(--label-line);
   color: var(--text-color);
@@ -878,7 +878,7 @@ body {
   width: min(100%, var(--control-s));
 }
 
-/* (A lone figure in it -- "Price (£)" and its cell -- is as wide as its cell's own step, from the field's limits (number-cell.css; AI 9, "A floating card's
+/* (A lone figure in it -- "Price (£)" and its cell -- is as wide as its cell's own step, from the field's limits (number-cell.css; Design 2, "A floating card's
    number cells at their width step"): a Revenue Stream's Price and Delivery Charge are the Code step (owner, 2026-12-10: "The price cells needs to get
    smaller (like the settings)"), where the pair's fixed small step stretched them to 220px.) */
 :is(.business-foundation-field, .legal-entity-field) > .business-capability-price:has(> input.number-cell:only-child) {
@@ -1135,7 +1135,7 @@ h6 {
 
    The one tooltip look, for every tooltip of the app (TooltipBox:
    the icons', the rails' bullets', the action symbols'; design
-   Interface 8). Placed in window coordinates in the one place
+   Interface 7). Placed in window coordinates in the one place
    (tipPlace, Tooltip.tsx), kept inside the window's edges, and
    never in the way of the pointer.
 ========================================================== */
@@ -1167,7 +1167,7 @@ h6 {
   font-size: var(--font-small);
   font-weight: 500;
   overflow-wrap: anywhere;
-  /* (Its own text, whatever it opens from: never underlined, no tracking or capitals of the trigger; owner, 2026-11-10 and 2026-11-21; Interface 8.) */
+  /* (Its own text, whatever it opens from: never underlined, no tracking or capitals of the trigger; owner, 2026-11-10 and 2026-11-21; Interface 7.) */
   text-decoration: none;
   letter-spacing: normal;
   text-transform: none;
@@ -1348,7 +1348,7 @@ h6 {
 /* THE FOCUS RING'S STRENGTH, one for every control in the app (owner, 2026-11-07: "make consistent all the components, and adjust the colours"): the
    ring is the glow colour at this share, 3:1 and more on the cards' grounds in light, sepia and dark (WCAG 1.4.11). Every ring reads it.
    THE FILL OF A CHOSEN BOX (a ticked tick box, a chosen round, the Rating Scale's too) and the mark on it: the app's blue and white; in dark, where the
-   blue holds only 2.6 to 2.8 on the cards, the lighter blue the focus edge uses, with a dark mark (Interface 5, R3). */
+   blue holds only 2.6 to 2.8 on the cards, the lighter blue the focus edge uses, with a dark mark (Interface 4, R3). */
 :root {
   --focus-ring-mix: 70%;
   --choice-fill: var(--bg-primary);
@@ -1553,7 +1553,7 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
    a question band 12% of it. Set where the hue is (the card, the dialog), so each takes its own. */
 /* (A Segment chapter's middle line too (owner, 2026-12-11: "What is the colour of this vertical dividing line? Have you assign also colours (to related card's
    colour tint) to the lines?"): the frame holding the two groups of tiles is no card, so its line took --band-divider as worked out at the root, in the default
-   blue hue (220), not the chapter's (Interface 13 s6; walk row "divider-card-hue").) */
+   blue hue (220), not the chapter's (Design 5 s6; walk row "divider-card-hue").) */
 .business-foundation-card,
 .section-tile-dialog,
 .legal-entity-card,
@@ -1602,7 +1602,7 @@ label:has(> input[type="checkbox"]:not(:disabled)):hover > :not(input),
 
 }
 
-/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; AI 9 s4 "Text sizes by screen group"). A tablet, upright or held sideways, takes the
+/* THE TEXT SIZES BY SCREEN GROUP (the table in section 1, "THE TEXT SIZES"; Design 2 s4 "Text sizes by screen group"). A tablet, upright or held sideways, takes the
    tablet's sizes (owner, 2026-12-09 18:18 UTC+2: "Use the Tablets text size, AND in dialogue cards, there should be 2 columns (not 3)"; it replaces 15:11's laptop
    sizes for a sideways tablet, whose layout stays the laptop's). A phone on its side (under 480px tall) keeps the phone's; 1800 and over is a monitor. */
 

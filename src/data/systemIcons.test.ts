@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-// (THE SYSTEM SYMBOLS' SIZE SWITCHES LEAVE NO GAP (owner, 2026-12-11: "What's wrong with the icon?"; Interface 11 s6): each symbol holds one drawing per size,
+// (THE SYSTEM SYMBOLS' SIZE SWITCHES LEAVE NO GAP (owner, 2026-12-11: "What's wrong with the icon?"; Interface 10 s6): each symbol holds one drawing per size,
 // chosen by a media query on the drawn width. Written "max-width:29.99px" / "min-width:30px", a page title's 30px Strategy compass drew its 24px and 36px
 // drawings on top of each other. Range queries, each from its own width up to the next's, leave no width between two drawings.)
 const files = import.meta.glob("../assets/{system,resource,capability}-icons/*.svg", { eager: true, query: "?raw", import: "default" }) as Record<string, string>;

@@ -26,7 +26,7 @@ interface ContrastNeed {
     readonly min: 3 | 4.5;
 }
 
-/** The screen classes of the website's profiles (once in docs/design/records/02-not-done-yet.md, 5.5.0; the tiers today: docs/11-ai/09-layout-rules.md, section 4): Tablet 768-1199 wide; Laptop 1200 and wider, under 1250 high; Desktop 1200 and wider, 1250 high and over. */
+/** The screen classes of the website's profiles (once in docs/design/records/02-not-done-yet.md, 5.5.0; the tiers today: docs/08-design/02-layout-rules.md, section 4): Tablet 768-1199 wide; Laptop 1200 and wider, under 1250 high; Desktop 1200 and wider, 1250 high and over. */
 export const SCREEN_CLASSES = ["tablet", "laptop", "desktop"] as const;
 type ScreenClass = (typeof SCREEN_CLASSES)[number];
 

@@ -1,10 +1,10 @@
 /*
-    THE WORDS OF THE FIRST VISIT (Interface 12, sections 3 to 5; their wording of 2026-12-03, owner 10:08 UTC+2: "every organisation has its own calendar. Check the
+    THE WORDS OF THE FIRST VISIT (Interface 11, sections 3 to 5; their wording of 2026-12-03, owner 10:08 UTC+2: "every organisation has its own calendar. Check the
     wording, keep it simple, easily readable, and understandable"). The welcome, the invitation and each stop of the two tours: what it says (the information,
     sentences and bulleted lists) and what it asks (the action, set apart). On a phone every Click reads Tap, and a stop may say less (`phone`).
 */
 
-/** What a card says: a sentence, or a list of things as bullets (Interface 12, section 8). */
+/** What a card says: a sentence, or a list of things as bullets (Interface 11, section 8). */
 export type CardSays = readonly (string | readonly string[])[];
 
 /** What a card asks: one step, or steps as bullets. */
@@ -18,7 +18,7 @@ export interface StopWords {
     phone?: { says?: CardSays; asks?: CardAsks };
 }
 
-/** Click reads Tap on a phone (Interface 12, section 5, last paragraph). */
+/** Click reads Tap on a phone (Interface 11, section 5, last paragraph). */
 export function tapped<T extends CardSays | CardAsks>(words: T): T {
     const swap = (text: string) => text.replace(/Click/g, "Tap").replace(/click/g, "tap");
     if (words === undefined) {
@@ -49,7 +49,7 @@ export const INVITATION: StopWords = {
     asks: "Click anywhere to begin."
 };
 
-/** The Organisations tour (Interface 12, section 4). */
+/** The Organisations tour (Interface 11, section 4). */
 export const ORGANISATIONS_TOUR: Record<string, StopWords> = {
     menu: { title: "Menu", says: ["Your Calendar and the reading modes are here."], asks: "Open the Menu." },
     calendar: { title: "Your Calendar", says: ["See the dates of all your Organisations in one place. Every Organisation has its own Calendar too."], asks: ["Open your Calendar.", "Close it with its ◀."] },
@@ -62,7 +62,7 @@ export const ORGANISATIONS_TOUR: Record<string, StopWords> = {
     examples: { title: "The examples", says: ["These two example Organisations are finished plans. Change anything you like. TILES resets them when it opens again, or now with Reload."], asks: "Open Lumen & Loom Studio." }
 };
 
-/** The Capabilities tour (Interface 12, section 5), in an example. */
+/** The Capabilities tour (Interface 11, section 5), in an example. */
 export const CAPABILITIES_TOUR: Record<string, StopWords> = {
     menu: { title: "Menu", says: ["Your working tools are here:", ["Search", "Notes", "this Organisation’s Calendar", "Settings", "the reading modes"]], asks: "Open the Menu." },
     search: { title: "Search", says: ["Find any page, field, term or answer in seconds. Ctrl+K opens Search too."], asks: ["Click Search.", "Type a word.", "Close it."], phone: { says: ["Find any page, field, term or answer in seconds."] } },
@@ -74,7 +74,7 @@ export const CAPABILITIES_TOUR: Record<string, StopWords> = {
     systems: { title: "The Systems", says: ["Build your foundation one card at a time. Saved shows that each edit is kept. In an example, changes last until TILES closes."], asks: "Open Identity and answer a question." }
 };
 
-/** The founder's own Organisation (Interface 12, section 5, under the table). */
+/** The founder's own Organisation (Interface 11, section 5, under the table). */
 export const OWN_ORGANISATION = {
     workbookBeta: "In the Beta, the documents open once all four Systems are complete.",
     systems: { title: "The Systems", says: ["Build your foundation one card at a time. Saved shows that each edit is kept."], asks: "Open Identity." } as StopWords

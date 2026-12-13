@@ -2,7 +2,7 @@
 
 Status: **current design**, written 2026-11-20. The **Inventory** is the help tile of the Business System's page Infrastructure & Capability (the second of its three pages; Section 3) that holds every card of the page, and of the Legal Entity's expenses, in one place: as tiles or as a table, under one funnel. It asks nothing of its own: it shows and opens what the page's cards hold.
 
-> **Keep this document true:** whoever changes a column, a filter, an order, a count or what a press opens changes this file in the same commit, with a row in the log. The layout is the rulebook's (`11-ai/09-layout-rules.md`, section 13, "Where the Inventory and Completed tiles stand" and "The Inventory dialog", and rule 36); this file names it and does not repeat it.
+> **Keep this document true:** whoever changes a column, a filter, an order, a count or what a press opens changes this file in the same commit, with a row in the log. The layout is the rulebook's (`08-design/02-layout-rules.md`, section 13, "Where the Inventory and Completed tiles stand" and "The Inventory dialog", and rule 36); this file names it and does not repeat it.
 
 ## Contents
 

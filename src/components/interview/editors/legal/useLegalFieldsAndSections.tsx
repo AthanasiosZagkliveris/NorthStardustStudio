@@ -96,7 +96,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                 {expenseSymbol(entry.id, true)}
 
                 {/* A name keeps one line, as its number: the user shortens a long one (owner, 2026-12-13 07:31 UTC+2: "Single row cells, the user could
-                    change /simplify the names"; AI 9 s7, "Name / Number list"). */}
+                    change /simplify the names"; Design 2 s7, "Name / Number list"). */}
                 <CardNameInput
                     oneLine
                     ariaLabel={noun + " " + (index + 1) + " name"}
@@ -895,7 +895,7 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
                             <InfoText text={"Total Ownership: " + percent(totalOwnership) + "%"}>
                                 <InfoNote label="Total ownership" points={TOTAL_OWNERSHIP_HELP} />
                             </InfoText>
-                            {/* (The tick at the pill's end, after the words and their "i" (owner, 2026-12-11: "Place the tick at the end (not in front)"; AI 9 s6,
+                            {/* (The tick at the pill's end, after the words and their "i" (owner, 2026-12-11: "Place the tick at the end (not in front)"; Design 2 s6,
                                 "A status pill"; walk row "status-pill-tick-end").) */}
                             {ownershipComplete && (
                                 <span

@@ -1,5 +1,5 @@
 /* ==========================================================
-   THE RING OF A CELL (docs/06-interface/05-reactions.md, R2): one reaction for every cell you write or choose in, wherever it stands and in every reading mode.
+   THE RING OF A CELL (docs/06-interface/04-reactions.md, R2): one reaction for every cell you write or choose in, wherever it stands and in every reading mode.
    Focused, or pressed and held: the primary edge (1px) and a ring 3px wide at 35% of the card's glow colour -- nothing else (no white outline, no second ring).
    Where a box holds the field (a date cell: its text and its calendar button; a numbered list's lines) the BOX draws the ring and what is inside draws none.
    Loaded after every other stylesheet (main.tsx), so no page's older rule for its own focus outranks it. (The drop-down's cell draws the same ring in its own stylesheet, option-picker.css.)
@@ -127,7 +127,7 @@
 /* ONE LABEL: the label of an image holder (Logo, Icon, Image) is the field label every cell has (regular, the card's label colour, the body size, no extra tracking). */
 .brand-slot-label-row > .brand-slot-label {
     font-size: var(--font-body);
-    /* (A 1.15 line, as a label over its text box (AI 9 s3), so the gap the eye reads to the holder is the 6px label gap; owner, 2026-12-09, round 3: "Check the gaps".) */
+    /* (A 1.15 line, as a label over its text box (Design 2 s3), so the gap the eye reads to the holder is the 6px label gap; owner, 2026-12-09, round 3: "Check the gaps".) */
     line-height: 1.15;
     font-weight: 400;
     letter-spacing: normal;
@@ -275,7 +275,7 @@ label:has(> .brand-tick-box) .business-foundation-tick-label :is(span, strong, e
     gap: var(--gap-8);
 }
 
-/* THE LEGAL ENTITY CARDS' LABELS IN THEIR CARD'S OWN HUE (Interface 13 s6, "A label in the card's hue"; owner, 2026-12-10, a founder's card, a PSC register and a
+/* THE LEGAL ENTITY CARDS' LABELS IN THEIR CARD'S OWN HUE (Design 5 s6, "A label in the card's hue"; owner, 2026-12-10, a founder's card, a PSC register and a
    Trade mark on the Identity System's purple: "Is it cards colour tint?", "Same here", "and here"): the hue the card is drawn in (--strategy-theme-hue), the Legal
    Entity's own work hue (--legal-label-hue, CardShell) only where no hue is given. They took the Legal Entity's teal wherever they stood. Walk row "label-card-hue". */
 .legal-entity-card {
@@ -287,7 +287,7 @@ label:has(> .brand-tick-box) .business-foundation-tick-label :is(span, strong, e
     visibility: hidden;
 }
 
-/* EVERY CONTROL ANSWERS A PRESS (R5, docs/06-interface/05-reactions.md): under the pointer it has its hover reaction (each kind's own: the glow, the filled ground, the thickened letters); while it is pressed it darkens a little more, whatever kind it is. A field has its focus ring for the same. */
+/* EVERY CONTROL ANSWERS A PRESS (R5, docs/06-interface/04-reactions.md): under the pointer it has its hover reaction (each kind's own: the glow, the filled ground, the thickened letters); while it is pressed it darkens a little more, whatever kind it is. A field has its focus ring for the same. */
 :is(button, [role="button"], [role="tab"], [role="menuitem"], summary, a[href]):not(:disabled, [aria-disabled="true"]):active {
     filter: brightness(0.93);
 }

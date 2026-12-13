@@ -560,7 +560,7 @@
     order: -1;
 
     /* (Large, to be read and recognised: 40% of the tile, never under the logo's size -- owner, 2026-11-24 10:25 UTC+2.) */
-    /* (On a laptop's grown tiles, the drawn size nearest that (SystemSelection's --capability-mark; Interface 11, section 3).) */
+    /* (On a laptop's grown tiles, the drawn size nearest that (SystemSelection's --capability-mark; Interface 10, section 3).) */
     width: var(--capability-mark, max(var(--add-button-height), calc(var(--section-tile-size) * 0.4)));
     height: var(--capability-mark, max(var(--add-button-height), calc(var(--section-tile-size) * 0.4)));
 

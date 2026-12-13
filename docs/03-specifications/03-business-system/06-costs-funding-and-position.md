@@ -458,7 +458,7 @@ The model should therefore show:
 
 How each kind of funding actually arrives in the six countries, and this section checked against it: Research 24.
 
-**As built since 2026-12-11 (owner, 10:19 UTC+2: "so, you can built it, similarly to the payment plan"; Research 24 s8):** the schedule takes the Payment Plan's shapes and words (AI 9 s11, "The payment plan"), drawn by the same parts (`PlanParts.tsx`, `MilestoneRows`).
+**As built since 2026-12-11 (owner, 10:19 UTC+2: "so, you can built it, similarly to the payment plan"; Research 24 s8):** the schedule takes the Payment Plan's shapes and words (Design 2 s11, "The payment plan"), drawn by the same parts (`PlanParts.tsx`, `MilestoneRows`).
 
 #### One-time
 A single payment: its Expected month.

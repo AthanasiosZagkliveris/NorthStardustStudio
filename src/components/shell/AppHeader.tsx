@@ -68,7 +68,7 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                 proper letter spacing that I have assigned for the bold text. use the Inter fond. the gap between the Icon and the Word should be 12 px"): the word
                 names the app, so the picture beside it says nothing more to a screen reader. */}
             {/* (THE TILES LOGO GOES HOME (owner, 2026-12-11 15:35 UTC+2: "When the user click on the Tiles, the app should direct him to the landing page"): the logo
-                and its word are one link to the Organisations (Interface 1, "The header's two links"); its tip names where it goes (Interface 8, rule 4).) */}
+                and its word are one link to the Organisations (Design 4, "The header's two links"); its tip names where it goes (Interface 7, rule 4).) */}
             <Link to="/" className="app-brand" title="Open Organisations" aria-current={location.pathname === "/" ? "page" : undefined}>
                 <img
                     src={logo}
@@ -92,7 +92,7 @@ export default function AppHeader({ organizationName, focusable = false, totalRe
                 {/* (THE ORGANISATION'S MARK IN FRONT OF ITS NAME (owner, 2026-11-27: "when the organisation's name and its logo icon, are displayed on the header, then
                     place the icon in front of the name"): shown while the name is; where the name gives way the mark keeps the header's right end, below.) */}
                 {/* (THE ORGANISATION'S LOGO AND NAME GO TO ITS FOUNDATION (owner, 2026-12-11 15:35 UTC+2: "His Logo, the app should direct him to the Foundation
-                    (organisation) page"): the mark and the name are one link to the Foundation's page (Interface 1, "The header's two links").) */}
+                    (organisation) page"): the mark and the name are one link to the Foundation's page (Design 4, "The header's two links").) */}
                 <Link to="/assistant" state={FOUNDATION_STATE} className="app-header-home" title="Open Foundation">
                 {organizationId && <Suspense fallback={null}><BrandMark lead organizationId={organizationId} organizationName={organizationName} /></Suspense>}
                 <h1 className="app-header-organization-name">

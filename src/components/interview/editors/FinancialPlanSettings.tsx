@@ -67,7 +67,7 @@ export default function FinancialPlanSettings({
                 <span>{planMonthLabel(planStart, 1)}</span>
             )}
 
-            {/* (THE PICKERS AS WIDE AS THEIR WORDS, also alone in their row (owner, 2026-12-09, Settings: "Why are the cells so long?"; AI 9 s4, "the hug
+            {/* (THE PICKERS AS WIDE AS THEIR WORDS, also alone in their row (owner, 2026-12-09, Settings: "Why are the cells so long?"; Design 2 s4, "the hug
                 exception": Plan Length, Amounts and Income Tax hug): `keepWidth`, so the row no longer stretches them.) */}
             {row(
                 "Plan Length",

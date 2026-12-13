@@ -1,6 +1,6 @@
 # Layout rules: their history
 
-Status: **archive**, written 2026-12-09. What the layout rules (AI 9, `docs/11-ai/09-layout-rules.md`) said before a later decision replaced it, and the old citation map, moved out of AI 9 so it holds the rules in force only (one owner per fact; Diátaxis: reference apart from its story). Each entry names where the words stood; the words are as they were. The change itself is a row of the log (Records 1, `09-records/01-log.md`).
+Status: **archive**, written 2026-12-09. What the layout rules (AI 9, `docs/08-design/02-layout-rules.md`) said before a later decision replaced it, and the old citation map, moved out of AI 9 so it holds the rules in force only (one owner per fact; Diátaxis: reference apart from its story). Each entry names where the words stood; the words are as they were. The change itself is a row of the log (Records 1, `09-records/01-log.md`).
 
 ## Moved on 2026-12-09
 

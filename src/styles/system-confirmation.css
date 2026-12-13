@@ -26,7 +26,7 @@
 ========================================================== */
 
 /* (EVERY SCREEN (owner, 2026-11-27 20:52 UTC+2: "Check the size of the text, and buttons, per device and screen size. Also the window seem kind large"):
-   460px, else the window's width less a 16px gutter each side (Interface 7, P6); the padding 28px, 20px on a phone (the end of this file).) */
+   460px, else the window's width less a 16px gutter each side (Interface 6, P6); the padding 28px, 20px on a phone (the end of this file).) */
 .confirmation-dialog {
 
     box-sizing: border-box;

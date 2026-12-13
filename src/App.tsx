@@ -53,7 +53,7 @@ export function loadPageFor(pathname: string): Promise<unknown> {
 
 // The asset library's gallery: development only (`npm run dev`), absent from the built app.
 // dev-only:start (`npm run export:app` leaves everything between the two markers out of the exported app)
-/* THE FIRST VISIT AND THE BETA QUESTIONNAIRE (Interface 12; Research 8): only the web and store version has them, loaded after the first draw. */
+/* THE FIRST VISIT AND THE BETA QUESTIONNAIRE (Interface 11; Research 8): only the web and store version has them, loaded after the first draw. */
 const FirstVisitTour = EDITION === "foundation" ? lazy(() => import("./components/shell/FirstVisitTour")) : null;
 const BetaPopups = BETA_QUESTIONNAIRE_ON ? lazy(() => import("./components/shell/BetaPopups")) : null;
 

@@ -590,7 +590,7 @@ export function measureLines() {
     return found;
 }
 
-/** THE RUN OF A CARD'S BANDS (owner, 2026-12-08: "Fix the bands' colours of the journey stage cards"; AI 9 s8, "A card's parts, their use and their tint"): in the
+/** THE RUN OF A CARD'S BANDS (owner, 2026-12-08: "Fix the bands' colours of the journey stage cards"; Design 2 s8, "A card's parts, their use and their tint"): in the
  *  topmost layer, the first field band right under a title band stands on the card's ground, and two field bands one right under the other alternate. */
 export function measureBandRun() {
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
@@ -602,7 +602,7 @@ export function measureBandRun() {
     const tinted = node => !clear(node.dataset.endBand ?? getComputedStyle(node).backgroundColor);
     const name = node => (node.innerText ?? "").trim().split("\n")[0].slice(0, 30);
     // (A band that is no field band -- "PRICE", "SALES VOLUME" -- is a part's head: a title over the fields under it, not one of the run. So is a box title --
-    // "FINDING & CHOOSING", "BUYING & PAYING" (owner, 2026-12-09, round 3, AI 9 s8 "Box title"): the run starts again under it.)
+    // "FINDING & CHOOSING", "BUYING & PAYING" (owner, 2026-12-09, round 3, Design 2 s8 "Box title"): the run starts again under it.)
     const top = node => !node.parentElement?.closest(".legal-entity-org-section") && !node.closest(".section-tile");
     const titles = [...layer.querySelectorAll("[data-part~=\"card-title\"], [data-part~=\"dialog-title\"], .legal-entity-org-section:not([data-part~=\"field-band\"]), .legal-entity-org-section:has(> .business-box-subtitle)")].filter(shown).filter(node => !node.matches(".section-band, .section-band-stacked") && top(node));
     const bands = [...layer.querySelectorAll(".legal-entity-org-section[data-part~=\"field-band\"]")].filter(shown).filter(node => !node.matches("[data-section], :has(> .business-box-subtitle)") && top(node));
@@ -616,8 +616,8 @@ export function measureBandRun() {
     }
     for (const band of bands) {
         const next = under(band, band.getBoundingClientRect());
-        // (Notes is its own band, tinted on every card (AI 9 s8, "A card's parts"): it stands outside the run.)
-        // (Under two columns -- the Organisation's: AI 9 s8, "the bands of the two columns end together" -- the band across them touches both; their last bands
+        // (Notes is its own band, tinted on every card (Design 2 s8, "A card's parts"): it stands outside the run.)
+        // (Under two columns -- the Organisation's: Design 2 s8, "the bands of the two columns end together" -- the band across them touches both; their last bands
         // may differ (each column keeps its own run), so it differs from one of them, and that one is its run.)
         const beside = next && bands.filter(other => other !== band && other !== next && Math.abs(other.getBoundingClientRect().bottom - next.getBoundingClientRect().top) <= 2);
         if (next && beside.some(other => tinted(other) !== tinted(next))) {
@@ -630,7 +630,7 @@ export function measureBandRun() {
     return out;
 }
 
-/** A COLUMN'S DIVIDER RUNS DOWN TO THE LINE UNDER ITS COLUMNS (owner, 2026-12-09 11:02 UTC+2, the Organisation: "Fix the dividing line"; AI 9 s8, the
+/** A COLUMN'S DIVIDER RUNS DOWN TO THE LINE UNDER ITS COLUMNS (owner, 2026-12-09 11:02 UTC+2, the Organisation: "Fix the dividing line"; Design 2 s8, the
  *  Organisation's fields in bands, "the bands of the two columns end together at the line over the Notes"): in the topmost layer, a second column drawn with its
  *  own left border ends where the column beside it ends, so its line reaches the line under them. */
 export function measureColumnDividerFoot() {
@@ -657,7 +657,7 @@ export function measureColumnDividerFoot() {
     return out;
 }
 
-/** THE PAGE RAIL IS THE CAROUSELS' RAIL (owner, 2026-12-09: "Also make the navigation page rail, same to the carousels"; AI 9 s10, "One rail for every
+/** THE PAGE RAIL IS THE CAROUSELS' RAIL (owner, 2026-12-09: "Also make the navigation page rail, same to the carousels"; Design 2 s10, "One rail for every
  *  layer"): where a page's rail stands at the chapter's side, its two arrows stand in its tab, above and below its dots, as a dialog's carousel tab does, and
  *  every tab's arrows (page or carousel) are drawn in its edge's colour. */
 export function measurePageRailLikeCarousel() {
@@ -692,7 +692,7 @@ export function measurePageRailLikeCarousel() {
     return out;
 }
 
-/** A NAMED TAB'S ARROWS UNDER ITS DOTS (owner, 2026-12-09 11:02 UTC+2, the Identity rail: "Move the carousel arrows under the bullets"; AI 9 s10, "Page tab"):
+/** A NAMED TAB'S ARROWS UNDER ITS DOTS (owner, 2026-12-09 11:02 UTC+2, the Identity rail: "Move the carousel arrows under the bullets"; Design 2 s10, "Page tab"):
  *  where a dialog's tab shows its names, its two arrows stand centred on its dots' column. */
 export function measureRailArrowsUnderDots() {
     const out = [];
@@ -713,7 +713,7 @@ export function measureRailArrowsUnderDots() {
     return out;
 }
 
-/** TWO COLUMNS THAT END LEVEL END EACH IN ITS OWN COLOUR (owner, 2026-12-09 11:06 UTC+2, Mission & Vision: "Fix this part"; AI 9 s8, "A card ends in its last
+/** TWO COLUMNS THAT END LEVEL END EACH IN ITS OWN COLOUR (owner, 2026-12-09 11:06 UTC+2, Mission & Vision: "Fix this part"; Design 2 s8, "A card ends in its last
  *  band's colour"): where a card's columns end on one line, the colour painted under them to the card's end (cardEndGround.ts) is each column's own last band's
  *  -- a tinted column's tint under it, nothing under a clear one. The left column's tint stood the card's width, a strip under the right column's clear Notes. */
 export function measureColumnEnds() {
@@ -754,7 +754,7 @@ export function measureColumnEnds() {
     return out;
 }
 
-/** A FLOATING CARD'S GROUND REACHES ITS FOOT (owner, 2026-12-09, items 7 and 14: "Floated card ... gaps", "no empty space under an unticked Notes"; AI 9 s4, "A
+/** A FLOATING CARD'S GROUND REACHES ITS FOOT (owner, 2026-12-09, items 7 and 14: "Floated card ... gaps", "no empty space under an unticked Notes"; Design 2 s4, "A
  *  card's length" and "The lower edges on one level"): in the topmost floating card on a wider screen, the card drawn inside its holder reaches the holder's
  *  foot (a card stood level with the dialog beside it runs down with its holder, its end in its last band's colour), so its "Recorded" note stands 12px under
  *  the card as drawn, with no empty room between. */
@@ -790,7 +790,7 @@ export function measureCardFoot() {
     return out;
 }
 
-/** EVERY CELL OF A CARD IS 44PX HIGH (owner, 2026-12-09, item 14: "Qty/Price/Frequency spacing under labels"; AI 9 s11, "Every cell of a card is
+/** EVERY CELL OF A CARD IS 44PX HIGH (owner, 2026-12-09, item 14: "Qty/Price/Frequency spacing under labels"; Design 2 s11, "Every cell of a card is
  *  `--card-cell-height` (44px) high"): in the topmost floating card, every number cell, picker and date cell of a field is the card's cell height. */
 export function measureCardCellHeight() {
     const body = [...document.querySelectorAll(".floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
@@ -809,7 +809,7 @@ export function measureCardCellHeight() {
     return out;
 }
 
-/** THE TYPE TABLE'S STEPS BY SCREEN GROUP (AI 9 s4, "Text sizes by screen group": the levels "1. Page" to "5. Small" and the groups "Phone", "Tablet",
+/** THE TYPE TABLE'S STEPS BY SCREEN GROUP (Design 2 s4, "Text sizes by screen group": the levels "1. Page" to "5. Small" and the groups "Phone", "Tablet",
  *  "Laptop", "Monitor"): the six text tokens of global.css hold, in the window's screen group, the table's sizes. The group is read as the table defines it
  *  (a phone up to 600 wide or under 480 high on its side; a touch screen 601 and over, 480 high and over, a tablet; 1800 and over a monitor; else a laptop). */
 export function measureTextGroup() {
@@ -839,7 +839,7 @@ export function measureTextGroup() {
     return out;
 }
 
-/** THE TYPE TABLE'S WEIGHT, CASE AND SPACING (AI 9 s4, "Text sizes by screen group", the columns after the sizes): a page title bold 700 as typed; a chapter
+/** THE TYPE TABLE'S WEIGHT, CASE AND SPACING (Design 2 s4, "Text sizes by screen group", the columns after the sizes): a page title bold 700 as typed; a chapter
  *  title semi-bold 600 in capitals 0.05em; a dialog's title bold 700 in capitals 0.05em; a floating card's title bold 700 as typed; a band's and a tile's title
  *  semi-bold 600 in capitals 0.05em; a field label regular 400 as typed. */
 export function measureTextLook() {
@@ -883,8 +883,8 @@ export function measureTextLook() {
     return out;
 }
 
-/** SQUARE (AI 9 s4, the closed set's "Square" and the Heights' "Square": `--control-square`, 44 x 44, a 2-3 digit value with its unit after it, the value
- *  centred; Library 2 TXT.SQR.001.005): every square cell on the page or its top layer is as wide as it is high, the token's size, its value centred. */
+/** SQUARE (Design 2 s4, the closed set's "Square" and the Heights' "Square": `--control-square`, 44 x 44, a 2-3 digit value with its unit after it, the value
+ *  centred; Design 7 TXT.SQR.001.005): every square cell on the page or its top layer is as wide as it is high, the token's size, its value centred. */
 export function measureSquareCells() {
     const want = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--control-square")) || 44;
     const out = [];
@@ -902,7 +902,7 @@ export function measureSquareCells() {
     return out;
 }
 
-/** A LABEL OVER ITS TEXT BOX IS 6PX FROM IT BY ITS LETTERS (owner, 2026-12-09, item 23: "Free-text label to box gap", the phone's Imprint; AI 9 s3, "A label is
+/** A LABEL OVER ITS TEXT BOX IS 6PX FROM IT BY ITS LETTERS (owner, 2026-12-09, item 23: "Free-text label to box gap", the phone's Imprint; Design 2 s3, "A label is
  *  6px from its control"): in the topmost layer, every label standing over its text box ends its words 4 to 8px over the box. */
 export function measureLabelOverTextBox() {
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
@@ -926,7 +926,7 @@ export function measureLabelOverTextBox() {
     return out;
 }
 
-/** NO LINE RUNS THROUGH WORDS (owner, 2026-12-09, item 21: "Why the dividing line exists here, and intersects the text?", the phone's Values & Principles; AI 9
+/** NO LINE RUNS THROUGH WORDS (owner, 2026-12-09, item 21: "Why the dividing line exists here, and intersects the text?", the phone's Values & Principles; Design 2
  *  s8, "Dividers": a vertical line runs between two columns, never over one): in the topmost layer, no vertical divider -- a grid's ::before or a layer's own
  *  1px ground line -- crosses a line of words. */
 export function measureLineThroughText() {
@@ -978,7 +978,7 @@ export function measureLineThroughText() {
     return out;
 }
 
-/** A CARD'S FIGURE TILES KEEP THE CARD'S GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; AI 9 s4, round 16, "Fields under a layer's
+/** A CARD'S FIGURE TILES KEEP THE CARD'S GAPS (owner, 2026-12-09, item 11: "Cost of each Offering card: gaps"; Design 2 s4, round 16, "Fields under a layer's
  *  title band stand 12px under it"; "One margin: 12px"): in the topmost floating card, figure tiles standing straight under its title band start 12px under
  *  it, and where the card has no x they end 12px from its right edge, as they start 12px from its left. */
 export function measureCardFigures() {
@@ -1001,7 +1001,7 @@ export function measureCardFigures() {
 }
 
 /** A TITLE BAND IS NEVER RUN INTO BY A BAND OF ITS COLOUR (owner, 2026-12-09, item 10: "Apply the coloured-bands design system to every card", the Revenue
- *  Streams title band running into the Price band; AI 9 s8, "A card's parts, their use and their tint": the first band under a title band stands on the ground,
+ *  Streams title band running into the Price band; Design 2 s8, "A card's parts, their use and their tint": the first band under a title band stands on the ground,
  *  and two bands of one tint never touch): in the topmost layer, whatever stands right under a card's or dialog's title band, side to side, is not painted
  *  in the title band's colour. */
 export function measureTitleBandApart() {
@@ -1032,7 +1032,7 @@ export function measureTitleBandApart() {
 }
 
 /** THE DIVIDERS OF A CARD (owner, 2026-12-08: "Whenever there is a vertical dividing line (dividing a card into 2 pieces; there are 2 titles), it should be from
- *  edge to edge"; "The dividing lines should have the same thickness"; AI 9 s8, "Dividers"): in the topmost layer, a vertical line between two columns that each
+ *  edge to edge"; "The dividing lines should have the same thickness"; Design 2 s8, "Dividers"): in the topmost layer, a vertical line between two columns that each
  *  open with a title runs from the card's top edge to its foot; every dividing line -- the vertical ones and the lines between bands -- is 1px, in one tone. */
 export function measureDividers() {
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
@@ -1143,7 +1143,7 @@ export function measureTitleArrows() {
     return out;
 }
 
-/** A note reads as every note (Interface 10, section 5): 1.5 line spacing, paragraphs and lists 12px apart, upright, left-aligned. */
+/** A note reads as every note (Interface 9, section 5): 1.5 line spacing, paragraphs and lists 12px apart, upright, left-aligned. */
 export function measureNoteType() {
     const out = [];
     for (const panel of document.querySelectorAll(".info-note-panel")) {
@@ -1463,7 +1463,7 @@ export function measurePhoneBackAndTitle() {
 }
 
 
-/** A phone's rails (AI 9 s4, "A phone's band, arrows and Back"): a rail lying across the band spreads its bullets evenly; one of a single bullet shows no arrows. */
+/** A phone's rails (Design 2 s4, "A phone's band, arrows and Back"): a rail lying across the band spreads its bullets evenly; one of a single bullet shows no arrows. */
 export function measurePhoneRails() {
     const found = [];
     for (const rail of document.querySelectorAll(".carousel-rail, .bullet-rail")) {
@@ -1490,7 +1490,7 @@ export function measurePhoneRails() {
 }
 
 
-/** THE PHONE RAIL, ONE PART (AI 9 s4, "The phone rail"; owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets. The arrows should fit in the mobile,
+/** THE PHONE RAIL, ONE PART (Design 2 s4, "The phone rail"; owner, 2026-12-08: "It should consist of 2 arrows and at least 2 bullets. The arrows should fit in the mobile,
  *  be in a fixed place, having the proper margins. The bullets should have minimum gap between them and the arrows, and spread equally in the dedicated space. Arrows
  *  and bullets should be align."; "Always, you should check the alignment and intersection between components, and fields."): the rail the person sees -- the
  *  topmost layer's, else the page's -- read from what is drawn on top: two arrows and two bullets or more, on one line (the band's middle upright, one upright line
@@ -1586,7 +1586,7 @@ export function measurePhoneRail() {
     return found;
 }
 
-/** The page tags' place (AI 9 s4, "The page tags' place"): where the page's rails stand at its sides, each starts 12px under the top of the chapter it stands
+/** The page tags' place (Design 2 s4, "The page tags' place"): where the page's rails stand at its sides, each starts 12px under the top of the chapter it stands
  *  against (a Segment's chapter included), the page at rest. */
 export function measurePageTags() {
     const found = [];
@@ -1608,7 +1608,7 @@ export function measurePageTags() {
     return found;
 }
 
-/** A touch screen (AI 9 s4, "A touch screen"): read from the input; every small control presses over 44px on a touch screen, 24px with a mouse. */
+/** A touch screen (Design 2 s4, "A touch screen"): read from the input; every small control presses over 44px on a touch screen, 24px with a mouse. */
 export function measurePressArea() {
     const coarse = matchMedia("(pointer: coarse)").matches;
     const area = getComputedStyle(document.documentElement).getPropertyValue("--press-area").trim();
@@ -1616,7 +1616,7 @@ export function measurePressArea() {
     return area === want ? [] : [{ rule: "a small control presses over 44px on a touch screen, 24px with a mouse", detail: (coarse ? "touch" : "mouse") + ": " + (area || "no --press-area") }];
 }
 
-/** One rule for a screen's tiles (AI 9 s4): where one master tile of a page or a dialog is short of room, every one there shows its title alone. */
+/** One rule for a screen's tiles (Design 2 s4): where one master tile of a page or a dialog is short of room, every one there shows its title alone. */
 export function measureOneTileRule() {
     const found = [];
     const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
@@ -1636,7 +1636,7 @@ export function measureOneTileRule() {
     return found;
 }
 
-/** A dialog tile's symbol (AI 9 s4, "A dialog tile's symbol"): where a dialog's titles show their symbols (a touch screen, or titles that do not fit three across),
+/** A dialog tile's symbol (Design 2 s4, "A dialog tile's symbol"): where a dialog's titles show their symbols (a touch screen, or titles that do not fit three across),
  *  each symbol is centred across its tile, at most 48px, and never nearer the tile's "+" than 12px. */
 export function measureDialogSymbols() {
     const found = [];
@@ -1668,7 +1668,7 @@ export function measureDialogSymbols() {
     return found;
 }
 
-/** One place per part per screen size (AI 9 s4, the owner's table of 2026-11-25): the page's rails at the sides wherever the chapters stand side by side, in the
+/** One place per part per screen size (Design 2 s4, the owner's table of 2026-11-25): the page's rails at the sides wherever the chapters stand side by side, in the
  *  footer's band where they stack (a phone turned sideways keeps its own place, Records 2 s5.14); on a tablet upright, the Back left of the page at its first
  *  card's top. */
 export function measurePartPlaces() {
@@ -1696,7 +1696,7 @@ export function measurePartPlaces() {
     return found;
 }
 
-/** The page title in the header (AI 9 s4): a window 601px wide or more that is 700px tall or less, 1100px wide or less, or a touch screen, holds the page's title
+/** The page title in the header (Design 2 s4): a window 601px wide or more that is 700px tall or less, 1100px wide or less, or a touch screen, holds the page's title
  *  in the header's band, the Organisation's name hidden and its square mark before the header's buttons. */
 export function measureHeaderTitle() {
     const found = [];
@@ -1719,7 +1719,7 @@ export function measureHeaderTitle() {
     return found;
 }
 
-/** A page title's "i" after its words (AI 9 s4, "One section band, one header on a phone (2026-12-03)"): on a phone, upright or held sideways, where the title shows the
+/** A page title's "i" after its words (Design 2 s4, "One section band, one header on a phone (2026-12-03)"): on a phone, upright or held sideways, where the title shows the
  *  page's name, the "i" stands after the name, 6px from its words, on their middle -- never before it (sideways it stood before the name, touching it). */
 export function measureHeaderNote() {
     const found = [];
@@ -1743,7 +1743,7 @@ export function measureHeaderNote() {
     return found;
 }
 
-/** A rail too long for the window (AI 9 s4): where the chapters stand side by side, a rail whose bullets would reach within 12px of the footer's band lies across
+/** A rail too long for the window (Design 2 s4): where the chapters stand side by side, a rail whose bullets would reach within 12px of the footer's band lies across
  *  the band (data-across), its bullets in a row by the band's middle (the Pages rail ending 6px before it, the Sections rail starting 6px after it); a rail that
  *  stands keeps clear of the band. */
 export function measureRailAcross() {
@@ -1786,8 +1786,8 @@ export function measureRailAcross() {
     return found;
 }
 
-/** A Resources tile short of room (AI 9 s4): its categories as symbols in a grid three across, as many whole rows as fit, each named in its tooltip, nothing drawn
- *  under the tile's padding; 24px, or 32px where three rows of them fit, and on a page's master tiles larger with the tile (AI 9 s4, "Larger symbols where a tile
+/** A Resources tile short of room (Design 2 s4): its categories as symbols in a grid three across, as many whole rows as fit, each named in its tooltip, nothing drawn
+ *  under the tile's padding; 24px, or 32px where three rows of them fit, and on a page's master tiles larger with the tile (Design 2 s4, "Larger symbols where a tile
  *  has the room"). */
 export function measureResourceSymbols() {
     const found = [];
@@ -1805,7 +1805,7 @@ export function measureResourceSymbols() {
         const items = [...list.children];
         const on = items.filter(shown);
         const rows = Number(list.getAttribute("data-symbol-rows") ?? "0");
-        // (Larger symbols where a tile has the room (AI 9 s4): on a page's master tiles, 24px under a 242px tile, 32 from it, 36 from 255px, 48 from 294px.)
+        // (Larger symbols where a tile has the room (Design 2 s4): on a page's master tiles, 24px under a 242px tile, 32 from it, 36 from 255px, 48 from 294px.)
         const large = list.getAttribute("data-symbols") === "large";
         const side = list.closest(".section-tile-slot")?.querySelector(".section-tile")?.getBoundingClientRect().width ?? 0;
         const size = !large ? 24 : !list.closest(".section-tiles-quad") || !side ? 32 : side >= 294 ? 48 : side >= 255 ? 36 : side >= 242 ? 32 : 24;
@@ -1836,7 +1836,7 @@ export function measureResourceSymbols() {
     return found;
 }
 
-/** The tile or box that opened the open card (AI 9 s6): a steady halo in the card's tint -- a 2px ring and its glow, nothing flashing (a tile holding an incomplete
+/** The tile or box that opened the open card (Design 2 s6): a steady halo in the card's tint -- a 2px ring and its glow, nothing flashing (a tile holding an incomplete
  *  card keeps its own red flash); a link that opened it bold and underlined. */
 export function measureOpener() {
     const found = [];
@@ -1863,7 +1863,7 @@ export function measureOpener() {
     return found;
 }
 
-/** Round 16's figures and dates (AI 9 s4, "Cards, dialogs and Settings (round 16)"): a money figure at rest is grouped (13,000), and a date reads day first
+/** Round 16's figures and dates (Design 2 s4, "Cards, dialogs and Settings (round 16)"): a money figure at rest is grouped (13,000), and a date reads day first
  *  (the app's default order). */
 export function measureFiguresAndDates() {
     const found = [];
@@ -1886,7 +1886,7 @@ export function measureFiguresAndDates() {
     return found;
 }
 
-/** Round 17's Roadmap (AI 9 s4, "Dialogs, cards and Settings on a wider screen (round 17)"): inside the Themes every month's (or quarter's) line is the one
+/** Round 17's Roadmap (Design 2 s4, "Dialogs, cards and Settings on a wider screen (round 17)"): inside the Themes every month's (or quarter's) line is the one
  *  column line -- one grey, one thickness -- and no cell draws a line of its own beside it. */
 export function measureRoadmapLines() {
     const found = [];
@@ -1905,7 +1905,7 @@ export function measureRoadmapLines() {
     return found;
 }
 
-/** Round 17's Completed dialog (AI 9 s4, "Dialogs, cards and Settings on a wider screen (round 17)"): its title band is grey, the grey of everything completed. */
+/** Round 17's Completed dialog (Design 2 s4, "Dialogs, cards and Settings on a wider screen (round 17)"): its title band is grey, the grey of everything completed. */
 export function measureCompletedBand() {
     const found = [];
     const shown = node => node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
@@ -1925,7 +1925,7 @@ export function measureCompletedBand() {
     return found;
 }
 
-/** A card's stacked rows and a card name in words (AI 9 s4, "A phone's Calendar and a card's stacked rows (round 13)"), on an upright phone: a row whose label
+/** A card's stacked rows and a card name in words (Design 2 s4, "A phone's Calendar and a card's stacked rows (round 13)"), on an upright phone: a row whose label
  *  carries its own tick (Responsible), a requirement's Type and a legal expense's Linked registration stand over their cell, the cell from the card's left edge
  *  to the name cell's right edge; a card name that is words, not a cell, has its number on the labels' edge. */
 export function measureStackedRows() {
@@ -1987,7 +1987,7 @@ export function measureStackedRows() {
     return found;
 }
 
-/** A phone's title row and its scroll marker (AI 9 s4, "A phone's title row, band and scrolling"), read on an upright phone at the page's top: the Back arrow,
+/** A phone's title row and its scroll marker (Design 2 s4, "A phone's title row, band and scrolling"), read on an upright phone at the page's top: the Back arrow,
  *  the page's symbol and the title's words 12px apart; a button beside the title no taller than the title's line; where the title's words stand under the
  *  header (one place on every page). */
 export function readPhoneTitleRow() {
@@ -2027,7 +2027,7 @@ export function readPhoneTitleRow() {
     return out;
 }
 
-/** The scroll marker (AI 9 s4, "A phone's title row, band and scrolling"): a page, or a layer's body, more than a screen and a fifth long shows a thin marker at
+/** The scroll marker (Design 2 s4, "A phone's title row, band and scrolling"): a page, or a layer's body, more than a screen and a fifth long shows a thin marker at
  *  the window's right edge between the title's rule and the footer's band; what fits shows none. */
 export function measureScrollMarker() {
     const shown = node => Boolean(node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && !node.hidden);
@@ -2056,7 +2056,7 @@ export function measureScrollMarker() {
     return [];
 }
 
-/** Inventory and Completed (AI 9 s4, "One place per part per screen size"; "A touch screen (a tablet)"; owner, 2026-11-27 13:46 UTC+2): each one master tile
+/** Inventory and Completed (Design 2 s4, "One place per part per screen size"; "A touch screen (a tablet)"; owner, 2026-11-27 13:46 UTC+2): each one master tile
  *  wide, under one of the two middle columns of tiles, its edges on theirs, on every screen. */
 export function measureCompletedRow() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
@@ -2083,7 +2083,7 @@ export function measureCompletedRow() {
 }
 
 /**
- * INVENTORY AND COMPLETED AS MASTER TILES ON A MONITOR (AI 9 s12, "Master tiles on a monitor"; owner, 2026-12-12: "When there is space (monitor) the inventory and
+ * INVENTORY AND COMPLETED AS MASTER TILES ON A MONITOR (Design 2 s12, "Master tiles on a monitor"; owner, 2026-12-12: "When there is space (monitor) the inventory and
  * Completed tiles should get the size and style (coloured bands) of the other tiles in the page"): in the monitor group (1800px and over), with the chapters side by
  * side and a whole master tile's room between the cards and the footer's band (12px clear of each), both are master tiles -- the page tile's side, square, their
  * title band the master tiles' height; anywhere else they stay the band's rectangles (44px high).
@@ -2136,7 +2136,7 @@ export function measureCompletedRowMaster() {
 export function measureTitleBandOwner() {
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
     const layer = [...document.querySelectorAll(".section-tile-dialog, .floating-card-item")].filter(node => shown(node) && !node.closest("[hidden]")).pop();
-    // (A phone's Roadmap is the diagram alone, its Back at its top left: AI 9 rounds 11 and 15.)
+    // (A phone's Roadmap is the diagram alone, its Back at its top left: Design 2 rounds 11 and 15.)
     const phone = matchMedia("(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px)").matches;
     if (!layer || document.documentElement.hasAttribute("data-roadmap-sideways") || phone && layer.querySelector(".strategic-roadmap")) {
         return [];
@@ -2181,7 +2181,7 @@ export function measureTitleBandOwner() {
 }
 
 /**
- * EVERY PART IN ITS PROPER TINT (owner, 2026-12-05: "Do not forget to apply the proper colour tint on each part of the tile or card"; AI 9 section 8, "Every
+ * EVERY PART IN ITS PROPER TINT (owner, 2026-12-05: "Do not forget to apply the proper colour tint on each part of the tile or card"; Design 2 section 8, "Every
  * tint has a reason"): on the top layer, each part painted from side to side is drawn in its card's own ink at its kind's step, the steps read from the
  * tokens on screen (--tint-step-*, tokens.ts): a title part and a box title (its bar at the left) at the title step, a Section band the ink itself, every
  * other band at the field, part or meaning step (the Completed band in its own hue). A colour off those -- another strength, or another card's hue -- fails.
@@ -2243,7 +2243,7 @@ export function measurePartTints() {
     const L = layer.getBoundingClientRect();
     const PART = '[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]';
     const name = node => node.tagName.toLowerCase() + "." + [...node.classList].slice(0, 3).join(".") + " \"" + (node.textContent ?? "").trim().slice(0, 24) + "\"";
-    // (A card in a card, a theme box, a notes aside, a list, the Sales Forecast's answer box and a table's column-head row are grounds, not bands (AI 9 s8, the card's ground): a card takes the other of its hue's two tints, AI 9 s8 "Nested cards swap two tints"; the card part's own check measures them.)
+    // (A card in a card, a theme box, a notes aside, a list, the Sales Forecast's answer box and a table's column-head row are grounds, not bands (Design 2 s8, the card's ground): a card takes the other of its hue's two tints, Design 2 s8 "Nested cards swap two tints"; the card part's own check measures them.)
     // (An Activity is a card too, on the ground the cards take (16-business-infrastructure.css, ".business-capability-activity"): where it fills its layer, as
     // the one Activity of a Stage does, it is not a band.)
     const GROUND = ".business-foundation-card, .business-capability-activity, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
@@ -2294,7 +2294,7 @@ export function measurePartTints() {
  * THE FIELD BAND HAS ONE OWNER (owner, 2026-12-05: "define the parts from the existing tiles, dialogs and floating cards, each kind owned by one component"):
  * every row of a layer's band run -- a `.legal-entity-org-section` that is not a Section band or a box's title, or anything else painted from side to side in a
  * field or part step of its card's ink -- is drawn by `FieldBand` (`data-part="field-band"`). A look-alike built by hand fails, by what it looks like, not by
- * its class. The Notes (`OptionalNote`, `data-part="note"`) are the run's next band (AI 9 s8) and own their band.
+ * its class. The Notes (`OptionalNote`, `data-part="note"`) are the run's next band (Design 2 s8) and own their band.
  */
 export function measureFieldBandOwner() {
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
@@ -2424,8 +2424,8 @@ export function measureCellOwner() {
 
 /**
  * A CELL TAKES ITS WIDTH STEP FROM WHAT IT HOLDS (owner, 2026-12-08: "All the cells (input, calender, dropdrow, etc) should have specific sizes
- * according to their use and place"; Library 2, VAR019 width step; AI 9 s4): every number cell in a layer is one of the steps (square 44, XS 80,
- * Code 128, S 220), or fills its column (as wide as the box it stands in, less that box's padding), or stands in a table (AI 9 s17, tables are
+ * according to their use and place"; Design 7, VAR019 width step; Design 2 s4): every number cell in a layer is one of the steps (square 44, XS 80,
+ * Code 128, S 220), or fills its column (as wide as the box it stands in, less that box's padding), or stands in a table (Design 2 s17, tables are
  * a declared exception). Any other width is a page's own size.
  */
 export function measureCellWidths(scope) {
@@ -2458,14 +2458,14 @@ export function measureCellWidths(scope) {
             continue;
         }
         // A cell that fills the rest of its flex row (a label beside it, the cell to the row's end: a price range's From and To side by side on a phone) fills its
-        // column too (AI 9 s4, "Column").
+        // column too (Design 2 s4, "Column").
         if (ps.display.includes("flex") && parseFloat(getComputedStyle(node).flexGrow) > 0) {
             const end = parent.getBoundingClientRect().right - parseFloat(ps.paddingRight) - parseFloat(ps.borderRightWidth);
             if (Math.abs(node.getBoundingClientRect().right - end) <= 1) {
                 continue;
             }
         }
-        // A cell in a grid track as wide as the track: it fills its track (AI 9 s4).
+        // A cell in a grid track as wide as the track: it fills its track (Design 2 s4).
         if (ps.display.includes("grid")) {
             // (A subgrid's tracks are its parent grid's: a price range's From and To on a phone, each field on two of the range's four tracks.)
             const grid = ps.gridTemplateColumns.startsWith("subgrid") && parent.parentElement ? getComputedStyle(parent.parentElement) : ps;
@@ -2512,7 +2512,7 @@ export function measureTickBoxOwner() {
 }
 
 /**
- * A LAYER NEVER SCROLLS SIDEWAYS (AI 9 s4, the phone: nothing reaches past the screen's side; owner 2026-12-06, the Theme card slid sideways): the open layer's
+ * A LAYER NEVER SCROLLS SIDEWAYS (Design 2 s4, the phone: nothing reaches past the screen's side; owner 2026-12-06, the Theme card slid sideways): the open layer's
  * own scroller is no wider than its box, and the part reaching past its right edge is named.
  */
 export function measureLayerSideScroll() {
@@ -2537,7 +2537,7 @@ export function measureLayerSideScroll() {
 }
 
 /**
- * A TILE'S LIST STANDS UNDER ITS TITLE (AI 9 s6, the tile: the title on top, what it includes under it): on every screen, no line of a tile's list is drawn over its
+ * A TILE'S LIST STANDS UNDER ITS TITLE (Design 2 s6, the tile: the title on top, what it includes under it): on every screen, no line of a tile's list is drawn over its
  * title's words.
  */
 export function measureTileListClear() {
@@ -2565,7 +2565,7 @@ export function measureTileListClear() {
 }
 
 /** NOTHING IN A TILE MEETS ITS "+" (owner, 2026-12-09, items 12 and 22: "Tiles should be able to carry 4 listed items", "Check the in-tile blocks. The +
- *  button intersects with them"; AI 9 s9, a tile's list and picture keep above or beside the "+"): in the topmost layer (or the page), no listed item's words,
+ *  button intersects with them"; Design 2 s9, a tile's list and picture keep above or beside the "+"): in the topmost layer (or the page), no listed item's words,
  *  colour or image block, typeface or symbol of a tile overlaps the tile's "+" box. */
 export function measureTilePlusClear() {
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
@@ -2604,7 +2604,7 @@ export function measureTilePlusClear() {
     return found;
 }
 
-/** A PHONE'S EXPENSE x INSIDE ITS CARD (owner, 2026-12-09, item 26: "+ and x in one column matching the other x buttons"; AI 9 s11, "A delete x of a block
+/** A PHONE'S EXPENSE x INSIDE ITS CARD (owner, 2026-12-09, item 26: "+ and x in one column matching the other x buttons"; Design 2 s11, "A delete x of a block
  *  stands at its top right corner, 12px from both edges"): in a channel card's Expenses, each expense's x stands inside its card, 12px from its top and right,
  *  and the Expenses' "+" stands in the same column. */
 export function measureExpenseXInside() {
@@ -2654,7 +2654,7 @@ export function measureStageListAligned() {
 }
 
 /** A CARD'S CELLS AND PLAIN VALUES START AT ONE LEFT EDGE (owner, 2026-12-09, item 30, the phone's Resources card: "Make sure all the fields are properly
- *  aligned (label, cells, texts, controls)"; AI 9 s11, "A card's cells start at one left edge"): in the topmost floating card, every side-label field's cell or
+ *  aligned (label, cells, texts, controls)"; Design 2 s11, "A card's cells start at one left edge"): in the topmost floating card, every side-label field's cell or
  *  plain value (a one-option record such as a Group) starts where the others do. */
 export function measureCardCellsOneEdge() {
     const body = [...document.querySelectorAll(".floating-card-body")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
@@ -2681,9 +2681,9 @@ export function measureCardCellsOneEdge() {
 }
 
 /**
- * ONE GRID IN EVERY FLOATED CARD (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; AI 9 s4, "One grid in a floated card"): the card's
+ * ONE GRID IN EVERY FLOATED CARD (owner, 2026-12-09: "Use the 158 | 80 | 160 grid in every floated card"; Design 2 s4, "One grid in a floated card"): the card's
  * 424px of cells, from the name cell's left edge, is the label column (160), 12, the XS column (80), 12, the Date column (160). A cell starts on a grid line
- * (0, 172 or 264; 30 after a row's number, the Payment Plan's 18px order column and its 12px gap); 44 after a link symbol in the picker's row, its width is its documented step (Library 2 VAR019) or it ends on the name cell's right edge; every date cell is
+ * (0, 172 or 264; 30 after a row's number, the Payment Plan's 18px order column and its 12px gap); 44 after a link symbol in the picker's row, its width is its documented step (Design 7 VAR019) or it ends on the name cell's right edge; every date cell is
  * the Date step (160); no cell covers a label or its "i".
  */
 export function measureFloatedCardGrid() {
@@ -2712,7 +2712,7 @@ export function measureFloatedCardGrid() {
         // information horizontally next to each other!"): a Competitor's or an Offering's Type and price range, a cost row, a founder's pairs. Their own rows:
         // floated-rows-one-line, range-cells-aligned, picker-options-whole.)
         // (A Relationship Type's stage table keeps its own columns, each at least its heading (owner, 2026-12-10, "Adjust the columns so the journey stage i
-        // could fit in a single row"; AI 9 s11, "The Customer Relationship table keeps its own columns"): row relationship-heads-one-row.)
+        // could fit in a single row"; Design 2 s11, "The Customer Relationship table keeps its own columns"): row relationship-heads-one-row.)
         .filter(node => !node.closest(".business-demand-range, .business-field-run-compact, .business-capability-cost-row, .business-founder-grid, .business-relationship-stage-row"));
     // (A rated group's two lists side by side (a Competitor's strengths and weaknesses) are the rating group's own two halves, not rows of the grid.)
     const labels = [...card.querySelectorAll(".field-label, .business-foundation-label-info, .info-note-button, label")].filter(shown);
@@ -2734,7 +2734,7 @@ export function measureFloatedCardGrid() {
         if (control.matches(".date-cell, .month-picker-trigger") && Math.abs(r.width - 160) > 1) {
             out.push({ rule: date, detail: what(control) + ": " + Math.round(r.width) + "px" });
         }
-        // (A link symbol in the picker's own row, its label above (AI 9 s4, "One grid in a floated card": 44 after it, `--link-slot`): the picker starts after it.)
+        // (A link symbol in the picker's own row, its label above (Design 2 s4, "One grid in a floated card": 44 after it, `--link-slot`): the picker starts after it.)
         const row = control.closest(".business-capability-performer");
         const linked = !!row && [...row.children].some(part => part !== control && !part.contains(control) && part.matches(".business-link-symbol, .business-capability-row-spacer") && shown(part) && part.getBoundingClientRect().right <= r.left + 1);
         if (!near(left, linked ? [...STARTS, 44] : STARTS)) {
@@ -2786,7 +2786,7 @@ export function measureTileOwner() {
 }
 
 /** A STRATEGY THEME'S NESTED CARDS (owner, 2026-12-08: "Between the nested rails and the cards, required an edge (like the Theme cards)", "Check the gaps
- *  (description, card's header)", "What is this bright colour band above the Theme's header?", "What about initiatives, and Metric?"; AI 9 s8, "A card's
+ *  (description, card's header)", "What is this bright colour band above the Theme's header?", "What about initiatives, and Metric?"; Design 2 s8, "A card's
  *  parts"): in the top layer, every Goal, Objective, Metric and Initiatives box has a title band behind its head, the band starts at its card's top edge (no
  *  strip of ground over it, nothing clipping it), a field under the band that is no band stands 12px under it, and every nested card's edge is the layer's. */
 export function measureStrategyNest() {
@@ -2840,7 +2840,7 @@ export function measureStrategyNest() {
     return out;
 }
 
-/** A DIALOG'S TILE TITLES ONE SIZE (AI 9 s4, "Sizes by screen": a dialog tile's title 16px at 1024 to 18px at 1536 and wider; owner, 2026-12-08, "Did you check
+/** A DIALOG'S TILE TITLES ONE SIZE (Design 2 s4, "Sizes by screen": a dialog tile's title 16px at 1024 to 18px at 1536 and wider; owner, 2026-12-08, "Did you check
  *  their text size?", the Roadmap's word a first heading's size beside the Themes', cut to "ROA..."): every tile title of the topmost dialog is the one size. */
 export function measureDialogTileTitles() {
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length).pop();
@@ -2852,7 +2852,7 @@ export function measureDialogTileTitles() {
     return sizes.length > 1 ? [{ rule: "a dialog's tile titles are one size", detail: titles.map(node => node.textContent.trim().slice(0, 16) + " " + Math.round(parseFloat(getComputedStyle(node).fontSize) * 10) / 10 + "px").join(", ") }] : [];
 }
 
-/** A DIALOG'S CARD TILES THREE A ROW ON A LAPTOP (AI 9 s4, "Dialog tile": three to a row; owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions: "why only 2, why the
+/** A DIALOG'S CARD TILES THREE A ROW ON A LAPTOP (Design 2 s4, "Dialog tile": three to a row; owner, 2026-12-10 13:02 UTC+2, Bespoke Commissions: "why only 2, why the
  *  Bespoke commision has larger tiles?"): the open dialog's card grid of three tiles or more holds three in its first row, at the page's tile size. A laptop only. */
 export function measureDialogTilesThreeLaptop() {
     if (matchMedia("(pointer: coarse)").matches || innerWidth <= 600) {
@@ -2874,7 +2874,7 @@ export function measureDialogTilesThreeLaptop() {
     return out;
 }
 
-/** A DIALOG'S TILES TWO A ROW ON A TABLET HELD SIDEWAYS (AI 9 s4, "Dialog tile"; owner, 2026-12-09 18:18 UTC+2: "in dialogue cards, there should be 2 columns (not 3)"):
+/** A DIALOG'S TILES TWO A ROW ON A TABLET HELD SIDEWAYS (Design 2 s4, "Dialog tile"; owner, 2026-12-09 18:18 UTC+2: "in dialogue cards, there should be 2 columns (not 3)"):
  *  the open dialog's first row of tiles holds two, each half its box less the gap (the Inventory's page-wide grid and the Strategic Period's Themes keep theirs). Only on a
  *  sideways touch screen; elsewhere nothing to say. */
 export function measureDialogTilesTwoSideways() {
@@ -2897,7 +2897,7 @@ export function measureDialogTilesTwoSideways() {
     return out;
 }
 
-/** A TILE THAT IS ITS TITLE ALONE HAS ITS WORDS ON ITS MIDDLE LINE (owner, 2026-12-08, "Why Roadmap is not centered"; AI 9, "The mid-line rule"): on the
+/** A TILE THAT IS ITS TITLE ALONE HAS ITS WORDS ON ITS MIDDLE LINE (owner, 2026-12-08, "Why Roadmap is not centered"; Design 2, "The mid-line rule"): on the
  *  page and in its layers, the words of a title-alone tile (the Roadmap, Inventory, Completed: data-title-alone) -- the title's box less its padding -- have
  *  their centre on the tile's centre, within 1.5px. */
 export function measureTitleAlone() {
@@ -2918,7 +2918,7 @@ export function measureTitleAlone() {
 }
 
 /**
- * THE TEXT SIZES BY SCREEN GROUP (AI 9 s4, "Text sizes by screen group"; owner 2026-12-08, "use this table as design system"): each purpose's text is its
+ * THE TEXT SIZES BY SCREEN GROUP (Design 2 s4, "Text sizes by screen group"; owner 2026-12-08, "use this table as design system"): each purpose's text is its
  * group's step -- page title, chapter title, dialog title, item (tile title, card title, section band), body (labels, typed text, tile lists), small (captions,
  * add-button words). The group is read from the screen as the stylesheet reads it.
  */
@@ -2959,7 +2959,7 @@ export function measureTextSizes() {
             if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && (!phone || getComputedStyle(node).textTransform !== "uppercase")) continue;
             if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
             const size = parseFloat(getComputedStyle(node).fontSize);
-            // (A chapter heading too long for its frame steps down 2px at a time to 18px, on one line (fitHeading; AI 9 s4, "Text sizes by screen group", Rules).)
+            // (A chapter heading too long for its frame steps down 2px at a time to 18px, on one line (fitHeading; Design 2 s4, "Text sizes by screen group", Rules).)
             if (purpose === "chapter" && node.style.fontSize !== "" && size < steps[purpose] && size >= 18) continue;
             if (Math.abs(size - steps[purpose]) > 0.5) {
                 out.push({ rule: "every text is its purpose's size in its screen group", detail: group + ", " + purpose + " " + steps[purpose] + "px: " + (node.innerText ?? "").trim().slice(0, 24) + " is " + size + "px" });
@@ -2970,7 +2970,7 @@ export function measureTextSizes() {
     return out;
 }
 
-/** THE DIALOG'S HEADER, ITS BACK AND ITS TAB'S ARROWS (owner, 2026-12-09; AI 9 s8, "The dialog header", "Carousel arrows"): every part of the header the title's
+/** THE DIALOG'S HEADER, ITS BACK AND ITS TAB'S ARROWS (owner, 2026-12-09; Design 2 s8, "The dialog header", "Carousel arrows"): every part of the header the title's
  *  size, the part shown now bold and the parts before it regular links; where a dialog's tab stands beside it, its Back is the arrow before the title (none in the
  *  tab) and its arrows are in the tab, none beside the layer. */
 export function measureDialogHeadAndRail() {
@@ -3011,7 +3011,7 @@ export function measureDialogHeadAndRail() {
         const back = "a dialog's Back is the arrow before its title, and its tab holds its arrows";
         // (The tab's own dialog: the one in its overlay -- a dialog opened over it, the Roadmap, keeps its Back at its foot.)
         const own = tab.closest(".section-tile-overlay")?.querySelector(":scope > .section-tile-dialog") ?? dialog;
-        // (Only the first level has a Back: a view opened in a dialog, or a dialog opened in another, goes back by its path; AI 9, "The Back only at the first level".)
+        // (Only the first level has a Back: a view opened in a dialog, or a dialog opened in another, goes back by its path; Design 2, "The Back only at the first level".)
         const head = own === dialog && !dialog.hasAttribute("data-path-deep") ? dialog.querySelector('[data-part~="dialog-title"]') : null;
         if (head && shown(head)) {
             const arrow = head.querySelector(":scope > .dialog-title-back");
@@ -3084,7 +3084,7 @@ export function measureStrategyHeads() {
 }
 
 /** EVERYTHING IN A STRATEGY CARD ENDS BEFORE ITS x COLUMN (owner, 2026-12-10 08:21 UTC+2: "Each cards content should not reach the x button! I asked you to cut
- *  the excessive parts, not to extent the rest!"; AI 9 s8, "Cells end before the x column"): in a Theme, a Goal, an Objective and a Metric, the name cell, every
+ *  the excessive parts, not to extent the rest!"; Design 2 s8, "Cells end before the x column"): in a Theme, a Goal, an Objective and a Metric, the name cell, every
  *  field under the head and a nested card end on one line, 12px before the x (the "+"'s right edge). */
 export function measureStrategyRightEdge() {
     const out = [];
@@ -3116,7 +3116,7 @@ export function measureStrategyRightEdge() {
 }
 
 /**
- * A COMPETITOR'S FROM AND TO (owner, 2026-12-09, item 6: "From, and To. Their cells need alignment, and they seem too large"; AI 9 s11, "A card's cells start at
+ * A COMPETITOR'S FROM AND TO (owner, 2026-12-09, item 6: "From, and To. Their cells need alignment, and they seem too large"; Design 2 s11, "A card's cells start at
  * one left edge"): the From cell starts where the card's Type list does (the card's one label column, OneLabelColumn), and where From and To stand on one row
  * their cells are one width.
  */
@@ -3147,7 +3147,7 @@ export function measureRangeCellsAligned() {
     return found;
 }
 
-/** A CONTROL'S PRESS AREA IS ITS OWN (AI 9 s4, "A touch screen": a small control presses over 44px on a touch screen, 24px with a mouse; owner, 2026-12-09, round 3:
+/** A CONTROL'S PRESS AREA IS ITS OWN (Design 2 s4, "A touch screen": a small control presses over 44px on a touch screen, 24px with a mouse; owner, 2026-12-09, round 3:
  *  "Journey stages option does not work"): the invisible box round a small control (its ::after) is at most the press area or the control's own box, never
  *  measured on a larger ancestor -- a static dialog Back's box covered its whole dialog, so a press on its radio choices went Back. */
 export function measurePressAreaOwn() {
@@ -3167,7 +3167,7 @@ export function measurePressAreaOwn() {
     return found;
 }
 
-/** A CARD'S NUMBER AND ITS NAME ON ONE LINE (AI 9 s5, "The mid-line rule"; owner, 2026-12-09, round 3: "all the name input have alignment problems between the
+/** A CARD'S NUMBER AND ITS NAME ON ONE LINE (Design 2 s5, "The mid-line rule"; owner, 2026-12-09, round 3: "all the name input have alignment problems between the
  *  order number and the name/text"): the number's words and the name's first line share one middle, within 1px, on every card that numbers its name. */
 export function measureNumberOnNameLine() {
     const found = [];
@@ -3204,7 +3204,7 @@ export function measurePageTitleOnChapterEdge() {
     return Math.abs(off) > 1.5 ? [{ rule: "a page's title starts on its first chapter card's edge", detail: (words.textContent ?? "").trim() + ": " + off.toFixed(1) + "px off" }] : [];
 }
 
-/** A RESOURCES TILE IS ITS SYMBOLS (owner, 2026-12-09, round 3: the tile listed ten lines past its foot while a new card had no category; AI 9 s9, "Four
+/** A RESOURCES TILE IS ITS SYMBOLS (owner, 2026-12-09, round 3: the tile listed ten lines past its foot while a new card had no category; Design 2 s9, "Four
  *  listed items"): every Resources tile on the page shows its symbol grid, never a list of its categories. */
 export function measureResourcesTileSymbols() {
     const out = [];
@@ -3222,7 +3222,7 @@ export function measureResourcesTileSymbols() {
     return out;
 }
 
-/** A PERCENT CLEAR OF ITS SIGN (owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal point)"; Library 2,
+/** A PERCENT CLEAR OF ITS SIGN (owner, 2026-12-09, round 3: "the % input cell, should have enough space just for 4 digits ( and a decimal point)"; Design 7,
  *  VAR019, XS): a payment's percent cell holds 99.99 whole, ending before the "%" inside the cell. */
 export function measurePercentClearOfSign() {
     const out = [];
@@ -3246,7 +3246,7 @@ export function measurePercentClearOfSign() {
     return out.slice(0, 3);
 }
 
-/** A FLOATED CARD'S FIRST FIELD 12px UNDER ITS TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; AI 9 s3, "Head to body:
+/** A FLOATED CARD'S FIRST FIELD 12px UNDER ITS TITLE BAND (owner, 2026-12-09, round 3: "The gaps between the band and the date"; Design 2 s3, "Head to body:
  *  12px"): in the topmost floated card whose fields stand on the ground under its head (no band of their own), the first label or cell starts 12px under the
  *  head. */
 export function measureFirstFieldUnderBand() {
@@ -3274,7 +3274,7 @@ export function measureFirstFieldUnderBand() {
     return out;
 }
 
-/** A RESPONSIBLE ROW IS ONE ROW (owner, 2026-12-09, round 3: "At the responsibility field, its layout should be horizontal. Its cell next to its label"; AI 9
+/** A RESPONSIBLE ROW IS ONE ROW (owner, 2026-12-09, round 3: "At the responsibility field, its layout should be horizontal. Its cell next to its label"; Design 2
  *  s8, "The Responsible tick row is ONE ROW at every width"): in the topmost floated card, a row with a tick has its picker beside the tick's words, on one line. */
 export function measureResponsibleOneRow() {
     const out = [];
@@ -3300,7 +3300,7 @@ export function measureResponsibleOneRow() {
 }
 
 /** A NAME / NUMBER LIST KEEPS EVERY CELL ON ONE LINE (owner, 2026-12-13 07:31 UTC+2, a phone's "UK Trade Mark (LUMEN & LOOM)" on three lines: "Single row cells,
- *  the user could change /simplify the names"; AI 9 s7, "Name / Number list"): no row of the list holds a growing text box. */
+ *  the user could change /simplify the names"; Design 2 s7, "Name / Number list"): no row of the list holds a growing text box. */
 export function measureNameNumberOneLine() {
     const out = [];
     for (const row of document.querySelectorAll(".legal-entity-number-row:not(.legal-entity-number-head)")) {
@@ -3314,7 +3314,7 @@ export function measureNameNumberOneLine() {
     return out;
 }
 
-/** A THEME'S DATES AND RESPONSIBLE AS ON THE DESKTOP (owner, 2026-12-13 07:44 UTC+2: "change the layout dates and responsibility to match the laptop"; AI 9 s13,
+/** A THEME'S DATES AND RESPONSIBLE AS ON THE DESKTOP (owner, 2026-12-13 07:44 UTC+2: "change the layout dates and responsibility to match the laptop"; Design 2 s13,
  *  "A Theme's dates and Responsible"): where an objective's top holds the dates' column, 12px and a Responsible of 8em (334px), the Responsible stands beside the
  *  Start and the End, its list level with the End. */
 export function measureThemeDatesBeside() {
@@ -3341,7 +3341,7 @@ export function measureThemeDatesBeside() {
 }
 
 /** ONE RAIL GEOMETRY (owner, 2026-12-09, round 3: "All the rail tags should be the same component. following the same gaps, sizes, and rules, under the same
- *  design system", "Align the bullet with the arrows in the centre"; AI 9 s10, "One rail for every layer"): every rail tag -- a layer's page tab, named or
+ *  design system", "Align the bullet with the arrows in the centre"; Design 2 s10, "One rail for every layer"): every rail tag -- a layer's page tab, named or
  *  dots-only, and a Strategy card's tag -- has its arrows and its dots on one centre line, its dots one 34px pitch apart, 18px (the list's gap) between an arrow
  *  and the line next to it, and a dots-only tag is the dots-only width. */
 export function measureRailOneGeometry() {
@@ -3396,7 +3396,7 @@ export function measureRailOneGeometry() {
     return out;
 }
 
-/** ONE GROUND FOR THE RAILS OF ONE LAYER (owner, 2026-12-10: "Rails in the same card have different colours"; AI 9 s8, "Rail": "a tab in the layer's
+/** ONE GROUND FOR THE RAILS OF ONE LAYER (owner, 2026-12-10: "Rails in the same card have different colours"; Design 2 s8, "Rail": "a tab in the layer's
  *  ground"): every rail tag in one layer -- the Goal's, the Objective's and the Metric's in a Theme -- is drawn on one ground, the layer's. */
 export function measureRailOneGround() {
     const out = [];
@@ -3413,7 +3413,7 @@ export function measureRailOneGround() {
 
 /** A COLOURED CARD'S WORDS AND MARKS IN ITS OWN HUE (owner, 2026-12-10: "The rail system, back arrow, Card's title, and i , should have card's colour tints";
  *  the founder's card, a PSC register, a Trade mark: "Is it cards colour tint?", "Same here", "and here"; "generally check the floated cards text colours";
- *  Interface 13 s5 and s6): in a layer drawn in a hue of its own (--strategy-theme-hue), its titles, the "i" beside them, the Back arrow, the rail's arrows and
+ *  Design 5 s5 and s6): in a layer drawn in a hue of its own (--strategy-theme-hue), its titles, the "i" beside them, the Back arrow, the rail's arrows and
  *  every field label are drawn in that hue (within 12 degrees, never grey), each where it stands. */
 export function measureCardHue() {
     const hueFaults = (rule, parts) => {
@@ -3428,7 +3428,7 @@ export function measureCardHue() {
             const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
             return { h: (h * 60 + 360) % 360, s: sat };
         };
-        // (The meaning colours keep their own: a missing field's or a remove x's red, a met total's green, a Channel's mark on the lines it made (Interface 13 s6 and s8); a completed card its state's ink.)
+        // (The meaning colours keep their own: a missing field's or a remove x's red, a met total's green, a Channel's mark on the lines it made (Design 5 s6 and s8); a completed card its state's ink.)
         const tokenInk = name => { const probe = document.createElement("span"); probe.style.color = "var(" + name + ")"; document.body.appendChild(probe); const ink = getComputedStyle(probe).color; probe.remove(); return ink; };
         const meaning = new Set(["--text-danger", "--line-danger", "--line-danger-strong", "--text-met-ink", "--text-totals-ok", "--line-met", "--text-completed-ink", "--text-faint", "--channel-marker"].map(tokenInk));
         for (const [node, what, prop] of parts) {
@@ -3464,7 +3464,7 @@ export function measureCardHue() {
     }
     const back = [...document.querySelectorAll(".back-button")].filter(node => shown(node) && layer.parentElement?.contains(node))[0];
     if (back) parts.push([back, "the Back arrow", "color"]);
-    // (A completed view's rail keeps the completed state's grey, as its cards do (Interface 13 s3).)
+    // (A completed view's rail keeps the completed state's grey, as its cards do (Design 5 s3).)
     const completedView = !!layer.querySelector(":scope [class*=\"completed\"]") && /completed/i.test(layer.getAttribute("aria-label") ?? layer.querySelector("[data-part~=\"layer-title\"], .dialog-heading-title")?.textContent ?? "");
     for (const rail of [...document.querySelectorAll(".carousel-rail.carousel-rail-tab")].filter(shown)) {
         const arrow = rail.querySelector(".carousel-rail-arrow");
@@ -3474,7 +3474,7 @@ export function measureCardHue() {
         parts.push([label, "label " + name(label), "color"]);
     }
     // (Every other word the layer draws, outside the field boxes (the user's words, neutral: owner 2026-12-10, "Neutral").)
-    // (Also kept: a completed card's own ink (its state, Interface 13 s3), a user's brand colour's words drawn on that colour (content, never a token).)
+    // (Also kept: a completed card's own ink (its state, Design 5 s3), a user's brand colour's words drawn on that colour (content, never a token).)
     const FIELD = "input, textarea, select, .option-picker-trigger, [contenteditable], .numbered-list-input, .numbered-list, .numbered-list-static, .date-cell, .month-picker-trigger, .tooltip, [role=\"tooltip\"], [style*=\"background\"]";
     const completedInk = (() => { const probe = document.createElement("span"); probe.style.color = "var(--text-completed-ink)"; layer.appendChild(probe); const ink = getComputedStyle(probe).color; probe.remove(); return ink; })();
     const seen = new Set(parts.map(([node]) => node));
@@ -3487,7 +3487,7 @@ export function measureCardHue() {
 }
 
 /** A NUMBER STANDS 12PX BEFORE WHAT IT NUMBERS (owner, 2026-12-10: "what is the space between the number and the name (general in the app, the number order and
- *  the cards name)"; AI 9 s2, `--list-number-gap`): a card's order number and its name -- typed in the name cell or written as the card's title -- a numbered
+ *  the cards name)"; Design 2 s2, `--list-number-gap`): a card's order number and its name -- typed in the name cell or written as the card's title -- a numbered
  *  list's number and its text, 12px apart (1.5px either way for the figures' own widths); a milestone's or an instalment's number and its name cell, 12px. */
 export function measureNumberGap() {
     const out = [];
@@ -3526,7 +3526,7 @@ export function measureNumberGap() {
 }
 
 /** A MASTER TILE'S TITLE BAND HOLDS TWO LINES, ITS WORDS CENTRED (owner, 2026-12-09, round 3: "fix all the coloured bands size. It should be enough to cover 2 rows.
- *  The gap above the text should be the same as below it. The tile's title should be centered."; AI 9 s8, "Tile anatomy"): on every Master Tile with a band, the
+ *  The gap above the text should be the same as below it. The tile's title should be centered."; Design 2 s8, "Tile anatomy"): on every Master Tile with a band, the
  *  band holds 12px, two lines and 12px at least, the gap over the words equals the gap under them, and the words stand on the tile's centre line. */
 export function measureTileTitleBand() {
     const out = [];
@@ -3537,7 +3537,7 @@ export function measureTileTitleBand() {
         if (!title || !lines || !lines.getClientRects().length) {
             continue;
         }
-        // (Words cut -- a tile too small for them, its title sliding under the pointer or clamped at three lines (AI 9 s9) -- have no whole block to centre.)
+        // (Words cut -- a tile too small for them, its title sliding under the pointer or clamped at three lines (Design 2 s9) -- have no whole block to centre.)
         if (lines.scrollWidth > lines.clientWidth + 1 || lines.scrollHeight > lines.clientHeight + 1) {
             continue;
         }
@@ -3565,7 +3565,7 @@ export function measureTileTitleBand() {
     return out;
 }
 
-/** A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3; AI 9 s8, "A card's parts, their use and their tint"): Finding & Choosing and Buying & Paying
+/** A BOX'S SUB-TITLE IS A BOX TITLE (owner, 2026-12-09, round 3; Design 2 s8, "A card's parts, their use and their tint"): Finding & Choosing and Buying & Paying
  *  stand in a band with the box title's 4px bar, in capitals at 600 with 0.05em, and the band under each starts clear. */
 export function measureBoxSubtitle() {
     const out = [];
@@ -3610,7 +3610,7 @@ export function measureBoxSubtitle() {
     return out;
 }
 
-/** A FOLD ARROW ON ITS WORDS' LINE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; AI 9 s5, "The mid-line
+/** A FOLD ARROW ON ITS WORDS' LINE (owner, 2026-12-09, round 3, Organisation's Activities: "The arrow and the text are not aligned"; Design 2 s5, "The mid-line
  *  rule"): an Activity's arrow has its middle on the middle of "Primary"'s line, and the code after it shares that line. */
 export function measureFoldArrowOnLine() {
     const out = [];
@@ -3657,7 +3657,7 @@ export function measureAutomaticOnCellText() {
     return out;
 }
 
-/** A PAYMENT PLAN'S TOTAL UNDER ITS % COLUMN (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"; AI 9 s11, "Payment plan
+/** A PAYMENT PLAN'S TOTAL UNDER ITS % COLUMN (owner, 2026-12-09 18:35 UTC+2: "at the total the number 100 should be under the % column"; Design 2 s11, "Payment plan
  *  rows"): the total's figure ends where the percents' figures end, and its sign stands where theirs do. */
 export function measurePlanTotalUnderPercent() {
     const out = [];
@@ -3688,7 +3688,7 @@ export function measurePlanTotalUnderPercent() {
 }
 
 /** A MASTER TILE'S TITLE WHOLE ON A PHONE HELD SIDEWAYS (owner, 2026-12-09: a 915 x 412 phone drew the chapters in the laptop's two columns, the tiles 67px across,
- *  "AESTHE", "COMMU"; AI 9 s23, "The phone"): every Master Tile's words show whole -- none cut across or under its clamp. */
+ *  "AESTHE", "COMMU"; Design 2 s23, "The phone"): every Master Tile's words show whole -- none cut across or under its clamp. */
 export function measureSidewaysTilesWhole() {
     const out = [];
     const rule = "a Master Tile's title shows whole on a phone held sideways";
@@ -3704,7 +3704,7 @@ export function measureSidewaysTilesWhole() {
     return out;
 }
 
-/** A COLUMN'S DIVIDER KEEPS ONE WEIGHT TO THE CARD'S END (owner, 2026-12-09, round 3, the Value Proposition's needs: "the divider gets thin halfway"; AI 9 s4): a
+/** A COLUMN'S DIVIDER KEEPS ONE WEIGHT TO THE CARD'S END (owner, 2026-12-09, round 3, the Value Proposition's needs: "the divider gets thin halfway"; Design 2 s4): a
  *  divider carried on under level columns is the column's own border run on (its ::after), its width and colour, reaching the card's end. */
 export function measureColumnDividerOneWeight() {
     const out = [];
@@ -3832,7 +3832,7 @@ export function measureColumnDividerOneWeight() {
 }
 
 /** EVERY LINE ONE OF ITS WEIGHTS, NONE DOUBLED BY ACCIDENT (owner, 2026-12-11: "Check the thickness of the dividing lines across the app. Also, check for
- *  overlapping lines that aren't detected"; AI 9 s8, "Divider lines"): in the topmost layer every line -- a border of a part, or a part drawn as a line -- is
+ *  overlapping lines that aren't detected"; Design 2 s8, "Divider lines"): in the topmost layer every line -- a border of a part, or a part drawn as a line -- is
  *  1px, the grouped table's heavier rule 2px, or a double rule (two 1px lines); and no two lines of different parts run side by side within 3px of each other
  *  (one shows as a thicker or doubled line), unless they are the two lines of one double rule. Controls (cells, pickers, ticks, buttons, the x) and tiles keep
  *  their own edges and are not lines. */
@@ -3858,9 +3858,9 @@ export function measureLineWeights() {
             const kind = style["border" + side + "Style"];
             if (!width || kind === "none" || kind === "hidden" || !seen(style["border" + side + "Color"])) continue;
             const across = side === "Top" || side === "Bottom";
-            // (The weights: 1px; a grouped table's heavier rule 2px and its 3px double (AI 9 s11, "The lines of a grouped table"); a card or dialog frame's 1px.)
+            // (The weights: 1px; a grouped table's heavier rule 2px and its 3px double (Design 2 s11, "The lines of a grouped table"); a card or dialog frame's 1px.)
             // (And the double rule before a Section band, two 1px lines in 4px (its own top edge, section-band.css), and a part's 4px colour bar down its left
-            // edge (a box title's, a table row's, a figure's answer: AI 9 s8, "Title band"; s11, "Table mode").)
+            // edge (a box title's, a table row's, a figure's answer: Design 2 s8, "Title band"; s11, "Table mode").)
             const allowed = width <= 1.01 || (grouped && (width <= 2.01 || (kind === "double" && width <= 3.01))) || (kind === "double" && width <= 4.01) || (side === "Left" && kind === "solid" && Math.abs(width - 4) < 0.01);
             if (!allowed) {
                 out.push({ rule: "every line is one of its weights", detail: name + " " + side.toLowerCase() + " " + width + "px " + kind });
@@ -3902,7 +3902,7 @@ export function measureLineWeights() {
     return out;
 }
 
-/** THE LOGO'S HOLDER HUGS ITS PICTURE AND AN IMAGE HOLDER'S BAND KEEPS 12PX (owner, 2026-12-09, round 3: "Check the gaps, and the logo input size"; AI 9 s13,
+/** THE LOGO'S HOLDER HUGS ITS PICTURE AND AN IMAGE HOLDER'S BAND KEEPS 12PX (owner, 2026-12-09, round 3: "Check the gaps, and the logo input size"; Design 2 s13,
  *  "Image, Icon and Logo have one layout"): in the topmost layer, a Logo holder holding a picture is no taller than the picture and its frame, and the file's
  *  name under an Icon or Logo stands 12px over the line under it (the band's end, or the Icon's Notes band). */
 export function measureBrandHolderGaps() {
@@ -3931,7 +3931,7 @@ export function measureBrandHolderGaps() {
     return out;
 }
 
-/** TEXT HOLDS ITS CONTRAST (owner, 2026-12-09, round 3: "Generally, The text colour need a review across all the app"; AI 9 s2, the colour tokens and the
+/** TEXT HOLDS ITS CONTRAST (owner, 2026-12-09, round 3: "Generally, The text colour need a review across all the app"; Design 2 s2, the colour tokens and the
  *  contrast report, WCAG 2.2 1.4.3): every line of words shown in the topmost layer (or the page, with no layer) stands at 4.5:1 or more on the ground it is
  *  drawn on (3:1 for large words: 24px, or 18.66px bold), the ground composed from the element up through every see-through background over the page's. A
  *  disabled control's words and a placeholder are exempt (WCAG 1.4.3's "inactive" exception). */
@@ -3999,7 +3999,7 @@ export function measureTextContrast() {
     return out;
 }
 
-/** EVERY DIALOG TILE'S TITLE BAND IS TWO ROWS HIGH (owner, 2026-12-09, round 3, "Every dialog band two rows"; AI 9 s8, "Tile anatomy"): in the top dialog (not one
+/** EVERY DIALOG TILE'S TITLE BAND IS TWO ROWS HIGH (owner, 2026-12-09, round 3, "Every dialog band two rows"; Design 2 s8, "Tile anatomy"): in the top dialog (not one
  *  whose titles stand over their symbols), every tile's title band is one height, room for two rows of its title; a title of several words that does not fit one
  *  row takes the second row before it is cut. */
 export function measureDialogTileBand() {
@@ -4043,7 +4043,7 @@ export function measureDialogTileBand() {
     return out;
 }
 
-/** ONE SINGLE-LINE CONTROL HEIGHT (AI 9 s4, "One single-line control height: 44px", drawn 44px; owner, 2026-12-09, the Organisation card: "both sides have similar
+/** ONE SINGLE-LINE CONTROL HEIGHT (Design 2 s4, "One single-line control height: 44px", drawn 44px; owner, 2026-12-09, the Organisation card: "both sides have similar
  *  fields (a label in a row, and a cell), why their bands are different?"): in the top layer every single-line control -- a text input, a picker, a date cell --
  *  is one height, so two columns of such fields keep their bands level. */
 export function measureSingleLineHeight() {
@@ -4059,7 +4059,7 @@ export function measureSingleLineHeight() {
 }
 
 /** ONE SENTENCE, ONE INK (owner, 2026-12-09, dark mode, the Aesthetics' "Warm & honest": "I can see different contrast and colours even in the same sentence!";
- *  AI 9 s2, "Text holds its contrast where it is drawn"): every word of a label or an option's text is drawn in one ink -- the last word held to its "i" too.
+ *  Design 2 s2, "Text holds its contrast where it is drawn"): every word of a label or an option's text is drawn in one ink -- the last word held to its "i" too.
  *  A link, the "i", and the muted line under an option (its sources, its reason) are parts of their own. */
 export function measureOneInkPerLabel() {
     const out = [];
@@ -4085,7 +4085,7 @@ export function measureOneInkPerLabel() {
 }
 
 /**
- * A TEXT UNDER ITS CHOICES STANDS UNDER A LINE (AI 9 s8, "Divider lines"; owner, 2026-12-10, the Values & Principles dialog: the line under the Values' ticks was
+ * A TEXT UNDER ITS CHOICES STANDS UNDER A LINE (Design 2 s8, "Divider lines"; owner, 2026-12-10, the Values & Principles dialog: the line under the Values' ticks was
  * missing): where a column's choices (a band of ticks) are followed by its text holder (a numbered list or a text box, not a band), a single divider line ends the
  * choices, flush under their band, and the text stands 12px under it (12, 1, 12: the band's own 12px, the line, the field gap).
  */
@@ -4116,7 +4116,7 @@ export function measureTextUnderChoicesLine() {
 }
 
 /**
- * A LIST SHOWS ITS CHOICE WHOLE WHERE IT HAS ROOM (owner, 2026-12-10, Maya Chen's Frequency cut to "Mont..." on a monitor; Interface 1, the shared dropdown: a
+ * A LIST SHOWS ITS CHOICE WHOLE WHERE IT HAS ROOM (owner, 2026-12-10, Maya Chen's Frequency cut to "Mont..." on a monitor; Design 4, the shared dropdown: a
  * list is as wide as its longest option): a closed list's chosen words are not cut while the card has room beside the list for them.
  */
 export function measurePickerWhole() {
@@ -4134,7 +4134,7 @@ export function measurePickerWhole() {
         if (!picker || !card || !picker.matches('[data-size="hug"], [data-size="full"]')) {
             continue;
         }
-        // (A card with an x keeps its x column clear: its content ends 12px before the x (AI 9 s8, the x column).)
+        // (A card with an x keeps its x column clear: its content ends 12px before the x (Design 2 s8, the x column).)
         const x = [...card.querySelectorAll(".card-remove, .strategy-box-remove")].find(node => node.getClientRects().length && node.closest(".floating-card-body, .section-tile-dialog") === card);
         const room = (x ? x.getBoundingClientRect().left - 12 : card.getBoundingClientRect().right - 12) - picker.getBoundingClientRect().right;
         if (room >= cut) {
@@ -4145,14 +4145,14 @@ export function measurePickerWhole() {
 }
 
 /**
- * EVERY DIALOG'S BACK IS THE ARROW BEFORE ITS TITLE (owner, 2026-12-10, the Roadmap's BACK at its foot: "Also, keep the app consistent!"; AI 9 s8, "The dialog
+ * EVERY DIALOG'S BACK IS THE ARROW BEFORE ITS TITLE (owner, 2026-12-10, the Roadmap's BACK at its foot: "Also, keep the app consistent!"; Design 2 s8, "The dialog
  * header"): the topmost dialog, with a rail or without one, has its Back before its title and no Back word at its foot.
  */
 export function measureDialogBackBeforeTitle() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(shown).pop();
     const head = dialog?.querySelector('[data-part~="dialog-title"]');
-    // (Only the first level has a Back: deeper, the path goes back; AI 9, "The Back only at the first level"; walk row "dialog-path-back-first".)
+    // (Only the first level has a Back: deeper, the path goes back; Design 2, "The Back only at the first level"; walk row "dialog-path-back-first".)
     if (!dialog || !shown(head) || dialog.hasAttribute("data-path-deep") || [...document.querySelectorAll(".floating-card-host")].some(shown)) {
         return [];
     }
@@ -4163,7 +4163,7 @@ export function measureDialogBackBeforeTitle() {
     if (!shown(arrow)) {
         out.push({ rule, where: name, detail: "no Back before the title" });
     } else {
-        // (12px from the arrow to the title's first letter (AI 9, "The dialog header"; owner, 2026-12-10: "What is the space between the back arrow next to the
+        // (12px from the arrow to the title's first letter (Design 2, "The dialog header"; owner, 2026-12-10: "What is the space between the back arrow next to the
         // card's titles and the titles?"): it stood at 20px, the arrow's 12px margin beside the head's 8px gap.)
         const words = head.querySelector(".dialog-heading-title, .field-group-title, .strategy-numbered-name, .strategy-name-static");
         if (words && shown(words)) {
@@ -4270,7 +4270,7 @@ export function measureDeliveryCellsOneWidth() {
     return out;
 }
 /**
- * THE PAGE'S RAIL GOES WITH THE PAGE UNDER A LAYER (AI 9 s10, "One rail for every layer"; bullet-rail.css, "THE PAGE IS A LAYER TOO"; owner, 2026-12-10, the
+ * THE PAGE'S RAIL GOES WITH THE PAGE UNDER A LAYER (Design 2 s10, "One rail for every layer"; bullet-rail.css, "THE PAGE IS A LAYER TOO"; owner, 2026-12-10, the
  * page rail's two arrows left beside the Channels & Journey dialog): while a dialog or a floating card is open, no part of the page's rail shows -- neither its
  * tag nor its dots nor its arrows.
  */
@@ -4287,7 +4287,7 @@ export function measurePageRailUnderLayer() {
 
 /**
  * A DIALOG'S PATH ON ONE ROW (owner, 2026-12-11: "All the dialogue titles, should be in the same row. The last (current) one has to be fully visible by default
- * ... The last (current) one should covered as the last option"; AI 9 s8, "The dialog header"): the names of a dialog's path stand on one row, inside the title
+ * ... The last (current) one should covered as the last option"; Design 2 s8, "The dialog header"): the names of a dialog's path stand on one row, inside the title
  * band; the part shown now is whole, or cut only once every part before it is down to its first letter and "...".
  */
 export function measureDialogPathOneRow() {
@@ -4326,7 +4326,7 @@ export function measureDialogPathOneRow() {
 
 /**
  * EVERY DIALOG HEADER DRAWN BY THE SHARED PART (owner, 2026-12-11: "any update should be part of the design system. I can see that, there are dialogue cards,
- * that do not follow it"; AI 9 s8, "The dialog header"): a dialog's title band is DialogHeading's (`.business-engagement-section-head`), and its words are the
+ * that do not follow it"; Design 2 s8, "The dialog header"): a dialog's title band is DialogHeading's (`.business-engagement-section-head`), and its words are the
  * heading's; the reports' bar (ReportFrame) holds no title. lint:dialogs checks the same in the code.
  */
 export function measureDialogHeaderShared() {
@@ -4345,7 +4345,7 @@ export function measureDialogHeaderShared() {
 }
 
 /**
- * A DIALOG TILE'S TITLE SHOWS WHOLE (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; AI 9 s8, "Tile anatomy"): no word runs
+ * A DIALOG TILE'S TITLE SHOWS WHOLE (owner, 2026-12-10: "The title on the tiles (in dialogue card) is not fully presented"; Design 2 s8, "Tile anatomy"): no word runs
  * past its tile or is cut by an ellipsis -- a word too wide takes the small size, every title of the dialog with it, and breaks inside the square where it still
  * does not fit.
  */
@@ -4379,7 +4379,7 @@ export function measureDialogTileTitlesWhole() {
  * the Channels & Journey dialog's Channels or Journey Stages, as a stage's Table or Tiles, stands in the title band, clear of the title's words.
  */
 export function measureDialogTileFourItems() {
-    // (AI 9 s4, "Four listed items, beside the '+'"; owner, 2026-12-10: "In these tiles there is space for 4 listed items" -- Social Media's tile in Channels &
+    // (Design 2 s4, "Four listed items, beside the '+'"; owner, 2026-12-10: "In these tiles there is space for 4 listed items" -- Social Media's tile in Channels &
     // Journey showed 3 of its 5.) A dialog tile listing four items or more shows four where its room holds four lines (its list at the small step, as every
     // tile's since 2026-12-12).
     const rule = "a dialog tile with four items or more shows four where they fit";
@@ -4397,7 +4397,7 @@ export function measureDialogTileFourItems() {
         const box = tile.getBoundingClientRect();
         const title = tile.querySelector(":scope > .section-tile-title");
         const line = parseFloat(getComputedStyle(list).lineHeight) || 0;
-        // (To the tile's padding, or 4px above its circles at its foot -- a Registrations tile's marks (AI 9 s9, "Card tiles").)
+        // (To the tile's padding, or 4px above its circles at its foot -- a Registrations tile's marks (Design 2 s9, "Card tiles").)
         const circles = [...slot.querySelectorAll(".card-tile-symbols")].find(node => node.getClientRects().length);
         const foot = Math.min(box.bottom - (parseFloat(getComputedStyle(tile).paddingBottom) || 0), circles ? circles.getBoundingClientRect().top - 4 : Infinity);
         // (Its list may run 2px into the padding, its letters still over 12px clear: owner, 2026-12-11, "Try to fit 4 listed items in the tiles".)
@@ -4412,7 +4412,7 @@ export function measureDialogTileFourItems() {
     return out;
 }
 export function measureRelationshipHeadsOneRow() {
-    // (AI 9 s11, "The Customer Relationship table"; owner, 2026-12-10: "Adjust the columns so the journey stage i could fit in a single row". An upright phone
+    // (Design 2 s11, "The Customer Relationship table"; owner, 2026-12-10: "Adjust the columns so the journey stage i could fit in a single row". An upright phone
     // stacks a stage's parts and keeps its own heads.)
     if (matchMedia("(max-width: 600px) and (orientation: portrait)").matches) {
         return [];
@@ -4479,7 +4479,7 @@ export function measureViewChoiceOnBand() {
     return out;
 }
 /**
- * A LINK IN A LINE OF TEXT IS THE LINE'S SIZE (AI 9 s6, "A link in a line of text"; owner, 2026-12-10, Terms and Privacy beside the copyright line): a text link
+ * A LINK IN A LINE OF TEXT IS THE LINE'S SIZE (Design 2 s6, "A link in a line of text"; owner, 2026-12-10, Terms and Privacy beside the copyright line): a text link
  * standing among a paragraph's own words is drawn at the paragraph's size.
  */
 export function measureLinkInLineSize() {
@@ -4498,7 +4498,7 @@ export function measureLinkInLineSize() {
     }
     return out;
 }
-/** A CHOSEN OPTION SHOWS WHOLE (AI 9 s4, the closed set: a picker "as wide as its longest option", and on a phone "every picker its column"; owner,
+/** A CHOSEN OPTION SHOWS WHOLE (Design 2 s4, the closed set: a picker "as wide as its longest option", and on a phone "every picker its column"; owner,
  *  2026-12-10: on an upright phone "8-shaft floor looms" was cut): the words a picker or a one-option record shows (its chosen option, or the short form
  *  the picker gives where one is set) are never cut by the box or an ellipsis. */
 export function measureOptionWhole() {
@@ -4527,7 +4527,7 @@ export function measureOptionWhole() {
 }
 
 /**
- * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (AI 9 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
+ * A ROW'S "+" AND x STAND IN THE CARD'S x COLUMN (Design 2 s8, the x column; owner 2026-12-06, a Funding Source's milestones: "The x and + button should be aligned
  * with the x card's button"): in a card with its own x, the "+" or x at the end of a list's row (a milestone, a payment plan's stage) has its right edge on
  * the card's x's.
  */
@@ -4555,7 +4555,7 @@ export function measureRowXColumn() {
 
 /**
  * A PAYMENT PLAN'S COLUMNS (owner, 2026-12-09: "Align the cells, The no of instalments cell with the % below, and the instalment dropdown cell with the dates
- * below"; AI 9 s4, the closed set): the Instalments' number stands on the payments' percent cell (both edges), the type's dropdown starts where the payments'
+ * below"; Design 2 s4, the closed set): the Instalments' number stands on the payments' percent cell (both edges), the type's dropdown starts where the payments'
  * dates start (without the number, beside its label, it ends where they end); a percent is XS (80px) and a date the Date step (160px) wherever the row has the room.
  */
 export function measurePaymentPlanColumns() {
@@ -4605,7 +4605,7 @@ export function measurePaymentPlanColumns() {
 
 
 /**
- * AN OTHER'S LIST UNDER ITS TICK (owner, 2026-12-09: "Then the list should not be separated from the Other"; AI 9 s11, "An Other written in is a numbered
+ * AN OTHER'S LIST UNDER ITS TICK (owner, 2026-12-09: "Then the list should not be separated from the Other"; Design 2 s11, "An Other written in is a numbered
  * list"): a list of written-in Others (its cells named "..., other 1") stands in the same field as the ticks it belongs to, so nothing comes between Other and it.
  */
 export function measureOtherListJoined() {
@@ -4662,7 +4662,7 @@ export function measureFounderFigures() {
 
 
 /**
- * AN EXPENSE'S CELLS ON A PHONE (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; AI 9 s4: a date the Date step, on a phone every
+ * AN EXPENSE'S CELLS ON A PHONE (owner, 2026-12-09, a phone's expense card: "So many different cell sizes!!!"; Design 2 s4: a date the Date step, on a phone every
  * picker its column): where the Cost and the Frequency stand beside their labels, one under the other, they share both edges.
  */
 export function measureExpenseCells() {
@@ -4689,7 +4689,7 @@ export function measureExpenseCells() {
     return found;
 }
 
-/** A COST'S QTY, PRICE AND FREQUENCY SIDE BY SIDE (owner, 2026-12-13 07:34 UTC+2: "Also, Qty, Costs/Price, and Frequency next to each other"; AI 9 s11, "The cost
+/** A COST'S QTY, PRICE AND FREQUENCY SIDE BY SIDE (owner, 2026-12-13 07:34 UTC+2: "Also, Qty, Costs/Price, and Frequency next to each other"; Design 2 s11, "The cost
  *  row"): where the cost-fields container is 340px or wider, the three cells of a cost row stand on one line. */
 export function measureCostRowPhone() {
     const found = [];
@@ -4707,7 +4707,7 @@ export function measureCostRowPhone() {
     return found;
 }
 
-/** AN ACTIVITY'S RESOURCES WHERE ITS TEAM STANDS (owner, 2026-12-13 08:17 UTC+2: "These cells coule get the same size like the above"; AI 9 s4, round 14 row): each
+/** AN ACTIVITY'S RESOURCES WHERE ITS TEAM STANDS (owner, 2026-12-13 08:17 UTC+2: "These cells coule get the same size like the above"; Design 2 s4, round 14 row): each
  *  Resource's list starts and ends where the Team's lists do. */
 export function measureResourceRowsAsTeam() {
     const found = [];
@@ -4733,7 +4733,7 @@ export function measureResourceRowsAsTeam() {
 
 /**
  * A DROPDOWN'S ARROW 12PX FROM ITS EDGE (owner, 2026-12-09: "on the drop down cells, check their arrows, how far are they from their edge. Is it 12 px?"; the
- * app's one margin, AI 9 s3): every chevron a picker or a select draws ends 12px in from the box's outer edge, its border included (global.css,
+ * app's one margin, Design 2 s3): every chevron a picker or a select draws ends 12px in from the box's outer edge, its border included (global.css,
  * --select-chevron-inset).
  */
 export function measurePickerChevrons() {
@@ -4766,7 +4766,7 @@ export function measurePickerChevrons() {
 
 /**
  * EVERY CARD IN ITS FRAME (owner, 2026-12-07 09:45 UTC+2: "Should not all the cards, automatically (as part of the design/modular system) have specific
- * (12px, etc) margins?"; AI 9 s3, "The card frame"; library contract "Card frame", src/library/assets/cardFrame.ts): on the top layer, every card title
+ * (12px, etc) margins?"; Design 2 s3, "The card frame"; library contract "Card frame", src/library/assets/cardFrame.ts): on the top layer, every card title
  * (`data-part="card-title"`: CardHead, CardTitleRow) stands in a CardFrame (`data-card-frame`), and the frame holds it to one geometry:
  *   - its room: nothing the card shows (words, cells, buttons, symbols) stands in the frame's 12px (--card-padding) at its left or its right;
  *   - its x: the card's own x stands on its title's line, its right edge 12px in from the frame's right edge;
@@ -4871,10 +4871,10 @@ export function measureCardFrame(root) {
     return found;
 }
 
-/** EVERY DIALOG TILE TITLE IS THE ITEM STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; AI 9 s8,
+/** EVERY DIALOG TILE TITLE IS THE ITEM STEP (owner, 2026-12-11, the Resources dialog: "All the tiles' titles (in dialogue cards) should have this size"; Design 2 s8,
  *  "Tile anatomy"): in the topmost dialog drawn with words (not its symbols), every tile title stands at --font-item, never the small step. */
 export function measureDialogTileItemSize() {
-    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    // (A type table step as drawn here (Design 2 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
     const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
     if (!dialog || dialog.hasAttribute("data-title-symbols")) {
@@ -4894,9 +4894,9 @@ export function measureDialogTileItemSize() {
 }
 
 /** A VIEW'S CHOICE ON A TITLE BAND IS THE SMALL STEP AND THE TITLE KEEPS ONE ROW (owner, 2026-12-11: "Fix their sizes so the card titles to fit in a single row";
- *  "Whenever I request a text size, the new one should be from the list!"; AI 9 s8, "The dialog header"). */
+ *  "Whenever I request a text size, the new one should be from the list!"; Design 2 s8, "The dialog header"). */
 export function measureViewChoiceTitleOneRow() {
-    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    // (A type table step as drawn here (Design 2 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
     const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
     const dialog = [...document.querySelectorAll(".section-tile-dialog")].filter(node => node.getClientRects().length && !node.closest("[hidden]")).pop();
     if (!dialog) {
@@ -4934,9 +4934,9 @@ export function measureViewChoiceTitleOneRow() {
     return out;
 }
 
-/** THE TYPOGRAPHY TILE'S TYPEFACE NAMES AT THE DIALOG TITLE'S STEP (owner, 2026-12-11: "These texts should have larger text size", from the list; AI 9 s13). */
+/** THE TYPOGRAPHY TILE'S TYPEFACE NAMES AT THE DIALOG TITLE'S STEP (owner, 2026-12-11: "These texts should have larger text size", from the list; Design 2 s13). */
 export function measureTypefaceNames() {
-    // (A type table step as drawn here (AI 9 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
+    // (A type table step as drawn here (Design 2 s4): the token's size in px at this screen; measures run alone in the page, so each holds its own.)
     const stepSize = token => { const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;font-size:var(" + token + ")"; document.body.append(probe); const size = parseFloat(getComputedStyle(probe).fontSize); probe.remove(); return size; };
     const h3 = stepSize("--font-h3");
     const out = [];
@@ -4953,7 +4953,7 @@ export function measureTypefaceNames() {
 /**
  * EVERY TITLE'S BACK ARROW 12px BEFORE ITS TITLE (owner, 2026-12-11: "Did you check the back arrows in the title's card's? Did you include the Theme card
  * too?"): from the arrow as drawn (.back-arrow, not the button round it) to the first word or name cell after it on its row, in every dialog, floated card
- * and Strategy Theme head; AI 9 s8, "The dialog header".
+ * and Strategy Theme head; Design 2 s8, "The dialog header".
  */
 export function measureBackArrowBeforeTitle() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
@@ -4996,7 +4996,7 @@ export function measureBackArrowBeforeTitle() {
 
 /**
  * CELLS PAIRED IN ONE STEP (owner, 2026-12-11: "Make the cells equal size", the Visitors card's Estimated and Visitors / Month, a founder's Salary and
- * Frequency): the cells that name one pair (data-step-shared) in one card are one width; AI 9 s4, "Cells paired in one step".
+ * Frequency): the cells that name one pair (data-step-shared) in one card are one width; Design 2 s4, "Cells paired in one step".
  */
 export function measurePairedCellsOneWidth() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
@@ -5025,7 +5025,7 @@ export function measurePairedCellsOneWidth() {
 
 /**
  * A PROFILE'S AGE BAND ON ITS BOX'S ROW (owner, 2026-12-11, the Persona's "How old is she?" with its 25–39 under it: "Why 2 lines?"): the band stands beside
- * the age box as its unit, its words on the box's middle; AI 9 s4, "Square".
+ * the age box as its unit, its words on the box's middle; Design 2 s4, "Square".
  */
 export function measureAgeBandOneRow() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
@@ -5047,7 +5047,7 @@ export function measureAgeBandOneRow() {
 /**
  * EVERY FLOATED CARD KEEPS ITS x COLUMN'S ROOM (owner, 2026-12-11: "Even if the Sales Forecast floated cards have not x (delet) button, they still should have
  * the gap, that the other floated cards have"): a floated card's cells end where its x column begins, 12px + 32px + 12px from its right side, with an x or
- * without one (a card the answers made); AI 9 s6, item 6, "on a card with no x, 56px". A table runs on to the card's padding (AI 9 s4, "A table card with no x").
+ * without one (a card the answers made); Design 2 s6, item 6, "on a card with no x, 56px". A table runs on to the card's padding (Design 2 s4, "A table card with no x").
  */
 export function measureFloatedXRoom() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
@@ -5071,7 +5071,7 @@ export function measureFloatedXRoom() {
 
 /**
  * A STATUS PILL'S TICK AT ITS END (owner, 2026-12-11: "Place the tick at the end (not in front)", "Check the gaps in the Total Ownership cell"): the met tick
- * stands last, 12px after the "i", 12px from the pill's inner right side, and the words start 12px from its inner left side; AI 9 s6, "A status pill".
+ * stands last, 12px after the "i", 12px from the pill's inner right side, and the words start 12px from its inner left side; Design 2 s6, "A status pill".
  */
 export function measureStatusPillTickEnd() {
     const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden" && getComputedStyle(node).display !== "none";
@@ -5088,7 +5088,7 @@ export function measureStatusPillTickEnd() {
         const problems = [];
         if (pill.lastElementChild !== tick && [...pill.children].indexOf(tick) < [...pill.children].findIndex(child => child.contains(info))) problems.push("the tick stands before the words");
         if (info && shown(info) && Math.abs(t.left - info.getBoundingClientRect().right - 12) > 1) problems.push("the tick " + (t.left - info.getBoundingClientRect().right).toFixed(1) + "px after the i");
-        // (A pill drawn without its line (a phone's, no frames: AI 9 s6) has no side room to measure.)
+        // (A pill drawn without its line (a phone's, no frames: Design 2 s6) has no side room to measure.)
         const framed = parseFloat(style.paddingLeft) > 0 && !/rgba\([^)]*,\s*0\)|transparent/.test(style.borderLeftColor);
         if (framed && Math.abs(inner.right - t.right - 12) > 1) problems.push("the tick " + (inner.right - t.right).toFixed(1) + "px from the pill's side");
         const range = document.createRange();
@@ -5105,7 +5105,7 @@ export function measureStatusPillTickEnd() {
 
 /**
  * A TITLE BAND COVERS THE TITLE, NOT A NAME (owner, 2026-12-11: "we should set a common rule for the cards that have titles and names, how their colour bands
- * would be. Cover them both or only the title?"; AI 9 s8, "A title band covers the title, not a name"): a Theme's, a Goal's, an Objective's and a Metric's
+ * would be. Cover them both or only the title?"; Design 2 s8, "A title band covers the title, not a name"): a Theme's, a Goal's, an Objective's and a Metric's
  * band ends 12px under its title row, the kind's words on the band's middle, and the name cell -- the first field -- stands 12px under the band, as a
  * Segment's name under its dialog's title.
  */
@@ -5136,7 +5136,7 @@ export function measureTitleBandTitleOnly() {
 
 /**
  * A TITLE BAND HUGS ITS TITLE ROW (owner, 2026-12-12: "Does the Theme/Goal, Objective, Initiatives, Metrics title coloured bands have the same [height] as the
- * other cards?", then "They should follow the design system"; AI 9 s8, "A title band covers the title, not a name"): a nested Strategy card's band is its title
+ * other cards?", then "They should follow the design system"; Design 2 s8, "A title band covers the title, not a name"): a nested Strategy card's band is its title
  * row's tallest part (the kind's word, the "i", the tiles symbol, the "+" and the x) with 12px over and under it, as every dialog's band is its title's row and
  * 12px. The row stood 44px round 32px buttons, so these bands were 68px against the dialogs' 52px.
  */
@@ -5161,7 +5161,7 @@ export function measureTitleBandHugsRow() {
 }
 
 /**
- * A THEME'S TITLE IS ITS DIALOG'S TITLE (owner, 2026-12-11: "can you check the gaps and the titles size"; AI 9 s8, "Title sizes"; s13, "A Strategy Theme's
+ * A THEME'S TITLE IS ITS DIALOG'S TITLE (owner, 2026-12-11: "can you check the gaps and the titles size"; Design 2 s8, "Title sizes"; s13, "A Strategy Theme's
  * head is its dialog's title band"): THEME at the h3 step as every dialog's title, a Goal's, an Objective's and a Metric's kind at the item step.
  */
 export function measureThemeTitleDialogSize() {
@@ -5181,7 +5181,7 @@ export function measureThemeTitleDialogSize() {
     return out;
 }
 
-/** EVERY PAYMENT PLAN DRAWN AS THE PAYMENT PLAN (owner, 2026-12-11, a funding source's schedule beside a cost's Payment Plan: "Why are they different?"; AI 9 s11,
+/** EVERY PAYMENT PLAN DRAWN AS THE PAYMENT PLAN (owner, 2026-12-11, a funding source's schedule beside a cost's Payment Plan: "Why are they different?"; Design 2 s11,
  *  "The payment plan"): the plan's type (the Instalments' number and the dropdown) stands on its label's row, as a cost's Payment Plan does (an upright
  *  phone, where the plan's own phone rule stacks it, aside); and every figure cell of the plan (the number, each percent) is the square of the sizes -- 2px
  *  in at its start (09-segment-frame-and-dialogs.css, "A percent is a square") --, so its figure has the Payment Plan's room and is never cut. */
@@ -5222,7 +5222,7 @@ export function measurePlanSameAsPaymentPlan() {
 
 /**
  * A LINE TAKES ITS CARD'S HUE (owner, 2026-12-11: "What is the colour of this vertical dividing line? Have you assign also colours (to related card's colour
- * tint) to the lines?"; Interface 13 s6, AI 9 s8 "Divider lines"): a Segment chapter's middle line is `--band-divider` in the chapter's own hue, as every line
+ * tint) to the lines?"; Design 5 s6, Design 2 s8 "Divider lines"): a Segment chapter's middle line is `--band-divider` in the chapter's own hue, as every line
  * between two bands; it took the root's default blue (220) where the chapter is brown (14).
  */
 export function measureDividerCardHue() {
@@ -5271,7 +5271,7 @@ export function measurePageTitleNoPeriod() {
 
 /**
  * A FREE-TEXT BOX STARTS AT TWO LINES AND GROWS WITH ITS WORDS (owner, 2026-12-11: "The default space of the free text inputs?", "Check the document, how many
- * free text input are there."; AI 9 s4 "Text boxes", Library 2 TXT.ARE.001.001): a box is as tall as its words, two lines at the least -- an image's
+ * free text input are there."; Design 2 s4 "Text boxes", Design 7 TXT.ARE.001.001): a box is as tall as its words, two lines at the least -- an image's
  * description five (Brand Inventory) --, never taller. A one-line box (a name, a list's line) is its own kind and is not read here.
  */
 export function measureFreeTextHeight() {
@@ -5338,7 +5338,7 @@ export function measureApproachWordsWhole() {
 }
 
 /**
- * LABELS ON ONE ROW (AI 9 s5, "Labels and cells", the row "A measured label column"; owner, 2026-12-10: "The labels should fit in a single row", "on funding
+ * LABELS ON ONE ROW (Design 2 s5, "Labels and cells", the row "A measured label column"; owner, 2026-12-10: "The labels should fit in a single row", "on funding
  * cards I want all the labels to fit in a single row"): a card whose label column is measured to its widest label (OneLabelColumn sets `--card-own-label-col`
  * on it: a Revenue Stream, a funding source, a Competitor) holds each side label on one line. A label set above its list (`data-label-over`) is not a side
  * label.
@@ -5369,7 +5369,7 @@ export function measureOwnLabelColumnOneLine() {
 }
 
 /**
- * AN UNTICKED FIELD SHOWS NO CELL (AI 9 s5, "Labels and cells", the row "A tick and its words as the label"; Library 2, the Tick cell: "unticked, no cell";
+ * AN UNTICKED FIELD SHOWS NO CELL (Design 2 s5, "Labels and cells", the row "A tick and its words as the label"; Design 7, the Tick cell: "unticked, no cell";
  * s11, "End date is optional": "the date field shows once ticked"): an optional field (`OptionalField`) or a tick cell (`TickCell`) whose tick is off draws
  * its tick and words only.
  */
@@ -5389,7 +5389,7 @@ export function measureUntickedNoCell() {
 }
 
 /**
- * A FIELD'S LAYOUT IN A FLOATED CARD (AI 9 s4, "Column", "A chosen option shows whole"; owner, 2026-12-12, a supplier's Group: "same fields should have the
+ * A FIELD'S LAYOUT IN A FLOATED CARD (Design 2 s4, "Column", "A chosen option shows whole"; owner, 2026-12-12, a supplier's Group: "same fields should have the
  * same layout"): each side-label row shown, by its label, and whether it stands beside its label or under it. The act compares every card of a kind.
  */
 export function measureSideRowLayouts() {
@@ -5401,7 +5401,7 @@ export function measureSideRowLayouts() {
 }
 
 /**
- * A TICK ROW'S WORDS ON ITS CELL'S CENTRE LINE (AI 9 s5, "The mid-line rule": text beside a control has its first line centred on the control's centre line, a
+ * A TICK ROW'S WORDS ON ITS CELL'S CENTRE LINE (Design 2 s5, "The mid-line rule": text beside a control has its first line centred on the control's centre line, a
  * second line hangs below; a tick box is centred on its words' first line; owner, 2026-12-12, a supplier's "Service charge (£)"): in a floated card, every
  * ticked row with its cell beside it has the tick's middle on the cell's, within 1px.
  */
@@ -5444,7 +5444,7 @@ export function measureCodeCellOneLine() {
     return out;
 }
 
-/** TRACKING FOLLOWS WEIGHT (AI 9 s6, "Tracking follows weight"; owner 2026-12-12: "Any bold text should get spacing"): every text drawn bold (weight 600 and up)
+/** TRACKING FOLLOWS WEIGHT (Design 2 s6, "Tracking follows weight"; owner 2026-12-12: "Any bold text should get spacing"): every text drawn bold (weight 600 and up)
  *  stands at least --bold-tracking (0.05em) wider than at rest. Only elements holding words of their own; a glyph (×, a symbol, an arrow) is not text. */
 export function measureBoldTracking() {
     const out = [];
@@ -5452,7 +5452,7 @@ export function measureBoldTracking() {
     const words = node => [...node.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim();
     const seen = new Set();
     for (const node of document.body.querySelectorAll("*")) {
-        // (The "i" of a help note is a symbol, not a word (Interface 10, s5), as a chip's ×.)
+        // (The "i" of a help note is a symbol, not a word (Interface 9, s5), as a chip's ×.)
         if (node.closest("svg, script, style, input, textarea, select, option, .info-note-button")) continue;
         const text = words(node);
         if (!/[\p{L}\p{N}]/u.test(text)) continue;
@@ -5470,7 +5470,7 @@ export function measureBoldTracking() {
     return out;
 }
 
-/** AN EMPTY TILE'S "+" IS QUIET (owner, 2026-12-12: "The + button at the unused tiles looks still strong"; AI 9 s9, "A tile not used yet"; Interface 13 s3, "An
+/** AN EMPTY TILE'S "+" IS QUIET (owner, 2026-12-12: "The + button at the unused tiles looks still strong"; Design 2 s9, "A tile not used yet"; Design 5 s3, "An
  *  empty tile's +"): in the topmost layer (or the page), every "+" of a tile with no card in it, at rest, draws its stroke and its cross in the rule grey
  *  (--line-rule), holds 3:1 on its tile's ground (WCAG 1.4.11) and stands softer on it than a full tile's "+" on its own. */
 export function measureEmptyTilePlus() {
@@ -5518,7 +5518,7 @@ export function measureEmptyTilePlus() {
 }
 
 /** ONE TOP BAND HEIGHT ON A PHONE (owner, 2026-12-13 08:38 UTC+2, the Identity System page beside the Mission & Vision dialog: "Why bands have different
- *  high?"; 08:34: "Check the calendar's band size and style, to fit the rest"; AI 9 s4, "A phone's title row, band and scrolling"): a page's title band, a
+ *  high?"; 08:34: "Check the calendar's band size and style, to fit the rest"; Design 2 s4, "A phone's title row, band and scrolling"): a page's title band, a
  *  dialog's and a floating card's, and the Notes' head are the rhythm table's title band (--rhythm-title-band, its rule included), from the header's foot. A
  *  Strategy card's head, which holds its name under the kind's row, and a head with a second row of its own keep their own height. */
 export function measurePhoneTopBand() {
@@ -5570,7 +5570,7 @@ export function measurePhoneTopBand() {
 }
 
 /** A THEME ON AN UPRIGHT PHONE IS FLAT (owner, 2026-12-13 07:42 UTC+2: "the in card rail, does not need to have a background fill, the coloured bands have
- *  rounded corners"; AI 9 s4, "Phone: NO frames anywhere"): an Objective's in-card rail casts no shadow, and no nested card's box or title band has a corner. */
+ *  rounded corners"; Design 2 s4, "Phone: NO frames anywhere"): an Objective's in-card rail casts no shadow, and no nested card's box or title band has a corner. */
 export function measureThemePhoneFlat() {
     const out = [];
     const rule = "a Theme on a phone is flat: its in-card rail has no shadow, its bands no corners";
@@ -5594,7 +5594,7 @@ export function measureThemePhoneFlat() {
 }
 
 /** A WORD THAT FITS ITS TILE IS NEVER BROKEN (owner, 2026-12-13 07:58 UTC+2, the Themes on a 1280px laptop, "TRADE & HOS / PITALITY GR / OWTH": "Compare the
- *  layouts mobile and laptop"; AI 9 s8, "Tile anatomy": only a word wider than the tile breaks inside the square): in a dialog tile's title, a word that would
+ *  layouts mobile and laptop"; Design 2 s8, "Tile anatomy": only a word wider than the tile breaks inside the square): in a dialog tile's title, a word that would
  *  stand whole on one row of the title is drawn on one row. */
 export function measureTileWordsWhole() {
     const out = [];
@@ -5637,7 +5637,7 @@ export function measureTileWordsWhole() {
 /**
  * On an upright phone a System page's chapter title (Definition, Purpose, Ambassador, Style...) stands over its tiles, at the start, at the chapter
  * step and in capitals, as a Segment's name (owner, 2026-12-13: "Add section titles/bands ( Definition, Purpose, Ambassador, style, etc.)";
- * AI 9 s4, "A phone's page of chapters"). Each chapter of tiles with a title must show it, its words left of the tiles' middle.
+ * Design 2 s4, "A phone's page of chapters"). Each chapter of tiles with a title must show it, its words left of the tiles' middle.
  */
 export function measurePhoneChapterTitles() {
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
@@ -5663,14 +5663,14 @@ export function measurePhoneChapterTitles() {
 
 /**
  * A founder's card and a Delivery card on an upright phone: each side label on one line where a Date cell still fits beside the column, and every cell
- * starting at one x (owner, 2026-12-13: "Review the cells size", "Also the columns layout", "Fix the columns"; AI 9 s5, "A measured label column";
+ * starting at one x (owner, 2026-12-13: "Review the cells size", "Also the columns layout", "Fix the columns"; Design 2 s5, "A measured label column";
  * s11, "A card's cells start at one left edge").
  */
 export function measureMeasuredColumnCards() {
     const RULE = "a founder's and a Delivery card's labels stand on one line and their cells start at one x";
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
     const found = [];
-    // (A founder's floated card keeps its pairs with their labels above, AI 9 s5 "Rows with their labels above"; a row whose list is too wide stands under
+    // (A founder's floated card keeps its pairs with their labels above, Design 2 s5 "Rows with their labels above"; a row whose list is too wide stands under
     // its label, data-label-over.)
     for (const card of document.querySelectorAll(".business-foundation-card.business-founder-open:not(.floating-card-body *), .business-foundation-card.delivery-card")) {
         if (!shown(card)) continue;
@@ -5688,7 +5688,7 @@ export function measureMeasuredColumnCards() {
             const range = document.createRange();
             range.selectNodeContents(words);
             const tops = new Set([...range.getClientRects()].filter(rect => rect.width > 1).map(rect => Math.round(rect.top)));
-            // (Only a label whose words fit the column on one line: one wider than the column at its cap wraps, AI 9 s5 "A long label".)
+            // (Only a label whose words fit the column on one line: one wider than the column at its cap wraps, Design 2 s5 "A long label".)
             label.style.whiteSpace = "nowrap";
             const natural = (() => { const r = document.createRange(); r.selectNodeContents(label); return r.getBoundingClientRect().width; })();
             label.style.whiteSpace = "";

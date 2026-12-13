@@ -573,7 +573,7 @@
 }
 
 
-/* (ITS FIRST ROW 12PX UNDER ITS TITLE BAND (AI 9 s8, "A band has room"; owner, 2026-12-05: "Make them all to follow the rules"): on a wider screen a Brand
+/* (ITS FIRST ROW 12PX UNDER ITS TITLE BAND (Design 2 s8, "A band has room"; owner, 2026-12-05: "Make them all to follow the rules"): on a wider screen a Brand
    card's title band is drawn on its ground down to 12px under the name cell (title-band.css), and the head's cells stand in the card's grid, so the first row
    takes another 12px over it, as every floating card's first band.) */
 @media not (((max-width: 600px) and (orientation: portrait)) or ((orientation: landscape) and (max-height: 479px))) {

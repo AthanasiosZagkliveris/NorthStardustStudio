@@ -20,7 +20,7 @@ for (const f of files) {
     const lines = readFileSync(R + f, "utf8").replace(/\r\n/g, "\n").split("\n");
     const head = lines.slice(0, 8);
     const isDesign = /^docs\/0[4-9]-[a-z]+\/\d\d-/.test(f);
-    const isReadme = /(^|\/)README\.md$/.test(f) && f !== "docs/design-system.md";
+    const isReadme = /(^|\/)README\.md$/.test(f) && f !== "docs/08-design/01-design-system-map.md";
     // 1. the title
     if (!/^# \S/.test(lines[0])) problems.push(f + ": the first line is not a title");
     if (isDesign) {

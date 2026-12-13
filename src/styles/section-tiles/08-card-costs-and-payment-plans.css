@@ -165,7 +165,7 @@
    Every row stands on the content's right edge: [the amount: what is left] [the percent: XS, its % sign inside the cell, after the figure] [the date: the Date step];
    12px between columns. An Instalments row begins with its order number in 18px. The plan's type row stands on the same right-hand columns: the Instalments'
    number over the percents, the type's dropdown over the dates (owner, 2026-12-09: "Align the cells, The no of instalments cell with the % below, and the
-   instalment dropdown cell with the dates below"; AI 9 s4, the closed set: a percent or a count XS, a date the Date step; layout check "payment-plan-columns"). */
+   instalment dropdown cell with the dates below"; Design 2 s4, the closed set: a percent or a count XS, a date the Date step; layout check "payment-plan-columns"). */
 .business-capability-plan-row {
 
     grid-template-columns: minmax(0, 1fr) var(--control-xs) var(--control-date);
@@ -180,7 +180,7 @@
 }
 
 /* (The order number stands at its column's end, so it is 12px -- the columns' gap -- before the name cell it numbers, whatever its width (owner, 2026-12-10;
-   AI 9 s2, "A number stands 12px before what it numbers"). It stood at the column's start, 15.6 to 18.9px before the cell.) */
+   Design 2 s2, "A number stands 12px before what it numbers"). It stood at the column's start, 15.6 to 18.9px before the cell.) */
 .business-capability-plan-row-numbered > .business-capability-plan-order {
 
     justify-self: end;
@@ -429,9 +429,9 @@
 
 
 /* (A PAYMENT PLAN'S ROWS ON AN UPRIGHT PHONE (owner, 2026-12-01 22:07 UTC+2, round 24: "Check the per project options alignment"; 2026-12-09: "Review the
-   cells sizes. Here the % is hidden"): each cell keeps its step (AI 9 s4: the percent XS, the date the Date step), so a payment is two lines: the amount and
+   cells sizes. Here the % is hidden"): each cell keeps its step (Design 2 s4: the percent XS, the date the Date step), so a payment is two lines: the amount and
    the percent, then the date under the amount; the plan's type one line: the dropdown over the dates, the Instalments' number over the percents (as a
-   note's date goes to its own row where the row is narrow, AI 9 s15). Layout check "payment-plan-columns".) */
+   note's date goes to its own row where the row is narrow, Design 2 s15). Layout check "payment-plan-columns".) */
 
 }
 @layer screen {

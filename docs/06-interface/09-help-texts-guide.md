@@ -1,8 +1,8 @@
-# 10. The help texts: what an "i" says, by place and by field
+# 9. The help texts: what an "i" says, by place and by field
 
-Status: **specification**, decided 2026-11-01, built in part, written 2026-11-01. This document owns what an "i" says; Questions 2, 4.1 owns how a question is worded. What the help texts of the app are (Interface 9 counts them), what is written about them (little), and the structure for the "i" of each kind of place and field, with the standard phrases, the size budget and a way to check them. **Built:** the 160-character budget and the warnings in Interface 9 (`tools/scripts/catalogue/help-texts-doc.mjs`); the rest applies when a field is next changed.
+Status: **specification**, decided 2026-11-01, built in part, written 2026-11-01. This document owns what an "i" says; Questions 2, 4.1 owns how a question is worded. What the help texts of the app are (Interface 8 counts them), what is written about them (little), and the structure for the "i" of each kind of place and field, with the standard phrases, the size budget and a way to check them. **Built:** the 160-character budget and the warnings in Interface 8 (`tools/scripts/catalogue/help-texts-doc.mjs`); the rest applies when a field is next changed.
 
-Related: Interface 9 (the generated list of every help text, from the running app), Questions 2 (section 4, the plain wording, and 4.1, the rules for writing questions), Questions 7, 8 and 12 (what the "i" of the Segment, the Organisation and Positioning say today), Interface 1 (the `InfoNote` component), `docs/11-ai/09-layout-rules.md` (how the "i" looks and where it opens), `docs/03-specifications/03-business-system/01-foundation.md` (the owner's texts, which stay).
+Related: Interface 8 (the generated list of every help text, from the running app), Questions 2 (section 4, the plain wording, and 4.1, the rules for writing questions), Questions 7, 8 and 12 (what the "i" of the Segment, the Organisation and Positioning say today), Design 4 (the `InfoNote` component), `docs/08-design/02-layout-rules.md` (how the "i" looks and where it opens), `docs/03-specifications/03-business-system/01-foundation.md` (the owner's texts, which stay).
 
 ## 1. What is written today
 
@@ -11,11 +11,11 @@ Related: Interface 9 (the generated list of every help text, from the running ap
 - Questions 2, section 4: no jargon, speak to "you" and say "they" for the customer, one idea per question; it said then that every question has a one-line help under the "i" and a connection that rests on evidence adds one evidence line, and it now points here for what an "i" says. Section 4.1 holds rules for writing the questions themselves.
 - The layout rules say how the "i" looks (the ring and the letter in the card's tint), where it stands (glued to the last word of its label, 6px after it) and where its panel opens (portaled to the dialog's overlay, so nothing clips it). They say nothing of its content.
 - The specifications hold the owner's texts (the column instructions, the prompts of a Description's boxes), with the rule *"must be used exactly as provided"*.
-- Interface 9 lists what the app draws, and counts it. It does not judge it.
+- Interface 8 lists what the app draws, and counts it. It does not judge it.
 
 So the content of an "i" has been decided field by field, by whoever wrote the field.
 
-## 2. What the help texts are (Interface 9, the Quillfield example, 1920px; the numbers are those of Interface 9 when this was written, 159 texts)
+## 2. What the help texts are (Interface 8, the Quillfield example, 1920px; the numbers are those of Interface 8 when this was written, 159 texts)
 
 | | |
 |---|---|
@@ -118,16 +118,16 @@ Words to avoid in an "i": *tile, card, locked, frozen, driver, check, Segment fr
 ### 3.6 How to keep them right
 
 1. **When a field changes, its "i" changes in the same commit.** A pull request that changes a label, an option or a condition lists the "i" it touched (add to `docs/11-ai/02-review.md`, section 13).
-2. **The walk of Interface 9 is the check.** It already measures each text. Flag, in the generated list: a text over its budget, a text with more points than its place allows, two labels with identical text, a text with a word of the avoid list. The list of warnings is in Interface 9.
+2. **The walk of Interface 8 is the check.** It already measures each text. Flag, in the generated list: a text over its budget, a text with more points than its place allows, two labels with identical text, a text with a word of the avoid list. The list of warnings is in Interface 8.
 3. **A stale prompt is a defect.** The owner's texts are changed only with the owner; the review lists the ones that no longer match what is asked.
 
 ## 4. Decided (owner, 2026-11-01), and what was built
 
 1. **The size budget** is a point of **at most 160 characters**, for every place.
 2. **When texts are rewritten:** only when their field is next changed, one component at a time; the 31 over-long texts are not rewritten in one pass.
-3. **The avoid list** (an industry code, or a jargon acronym, in the text; the internal words) is built as a check on the walk of Interface 9.
+3. **The avoid list** (an industry code, or a jargon acronym, in the text; the internal words) is built as a check on the walk of Interface 8.
 4. **The standard phrases** stand as in 3.4: short, active fragments ("Choose the group that pays, even when another group uses it.").
-5. **The check lists warnings only; it never fails.** Interface 9 has a *Warnings* section (a point over 160 characters, the same text under several labels, an industry code, a jargon acronym, an internal word), written by `help-texts-doc.mjs`; the docs check does not read it.
+5. **The check lists warnings only; it never fails.** Interface 8 has a *Warnings* section (a point over 160 characters, the same text under several labels, an industry code, a jargon acronym, an internal word), written by `help-texts-doc.mjs`; the docs check does not read it.
 
 Nothing in this document is open except the first rewrite of each text, which waits for its field. How every help text reads (its type, spacing and lists) is section 5.
 

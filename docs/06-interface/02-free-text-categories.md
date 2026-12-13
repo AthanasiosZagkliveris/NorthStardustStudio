@@ -1,8 +1,8 @@
-# 3. Free texts: four categories
+# 2. Free texts: four categories
 
 Status: **current design**, written 2026-10-17. The four categories and the owner's decisions are current; the character limits are a proposal and the one component per category is not built.
 
-The four kinds of free text and what decides the kind. The holders themselves, with their counts, styles, rows and widths as the walk of the running app found them (Quillfield example, 1920px, light theme), are in `docs/06-interface/02-text-holders.md` (generated; its counts are the current ones). No text holder has a character limit today (no `maxLength` anywhere in `src/`), so the "Proposed limit" column is a proposal, set from the longest text the example holds and rounded up.
+The four kinds of free text and what decides the kind. The holders themselves, with their counts, styles, rows and widths as the walk of the running app found them (Quillfield example, 1920px, light theme), are in `docs/06-interface/01-text-holders.md` (generated; its counts are the current ones). No text holder has a character limit today (no `maxLength` anywhere in `src/`), so the "Proposed limit" column is a proposal, set from the longest text the example holds and rounded up.
 
 Name cells, numbers, dates, colours and search boxes are not free texts (they have their own components); the Text Hierarchy's px boxes are numbers.
 
@@ -24,7 +24,7 @@ Name cells, numbers, dates, colours and search boxes are not free texts (they ha
 
 ## What every category shares
 
-- The one look of a cell you write into: the same edge, ground and focus ring (rule 13 in `09-layout-rules.md`), 18px text, the text left-aligned.
+- The one look of a cell you write into: the same edge, ground and focus ring (rule 13 in `02-layout-rules.md`), 18px text, the text left-aligned.
 - A holder grows with its text from its opening rows to its maximum, and never changes the layout beside it.
 - A character count under the holder only when it is within 20% of its limit.
 
@@ -38,7 +38,7 @@ Name cells, numbers, dates, colours and search boxes are not free texts (they ha
 
 ## What is still to make
 
-By rule there are **four** categories; the styles hold more classes than that (the classes and their counts are in `02-text-holders.md`, the owner of that list). The difference to remove:
+By rule there are **four** categories; the styles hold more classes than that (the classes and their counts are in `01-text-holders.md`, the owner of that list). The difference to remove:
 
 | Category | Style classes now | Difference to remove |
 |---|---|---|
@@ -47,4 +47,4 @@ By rule there are **four** categories; the styles hold more classes than that (t
 | 3 Note | `business-foundation-note` (the shared Note, `OptionalNote`; the address field adds `legal-entity-address`), `strategy-note`, `notepad-note-text`, `business-demand-basis` | several classes for one thing: one component |
 | 4 Long text | `interview-input` (6 rows), `strategy-prose`, `business-foundation-proposition-input` | different opening rows (6 in a tile's dialog, 8 for a strategy statement, the proposition's own): one rule per kind of tile |
 
-One component per category is still to be made (for the Note, `OptionalNote` in `BusinessCardFields.tsx` is the nearest: Interface 1). A list you write in (a numbered list), an image's holder and the holder of an image's name and note are drawn as a text box (recessed, no stroke at rest).
+One component per category is still to be made (for the Note, `OptionalNote` in `BusinessCardFields.tsx` is the nearest: Design 4). A list you write in (a numbered list), an image's holder and the holder of an image's name and note are drawn as a text box (recessed, no stroke at rest).

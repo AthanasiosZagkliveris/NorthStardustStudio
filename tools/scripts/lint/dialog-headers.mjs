@@ -1,6 +1,6 @@
 /**
  * THE DIALOG-HEADER LINT (owner, 2026-12-11: "As I have said, any update should be part of the design system. I can see that, there are dialogue cards, that do
- * not follow it"; AI 9 s8, "The dialog header"): every dialog's header -- its title band, the path of the dialogs and views it was opened from, its Back -- is
+ * not follow it"; Design 2 s8, "The dialog header"): every dialog's header -- its title band, the path of the dialogs and views it was opened from, its Back -- is
  * drawn by the one shared part, `DialogHeading` (src/components/interview/tiles/DialogLevels.tsx), which reads the path from `DialogPathContext`. A component
  * that draws a title band of its own (`data-part="dialog-title"`), or the header's pieces (`dialog-heading*` classes), outside that part fails here. The walk
  * row "dialog-header-shared" checks the same in what the app draws.
@@ -62,7 +62,7 @@ for (const file of listCode(SRC)) {
 
 if (findings.length) {
     console.error(findings.join("\n"));
-    console.error(findings.length + " dialog header(s) not drawn by the shared part (AI 9 s8, \"The dialog header\").");
+    console.error(findings.length + " dialog header(s) not drawn by the shared part (Design 2 s8, \"The dialog header\").");
     process.exit(1);
 }
 console.log("lint:dialogs: every dialog header is drawn by DialogHeading.");

@@ -1,7 +1,7 @@
 import type { AssetContract } from "../contract.ts";
 
 /**
- * The Rating Scale (RatingScale, RatingScaleGroup and RatingScaleEnds in src/components/controls/, rating-scale.css; Interface 1, "Rating Scale"): five rounds of the
+ * The Rating Scale (RatingScale, RatingScaleGroup and RatingScaleEnds in src/components/controls/, rating-scale.css; Design 4, "Rating Scale"): five rounds of the
  * radio choice from 1 (low) to 5 (high), the numbers 1 to 5 over them (what 1 and 5 mean is the first line of the question's "i"). Two layouts:
  *   vertical    a single rating under its question: the rounds spread evenly across the whole width of their place, the numbers over them;
  *   horizontal  a group: each row's words (or a tick and its words) in the left half, its rounds in the right half, the numbers said once over that half; a row can carry a band, light to dark (--tint-importance-1 to -3).

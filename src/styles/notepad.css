@@ -192,8 +192,8 @@
 
 }
 
-/* THE NOTE CARD'S TONE (owner, 2026-12-08: "What is written about the calendar's icon colour tint?"; AI 9 s6, "Calendar button": outside a coloured card, the tone
-   every cell has; Interface 5, R4): a note card has no hue of its own, so its "+" family -- the Date's calendar button -- takes the app's blue, as its "+ Add note",
+/* THE NOTE CARD'S TONE (owner, 2026-12-08: "What is written about the calendar's icon colour tint?"; Design 2 s6, "Calendar button": outside a coloured card, the tone
+   every cell has; Interface 4, R4): a note card has no hue of its own, so its "+" family -- the Date's calendar button -- takes the app's blue, as its "+ Add note",
    on the cell's ground; red is the x's alone. Without it the cell read the card hue's fallback (0, red). layout check, "calendar-note-tone". */
 .notepad-note :is(.plus-box, .date-cell, .month-picker){
 
@@ -202,7 +202,7 @@
 
 }
 
-/* THE NOTE CARD'S TINT (owner, 2026-12-08: "Why the note card, does not have a colour tint?"; AI 9 s8, "Every tint has a reason"): a note card is a card as any
+/* THE NOTE CARD'S TINT (owner, 2026-12-08: "Why the note card, does not have a colour tint?"; Design 2 s8, "Every tint has a reason"): a note card is a card as any
    other, in the app's blue (its title band's, 217): its ground the cards' ground in that hue, its Notes a field band (12%) from side to side, past the x column,
    with the bands' line above and below it. One card in the Notes panel and in a Calendar day. layout check, "note-card-tint". */
 .notepad-note{
@@ -310,7 +310,7 @@
 
 }
 
-/* (The side panel opened last stands on top, AI 9 s10: the Calendar opened over the open Notes lowers them under it, z 27; useTopSidePanel.) */
+/* (The side panel opened last stands on top, Design 2 s10: the Calendar opened over the open Notes lowers them under it, z 27; useTopSidePanel.) */
 :root[data-top-panel="calendar"] .notepad-panel {
     z-index: 26;
 }

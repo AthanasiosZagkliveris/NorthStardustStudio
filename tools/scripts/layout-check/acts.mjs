@@ -203,7 +203,7 @@ export async function phonePage(page, ctx) {
     return found;
 }
 
-/** A phone's title row, band and scrolling (AI 9 s4), on an upright phone at the page's top: see readPhoneTitleRow. Where the title's words stand under the
+/** A phone's title row, band and scrolling (Design 2 s4), on an upright phone at the page's top: see readPhoneTitleRow. Where the title's words stand under the
  *  header is kept as a fact, one place on every page. */
 export async function phoneTitleRow(page, ctx) {
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -438,7 +438,7 @@ export async function bandHeights(page, ctx) {
 }
 
 /**
- * EVERY MONEY CELL OF SETTINGS ONE SIZE (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Library 2,
+ * EVERY MONEY CELL OF SETTINGS ONE SIZE (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Design 7,
  * VAR019): the Channel Fee Table's Per order, the Insurance per employee and the Capitalisation limit -- every cell whose label or column carries the
  * currency -- are one width; and the fee table's column heads stand clear of each other (his screenshot: "Chargebacks (%)" over "Note").
  */
@@ -478,7 +478,7 @@ export async function settingsMoneyOneSize(page, ctx) {
     return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
-/** Settings' number cells take their width steps (owner, 2026-12-08; Library 2, VAR019): measureCellWidths on the Settings page. */
+/** Settings' number cells take their width steps (owner, 2026-12-08; Design 7, VAR019): measureCellWidths on the Settings page. */
 export async function settingsCells(page, ctx) {
     await page.goto(ctx.base + "/settings");
     await page.waitForTimeout(900);
@@ -488,7 +488,7 @@ export async function settingsCells(page, ctx) {
 
 /**
  * SETTINGS' TABLES (owner, 2026-12-09, Settings: "the labels are not recognised (Assets, Cost, Frequency, etc). Use the document for the coloured bands" and
- * "For the Channel Fees, in App Fees ( not added by the user), their name cells should not be editable ... cannot be editable"; AI 9 s8, Card ground: "a
+ * "For the Channel Fees, in App Fees ( not added by the user), their name cells should not be editable ... cannot be editable"; Design 2 s8, Card ground: "a
  * table's column-head row (the ground's hover tint)"): every table's head row is tinted, not the page's ground; an app fee's name and note are text, no cell.
  */
 export async function settingsTables(page, ctx) {
@@ -597,7 +597,7 @@ export async function settingsSheet(page, ctx) {
         const titles = [...document.querySelectorAll(".settings-page .settings-section .review-group-title")].filter(node => node.getClientRects().length);
         const names = titles.map(node => [...node.childNodes].filter(child => child.nodeType === 3).map(child => child.textContent).join("").trim() || node.textContent.trim().replace(/i$/, ""));
         for (const [at, node] of titles.entries()) {
-            // (The band's 48px under its double line: the section band part draws that line as its own 4px top edge, AI 9 s8.)
+            // (The band's 48px under its double line: the section band part draws that line as its own 4px top edge, Design 2 s8.)
             const height = node.getBoundingClientRect().height - (parseFloat(getComputedStyle(node).borderTopWidth) || 0);
             if (Math.abs(height - 48) > 0.5) {
                 out.push({ rule: "every Settings section band is 48px", detail: names[at] + ": " + height.toFixed(1) + "px" });
@@ -658,7 +658,7 @@ export async function settingsSheet(page, ctx) {
     return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
-/** Settings on every screen (AI 9 s4, round 18): each section's name on the section band, on an upright phone from the screen's one edge to the other; each
+/** Settings on every screen (Design 2 s4, round 18): each section's name on the section band, on an upright phone from the screen's one edge to the other; each
  *  asset group (Workstation, Equipment, Intangible assets) on a card's question band, its name 12px under the band's top, the band carried to the screen's edges
  *  on an upright phone. */
 export async function settingsBands(page, ctx) {
@@ -703,7 +703,7 @@ export async function settingsBands(page, ctx) {
             const range = document.createRange();
             range.selectNodeContents(head.firstChild?.nodeType === 3 ? head.firstChild : head);
             const words = [...range.getClientRects()].filter(rect => rect.width > 0);
-            // (A name with its "i" (Intangible assets): the 24px "i" is the row's tallest part and stands 12px under the top, the words on its centre line (AI 9 s6,
+            // (A name with its "i" (Intangible assets): the 24px "i" is the row's tallest part and stands 12px under the top, the words on its centre line (Design 2 s6,
             // "The mid-line rule"), as a band's content is read everywhere.)
             const mark = head.querySelector(".info-note-button");
             const top = Math.min(words.length ? words[0].top : Infinity, mark && mark.getClientRects().length ? mark.getBoundingClientRect().top : Infinity);
@@ -716,7 +716,7 @@ export async function settingsBands(page, ctx) {
     return found.map(finding => ({ page: "Settings", ...finding }));
 }
 
-/** The Calendar card and the colour picker card (AI 9 s6): opened from the topmost layer's first calendar button, its day, month and arrow buttons share one
+/** The Calendar card and the colour picker card (Design 2 s6): opened from the topmost layer's first calendar button, its day, month and arrow buttons share one
  *  2px frame and one size, never bold; a day under the pointer takes the "+" box's swap (its ground changes) and keeps its size; a refused day is dimmed; Escape
  *  closes the card and leaves the layer open. The colour picker card closes on Escape too. */
 export async function calendarCard(page) {
@@ -791,7 +791,7 @@ export async function calendarCard(page) {
     return found;
 }
 
-/** A control meant for a phone is drawn on a phone only (AI 9 s4, round 16): Settings' top Back shows on a phone, upright or sideways (round 11 and 17), and nowhere else. */
+/** A control meant for a phone is drawn on a phone only (Design 2 s4, round 16): Settings' top Back shows on a phone, upright or sideways (round 11 and 17), and nowhere else. */
 export async function settingsPhoneBack(page, ctx) {
     await page.goto(ctx.base + "/settings");
     await page.waitForTimeout(1200);
@@ -805,7 +805,7 @@ export async function settingsPhoneBack(page, ctx) {
     return state.phone === state.shown ? [] : [{ page: "Settings", rule: "a control meant for a phone is drawn on a phone only", detail: "Settings' top Back " + (state.shown ? "shows" : "is hidden") + (state.phone ? " on a phone" : " off a phone") }];
 }
 
-/** The Calendar on an upright phone is one layout wherever it opens (AI 9 s4, "A phone's Calendar and a card's stacked rows (round 13)"): opened from the Menu
+/** The Calendar on an upright phone is one layout wherever it opens (Design 2 s4, "A phone's Calendar and a card's stacked rows (round 13)"): opened from the Menu
  *  on the Landing page, System Selection and Settings, its folding arrow stands at the head's left, the title in the middle, the funnel at the head's right on
  *  the title's line, the funnel's card 16px in from each side, the month and its arrows centred; the page's footer, dots and scroll marker hidden. */
 export async function phoneCalendar(page, ctx) {
@@ -896,7 +896,7 @@ export const CALENDAR_PART_RULES = {
 export const PANELS_OVER_LAYERS = "the Calendar and Notes panels open over a dialog or a floating card, with no shade over what is behind them";
 
 /** The side panels over the layers (owner, 2026-12-08: "Calendar and Notes panels always open above the Dialogs and floating cards, and their dim covers both";
- *  AI 9 s10, "The side panels and the layer ladder"): a dialog of the first page open, Notes then the Calendar from the Menu; each panel is the element at its
+ *  Design 2 s10, "The side panels and the layer ladder"): a dialog of the first page open, Notes then the Calendar from the Menu; each panel is the element at its
  *  middle and outside the inert page, and nothing shades the dialog or the page beside it (owner, 2026-12-09, item 4: "they should not shade/affect the other
  *  cards at the background"). */
 export async function panelsOverLayers(page, ctx) {
@@ -986,8 +986,8 @@ function measureNoteTint(selector) {
     return out;
 }
 
-/** The Notes panel's note card (owner, 2026-12-08, "Compare both notes cards"): its Date's calendar button in the card's tone, never red (AI 9 s6, "Calendar
- *  button"; Interface 5, R4: red is the x's alone), and its tint, as the Calendar's note card. */
+/** The Notes panel's note card (owner, 2026-12-08, "Compare both notes cards"): its Date's calendar button in the card's tone, never red (Design 2 s6, "Calendar
+ *  button"; Interface 4, R4: red is the x's alone), and its tint, as the Calendar's note card. */
 export async function notesPanelNote(page, ctx) {
     await page.goto(ctx.base + "/settings");
     await page.waitForTimeout(900);
@@ -1107,7 +1107,7 @@ export async function calendarParts(page, ctx) {
         const b = x.getBoundingClientRect();
         const last = [...open.children].pop().getBoundingClientRect();
         const out = [];
-        // (Its x: 12px from the right edge, on its title line -- centred on the name cell, as every card's x on a title row with a name cell; AI 9 s3.)
+        // (Its x: 12px from the right edge, on its title line -- centred on the name cell, as every card's x on a title row with a name cell; Design 2 s3.)
         const line = row.getBoundingClientRect();
         if (Math.abs(card.right - b.right - 12) > 1) {
             out.push("the x stands " + Math.round(card.right - b.right) + "px from the right edge, not 12px");
@@ -1128,11 +1128,11 @@ export async function calendarParts(page, ctx) {
         return out;
     });
     found.push(...entry.map(detail => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail })));
-    // (Its tint, as every card's -- owner, 2026-12-08, "Why the note card, does not have a colour tint?"; AI 9 s8, "Every tint has a reason".)
+    // (Its tint, as every card's -- owner, 2026-12-08, "Why the note card, does not have a colour tint?"; Design 2 s8, "Every tint has a reason".)
     if (added) {
         found.push(...(await page.evaluate(measureNoteTint, ".org-calendar-day-note .notepad-note")).map(detail => ({ page: where, rule: CALENDAR_PART_RULES.tint, detail })));
     }
-    // (The open note against the card frame every card stands in: its room, its x and its band; AI 9 s3, "The card frame".)
+    // (The open note against the card frame every card stands in: its room, its x and its band; Design 2 s3, "The card frame".)
     if (added) {
         const frame = await page.evaluate(measureCardFrame, ".org-calendar-selected");
         found.push(...frame.map(finding => ({ page: where, rule: CALENDAR_PART_RULES.entry, detail: finding.rule + ": " + finding.detail })));
@@ -1142,7 +1142,7 @@ export async function calendarParts(page, ctx) {
     return found;
 }
 
-/** The reactions inside an open card or dialog, with a mouse (AI 9 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
+/** The reactions inside an open card or dialog, with a mouse (Design 2 s6): up to two of each kind in the topmost layer are pointed at, and the property of the kind
  *  must change -- a date cell's glow (as a text box), a calendar button's swap, a text link's line, a box in a dialog's glow, a fold arrow's ground. */
 export const LAYER_REACTIONS = [
     { kind: "date cell", selector: ".date-cell input:not(:disabled):not(:focus)", property: "boxShadow", on: "parent" },
@@ -1193,7 +1193,7 @@ export async function layerHover(page) {
     return found;
 }
 
-/** The Landing page (AI 9 s4, "The Landing page"): each Organisation's name cell ends before its arrow; on a phone, Add, Export, Import and Reload are their
+/** The Landing page (Design 2 s4, "The Landing page"): each Organisation's name cell ends before its arrow; on a phone, Add, Export, Import and Reload are their
  *  symbols alone, each in the header buttons' box. */
 export async function landingPage(page, ctx) {
     await page.goto(ctx.base + "/");
@@ -1208,7 +1208,7 @@ export async function landingPage(page, ctx) {
                 out.push({ rule: "an Organisation's name ends before its arrow", detail: (arrow.getAttribute("aria-label") ?? "a row") + ": " + Math.round(name.getBoundingClientRect().right - arrow.getBoundingClientRect().left) + "px over" });
             }
         }
-        // (AN EXAMPLE LOOKS LIKE ONE (owner, 2026-12-09, item 17; Interface 12 s7): no name cell to type in, no number, no x, "Example" after its name.)
+        // (AN EXAMPLE LOOKS LIKE ONE (owner, 2026-12-09, item 17; Interface 11 s7): no name cell to type in, no number, no x, "Example" after its name.)
         for (const row of [...document.querySelectorAll(".organization-row-example")].filter(shown)) {
             const name = (row.querySelector(".organization-name-text")?.textContent ?? "an example").trim();
             if (row.querySelector("input, textarea, [contenteditable=true]") || row.querySelector(".organization-number") || row.querySelector(".organization-cell-remove") || !/^Example$/.test((row.querySelector(".organization-example-mark")?.textContent ?? "").trim())) {
@@ -1228,12 +1228,12 @@ export async function landingPage(page, ctx) {
         }
         return out;
     });
-    // (Its notes' links -- Install, Terms, Privacy -- are their line's size: AI 9 s6, "A link in a line of text".)
+    // (Its notes' links -- Install, Terms, Privacy -- are their line's size: Design 2 s6, "A link in a line of text".)
     found.push(...await page.evaluate(measureLinkInLineSize));
     return found.map(finding => ({ page: "Landing", ...finding }));
 }
 
-/** ONE LOOK FOR EACH KIND, IN EVERY LAYER (owner, 2026-12-03: "Every section exactly one style on every page"; AI 9 s6, "One label look, for every label"):
+/** ONE LOOK FOR EACH KIND, IN EVERY LAYER (owner, 2026-12-03: "Every section exactly one style on every page"; Design 2 s6, "One label look, for every label"):
  *  in the topmost layer, the look of each section band (as measureSectionBands finds them), each title band by its kind, and each label -- height, size,
  *  weight, case, spacing, where the words start and the "i" after them -- never colour, which is the System's own hue. Each look is kept as a fact; the set
  *  rows compare them over every layer the walk opens at the size. */
@@ -1244,7 +1244,7 @@ export async function layerLooks(page, ctx) {
     const read = await page.evaluate(() => {
         const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0; };
         const type = node => { const s = getComputedStyle(node); return [s.fontSize, s.fontWeight, s.textTransform, s.letterSpacing].join(" "); };
-        // (A dialog's path: its look is the part shown now's, the parts before it being regular links (AI 9 s8, "The dialog header").)
+        // (A dialog's path: its look is the part shown now's, the parts before it being regular links (Design 2 s8, "The dialog header").)
         const wordsOf = node => [...node.querySelectorAll(".dialog-heading-current")].find(shown) ?? [...node.querySelectorAll("*"), node].find(child => shown(child) && !child.closest(".info-note-button, .sr-only, .visually-hidden") && [...child.childNodes].some(text => text.nodeType === 3 && text.textContent.trim()));
         // (The words' own text: every text in the band up to its "i" (a title is split where its last word is glued to the "i"; a count may follow it).)
         const text = (node, stop) => { const rects = []; const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT); for (let child = walker.nextNode(); child; child = walker.nextNode()) { if (!child.textContent.trim() || child.parentElement.closest(".info-note, .sr-only, .visually-hidden") || (stop && (stop.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING))) { continue; } const range = document.createRange(); range.selectNodeContents(child); rects.push(...[...range.getClientRects()].filter(rect => rect.width > 0)); } return rects.length ? { left: Math.min(...rects.map(rect => rect.left)), right: Math.max(...rects.map(rect => rect.right)), lines: rects } : null; };
@@ -1282,7 +1282,7 @@ export async function layerLooks(page, ctx) {
         const titles = [...layer.querySelectorAll('[data-part~="dialog-title"], [data-part~="card-title"], [data-part~="layer-title"]')].filter(node => shown(node) && node.getBoundingClientRect().height > 2 && !bandNodes.some(band => band === node || band.contains(node) || node.contains(band)) && !node.matches(".capability-overview-bar") && !(node.closest(".purpose-pair") && getComputedStyle(wordsOf(node) ?? node).textTransform === "uppercase")).map(node => ({ kind: (node.getAttribute("data-part").match(/(dialog|card|layer)-title/) ?? ["title"])[0], name: node.textContent.trim().slice(0, 30), ...look(node, false) }));
         // (A label that is a band's words (a section band, a group's head) takes the band's look, compared with the bands.)
         const inBand = node => bandNodes.some(band => band.contains(node)) || node.closest(".section-band, .fold-group-head, .business-section-band, [data-part~='field-band'][class*='band-head']");
-        // (A box's title -- a Profile's "Specific Personal Information" -- is drawn by the label but is a kind of its own, with its bar (AI 9 s8, the title band's
+        // (A box's title -- a Profile's "Specific Personal Information" -- is drawn by the label but is a kind of its own, with its bar (Design 2 s8, the title band's
         // strength): compared with the other box titles.)
         const BOX_TITLE = ".business-segment-box > .legal-entity-org-section:first-child > .legal-entity-label-info:only-child";
         // (A table's column heading -- a Journey Stage table's head row -- is a heading, not a field's label.)
@@ -1300,7 +1300,7 @@ export async function layerLooks(page, ctx) {
     return [];
 }
 
-/** A PAYMENT PLAN'S MILESTONE ROWS IN THE CARD'S X COLUMN (owner, 2026-12-08, "The + and x buttons should align to the x cards button"; AI 9 s8, the x column):
+/** A PAYMENT PLAN'S MILESTONE ROWS IN THE CARD'S X COLUMN (owner, 2026-12-08, "The + and x buttons should align to the x cards button"; Design 2 s8, the x column):
  *  no example holds a Milestones plan, so the walk would never meet one. This place opens a copy of the example whose first resource has a Per project price
  *  and a Milestones plan of two, opens its card and measures every row's + and x against the card's own x (row-x-column). */
 export const PLAN_MILESTONE_ROWS = "a row's + and x stand in the card's x column";
@@ -1429,8 +1429,8 @@ export async function strategyThemeTitleSize(page, ctx) {
     return strategyNest(page, ctx, measureThemeTitleDialogSize);
 }
 
-/** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; AI 9 s12, "The
- *  filter and sort window"; AI 9 s4): the Segments' list opens in the card's tint, not the help box's neutral ground, its chosen row in the card's accent, not
+/** A CHAPTER TITLE'S LIST TO PICK FROM IN THE DROP-DOWN CARD'S SHAPE (owner, 2026-12-08, "Check the segment's drop-down cell size and style"; Design 2 s12, "The
+ *  filter and sort window"; Design 2 s4): the Segments' list opens in the card's tint, not the help box's neutral ground, its chosen row in the card's accent, not
  *  the app's blue, and as wide as its longest option with its 12px inside. */
 export const TITLE_MENU_CARD = "a chapter title's list is the drop-down card: the card's tint, as wide as its longest option";
 export const TITLE_MENU_PITCH = "a chapter title's list stands on the filter card's one 32px pitch: 32px rows, nothing between them";
@@ -1497,7 +1497,7 @@ export async function titleMenuCard(page, ctx) {
             out.push(Math.round(width) + "px wide, its longest option needs " + Math.round(longest + room) + "px");
         }
         const found = out.map(detail => ({ rule: "card", detail }));
-        // (AI 9 s12, "One 32px pitch": every row 32px, each row's top on the one before's foot.)
+        // (Design 2 s12, "One 32px pitch": every row 32px, each row's top on the one before's foot.)
         const boxes = options.map(option => option.getBoundingClientRect());
         boxes.forEach((box, at) => {
             if (Math.abs(box.height - 32) > 0.5) {
@@ -1537,7 +1537,7 @@ export async function titleMenuCard(page, ctx) {
 
 /**
  * THE PATH OF EVERY DIALOG OPENED IN A DIALOG (owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card ... Hovering on another, would
- * make that one fully visible"; AI 9 s8, "The dialog header"): in the dialog the walk opened, each tile that opens a view or a dialog of its own (not a card) is
+ * make that one fully visible"; Design 2 s8, "The dialog header"): in the dialog the walk opened, each tile that opens a view or a dialog of its own (not a card) is
  * opened in turn: what opens shows the path to it ("SALES FORECAST / HOMEWARE COLLECTION"), no Back stands anywhere (only the first level has one), each earlier
  * part of the path shows whole under the pointer, and its first part goes back to the dialog as the walk opened it.
  */
@@ -1594,7 +1594,7 @@ export async function dialogPaths(page, ctx) {
             continue;
         }
         const nested = now.overlays > first.overlays;
-        // (A dialog whose head is a card's head -- a Strategy Theme's (data-title-back) -- writes no path and keeps its Back: AI 9, "The Back only at the first level".)
+        // (A dialog whose head is a card's head -- a Strategy Theme's (data-title-back) -- writes no path and keeps its Back: Design 2, "The Back only at the first level".)
         if (nested && await page.evaluate(() => !![...document.querySelectorAll(".section-tile-overlay")].pop()?.querySelector("[data-title-back]"))) {
             await page.evaluate(() => [...document.querySelectorAll(".section-tile-overlay")].pop()?.querySelector(".dialog-title-back")?.click());
             await page.waitForTimeout(600);
@@ -1743,7 +1743,7 @@ export async function codeCellOneLine(_page, ctx) {
 }
 
 /**
- * EVERY FUNDING SOURCE'S SCHEDULE AS THE PAYMENT PLAN, WHATEVER ITS KIND (owner, 2026-12-12: "On funding why the one time has different lay out?"; AI 9 s11,
+ * EVERY FUNDING SOURCE'S SCHEDULE AS THE PAYMENT PLAN, WHATEVER ITS KIND (owner, 2026-12-12: "On funding why the one time has different lay out?"; Design 2 s11,
  * "The payment plan"): the walk opens a dialog's first card only -- the example's first Funding Source is Milestones -- so a One-time schedule, whose
  * Expected beside it took the general "labels above among labels above" rule and put the dropdown under its label, was never measured. In the Funding
  * dialog this opens each Funding Source's floated card in turn and measures its schedule (measurePlanSameAsPaymentPlan), naming the card.

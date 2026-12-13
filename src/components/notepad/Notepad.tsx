@@ -380,7 +380,7 @@ function NoteGroup({ group, focusNoteIds }: { group: NoteGroupValue; focusNoteId
 /**
  * A new note in view where it is typed (owner, 2026-12-13: "When tapping to create a note, the card should get at that level"): its text box
  * takes the focus without the browser's own jump, the card scrolls into the list's view, and again once a phone's keyboard has opened and
- * shrunk the window (visualViewport), so it stands above the keyboard. AI 9 s10.
+ * shrunk the window (visualViewport), so it stands above the keyboard. Design 2 s10.
  */
 export function showNewNote(panel: HTMLElement | null, id: string): void {
     const card = panel?.querySelector<HTMLElement>(`[data-note-id="${id}"]`);

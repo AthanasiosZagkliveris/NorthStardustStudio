@@ -65,7 +65,7 @@ describe("limitedNumberText", () => {
         expect(shownNumberText("")).toBe("");
     });
 
-    it("picks the width step from what the field allows (Library 2, VAR019; owner, 2026-12-08)", () => {
+    it("picks the width step from what the field allows (Design 7, VAR019; owner, 2026-12-08)", () => {
         expect(numberStep(NUMBER_LIMITS.months)).toBe("square");
         expect(numberStep(NUMBER_LIMITS.years)).toBe("square");
         expect(numberStep(NUMBER_LIMITS.percent)).toBe("xs");

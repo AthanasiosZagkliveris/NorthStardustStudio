@@ -23,7 +23,7 @@ import { FILL_OFF } from "../../controls/fillOff.ts";
  * `oneLine`: a code (a registration or tax number) keeps ONE line, never wraps,
  * and slides inside its box where it is longer than the box: a text input (owner, 2026-12-12,
  * a registration number wrapped onto two lines on a phone: "keep it in a single
- * line"; AI 9 s4, "A phone's colours, dialogs and cards (round 6)": a one-line
+ * line"; Design 2 s4, "A phone's colours, dialogs and cards (round 6)": a one-line
  * cell keeps its one line).
  */
 export default function CardNameInput({ ariaLabel, placeholder, disabled = false, value, onChange, oneLine = false }: {

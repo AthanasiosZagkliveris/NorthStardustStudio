@@ -55,7 +55,7 @@
 
 /* A CARD MADE FROM EARLIER ANSWERS (owner, 2026-11-20 18:35 UTC+2: a Relationship or a Customer Source the answers made): no x, so no x column -- its cells take that
    room, to the card's padding. A FLOATED one keeps the x column's room as every floated card does (owner, 2026-12-11: "Even if the Sales Forecast floated cards
-   have not x (delet) button, they still should have the gap, that the other floated cards have"; AI 9 s6 item 6, "56px ... on a card with no x"): the floated
+   have not x (delet) button, they still should have the gap, that the other floated cards have"; Design 2 s6 item 6, "56px ... on a card with no x"): the floated
    rule below (44px) holds for it; walk row "floated-x-room". */
 .business-foundation-card.card-made-by-app {
 
@@ -214,7 +214,7 @@
 
 }
 
-/* (A name written as words, not typed in a cell -- a founder's -- starts the figure and 12px after its number, as every written card name (AI 9 s2, "A number
+/* (A name written as words, not typed in a cell -- a founder's -- starts the figure and 12px after its number, as every written card name (Design 2 s2, "A number
    stands 12px before what it numbers"); it took the cell's start, 22px after "1." (owner, 2026-12-10, a founder's card).) */
 .floating-card-body .legal-entity-card > .legal-entity-card-head > .strategy-name-static,
 .column-tile-content .legal-entity-card:not(.floating-card-body *) > .fold-card-head > .strategy-name-static {
@@ -461,7 +461,7 @@ main.conversation-content[data-reserve],
 }
 
 /* ==========================================================
-   GLOBAL STYLE OF A FIELD'S LABEL AND OF A CARD'S TITLE (docs/11-ai/09-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Labels and titles").
+   GLOBAL STYLE OF A FIELD'S LABEL AND OF A CARD'S TITLE (docs/08-design/02-layout-rules.md, the tile and card pattern folded in on 2026-11-21, "Labels and titles").
    A LABEL: the body size (18px), regular, the card's label colour -- a field's name, the name of an optional field ("Links", "Description"), and the part labels
    of a channel card ("Offerings", "Actions", "Expenses") alike. A TITLE of a card that has no name cell (a name the app wrote: a channel's, a founder's, a
    requirement's of the Founders' profile): the body size, semi-bold, the strong text colour, on the same line as its number. A typed name is the cell's value
@@ -481,7 +481,7 @@ main.conversation-content[data-reserve],
 
 :is(.floating-card-body, .section-tile-dialog) :is(.strategy-name-static, .business-subchannel-name) {
 
-    /* (A card's title is the item step, AI 9 s4, "Text sizes by screen group", 2026-12-08.) */
+    /* (A card's title is the item step, Design 2 s4, "Text sizes by screen group", 2026-12-08.) */
     font-size: var(--font-item);
 
     font-weight: 600;
@@ -883,7 +883,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 }
 
-/* (THE BACK ONLY AT THE FIRST LEVEL (owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card"; AI 9, "The dialog header"): a view opened
+/* (THE BACK ONLY AT THE FIRST LEVEL (owner, 2026-12-11: "The Back arrow should appear only at the 1st dialogue card"; Design 2, "The dialog header"): a view opened
    inside a dialog, or a dialog opened inside another (data-path-deep), has no Back -- the earlier parts of its path go back -- so its foot holds none either. A
    dialog covered by the one opened inside it shows no Back under that one (above: it stood as a "BACK" band under Social Media). A phone, upright or held
    sideways (the complement of LAYER_TOP_BACK_QUERY below), keeps its Back at the layer's top: it writes the layer's own name without the path. Walk row
@@ -1297,7 +1297,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
-    /* (A list is as wide as its longest option at the screen's text size (its sizer; Interface 1, the shared dropdown):
+    /* (A list is as wide as its longest option at the screen's text size (its sizer; Design 4, the shared dropdown):
        at a monitor's 18px the 108px cell cut "Monthly" to "Mont..." (owner, 2026-12-10, Maya Chen's Frequency). walk row "picker-options-whole".) */
     .floating-card-body .business-founder-open .business-founder-grid > .business-foundation-field > .option-picker {
 
@@ -1810,9 +1810,9 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
 }
 
-/* (A FOUNDER'S AND A DELIVERY'S LABELS ON ONE LINE ON AN UPRIGHT PHONE (owner, 2026-12-13, the Founders card: "Review the cells size", "Also the columns layout"; AI 9 s5, "A
+/* (A FOUNDER'S AND A DELIVERY'S LABELS ON ONE LINE ON AN UPRIGHT PHONE (owner, 2026-12-13, the Founders card: "Review the cells size", "Also the columns layout"; Design 2 s5, "A
    measured label column"): the card's label column is its widest label and "i" (OneLabelColumn, --phone-label-col: read on an upright phone only, so a wider screen keeps its own column), never under the phone's 112px, and
-   never so wide that a Date cell (160px, AI 9 s4) and its 12px no longer fit beside it inside the 16px gutters; "Working Hours", "Delivery Hours" and
+   never so wide that a Date cell (160px, Design 2 s4) and its 12px no longer fit beside it inside the 16px gutters; "Working Hours", "Delivery Hours" and
    "Allowance ($)" stood on two lines in 112px. Check `measured-column-cards`.) */
 @layer screen {
 
@@ -1821,12 +1821,12 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     .business-foundation-card:is(.business-founder-open:not(.floating-card-body *), .delivery-card) {
 
         --card-label-col: clamp(112px, var(--phone-label-col, 0px), 100vw - var(--gap-16, 16px) * 2 - var(--gap-12) - 160px);
-        /* (Its Start date's side label on the same column, so every cell starts at one x: AI 9 s11.) */
+        /* (Its Start date's side label on the same column, so every cell starts at one x: Design 2 s11.) */
         --side-label-short: var(--card-label-col);
 
     }
 
-    /* (A Delivery card holds no date: its widest cell is the Code step, 128px (AI 9 s4), so its column may run to that.) */
+    /* (A Delivery card holds no date: its widest cell is the Code step, 128px (Design 2 s4), so its column may run to that.) */
     .business-foundation-card.delivery-card {
 
         --card-label-col: clamp(112px, var(--phone-label-col, 0px), 100vw - var(--gap-16, 16px) * 2 - var(--gap-12) - 128px);
@@ -1834,7 +1834,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
     }
 
     /* (A Delivery card's side fields and its people's hours on that one column: Delivered's "Per unit", Calendar Time and each person's cell started at
-       three x's, 206, 206 and 136px (owner, 2026-12-13, Delivery: "Fix the columns"; AI 9 s11, "A card's cells start at one left edge").) */
+       three x's, 206, 206 and 136px (owner, 2026-12-13, Delivery: "Fix the columns"; Design 2 s11, "A card's cells start at one left edge").) */
     .business-foundation-card.delivery-card :is(.business-field-side, .delivery-person) {
 
         grid-template-columns: var(--card-label-col) minmax(0, 1fr);

@@ -265,12 +265,12 @@ export function generateDtcg(): string {
     };
     root["tint-step"] = {
         $type: "number",
-        $description: "How much of its card's ink each kind of part is drawn in, 0 to 1 (AI 9 section 8, \"Every tint has a reason\").",
+        $description: "How much of its card's ink each kind of part is drawn in, 0 to 1 (Design 2 section 8, \"Every tint has a reason\").",
         ...Object.fromEntries(Object.entries(tintSteps).map(([name, value]) => [name, { $value: value / 100 }]))
     };
     root.rhythm = {
         $type: "dimension",
-        $description: "What stands between one part of a card or dialog and the next (AI 9 section 3, \"Card body\", the one vertical rhythm).",
+        $description: "What stands between one part of a card or dialog and the next (Design 2 section 3, \"Card body\", the one vertical rhythm).",
         ...Object.fromEntries(Object.entries(rhythm).map(([name, value]) => [name, dimension(value)]))
     };
     root.$extensions = { "com.northstardust": { cssOnly, seeds } };
@@ -291,10 +291,10 @@ export function generateSizesCss(): string {
     out.push("    /* The gap scale: --gap-<n> is n px. */");
     for (const value of gaps) out.push("    --gap-" + value + ": " + value + "px;");
     out.push("");
-    out.push("    /* The tint steps: how much of its card's ink each kind of part is drawn in (AI 9 section 8, \"Every tint has a reason\"). */");
+    out.push("    /* The tint steps: how much of its card's ink each kind of part is drawn in (Design 2 section 8, \"Every tint has a reason\"). */");
     for (const [name, value] of Object.entries(tintSteps)) out.push("    --tint-step-" + name + ": " + value + "%;");
     out.push("");
-    out.push("    /* The rhythm table: what stands between one part of a card or dialog and the next (AI 9 section 3, \"Card body\"). */");
+    out.push("    /* The rhythm table: what stands between one part of a card or dialog and the next (Design 2 section 3, \"Card body\"). */");
     for (const [name, value] of Object.entries(rhythm)) out.push("    --rhythm-" + name + ": " + value + "px;");
     out.push("");
     out.push("}");
