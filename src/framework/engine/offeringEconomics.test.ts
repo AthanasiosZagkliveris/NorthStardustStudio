@@ -50,6 +50,15 @@ describe("the cost of each Offering (Questions 20, 15.2: time-driven activity-ba
         expect(unknown.rows.reduce((sum, row) => sum + row.runningOfOne * row.sales, 0)).toBeCloseTo(2000, 6);
     });
 
+    it("shares by revenue where the founders have no delivery hours available, with no division by nothing", () => {
+        // A founder who delivers nothing (the work is staff's or outside people's): 0 hours available a month.
+        const zero = offeringEconomics(outlook, lines, 0, { product: 4, workshop: 2 });
+        expect(zero.rate).toBeNull();
+        expect(zero.rows.every(row => row.sharedBy === "revenue")).toBe(true);
+        expect(zero.rows.every(row => Number.isFinite(row.runningOfOne) && Number.isFinite(row.full) && Number.isFinite(row.margin ?? 0))).toBe(true);
+        expect(zero.rows.reduce((sum, row) => sum + row.runningOfOne * row.sales, 0)).toBeCloseTo(2000, 6);
+    });
+
     it("says what a sale gives where its price is below its direct cost", () => {
         const below = offeringEconomics({ inputs: { fixed: 0 }, streams: [analysis("trade", 48, 72, 30)] }, [], 100, { trade: 1 });
         expect(below.rows[0]).toMatchObject({ contribution: -24, full: 72 });

@@ -188,6 +188,17 @@ describe("capacity: the founders' hours", () => {
         expect(check.firstShortfall).toBe(1);
     });
 
+    it("flat monthly sales (no seasons yet, Questions 18, 2.3): the busiest month is the first at the level, with no shortfall and whole figures", () => {
+        const flat = capacityCheck([founder], { build: [3, 3, 3, 3] }, { build: { ...createDelivery(), hours: { f: "18" } } }, 4)!;
+        // 3 builds x 18 h = 54 h of 96, the same each month: the first month is the busiest.
+        expect([flat.peak, flat.peakIndex, flat.firstShortfall]).toEqual([54, 0, null]);
+        expect([flat.founders[0].peakIndex, flat.founders[0].firstAboveCeiling]).toEqual([0, null]);
+        // No sales yet: nothing needed, no shortfall, no figure that is not a number.
+        const none = capacityCheck([founder], { build: [0, 0, 0, 0] }, { build: { ...createDelivery(), hours: { f: "18" } } }, 4)!;
+        expect([none.peak, none.peakIndex, none.firstShortfall]).toEqual([0, 0, null]);
+        expect(none.needed.every(Number.isFinite)).toBe(true);
+    });
+
     it("effort from before the split counts on its first deliverer", () => {
         expect(deliveryAllocation({ ...createDelivery(), effort: "30", deliverers: ["f"] })).toEqual({ f: 30 });
         expect(deliveryEffort({ ...createDelivery(), hours: { f: "18", dev: "12" } })).toBe(30);
