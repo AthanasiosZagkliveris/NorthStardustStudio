@@ -37,6 +37,7 @@ const AI = [
   ["docs/11-ai/01-ai-collaboration-rules.md", "rules", "Standing rules for an AI assistant: commit but do not push, no unrequested changes, when to ask, what done requires, how work flows.", true],
   ["docs/11-ai/02-review.md", "rules", "The standard a screen is judged by: criteria by kind (type, spacing, controls, colour, tiles, cards, tables, windows, pages, data), how each is measured and the report (sections 1 to 12), and the checklist to tick before saying done (section 13).", true],
   ["docs/11-ai/03-toolchain-and-verification-playbook.md", "playbook", "What to run after a change (typecheck, tests, the lints and document checks, build, layout check) and the list of expected test failures.", true],
+  ["docs/11-ai/11-github-process.md", "playbook", "The GitHub process, step by step: branch, pull request, checks, taking main in, merge, after the merge; each step names the document that owns its rule.", true],
   ["docs/11-ai/04-code-map.md", "reference", "Where things are in src: the folders and what is in each; the rules for a new file.", true],
   ["docs/11-ai/05-folder-plan.md", "reference", "The folders of the repository: the app files, the examples, the working files and the exports, and the documents folder.", true],
   ["docs/11-ai/06-framework-conventions-and-patterns.md", "reference", "The architectural patterns and the data model of the framework.", true],

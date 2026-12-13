@@ -1,0 +1,49 @@
+# 11. The GitHub process
+
+Status: **playbook**, written 2026-12-12. The steps every change takes on GitHub, from a branch to `main` and the app, in order, with the document that owns each rule; read it before opening a pull request, and come back to it when unsure what comes next.
+
+This file is the route; it holds no rule of its own. Each step names the document that owns its rule (owner, 2026-12-12 23:39 UTC+2: "document the process that we follow on GitHub. To have a guide, refer on it when it is necessary, and stay on track").
+
+## 1. Start
+
+1. **One item, one pull request.** Each reported item, or a group the owner sent together, is its own short pull request off the latest `main`; never add to a long-running one (AI 1, "Always").
+2. **Branch from the latest `main`** (`git fetch origin main`, branch from `origin/main`). One session edits the owner's folder at a time; a cloud session works on its own branch.
+3. **Docs first, then code, then checks**: the rule in its owning document, the change in the shared part, a row of the rule table for every newly reported item (AI 9 s18, "The rule table"; `docs/design-system.md`).
+
+## 2. Before pushing
+
+1. **Verify** in the order of AI 3, "Verify a change, in order": the typecheck, the tests the change touches, `npm run verify`'s fast checks, a look at the screens it changes. Long runs (the full layout check, the screens) run on GitHub, not on the owner's computer (AI 3, "Continuous integration").
+2. **Write the log row** (Records 1, the only place a change is written) and run `npm run docs:index` (AI 1, "Always").
+3. **Commit** with a message that says what changed and cites the rule ("AI 9 s11").
+
+## 3. The pull request
+
+1. **Open it** into `main` with:
+   - the attribution lines the session gives, first;
+   - what changed and the rule it follows, by document and section;
+   - the line `Screens: phone upright, phone sideways, laptop` naming only the sizes meant to change, or `Screens: none` (AI 3, "The screen comparison").
+2. **The checks start by themselves** (AI 3, "Continuous integration"): `verify` (about 4 to 6 minutes), then a small `plan` job each for `layout` and `screens` that starts only the parts with work: layout in up to nine parts, only the rows the change reaches; screens in up to fourteen, only where the change draws (AI 3, "Only the parts with work"). Twenty jobs run at once on the owner's plan; the rest wait their turn.
+3. **Read every check.** A red check is real: triage it (AI 3, "How to triage a red result"), fix it on the same branch and push again. Never skip, disable or baseline a known finding to turn it green (AI 3; AI 9 s18). After screens, open each place its summary lists and check it is the change meant.
+
+## 4. When `main` moves
+
+1. A pull request merges only after its checks ran on the current `main` (behind by 0 commits), because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343).
+2. So when `main` gains a commit, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
+3. That run is short: verify runs whole, layout and screens only where the branch and `main`'s new commits meet (AI 3, "Continuous integration", "After main moves").
+
+## 5. Merge
+
+1. **Merge once every check is green and the branch is current**, without asking the owner (AI 1, "Always"; owner, 2026-12-10: "Push and merge should be automatically done without my permission"). Merging is the session's job, never the owner's.
+2. **Squash and merge**, the title kept with its pull request number, then delete the branch.
+3. **Tell the owner it is merged**, in one line, with the link.
+
+## 6. After the merge
+
+1. **The app updates by itself**: `main` deploys to app.northstardust.studio (Cloudflare Pages); the installed apps offer "A new version of Tiles is ready: press Reload". The owner never pulls or restarts anything.
+2. **The nightly run** (02:17 UTC, `.github/workflows/nightly.yml`) walks every row at every size and opens an issue with what is new since the night before (AI 3, "Continuous integration"). Each finding is fixed as its own pull request (sections 1 to 5), and the issue is closed once every finding in it is fixed.
+3. **Finish**: close what the change finished (its issue, its thread), and leave nothing open that waits on no one.
+
+## 7. Later, at the Beta
+
+1. **The repository becomes private** when the Beta is published: GitHub Actions minutes are no longer free (2,000 a month on the Free plan), so review this process then with the owner (AI 3, "Continuous integration").
+2. **It moves to the northstardust organisation** before the Beta: turn on GitHub's merge queue then, which tests each pull request on top of `main` and the ones ahead of it, so section 4 is done by GitHub (AI 3, "After main moves").

@@ -17,6 +17,7 @@ Documents cite one another by number ("Interface 1" is `../06-interface/01-share
 | If you are going to... | Read first | Then |
 |---|---|---|
 | Do any work at all (every session) | `01-ai-collaboration-rules.md`, `03-toolchain-and-verification-playbook.md` | |
+| Open, update or merge a pull request | `11-github-process.md` | `03-toolchain-and-verification-playbook.md`, "Continuous integration" |
 | Change or add something on screen (a table, tile, card, page, control) | `02-review.md` (section 13, the checklist), then grep `09-layout-rules.md` for the name of the thing | `08-card-kinds.md`, `10-layout-assets.md`; from `../06-interface/`: `01-shared-components.md` (use the shared components), `05-reactions.md`, `08-tooltips.md`, `07-popups.md` |
 | Judge or review a screen | `02-review.md` (sections 1 to 12, the standard and how to measure it; section 13, the list to tick) | `09-layout-rules.md` |
 | Change the Customer Engagement page | `09-layout-rules.md`, section 11 | `08-card-kinds.md` |
@@ -29,6 +30,7 @@ Documents cite one another by number ("Interface 1" is `../06-interface/01-share
 
 **Standing rules and procedure**
 - `01-ai-collaboration-rules.md`: the standing rules (commit, push and merge once green without asking; no unrequested changes; ask or decide; what "done" requires) and how work flows.
+- `11-github-process.md`: the GitHub process, step by step (branch, pull request, checks, taking `main` in, merge, after the merge), each step pointing to the document that owns its rule.
 - `03-toolchain-and-verification-playbook.md`: the exact procedure (typecheck, tests, the checks, build, layout check, look) and the list of expected test failures.
 
 **Changing the screens (rules; a check enforces most of them)**
