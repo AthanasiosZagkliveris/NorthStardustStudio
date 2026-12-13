@@ -11,6 +11,7 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-12-06, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-13 | **Running costs by share** (owner: "a table with % of total costs"): the Costs dialog lists the running costs a month, the largest first, each with its share; the five largest by name, the rest together (Questions 20 s1). |
 | 2026-12-13 | **The Business Plan carries a one-table financial summary** (owner: documents cover what real ones require; each figure the same in every document): its Financial Documents part opens with the funding need, available, gap, amount sought, revenue and fixed costs a month and break even (Lumen: £60,183, £46,000, £14,183, £26,000, £12,839, £7,327, Nov 2025). Questions 20 s9. |
 | 2026-12-13 | **The Business Model Canvas keeps a few short items a block** (owner: documents cover what real ones require; Strategyzer: a crystal-clear canvas): channels by kind (Lumen: 32 lines become 11), partners by kind, costs by main group (the founders' pay one line, Lumen £5,400 a month; each sale's own costs one line). Questions 20 s9. |
 | 2026-12-13 | **The Business Plan names the channels by kind** (owner: "Is it necessary to mention all the subchannels?"; real plans group them): Marketing and Sales has a row a channel category (Lumen's London Homemakers: 22 channel rows become one row a kind); each channel in full moves to the Appendix, "Channels in Full". Questions 20 s9. |

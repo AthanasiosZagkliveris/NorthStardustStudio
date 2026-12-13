@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,474 tests in 234 files.**
+**2,478 tests in 235 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 935 | 72 |
+| [Business rules](#business-rules-every-test) | 939 | 73 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1895,7 +1895,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-72 files, 935 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+73 files, 939 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 463 tests)
 
@@ -3078,7 +3078,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (5 files, 137 tests)
+### src/framework/engine/financial/ (6 files, 141 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3161,6 +3161,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - nothing is set aside when the startup fund already equals the target
   - the fund starts at the opening with the startup fund and grows by the monthly share until it reaches the target (4,000 at 4% is 160 a month)
   - cannot be reached with no OpEx or no rate
+
+#### costShares.test.ts (4)
+
+- **costShares** (4)
+  - lists the running costs largest first, each with its share of the total
+  - names the five largest and puts the rest together as Everything else
+  - shows a single leftover cost by its own name
+  - leaves out costs of nothing and has no rows when nothing is spent
 
 #### FinancialModel.test.ts (37)
 

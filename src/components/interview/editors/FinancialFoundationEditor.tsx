@@ -13,6 +13,7 @@ import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef,
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment } from "../../../framework/engine/financial/FinancialModel.ts";
+import { costShares, shareText } from "../../../framework/engine/financial/costShares.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
@@ -419,6 +420,7 @@ export default function FinancialFoundationEditor({
 
 
         const saleText = saleTextOf(rows);
+        const runningShares = costShares(rows.filter(row => row.bucket === "running").map(row => ({ name: row.line.name.trim() || "A cost", amount: row.amount })));
 
         // THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2: "I do not want the cost to present the same information with the inventory. It
         // would have been better to define the costs of each offering"): a row for each Offering sold, its direct cost, its share of the running costs and its full cost
@@ -456,6 +458,50 @@ export default function FinancialFoundationEditor({
                         info: ["The variable costs that move with sales (COGS): prices per unit, and costs that are a percent of revenue. They decide the break-even."]
                     }
                 ]} />
+
+                {/* THE RUNNING COSTS BY SHARE (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; Questions 20, s9): the largest first, with each one's share
+                    of the running costs a month, so the founder sees which few costs to work on. */}
+                {runningShares.rows.length > 1 && (
+                    <div className="financial-table-scroll" data-anchor="financial-running-shares">
+                        <p className="financial-total">
+                            <strong>
+                                <InfoText text="Running costs by share">
+                                    <InfoNote
+                                        label="Running costs by share"
+                                        points={[
+                                            "Each running cost a month as a share of all of them, the largest first. The few largest are where a change of supplier, hours or plan saves most.",
+                                            "Based on: the common-size statement, each line as a share of the total (CIMA (2005), Management Accounting Official Terminology)."
+                                        ]}
+                                        fullList
+                                    />
+                                </InfoText>
+                            </strong>
+                        </p>
+                        <FigureTable>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Cost</th>
+                                    <th scope="col">A month</th>
+                                    <th scope="col">Share</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {runningShares.rows.map((row, at) => (
+                                    <tr key={row.name + ":" + at}>
+                                        <th scope="row">{row.name}</th>
+                                        <td>{format(row.amount)}</td>
+                                        <td>{shareText(row.share)}</td>
+                                    </tr>
+                                ))}
+                                <tr>
+                                    <th scope="row">Total</th>
+                                    <td>{format(runningShares.total)}</td>
+                                    <td>100%</td>
+                                </tr>
+                            </tbody>
+                        </FigureTable>
+                    </div>
+                )}
 
                 {/* The pre-operational budget: what is dated before the Opening Date (rule F1); opening stock is apart, after the contingency. */}
                 {openingDate !== "" && funds.schedule.total + funds.schedule.openingInventory > 0 && (
