@@ -229,25 +229,6 @@
    ]
   },
   {
-   "kind": "text field",
-   "cls": "interview-input",
-   "aria": "SBA Microloan provider",
-   "label": "Lender",
-   "placeholder": "",
-   "w": 206,
-   "h": 44,
-   "size": 18,
-   "rowsAttr": 1,
-   "minLines": null,
-   "filled": true,
-   "filledLines": 1,
-   "chars": 56,
-   "where": "floating card",
-   "scenes": [
-    "Business System / Financials / tile Funding / card 1"
-   ]
-  },
-  {
    "kind": "text area",
    "cls": "interview-input.business-foundation-note",
    "aria": "SBA Microloan purpose",
