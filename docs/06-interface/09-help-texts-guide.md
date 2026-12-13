@@ -145,3 +145,17 @@ The owner asked (2026-12-03): *"Existed arrows that provide information should c
 
 Sources: W3C, [Understanding SC 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) (Level AAA, applied here as the target) and SC 1.4.12 Text Spacing (Level AA); Dyslexia Scotland, [Dyslexia-friendly typed formats](https://dyslexiascotland.org.uk/dyslexia-friendly-typed-formats) (left-aligned, no italics, short paragraphs, bullets, generous spacing). Found on 2026-12-03 by a search; the pages themselves could not be opened from the build machine, so the figures are those the criteria are known by and are to be read again (Research 1).
 
+
+## 6. Words that fit the device (owner, 2026-12-13)
+
+The owner's words: "the app guide should fit on the users device. Mentioning shortcut on mobile does not make sense. Check if there are other information, in other parts too, that they should be adjusted on different devices."
+
+Every text that tells the user how to use the app -- the Handbook (App Guide, Specs & Limitations), the first-visit tour, a banner, a holder's words -- is said the way the device in hand works:
+
+1. **A touch screen** (no pointer that hovers, a finger that taps: `(hover: none) and (pointer: coarse)`, `isTouch` / `useTouch` in `src/components/controls/touch.ts`) reads every Click as Tap.
+2. **What needs a keyboard or a pointer is left out on a touch screen**: a shortcut (Ctrl+K, ⌘K, Escape, the arrow keys), hovering (a tooltip: a finger shows none, Interface 7). The Handbook's "Keyboard shortcuts" part shows with a mouse or a trackpad only.
+3. **Where the place differs**, the text says where it is on that device (Back, the pages' rail).
+4. **One part says it**: `src/data/deviceWords.ts` -- a text is a `DeviceText`, one string (Click read as Tap) or `{ pointer, touch }`; a Handbook block or part marked `on: "pointer"` or `on: "touch"` shows on that device only. The first-visit tour's words (Interface 11, section 5) use the same `tapped`.
+5. **The check**: `src/data/deviceWords.test.ts` fails when the Handbook shown on a touch screen names a shortcut, a key, hovering, a click, a mouse or a computer.
+
+Places it covers today (2026-12-13): the App Guide (Back, the Capabilities' arrows, the pages' rail, the KPI tooltip, Search's shortcut, the Appearance's Auto, the Keyboard shortcuts part), Specs & Limitations (the two shortcut lines), the Notes panel's "Picking: tap a field or card", a brand image's empty holder ("Tap to choose" for "Drag or click") and the action picker's banner ("Tap an action to link it to ...", without "Esc to cancel"). Tooltips need nothing: a finger raises none.

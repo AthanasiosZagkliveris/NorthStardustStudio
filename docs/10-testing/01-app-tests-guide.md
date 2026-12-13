@@ -116,13 +116,13 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,453 tests in 232 files.**
+**2,456 tests in 233 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
 | [Business rules](#business-rules-every-test) | 917 | 71 |
-| [Saved data and examples](#saved-data-and-examples-every-test) | 176 | 23 |
+| [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
 | [Content files](#content-files-every-test) | 63 | 1 |
@@ -3323,9 +3323,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Saved data and examples: every test
 
-23 files, 176 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
+24 files, 179 tests. Saving and loading an Organisation, bringing old answers up to date, the two example businesses, the glossary places and the shared hooks.
 
-### src/data/ (5 files, 41 tests)
+### src/data/ (6 files, 44 tests)
 
 #### betaQuestionnaire.test.ts (9)
 
@@ -3339,6 +3339,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - rates only the documents and tools opened, and leaves out a group with none
   - counts an answer only when it fits its question
   - sets E9's range by the Organisation's currency, US dollars for any other
+
+#### deviceWords.test.ts (3)
+
+- **words that fit the device** (3)
+  - reads Click as Tap on a touch screen, and keeps it with a pointer
+  - shows no shortcut, key, hover or click in the Handbook on a touch screen
+  - keeps the keyboard shortcuts with a mouse or a trackpad
 
 #### edition.test.ts (3)
 

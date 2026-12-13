@@ -6,11 +6,22 @@
  * limitations) and the Overview, part 5 (the future features); a change there that the user would notice is made here too.
  */
 
+import type { DeviceText } from "./deviceWords.ts";
+
+/*
+    WORDS THAT FIT THE DEVICE (owner, 2026-12-13: "the app guide should fit on the users device. Mentioning shortcut on mobile does not make sense"; Interface 9,
+    section 6): a text or a point is a DeviceText -- said the same way everywhere (Click reads Tap on a touch screen), or { pointer, touch }; a block or a part
+    marked `on: "pointer"` is shown only with a mouse or a trackpad (the keyboard shortcuts), `on: "touch"` only on a touch screen.
+*/
+
+/** Where a block or a part shows: everywhere (unmarked), only with a pointer, or only on a touch screen. */
+type Shown = { on?: "pointer" | "touch" };
+
 /** One block of a Handbook section: a paragraph, or a list of short points. */
-type HandbookBlock = { text: string } | { points: readonly string[] } | { tour: string };
+type HandbookBlock = ({ text: DeviceText } | { points: readonly DeviceText[] } | { tour: string }) & Shown;
 
 /** A part of a Handbook tab: its heading and its blocks. */
-export interface HandbookPart {
+export interface HandbookPart extends Shown {
     heading: string;
     blocks: readonly HandbookBlock[];
 }
@@ -25,7 +36,10 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "Everything saves as you type. \"Saved\" in the header says the last answer is kept.",
                 "Your answers stay in this browser on this device. Export an Organisation to keep a copy or to move it to another device.",
                 "Every \"i\" is help: press it beside a title, a question or a tile to read what it means and how to answer it.",
-                "Back and Escape take you back to where you came from. Back stands at the bottom left; on an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
+                {
+                    pointer: "Back and Escape take you back to where you came from. Back stands at the bottom left.",
+                    touch: "Back takes you back to where you came from. It stands at the bottom left; on an upright phone it is the arrow beside the open dialog's or card's title, which stays at the top while you scroll."
+                }
             ] },
             // (Interface 11, section 2: both tours, played again from the Organisations screen.)
             { tour: "Show the tour again" }
@@ -49,9 +63,12 @@ export const APP_GUIDE: readonly HandbookPart[] = [
         heading: "Systems, pages and tiles",
         blocks: [
             { points: [
-                "On the Capabilities page, choose a Capability: its page shows its Systems, each listing its pages, chapters or sections; press a line to go straight there. The arrow beside the Capability's name opens what it is. The arrows and the left and right keys go round the Capabilities. Then choose a System: it opens at its page, and the arrow beside its name opens what it does.",
+                "On the Capabilities page, choose a Capability: its page shows its Systems, each listing its pages, chapters or sections; press a line to go straight there. The arrow beside the Capability's name opens what it is. The arrows go round the Capabilities. Then choose a System: it opens at its page, and the arrow beside its name opens what it does.",
                 "A System's tile lists what it holds: its PAGES; the CHAPTERS of its one page; or the SECTIONS of its one chapter.",
-                "The rail at the left lists the System's pages, each bullet showing its state: empty, in progress or defined. The arrows go to the previous and the next page.",
+                {
+                    pointer: "The rail at the left lists the System's pages, each bullet showing its state: empty, in progress or defined. The arrows, or the left and right keys, go to the previous and the next page.",
+                    touch: "The rail lists the System's pages, each bullet showing its state: empty, in progress or defined; on a phone, and on a tablet held sideways, it runs along the foot of the screen. The arrows go to the previous and the next page."
+                },
                 "A page holds large tiles. Press a tile to open its dialog; press a card in it to open the card beside the dialog. The arrows beside a card step through its list.",
                 "A card that still lacks an answer shows the field in red with a short reason, and its tile flashes until it is given.",
                 "Answer the Systems in order: each later page starts from what the earlier ones say."
@@ -66,11 +83,12 @@ export const APP_GUIDE: readonly HandbookPart[] = [
                 "◐ A half-filled circle: in progress. Some answers are given, some still wait.",
                 "● A filled circle: defined. Every answer the page asks for is given.",
                 "The shapes stand beside a Capability's Systems, a System's pages, chapters and tiles, and on the rails; the colour is never the only sign.",
-                "A short word on a tile (KPI) shows its full name when you hover over it.",
                 "› and ‹ arrows go to the next and the previous page; a ▷ beside a title drops its help under it.",
                 "+ adds a card or a line. An x removes one, after you confirm where a removal cannot be undone.",
                 "The funnel picks what a list shows: All first, or one choice at a time."
-            ] }
+            ] },
+            // (A touch screen shows no tooltips: Interface 7, a finger shows none.)
+            { on: "pointer", points: ["A short word on a tile (KPI) shows its full name when you hover over it."] }
         ]
     },
     {
@@ -78,18 +96,20 @@ export const APP_GUIDE: readonly HandbookPart[] = [
         blocks: [
             { text: "Menu, in the header, holds the tools:" },
             { points: [
-                "Search (also Ctrl+K): pages, fields, glossary terms and your answers.",
+                { pointer: "Search (also Ctrl+K, or ⌘K on a Mac): pages, fields, glossary terms and your answers.", touch: "Search: pages, fields, glossary terms and your answers." },
                 "Notes: your own notes in a panel at the right. A note can link to a page, a card or a field, and a dated note shows in the Calendar.",
                 "Calendar: every date your cards hold, in a panel at the left. Press a day to see what falls on it.",
                 "Focus: on the Business System's pages, hides the rails, the help and the header so you can write without distraction.",
                 "Settings: the rates and limits every calculation uses. A value you change shows a round arrow beside its name: press it to put the app's own value back.",
-                "Appearance: Light, Sepia, Dark, or Auto to follow your computer."
+                "Appearance: Light, Sepia, Dark, or Auto to follow your device."
             ] },
             { text: "Workbook, beside Menu, holds one Organisation's documents, review, glossary and card notes. On the Organisations screen the same place holds this Handbook." }
         ]
     },
     {
         heading: "Keyboard shortcuts",
+        // (A touch screen has no keyboard to press them on: the part shows with a mouse or a trackpad only.)
+        on: "pointer",
         blocks: [
             { text: "On a Mac, an iPad or an iPhone, press ⌘ where Ctrl is written. A button's tooltip names the key it answers to." },
             { points: [
@@ -155,6 +175,8 @@ export const SPECS_AND_LIMITATIONS: readonly HandbookPart[] = [
             { points: [
                 "Works from a phone's width to a wide monitor; the pages stack in a narrow or tall window.",
                 "Built to WCAG 2.2 AA: every control can be reached with the keyboard, and text keeps its contrast.",
+            ] },
+            { on: "pointer", points: [
                 "Every shortcut pairs Ctrl or ⌘ with a key, so a single letter typed or spoken starts nothing by mistake.",
                 "On a Mac's web browser, ⌘, opens the browser's own settings; in the installed app it opens Settings."
             ] }

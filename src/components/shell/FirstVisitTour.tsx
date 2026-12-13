@@ -7,6 +7,7 @@ import {
     CAPABILITIES_TOUR, INVITATION, ORGANISATIONS_TOUR, OWN_ORGANISATION, stopWords, type CardAsks, type CardSays, type StopWords
 } from "../../data/firstVisit.ts";
 import { BETA_QUESTIONNAIRE_ON, EDITION } from "../../data/edition.ts";
+import { isTouch } from "../controls/touch.ts";
 import { FIRST_VISIT_NEXT_EVENT, FIRST_VISIT_REPLAY_EVENT, WelcomeService } from "../../services/WelcomeService.ts";
 import { TermsService } from "../../services/TermsService.ts";
 import { BETA_CHANGED_EVENT, BetaQuestionnaireService } from "../../services/BetaQuestionnaireService.ts";
@@ -183,7 +184,6 @@ function capabilities(own: boolean): Stop[] {
 
 /** A phone: the cards take the width, under or over the part; its words say Tap. */
 const isPhone = () => window.matchMedia("(max-width: 600px)").matches;
-const isTouch = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 interface Box { x: number; y: number; w: number; h: number }
 

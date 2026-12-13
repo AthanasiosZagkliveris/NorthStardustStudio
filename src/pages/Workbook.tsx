@@ -26,6 +26,8 @@ import HarvardReference from "../components/references/HarvardReference";
 import { harvardReference, referenceList } from "../framework/engine/Sources";
 import { OrganizationService } from "../services/OrganizationService";
 import { APP_GUIDE, FUTURE_FEATURES, SPECS_AND_LIMITATIONS, type HandbookPart } from "../data/handbook";
+import { deviceText } from "../data/deviceWords.ts";
+import { useTouch } from "../components/controls/touch.ts";
 import { organizationReview } from "../services/ReviewService";
 import { BetaQuestionnaireService } from "../services/BetaQuestionnaireService.ts";
 import { foundationCompleted } from "../services/ProgressService.ts";
@@ -58,17 +60,20 @@ const HANDBOOK_TEXT: Partial<Record<WorkbookTab, readonly HandbookPart[]>> = { g
 /** A section of the Handbook's own text: its parts, each a heading over its paragraphs and lists. */
 function HandbookText({ parts, label }: { parts: readonly HandbookPart[]; label: string }) {
     const navigate = useNavigate();
+    // (Words that fit the device: Interface 9, section 6; src/data/deviceWords.ts.)
+    const touch = useTouch();
+    const shown = (item: { on?: "pointer" | "touch" }) => item.on === undefined || item.on === (touch ? "touch" : "pointer");
     return (
         <section className="glossary-section handbook-section" aria-label={label}>
-            {parts.map(part => (
+            {parts.filter(shown).map(part => (
                 <div className="handbook-part" key={part.heading}>
                     <h3 className="handbook-heading">{part.heading}</h3>
-                    {part.blocks.map((block, at) => "text" in block
-                        ? <p key={at} className="handbook-text">{block.text}</p>
+                    {part.blocks.filter(shown).map((block, at) => "text" in block
+                        ? <p key={at} className="handbook-text">{deviceText(block.text, touch)}</p>
                         : "tour" in block
                             // (Both tours play again from the Organisations screen (FirstVisitTour); only the web and store version has them.)
                             ? EDITION !== "foundation" ? null : <p key={at} className="handbook-text"><TextLink onClick={() => { window.dispatchEvent(new Event(FIRST_VISIT_REPLAY_EVENT)); navigate("/"); }}>{block.tour}</TextLink></p>
-                            : <ul key={at} className="handbook-points">{block.points.map(point => <li key={point}>{point}</li>)}</ul>)}
+                            : <ul key={at} className="handbook-points">{block.points.map(point => deviceText(point, touch)).map(point => <li key={point}>{point}</li>)}</ul>)}
                 </div>
             ))}
         </section>

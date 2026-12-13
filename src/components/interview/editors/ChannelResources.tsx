@@ -39,6 +39,8 @@ import type { ActionIsolation, ActionLit } from "./ActionMarkers.tsx";
 import { actionPlacements, markTint, resourceColours, tableActionIds } from "../../../framework/engine/ActionOrder.ts";
 
 import TextLink from "../fields/TextLink.tsx";
+import { deviceText } from "../../../data/deviceWords.ts";
+import { useTouch } from "../../controls/touch.ts";
 
 /*
     A CHANNEL'S RESOURCES (ChannelResources.ts), in its cell of the
@@ -106,6 +108,8 @@ export const ActionPickService = {
  */
 export function ActionPicker() {
 
+
+    const touch = useTouch();
     const pick = useSyncExternalStore(ActionPickService.subscribe, ActionPickService.current, ActionPickService.current);
 
     useEffect(() => {
@@ -171,7 +175,7 @@ export function ActionPicker() {
 
     return (
         <div className="notepad-pick-banner" role="status">
-            {"Click an action to link it to " + pick.what + " · Esc to cancel"}
+            {deviceText({ pointer: "Click an action to link it to " + pick.what + " · Esc to cancel", touch: "Tap an action to link it to " + pick.what }, touch)}
         </div>
     );
 
