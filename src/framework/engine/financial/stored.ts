@@ -477,13 +477,18 @@ function parseFinancialFoundation(value: unknown): FinancialFoundationValue {
             const schedule = asObject(row.schedule);
             const loan = asObject(row.loan);
 
+            // (THE NAME IS WHO FUNDS IT (owner, 2026-12-13, "Name is who funds it"): a source saved with a provider, investor or lender reads it as its name,
+            // the box that asked it removed; a founder's capital keeps its founder in the provider, as Founders & Ownership writes it.)
+            const provider = asText(row.provider);
+            const byName = provider && asText(row.type) !== "founder-capital";
+
             return {
                 id: asText(row.id) || randomId("funding"),
-                name: asText(row.name),
+                name: byName ? provider : asText(row.name),
                 // (A source saved under Internal, removed 2026-11-20, is read under Other, its type and figures kept: Questions 20, section 14.)
                 category: asText(row.category) === "internal" ? "other" : oneOf(row.category, CATEGORY_IDS, "external"),
                 type: asText(row.type),
-                provider: asText(row.provider),
+                provider: byName ? "" : provider,
                 amount: asText(row.amount),
                 status: STATUS_IDS.includes(row.status as FundingStatus)
                     ? row.status as FundingStatus

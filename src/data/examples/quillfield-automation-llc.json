@@ -4362,10 +4362,10 @@
             "funding": [
               {
                 "id": "funding-s8b3a6mq",
-                "name": "SBA Microloan",
+                "name": "SBA Microloan intermediary",
                 "category": "external",
                 "type": "microloan",
-                "provider": "SBA Microloan intermediary (a Brooklyn nonprofit lender)",
+                "provider": "",
                 "amount": "15000",
                 "status": "requested",
                 "received": "",

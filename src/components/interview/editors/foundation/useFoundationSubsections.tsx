@@ -22,7 +22,7 @@ import { effectiveOfferingAnswers, effectiveProfileAnswers, effectiveProfileUser
 import NumberCell from "../../../controls/NumberCell.tsx";
 import { NUMBER_LIMITS } from "../../fields/numberInput.ts";
 import { type ProfileBox, type ProfilePart, type ProfileQuestion, DUAL_USER, OWN_TASKS_INFO, PROFILE_NOTE_HINTS, profileAgeRange, profileChoose, profileOutcomeLimit, profileRate, profileRatings, profileWho, profileQuestionsOf, profileSettle, profileUserAgeRange, profileUserQuestionsOf, profileUserSettle, profileUserWho, profileUserName, profileOptionsShown, proposedBusinessProfiles, segmentNeedTicks } from "../../../../framework/engine/choices/ProfileQuestions.ts";
-import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettledNotes, segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
+import { type SegmentBox, type SegmentQuestion, SEGMENT_QUESTIONS, writtenInNames, writtenInRows, segmentChoose, segmentOptions, segmentQuestionsOf, segmentRowChoice, segmentSettleSaved } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { DIFFERENTIATIONS, INFO as POSITIONING_INFO, choiceLimit, differentiationOptionsFor, stageLimitLine, userOutcomeOptionsFor, withStageLine } from "../legal/shared.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
 import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
@@ -370,9 +370,7 @@ export function useFoundationSubsections(earlier: Earlier) {
                 </> }]} />
             );
         };
-        const settledNotes = (box: SegmentBox) => segmentSettledNotes(box, shownAnswers, asked);
         const questionsOf = (box: SegmentBox) => {
-            const notes = settledNotes(box);
             // (A box in sections -- Box 4's Finding & Choosing, then Buying & Paying; owner, 2026-11-16 16:31 --: the group's title, as a group of fields in a card is named, where the section changes.)
             const asks = segmentQuestionsOf(box, shownAnswers, asked);
             const list = asks.flatMap((question, at) => question.group && question.group !== asks[at - 1]?.group
@@ -380,10 +378,9 @@ export function useFoundationSubsections(earlier: Earlier) {
                 // Notes: owner, 2026-12-09, round 3, "ok, so in design system, that style would reflects the sub section".)
                 ? [<span key={"group-" + question.group} className="field-group-title business-box-subtitle" role="heading" aria-level={5}>{question.group}</span>, questionOf(question)]
                 : [questionOf(question)]);
-            // (What Positioning or the answers above have set is said in one line, in the small note style the cards already use, so a hidden answer is never a silent one.)
-            return notes.length > 0
-                ? [<span key="settled" className="business-foundation-tick-note business-segment-settled">{"Set for you from Positioning and your answers above: " + notes.join("; ") + "."}</span>, ...list]
-                : list;
+            // (No line saying what Positioning or the answers above have set: owner, 2026-12-13 08:06 UTC+2, his phone's Business Data: "Why is there this
+            // information?". A question with one option left is still not shown; its answer stays that option, segmentSettle.)
+            return list;
         };
         /** A box's height in lines: its title, and each question's label and options. */
         const weightOf = (box: SegmentBox) => 2 + segmentQuestionsOf(box, shownAnswers, asked).reduce((sum, question) => sum + 2 + (question.rating ? 2 : segmentOptions(question, shownAnswers, asked).length), 0);

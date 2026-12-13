@@ -413,10 +413,9 @@ Common fields:
 
 | Field | Purpose |
 |---|---|
-| Name | Identify the funding source |
+| Name | Who funds it: the provider, investor or lender (owner, 2026-12-13, "Name is who funds it") |
 | Source Category | Internal / External / Other |
 | Funding Type | Grant / Investment / Loan / etc. |
-| Provider / Source | Who provides it |
 | Total Amount | Total expected/agreed amount |
 | Status | Current state |
 | Availability | Amount currently available |
@@ -480,7 +479,7 @@ The system should calculate resulting availability over time.
 
 For equity investment, capture only the information needed by the Business System:
 
-- Investor
+- Investor (the card's name)
 - Amount
 - Date / Timing
 - Status
@@ -498,7 +497,7 @@ The Legal Entity (1. Identity System, page 2) remains the authoritative location
 
 When the user selects **Loan**, progressively reveal:
 
-- Provider / Lender
+- Lender (the card's name)
 - Principal Amount
 - Interest Rate
 - Interest Type, where relevant

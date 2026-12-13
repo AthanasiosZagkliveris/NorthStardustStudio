@@ -932,6 +932,9 @@ export default function FinancialFoundationEditor({
                 number={index + 1}
                 name={source.name}
                 onName={(next) => changeSource(source.id, { name: next })}
+                // (THE CARD'S NAME IS WHO FUNDS IT (owner, 2026-12-13, his choice "Name is who funds it" on "How should the Funding card be simplified?"): the
+                // provider, investor or lender, so no second box asks it (the Provider field removed); its box says which by the type.)
+                placeholder={nature === "debt" ? "Lender" : nature === "equity" ? "Investor" : "Who funds it"}
                 open
                 disabled={disabled}
                 summary={summaryText(
@@ -955,10 +958,6 @@ export default function FinancialFoundationEditor({
                                         <div className="business-capability-row">
                                             {picker("Funding Type", what + " type", types, source.type,
                                                 (next) => changeSource(source.id, { type: next }), "Select a type", undefined, typeHeadings)}
-                                            {textInput(
-                                                nature === "debt" ? "Lender" : nature === "equity" ? "Investor" : "Provider / Source",
-                                                what + " provider", source.provider,
-                                                (next) => changeSource(source.id, { provider: next }))}
                                         </div>
                         ,
                                         <div className="business-capability-row">
