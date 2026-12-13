@@ -4,6 +4,10 @@ import { VitePWA } from "vite-plugin-pwa";
 import hoverOnlyWithMouse from "./tools/scripts/vite/hover-only-with-mouse.mjs";
 import expandSubjectIs from "./tools/scripts/vite/expand-subject-is.mjs";
 
+/** The industry code lists (src/data/classifications, one chunk each once built), read only when a founder picks an activity. */
+const INDUSTRY_CODE_LISTS = "**/assets/{uk-sic-2007,ie-nace-rev2,us-naics-2022,ca-naics-2022,au-anzsic-2006,nz-bic-2022,isic-rev4}-*.js";
+const INDUSTRY_CODE_LIST_URL = /\/assets\/(uk-sic-2007|ie-nace-rev2|us-naics-2022|ca-naics-2022|au-anzsic-2006|nz-bic-2022|isic-rev4)-[\w-]+\.js$/;
+
 // @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
 
@@ -46,6 +50,10 @@ export default defineConfig(async () => ({
         // browser with no woff2 would fetch -- none that runs a service worker. Kept out of the files kept for offline use: 544 KB less to download
         // at install, nothing drawn changes; Research 12, s4.)
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,json}"],
+        // (The seven industry code lists, 1.1 MB, are only read when a founder picks the Organisation's activity, and only their own country's
+        // list: kept out of the install and stored the first time one is read, so it still works offline after that; Research 12, s4.)
+        globIgnores: [INDUSTRY_CODE_LISTS],
+        runtimeCaching: [{ urlPattern: INDUSTRY_CODE_LIST_URL, handler: "CacheFirst", options: { cacheName: "industry-code-lists", expiration: { maxEntries: 14 } } }],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),

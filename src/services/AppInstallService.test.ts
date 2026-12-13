@@ -53,4 +53,18 @@ describe("AppInstallService", () => {
         expect(patterns).not.toMatch(/\bwoff\b(?!2)/);
     });
 
+    it("leaves the industry code lists out of the install and stores each the first time it is read (Research 12, s4)", async () => {
+        const { readdirSync } = await import("node:fs");
+        const config = readFileSync("vite.config.ts", "utf8");
+        const ignored = /INDUSTRY_CODE_LISTS = "([^"]*)"/.exec(config)?.[1] ?? "";
+        const lists = readdirSync("src/data/classifications").filter(name => name.endsWith(".json")).map(name => name.replace(/\.json$/, ""));
+        expect(lists.length).toBeGreaterThan(0);
+        for (const list of lists) {
+            expect(ignored).toContain(list);
+            expect(/INDUSTRY_CODE_LIST_URL = (.*);/.exec(config)?.[1] ?? "").toContain(list);
+        }
+        expect(config).toMatch(/globIgnores: \[INDUSTRY_CODE_LISTS\]/);
+        expect(config).toMatch(/urlPattern: INDUSTRY_CODE_LIST_URL, handler: "CacheFirst"/);
+    });
+
 });
