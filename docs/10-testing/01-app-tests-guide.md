@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,443 tests in 230 files.**
+**2,449 tests in 231 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 909 | 70 |
+| [Business rules](#business-rules-every-test) | 915 | 71 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1895,9 +1895,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-70 files, 909 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+71 files, 915 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (40 files, 457 tests)
+### src/framework/engine/ (41 files, 462 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2148,7 +2148,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (40)
+#### DemandCapacity.test.ts (41)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2171,10 +2171,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - repeat customers need another source to count
   - a recurring Offering: the sources give new clients, cancellations the active ones
   - keeps the sources through saving and loading
-- **capacity: the founders' hours** (4)
+- **capacity: the founders' hours** (5)
   - delivery hours are given, or working hours times the share
   - recurring work comes first; external hours are not capacity
   - a founder over their hours is a shortfall, from that month
+  - flat monthly sales (no seasons yet, Questions 18, 2.3): the busiest month is the first at the level, with no shortfall and whole figures
   - effort from before the split counts on its first deliverer
 - **hours a week or a month** (2)
   - weekly hours become monthly at 52 / 12 weeks a month
@@ -2386,11 +2387,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
-#### offeringEconomics.test.ts (3)
+#### offeringEconomics.test.ts (4)
 
-- **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (3)
+- **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (4)
   - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
   - shares by revenue where an Offering gives no hours per sale, and where no delivery hours are known
+  - shares by revenue where the founders have no delivery hours available, with no division by nothing
   - says what a sale gives where its price is below its direct cost
 
 #### offeringRemoval.test.ts (4)
@@ -2547,6 +2549,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - an Infrastructure activity's category is the category it is filed in; a made category is listed with its name
     - an Offering activity saved without a category is Production; one saved with a category keeps it, and an unknown one is Production
     - an answer saved before the nine categories: an activity whose category its place no longer has is in No category, its old category named in its description
+
+#### RetiredCodes.test.ts (3)
+
+- **answers saved under retired codes load** (3)
+  - the Competitor's K6 (attract) and K11 read under today's numbers; the Offering's O5, O9 and O13 stay unread beside its live answers
+  - DV5's Constraints text is still read as what can hold up delivery
+  - a stray key on a revenue stream (never saved as RV2) is ignored
 
 #### ReviewItems.test.ts (18)
 
@@ -3044,7 +3053,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (5 files, 134 tests)
+### src/framework/engine/financial/ (5 files, 135 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3061,7 +3070,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (37)
+#### CalculatedLines.test.ts (38)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -3070,9 +3079,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - nothing while no coefficient is set, and it says so
   - no on-costs on owners' drawings
   - insurance per employee: the headcount x the amount, when a key-person card exists
-- **channel fees, royalties and partner commissions (X4, X5)** (6)
+- **channel fees, royalties and partner commissions (X4, X5)** (7)
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
   - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)
+  - prices that include VAT: the fee is taken of the whole price the customer pays (Questions 20, section 11)
   - a card of no channel in the table uses its own rate, on the revenue of its Offerings
   - a royalty on sales: the revenue x the rate, the card's override first, then its price, then the default of the Global Settings
   - a partner commission follows the revenue of its Offerings and stops at its End date

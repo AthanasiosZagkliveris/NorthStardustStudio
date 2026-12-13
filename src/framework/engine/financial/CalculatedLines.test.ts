@@ -29,10 +29,10 @@ const supplier = (id: string, group: string, fields: Record<string, unknown> = {
 const PLAN = { month: "01", year: "2027" };
 const OPENING = "2027-04-01";
 
-function scenario(capability: object, settings: Partial<GlobalSettingsValue> = {}, options: { price?: string; volume?: string; drawings?: boolean; taxRate?: string } = {}) {
+function scenario(capability: object, settings: Partial<GlobalSettingsValue> = {}, options: { price?: string; volume?: string; drawings?: boolean; taxRate?: string; vatBasis?: string } = {}) {
     const base = asBusinessCapabilityValue(undefined);
     const value = asBusinessCapabilityValue({ ...base, ...capability, offering: { ...base.offering, ...(capability as { offering?: object }).offering } });
-    const foundation = { ...asFinancialFoundationValue(options.taxRate ? { incomeTax: "rate", incomeTaxRate: options.taxRate } : {}), planStart: PLAN, planYears: "1" };
+    const foundation = { ...asFinancialFoundationValue({ ...(options.taxRate ? { incomeTax: "rate", incomeTaxRate: options.taxRate } : {}), ...(options.vatBasis ? { vatBasis: options.vatBasis } : {}) }), planStart: PLAN, planYears: "1" };
     const stream = { ...createRevenueStream(), offeringId: "o1", price: options.price ?? "100", volume: options.volume ?? "100", start: { month: "04", year: "2027" }, frequency: "one-time" as const, itemsPerOrder: "1" };
     const revenuePage = asFinancialSustainabilityValue({ streams: [stream] });
     const lines = consolidateCosts(foundation, {
@@ -115,6 +115,13 @@ describe("channel fees, royalties and partner commissions (X4, X5)", () => {
         expect(priced[0].values[3]).toBe(2800);
         // (No price and no row of its name: nothing is charged, as before.)
         expect(scenario(gateway("Local gateway", ""), {}, { price: "25", volume: "4000" }).result.percentageLines).toEqual([]);
+    });
+
+    it("prices that include VAT: the fee is taken of the whole price the customer pays (Questions 20, section 11)", () => {
+        // (Typed Including VAT, the price is the gross one: Stripe's 2,800 is charged on the whole 100,000, as with prices typed without VAT.)
+        const gross = scenario(gateway("Stripe", "9"), {}, { price: "25", volume: "4000", vatBasis: "including" });
+        expect(gross.foundation.vatBasis).toBe("including");
+        expect(gross.result.percentageLines[0].values[3]).toBe(2800);
     });
 
     it("a card of no channel in the table uses its own rate, on the revenue of its Offerings", () => {
