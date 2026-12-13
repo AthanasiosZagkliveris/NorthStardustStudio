@@ -2699,29 +2699,20 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
-    /* (A cost's row, Qty, Price (£) and Frequency, on the card's label column as its other rows (round 11, "Fix properly the alignment"; owner,
-       2026-11-30 07:40 UTC+2, his phone: a Price too narrow for its figure beside a Qty of another width): each field one row, its label in the label
-       column and its box from the controls' x; the Qty and the Price one width, the Price's (`--control-code`), so a figure of seven digits and its pence
-       shows whole; the Frequency under them, its list as wide as the other lists. The currency is in the Price's label, Research 15.) */
+    /* (A cost's row, Qty, Price (£) and Frequency, side by side as on the desktop, each label over its cell (owner, 2026-12-13 07:34 UTC+2: "Also, Qty,
+       Costs/Price, and Frequency next to each other"; 08:16: "The cost part, fix it as I mentioned earlier"; AI 9 s11, "The cost row"): the desktop's grid,
+       03-opened-card.css and the cost-fields container. Walk row "cost-row-phone".) */
 
-        :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-grid .business-capability-cost-row {
+    /* (Where the row leaves the Frequency less than 108px after the Qty and the Price (a 360px phone), the Frequency goes under them, its label over its list
+       to the name cell's right edge, as the desktop's narrow card.) */
+    @container cost-fields (max-width: 339.98px) {
 
-        grid-template-columns: var(--card-label-col) minmax(0, var(--control-code, 128px)) minmax(0, 1fr);
-        column-gap: var(--side-label-gap, 12px);
-        row-gap: var(--space-field);
-        align-items: center;
+        :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row.business-capability-cost-row > .business-capability-cost-frequency {
 
-    }
+            grid-column: 1 / -1;
+            justify-self: stretch;
 
-        :is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-capability-cost-frequency {
-
-        grid-column: 1 / -1;
-        justify-self: stretch;
-
-        display: grid;
-        grid-template-columns: var(--card-label-col) minmax(0, 1fr);
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
+        }
 
     }
 
@@ -4045,50 +4036,8 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
 }
 
-@layer screen {
 
-@media (max-width: 600px) and (orientation: portrait) {
 
-:is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) {
-
-        display: contents;
-
-    }
-
-}
-
-}
-
-@layer screen {
-
-@media (max-width: 600px) and (orientation: portrait) {
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) > :first-child {
-
-        grid-column: 1;
-
-    }
-
-}
-
-}
-
-@layer screen {
-
-@media (max-width: 600px) and (orientation: portrait) {
-
-:is(.floating-card-host, .section-tile-overlay) .business-capability-cost-row > .business-foundation-field:not(.business-capability-cost-frequency) > :last-child {
-
-        grid-column: 2;
-
-        width: 100%;
-        min-width: 0;
-
-    }
-
-}
-
-}
 
 @layer screen {
 
@@ -4177,6 +4126,78 @@ body:has([data-carousel]) .page-arrow:not(.carousel-arrow, .notepad-close) {
 
     }
 
+
+}
+
+}
+
+/* (AN EXPENSE'S COST AND FREQUENCY SIDE BY SIDE ON A PHONE, AS ON THE DESKTOP (owner, 2026-12-13 07:34 UTC+2, his phone: "Also, Qty, Costs/Price, and Frequency
+   next to each other"; AI 9 s5, "Rows with their labels above"; AI 9 s11, "The cost row"): under the Date's row, the Cost, its label over its cell, a figure
+   at the Code step, and the Frequency, its label over its list, to the name cell's right edge; one band holds the two. The card's label column is the Code step
+   on a phone, so the Date's, the Responsible's and the Linked registration's cells start where the Frequency starts. Walk row "expense-cells-phone".) */
+@layer screen {
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card {
+
+        --card-label-col: var(--control-code);
+
+        grid-template-columns: calc(var(--control-code) + var(--side-label-gap, 12px)) minmax(0, 1fr);
+
+        column-gap: 0;
+
+    }
+
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > .legal-entity-field:nth-child(2 of :not(.legal-entity-field-wide)),
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > .legal-entity-field:nth-child(3 of :not(.legal-entity-field-wide)) {
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: var(--space-label);
+
+        background: none;
+        border-top: 0;
+
+    }
+
+    /* (The bands still alternate: the Date's tinted, the Cost and Frequency's plain, then the wide rows from tinted.) */
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > :nth-child(odd of .legal-entity-field-wide) {
+
+        background: var(--tint-row-band);
+
+    }
+
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > :nth-child(even of .legal-entity-field-wide) {
+
+        background: none;
+
+    }
+
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > .legal-entity-field:nth-child(2 of :not(.legal-entity-field-wide)) {
+
+        grid-column: 1;
+        margin-right: 0;
+        padding-right: var(--side-label-gap, 12px);
+
+    }
+
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > .legal-entity-field:nth-child(3 of :not(.legal-entity-field-wide)) {
+
+        grid-column: 2;
+        margin-left: 0;
+        padding-left: 0;
+
+    }
+
+    .floating-card-host .legal-entity-grid-card.legal-entity-grid-expense-card.legal-entity-grid-expense-card > .legal-entity-field:nth-child(n + 2 of :not(.legal-entity-field-wide)) > * {
+
+        grid-column: auto;
+        grid-row: auto;
+
+    }
 
 }
 

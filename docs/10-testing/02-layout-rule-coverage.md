@@ -23,7 +23,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | S |  | probe: "control width is a size step" |
 | s4 | M |  | probe: "control width is a size step" |
 | s4 | L |  | probe: "control width is a size step" |
-| s4 | Column | `expense-cells-phone`, `option-whole`, `option-whole-page`, `field-one-layout` | probe: "control width is a size step" |
+| s4 | Column | `option-whole`, `option-whole-page`, `field-one-layout` | probe: "control width is a size step" |
 | s4 | Master tile side |  | probe: "a chapter's master tiles are min((the box's width - the gap) / 2, --quad-max-side) a side"; rule table `master-square` |
 | s4 | Rail room at each end of the rule |  | probe: "a page rail is the dots-only or the named width" |
 | s4 | A frame's padding and edge |  | probe: "a chapter of master tiles hugs them (two sides, the gap, its padding)" |
@@ -89,7 +89,7 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s4 | A card's title, its foot and its rows (round 13, second batch) | `title-band-owner`, `card-top-band`, `dialog-titles-one-look`, `card-titles-one-look`, `layer-titles-one-look`, `box-titles-one-look` |  |
 | s4 | Cards, dialogs and Settings (round 16) | `phone-only-control`, `figures-grouped`, `dates-day-first` |  |
 | s4 | Dialogs, cards and Settings on a wider screen (round 17) | `roadmap-month-lines`, `completed-band-grey` |  |
-| s4 | The cell-size round (2026-12-09) | `payment-plan-columns`, `other-list-joined`, `founder-figures-beside`, `expense-cells-phone`, `picker-chevron-inset`, `settings-table-head-band` |  |
+| s4 | The cell-size round (2026-12-09) | `payment-plan-columns`, `other-list-joined`, `founder-figures-beside`, `picker-chevron-inset`, `settings-table-head-band` |  |
 | s4 | The Strategy cards (2026-12-09) | `strategy-head-name-under-label`, `strategy-one-right-edge`, `strategy-tag-edge`, `date-cell-whole`, `strategy-nested-cards` |  |
 | s4 | Settings on every screen (round 18) | `settings-section-band`, `settings-asset-band` |  |
 | s4 | Settings' columns (round 19) | `settings-one-set-of-columns`, `settings-cell-12-in` |  |
@@ -115,8 +115,8 @@ Every check id is a row of the rule table; the walker (`walk.mjs`) runs it on ev
 | s5 | A tick and its words as the label | `unticked-no-cell` | probe: "a tick and its cell stand on one row"; rule table `responsible-one-row`, `unticked-no-cell` |
 | s5 | Cells start at one left edge |  | rule table `card-cells-one-edge`, `range-cells-aligned` |
 | s5 | Names in a row, centred |  | rule table `name-middle`, `number-on-name-line` |
-| s5 | Rows with their labels above |  | rule table `floated-rows-one-line`, `expense-cells-phone` |
-| s5 | On an upright phone |  | rule table `label-beside-clear`, `phone-words-on-screen`, `card-cells-one-edge` |
+| s5 | Rows with their labels above |  | rule table `floated-rows-one-line`, `expense-cells-phone`, `cost-row-phone` |
+| s5 | On an upright phone | `expense-cells-phone` | rule table `label-beside-clear`, `phone-words-on-screen`, `card-cells-one-edge` |
 | s6 | Text box (input, textarea) |  | rule table `hover-reacts`, `hover-one` (the text box) |
 | s6 | Text holder (an image's name and description, one box) |  | rule table `hover-reacts` (the text holder) |
 | s6 | Picker |  | rule table `hover-reacts` (the picker) |
