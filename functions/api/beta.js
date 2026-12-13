@@ -5,10 +5,10 @@
     section 8.4) and replies with a receipt, which opens the document downloads on the founder's device.
 
     Version 2 (Research 8, section 8.3) comes part by part: the beginning, each System, the end, each with the device's random
-    number (so the parts of one founder join in the report), the consent (B4, given at the beginning), its notes and the facts from
+    number (so the parts of one founder join in the report), the consent (B4, given at the beginning) and the facts from
     the plan shown with it. Version 1 came whole, its consent as question 1.
 
-    What it keeps: the questionnaire's version, the answers (with the part, the device's random number, the notes and the facts),
+    What it keeps: the questionnaire's version, the answers (with the part, the device's random number and the facts),
     the email only where its permission was ticked, and the date. No address, no Organisation. With the secret TURNSTILE_SECRET
     set, a Cloudflare Turnstile token is required.
 */
@@ -74,7 +74,7 @@ export async function onRequestPost({ request, env }) {
     const allowed = second ? sent.part === "beginning" && sent.answers.B5 === true : sent.answers["2"] === true;
     const email = typeof sent.email === "string" && allowed ? sent.email.slice(0, 254) : null;
     const kept = second
-        ? { part: sent.part, device: sent.device, answers: sent.answers, ...(typeof sent.notes === "string" ? { notes: sent.notes.slice(0, 4000) } : {}), facts: sent.facts && typeof sent.facts === "object" ? sent.facts : {} }
+        ? { part: sent.part, device: sent.device, answers: sent.answers, facts: sent.facts && typeof sent.facts === "object" ? sent.facts : {} }
         : sent.answers;
     const receipt = crypto.randomUUID();
     await env.BETA_DB.prepare("CREATE TABLE IF NOT EXISTS answers (receipt TEXT PRIMARY KEY, received TEXT NOT NULL, version INTEGER NOT NULL, answers TEXT NOT NULL, email TEXT)").run();

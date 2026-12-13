@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,440 tests in 229 files.**
+**2,442 tests in 230 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,053 | 105 |
+| [Screens](#screens-every-test) | 1,055 | 106 |
 | [Business rules](#business-rules-every-test) | 909 | 70 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-105 files, 1,053 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,055 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1814,7 +1814,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (6 files, 23 tests)
+### src/components/shell/ (7 files, 25 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1822,6 +1822,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the TILES logo and word open the Organisations (the Landing page)
   - the Organisation's name opens its Foundation page
   - on the Landing page the TILES link says it is the current page, and there is no Organisation link
+
+#### BetaPopups.test.tsx (2)
+
+- **the Beta pop-ups' Notes** (2)
+  - are not in Before you start
+  - are not in a System's pop-up
 
 #### confirmationFocus.test.ts (3)
 
