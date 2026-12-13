@@ -158,3 +158,19 @@ jobs:
           CHECK_BASE: HEAD^1
           CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
           CHECK_SINCE_GREEN: ${{ matrix.since }}
+
+  # ONE RESULT FOR THE BRANCH RULE (owner, 2026-12-13: "Make all the changes and updates to GitHub and the doc"): main's branch rule requires this check,
+  # which always reports on a pull request, whether the plan started no part, some or all; it fails when the plan or any part failed or was cancelled
+  # (AI 11, 4.1; AI 3, "Continuous integration").
+  layout-result:
+    needs: [plan, layout]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    name: layout result
+    steps:
+      - name: Every part green or not needed
+        env:
+          RESULTS: ${{ needs.plan.result }} ${{ needs.layout.result }}
+        run: |
+          echo "plan and parts: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
