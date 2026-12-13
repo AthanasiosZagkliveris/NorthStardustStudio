@@ -14,6 +14,11 @@ name: CI
   workflow_dispatch:
 
 # A newer push to the same pull request or branch cancels the run it replaces.
+# (checks: read, for the last run of each job on the head before: tools/scripts/ci/since-green.mjs.)
+permissions:
+  contents: read
+  checks: read
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -106,8 +111,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # (The pull request's merge commit and main under it: its first parent is the base, so HEAD^1...HEAD is the pull request's change.)
-          fetch-depth: 2
+          # (The pull request's merge commit and main under it: its first parent is the base, so HEAD^1...HEAD is the pull request's change. The whole
+          # history, for the head before this push: since-green.mjs.)
+          fetch-depth: 0
+
+      # AFTER MAIN MOVES (owner, 2026-12-12: "Does the check understand if the change in the main effect the other tasks?"): a push that only took main in,
+      # on a head this job passed, re-checks only the rows both the pull request and main's new commits reach (parts.mjs, bothSides); none, when they
+      # share no part. The playbook, "Continuous integration", "After main moves".
+      - name: Green before main was taken in?
+        id: green
+        if: github.event_name == 'pull_request'
+        env:
+          EVENT_ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          JOB_NAME: layout (${{ matrix.part }}${{ matrix.walk && format(', {0}', matrix.walk) || '' }})
+          GITHUB_TOKEN: ${{ github.token }}
+        run: echo "since=$(node tools/scripts/ci/since-green.mjs)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v7
         with:
@@ -125,3 +146,5 @@ jobs:
           CHECK_WALK: ${{ matrix.walk }}
           CHECK_CHANGED: ${{ github.event_name == 'pull_request' && '1' || '' }}
           CHECK_BASE: HEAD^1
+          CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          CHECK_SINCE_GREEN: ${{ steps.green.outputs.since }}

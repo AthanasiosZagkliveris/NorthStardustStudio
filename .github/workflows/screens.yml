@@ -14,6 +14,11 @@ name: Screens
     branches: [main]
   workflow_dispatch:
 
+# (checks: read, for the last run of each part on the head before: tools/scripts/ci/since-green.mjs.)
+permissions:
+  contents: read
+  checks: read
+
 concurrency:
   group: screens-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -51,11 +56,13 @@ jobs:
       - name: Does the change draw?
         id: drawn
         run: |
-          base=$(git merge-base HEAD "origin/${{ github.base_ref || 'main' }}")
+          # (Main as the pull request's merge commit holds it, its first parent: main fetched later can be newer, and a commit it gained would show as this
+          # change's; 2026-12-12, PR 431 failed twice on PRs 428 and 425 that way.)
+          base=$(git rev-parse HEAD^1)
           drawn=$(git diff --name-only "$base" HEAD | node -e 'const NOT = [/^docs\//, /\.md$/, /\.test\.tsx?$/, /\.snap$/, /^\.github\//, /^tools\/(?!scripts\/layout-check\/)/, /^src-tauri\//, /^functions\//]; let n = 0; require("readline").createInterface({ input: process.stdin }).on("line", file => { if (file && !NOT.some(p => p.test(file))) n += 1; }).on("close", () => console.log(n));')
-          echo "drawn=$drawn" >> "$GITHUB_OUTPUT"
-          echo "main=$(git rev-parse "origin/${{ github.base_ref || 'main' }}")" >> "$GITHUB_OUTPUT"
+          echo "main=$base" >> "$GITHUB_OUTPUT"
           [ "$drawn" = "0" ] && echo "No drawn file changed: the screens are main's." >> "$GITHUB_STEP_SUMMARY" || true
+          echo "drawn=$drawn" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v7
         if: steps.drawn.outputs.drawn != '0'
@@ -66,12 +73,34 @@ jobs:
       - run: npm ci
         if: steps.drawn.outputs.drawn != '0'
 
-      - run: npx playwright install --with-deps chromium
+      # AFTER MAIN MOVES (owner, 2026-12-12: "Does the check understand if the change in the main effect the other tasks?"): a push that only took main in,
+      # on a head this part passed, draws again only where the pull request and main's new commits meet (parts.mjs --both); else that green result stands.
+      # The playbook, "Continuous integration", "After main moves".
+      - name: Green before main was taken in?
         if: steps.drawn.outputs.drawn != '0'
+        id: green
+        env:
+          EVENT_ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          JOB_NAME: screens (${{ matrix.screen.size }}, ${{ matrix.screen.themes }}, part ${{ matrix.shard }})
+          GITHUB_TOKEN: ${{ github.token }}
+          CHECK_BASE: HEAD^1
+          CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          since=$(node tools/scripts/ci/since-green.mjs)
+          if [ -n "$since" ] && [ "$(node tools/scripts/layout-check/parts.mjs --both "$since")" = "reuse" ]; then
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+            echo "Main taken in on ${since:0:7}, green there; main's new commits and this change meet nowhere: that result stands." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - run: npx playwright install --with-deps chromium
+        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
 
       # MAIN'S SNAPSHOTS, KEPT: main drawn once for each of its commits (and each version of the snapshot script), then read by every pull request on it.
       - name: Main's snapshots
-        if: steps.drawn.outputs.drawn != '0'
+        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
         id: before
         uses: actions/cache/restore@v6
         with:
@@ -80,13 +109,13 @@ jobs:
 
       # Main, beside the change, only where its snapshots are not kept: its own copy of the code, with the same packages when the lock file is the same.
       - name: Main beside the change
-        if: steps.drawn.outputs.drawn != '0' && steps.before.outputs.cache-hit != 'true'
+        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true' && steps.before.outputs.cache-hit != 'true'
         run: |
-          git worktree add ../base "origin/${{ github.base_ref || 'main' }}"
+          git worktree add ../base "${{ steps.drawn.outputs.main }}"
           if cmp -s package-lock.json ../base/package-lock.json; then cp -al node_modules ../base/; else (cd ../base && npm ci); fi
 
       - name: Start the change (and main where needed)
-        if: steps.drawn.outputs.drawn != '0'
+        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
         run: |
           nohup npx vite --port 1420 --strictPort > /tmp/after.log 2>&1 &
           ports=1420
@@ -96,13 +125,13 @@ jobs:
           done
 
       - name: Compare the screens
-        if: steps.drawn.outputs.drawn != '0'
+        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: node tools/scripts/layout-check/screens.mjs --before http://localhost:1421 --after http://localhost:1420 --before-snapshots exports/screens-main --sizes "${{ matrix.screen.size }}" --themes "${{ matrix.screen.themes }}" --shard ${{ matrix.shard }}/2
 
       - name: Keep main's snapshots
-        if: steps.drawn.outputs.drawn != '0' && steps.before.outputs.cache-hit != 'true' && hashFiles('exports/screens-main/*.json') != ''
+        if: steps.drawn.outputs.drawn != '0' && steps.green.outputs.reuse != 'true' && steps.before.outputs.cache-hit != 'true' && hashFiles('exports/screens-main/*.json') != ''
         uses: actions/cache/save@v6
         with:
           path: exports/screens-main

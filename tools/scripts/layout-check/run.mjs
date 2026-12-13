@@ -1096,8 +1096,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) (asyn
     // ONLY THE PARTS A PULL REQUEST CHANGES (CHECK_CHANGED, parts.mjs; owner, 2026-12-10: "The idea was to create design system, to do faster the checks"):
     // the rows whose parts its files define or draw, once in each screen group; every row where a file every part shares changed; nothing where only
     // documents and tests changed. The nightly run (nightly.yml) walks every row at every size.
-    const changed = process.env.CHECK_CHANGED ? await import("./parts.mjs").then(parts => ({ parts, ...parts.rowsForChanges(parts.changedFiles()) })) : null;
+    const changed = process.env.CHECK_CHANGED ? await import("./parts.mjs").then(parts => ({ parts, ...parts.rowsForRun() })) : null;
     if (changed) {
+        if (changed.since) console.error("Main taken in on " + changed.since + ", green: only what both sides reach.");
         console.error("Changed: " + changed.drawn.length + " drawn files; " + (changed.all ? "a shared file, every row" : changed.rows.length + " rows") + ", at " + changed.parts.GROUP_SIZES.join(", ") + ".");
     }
     if ((part && part !== "desktop") || (changed && !changed.drawn.length)) {
