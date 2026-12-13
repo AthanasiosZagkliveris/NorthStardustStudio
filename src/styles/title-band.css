@@ -50,17 +50,26 @@
 
 }
 
-/* THE COMPLETED VARIANT on a phone: a Completed card's title band is the grey of everything completed at the title's 24%, as the Completed dialog's on a wider
-   screen (round 17), laid on the completed card's own ground (--bg-hover), carried up to the layer's top and ruled under as every title band. It showed no band at all, and the activity's own hue in the 12px over it
+/* THE COMPLETED VARIANT on a phone: a Completed card's title band is every title band -- its card's ink at the title's 24% (the check `part-tints`) laid on what is under it, carried up
+   to the layer's top and ruled under. It showed no band at all, and the activity's own hue in the 12px over it
    (owner, 2026-12-13 08:23 UTC+2, a Completed card on his phone: "This part looks off"; check `phone-top-band-height`). */
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
     [data-top-back] .floating-card-item:has(.business-capability-activity-completed) .floating-card-caption[data-top-title]{
 
-        --title-band:color-mix(in srgb, var(--neutral-text-muted, var(--text-muted)) var(--tint-step-title), var(--bg-hover));
-
         background-color:var(--title-band);
         border-bottom-color:var(--band-divider);
+
+    }
+
+}
+
+/* (Upright, a Completed card's layer is on the completed grey (--bg-hover), so its band's 24% is laid on that; sideways the layer keeps its card's ground.) */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    [data-top-back] .floating-card-item:has(.business-capability-activity-completed) .floating-card-caption[data-top-title]{
+
+        --title-band:color-mix(in srgb, var(--card-band-ink, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink))) var(--tint-step-title), var(--bg-hover));
 
     }
 

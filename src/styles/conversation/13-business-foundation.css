@@ -1614,11 +1614,9 @@
 
         font-size: var(--font-h3);
         font-weight: 700;
-        /* (In capitals, as every dialog title, with the capitals' 0.05em (AI 9 s4, the type table's dialog title: owner, 2026-12-09 11:13 UTC+2), and on the
-           layer caption's 28px line, so its band is every top band's height (owner, 2026-12-13 08:38 UTC+2, Identity System beside Mission & Vision: "Why
-           bands have different high?"; check `phone-top-band-height`).) */
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: var(--bold-tracking);
+        /* (As typed, as every layer caption (the check `layer-titles-one-look`), on the layer caption's 28px line, so its band is every top band's height
+           (owner, 2026-12-13 08:38 UTC+2, Identity System beside Mission & Vision: "Why bands have different high?"; check `phone-top-band-height`).) */
         line-height: 28px;
 
         color: var(--title-ink, var(--text-default));
