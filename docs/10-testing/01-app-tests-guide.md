@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,442 tests in 230 files.**
+**2,443 tests in 230 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,055 | 106 |
+| [Screens](#screens-every-test) | 1,056 | 106 |
 | [Business rules](#business-rules-every-test) | 909 | 70 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,055 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,056 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -145,7 +145,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the month before or after when a finger swipes sideways on the month, not when it moves down (Research 21 C8)
   - gives each Organisation on Your Calendar its own colour: the six cool action hues, then the six warm, round again past twelve (Research 21 C7)
 
-### src/components/controls/ (8 files, 39 tests)
+### src/components/controls/ (8 files, 40 tests)
 
 #### backWord.test.ts (2)
 
@@ -168,9 +168,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - gives a control with words of its own a tip for the key it answers to
   - gives no tip where the words already show the key
 
-#### NumberCell.test.tsx (6)
+#### NumberCell.test.tsx (7)
 
-- **NumberCell** (6)
+- **NumberCell** (7)
+  - is not a login field: autocomplete off and every password manager's opt-out (AI 9 s6, "Cells are not login fields")
   - groups a figure of four digits or more at rest, and leaves smaller figures and words alone
   - shows what was typed while it has the focus, and the grouped figure once typing ends
   - takes the commas out of a figure typed with them

@@ -12,6 +12,16 @@ function Box({ start }: { start: string }) {
 afterEach(cleanup);
 
 describe("NumberCell", () => {
+    it("is not a login field: autocomplete off and every password manager's opt-out (AI 9 s6, \"Cells are not login fields\")", () => {
+        render(<Box start="" />);
+        const box = screen.getByLabelText("Price (GBP)");
+        expect(box.getAttribute("autocomplete")).toBe("off");
+        expect(box.getAttribute("data-bwignore")).toBe("true");
+        expect(box.getAttribute("data-1p-ignore")).toBe("true");
+        expect(box.getAttribute("data-lpignore")).toBe("true");
+        expect(box.getAttribute("data-form-type")).toBe("other");
+    });
+
     it("groups a figure of four digits or more at rest, and leaves smaller figures and words alone", () => {
         expect(groupedFigure("5000")).toBe("5,000");
         expect(groupedFigure("1234567.5")).toBe("1,234,567.5");
