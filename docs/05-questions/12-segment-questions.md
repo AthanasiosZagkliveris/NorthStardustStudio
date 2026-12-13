@@ -99,7 +99,7 @@ The people who pay (the buyer is people: B2C alone, or the first of the two Segm
   - Postgraduate degree: master's or doctorate.
 - **Connections:**
   - *Comes from:* This Segment's age (not asked of Minors).
-  - *Read by (built):* The Market document and the export. **Postgraduate** puts Talk / conference first in the Profiles' C4, LinkedIn first in C2, Professional and Manager work first in A3, and offers Journals / trade magazines in the adverts follow-up (Box 4, 3a); **School** or **College or vocational** put Instagram and TikTok first in C2 (owner, 2026-11-17).
+  - *Read by (built):* The Market document and the export. **Postgraduate** puts Talk / Conference first in the Profiles' C4, LinkedIn first in C2, Professional and Manager work first in A3, and offers Journals / trade magazines in the adverts follow-up (Box 4, 3a); **School** or **College or vocational** put Instagram and TikTok first in C2 (owner, 2026-11-17).
 - **The "i" matches the options** (built; owner, 2026-11-18 00:46, the review's second batch, 1.15): each level includes the ones below; School, and College or vocational, named by their examples.
 
 ### 3. Are your customers working?

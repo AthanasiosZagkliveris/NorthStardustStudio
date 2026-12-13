@@ -22,6 +22,24 @@ export function monthlyPrice(stream: RevenueStreamValue): number | null {
 }
 
 /**
+ * What the customer pays for delivery, for one item, in a month: the part of
+ * monthlyPrice above the price as typed.
+ */
+export function deliveryShare(stream: RevenueStreamValue): number {
+    const delivery = (parseAmount(stream.deliveryCharge) ?? 0) / itemsPerOrder(stream);
+    return delivery * chargeFactor(stream);
+}
+
+/**
+ * A price as the documents and pages show it, its typed figure always in view
+ * (owner, 2026-12-13: "Values, and texts should be the same"): "£180", or, with
+ * a delivery charge counted in, "£184 (£180 + £4 delivery)".
+ */
+export function priceShown(total: number, delivery: number, format: (amount: number) => string): string {
+    return delivery > 0.005 ? format(total) + " (" + format(total - delivery) + " + " + format(delivery) + " delivery)" : format(total);
+}
+
+/**
  * The share of a charge that falls in one month: 1 for a monthly or
  * one-off charge, a third for a quarterly one, a twelfth for an annual
  * one. A charge's costs per unit are spread the same way.

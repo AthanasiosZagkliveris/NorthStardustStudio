@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,456 tests in 233 files.**
+**2,461 tests in 234 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 917 | 71 |
+| [Business rules](#business-rules-every-test) | 922 | 72 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1895,7 +1895,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-71 files, 917 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+72 files, 922 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 462 tests)
 
@@ -2668,6 +2668,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
+### src/framework/engine/businessDocuments/ (1 file, 5 tests)
+
+#### documentsAsTyped.test.ts (5)
+
+- **the documents print what the app holds** (5)
+  - Lumen & Loom Studio: typed names keep their capitals
+  - Quillfield Automation: typed names keep their capitals
+  - Lumen & Loom Studio: each Offering's price as typed is in every row that prices it
+  - Quillfield Automation: each Offering's price as typed is in every row that prices it
+  - the check finds a changed name and a hidden price (it is not run on nothing)
+
 ### src/framework/engine/capability/ (1 file, 6 tests)
 
 #### skills.test.ts (6)
@@ -2890,7 +2901,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks the purchase part only for a business, a user, or minors, and ticks all five for a sole practitioner
   - clears an exact age that falls outside the Segment's age group and keeps one inside it
   - removes the answer of a question no longer asked
-  - asks a business Segment's Profile about events, without the consumer's Market / pop-up (owner, 2026-11-08)
+  - asks a business Segment's Profile about events, without the consumer's Market / Pop-up (owner, 2026-11-08)
   - holds a limit, and keeps what is written under Other only while Other is ticked
   - starts the worry about price where the household income is Low, and the help from the comfort
   - asks the social media unless the Segment's online comfort is rated 1

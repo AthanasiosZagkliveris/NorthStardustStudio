@@ -146,14 +146,23 @@ export const COMPETITOR_REACH_OPTIONS = segmentOptions("reach");
 /** K3: the Segment's "How big are your customers' organisations?" (`size`). */
 export const COMPETITOR_SIZE_OPTIONS = segmentOptions("size");
 
-/** K5: the channel categories of page 2 that reach customers, by id, in plain words (Questions 14). */
-export const COMPETITOR_CHANNEL_OPTIONS: readonly SegmentOption[] = [
-    { id: "social-media", label: "Social media" }, { id: "community", label: "Community" }, { id: "website", label: "Website" },
-    { id: "marketplace", label: "Marketplace" }, { id: "in-person", label: "In person" }, { id: "email", label: "Email" },
-    { id: "online-live", label: "Online / live" }, { id: "retail-wholesale", label: "Shops or wholesalers" }, { id: "referral-affiliates", label: "Referrals or affiliates" },
+/**
+ * K5: the channel categories of page 2 that reach customers, by id (Questions 14), each named as its category is
+ * (owner, 2026-12-13: "Values, and texts should be the same"), so a competitor's channels and the business's own
+ * read alike in the app and in the documents.
+ */
+const K5_IDS: readonly string[] = [
+    "social-media", "community", "website", "marketplace", "in-person", "email", "online-live", "retail-wholesale", "referral-affiliates",
     // (The categories added to page 2 on 2026-11-16; owner, 2026-11-17.)
-    { id: "advertising", label: "Advertising" }, { id: "print-mail", label: "Print & mail" }, { id: "samples-trials", label: "Samples & trials" }
+    "advertising", "print-mail", "samples-trials"
 ];
+export const COMPETITOR_CHANNEL_OPTIONS: readonly SegmentOption[] = K5_IDS.map(id => {
+    const category = BUSINESS_CHANNEL_CATEGORIES.find(entry => entry.id === id);
+    if (!category) {
+        throw new Error("K5 names a channel category page 2 does not have: " + id);
+    }
+    return { id, label: category.label };
+});
 
 /**
  * K5'S OPTIONS FOR A SEGMENT (owner, 2026-11-17): the channel groups the Segment's own answers use first, headed "Your customers' channels", then the others,

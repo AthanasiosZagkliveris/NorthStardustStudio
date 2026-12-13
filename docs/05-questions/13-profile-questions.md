@@ -380,16 +380,16 @@ What the Segment cannot say: which social media, which communities, which events
 
 - **Control:** ticks, as many as apply.
 - **Asked when:** a people Segment's social environment is a mix of online and in person, or mostly in person; a business Segment's Profile always (a business Segment is not asked how it socialises; owner, 2026-11-08).
-- **Options:** the in-person channels the app already lists as events; Other opens a text box under the options, where the App User writes their own, and its words are kept as the answer. A business Segment's Profile is not offered Market / pop-up, a consumer's event (owner, 2026-11-08); the list has no networking option, so a networking event is written under Other:
-  - Market / pop-up
-  - Trade fair / exhibition
-  - Workshop / class
-  - Talk / conference
+- **Options:** the in-person channels the app already lists as events; Other opens a text box under the options, where the App User writes their own, and its words are kept as the answer. A business Segment's Profile is not offered Market / Pop-up, a consumer's event (owner, 2026-11-08); the list has no networking option, so a networking event is written under Other:
+  - Market / Pop-up
+  - Trade Fair / Exhibition
+  - Workshop / Class
+  - Talk / Conference
   - Other
 - **The "i" says:**
   - The kinds of events a typical person of the Segment goes to.
   - Write the names of the events in the note.
-- **Ordered (2026-11-17):** for a Postgraduate Segment, Talk / conference first; never locked.
+- **Ordered (2026-11-17):** for a Postgraduate Segment, Talk / Conference first; never locked.
 - **Connections:**
   - *Comes from:* the Segment's social environment.
   - *Read by (built):* each event its In Person subchannel at Discover, a name written under Other its own (Questions 17); the Competitors' reach openings (K10, Questions 14). *Not built yet:* the Profile's hubs. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
@@ -565,7 +565,7 @@ C1 opens the box (owner, 2026-11-08, P8): the devices they find and buy on are a
 - A1's "i": "One age within the Segment's age group: a typical person, as you picture them." and "If the Segment's age group changes and this age falls outside it, the age is cleared."
 - B1's "i": "Tick up to five things they weigh when choosing, then rate how much each matters." and "Write their interests, lifestyle and hopes in the note." (was "... stay in the note"; the first point replaced 2026-11-05, see B1).
 - C3's and C4's "i": "Write the names of the groups / events in the note." (was "... stay in the note").
-- C4's options in sentence case after the slash: Market / pop-up, Trade fair / exhibition, Workshop / class, Talk / conference.
+- C4's options named as the In Person channels (owner, 2026-12-13, "Values, and texts should be the same"; was sentence case after the slash, 2026-11-05): Market / Pop-up, Trade Fair / Exhibition, Workshop / Class, Talk / Conference.
 - E3's "i": its start "where the Segment's household income is rated 1".
 - Every rated question's "i" now starts with what 1 and 5 mean ("1 = Optional, 5 = Essential."), the numbers standing over the rounds (Design 4, Rating Scale).
 

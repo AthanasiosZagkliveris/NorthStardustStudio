@@ -92,7 +92,7 @@ describe("the Profile's questions follow the Segment", () => {
         expect(profileSettle(answers, { discover: ["communities"], social: ["mixed"] }, people)).toEqual(answers);
     });
 
-    it("asks a business Segment's Profile about events, without the consumer's Market / pop-up (owner, 2026-11-08)", () => {
+    it("asks a business Segment's Profile about events, without the consumer's Market / Pop-up (owner, 2026-11-08)", () => {
         expect(profileQuestionAsked(question("c4"), {}, business)).toBe(true);
         expect(profileQuestionsOf("hubs", {}, business).find(entry => entry.id === "c4")!.options.map(option => option.id)).toEqual(["fair", "workshop", "talk", "other"]);
         expect(profileSettle({ c4: ["market", "fair"] }, {}, business).c4).toEqual(["fair"]);

@@ -3,6 +3,7 @@
 import { type CostLine } from "./costs.ts";
 import { offeringCosts } from "./offeringCosts.ts";
 import { type StreamAnalysis } from "./breakEven.ts";
+import { deliveryShare } from "./revenue.ts";
 import { deliveryAllocation, deliveryHours, type DeliveryValue } from "../DemandCapacity.ts";
 
 /* ==========================================================
@@ -15,6 +16,8 @@ interface OfferingEconomicsRow {
     offeringId: string;
     /** The price of one, as break even counts it (a recurring charge: a month of one client). */
     price: number | null;
+    /** The delivery charge counted in that price, for one sale (0 where none is charged): the price as typed is price less this. */
+    delivery: number;
     /** Sales a month at the normal level (a recurring Offering: its active clients). */
     sales: number;
     /** Its own costs of each sale: materials, per-order and per-project costs, the fees of the channels it sells through. */
@@ -88,6 +91,7 @@ export function offeringEconomics(
             streamId: entry.stream.id,
             offeringId: id,
             price: entry.price,
+            delivery: deliveryShare(entry.stream),
             sales: entry.volume,
             direct: entry.variable,
             hours,
