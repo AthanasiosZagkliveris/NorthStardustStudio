@@ -19,29 +19,30 @@ This file is the route; it holds no rule of its own. Each step names the documen
 ## 3. The pull request
 
 1. **Open it** into `main` with:
-   - the attribution lines the session gives, first;
+   - the attribution lines the session gives, first (the session platform hands each session its own lines, so none is copied here);
    - what changed and the rule it follows, by document and section;
    - the line `Screens: phone upright, phone sideways, laptop` naming only the sizes meant to change, or `Screens: none` (AI 3, "The screen comparison").
-2. **The checks start by themselves** (AI 3, "Continuous integration"): `verify` (about 4 to 6 minutes), then a small `plan` job each for `layout` and `screens` that starts only the parts with work: layout in up to nine parts, only the rows the change reaches; screens in up to fourteen, only where the change draws (AI 3, "Only the parts with work"). Twenty jobs run at once on the owner's plan; the rest wait their turn.
+2. **The checks start by themselves** (AI 3, "Continuous integration"): `verify` (about 4 to 6 minutes), then a small `plan` job each for `layout` and `screens` that starts only the parts with work: layout in up to nine parts, only the rows the change reaches; screens in up to fourteen, only where the change draws (AI 3, "Only the parts with work"). Twenty jobs run at once on the owner's plan; the rest wait their turn. Each workflow ends with one result check, `layout result` and `screens result`, green when every part it started is green or none was needed.
 3. **Read every check.** A red check is real: triage it (AI 3, "How to triage a red result"), fix it on the same branch and push again. Never skip, disable or baseline a known finding to turn it green (AI 3; AI 9 s18). After screens, open each place its summary lists and check it is the change meant.
 
 ## 4. When `main` moves
 
-1. A pull request merges only after its checks ran on the current `main` (behind by 0 commits), because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343).
+1. A pull request merges only after its checks ran on the current `main` (behind by 0 commits), because two pull requests can each be green and break `main` together (owner, 2026-12-10, PRs 339 and 343). GitHub enforces it: `main`'s branch rule requires the branch to be up to date and `verify`, `layout result` and `screens result` green before it merges (AI 3, "Continuous integration", "The branch rule on main").
 2. So when `main` gains a commit, take it in: `git fetch origin main && git merge origin/main`, then `npm run docs:index`, and push. Resolve a conflict by keeping both sides' meaning: in the log (Records 1) keep both rows, the branch's on top; in `measures.mjs` take `main`'s file and add the branch's own functions again.
 3. That run is short: verify runs whole, layout and screens only where the branch and `main`'s new commits meet (AI 3, "Continuous integration", "After main moves").
 
 ## 5. Merge
 
 1. **Merge once every check is green and the branch is current**, without asking the owner (AI 1, "Always"; owner, 2026-12-10: "Push and merge should be automatically done without my permission"). Merging is the session's job, never the owner's.
-2. **Squash and merge**, the title kept with its pull request number, then delete the branch.
+2. **Squash and merge**, the title kept with its pull request number, then delete the branch. The squash commit's message is the pull request's title and summary only: drop the branch's own commit lines and every "Merge branch 'main'" line.
 3. **Tell the owner it is merged**, in one line, with the link.
 
 ## 6. After the merge
 
 1. **The app updates by itself**: `main` deploys to app.northstardust.studio (Cloudflare Pages); the installed apps offer "A new version of Tiles is ready: press Reload". The owner never pulls or restarts anything.
 2. **The nightly run** (02:17 UTC, `.github/workflows/nightly.yml`) walks every row at every size and opens an issue with what is new since the night before (AI 3, "Continuous integration"). Each finding is fixed as its own pull request (sections 1 to 5), and the issue is closed once every finding in it is fixed.
-3. **Finish**: close what the change finished (its issue, its thread), and leave nothing open that waits on no one.
+3. **When a merge breaks `main` or the app** (a red check on `main` straight after it, or app.northstardust.studio failing after the deploy): revert that pull request at once with GitHub's Revert button (a new pull request that undoes it, merged once green, without asking the owner), so `main` and the app are back as they were; then fix the fault forward in a new pull request off the latest `main` (sections 1 to 5), which brings the change back with the fix. Tell the owner in one line what was reverted and why. A fault found later, by the nightly run, follows 6.2 instead.
+4. **Finish**: close what the change finished (its issue, its thread), and leave nothing open that waits on no one.
 
 ## 7. Later, at the Beta
 
