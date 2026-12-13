@@ -188,6 +188,7 @@ Recorded 2026-11-12 (owner, 15:37; Questions 1, section 10, phase 7). The Financ
 | **4. Revenue & Pricing** | the Revenue Streams with the price and RV1; the Offering Economics card (section 3); the pricing questions' ranges (section 12) | pages 1 to 3: value and competitors, Expected Sales, the cost of each sale (`offeringCosts`) |
 | **5. Costs, Funding & Position** | Costs (section 1), Funding Need (net of revenue), Capital & Funding with FN1, Financial Position; **Break-even and the Stress Test beside Financial Position** | pages 1 to 4 |
 
+- **Tile order, 2026-12-13** (owner, 22:16 UTC+2: "Start working on the costs and pricing"; documents plan part 3): in the one Financials chapter, **Cost of each Offering comes first, then Revenue Streams, then Funding**, so a price is set knowing what one sale costs. This replaces the order above (Revenue first) for the tiles only; the pricing lines (section 1) read the full cost on the Revenue Stream card.
 - The saved keys stay as they are, as with the Purpose chapter (Questions 9): only where the sections stand changes.
 - The Offering Economics card stands on the Revenue & Pricing page.
 - Break-even stands beside Financial Position: it needs the margin per unit (Revenue & Pricing) and the fixed costs (Costs, Funding & Position).
