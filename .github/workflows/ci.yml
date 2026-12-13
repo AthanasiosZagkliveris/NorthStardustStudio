@@ -14,7 +14,7 @@ name: CI
   workflow_dispatch:
 
 # A newer push to the same pull request or branch cancels the run it replaces.
-# (checks: read, for the last run of each job on the head before: tools/scripts/ci/since-green.mjs.)
+# (checks: read, for the last run of each part on the heads before: tools/scripts/ci/plan.mjs.)
 permissions:
   contents: read
   checks: read
@@ -42,8 +42,9 @@ jobs:
         run: npx tsc --noEmit
 
       # Must exit 0: a hard gate (the playbook lists no expected failures today).
+      # (Its report, kept for the tests guide's check below, so the tests are collected once: about a minute saved.)
       - name: Unit tests
-        run: npm test
+        run: npm test -- --reporter=default --reporter=json --outputFile.json=/tmp/tests.json
 
       # (The app's build without npm run build's own tsc: the typecheck above has just run it.)
       - name: Build
@@ -75,11 +76,43 @@ jobs:
       - name: Documents
         run: npm run docs:check
       - name: The tests guide lists every test
-        run: npm run docs:tests:check
+        run: node tools/scripts/docs/tests-list.mjs --from /tmp/tests.json --check
       - name: Tables
         run: npm run tables:check
       - name: Library
         run: npm run library:check
+
+  # ONLY THE PARTS WITH WORK (owner, 2026-12-12: "do also online research regarding other smart and efficient ways to optimise and speed up the checks"):
+  # 20 jobs run at once on the owner's plan, so a part with nothing to check is not started (tools/scripts/ci/plan.mjs; AI 3, "Continuous integration",
+  # "Only the parts with work"); after main moves, a part green before re-checks only what both sides reach ("After main moves").
+  plan:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Plan the parts
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/scripts/ci/plan.mjs layout
 
   # THE LAYOUT CHECK needs a browser, so it is its own job: on pull requests to main and when started by hand, alone on its machine (it starts the dev server itself).
   # In parts side by side (Research 20, step 2, 2026-12-03): the probe's desktop pages, and the rule table's walk (tools/scripts/layout-check/rules.mjs) in
@@ -89,46 +122,23 @@ jobs:
   # On a pull request only the rows of the parts its files change run, once in each screen group (CHECK_CHANGED, parts.mjs; AI 9 s18, "The rule table";
   # owner, 2026-12-10); the nightly run (nightly.yml) walks every row at every size. Started by hand, the whole check runs.
   layout:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    needs: plan
+    if: needs.plan.outputs.count != '0'
     strategy:
       fail-fast: false
-      matrix:
-        # (The phone and the laptop, the sizes with the most rows, walk their places and their pages in two jobs each: CHECK_WALK, walk.mjs. On the
-        # first run of 2026-12-11 the phone, in one job, took 12.5 minutes, every other part 9 or less.)
-        include:
-          - part: desktop
-          - { part: phone, walk: pages }
-          - { part: phone, walk: places }
-          - part: sideways
-          - part: tablet-upright
-          - part: tablet
-          - { part: laptop, walk: pages }
-          - { part: laptop, walk: places }
-          - part: window
+      # (The parts, from the plan: desktop; phone, pages and places; sideways; tablet-upright; tablet; laptop, pages and places; window. The phone and the
+      # laptop, the sizes with the most rows, walk their places and their pages in two jobs each: CHECK_WALK, walk.mjs. On the first run of 2026-12-11 the
+      # phone, in one job, took 12.5 minutes, every other part 9 or less.)
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: layout (${{ matrix.part }}${{ matrix.walk && format(', {0}', matrix.walk) || '' }})
 
     steps:
       - uses: actions/checkout@v7
         with:
           # (The pull request's merge commit and main under it: its first parent is the base, so HEAD^1...HEAD is the pull request's change. The whole
-          # history, for the head before this push: since-green.mjs.)
+          # history, for the green head of an earlier push: plan.mjs, parts.mjs mainSince.)
           fetch-depth: 0
-
-      # AFTER MAIN MOVES (owner, 2026-12-12: "Does the check understand if the change in the main effect the other tasks?"): a push that only took main in,
-      # on a head this job passed, re-checks only the rows both the pull request and main's new commits reach (parts.mjs, bothSides); none, when they
-      # share no part. The playbook, "Continuous integration", "After main moves".
-      - name: Green before main was taken in?
-        id: green
-        if: github.event_name == 'pull_request'
-        env:
-          EVENT_ACTION: ${{ github.event.action }}
-          BEFORE: ${{ github.event.before }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          BASE_REF: ${{ github.base_ref }}
-          JOB_NAME: layout (${{ matrix.part }}${{ matrix.walk && format(', {0}', matrix.walk) || '' }})
-          GITHUB_TOKEN: ${{ github.token }}
-        run: echo "since=$(node tools/scripts/ci/since-green.mjs)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v7
         with:
@@ -147,4 +157,4 @@ jobs:
           CHECK_CHANGED: ${{ github.event_name == 'pull_request' && '1' || '' }}
           CHECK_BASE: HEAD^1
           CHECK_PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          CHECK_SINCE_GREEN: ${{ steps.green.outputs.since }}
+          CHECK_SINCE_GREEN: ${{ matrix.since }}

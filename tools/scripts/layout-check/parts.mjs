@@ -222,7 +222,8 @@ function bothSides(prFiles, mainSide, prRanges = [branchRange()]) {
     const sameFiles = pr.drawn.filter(file => main.drawn.includes(file) && !CHECK_FILES.test(file));
     const shared = side => side.drawn.some(file => SHARED.some(pattern => pattern.test(file)));
     const app = side => side.drawn.some(file => !CHECK_FILES.test(file));
-    const redraw = rows.length > 0 || sameFiles.length > 0 || (shared(pr) && app(main)) || (shared(main) && app(pr));
+    // (The rows that read every control of a kind (`parts: "shared"`) meet on any two drawn changes: for the screens, only the rows of a part count.)
+    const redraw = rows.some(row => row.parts !== "shared") || sameFiles.length > 0 || (shared(pr) && app(main)) || (shared(main) && app(pr));
     return { all: false, rows, drawn: redraw ? pr.drawn : [], sameFiles, redraw };
 }
 
