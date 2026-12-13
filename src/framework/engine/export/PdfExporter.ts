@@ -329,14 +329,14 @@ function renderBlockHtml(block: ExportBlock, subheadingLevel = 3): string {
  * asterisks and "- [ ]" syntax visibly unrendered in
  * the printed/PDF output.
  */
-function renderSectionHtml(section: ExportSectionContent, headingTag: "h2" | "h3", subheadingLevel = 3): string {
+function renderSectionHtml(section: ExportSectionContent, headingTag: "h2" | "h3", subheadingLevel = 3, anchor = false): string {
 
     const bodyHtml = section.blocks.length > 0
         ? section.blocks.map(block => renderBlockHtml(block, subheadingLevel)).join("")
         : "<p><em>No response.</em></p>";
 
     return `
-        <${headingTag}>${escapeHtml(String(section.number))}. ${escapeHtml(section.title)}</${headingTag}>
+        <${headingTag}${anchor ? ` id="section-${escapeAttribute(String(section.number))}"` : ""}>${escapeHtml(String(section.number))}. ${escapeHtml(section.title)}</${headingTag}>
         ${bodyHtml}
     `;
 
@@ -351,10 +351,23 @@ function renderSectionHtml(section: ExportSectionContent, headingTag: "h2" | "h3
  * asks for `sectionLevel` 3: the sections one level down, and their
  * subheadings with them, leaving no heading level skipped.
  */
-export function contentSectionsHtml(content: ExportContent, sectionLevel: 2 | 3 = 2): string {
+export function contentSectionsHtml(content: ExportContent, sectionLevel: 2 | 3 = 2, anchors = false): string {
     return content.sections
-        .map(section => renderSectionHtml(section, sectionLevel === 3 ? "h3" : "h2", sectionLevel + 1))
+        .map(section => renderSectionHtml(section, sectionLevel === 3 ? "h3" : "h2", sectionLevel + 1, anchors))
         .join("");
+}
+
+/**
+ * A CONTENTS LIST AT THE START OF THE PDF (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require, as real plans open with
+ * one): every numbered section, each a link to its heading, under the cover lines of a document of three sections or more. The page previews no list:
+ * its tabs and rail already lead to each part.
+ */
+export function documentContentsHtml(content: ExportContent): string {
+    if (!content.documentTitle || content.canvas || content.sections.length < 3) {
+        return "";
+    }
+    return `<nav class="document-contents"><p class="document-contents-title"><strong>Contents</strong></p><ol>${content.sections.map(section =>
+        `<li><a href="#section-${escapeAttribute(String(section.number))}">${escapeHtml(String(section.number))}. ${escapeHtml(section.title)}</a></li>`).join("")}</ol></nav>`;
 }
 
 /** A document's cover lines, the label before the first colon in bold. */
@@ -387,6 +400,10 @@ const DOCUMENT_CSS = `
     .capability { font-size: 18px; line-height: 1.5; margin: 0 0 8px; }
     .document-meta { margin: 0 0 24px; }
     .document-meta p { font-size: 14px; line-height: 1.5; margin: 0; }
+    .document-contents { margin: 0 0 24px; break-after: page; }
+    .document-contents ol { list-style: none; padding: 0; margin: 0; }
+    .document-contents li { font-size: 18px; line-height: 1.5; }
+    .document-contents a { color: inherit; text-decoration: none; }
     h2 { font-size: 24px; line-height: 1.25; margin: 36px 0 12px; }
     h3, h4 { font-size: 18px; line-height: 1.3; font-weight: 700; }
     h3 { margin: 24px 0 8px; }
@@ -524,7 +541,7 @@ export class PdfExporter {
     /** The document as the printed page: see exportPdf. Public for its tests. */
     public buildHtml(content: ExportContent): string {
 
-        const sectionsHtml = content.canvas ? canvasHtml(content.canvas) : contentSectionsHtml(content);
+        const sectionsHtml = content.canvas ? canvasHtml(content.canvas) : contentSectionsHtml(content, 2, true);
 
         // Per-Product Sections (see buildMultiProductExportContent):
         // one heading per Product, with that Product's OWN Sections
@@ -658,7 +675,8 @@ export class PdfExporter {
                         ? documentLogoHtml(content) +
                             `<h1>${escapeHtml(content.documentTitle)}</h1>` +
                             (content.documentSubtitle ? `<div class="capability">${escapeHtml(content.documentSubtitle)}</div>` : "") +
-                            documentMetaHtml(content)
+                            documentMetaHtml(content) +
+                            documentContentsHtml(content)
                         : `<h1>${escapeHtml(content.systemNumber)}. ${escapeHtml(content.systemName)}</h1>
                     <div class="capability"><strong>Capability:</strong> ${escapeHtml(content.capability)}</div>`}
                     ${sectionsHtml}

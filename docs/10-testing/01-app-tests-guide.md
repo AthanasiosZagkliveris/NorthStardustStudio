@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,469 tests in 234 files.**
+**2,472 tests in 234 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 930 | 72 |
+| [Business rules](#business-rules-every-test) | 933 | 72 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1895,9 +1895,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-72 files, 930 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+72 files, 933 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (41 files, 462 tests)
+### src/framework/engine/ (41 files, 463 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -1955,13 +1955,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - loads an answer saved before the description with it empty
   - exports the one file of each and the description
 
-#### BusinessDocumentImages.test.ts (9)
+#### BusinessDocumentImages.test.ts (10)
 
-- **the brand's pictures in the Business Documents** (6)
+- **the brand's pictures in the Business Documents** (7)
   - the Plan and the Forecast carry the logo on their covers
   - the Appendix's brand guide shows the logo and icon, then the images with their words
   - nothing at all where no pictures were uploaded
   - the PDF draws the logo on the cover and at every page's head, and the figures whole
+  - the PDF opens with a contents list: every numbered section, each a link to its heading
   - Markdown carries a small picture as a data URL, and names a large one instead
   - only a data URL of an image is ever written
 - **pictures made ready to print** (3)
@@ -2668,9 +2669,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
-### src/framework/engine/businessDocuments/ (1 file, 13 tests)
+### src/framework/engine/businessDocuments/ (1 file, 15 tests)
 
-#### documentsAsTyped.test.ts (13)
+#### documentsAsTyped.test.ts (15)
 
 - **the documents print what the app holds** (5)
   - Lumen & Loom Studio: typed names keep their capitals
@@ -2678,7 +2679,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: each Offering's price as typed is in every row that prices it
   - Quillfield Automation: each Offering's price as typed is in every row that prices it
   - the check finds a changed name and a hidden price (it is not run on nothing)
-- **each figure says what it counts** (8)
+- **each figure says what it counts** (10)
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
@@ -2687,6 +2688,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - Quillfield Automation: Expected Sales is a table of each Offering's sales, price and revenue a month, the same figures as Each Offering's Economics
   - the Executive Summary opens with the problem: each Segment's challenges, as typed on its Profiles
+  - the Funding Request gives each use of funds its share, and the milestones the money reaches (Lumen)
+  - Marketing and Sales names the channels by kind; each channel in full is in the Appendix (Lumen)
 
 ### src/framework/engine/capability/ (1 file, 6 tests)
 
