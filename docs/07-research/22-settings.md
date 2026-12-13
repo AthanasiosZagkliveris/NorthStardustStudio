@@ -46,6 +46,8 @@ There is a specification (Specifications 07, written 2026-11-20) but no design o
 
 ## 4. The TILES Settings today
 
+As found on 2026-12-07, when the research was done; section 6 gives what became of each change (its Outcome column).
+
 - **Where:** Menu > Settings, or Ctrl+, (Cmd+, on an Apple device), with an Organisation open; the page `/settings`, Back and Escape return to where it was opened (Specifications 07; Guide 1 s4.4). On the Organisations screen the Menu holds Appearance (and the user's Calendar) only: no Settings, and Ctrl+, does nothing there (`ToolsMenu.tsx`).
 - **Its name:** "Settings" on the screen and in the Menu (owner, 2026-11-23 17:28 UTC+2); the documents and the code still say "Global Settings" (Specifications 07, AI 9 s14, Interface 9, Records 3 and others). They are not global: they are saved with each Organisation (`GlobalSettings.ts`: "They belong to the Organization").
 - **What it holds:** the Organisation's rates and limits only, in the order of the work (AI 9, round 20): Financial plan, Business stages, Channel Fee Table, Royalties & commissions, Pay & tax, Assets, Reserve. About 40 rows on one page with the Channel Fee Table's rows on top of them.
@@ -57,6 +59,8 @@ There is a specification (Specifications 07, written 2026-11-20) but no design o
 - **A broken pointer:** Specifications 07 sends the reader to `global-settings.md`, merged into its own README on 2026-11-21.
 
 ## 5. Compared
+
+The gaps as found on 2026-12-07; section 6's Outcome column says which were closed and which the owner kept as they are.
 
 | Pattern (s3) | Common apps | TILES today | Gap |
 |---|---|---|---|
@@ -73,35 +77,35 @@ There is a specification (Specifications 07, written 2026-11-20) but no design o
 
 ## 6. The proposal
 
-Every change uses the existing components (the section band and its double rule, `RadioChoice`, `OptionPicker`, `TextLink`, `RowResetButton`, the chapter rail with names, the Menu's `MenuOption`), the tints and gaps of AI 9, and the same behaviour on laptop, tablet and phone unless said. Nothing is added that the sources do not show.
+Every change uses the existing components (the section band and its double rule, `RadioChoice`, `OptionPicker`, `TextLink`, `RowResetButton`, the chapter rail with names, the Menu's `MenuOption`), the tints and gaps of AI 9, and the same behaviour on laptop, tablet and phone unless said. Nothing is added that the sources do not show. The Outcome column is what the app holds now: S1 to S3 and S5's list of sections are not to be built (owner, 2026-12-08: "Settings have only organisation's data, not generic, and should not exist in the landing page"; "Why do settings need a rail system?").
 
 **First, the gaps a founder meets (about 3 hours with the checks):**
 
-| # | Change | Why (s3, s5) | Size |
-|---|---|---|---|
-| S1 | **Settings in two parts.** At the top, **Preferences** (kept on this device): Appearance (Light, Sepia, Dark, Auto), Date presentation (DD/MM, MM/DD), Week starts on (Monday, Sunday), Your name. Under it the Organisation's settings, its section title the Organisation's name, as today | 1 | S |
-| S2 | **Date presentation and Week starts on leave the Calendar's funnel** for Preferences: the funnel keeps what to show (Show, Dates, Include or Calendars). Appearance stays in the Menu as well, as the quick switch (one stored choice, `ThemeService`) | 1, 3 | S |
-| S3 | **Settings reachable everywhere:** on the Organisations screen the Menu shows Settings and Ctrl+, opens it, with Preferences alone | 2 | S |
-| S4 | **One name, "Settings",** in every document and code comment (owner, 2026-11-23); the "i" by the title says what both parts hold; Specifications 07's pointer to `global-settings.md` removed | the name | S |
+| # | Change | Why (s3, s5) | Size | Outcome |
+|---|---|---|---|---|
+| S1 | **Settings in two parts.** At the top, **Preferences** (kept on this device): Appearance (Light, Sepia, Dark, Auto), Date presentation (DD/MM, MM/DD), Week starts on (Monday, Sunday), Your name. Under it the Organisation's settings, its section title the Organisation's name, as today | 1 | S | Undone: no Preferences section; Settings holds the Organisation's settings only |
+| S2 | **Date presentation and Week starts on leave the Calendar's funnel** for Preferences: the funnel keeps what to show (Show, Dates, Include or Calendars). Appearance stays in the Menu as well, as the quick switch (one stored choice, `ThemeService`) | 1, 3 | S | Undone: Date presentation and Week starts on stay in the Calendar's funnel |
+| S3 | **Settings reachable everywhere:** on the Organisations screen the Menu shows Settings and Ctrl+, opens it, with Preferences alone | 2 | S | Undone: Settings opens only with an Organisation open, never on the Organisations screen |
+| S4 | **One name, "Settings",** in every document and code comment (owner, 2026-11-23); the "i" by the title says what both parts hold; Specifications 07's pointer to `global-settings.md` removed | the name | S | Kept: "Settings" on the screen and in the documents (the code's file names, such as `GlobalSettings.tsx`, stay); the pointer to `global-settings.md` removed |
 
 **Then (about 3 hours):**
 
-| # | Change | Why | Size |
-|---|---|---|---|
-| S5 | **A list of the sections** (Preferences, then the seven): on a screen wider than 900px the existing chapter rail with names at the left, each name jumping to its section and marked while it is in view; on a phone the rail's dots, as on the other pages. Settings reopens at the section last viewed on this device | 4, 8 | M |
-| S6 | **Search finds a setting:** each setting's label is a result with its place ("Settings > Assets > Useful life"); choosing it opens Settings at that row with the focus in its box | 6 | M |
+| # | Change | Why | Size | Outcome |
+|---|---|---|---|---|
+| S5 | **A list of the sections** (Preferences, then the seven): on a screen wider than 900px the existing chapter rail with names at the left, each name jumping to its section and marked while it is in view; on a phone the rail's dots, as on the other pages. Settings reopens at the section last viewed on this device | 4, 8 | M | Reopening at the section last viewed: kept. The list of sections: dropped, not to be built |
+| S6 | **Search finds a setting:** each setting's label is a result with its place ("Settings > Assets > Useful life"); choosing it opens Settings at that row with the focus in its box | 6 | M | Kept: Search finds a setting and opens Settings at its row |
 
 **Then, a decision of the documents (about 1 hour):**
 
-| # | Change | Why | Size |
-|---|---|---|---|
-| S7 | **Records 2, A4 rewritten** to what the sources and the app agree on: a setting read by **one** card lives on that card (done for the income tax and the Opening Date); the rates read by **several** pages (stages, channel fees, royalties, pay and tax, assets, reserve) stay in the Organisation's part of Settings, because they change rarely and apply across the app (S1: "general, infrequently changed settings"); Preferences are the person's. s5.5.6's remaining rows are closed on that rule | 1, 3 | S |
+| # | Change | Why | Size | Outcome |
+|---|---|---|---|---|
+| S7 | **Records 2, A4 rewritten** to what the sources and the app agree on: a setting read by **one** card lives on that card (done for the income tax and the Opening Date); the rates read by **several** pages (stages, channel fees, royalties, pay and tax, assets, reserve) stay in the Organisation's part of Settings, because they change rarely and apply across the app (S1: "general, infrequently changed settings"); Preferences are the person's. s5.5.6's remaining rows are closed on that rule | 1, 3 | S | Done: Records 2, A4 says it |
 
 **Later, with the Help and Data pages (not now):**
 
-| # | Change | Why | Size |
-|---|---|---|---|
-| S8 | **About** at the foot of Settings: the app's version, Terms, Privacy, and the Beta questionnaire's link (Research 17, Research 8) | 9 | S |
+| # | Change | Why | Size | Outcome |
+|---|---|---|---|---|
+| S8 | **About** at the foot of Settings: the app's version, Terms, Privacy, and the Beta questionnaire's link (Research 17, Research 8) | 9 | S | Later, with the Help and Data pages |
 
 **Kept as they are:** saved at once with no Save button, a row's own Reset, the units in the labels and the details in the "i", the sheet layout of rounds 17 to 22, Ctrl+, and Escape, the order of the sections.
 

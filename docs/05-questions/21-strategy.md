@@ -94,23 +94,17 @@ Shown in each quadrant's band under its list: a line, an **Add** button, a muted
 
 ### 2.4 The Strategic Compass: three choices and a draft
 
-The Compass is the guiding policy: the choice that rules options out. Three choices make it explicit; the text stays the founder's.
+The Compass is the guiding policy: the choice that rules options out. Three choices make it explicit, asked in the order the draft reads them: SC3, then SC2, then SC1 (section 9, P7); the text stays the founder's.
 
-#### SC1 (Strategic Compass dialog)
+#### SC3 (Strategic Compass)
 
-- **Label:** What will this period's strategy mainly do?
+- **Label:** Which Segment comes first?
 - **Control:** one choice.
-- **Options** (id – label – draft phrase):
-  - `so` – Use your strengths to seize opportunities – using our strengths to seize opportunities
-  - `wo` – Close your gaps by seizing opportunities – closing our gaps by seizing opportunities
-  - `st` – Use your strengths to guard against threats – using our strengths to guard against threats
-  - `wt` – Close your gaps & steer clear of threats – closing our gaps and steering clear of threats
-- **Starts from the SWOT:** the pair of quadrants with the most lines, where the first two lines of each list count double. At Planning and Launching the start chooses between `so` and `wo` only.
+- **Asked when:** two or more Segments exist. With one Segment, that Segment is the answer and the drafts read it.
+- **Options:** the Segments by name.
 - **"i":**
-  - Match what is inside your business with what is outside it, then choose where the effort goes.
-  - Your gaps are your SWOT's Weaknesses. Your SWOT suggests a start; change it freely.
-  - Based on: Weihrich (1982), *The TOWS matrix: a tool for situational analysis*.
-- **Saved as:** `strategyFoundation.stance`.
+  - The customers you focus on first in this period. Your other Segments stay in the plan, with less of your time.
+- **Saved as:** `strategyFoundation.firstSegmentId`.
 
 #### SC2 (Strategic Compass)
 
@@ -128,15 +122,21 @@ The Compass is the guiding policy: the choice that rules options out. Three choi
   - Based on: Ansoff (1957), *Strategies for diversification*.
 - **Saved as:** `strategyFoundation.growth`.
 
-#### SC3 (Strategic Compass)
+#### SC1 (Strategic Compass dialog)
 
-- **Label:** Which Segment comes first?
+- **Label:** What will this period's strategy mainly do?
 - **Control:** one choice.
-- **Asked when:** two or more Segments exist. With one Segment, that Segment is the answer and the drafts read it.
-- **Options:** the Segments by name.
+- **Options** (id – label – draft phrase):
+  - `so` – Use your strengths to seize opportunities – using our strengths to seize opportunities
+  - `wo` – Close your gaps by seizing opportunities – closing our gaps by seizing opportunities
+  - `st` – Use your strengths to guard against threats – using our strengths to guard against threats
+  - `wt` – Close your gaps & steer clear of threats – closing our gaps and steering clear of threats
+- **Starts from the SWOT:** the pair of quadrants with the most lines, where the first two lines of each list count double. At Planning and Launching the start chooses between `so` and `wo` only.
 - **"i":**
-  - The customers you focus on first in this period. Your other Segments stay in the plan, with less of your time.
-- **Saved as:** `strategyFoundation.firstSegmentId`.
+  - Match what is inside your business with what is outside it, then choose where the effort goes.
+  - Your gaps are your SWOT's Weaknesses. Your SWOT suggests a start; change it freely.
+  - Based on: Weihrich (1982), *The TOWS matrix: a tool for situational analysis*.
+- **Saved as:** `strategyFoundation.stance`.
 
 #### The Compass draft
 
@@ -226,7 +226,7 @@ A Metric gains one optional field. When a figure is chosen:
 
 ### 2.9 A prerequisite for the capability suggestions: the skill areas
 
-Questions 2, 9.3 and 9.4 propose skill areas (C1 on each founder, W1 to W3 on the Delivery card, C4 on the Capability card) so that a gap is derived ("an area an Offering needs and no founder covers") and its cover can act. Until they are built, the SWOT reads the typed skills and each line of the Gaps text. Once built, the suggestions become "Skill gap: [area], covered by [C4]" and "Founders' strength: [area]". Proposed for phase 3 (D17).
+Questions 2, 9.3 and 9.4 propose skill areas (C1 on each founder, W1 to W3 on the Delivery card, C4 on the Capability card) so that a gap is derived ("an area an Offering needs and no founder covers") and its cover can act. Until they are built, the SWOT's suggestions read the typed skills and the skills ticked in Capacity & Delivery's Skills band (LC1, Questions 19, section 9), as section 2.3's table says. Once built, the suggestions become "Skill gap: [area], covered by [C4]" and "Founders' strength: [area]". Proposed for phase 3 (D17).
 
 ## 3. What the documents print
 

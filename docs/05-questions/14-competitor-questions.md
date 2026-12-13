@@ -17,7 +17,7 @@ The card has these parts, in order:
 
 Each question is asked inside the band of its box, above the box's text, and the text box stays as the note for what the question cannot say. The type renames the boxes as built (`COMPETITOR_TYPE_QUESTIONS`).
 
-**The purpose.** The App User may be a start-up with no Offering, price or staff yet. So the card judges each competitor on its own facts and against what the Segment's customers want (the Profiles' "What matters most", Questions 13, B1), never against the App User's own Offerings, prices or size. What the App User will do differently is the card's result, written in Insights & Differentiation.
+**The purpose.** The App User may be a start-up with no Offering, price or staff yet. So the card judges each competitor on its own facts and against what the Segment's customers want (the Profiles' "What matters most", Questions 13, B1), never against the App User's own Offerings, prices or size. What the App User will do differently is the card's result, written in its Insights and in the Segment's Differentiation (K14).
 
 **Decided (owner).**
 - **The Competitor's SWOT is not the Strategy SWOT** (2026-11-04). The Competitor's SWOT describes that competitor: what it does well and badly, and the market changes that could help it (Opportunities) or hurt it (Threats). The Strategy SWOT describes the App User's own organisation. So the competitor's Opportunities and Threats stay on the card as built. (The 2026-11-03 version moved them and wrongly called it the owner's decision; that is withdrawn.)

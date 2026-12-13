@@ -1,6 +1,6 @@
 # The Workbook — the page and its sections
 
-Status: **current design**, written 2026-11-20. The Workbook is one page of the app drawn as a dialog (layout rules, section 7, "The Workbook"): the title "Workbook" over its rule, one framed panel with the carousel arrows and a tab of bullets, a section a bullet. It opens from the header's **Workbook** button on every page with an Organisation open, and from the Landing page, where it covers every Organisation (`src/pages/Workbook.tsx`).
+Status: **current design**, written 2026-11-20. The Workbook is one page of the app drawn as a dialog (layout rules, section 7, "The Workbook"): the title "Workbook" over its rule, one framed panel with the carousel arrows and a tab of bullets, a section a bullet. It opens from the header's **Workbook** button on every page with an Organisation open; on the Landing page the same code draws the **Handbook** (below), opened from the header's Handbook button (`src/pages/Workbook.tsx`).
 
 Each file here describes the app as it is; where it and the code differ, both are mended in one commit with a row in the log (`09-records/01-log.md`). The documents' contents are the engine's (`src/framework/engine/businessDocuments/`); their rules are Questions 20, section 14, for the financial ones, and the Business System's specifications for what each page feeds them.
 
@@ -10,7 +10,7 @@ Each file here describes the app as it is; where it and the code differ, both ar
 |---|---|---|---|
 | Business Documents | an Organisation open | [the section below](#the-section-business-documents) | `BusinessDocumentsView` (`group="business"`) |
 | Financial Documents | an Organisation open; second, under Business Documents (owner, 2026-11-20 20:46 UTC+2) | [the section below](#the-section-financial-documents) | `BusinessDocumentsView` (`group="financial"`) |
-| Review | an Organisation open | [the section below](#the-section-review) | `OrganizationReview` |
+| Review | an Organisation open; in the Handbook, the Total review of every Organisation | [the section below](#the-section-review) | `OrganizationReview` |
 | References | the Handbook only (below) | [the section below](#the-section-references-and-glossary) | `Workbook.tsx` |
 | Glossary | always; in the Handbook, the app's terms alone | [the section below](#the-section-references-and-glossary) | `GlossaryList` |
 | Card Notes | an Organisation open; last | [the section below](#the-section-card-notes) | `Workbook.tsx` |
@@ -89,7 +89,7 @@ The same panel, title, "i", text sizes, Export and tabs as Business Documents (`
 
 ## The section: Review
 
-The Workbook's Review section: what is still to answer, worth a second look, missing from the documents, and the dates that matter, for the open Organisation; from the Landing page, the **Total review** of every Organisation.
+The Workbook's Review section: what is still to answer, worth a second look, missing from the documents, and the dates that matter, for the open Organisation; in the Handbook, the **Total review** of every Organisation.
 
 > **Keep this document true:** whoever changes a group, an item's rule or "Go there" changes this file in the same commit, with a row in the log.
 
@@ -106,9 +106,9 @@ One column (`.glossary-page`), each Organisation a section headed by its name, t
 
 Each item's **Go there** opens the page, card or field it is about (the field keys: `FieldKeys.ts`). Every gap, head and count is a token of the layout (layout rules, the Review: section 7, "The Review"); an Organisation's head and a group's head are the shared `FoldHead`, one count style; a group's count that repeats the Organisation's is left out; the key dates are never counted.
 
-### The Total review (from the Landing page)
+### The Total review (in the Handbook)
 
-The header is the Landing page's (only the Workbook button); every Organisation in the Landing page's order, each its own section; with two Organisations or more, the Glossary's funnel chooses which show (`ResponsibilityFilter`). "No Organisations to show: the funnel leaves them all out." when none is ticked.
+The header is the Landing page's (the Menu and the Handbook button); every Organisation in the Landing page's order, each its own section; with two Organisations or more, the Glossary's funnel chooses which show (`ResponsibilityFilter`). "No Organisations to show: the funnel leaves them all out." when none is ticked.
 
 ### Where it is in the code
 
@@ -129,7 +129,7 @@ Every source the app cites, as a Harvard reference list, from A to Z, filed by t
 Every term from A to Z, in two kinds (`GlossaryList.tsx`):
 
 - **The app's words**, in blue, each with its meaning and its sources (`src/data/glossary.ts`) and, where a page or a document says it, its **places**: a place on a page opens that page at its tile; a place in a Financial Document (the break even, the contribution margin, the cash runway, the funding gap) opens the Workbook's Financial Documents at its tab (`document`; "Workbook, Financial Documents").
-- **The names the founder gave**, in terracotta (an Organisation, a Segment, an Offering, a card), each with "Open the …"; from the Landing page, every Organisation's names, each named with its Organisation ("Offering of Quillfield Automation").
+- **The names the founder gave**, in terracotta (an Organisation, a Segment, an Offering, a card), each with "Open the …"; shown in an Organisation's Workbook only (the Handbook's Glossary holds the app's terms alone).
 
 The funnel chooses the kinds and the letter ranges. Its "i": "Every word the app uses and every name you gave, from A to Z. The funnel shows either kind, or both, and the letter ranges." Wording: UK English, affirmative (the help texts' rules, Interface 10).
 
