@@ -1201,12 +1201,6 @@
 
     }
 
-        .settings-page .settings-assets-table tbody td[data-label] .settings-number {
-
-        justify-self: end;
-
-    }
-
     /* (A STAGE'S FIGURES IN ONE COLUMN (owner, 2026-12-02, preview: "Why 2 columns?"): its Duration box starts where its Start and End dates and the Opening
        Date start, not at the column's far end, so a stage's three values read down one line.) */
 
@@ -1611,5 +1605,43 @@
     color: var(--text-muted);
 
 }
+
+}
+
+/* (EVERY VALUE ON AN UPRIGHT PHONE STARTS ON THE ONE CONTROL COLUMN (owner, 2026-12-13, Settings on his phone: "fix the columns layout and cells alignment";
+   as 2026-12-02's "Why 2 columns?" for a stage's Duration): a figure's box -- a royalty, a pay or asset setting, a Channel Fee Table figure, an asset's
+   useful life -- starts at the control column's left edge, 168px from the right, where the Plan Start, the dates and the lists start, so the page's values
+   read down one line; each box keeps its own width step (AI 9 s4, Library 2). Check `settings-values-one-column`.) */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait) {
+
+        .settings-page .settings-field:has(.settings-number) .settings-control {
+
+        justify-content: flex-start;
+        justify-self: start;
+
+    }
+
+        .settings-page .settings-assets-table tbody td[data-label] .settings-number {
+
+        justify-self: start;
+
+    }
+
+        .settings-page .settings-fee-table td.settings-number-column {
+
+        grid-template-columns: minmax(0, 1fr) 168px;
+
+    }
+
+        .settings-page .settings-fee-table td.settings-number-column > :last-child {
+
+        justify-self: start;
+        margin-left: 0;
+
+    }
+
+    }
 
 }
