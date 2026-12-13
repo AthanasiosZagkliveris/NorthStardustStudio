@@ -18,6 +18,7 @@ import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { demandBasis, details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
 import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown } from "../financial/FinancialModel.ts";
+import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
 import { neededSkillLine, neededSkills, skillsOf } from "../capability/skills.ts";
@@ -601,12 +602,15 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
                 ["Opening inventory", format(f.funds.schedule.openingInventory)],
                 ["Total", format(f.funds.cashToRaise)]
             ])),
+            // (What this table counts, beside the Establishment need above it: the need adds the one-time costs paid at or after the opening, which this
+            // table leaves out, so the two figures say why they differ; Questions 20 s9, "The documents print what the app holds", 2026-12-13.)
+            ...establishmentNote(f, position.needs.find(need => need.id === "establishment")?.amount ?? 0, format),
             ...titled("Operational Contingency Fund", details([
                 ["Target", format(f.funds.target) + ", " + f.funds.targetMonths + (f.funds.targetMonths === 1 ? " month" : " months") + " of running costs"],
                 ["Running costs a month", format(f.funds.monthlyOpEx)],
                 ["Set aside each month", format(f.funds.monthlyOpEx * f.funds.operationalRate / 100)],
                 ["Held at the opening", format(f.funds.startupFund)],
-                ["Months to reach the target", f.funds.monthsToTarget === null ? "Not reached" : String(f.funds.monthsToTarget)]
+                ["Months to reach the target", monthsToTargetText(f.funds, planLength(f.financial), format)]
             ]))
         ] : []),
         ...titled("Sources of Funds", [
@@ -633,6 +637,15 @@ type FundingSource = ReturnType<typeof allFunding>[number];
  * Foundation page records: a loan's rate and repayments, an investor's
  * share. "" when none is recorded.
  */
+/** Why the Establishment need is more than the cash to raise before the opening: the one-time costs paid at or after it. */
+function establishmentNote(f: Foundation, establishment: number, format: (amount: number) => string): ExportBlock[] {
+    const later = establishment - (f.funds?.cashToRaise ?? 0);
+    return f.funds && later > 0.005
+        ? paragraph("This table counts what is paid before the opening. The Establishment need, " + format(establishment) + ", adds " + format(later) +
+            " of one-time costs paid at or after the opening.")
+        : [];
+}
+
 function fundingTerms(f: Foundation, source: FundingSource): string {
     const nature = fundingType(source.type)?.nature;
     const parts: string[] = [];
@@ -755,9 +768,24 @@ function notCovered(title: string): ExportBlock[] {
 }
 
 /** The Appendix: the costs in full, and the brand's style guide -- its colours, type and hierarchy, then its pictures. */
+/** Blocks without the parts headed by the given titles (a heading, and what stands under it up to the next heading). */
+function withoutParts(blocks: ExportBlock[], titles: ReadonlySet<string>): ExportBlock[] {
+    let skipping = false;
+    return blocks.filter(block => {
+        if (block.kind === "subheading") {
+            skipping = titles.has(block.text);
+        }
+        return !skipping;
+    });
+}
+
 function appendixBlocks(f: Foundation): ExportBlock[] {
     const demote = (blocks: ExportBlock[]) => blocks.map(block => block.kind === "subheading" ? { ...block, level: 2 as const } : block);
-    const style = [...demote(brandStyleBlocks(f.brandStyleValue)), ...brandGuidePictures(f)];
+    const pictures = brandGuidePictures(f);
+    // (The logo, the icon and the brand images shown once: where their pictures follow, with their names and descriptions, the style guide's table of
+    // their file names is left out (owner, 2026-12-13: each item once, as real plans do).)
+    const shown = new Set(pictures.filter(block => block.kind === "subheading").map(block => block.text === "Logo & Icon" ? "Icon & Logo" : block.text));
+    const style = [...demote(withoutParts(brandStyleBlocks(f.brandStyleValue), shown)), ...pictures];
     // (The costs in full are the Financial Plan's, a Financial Document: Questions 20, section 14.)
     return titled("Brand Style Guide", style);
 }
@@ -853,16 +881,11 @@ export function preparedMonth(today: Date = new Date()): string {
 }
 
 /**
- * The Sustainability page's "1. Revenue", "2. Break Even"
- * numbered on from the Financial Foundation page's headings before
- * it ("5. Revenue", "6. Break Even"), as one Financial Plan.
+ * The pages' numbered headings ("1. Funding Need", "2. Break Even") without their numbers: inside a numbered part of a document they read as a
+ * second "1." under "1. Financial Plan" (owner, 2026-12-13); the document numbers its parts, their headings stand plain as the Business Plan's do.
  */
-function continueNumbering(blocks: ExportBlock[], before: ExportBlock[]): ExportBlock[] {
-    const numbered = /^(\d+)\. /;
-    const offset = before.filter(block => block.kind === "subheading" && block.level !== 2 && numbered.test(block.text)).length;
-    return blocks.map(block => block.kind === "subheading" && block.level !== 2 && numbered.test(block.text)
-        ? { ...block, text: block.text.replace(numbered, (_, n: string) => (Number(n) + offset) + ". ") }
-        : block);
+function unnumbered(blocks: ExportBlock[]): ExportBlock[] {
+    return blocks.map(block => block.kind === "subheading" && block.level !== 2 ? { ...block, text: block.text.replace(/^\d+\. /, "") } : block);
 }
 
 /** A Financial Document as the documents' content: its title, its cover and its numbered parts (Questions 20, section 14). */
@@ -892,10 +915,8 @@ export function financialPlan(sessions: FoundationSessions): ExportContent {
     const financialFoundation = financialFoundationBlocks({ ...asFinancialFoundationValue(f.business.responseOf?.(AnswerType.FinancialFoundation)), planStart: f.financial.planStart }, f.business, asDocument);
     return financialDocument(f, "Financial Plan", [
         ["Financial Plan", [
-            ...financialFoundation,
-            ...continueNumbering(
-                financialSustainabilityBlocks(f.business.responseOf?.(AnswerType.FinancialSustainability), f.business, asDocument),
-                financialFoundation)
+            ...unnumbered(financialFoundation),
+            ...unnumbered(financialSustainabilityBlocks(f.business.responseOf?.(AnswerType.FinancialSustainability), f.business, asDocument))
         ]],
         ...(economicsBlocks(f).length > 0 ? [["Each Offering's Economics", economicsBlocks(f)] as [string, ExportBlock[]]] : []),
         ["Costs in Full", costsBlocks(f)]

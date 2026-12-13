@@ -109,6 +109,21 @@ export function contingencyFunds(
 }
 
 /**
+ * The months the Operational Contingency Fund takes to reach its target, as the documents say it: a number only when it falls within the plan
+ * (owner, 2026-12-13: a reader saw "75 months" in a 36-month plan); past the plan's end, what the fund holds by then.
+ */
+export function monthsToTargetText(funds: Pick<ContingencyFunds, "monthsToTarget" | "balance">, planMonths: number, format: (amount: number) => string): string {
+    if (funds.monthsToTarget === null) {
+        return "Not reached: nothing is set aside each month";
+    }
+    if (funds.monthsToTarget <= planMonths) {
+        return funds.monthsToTarget === 0 ? "Reached at the opening" : String(funds.monthsToTarget);
+    }
+    const held = funds.balance[Math.max(0, Math.min(planMonths, funds.balance.length) - 1)] ?? 0;
+    return "Not within the plan's " + planMonths + " months: " + format(held) + " held by its end";
+}
+
+/**
  * THE LAUNCH FOR THE FUNDING NEED: the cash to raise before the opening and the lines it counts, for fundingNeeds and financialPosition. Undefined while
  * there is no Opening Date after the plan's first month, or nothing before it.
  */

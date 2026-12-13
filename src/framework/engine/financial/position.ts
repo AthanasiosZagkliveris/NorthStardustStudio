@@ -581,8 +581,11 @@ export function fundingNeeds(
                 label: category.label,
                 amount: launch.cashToRaise + kept,
                 parts: [...launch.parts.filter(part => part.amount > 0.005).map(part => ({ ...part, when: "Before " + planMonthLabel(start, launch.openingIndex + 1) })), ...parts],
-                when: "Before " + planMonthLabel(start, launch.openingIndex + 1),
-                note: "The cash to raise before the opening: the Total Pre-operational Budget, the Startup Contingency Fund and the cash for opening inventory."
+                // (The one-time costs dated at or after the opening stand here too: then the need runs "by" the opening month, not "before" it, so the
+                // Funding Request's "Cash to Raise Before the Opening" and this need never read as two answers to one question; Questions 20 s9, 2026-12-13.)
+                when: (kept > 0.005 ? "By " : "Before ") + planMonthLabel(start, launch.openingIndex + 1),
+                note: "The cash to raise before the opening: the Total Pre-operational Budget, the Startup Contingency Fund and the cash for opening inventory" +
+                    (kept > 0.005 ? "; with the one-time costs paid at or after the opening." : ".")
             };
         }
         return {

@@ -1125,6 +1125,10 @@ export function financialSustainabilityBlocks(value: unknown, context: ExportCon
             const test = stressTest(revenuePage, foundationPage, lines, legalEntity, format);
             return test.scenarios.length === 0 ? [] : [
                 heading("Stress Test", 2),
+                // (Which money each figure counts, said where it is printed (owner, 2026-12-13: a reader saw "exhausted in Jul 2025" beside "no shortfall").)
+                ...paragraph(test.sought > 0.005
+                    ? "Every case counts the funding being sought, " + format(test.sought) + ", as arriving when planned; the break even outlook counts only the funding available or confirmed."
+                    : "Every case counts the funding available or confirmed."),
                 ...table(["Case", "Break even", "Lowest cash", "Shortfall"], test.scenarios.map(scenario => [
                     scenario.label,
                     monthText(scenario.breakEvenMonth),

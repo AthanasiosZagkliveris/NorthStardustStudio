@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { InterviewSession } from "../../interview";
 import { businessModelCanvas, businessPlan, businessPlanForExport, financialPlan, fundingRequest, readFoundation } from "../BusinessDocuments.ts";
 import { offeringName } from "../export/ExportRenderers.ts";
+import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
 import { MarkdownExporter } from "../export/MarkdownExporter.ts";
 import lumenText from "../../../data/examples/lumen-and-loom-studio.json?raw";
@@ -19,7 +20,7 @@ type Example = { name: string; systems: Record<string, Parameters<typeof Intervi
 
 function documentsOf(example: Example) {
     const load = (number: number, id: string) => InterviewSession.fromJSON(example.systems[String(number)], frameworkRegistry.getFramework(id));
-    const sessions = { identity: load(1, "identity"), brand: load(2, "brand"), business: load(3, "business"), strategy: load(4, "strategy"), organisationName: example.name };
+    const sessions = { identity: load(1, "identity"), brand: load(2, "brand"), business: load(3, "business"), strategy: load(4, "strategy"), organisationName: example.name, globalSettings: (example as { globalSettings?: unknown }).globalSettings };
     const markdown = (content: ReturnType<typeof businessPlan>) => new MarkdownExporter().toMarkdown(sessions.business, "Foundation", content);
     const text = [
         markdown(businessPlanForExport(businessPlan(sessions), [fundingRequest(sessions), financialPlan(sessions)])),
@@ -113,6 +114,40 @@ describe("the documents print what the app holds", () => {
         expect(namesChanged(example, documents + "\nWe sell to london Homemakers.")).toEqual(["\"London Homemakers\" printed as \"london Homemakers\""]);
         expect(priceCells(documents, "Homeware Collection").length).toBeGreaterThan(1);
         expect(pricesChanged(example, documents.replace(/£180\b/g, "£181"), sessions).length).toBeGreaterThan(0);
+    });
+
+});
+
+describe("each figure says what it counts", () => {
+
+    test("the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never \"75 months\" in a 36-month plan)", () => {
+        const format = (amount: number) => "£" + amount;
+        const balance = Array.from({ length: 60 }, (_, index) => 100 * (index + 1));
+        expect(monthsToTargetText({ monthsToTarget: 12, balance }, 36, format)).toBe("12");
+        expect(monthsToTargetText({ monthsToTarget: 0, balance }, 36, format)).toBe("Reached at the opening");
+        expect(monthsToTargetText({ monthsToTarget: 75, balance }, 36, format)).toBe("Not within the plan's 36 months: £3600 held by its end");
+        expect(monthsToTargetText({ monthsToTarget: null, balance }, 36, format)).toBe("Not reached: nothing is set aside each month");
+    });
+
+    test.each([["Lumen & Loom Studio", lumenText], ["Quillfield Automation", quillfieldText]])("%s: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice", (_, text) => {
+        const { text: documents } = documentsOf(JSON.parse(text) as Example);
+        expect(documents).not.toMatch(/Available resources are expected to be exhausted/);
+        expect(documents).toMatch(/Every case counts the funding/);
+        expect(documents.split("\n").filter(line => /^### \d+\. /.test(line))).toEqual([]);
+    });
+
+    test("the cash to raise before the opening and the Establishment need say why they differ (Lumen: £307 before, £7,717 with the costs at the opening)", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        expect(documents).toMatch(/^\| Establishment \| £7,717 \| By Apr 2025 \|/m);
+        expect(documents).toContain("This table counts what is paid before the opening. The Establishment need, £7,717, adds £7,410 of one-time costs paid at or after the opening.");
+    });
+
+    test("the Appendix shows the logo, the icon and each brand image once", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        const appendix = documents.slice(documents.indexOf("### Brand Style Guide"));
+        expect(appendix.match(/^#### Brand Images$/gm)?.length).toBe(1);
+        expect(appendix).not.toMatch(/^#### Icon & Logo$/m);
+        expect(appendix).not.toMatch(/herringbone-throw\.png/);
     });
 
 });
