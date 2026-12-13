@@ -90,6 +90,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npx playwright install --with-deps chromium
+
       # MAIN'S SNAPSHOTS, KEPT: main drawn once for each of its commits (and each version of the snapshot script), then read by every pull request on it.
       - name: Main's snapshots
         id: before
