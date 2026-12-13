@@ -5530,6 +5530,13 @@ export function measurePhoneTopBand() {
     }
     for (const layer of [...document.querySelectorAll("[data-top-back]")].filter(shown)) {
         const title = [...layer.querySelectorAll("[data-top-title]")].find(shown);
+        // (A Theme's head holds its name under its title row; its band is the row's, the name cell 12px under the band's foot.)
+        const theme = title?.closest(".strategy-box-head.strategy-theme-head");
+        const themeName = theme?.querySelector(":scope > .strategy-numbered-name");
+        if (theme && themeName && shown(themeName)) {
+            heads.push(["the Theme", { getBoundingClientRect: () => ({ bottom: themeName.getBoundingClientRect().top - 12 }) }, layer.getBoundingClientRect().top]);
+            continue;
+        }
         const head = title?.closest(".floating-card-caption, .section-tile-dialog-name, .business-engagement-section-head, .capability-overview-bar");
         if (!head || head.closest(".strategy-box-head") || !layer.contains(head)) {
             continue;
@@ -5558,3 +5565,28 @@ export function measurePhoneTopBand() {
     }
     return out;
 }
+
+/** A THEME ON AN UPRIGHT PHONE IS FLAT (owner, 2026-12-13 07:42 UTC+2: "the in card rail, does not need to have a background fill, the coloured bands have
+ *  rounded corners"; AI 9 s4, "Phone: NO frames anywhere"): an Objective's in-card rail casts no shadow, and no nested card's box or title band has a corner. */
+export function measureThemePhoneFlat() {
+    const out = [];
+    const rule = "a Theme on a phone is flat: its in-card rail has no shadow, its bands no corners";
+    const shown = node => node.getClientRects().length > 0;
+    for (const nav of [...document.querySelectorAll(".strategy-theme-dialog .strategy-card-nav")].filter(shown)) {
+        if (getComputedStyle(nav).boxShadow !== "none") {
+            out.push({ rule, detail: "an in-card rail casts a shadow" });
+        }
+    }
+    for (const head of [...document.querySelectorAll(".strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head")].filter(shown)) {
+        if (parseFloat(getComputedStyle(head, "::before").borderTopLeftRadius) > 0 || parseFloat(getComputedStyle(head).borderTopLeftRadius) > 0) {
+            out.push({ rule, detail: "a " + (head.parentElement.className.split(" ")[0] || "card") + "'s band has rounded corners" });
+        }
+    }
+    for (const body of [...document.querySelectorAll(".strategy-theme-dialog .strategy-box-body")].filter(shown)) {
+        if (parseFloat(getComputedStyle(body).borderTopLeftRadius) > 0) {
+            out.push({ rule, detail: "a nested card's box has rounded corners" });
+        }
+    }
+    return out;
+}
+

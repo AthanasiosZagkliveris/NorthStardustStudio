@@ -824,9 +824,55 @@
         letter-spacing: 0.05em;
         line-height: 28px;
 
-        text-transform: none;
+        /* (In capitals, as on the laptop and as every dialog title (AI 9 s4, the type table: owner, 2026-12-09 11:13 UTC+2); owner, 2026-12-13 07:42 UTC+2,
+           his phone's Theme beside the laptop's: "Check the title style".) */
+        text-transform: uppercase;
 
         color: var(--title-ink);
+
+    }
+
+    /* (THE THEME'S BAND IS EVERY TOP BAND (owner, 2026-12-13 07:42 UTC+2: "Also check the high of the bands, specially the Theme"; AI 9 s8, "A title band covers
+       the title, not a name"; s4, "A phone's title row, band and scrolling"): its title row the caption's 28px line, its buttons no taller than it (their room
+       overlapping the band's 12px), the band over the row alone, 54px from the layer's top with its rule (title-band.css), the name cell 12px under it as a
+       Goal's. It ran on behind the name cell, 122px.) */
+        [data-top-back] .strategy-theme-dialog .strategy-box-head.strategy-theme-head[data-top-title] {
+
+        --strategy-head-row: 28px;
+
+        row-gap: 0;
+
+        border-bottom: 0;
+
+    }
+
+        [data-top-back] .strategy-theme-dialog .strategy-box-head.strategy-theme-head[data-top-title] > .strategy-numbered-name {
+
+        /* (12px under the row, the band's foot and its 1px rule, then 12px: the first field under a title band, s3.) */
+        margin-top: calc(var(--rhythm-band-inset) * 2 + var(--rhythm-divider));
+
+    }
+
+        [data-top-back] .strategy-theme-dialog .strategy-box-head.strategy-theme-head[data-top-title] > .strategy-box-actions {
+
+        margin-block: -2px;
+
+    }
+
+    /* (NO FRAME, NO GROUND, NO ROUNDED BAND IN A THEME ON AN UPRIGHT PHONE (owner, 2026-12-13 07:42 UTC+2, his phone's Theme: "the in card rail, does not need to
+       have a background fill, the coloured bands have rounded corners"; AI 9 s4, "Phone: NO frames anywhere"): an Objective's in-card rail stands on the card's
+       ground with no shadow under it (the laptop's tag keeps its edge and shadow, `strategy-tag-edge`), and a nested card's title band (a Goal's, an Objective's,
+       a Metric's, the Initiatives') runs square from side to side, as the cards have no corners here (its corner: title-band.css). Check `theme-phone-flat`.) */
+        .strategy-theme-dialog .strategy-card-nav {
+
+        box-shadow: none;
+
+    }
+
+        .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head,
+    .strategy-theme-dialog .strategy-box-body {
+
+        border-radius: 0;
 
     }
 
@@ -1053,11 +1099,7 @@
 
     }
 
-        [data-top-back]:has(.strategy-theme-dialog .strategy-box-head[data-top-title]) > .back-button.layer-top-back {
-
-        height: var(--card-cell-height, 44px);
-
-    }
+        /* (The Theme's Back on its title row's line: the row is the caption's 28px since 2026-12-13, the line CarouselArrows measures from the kind's word.) */
 
         .strategy-theme-dialog .strategy-box-head:not(.strategy-initiatives-box > *) > :is(.strategy-numbered-name, .strategy-box-number, .strategy-name-input) {
 
