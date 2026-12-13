@@ -95,6 +95,17 @@ describe("the brand's pictures in the Business Documents", () => {
         expect(html).toContain(".export-figure { margin: 0 0 16px; break-inside: avoid;");
     });
 
+    test("the PDF opens with a contents list: every numbered section, each a link to its heading", () => {
+        const plan = businessPlan(full);
+        const html = new PdfExporter().buildHtml(plan);
+        expect(html).toContain('<nav class="document-contents">');
+        plan.sections.forEach(section => {
+            expect(html).toContain('<a href="#section-' + section.number + '">' + section.number + ". ");
+            expect(html).toContain('<h2 id="section-' + section.number + '">');
+        });
+        expect(html.indexOf("document-contents\"")).toBeLessThan(html.indexOf('<h2 id="section-1">'));
+    });
+
     test("Markdown carries a small picture as a data URL, and names a large one instead", () => {
         const md = new MarkdownExporter().toMarkdown(full.business, "Foundation", businessPlan(full));
         expect(md.startsWith(`![Logo](${svgLogo})\n\n# Business Plan:`)).toBe(true);
