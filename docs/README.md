@@ -134,7 +134,7 @@ What every screen shares, from the shared components (1) to the smallest text: t
 | [06-interface/09-help-texts.md](06-interface/09-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-12 |
 | [06-interface/10-help-texts-guide.md](06-interface/10-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-03 |
 | [06-interface/11-symbols.md](06-interface/11-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-12-11 |
-| [06-interface/12-first-visit-tour.md](06-interface/12-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-09 |
+| [06-interface/12-first-visit-tour.md](06-interface/12-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-13 |
 | [06-interface/13-colours.md](06-interface/13-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-12 |
 
 ## 8. The research and the sources (`07-research/`, Research 1 to 24)
@@ -150,7 +150,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [07-research/05-positioning-categories.md](07-research/05-positioning-categories.md) | collection | The owner's positioning data as given (age stages, buyer categories, relationships, purposes), the register of decisions on it and the reference tables. | 2026-11-28 |
 | [07-research/06-positioning-sources.md](07-research/06-positioning-sources.md) | research | The sources behind each positioning list of Research 5, what has none, and the pages checked. | 2026-11-28 |
 | [07-research/07-delivery-and-capacity-research.md](07-research/07-delivery-and-capacity-research.md) | research | Delivery and capacity: what the sources say, what the app asked, what was missing, and the seven additions, built as Questions 19. | 2026-12-11 |
-| [07-research/08-beta-questionnaire.md](07-research/08-beta-questionnaire.md) | specification | The Beta questionnaire: the 27 questions in three moments (before, as each System is completed, at the first document), each with how it helps and its i; how the answers show what to improve; why these questions; how it is built. | 2026-12-11 |
+| [07-research/08-beta-questionnaire.md](07-research/08-beta-questionnaire.md) | specification | The Beta questionnaire: the 27 questions in three moments (before, as each System is completed, at the first document), each with how it helps and its i; how the answers show what to improve; why these questions; how it is built. | 2026-12-13 |
 | [07-research/09-kinds-of-app-and-systems.md](07-research/09-kinds-of-app-and-systems.md) | research | The kinds of app (web, installable web, store-packaged, web view, native) and what each system and store requires of an app (Android, iPhone and iPad, Windows, macOS, Linux), matched to Tiles. | 2026-11-28 |
 | [07-research/10-protecting-the-app.md](07-research/10-protecting-the-app.md) | research | Protecting the app from copying and digging: what a web app exposes, the ways to protect it (obfuscation, WebAssembly, integrity checks, a server, store integrity), the law (EU copyright, trade secrets), a recommendation in layers, and the GitHub check minutes. | 2026-11-28 |
 | [07-research/11-terms-of-use-law-and-practice.md](07-research/11-terms-of-use-law-and-practice.md) | research | The Terms of Use: what the law of Greece and the EU and of the six countries requires of them, what similar business-plan apps put in theirs (now in Research 23), and the changes this made to the Terms. | 2026-12-11 |
@@ -188,7 +188,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [09-records/01-log.md](09-records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-12 |
+| [09-records/01-log.md](09-records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-13 |
 | [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-11 |
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-07 |
 | [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-02 |
@@ -199,7 +199,7 @@ What the app's tests check, file by file, and how they run.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-12 |
+| [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-13 |
 | [10-testing/02-layout-rule-coverage.md](10-testing/02-layout-rule-coverage.md) | generated | Which written layout rule (AI 9's tables) has a check: the rule table's check ids, or the probe, the Screens comparison or a test; and the rows with none yet. | 2026-12-12 |
 
 ## 12. Rules for the assistant (`11-ai/`)
@@ -217,7 +217,7 @@ Standing rules, references and playbooks for an AI assistant working on the proj
 | [11-ai/06-framework-conventions-and-patterns.md](11-ai/06-framework-conventions-and-patterns.md) | reference | The architectural patterns and the data model of the framework. | 2026-12-11 |
 | [11-ai/07-framework-dsl-grammar.md](11-ai/07-framework-dsl-grammar.md) | reference | Grammar of the Markdown that defines a System's content. | 2026-11-28 |
 | [11-ai/08-card-kinds.md](11-ai/08-card-kinds.md) | reference | The kinds of card, where each one's code is, how its head is built. | 2026-11-28 |
-| [11-ai/09-layout-rules.md](11-ai/09-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-12 |
+| [11-ai/09-layout-rules.md](11-ai/09-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-13 |
 | [11-ai/10-layout-assets.md](11-ai/10-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-11 |
 
 ## 13. The marketing (`12-marketing/`)
@@ -259,7 +259,7 @@ Documents that are finished or replaced; each is kept for its information.
 | [14-archive/log/log-archive-2026-11-18-to-21.md](14-archive/log/log-archive-2026-11-18-to-21.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-18 to 2026-11-21. | 2026-11-28 |
 | [14-archive/log/log-archive-2026-11-22-to-28.md](14-archive/log/log-archive-2026-11-22-to-28.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-22 to 2026-11-28. | 2026-12-01 |
 | [14-archive/log/log-archive-2026-11-29-to-12-05.md](14-archive/log/log-archive-2026-11-29-to-12-05.md) | archive | Older rows of the log (Records 1): section 4.1 from 2026-11-29 to 2026-12-05. | 2026-12-11 |
-| [14-archive/log/layout-rules-history.md](14-archive/log/layout-rules-history.md) | archive | The history of the layout rules (AI 9): the words a later decision replaced and the old citation map, moved out on 2026-12-09 so AI 9 holds the rules in force only. | 2026-12-12 |
+| [14-archive/log/layout-rules-history.md](14-archive/log/layout-rules-history.md) | archive | The history of the layout rules (AI 9): the words a later decision replaced and the old citation map, moved out on 2026-12-09 so AI 9 holds the rules in force only. | 2026-12-13 |
 | [14-archive/proposals/card-links.md](14-archive/proposals/card-links.md) | archive | Proposal: which partner and supplier groups each resource group could link to, and which partners, suppliers and resources could link to each activity group (formerly Questions 14; not built). | 2026-11-28 |
 | [14-archive/proposals/cost-section-proposal.md](14-archive/proposals/cost-section-proposal.md) | archive | Proposal: what the Cost section should record (the page was built afterwards). | 2026-11-28 |
 | [14-archive/proposals/competitor-and-value-proposition-2026-11-03.md](14-archive/proposals/competitor-and-value-proposition-2026-11-03.md) | archive | The Competitor card and the Value Proposition tile as proposed on 2026-11-03; what is built is Questions 14 and 15. | 2026-11-21 |

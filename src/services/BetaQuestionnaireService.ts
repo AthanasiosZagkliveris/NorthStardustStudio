@@ -34,8 +34,6 @@ export interface BetaRecord {
     device: string;
     /** By question code (B1, ID1, E9). */
     answers: Record<string, BetaAnswer>;
-    /** Each pop-up's optional notes. */
-    notes: Partial<Record<BetaPart, string>>;
     /** B5's email, sent only with its permission ticked. */
     email?: string;
     /** The parts whose moment came and that are not saved yet, in the order they came. */
@@ -64,7 +62,7 @@ function randomDevice(): string {
 }
 
 function fresh(): BetaRecord {
-    return { version: BETA_QUESTIONNAIRE_VERSION, device: randomDevice(), answers: {}, notes: {}, due: [], parts: {}, facts: {}, context: { documentsOpened: [], toolsUsed: [] } };
+    return { version: BETA_QUESTIONNAIRE_VERSION, device: randomDevice(), answers: {}, due: [], parts: {}, facts: {}, context: { documentsOpened: [], toolsUsed: [] } };
 }
 
 let cached: BetaRecord | null = null;
@@ -163,13 +161,6 @@ export const BetaQuestionnaireService = {
         const record = read();
         if (!record.parts.beginning) {
             write({ ...record, email: text });
-        }
-    },
-
-    notes(part: BetaPart, text: string): void {
-        const record = read();
-        if (!record.parts[part]) {
-            write({ ...record, notes: { ...record.notes, [part]: text } });
         }
     },
 
@@ -286,11 +277,10 @@ export const BetaQuestionnaireService = {
         sending = (async () => {
             for (const part of waiting) {
                 const now = read();
-                // (Only what the founder answered goes: that part's answers, its notes, the facts shown with it and, with B5, the email.)
+                // (Only what the founder answered goes: that part's answers, the facts shown with it and, with B5, the email.)
                 const answers = Object.fromEntries(partQuestions(part).filter(question => now.answers[question.code] !== undefined).map(question => [question.code, now.answers[question.code]]));
                 const body = {
                     version: now.version, device: now.device, part, consent: true, answers,
-                    ...(now.notes[part]?.trim() ? { notes: now.notes[part]!.trim() } : {}),
                     facts: now.facts[part] ?? {},
                     ...(part === "beginning" && now.answers.B5 === true && now.email ? { email: now.email.trim() } : {})
                 };

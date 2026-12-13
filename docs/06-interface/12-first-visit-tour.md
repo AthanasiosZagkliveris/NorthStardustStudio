@@ -27,7 +27,7 @@ The owner asked for this on 2026-12-02 at 17:15 UTC+2: "a brief tour, just to ac
 The order is the owner's (2026-12-02, 18:31 UTC+2: "Brief introduction of the app. Start from the header, then to the main page. Last the example, move to the capability page. Capability tour"):
 
 1. **The welcome**: what the app is for and the Terms, in one message (section 3; owner, 2026-12-03 04:49 UTC+2: "The first 2 cards could be combined to a single one").
-2. **The beginning questionnaire** (the Beta only): B1 to B5 and the notes, then Save (Research 8, "The beginning"; its look in section 3). It has no greeting of its own. Version 1 skips this step. It stands after the welcome, before the tour (owner, 2026-12-02 18:41 UTC+2).
+2. **The beginning questionnaire** (the Beta only): B1 to B5, then Save (Research 8, "The beginning"; its look in section 3). It has no greeting of its own. Version 1 skips this step. It stands after the welcome, before the tour (owner, 2026-12-02 18:41 UTC+2).
 3. **The invitation to the tour** (section 3; owner, 2026-12-03 04:49 UTC+2: "Before starting the tour, there should be a relevant message, as an invitation to the short tour").
 4. **The Organisations tour**: the header first, then the main page, and last an example, which it opens (section 4).
 5. **The Capabilities tour**, in that example (section 5). If the founder ended the first tour with Escape, it shows instead the first time any Organisation opens.
@@ -45,7 +45,7 @@ Each of the three is drawn as section 8 sets out: the title on its title band, w
   - One button, **Continue** (primary), which works once the box is ticked. Ticking the box and pressing Continue is the agreement, recorded as today.
 - **The beginning questionnaire** (owner, 2026-12-03 05:44 UTC+2: "Should have a title and should run under the header"):
   - its title, **Before you start**, on the title band, as every dialog's;
-  - each question a band of its own, the tints alternating, the band divider between them, with the app's own controls (`BetaPopups`: `RadioChoice` through `FittingRadioChoice`, `TickField`, `FieldLabel`, the shared Notes), and **Save** (primary) at its foot;
+  - each question a band of its own, the tints alternating, the band divider between them, with the app's own controls (`BetaPopups`: `RadioChoice` through `FittingRadioChoice`, `TickField`, `FieldLabel`), and **Save** (primary) at its foot;
   - it runs under the header as a dialog layer (P5): the header stays on top, and the card scrolls beneath it with the page, down to Save.
 - **The invitation** is a P6 message with no buttons (owner, 2026-12-03 05:44 UTC+2: "Let's do a short tour (sound human, and friendly), then express the reason (to explore and warm up)"). It shows once.
   - Title: **Let's take a short tour**
