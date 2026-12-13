@@ -195,4 +195,24 @@ describe("each figure says what it counts", () => {
         expect(appendix).toMatch(/^\| Instagram \| Social Media \| All Offerings \| Discover, Evaluation, Support & Follow Up \|/m);
     });
 
+
+    test("the Canvas keeps a few short items a block: channels and partners by kind, the founders' pay as one cost (Lumen)", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        expect(documents).toContain("Social Media: Instagram, Pinterest, TikTok, YouTube, Substack, LinkedIn");
+        expect(documents).toContain("Founders' pay (£5,400 a month)");
+        expect(documents).toContain("Costs of each sale: £35 per product (Homeware Collection)");
+        expect(documents).not.toContain("Instagram (Social Media)");
+    });
+
+
+    test("the Business Plan's Financial Documents part opens with the key figures, the same as the Funding Request's (Lumen)", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
+        expect(part).toMatch(/^\| Figure \| Amount \|/m);
+        expect(part).toMatch(/^\| Funding need \| £60,183 \|/m);
+        expect(part).toMatch(/^\| Funding gap \| £14,183 \|/m);
+        expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(documents).toContain("- Funding need: £60,183");
+    });
+
 });
