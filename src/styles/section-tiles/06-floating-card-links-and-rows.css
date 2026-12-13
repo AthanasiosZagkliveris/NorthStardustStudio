@@ -1241,6 +1241,15 @@ body:has([data-pair]) .section-tile-overlay.floating-overlay.business-foundation
 
     }
 
+        /* (Its link symbol and its list where the Team's stand, so the two lists are one size and start at one x (owner, 2026-12-13 08:17 UTC+2: "These cells
+           coule get the same size like the above"): the list from the controls' x, the link symbol in its slot before it, hanging into the label column.
+           Walk row "resource-rows-as-team".) */
+        .floating-card-host .business-capability-resource-rows > .business-capability-resource-row {
+
+        padding-left: calc(var(--card-label-col, 112px) + var(--side-label-gap, 12px) - var(--link-slot, 44px));
+
+    }
+
     }
 }
 

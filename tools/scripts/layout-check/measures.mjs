@@ -4665,21 +4665,63 @@ export function measureFounderFigures() {
 export function measureExpenseCells() {
     const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
     const found = [];
+    const rule = "an expense's Cost and Frequency stand side by side, the Frequency at the Date's cell";
     for (const grid of document.querySelectorAll(".legal-entity-grid-expense")) {
         if (!shown(grid)) {
             continue;
         }
         const cost = [...grid.querySelectorAll(":scope > .legal-entity-field > input.number-cell")].find(shown);
         const picker = [...grid.querySelectorAll(":scope > .legal-entity-field > .option-picker")].find(shown);
+        const date = [...grid.querySelectorAll(":scope > .legal-entity-field .date-cell")].find(shown);
         if (!cost || !picker) {
             continue;
         }
         const a = cost.getBoundingClientRect(), b = picker.getBoundingClientRect();
-        if (b.top < a.bottom - 1) {
+        if (Math.abs(a.top - b.top) > 1 || b.left < a.right) {
+            found.push({ rule, detail: (cost.getAttribute("aria-label") ?? "an expense") + ": the Frequency stands " + (b.top >= a.bottom - 1 ? "under" : "over") + " the Cost" });
+        } else if (date && Math.abs(date.getBoundingClientRect().left - b.left) > 1) {
+            found.push({ rule, detail: (cost.getAttribute("aria-label") ?? "an expense") + ": the Frequency starts " + Math.round(b.left - date.getBoundingClientRect().left) + "px from the Date's cell" });
+        }
+    }
+    return found;
+}
+
+/** A COST'S QTY, PRICE AND FREQUENCY SIDE BY SIDE (owner, 2026-12-13 07:34 UTC+2: "Also, Qty, Costs/Price, and Frequency next to each other"; AI 9 s11, "The cost
+ *  row"): where the cost-fields container is 340px or wider, the three cells of a cost row stand on one line. */
+export function measureCostRowPhone() {
+    const found = [];
+    for (const row of document.querySelectorAll(".floating-card-host .business-capability-cost-grid-quantity .business-capability-cost-row")) {
+        const box = row.closest(".business-capability-costs");
+        const cells = [...row.querySelectorAll(":scope > .business-foundation-field > input.number-cell, :scope > .business-capability-cost-frequency .option-picker")].filter(node => node.getClientRects().length);
+        if (!box || cells.length < 3 || box.getBoundingClientRect().width < 340) {
             continue;
         }
-        if (Math.abs(a.left - b.left) > 1 || Math.abs(a.right - b.right) > 1) {
-            found.push({ rule: "an expense's Cost and Frequency share their edges, one under the other", detail: (cost.getAttribute("aria-label") ?? "an expense") + ": left " + Math.round(b.left - a.left) + "px, right " + Math.round(b.right - a.right) + "px" });
+        const tops = cells.map(cell => Math.round(cell.getBoundingClientRect().top));
+        if (Math.max(...tops) - Math.min(...tops) > 1) {
+            found.push({ rule: "a cost's Qty, Price and Frequency stand side by side", detail: "tops " + tops.join(", ") });
+        }
+    }
+    return found;
+}
+
+/** AN ACTIVITY'S RESOURCES WHERE ITS TEAM STANDS (owner, 2026-12-13 08:17 UTC+2: "These cells coule get the same size like the above"; AI 9 s4, round 14 row): each
+ *  Resource's list starts and ends where the Team's lists do. */
+export function measureResourceRowsAsTeam() {
+    const found = [];
+    for (const card of document.querySelectorAll(".floating-card-host .floating-card-item")) {
+        const team = [...card.querySelectorAll(".business-capability-performer:not(.business-capability-resource-row) > .option-picker")].find(node => node.getClientRects().length);
+        if (!team) {
+            continue;
+        }
+        const t = team.getBoundingClientRect();
+        for (const list of card.querySelectorAll(".business-capability-resource-row > .option-picker")) {
+            if (!list.getClientRects().length) {
+                continue;
+            }
+            const r = list.getBoundingClientRect();
+            if (Math.abs(r.left - t.left) > 1 || Math.abs(r.right - t.right) > 1) {
+                found.push({ rule: "an Activity's Resources lists stand where its Team's lists stand", detail: "left " + Math.round(r.left - t.left) + "px, right " + Math.round(r.right - t.right) + "px" });
+            }
         }
     }
     return found;

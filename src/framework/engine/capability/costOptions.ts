@@ -167,6 +167,11 @@ export const COST_OPTIONS: Record<string, readonly BusinessCostOption[]> = {
 /** The cost options of a group (none for a group that asks for no option). */
 export const costOptionsOf = (place: "infrastructure" | "offering", groupId: string): readonly BusinessCostOption[] => COST_OPTIONS[place + ":" + groupId] ?? [];
 
+/** Every cost option of a place, over all its groups: the words one Cost option field is sized and laid out for, so it keeps one layout in every card
+ *  whatever its group (owner, 2026-12-13 08:21 UTC+2: "Why cost options have different layout?"; AI 9 s4, "Column": the same field keeps the same layout). */
+export const allCostOptionLabels = (place: "infrastructure" | "offering"): readonly string[] =>
+    [...new Set(Object.entries(COST_OPTIONS).filter(([key]) => key.startsWith(place + ":")).flatMap(([, options]) => options.map(option => option.label)))];
+
 export const costOptionOf = (place: "infrastructure" | "offering", groupId: string, optionId: string): BusinessCostOption | undefined =>
     costOptionsOf(place, groupId).find(option => option.id === optionId);
 
