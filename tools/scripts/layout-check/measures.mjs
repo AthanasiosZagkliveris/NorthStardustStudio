@@ -5590,3 +5590,43 @@ export function measureThemePhoneFlat() {
     return out;
 }
 
+/** A WORD THAT FITS ITS TILE IS NEVER BROKEN (owner, 2026-12-13 07:58 UTC+2, the Themes on a 1280px laptop, "TRADE & HOS / PITALITY GR / OWTH": "Compare the
+ *  layouts mobile and laptop"; AI 9 s8, "Tile anatomy": only a word wider than the tile breaks inside the square): in a dialog tile's title, a word that would
+ *  stand whole on one row of the title is drawn on one row. */
+export function measureTileWordsWhole() {
+    const out = [];
+    const rule = "a tile title's word that fits its tile is never broken";
+    for (const title of document.querySelectorAll(".section-tile-dialog .section-tile:not(.card-tile) > .section-tile-title")) {
+        if (!title.getClientRects().length) {
+            continue;
+        }
+        const box = title.querySelector(":scope > :is(.section-tile-title-lines, .section-tile-title-named)") ?? title;
+        const style = getComputedStyle(box);
+        const room = box.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            // (A word as the title draws it: an "&" joined to the word after it by a no-break space is one unit, drawnTitle.)
+            for (const match of node.nodeValue.matchAll(/[^ \t\n]+/g)) {
+                const range = document.createRange();
+                range.setStart(node, match.index);
+                range.setEnd(node, match.index + match[0].length);
+                const rows = new Set([...range.getClientRects()].filter(rect => rect.width > 0.5).map(rect => Math.round(rect.top)));
+                if (rows.size < 2) {
+                    continue;
+                }
+                const probe = document.createElement("span");
+                probe.textContent = match[0];
+                probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+                node.parentElement.append(probe);
+                // (The row's end drops the last letter's tracking.)
+                const width = probe.getBoundingClientRect().width - (parseFloat(getComputedStyle(probe).letterSpacing) || 0);
+                probe.remove();
+                if (width <= room - 0.5) {
+                    out.push({ rule, detail: "\"" + match[0].replace(/\u00a0/g, " ") + "\" (" + Math.round(width) + "px) is broken in a " + Math.round(room) + "px title" });
+                }
+            }
+        }
+    }
+    return out;
+}
