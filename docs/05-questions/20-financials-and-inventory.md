@@ -32,6 +32,8 @@ Related: Questions 1, section 11 (the form), the two Financials specifications (
 | **Capital & Funding** | the sources by status | Internal (Founder's Capital), External (Non-repayable, Equity, Debt), Other | one card per source (3 a row, "+ Add card"); a loan's card holds its schedule |
 | **Financial Position** | the headline (the gap, or Covered with the runway) | six figure tiles, Funding Mix, Upcoming Obligations, Decision Signals; **Cash Timeline** as a Diagram tile | none |
 
+**Running costs by share** (owner, 2026-12-13 22:16 UTC+2: "maybe some data or a table with % of total costs"): the Costs dialog shows, under its three totals, a table of the running costs a month, the largest first: Cost, A month, Share, the five largest by name, the rest as "Everything else" (one leftover keeps its own name), and Total at 100%. Shown when there are two running costs or more. Read from the costs as recorded; nothing is typed (src/framework/engine/financial/costShares.ts).
+
 The page title is its name alone, "3. Financials", with no period after it (owner, 2026-12-11: "Remove the · Feb 2025 – Jan 2028"; the plan's dates stood there since 2026-11-18); the plan's period is shown and chosen in the Financial Foundation; VAT and the plan settings sit in the Cost of each Offering dialog's head. A page of one chapter stands at the left at half width, so its tiles are the size of every chapter's.
 
 **As built (2026-11-20, section 11; superseded by section 14):** Financials is one chapter, Financial Foundation, of six Master Tiles. Section 5 hands it three of them, after Revenue Streams: Costs, Capital & Funding and Financial Position, the Funding Need inside Financial Position (owner, 2026-11-18 16:55). The title says "3. Financials" and the plan's months.
