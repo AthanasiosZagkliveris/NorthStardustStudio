@@ -1814,6 +1814,8 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
    measured label column"): the card's label column is its widest label and "i" (OneLabelColumn, --phone-label-col: read on an upright phone only, so a wider screen keeps its own column), never under the phone's 112px, and
    never so wide that a Date cell (160px, AI 9 s4) and its 12px no longer fit beside it inside the 16px gutters; "Working Hours", "Delivery Hours" and
    "Allowance ($)" stood on two lines in 112px. Check `measured-column-cards`.) */
+@layer screen {
+
 @media (max-width: 600px) and (orientation: portrait) {
 
     .business-foundation-card:is(.business-founder-open:not(.floating-card-body *), .delivery-card) {
@@ -1839,5 +1841,7 @@ body:has(.floating-overlay) .section-tile-dialog .section-tile-dialog-foot:not(:
 
     }
 
+
+}
 
 }
