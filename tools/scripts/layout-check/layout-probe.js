@@ -3208,6 +3208,8 @@
                 if (!element || !node.textContent.trim() || seen.has(element) || !element.closest(".business-capability, .floating-card-host") || !visible(element)) continue;
                 // (A specimen shows a size the user chose -- a typeface's "Aa", a text level's name at its own size -- not the app's text.)
                 if (element.closest(".picture-box-specimen, .brand-text-hierarchy, .brand-hierarchy-card")) continue;
+                // (The "i" is a mark, one size on every screen: its letter is --info-letter, 12px, not a text step (Design 2 s5; owner, 2026-12-13). Check 19 holds its size.)
+                if (element.closest(".info-note-button")) continue;
                 seen.add(element);
                 const size = parseFloat(getComputedStyle(element).fontSize);
                 if (size > 0 && !scale.some(step => rules.near(size, step, 0.5))) {
