@@ -325,7 +325,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Comes from:* Early Positioning: the relationship (business).
   - *Read by (built):* The Market document and the export.
   - *Read by (not built yet):* The industry question.
-- **A record of the industry** (built; owner, 2026-11-18 00:46, the review's second batch, 1.1): never asked; the industry (Box 3, 4) carries its sector, so one choice sets both. The sector is said under the box ("Sector: …") and printed; a sector saved with no industry yet stays, said there too. The code stays Box 3, 3.
+- **A record of the industry** (built; owner, 2026-11-18 00:46, the review's second batch, 1.1): never asked; the industry (Box 3, 4) carries its sector, so one choice sets both. The sector is printed; a sector saved with no industry yet stays. No line under the box says what Positioning or the answers above have set (owner, 2026-12-13 08:06 UTC+2, his phone's Business Data: "Why is there this information?"; the "Set for you from Positioning …" line removed). The code stays Box 3, 3.
 
 ### 4. Which industry are your customers in?
 

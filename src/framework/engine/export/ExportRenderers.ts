@@ -1023,13 +1023,13 @@ export function financialFoundationBlocks(value: unknown, context: ExportContext
         ...paragraph("Total Funding Need: " + format(position.need)),
 
         numbered("Capital & Funding"),
-        ...table(["Category", "Source", "Type", "Provider", "Amount", "Status", "Received"], funding.map(source => {
+        // (A source's name is who funds it (2026-12-13): one column, the founder's name for a founder's capital.)
+        ...table(["Category", "Source", "Type", "Amount", "Status", "Received"], funding.map(source => {
             const standing = fundingStanding(source, start);
             return [
                 labelOf(FUNDING_CATEGORIES, source.category),
-                source.name,
+                source.name || source.provider,
                 fundingType(source.type)?.label ?? "",
-                source.provider,
                 format(standing.total),
                 labelOf(FUNDING_STATUSES, source.status),
                 format(standing.received)

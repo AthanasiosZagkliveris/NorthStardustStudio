@@ -681,3 +681,31 @@ describe("a funding source saved under Internal", () => {
         expect(FUNDING_CATEGORIES.map(category => category.id)).toEqual(["external", "other"]);
     });
 });
+
+describe("the Funding Type list in groups", () => {
+    // (Every group of a list with headings has its heading, the first one too: owner, 2026-12-13 08:27 UTC+2, "Whenever there is a drop down card with
+    // categories, difine them"; AI 9 s6, "Picker options".)
+    test("every type of a category that groups its types has a heading", async () => {
+        const { FUNDING_TYPES } = await import("./lists.ts");
+        for (const category of FUNDING_CATEGORIES) {
+            const types = FUNDING_TYPES.filter(type => type.category === category.id && type.id !== "founder-capital" && type.id !== "reinvested-revenue");
+            if (types.some(type => type.family)) {
+                expect(types.filter(type => !type.family).map(type => type.label)).toEqual([]);
+            }
+        }
+    });
+});
+
+describe("a funding source's name is who funds it", () => {
+    // (Owner, 2026-12-13, "Name is who funds it": the Provider, Investor or Lender box is gone; a source saved with one reads it as its name.)
+    test("a saved provider becomes the name; a founder's capital keeps its founder", () => {
+        const value = asFinancialFoundationValue({ funding: [
+            { id: "a", name: "Start Up Loan", type: "start-up-loan", category: "external", provider: "British Business Bank" },
+            { id: "b", name: "Founder's Capital", type: "founder-capital", category: "other", provider: "Ana" },
+            { id: "c", name: "Kiln Collective", type: "angel", category: "external", provider: "" }
+        ] });
+        expect(value.funding.map(source => [source.name, source.provider])).toEqual([
+            ["British Business Bank", ""], ["Founder's Capital", "Ana"], ["Kiln Collective", ""]
+        ]);
+    });
+});

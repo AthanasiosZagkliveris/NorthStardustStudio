@@ -46,9 +46,10 @@ export const SUBSECTIONS = {
             geographics: [
                 "Where most of your customers are.", "Once you are managing or growing, and for customers in one place or one country: the kind of area they live or work in."
             ],
+            // (In the user's words, what the box gives them, not how the app decides to show it: owner, 2026-12-13 08:06 UTC+2, the Business Data card: "Why is
+            // there this information?".)
             "business-data": [
-                "Asked when the customers are businesses; for a business buyer this box comes before Geographics.",
-                "Where Positioning chose both, the first Segment is of people and the second of businesses; one added later asks which it is."
+                "The sizes on offer follow the customer scale you chose in Positioning."
             ],
             // In the order of a purchase (owner, 2026-11-08, P3).
             purchasing: [

@@ -489,6 +489,27 @@ export default function OptionPicker({
 
     }, [open, searchable]);
 
+    // (A GROUP'S HEADING STAYS WITH ITS FIRST OPTION (owner, 2026-12-13 08:27 UTC+2, a Funding Type list opened on his phone with "Grant" at its top and no
+    // "Non-repayable" over it: "Whenever there is a drop down card with categories, difine them"): the list opened scrolled to the chosen option, its heading
+    // above the list's edge. Once the list stands, a heading right before the chosen option is brought back inside the list -- the list alone scrolls.)
+    useEffect(() => {
+        if (!open) {
+            return;
+        }
+        const frame = window.requestAnimationFrame(() => {
+            const list = listRef.current;
+            const heading = list?.querySelector<HTMLElement>(".option-picker-option-active")?.previousElementSibling;
+            if (!list || !(heading instanceof HTMLElement) || !heading.classList.contains("option-picker-heading")) {
+                return;
+            }
+            const over = heading.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientTop;
+            if (over < 0) {
+                list.scrollTop += over;
+            }
+        });
+        return () => window.cancelAnimationFrame(frame);
+    }, [open]);
+
     function start() {
 
         // Opens on whatever is already chosen, so reopening to

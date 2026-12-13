@@ -893,32 +893,6 @@ export function segmentRowChoice(question: SegmentQuestion, options: readonly Se
     return !question.many && options.length >= 2 && options.length <= 6 && words.every(length => length <= 24) && words.reduce((sum, length) => sum + length, 0) <= 90;
 }
 
-/**
- * What Positioning or the answers above have set in a box, in words, for the lines under its title ("From Positioning: Type of organisation: Self-employed"): a question asked of the Segment
- * whose one option left is its answer, and the size of customers who are only freelancers (no employees). Nothing the user chose is repeated here.
- */
-export function segmentSettledNotes(box: SegmentBox, answers: SegmentAnswers, context: SegmentContext): string[] {
-
-    const notes = QUESTIONS
-        .filter(question => question.box === box && segmentQuestionAsked(question, answers, context))
-        .flatMap(question => {
-            const options = segmentOptions(question, answers, context, false);
-            return options.length === 1 ? [(question.name ?? question.label) + ": " + options[0].label] : [];
-        });
-
-    if (box === "business-data" && onlySolo(context)) {
-        notes.push("Size: no employees");
-    }
-    // (The sector, a record of the industry chosen: 1.1, the second batch of the review.)
-    const sector = SEGMENT_SECTORS.find(entry => (segmentSettle(answers, context).sector ?? []).includes(entry.id));
-    if (box === "business-data" && sector && context.frame !== "people") {
-        notes.push("Sector: " + sector.label);
-    }
-
-    return notes;
-
-}
-
 /** The questions of one box a Segment is asked and shows, in order: a question with only one option left is not shown (there is nothing to choose); its answer is that option (see segmentSettle). */
 export function segmentQuestionsOf(box: SegmentBox, answers: SegmentAnswers, context: SegmentContext): SegmentQuestion[] {
     return QUESTIONS.filter(question => question.box === box && !question.startsProfile && segmentQuestionAsked(question, answers, context)

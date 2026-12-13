@@ -14,7 +14,7 @@ import {
     segmentSettle,
     segmentWho,
     writtenInNames,
-    writtenInRows, segmentAnswerStarts, withoutCopiedStarts, segmentSettledNotes } from "./SegmentQuestions.ts";
+    writtenInRows, segmentAnswerStarts, withoutCopiedStarts } from "./SegmentQuestions.ts";
 
 const OPEN: SegmentContext = { frame: "open", stage: "manage", lifeStages: [], endsUser: false, userStages: [], relations: [], scales: [] };
 const question = (id: string) => SEGMENT_QUESTIONS.find(entry => entry.id === id)!;
@@ -53,7 +53,6 @@ describe("the Segment's questions", () => {
         expect(segmentSettle({ industry: ["health"] }, business).sector).toEqual(["human"]);
         // (A sector saved with no industry yet stays, said under the box.)
         expect(segmentSettle({ sector: ["tech"] }, business).sector).toEqual(["tech"]);
-        expect(segmentSettledNotes("business-data", { industry: ["health"] }, business)).toContain("Sector: Human services & public sector, and other services");
     });
 
     it("offers the age terms of the Positioning life stage, and drops education and income for minors", () => {

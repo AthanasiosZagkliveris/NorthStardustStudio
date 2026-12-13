@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,449 tests in 231 files.**
+**2,451 tests in 231 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 915 | 71 |
+| [Business rules](#business-rules-every-test) | 917 | 71 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 174 | 22 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1895,7 +1895,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-71 files, 915 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+71 files, 917 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 462 tests)
 
@@ -3053,7 +3053,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (5 files, 135 tests)
+### src/framework/engine/financial/ (5 files, 137 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3190,7 +3190,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - run from the Plan Start for the Plan Length
   - say nothing until a Plan Start is chosen
 
-#### fundingAndPosition.test.ts (41)
+#### fundingAndPosition.test.ts (43)
 
 - **funding** (4)
   - Expected ≠ Confirmed ≠ Available: the specification's grant
@@ -3240,6 +3240,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen's £3,750 rent deposit is the landlord's, once: no manual 'Rent deposit' beside it
 - **a funding source saved under Internal** (1)
   - is read under Other, its type, amount and status kept
+- **the Funding Type list in groups** (1)
+  - every type of a category that groups its types has a heading
+- **a funding source's name is who funds it** (1)
+  - a saved provider becomes the name; a founder's capital keeps its founder
 
 ### src/framework/engine/legal/ (4 files, 29 tests)
 
