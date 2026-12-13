@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand, measurePlanTypeAsDropdowns } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -1306,7 +1306,26 @@ export async function layerLooks(page, ctx) {
 export const PLAN_MILESTONE_ROWS = "a row's + and x stand in the card's x column";
 
 export async function planMilestoneRows(_page, ctx) {
-    const where = "Business System › Infrastructure & Capability › Resources › a Milestones plan";
+    return planCard(ctx, "milestones", PLAN_MILESTONE_ROWS, measureRowXColumn);
+}
+
+export const PLAN_TYPE_ON_DROPDOWNS = "a floated card's plan type has its dropdowns' edges";
+
+/** A PLAN'S TYPE ON THE DROPDOWNS' COLUMN (plan-type-on-dropdowns; owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width cell as
+ *  their above"; 2026-12-13, the phone's Payment Plan): a Deposit & Balance plan and a Milestones plan, each on a Resources card, their type measured against the
+ *  dropdown above it. */
+export async function planTypeOnDropdowns(_page, ctx) {
+    const out = [];
+    for (const type of ["deposit-balance", "milestones"]) {
+        out.push(...await planCard(ctx, type, PLAN_TYPE_ON_DROPDOWNS, measurePlanTypeAsDropdowns));
+    }
+    return out;
+}
+
+/** A Resources card with a Payment Plan of the given type, opened in a page of its own, then measured. */
+async function planCard(ctx, type, rule, measure) {
+    const where = "Business System › Infrastructure & Capability › Resources › a " + type + " plan";
+    const PLAN_MILESTONE_ROWS = rule;
     const org = JSON.parse(ctx.example);
     const value = Object.values(org.systems ?? {}).flatMap(system => Object.values(system?.responses ?? {})).find(response => response?.value?.resources)?.value;
     const first = value && Object.values(value.resources).flat().flatMap(doc => doc?.slots ?? []).find(slot => slot.status === "costs" && slot.cost?.frequency === "per-unit");
@@ -1314,7 +1333,7 @@ export async function planMilestoneRows(_page, ctx) {
         return [];
     }
     value.resources.documents = [{ id: "tickets-trips", name: "", slots: [{ ...first, id: "check-plan", name: "Fair", status: "costs", cost: { ...first.cost, price: "1200", frequency: "per-project", unit: "" }, startDate: "2027-03-01", endDate: "2027-05-31",
-        paymentPlan: { on: true, type: "milestones", count: "", lines: [{ id: "m1", title: "Order", percent: "40", date: "" }, { id: "m2", title: "Delivery", percent: "60", date: "" }] } }] }];
+        paymentPlan: { on: true, type, count: "", lines: [{ id: "m1", title: type === "milestones" ? "Order" : "", percent: "40", date: "" }, { id: "m2", title: type === "milestones" ? "Delivery" : "", percent: "60", date: "" }] } }] }];
     // (A page of its own, in a browser context of its own: the pages the walk opens after this place see the example as it was.)
     const page = await ctx.freshPage();
     try {
@@ -1335,15 +1354,15 @@ export async function planMilestoneRows(_page, ctx) {
         }
         // (A group of one card opens that card; else the card is opened from the group's list.)
         const fair = page.locator(".section-tile-overlay button.section-tile", { hasText: /Fair/ }).last();
-        if (!(await page.locator(".business-capability-plan-stage").count()) && await fair.count()) {
+        if (!(await page.locator(".business-capability-plan-type").count()) && await fair.count()) {
             await fair.evaluate(node => node.click());
             await page.waitForTimeout(700);
         }
-        const rows = await page.evaluate(() => document.querySelectorAll(".business-capability-plan-stage").length);
-        if (rows < 2) {
-            return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "the card shows " + rows + " milestone rows, not 2" }];
+        const rows = await page.evaluate(stages => document.querySelectorAll(stages ? ".business-capability-plan-stage" : ".business-capability-plan-type").length, type === "milestones");
+        if (rows < (type === "milestones" ? 2 : 1)) {
+            return [{ page: where, rule: PLAN_MILESTONE_ROWS, detail: "the card shows " + rows + " plan rows" }];
         }
-        return (await page.evaluate(measureRowXColumn)).map(found => ({ page: where, ...found }));
+        return (await page.evaluate(measure)).map(found => ({ page: where, ...found }));
     } finally {
         await page.context().close();
     }

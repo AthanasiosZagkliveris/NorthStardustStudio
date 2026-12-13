@@ -502,6 +502,33 @@
 
     }
 
+    /* (A FLOATED CARD'S PLAN TYPE ON ITS DROPDOWNS' COLUMN, as on the laptop (owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width
+       cell as their above"; 2026-12-13, "Can you fix the paulyment section layout?"): the Payment Plan's tick stands alone on its row, so its type starts where
+       Status's and Frequency's dropdowns start, the card's label column and 12px in, and ends where they end; it stood at the labels' edge, 160px wide, its
+       "Deposit & Balance" cut. Instalments keep their number over the percents. Walk row "plan-type-as-dropdowns-above".) */
+        .floating-card-body .business-capability-plan-type:not(:has(> .business-capability-plan-count)) {
+
+        width: auto;
+        margin-left: calc(var(--card-label-col) + var(--gap-12));
+
+    }
+
+        .floating-card-body .business-capability-plan-type:not(:has(> .business-capability-plan-count)) > .option-picker {
+
+        justify-self: stretch;
+
+        width: 100%;
+
+    }
+
+    /* (Where the card's dropdowns stand under their labels (a list too long beside them, side-row.css "data-control-under"), the type stands under its tick on the
+       labels' edge, as they do.) */
+        .floating-card-body:has(.business-field-side[data-control-under] .option-picker) .business-capability-plan-type:not(:has(> .business-capability-plan-count)) {
+
+        margin-left: 0;
+
+    }
+
     /* (ONE LEFT EDGE AND ONE RIGHT EDGE FOR EVERY ROW (owner, 2026-12-02 21:20 UTC+2, the preview on his phone: "Fix the project options layout", his two lines at
        the labels' left edge and the dropdowns' right edge): a milestone's number stands inside its name's box, as a numbered list's does, so the box starts on
        the labels' edge; its payment row has no empty number column; the date gives way, never past the dropdowns' edge -- its box, 160px wide elsewhere, held

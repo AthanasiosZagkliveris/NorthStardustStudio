@@ -323,7 +323,10 @@ cells start at 0, 172 or 264 (30 after a row's order number: the Payment Plan's 
   `floated-rows-one-line`, `range-cells-aligned`, `picker-options-whole`.
 - **A Payment Plan's type** without the Instalments' number fills its control cell, the left line and width of the dropdowns above it (Group, Frequency;
   owner, 2026-12-10: "Deposit & Balance, and the Milestones, should get a same width cell as their above. The installments should stay as it is."); with the
-  number, the Instalments keep their columns. Walk row `plan-type-as-dropdowns-above`.
+  number, the Instalments keep their columns. On an upright phone, where the Payment Plan's tick stands alone on its row, the type starts on the dropdowns'
+  column (the card's label column and 12px) and ends where they end; where those dropdowns stand under their labels (`data-control-under`), it stands on the
+  labels' edge with them (owner, 2026-12-13: "Can you fix the paulyment section layout?"; it stood at the labels' edge, 160px wide, its "Deposit & Balance"
+  cut). Walk rows `plan-type-as-dropdowns-above`, `plan-type-on-dropdowns`.
 - **How many at once** (a Capacity card's customers in one session, units in a batch) are whole counts in the XS cell, the width of the card's other number
   cells (owner, 2026-12-10: "All the cells same size, change the last one"; `NUMBER_LIMITS.atOnce`). Walk row `delivery-cells-one-width`.
 - **Units and counts** (owner, 2026-12-12: "Agreed", after "check what is the best size (digits), also, if they require decimals"): a cell that counts units is a whole count of 4 digits (up to 9,999) in the XS cell, the size of every percent: an activity's Resources units and a Team row's people, a Resource's or a Partner's Qty, a Capacity card's counts, a Customer Source's bids a year, times each and units per contract. Only a unit that can be split takes decimals: a count of hours, metres, litres or kWh takes up to 999.99, still XS (`businessUnitIsMeasured`, `NUMBER_LIMITS.measured`). Items per Order is an average: up to 99.99, XS. Counts that can pass 9,999 keep their step: prospects, referrals or visitors a month and a Revenue Stream's volumes. Why: a field's width follows the length of its answer (GOV.UK, "Text input"; ONS, "Numeric values"), and stores and B2B systems take fractional quantities only for measured units. Checked by `cell-width-step`.
