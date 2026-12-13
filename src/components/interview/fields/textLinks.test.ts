@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { TEXT_LINK_CLASSES } from "./textLinks.ts";
 
-/* One look for every text link (src/styles/text-links.css): the stylesheet and textLinks.ts name the same classes. */
+/* One look for every text link (src/styles/controls/text-links.css): the stylesheet and textLinks.ts name the same classes. */
 
 describe("the text links", () => {
 
-    const css = readFileSync("src/styles/text-links.css", "utf8");
+    const css = readFileSync("src/styles/controls/text-links.css", "utf8");
 
     it("are the same classes in the stylesheet and in the list the marquee reads", () => {
         const selectors = [...css.matchAll(/:is\(((?:\.[a-z-]+(?:, )?)+)\):is\(button, a, span\)/g)].map(match => match[1].split(", ").map(name => name.slice(1)).sort());

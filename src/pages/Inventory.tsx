@@ -7,7 +7,7 @@ import { library } from "../library/data/library.ts";
 import { CardBuild, FieldBuild } from "../library/inventory/builders.tsx";
 import { part } from "../library/inventory/parts.tsx";
 import type { Asset } from "../library/model/types.ts";
-import "../styles/library.css";
+import "../styles/pages/library.css";
 
 const MODES = ["light", "dark", "sepia"] as const;
 const CATEGORIES = ["component", "tile", "frame", "card", "field"] as const;

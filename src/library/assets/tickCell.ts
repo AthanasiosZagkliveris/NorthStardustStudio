@@ -9,7 +9,7 @@ export const tickCell: AssetContract = {
     kind: "field part",
     summary: "An optional cell on one row: its tick (TickBox), its label beside the tick, and, while ticked, its cell beside the label, 8px apart; unticked, no cell. Where the row has no room the cell wraps under the label. TimeTick is the Time of day: ticked, an empty time cell as wide as a date cell (--control-date) takes the focus; unticked, the time is taken off. A note's Date and Time, a Calendar card date's Time.",
     component: "src/components/controls/TickCell.tsx",
-    stylesheet: "src/styles/tick-cell.css",
+    stylesheet: "src/styles/controls/tick-cell.css",
     parts: ["tick", "label", "cell (while ticked: open; unticked: closed)"],
     states: ["closed", "open", "hover", "focus"],
     variants: [

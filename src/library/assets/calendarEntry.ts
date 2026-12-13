@@ -9,8 +9,8 @@ export const calendarEntry: AssetContract = {
     kind: "calendar part",
     summary: "One entry of a day: closed, a row; open, a card with 12px room on every side, its title line on a band of its colour at 24% from side to side. A CardTitleRow with its kind, its time and its name (a TextLink that opens and closes it in the day, one entry open at a time); open, a card date shows its link (Open card: its card at the date's field; Open Settings for a key date kept there; Open page only for a date with no card), its Time (optional: a TickCell, the label beside the cell) and its own Notes. A dated note opens as the Notes' own card (NoteCard: its name on the title band, its x at the top right, its words, Link a field, Date and Time ticks), the same card the Notes panel shows. A 4px bar at its left in its colour.",
     component: "src/components/calendar/CalendarEntry.tsx",
-    stylesheet: "src/styles/organization-calendar.css",
-    alsoStylesheets: ["src/styles/card-title-row.css", "src/styles/tick-cell.css", "src/styles/notepad.css"],
+    stylesheet: "src/styles/shell/organization-calendar.css",
+    alsoStylesheets: ["src/styles/cards/card-title-row.css", "src/styles/controls/tick-cell.css", "src/styles/shell/notepad.css"],
     parts: [
         "title line (CardTitleRow: kind, time, name; an open note's x last)",
         "open part (the link to where the date is, an optional Time, Notes) for a card date; the Notes' card for a note"

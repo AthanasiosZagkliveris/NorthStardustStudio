@@ -12,8 +12,8 @@ export const ratingScale: AssetContract = {
     kind: "choice control",
     summary: "A rating from 1 to 5: five radio rounds from low to high, the numbers 1 to 5 over them. Alone, the rounds fill the width under the question; in a group, the right half beside each row's words.",
     component: "src/components/controls/RatingScale.tsx, RatingScaleGroup.tsx, RatingScaleEnds.tsx",
-    stylesheet: "src/styles/rating-scale.css",
-    alsoStylesheets: ["src/styles/radio-choice.css"],
+    stylesheet: "src/styles/controls/rating-scale.css",
+    alsoStylesheets: ["src/styles/controls/radio-choice.css"],
     parts: ["the row's words, or a tick and its words (a group's row)", "the track: five radio rounds, spread evenly", "the numbers 1 to 5, once per group, each over its round"],
     states: ["rest", "hover", "focus", "disabled"],
     variants: [

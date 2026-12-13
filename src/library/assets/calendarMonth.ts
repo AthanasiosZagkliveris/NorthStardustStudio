@@ -9,7 +9,7 @@ export const calendarMonth: AssetContract = {
     kind: "calendar part",
     summary: "The month in view with its arrows, seven weekday names from the week's first day (Monday unless Sunday is chosen) and six weeks of days, the days of the months around faded; one day in the tab order, moved by the arrow keys, Home, End, Page Up and Page Down; a sideways swipe changes the month.",
     component: "src/components/calendar/CalendarMonth.tsx",
-    stylesheet: "src/styles/organization-calendar.css",
+    stylesheet: "src/styles/shell/organization-calendar.css",
     parts: [
         "month line (NavArrow, the month and year, NavArrow)",
         "weekday names (seven, from the week's first day)",

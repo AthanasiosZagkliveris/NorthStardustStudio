@@ -15,63 +15,63 @@
 @import "./sizes.generated.css" layer(app);
 @import "./colors.css" layer(app);
 @import "./global.css" layer(app);
-@import "./remove-button.css" layer(app);
-@import "./card-title-row.css" layer(app);
-@import "./card-frame.css" layer(app); /* every card's room, title band and x (2026-12-07) */
-@import "./tick-cell.css" layer(app); /* an optional cell on one row: tick, label, cell (2026-12-07) */
-@import "./accent-button.css" layer(app);
-@import "./text-links.css" layer(app);
-@import "./cell-focus.css" layer(app);
-@import "./back-button.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./add-button.css" layer(app);
-@import "./fold-arrow.css" layer(app);
-@import "./label-arrow.css" layer(app);
-@import "./title-arrow.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./capability-description.css" layer(app);
-@import "./focus-mode.css" layer(app);
-@import "./search.css" layer(app);
-@import "./option-picker.css" layer(app);
-@import "./menu-option.css" layer(app);
+@import "./controls/remove-button.css" layer(app);
+@import "./cards/card-title-row.css" layer(app);
+@import "./cards/card-frame.css" layer(app); /* every card's room, title band and x (2026-12-07) */
+@import "./controls/tick-cell.css" layer(app); /* an optional cell on one row: tick, label, cell (2026-12-07) */
+@import "./controls/accent-button.css" layer(app);
+@import "./controls/text-links.css" layer(app);
+@import "./controls/cell-focus.css" layer(app);
+@import "./controls/back-button.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./controls/add-button.css" layer(app);
+@import "./controls/fold-arrow.css" layer(app);
+@import "./controls/label-arrow.css" layer(app);
+@import "./controls/title-arrow.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/capability-description.css" layer(app);
+@import "./shell/focus-mode.css" layer(app);
+@import "./controls/search.css" layer(app);
+@import "./controls/option-picker.css" layer(app);
+@import "./controls/menu-option.css" layer(app);
 @import "./conversation.css"; /* an index: its sheets come in layer(app), or carry their own layers (Research 20, step 3) */
-@import "./tools-menu.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./undo-toast.css" layer(app);
-@import "./app-header.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./workspace.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./day-button.css" layer(app);
-@import "./nav-arrow.css" layer(app);
-@import "./text-field.css" layer(app);
-@import "./radio-choice.css" layer(app);
+@import "./shell/tools-menu.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./controls/undo-toast.css" layer(app);
+@import "./shell/app-header.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./shell/workspace.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./controls/day-button.css" layer(app);
+@import "./controls/nav-arrow.css" layer(app);
+@import "./controls/text-field.css" layer(app);
+@import "./controls/radio-choice.css" layer(app);
 @import "./section-tiles.css"; /* an index: its sheets come in layer(app), or carry their own layers (Research 20, step 3) */
-@import "./capability-overview.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./notepad.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./organization-calendar.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./system-confirmation.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./status-shape.css" layer(app);
-@import "./fold-head.css" layer(app);
-@import "./chip.css" layer(app);
-@import "./suggestion-option.css" layer(app);
-@import "./card-folding.css" layer(app);
-@import "./bullet-rail.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./conversation-layout.css" layer(app);
-@import "./choice-card.css" layer(app);
-@import "./rating-scale.css" layer(app);
-@import "./numbered-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./card-tile.css" layer(app);
-@import "./channel-resource-table.css" layer(app);
-@import "./delivery.css" layer(app);
-@import "./capability-edges.css" layer(app);
-@import "./demand.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./review.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./global-settings.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./landing.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./first-visit.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./beta-questionnaire.css" layer(app);
-@import "./amount-slider.css" layer(app);
-@import "./business-documents.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./capability-generator.css" layer(app);
-@import "./glossary.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
-@import "./title-band.css" layer(parts); /* one part, drawn here only (2026-12-05) */
-@import "./section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */
-@import "./number-cell.css" layer(parts); /* a number cell's width step from its field, after every page and screen rule (2026-12-08) */
-@import "./side-row.css" layer(parts); /* a side row stacks where its picker's longest option does not fit beside its label (2026-12-10) */
+@import "./pages/capability-overview.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./shell/notepad.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./shell/organization-calendar.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/system-confirmation.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./controls/status-shape.css" layer(app);
+@import "./cards/fold-head.css" layer(app);
+@import "./controls/chip.css" layer(app);
+@import "./controls/suggestion-option.css" layer(app);
+@import "./cards/card-folding.css" layer(app);
+@import "./shell/bullet-rail.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/conversation-layout.css" layer(app);
+@import "./controls/choice-card.css" layer(app);
+@import "./controls/rating-scale.css" layer(app);
+@import "./cards/numbered-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./cards/card-tile.css" layer(app);
+@import "./pages/channel-resource-table.css" layer(app);
+@import "./pages/delivery.css" layer(app);
+@import "./cards/capability-edges.css" layer(app);
+@import "./pages/demand.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/review.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/global-settings.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/landing.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/first-visit.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/beta-questionnaire.css" layer(app);
+@import "./controls/amount-slider.css" layer(app);
+@import "./pages/business-documents.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./pages/capability-generator.css" layer(app);
+@import "./pages/glossary.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./controls/tab-list.css"; /* its rules in `app` and `screen` itself (Research 20, step 3) */
+@import "./cards/title-band.css" layer(parts); /* one part, drawn here only (2026-12-05) */
+@import "./cards/section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */
+@import "./controls/number-cell.css" layer(parts); /* a number cell's width step from its field, after every page and screen rule (2026-12-08) */
+@import "./cards/side-row.css" layer(parts); /* a side row stacks where its picker's longest option does not fit beside its label (2026-12-10) */

@@ -1,6 +1,6 @@
 /**
  * THE TEXT LINKS: every element the app draws as a link in text (a name that opens another card, a "Show as table", a registration number that opens its
- * expense...). One look for all of them (src/styles/text-links.css): the default blue, regular, the bold's letter spacing, no underline; under the pointer bold
+ * expense...). One look for all of them (src/styles/controls/text-links.css): the default blue, regular, the bold's letter spacing, no underline; under the pointer bold
  * and underlined; one row, and a text longer than its place moves across it, right to left, under the pointer, to be read whole.
  *
  * TEXT_LINK_SELECTOR lists their classes (text-links.css lists the same, and a test says they agree). The marquee is measured when the pointer arrives: how far

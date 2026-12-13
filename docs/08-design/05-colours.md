@@ -559,22 +559,7 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 <!-- colours:written -->
 | Where | Colour | Declaration |
 |---|---|---|
-| `src/styles/capability-edges.css:218` | rgba(255, 255, 255, 0.9) | `--focus-ring-ink: rgba(255, 255, 255, 0.9);` |
-| `src/styles/capability-overview.css:592` | #fbf4ec | `--table-ground: #fbf4ec;` |
-| `src/styles/capability-overview.css:593` | #303339 | `--table-ink: #303339;` |
-| `src/styles/capability-overview.css:594` | rgba(48, 51, 57, 0.16) | `--table-line: rgba(48, 51, 57, 0.16);` |
-| `src/styles/capability-overview.css:595` | rgba(48, 51, 57, 0.05) | `--table-tint: rgba(48, 51, 57, 0.05);` |
-| `src/styles/capability-overview.css:596` | rgba(48, 51, 57, 0.1) | `--table-hover: rgba(48, 51, 57, 0.1);` |
-| `src/styles/capability-overview.css:600` | #1a1d21 | `--table-ground: #1a1d21;` |
-| `src/styles/capability-overview.css:601` | #d9dbdd | `--table-ink: #d9dbdd;` |
-| `src/styles/capability-overview.css:602` | rgba(217, 219, 221, 0.16) | `--table-line: rgba(217, 219, 221, 0.16);` |
-| `src/styles/capability-overview.css:603` | rgba(217, 219, 221, 0.045) | `--table-tint: rgba(217, 219, 221, 0.045);` |
-| `src/styles/capability-overview.css:604` | rgba(217, 219, 221, 0.1) | `--table-hover: rgba(217, 219, 221, 0.1);` |
-| `src/styles/capability-overview.css:608` | #f1e4d4 | `--table-ground: #f1e4d4;` |
-| `src/styles/capability-overview.css:609` | #3b2f25 | `--table-ink: #3b2f25;` |
-| `src/styles/capability-overview.css:610` | rgba(59, 47, 37, 0.18) | `--table-line: rgba(59, 47, 37, 0.18);` |
-| `src/styles/capability-overview.css:611` | rgba(59, 47, 37, 0.06) | `--table-tint: rgba(59, 47, 37, 0.06);` |
-| `src/styles/capability-overview.css:612` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
+| `src/styles/cards/capability-edges.css:218` | rgba(255, 255, 255, 0.9) | `--focus-ring-ink: rgba(255, 255, 255, 0.9);` |
 | `src/styles/conversation/02-dynamic-tables.css:1153` | #000, #fff | `background:linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--colour-hue, 0` |
 | `src/styles/conversation/02-dynamic-tables.css:1158` | #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00 | `background:linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);` |
 | `src/styles/conversation/02-dynamic-tables.css:1166` | #fff | `border:2px solid #fff;` |
@@ -598,6 +583,21 @@ Words whose ink is faded by an opacity (a disabled control aside). A locked opti
 | `src/styles/global.css:510` | rgba(255, 255, 255, 0.5) | `--cell-light: rgba(255, 255, 255, 0.5);` |
 | `src/styles/global.css:511` | rgba(0, 0, 0, 0.12) | `--cell-shade: rgba(0, 0, 0, 0.12);` |
 | `src/styles/global.css:512` | #fdf9f5 | `--cell-fill: #fdf9f5;` |
+| `src/styles/pages/capability-overview.css:592` | #fbf4ec | `--table-ground: #fbf4ec;` |
+| `src/styles/pages/capability-overview.css:593` | #303339 | `--table-ink: #303339;` |
+| `src/styles/pages/capability-overview.css:594` | rgba(48, 51, 57, 0.16) | `--table-line: rgba(48, 51, 57, 0.16);` |
+| `src/styles/pages/capability-overview.css:595` | rgba(48, 51, 57, 0.05) | `--table-tint: rgba(48, 51, 57, 0.05);` |
+| `src/styles/pages/capability-overview.css:596` | rgba(48, 51, 57, 0.1) | `--table-hover: rgba(48, 51, 57, 0.1);` |
+| `src/styles/pages/capability-overview.css:600` | #1a1d21 | `--table-ground: #1a1d21;` |
+| `src/styles/pages/capability-overview.css:601` | #d9dbdd | `--table-ink: #d9dbdd;` |
+| `src/styles/pages/capability-overview.css:602` | rgba(217, 219, 221, 0.16) | `--table-line: rgba(217, 219, 221, 0.16);` |
+| `src/styles/pages/capability-overview.css:603` | rgba(217, 219, 221, 0.045) | `--table-tint: rgba(217, 219, 221, 0.045);` |
+| `src/styles/pages/capability-overview.css:604` | rgba(217, 219, 221, 0.1) | `--table-hover: rgba(217, 219, 221, 0.1);` |
+| `src/styles/pages/capability-overview.css:608` | #f1e4d4 | `--table-ground: #f1e4d4;` |
+| `src/styles/pages/capability-overview.css:609` | #3b2f25 | `--table-ink: #3b2f25;` |
+| `src/styles/pages/capability-overview.css:610` | rgba(59, 47, 37, 0.18) | `--table-line: rgba(59, 47, 37, 0.18);` |
+| `src/styles/pages/capability-overview.css:611` | rgba(59, 47, 37, 0.06) | `--table-tint: rgba(59, 47, 37, 0.06);` |
+| `src/styles/pages/capability-overview.css:612` | rgba(59, 47, 37, 0.11) | `--table-hover: rgba(59, 47, 37, 0.11);` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:249` | #0f662f | `--channel-marker: #0f662f;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:253` | #76c788 | `--channel-marker: #76c788;` |
 | `src/styles/section-tiles/06-floating-card-links-and-rows.css:768` | #ffffff | `color: #ffffff;` |
@@ -634,26 +634,37 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 <!-- colours:register -->
 | Part (stylesheet) | Colour tokens it draws with |
 |---|---|
-| `accent-button.css` | `--line-card`, `--text-faint` |
-| `add-button.css` | `--bg-surface`, `--text-default`, `--theme-line-edge` |
-| `amount-slider.css` | `--line-primary`, `--text-default`, `--text-muted` |
-| `app-header.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-navy`, `--text-primary`, `--text-subtle`, `--text-warn` |
-| `back-button.css` | `--text-default`, `--text-primary`, `--theme-bg-ground`, `--theme-ground-paper`, `--title-ink` |
-| `beta-questionnaire.css` | `--line-primary`, `--text-muted`, `--text-primary` |
-| `bullet-rail.css` | `--bg-page`, `--bg-primary`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-rail-hover-ring`, `--bg-status-ink`, `--bg-status-ink-hover`, `--line-primary`, `--shadow-ink-12`, `--text-primary`, `--text-strong`, `--text-subtle` |
-| `business-documents.css` | `--bg-mark-preview`, `--bg-neutral`, `--bg-quiet`, `--bg-strong`, `--bg-surface`, `--bg-total`, `--bg-warn`, `--line-grid`, `--line-note`, `--line-quiet`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-navy`, `--text-note`, `--text-secondary`, `--text-strong` |
-| `capability-description.css` | `--bg-overlay`, `--bg-primary`, `--bg-surface`, `--capability-ink-base`, `--line-primary`, `--text-default`, `--text-primary`, `--text-soft`, `--text-subtle` |
-| `capability-edges.css` | `--line-primary`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
-| `capability-generator.css` | `--bg-primary`, `--bg-primary-tint`, `--bg-surface`, `--line-capability-input`, `--line-primary`, `--line-rule`, `--text-default`, `--text-primary`, `--text-quiet`, `--text-secondary` |
-| `capability-overview.css` | `--bg-panel`, `--bg-primary-tint`, `--line-primary`, `--line-rule`, `--text-default`, `--text-muted`, `--text-primary`, `--text-secondary`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink`, `--theme-text-ink` |
-| `card-folding.css` | `--text-muted`, `--text-subtle` |
-| `card-frame.css` | `--line-primary` |
-| `card-tile.css` | `--bg-add`, `--bg-budget`, `--bg-card-tint`, `--bg-danger-strong`, `--bg-info`, `--bg-page`, `--bg-surface`, `--line-danger-strong`, `--line-faint`, `--line-rule`, `--text-danger`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper` |
-| `cell-focus.css` | `--bg-card-tint`, `--bg-danger-strong`, `--line-danger-strong`, `--line-primary`, `--text-default`, `--theme-text-ink` |
-| `channel-resource-table.css` | `--bg-panel`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-edge` |
-| `chip.css` | `--text-subtle` |
-| `choice-card.css` | `--bg-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-primary`, `--line-primary-a22`, `--line-primary-soft`, `--shadow-ink-12`, `--shadow-ink-16`, `--text-default`, `--text-primary` |
+| `cards/capability-edges.css` | `--line-primary`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
+| `cards/card-folding.css` | `--text-muted`, `--text-subtle` |
+| `cards/card-frame.css` | `--line-primary` |
+| `cards/card-tile.css` | `--bg-add`, `--bg-budget`, `--bg-card-tint`, `--bg-danger-strong`, `--bg-info`, `--bg-page`, `--bg-surface`, `--line-danger-strong`, `--line-faint`, `--line-rule`, `--text-danger`, `--text-muted`, `--text-primary`, `--theme-bg-inner`, `--theme-ground-paper` |
+| `cards/fold-head.css` | `--line-rule`, `--text-default`, `--text-subtle` |
+| `cards/numbered-list.css` | `--line-primary`, `--text-subtle` |
+| `cards/section-band.css` | `--bg-primary`, `--line-rule`, `--text-on-fill` |
+| `cards/title-band.css` | `--bg-hover`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
 | `colors.css` | `--text-body`, `--text-default`, `--text-muted`, `--text-secondary`, `--text-strong`, `--text-subtle`, `--theme-mark-ink`, `--theme-text-ink`, `--theme-text-ink-deep`, `--title-ink` |
+| `controls/accent-button.css` | `--line-card`, `--text-faint` |
+| `controls/add-button.css` | `--bg-surface`, `--text-default`, `--theme-line-edge` |
+| `controls/amount-slider.css` | `--line-primary`, `--text-default`, `--text-muted` |
+| `controls/back-button.css` | `--text-default`, `--text-primary`, `--theme-bg-ground`, `--theme-ground-paper`, `--title-ink` |
+| `controls/cell-focus.css` | `--bg-card-tint`, `--bg-danger-strong`, `--line-danger-strong`, `--line-primary`, `--text-default`, `--theme-text-ink` |
+| `controls/chip.css` | `--text-subtle` |
+| `controls/choice-card.css` | `--bg-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-primary`, `--line-primary-a22`, `--line-primary-soft`, `--shadow-ink-12`, `--shadow-ink-16`, `--text-default`, `--text-primary` |
+| `controls/day-button.css` | `--text-default`, `--text-faint` |
+| `controls/fold-arrow.css` | `--line-primary`, `--text-default` |
+| `controls/menu-option.css` | `--text-muted` |
+| `controls/nav-arrow.css` | `--bg-surface`, `--line-primary`, `--text-default` |
+| `controls/option-picker.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-completed-ink`, `--text-default`, `--text-faint`, `--text-muted` |
+| `controls/radio-choice.css` | `--line-primary`, `--line-rule`, `--text-default`, `--text-muted` |
+| `controls/remove-button.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-danger`, `--text-default`, `--text-faint`, `--text-on-fill` |
+| `controls/search.css` | `--bg-overlay`, `--bg-primary-tint`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-text-ink` |
+| `controls/status-shape.css` | `--bg-status-ink` |
+| `controls/suggestion-option.css` | `--bg-list-hover`, `--bg-surface`, `--text-default`, `--text-subtle` |
+| `controls/tab-list.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted` |
+| `controls/text-field.css` | `--line-primary` |
+| `controls/text-links.css` | `--text-completed-ink`, `--text-faint`, `--text-muted`, `--text-primary`, `--text-primary-ink`, `--text-secondary`, `--theme-text-ink-deep`, `--title-ink` |
+| `controls/title-arrow.css` | `--bg-help`, `--bg-page`, `--line-primary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-text-ink` |
+| `controls/undo-toast.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-primary` |
 | `conversation/01-interview.css` | `--bg-page`, `--bg-panel`, `--bg-primary`, `--bg-primary-hover`, `--bg-surface`, `--bg-track`, `--capability-ink-base`, `--capability-title-base`, `--line-primary`, `--line-rule`, `--text-default`, `--text-primary`, `--text-soft`, `--text-strong`, `--text-subtle` |
 | `conversation/02-dynamic-tables.css` | `--bg-met-tint`, `--bg-over`, `--bg-primary`, `--bg-primary-a35`, `--bg-primary-selected`, `--bg-primary-selected-hover`, `--bg-primary-tint-hover`, `--bg-surface`, `--bg-table-head`, `--line-grid`, `--line-primary`, `--line-quiet`, `--line-totals`, `--text-danger`, `--text-default`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle`, `--text-totals-ok` |
 | `conversation/03-profiles-and-export.css` | `--bg-danger-tint-alt`, `--bg-hover`, `--bg-primary`, `--bg-primary-tint-hover`, `--bg-surface`, `--bg-table-head`, `--line-danger`, `--line-grid`, `--line-picker`, `--line-primary`, `--line-primary-soft`, `--line-rule`, `--line-warning-units`, `--shadow-ink-08`, `--text-danger`, `--text-default`, `--text-secondary`, `--text-subtle` |
@@ -674,29 +685,22 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `conversation/18-strategy-metrics-and-side-labels.css` | `--text-primary`, `--theme-bg-ground`, `--theme-bg-inner`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-edge-soft`, `--theme-line-rule-light`, `--theme-text-ink-deep` |
 | `conversation/19-strategy-situation-and-financial-notes.css` | `--bg-help`, `--line-caution`, `--text-muted`, `--text-warn` |
 | `conversation/20-costs-summary-and-date-cell.css` | `--line-grid`, `--theme-bg-ground`, `--theme-ground-paper` |
-| `day-button.css` | `--text-default`, `--text-faint` |
-| `delivery.css` | `--bg-budget`, `--bg-danger-deep`, `--bg-hairline`, `--bg-hover`, `--line-pace`, `--line-rule`, `--text-danger-deep`, `--text-muted`, `--text-primary`, `--text-secondary`, `--text-strong` |
-| `demand.css` | `--bg-frost-60`, `--bg-neutral`, `--text-default`, `--text-faint`, `--text-muted`, `--text-secondary`, `--theme-bg-ground-alt`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-meter`, `--theme-line-result-edge` |
-| `first-visit.css` | `--bg-help`, `--bg-overlay`, `--line-primary`, `--text-black`, `--text-body`, `--text-muted` |
-| `focus-mode.css` | `--bg-list-hover`, `--bg-surface` |
-| `fold-arrow.css` | `--line-primary`, `--text-default` |
-| `fold-head.css` | `--line-rule`, `--text-default`, `--text-subtle` |
-| `global-settings.css` | `--bg-page`, `--bg-primary`, `--bg-primary-selected-hover`, `--line-grid`, `--text-danger`, `--text-default`, `--text-muted`, `--text-subtle`, `--theme-bg-hover`, `--theme-bg-ink`, `--theme-ground-paper` |
 | `global.css` | `--bg-list-hover`, `--bg-page`, `--bg-primary`, `--bg-primary-tint`, `--bg-surface`, `--line-primary`, `--line-rule`, `--pattern-alt`, `--shadow-ink-16`, `--text-body`, `--text-button-hover`, `--text-default`, `--text-faint`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-quiet`, `--text-secondary`, `--text-subtle`, `--theme-bg-hover`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-ink`, `--theme-mark-ink`, `--theme-text-ink`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
-| `glossary.css` | `--bg-page`, `--bg-surface`, `--line-grid`, `--line-rule`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-text-ink` |
-| `landing.css` | `--bg-primary`, `--bg-primary-tint-hover`, `--bg-surface`, `--line-primary`, `--line-rule`, `--shadow-18`, `--shadow-ink-16`, `--text-black`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary` |
-| `library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
-| `menu-option.css` | `--text-muted` |
-| `nav-arrow.css` | `--bg-surface`, `--line-primary`, `--text-default` |
-| `notepad.css` | `--bg-panel`, `--bg-surface`, `--bg-warn`, `--glow-noted`, `--line-noted`, `--line-primary`, `--line-rule`, `--shadow-ink-18`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--title-ink` |
-| `numbered-list.css` | `--line-primary`, `--text-subtle` |
-| `option-picker.css` | `--bg-hover`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-completed-ink`, `--text-default`, `--text-faint`, `--text-muted` |
-| `organization-calendar.css` | `--bg-panel`, `--bg-primary`, `--bg-primary-selected`, `--bg-surface`, `--capability-ink-base`, `--capability-list-ink-base`, `--line-picker`, `--line-primary`, `--line-primary-a18`, `--line-rule`, `--shadow-ink-18`, `--text-black`, `--text-default`, `--text-faint`, `--text-on-fill`, `--text-primary`, `--text-primary-ink`, `--text-soft`, `--text-subtle` |
-| `radio-choice.css` | `--line-primary`, `--line-rule`, `--text-default`, `--text-muted` |
-| `remove-button.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-danger`, `--text-default`, `--text-faint`, `--text-on-fill` |
-| `review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
-| `search.css` | `--bg-overlay`, `--bg-primary-tint`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-text-ink` |
-| `section-band.css` | `--bg-primary`, `--line-rule`, `--text-on-fill` |
+| `pages/beta-questionnaire.css` | `--line-primary`, `--text-muted`, `--text-primary` |
+| `pages/business-documents.css` | `--bg-mark-preview`, `--bg-neutral`, `--bg-quiet`, `--bg-strong`, `--bg-surface`, `--bg-total`, `--bg-warn`, `--line-grid`, `--line-note`, `--line-quiet`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-navy`, `--text-note`, `--text-secondary`, `--text-strong` |
+| `pages/capability-description.css` | `--bg-overlay`, `--bg-primary`, `--bg-surface`, `--capability-ink-base`, `--line-primary`, `--text-default`, `--text-primary`, `--text-soft`, `--text-subtle` |
+| `pages/capability-generator.css` | `--bg-primary`, `--bg-primary-tint`, `--bg-surface`, `--line-capability-input`, `--line-primary`, `--line-rule`, `--text-default`, `--text-primary`, `--text-quiet`, `--text-secondary` |
+| `pages/capability-overview.css` | `--bg-panel`, `--bg-primary-tint`, `--line-primary`, `--line-rule`, `--text-default`, `--text-muted`, `--text-primary`, `--text-secondary`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink`, `--theme-text-ink` |
+| `pages/channel-resource-table.css` | `--bg-panel`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-edge` |
+| `pages/delivery.css` | `--bg-budget`, `--bg-danger-deep`, `--bg-hairline`, `--bg-hover`, `--line-pace`, `--line-rule`, `--text-danger-deep`, `--text-muted`, `--text-primary`, `--text-secondary`, `--text-strong` |
+| `pages/demand.css` | `--bg-frost-60`, `--bg-neutral`, `--text-default`, `--text-faint`, `--text-muted`, `--text-secondary`, `--theme-bg-ground-alt`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-meter`, `--theme-line-result-edge` |
+| `pages/first-visit.css` | `--bg-help`, `--bg-overlay`, `--line-primary`, `--text-black`, `--text-body`, `--text-muted` |
+| `pages/global-settings.css` | `--bg-page`, `--bg-primary`, `--bg-primary-selected-hover`, `--line-grid`, `--text-danger`, `--text-default`, `--text-muted`, `--text-subtle`, `--theme-bg-hover`, `--theme-bg-ink`, `--theme-ground-paper` |
+| `pages/glossary.css` | `--bg-page`, `--bg-surface`, `--line-grid`, `--line-rule`, `--text-default`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-text-ink` |
+| `pages/landing.css` | `--bg-primary`, `--bg-primary-tint-hover`, `--bg-surface`, `--line-primary`, `--line-rule`, `--shadow-18`, `--shadow-ink-16`, `--text-black`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary` |
+| `pages/library.css` | `--bg-page`, `--line-rule`, `--text-body`, `--text-muted`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-text-ink` |
+| `pages/review.css` | `--line-grid`, `--text-default`, `--text-muted`, `--text-subtle` |
+| `pages/system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
 | `section-tiles/01-tiles-and-dialog.css` | `--bg-overlay`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-faint`, `--text-muted`, `--text-primary`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink` |
 | `section-tiles/02-open-cards-and-boxes.css` | `--bg-hover`, `--bg-track`, `--line-rule`, `--text-completed-ink`, `--text-default`, `--text-muted` |
 | `section-tiles/03-opened-card.css` | `--text-muted`, `--title-ink` |
@@ -710,17 +714,13 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `section-tiles/11-carousel-rail-and-strategic-period.css` | `--bg-surface`, `--line-primary`, `--shadow-18`, `--text-default`, `--text-primary`, `--text-strong`, `--theme-line-accent`, `--title-ink`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
 | `section-tiles/12-page-tabs-and-channel-card.css` | `--bg-surface`, `--line-danger`, `--line-met`, `--line-short`, `--text-default`, `--text-secondary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-edge`, `--tooltip-bg`, `--tooltip-border`, `--tooltip-text` |
 | `section-tiles/13-tall-dialogs-and-channel-card-rhythm.css` | `--line-primary`, `--text-muted`, `--text-primary`, `--text-subtle` |
-| `status-shape.css` | `--bg-status-ink` |
-| `suggestion-option.css` | `--bg-list-hover`, `--bg-surface`, `--text-default`, `--text-subtle` |
-| `system-confirmation.css` | `--bg-danger-tint`, `--bg-overlay`, `--bg-primary`, `--bg-primary-hover`, `--bg-primary-tint`, `--bg-surface`, `--line-danger`, `--line-primary`, `--text-black`, `--text-danger`, `--text-on-fill`, `--text-primary`, `--text-secondary` |
-| `tab-list.css` | `--bg-surface`, `--line-grid`, `--text-default`, `--text-muted` |
-| `text-field.css` | `--line-primary` |
-| `text-links.css` | `--text-completed-ink`, `--text-faint`, `--text-muted`, `--text-primary`, `--text-primary-ink`, `--text-secondary`, `--theme-text-ink-deep`, `--title-ink` |
-| `title-arrow.css` | `--bg-help`, `--bg-page`, `--line-primary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-text-ink` |
-| `title-band.css` | `--bg-hover`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
-| `tools-menu.css` | `--text-muted`, `--text-primary` |
-| `undo-toast.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-primary` |
-| `workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
+| `shell/app-header.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-navy`, `--text-primary`, `--text-subtle`, `--text-warn` |
+| `shell/bullet-rail.css` | `--bg-page`, `--bg-primary`, `--bg-rail-bloom`, `--bg-rail-dot`, `--bg-rail-dot-hover`, `--bg-rail-hover-ring`, `--bg-status-ink`, `--bg-status-ink-hover`, `--line-primary`, `--shadow-ink-12`, `--text-primary`, `--text-strong`, `--text-subtle` |
+| `shell/focus-mode.css` | `--bg-list-hover`, `--bg-surface` |
+| `shell/notepad.css` | `--bg-panel`, `--bg-surface`, `--bg-warn`, `--glow-noted`, `--line-noted`, `--line-primary`, `--line-rule`, `--shadow-ink-18`, `--text-default`, `--text-muted`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--title-ink` |
+| `shell/organization-calendar.css` | `--bg-panel`, `--bg-primary`, `--bg-primary-selected`, `--bg-surface`, `--capability-ink-base`, `--capability-list-ink-base`, `--line-picker`, `--line-primary`, `--line-primary-a18`, `--line-rule`, `--shadow-ink-18`, `--text-black`, `--text-default`, `--text-faint`, `--text-on-fill`, `--text-primary`, `--text-primary-ink`, `--text-soft`, `--text-subtle` |
+| `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
+| `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
 **148 colour tokens** are drawn by 87 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--text-primary` (32), `--line-rule` (31), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->

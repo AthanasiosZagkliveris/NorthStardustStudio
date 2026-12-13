@@ -11,12 +11,12 @@
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { collectDefinitions, sync } from "./values.ts";
-import { readSheet as readListed } from "../lint/css-imports.ts";
+import { readSheet as readListed, topSheets } from "../lint/css-imports.ts";
 
 const root = new URL("../../../", import.meta.url);
 const styles = new URL("src/styles/", root);
 const readSheet = path => readFileSync(new URL(path, styles), "utf8");
-const sheets = readdirSync(styles).filter(name => name.endsWith(".css")).map(name => ({ name, text: readListed(name, readSheet) }));
+const sheets = topSheets(folder => readdirSync(new URL(folder ? folder + "/" : "./", styles))).map(([name, at]) => ({ name, text: readListed(at, readSheet) }));
 const defs = collectDefinitions(sheets);
 
 const DOCUMENTS = ["docs/08-design/02-layout-rules.md"];

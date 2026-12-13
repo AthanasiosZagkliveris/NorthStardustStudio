@@ -10,8 +10,8 @@ export const cardFrame: AssetContract = {
     kind: "card",
     summary: "The box every card stands in. It owns the card's room, 12px inside its edge on every side, where nothing the card shows stands; the band its title row lies on, from the frame's top edge and from side to side; and its x, last on the title line, 12px from the frame's top right corner. CardShell is this frame with the Business pages' box classes; an open Calendar entry is one too.",
     component: "src/components/controls/CardFrame.tsx",
-    stylesheet: "src/styles/card-frame.css",
-    alsoStylesheets: ["src/styles/title-band.css", "src/styles/card-title-row.css"],
+    stylesheet: "src/styles/cards/card-frame.css",
+    alsoStylesheets: ["src/styles/cards/title-band.css", "src/styles/cards/card-title-row.css"],
     parts: [
         "frame (its edge and ground, the kind's)",
         "title row on its band (CardHead, or CardTitleRow for a card with no fold, number or name cell), the frame's first child",
