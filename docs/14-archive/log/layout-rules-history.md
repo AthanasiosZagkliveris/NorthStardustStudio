@@ -287,3 +287,13 @@ The label and cell rules gathered into one table, AI 9 s5, "Labels and cells" (o
 ### s8, "The type scale" on Infrastructure & Capability (list text moved from the body step to the small step)
 
 > `--font-small` (captions, a title that dropped a size), `--font-body` (list text, labels, fields)
+
+### s4, "Text sizes by screen group", lists inside tiles (replaced 2026-12-12 by the owner's words "Keep the text in the listed dialogue tiles as it is", "At the Master Tiles (chapter) use the next larger text type")
+
+> | 4. Body | Question, field label, answer, option, typed text; button words | `--font-body` | 14 | 16 | 16 | 18 | ...
+>
+> | 5. Small | Captions (dates, counts, status, the "i"), add-button words; lists inside tiles, page and dialog tiles alike (owner, 2026-12-12: "These text should not be part of the body text, but the smallest"); the step a tile title drops to | `--font-small` | 12 | 12 | 14 | 14 | ...
+
+### s8, "The type scale" on Infrastructure & Capability (a master tile's list back to the body step)
+
+> `--font-small` (captions, list text, a title that dropped a size), `--font-body` (labels, fields)

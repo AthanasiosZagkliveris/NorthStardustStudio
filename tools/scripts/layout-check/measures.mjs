@@ -2940,8 +2940,10 @@ export function measureTextSizes() {
         ["item", ".section-tile:not(.card-tile, [data-title-small]) > .section-tile-title:not(.card-box-add-words, .section-tile-dialog[data-symbol-layout] *, .section-tiles-completed[data-squeezed] *)"],
         // (A band's words: whatever element an editor puts them in, section-band.css's "Its words"; the band box itself is not text.)
         ["item", ":is(.section-band, .section-band-stacked):not([data-top-back] *) :not(button, button *, svg, svg *, .info-note, .info-note *)"],
-        // (Every tile's list, page or dialog, at the small step: owner, 2026-12-12, "These text should not be part of the body text, but the smallest".)
-        ["small", ".section-tile-list > li"],
+        // (A dialog tile's list at the small step, a master tile's -- a page's or a chapter's -- at the body step: owner, 2026-12-12, "Keep the text in the listed
+        // dialogue tiles as it is", "At the Master Tiles (chapter) use the next larger text type".)
+        ["small", ".section-tile-dialog .section-tile-list > li"],
+        ["body", ".section-tile-list > li:not(.section-tile-dialog *)"],
         ["body", ".field-label:not(.business-engagement-section-head *, .section-band *, .section-band-stacked *, [data-top-back] [data-top-title] *)"],
         ["small", ".floating-card-recorded, .save-status-text"],
     ];
