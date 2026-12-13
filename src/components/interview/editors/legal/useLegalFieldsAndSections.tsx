@@ -95,8 +95,10 @@ export function useLegalFieldsAndSections(earlier: Earlier) {
 
                 {expenseSymbol(entry.id, true)}
 
-                {/* A name wraps and grows, never clipped. */}
+                {/* A name keeps one line, as its number: the user shortens a long one (owner, 2026-12-13 07:31 UTC+2: "Single row cells, the user could
+                    change /simplify the names"; AI 9 s7, "Name / Number list"). */}
                 <CardNameInput
+                    oneLine
                     ariaLabel={noun + " " + (index + 1) + " name"}
                     placeholder={labelPlaceholder}
                     disabled={disabled}

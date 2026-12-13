@@ -254,9 +254,10 @@
    Funding Schedule's dropdown under its label, where Instalments and
    Milestones keep it on the label's row (owner, 2026-12-12: "On funding
    why the one time has different lay out?"). Walk row
-   "plan-same-as-payment-plan".) */
+   "plan-same-as-payment-plan". Nor a Responsible row, ONE ROW at every
+   width: AI 9 s8; owner, 2026-12-13.) */
 :is(:has(> .fold-card-head):has(.business-foundation-field:not(.business-field-inline)) .business-field-inline:not(.business-field-run *),
-:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *){
+:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *, .business-responsible){
 
     grid-template-columns:minmax(0, 1fr);
 
@@ -265,7 +266,7 @@
 }
 
 :is(:has(> .fold-card-head):has(.business-foundation-field:not(.business-field-inline)) .business-field-inline:not(.business-field-run *),
-:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *) > :not(:first-child){
+:has(> .business-foundation-field:not(.business-field-inline)) > .business-field-inline):not(.financial-funding-floating *, .business-responsible) > :not(:first-child){
 
     grid-column:1;
 

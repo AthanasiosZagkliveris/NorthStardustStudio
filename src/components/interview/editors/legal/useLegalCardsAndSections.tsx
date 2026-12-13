@@ -71,13 +71,14 @@ export function useLegalCardsAndSections(earlier: Earlier) {
 
                 <div className="legal-entity-number-row">
 
-                    {/* A name wraps and grows, never clipped. */}
+                    {/* A name keeps one line (AI 9 s7, "Name / Number list"). */}
                     {/* The authority is the country's own, filled in for the user and shown as text: nothing to mistype. Only a country the app does not know leaves it to be written. */}
                     <FrozenUntil answered={placeChosen} hint={placeHint}>
                         {ownAuthority
                             ? <span className="legal-entity-readonly-text legal-entity-authority-text" aria-label="Registration Authority">{ownAuthority}</span>
                             : (
                                 <CardNameInput
+                                    oneLine
                                     ariaLabel="Registration Authority"
                                     placeholder=""
                                     disabled={disabled}

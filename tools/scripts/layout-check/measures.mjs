@@ -3296,6 +3296,47 @@ export function measureResponsibleOneRow() {
     return out;
 }
 
+/** A NAME / NUMBER LIST KEEPS EVERY CELL ON ONE LINE (owner, 2026-12-13 07:31 UTC+2, a phone's "UK Trade Mark (LUMEN & LOOM)" on three lines: "Single row cells,
+ *  the user could change /simplify the names"; AI 9 s7, "Name / Number list"): no row of the list holds a growing text box. */
+export function measureNameNumberOneLine() {
+    const out = [];
+    for (const row of document.querySelectorAll(".legal-entity-number-row:not(.legal-entity-number-head)")) {
+        if (!row.getClientRects().length) {
+            continue;
+        }
+        for (const box of row.querySelectorAll("textarea")) {
+            out.push({ rule: "a Name / Number list keeps every cell on one line", detail: (box.getAttribute("aria-label") ?? "a cell") + " is a growing box" });
+        }
+    }
+    return out;
+}
+
+/** A THEME'S DATES AND RESPONSIBLE AS ON THE DESKTOP (owner, 2026-12-13 07:44 UTC+2: "change the layout dates and responsibility to match the laptop"; AI 9 s13,
+ *  "A Theme's dates and Responsible"): where an objective's top holds the dates' column, 12px and a Responsible of 8em (334px), the Responsible stands beside the
+ *  Start and the End, its list level with the End. */
+export function measureThemeDatesBeside() {
+    const out = [];
+    const rule = "a Theme's Responsible stands beside its dates";
+    for (const when of document.querySelectorAll(".strategy-objective-when")) {
+        const top = when.closest(".strategy-objective-top");
+        const responsible = when.querySelector(":scope > .business-responsible");
+        const dates = [...when.querySelectorAll(":scope > .month-picker")].filter(node => node.getClientRects().length);
+        if (!top || !responsible || !responsible.getClientRects().length || dates.length < 2 || top.getBoundingClientRect().width < 334) {
+            continue;
+        }
+        const r = responsible.getBoundingClientRect();
+        const end = dates[dates.length - 1].getBoundingClientRect();
+        const right = Math.max(...dates.map(date => date.getBoundingClientRect().right));
+        const list = responsible.querySelector(".option-picker")?.getBoundingClientRect();
+        if (r.left < right - 1) {
+            out.push({ rule, detail: "the Responsible starts at " + Math.round(r.left) + ", the dates end at " + Math.round(right) });
+        } else if (list && Math.abs((list.top + list.bottom) / 2 - (end.top + end.bottom) / 2) > 1) {
+            out.push({ rule, detail: "its list is not level with the End" });
+        }
+    }
+    return out;
+}
+
 /** ONE RAIL GEOMETRY (owner, 2026-12-09, round 3: "All the rail tags should be the same component. following the same gaps, sizes, and rules, under the same
  *  design system", "Align the bullet with the arrows in the centre"; AI 9 s10, "One rail for every layer"): every rail tag -- a layer's page tab, named or
  *  dots-only, and a Strategy card's tag -- has its arrows and its dots on one centre line, its dots one 34px pitch apart, 18px (the list's gap) between an arrow

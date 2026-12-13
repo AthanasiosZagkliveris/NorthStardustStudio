@@ -1026,19 +1026,16 @@
 
     }
 
-        .strategy-theme-dialog .strategy-objective-when > .month-picker {
-
-        display: grid;
-        grid-template-columns: var(--card-label-col, 112px) max-content;
-        column-gap: var(--side-label-gap, 12px);
-
-    }
+        /* (An objective's Start and End keep the desktop's layout on a phone too, the Responsible beside them, its tick and words over its list (owner,
+           2026-12-13 07:44 UTC+2: "change the layout dates and responsibility to match the laptop"; AI 9 s13, "A Theme's dates and Responsible"): the
+           objective's top container query, 10-channel-and-strategy-cards.css.) */
 
         /* (Under its ticked label, as every ticked field on a phone: it stood above "Responsible"; owner, 2026-12-06, "check the proper order of each field
            (responsibilities ...)".) */
         .strategy-theme-dialog .strategy-objective-when > .business-field-side > .option-picker {
 
         justify-self: stretch;
+        align-self: stretch;
         max-width: none;
 
     }
@@ -1156,14 +1153,7 @@
 
 @media (max-width: 600px) and (orientation: portrait) {
 
-.strategy-theme-dialog .strategy-objective-when > .business-field-side {
-
-        display: grid;
-        grid-template-columns: minmax(max-content, var(--card-label-col, 112px)) minmax(0, 1fr);
-        align-items: center;
-        column-gap: var(--side-label-gap, 12px);
-
-    }
+/* (The Responsible beside the dates, as on the desktop: AI 9 s13, "A Theme's dates and Responsible".) */
 
 }
 
