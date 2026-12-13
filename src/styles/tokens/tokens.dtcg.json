@@ -9511,6 +9511,12 @@
         "value": 48,
         "unit": "px"
       }
+    },
+    "title-band": {
+      "$value": {
+        "value": 54,
+        "unit": "px"
+      }
     }
   },
   "$extensions": {

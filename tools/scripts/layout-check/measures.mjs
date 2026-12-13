@@ -5513,3 +5513,48 @@ export function measureEmptyTilePlus() {
     }
     return found;
 }
+
+/** ONE TOP BAND HEIGHT ON A PHONE (owner, 2026-12-13 08:38 UTC+2, the Identity System page beside the Mission & Vision dialog: "Why bands have different
+ *  high?"; 08:34: "Check the calendar's band size and style, to fit the rest"; AI 9 s4, "A phone's title row, band and scrolling"): a page's title band, a
+ *  dialog's and a floating card's, and the Notes' head are the rhythm table's title band (--rhythm-title-band, its rule included), from the header's foot. A
+ *  Strategy card's head, which holds its name under the kind's row, and a head with a second row of its own keep their own height. */
+export function measurePhoneTopBand() {
+    const out = [];
+    const rule = "every top title band on a phone is one height";
+    const band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rhythm-title-band")) || 54;
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const heads = [];
+    const page = document.querySelector(".conversation-card > .interview-header");
+    if (shown(page) && !document.querySelector(".section-tile-overlay, .floating-overlay")) {
+        heads.push(["the page", page, page.getBoundingClientRect().top]);
+    }
+    for (const layer of [...document.querySelectorAll("[data-top-back]")].filter(shown)) {
+        const title = [...layer.querySelectorAll("[data-top-title]")].find(shown);
+        const head = title?.closest(".floating-card-caption, .section-tile-dialog-name, .business-engagement-section-head, .capability-overview-bar");
+        if (!head || head.closest(".strategy-box-head") || !layer.contains(head)) {
+            continue;
+        }
+        // (A head with a second row of its own under the title (Channels & Journey's view, the Strategic Period's plan line) is taller by that row.)
+        const titleFoot = title.getBoundingClientRect().bottom;
+        // (A title that wraps onto a second line (a long dialog name on a 360px phone) makes its band taller by that line.)
+        const lines = document.createRange();
+        lines.selectNodeContents(title);
+        if (new Set([...lines.getClientRects()].filter(rect => rect.width > 1).map(rect => Math.round(rect.top / 8))).size > 1) {
+            continue;
+        }
+        if ([...head.querySelectorAll("*")].some(node => shown(node) && node.getBoundingClientRect().top >= titleFoot + 2 && node.getBoundingClientRect().height > 4)) {
+            continue;
+        }
+        heads.push([(title.textContent || "").trim().slice(0, 30) || "a layer", head, layer.getBoundingClientRect().top]);
+    }
+    for (const panel of [...document.querySelectorAll(".notepad-panel > .notepad-head, .org-calendar-side > .notepad-head")].filter(shown)) {
+        heads.push([panel.parentElement.getAttribute("aria-label") || "a panel", panel, panel.getBoundingClientRect().top]);
+    }
+    for (const [name, head, top] of heads) {
+        const height = head.getBoundingClientRect().bottom - top;
+        if (Math.abs(height - band) > 1) {
+            out.push({ rule, detail: name + "'s band is " + Math.round(height) + "px, not " + band + "px" });
+        }
+    }
+    return out;
+}

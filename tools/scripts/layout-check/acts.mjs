@@ -4,7 +4,7 @@
     Moved here unchanged from phone-rhythm.mjs, wide-passes.mjs and run.mjs (Research 20, section 4, step 2, 2026-12-03).
 */
 
-import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan } from "./measures.mjs";
+import { measureLinkInLineSize, measureNoteType, measureCardFrame, measureRowXColumn, measureStrategyNest, measureRailOneGround, measureCellWidths, measureTitleBandTitleOnly, measureTitleBandHugsRow, measureThemeTitleDialogSize, measureSideRowLayouts, measureTickRowFirstLine, measureCodeCellOneLine, measurePlanSameAsPaymentPlan, measurePhoneTopBand } from "./measures.mjs";
 import { openPage, seedExample } from "./run.mjs";
 import { readFileSync } from "node:fs";
 
@@ -832,24 +832,26 @@ export async function phoneCalendar(page, ctx) {
             const centre = rect => rect && (rect.left + rect.right) / 2;
             const panel = box(".org-calendar-side");
             const title = box(".org-calendar-side .notepad-title");
-            const close = box(".org-calendar-side .notepad-close");
+            const back = box(".org-calendar-side .notepad-top-back");
+            const head = box(".org-calendar-side > .notepad-head");
+            const band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rhythm-title-band")) || 54;
             const funnel = box(".org-calendar-side .org-calendar-funnel button[aria-haspopup]");
             const card = box(".org-calendar-side .org-calendar-funnel-panel");
             const label = box(".org-calendar-side .org-calendar-month-label");
             const arrows = [...document.querySelectorAll(".org-calendar-side .org-calendar-month-arrow")].filter(shown).map(node => node.getBoundingClientRect());
             const out = [];
-            if (!panel || !title || !close) {
+            if (!panel || !title || !back || !head) {
                 return ["the Calendar's head is not drawn"];
             }
-            if (close.right > title.left || close.left - panel.left > 24) {
-                out.push("the folding arrow is not at the head's left (" + Math.round(close.left - panel.left) + "px in)");
+            // (The Notes' head, every layer's, since 2026-12-13: the Back at the head's left, the title 12px after it, the band the page's height.)
+            if (back.left - panel.left > 24) {
+                out.push("the Back is not at the head's left (" + Math.round(back.left - panel.left) + "px in)");
             }
-            // (The title's words, not its box: the words stand in the middle.)
-            const words = document.createRange();
-            words.selectNodeContents(document.querySelector(".org-calendar-side .notepad-title"));
-            const text = words.getBoundingClientRect();
-            if (Math.abs(centre(text) - centre(panel)) > 2) {
-                out.push("the title stands " + Math.round(centre(text) - centre(panel)) + "px from the middle");
+            if (Math.abs(title.left - back.right - 12) > 2) {
+                out.push("the title stands " + Math.round(title.left - back.right) + "px after the Back, not 12px");
+            }
+            if (Math.abs(head.height - band) > 1) {
+                out.push("the head is " + Math.round(head.height) + "px, not the title band's " + band + "px");
             }
             if (!funnel) {
                 out.push("no funnel in the head");
@@ -1757,4 +1759,22 @@ export async function fundingSchedules(page) {
         }
     }
     return out.slice(0, 3);
+}
+
+/** THE NOTES' HEAD IS EVERY TOP BAND'S HEIGHT ON A PHONE (owner, 2026-12-13 08:38 UTC+2: "Why bands have different high?"): the Notes opened from the Menu,
+ *  its head measured as a page's and a layer's (measurePhoneTopBand; the Calendar's head: `phone-calendar`). */
+export async function phoneNotesHead(page, ctx) {
+    await page.goto(ctx.base + "/assistant");
+    await page.waitForTimeout(900);
+    const opened = await page.getByRole("button", { name: /Menu/i }).first().click({ timeout: 3000 })
+        .then(() => page.waitForTimeout(300))
+        .then(() => page.getByRole("menuitem", { name: /^Notes/ }).first().click({ timeout: 3000 }))
+        .then(() => page.waitForTimeout(700))
+        .then(() => true, () => false);
+    if (!opened) {
+        return [{ page: "System Selection › Notes", rule: "every top title band on a phone is one height", detail: "no Notes in the Menu" }];
+    }
+    const found = await page.evaluate(measurePhoneTopBand);
+    await page.keyboard.press("Escape").catch(() => {});
+    return found.map(item => ({ page: "System Selection › Notes", ...item }));
 }

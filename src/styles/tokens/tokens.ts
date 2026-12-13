@@ -1029,7 +1029,10 @@ export const rhythm = {
     /** The double line that stands before a Section band, its own top edge. */
     "double-line": 4,
     /** A Section band, on every screen. */
-    "section-band": 48
+    "section-band": 48,
+    /** A phone's top title band, its rule included: a page's, a dialog's, a layer's, the Notes' and the Calendar's (12px, the Back's 29px row, 12px, the 1px
+     *  rule; owner, 2026-12-13 08:38 UTC+2: "Why bands have different high?"). */
+    "title-band": 54
 } as const;
 
 /** The gap scale, in px: --gap-<n> is n px. Named by value on purpose; the by-use names (--space-label, --space-field ...) stay as they are. */

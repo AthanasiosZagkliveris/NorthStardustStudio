@@ -313,7 +313,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-frost-60` | Backgrounds | rgba(255, 255, 255, 0.6) | rgba(26, 29, 33, 0.6) | rgba(251, 245, 234, 0.6) | 1 |  |
 | `--bg-hairline` | Backgrounds | #e3e4e7 | #2f3338 | #e3d9cb | 1 |  |
 | `--bg-help` | Backgrounds | #fdf9f5 | #2f3338 | #e3d9cb | 5 |  |
-| `--bg-hover` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 13 | 3 |
+| `--bg-hover` | Backgrounds | #eff0f1 | #2f3338 | #e3d9cb | 14 | 3 |
 | `--bg-list-hover` | Backgrounds | rgba(22, 24, 28, 0.06) | rgba(255, 255, 255, 0.06) | rgba(59, 47, 37, 0.06) | 3 |  |
 | `--bg-info` | Backgrounds | #0b57d0 | #2563d8 | #416d95 | 1 | 7 |
 | `--bg-met` | Backgrounds | #0f662f | #0f662f | #2a633a | 1 |  |
@@ -717,7 +717,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `text-field.css` | `--line-primary` |
 | `text-links.css` | `--text-completed-ink`, `--text-faint`, `--text-muted`, `--text-primary`, `--text-primary-ink`, `--text-secondary`, `--theme-text-ink-deep`, `--title-ink` |
 | `title-arrow.css` | `--bg-help`, `--bg-page`, `--line-primary`, `--text-strong`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-text-ink` |
-| `title-band.css` | `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
+| `title-band.css` | `--bg-hover`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
 | `tools-menu.css` | `--text-muted`, `--text-primary` |
 | `undo-toast.css` | `--bg-primary-tint`, `--bg-surface`, `--line-rule`, `--text-default`, `--text-primary` |
 | `workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
