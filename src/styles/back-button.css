@@ -821,3 +821,21 @@ body:has(.bullet-rail-left .bullet-rail-dot) .workspace-footer .back-button,
     }
 
 }
+
+/* (A TITLE ROW'S BUTTONS NO TALLER THAN ITS LINE (AI 9 s4, "A phone's title row, band and scrolling": "a button beside the title never taller than the title's
+   line"): the Inventory's 32px funnel stood 4px past the title's 28px line, so its band was 58px beside every other top band's 54px (owner, 2026-12-13
+   08:38 UTC+2: "Why bands have different high?"; check `phone-top-band-height`). It keeps its size and press area, its room overlapping the band's 12px.) */
+@layer screen {
+
+    @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+        [data-top-back] .capability-overview-bar:has([data-top-title], :scope[data-top-title]) > .strategy-box-actions {
+
+            margin-block: -2px;
+
+        }
+
+    }
+
+}
+

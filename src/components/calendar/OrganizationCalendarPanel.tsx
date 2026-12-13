@@ -4,6 +4,7 @@ import AddButton from "../controls/AddButton.tsx";
 import { useEscapeCloses } from "../interview/fields/useEscapeCloses";
 import TextLink from "../interview/fields/TextLink.tsx";
 import NavArrow from "../controls/NavArrow.tsx";
+import BackButton from "../controls/BackButton.tsx";
 import { CalendarTaskAnnotation, OrganizationService } from "../../services/OrganizationService";
 import { NotepadService, noteIsUnwritten, noteTitle } from "../../services/NotepadService";
 import { NoteCard } from "../notepad/Notepad.tsx";
@@ -783,6 +784,9 @@ export default function OrganizationCalendarPanel({
         >
 
             <div className="notepad-head" ref={sideHead}>
+                {/* (On a phone the head is the Notes' and every layer's: the Back arrow, the title 12px after it, on the title band (owner, 2026-12-13 08:34
+                    UTC+2: "Check the calendar's band size and style, to fit the rest"); notepad.css draws one of the two arrows by the screen.) */}
+                <BackButton className="back-link notepad-top-back" onClick={() => setActiveTab(null)} />
                 <h2 className="notepad-title">{organizationId === USER_CALENDAR_ID ? "Your Calendar" : "Calendar"}</h2>
                 <NavArrow direction="previous" label="Close calendar" className="page-arrow notepad-close" onClick={() => setActiveTab(null)} />
             </div>

@@ -1009,7 +1009,7 @@
         .settings-page > .review-title {
 
         box-sizing: border-box;
-        min-height: calc(var(--gap-12) * 2 + 29px + 1px);
+        min-height: var(--rhythm-title-band);
         /* (Side to side and straight under the app's header: the page's 16px sides and its 24px over the title taken back.) */
         margin: calc(-1 * var(--gap-24)) calc(-1 * var(--gap-16)) calc(-1 * var(--gap-24));
         padding: 2px var(--gap-16) 0;

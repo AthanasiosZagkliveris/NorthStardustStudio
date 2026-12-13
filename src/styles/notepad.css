@@ -642,7 +642,9 @@ html.notepad-picking [data-pick-hover] {
 
 /* (THE NOTES' HEAD ON A PHONE, UPRIGHT OR SIDEWAYS, IS EVERY LAYER'S (owner, 2026-12-03 13:19 UTC+2, his phone's Notes: "Instead of fixing you break the existed!";
    layout rules section 4, "Phone Back = arrow only, title beside it"; section 8, the tint hierarchy's Title band): the Back arrow at the left, the title 12px after it,
-   on the title band from side to side, "+ Add note" 12px under the band. Elsewhere the fold arrow and the centred title stay, and this Back is not drawn.) */
+   on the title band from side to side, "+ Add note" 12px under the band. Elsewhere the fold arrow and the centred title stay, and this Back is not drawn. The
+   Calendar's head is the same on a phone (owner, 2026-12-13 08:34 UTC+2: "Check the calendar's band size and style, to fit the rest"; it replaces round 13's
+   fold arrow at the left and centred title), its funnel at the head's right.) */
 .notepad-head > .back-button.notepad-top-back {
 
     display: none;
@@ -654,13 +656,16 @@ html.notepad-picking [data-pick-hover] {
 
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
-        .notepad-panel > .notepad-head {
+        :is(.notepad-panel, .org-calendar-side) > .notepad-head {
 
             display: flex;
             align-items: center;
             gap: var(--gap-12);
 
-            min-height: var(--band-height, 52px);
+            /* (Every top band's height, its rule included (the rhythm table's title band): the Notes' stood 48px and the Calendar's 73px beside the page's 54px; owner,
+               2026-12-13 08:34 UTC+2: "Check the calendar's band size and style, to fit the rest".) */
+            box-sizing: border-box;
+            min-height: var(--rhythm-title-band);
             padding: var(--gap-12) var(--gap-12) var(--gap-12) 16px;
 
             background: color-mix(in srgb, var(--text-muted) 24%, var(--bg-surface));
@@ -669,13 +674,13 @@ html.notepad-picking [data-pick-hover] {
 
         }
 
-        .notepad-panel > .notepad-head > .notepad-close {
+        :is(.notepad-panel, .org-calendar-side) > .notepad-head > .notepad-close {
 
             display: none;
 
         }
 
-        .notepad-panel > .notepad-head > .back-button.notepad-top-back {
+        :is(.notepad-panel, .org-calendar-side) > .notepad-head > .back-button.notepad-top-back {
 
             display: inline-flex;
             /* (Relative, not static: its 44px press area (back-button.css ::after) is measured on the arrow; static, it was measured on the whole panel, and every
@@ -693,7 +698,7 @@ html.notepad-picking [data-pick-hover] {
 
         }
 
-        .notepad-panel > .notepad-head > .notepad-title {
+        :is(.notepad-panel, .org-calendar-side) > .notepad-head > .notepad-title {
 
             font-size: var(--font-h2);
             font-weight: 700;

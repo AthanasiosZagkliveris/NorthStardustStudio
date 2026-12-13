@@ -132,7 +132,9 @@ function LayerTopBack({ layer, onClick }: { layer: HTMLElement; onClick: () => v
             // (A card's head as the title: its first row as drawn -- the number and the name, or, where the head wraps on a phone, its kind ("Theme") above the
             // name -- not the line under it.)
             const rows = title.matches(".strategy-box-head") ? [...title.children].filter((child) => child.getClientRects().length > 0) : [];
-            const first = rows.reduce<Element | null>((top, child) => (top && top.getBoundingClientRect().top <= child.getBoundingClientRect().top ? top : child), null);
+            // (The kind's word where the head has one (a Theme's THEME): its buttons may stand 2px over it (07-strategy.css), and the arrow follows the words.)
+            const kind = rows.find((child) => child.matches(".strategy-head-kind")) ?? null;
+            const first = kind ?? rows.reduce<Element | null>((top, child) => (top && top.getBoundingClientRect().top <= child.getBoundingClientRect().top ? top : child), null);
             // (A title that is words -- a dialog's name, a card's caption --: the first line of its words, not its box, which holds the 12px over the line under it, so the
             // arrow stood that much low (owner, 2026-11-30 07:23 UTC+2, phone round 13, Mission & Vision: "Fix the alignment").)
             const wordsLine = (): DOMRect | null => {

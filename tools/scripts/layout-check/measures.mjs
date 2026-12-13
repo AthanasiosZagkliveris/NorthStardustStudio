@@ -5513,3 +5513,120 @@ export function measureEmptyTilePlus() {
     }
     return found;
 }
+
+/** ONE TOP BAND HEIGHT ON A PHONE (owner, 2026-12-13 08:38 UTC+2, the Identity System page beside the Mission & Vision dialog: "Why bands have different
+ *  high?"; 08:34: "Check the calendar's band size and style, to fit the rest"; AI 9 s4, "A phone's title row, band and scrolling"): a page's title band, a
+ *  dialog's and a floating card's, and the Notes' head are the rhythm table's title band (--rhythm-title-band, its rule included), from the header's foot. A
+ *  Strategy card's head, which holds its name under the kind's row, and a head with a second row of its own keep their own height. */
+export function measurePhoneTopBand() {
+    const out = [];
+    const rule = "every top title band on a phone is one height";
+    const band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rhythm-title-band")) || 54;
+    const shown = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== "hidden";
+    const heads = [];
+    const page = document.querySelector(".conversation-card > .interview-header");
+    if (shown(page) && !document.querySelector(".section-tile-overlay, .floating-overlay")) {
+        heads.push(["the page", page, page.getBoundingClientRect().top]);
+    }
+    for (const layer of [...document.querySelectorAll("[data-top-back]")].filter(shown)) {
+        const title = [...layer.querySelectorAll("[data-top-title]")].find(shown);
+        // (A Theme's head holds its name under its title row; its band is the row's, the name cell 12px under the band's foot.)
+        const theme = title?.closest(".strategy-box-head.strategy-theme-head");
+        const themeName = theme?.querySelector(":scope > .strategy-numbered-name");
+        if (theme && themeName && shown(themeName)) {
+            heads.push(["the Theme", { getBoundingClientRect: () => ({ bottom: themeName.getBoundingClientRect().top - 12 }) }, layer.getBoundingClientRect().top]);
+            continue;
+        }
+        const head = title?.closest(".floating-card-caption, .section-tile-dialog-name, .business-engagement-section-head, .capability-overview-bar");
+        if (!head || head.closest(".strategy-box-head") || !layer.contains(head)) {
+            continue;
+        }
+        // (A head with a second row of its own under the title (Channels & Journey's view, the Strategic Period's plan line) is taller by that row.)
+        const titleFoot = title.getBoundingClientRect().bottom;
+        // (A title that wraps onto a second line (a long dialog name on a 360px phone) makes its band taller by that line.)
+        const lines = document.createRange();
+        lines.selectNodeContents(title);
+        if (new Set([...lines.getClientRects()].filter(rect => rect.width > 1).map(rect => Math.round(rect.top / 8))).size > 1) {
+            continue;
+        }
+        if ([...head.querySelectorAll("*")].some(node => shown(node) && node.getBoundingClientRect().top >= titleFoot + 2 && node.getBoundingClientRect().height > 4)) {
+            continue;
+        }
+        heads.push([(title.textContent || "").trim().slice(0, 30) || "a layer", head, layer.getBoundingClientRect().top]);
+    }
+    for (const panel of [...document.querySelectorAll(".notepad-panel > .notepad-head, .org-calendar-side > .notepad-head")].filter(shown)) {
+        heads.push([panel.parentElement.getAttribute("aria-label") || "a panel", panel, panel.getBoundingClientRect().top]);
+    }
+    for (const [name, head, top] of heads) {
+        const height = head.getBoundingClientRect().bottom - top;
+        if (Math.abs(height - band) > 1) {
+            out.push({ rule, detail: name + "'s band is " + Math.round(height) + "px, not " + band + "px" });
+        }
+    }
+    return out;
+}
+
+/** A THEME ON AN UPRIGHT PHONE IS FLAT (owner, 2026-12-13 07:42 UTC+2: "the in card rail, does not need to have a background fill, the coloured bands have
+ *  rounded corners"; AI 9 s4, "Phone: NO frames anywhere"): an Objective's in-card rail casts no shadow, and no nested card's box or title band has a corner. */
+export function measureThemePhoneFlat() {
+    const out = [];
+    const rule = "a Theme on a phone is flat: its in-card rail has no shadow, its bands no corners";
+    const shown = node => node.getClientRects().length > 0;
+    for (const nav of [...document.querySelectorAll(".strategy-theme-dialog .strategy-card-nav")].filter(shown)) {
+        if (getComputedStyle(nav).boxShadow !== "none") {
+            out.push({ rule, detail: "an in-card rail casts a shadow" });
+        }
+    }
+    for (const head of [...document.querySelectorAll(".strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head")].filter(shown)) {
+        if (parseFloat(getComputedStyle(head, "::before").borderTopLeftRadius) > 0 || parseFloat(getComputedStyle(head).borderTopLeftRadius) > 0) {
+            out.push({ rule, detail: "a " + (head.parentElement.className.split(" ")[0] || "card") + "'s band has rounded corners" });
+        }
+    }
+    for (const body of [...document.querySelectorAll(".strategy-theme-dialog .strategy-box-body")].filter(shown)) {
+        if (parseFloat(getComputedStyle(body).borderTopLeftRadius) > 0) {
+            out.push({ rule, detail: "a nested card's box has rounded corners" });
+        }
+    }
+    return out;
+}
+
+/** A WORD THAT FITS ITS TILE IS NEVER BROKEN (owner, 2026-12-13 07:58 UTC+2, the Themes on a 1280px laptop, "TRADE & HOS / PITALITY GR / OWTH": "Compare the
+ *  layouts mobile and laptop"; AI 9 s8, "Tile anatomy": only a word wider than the tile breaks inside the square): in a dialog tile's title, a word that would
+ *  stand whole on one row of the title is drawn on one row. */
+export function measureTileWordsWhole() {
+    const out = [];
+    const rule = "a tile title's word that fits its tile is never broken";
+    for (const title of document.querySelectorAll(".section-tile-dialog .section-tile:not(.card-tile) > .section-tile-title")) {
+        if (!title.getClientRects().length) {
+            continue;
+        }
+        const box = title.querySelector(":scope > :is(.section-tile-title-lines, .section-tile-title-named)") ?? title;
+        const style = getComputedStyle(box);
+        const room = box.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            // (A word as the title draws it: an "&" joined to the word after it by a no-break space is one unit, drawnTitle.)
+            for (const match of node.nodeValue.matchAll(/[^ \t\n]+/g)) {
+                const range = document.createRange();
+                range.setStart(node, match.index);
+                range.setEnd(node, match.index + match[0].length);
+                const rows = new Set([...range.getClientRects()].filter(rect => rect.width > 0.5).map(rect => Math.round(rect.top)));
+                if (rows.size < 2) {
+                    continue;
+                }
+                const probe = document.createElement("span");
+                probe.textContent = match[0];
+                probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+                node.parentElement.append(probe);
+                // (The row's end drops the last letter's tracking.)
+                const width = probe.getBoundingClientRect().width - (parseFloat(getComputedStyle(probe).letterSpacing) || 0);
+                probe.remove();
+                if (width <= room - 0.5) {
+                    out.push({ rule, detail: "\"" + match[0].replace(/\u00a0/g, " ") + "\" (" + Math.round(width) + "px) is broken in a " + Math.round(room) + "px title" });
+                }
+            }
+        }
+    }
+    return out;
+}

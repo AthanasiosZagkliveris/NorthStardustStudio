@@ -50,12 +50,43 @@
 
 }
 
-/* THE COMPLETED VARIANT on an upright phone: a Completed card's caption shows the Completed card's grey under it (round 17; 06-floating-card-links-and-rows.css). */
+/* THE COMPLETED VARIANT on a phone: a Completed card's title band is every title band -- its card's ink at the title's 24% (the check `part-tints`) laid on what is under it, carried up
+   to the layer's top and ruled under. It showed no band at all, and the activity's own hue in the 12px over it
+   (owner, 2026-12-13 08:23 UTC+2, a Completed card on his phone: "This part looks off"; check `phone-top-band-height`). */
+@media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
+
+    [data-top-back] .floating-card-item:has(.business-capability-activity-completed) .floating-card-caption[data-top-title]{
+
+        background-color:var(--title-band);
+        border-bottom-color:var(--band-divider);
+
+    }
+
+}
+
+/* (Upright, a Completed card's layer is on the completed grey (--bg-hover), so its band's 24% is laid on that; sideways the layer keeps its card's ground.) */
 @media (max-width: 600px) and (orientation: portrait) {
 
     [data-top-back] .floating-card-item:has(.business-capability-activity-completed) .floating-card-caption[data-top-title]{
 
-        background:none;
+        --title-band:color-mix(in srgb, var(--card-band-ink, hsl(var(--strategy-theme-hue, 217) var(--theme-bg-ink))) var(--tint-step-title), var(--bg-hover));
+
+    }
+
+}
+
+/* THE THEME'S TOP BAND ON AN UPRIGHT PHONE covers its title row alone -- Back, THEME, its "i", the + and the x --, 12px under the row, then its rule; the name
+   cell under it is the first field, on the card's ground (AI 9 s8, "A title band covers the title, not a name"; owner, 2026-12-13 07:42 UTC+2: "Also check the
+   high of the bands, specially the Theme"; check `phone-top-band-height`). */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    [data-top-back] .strategy-theme-dialog .strategy-box-head.strategy-theme-head[data-top-title]{
+
+        background-color:transparent;
+        background-image:linear-gradient(var(--title-band), var(--title-band)), linear-gradient(var(--band-divider), var(--band-divider));
+        background-position:0 0, 0 calc(var(--rhythm-title-band) - var(--top-head-y, 0px) - 1px);
+        background-size:100% calc(var(--rhythm-title-band) - var(--top-head-y, 0px) - 1px), 100% 1px;
+        background-repeat:no-repeat;
 
     }
 
@@ -204,6 +235,18 @@
     .section-tile-dialog .strategy-theme-dialog > .strategy-theme-fields > .strategy-box-head.strategy-theme-head:first-child + :not(.legal-entity-org-section){
 
         margin-top:var(--gap-12);
+
+    }
+
+}
+
+/* A NESTED STRATEGY CARD'S BAND IS SQUARE ON AN UPRIGHT PHONE: the cards stand with no frame and no corners there (07-strategy.css, "No frame, no ground, no
+   rounded band in a Theme on an upright phone"; owner, 2026-12-13 07:42 UTC+2: "the coloured bands have rounded corners"). */
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .strategy-theme-dialog :is(.strategy-goal-box, .strategy-objective-box, .strategy-metric-box) > .strategy-box-head{
+
+        --title-band-corner:0px;
 
     }
 

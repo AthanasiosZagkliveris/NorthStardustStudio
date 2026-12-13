@@ -1458,7 +1458,9 @@
    still reads the word whole; data-title-breaks, TileFace. Walk row "dialog-tile-titles-whole".) */
 .section-tile-dialog:not([data-title-symbols]) .section-tile[data-title-breaks]:not(.card-tile, [data-title-alone]) > .section-tile-title:has(> :is(.section-tile-title-lines, .section-tile-title-named)) {
     overflow-wrap: anywhere;
-    word-break: break-all;
+    /* (Only the word that is wider than the tile breaks -- with the "&" joined to it (drawnTitle), "& HOSPITALITY" in a 131px title --; the others stay whole:
+       break-all cut every word at the row's end, "GR / OWTH" beside a word that fitted (owner, 2026-12-13 07:58 UTC+2, the Themes on a 1280px laptop: "Compare the layouts mobile and laptop"; walk row "tile-words-whole").) */
+    word-break: normal;
 }
 
 }
