@@ -164,4 +164,14 @@ describe("each figure says what it counts", () => {
         expect(sales).toContain("#### How the Sales Are Worked Out");
     });
 
+
+    test("the Executive Summary opens with the problem: each Segment's challenges, as typed on its Profiles", () => {
+        const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
+        const summary = documents.slice(documents.indexOf("## 1. Executive Summary"), documents.indexOf("## 2. "));
+        const problem = summary.indexOf("The problem");
+        expect(problem).toBeGreaterThan(-1);
+        expect(summary.indexOf("Mass-market textiles look generic and pill quickly")).toBeGreaterThan(problem);
+        expect(summary.indexOf("Mass-market textiles look generic and pill quickly")).toBeLessThan(summary.indexOf("was founded by"));
+    });
+
 });

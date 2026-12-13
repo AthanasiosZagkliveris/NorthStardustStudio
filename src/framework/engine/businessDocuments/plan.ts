@@ -66,7 +66,18 @@ function executiveSummary(f: Foundation): ExportBlock[] {
             (outlook.breakEvenMonth !== null ? ", breaking even in " + planMonthLabel(f.financial.planStart, outlook.breakEvenMonth) + "." : ".")
         : "";
 
+    // THE SUMMARY OPENS WITH THE PROBLEM (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require): each Segment's customers'
+    // challenges, as typed on its Profiles (the pains of the Value Proposition Canvas), then who the business is and what it offers.
+    const problems = f.segments.map(segment => ({
+        name: segment.name.trim(),
+        challenges: segment.profiles.map(profile => text(profile.challenges)).filter(Boolean).join(" ")
+    })).filter(entry => entry.challenges);
+    const problem = problems.length === 1
+        ? labelled("The problem", problems[0].challenges)
+        : labelledList("The problem", problems.map(entry => (entry.name ? entry.name + ": " : "") + entry.challenges));
+
     return [
+        ...problem,
         ...paragraph([opening, offer].filter(Boolean).join(" ")),
         ...labelled("Mission", text(f.definition.mission)),
         ...labelled("Vision", text(f.definition.vision)),
