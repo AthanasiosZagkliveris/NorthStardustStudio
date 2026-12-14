@@ -72,6 +72,13 @@ describe("the figures register", () => {
         expect(figureExpectedOn("minimum-wage", "GB", "2020-01-01")).toBeNull();
     });
 
+    it("holds the consumption-tax registration thresholds of the five countries that have one", () => {
+        expect(figureOn("consumption-tax-threshold", "GB", "2026-12-14")?.value).toEqual({ "0": 90000 });
+        expect(figureOn("consumption-tax-threshold", "IE", "2026-12-14")?.value).toEqual({ services: 42500, goods: 85000 });
+        expect(["CA", "AU", "NZ"].map(country => figureOn<Record<string, number>>("consumption-tax-threshold", country, "2026-12-14")?.value["0"])).toEqual([30000, 75000, 60000]);
+        expect(figureOn("consumption-tax-threshold", "US", "2026-12-14")).toBeNull();
+    });
+
     it("dates the next review and lists the rows due", () => {
         const row = (checked: string, review: LegalFigure["review"]): LegalFigure => ({ ...LEGAL_FIGURES[0], checked, review });
         expect(nextReview(row("2026-12-14", { yearlyOn: "12-01" }))).toBe("2027-12-01");

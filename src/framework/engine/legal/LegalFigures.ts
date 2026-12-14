@@ -62,6 +62,11 @@ function usState(state: string, values: DatedValue<WageBands>[], note?: string):
     };
 }
 
+/** A country's consumption-tax registration threshold (VAT, GST, GST/HST), in its currency. */
+function threshold(country: string, values: DatedValue<Record<string, number>>[], source: Source, reviewOn: string): LegalFigure<Record<string, number>> {
+    return { id: "consumption-tax-threshold", country, label: "Registration threshold", unit: "per 12 months", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
+}
+
 export const LEGAL_FIGURES: readonly LegalFigure[] = [
     {
         id: "minimum-wage",
@@ -142,6 +147,13 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         checked: "2026-12-14",
         review: { yearlyOn: "03-01" }
     },
+    // THE CONSUMPTION-TAX REGISTRATION THRESHOLD, over 12 months (Questions 10, section 2: LegalSuggestions reads it). "0" the one threshold; Ireland's
+    // "services" (and mixed) and "goods". Reviewed yearly, after each country's budget.
+    threshold("GB", [{ from: "2024-04-01", value: { "0": 90000 } }], SOURCES.ukRegisterForVat, "12-01"),
+    threshold("IE", [{ from: "2025-01-01", value: { services: 42500, goods: 85000 } }], SOURCES.ieBudget2025Summary, "11-01"),
+    threshold("CA", [{ from: "1991-01-01", value: { "0": 30000 } }], SOURCES.caGstHstRegistrants, "05-01"),
+    threshold("AU", [{ from: "2007-07-01", value: { "0": 75000 } }], SOURCES.auGstRegistration, "06-01"),
+    threshold("NZ", [{ from: "2009-04-01", value: { "0": 60000 } }], SOURCES.nzGstRegistration, "06-01"),
     {
         id: "minimum-wage",
         country: "US",

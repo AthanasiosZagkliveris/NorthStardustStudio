@@ -307,6 +307,51 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    ukRegisterForVat: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Register for VAT",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/register-for-vat",
+        checked: "2026-12-14"
+    },
+
+    ieBudget2025Summary: {
+        authors: ["Revenue"],
+        year: "2024",
+        title: "Budget 2025 summary",
+        publisher: "Revenue, Ireland's tax authority",
+        url: "https://www.revenue.ie/en/corporate/press-office/budget-information/previous-years/2025/budget-summary.pdf",
+        checked: "2026-12-14"
+    },
+
+    caGstHstRegistrants: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "General Information for GST/HST Registrants (RC4022)",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html",
+        checked: "2026-12-14"
+    },
+
+    auGstRegistration: {
+        authors: ["business.gov.au"],
+        year: "2026",
+        title: "Register for goods and services tax (GST)",
+        publisher: "Australian Government",
+        url: "https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst",
+        checked: "2026-12-14"
+    },
+
+    nzGstRegistration: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Registering for GST",
+        publisher: "Inland Revenue, New Zealand",
+        url: "https://www.ird.govt.nz/gst/registering-for-gst",
+        checked: "2026-12-14"
+    },
+
     ukSicCodes: {
         authors: ["Companies House"],
         year: "2025",
