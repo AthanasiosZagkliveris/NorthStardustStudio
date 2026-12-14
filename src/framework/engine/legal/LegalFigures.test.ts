@@ -48,6 +48,10 @@ describe("the figures register", () => {
         expect(minimumWageOn("AU", "2026-07-01", 30)).toBe(26.44);
         expect(minimumWageOn("AU", "2026-06-30", 30)).toBe(24.95);
         expect(minimumWageOn("CA", "2026-06-01", 30)).toBe(18.15);
+        expect(minimumWageOn("CA", "2026-11-01", 30, { region: "ON" })).toBe(17.95);
+        expect(minimumWageOn("CA", "2026-11-01", 30, { region: "AB" })).toBe(15);
+        expect(minimumWageOn("CA", "2027-04-01", 30, { region: "PE" })).toBe(17.6);
+        expect(["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"].every(code => legalFigure("minimum-wage", "CA-" + code))).toBe(true);
         expect(minimumWageOn("US", "2026-08-01", 30)).toBe(7.25);
         expect(minimumWageOn("US", "2026-08-01", 30, { region: "CA" })).toBe(16.9);
         expect(minimumWageOn("US", "2026-08-01", 30, { region: "GA" })).toBe(7.25);
@@ -70,6 +74,13 @@ describe("the figures register", () => {
         expect(figureExpectedOn<Record<string, number>>("minimum-wage", "GB", "2029-05-01")?.value["21"]).toBe(Math.round(13.21 * rise ** 2 * 100) / 100);
         expect(minimumWageOn("GB", "2028-06-01", 30)).toBe(in2028?.value["21"]);
         expect(figureExpectedOn("minimum-wage", "GB", "2020-01-01")).toBeNull();
+    });
+
+    it("holds the consumption-tax registration thresholds of the five countries that have one", () => {
+        expect(figureOn("consumption-tax-threshold", "GB", "2026-12-14")?.value).toEqual({ "0": 90000 });
+        expect(figureOn("consumption-tax-threshold", "IE", "2026-12-14")?.value).toEqual({ services: 42500, goods: 85000 });
+        expect(["CA", "AU", "NZ"].map(country => figureOn<Record<string, number>>("consumption-tax-threshold", country, "2026-12-14")?.value["0"])).toEqual([30000, 75000, 60000]);
+        expect(figureOn("consumption-tax-threshold", "US", "2026-12-14")).toBeNull();
     });
 
     it("dates the next review and lists the rows due", () => {

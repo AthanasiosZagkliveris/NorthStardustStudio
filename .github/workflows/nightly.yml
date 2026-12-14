@@ -17,6 +17,30 @@ permissions:
   issues: write
 
 jobs:
+  # THE FIGURES DUE FOR REVIEW (Research 25 s5.4): every row of the figures register whose review day has come; one open issue holds them, a later night
+  # adds a comment to it rather than opening another. No dependencies: the register is plain TypeScript, which Node runs as it is.
+  figures-due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Figures due for review
+        id: due
+        run: node tools/scripts/figures/due.mjs > figures-due.md || echo "due=yes" >> "$GITHUB_OUTPUT"
+
+      - name: Open or add to the issue
+        if: steps.due.outputs.due == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --state open --search "Figures due for review in:title" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file figures-due.md; else gh issue create --title "Figures due for review" --body-file figures-due.md; fi
+
   layout-full:
     runs-on: ubuntu-latest
     timeout-minutes: 120
