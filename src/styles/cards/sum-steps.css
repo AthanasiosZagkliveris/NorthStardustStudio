@@ -11,6 +11,14 @@
 
 }
 
+/* A founder's or a helper's month (Capacity & Delivery) opens its band: the band's own 12px is its room above, so the sum adds none (walk rows
+   band-content-top and band-content-foot). Here, in the part's own layer, as the room above is the part's. */
+.delivery-budget > .sum-steps:first-child{
+
+    margin-top:0;
+
+}
+
 .sum-steps-table{
 
     width:100%;
