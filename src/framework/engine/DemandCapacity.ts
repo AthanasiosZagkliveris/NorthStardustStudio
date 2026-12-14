@@ -829,6 +829,47 @@ export function capacityCeiling(founders: readonly (FounderHours & { id: string 
     return available !== null && available > 0 && perUnit > 0 ? Math.floor(available / perUnit) : null;
 }
 
+/** One thing an Offering's sales a month are limited by, and how many it allows. */
+export interface OfferingLimit {
+    kind: "founders" | "person" | "equipment";
+    /** The founders' hours, a person's name, or the equipment's name. */
+    name: string;
+    /** Sales a month it allows, were this the only Offering. */
+    sales: number;
+}
+
+/**
+ * WHAT LIMITS AN OFFERING'S SALES (the limiting factor: CIMA, "Limiting factor analysis"; owner, 2026-12-14 07:40 UTC+2): each resource one sale uses, and
+ * the sales a month it allows on its own -- the founders' delivery hours over their hours a unit (capacityCeiling); a Staff, Partner or Supplier's hours
+ * a month they can give over their hours a unit; the equipment's units at once over the weeks each takes (DV7, DV8, Calendar Time; a session serves several).
+ * Smallest first: the first is the limit. Nothing here is asked anew; a resource whose figures are not given is left out.
+ */
+export function offeringLimits(
+    founders: readonly (FounderHours & { id: string })[],
+    delivery: DeliveryValue | undefined,
+    external: readonly { id: string; name: string; hoursAvailable: number | null }[],
+    equipmentName: string
+): OfferingLimit[] {
+    const limits: OfferingLimit[] = [];
+    const ceiling = capacityCeiling(founders, delivery);
+    if (ceiling !== null) {
+        limits.push({ kind: "founders", name: "Founders' hours", sales: ceiling });
+    }
+    const allocation = deliveryAllocation(delivery);
+    for (const person of external) {
+        const perUnit = allocation[person.id] ?? 0;
+        if (perUnit > 0 && person.hoursAvailable !== null && person.hoursAvailable > 0) {
+            limits.push({ kind: "person", name: person.name, sales: Math.floor(person.hoursAvailable / perUnit) });
+        }
+    }
+    const holds = readNumber(delivery?.holdsAtOnce ?? "");
+    const weeks = readNumber(delivery?.duration ?? "");
+    if (delivery && delivery.mode !== "monthly" && delivery.holdUps.includes("equipment") && holds !== null && holds > 0 && weeks !== null && weeks > 0) {
+        limits.push({ kind: "equipment", name: equipmentName || "The equipment", sales: Math.floor(holds * customersPerSession(delivery) * WEEKS_PER_MONTH / weeks) });
+    }
+    return limits.sort((a, b) => a.sales - b.sales);
+}
+
 /**
  * A SOURCE'S BASIS, DRAFTED FROM ITS OWN FIGURES (P1; owner, 2026-11-18 03:01, "All, P1 to P9"): the working the result shows ("625 visitors a month, 1.6% buy: about 10 a month"), as a
  * sentence; "" while its figures give nothing.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount } from "./DemandCapacity.ts";
+import { DemandSource, DemandValue, asDemandValue, createDemand, createDemandSource, demandChannelIds, demandResult, capacityCheck, createDelivery, deliveryAllocation, deliveryEffort, founderDeliveryHours, WEEKS_PER_MONTH, founderWorkingHours, offeringChannelRevenue, PLANNING_CEILING, asDeliveryMap, holdUpsText, offeringCount, offeringLimits } from "./DemandCapacity.ts";
 import { asFinancialSustainabilityValue, createRevenueStream, withDemand, type RevenueStreamValue } from "./financial/FinancialModel.ts";
 
 /** Saved before several sources: one model and its inputs, read as it is on loading. */
@@ -350,6 +350,27 @@ describe("one owner for the build-up (Questions 20, 15.1; 2026-11-21)", () => {
         expect(streamOf({ ...recurring, cancel: "" })).toMatchObject({ development: "gradual", initialVolume: "1", rampMonths: "6" });
         expect(streamOf(recurring, { ...typed, development: "detailed" })).toMatchObject({ development: "detailed" });
         expect(streamOf(undefined)).toEqual(typed);
+    });
+
+});
+
+describe("What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)", () => {
+
+    const founder = { id: "f1", name: "Ana", hours: "160", deliveryHours: "100", deliveryShare: "" };
+
+    it("lists each resource one sale uses with the sales a month it allows, the smallest first", () => {
+        const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, duration: "2", holdUps: ["equipment"], holdsAtOnce: "1" };
+        const limits = offeringLimits([founder], delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: 40 }], "Loom");
+        expect(limits.map(entry => [entry.kind, entry.name, entry.sales])).toEqual([
+            ["equipment", "Loom", 2],
+            ["founders", "Founders' hours", 20],
+            ["person", "Maker Yard", 20]
+        ]);
+    });
+
+    it("leaves out a resource whose figures are not given", () => {
+        const delivery = { ...createDelivery(), hours: { f1: "5", p1: "2" }, holdUps: ["equipment"] };
+        expect(offeringLimits([founder], delivery, [{ id: "p1", name: "Maker Yard", hoursAvailable: null }], "Loom").map(entry => entry.kind)).toEqual(["founders"]);
     });
 
 });

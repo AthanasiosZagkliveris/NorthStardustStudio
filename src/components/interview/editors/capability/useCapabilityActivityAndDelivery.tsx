@@ -34,7 +34,7 @@ import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
 import { HOLD_UPS, customersPerSession, setupPerUnit } from "../../../../framework/engine/DemandCapacity.ts";
-import { PLANNING_CEILING, offeringCount } from "../../../../framework/engine/DemandCapacity.ts";
+import { PLANNING_CEILING, offeringCount, offeringLimits } from "../../../../framework/engine/DemandCapacity.ts";
 import { planMonthLabel } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { effectiveProfileAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { offeringAnswersById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
@@ -812,6 +812,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
      * - the LOAD a month at the expected sales, founders' and external
      *   apart, and how many units run at once.
      */
+    /** The founders, under a name the pace's own founders' hours do not hide. */
+    const capabilityFounders = founders;
     function deliveryPace(
         offeringId: string,
         rows: { id: string; label: string; external: boolean }[],
@@ -879,6 +881,53 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             Add this Offering's expected sales under Sales Forecast on Foundation & Engagement to see the hours it takes a month.
                         </p>
                     )}
+
+                {/* (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource
+                    one sale draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the
+                    people's hours a month and DV7/DV8.) */}
+                {(() => {
+                    const uses = [
+                        ...(founders > 0 ? ["founders " + formatHours(Math.round(founders * 100) / 100) + " h"] : []),
+                        ...perPerson.filter(row => row.external).map(row => row.label + " " + formatHours(Math.round((allocation[row.id] ?? 0) * 100) / 100) + " h"),
+                        ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : []),
+                        ...(supplier ? [(supplier.name.trim() || "the supplier") + "'s materials"] : [])
+                    ];
+                    const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
+                    const limits = offeringLimits(
+                        capabilityFounders,
+                        delivery ? { ...delivery, hours } : undefined,
+                        perPerson.filter(row => row.external).map(row => ({ id: row.id, name: row.label, hoursAvailable: readHours(people.find(card => card.id === row.id)?.hoursAvailable) })),
+                        equipment?.name.trim() ?? ""
+                    );
+                    const limit = limits[0];
+                    const unit = recurring ? " clients" : " a month";
+                    const short = limit && expected && expected.volume > limit.sales;
+                    return (
+                        <>
+                            {uses.length > 0 && (
+                                <p>
+                                    <span className="delivery-pace-label">One sale uses:</span>{" "}
+                                    {uses.join(" · ")}
+                                </p>
+                            )}
+                            {limit && (
+                                <p>
+                                    <span className="delivery-pace-label">
+                                        <InfoText text="Limited by:">
+                                            <InfoNote label="Limited by" points={[...limits.map(entry => entry.name + ": about " + formatHours(entry.sales) + unit + "."), ...DELIVERY_HELP.limit]} fullList />
+                                        </InfoText>
+                                    </span>{" "}
+                                    {limit.name + ", about " + formatHours(limit.sales) + unit + (expected ? " · expects " + formatHours(expected.volume) : "")}
+                                </p>
+                            )}
+                            {short && (
+                                <p className="delivery-muted" role="note">
+                                    {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : limit.name + "'s time") + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
+                                </p>
+                            )}
+                        </>
+                    );
+                })()}
 
                 {/* (DV7 and DV8: more running at once than the equipment holds; owner, 2026-11-17.) */}
                 {expected && !recurring && weeks > 0 && equipment && holds > 0 && running > holds && (
