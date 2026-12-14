@@ -146,7 +146,7 @@ export function chargedFeeFor(name: string, settings: GlobalSettingsValue, count
     const fixed = Math.round((settingNumber(row.fixedFee) ?? 0) * taxed * 100) / 100;
     const foreign = foreignFixedFee(row, organisationCurrency);
     const figure = (amount: number) => amount.toLocaleString(undefined, Number.isInteger(amount) ? { maximumFractionDigits: 2 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const text = percent.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "%" + (fixed > 0 ? " + " + (foreign ? row.currency.trim().toUpperCase() + " " : "") + figure(fixed) + " an order" : "");
+    const text = percent.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "%" + (fixed > 0 ? " and " + (foreign ? row.currency.trim().toUpperCase() + " " : "") + figure(fixed) + " an order" : "");
     const notes = [foreignFeeNote(row, organisationCurrency), feeTaxNote(row, notTaxRegistered)].filter((entry): entry is string => entry !== null);
     return { percent, perOrder: foreign ? 0 : fixed, text, note: notes.length > 0 ? notes.join(" ") : null };
 }

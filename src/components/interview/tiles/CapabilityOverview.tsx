@@ -108,7 +108,7 @@ interface ChargedFee {
     percent: number;
     /** The fixed fee per order, in the organisation's currency; 0 where there is none, or it is in another currency. */
     perOrder: number;
-    /** The fee as the Cost column says it: "2.9% + 0.20 an order". */
+    /** The fee as the Cost column says it: "2.9% and 0.20 an order". */
     text: string;
     /** "The $0.50 per order is in US dollars, so the totals leave it out."; null for a fee in the organisation's currency. */
     note: string | null;
@@ -142,7 +142,7 @@ export function tableRows(row: FloorRow, format: (amount: number) => string = St
         share: ""
     };
     // (A share of revenue is a percentage: "2%", never in the currency's column as money.)
-    // (With the Channel Fee Table's row, the whole fee as the forecast charges it: "2.9% + 0.20 an order".)
+    // (With the Channel Fee Table's row, the whole fee as the forecast charges it: "2.9% and 0.20 an order".)
     const lines = [{ ...base, ...channel, cost: isPercentRow(row) && fee ? fee.text : row.amount !== null ? (isPercentRow(row) ? amountText(row.amount) + "%" : own + format(row.amount)) : "", frequency: row.frequencyLabel, nature: row.nature ?? "", behaviour: row.behaviour ?? "" }];
     return lines;
 }
