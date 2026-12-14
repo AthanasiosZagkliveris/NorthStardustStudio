@@ -13,6 +13,7 @@ import { installTextLinkMarquee } from "./components/interview/fields/textLinks.
 import { installFocusClearOfStickyTitle } from "./components/interview/stickyFocus.ts";
 import { installConfirmationFocus } from "./components/shell/confirmationFocus.ts";
 import { installStrayKeyFocus } from "./components/shell/strayKeyFocus.ts";
+import { installNoFocusZoom } from "./components/shell/iosFocusZoom.ts";
 import { ErrorBoundary } from "./components/shell/ErrorBoundary";
 import { isStalePartError, reloadForStalePart } from "./components/shell/staleChunk.ts";
 import { ThemeService } from "./services/ThemeService";
@@ -31,6 +32,8 @@ installTextLinkMarquee();
 installFocusClearOfStickyTitle();
 installConfirmationFocus();
 installStrayKeyFocus();
+// (On an iPhone or iPad a tap on a 14px cell no longer zooms the page; the pinch still does: iosFocusZoom.ts.)
+installNoFocusZoom();
 
 // A PART FROM AN OLDER RELEASE that Vite's preloader could not fetch (a tab opened before a new release): the page reloads itself once, as the new
 // release, before the part is needed (staleChunk.ts); a second failure soon after goes on to the error screen.
