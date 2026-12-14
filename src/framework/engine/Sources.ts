@@ -253,6 +253,15 @@ export const SOURCES = {
         checked: "2026-10-01"
     },
 
+    ukMinimumWage: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "National Minimum Wage and National Living Wage rates",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/national-minimum-wage-rates",
+        checked: "2026-12-14"
+    },
+
     ukSicCodes: {
         authors: ["Companies House"],
         year: "2025",

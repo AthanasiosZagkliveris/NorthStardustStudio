@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,487 tests in 236 files.**
+**2,491 tests in 237 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,061 | 106 |
-| [Business rules](#business-rules-every-test) | 943 | 74 |
+| [Business rules](#business-rules-every-test) | 947 | 75 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1901,7 +1901,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-74 files, 943 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+75 files, 947 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 463 tests)
 
@@ -3294,7 +3294,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
 
-### src/framework/engine/legal/ (4 files, 29 tests)
+### src/framework/engine/legal/ (5 files, 33 tests)
 
 #### LegalFacts.test.ts (7)
 
@@ -3307,6 +3307,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **whether a registration date is asked** (2)
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
+
+#### LegalFigures.test.ts (4)
+
+- **the figures register** (4)
+  - keeps every row sourced, checked and its values in date order
+  - gives the value in force on a day, with when it started and when the next starts
+  - gives the minimum wage by age and apprenticeship (gov.uk)
+  - dates the next review and lists the rows due
 
 #### LegalStarts.test.ts (5)
 
