@@ -4,8 +4,10 @@ import { workspacesOf, WORKSPACE_GROUP_ID } from "../answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "./Amounts.ts";
 import { type BillingType, type BusinessPaymentPlan, type BusinessCapabilityValue, type BusinessCostValue, type BusinessPartnerValue, type BusinessResourceSlotValue, type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { BUSINESS_EXTRAS, billingOf, isSpaceOnlyGroup, paymentPlanIncomplete, paymentPlanLines, type BusinessExtraKey, type BusinessExtrasValue, isCostingStatus, offeringFractions, isPurchaseGroup, partnerExtraKeys, PEOPLE_EXTRA_KEYS, partnerKindOf, resourceUnitCount, slotExtraKeys, supplierConnections, serviceAssetLinks, partnerHasQuantity, workspaceCardName , costIsShared, type ShareWeights } from "../answers/AnswerUtils.ts";
-import { founderMonthlySalary } from "../DemandCapacity.ts";
+import { founderMonthlySalary } from "../DemandCapacity.ts";
+
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
+import { survivalDay, survivalResult } from "./survivalBudget.ts";
 import { PER_UNIT_FREQUENCIES, SCHEDULED_FREQUENCIES, type CostBehaviour, type CostFrequency, type CostGroup } from "./lists.ts";
 import { EMPTY_MONTH, type CostAsset, type FinancialFoundationValue, type OwnCostValue } from "./stored.ts";
 import { MODEL_MONTHS, monthOrdinal, notNegative, planMonth } from "./period.ts";
@@ -389,17 +391,20 @@ export function consolidateCosts(
             );
             const monthly = founderMonthlySalary(founder);
             if (monthly === null) {
-                // (THE OWNER'S MINIMUM PAY (Questions 20, section 13, step 2; Start Up Loans): a founder the business pays no salary still has to live. What the
-                // Personal Survival Budget on the founder's card says the household needs from the business is a cost of its own, a month: drawings, so no
-                // employer's on-costs (CalculatedLines reads only salary- lines).)
+                // (THE OWNER'S MINIMUM PAY (Questions 20, section 13, step 2, and s18; Start Up Loans): a founder the business pays no salary still has to live. What
+                // the owner's Survival Budget (the Financials tile, 2026-12-14) says they need from the business is a cost of its own, a month: drawings, so no
+                // employer's on-costs (CalculatedLines reads only salary- lines). A household typed on the founder's card before the tile came still counts.)
                 const legal = sources.legalEntity.founders.find(entry => entry.id === founder.id);
-                const minimum = legal ? survivalMinimum(legal) : null;
+                const budget = value.survival[founder.id];
+                const minimum = budget
+                    ? survivalResult(budget, survivalDay(value.planStart), sources.legalEntity.organisation.country).minimumPay
+                    : legal ? survivalMinimum(legal) : null;
                 if (minimum !== null && minimum > 0) {
                     read(
                         "owner-pay-" + founder.id,
                         "Owner's minimum pay: " + (founder.name.trim() || "Unnamed founder"),
                         "founders",
-                        "Founders & Ownership → Personal Survival Budget",
+                        budget ? "Financials → Survival Budget" : "Founders & Ownership → Personal Survival Budget",
                         String(minimum),
                         "",
                         "monthly",

@@ -124,10 +124,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 | [Business rules](#business-rules-every-test) | 973 | 77 |
 **2,522 tests in 240 files.**
 **2,524 tests in 240 files.**
+**2,523 tests in 240 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,063 | 106 |
+| [Screens](#screens-every-test) | 1,062 | 106 |
 | [Business rules](#business-rules-every-test) | 978 | 78 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -137,6 +138,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 ## Screens: every test
 
 106 files, 1,064 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,062 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -280,7 +282,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 246 tests)
+### src/components/interview/editors/ (18 files, 245 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -506,9 +508,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - folds Volume from Each Month, open while it holds no month, with its count
   - charges a stream as its customers buy, in one click
 
-#### FoundersProfileEditor.test.tsx (10)
+#### FoundersProfileEditor.test.tsx (9)
 
-- **FoundersProfileEditor founders** (10)
+- **FoundersProfileEditor founders** (9)
   - draws one card per named Legal Entity founder, named and numbered as there
   - points to the Legal Entity while it names nobody
   - starts the cards folded, with the roles under the name, and folds them all at once
@@ -518,7 +520,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - moves a line's type with it when the line is dragged
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
-  - asks the Personal Survival Budget of a founder with no salary, and says what the business must pay
 
 #### FundsBlock.test.tsx (14)
 
@@ -2433,13 +2434,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### OwnerMinimumPay.test.ts (5)
 
-- **the Personal Survival Budget** (3)
+- **the Personal Survival Budget** (2)
   - gives the household's costs less its income, never below nothing, and nothing with no costs typed
   - is kept on the Legal Entity's founder only once typed: a founder saved before stays as it was
-  - is asked only of a founder the business pays no salary
-- **the owner's minimum pay in Costs** (2)
+- **the owner's minimum pay in Costs** (3)
   - is a monthly line of its own, under Founders, read as founders' pay, where no salary is set
   - is not counted where the founder has a salary, nor where the household needs nothing from the business
+  - reads the owner's Survival Budget tile where there is one (Questions 20 s18): its Minimum Pay, before the founder's card
 
 #### Palette.test.ts (12)
 

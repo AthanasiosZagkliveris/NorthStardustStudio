@@ -73,6 +73,14 @@ export function asSurvivalBudget(value: unknown): SurvivalBudgetValue {
 
 const amount = (value: string | undefined) => parseAmount(value ?? "") ?? 0;
 
+/** The day the budget's figures are read on: today, when it goes to a lender, or the plan's first month where that is later. */
+export function survivalDay(planStart: { month: string; year: string }, today = new Date().toISOString().slice(0, 10)): string {
+    const month = Number(planStart.month);
+    const year = Number(planStart.year);
+    const start = month >= 1 && month <= 12 && year > 0 ? year + "-" + String(month).padStart(2, "0") + "-01" : "";
+    return start > today ? start : today;
+}
+
 /* THE LEAST TO LIVE ON, BY COUNTRY (owner, 2026-12-14 14:12 UTC+2: "should work for all the countries"): the UK's Universal Credit amounts; Ireland's, Australia's
    and New Zealand's jobseeker payment and child amounts (`living-least`, `child-least`); the United States' IRS National Standards by household size; Canada
    none (no one national figure). Each turned into a month from the unit it is published in. */

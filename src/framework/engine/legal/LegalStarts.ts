@@ -1,5 +1,5 @@
 import { NO_REGISTRY_FORM, formationStatusOf, type LegalEntityValue } from "../answers/AnswerLegal.ts";
-import { asBusinessCapabilityValue, isCostingStatus, withLegalEntityFounders } from "../answers/AnswerBusinessCapability.ts";
+import { asBusinessCapabilityValue, isCostingStatus } from "../answers/AnswerBusinessCapability.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { founderMonthlySalary } from "../DemandCapacity.ts";
 import { US_STATES_CHECKED, usStateOf } from "./UsStates.ts";
@@ -191,16 +191,6 @@ export function paysAnyone(capabilityValue: unknown): boolean {
     }
     const capability = asBusinessCapabilityValue(capabilityValue);
     return capability.founders.some(founder => (founderMonthlySalary(founder) ?? 0) > 0) || paidStaffOf(capabilityValue).length > 0;
-}
-
-/** The founders Infrastructure & Capability pays a salary (their ids): every other founder is asked the Personal Survival Budget (Questions 20, section 13). */
-export function salariedFounderIds(capabilityValue: unknown, legal?: LegalEntityValue): string[] {
-    if (capabilityValue === undefined || capabilityValue === null) {
-        return [];
-    }
-    // (Matched to the Legal Entity's founders first, as Costs reads them: by id, else by name.)
-    const capability = asBusinessCapabilityValue(capabilityValue);
-    return (legal ? withLegalEntityFounders(capability, legal.founders) : capability).founders.filter(founder => (founderMonthlySalary(founder) ?? 0) > 0).map(founder => founder.id);
 }
 
 /**

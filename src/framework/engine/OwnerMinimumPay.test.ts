@@ -4,16 +4,15 @@ import { asBusinessCapabilityValue, asLegalEntityValue } from "./answers/AnswerU
 import { survivalMinimum } from "./answers/AnswerLegal";
 import { asFinancialFoundationValue, consolidateCosts } from "./financial/FinancialModel";
 import { expenseNature } from "./financial/FinancialForecast";
-import { salariedFounderIds } from "./legal/LegalStarts";
 
 /* THE OWNER'S MINIMUM PAY AND THE PERSONAL SURVIVAL BUDGET (Questions 20, section 13, step 2 and decision (d); Start Up Loans). */
 
 const legalFounder = (id: string, name: string, extra: object = {}) => ({ id, name, ownership: "100", capital: "", roles: [""], experience: "", ...extra });
 
-function linesFor(salary: string, budget: object) {
-    const legalEntity = asLegalEntityValue({ founders: [legalFounder("ann", "Ann Lee", budget)] });
+function linesFor(salary: string, budget: object, financial: object = {}) {
+    const legalEntity = asLegalEntityValue({ organisation: { country: "GB" }, founders: [legalFounder("ann", "Ann Lee", budget)] });
     const capability = asBusinessCapabilityValue({ ...asBusinessCapabilityValue(undefined), founders: [{ id: "ann", name: "Ann Lee", salary, period: "", startDate: "2027-01-01" }] });
-    return consolidateCosts(asFinancialFoundationValue({}), { legalEntity, capability, resourceGroupLabels: {}, subsectionLabels: {}, currency: "GBP", foundersLinked: true });
+    return consolidateCosts(asFinancialFoundationValue(financial), { legalEntity, capability, resourceGroupLabels: {}, subsectionLabels: {}, currency: "GBP", foundersLinked: true });
 }
 
 describe("the Personal Survival Budget", () => {
@@ -32,12 +31,6 @@ describe("the Personal Survival Budget", () => {
         const typed = asLegalEntityValue({ founders: [legalFounder("ann", "Ann Lee", { householdIncome: "900", householdCosts: "2100" })] }).founders[0];
         expect([typed.householdIncome, typed.householdCosts]).toEqual(["900", "2100"]);
     });
-
-    it("is asked only of a founder the business pays no salary", () => {
-        const capability = { ...asBusinessCapabilityValue(undefined), founders: [{ id: "ann", name: "Ann Lee", salary: "1800", period: "" }, { id: "bo", name: "Bo Park", salary: "", period: "" }] };
-        expect(salariedFounderIds(capability)).toEqual(["ann"]);
-        expect(salariedFounderIds(undefined)).toEqual([]);
-    });
 });
 
 describe("the owner's minimum pay in Costs", () => {
@@ -55,5 +48,13 @@ describe("the owner's minimum pay in Costs", () => {
         expect(linesFor("1800", { householdCosts: "2100" }).some(entry => entry.id === "owner-pay-ann")).toBe(false);
         expect(linesFor("", { householdIncome: "3000", householdCosts: "2100" }).some(entry => entry.id === "owner-pay-ann")).toBe(false);
         expect(linesFor("", {}).some(entry => entry.id.startsWith("owner-pay-"))).toBe(false);
+    });
+
+    it("reads the owner's Survival Budget tile where there is one (Questions 20 s18): its Minimum Pay, before the founder's card", () => {
+        const survival = { ann: { lives: "alone", rent: "800", incomeOn: true, income: [{ id: "i", type: "earnings", amount: "500" }] } };
+        const line = linesFor("", { householdCosts: "2100" }, { survival }).find(entry => entry.id === "owner-pay-ann");
+        // (Rent £800 and the living expenses at least £424.90, less £500 of income.)
+        expect(line?.amount).toBe(724.9);
+        expect(linesFor("1800", {}, { survival }).some(entry => entry.id === "owner-pay-ann")).toBe(false);
     });
 });
