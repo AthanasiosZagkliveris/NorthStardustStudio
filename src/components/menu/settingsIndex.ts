@@ -11,7 +11,7 @@ interface SettingEntry {
     anchor: string;
 }
 
-/** The anchor of one Settings row, by its label (a unit or a currency in brackets left out: "Insurance per employee (£)"). */
+/** The anchor of one Settings row, by its label (a unit or a currency in brackets left out: "Tax rate (%)"). */
 export function settingAnchor(label: string): string {
     return "setting-" + railId(label.replace(/\s*\([^)]*\)$/, ""));
 }
@@ -24,7 +24,7 @@ export const SETTINGS_INDEX: readonly SettingEntry[] = [
     ...whole("Business stages", ["Business stages", "Planning", "Launching", "Managing", "Growing"]),
     ...whole("Channel Fee Table", ["Channel Fee Table"]),
     ...rows("Royalties & commissions", ["Royalty on sales", "Affiliate network or influencer commission", "Sales agent or B2B broker commission"]),
-    ...rows("Pay & tax", ["Employer on-cost coefficient", "Insurance per employee"]),
+    ...rows("Pay & tax", ["Employer on-cost coefficient"]),
     ...whole("Assets", ["Capitalisation limit", "Useful life", "Intangible assets"]),
     ...rows("Reserve", ["Startup Contingency Fund", "Operational Contingency Fund", "Target operating reserve"])
 ];

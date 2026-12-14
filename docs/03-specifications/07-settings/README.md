@@ -35,7 +35,7 @@ The rates and limits the calculated lines read, held in one place (the cost mode
 | Business stages | The Opening Date (entered on the Organisation tile), the four stages' durations, today's stage | Questions 2, 8.2a |
 | Financial plan | The Financial Foundation's own settings (its answer, edited here) | [Section 5](../03-business-system/06-costs-funding-and-position.md) |
 | Assets | The capitalisation limit, the useful life of each asset group, each asset's own years, the intangible assets' amortisation | [Section 5, 30.6](../03-business-system/06-costs-funding-and-position.md#306-dates-rates-and-floors) |
-| Rates | The employer on-cost coefficient, the royalty, affiliate and sales-agent rates | the cost model, section 6 |
+| Rates | The employer on-cost coefficient, the royalty, affiliate and sales-agent rates (no insurance per employee: the key-person or health card's own price is the one figure, owner 2026-12-14) | the cost model, section 6 |
 | Reserve | The Startup and Operational Contingency Funds, the target operating reserve | [Section 5, 30.3](../03-business-system/06-costs-funding-and-position.md#303-funds-rules-f1-to-f6) |
 | **Channel Fee Table** | What each channel takes of its sales | below |
 

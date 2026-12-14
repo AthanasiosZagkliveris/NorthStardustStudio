@@ -235,13 +235,18 @@ exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY 
 [fields] "
 `;
 
+exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile financial-survival 1`] = `
+"Personal Budget1.Jordan EllisLivesiSelectSelectAloneWith a partnerWith parents or familyIn a shared homeDependantsiIncomeiLiving CostsiA Month ($)Rent or mortgageLiving expensesTotal a month$0DebtsiNotesMinimum PayiMinimum pay a month$0Recorded 10/11/2026 12:00
+[fields] "
+`;
+
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
 "Revenue StreamsRevenue StreamsiBack1. AI Workflow Audit$2,500 / ProjectPer project2. Automation Build$7,500 / ProjectPer project3. Automation Care Retainer$1,200 / ClientMonthlyBack‹›
 [fields] "
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY 1`] = `
-"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Pages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $0 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
@@ -255,13 +260,18 @@ exports[`Quillfield Automation > Business System › 5. Costs, Funding & Positio
 [fields] "
 `;
 
+exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile financial-survival 1`] = `
+"Personal Budget1.Jordan EllisLivesiSelectSelectAloneWith a partnerWith parents or familyIn a shared homeDependantsiIncomeiLiving CostsiA Month ($)Rent or mortgageLiving expensesTotal a month$0DebtsiNotesMinimum PayiMinimum pay a month$0Recorded 10/11/2026 12:00
+[fields] "
+`;
+
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
 "Revenue StreamsRevenue StreamsiBack1. AI Workflow Audit$2,500 / ProjectPer project2. Automation Build$7,500 / ProjectPer project3. Automation Care Retainer$1,200 / ClientMonthlyBack‹›
 [fields] "
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY 1`] = `
-"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Pages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $0 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 

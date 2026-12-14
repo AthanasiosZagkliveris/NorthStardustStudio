@@ -109,6 +109,13 @@ interface InfoNoteProps {
      */
     text?: string;
 
+    /**
+     * A WARNING instead of an explanation (owner, 2026-12-14: "let's create a new control/icon. a red exclamation mark, and by clicking the user could
+     * read the warning"): the same disc, press area and note, drawn as a red "!" (`info-note-warning`), read out as the field's warning. For a figure the law or
+     * the plan puts at risk, beside the cell it is about; never blocks the answer (Interface 11).
+     */
+    tone?: "warning";
+
 }
 
 /**
@@ -252,8 +259,12 @@ function WrittenText({ text }: { text: string }) {
 }
 
 export default function InfoNote({
-    label, points, fullList, asReference, lead = false, size = "standard", text
+    label, points, fullList, asReference, lead = false, size = "standard", text, tone
 }: InfoNoteProps) {
+
+    const buttonClass = "info-note-button" + (tone === "warning" ? " info-note-warning" : "");
+    const buttonName = label + (tone === "warning" ? ": warning" : ": what this means");
+    const glyph = tone === "warning" ? "!" : "i";
 
     const [open, setOpen] = useState(false);
 
@@ -294,9 +305,9 @@ export default function InfoNote({
                     <span
                         role="button"
                         tabIndex={0}
-                        className="info-note-button"
+                        className={buttonClass}
                         ref={buttonRef}
-                        aria-label={label + ": what this means"}
+                        aria-label={buttonName}
                         aria-expanded={open}
                         aria-haspopup="dialog"
                         onClick={() => setOpen(current => !current)}
@@ -307,20 +318,20 @@ export default function InfoNote({
                             }
                         }}
                     >
-                        i
+                        {glyph}
                     </span>
                 )
                 : (
                     <button
                         type="button"
-                        className="info-note-button"
+                        className={buttonClass}
                         ref={element => { buttonRef.current = element; }}
-                        aria-label={label + ": what this means"}
+                        aria-label={buttonName}
                         aria-expanded={open}
                         aria-haspopup="dialog"
                         onClick={() => setOpen(current => !current)}
                     >
-                        i
+                        {glyph}
                     </button>
                 )}
 
