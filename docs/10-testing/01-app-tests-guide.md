@@ -1839,7 +1839,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (7 files, 25 tests)
+### src/components/shell/ (8 files, 27 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1860,6 +1860,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the focus, keeps Tab going round its buttons, and gives the focus back when it closes
   - keeps the button that asked for the focus first
   - leaves Tab alone while no confirmation is open
+
+#### iosFocusZoom.test.ts (2)
+
+- **no zoom when a cell is tapped on iOS** (2)
+  - knows an iPhone, and an iPad that says it is a Mac, from a Mac and an Android phone
+  - adds maximum-scale=1 on iOS only, once, and leaves Android's pinch alone
 
 #### SaveStatus.test.tsx (3)
 

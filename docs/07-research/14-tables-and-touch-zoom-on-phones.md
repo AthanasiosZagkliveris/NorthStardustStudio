@@ -10,7 +10,8 @@ Related: Design 2, section 4, "A phone's cards and dialogs after the desktop (ro
 2. [Which kind fits which table in Tiles](#2-which-kind-fits-which-table-in-tiles)
 3. [Zooming a timeline with the fingers](#3-zooming-a-timeline-with-the-fingers)
 4. [What was built](#4-what-was-built)
-5. [Sources](#5-sources)
+5. [A tapped cell on an iPhone](#5-a-tapped-cell-on-an-iphone)
+6. [Sources](#6-sources)
 
 ## 1. Tables on a phone: the kinds
 
@@ -54,7 +55,15 @@ The Roadmap already has two levels, quarters and months, stepped by the mouse wh
 - Settings' Business Stages and Assets on a phone: stacked records on the page's control column (global-settings.css, GlobalSettings.tsx `data-label`, `data-unit`).
 - The Roadmap's pinch: `StrategicRoadmapEditor` (touch handlers beside the wheel's), checked with two simulated fingers at 915 x 412: apart, months; together, quarters.
 
-## 5. Sources
+## 5. A tapped cell on an iPhone
+
+Found in the December 13 phone round (Library reports/2026-12-13-sizes-by-device.md) and left as it was; built 2026-12-14 (owner: tasks of that round left undone).
+
+- **What happens.** Safari on iOS zooms the page into a text box whose letters are under 16px [16][17]. A phone's cells are 14px, the type table's body step (Design 2 s4), so every tap on a cell zoomed the page in and left it zoomed.
+- **The two fixes the sources give.** Cell text of 16px or more [16][17], which would leave the approved type table; or, on iOS only, `maximum-scale=1` in the viewport: Safari then keeps the page still on a tap, and the reader can still pinch to zoom, because iOS (since iOS 10) lets the reader zoom whatever a page says [16]. On Android the same words would stop the pinch [16], against WCAG 1.4.4, and Chrome there does not zoom on a tap.
+- **What was built.** The second: the type table is untouched, and on an iPhone or iPad (an iPad also when it says it is a Mac) the app adds `maximum-scale=1` to its viewport once, as it starts (`src/components/shell/iosFocusZoom.ts`, `installNoFocusZoom`, called by `main.tsx`; test `iosFocusZoom.test.ts`). Every other device keeps its viewport as `index.html` sets it.
+
+## 6. Sources
 
 1. Chrome for Developers, "Responsive tables", developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/responsive-table, read 2026-11-29.
 2. Ramotion, "Mobile tables design", ramotion.com/blog/mobile-tables-design, read 2026-11-29.
@@ -71,3 +80,6 @@ The Roadmap already has two levels, quarters and months, stepped by the mouse wh
 13. DHTMLX forum, "Gantt resizer does not work on touch device", read 2026-11-29.
 14. SAP Fiori Design, "Gestures", sap.com/design-system/fiori-design-web, read 2026-11-29.
 15. M. Schwab et al., "Evaluating pan and zoom timelines and sliders", CHI 2019, read 2026-11-29.
+16. R. Strahl, "Preventing iOS textbox auto zooming and viewport sizing", West Wind weblog, 2023, weblog.west-wind.com, read 2026-12-14.
+17. CSS-Tricks, "16px or larger text prevents iOS form zoom", css-tricks.com, read 2026-12-14.
+
