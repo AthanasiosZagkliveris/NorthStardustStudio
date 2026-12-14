@@ -101,6 +101,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
     // (The answers as the card shows them, its starts included -- How they pay from where they shop, B4 --, settled.)
     const settled = segmentSettle(segmentPositioningShown(segment.questions, identity, context, segment.competitors), context);
     const pay = settled.pay ?? [];
+    const marketplaces = (settled.setting ?? []).includes("marketplace") ? settled.marketplaces ?? [] : [];
     // (O4 and O8 in the order the Profiles weigh their values (B1) and worries (E3), each tick by its rating, 1 unrated: 2.11, the second batch of the review.)
     const weights = (id: "b1" | "e3") => {
         const out: Record<string, number> = {};
@@ -113,7 +114,7 @@ export const offeringContextOf = sameTask(function offeringContextOf(offering: B
         }
         return out;
     };
-    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, worries, country: identity?.country, activityCode: identity?.activityCode, frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
+    return { reach: settled.reach ?? [], area: settled.area?.[0] ?? "", workenv: settled.workenv?.[0] ?? "", workincome: settled.workincome?.[0] ?? "", valueWeights: weights("b1"), worryWeights: weights("e3"), type: offering.category, stage: identity?.stage, differentiation, outcome: identity?.outcome ?? [], pay, ...(marketplaces.length > 0 ? { marketplaces } : {}), worries, country: identity?.country, activityCode: identity?.activityCode, frame: context.frame, ...(context.endsUser ? { endsUser: true } : {}), ...(context.dual ? { dual: true } : {}) };
 });
 
 /** An Offering's answers as its card shows them: its own, with each start for a question it never answered. */

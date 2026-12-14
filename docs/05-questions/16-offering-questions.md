@@ -206,6 +206,18 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **Starts (built (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review)):** a physical item or a digital file (O1), One purchase; an app, A subscription; beside the starts of 2026-11-09 (online access, project work, an ongoing service, a session).
 - **Ordered by how customers are paid** (built; owner, 2026-11-18 00:46, the review's second batch, 1.13): a fixed salary (Box 1, 7) puts the Ongoing group first; hourly or variable pay puts Per session first in One purchase.
 - **O3b's starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.13): Per session and A licence, Before they get it; Commission on each sale, When it is done / delivered; beside the starts of 2026-11-09.
+- **On a marketplace, what it offers** (2026-12-14, the conflicts found after the payment services question went; `MARKETPLACE_TERMS`): where the Segment shops on a marketplace, O3, O3b and O21 offer only what the marketplaces ticked offer (Research 1, PAY-16 to PAY-21). Every marketplace takes the money at checkout, so none offers a deposit or invoice terms. Other, or a marketplace written in, offers every option. A start that is not offered is not given.
+
+  | Marketplace | O3 terms | O3b when they pay | Hands over the files (O21 not asked) |
+  |---|---|---|---|
+  | Etsy | One purchase | Before they get it | Yes |
+  | Amazon | One purchase; A subscription / membership (Subscribe & Save) | Before they get it; In instalments / monthly | No |
+  | eBay, Not On The High Street, Folksy | One purchase | Before they get it | No |
+  | Gumroad | One purchase; A subscription / membership; A licence; Free to them | Before they get it; In instalments / monthly | Yes |
+  | Fiverr | One purchase; A project or contract; Per session / per hour; A subscription / membership | Before they get it; When it is done / delivered; In instalments / monthly | Yes |
+  | Upwork | One purchase; A project or contract; Per session / per hour | Before they get it; When it is done / delivered; In instalments / monthly | Yes |
+
+- **On invoice terms only where they take invoices** (2026-12-14): O3b offers "On invoice terms" only where the Segment's "How do you take payments?" has Invoice or purchase order (Questions 12, Box 4, 8).
 
 ### O15. How long until they have it?
 
@@ -253,7 +265,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 
 ### O21. How do you send the files?
 
-- **Control:** as O20. **Asked when:** O6 has Sent automatically online or Sent by you online.
+- **Control:** as O20. **Asked when:** O6 has Sent automatically online or Sent by you online. Not asked where every marketplace the Segment shops on hands over the files itself (Etsy, Gumroad, Fiverr, Upwork; O3's marketplace table, 2026-12-14).
 - **Options:** Email attachment · WeTransfer · Google Drive · Dropbox · OneDrive · Client portal · Other (owner, 2026-11-16 16:31: each service by name; a saved "A download link" shows until it is unticked and suggests File Delivery until a service is ticked).
 - **The "i" says:** The way they receive the files: each becomes a delivery channel on Customer Engagement. · Tick Other to write another.
 - **Connections:** *Read by (built):* File Delivery › Email Attachment, WeTransfer, Google Drive, Dropbox, OneDrive or Client Portal (Questions 17).
