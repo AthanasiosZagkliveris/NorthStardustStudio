@@ -4,7 +4,7 @@ import { parseAmount } from "./Amounts.ts";
 import { type LegalEntityValue, type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { COST_FREQUENCIES, FUNDING_NEED_CATEGORIES, FUNDING_STATUSES, PERIOD_FREQUENCIES, fundingType, statusStanding, type CostGroup, type FundingNature, type FundingNeedCategory, type PeriodFrequency } from "./lists.ts";
 import { asFinancialFoundationValue, incomeTaxMissing, type FinancialFoundationValue, type FundingSourceValue, type VatBasis } from "./stored.ts";
-import { founderCapitalSources, fundingStanding, loanSchedule, type LoanSchedule } from "./funding.ts";
+import { founderCapitalSources, fundingFee, fundingStanding, loanSchedule, type LoanSchedule } from "./funding.ts";
 import { costSchedule, isScheduled, spentBeforePlan, type CostLine } from "./costs.ts";
 import { MODEL_MONTHS, monthOrdinal, planLength, planMonthLabel } from "./period.ts";
 import { type FinancialSustainabilityValue } from "./revenueStored.ts";
@@ -230,6 +230,14 @@ export function cashTimeline(
                     inflow[arrival.month - 1] += arrival.amount;
                 }
             });
+        }
+
+        // What raising it cost, paid when the money arrives (fundingFee; Questions 20 s22).
+        const fee = fundingFee(source, start);
+        if (fee && fee.month === 0) {
+            opening -= fee.amount;
+        } else if (fee && fee.month <= MODEL_MONTHS) {
+            outflow[fee.month - 1] += fee.amount;
         }
 
         // A loan's repayments are owed once it is confirmed.

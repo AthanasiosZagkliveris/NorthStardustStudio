@@ -6856,7 +6856,7 @@
                   "instalments": [],
                   "milestones": []
                 },
-                "purpose": "Pre-sell the Heritage Throw limited edition in the spring; Kickstarter keeps 5% and card processing about 3–5%.",
+                "purpose": "Pre-sell the Heritage Throw limited edition in the spring: about 60 backers. Kickstarter keeps 5% (£300) and card processing 3% and 20p a pledge (£192).",
                 "needIds": [],
                 "conditions": "",
                 "equity": "",
@@ -6874,7 +6874,8 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "492"
               },
               {
                 "id": "funding-d06skip4",

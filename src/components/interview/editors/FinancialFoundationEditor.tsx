@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp, loanCover, matchFunding, allFunding } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -45,6 +45,7 @@ import { figureNote, legalFigure, minimumWageRange } from "../../../framework/en
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
+import { SOURCES } from "../../../framework/engine/Sources.ts";
 
 /** A funding source card's side labels, each with its "i" (OneLabelColumn): the card's label column is the widest of them. */
 const FUNDING_LABELS = ".business-foundation-field:not(:has(textarea, > .tick-field), .financial-funding-wide, .financial-funding-wide *) > :first-child";
@@ -1184,6 +1185,31 @@ export default function FinancialFoundationEditor({
                                                 ["How much has actually arrived. The rest counts as confirmed future money."],
                                                 NUMBER_LIMITS.cardMoney
                                             )}
+                                            {/* (FEES (Questions 20 s22): what raising it costs, paid when its money arrives -- asked of a loan and of crowdfunding only, where a fee
+                                                is charged; empty is none.) */}
+                                            {(nature === "debt" || source.type === "reward-crowdfunding" || source.type === "equity-crowdfunding") && textInput(
+                                                labelWithCurrency("Fees", currency), what + " fees", source.fees,
+                                                (next) => changeSource(source.id, { fees: next }), "None",
+                                                [nature === "debt"
+                                                    ? "What the lender charges to set up the loan, paid when the money arrives. It is a finance cost in the profit and loss."
+                                                    : "What the platform keeps and the card payments cost, paid when the money arrives. It is a finance cost in the profit and loss.",
+                                                    // (REWARD CROWDFUNDING IS PRE-SALES (Questions 20 s24): the backers buy a reward.)
+                                                    ...(source.type === "reward-crowdfunding" ? [
+                                                        "Backers pay for a reward, so the money is pre-sales: income in the profit and loss, not the owners' capital. Making and sending the rewards is a cost to record with the others.",
+                                                        "Where the business is VAT registered, a reward is a sale for VAT: type the amount before VAT.",
+                                                        { title: "Source", source: SOURCES.hmrcCrowdfunding }
+                                                    ] : [])] as InfoPoint[],
+                                                NUMBER_LIMITS.cardMoney
+                                            )}
+                                            {/* (A GRANT'S SHARE OF THE COSTS (Questions 20 s23): its intervention rate; empty is all of them.) */}
+                                            {nature === "non-repayable" && textInput(
+                                                "Share of the Costs (%)", what + " share of the costs", source.share,
+                                                (next) => changeSource(source.id, { share: next }), "100",
+                                                ["The share of the costs it pays. The rest is the business's own, its match funding: a grant paying 70% of £10,000 leaves £3,000 to find.",
+                                                    "Empty: it pays all of them.",
+                                                    { title: "Source", source: SOURCES.grantsGlossary }] as InfoPoint[],
+                                                NUMBER_LIMITS.percent
+                                            )}
                                             {/* (THE LABELS ON ONE ROW (owner, 2026-12-10: "on funding cards I want all the labels to fit in a single row"): the card's label
                                                 column is its widest label and "i".) */}
                                             <OneLabelColumn labels={FUNDING_LABELS} />
@@ -1334,9 +1360,57 @@ export default function FinancialFoundationEditor({
                     );
 
                 })}
+                {funderChecks()}
             </div>
         );
 
+    }
+
+    /**
+     * WHAT FUNDERS CHECK (owner, 2026-12-14 21:58 UTC+2, "focus on completing the costs and funding"; the funding doc, section 5; Questions 20 s21): a titled section
+     * after the sources, a figure tile for each check that a recorded source asks, its source in its "i". Nothing shows without such a source. A loan: a year at a time
+     * from the break even month, the business's own cash covers the repayments (loanCover).
+     */
+    function funderChecks() {
+        const planned = sustainability(revenuePage, page, lines, legalEntity, format, calculated);
+        const cover = loanCover(page, planned.months, planned.breakEvenMonth);
+        const match = matchFunding(allFunding(page, legalEntity), start);
+        if (!cover && !match) {
+            return null;
+        }
+        const value = !cover ? "" : cover.noBreakEven ? "Not covered" : cover.year === null ? "Covered" : format(cover.short) + " short";
+        const matchShort = match ? match.needed - match.found : 0;
+        return (
+            <div data-anchor="financial-funder-checks">
+                <DialogSectionBand title="What Funders Check" tiles>
+                    <FigureTiles tiles={[...(match ? [{
+                        label: "Match funding",
+                        value: matchShort > 0.5 ? format(matchShort) + " short" : "Covered",
+                        ...(matchShort > 0.5 ? { tone: "risk" as const } : {}),
+                        detail: ["The business's share " + format(match.needed)],
+                        info: [
+                            "A grant that pays a share of the costs leaves the rest to the business: its match funding. This adds each grant's own share and sets it against the other money recorded, the founders' capital among it.",
+                            "To cover it: more of the founders' own money, a loan or an investor for the rest, or a grant that pays a larger share.",
+                            { title: "Source", source: SOURCES.grantsGlossary }
+                        ] as InfoPoint[]
+                    }] : []), ...(cover ? [{
+                        label: "Loan repayments",
+                        value,
+                        ...(cover.noBreakEven || cover.year !== null ? {
+                            tone: "risk" as const,
+                            detail: [cover.noBreakEven ? "No break even in the plan" : "In " + cover.span]
+                        } : {}),
+                        info: [
+                            "A lender checks that the business's own cash can repay the loan. This counts a year at a time from the break even month: the year's revenue, less its costs, against the repayments that year, every loan counted.",
+                            "The repayments before break even come from the money raised, which Cash to break even counts.",
+                            "To cover them: more sales or a higher price, lower running costs, or a smaller loan over more years.",
+                            { title: "Source", source: SOURCES.sbaLendingCriteria },
+                            { title: "Source", source: SOURCES.startUpLoansApplication }
+                        ] as InfoPoint[]
+                    }] : [])]} />
+                </DialogSectionBand>
+            </div>
+        );
     }
 
     /* ---------- 4. Financial Position ---------- */

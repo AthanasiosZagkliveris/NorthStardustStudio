@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,551 tests in 246 files.**
+**2,563 tests in 248 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,076 | 110 |
-| [Business rules](#business-rules-every-test) | 992 | 80 |
+| [Business rules](#business-rules-every-test) | 1,004 | 82 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1932,9 +1932,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-80 files, 992 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+82 files, 1,004 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 468 tests)
+### src/framework/engine/ (42 files, 469 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2029,10 +2029,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (52)
+#### BusinessForecast.test.ts (53)
 
-- **the forecast's accounting conventions** (2)
+- **the forecast's accounting conventions** (3)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
+  - reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)
   - a company's founders are paid a salary; a grant is never capital
 - **Quillfield: an unresolved funding gap** (11)
   - the Current Situation is drafted from the Business System
@@ -2716,9 +2717,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **sameTask: one answer per draw** (1)
   - answers the same objects with the first result until the work in hand ends, then works it out anew
 
-### src/framework/engine/businessDocuments/ (1 file, 17 tests)
+### src/framework/engine/businessDocuments/ (1 file, 18 tests)
 
-#### documentsAsTyped.test.ts (17)
+#### documentsAsTyped.test.ts (18)
 
 - **the documents print what the app holds** (5)
   - Lumen & Loom Studio: typed names keep their capitals
@@ -2726,7 +2727,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Lumen & Loom Studio: each Offering's price as typed is in every row that prices it
   - Quillfield Automation: each Offering's price as typed is in every row that prices it
   - the check finds a changed name and a hidden price (it is not run on nothing)
-- **each figure says what it counts** (12)
+- **each figure says what it counts** (13)
   - the contingency fund's months to its target: a number within the plan, what it holds by the plan's end past it (never "75 months" in a 36-month plan)
   - Lumen & Loom Studio: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
   - Quillfield Automation: the runs-out line and the Stress Test each say which funding they count, and no heading is numbered twice
@@ -2739,6 +2740,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Marketing and Sales names the channels by kind; each channel in full is in the Appendix (Lumen)
   - the Canvas keeps a few short items a block: channels and partners by kind, the founders' pay as one cost (Lumen)
   - the Business Plan's Financial Documents part opens with the key figures, the same as the Funding Request's (Lumen)
+  - the Funding Request says what funders check, and the documents a lender also asks for (Questions 20 s21, the funding doc s9)
 
 ### src/framework/engine/capability/ (1 file, 6 tests)
 
@@ -3137,7 +3139,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (10 files, 164 tests)
+### src/framework/engine/financial/ (12 files, 174 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3300,6 +3302,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - run from the Plan Start for the Plan Length
   - say nothing until a Plan Start is chosen
 
+#### funderChecks.test.ts (7)
+
+- **the loan's repayments, from the business's own cash** (5)
+  - covered: a year at a time from break even, each year's own cash pays its repayments
+  - short: the year names its months and how much it falls short
+  - the months before break even are not asked: the money raised repays them
+  - no break even in the plan: not covered
+  - a loan still asked for counts too; no loan, no check
+- **match funding: a grant's share of the costs leaves the rest to the business** (2)
+  - a grant paying 70% of the costs: the other 30% against the other money
+  - in kind is not money; a grant paying all of them asks nothing
+
 #### fundingAndPosition.test.ts (43)
 
 - **funding** (4)
@@ -3354,6 +3368,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - every type of a category that groups its types has a heading
 - **a funding source's name is who funds it** (1)
   - a saved provider becomes the name; a founder's capital keeps its founder
+
+#### fundingFees.test.ts (3)
+
+- **a source's fees** (3)
+  - money in hand when the plan starts: the fee comes out of the opening money
+  - money still to come: the fee is paid in the month it arrives
+  - planned money has no fee yet; an empty cell is none
 
 #### oneSaleUses.test.ts (2)
 
