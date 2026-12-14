@@ -157,6 +157,28 @@ export default function AppFooter({
         }
         fitBackWord(back, "page-top-back-short", 12);
     });
+    // (And again as the page's card settles: a part of the page drawn later -- the Business System's editors load when first needed -- changes the card's
+    // size and the room beside it, with nothing else drawn afresh here; the footer's Back is measured on the same moments.)
+    useLayoutEffect(() => {
+        if (!pageTop) {
+            return;
+        }
+        const fit = () => {
+            const back = pageTop.querySelector<HTMLElement>(":scope > .page-top-back");
+            if (back) {
+                fitBackWord(back, "page-top-back-short", 12);
+            }
+        };
+        window.addEventListener("resize", fit);
+        window.addEventListener("tiles-fit", fit);
+        const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
+        observer?.observe(pageTop);
+        return () => {
+            window.removeEventListener("resize", fit);
+            window.removeEventListener("tiles-fit", fit);
+            observer?.disconnect();
+        };
+    }, [pageTop]);
 
     // (Its word where the room left of the page holds it, else its arrow alone, its name in the tooltip.)
     useLayoutEffect(() => {
