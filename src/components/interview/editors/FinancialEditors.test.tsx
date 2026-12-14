@@ -122,6 +122,9 @@ describe("FinancialSustainabilityEditor folding", () => {
         expect(lines[0]).toMatch(/full cost/i);
         expect(lines[1]).toMatch(/^Market/);
         expect(lines[2]).toMatch(/hour/);
+        // (The suggested price beside it, never under the full cost (Questions 20 s12).)
+        const suggested = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(tile => tile.querySelector(".financial-tile-label")?.textContent?.startsWith("Suggested price"));
+        expect(suggested?.querySelector(".financial-tile-value")?.textContent).toMatch(/£/);
     });
 
     it("formats a stream tile's price as money and drops an empty unit", () => {

@@ -859,7 +859,7 @@ export function competitorTable(
 }
 
 /** A value of L1 inside a sentence ("quality and results"). */
-const valueNoun = (value: string) => VALUE_OPENINGS[value]?.noun ?? inSentence(labelOf(COMPETITOR_VALUES, value));
+export const valueNoun = (value: string): string => VALUE_OPENINGS[value]?.noun ?? inSentence(labelOf(COMPETITOR_VALUES, value));
 
 /** K10's "i" line for each value rated 5: "[name] is hard to beat on [value], so compete elsewhere." */
 export function hardToBeat(name: string, answers: CompetitorAnswers, context?: Pick<OpeningContext, "profiles">): string[] {
@@ -948,3 +948,69 @@ export function namesInSentence(names: readonly string[]): string {
 export function shownOpenings(openings: readonly Opening[], ticked: readonly string[], most = 6): Opening[] {
     return openings.filter((opening, at) => at < most || ticked.includes(opening.id));
 }
+
+/** The competitor fields an Offering's matching reads: its kind (K1), the needs it meets (K16), its ratings on what matters most (K8) and its price (K15). */
+type MatchedCompetitor = { id?: string; type: string; name?: string; questions?: CompetitorAnswers };
+/** The Offering fields the matching reads: its kind (Product, Service, Hybrid), the needs it meets and what it does well (O4). */
+type MatchedOffering = { id: string; category?: string; needsAddressed?: readonly string[]; questions?: Record<string, readonly string[] | undefined> };
+
+/**
+ * AN OFFERING'S OWN COMPETITORS, FROM WHAT IS ALREADY ANSWERED (owner, 2026-12-14 07:28 UTC+2: "is it possible to define it automatically, by filtering existed
+ * information? ... Without adding any extra question"; Questions 20 s12): of its Segment's competitors that ask K15, those of the same kind (K1 against the
+ * Offering's category; a Hybrid on either side matches both; no K1, kept) that meet at least one of its needs (K16; while none of the Segment ticks K16, every
+ * one). Where the Segment has other Offerings of the same kind, each competitor goes to the Offering it is closest to: the most needs shared, then the most of
+ * the Offering's strengths (O4) the competitor is rated on (K8); a tie keeps it with each of them.
+ */
+export function offeringCompetitors<C extends MatchedCompetitor>(competitors: readonly C[], offerings: readonly MatchedOffering[], offeringId: string): { competitors: C[]; byNeeds: boolean } {
+    const offering = offerings.find(entry => entry.id === offeringId);
+    if (!offering) {
+        return { competitors: [], byNeeds: false };
+    }
+    const kindFits = (competitor: C, of: MatchedOffering) => {
+        const kinds = competitor.questions?.k1 ?? [];
+        const own = of.category ?? "";
+        return kinds.length === 0 || own === "" || own === "Hybrid" || kinds.includes("Hybrid") || kinds.includes(own);
+    };
+    const priced = competitors.filter(competitor => competitorAsks(competitor.type, "k15"));
+    const ticking = priced.some(competitor => (competitor.questions?.k16 ?? []).length > 0);
+    const shared = (competitor: C, of: MatchedOffering) => (competitor.questions?.k16 ?? []).filter(id => (of.needsAddressed ?? []).includes(id)).length;
+    const rated = (competitor: C, of: MatchedOffering) => {
+        const criteria = new Set((competitor.questions?.["k8-rating"] ?? []).map(entry => entry.split(":")[0]));
+        return (of.questions?.o4 ?? []).filter(id => criteria.has(id)).length;
+    };
+    const byNeeds = ticking && (offering.needsAddressed ?? []).length > 0;
+    const fits = (competitor: C, of: MatchedOffering) => kindFits(competitor, of) && (!byNeeds || shared(competitor, of) > 0);
+    const closeness = (competitor: C, of: MatchedOffering) => [byNeeds ? shared(competitor, of) : 0, rated(competitor, of)];
+    const kept = priced.filter(competitor => {
+        if (!fits(competitor, offering)) {
+            return false;
+        }
+        const mine = closeness(competitor, offering);
+        // (Kept unless another Offering of the Segment is closer to it.)
+        return !offerings.some(other => other.id !== offering.id && fits(competitor, other) && (() => {
+            const theirs = closeness(competitor, other);
+            return theirs[0] > mine[0] || (theirs[0] === mine[0] && theirs[1] > mine[1]);
+        })());
+    });
+    return { competitors: kept, byNeeds };
+}
+
+/**
+ * WHERE AN OFFERING'S PRICE STANDS IN ITS MARKET, from its strengths (O4) against how its competitors are rated on them (K8, 1 Weak to 5 Strong), as the customer
+ * value map reads it ("you get what you pay for": McKinsey, Setting value, not price): an Offering that sets itself apart on a lower price stands in the lower
+ * part; one strong where its competitors rate under the scale's middle (3) stands in the upper part, the criteria named; else the middle.
+ */
+export function marketPosition(competitors: readonly MatchedCompetitor[], strengths: readonly string[]): { position: "lower" | "middle" | "upper"; criteria: string[] } {
+    if (strengths.includes("lower-price")) {
+        return { position: "lower", criteria: ["lower-price"] };
+    }
+    const ahead = strengths.filter(id => {
+        const ratings = competitors.flatMap(competitor => (competitor.questions?.["k8-rating"] ?? [])
+            .filter(entry => entry.split(":")[0] === id)
+            .map(entry => Number.parseFloat(entry.split(":")[1] ?? ""))
+            .filter(value => Number.isFinite(value)));
+        return ratings.length > 0 && ratings.reduce((sum, value) => sum + value, 0) / ratings.length < 3;
+    });
+    return ahead.length > 0 ? { position: "upper", criteria: ahead } : { position: "middle", criteria: [] };
+}
+
