@@ -255,7 +255,7 @@ export function sustainability(
     const base = breakEvenInputs(foundation, lines, funding, !!calculated);
 
     /* THE SAME COSTS AS PAGE 4 AND THE FORECAST (owner, 2026-11-16): with the calculated lines, the channel fees, royalties and commissions (a share of the revenue),
-       the employer on-costs and the insurance per employee (a month's fixed cost, as each month has it), and the income tax on a month's profit. */
+       the employer on-costs and the key-person and health cover (a month's fixed cost, as each month has it), and the income tax on a month's profit. */
     const planMonths = planLength(foundation);
     const extraFixed = new Array<number>(MODEL_MONTHS).fill(0);
     const fees = new Array<number>(MODEL_MONTHS).fill(0);

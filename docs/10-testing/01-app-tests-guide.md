@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,522 tests in 240 files.**
+**2,533 tests in 242 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,066 | 107 |
-| [Business rules](#business-rules-every-test) | 973 | 77 |
+| [Screens](#screens-every-test) | 1,070 | 108 |
+| [Business rules](#business-rules-every-test) | 980 | 78 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-107 files, 1,066 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+108 files, 1,070 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -273,7 +273,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 246 tests)
+### src/components/interview/editors/ (19 files, 250 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -469,6 +469,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
   - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
 
+#### FinancialChart.test.ts (5)
+
+- **the one chart part (Design 2 s14, One chart part for every money chart)** (5)
+  - puts gridlines at round amounts inside the range, zero among them
+  - labels a month each quarter, each half year past 36 months, and always the last
+  - says where cash is lowest and the months it marks, in order
+  - takes the break-even from the Profit & Loss: revenue against the costs, the first month revenue covers them
+  - says the deepest loss and the month the profit holds from
+
 #### FinancialEditors.test.tsx (18)
 
 - **FinancialFoundationEditor folding** (1)
@@ -499,9 +508,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - folds Volume from Each Month, open while it holds no month, with its count
   - charges a stream as its customers buy, in one click
 
-#### FoundersProfileEditor.test.tsx (10)
+#### FoundersProfileEditor.test.tsx (9)
 
-- **FoundersProfileEditor founders** (10)
+- **FoundersProfileEditor founders** (9)
   - draws one card per named Legal Entity founder, named and numbered as there
   - points to the Legal Entity while it names nobody
   - starts the cards folded, with the roles under the name, and folds them all at once
@@ -511,7 +520,6 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - moves a line's type with it when the line is dragged
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
-  - asks the Personal Survival Budget of a founder with no salary, and says what the business must pay
 
 #### FundsBlock.test.tsx (14)
 
@@ -1904,13 +1912,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### FinancialDocuments.test.tsx (3)
 
 - **the Workbook's Financial Documents** (3)
-  - draw each document on its own tab: the Forecast with its two charts, the Funding Request, the Financial Plan with its Stress Test
+  - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
 ## Business rules: every test
 
-77 files, 973 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+78 files, 980 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -2430,13 +2438,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 #### OwnerMinimumPay.test.ts (5)
 
-- **the Personal Survival Budget** (3)
+- **the Personal Survival Budget** (2)
   - gives the household's costs less its income, never below nothing, and nothing with no costs typed
   - is kept on the Legal Entity's founder only once typed: a founder saved before stays as it was
-  - is asked only of a founder the business pays no salary
-- **the owner's minimum pay in Costs** (2)
+- **the owner's minimum pay in Costs** (3)
   - is a monthly line of its own, under Founders, read as founders' pay, where no salary is set
   - is not counted where the founder has a salary, nor where the household needs nothing from the business
+  - reads the owner's Survival Budget tile where there is one (Questions 20 s18): its Minimum Pay, before the founder's card
 
 #### Palette.test.ts (12)
 
@@ -3109,7 +3117,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (7 files, 151 tests)
+### src/framework/engine/financial/ (8 files, 158 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3130,11 +3138,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
-- **employer on-costs and insurance per employee (X3)** (4)
+- **employer on-costs and key-person or health cover (X3)** (4)
   - gross salaries x the coefficient: 6,000 at 25% is 1,500 a month
   - nothing while no coefficient is set, and it says so
   - no on-costs on owners' drawings
-  - insurance per employee: the headcount x the amount, when a key-person card exists
+  - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
   - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)
@@ -3325,6 +3333,17 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never suggests under the full cost, and counts the sustainable price at the expected sales
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
+
+#### survivalBudget.test.ts (7)
+
+- **the survival budget** (7)
+  - starts living expenses at the Universal Credit standard allowance, one person or a couple, none with family or in a shared home
+  - makes one row for each kind of dependant counted, at the government's amount for that many
+  - counts the owner's half with a partner, adds the debts, takes away the income, never below 0
+  - never counts a row below its least: a lower typed amount counts as the least
+  - starts living expenses at each country's own least, turned into a month, and none in Canada
+  - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
+  - reads a saved budget safely
 
 ### src/framework/engine/legal/ (6 files, 44 tests)
 
@@ -3798,7 +3817,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Operations System › 3. Operational Log
   - Operations System › 4. Roles & Responsibilities
 - **the Financials page** (1)
-  - draws one chapter of three Master Tiles that ask, each after what it reads (Questions 20, section 14: Cash Flow and Break-Even & Sustainability are records, in the Workbook)
+  - draws one chapter of Master Tiles that ask, each after what it reads, the Survival Budget last for a UK plan with a loan (Questions 20, sections 14 and 18)
 
 #### examplePages.quillfield.test.tsx (18)
 

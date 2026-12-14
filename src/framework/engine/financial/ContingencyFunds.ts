@@ -51,7 +51,7 @@ const round = (value: number) => Math.round(value * 100) / 100;
 
 /**
  * The OpEx of a month of operation: every recurring cost whose nature from the opening is OpEx, as a monthly equivalent, and the calculated OpEx lines
- * (employer on-costs, insurance per employee) of the first operating month. One-time OpEx is not a monthly cost.
+ * (employer on-costs, key-person and health cover) of the first operating month. One-time OpEx is not a monthly cost.
  */
 export function monthlyOpExOf(lines: readonly CostLine[], context: NatureContext, chosen: Readonly<Record<string, CostNature | undefined>> = {}, calculated?: CalculatedResult): number {
     const recurring = lines.reduce((sum, line) => {
