@@ -18,17 +18,18 @@ Each row is a figure or list the law or a standard sets. **Checked** is the date
 
 | # | Figure | Countries | Where it lives | Value held | Checked | Next known change |
 |---|---|---|---|---|---|---|
-| F1 | Consumption-tax registration threshold (VAT, GST, GST/HST) | GB, IE, CA, AU, NZ | `legal/LegalSuggestions.ts` `THRESHOLDS` | £90,000; €42,500 services / €85,000 goods; $30,000; $75,000; $60,000 | not recorded | none published |
-| F2 | Company formation and yearly filing fees (Companies House, Corporations Canada, ASIC, NZ Companies Office) | GB, CA, AU, NZ | `legal/LegalStarts.ts` (GB1, GB2, CA1, CA2, AU1, AU2, NZ1, NZ2) | e.g. GB £100 incorporation, £50 confirmation statement | 2026-11-19 (`LEGAL_FEES_CHECKED`) | AU fees index each 1 July |
+| F1 | Consumption-tax registration threshold (VAT, GST, GST/HST) | GB, IE, CA, AU, NZ | `legal/LegalFigures.ts` row `consumption-tax-threshold` since 2026-12-14 (was `LegalSuggestions.ts` `THRESHOLDS`) | £90,000; €42,500 services / €85,000 goods; $30,000; $75,000; $60,000 | 2026-12-14 | none published |
+| F2 | Company formation and yearly filing fees (Companies House, Corporations Canada, ASIC, NZ Companies Office) | GB, CA, AU, NZ | `legal/LegalFigures.ts` row `company-fees` since 2026-12-14 (read by `LegalStarts.ts`: GB1, GB2, CA1, CA2, AU1, AU2, NZ1, NZ2) | e.g. GB £100 incorporation, £50 confirmation statement | 2026-11-19 | AU fees index each 1 July |
 | F3 | US state filing fees, fixed yearly taxes, statewide sales tax | US (50 states + DC) | `legal/UsStates.ts` | per state | 2026-11-19 (`US_STATES_CHECKED`) | varies by state |
 | F4 | Data protection fee (ICO) | GB | `legal/LegalSuggestions.ts` (GB13), in the sentence | £52 smallest tier | not recorded | set by regulation |
 | F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | GB, IE | `legal/LegalStarts.ts`, in each `says` | as text | 2026-11-19 | none published |
 | F6 | Channel fees (commission, fixed fee, chargeback) of 93 payment providers and marketplaces | all six | `channels/ChannelFeeData.ts` | 60 rows checked, the rest not checked or not available | 2026-11-15 and 2026-11-17 (in each note) | providers change without notice |
 | F7 | **Minimum wage by age** | all six (US federal and by state; Canada federal and by province and territory) | `legal/LegalFigures.ts` (since 2026-12-14) | GB £12.71 / £10.85 / £8.00 / apprentice £8.00; IE €14.15 (19: 90%, 18: 80%, under 18: 70%); NZ $23.95, starting-out $19.16; AU $26.44 (from 1 July 2026); CA federal $18.15; US federal $7.25 and each state's | 2026-12-14 | GB £13.21 / £11.27 / £8.31 from 1 April 2027; IE €14.94 from 1 January 2027; Michigan $15.00 from 1 January 2027 |
+| F10 | Universal Credit standard allowance, a month (the floor of the Personal Survival Budget) | GB | `legal/LegalFigures.ts` row `uc-standard-allowance` (since 2026-12-14, for the Costs work's survival budget) | single under 25 £338.58, 25 and over £424.90; couple both under 25 £528.34, either 25 and over £666.97 | 2026-12-14 | each April |
 | F8 | Default useful lives of assets | (reference schedule) | `UsefulLifeReferences.ts` | Texas state asset schedule | 2026-10-10 | — |
 | F9 | Contingency fund ranges, demand benchmarks (conversion rates and the like) | all | `GlobalSettings.ts` comments, `DemandCapacity.ts` | e.g. 10 to 20%, 6.6% | in `Sources.ts` | statistics, not law |
 
-**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), employer on-costs (Global Settings, `onCostRate`), loan interest (Funding card), the Personal Survival Budget's amounts (Questions 20 s13). National Insurance bands, the personal allowance, SEIS/EIS limits, Universal Credit allowances and the Start Up Loans rate are **not in the app** today. They enter the register only when a card or check uses them (section 5.6).
+**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), employer on-costs (Global Settings, `onCostRate`), loan interest (Funding card), the Personal Survival Budget's amounts (Questions 20 s13). National Insurance bands, the personal allowance, SEIS/EIS limits and the Start Up Loans rate are **not in the app** today (the Universal Credit standard allowance joined the register as F10). They enter the register only when a card or check uses them (section 5.6).
 
 ### 2.2 Lists and editions
 
@@ -95,7 +96,7 @@ The existing constants become rows and their code reads the register: F1 (`THRES
 
 ### 5.3 The "i"
 
-Every card or check that uses a register figure shows, in its "i", three lines after the text: the value, "In force from 1 Apr 2026" (and "Changes to £13.21 on 1 Apr 2027" where a later value is known), "Checked 14 Dec 2026", and the Source link. One shared part (`FigureNote`) beside `SourceNote`, so every place shows it alike.
+Every card or check that uses a register figure shows, in its "i", three lines after the text: the value, "In force from 1 Apr 2026" (and "Changes to £13.21 on 1 Apr 2027" where a later value is known), "Checked 14 Dec 2026", and the Source link. One shared part (`FigureNote`) beside `SourceNote`, so every place shows it alike. Built on 2026-12-14 as one sentence, `figureNote` in `LegalFigures.ts`: "In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026.", or "Expected from 1 Apr 2028, the average of the last 3 rises." after the last published value, or "In force on …" where the source gives no start; every place that shows a register figure puts it after its help text, beside the Source link.
 
 ### 5.4 The nightly check
 
@@ -136,8 +137,8 @@ Asked by the owner on 2026-12-14 (08:39 UTC+2): "for these changes should keep a
 |---|---|---|
 | R1 | **A figure changes**: in Worth a second look, one item when a register value that the Organisation's answers use changes within the plan, e.g. "The minimum wage for 21 and over rises to £13.21 on 1 Apr 2027: Staff card Barista is paid £12.80 an hour." Go there opens the card. | The founder sees a law change before it bites; it follows the register's dated values. |
 | R2 | **Key dates from the law**: the recurring deadlines the app already knows for the Organisation's legal form (confirmation statement, Company Tax Return, Corporation Tax payment, PAYE before the first payday) and the dates a used figure changes (1 April), each once in the key dates. | The key dates today hold only the plan's own milestones; the legal starts already hold these deadlines as text. |
-| R3 | **Checked date on legal items**: each legal item ends "Checked 19 Nov 2026" beside its Source, from the register. | Same lines as the "i" (5.3); the founder can judge how fresh a figure is. |
-| R4 | **The 12-month fee item reads the register**: "the official fees were last checked …" comes from the rows the Organisation uses, not one constant. | One owner of the date. |
+| R3 | **Checked date on legal items** (built 2026-12-14 for the threshold item): each legal item ends "Checked 19 Nov 2026" beside its Source, from the register. | Same lines as the "i" (5.3); the founder can judge how fresh a figure is. |
+| R4 | **The 12-month fee item reads the register** (built 2026-12-14): "the official fees were last checked …" comes from the rows the Organisation uses, not one constant. | One owner of the date. |
 | R5 | **Handbook: Figures in force**: under the Total review, the register's rows for the countries of the Organisations shown (the funnel's choice): figure, value, in force from, checked, source. | Lets the founder see every figure the app relies on, in one place. Optional: the owner's call. |
 
 ## 7. The plan

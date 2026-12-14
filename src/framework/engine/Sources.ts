@@ -482,6 +482,51 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    ukCompaniesHouseFees: {
+        authors: ["Companies House"],
+        year: "2026",
+        title: "Companies House fees",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees",
+        checked: "2026-11-19"
+    },
+
+    caCorporationsCanadaFees: {
+        authors: ["Corporations Canada"],
+        year: "2026",
+        title: "Services, fees and processing times",
+        publisher: "Innovation, Science and Economic Development Canada",
+        url: "https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times",
+        checked: "2026-11-19"
+    },
+
+    auBusinessChangesJuly2026: {
+        authors: ["business.gov.au"],
+        year: "2026",
+        title: "Changes for businesses from 1 July 2026",
+        publisher: "Australian Government",
+        url: "https://business.gov.au/news/changes-for-businesses-from-1-july-2026",
+        checked: "2026-11-19"
+    },
+
+    nzCompaniesOfficeFees: {
+        authors: ["New Zealand Companies Office"],
+        year: "2026",
+        title: "Schedule of fees",
+        publisher: "Ministry of Business, Innovation and Employment",
+        url: "https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/",
+        checked: "2026-11-19"
+    },
+
+    ukUniversalCreditAmounts: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Universal Credit: what you'll get",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/universal-credit/what-youll-get",
+        checked: "2026-12-14"
+    },
+
     ukSicCodes: {
         authors: ["Companies House"],
         year: "2025",
