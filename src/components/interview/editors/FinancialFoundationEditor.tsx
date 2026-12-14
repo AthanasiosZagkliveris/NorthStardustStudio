@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -1355,7 +1355,7 @@ export default function FinancialFoundationEditor({
     const loanRepayments = loans.reduce((sum, source) => sum + (loanSchedule(source, start)?.firstPayment ?? 0) / periodMonths(source.loan.frequency), 0);
     // (Every country with a loan (owner, 2026-12-14 14:12 UTC+2: "required only in the UK, but should work for all the countries"): the UK names it a
     // Survival Budget, as its lenders do; elsewhere a Personal Budget.)
-    const survivalShown = loans.length > 0;
+    const survivalShown = hasLoan(stored);
     const survivalCountry = legalEntity.organisation.country;
     const exact = moneyFormatter(currency);
     const survivalProps = {
