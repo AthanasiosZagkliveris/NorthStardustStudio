@@ -744,7 +744,10 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
             return has(answers, "setting", "store") || has(answers, "setting", "multi");
         case "pay":
             // (YOUR CHOICE, NOT THE MARKETPLACE'S (owner, 2026-12-14 09:25 UTC+2): on a marketplace the marketplace sets how they pay, so it is not asked there.)
-            return !has(answers, "setting", "marketplace");
+            // (ONLY WHERE YOU SELL TO THEM YOURSELF (2026-12-14, the conflicts found after the removal): in a shop, the shops they buy from must include your own;
+            // where they buy only from stockists, a concession, distributors or resellers, those shops take the payment.)
+            return !has(answers, "setting", "marketplace")
+                && !(has(answers, "setting", "store") && (answers.shops ?? []).length > 0 && !has(answers, "shops", "own"));
         case "u-age": case "u-outcome":
             return context.endsUser;
         case "u-comfort":
