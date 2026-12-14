@@ -10,7 +10,7 @@ import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
 import { FigureTiles } from "./FinancialParts.tsx";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
 import {
-    DEPENDANT_KINDS, createSurvivalBudget, dependantRows, everydayLeast, parseAmount, survivalResult,
+    DEPENDANT_KINDS, createSurvivalBudget, dependantRows, everydayLeast, leastName, parseAmount, survivalResult,
     type DependantKind, type Lives, type SurvivalBudgetValue, type SurvivalDebt, type SurvivalRow
 } from "../../../framework/engine/financial/FinancialModel.ts";
 
@@ -74,8 +74,10 @@ export interface SurvivalOwner { id: string; name: string }
 interface SurvivalProps {
     budgets: Readonly<Record<string, SurvivalBudgetValue>>;
     onBudget: (id: string, next: SurvivalBudgetValue) => void;
-    /** The date the figures are read on (the plan's start). */
+    /** The date the figures are read on. */
     date: string;
+    /** The Organisation's country: its least to live on. */
+    country: string;
     currency: string;
     format: (amount: number) => string;
     disabled: boolean;
@@ -87,8 +89,8 @@ let rowSeq = 0;
 const newId = (key: string) => key + "-" + Date.now() + "-" + (rowSeq++);
 
 /** One owner's minimum pay a month (0 where the income covers it). */
-export function minimumPayOf(budgets: SurvivalProps["budgets"], id: string, date: string): number {
-    return survivalResult(budgetOf(budgets, id), date).minimumPay;
+export function minimumPayOf(budgets: SurvivalProps["budgets"], id: string, date: string, country: string): number {
+    return survivalResult(budgetOf(budgets, id), date, country).minimumPay;
 }
 
 /* ONE GRID FOR EVERY LIST, TOTAL AND SUM (owner, 2026-12-14 11:57 UTC+2, "Align the cells"): the type | the amount | the + or x. */
@@ -114,7 +116,7 @@ function AmountHead({ text }: { text: string }) {
 
 /** The card's parts for one owner, in bands. */
 function budgetParts(id: string, what: string, props: SurvivalProps) {
-    const { budgets, onBudget, date, currency, format, disabled } = props;
+    const { budgets, onBudget, date, country, currency, format, disabled } = props;
     const b = budgetOf(budgets, id);
     const set = (patch: Partial<SurvivalBudgetValue>) => onBudget(id, { ...b, ...patch });
 
@@ -170,9 +172,10 @@ function budgetParts(id: string, what: string, props: SurvivalProps) {
             <span />
         </div>
     );
-    const everyday = everydayLeast(b, date);
-    const dependants = dependantRows(b, date);
-    const result = survivalResult(b, date);
+    const everyday = everydayLeast(b, date, country);
+    const dependants = dependantRows(b, date, country);
+    const result = survivalResult(b, date, country);
+    const least = leastName(country);
 
     return [
         { field: "Lives", by: "business" as const, side: true, info: ["Who you live with. With a partner, the household's costs are shared and your half counts. With parents, family or in a shared home, type only your own share."], control:
@@ -194,10 +197,12 @@ function budgetParts(id: string, what: string, props: SurvivalProps) {
                 {b.income.length > 2 && <SumLine name="Total a month" value={format(totalOf(b.income, "amount"))} />}
             </div>) : null },
         { field: "Living Costs", by: "business" as const, className: WIDE, info: [
-            "What the household pays a month. Living expenses start at the least the government counts to live on (Universal Credit standard allowance): "
-                + (b.lives === "partner" ? format(everyday) + " for a couple" : b.lives === "alone" ? format(everyday) + " for one person" : "none with family or in a shared home")
-                + ". Each dependant adds a row at least Universal Credit's amount for them. Raise any to what you spend; none goes lower.",
-            "Rent or mortgage takes in council tax and home insurance."
+            least
+                ? "What the household pays a month. Living expenses start at the least the government counts to live on (" + least + "): "
+                    + (b.lives === "partner" ? format(everyday) + " a month for a couple" : b.lives === "alone" ? format(everyday) + " a month for one person" : "none with family or in a shared home")
+                    + ". Each child adds a row at least the government's amount for them. Raise any to what you spend; none goes lower."
+                : "What the household pays a month. Type what you spend: there is no one national figure for the least to live on here.",
+            "Rent or mortgage takes in the home's bills that come with it, such as local taxes and insurance."
         ], control: whole(<div className="financial-schedule">
             <AmountHead text={monthHead} />
             {leastRow("rent", "Rent or mortgage", b.rent, 0, (next) => set({ rent: next }))}
@@ -241,15 +246,17 @@ export function SurvivalCard({ owner, number, ...props }: SurvivalProps & { owne
 
 /** The tile's dialog: one owner's card straight in it (a sole owner, as the Founders card does), or each owner's box; then what the business must pay. */
 export function SurvivalSection({ owners, loanRepayments, ...props }: SurvivalProps & { owners: readonly SurvivalOwner[]; loanRepayments: number }) {
-    const total = owners.reduce((sum, owner) => sum + minimumPayOf(props.budgets, owner.id, props.date), 0);
+    const total = owners.reduce((sum, owner) => sum + minimumPayOf(props.budgets, owner.id, props.date, props.country), 0);
     return (
         <div className="financial-section-body">
-            <p className="financial-lead">The least each owner needs from the business a month to live on. A lender asks for it with a loan.</p>
+            <p className="financial-lead">{"The least each owner needs from the business a month to live on. " + (props.country === "GB"
+                ? "A lender asks for it with a loan."
+                : "A lender checks that the owners can live while the business repays.")}</p>
             {owners.length > 1 ? (
                 <DialogSectionBand title="Owners" tiles info={["One budget for each owner."]}>
                     <CardBoxes label="Owners" what="Owner" autoStart={false} items={owners.map((owner, index): CardBox => ({
                         id: "survival-" + owner.id, number: index + 1, name: owner.name, unnamed: "Owner " + (index + 1), own: true,
-                        lines: [props.format(minimumPayOf(props.budgets, owner.id, props.date)) + " a month"], content: () => null
+                        lines: [props.format(minimumPayOf(props.budgets, owner.id, props.date, props.country)) + " a month"], content: () => null
                     }))} />
                 </DialogSectionBand>
             ) : owners.length === 1 && (

@@ -1357,10 +1357,13 @@ export default function FinancialFoundationEditor({
     const survivalDate = startDay > today ? startDay : today;
     const loans = stored.funding.filter(source => fundingType(source.type)?.nature === "debt");
     const loanRepayments = loans.reduce((sum, source) => sum + (loanSchedule(source, start)?.firstPayment ?? 0) / periodMonths(source.loan.frequency), 0);
-    const survivalShown = legalEntity.organisation.country === "GB" && loans.length > 0;
+    // (Every country with a loan (owner, 2026-12-14 14:12 UTC+2: "required only in the UK, but should work for all the countries"): the UK names it a
+    // Survival Budget, as its lenders do; elsewhere a Personal Budget.)
+    const survivalShown = loans.length > 0;
+    const survivalCountry = legalEntity.organisation.country;
     const exact = moneyFormatter(currency);
     const survivalProps = {
-        budgets: stored.survival, date: survivalDate, currency, format: exact, disabled,
+        budgets: stored.survival, date: survivalDate, country: survivalCountry, currency, format: exact, disabled,
         onBudget: (id: string, next: SurvivalBudgetValue) => update({ survival: { ...live.current.survival, [id]: next } })
     };
 
@@ -1381,12 +1384,12 @@ export default function FinancialFoundationEditor({
             items: stackedFace([...positionFace, ...(position.need > 0.005 ? [pair("Total Funding Need", format(position.need))] : [])]),
             anchor: "financial-funding financial-position financial-need"
         },
-        // (THE SURVIVAL BUDGET (Questions 20 s18): UK only, a lender there asks for it by name (owner, 2026-12-14 13:26 UTC+2, "that tile also would appear only
-        // for the UK"), and only with a loan, as the funding doc set it (owner, 2026-12-13 21:55 UTC+2: no work for the founder without a reason).)
+        // (THE SURVIVAL BUDGET (Questions 20 s18): only with a loan, as the funding doc set it (owner, 2026-12-13 21:55 UTC+2: no work for the founder without a
+        // reason), in every country.)
         ...(survivalShown ? [{
-            id: "financial-survival", section: SECTIONS.survival, title: undefined as string | undefined,
+            id: "financial-survival", section: SECTIONS.survival, title: survivalCountry === "GB" ? undefined as string | undefined : "Personal Budget",
             body: () => <SurvivalSection owners={owners} loanRepayments={loanRepayments} {...survivalProps} />,
-            items: stackedFace(owners.map(owner => pair(owner.name, exact(minimumPayOf(stored.survival, owner.id, survivalDate)) + " a month"))),
+            items: stackedFace(owners.map(owner => pair(owner.name, exact(minimumPayOf(stored.survival, owner.id, survivalDate, survivalCountry)) + " a month"))),
             anchor: "financial-survival"
         }] : [])
     ];

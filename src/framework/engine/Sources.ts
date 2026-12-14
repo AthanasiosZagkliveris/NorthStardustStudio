@@ -631,6 +631,51 @@ export const SOURCES = {
         checked: "2026-11-19"
     },
 
+    ieBudget2026SocialWelfare: {
+        authors: ["Department of Social Protection"],
+        year: "2025",
+        title: "Budget 2026: social welfare rates from January 2026",
+        publisher: "gov.ie",
+        url: "https://www.gov.ie/en/department-of-social-protection/publications/budget-2026",
+        checked: "2026-12-14"
+    },
+
+    auDssRatesSeptember2026: {
+        authors: ["Department of Social Services"],
+        year: "2026",
+        title: "Rates list, 20 September 2026",
+        publisher: "Australian Government",
+        url: "https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf",
+        checked: "2026-12-14"
+    },
+
+    auFamilyTaxBenefitA: {
+        authors: ["Services Australia"],
+        year: "2026",
+        title: "Family Tax Benefit Part A payment rates",
+        publisher: "Services Australia",
+        url: "https://www.servicesaustralia.gov.au/family-tax-benefit-part-payment-rates",
+        checked: "2026-12-14"
+    },
+
+    nzBenefitRatesApril2026: {
+        authors: ["Work and Income"],
+        year: "2026",
+        title: "Benefit rates at 1 April 2026",
+        publisher: "Ministry of Social Development",
+        url: "https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026",
+        checked: "2026-12-14"
+    },
+
+    usIrsNationalStandards: {
+        authors: ["Internal Revenue Service"],
+        year: "2026",
+        title: "National Standards: food, clothing and other items",
+        publisher: "IRS",
+        url: "https://www.irs.gov/businesses/small-businesses-self-employed/national-standards-food-clothing-and-other-items",
+        checked: "2026-12-14"
+    },
+
     ukUniversalCreditAmounts: {
         authors: ["GOV.UK"],
         year: "2026",

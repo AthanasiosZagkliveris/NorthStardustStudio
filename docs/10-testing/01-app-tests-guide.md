@@ -123,11 +123,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 | [Screens](#screens-every-test) | 1,064 | 106 |
 | [Business rules](#business-rules-every-test) | 973 | 77 |
 **2,522 tests in 240 files.**
+**2,524 tests in 240 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 976 | 78 |
+| [Business rules](#business-rules-every-test) | 978 | 78 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1912,6 +1913,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 77 files, 973 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 78 files, 976 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+78 files, 978 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -3112,6 +3114,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ### src/framework/engine/financial/ (7 files, 151 tests)
 ### src/framework/engine/financial/ (8 files, 153 tests)
+### src/framework/engine/financial/ (8 files, 155 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3328,13 +3331,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
 
-#### survivalBudget.test.ts (5)
+#### survivalBudget.test.ts (7)
 
-- **the survival budget** (5)
+- **the survival budget** (7)
   - starts living expenses at the Universal Credit standard allowance, one person or a couple, none with family or in a shared home
   - makes one row for each kind of dependant counted, at the government's amount for that many
   - counts the owner's half with a partner, adds the debts, takes away the income, never below 0
   - never counts a row below its least: a lower typed amount counts as the least
+  - starts living expenses at each country's own least, turned into a month, and none in Canada
+  - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
 ### src/framework/engine/legal/ (6 files, 44 tests)

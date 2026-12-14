@@ -72,7 +72,7 @@ export const SECTIONS = {
         ],
         info: [
             "A lender in the UK asks for it with a loan: Start Up Loans calls it a Personal Survival Budget.",
-            "Living expenses start at the Universal Credit standard allowance from GOV.UK, the least the government counts to live on."
+            "Living expenses start at the least the government counts to live on in the Organisation's country (in the UK, the Universal Credit standard allowance); Living Costs' \"i\" names the figure."
         ] as InfoPoint[]
     },
     funding: {

@@ -911,6 +911,9 @@
 
     }
 
+    /* (A sole owner's card stands straight in the dialog, which has no x column to reach into: the + and x stay inside the band.) */
+    .survival-sole .business-capability-plan-row.business-capability-plan-stage.survival-row { margin-right: 0; }
+
     .business-capability-plan-row.business-capability-plan-stage.survival-row-plain {
 
         grid-template-columns: minmax(0, 1fr) var(--size-box-button);

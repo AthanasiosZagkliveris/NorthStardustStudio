@@ -1,6 +1,6 @@
 /* Part of FinancialModel.ts (FinancialModel.ts re-exports every part). */
 
-import { figureOn } from "../legal/LegalFigures.ts";
+import { figureOn, legalFigure } from "../legal/LegalFigures.ts";
 import { parseAmount } from "./Amounts.ts";
 
 /*
@@ -73,32 +73,91 @@ export function asSurvivalBudget(value: unknown): SurvivalBudgetValue {
 
 const amount = (value: string | undefined) => parseAmount(value ?? "") ?? 0;
 
-/** The least for living expenses: Universal Credit's standard allowance for one person or a couple aged 25 or over; nothing with family or in a shared home. */
-export function everydayLeast(budget: SurvivalBudgetValue, date: Date | string): number {
+/* THE LEAST TO LIVE ON, BY COUNTRY (owner, 2026-12-14 14:12 UTC+2: "should work for all the countries"): the UK's Universal Credit amounts; Ireland's, Australia's
+   and New Zealand's jobseeker payment and child amounts (`living-least`, `child-least`); the United States' IRS National Standards by household size; Canada
+   none (no one national figure). Each turned into a month from the unit it is published in. */
+const MONTHS_OF: Record<string, number> = { "per month": 1, "per week": 52 / 12, "per fortnight": 26 / 12 };
+const pennies = (value: number) => Math.round(value * 100) / 100;
+
+function monthlyFigure(id: string, country: string, date: Date | string): Record<string, number> {
+    const figure = legalFigure(id, country);
+    const value = figureOn<Record<string, number>>(id, country, date)?.value;
+    const factor = figure ? MONTHS_OF[figure.unit] ?? 1 : 1;
+    return value ? Object.fromEntries(Object.entries(value).map(([key, amount]) => [key, amount * factor])) : {};
+}
+
+/** The IRS National Standards for a household of `persons` (each after four adds `extra`). */
+function usHousehold(persons: number, date: Date | string): number {
+    const table = monthlyFigure("living-least", "US", date);
+    return persons <= 4 ? table[String(persons)] ?? 0 : (table["4"] ?? 0) + (persons - 4) * (table.extra ?? 0);
+}
+
+const adultsOf = (budget: SurvivalBudgetValue) => budget.lives === "partner" ? 2 : 1;
+
+/** The least for living expenses: one person or a couple, from the country's figure; nothing with family or in a shared home, or where the country has none. */
+export function everydayLeast(budget: SurvivalBudgetValue, date: Date | string, country = "GB"): number {
     if (budget.lives !== "alone" && budget.lives !== "partner") {
         return 0;
     }
-    const allowance = figureOn<Record<string, number>>("uc-standard-allowance", "GB", date)?.value;
-    return allowance?.[budget.lives === "partner" ? "couple-25" : "single-25"] ?? 0;
+    if (country === "GB") {
+        const allowance = figureOn<Record<string, number>>("uc-standard-allowance", "GB", date)?.value;
+        return allowance?.[budget.lives === "partner" ? "couple-25" : "single-25"] ?? 0;
+    }
+    if (country === "US") {
+        return pennies(usHousehold(adultsOf(budget), date));
+    }
+    return pennies(monthlyFigure("living-least", country, date)[budget.lives === "partner" ? "couple" : "single"] ?? 0);
 }
 
-/** Each kind of dependant counted, how many, and the least its row counts. A disabled child: the child amount and the lower addition. Adults: no figure. */
-export function dependantRows(budget: SurvivalBudgetValue, date: Date | string): { kind: DependantKind; count: number; least: number }[] {
+/** The name of the country's least to live on, for the "i" ("Universal Credit standard allowance"); "" where it has none. */
+export function leastName(country: string): string {
+    return country === "GB" ? legalFigure("uc-standard-allowance", "GB")?.label ?? "" : legalFigure("living-least", country)?.label ?? "";
+}
+
+const CHILD_KINDS: readonly DependantKind[] = ["child", "young", "disabledChild"];
+
+/** Each kind of dependant counted, how many, and the least its row counts. Adults who rely on the owner have no figure anywhere. */
+export function dependantRows(budget: SurvivalBudgetValue, date: Date | string, country = "GB"): { kind: DependantKind; count: number; least: number }[] {
     if (!budget.dependantsOn) {
         return [];
     }
-    const child = figureOn<Record<string, number>>("uc-child-amounts", "GB", date)?.value ?? {};
-    const rate: Record<DependantKind, number> = {
-        child: child.child ?? 0,
-        young: child.child ?? 0,
-        disabledChild: (child.child ?? 0) + (child["disabled-child-lower"] ?? 0),
-        cared: 0,
-        adult: 0
-    };
-    return DEPENDANT_KINDS
+    const counted = DEPENDANT_KINDS
         .map(kind => ({ kind, count: budget.dependants.filter(row => row.type === kind).reduce((sum, row) => sum + Math.max(0, Math.round(amount(row.amount))), 0) }))
-        .filter(entry => entry.count > 0)
-        .map(entry => ({ ...entry, least: Math.round(entry.count * rate[entry.kind] * 100) / 100 }));
+        .filter(entry => entry.count > 0);
+    const children = counted.filter(entry => CHILD_KINDS.includes(entry.kind));
+    const childCount = children.reduce((sum, entry) => sum + entry.count, 0);
+    // (Each child kind's share of a household-wide amount (the US), the last taking what is left so the rows add up to it.)
+    const shared = (total: number) => {
+        let left = pennies(total);
+        return new Map(children.map((entry, at) => {
+            const share = at === children.length - 1 ? left : pennies(total * entry.count / childCount);
+            left = pennies(left - share);
+            return [entry.kind, share];
+        }));
+    };
+    let leastOf: (kind: DependantKind, count: number) => number = () => 0;
+    if (country === "GB") {
+        const child = figureOn<Record<string, number>>("uc-child-amounts", "GB", date)?.value ?? {};
+        const rate = (kind: DependantKind) => kind === "disabledChild" ? (child.child ?? 0) + (child["disabled-child-lower"] ?? 0) : child.child ?? 0;
+        leastOf = (kind, count) => pennies(count * rate(kind));
+    } else if (country === "US") {
+        const shares = shared(usHousehold(adultsOf(budget) + childCount, date) - usHousehold(adultsOf(budget), date));
+        leastOf = (kind) => shares.get(kind) ?? 0;
+    } else if (country === "NZ") {
+        // (The first child the first child's amount, each next child the next amount, in the list's order.)
+        const rates = monthlyFigure("child-least", "NZ", date);
+        let seen = 0;
+        const totals = new Map(children.map(entry => {
+            const first = seen === 0 ? 1 : 0;
+            seen += entry.count;
+            return [entry.kind, pennies(first * (rates.child ?? 0) + (entry.count - first) * (rates["child-next"] ?? 0))];
+        }));
+        leastOf = (kind) => totals.get(kind) ?? 0;
+    } else {
+        const rates = monthlyFigure("child-least", country, date);
+        leastOf = (kind, count) => pennies(count * ((kind === "young" ? rates.young : rates.child) ?? 0));
+    }
+    return counted.map(entry => ({ ...entry, least: CHILD_KINDS.includes(entry.kind) ? leastOf(entry.kind, entry.count) : 0 }));
 }
 
 interface SurvivalResult {
@@ -115,9 +174,9 @@ interface SurvivalResult {
     spare: number;
 }
 
-export function survivalResult(budget: SurvivalBudgetValue, date: Date | string): SurvivalResult {
-    const everyday = Math.max(amount(budget.everyday), everydayLeast(budget, date));
-    const dependants = dependantRows(budget, date).reduce((sum, row) => sum + Math.max(amount(budget.dependantCosts[row.kind]), row.least), 0);
+export function survivalResult(budget: SurvivalBudgetValue, date: Date | string, country = "GB"): SurvivalResult {
+    const everyday = Math.max(amount(budget.everyday), everydayLeast(budget, date, country));
+    const dependants = dependantRows(budget, date, country).reduce((sum, row) => sum + Math.max(amount(budget.dependantCosts[row.kind]), row.least), 0);
     const living = amount(budget.rent) + everyday + dependants;
     const half = budget.lives === "partner";
     // (Each figure to the penny before the next step uses it, so the lines shown add up to the result shown.)

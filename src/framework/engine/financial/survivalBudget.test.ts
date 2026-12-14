@@ -34,6 +34,23 @@ describe("the survival budget", () => {
         expect(survivalResult(budget({ lives: "alone", everyday: "500" }), day).living).toBe(500);
     });
 
+    it("starts living expenses at each country's own least, turned into a month, and none in Canada", () => {
+        expect(everydayLeast(budget({ lives: "alone" }), day, "IE")).toBe(1100.67);
+        expect(everydayLeast(budget({ lives: "partner" }), day, "AU")).toBe(3272.1);
+        expect(everydayLeast(budget({ lives: "alone" }), day, "NZ")).toBe(1614.38);
+        expect(everydayLeast(budget({ lives: "partner" }), day, "US")).toBe(1558);
+        expect(everydayLeast(budget({ lives: "alone" }), day, "CA")).toBe(0);
+    });
+
+    it("counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)", () => {
+        const kids = budget({ lives: "partner", dependantsOn: true, dependants: [{ id: "a", type: "child", amount: "2" }, { id: "b", type: "young", amount: "1" }] });
+        expect(dependantRows(kids, day, "IE").map(row => row.least)).toEqual([502.67, 338]);
+        expect(dependantRows(kids, day, "NZ").map(row => row.least)).toEqual([1194.66, 536.38]);
+        // (A household of 5 less one of 2: $2,573 - $1,558 = $1,015, shared 2 to 1.)
+        expect(dependantRows(kids, day, "US").map(row => row.least)).toEqual([676.67, 338.33]);
+        expect(dependantRows(kids, day, "CA").map(row => row.least)).toEqual([0, 0]);
+    });
+
     it("reads a saved budget safely", () => {
         expect(asSurvivalBudget({ lives: "moon", dependants: "x", debts: [{ type: "card" }] })).toEqual({ ...createSurvivalBudget(), debts: [{ id: "debt-0", type: "card", owed: "", months: "", month: "" }] });
     });
