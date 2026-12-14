@@ -18,6 +18,6 @@ describe("the Financials page", () => {
         const { container } = openPage(EXAMPLES.lumen.id, "business", section.number);
         expect([...container.querySelectorAll(".tiles-frame-head")].map(head => head.textContent?.trim())).toEqual(["Financial Foundation"]);
         const titles = [...container.querySelectorAll<HTMLElement>("[data-anchor^=\"column-tiles\"] .section-tile-title")].map(title => title.textContent?.replace(/\s+/g, " ").trim().toLowerCase());
-        expect(titles).toEqual(["cost of each offering", "revenue streams", "funding"]);
+        expect(titles).toEqual(["costs", "revenue streams", "funding"]);
     });
 });

@@ -44,7 +44,7 @@ export const SECTIONS = {
     // (THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2): the totals, then each Offering's sale against its costs; every cost in full is the
     // Inventory's and the Financial Plan's.)
     costs: {
-        title: "Cost of each Offering",
+        title: "Costs",
         instructions: [
             "See what each Offering costs to sell: its own costs of each sale, its share of the running costs, and what is left of its price.",
             "The costs come from the Legal Entity and Infrastructure & Capability; to change one, change it where it was recorded. Every cost in full is in the Inventory and the Workbook's Financial Plan."

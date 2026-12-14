@@ -11,6 +11,7 @@ Status: **log**, started 2026-10-14. The rows dated before 2026-12-06, the old s
 
 | Dates | What happened |
 |---|---|
+| 2026-12-14 | **The costs tile is named Costs** (owner, 2026-12-13 23:29 UTC+2: "Do not forget"): the Financials chapter's first tile reads Costs; inside, the Offerings' costs (the running-cost rate and a tile for each Offering) stand under their own section band, "Cost of each Offering" (Questions 20 s14, 15.2). |
 | 2026-12-13 | **Cost of each Offering before Revenue Streams** (owner: "Start working on the costs and pricing"): the Financials chapter's tiles now read costs, revenue, funding (Questions 20 s11, replaces 2026-11-12's order). |
 | 2026-12-13 | **Pricing lines** (owner: "Start working on the costs and pricing"): each Offering's economics says how far a price sits below its full cost and what one delivery hour earns against an hour of running costs (Questions 20 s1). |
 | 2026-12-13 | **Running costs by share** (owner: "a table with % of total costs"): the Costs dialog lists the running costs a month, the largest first, each with its share; the five largest by name, the rest together (Questions 20 s1). |

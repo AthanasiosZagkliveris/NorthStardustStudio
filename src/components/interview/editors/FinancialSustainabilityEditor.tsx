@@ -698,7 +698,7 @@ export default function FinancialSustainabilityEditor({
                 const marketDetail = competitorsRange ? "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") : "";
                 return [{
                     key: "economics", title: "This Offering's Economics",
-                    info: ["One sale of this Offering, as Cost of each Offering on Costs, Funding & Position counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
+                    info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
                     body: (
                         <FigureTiles tiles={[
                             {
