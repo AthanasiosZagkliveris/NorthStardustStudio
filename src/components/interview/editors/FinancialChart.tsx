@@ -19,6 +19,8 @@ export interface ChartSeries {
     form: "bar" | "line";
     /** Signed, one a month. */
     values: number[];
+    /** A bar's tone where its value is under zero (a loss in the risk hue beside a profit in the good one). */
+    negativeTone?: ChartSeries["tone"];
     /** A line under the series' figure in the hover, where a month has one ("incl. loan repayments £400"). */
     note?: (index: number) => string | null;
 }
@@ -167,7 +169,7 @@ export default function FinancialChart({ name, months, series, format, markers =
                                         }
                                         const left = centre(index) - barsWidth / 2 + at * (barWidth + 2);
                                         return (
-                                            <rect key={entry.label} className={"financial-bar-" + entry.tone} x={left} width={barWidth}
+                                            <rect key={entry.label} className={"financial-bar-" + (value < 0 && entry.negativeTone ? entry.negativeTone : entry.tone)} x={left} width={barWidth}
                                                 y={Math.min(y(value), y(0))} height={Math.max(1, Math.abs(y(0) - y(value)))} rx={2} />
                                         );
                                     })}
@@ -274,4 +276,67 @@ export function cashSummary(timeline: readonly CashMonth[], format: (amount: num
     const marked = [...markers].sort((a, b) => a.month - b.month)
         .map(marker => " " + marker.label + " in " + (timeline[marker.month - 1]?.label ?? "month " + marker.month) + ".");
     return "Cash is lowest in " + lowest.label + ", at " + format(lowest.balance) + "." + marked.join("");
+}
+
+/** One row of a forecast table by its label: its monthly values, or none. */
+function rowOf(table: { rows: readonly { label: string; values: readonly number[] }[] }, label: string): number[] {
+    return [...(table.rows.find(row => row.label === label)?.values ?? [])];
+}
+
+/**
+ * THE BREAK-EVEN SERIES (the charts proposal, chart 2, "When do sales pay for the costs?"): the revenue and the costs of each month as the Profit & Loss counts
+ * them (the cost of sales and the operating expenses: revenue less the operating profit), and the first month the revenue covers them, 1-based, or null.
+ */
+export function breakEvenSeries(profitAndLoss: { rows: readonly { label: string; values: readonly number[] }[] }): { revenue: number[]; costs: number[]; month: number | null } {
+    const revenue = rowOf(profitAndLoss, "Revenue");
+    const operating = rowOf(profitAndLoss, "Operating profit");
+    const costs = revenue.map((amount, index) => Math.round((amount - (operating[index] ?? 0)) * 100) / 100);
+    const at = revenue.findIndex((amount, index) => amount > 0 && amount >= costs[index] - 0.005);
+    return { revenue, costs, month: at < 0 ? null : at + 1 };
+}
+
+/** Revenue and costs, month by month, two lines; the first month revenue covers the costs marked "Break even". */
+export function BreakEvenChart({ months, profitAndLoss, format }: { months: string[]; profitAndLoss: { rows: readonly { label: string; values: readonly number[] }[] }; format: (amount: number) => string }) {
+    const { revenue, costs, month } = breakEvenSeries(profitAndLoss);
+    return (
+        <FinancialChart
+            name="Break-even"
+            months={months}
+            format={format}
+            markers={month !== null ? [{ month, label: "Break even", tone: "good" }] : []}
+            summary={month !== null
+                ? "Revenue covers the costs from " + months[month - 1] + ": " + format(revenue[month - 1]) + " against " + format(costs[month - 1]) + "."
+                : "Revenue does not cover the costs within the plan."}
+            series={[
+                { label: "Revenue", tone: "in", form: "line", values: revenue },
+                { label: "Costs", tone: "out", form: "line", values: costs }
+            ]}
+        />
+    );
+}
+
+/** The profit (or loss) before tax of each month, a bar about zero: a profit in the good hue, a loss in the risk hue. */
+export function ProfitChart({ months, profitAndLoss, format }: { months: string[]; profitAndLoss: { rows: readonly { label: string; values: readonly number[] }[] }; format: (amount: number) => string }) {
+    const profit = rowOf(profitAndLoss, "Profit before tax");
+    return (
+        <FinancialChart
+            name="Profit or loss"
+            months={months}
+            format={format}
+            summary={profitSummary(months, profit, format)}
+            series={[{ label: "Profit or loss before tax", tone: "good", negativeTone: "risk", form: "bar", values: profit }]}
+        />
+    );
+}
+
+/** The profit chart's sentence: the deepest loss, and the first month of profit from which it stays in profit. */
+export function profitSummary(months: readonly string[], profit: readonly number[], format: (amount: number) => string): string {
+    if (profit.length === 0) {
+        return "No months to show yet.";
+    }
+    const deepest = profit.reduce((low, amount, index) => amount < profit[low] ? index : low, 0);
+    const lastLoss = profit.reduce((last, amount, index) => amount < 0 ? index : last, -1);
+    const loss = profit[deepest] < 0 ? "The deepest loss is " + format(profit[deepest]) + " in " + months[deepest] + ". " : "";
+    const turn = lastLoss < 0 ? "Every month is in profit." : lastLoss === profit.length - 1 ? "The plan ends in a loss." : "In profit every month from " + months[lastLoss + 1] + ".";
+    return loss + turn;
 }
