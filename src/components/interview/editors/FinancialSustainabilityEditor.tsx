@@ -396,7 +396,22 @@ export default function FinancialSustainabilityEditor({
         const ranged = competitorsPriceRange(matched.competitors);
         const competitorsRange = ranged ? { ...ranged, byNeeds: matched.byNeeds } : null;
         const strengths = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions?.o4 ?? [];
-        const position = marketPosition(matched.competitors, strengths);
+        // (THE OTHER PRICE FACTORS THE ANSWERS HOLD (owner, 2026-12-14 07:34 UTC+2: "Check, if there are other extra factors that could influence the offering's
+        // price"; OpenStax, the five Cs of pricing; Questions 20 s12.4): customers' ability to pay keeps a low-income Segment out of the market's upper third; the
+        // rest are said in the suggested price's "i", never counted.)
+        const valued = marketPosition(matched.competitors, strengths);
+        const segmentIncome = Number.parseInt((competitorsSegment?.questions?.income ?? [])[0] ?? "", 10);
+        const lowIncome = Number.isFinite(segmentIncome) && segmentIncome <= 2;
+        const position = lowIncome && valued.position === "upper" ? { position: "middle" as const, criteria: valued.criteria } : valued;
+        const offeringAnswers = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions ?? {};
+        const priceFactors = [
+            ...(lowIncome ? ["Its customers' household income is " + (segmentIncome === 1 ? "low" : "lower-middle") + " (the Segment), so the range keeps out of the market's upper third: the price must fit what they can pay."] : []),
+            ...((offeringAnswers.o3 ?? []).some(id => ["subscription", "retainer", "rent", "licence"].includes(id)) ? ["It is charged again and again: compare it with what competitors charge for the same period."] : []),
+            ...((offeringAnswers.o2 ?? []).some(id => ["idea", "building", "trial"].includes(id)) ? ["It is not on sale yet: an introductory price still has to reach the sustainable price."] : []),
+            ...(matched.competitors.some(competitor => Number.parseFloat((competitor.questions?.k4 ?? [])[0] ?? "") >= 4) ? ["Some of its competitors are growing (Competitors): expect them to compete on price or offer."] : []),
+            ...(matched.competitors.some(competitor => (competitor.questions?.["k9-rating"] ?? []).some(entry => entry === "economy:1" || entry === "economy:2")) ? ["The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely."] : []),
+            ...(stored.vatBasis === "excluding" ? ["Its prices here are without VAT; competitors usually show consumers prices with VAT."] : [])
+        ];
         const groups: { key: string; title: string; info?: InfoPoint[]; body: ReactNode }[] = [
             {
                 key: "price", title: "Price", info: STREAM_HELP.price,
@@ -746,6 +761,7 @@ export default function FinancialSustainabilityEditor({
                                     competitorsRange
                                         ? "Then the " + position.position + " third of what its competitors charge (" + competitorsRange.names.join(", ") + "): " + (position.position === "lower" ? "a lower price sets it apart." : position.position === "upper" ? "it is strong on " + position.criteria.map(valueNoun).join(" and ") + ", where they rate weak (1 or 2 of 5)." : "it is rated much as they are on what it does well.") + (range.hoursShort > 0.005 || bookedUp ? " The founders' hours are fully booked at the expected sales, so it moves up a third." : "")
                                         : "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
+                                    ...priceFactors,
                                     "A guide for the price you type, never a price the app sets.",
                                     "Based on: Start Up Loans, How to price your products and services; McKinsey, Setting value, not price (the customer value map); AgMRC, Breakeven selling price."
                                 ]

@@ -127,6 +127,22 @@ describe("FinancialSustainabilityEditor folding", () => {
         expect(suggested?.querySelector(".financial-tile-value")?.textContent).toMatch(/£/);
     });
 
+    it("keeps a low-income Segment's suggested price out of the market's upper third (Questions 20 s12.4)", () => {
+        const competitor = { name: "Rival", type: "direct", questions: { k1: ["Product"], k15: ["60", "150"], "k8-rating": ["quality-and-results:2"] } };
+        const segmentWith = (income: string) => ({ segments: [{ questions: { income: [income] }, competitors: [competitor], offerings: [{ id: "offering-1", name: "Offering One", category: "Product", questions: { o4: ["quality-and-results"] } }] }] });
+        const value = asFinancialSustainabilityValue({ streams: [{ offeringId: "offering-1", price: "100", unit: "Product", frequency: "per-unit" }] });
+        const suggested = () => [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(tile => tile.querySelector(".financial-tile-label")?.textContent?.startsWith("Suggested price"))?.querySelector(".financial-tile-detail")?.textContent;
+        render(<FinancialSustainabilityEditor value={value} foundation={segmentWith("5")} currency="GBP" onChange={() => {}} />);
+        openTile("Revenue Streams");
+        openStream(1);
+        expect(suggested()).toBe("Upper part of the market");
+        cleanup();
+        render(<FinancialSustainabilityEditor value={value} foundation={segmentWith("1")} currency="GBP" onChange={() => {}} />);
+        openTile("Revenue Streams");
+        openStream(1);
+        expect(suggested()).toBe("Middle of the market");
+    });
+
     it("formats a stream tile's price as money and drops an empty unit", () => {
 
         const value = asFinancialSustainabilityValue({
