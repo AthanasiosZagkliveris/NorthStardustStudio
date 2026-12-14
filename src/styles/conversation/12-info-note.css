@@ -118,7 +118,8 @@
 
     padding:0;
 
-    border:1px solid var(--line-primary);
+    /* (One ring weight for every "i", 1.5px, as a coloured card's (owner, 2026-12-14: "1.5px everywhere"); on his 150% screen an even 2 device pixels.) */
+    border:1.5px solid var(--line-primary);
     border-radius:50%;
 
     /* The disc is filled with the ground it stands on (--info-fill: the card's, the tinted page's), so only its ring and its letter show. */
