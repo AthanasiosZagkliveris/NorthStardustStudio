@@ -9,7 +9,7 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
-import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment } from "../../../framework/engine/financial/FinancialModel.ts";
@@ -32,7 +32,7 @@ import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/nu
 import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 
 import OptionPicker from "../fields/OptionPicker.tsx";
-import { type OpenPage } from "../tiles/jumpTo.ts";
+import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
@@ -112,6 +112,8 @@ export default function FinancialFoundationEditor({
     globalSettings,
 
     onOpenFoundation,
+
+    onOpenCapability,
 
     onOpenLegalEntity
 
@@ -417,6 +419,15 @@ export default function FinancialFoundationEditor({
     }
 
     /**
+     * Opens where a cost was recorded, at its card (Design 2 s10, "Every internal link opens the exact card"): its page first -- the Legal Entity's on Identity, the
+     * rest on Infrastructure & Capability --, then the card its source path names, floated as a press on its box floats it (focusCard); none where no link is given.
+     */
+    function openCostSource(line: CostLine): (() => void) | null {
+        const open = line.origin === "legal-entity" || line.sourcePath.includes("legal-entity-founders") ? onOpenLegalEntity : line.origin === "own" ? undefined : onOpenCapability;
+        return open && line.sourcePath.length > 0 ? () => { open(); focusCard(line.sourcePath); } : null;
+    }
+
+    /**
      * A TABLE OF COSTS BY GROUP (Questions 20, s1): each group a row with its fold arrow (the label arrow, as the Activities' rows), its total and its share; opened,
      * its own costs under it, each with its share of the same total; then the Total at 100%. Nothing to show: nothing drawn.
      */
@@ -488,6 +499,10 @@ export default function FinancialFoundationEditor({
         const grouped = (bucket: CostRow["bucket"]) => costGroups(rows.filter(row => row.bucket === bucket && row.nature !== "inventory").map(row => ({ name: row.line.name.trim() || "A cost", group: costGroupOf(row.line.sourceLabel), amount: row.amount })));
         const launchGroups = grouped("launch");
         const runningGroups = grouped("running");
+        // (THE LARGEST EXPENSES (owner, 2026-12-13 22:35 and 22:55 UTC+2: "point out the highest expenses so the founder can look for cheaper alternatives"): the three
+        // largest running costs besides the founders' pay, which is not bought from anyone; each opens where it was recorded.)
+        const largest = rows.filter(row => row.bucket === "running" && row.amount > 0.005 && !row.line.sourcePath.includes("resource-group-founders") && !row.line.id.startsWith("owner-pay-"))
+            .sort((a, b) => b.amount - a.amount).slice(0, 3);
 
         // THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2: "I do not want the cost to present the same information with the inventory. It
         // would have been better to define the costs of each offering"): a row for each Offering sold, its direct cost, its share of the running costs and its full cost
@@ -535,6 +550,33 @@ export default function FinancialFoundationEditor({
                 {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
                     "Each running cost a month, by the group where it was recorded, the largest first; open a group to see its costs. Each share is of all the running costs a month. The few largest are where a change of supplier, hours or plan saves most."
                 ])}
+                {largest.length > 0 && runningGroups.total > 0.005 && (
+                    <p className="financial-total" data-anchor="financial-largest-expenses">
+                        <strong>
+                            <InfoText text="Largest expenses">
+                                <InfoNote
+                                    label="Largest expenses"
+                                    points={[
+                                        "The " + (largest.length === 1 ? "largest running cost" : largest.length + " largest running costs") + " besides the founders' pay: " + shareText(largest.reduce((sum, row) => sum + row.amount, 0) / runningGroups.total) + " of the running costs a month.",
+                                        "Look for cheaper options here first: another supplier, plan or quantity. A saving on these lowers the full cost of every Offering the most.",
+                                        "Open one to change it where it was recorded."
+                                    ]}
+                                    fullList
+                                />
+                            </InfoText>
+                        </strong>
+                        {": "}
+                        {largest.map((row, at) => (
+                            <Fragment key={row.key}>
+                                {at > 0 ? " \u00b7 " : ""}
+                                {openCostSource(row.line)
+                                    ? <TextLink type="button" className="business-engagement-link" onClick={openCostSource(row.line)!}>{row.line.name.trim() || "A cost"}</TextLink>
+                                    : (row.line.name.trim() || "A cost")}
+                                {" " + format(row.amount)}
+                            </Fragment>
+                        ))}
+                    </p>
+                )}
 
                 {/* The pre-operational budget: what is dated before the Opening Date (rule F1); opening stock is apart, after the contingency. */}
                 {openingDate !== "" && funds.schedule.total + funds.schedule.openingInventory > 0 && (

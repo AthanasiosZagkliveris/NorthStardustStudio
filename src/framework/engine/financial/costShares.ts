@@ -5,7 +5,7 @@
  * apps group costs and drill from a group to its lines (Brixx).
  */
 
-export interface CostShare {
+interface CostShare {
     name: string;
     amount: number;
     /** Its share of the total, 0 to 1. */
