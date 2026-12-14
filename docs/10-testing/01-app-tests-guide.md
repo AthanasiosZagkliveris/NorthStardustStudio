@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,505 tests in 238 files.**
+**2,511 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 959 | 76 |
+| [Business rules](#business-rules-every-test) | 965 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1903,9 +1903,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-76 files, 959 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 965 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 467 tests)
+### src/framework/engine/ (42 files, 468 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2575,9 +2575,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - DV5's Constraints text is still read as what can hold up delivery
   - a stray key on a revenue stream (never saved as RV2) is ignored
 
-#### ReviewItems.test.ts (18)
+#### ReviewItems.test.ts (19)
 
-- **the Review page's items** (14)
+- **the Review page's items** (15)
+  - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
   - a System not started is one item, with the way to it
@@ -3308,7 +3309,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
 
-### src/framework/engine/legal/ (5 files, 39 tests)
+### src/framework/engine/legal/ (6 files, 44 tests)
+
+#### FiguresInForce.test.ts (4)
+
+- **figures in force for an Organisation (Research 25 s6, R5)** (4)
+  - lists a UK Organisation's minimum wage bands, VAT threshold and registry fees, each with when it came into force and was checked
+  - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
+  - says an expected value and its basis once the published ones run out
+  - holds nothing for a country the register has no rows for
 
 #### LegalFacts.test.ts (7)
 
@@ -3322,7 +3331,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (10)
+#### LegalFigures.test.ts (11)
 
 - **the figures register** (10)
   - keeps every row sourced, checked and its values in date order
@@ -3335,6 +3344,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
   - dates the next review and lists the rows due
+- **the activity-code editions (Research 25 L1 to L5)** (1)
+  - holds, for every list the app ships, the edition that list is built from, never projected
 
 #### LegalStarts.test.ts (5)
 

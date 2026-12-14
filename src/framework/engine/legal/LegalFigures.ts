@@ -98,6 +98,15 @@ function province(code: string, values: DatedValue<WageBands>[], source: Source,
     return { id: "minimum-wage", country: "CA-" + code, label: "Provincial minimum wage", unit: "per hour", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
 }
 
+/**
+ * The activity-code edition a country's Organisations are registered with, which the app's list follows (src/data/classifications). Never projected: a
+ * newer edition is a note until the registry moves, then a new dated value and a new list. Read again every 6 months (Research 25 L1 to L5; owner,
+ * 2026-12-14: "Maybe the activities code or names change too!").
+ */
+function edition(country: string, value: DatedValue<string>, note: string, source: Source, checked: string): LegalFigure<string> {
+    return { id: "activity-codes", country, label: "Activity codes", unit: "edition", values: [value], note, source, checked, review: { months: 6 } };
+}
+
 export const LEGAL_FIGURES: readonly LegalFigure[] = [
     {
         id: "minimum-wage",
@@ -284,6 +293,21 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     usState("WV", [{ from: "2026-07-01", startKnown: false, value: { "0": 8.75 } }]),
     usState("WI", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
     usState("WY", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
+    // THE ACTIVITY-CODE EDITIONS (Research 25 s2.2, L1 to L5): the edition the registry uses, the newer one and its status as the note.
+    edition("GB", { from: "2008-01-01", value: "UK SIC 2007" },
+        "UK SIC 2026 is published by the ONS for statistics; Companies House keeps SIC 2007 until the law changes", SOURCES.ukSicCodes, "2026-12-14"),
+    edition("IE", { from: "2008-01-01", value: "NACE Rev. 2" },
+        "the Companies Act 2014 names NACE Rev. 2; the CSO uses NACE Rev. 2.1 for statistics from 2026", SOURCES.ieCsoNace, "2026-12-14"),
+    edition("US", { from: "2022-01-01", value: "NAICS 2022" },
+        "NAICS 2027 was proposed in July 2026, for use once adopted", SOURCES.usNaics2022, "2026-12-14"),
+    edition("CA", { from: "2026-10-23", startKnown: false, value: "NAICS Canada 2022 v1.0" },
+        "NAICS Canada 2027 is in revision", SOURCES.caNaics2022, "2026-12-14"),
+    edition("AU", { from: "2026-10-23", startKnown: false, value: "ANZSIC 2006 Revision 2.0" },
+        "the ABS is reviewing ANZSIC", SOURCES.auAnzsic2006, "2026-10-23"),
+    edition("NZ", { from: "2022-04-01", value: "BIC Code List 2022" },
+        "the BIC list is updated each year; a later list is still to obtain", SOURCES.nzBic2022, "2026-10-23"),
+    edition("default", { from: "2026-10-23", startKnown: false, value: "ISIC Rev. 4" },
+        "ISIC Rev. 5 was endorsed by the UN Statistical Commission in 2023 and 2024", SOURCES.isicRev4, "2026-10-23"),
 ];
 
 /** A day as YYYY-MM-DD (a Date by its own calendar day, as the forecast's months are). */
