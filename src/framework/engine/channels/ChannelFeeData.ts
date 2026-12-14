@@ -73,6 +73,26 @@ export const CHANNEL_FEE_PROVIDERS = [
 ] as const;
 
 /**
+ * THE MARKETPLACES THAT ADD VAT OR GST TO THEIR FEES (owner, 2026-12-14 10:27 UTC+2: fees per marketplace; checked 14/12/2026): their fees are quoted before
+ * the tax, and a seller who is not registered for it pays it and cannot reclaim it, so the forecast adds the country's standard rate (the register's
+ * "consumption-tax-rate") to these rows' fees when the Legal Entity is not registered. Etsy in every country with the tax (help 360040584433); in the UK eBay
+ * (to sellers not VAT registered, since 2017), Amazon and Amazon Handmade (since 1 August 2024), Not On The High Street and Folksy ("plus VAT"). TikTok Shop's
+ * UK 9% already includes it. A row not listed adds nothing.
+ */
+const FEE_TAXED: Readonly<Record<string, readonly string[]>> = {
+    GB: ["Etsy", "eBay", "Amazon", "Amazon Handmade", "Not On The High Street", "Folksy"],
+    IE: ["Etsy"],
+    CA: ["Etsy"],
+    AU: ["Etsy"],
+    NZ: ["Etsy"]
+};
+
+/** Whether a provider's fees in a country carry VAT or GST on top (FEE_TAXED). */
+export function feeTaxed(provider: string, country: string): boolean {
+    return (FEE_TAXED[country.trim() || "GB"] ?? []).includes(provider.trim());
+}
+
+/**
  * WHETHER A PROVIDER SELLS IN A COUNTRY (owner, 2026-11-17 07:16): not where the fee data says it is not available there; a country not given, or a provider the
  * data does not list, counts as offered. Read by the Segment's marketplaces and payment services, so a provider is never suggested where it does not sell.
  */

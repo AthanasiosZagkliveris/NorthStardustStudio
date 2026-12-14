@@ -7,13 +7,14 @@ import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
-import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
+import { expenseNature, ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
+import { COST_NATURE_LABELS } from "../../../framework/engine/financial/natures.ts";
 import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, whatItWouldTake } from "../../../framework/engine/financial/FinancialModel.ts";
-import { costGroupOf, costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
+import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
@@ -166,7 +167,7 @@ export default function FinancialFoundationEditor({
     const natureContext = { openingDate, capitalisationLimit: capitalisationLimitOf(settings), assetUnitCosts: assetUnitCostsOf(countedCards) };
     const chosenNatures = Object.fromEntries(Object.entries(page.classified).map(([id, entry]) => [id, entry.nature || undefined]));
     const calculated = calculatedLines(
-        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, engagement: asBusinessEngagementValue(engagementValue) },
+        { foundation: page, revenuePage, lines, capability: countedCards, settings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagementValue) },
         incomeTaxRate(page)
     );
     const funds = contingencyFunds(lines, natureContext, settings, chosenNatures, calculated);
@@ -499,7 +500,7 @@ export default function FinancialFoundationEditor({
     /**
      * WHAT TO DO WHEN THE CASH RUNS OUT (owner, 2026-12-14 07:59 UTC+2; Questions 20 s1, "Cash runs out"): where the money recorded falls short of the cash to break even,
      * up to three notes, never blocking: the amount still to find and where it is recorded; the smallest single change that would hold the cash at zero or above
-     * (whatItWouldTake, each lever on its own); the largest launch cost group besides the founders (their pay is not bought from anyone), spent later or for less, where it is at least a tenth of the shortfall (a £279 fee is no lever on £14,183).
+     * (whatItWouldTake, each lever on its own); the largest launch cost besides the founders' pay (not bought from anyone), spent later or for less, where it is at least a tenth of the shortfall (a £279 fee is no lever on £14,183).
      */
     function cashLevers(largestLaunch: { name: string; amount: number } | undefined) {
         if (position.gap <= 0.005) {
@@ -517,7 +518,7 @@ export default function FinancialFoundationEditor({
                 ? format(position.gap) + " of the cash to break even is not covered yet: the funding you are seeking covers it once it is confirmed."
                 : format(position.gap) + " of the cash to break even is not covered yet: ask for at least this, and record it on the Funding tile.",
             ...(levers.length > 0 ? ["Or any one of these keeps the cash above zero: " + levers.join(", ") + "."] : []),
-            ...(largestLaunch && largestLaunch.amount >= position.gap * 0.1 ? ["The largest launch costs are " + largestLaunch.name + ", " + format(largestLaunch.amount) + ": spending less on them, or later, lowers the cash needed."] : [])
+            ...(largestLaunch && largestLaunch.amount >= position.gap * 0.1 ? ["The largest launch cost is " + largestLaunch.name + ", " + format(largestLaunch.amount) + ": spending less on it, or later, lowers the cash needed."] : [])
         ];
         return notes.map(note => <p key={note} className="financial-muted financial-inline-note" role="note">{note}</p>);
     }
@@ -529,13 +530,22 @@ export default function FinancialFoundationEditor({
 
 
         const saleText = saleTextOf(rows);
-        const grouped = (bucket: CostRow["bucket"]) => costGroups(rows.filter(row => row.bucket === bucket && row.nature !== "inventory").map(row => ({ name: row.line.name.trim() || "A cost", group: costGroupOf(row.line.sourceLabel), amount: row.amount })));
+        // (WHAT THE MONEY IS FOR (owner, 2026-12-14 10:17 UTC+2: "is the grouping the proper one according to your research?"): a launch cost by its nature, as
+        // the Launch budget counts it (Startup Expense, Pre-Operating Expense, CapEx); a running cost by its expense line, the same lines the profit and loss
+        // lists (expenseNature, IFRS for SMEs 5.11), so the dialog and the documents name every group alike. Not where the cost was recorded.)
+        const groupOf = (row: CostRow) => row.bucket === "launch"
+            ? COST_NATURE_LABELS[row.nature as keyof typeof COST_NATURE_LABELS] ?? "Other expenses"
+            : expenseNature(row.line);
+        const grouped = (bucket: CostRow["bucket"]) => costGroups(rows.filter(row => row.bucket === bucket && row.nature !== "inventory").map(row => ({ name: row.line.name.trim() || "A cost", group: groupOf(row), amount: row.amount })));
         const launchGroups = grouped("launch");
         const runningGroups = grouped("running");
         // (THE LARGEST EXPENSES (owner, 2026-12-13 22:35 and 22:55 UTC+2: "point out the highest expenses so the founder can look for cheaper alternatives"): the three
         // largest running costs besides the founders' pay, which is not bought from anyone; each opens where it was recorded.)
-        const largest = rows.filter(row => row.bucket === "running" && row.amount > 0.005 && !row.line.sourcePath.includes("resource-group-founders") && !row.line.id.startsWith("owner-pay-"))
+        const founderPay = (row: CostRow) => row.line.sourcePath.includes("resource-group-founders") || row.line.id.startsWith("owner-pay-");
+        const largest = rows.filter(row => row.bucket === "running" && row.amount > 0.005 && !founderPay(row))
             .sort((a, b) => b.amount - a.amount).slice(0, 3);
+        const largestLaunch = rows.filter(row => row.bucket === "launch" && row.nature !== "inventory" && row.amount > 0.005 && !founderPay(row))
+            .sort((a, b) => b.amount - a.amount)[0];
 
         // THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2: "I do not want the cost to present the same information with the inventory. It
         // would have been better to define the costs of each offering"): a row for each Offering sold, its direct cost, its share of the running costs and its full cost
@@ -591,16 +601,16 @@ export default function FinancialFoundationEditor({
                         ]
                     }] : [])
                 ]} />
-                {cashLevers(launchGroups.groups.find(group => group.name !== "Founders"))}
+                {cashLevers(largestLaunch ? { name: largestLaunch.line.name.trim() || "A cost", amount: largestLaunch.amount } : undefined)}
 
                 {/* THE COSTS BY GROUP (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; 23:29 UTC+2: grouped as Brixx groups them, a group drilled to
                     its lines, each line a % of the total; Questions 20, s1): what launching takes, then what a month costs, each by the group where it was recorded,
                     the largest first, so the founder sees which few costs to work on. */}
                 {costGroupTable("launch", "Launch costs by group", "Amount", launchGroups, [
-                    "What is spent before the opening, by the group where each cost was recorded, the largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart."
+                    "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart."
                 ])}
                 {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
-                    "Each running cost a month, by the group where it was recorded, the largest first; open a group to see its costs. Each share is of all the running costs a month. The few largest are where a change of supplier, hours or plan saves most."
+                    "Each running cost a month, by the expense line the profit and loss names it under, the largest first; open a group to see its costs. Each share is of all the running costs a month. The few largest are where a change of supplier, hours or plan saves most."
                 ])}
                 {largest.length > 0 && runningGroups.total > 0.005 && (
                     <p className="financial-total" data-anchor="financial-largest-expenses">

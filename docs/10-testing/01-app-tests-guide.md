@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,512 tests in 239 files.**
+**2,514 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 966 | 77 |
+| [Business rules](#business-rules-every-test) | 968 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1903,7 +1903,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-77 files, 966 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 968 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 469 tests)
 
@@ -3103,7 +3103,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (7 files, 143 tests)
+### src/framework/engine/financial/ (7 files, 145 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3120,7 +3120,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (38)
+#### CalculatedLines.test.ts (41)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -3171,6 +3171,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - shares the revenue equally among the Purchase subchannels, none to Discover, and the uncovered own part to the payment services
     - charges a fee on what is paid at its subchannel, a payment service never on a marketplace sale, a commission on its source
     - with no fee at the Online Store, the payment service takes the Online Store's part too
+- **the VAT or GST a marketplace adds to its fee (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)** (3)
+  - a business not registered pays the tax on Etsy's, eBay's and Amazon's UK fees; a registered one reclaims it
+  - each country's own rate; no tax where the marketplace adds none or the row is the founder's
+  - the fee shown where it is paid carries the tax, with its note
 
 #### ContingencyFunds.test.ts (10)
 
@@ -3187,13 +3191,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the fund starts at the opening with the startup fund and grows by the monthly share until it reaches the target (4,000 at 4% is 160 a month)
   - cannot be reached with no OpEx or no rate
 
-#### costShares.test.ts (3)
+#### costShares.test.ts (2)
 
 - **costGroups** (2)
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
-- **costGroupOf** (1)
-  - names a group by where the cost was recorded, in the app's own names
 
 #### FinancialModel.test.ts (37)
 

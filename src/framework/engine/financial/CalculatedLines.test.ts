@@ -7,7 +7,7 @@ import {
     createBusinessPartner,
     createBusinessResourceSlot
 } from "../answers/AnswerUtils";
-import { calculatedLines, channelFeeFor, channelFeeRowFor, monthIndexOf, revenueFractions } from "./CalculatedLines";
+import { calculatedLines, channelFeeFor, channelFeeRowFor, chargedFeeFor, monthIndexOf, revenueFractions } from "./CalculatedLines";
 import { createDemand, createDemandSource, offeringPayingRevenue, referralOnly } from "../DemandCapacity";
 import { financialForecast, type ForecastTable } from "./FinancialForecast";
 import {
@@ -16,7 +16,7 @@ import {
     consolidateCosts,
     createRevenueStream
 } from "./FinancialModel";
-import { channelFeeOf, createGlobalSettings, type GlobalSettingsValue } from "../GlobalSettings";
+import { channelFeeOf, createGlobalSettings, feeTaxFactor, feeTaxNote, type GlobalSettingsValue } from "../GlobalSettings";
 
 /* I5: the calculated lines (on-costs, fees, royalties, commissions, depreciation, amortisation, inventory, the accumulated start-up row, income tax). */
 
@@ -451,4 +451,37 @@ describe("a share of revenue charged on each Offering's own revenue", () => {
         });
     });
 
+});
+
+describe("the VAT or GST a marketplace adds to its fee (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)", () => {
+    const table = createGlobalSettings().channelFees;
+
+    test("a business not registered pays the tax on Etsy's, eBay's and Amazon's UK fees; a registered one reclaims it", () => {
+        const etsy = channelFeeRowFor("Etsy", table)!;
+        expect(feeTaxFactor(etsy, true)).toBeCloseTo(1.2, 5);
+        expect(feeTaxFactor(etsy, false)).toBe(1);
+        expect(feeTaxFactor(channelFeeRowFor("Amazon", table)!, true)).toBeCloseTo(1.2, 5);
+        expect(feeTaxNote(etsy, true)).toBe("Plus VAT at 20%: the business is not VAT registered.");
+        expect(feeTaxNote(etsy, false)).toBeNull();
+    });
+
+    test("each country's own rate; no tax where the marketplace adds none or the row is the founder's", () => {
+        expect(feeTaxFactor(channelFeeRowFor("Etsy", table, "IE")!, true)).toBeCloseTo(1.23, 5);
+        expect(feeTaxFactor(channelFeeRowFor("Etsy", table, "NZ")!, true)).toBeCloseTo(1.15, 5);
+        expect(feeTaxNote(channelFeeRowFor("Etsy", table, "AU")!, true)).toBe("Plus GST at 10%: the business is not GST registered.");
+        expect(feeTaxFactor(channelFeeRowFor("Etsy", table, "US")!, true)).toBe(1);
+        expect(feeTaxFactor(channelFeeRowFor("TikTok Shop", table)!, true)).toBe(1);
+        expect(feeTaxFactor(channelFeeRowFor("Stripe", table)!, true)).toBe(1);
+        expect(feeTaxFactor({ ...channelFeeRowFor("Etsy", table)!, status: "" }, true)).toBe(1);
+    });
+
+    test("the fee shown where it is paid carries the tax, with its note", () => {
+        const settings = createGlobalSettings();
+        const registered = chargedFeeFor("Etsy", settings, "GB", "GBP")!;
+        const not = chargedFeeFor("Etsy", settings, "GB", "GBP", true)!;
+        expect(registered.percent).toBe(10.98);
+        expect(not.percent).toBeCloseTo(13.18, 2);
+        expect(not.perOrder).toBeCloseTo(0.42, 2);
+        expect(not.note).toContain("Plus VAT at 20%");
+    });
 });
