@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,519 tests in 239 files.**
+**2,520 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,063 | 106 |
+| [Screens](#screens-every-test) | 1,064 | 106 |
 | [Business rules](#business-rules-every-test) | 973 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,063 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,064 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1775,7 +1775,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 26 tests)
+### src/components/notepad/ (3 files, 27 tests)
 
 #### linkDetail.test.ts (3)
 
@@ -1784,17 +1784,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names a whole card by its section, and a section by its title
   - goes deeper inside a card list: each card's place as it is numbered, from what is saved now
 
-#### Notepad.test.tsx (21)
+#### Notepad.test.tsx (22)
 
 - **the notepad** (4)
   - belongs to the person, not to an Organisation: kept under its own key, newest first
   - links a place once, finds the notes that link to a field, and forgets a removed link or note
   - says when a link no longer leads anywhere
   - names places by "#": Systems, pages and sections
-- **the notepad on the page** (5)
+- **the notepad on the page** (6)
   - opens from Notes in the Menu, with the count, and closes on Escape
   - deletes a note at once and offers it back, where it was, with its id, text and links
   - links a picked field without editing it, and outlines the field as in your notes
+  - on a touch screen ends the picking with the banner's Cancel, linking nothing
   - shows a noted field's notes on hover and focus, and marks them and the field each way while the Notepad is open
   - makes a link of what a picked element holds
 - **a dated note** (3)
