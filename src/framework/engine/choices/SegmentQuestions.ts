@@ -7,7 +7,7 @@
 import { DIFFERENTIATION_WORDS, OUTCOME_USER_WORDS } from "../ActivityClassification.ts";
 import { choiceLimit } from "../PositioningIds.ts";
 import { onlyPlanning } from "../BusinessStage.ts";
-import { paymentServiceName, providerOffered } from "../channels/ChannelFeeData.ts";
+import { providerOffered } from "../channels/ChannelFeeData.ts";
 
 /** The boxes of the Segment's Description, its user block, and "competitors": a question of the Segment asked once in its Competitors column, after the Competitor cards (Questions 14, K14). */
 export type SegmentBox = "demographics" | "geographics" | "business-data" | "purchasing" | "market-size" | "user" | "competitors";
@@ -537,22 +537,8 @@ const RAW_QUESTIONS: readonly SegmentQuestion[] = [
             "Select all that apply."
         ]
     },
-    // WHICH PAYMENT SERVICES (owner, 2026-11-15 16:26): asked where they pay by card or a digital wallet; each service names the fees its payments take (the Channel
-    // Fee Table's row for the Legal Entity's country), a service written in under Other its own row, "Entered by you".
-    {
-        id: "providers", box: "purchasing", group: "Buying & Paying", label: "Which payment services do you take payments with?", many: true,
-        options: [
-            { id: "stripe", label: "Stripe" },
-            { id: "sumup", label: "SumUp" },
-            { id: "square", label: "Square" },
-            { id: "zettle", label: "Zettle" },
-            { id: "paypal", label: "PayPal" },
-            { id: "shopify", label: "Shopify Payments" },
-            { id: "other", label: "Other" }
-        ],
-        other: true,
-        info: ["The services that take the card and wallet payments: each one's fees come from the Channel Fee Table in Settings for your country.", "Tick Other to write another."]
-    },
+    // (WHICH PAYMENT SERVICES, Box 4, 8a, removed (owner, 2026-12-14 09:55 UTC+2: "this question should not exist anymore"): a service's fees are an expense card on
+    // the sales place that uses it, such as Shopify Payments on the Online Store; a saved answer is no longer read.)
 
     /* ---- Box 5, Market Size & Industry Outlook ---- */
 
@@ -759,9 +745,6 @@ export function segmentQuestionAsked(question: SegmentQuestion, answers: Segment
         case "pay":
             // (YOUR CHOICE, NOT THE MARKETPLACE'S (owner, 2026-12-14 09:25 UTC+2): on a marketplace the marketplace sets how they pay, so it is not asked there.)
             return !has(answers, "setting", "marketplace");
-        case "providers":
-            // (Where they shop on a marketplace, the marketplace takes the payment and its own fee: no payment service of yours; 2.8, the second batch of the review; owner, 2026-11-18 00:46.)
-            return (has(answers, "pay", "card") || has(answers, "pay", "wallet")) && !has(answers, "setting", "marketplace");
         case "u-age": case "u-outcome":
             return context.endsUser;
         case "u-comfort":
@@ -852,17 +835,6 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
             const fit = [...new Set((context.forms ?? []).flatMap(form => MARKETPLACES_OF_FORM[form] ?? []))];
             // (And those that sell in the Organisation's country: providerOffered; owner, 2026-11-17 07:16.)
             return question.options.filter(option => keep(option, (fit.length === 0 || option.id === "other" || fit.includes(option.id)) && providerOffered(MARKETPLACE_PROVIDER[option.id] ?? "", context.country)));
-        }
-        case "providers": {
-            // (ORDERED BY WHERE THEY SHOP (owner, 2026-11-17): in a shop, the card readers first; online, the online payment services first; never locked.)
-            const setting = answers.setting ?? [];
-            const first = setting.includes("store") ? ["sumup", "square", "zettle"] : setting.some(id => ["mobile", "desktop", "marketplace", "multi"].includes(id)) ? ["stripe", "paypal", "shopify"] : [];
-            const rank = (id: string) => id === "other" ? first.length + 1 : first.includes(id) ? first.indexOf(id) : first.length;
-            // (Those that sell in the Organisation's country, each by its name there -- Zettle is PayPal Point of Sale in the US; owner, 2026-11-17 07:16.)
-            return question.options
-                .filter(option => keep(option, option.id === "other" || providerOffered(option.label, context.country)))
-                .map(option => ({ ...option, label: paymentServiceName(option.label, context.country) }))
-                .sort((a, b) => rank(a.id) - rank(b.id));
         }
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
@@ -1190,20 +1162,6 @@ export function writtenInRows(saved: readonly string[] | undefined): string[] {
     const list = saved ?? [];
     const rows = list.length === 1 && /[,;\n]/.test(list[0]) ? writtenInNames(list) : [...list];
     return rows.length > 0 ? rows : [""];
-}
-
-/**
- * THE PAYMENT SERVICES A SEGMENT'S PAYMENTS GO THROUGH (Which payment services do you take payments with?): the names ticked, then those written in under Other (each
- * once, several parted by commas). The fees of its Direct Payment channels are read by these names (the Channel Fee Table), a name written in its own row.
- */
-export function segmentPaymentServices(answers: SegmentAnswers, country?: string): string[] {
-    const question = QUESTIONS.find(entry => entry.id === "providers")!;
-    const chosen = answers.providers ?? [];
-    // (Each by its name in the Organisation's country: Zettle is PayPal Point of Sale in the US; owner, 2026-11-17 07:16.)
-    const ticked = question.options.filter(option => option.id !== "other" && chosen.includes(option.id)).map(option => paymentServiceName(option.label, country));
-    const written = chosen.includes("other") ? writtenInNames(answers["providers-other"]) : [];
-    const names = [...ticked, ...written];
-    return names.filter((name, at) => names.findIndex(other => other.toLocaleLowerCase() === name.toLocaleLowerCase()) === at);
 }
 
 /** Whether any question of a box has an answer. */

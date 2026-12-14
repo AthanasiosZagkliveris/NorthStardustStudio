@@ -20,12 +20,6 @@ describe("the Segment's long lists", () => {
         expect(offered([])).toHaveLength(9);
     });
 
-    it("orders the payment services by where they shop", () => {
-        const order = (setting: string[]) => ids(segmentOptions(segmentQuestion("providers"), { setting }, OPEN)).slice(0, 3);
-        expect(order(["store"])).toEqual(["sumup", "square", "zettle"]);
-        expect(order(["mobile"])).toEqual(["stripe", "paypal", "shopify"]);
-    });
-
 });
 
 describe("the Profile's social media (C2)", () => {
