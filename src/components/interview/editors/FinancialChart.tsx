@@ -12,7 +12,7 @@ import { FigureTable } from "./FinancialParts.tsx";
 */
 
 /** One series a month: bars stand on the zero line (up for a gain, down for a cost); a line joins the months. */
-export interface ChartSeries {
+interface ChartSeries {
     label: string;
     /** The app's chart colour it takes: money in, money out, the balance line, or the good and risk hues. */
     tone: "in" | "out" | "balance" | "good" | "risk";
@@ -26,7 +26,7 @@ export interface ChartSeries {
 }
 
 /** A month the chart marks with a dashed line and its words ("Break even", "Funds run out"). */
-export interface ChartMarker {
+interface ChartMarker {
     /** 1-based. */
     month: number;
     label: string;
