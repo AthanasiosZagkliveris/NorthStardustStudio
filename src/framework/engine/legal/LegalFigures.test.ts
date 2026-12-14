@@ -48,6 +48,10 @@ describe("the figures register", () => {
         expect(minimumWageOn("AU", "2026-07-01", 30)).toBe(26.44);
         expect(minimumWageOn("AU", "2026-06-30", 30)).toBe(24.95);
         expect(minimumWageOn("CA", "2026-06-01", 30)).toBe(18.15);
+        expect(minimumWageOn("CA", "2026-11-01", 30, { region: "ON" })).toBe(17.95);
+        expect(minimumWageOn("CA", "2026-11-01", 30, { region: "AB" })).toBe(15);
+        expect(minimumWageOn("CA", "2027-04-01", 30, { region: "PE" })).toBe(17.6);
+        expect(["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"].every(code => legalFigure("minimum-wage", "CA-" + code))).toBe(true);
         expect(minimumWageOn("US", "2026-08-01", 30)).toBe(7.25);
         expect(minimumWageOn("US", "2026-08-01", 30, { region: "CA" })).toBe(16.9);
         expect(minimumWageOn("US", "2026-08-01", 30, { region: "GA" })).toBe(7.25);
