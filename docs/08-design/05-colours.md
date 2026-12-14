@@ -274,7 +274,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
 | `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 9 | 6, 8 |
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
-| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 2 |  |
+| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 1 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
 | `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 61 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
@@ -378,7 +378,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
 | `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 4 |  |
 | `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
-| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 34 | 2, 3, 4, 6 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 33 | 2, 3, 4, 6 |
 | `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
 | `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
 | `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
@@ -693,7 +693,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `pages/capability-generator.css` | `--bg-primary`, `--bg-primary-tint`, `--bg-surface`, `--line-capability-input`, `--line-primary`, `--line-rule`, `--text-default`, `--text-primary`, `--text-quiet`, `--text-secondary` |
 | `pages/capability-overview.css` | `--bg-panel`, `--bg-primary-tint`, `--line-primary`, `--line-rule`, `--text-default`, `--text-muted`, `--text-primary`, `--text-secondary`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-mark-ink`, `--theme-text-ink` |
 | `pages/channel-resource-table.css` | `--bg-panel`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-edge` |
-| `pages/delivery.css` | `--bg-budget`, `--bg-danger-deep`, `--bg-hairline`, `--bg-hover`, `--line-pace`, `--line-rule`, `--text-danger-deep`, `--text-muted`, `--text-primary`, `--text-secondary`, `--text-strong` |
+| `pages/delivery.css` | `--bg-budget`, `--bg-danger-deep`, `--bg-hairline`, `--bg-hover`, `--line-pace`, `--text-muted`, `--text-primary`, `--text-secondary`, `--text-strong` |
 | `pages/demand.css` | `--bg-frost-60`, `--bg-neutral`, `--text-default`, `--text-faint`, `--text-muted`, `--text-secondary`, `--theme-bg-ground-alt`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-meter`, `--theme-line-result-edge` |
 | `pages/first-visit.css` | `--bg-help`, `--bg-overlay`, `--line-primary`, `--text-black`, `--text-body`, `--text-muted` |
 | `pages/global-settings.css` | `--bg-page`, `--bg-primary`, `--bg-primary-selected-hover`, `--line-grid`, `--text-danger`, `--text-default`, `--text-muted`, `--text-subtle`, `--theme-bg-hover`, `--theme-bg-ink`, `--theme-ground-paper` |
@@ -723,5 +723,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**148 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--line-rule` (32), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
+**148 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--text-primary` (32), `--line-rule` (31), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->
