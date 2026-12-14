@@ -24,6 +24,8 @@ interface DatedValue<T> {
     value: T;
     /** The day the value was published, where known (YYYY-MM-DD): a later value can be known long before it starts. */
     published?: string;
+    /** false where `from` is only a day the value was found in force (the source gives no start): the "i" then says "In force on", not "In force from". */
+    startKnown?: false;
 }
 
 export interface LegalFigure<T = unknown> {
@@ -65,6 +67,11 @@ function usState(state: string, values: DatedValue<WageBands>[], note?: string):
 /** A country's consumption-tax registration threshold (VAT, GST, GST/HST), in its currency. */
 function threshold(country: string, values: DatedValue<Record<string, number>>[], source: Source, reviewOn: string): LegalFigure<Record<string, number>> {
     return { id: "consumption-tax-threshold", country, label: "Registration threshold", unit: "per 12 months", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
+}
+
+/** A company registry's fees, as checked on 2026-11-19 (Questions 10, section 2). */
+function companyFees(country: string, value: DatedValue<Record<string, number>>, source: Source, review: Review): LegalFigure<Record<string, number>> {
+    return { id: "company-fees", country, label: "Company registry fees", unit: "one time, yearly", values: [value], source, checked: "2026-11-19", review };
 }
 
 /** A Canadian province's or territory's general minimum wage; its review day just before its usual announcement. */
@@ -159,6 +166,25 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     threshold("CA", [{ from: "1991-01-01", value: { "0": 30000 } }], SOURCES.caGstHstRegistrants, "05-01"),
     threshold("AU", [{ from: "2007-07-01", value: { "0": 75000 } }], SOURCES.auGstRegistration, "06-01"),
     threshold("NZ", [{ from: "2009-04-01", value: { "0": 60000 } }], SOURCES.nzGstRegistration, "06-01"),
+    // THE UNIVERSAL CREDIT STANDARD ALLOWANCE, a month (the floor of a founder's Personal Survival Budget, Questions 20 s13; Start Up Loans): a single person under
+    // 25 or 25 and over, a couple both under 25 or either 25 and over. Uprated each April with the first assessment period from 6 April.
+    {
+        id: "uc-standard-allowance",
+        country: "GB",
+        label: "Universal Credit standard allowance",
+        unit: "per month",
+        values: [{ from: "2026-04-06", value: { "single-under-25": 338.58, "single-25": 424.9, "couple-under-25": 528.34, "couple-25": 666.97 } }],
+        source: SOURCES.ukUniversalCreditAmounts,
+        checked: "2026-12-14",
+        // (Announced with the autumn Budget: read again each December.)
+        review: { yearlyOn: "12-01" }
+    },
+    // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
+    // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).
+    companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),
+    companyFees("CA", { from: "2026-11-19", startKnown: false, value: { formation: 200, annual: 12 } }, SOURCES.caCorporationsCanadaFees, { months: 12 }),
+    companyFees("AU", { from: "2026-07-01", value: { formation: 636, annual: 342 } }, SOURCES.auBusinessChangesJuly2026, { yearlyOn: "06-15" }),
+    companyFees("NZ", { from: "2026-11-19", startKnown: false, value: { formation: 136.55, annual: 57.2 } }, SOURCES.nzCompaniesOfficeFees, { months: 12 }),
     // THE CANADIAN PROVINCES AND TERRITORIES (each from its own government's page, read 2026-12-14): a province's rate applies to every employer but the
     // federally regulated ones, which pay the federal rate above (`minimumWageOn`). Values held from the first one confirmed on the page.
     province("AB", [{ from: "2018-10-01", value: { "0": 15 } }], SOURCES.albertaMinimumWage, "10-01"),
@@ -184,52 +210,52 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         checked: "2026-12-14",
         review: { yearlyOn: "01-02" }
     },
-    usState("AK", [{ from: "2026-07-01", value: { "0": 14 } }]),
-    usState("AZ", [{ from: "2026-07-01", value: { "0": 15.15 } }]),
-    usState("AR", [{ from: "2026-07-01", value: { "0": 11 } }]),
-    usState("CA", [{ from: "2026-07-01", value: { "0": 16.9 } }]),
-    usState("CO", [{ from: "2026-07-01", value: { "0": 15.16 } }]),
-    usState("CT", [{ from: "2026-07-01", value: { "0": 16.94 } }]),
-    usState("DE", [{ from: "2026-07-01", value: { "0": 15 } }]),
-    usState("DC", [{ from: "2026-07-01", value: { "0": 18.4 } }]),
-    usState("FL", [{ from: "2026-07-01", value: { "0": 14 } }]),
-    usState("GA", [{ from: "2026-07-01", value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
-    usState("HI", [{ from: "2026-07-01", value: { "0": 16 } }]),
-    usState("ID", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("IL", [{ from: "2026-07-01", value: { "0": 15 } }]),
-    usState("IN", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("IA", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("KS", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("KY", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("ME", [{ from: "2026-07-01", value: { "0": 15.1 } }]),
-    usState("MD", [{ from: "2026-07-01", value: { "0": 15 } }]),
-    usState("MA", [{ from: "2026-07-01", value: { "0": 15 } }]),
-    usState("MI", [{ from: "2026-07-01", value: { "0": 13.73 } }, { from: "2027-01-01", value: { "0": 15 } }], "$15.00 from 1 January 2027"),
-    usState("MN", [{ from: "2026-07-01", value: { "0": 11.41 } }]),
-    usState("MO", [{ from: "2026-07-01", value: { "0": 15 } }]),
-    usState("MT", [{ from: "2026-07-01", value: { "0": 10.85 } }], "$4.00 for businesses outside the federal law with sales of $110,000 or less"),
-    usState("NE", [{ from: "2026-07-01", value: { "0": 15 } }]),
-    usState("NV", [{ from: "2026-07-01", value: { "0": 12 } }]),
-    usState("NH", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("NJ", [{ from: "2026-07-01", value: { "0": 15.92 } }], "$15.23 for employers of fewer than 6 and seasonal work"),
-    usState("NM", [{ from: "2026-07-01", value: { "0": 12 } }]),
-    usState("NY", [{ from: "2026-07-01", value: { "0": 16 } }], "$17.00 in New York City, Nassau, Suffolk and Westchester"),
-    usState("NC", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("ND", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("OH", [{ from: "2026-07-01", value: { "0": 11 } }], "$7.25 for employers with gross receipts under $405,000"),
-    usState("OK", [{ from: "2026-07-01", value: { "0": 7.25 } }], "$2.00 for employers with fewer than 10 full-time employees and sales of $100,000 or less"),
-    usState("OR", [{ from: "2026-07-01", value: { "0": 15.55 } }], "$16.80 in the Portland metro area, $14.55 in non-urban counties"),
-    usState("PA", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("RI", [{ from: "2026-07-01", value: { "0": 16 } }]),
-    usState("SD", [{ from: "2026-07-01", value: { "0": 11.85 } }]),
-    usState("TX", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("UT", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("VT", [{ from: "2026-07-01", value: { "0": 14.42 } }]),
-    usState("VA", [{ from: "2026-07-01", value: { "0": 12.77 } }]),
-    usState("WA", [{ from: "2026-07-01", value: { "0": 17.13 } }]),
-    usState("WV", [{ from: "2026-07-01", value: { "0": 8.75 } }]),
-    usState("WI", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
-    usState("WY", [{ from: "2026-07-01", value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
+    usState("AK", [{ from: "2026-07-01", startKnown: false, value: { "0": 14 } }]),
+    usState("AZ", [{ from: "2026-07-01", startKnown: false, value: { "0": 15.15 } }]),
+    usState("AR", [{ from: "2026-07-01", startKnown: false, value: { "0": 11 } }]),
+    usState("CA", [{ from: "2026-07-01", startKnown: false, value: { "0": 16.9 } }]),
+    usState("CO", [{ from: "2026-07-01", startKnown: false, value: { "0": 15.16 } }]),
+    usState("CT", [{ from: "2026-07-01", startKnown: false, value: { "0": 16.94 } }]),
+    usState("DE", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
+    usState("DC", [{ from: "2026-07-01", startKnown: false, value: { "0": 18.4 } }]),
+    usState("FL", [{ from: "2026-07-01", startKnown: false, value: { "0": 14 } }]),
+    usState("GA", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
+    usState("HI", [{ from: "2026-07-01", startKnown: false, value: { "0": 16 } }]),
+    usState("ID", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("IL", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
+    usState("IN", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("IA", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("KS", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("KY", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("ME", [{ from: "2026-07-01", startKnown: false, value: { "0": 15.1 } }]),
+    usState("MD", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
+    usState("MA", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
+    usState("MI", [{ from: "2026-07-01", startKnown: false, value: { "0": 13.73 } }, { from: "2027-01-01", value: { "0": 15 } }], "$15.00 from 1 January 2027"),
+    usState("MN", [{ from: "2026-07-01", startKnown: false, value: { "0": 11.41 } }]),
+    usState("MO", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
+    usState("MT", [{ from: "2026-07-01", startKnown: false, value: { "0": 10.85 } }], "$4.00 for businesses outside the federal law with sales of $110,000 or less"),
+    usState("NE", [{ from: "2026-07-01", startKnown: false, value: { "0": 15 } }]),
+    usState("NV", [{ from: "2026-07-01", startKnown: false, value: { "0": 12 } }]),
+    usState("NH", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("NJ", [{ from: "2026-07-01", startKnown: false, value: { "0": 15.92 } }], "$15.23 for employers of fewer than 6 and seasonal work"),
+    usState("NM", [{ from: "2026-07-01", startKnown: false, value: { "0": 12 } }]),
+    usState("NY", [{ from: "2026-07-01", startKnown: false, value: { "0": 16 } }], "$17.00 in New York City, Nassau, Suffolk and Westchester"),
+    usState("NC", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("ND", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("OH", [{ from: "2026-07-01", startKnown: false, value: { "0": 11 } }], "$7.25 for employers with gross receipts under $405,000"),
+    usState("OK", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }], "$2.00 for employers with fewer than 10 full-time employees and sales of $100,000 or less"),
+    usState("OR", [{ from: "2026-07-01", startKnown: false, value: { "0": 15.55 } }], "$16.80 in the Portland metro area, $14.55 in non-urban counties"),
+    usState("PA", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("RI", [{ from: "2026-07-01", startKnown: false, value: { "0": 16 } }]),
+    usState("SD", [{ from: "2026-07-01", startKnown: false, value: { "0": 11.85 } }]),
+    usState("TX", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("UT", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("VT", [{ from: "2026-07-01", startKnown: false, value: { "0": 14.42 } }]),
+    usState("VA", [{ from: "2026-07-01", startKnown: false, value: { "0": 12.77 } }]),
+    usState("WA", [{ from: "2026-07-01", startKnown: false, value: { "0": 17.13 } }]),
+    usState("WV", [{ from: "2026-07-01", startKnown: false, value: { "0": 8.75 } }]),
+    usState("WI", [{ from: "2026-07-01", startKnown: false, value: { "0": 7.25 } }]),
+    usState("WY", [{ from: "2026-07-01", startKnown: false, value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
 ];
 
 /** A day as YYYY-MM-DD (a Date by its own calendar day, as the forecast's months are). */
@@ -334,6 +360,34 @@ export function minimumWageOn(country: string, date: Date | string, age: number,
         return regional;
     }
     return national === null ? regional : regional === null ? national : Math.max(national, regional);
+}
+
+/** A day as the app shows it: "1 Apr 2026". */
+function shownDay(day: string): string {
+    return new Date(day + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/**
+ * WHAT THE "i" SAYS OF A FIGURE (Research 25 s5.3): one sentence after the help text, beside the Source link -- when the value in force started, the next value
+ * where one is published (or, after the last published one, that the value is expected and on what basis), and when it was checked. `shown` writes one value as
+ * the place shows it ("£12.71"). Empty where the register holds no value on that day.
+ *   "In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026."
+ *   "Expected from 1 Apr 2028, the average of the last 3 rises. Checked 14 Dec 2026."
+ */
+export function figureNote<T>(id: string, country: string, date: Date | string, shown: (value: T) => string): string {
+    const figure = legalFigure(id, country);
+    const inForce = figureOn<T>(id, country, date);
+    const expected = figureExpectedOn<T>(id, country, date);
+    if (!figure || !inForce || !expected) {
+        return "";
+    }
+    const checked = " Checked " + shownDay(figure.checked) + ".";
+    if (expected.expected) {
+        return "Expected from " + shownDay(expected.from) + ", the average of the last " + Math.min(TREND_CHANGES, figure.values.length - 1) + " rises." + checked;
+    }
+    const start = figure.values.find(entry => entry.from === inForce.from)?.startKnown === false ? "In force on " + shownDay(figure.checked) : "In force from " + shownDay(inForce.from);
+    const next = inForce.until ? figure.values.find(entry => entry.from === inForce.until) : undefined;
+    return start + (next ? "; " + shown(next.value as T) + " from " + shownDay(next.from) : "") + "." + checked;
 }
 
 /** The day a row is next due for review: the first review day after its last check. */
