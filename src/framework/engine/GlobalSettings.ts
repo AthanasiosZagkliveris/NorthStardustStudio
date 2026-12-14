@@ -111,8 +111,32 @@ export const DEFAULT_USEFUL_LIFE: Record<string, string> = {
     "delivery-vehicles": "7"
 };
 
-/** The version of the app's fee data (ChannelFeeData.ts): raised when rows are added, so a saved table is given them once. */
-const CHANNEL_FEE_DATA_VERSION = 3;
+/** The version of the app's fee data (ChannelFeeData.ts): raised when rows are added or their figures change, so a saved table is given them once. */
+const CHANNEL_FEE_DATA_VERSION = 4;
+
+/**
+ * THE FIGURES VERSION 3 GAVE THE ROWS VERSION 4 CHANGES (each marketplace checked again, owner 2026-12-14 10:27 UTC+2): a saved row that still holds them
+ * -- commission, fixed fee and chargeback as version 3 gave them -- was left as the app gave it, and takes version 4's row; a row the founder changed keeps
+ * what it holds. ("" for a row version 3 gave no rate.)
+ */
+const VERSION_3_FIGURES: Readonly<Record<string, readonly [string, string, string]>> = {
+    "fee-etsy-gb": ["10.5", "0.20", "0"],
+    "fee-etsy-ie": ["10.5", "0.30", "0"],
+    "fee-etsy-us": ["9.5", "0.25", "0"],
+    "fee-etsy-ca": ["9.5", "0.25", "0"],
+    "fee-etsy-au": ["9.5", "0.25", "0"],
+    "fee-etsy-nz": ["9.5", "0.30", "0"],
+    "fee-ebay-gb": ["12.9", "0.30", "0.35"],
+    "fee-ebay-ie": ["", "", ""],
+    "fee-tiktok-shop-ie": ["", "", ""],
+    ...Object.fromEntries(["gb", "ie", "us", "ca", "au", "nz"].map(country => ["fee-gumroad-" + country, ["10", "0.50", "0"] as const]))
+};
+
+/** Whether a saved row still holds the figures version 3 gave it (VERSION_3_FIGURES); false for a row version 4 does not change. */
+function untouchedVersion3(row: ChannelFeeRow): boolean {
+    const figures = VERSION_3_FIGURES[row.id];
+    return figures !== undefined && row.commission === figures[0] && row.fixedFee === figures[1] && row.chargeback === figures[2];
+}
 
 /** The providers version 3 of the fee data adds (owner, 2026-11-17 07:16): their rows are given to a table saved at version 2. */
 const NEW_IN_VERSION_3: readonly string[] = ["PayPal Point of Sale", "eBay (private seller)"];
@@ -225,6 +249,11 @@ function savedChannelFees(entries: readonly unknown[], version: unknown): Channe
             return NEW_IN_VERSION_3.includes(datum.channel) ? [datum] : [];
         });
         return [...appRows, ...rows.filter(row => !data.some(datum => datum.id === row.id))];
+    }
+    // (FROM VERSION 3 (owner, 2026-12-14 10:27 UTC+2): each row the founder left as version 3 gave it takes version 4's figures, note and status.)
+    if (version === 3) {
+        const data = exampleChannelFees();
+        return rows.map(row => untouchedVersion3(row) ? data.find(datum => datum.id === row.id) ?? row : row);
     }
     const held = new Set(rows.map(row => row.channel.trim().toLowerCase() + "|" + row.country));
     return [...rows, ...exampleChannelFees().filter(row => !held.has(row.channel.trim().toLowerCase() + "|" + row.country))];

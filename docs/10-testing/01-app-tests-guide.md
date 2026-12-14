@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,510 tests in 239 files.**
+**2,511 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 964 | 77 |
+| [Business rules](#business-rules-every-test) | 965 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1903,9 +1903,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-77 files, 964 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 965 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 468 tests)
+### src/framework/engine/ (42 files, 469 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2312,7 +2312,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a tick when the item's words are edited, and matches the Profile by id
   - keeps each line's id through an edit, a new line, a split and a removal
 
-#### GlobalSettings.test.ts (18)
+#### GlobalSettings.test.ts (19)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -2325,8 +2325,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the readers** (2)
   - give the useful life of a group, the capitalisation limit and the reserve
   - work out the channel fee of the cost model: Stripe (UK cards, checked 14/11/2026) on 100,000 and 4,000 orders is 2,800
-- **the channel fee data** (5)
+- **the channel fee data** (6)
   - gives a table saved at version 2 the rows checked on 2026-11-17, keeps a row the founder changed, and adds the new providers in the data's order
+  - gives a table saved at version 3 the marketplace rows checked again on 2026-12-14, and keeps a row the founder changed
   - never offers a provider where it does not sell, and names Zettle PayPal Point of Sale in the US
   - holds a row for every listed provider and marketplace in each of the six countries
   - migrates a saved table: its rows become the UK's, and the rows it lacks are added once
@@ -3161,7 +3162,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the defaults start from the checked rates, Stripe Terminal before Stripe, each country its own row (owner, 2026-11-15 15:10)
   - a row with no rate, or not available in the country, is never charged
   - a subchannel is matched by its own name, else by its expense cards' names
-  - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.18)
+  - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)
 - **a share of revenue charged on each Offering's own revenue** (6)
   - 2% of A's 6,000 and B's 4,000 is 120 and 80, whatever the 70/30 shares say
   - with no shares saved, both carry the full rate
