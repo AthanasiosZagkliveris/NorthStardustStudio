@@ -56,6 +56,9 @@ export interface BusinessEngagementEditorProps {
     /** The organisation's currency, for what a channel's resources cost. */
     currency?: string;
 
+    /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
+    notTaxRegistered?: boolean;
+
     /** The Global Settings: their Channel Fee Table, read (never written) by the Fees line of a paying subchannel's card (Questions 18, section 1.4). */
     globalSettings?: unknown;
 
