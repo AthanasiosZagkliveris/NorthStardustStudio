@@ -18,6 +18,8 @@ export interface CardField {
     control: ReactNode;
     by?: "row" | "business" | "band";
     info?: InfoPoint[];
+    /** The "i" drawn as the red warning mark ("!"), its points the warning; by "business" only. */
+    infoTone?: "warning";
     /** The "i" lists all its points (an optional field's). */
     fullList?: boolean;
     /** The field's key where its label was renamed (FieldKeys.ts). */
@@ -156,7 +158,7 @@ function drawn(part: CardPart, at: number): ReactNode {
         }
         if (part.by === "business") {
             return (
-                <BusinessField key={"field-" + part.field} label={part.field} info={part.info} inline={part.inline} side={part.side} fieldId={part.keyLabel} tick={part.tick} className={part.className}>
+                <BusinessField key={"field-" + part.field} label={part.field} info={part.info} infoTone={part.infoTone} inline={part.inline} side={part.side} fieldId={part.keyLabel} tick={part.tick} className={part.className}>
                     {part.control}
                 </BusinessField>
             );

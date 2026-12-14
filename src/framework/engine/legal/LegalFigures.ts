@@ -520,6 +520,52 @@ export function minimumWageOn(country: string, date: Date | string, age: number,
     return national === null ? regional : regional === null ? national : Math.max(national, regional);
 }
 
+/**
+ * THE TWO MINIMUMS A STAFF CARD'S PAY IS HELD TO (owner, 2026-12-14: "Cannot go lower that the minimum ... If the wadges are above the legal (above 21) no need
+ * to ask anything ... between ... just appear a warning message"): `lowest`, the lowest rate the law allows anyone on the day (the youngest band, the
+ * apprentice rate, New Zealand's starting-out rate), and `adult`, the rate for the oldest band. null where the register holds no rate for the country.
+ */
+export function minimumWageRange(country: string, date: Date | string, region?: string): { lowest: number; adult: number } | null {
+    const bandsIn = (key: string) => figureExpectedOn<WageBands>("minimum-wage", key, date)?.value;
+    const national = bandsIn(country);
+    const regional = region ? bandsIn(country + "-" + region) : undefined;
+    const ages = [...new Set([...Object.keys(national ?? {}), ...Object.keys(regional ?? {})].filter(key => /^\d+$/.test(key)).map(Number))];
+    const rates = [
+        ...ages.map(age => minimumWageOn(country, date, age, { region })),
+        minimumWageOn(country, date, 16, { region, apprentice: { firstYear: true } }),
+        // (A rate the card names, as New Zealand's starting-out and training rate, is in the national bands under its own key.)
+        ...Object.entries(national ?? {}).filter(([key]) => !/^\d+$/.test(key) && key !== "apprentice").map(([, rate]) => rate)
+    ].filter((rate): rate is number => rate !== null);
+    const adult = minimumWageOn(country, date, 200, { region });
+    return adult === null || rates.length === 0 ? null : { lowest: Math.min(...rates, adult), adult };
+}
+
+/** A Staff card's pay an hour: its price where it is paid Per hour, a Monthly price over the hours a month they give; null where neither is known. */
+export function hourlyPayOf(cost: { price: string; frequency: string; unit: string }, hoursAMonth = ""): number | null {
+    const price = Number.parseFloat(cost.price.replace(/,/g, ""));
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    if (!(price > 0)) {
+        return null;
+    }
+    if (cost.frequency === "per-unit" && cost.unit === "hour") {
+        return price;
+    }
+    return cost.frequency === "monthly" && hours > 0 ? price / hours : null;
+}
+
+/**
+ * A pay against those minimums: "below" the lowest (raised to it), "under-adult" between the two (legal only for younger staff or apprentices: a warning),
+ * else "ok". An hourly pay of null (a monthly pay with no hours) is not judged.
+ */
+export function payAgainstMinimum(hourly: number | null, range: { lowest: number; adult: number } | null): "below" | "under-adult" | "ok" {
+    if (hourly === null || range === null || !(hourly > 0)) {
+        return "ok";
+    }
+    // (To the penny: £12.705 typed is not under £12.71.)
+    const pence = Math.round(hourly * 100);
+    return pence < Math.round(range.lowest * 100) ? "below" : pence < Math.round(range.adult * 100) ? "under-adult" : "ok";
+}
+
 /** A day as the app shows it: "1 Apr 2026". */
 function shownDay(day: string): string {
     return new Date(day + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
