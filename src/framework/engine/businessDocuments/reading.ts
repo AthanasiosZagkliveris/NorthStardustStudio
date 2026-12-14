@@ -284,7 +284,7 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
     const drawings = ownersTakeDrawings(legalEntity.organisation.legalForm);
 
     const calculated = settings
-        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, engagement }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage, lines, capability, settings, openingDate: settings.openingDate, drawings, country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement }, incomeTaxRate(financial))
         : undefined;
     // The cash to raise before the opening, which the Establishment need is (ContingencyFunds.ts).
     const natureContext = settings ? { openingDate: settings.openingDate, capitalisationLimit: capitalisationLimitOf(settings), assetUnitCosts: assetUnitCostsOf(capability) } : undefined;

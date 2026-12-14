@@ -83,6 +83,11 @@ function usState(state: string, values: DatedValue<WageBands>[], note?: string):
     };
 }
 
+/** A country's standard consumption-tax rate (VAT, GST), in %. */
+function taxRate(country: string, values: DatedValue<number>[], source: Source, reviewOn: string): LegalFigure<number> {
+    return { id: "consumption-tax-rate", country, label: "Standard rate", unit: "%", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
+}
+
 /** A country's consumption-tax registration threshold (VAT, GST, GST/HST), in its currency. */
 function threshold(country: string, values: DatedValue<Record<string, number>>[], source: Source, reviewOn: string): LegalFigure<Record<string, number>> {
     return { id: "consumption-tax-threshold", country, label: "Registration threshold", unit: "per 12 months", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
@@ -203,6 +208,13 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
     threshold("CA", [{ from: "1991-01-01", value: { "0": 30000 } }], SOURCES.caGstHstRegistrants, "05-01"),
     threshold("AU", [{ from: "2007-07-01", value: { "0": 75000 } }], SOURCES.auGstRegistration, "06-01"),
     threshold("NZ", [{ from: "2009-04-01", value: { "0": 60000 } }], SOURCES.nzGstRegistration, "06-01"),
+    // THE CONSUMPTION TAX'S STANDARD RATE, in % (a marketplace's fee carries it where the marketplace charges it and the business is not registered:
+    // ChannelFeeData's `feeTax`, owner 2026-12-14 10:27 UTC+2). Canada's is the 5% GST: the HST provinces' higher rate is not held. Reviewed yearly, after each budget.
+    taxRate("GB", [{ from: "2011-01-04", value: 20 }], SOURCES.ukVatRates, "12-01"),
+    taxRate("IE", [{ from: "2021-03-01", value: 23 }], SOURCES.ieCurrentVatRates, "11-01"),
+    taxRate("CA", [{ from: "2008-01-01", value: 5 }], SOURCES.caGstHstWhichRate, "05-01"),
+    taxRate("AU", [{ from: "2000-07-01", value: 10 }], SOURCES.auNzGstCompared, "06-01"),
+    taxRate("NZ", [{ from: "2010-10-01", value: 15 }], SOURCES.auNzGstCompared, "06-01"),
     // THE UNIVERSAL CREDIT STANDARD ALLOWANCE, a month (the floor of a founder's Personal Survival Budget, Questions 20 s13; Start Up Loans): a single person under
     // 25 or 25 and over, a couple both under 25 or either 25 and over. Uprated each April with the first assessment period from 6 April.
     {

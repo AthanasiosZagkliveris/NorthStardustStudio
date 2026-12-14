@@ -1,7 +1,8 @@
 import { parseAmount } from "./financial/Amounts.ts";
 import { randomId } from "./answers/Readers.ts";
 import { DEFAULT_STAGE_DURATIONS, type StageDurations } from "./BusinessStage.ts";
-import { CHANNEL_FEE_DATA, FEE_COUNTRIES, type ChannelFeeStatus } from "./channels/ChannelFeeData.ts";
+import { CHANNEL_FEE_DATA, FEE_COUNTRIES, feeTaxed, type ChannelFeeStatus } from "./channels/ChannelFeeData.ts";
+import { figureOn } from "./legal/LegalFigures.ts";
 
 /*
     GLOBAL SETTINGS (the cost model, section 6): the rates and limits the calculated lines read, held in ONE place so that when a rate changes
@@ -352,6 +353,30 @@ export const targetReserveMonthsOf = (settings: GlobalSettingsValue): number => 
 export function channelFeeOf(row: ChannelFeeRow, revenue: number, orders: number): number {
     const percent = (settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0);
     return Math.round((revenue * percent / 100 + (settingNumber(row.fixedFee) ?? 0) * orders) * 100) / 100;
+}
+
+/**
+ * THE TAX ON A MARKETPLACE'S FEE (owner, 2026-12-14 10:27 UTC+2: fees per marketplace): where the marketplace adds VAT or GST to its fees (feeTaxed) and the
+ * business is not registered for it, the fee costs that much more -- 1 plus the country's standard rate (the register's "consumption-tax-rate") --; 1 for
+ * a registered business (it reclaims the tax), a row the founder made, or a marketplace that adds none. Etsy UK for a business not VAT registered: 1.2.
+ */
+export function feeTaxFactor(row: ChannelFeeRow, notRegistered: boolean, date: Date | string = new Date()): number {
+    const country = row.country.trim() || "GB";
+    if (!notRegistered || row.status === "" || !feeTaxed(row.channel, country)) {
+        return 1;
+    }
+    return 1 + (figureOn<number>("consumption-tax-rate", country, date)?.value ?? 0) / 100;
+}
+
+/** The note beside a fee the tax is added to: "Plus VAT at 20%: the business is not VAT registered." Null where none is added. */
+export function feeTaxNote(row: ChannelFeeRow, notRegistered: boolean, date: Date | string = new Date()): string | null {
+    const factor = feeTaxFactor(row, notRegistered, date);
+    if (factor === 1) {
+        return null;
+    }
+    const taxName = ["GB", "IE"].includes(row.country.trim() || "GB") ? "VAT" : "GST";
+    const rate = Math.round((factor - 1) * 10000) / 100;
+    return "Plus " + taxName + " at " + rate + "%: the business is not " + taxName + " registered.";
 }
 
 /**

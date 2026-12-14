@@ -59,6 +59,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
             onChangeCapability={onChangeBusinessCapability}
             onOpenCapability={onOpenBusinessCapability}
             currency={organisationCurrency}
+            notTaxRegistered={asLegalEntityValue(legalEntity).tax.consumptionTaxStatus !== "yes"}
             globalSettings={globalSettings}
             financialSustainability={financialSustainability}
             asTiles
