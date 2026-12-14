@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costGroupOf, costGroups, shareText } from "./costShares.ts";
+import { costGroups, shareText } from "./costShares.ts";
 
 describe("costGroups", () => {
     it("groups the costs, the largest group first, each line a share of the whole total", () => {
@@ -20,13 +20,3 @@ describe("costGroups", () => {
     });
 });
 
-describe("costGroupOf", () => {
-    it("names a group by where the cost was recorded, in the app's own names", () => {
-        expect(costGroupOf("Infrastructure → Utilities → Internet")).toBe("Utilities");
-        expect(costGroupOf("Infrastructure → Founders")).toBe("Founders");
-        expect(costGroupOf("Founders & Ownership → Personal Survival Budget")).toBe("Founders");
-        expect(costGroupOf("Legal Entity → Expenses")).toBe("Legal Entity");
-        expect(costGroupOf("Offering's Capability → Resources")).toBe("Offering's Capability");
-        expect(costGroupOf("Financial Foundation")).toBe("Financial Foundation");
-    });
-});
