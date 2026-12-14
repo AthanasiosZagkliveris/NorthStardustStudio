@@ -125,7 +125,16 @@ Asked by the owner on 2026-12-14 (08:39 UTC+2): "for these changes should keep a
 
 **What is known three years ahead (UK minimum wage, read 2026-12-14).** In law, one year ahead: the rates from 1 April 2027 (£13.21, £11.27, £8.31, £8.31) were published in October 2026 (gov.uk, Minimum wage rates for 2027). The direction, without figures: the government's remit asks the Low Pay Commission to use two-thirds of median earnings as the key reference point, which the Commission estimates would need £13.44 by October 2027, and restates the commitment to align the 18 to 20 rate with the National Living Wage, the timing left to the Commission (LPC consultation letter 2026; LPC advice on 2027 rates). The recent rises: 6.7% (2025), 4.1% (2026), 3.9% (2027).
 
-**Expected values (proposed, the owner's choice pending).** After the last published value has run a year, `figureExpectedOn` projects it: each later year grows by the average yearly rise of the last three published changes, band by band, to two decimals, on the same day of the year (for the UK minimum wage about 4.9% a year: £13.86 from April 2028). A projected value is always marked "expected" in the "i" and the Review, never shown as law; an edition is never projected. The alternative is to use published values only, later years repeating the last one.
+**Expected values (decided by the owner, 2026-12-14 10:04 UTC+2: "prioritise 1st the published, and then the backed and labelled"; built).** The forecast uses the published value of each month first. After the last published value has run a year, `figureExpectedOn` takes for each later year, on the same day of the year, the best supported value there is, in this order:
+
+| Level | Basis | Where held | Rows today |
+|---|---|---|---|
+| 1 | Published in law | `values` | every row |
+| 2 | A formula set in law, with the official inflation forecast for the year before | the row's `indexation` (rounding step, forecast by year, the law and the forecast as sources) | Canada federal minimum wage: Canada Labour Code s178.1, CPI ratio rounded up to $0.05, never lower; Bank of Canada October 2026 projection 2.9% (2026), 3.1% (2027), 2.2% (2028): $18.70 (2027), $19.30 (2028), $19.75 (2029) |
+| 3 | An official estimate of a later value | a dated value with `estimate` (its source); never in force (`figureOn` skips it) | none yet: the Low Pay Commission publishes its central estimate for the year ahead each spring (the April 2028 estimate is due in spring 2027; the nightly review catches it) |
+| 4 | The trend: the average yearly rise of the last three published changes, band by band | computed | every other figure (UK about 4.9% a year: £13.86 from April 2028) |
+
+A year the forecast does not reach falls back to the next level; a value is labelled by the weakest level it took (`basis`). Values are shown to two decimals. A projected value is always marked "expected" with its basis in the "i" ("Expected from 1 Apr 2027, the law's yearly rise by consumer prices, with the Bank of Canada's forecast.") and the Review, never shown as law; an edition is never projected. The Canadian provinces and US states that index their rates by law use their own region's prices, for which no official forecast exists: they stay on the trend (level 4). A row with `indexation` is read again every 3 months, as the Bank of Canada updates its projection each quarter.
 
 ## 6. The Review section
 
@@ -158,7 +167,6 @@ Each step is its own short PR, merged once green.
 
 ## 8. Open for the owner
 
-- Expected values beyond the published ones, or published values only (5.7).
 - R5, the Handbook's "Figures in force" list: add it or not.
 
 ## 9. Sources
