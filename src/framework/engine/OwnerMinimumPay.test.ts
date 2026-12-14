@@ -52,9 +52,12 @@ describe("the owner's minimum pay in Costs", () => {
 
     it("reads the owner's Survival Budget tile where there is one (Questions 20 s18): its Minimum Pay, before the founder's card", () => {
         const survival = { ann: { lives: "alone", rent: "800", incomeOn: true, income: [{ id: "i", type: "earnings", amount: "500" }] } };
-        const line = linesFor("", { householdCosts: "2100" }, { survival }).find(entry => entry.id === "owner-pay-ann");
+        const loan = [{ type: "bank-loan" }];
+        const line = linesFor("", { householdCosts: "2100" }, { survival, funding: loan }).find(entry => entry.id === "owner-pay-ann");
         // (Rent £800 and the living expenses at least £424.90, less £500 of income.)
         expect(line?.amount).toBe(724.9);
-        expect(linesFor("1800", {}, { survival }).some(entry => entry.id === "owner-pay-ann")).toBe(false);
+        expect(linesFor("1800", {}, { survival, funding: loan }).some(entry => entry.id === "owner-pay-ann")).toBe(false);
+        // (Without a loan the budget is not asked, so it does not count: the founder's card's household does.)
+        expect(linesFor("", { householdCosts: "2100" }, { survival }).find(entry => entry.id === "owner-pay-ann")?.amount).not.toBe(724.9);
     });
 });
