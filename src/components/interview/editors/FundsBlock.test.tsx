@@ -280,4 +280,31 @@ describe("Costs by group (Questions 20, s1)", () => {
         expect(tile?.querySelector(".financial-tile-detail")?.textContent).toMatch(/^Until [A-Z][a-z]{2} \d{4}$/);
     });
 
+
+    it("says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        render(
+            <FinancialFoundationEditor
+                value={{ ...(valueOf(5) as object), funding: [] }}
+                onChange={() => undefined}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                sustainability={valueOf(4)}
+                currency="GBP"
+                openingDate="2025-04-01"
+            />
+        );
+        openTile("Costs");
+        const tile = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(entry => entry.querySelector(".financial-tile-label")?.textContent?.startsWith("Cash to break even"));
+        expect(tile?.className).toContain("financial-tile-risk");
+        expect(tile?.textContent).toMatch(/£[\d,]+ not covered yet/);
+        const notes = [...document.querySelectorAll(".financial-section-body > .financial-inline-note")].map(note => note.textContent);
+        expect(notes.length).toBeGreaterThan(0);
+        expect(notes.length).toBeLessThanOrEqual(3);
+        expect(notes[0]).toMatch(/^£[\d,]+ of the cash to break even is not covered yet/);
+    });
+
 });

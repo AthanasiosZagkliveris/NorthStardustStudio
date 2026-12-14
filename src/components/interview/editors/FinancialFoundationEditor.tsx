@@ -12,7 +12,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, whatItWouldTake } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroupOf, costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -496,6 +496,32 @@ export default function FinancialFoundationEditor({
         return when.split(" \u2013 ").pop() ?? "";
     }
 
+    /**
+     * WHAT TO DO WHEN THE CASH RUNS OUT (owner, 2026-12-14 07:59 UTC+2; Questions 20 s1, "Cash runs out"): where the money recorded falls short of the cash to break even,
+     * up to three notes, never blocking: the amount still to find and where it is recorded; the smallest single change that would hold the cash at zero or above
+     * (whatItWouldTake, each lever on its own); the largest launch cost group besides the founders (their pay is not bought from anyone), spent later or for less, where it is at least a tenth of the shortfall (a £279 fee is no lever on £14,183).
+     */
+    function cashLevers(largestLaunch: { name: string; amount: number } | undefined) {
+        if (position.gap <= 0.005) {
+            return null;
+        }
+        const take = whatItWouldTake(revenuePage, page, lines, legalEntity, format);
+        const levers = take.holds ? [] : [
+            ...(take.prices !== null ? ["prices up " + take.prices + "%"] : []),
+            ...(take.sales !== null ? ["sales up " + take.sales + "%"] : []),
+            ...(take.costs !== null ? ["costs down " + take.costs + "%"] : []),
+            ...(take.earlier !== null && take.earlier > 0 ? ["the first sales " + take.earlier + (take.earlier === 1 ? " month" : " months") + " earlier"] : [])
+        ];
+        const notes = [
+            take.holds && take.sought > 0.005
+                ? format(position.gap) + " of the cash to break even is not covered yet: the funding you are seeking covers it once it is confirmed."
+                : format(position.gap) + " of the cash to break even is not covered yet: ask for at least this, and record it on the Funding tile.",
+            ...(levers.length > 0 ? ["Or any one of these keeps the cash above zero: " + levers.join(", ") + "."] : []),
+            ...(largestLaunch && largestLaunch.amount >= position.gap * 0.1 ? ["The largest launch costs are " + largestLaunch.name + ", " + format(largestLaunch.amount) + ": spending less on them, or later, lowers the cash needed."] : [])
+        ];
+        return notes.map(note => <p key={note} className="financial-muted financial-inline-note" role="note">{note}</p>);
+    }
+
     function costsSection() {
 
         const setting = (text: string, empty = "not set") => text.trim() !== "" ? text.trim() : empty;
@@ -551,7 +577,13 @@ export default function FinancialFoundationEditor({
                     ...(position.need > 0.005 ? [{
                         label: "Cash to break even",
                         value: format(position.need),
-                        ...(cashBreakEvenUntil() ? { detail: "Until " + cashBreakEvenUntil() } : {}),
+                        // (CASH RUNS OUT (owner, 2026-12-14 07:59 UTC+2, "what can I do for the last 2 warnings"): the money recorded falls short of it -- the risk tone and
+                        // the shortfall beside the figure, the levers under the tiles.)
+                        ...(position.gap > 0.005 ? { tone: "risk" as const } : {}),
+                        ...(cashBreakEvenUntil() || position.gap > 0.005 ? { detail: [
+                            ...(cashBreakEvenUntil() ? ["Until " + cashBreakEvenUntil()] : []),
+                            ...(position.gap > 0.005 ? [format(position.gap) + " not covered yet"] : [])
+                        ] } : {}),
                         info: [
                             "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
                             ...position.needs.filter(need => need.amount > 0.005).map(need => need.label + ": " + format(need.amount) + (need.when ? ", " + need.when : "") + "."),
@@ -559,6 +591,7 @@ export default function FinancialFoundationEditor({
                         ]
                     }] : [])
                 ]} />
+                {cashLevers(launchGroups.groups.find(group => group.name !== "Founders"))}
 
                 {/* THE COSTS BY GROUP (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; 23:29 UTC+2: grouped as Brixx groups them, a group drilled to
                     its lines, each line a % of the total; Questions 20, s1): what launching takes, then what a month costs, each by the group where it was recorded,
