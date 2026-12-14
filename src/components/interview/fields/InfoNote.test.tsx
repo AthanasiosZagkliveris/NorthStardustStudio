@@ -29,7 +29,7 @@ describe("InfoNote", () => {
 
         // The full Harvard reference, its address the link.
         expect(document.querySelector(".harvard-reference")?.textContent).toBe(harvardReference(SOURCES.breakEvenPoint));
-        expect(document.querySelector(".harvard-reference em")?.textContent).toBe("Calculate your startup costs: break-even point");
+        expect(document.querySelector(".harvard-reference cite.harvard-reference-title")?.textContent).toBe("Calculate your startup costs: break-even point");
         const link = screen.getByRole("link", { name: SOURCES.breakEvenPoint.url });
         expect(link.getAttribute("href")).toBe(SOURCES.breakEvenPoint.url);
         expect(link.getAttribute("target")).toBe("_blank");

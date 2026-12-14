@@ -49,8 +49,10 @@
  *   Author (Year) 'Part', in Book. Place: Publisher. Available at: ...
  *   Author (Year) 'Article', Journal, 9(2), pp. 139-155. Available at: ...
  *
- * The title of the work that stands on its own is in italics: the page
- * or book itself, or the book or journal a part is in.
+ * The title of the work that stands on its own is marked as the work's
+ * title (the page or book itself, or the book or journal a part is in)
+ * and drawn upright: no italics in the app (Design 2 s16, "Reading for
+ * everyone"); its place in the reference names it.
  */
 export interface Source {
 
@@ -216,10 +218,10 @@ export function harvardCitation(source: Source): string {
     return "(" + who + ", " + source.year + ")";
 }
 
-/** One piece of a reference as it is drawn: plain, in italics (the title of a work), or the address (a link). */
+/** One piece of a reference as it is drawn: plain, the title of a work (upright, Design 2 s16), or the address (a link). */
 interface ReferencePart {
     text: string;
-    italic?: boolean;
+    work?: boolean;
     link?: boolean;
 }
 
@@ -228,12 +230,12 @@ export function harvardParts(source: Source): ReferencePart[] {
     const parts: ReferencePart[] = [{ text: authorList(source) + " (" + source.year + ") " }];
     if (source.in) {
         parts.push({ text: "‘" + source.title + "’, " + (source.inBook ? "in " : "") });
-        parts.push({ text: source.in, italic: true });
+        parts.push({ text: source.in, work: true });
         parts.push({ text: source.details ? (source.inBook ? ". " : ", ") + source.details + ". " : ". " });
     } else {
         // A title that ends in its own mark ("What's changed?") takes no full stop after it.
         const stop = /[?!]$/.test(source.title) ? " " : ". ";
-        parts.push({ text: source.title, italic: true });
+        parts.push({ text: source.title, work: true });
         parts.push({ text: source.details ? stop + source.details + ". " : stop });
     }
     parts.push({ text: "Available at: " });

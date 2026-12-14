@@ -575,8 +575,6 @@ label:has(> input[type="checkbox"]) > :not(input) {
 
     font-size: var(--font-small);
 
-    font-style: italic;
-
     /* (--text-muted: the note holds 4.5:1 on a tinted question band in light, sepia and dark.) */
     color: var(--text-muted);
 

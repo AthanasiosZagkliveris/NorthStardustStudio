@@ -72,14 +72,14 @@ describe("accepted sources", () => {
         expect(harvardReference(SOURCES.ukSicCodes)).toBe(
             "Companies House (2025) Standard industrial classification of economic activities (SIC). Available at: " +
             SOURCES.ukSicCodes.url + " (Accessed: 1 October 2026).");
-        // A part of a book: the part in quotation marks, the book in italics, then place and publisher.
+        // A part of a book: the part in quotation marks, the book as the work, then place and publisher.
         const chapter = harvardParts(SOURCES.breakEvenInDollars);
         expect(chapter.map(part => part.text).join("")).toBe(
             "Franklin, M., Graybeal, P. and Cooper, D. (2019) ‘3.2 Calculate a Break-Even Point in Units and Dollars’, in Principles of Accounting, Volume 2: Managerial Accounting. " +
             "Houston, TX: OpenStax, Rice University. Available at: " + SOURCES.breakEvenInDollars.url + " (Accessed: 29 September 2026).");
-        expect(chapter.filter(part => part.italic).map(part => part.text)).toEqual(["Principles of Accounting, Volume 2: Managerial Accounting"]);
+        expect(chapter.filter(part => part.work).map(part => part.text)).toEqual(["Principles of Accounting, Volume 2: Managerial Accounting"]);
         expect(chapter.filter(part => part.link).map(part => part.text)).toEqual([SOURCES.breakEvenInDollars.url]);
-        // An article: the journal in italics, then volume, issue and pages; four or more authors as "et al.".
+        // An article: the journal as the work, then volume, issue and pages; four or more authors as "et al.".
         expect(harvardReference(SOURCES.customerLifetime)).toContain("Gupta, S. et al. (2006) ‘Modeling Customer Lifetime Value’, Journal of Service Research, 9(2), pp. 139–155. Available at:");
         // Editors.
         expect(harvardReference(SOURCES.contrastRatio)).toMatch(/^Kirkpatrick, A\. et al\. \(eds\) \(2025\) /);

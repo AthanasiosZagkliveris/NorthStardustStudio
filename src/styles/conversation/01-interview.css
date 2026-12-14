@@ -266,8 +266,6 @@
 
     color:var(--text-subtle);
 
-    font-style:italic;
-
 }
 
 /* ==========================================================
@@ -324,14 +322,14 @@
 }
 
 /* The question the System answers: the lead, at the subheading
-   size, in italics and the ink of the text rather than bold, after
+   size, upright (no italics, Design 2 s16 "Reading for everyone") in
+   the ink of the text rather than bold, after
    a dialogue dash (U+2015) the layout draws, never the content. */
 .intro-guiding-question{
 
     margin:0 0 var(--space-field);
 
     font-size:var(--font-h3);
-    font-style:italic;
     font-weight:500;
     line-height:var(--intro-lead-line);
 
