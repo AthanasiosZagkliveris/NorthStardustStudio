@@ -89,7 +89,7 @@ export function offeringCosts(lines: CostLine[], offeringId: string): OfferingCo
 }
 
 /** One thing a sale of an Offering costs, from a card linked to it. */
-export interface SaleUse {
+interface SaleUse {
     name: string;
     /** The amount, or for a share of the price its percent. */
     amount: number;
@@ -97,7 +97,7 @@ export interface SaleUse {
 }
 
 /** A card linked to the Offering, as "One sale uses" reads it. */
-export interface SaleCard {
+interface SaleCard {
     name: string;
     price: string;
     frequency: string;
