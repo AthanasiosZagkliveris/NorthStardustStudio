@@ -34,7 +34,7 @@ import { toggledIn } from "../../fields/toggledIn.ts";
 import { BusinessEngagementEditorProps, CONTENT_OF_THE_TABLE } from "./shared.tsx";
 import { dismissedAfter, relationshipTypesOf, withAnswerChannels, withAnswerSources , withAnswerActions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { businessRelationshipInteractions } from "../../../../framework/engine/businessFoundation/engagementPage.ts";
-import { chargedFeeOf, foreignFeeNote } from "../../../../framework/engine/GlobalSettings.ts";
+import { chargedFeeOf, feeTaxFactor, feeTaxNote, foreignFeeNote } from "../../../../framework/engine/GlobalSettings.ts";
 import { offeringChannelRevenue } from "../../../../framework/engine/DemandCapacity.ts";
 
 export function useEngagementState(props: BusinessEngagementEditorProps) {
@@ -60,6 +60,8 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
     onOpenCapability,
 
     currency = "",
+
+    notTaxRegistered = false,
 
     globalSettings,
 
@@ -832,8 +834,10 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         // row it reads (owner, 2026-11-14 13:54) --, the lines under it at the Links' gaps, each whole; owner, 2026-11-14 18:11: "The Fees too".)
         // (The fee as the totals charge it: commission and chargebacks on the sale, the fixed fee per order; a fixed fee in another currency left out, and said so.)
         const foreign = found ? foreignFeeNote(found.row, currency) : null;
+        // (The VAT or GST a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
+        const tax = found ? feeTaxNote(found.row, notTaxRegistered) : null;
         const lines = found
-            ? [rate + " (" + found.row.channel + ")", ...(found.row.note.trim() ? [found.row.note.trim()] : []), ...(foreign ? [foreign] : []), ...sales.map(sale => "On a " + money(sale.sale) + " " + sale.name + " sale: about " + money(chargedFeeOf(found.row, sale.sale, 1, currency)))]
+            ? [rate + " (" + found.row.channel + ")", ...(found.row.note.trim() ? [found.row.note.trim()] : []), ...(foreign ? [foreign] : []), ...(tax ? [tax] : []), ...sales.map(sale => "On a " + money(sale.sale) + " " + sale.name + " sale: about " + money(chargedFeeOf(found.row, sale.sale, 1, currency) * feeTaxFactor(found.row, notTaxRegistered)))]
             : ["No fee is set for " + (channel.name.trim() || "this subchannel") + " yet: add its row to the Channel Fee Table."];
         return (
             <FoldList
