@@ -30,6 +30,7 @@
     "docs:assets": "node tools/scripts/docs/generate-assets.mjs",
     "docs:assets:check": "node tools/scripts/docs/generate-assets.mjs --check",
     "docs:standard": "node tools/scripts/docs/check-standard.mjs",
+    "figures:due": "node tools/scripts/figures/due.mjs",
     "docs:in-force": "node tools/scripts/docs/rules-in-force.mjs",
     "docs:in-force:check": "node tools/scripts/docs/rules-in-force.mjs --check",
     "docs:check": "npm run docs:values:check && npm run docs:colours:check && npm run docs:assets:check && npm run docs:standard && npm run docs:questions:check && npm run docs:in-force:check && npm run docs:coverage:check && npm run library:doc:check && npm run library:components:check",

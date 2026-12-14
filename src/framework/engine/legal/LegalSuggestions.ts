@@ -7,6 +7,7 @@ import { COMPANY_FORM, musicFromCode, personalDataFromCode, productKindsFromCode
 import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
+import { figureOn, legalFigure } from "./LegalFigures.ts";
 
 /*
     (Stage 3, decisions 3 and 4: an insurance premium is costed once, on its Insurance card in Infrastructure & Capability, and business rates with the premises;
@@ -25,14 +26,13 @@ interface LegalSuggestion {
     source: string;
 }
 
-/** Each country's consumption-tax threshold over 12 months, in its currency, and its tax's name (Questions 10, section 2). Ireland's services figure; its goods figure where
-    an Offering is a product. */
-const THRESHOLDS: Readonly<Record<string, { name: string; amount: number; goods?: number; symbol: string; source: string }>> = {
-    GB: { name: "VAT", amount: 90000, symbol: "£", source: "https://www.gov.uk/register-for-vat" },
-    IE: { name: "VAT", amount: 42500, goods: 85000, symbol: "€", source: "https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx" },
-    CA: { name: "GST/HST", amount: 30000, symbol: "$", source: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html" },
-    AU: { name: "GST", amount: 75000, symbol: "$", source: "https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst" },
-    NZ: { name: "GST", amount: 60000, symbol: "$", source: "https://www.ird.govt.nz/gst/registering-for-gst" }
+/** Each country's consumption tax, by name, and its currency's symbol (Questions 10, section 2); its threshold is the figures register's (LegalFigures.ts). */
+const CONSUMPTION_TAXES: Readonly<Record<string, { name: string; symbol: string }>> = {
+    GB: { name: "VAT", symbol: "£" },
+    IE: { name: "VAT", symbol: "€" },
+    CA: { name: "GST/HST", symbol: "$" },
+    AU: { name: "GST", symbol: "$" },
+    NZ: { name: "GST", symbol: "$" }
 };
 
 const money = (symbol: string, amount: number) => symbol + Math.round(amount).toLocaleString("en-GB");
@@ -61,20 +61,21 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     const out: LegalSuggestion[] = [];
 
     // (b) THE CONSUMPTION TAX at its threshold, from the forecast's monthly turnover; once registered, nothing is said.
-    const threshold = THRESHOLDS[country];
-    if (threshold && f.legalEntity.tax.consumptionTaxStatus !== "yes") {
+    const tax = CONSUMPTION_TAXES[country];
+    const threshold = tax ? figureOn<Record<string, number>>("consumption-tax-threshold", country, today) : null;
+    if (tax && threshold && f.legalEntity.tax.consumptionTaxStatus !== "yes") {
         const identity = segmentIdentityOf(f.legalEntity.organisation, f.stage);
         const goods = f.segments.some(segment => segment.offerings.some(offering => (effectiveOfferingAnswers(offering, segment, identity).o1 ?? []).includes("physical")));
-        const amount = goods && threshold.goods ? threshold.goods : threshold.amount;
+        const amount = (goods ? threshold.value.goods : undefined) ?? threshold.value.services ?? threshold.value["0"];
         const earned = new Array<number>(120).fill(0);
         f.outlook.streams.forEach(entry => streamRevenue(entry.stream, f.financial.planStart).earned.forEach((value, index) => { earned[index] += value; }));
         const month = thresholdMonth(earned, amount);
         if (month !== null) {
             out.push({
                 rule: country + "-tax",
-                text: threshold.name + ": register once your turnover passes " + money(threshold.symbol, amount) + " in 12 months (or is expected to within the next 30 days). Your forecast passes it in "
+                text: tax.name + ": register once your turnover passes " + money(tax.symbol, amount) + " in 12 months (or is expected to within the next 30 days). Your forecast passes it in "
                     + planMonthLabel(f.financial.planStart, month) + ": register within 30 days of it. Registering earlier, by choice, is possible too.",
-                source: threshold.source
+                source: legalFigure("consumption-tax-threshold", country)!.source.url
             });
         }
     }
