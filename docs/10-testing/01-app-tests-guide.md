@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,540 tests in 244 files.**
+**2,544 tests in 244 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,073 | 109 |
-| [Business rules](#business-rules-every-test) | 984 | 79 |
+| [Business rules](#business-rules-every-test) | 988 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1925,7 +1925,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-79 files, 984 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+79 files, 988 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -2838,7 +2838,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 166 tests)
+### src/framework/engine/choices/ (8 files, 170 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -2899,7 +2899,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keep known kinds only, two at most, and start a line for each
   - start a Principle under each Value, and the Manifesto from the Values and the Philosophy's first sentence
 
-#### OfferingQuestions.test.ts (31)
+#### OfferingQuestions.test.ts (35)
 
 - **the Offering's questions (Questions 16; owner, 2026-11-07)** (4)
   - asks O1 by Type, O10 of a Service or Hybrid, O8 only when a Profile has worries
@@ -2943,6 +2943,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - starts O3t from O3: per session and a licence before they get it, commission when it is done
 - **2.8: a batch's set-up is asked of a physical item only** (1)
   - asks it of a physical Product, not of a digital one
+- **an Offering sold on a marketplace offers what the marketplace offers (2026-12-14)** (4)
+  - lists only the terms the marketplaces ticked take, keeping the groups' headings
+  - takes no deposit or invoice terms on a marketplace, and invoice terms only where the Segment takes invoices
+  - gives no start that is not offered
+  - does not ask how you send the files where every marketplace hands them over
 
 #### ProfileQuestions.test.ts (44)
 

@@ -35,8 +35,10 @@ export interface OfferingContext {
     differentiation?: readonly string[];
     /** The buyer's outcome ids saved on Positioning before 2026-11-08 (no longer asked: O4 owns it), for O4's starting ticks after the differentiation's. */
     outcome?: readonly string[];
-    /** The Segment's "How do your customers pay?" ids, for O3's order. */
+    /** The Segment's "How do you take payments?" ids, for O3's order and O3b's invoice terms. */
     pay?: readonly string[];
+    /** The marketplaces the Segment's customers shop on, where they shop on a marketplace (Box 4, 7a): O3, O3b and O21 follow what each one offers (2026-12-14). */
+    marketplaces?: readonly string[];
     /** The worries ticked in the Segment's Profiles' E3, for O8's options. */
     worries?: readonly string[];
     /** The Organisation's country (ISO code), for the cancellation rule O18's "i" shows. */
@@ -100,6 +102,30 @@ const PAYMENT: readonly SegmentOption[] = [
     { id: "project", label: "A project or contract" }, { id: "retainer", label: "A monthly retainer" }, { id: "commission", label: "Commission on each sale" },
     { id: "free", label: "Free to them" }
 ];
+/**
+ * WHAT EACH MARKETPLACE OFFERS (2026-12-14, the conflicts found after the payment services question went; each one's help pages, Research 1 PAY-16 to PAY-21): the terms
+ * (O3) a buyer can pay on there, when they pay (O3b), and whether it hands over the files itself (O21). Every marketplace takes the payment at checkout, so none offers
+ * a deposit or invoice terms: Fiverr and Upwork take milestones one at a time (in instalments) and bill an hourly order each week for the hours done (when it is done).
+ * Other, or a marketplace not listed, offers every one.
+ */
+const MARKETPLACE_TERMS: Readonly<Record<string, { terms: readonly string[]; when: readonly string[]; files: boolean }>> = {
+    etsy: { terms: ["once"], when: ["before"], files: true },
+    amazon: { terms: ["once", "subscription"], when: ["before", "monthly"], files: false },
+    ebay: { terms: ["once"], when: ["before"], files: false },
+    noths: { terms: ["once"], when: ["before"], files: false },
+    folksy: { terms: ["once"], when: ["before"], files: false },
+    gumroad: { terms: ["once", "subscription", "licence", "free"], when: ["before", "monthly"], files: true },
+    fiverr: { terms: ["once", "project", "session", "subscription"], when: ["before", "after", "monthly"], files: true },
+    upwork: { terms: ["once", "project", "session"], when: ["before", "after", "monthly"], files: true }
+};
+
+/** The marketplaces the context names, each with what it offers; null where none is named or one is not listed (Other): then every option stays. */
+function marketplaceTerms(context: OfferingContext): readonly { terms: readonly string[]; when: readonly string[]; files: boolean }[] | null {
+    const named = context.marketplaces ?? [];
+    const known = named.map(id => MARKETPLACE_TERMS[id]);
+    return named.length === 0 || known.some(entry => !entry) ? null : known;
+}
+
 /** Options merged into another (2026-11-08): a saved answer of the first is read as the second (offeringShown). */
 const OFFERING_MERGED: Readonly<Record<string, Readonly<Record<string, string>>>> = { o3: { membership: "subscription" } };
 const RECEIVE: readonly SegmentOption[] = [
@@ -299,6 +325,10 @@ const RECEIVE_FOLLOW_UPS: Readonly<Partial<Record<OfferingQuestionId, readonly s
 export function offeringAsks(id: OfferingQuestionId, context: OfferingContext, answers: OfferingAnswers = {}): boolean {
     const follows = RECEIVE_FOLLOW_UPS[id];
     if (follows) {
+        // (O21 not asked where every marketplace they shop on hands over the files itself, as an Etsy or Gumroad download or a Fiverr or Upwork delivery: 2026-12-14.)
+        if (id === "o21" && (marketplaceTerms(context)?.every(entry => entry.files) ?? false)) {
+            return false;
+        }
         return (answers.o6 ?? []).some(option => follows.includes(option));
     }
     if (OFFERING_HELD_WHILE_PLANNING.includes(id) && onlyPlanning(context.stage)) {
@@ -325,7 +355,10 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         case "o2": return READINESS;
         case "o3": {
             // (TWO HEADED GROUPS, One purchase and Ongoing (owner, 2026-11-17); a project first in its group where the Segment pays by invoice or purchase order.)
-            const ordered = (context.pay ?? []).includes("invoicepo") ? [...PAYMENT.filter(option => option.id === "project"), ...PAYMENT.filter(option => option.id !== "project")] : [...PAYMENT];
+            // (On a marketplace, only the terms one of them offers: MARKETPLACE_TERMS, 2026-12-14.)
+            const sold = marketplaceTerms(context);
+            const terms = PAYMENT.filter(option => !sold || sold.some(entry => entry.terms.includes(option.id)));
+            const ordered = (context.pay ?? []).includes("invoicepo") ? [...terms.filter(option => option.id === "project"), ...terms.filter(option => option.id !== "project")] : [...terms];
             const ongoing = ["subscription", "licence", "payg", "retainer"];
             // (BY HOW THEY ARE PAID (Box 1, 7; 1.13, the second batch of the review; owner, 2026-11-18 00:46): hourly or variable pay puts Per session first in its group; a fixed salary the Ongoing group first.)
             const paid = context.workincome ?? "";
@@ -339,7 +372,12 @@ export function offeringOptions(id: OfferingQuestionId, context: OfferingContext
         case "o7": return HELP;
         case "o8": return byWeight(WORRIES.filter(option => option.id !== SUPPORT_WORRY && (context.worries ?? []).includes(option.id)), context.worryWeights);
         case "o10": return PROVIDE;
-        case "o3t": return PAY_WHEN;
+        case "o3t": {
+            // (On invoice terms only where the Segment takes invoices or purchase orders (Box 4, 8); on a marketplace, only when one of them takes the money: 2026-12-14.)
+            const sold = marketplaceTerms(context);
+            return PAY_WHEN.filter(option => (option.id !== "invoice" || (context.pay ?? []).includes("invoicepo"))
+                && (!sold || sold.some(entry => entry.when.includes(option.id))));
+        }
         case "o14": return OFFERED;
         case "o15": return LEAD_TIME;
         case "o16": return REPLY;
@@ -510,10 +548,12 @@ export function offeringShown(saved: OfferingAnswers, context: OfferingContext):
     } else if (!saved.o15 && shown.o1 && LEAD_TIME_START[shown.o1[0]]) {
         shown.o15 = [LEAD_TIME_START[shown.o1[0]]];
     }
-    if (!saved.o3 && shown.o1 && TERMS_START[shown.o1[0]]) {
+    // (A start only where it is offered: on a marketplace, the terms and the time it takes; 2026-12-14.)
+    const offers = (id: OfferingQuestionId, option: string | undefined) => option !== undefined && offeringOptions(id, context).some(entry => entry.id === option);
+    if (!saved.o3 && shown.o1 && offers("o3", TERMS_START[shown.o1[0]])) {
         shown.o3 = [TERMS_START[shown.o1[0]]];
     }
-    if (!saved.o3t && shown.o3 && PAY_WHEN_START[shown.o3[0]]) {
+    if (!saved.o3t && shown.o3 && offers("o3t", PAY_WHEN_START[shown.o3[0]])) {
         shown.o3t = [PAY_WHEN_START[shown.o3[0]]];
     }
     // O6's follow-ups, asked by the ways of receiving shown: the saved ticks, and the words written in under Other while Other is ticked.

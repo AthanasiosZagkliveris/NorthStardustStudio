@@ -161,7 +161,10 @@ describe("the later pages' starts follow the Offering's O3, O3b, O10 and O15", (
         expect(offeringWith({ o3: ["project"], o3t: ["before"] }).paymentTiming).toBe("upfront");
         expect(offeringWith({ o3: ["project"], o3t: ["deposit"] }).paymentTiming).toBe("split");
         expect(offeringWith({ o3: ["project"], o3t: ["after"] }).paymentTiming).toBe("completion");
-        expect(offeringWith({ o3: ["project"], o3t: ["invoice"] }).paymentTiming).toBe("completion");
+        // (Invoice terms only where the Segment takes invoices: a business Segment that ticks Invoice or purchase order; 2026-12-14.)
+        const invoiced = asBusinessFoundationValue({ segments: [{ id: "s", name: "Firms", questions: { pay: ["invoicepo"] }, offerings: [{ id: "o", name: "Audit", category: "Service", questions: { o3: ["project"], o3t: ["invoice"] } }] }] }).segments[0];
+        expect(offeringStarts(invoiced.offerings[0], invoiced, { ...people, relationships: ["b2b"] }).paymentTiming).toBe("completion");
+        expect(offeringWith({ o3: ["project"], o3t: ["invoice"] }).paymentTiming).toBeUndefined();
         expect(offeringWith({ o3: ["project"], o3t: ["monthly"] }).paymentTiming).toBe("milestone");
         expect(offeringWith({ o3: ["retainer"], o3t: ["monthly"] }).paymentTiming).toBeUndefined();
     });
