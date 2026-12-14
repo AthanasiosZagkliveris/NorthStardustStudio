@@ -706,7 +706,7 @@ function businessEngagementBlocks(value: unknown, context: ExportContext): Expor
 }
 
 /** What an Offering's expected sales rest on: each source's basis, then the assumptions overall. */
-export function demandBasis(result: DemandResult, assumptions: string): string {
+function demandBasis(result: DemandResult, assumptions: string): string {
     return [
         ...result.sources.filter(source => source.basis).map(source => source.label + ": " + source.basis),
         assumptions.trim()
