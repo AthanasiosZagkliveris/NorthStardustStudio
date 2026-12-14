@@ -338,11 +338,11 @@ export default function Landing() {
       {/* The user's name: the words inside the box alone, no label above it (owner, 2026-11-09: the label and the placeholder said the
           same). The app's user, not an Organisation's founder (owner, 2026-11-22). (THE CAPABILITY GENERATOR IS A FUTURE FEATURE (owner, 2026-11-22 18:58 UTC+2:
           "Move the Capability generator to future features"): the Landing page opens System Selection alone; its page stays, unlinked, until it is built.) */}
-      <section className="user-name-section">
+      <section className="your-name-section">
 
           <TextBox
-              id="user-name-input"
-              className="user-name-input"
+              id="your-name-input"
+              className="your-name-input"
               placeholder={USER_NAME_WORDS}
               aria-label={USER_NAME_WORDS}
               value={userName}
