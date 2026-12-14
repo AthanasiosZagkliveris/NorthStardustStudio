@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,535 tests in 242 files.**
+**2,536 tests in 243 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,069 | 107 |
+| [Screens](#screens-every-test) | 1,070 | 108 |
 | [Business rules](#business-rules-every-test) | 983 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-107 files, 1,069 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+108 files, 1,070 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -668,7 +668,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (21 files, 260 tests)
+### src/components/interview/editors/capability/ (22 files, 261 tests)
 
 #### activities.test.tsx (12)
 
@@ -1001,6 +1001,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - My own split starts from the split shown and says what is left to share
   - a cost paid per unit shows the ticks alone: each Offering pays it in full
   - ticking a third Offering keeps the typed shares and starts it at 0; unticking one takes its share away
+
+#### ownerPayWarning.test.tsx (1)
+
+- **the owner's pay against their Minimum Pay** (1)
+  - warns where the salary is below it, and keeps the salary
 
 #### ParentChild.test.tsx (30)
 

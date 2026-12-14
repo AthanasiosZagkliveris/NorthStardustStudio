@@ -13,7 +13,8 @@ import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerL
 import ResponsibilityFilter, { RESPONSIBILITY_FILTER_OPTIONS } from "../../fields/ResponsibilityFilter.tsx";
 import { activityGroupsOf, activityCategoryLabel, soleGroupOf, givesWorkingHours, LEAD_TIME_GROUPS, BUSINESS_PARTNER_GROUPS, partnerGroupHelp, usesSupplier, PEOPLE_EXTRA_KEYS, partnerExtraFieldKeys, supplierConnections, billingOf, costWithOption, noteHint, partnerHasQuantity, businessQuantityText, businessUnitIsMeasured, BUSINESS_WORKSPACE_KINDS, BusinessActivityValue, BusinessCategoryValue, PARTNER_CATEGORIES, partnerCategoryLabel, BusinessCapabilityValue, BusinessFounderValue, BusinessPartnerValue, BusinessResourceSlotValue, businessDecimalText, businessAutoResponsibleId, businessPartnerResponsibleId, responsibleIsOff, businessFounderResponsibilities, businessResponsibilitiesTally, createBusinessResourceSlot, workspacesOf } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, ResponsibleField, BusinessEmpty, BusinessFieldTick, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
-import { founderDeliveryHours, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
+import { founderDeliveryHours, founderMonthlySalary, founderWorkingHours } from "../../../../framework/engine/DemandCapacity.ts";
+import { asFinancialFoundationValue, moneyFormatter, survivalDay, survivalResult } from "../../../../framework/engine/financial/FinancialModel.ts";
 import { parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { summaryText } from "../../cards/cardSummary.ts";
@@ -35,7 +36,7 @@ type Earlier = ReturnType<typeof useCapabilityState> & ReturnType<typeof useCapa
 
 export function useCapabilityPeopleCards(earlier: Earlier) {
 
-    const { capability, cardDates, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
+    const { capability, cardDates, financialFoundation, rampPlan, categoryRow, partnerGroupHidden, channelCardIds, channelMade, channelTitle, completedOpen, costFields, costOptionRows, defaultRateOf, disabled, extrasFields, folds, founders, latestPaymentOf, legalEntity, legalExpenses, linksSection, live, offeringsField, onChange, onChangeLegalEntity, onOpenLegalEntity, openPair, organisationCurrency, partnersOf, patchPartner, paymentPlanFields, planTotalOf, rateOverrideField, responsibilityFolds, responsibilityOff, setCompletedOpen, setLegalUnder, setPair, setResponsibilityFolds, setResponsibilityOff, withDefaultRate, withPartners } = earlier;
 
     /**
      * A resource group's subcategories, as the links of its tile's list. A subcategory that holds exactly ONE card opens that card, floating,
@@ -173,6 +174,19 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
         const period = founder.period || "month";
         const weekly = period === "week";
         const per = weekly ? "a week" : period === "year" ? "a year" : "a month";
+        // THE OWNER'S PAY AGAINST THEIR MINIMUM PAY (owner, 2026-12-14 14:50 UTC+2, "I think we solved it": Questions 20 s18, "The owner's pay against it"): where the
+        // owner's Survival Budget says they need more a month than this salary, the Salary's label carries the red "!" (Interface 9 s7). The cash flow keeps the pay
+        // the founder set; nothing is raised. In every country, wherever a budget is filled.
+        const budget = asFinancialFoundationValue(financialFoundation).survival[founder.id];
+        const minimumPay = budget ? survivalResult(budget, survivalDay(rampPlan.planStart), organisation.country).minimumPay : 0;
+        const monthlyPay = founderMonthlySalary(founder);
+        const payWarning: { infoTone: "warning"; info: InfoPoint[] } | null = monthlyPay !== null && minimumPay > 0 && monthlyPay < minimumPay - 0.005 ? {
+            infoTone: "warning",
+            info: [
+                moneyFormatter(organisationCurrency)(monthlyPay) + " a month is less than " + founderLabel + "'s Minimum Pay, " + moneyFormatter(organisationCurrency)(minimumPay) + " a month, from the " + (organisation.country === "GB" ? "Survival" : "Personal") + " Budget on Financials.",
+                "The cash flow keeps this salary. A lender may ask how the owner lives on it: raise the salary, or check the budget."
+            ]
+        } : null;
 
         /* Hours in the period chosen; delivery hours never more
            than the working hours typed beside them. */
@@ -250,7 +264,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                 <OneLabelColumn labels=".business-founder-grid > .business-foundation-field > :first-child, .optional-field > :first-child" variable="--phone-label-col" />
                 <div className="business-founder-grid">
 
-                    <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", control: <>
+                    <CardBody parts={[{ field: labelWithCurrency("Salary", organisationCurrency), keyLabel: "salary", by: "business", ...(payWarning ?? {}), control: <>
                         {/* (A founder's salary is a person's pay, as an Allowance or a Bonus: up to 9,999,999.99, the Code step (Design 2 s4; owner, 2026-12-09, a
                             founder's cells on a phone: "So many different cell sizes!!!").) */}
                         <NumberCell
