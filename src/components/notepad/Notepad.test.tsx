@@ -391,6 +391,12 @@ describe("the Notepad panel", () => {
         expect(stylesheet("global.css")).toContain("--view-width: 100vw;");
     });
 
+    it("steps aside while picking on a phone held upright, where it covers the page (Design 2, \"Linking\"); a wider window keeps it", () => {
+        const css = stylesheet("notepad.css");
+        expect(css).toContain("@media (max-width: 600px) { html.notepad-picking .notepad-panel { visibility: hidden; } }");
+        expect(css.match(/notepad-picking \.notepad-panel/g)).toHaveLength(1);
+    });
+
     it("stays open when the page is clicked (fields are linked by clicking them)", () => {
         const organization = OrganizationService.create("Lumen");
         OrganizationService.setSelected(organization.id);
