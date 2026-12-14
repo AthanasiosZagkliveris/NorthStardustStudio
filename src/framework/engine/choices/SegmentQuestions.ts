@@ -33,6 +33,33 @@ const MARKETPLACES_OF_FORM: Readonly<Record<string, readonly string[]>> = {
     live: ["fiverr", "upwork"], inperson: ["fiverr", "upwork"], project: ["fiverr", "upwork"], ongoing: ["fiverr", "upwork"]
 };
 
+/**
+ * THE WAYS EACH MARKETPLACE TAKES (Box 4, 8; owner, 2026-12-14: "Does not make sense to choose an option that that specific marketplace does not support"): each
+ * marketplace's ways of paying, from its own help pages (PAY-07 to PAY-14, Research 1); a list of countries is the only place that way is offered. Cash is in none.
+ */
+const MARKETPLACE_PAYS: Readonly<Record<string, Readonly<Record<string, true | readonly string[]>>>> = {
+    etsy: { card: true, wallet: true, bnpl: ["GB", "US", "CA", "AU"], transfer: true },
+    amazon: { card: true, bnpl: true, transfer: true, invoicepo: true },
+    ebay: { card: true, wallet: true, bnpl: true, transfer: true },
+    noths: { card: true, wallet: true, bnpl: true },
+    folksy: { card: true, wallet: true },
+    gumroad: { card: true, wallet: true },
+    fiverr: { card: true, wallet: true, bnpl: ["US"] },
+    upwork: { card: true, wallet: true, transfer: ["US"] }
+};
+
+/** Whether the Segment's marketplaces take a way of paying: one of them takes it, or one is written in under Other, or none is ticked yet (every way). */
+function marketplacesTake(answers: SegmentAnswers, pay: string, country: string | undefined): boolean {
+    const ticked = (answers.marketplaces ?? []).filter(id => id !== "other" && MARKETPLACE_PAYS[id]);
+    if (ticked.length === 0 || (answers.marketplaces ?? []).includes("other")) {
+        return true;
+    }
+    return ticked.some(id => {
+        const way = MARKETPLACE_PAYS[id][pay];
+        return way === true || (Array.isArray(way) && (!country || way.includes(country)));
+    });
+}
+
 /** Discover's two groups (owner, 2026-11-17): the online ways, then those in person, in print and on air; Other after them. */
 const DISCOVER_ONLINE: readonly string[] = ["communities", "creators", "media", "algorithmic", "search", "affiliates"];
 
@@ -863,10 +890,16 @@ export function segmentOptions(question: SegmentQuestion, answers: SegmentAnswer
         case "advertising":
             // (Journals and trade magazines: for customers with a postgraduate degree, and for a business Segment whose industry is chosen; owner, 2026-11-17.)
             return question.options.filter(option => keep(option, option.id !== "journals" || has(answers, "education", "postgraduate") || (context.frame === "business" && (answers.industry ?? []).length > 0)));
-        case "pay":
+        case "pay": {
+            // (WHERE THEY SHOP (owner, 2026-12-14): online or on a marketplace, no Cash; on a marketplace, only the ways its marketplaces take, MARKETPLACE_PAYS.)
+            const marketplace = has(answers, "setting", "marketplace");
+            const online = marketplace || has(answers, "setting", "mobile") || has(answers, "setting", "desktop");
             return question.options.filter(option => keep(option,
                 !(option.id === "bnpl" && has(answers, "age", "minor"))
-                && !(option.id === "invoicepo" && context.frame === "people")));
+                && !(option.id === "invoicepo" && context.frame === "people")
+                && !(option.id === "cash" && online)
+                && !(marketplace && !marketplacesTake(answers, option.id, context.country))));
+        }
         case "u-school":
             // A baby is in the early years, a child in the early years or primary school, a teenager at secondary school.
             return question.options.filter(option => keep(option,
