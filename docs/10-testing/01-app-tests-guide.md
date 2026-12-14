@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,515 tests in 239 files.**
+**2,514 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 969 | 77 |
+| [Business rules](#business-rules-every-test) | 968 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1903,7 +1903,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-77 files, 969 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 968 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 469 tests)
 
@@ -3103,7 +3103,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (7 files, 146 tests)
+### src/framework/engine/financial/ (7 files, 145 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3191,13 +3191,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the fund starts at the opening with the startup fund and grows by the monthly share until it reaches the target (4,000 at 4% is 160 a month)
   - cannot be reached with no OpEx or no rate
 
-#### costShares.test.ts (3)
+#### costShares.test.ts (2)
 
 - **costGroups** (2)
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
-- **costGroupOf** (1)
-  - names a group by where the cost was recorded, in the app's own names
 
 #### FinancialModel.test.ts (37)
 
