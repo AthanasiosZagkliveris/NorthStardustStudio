@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,503 tests in 237 files.**
+**2,505 tests in 238 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,062 | 106 |
-| [Business rules](#business-rules-every-test) | 958 | 75 |
+| [Business rules](#business-rules-every-test) | 960 | 76 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1902,9 +1902,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-75 files, 958 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+76 files, 960 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (41 files, 465 tests)
+### src/framework/engine/ (42 files, 467 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2383,6 +2383,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - serves the Offerings received that way, and every Offering where the Segment's own answer made it
 - **3.2: Visitors from where they buy** (1)
   - makes a Visitors row from a Purchase channel of a marketplace, a shop or an online store
+
+#### KeyDates.test.ts (2)
+
+- **the key dates the law sets** (2)
+  - give a UK company's next confirmation statement, on its registration's anniversary
+  - give the next change of the minimum wage where the business pays anyone, the state's or province's where it has one
 
 #### longLists.test.ts (7)
 
