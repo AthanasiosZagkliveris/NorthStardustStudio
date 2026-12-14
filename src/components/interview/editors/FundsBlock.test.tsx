@@ -196,3 +196,66 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
     });
 
 });
+
+describe("Costs by group (Questions 20, s1)", () => {
+
+    it("lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        render(
+            <FinancialFoundationEditor
+                value={valueOf(5)}
+                onChange={() => undefined}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                sustainability={valueOf(4)}
+                currency="GBP"
+                openingDate="2025-04-01"
+            />
+        );
+        openTile("Costs");
+        const table = document.querySelector<HTMLElement>("[data-anchor=financial-running-groups]")!;
+        const groups = () => [...table.querySelectorAll(".financial-cost-group > th")].map(cell => cell.textContent);
+        const amounts = [...table.querySelectorAll(".financial-cost-group > td:first-of-type")].map(cell => Number((cell.textContent ?? "").replace(/[£,]/g, "")));
+        expect(amounts).toEqual([...amounts].sort((a, b) => b - a));
+        expect(table.querySelectorAll(".financial-cost-group-line")).toHaveLength(0);
+        fireEvent.click(screen.getByRole("button", { name: "Maximise " + groups()[0] }));
+        const lines = [...table.querySelectorAll(".financial-cost-group-line")];
+        expect(lines.length).toBeGreaterThan(0);
+        expect(lines[0].textContent).toMatch(/£[\d,.]+(\d+%|under 1%)$/);
+        expect(table.textContent).toMatch(/Total£[\d,.]+100%$/);
+    });
+
+    it("names the three largest expenses besides the founders' pay, and each opens the card where it was recorded", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        const opened: (readonly string[] | undefined)[] = [];
+        render(
+            <FinancialFoundationEditor
+                value={valueOf(5)}
+                onChange={() => undefined}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                sustainability={valueOf(4)}
+                currency="GBP"
+                openingDate="2025-04-01"
+                onOpenCapability={path => opened.push(path)}
+                onOpenLegalEntity={path => opened.push(path)}
+            />
+        );
+        openTile("Costs");
+        const line = document.querySelector<HTMLElement>("[data-anchor=financial-largest-expenses]")!;
+        expect(line.textContent).toMatch(/^Largest expenses/);
+        const links = [...line.querySelectorAll<HTMLButtonElement>("button.business-engagement-link")];
+        expect(links.length).toBeGreaterThan(0);
+        expect(links.length).toBeLessThanOrEqual(3);
+        expect(line.textContent).not.toMatch(/Salary:/);
+        fireEvent.click(links[0]);
+        expect(opened).toHaveLength(1);
+    });
+
+});

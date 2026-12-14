@@ -9,11 +9,12 @@ import { calculatedLines } from "../../../framework/engine/financial/CalculatedL
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
-import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment } from "../../../framework/engine/financial/FinancialModel.ts";
-import { costShares, shareText } from "../../../framework/engine/financial/costShares.ts";
+import { costGroupOf, costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
+import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { BusinessAddButton, BusinessCard, BusinessEmpty, BusinessRemove, BusinessTicks, uniqueChoices } from "../cards/BusinessCardFields.tsx";
 import { FigureTable, FigureTiles, PlanMonthField } from "./FinancialParts.tsx";
@@ -31,7 +32,7 @@ import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/nu
 import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 
 import OptionPicker from "../fields/OptionPicker.tsx";
-import { type OpenPage } from "../tiles/jumpTo.ts";
+import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
@@ -112,6 +113,8 @@ export default function FinancialFoundationEditor({
 
     onOpenFoundation,
 
+    onOpenCapability,
+
     onOpenLegalEntity
 
 }: FinancialFoundationEditorProps) {
@@ -183,6 +186,8 @@ export default function FinancialFoundationEditor({
     /* The Costs table's filters (by group, by Offering, by nature) and its order. */
 
     const [schedulesOpen, setSchedulesOpen] = useState<ReadonlySet<string>>(new Set());
+    // (The cost groups unfolded in the Costs dialog, by "launch:" or "running:" and the group's name; all folded at first.)
+    const [costGroupsOpen, setCostGroupsOpen] = useState<ReadonlySet<string>>(new Set());
     // (A funding payment's percent while it is typed: its amount is the figure kept, the percent shown from it.)
     const [percentDraft, setPercentDraft] = useState<{ id: string; text: string } | null>(null);
 
@@ -413,6 +418,77 @@ export default function FinancialFoundationEditor({
         );
     }
 
+    /**
+     * Opens where a cost was recorded, at its card (Design 2 s10, "Every internal link opens the exact card"): its page first -- the Legal Entity's on Identity, the
+     * rest on Infrastructure & Capability --, then the card its source path names, floated as a press on its box floats it (focusCard); none where no link is given.
+     */
+    function openCostSource(line: CostLine): (() => void) | null {
+        const open = line.origin === "legal-entity" || line.sourcePath.includes("legal-entity-founders") ? onOpenLegalEntity : line.origin === "own" ? undefined : onOpenCapability;
+        return open && line.sourcePath.length > 0 ? () => { open(); focusCard(line.sourcePath); } : null;
+    }
+
+    /**
+     * A TABLE OF COSTS BY GROUP (Questions 20, s1): each group a row with its fold arrow (the label arrow, as the Activities' rows), its total and its share; opened,
+     * its own costs under it, each with its share of the same total; then the Total at 100%. Nothing to show: nothing drawn.
+     */
+    function costGroupTable(kind: "launch" | "running", title: string, amountHeading: string, table: { groups: CostGroupShare[]; total: number }, info: string[]) {
+        if (table.groups.length === 0) {
+            return null;
+        }
+        return (
+            <div className="financial-table-scroll" data-anchor={"financial-" + kind + "-groups"}>
+                <p className="financial-total">
+                    <strong>
+                        <InfoText text={title}>
+                            <InfoNote
+                                label={title}
+                                points={[...info, "Based on: the common-size statement, each line as a share of the total (CIMA (2005), Management Accounting Official Terminology); costs grouped and drilled to their lines, as planning apps such as Brixx show them."]}
+                                fullList
+                            />
+                        </InfoText>
+                    </strong>
+                </p>
+                <FigureTable className="financial-cost-groups">
+                    <thead>
+                        <tr>
+                            <th scope="col">Cost</th>
+                            <th scope="col">{amountHeading}</th>
+                            <th scope="col">Share</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {table.groups.map(group => {
+                            const key = kind + ":" + group.name;
+                            const open = costGroupsOpen.has(key);
+                            return [
+                                <tr key={key} className="financial-cost-group">
+                                    <th scope="row">
+                                        <FoldArrow variant="label" open={open} label={group.name} onToggle={() => setCostGroupsOpen(current => toggledIn(current, key))} />
+                                        {group.name}
+                                    </th>
+                                    <td>{format(group.amount)}</td>
+                                    <td>{shareText(group.share)}</td>
+                                </tr>,
+                                ...(open ? group.lines.map((line, at) => (
+                                    <tr key={key + ":" + at} className="financial-cost-group-line">
+                                        <th scope="row">{line.name}</th>
+                                        <td>{format(line.amount)}</td>
+                                        <td>{shareText(line.share)}</td>
+                                    </tr>
+                                )) : [])
+                            ];
+                        })}
+                        <tr>
+                            <th scope="row">Total</th>
+                            <td>{format(table.total)}</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                </FigureTable>
+            </div>
+        );
+    }
+
     function costsSection() {
 
         const setting = (text: string, empty = "not set") => text.trim() !== "" ? text.trim() : empty;
@@ -420,7 +496,13 @@ export default function FinancialFoundationEditor({
 
 
         const saleText = saleTextOf(rows);
-        const runningShares = costShares(rows.filter(row => row.bucket === "running").map(row => ({ name: row.line.name.trim() || "A cost", amount: row.amount })));
+        const grouped = (bucket: CostRow["bucket"]) => costGroups(rows.filter(row => row.bucket === bucket && row.nature !== "inventory").map(row => ({ name: row.line.name.trim() || "A cost", group: costGroupOf(row.line.sourceLabel), amount: row.amount })));
+        const launchGroups = grouped("launch");
+        const runningGroups = grouped("running");
+        // (THE LARGEST EXPENSES (owner, 2026-12-13 22:35 and 22:55 UTC+2: "point out the highest expenses so the founder can look for cheaper alternatives"): the three
+        // largest running costs besides the founders' pay, which is not bought from anyone; each opens where it was recorded.)
+        const largest = rows.filter(row => row.bucket === "running" && row.amount > 0.005 && !row.line.sourcePath.includes("resource-group-founders") && !row.line.id.startsWith("owner-pay-"))
+            .sort((a, b) => b.amount - a.amount).slice(0, 3);
 
         // THE COST OF EACH OFFERING (Questions 20, 15.2; owner, 2026-11-21 00:56 UTC+2: "I do not want the cost to present the same information with the inventory. It
         // would have been better to define the costs of each offering"): a row for each Offering sold, its direct cost, its share of the running costs and its full cost
@@ -459,48 +541,41 @@ export default function FinancialFoundationEditor({
                     }
                 ]} />
 
-                {/* THE RUNNING COSTS BY SHARE (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; Questions 20, s9): the largest first, with each one's share
-                    of the running costs a month, so the founder sees which few costs to work on. */}
-                {runningShares.rows.length > 1 && (
-                    <div className="financial-table-scroll" data-anchor="financial-running-shares">
-                        <p className="financial-total">
-                            <strong>
-                                <InfoText text="Running costs by share">
-                                    <InfoNote
-                                        label="Running costs by share"
-                                        points={[
-                                            "Each running cost a month as a share of all of them, the largest first. The few largest are where a change of supplier, hours or plan saves most.",
-                                            "Based on: the common-size statement, each line as a share of the total (CIMA (2005), Management Accounting Official Terminology)."
-                                        ]}
-                                        fullList
-                                    />
-                                </InfoText>
-                            </strong>
-                        </p>
-                        <FigureTable>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Cost</th>
-                                    <th scope="col">A month</th>
-                                    <th scope="col">Share</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {runningShares.rows.map((row, at) => (
-                                    <tr key={row.name + ":" + at}>
-                                        <th scope="row">{row.name}</th>
-                                        <td>{format(row.amount)}</td>
-                                        <td>{shareText(row.share)}</td>
-                                    </tr>
-                                ))}
-                                <tr>
-                                    <th scope="row">Total</th>
-                                    <td>{format(runningShares.total)}</td>
-                                    <td>100%</td>
-                                </tr>
-                            </tbody>
-                        </FigureTable>
-                    </div>
+                {/* THE COSTS BY GROUP (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; 23:29 UTC+2: grouped as Brixx groups them, a group drilled to
+                    its lines, each line a % of the total; Questions 20, s1): what launching takes, then what a month costs, each by the group where it was recorded,
+                    the largest first, so the founder sees which few costs to work on. */}
+                {costGroupTable("launch", "Launch costs by group", "Amount", launchGroups, [
+                    "What is spent before the opening, by the group where each cost was recorded, the largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart."
+                ])}
+                {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
+                    "Each running cost a month, by the group where it was recorded, the largest first; open a group to see its costs. Each share is of all the running costs a month. The few largest are where a change of supplier, hours or plan saves most."
+                ])}
+                {largest.length > 0 && runningGroups.total > 0.005 && (
+                    <p className="financial-total" data-anchor="financial-largest-expenses">
+                        <strong>
+                            <InfoText text="Largest expenses">
+                                <InfoNote
+                                    label="Largest expenses"
+                                    points={[
+                                        "The " + (largest.length === 1 ? "largest running cost" : largest.length + " largest running costs") + " besides the founders' pay: " + shareText(largest.reduce((sum, row) => sum + row.amount, 0) / runningGroups.total) + " of the running costs a month.",
+                                        "Look for cheaper options here first: another supplier, plan or quantity. A saving on these lowers the full cost of every Offering the most.",
+                                        "Open one to change it where it was recorded."
+                                    ]}
+                                    fullList
+                                />
+                            </InfoText>
+                        </strong>
+                        {": "}
+                        {largest.map((row, at) => (
+                            <Fragment key={row.key}>
+                                {at > 0 ? " \u00b7 " : ""}
+                                {openCostSource(row.line)
+                                    ? <TextLink type="button" className="business-engagement-link" onClick={openCostSource(row.line)!}>{row.line.name.trim() || "A cost"}</TextLink>
+                                    : (row.line.name.trim() || "A cost")}
+                                {" " + format(row.amount)}
+                            </Fragment>
+                        ))}
+                    </p>
                 )}
 
                 {/* The pre-operational budget: what is dated before the Opening Date (rule F1); opening stock is apart, after the contingency. */}
