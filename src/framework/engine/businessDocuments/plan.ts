@@ -650,6 +650,7 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
         ...titled("Milestones", table(["Milestone", "Month"], [
             ["The opening, the Establishment need paid", position.needs.find(need => need.id === "establishment")?.when.replace(/^(By|Before) /, "") ?? ""],
             ["Break even", f.outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, f.outlook.breakEvenMonth) : ""],
+            ["Break even with a fair pay", fairBreakEvenText(f)],
             ["The lowest cash, with the funding sought", position.sought && position.gap > 0.005 ? position.sought.lowestLabel : ""]
         ].filter(row => row[1]))),
         // Before the opening and after it: the contingency funds, worked out from the Global Settings' rates and target (Questions 20, section 14).
@@ -1017,7 +1018,8 @@ function financialSummaryBlocks(f: Foundation): ExportBlock[] {
             ["Amount sought", position.pending > 0.005 ? format(position.pending) : ""],
             ["Expected revenue a month, at the normal level", outlook.expectedRevenue > 0 ? format(outlook.expectedRevenue) : ""],
             ["Fixed costs a month", outlook.inputs.fixed > 0 ? format(outlook.inputs.fixed) : ""],
-            ["Break even", outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, outlook.breakEvenMonth) : ""]
+            ["Break even", outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, outlook.breakEvenMonth) : ""],
+            ["Break even with a fair pay", fairBreakEvenText(f)]
         ].filter(row => row[1])),
         ...paragraph("The Funding Request, the Financial Plan and the Financial Forecast are the Financial Documents of the Workbook, each written from the same answers as this plan.")
     ];
@@ -1084,4 +1086,12 @@ export function businessPlanForExport(plan: ExportContent, financialDocuments: r
         ...plan,
         sections: [...plan.sections, ...appendix.map(([title, blocks], at) => section(plan.sections.length + at + 1, title, [...blocks]))]
     };
+}
+
+/** "Break even with a fair pay" as the Costs dialog says it: its month, or "Not in the plan"; nothing where no founder gives working hours (Questions 20 s20). */
+function fairBreakEvenText(f: Foundation): string {
+    if (!f.capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
+        return "";
+    }
+    return f.outlook.fairBreakEvenMonth !== null ? planMonthLabel(f.financial.planStart, f.outlook.fairBreakEvenMonth) : "Not in the plan";
 }

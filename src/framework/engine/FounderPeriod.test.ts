@@ -194,6 +194,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
 
     2026-12-14, reading for everyone (Design 2 s16; Interface 9 s5 item 8): a price with delivery reads "£184: £180 and £4 for delivery" (it was
     "£184 (£180 + £4 delivery)"), so the plan and export digests were written again. Words only; no amount changed.
+
+    2026-12-14, Break even with a fair pay (Questions 20 s20): the Business Plan's Milestones and key figures gained the row "Break even with a fair pay", so the
+    plan digests (and the weekly fixture's plan shape) were written again. No amount changed.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

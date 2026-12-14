@@ -231,6 +231,8 @@ interface SustainabilityResult {
     }[];
     /** First plan month at or above break even; null if not within the plan. */
     breakEvenMonth: number | null;
+    /** The same with each founder paid at least the adult minimum wage for their hours (fairPay.ts; Questions 20 s20); null if not within the plan. */
+    fairBreakEvenMonth: number | null;
     /** Funding-only runway, from Page 4. */
     fundingRunway: number | null;
     /** Revenue-adjusted: first month the balance falls below zero. */
@@ -247,7 +249,9 @@ export function sustainability(
     lines: CostLine[],
     legalEntity: LegalEntityValue,
     format: (amount: number) => string,
-    calculated?: CalculatedResult
+    calculated?: CalculatedResult,
+    /** What the founders' pay falls short of a fair pay, a month (fairPayTopUp); none: the fair break even is the planned one. */
+    fairPay?: readonly number[]
 ): SustainabilityResult {
 
     const start = foundation.planStart;
@@ -350,6 +354,13 @@ export function sustainability(
 
     const reached = months.findIndex(month => month.position !== "below");
     const breakEvenMonth = reached >= 0 ? reached + 1 : null;
+    // (BREAK EVEN WITH A FAIR PAY: the same months with the founders' top-up to a fair pay added to the costs before the tax.)
+    const fairReached = fairPay ? earned.slice(0, planLength(foundation)).findIndex((revenue, index) => {
+        const beforeTax = fixedIn(index + 1) + variableOut[index] + (fairPay[index] ?? 0);
+        const costs = beforeTax + Math.max(0, revenue - beforeTax) * taxRate;
+        return revenue > 0 && revenue - costs > -0.5;
+    }) : reached;
+    const fairBreakEvenMonth = fairReached >= 0 ? fairReached + 1 : null;
 
     const fundingOnly = cashTimeline(foundation, lines, funding);
     const fundingRunway = runwayOf(fundingOnly.timeline);
@@ -459,7 +470,7 @@ export function sustainability(
 
     return {
         inputs, streams, expectedRevenue, expectedContribution,
-        breakEvenRevenue, breakEvenScale, months, breakEvenMonth,
+        breakEvenRevenue, breakEvenScale, months, breakEvenMonth, fairBreakEvenMonth,
         fundingRunway, exhaustionMonth, revenueTimeline: adjusted.timeline,
         buffer, status, signals
     };
