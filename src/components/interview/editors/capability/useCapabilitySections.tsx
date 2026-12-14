@@ -22,7 +22,7 @@ import CardNameInput from "../../cards/CardNameInput.tsx";
 import CardFrame from "../../../controls/CardFrame.tsx";
 import CardHead from "../../cards/CardHead.tsx";
 import TextLink from "../../fields/TextLink.tsx";
-import { formatHours, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
+import { hoursText, SECTIONS, DELIVERY_HELP, Scope, patchSlot, removeSlot, NO_CATEGORY, NO_GROUP, FIXED_KIND_IDS, blankSlot, blankActivity, withBreak } from "../BusinessCapabilityModel.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
 import type { useCapabilityPeopleCards } from "./useCapabilityPeopleCards.tsx";
@@ -564,7 +564,7 @@ export function useCapabilitySections(earlier: Earlier) {
                     return effort && name ? (
                         <p className="delivery-muted" key={"delivery-" + offeringId}>
                             <TextLink onClick={() => document.dispatchEvent(new CustomEvent<OpenRequest>(OPEN_EVENT, { detail: { tile: "delivery", card: "delivery-" + offeringId } }))}>
-                                {name + " delivery: " + formatHours(Math.round(effort * 100) / 100) + (capability.delivery[offeringId]?.mode === "monthly" ? " h a client a month" : " h a unit")}
+                                {name + " delivery: " + hoursText(Math.round(effort * 100) / 100) + (capability.delivery[offeringId]?.mode === "monthly" ? " a client a month" : " a unit")}
                             </TextLink>
                         </p>
                     ) : null;
