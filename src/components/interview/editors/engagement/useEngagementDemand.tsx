@@ -392,8 +392,10 @@ export function useEngagementDemand(earlier: Earlier) {
                                 bands: [
                                     <div key="source" className="business-demand-side">{sourcePicker}{source.group ? null : channelPicker}</div>,
                                     // (ITS RESULT, a row of the figures' band like every other figure, not a second line in the title band: owner, 2026-12-06, a
-                                    // Visitors card's "About 10 a month" under its title: "Text hierarchy".)
-                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
+                                    // Visitors card's "About 10 a month" under its title: "Text hierarchy". Only a CALCULATED source shows it: an entered figure is
+                                    // its own result, so "Sales / Month 0" and "Expected Sales: About 0 a month" said one figure twice (Design 2 s16, "Reading for
+                                    // everyone", item 2; owner, 2026-12-14).)
+                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && calculated && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
                                     noteLine,
                                     basis
                                 ]
