@@ -122,6 +122,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,064 | 106 |
 | [Business rules](#business-rules-every-test) | 973 | 77 |
+**2,522 tests in 240 files.**
+
+| Group | Tests | Files |
+| --- | --- | --- |
+| [Screens](#screens-every-test) | 1,063 | 106 |
+| [Business rules](#business-rules-every-test) | 976 | 78 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1905,6 +1911,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 ## Business rules: every test
 
 77 files, 973 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+78 files, 976 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -3104,6 +3111,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
 ### src/framework/engine/financial/ (7 files, 151 tests)
+### src/framework/engine/financial/ (8 files, 153 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3319,6 +3327,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - never suggests under the full cost, and counts the sustainable price at the expected sales
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
+
+#### survivalBudget.test.ts (5)
+
+- **the survival budget** (5)
+  - starts living expenses at the Universal Credit standard allowance, one person or a couple, none with family or in a shared home
+  - makes one row for each kind of dependant counted, at the government's amount for that many
+  - counts the owner's half with a partner, adds the debts, takes away the income, never below 0
+  - never counts a row below its least: a lower typed amount counts as the least
+  - reads a saved budget safely
 
 ### src/framework/engine/legal/ (6 files, 44 tests)
 
@@ -3792,7 +3809,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - Operations System › 3. Operational Log
   - Operations System › 4. Roles & Responsibilities
 - **the Financials page** (1)
-  - draws one chapter of three Master Tiles that ask, each after what it reads (Questions 20, section 14: Cash Flow and Break-Even & Sustainability are records, in the Workbook)
+  - draws one chapter of Master Tiles that ask, each after what it reads, the Survival Budget last for a UK plan with a loan (Questions 20, sections 14 and 18)
 
 #### examplePages.quillfield.test.tsx (18)
 

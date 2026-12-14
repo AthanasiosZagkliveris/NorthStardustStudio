@@ -17,7 +17,7 @@ import { parseAmount } from "./Amounts.ts";
     - Minimum pay = the living costs (or the owner's half) + the debt repayments - the income, never below 0.
 */
 
-export const LIVES = ["alone", "partner", "family", "shared"] as const;
+const LIVES = ["alone", "partner", "family", "shared"] as const;
 export type Lives = typeof LIVES[number];
 export const DEPENDANT_KINDS = ["child", "young", "disabledChild", "cared", "adult"] as const;
 export type DependantKind = typeof DEPENDANT_KINDS[number];
@@ -101,7 +101,7 @@ export function dependantRows(budget: SurvivalBudgetValue, date: Date | string):
         .map(entry => ({ ...entry, least: Math.round(entry.count * rate[entry.kind] * 100) / 100 }));
 }
 
-export interface SurvivalResult {
+interface SurvivalResult {
     /** The household's living costs a month, each row at least its least. */
     living: number;
     /** With a partner, the owner's half; else the living costs. */

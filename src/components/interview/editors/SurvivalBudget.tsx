@@ -20,7 +20,7 @@ import {
     fixed rows; Notes; Minimum Pay last, one result. The figures are the engine's (survivalBudget.ts); this file only draws them.
 */
 
-export const LIVES_LABELS: Record<Lives, string> = {
+const LIVES_LABELS: Record<Lives, string> = {
     alone: "Alone",
     partner: "With a partner",
     family: "With parents or family",
