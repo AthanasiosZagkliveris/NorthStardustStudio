@@ -824,7 +824,7 @@ Each cost line has a nature, shown in its own column (header "Cost nature", with
 
 Under Funding Need, with an Opening Date:
 
-- **Total Pre-operational Budget** = CapEx + Startup + Pre-Operating (also shown under the costs).
+- **Total Pre-operational Budget** = CapEx + Startup + Pre-Operating (the Costs dialog's Launch budget, its parts in its "i").
 - **Startup Contingency Fund** = the Startup rate of that budget.
 - **Cash to raise before the opening** = budget + Startup Contingency + opening inventory (kept outside the contingency base).
 - **Operational Contingency Fund**: after the opening, the Operational rate of monthly OpEx is set aside until the fund equals the target reserve months of OpEx; the card shows OpEx a month, the target, and the months to reach it.

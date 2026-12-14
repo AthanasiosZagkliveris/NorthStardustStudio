@@ -10,7 +10,7 @@ import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financ
 import { expenseNature, ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { COST_NATURE_LABELS } from "../../../framework/engine/financial/natures.ts";
 import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
-import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
 import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan } from "../../../framework/engine/financial/FinancialModel.ts";
@@ -29,6 +29,8 @@ import { workHue } from "../../../framework/engine/WorkColours.ts";
 import { summaryText } from "../cards/cardSummary.ts";
 import InfoNote, { type InfoPoint, InfoText } from "../fields/InfoNote.tsx";
 import MonthYearPicker from "../fields/MonthYearPicker.tsx";
+import { isoToDisplay } from "../fields/DateCellInput.tsx";
+import { PreferencesService } from "../../../services/PreferencesService.ts";
 import { NUMBER_LIMITS, type NumberLimit, limitedNumberText } from "../fields/numberInput.ts";
 import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 
@@ -333,29 +335,6 @@ export default function FinancialFoundationEditor({
         return { rows, uncounted };
     }
 
-    /**
-     * THE COSTS COUNTED WITH REVENUE, each named with its share (owner, 2026-11-18 16:55: "Do all 8", proposal 7), as each is paid on the part of the revenue it serves
-     * (a card fee online, another in person): [{ name: "Shopify Payments", share: "2%" }].
-     */
-    function revenueShareLines(rows: CostRow[]): { name: string; share: string }[] {
-        return rows.filter(row => row.bucket === "sale" && row.line.frequency === "usage-based" && (row.line.amountText ?? "").trim() !== "")
-            .map(row => ({ name: row.line.name.trim() || "A cost", share: row.line.amountText.trim() + "%" }));
-    }
-    /** The same in words: "2% of revenue" where there is one; several each named: "Shopify Payments 2% · SumUp card fees 1.69%" (no brackets: the round of 2026-11-20 18:35 UTC+2, item 9). Empty where there are none. */
-    function revenueSharesOf(rows: CostRow[]): string {
-        const lines = revenueShareLines(rows);
-        return lines.length === 0 ? "" : lines.length === 1 ? lines[0].share + " of revenue" : lines.map(line => line.name + " " + line.share).join(" · ");
-    }
-    /** The cost of each sale: the prices per unit added up, and the costs that are a share of revenue instead (the Costs section's third total, and its tile's). */
-    /** What each sale costs: its figure, and the fees taken as a share of each sale under it (owner, 2026-12-06, "Text hierarchy": the fees ran on in the figure's
-     *  size, seven lines down the tile). */
-    function saleTextOf(rows: CostRow[]): { value: string; detail: string } {
-        const sales = rows.filter(row => row.bucket === "sale");
-        const perSale = sales.filter(row => row.line.frequency !== "usage-based").reduce((sum, row) => sum + (row.line.variablePerUnit ?? row.amount), 0);
-        const shares = revenueSharesOf(rows);
-        return sales.length === 0 ? { value: format(0), detail: "" } : { value: format(perSale), detail: shares ? "+ " + shares : "" };
-    }
-
     /** Each Offering's sale against its costs (Questions 20, 15.2): the outlook break even reads, the founders' delivery hours available, and the hours one sale takes. */
     function offeringEconomicsHere() {
         return offeringEconomicsOf(sustainability(revenuePage, page, lines, legalEntity, format, calculated), lines, capability);
@@ -516,9 +495,10 @@ export default function FinancialFoundationEditor({
             ...(take.earlier !== null && take.earlier > 0 ? ["the first sales " + take.earlier + (take.earlier === 1 ? " month" : " months") + " earlier"] : [])
         ];
         const notes = [
+            // (The shortfall itself is the Cash to break even tile's line; the note says what to do, not the figure again: Design 2 s16, "Reading for everyone", item 2.)
             take.holds && take.sought > 0.005
-                ? format(position.gap) + " of the cash to break even is not covered yet: the funding you are seeking covers it once it is confirmed."
-                : format(position.gap) + " of the cash to break even is not covered yet: ask for at least this, and record it on the Funding tile.",
+                ? "The funding you are seeking covers what is not covered yet, once it is confirmed."
+                : "Ask for at least the amount not covered yet, and record it on the Funding tile.",
             ...(levers.length > 0 ? ["Or any one of these keeps the cash above zero: " + levers.join(", ") + "."] : []),
             ...(largestLaunch && largestLaunch.amount >= position.gap * 0.1 ? ["The largest launch cost is " + largestLaunch.name + ", " + format(largestLaunch.amount) + ": spending less on it, or later, lowers the cash needed."] : [])
         ];
@@ -530,8 +510,6 @@ export default function FinancialFoundationEditor({
         const setting = (text: string, empty = "not set") => text.trim() !== "" ? text.trim() : empty;
         const { rows, uncounted } = costRows();
 
-
-        const saleText = saleTextOf(rows);
         // (WHAT THE MONEY IS FOR (owner, 2026-12-14 10:17 UTC+2: "is the grouping the proper one according to your research?"): a launch cost by its nature, as
         // the Launch budget counts it (Startup Expense, Pre-Operating Expense, CapEx); a running cost by its expense line, the same lines the profit and loss
         // lists (expenseNature, IFRS for SMEs 5.11), so the dialog and the documents name every group alike. Not where the cost was recorded.)
@@ -568,21 +546,28 @@ export default function FinancialFoundationEditor({
 
                 {/* THE THREE TOTALS: what launching takes, what a month costs, what each sale costs. */}
                 <FigureTiles tiles={[
+                    // (THE LAUNCH BUDGET, the Total Pre-operational Budget: one figure, said once (Design 2 s16, "Reading for everyone", item 2; it stood again as a line
+                    // under the tables). Its parts in its "i"; what it leaves out, and the cash to raise with the contingency, its lines.)
                     {
                         label: "Launch budget",
                         value: format(funds.schedule.total),
-                        info: ["What is spent before the opening: capital expenditure (assets) + startup expenses + pre-operating expenses. Opening stock is apart.", "Capital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed."]
+                        anchor: "financial-pre-operational-budget",
+                        ...(openingDate !== "" && (funds.schedule.openingInventory > 0 || funds.cashToRaise > 0) ? { detail: [
+                            ...(funds.schedule.openingInventory > 0 ? ["Opening stock " + format(funds.schedule.openingInventory) + " is apart"] : []),
+                            ...(funds.cashToRaise > 0 ? [format(funds.cashToRaise) + " to raise before the opening, with the contingency"] : [])
+                        ] } : {}),
+                        info: [
+                            "What is spent before the opening, the Total Pre-operational Budget. Opening stock is apart.",
+                            "- Capital expenditure, the assets: " + format(funds.schedule.capex) + ".",
+                            "- Startup expenses: " + format(funds.schedule.startup) + ".",
+                            "- Pre-operating expenses: " + format(funds.schedule.preOperating) + ".",
+                            "Capital expenditure is an asset, depreciated; startup and pre-operating expenses are expensed."
+                        ]
                     },
                     {
                         label: "Running costs a month",
                         value: format(funds.monthlyOpEx),
                         info: ["The fixed costs of a month of operation, from the opening (OpEx). They set the cash buffer: the launch budget plus months of running costs."]
-                    },
-                    {
-                        label: "Cost of each sale",
-                        value: saleText.value,
-                        detail: saleText.detail || undefined,
-                        info: ["The variable costs that move with sales (COGS): prices per unit, and costs that are a percent of revenue. They decide the break-even."]
                     },
                     // (CASH TO BREAK EVEN (owner, 2026-12-13 22:35 UTC+2: "show the money an organisation needs to be sustainable", to survive until profit without
                     // extra money; 22:55 UTC+2: a short label, the detail in its "i"): the Total Funding Need, the same figure as the Funding tile's, its parts named.)
@@ -614,8 +599,9 @@ export default function FinancialFoundationEditor({
                 {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
                     "Each running cost a month, by the expense line the profit and loss names it under, the largest first; open a group to see its costs. Each share is of all the running costs a month. The few largest are where a change of supplier, hours or plan saves most."
                 ])}
+                {/* (THE LARGEST EXPENSES as a list, one cost a line: Design 2 s16, "Reading for everyone", item 3; they ran on one line joined by "·".) */}
                 {largest.length > 0 && runningGroups.total > 0.005 && (
-                    <p className="financial-total" data-anchor="financial-largest-expenses">
+                    <div className="financial-total" data-anchor="financial-largest-expenses">
                         <strong>
                             <InfoText text="Largest expenses">
                                 <InfoNote
@@ -629,36 +615,17 @@ export default function FinancialFoundationEditor({
                                 />
                             </InfoText>
                         </strong>
-                        {": "}
-                        {largest.map((row, at) => (
-                            <Fragment key={row.key}>
-                                {at > 0 ? " \u00b7 " : ""}
-                                {openCostSource(row.line)
-                                    ? <TextLink type="button" className="business-engagement-link" onClick={openCostSource(row.line)!}>{row.line.name.trim() || "A cost"}</TextLink>
-                                    : (row.line.name.trim() || "A cost")}
-                                {" " + format(row.amount)}
-                            </Fragment>
-                        ))}
-                    </p>
-                )}
-
-                {/* The pre-operational budget: what is dated before the Opening Date (rule F1); opening stock is apart, after the contingency. */}
-                {openingDate !== "" && funds.schedule.total + funds.schedule.openingInventory > 0 && (
-                    <p className="financial-total" data-anchor="financial-pre-operational-budget">
-                        {/* (Its parts in its "i", no brackets: the round of 2026-11-20 18:35 UTC+2, item 9.) */}
-                        <strong>
-                            <InfoText text="Total Pre-operational Budget">
-                                <InfoNote
-                                    label="Total Pre-operational Budget"
-                                    points={["Capital expenditure, the assets: " + format(funds.schedule.capex) + ".", "Startup expenses: " + format(funds.schedule.startup) + ".", "Pre-operating expenses: " + format(funds.schedule.preOperating) + "."]}
-                                    fullList
-                                />
-                            </InfoText>
-                        </strong>
-                        {": " + format(funds.schedule.total)}
-                        {funds.schedule.openingInventory > 0 ? " \u00b7 Opening inventory " + format(funds.schedule.openingInventory) + " is apart" : ""}
-                        {funds.cashToRaise > 0 ? " \u00b7 Cash to raise before the opening: " + format(funds.cashToRaise) : ""}
-                    </p>
+                        <ul className="financial-list">
+                            {largest.map(row => (
+                                <li key={row.key}>
+                                    {openCostSource(row.line)
+                                        ? <TextLink type="button" className="business-engagement-link" onClick={openCostSource(row.line)!}>{row.line.name.trim() || "A cost"}</TextLink>
+                                        : (row.line.name.trim() || "A cost")}
+                                    {": " + format(row.amount) + " a month"}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 )}
 
                 {/* THE OFFERINGS' COSTS, a titled section of the Costs dialog (owner, 2026-12-13 23:29 UTC+2: rename the tile "Costs" and give the Offerings' costs
@@ -737,14 +704,18 @@ export default function FinancialFoundationEditor({
                 </table>
                 )}
 
-                {/* What the Global Settings say that shapes these figures. */}
-                <p className="financial-muted financial-cost-note">
-                    {"From Settings: Opening Date " + setting(openingDate) +
-                        " \u00b7 capitalisation limit " + setting(settings.capitalisationLimit) +
-                        " \u00b7 Startup Contingency " + setting(settings.startupContingencyRate) + (settings.startupContingencyRate.trim() ? "%" : "") +
-                        " \u00b7 Operational Contingency " + setting(settings.operationalContingencyRate) + (settings.operationalContingencyRate.trim() ? "%" : "") +
-                        " \u00b7 target reserve " + setting(settings.targetReserveMonths) + (settings.targetReserveMonths.trim() ? " months" : "")}
-                </p>
+                {/* What the Global Settings say that shapes these figures: a list, one setting a line, the date in the reader's format and the limit in money
+                    (Design 2 s16, "Reading for everyone", item 3; they ran on one line joined by "·", the date as 2025-04-01 and the limit as a bare 500). */}
+                <div className="financial-muted financial-cost-note">
+                    From Settings:
+                    <ul className="financial-list">
+                        <li>{"Opening Date: " + (openingDate.trim() ? isoToDisplay(openingDate.trim(), PreferencesService.getDateFormat()) : "not set")}</li>
+                        <li>{"Capitalisation limit: " + ((limit => limit === null ? setting(settings.capitalisationLimit) : format(limit))(parseAmount(settings.capitalisationLimit)))}</li>
+                        <li>{"Startup contingency: " + setting(settings.startupContingencyRate) + (settings.startupContingencyRate.trim() ? "%" : "")}</li>
+                        <li>{"Operational contingency: " + setting(settings.operationalContingencyRate) + (settings.operationalContingencyRate.trim() ? "%" : "")}</li>
+                        <li>{"Target reserve: " + setting(settings.targetReserveMonths) + (settings.targetReserveMonths.trim() ? " months" : "")}</li>
+                    </ul>
+                </div>
 
                 {/* While there is no Opening Date, where it is given (the funds it opens are in the Workbook's Funding Request: Questions 20, section 14). */}
                 {openingDate === "" && (

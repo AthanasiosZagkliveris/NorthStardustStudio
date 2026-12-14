@@ -149,6 +149,8 @@ interface FigureTile {
     detail?: string | string[];
     info?: InfoPoint[];
     tone?: "risk" | "good" | "neutral";
+    /** The place an internal link opens (openPlace): a figure that was a line of its own keeps its anchor on its tile. */
+    anchor?: string;
 }
 
 export function FigureTiles({ tiles }: { tiles: FigureTile[] }) {
@@ -158,6 +160,7 @@ export function FigureTiles({ tiles }: { tiles: FigureTile[] }) {
                 <div
                     className={"financial-tile" + (tile.tone ? " financial-tile-" + tile.tone : "")}
                     key={tile.label}
+                    data-anchor={tile.anchor}
                 >
                     <span className="financial-tile-label">
                         <InfoText text={tile.label}>

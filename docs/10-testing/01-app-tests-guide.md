@@ -528,9 +528,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - works out the budget before the opening, the Startup Contingency and the cash to raise: 30,000 of CapEx + 10% = 33,000
   - works out the Operational Contingency: OpEx a month, the target and the months to reach it
 - **the Costs and Funding Need sections with the cost nature and the cash to raise (I7)** (4)
-  - is read only: the three totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed
+  - is read only: the totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed
   - says what the Global Settings contribute: the Opening Date, the capitalisation limit and the reserves
-  - shows the Total Pre-operational Budget under the costs
+  - shows the Total Pre-operational Budget once, as the Launch budget tile, the cash to raise with the contingency under it
   - the Establishment need is the cash to raise before the opening: the 30,000 of CapEx and its 3,000 contingency, not counted again as running costs
 - **fundingNeeds and financialPosition with a launch** (2)
   - a launch replaces the one-time costs it counts and the running months before the opening

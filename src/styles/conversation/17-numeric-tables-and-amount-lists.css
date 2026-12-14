@@ -190,6 +190,19 @@
 
 }
 
+/* A list under a figure's label (the Largest expenses, the From Settings lines): one item a line, bulleted, as the capacity breakdown's list
+   (delivery.css), never one line joined by "·" (Design 2 s16, "Reading for everyone", item 3). */
+.financial-list{
+
+    margin:0;
+
+    padding-left:1.1rem;
+
+    font-size:var(--font-body);
+    line-height:1.5;
+
+}
+
 /* ---------- 1. Costs ---------- */
 
 /* A table of costs, drawn as a grid so every row shares the same
