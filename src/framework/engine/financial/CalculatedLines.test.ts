@@ -56,7 +56,7 @@ describe("month positions", () => {
 
 });
 
-describe("employer on-costs and insurance per employee (X3)", () => {
+describe("employer on-costs and key-person or health cover (X3)", () => {
 
     const team = { resources: { hr: [{ id: "admin-team", name: "", slots: [slot("clerk", "hr", "admin-team", { startDate: "2027-01-01", offeringIds: [], quantity: "2", cost: cost("3000", "monthly") })] }] } };
 
@@ -77,7 +77,7 @@ describe("employer on-costs and insurance per employee (X3)", () => {
         expect(sum(result.onCosts.values)).toBe(0);
     });
 
-    it("insurance per employee: the headcount x the amount, when a key-person card exists", () => {
+    it("key-person or health cover: the headcount x the card's own price, when a key-person card exists", () => {
         const withCard = {
             ...team,
             resources: {
@@ -85,10 +85,10 @@ describe("employer on-costs and insurance per employee (X3)", () => {
                 documents: [{ id: "insurances", name: "", slots: [slot("kp", "documents", "insurances", { costOption: "key-person-health", offeringIds: [], cost: cost("40", "monthly") })] }]
             }
         };
-        const { result } = scenario(withCard, { insurancePerEmployee: "30" });
-        expect(result.employeeInsurance.values[0]).toBe(60);
+        const { result } = scenario(withCard, {});
+        expect(result.employeeInsurance.values[0]).toBe(80);
         expect(result.replaced).toContain("kp");
-        expect(sum(scenario(team, { insurancePerEmployee: "30" }).result.employeeInsurance.values)).toBe(0);
+        expect(sum(scenario(team, {}).result.employeeInsurance.values)).toBe(0);
     });
 
 });

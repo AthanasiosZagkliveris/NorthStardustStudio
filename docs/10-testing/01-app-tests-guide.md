@@ -3124,11 +3124,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
-- **employer on-costs and insurance per employee (X3)** (4)
+- **employer on-costs and key-person or health cover (X3)** (4)
   - gross salaries x the coefficient: 6,000 at 25% is 1,500 a month
   - nothing while no coefficient is set, and it says so
   - no on-costs on owners' drawings
-  - insurance per employee: the headcount x the amount, when a key-person card exists
+  - key-person or health cover: the headcount x the card's own price, when a key-person card exists
 - **channel fees, royalties and partner commissions (X4, X5)** (7)
   - the Channel Fee Table, by the card's name: Stripe on 100,000 of revenue and 4,000 orders is 2,800
   - a payment service's card with no price is charged from its fee row; with a price, still once (owner, 2026-11-15 16:37)

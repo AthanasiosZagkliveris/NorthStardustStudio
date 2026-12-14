@@ -90,7 +90,7 @@ export const NUMBER_LIMITS = {
     /** A person's or a space's extra -- an Allowance, a Bonus, a charge -- a month or a year: up to 9,999,999.99, so its cell is the Code step and the tick, the cell and
      *  its unit stand on one row (layout rules section 8, "A field on one row, its cell at its step"; owner, 2026-11-19 13:34 UTC+2). */
     moneyExtra: { max: 9_999_999, decimals: 2 },
-    /** A Settings amount -- a channel's fee per order, the insurance per employee, the capitalisation limit: up to 9,999,999.99, the Code step, so every money
+    /** A Settings amount -- a channel's fee per order, the capitalisation limit: up to 9,999,999.99, the Code step, so every money
      *  cell of Settings is one size (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Design 7, VAR019). */
     settingsMoney: { max: 9_999_999, decimals: 2 },
     /** A floated card's amount -- a Revenue Stream's Price and Delivery Charge, a funding source's Total (or Principal) Amount and Received So Far: up to

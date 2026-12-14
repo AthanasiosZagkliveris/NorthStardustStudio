@@ -39,7 +39,7 @@ describe("the starting values", () => {
         expect(settings.channelFees.filter(row => row.status === "not-checked" && row.commission !== "").every(row => row.note.includes("secondary source"))).toBe(true);
         expect(settings.targetReserveMonths).toBe("3");
         expect(settings.usefulLife).toEqual({ "furniture-fittings": "10", "devices-tools": "6", "company-vehicles": "5", "fixtures-displays": "10", "production-machinery": "15", "delivery-vehicles": "7" });
-        expect([settings.onCostRate, settings.capitalisationLimit, settings.insurancePerEmployee]).toEqual(["", "", ""]);
+        expect([settings.onCostRate, settings.capitalisationLimit]).toEqual(["", ""]);
         // (No income tax rate: Page 4's Plan Settings own it.)
         expect("incomeTaxRate" in settings).toBe(false);
         expect(capitalisationLimitOf(settings)).toBeNull();
@@ -62,9 +62,11 @@ describe("reading what was saved", () => {
     });
 
     it("cleans a figure to digits and one point", () => {
-        const settings = asGlobalSettings({ onCostRate: "2,5%", capitalisationLimit: "5.0.0", insurancePerEmployee: 40, incomeTaxRate: "-9" });
-        expect([settings.onCostRate, settings.capitalisationLimit, settings.insurancePerEmployee]).toEqual(["25", "5.00", "40"]);
+        const settings = asGlobalSettings({ onCostRate: "2,5%", capitalisationLimit: "5.0.0", royaltyRate: 40, incomeTaxRate: "-9", insurancePerEmployee: "30" });
+        expect([settings.onCostRate, settings.capitalisationLimit, settings.royaltyRate]).toEqual(["25", "5.00", "40"]);
         expect("incomeTaxRate" in settings).toBe(false);
+        // (No insurance per employee: the key-person or health card's own price is the one figure, owner 2026-12-14. An older save's figure is let go.)
+        expect("insurancePerEmployee" in settings).toBe(false);
     });
 
     it("is idempotent", () => {

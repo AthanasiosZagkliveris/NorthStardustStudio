@@ -536,7 +536,6 @@ export default function GlobalSettings() {
                 <section className="settings-section" aria-label="Pay & tax" data-rail={railId("Pay & tax")}>
                     {sectionTitle("Pay & tax")}
                     {figureField("Employer on-cost coefficient", "Added to the gross salaries, for the country. It differs by country." + (legalEntity.organisation.country === "US" ? " In the United States it includes your state's unemployment insurance rate, which your state's agency gives you. Source: U.S. Department of Labor, Contacts for State UI Tax Information and Assistance, https://oui.doleta.gov/unemploy/agencies.asp" : ""), settings.onCostRate, (next) => change({ onCostRate: next }), NUMBER_LIMITS.percent, "%")}
-                    {figureField(labelWithCurrency("Insurance per employee", orgCurrency), "An amount a month, for key-person and health cover.", settings.insurancePerEmployee, (next) => change({ insurancePerEmployee: next }), NUMBER_LIMITS.settingsMoney)}
                 </section>
 
                 <section className="settings-section" aria-label="Assets" data-rail={railId("Assets")}>
