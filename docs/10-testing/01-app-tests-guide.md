@@ -3101,7 +3101,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (7 files, 143 tests)
+### src/framework/engine/financial/ (7 files, 142 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3185,13 +3185,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the fund starts at the opening with the startup fund and grows by the monthly share until it reaches the target (4,000 at 4% is 160 a month)
   - cannot be reached with no OpEx or no rate
 
-#### costShares.test.ts (3)
+#### costShares.test.ts (2)
 
 - **costGroups** (2)
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
-- **costGroupOf** (1)
-  - names a group by where the cost was recorded, in the app's own names
 
 #### FinancialModel.test.ts (37)
 

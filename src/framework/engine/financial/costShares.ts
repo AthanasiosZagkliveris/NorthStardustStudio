@@ -22,22 +22,6 @@ interface CostGroups {
     total: number;
 }
 
-/**
- * THE GROUP A COST STANDS IN, from where it was recorded, in the app's own names: an Infrastructure cost by its resource group ("Infrastructure → Utilities →
- * Internet" is Utilities); the founders' pay, on Infrastructure or Founders & Ownership, is Founders; any other by its place ("Legal Entity → Expenses" is Legal
- * Entity, "Offering's Capability → Resources" is Offering's Capability).
- */
-export function costGroupOf(sourceLabel: string): string {
-    const parts = sourceLabel.split("→").map(part => part.trim()).filter(part => part !== "");
-    if (parts.length === 0) {
-        return "Other";
-    }
-    if (parts[0] === "Founders & Ownership") {
-        return "Founders";
-    }
-    return parts[0] === "Infrastructure" && parts.length > 1 ? parts[1] : parts[0];
-}
-
 /** The costs by group, the largest group first, its lines the largest first; costs of nothing are left out. */
 export function costGroups(costs: { name: string; group: string; amount: number }[]): CostGroups {
     const counted = costs.filter(cost => cost.amount > 0.005);
