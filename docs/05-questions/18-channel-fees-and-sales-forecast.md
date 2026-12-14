@@ -50,6 +50,8 @@ Option A, read only. A subchannel the founder sells through is where the fee is 
 
 - **A marketplace with no fee card (owner, 2026-12-14 10:27 UTC+2):** a Marketplace subchannel named after a row of the table (Etsy, eBay, Amazon) takes its fee in the forecast even when it holds no fee card: the marketplace keeps it from every sale. It is charged from the row on what is paid there (`offeringPayingRevenue`), as "Etsy fees", with the tax above where it applies. A fee card on the subchannel is charged instead, so the fee is never counted twice.
 
+- **A marketplace's selling plan and joining fee (owner, 2026-12-14 10:27 UTC+2):** a marketplace sold through pays its plan each month, the amount per item sold or the monthly plan, whichever is less that month, as a seller would choose (Amazon: Individual £0.75 an item or Professional £25 a month in the UK; €0.99 or €39 in Ireland; $0.99 or $39.99 in the US; C$1.49 or C$29.99 in Canada; A$0.99 or A$49.95 in Australia), and its joining fee in the first month it sells (Not On The High Street £199), each plus VAT or GST where the business is not registered (`marketplacePlan` in `ChannelFeeData.ts`, checked 14/12/2026 on each marketplace's own page). Etsy's shop setup fee varies by seller, so it is not held.
+
 **Recommendation:** all four, in that order: the UK rows with their dates and sources, the match by name, the line on the card with the amount on a sale, Settings the one owner.
 
 ## 2. Sales Forecast: what the sources measure, and what the app asks

@@ -528,3 +528,35 @@ describe("a marketplace with no fee card takes its fee all the same (owner, 2026
 function revenuePageRevenue(_result: unknown, month: number): number {
     return month >= 3 ? 100 * 100 : 0;
 }
+
+describe("a marketplace's selling plan and joining fee (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)", () => {
+    const channel = (id: string, category: string, name: string, stages: string[]) => ({ id, category, name, offerings: ["*"], stages });
+    const engagementOn = (marketplace: string) => asBusinessEngagementValue({
+        segments: [{ segmentId: "seg", offerings: [{ offeringId: "o1" }], channels: [channel("m", "Marketplace", marketplace, ["purchase"])] }],
+        channelResources: [],
+        demand: { o1: { ...createDemand(), sources: [{ ...createDemandSource("other"), id: "s1", channelId: "m", estimate: "10" }] } }
+    });
+    const run = (marketplace: string, volume: string, notTaxRegistered = false) => {
+        const { foundation, revenuePage, lines, value, settings } = scenario({}, {}, { price: "20", volume });
+        return calculatedLines({ foundation, revenuePage, lines, capability: value, settings, openingDate: OPENING, drawings: false, country: "GB", engagement: engagementOn(marketplace), notTaxRegistered });
+    };
+    const plan = (result: ReturnType<typeof run>, id: string) => result.percentageLines.find(line => line.id === id);
+
+    it("Amazon: £0.75 an item while that is less, the £25 Professional plan once it is not", () => {
+        expect(plan(run("Amazon", "10"), "marketplace-plan:amazon")?.values[3]).toBeCloseTo(7.5, 2);
+        expect(plan(run("Amazon", "100"), "marketplace-plan:amazon")?.values[3]).toBe(25);
+        expect(plan(run("Amazon", "100"), "marketplace-plan:amazon")?.values[0]).toBe(0);
+        expect(plan(run("Amazon", "100", true), "marketplace-plan:amazon")?.values[3]).toBe(30);
+    });
+
+    it("Not On The High Street: the £199 joining fee once, in the first month it sells, plus VAT when not registered", () => {
+        const line = plan(run("Not On The High Street", "10", true), "marketplace-plan:not on the high street")!;
+        expect(line.label).toBe("Not On The High Street joining fee");
+        expect(line.values[3]).toBeCloseTo(238.8, 2);
+        expect(line.values[4]).toBe(0);
+    });
+
+    it("Etsy has no plan line", () => {
+        expect(run("Etsy", "10").percentageLines.some(line => line.id.startsWith("marketplace-plan:"))).toBe(false);
+    });
+});
