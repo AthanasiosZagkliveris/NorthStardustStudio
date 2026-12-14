@@ -136,7 +136,9 @@ const ACCEPTED_DOMAINS = [
     "saskatchewan.ca",    // Government of Saskatchewan
     "yukon.ca",           // Government of Yukon
     "justice.gc.ca",      // Department of Justice Canada, its consolidated Acts (laws-lois.justice.gc.ca; Research 25)
-    "bankofcanada.ca"     // Bank of Canada, the central bank (its inflation forecast; LegalFigures.ts, Research 25)
+    "bankofcanada.ca",    // Bank of Canada, the central bank (its inflation forecast; LegalFigures.ts, Research 25)
+    "cso.ie",             // Central Statistics Office, Ireland's national statistics office (NACE; LegalFigures.ts, Research 25)
+    "statcan.gc.ca"       // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -302,6 +304,61 @@ export const SOURCES = {
         publisher: "Fair Work Commission",
         url: "https://www.fwc.gov.au/documents/resources/annual-wage-review-2026-decision-announcement.pdf",
         checked: "2026-12-14"
+    },
+
+    // The activity-code editions the app's lists are built from (src/data/classifications; LegalFigures.ts "activity-codes", Research 25 L1 to L5).
+    ieCsoNace: {
+        authors: ["Central Statistics Office"],
+        year: "2026",
+        title: "NACE: classification of economic activities",
+        publisher: "Central Statistics Office",
+        url: "https://www.cso.ie/en/methods/classifications/csodatastandardsandclassifications/csostatisticalclassifications/nace-classificationofeconomicactivities/",
+        checked: "2026-10-23"
+    },
+
+    usNaics2022: {
+        authors: ["U.S. Census Bureau"],
+        year: "2022",
+        title: "2022 NAICS structure",
+        publisher: "U.S. Census Bureau",
+        url: "https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx",
+        checked: "2026-10-23"
+    },
+
+    caNaics2022: {
+        authors: ["Statistics Canada"],
+        year: "2022",
+        title: "North American Industry Classification System (NAICS) Canada 2022 Version 1.0",
+        publisher: "Statistics Canada",
+        url: "https://www.statcan.gc.ca/en/subjects/standard/naics/2022/v1/introduction",
+        checked: "2026-10-23"
+    },
+
+    auAnzsic2006: {
+        authors: ["Australian Bureau of Statistics"],
+        year: "2013",
+        title: "ANZSIC 2006 (Revision 2.0): division, subdivision, group and class codes and titles",
+        publisher: "Australian Bureau of Statistics",
+        url: "https://www.abs.gov.au/statistics/classifications/australian-and-new-zealand-standard-industrial-classification-anzsic/2006-revision-2-0/numbering-system-and-titles/division-subdivision-group-and-class-codes-and-titles",
+        checked: "2026-10-23"
+    },
+
+    nzBic2022: {
+        authors: ["Ministry of Business, Innovation and Employment"],
+        year: "2022",
+        title: "NZBN API: Business Industry Classification (BIC) codes",
+        publisher: "Ministry of Business, Innovation and Employment",
+        url: "https://portal.api.business.govt.nz/api/nzbn",
+        checked: "2026-10-23"
+    },
+
+    isicRev4: {
+        authors: ["United Nations Statistics Division"],
+        year: "2008",
+        title: "International Standard Industrial Classification of All Economic Activities, Revision 4: structure",
+        publisher: "United Nations",
+        url: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_4_english_structure.Txt",
+        checked: "2026-10-23"
     },
 
     caLabourCodeMinimumWage: {

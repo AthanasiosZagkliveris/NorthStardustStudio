@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,505 tests in 238 files.**
+**2,512 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,062 | 106 |
-| [Business rules](#business-rules-every-test) | 960 | 76 |
+| [Screens](#screens-every-test) | 1,063 | 106 |
+| [Business rules](#business-rules-every-test) | 966 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,062 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,063 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -273,7 +273,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 245 tests)
+### src/components/interview/editors/ (18 files, 246 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -513,7 +513,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
   - asks the Personal Survival Budget of a founder with no salary, and says what the business must pay
 
-#### FundsBlock.test.tsx (13)
+#### FundsBlock.test.tsx (14)
 
 - **the funds before and after the opening** (3)
   - the Costs tile asks for the Opening Date while there is none
@@ -529,10 +529,11 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
   - draws a tile for each Offering, its full cost, price and margin, and floats its card: price, direct cost, contribution, full cost with its running share, and margin
-- **Costs by group (Questions 20, s1)** (3)
+- **Costs by group (Questions 20, s1)** (4)
   - lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
+  - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
 
 #### LegalEntityEditor.test.tsx (33)
 
@@ -1902,9 +1903,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-76 files, 960 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 966 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 468 tests)
+### src/framework/engine/ (42 files, 469 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2575,9 +2576,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - DV5's Constraints text is still read as what can hold up delivery
   - a stray key on a revenue stream (never saved as RV2) is ignored
 
-#### ReviewItems.test.ts (18)
+#### ReviewItems.test.ts (19)
 
-- **the Review page's items** (14)
+- **the Review page's items** (15)
+  - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
   - a System not started is one item, with the way to it
@@ -3308,7 +3310,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
 
-### src/framework/engine/legal/ (5 files, 39 tests)
+### src/framework/engine/legal/ (6 files, 44 tests)
+
+#### FiguresInForce.test.ts (4)
+
+- **figures in force for an Organisation (Research 25 s6, R5)** (4)
+  - lists a UK Organisation's minimum wage bands, VAT threshold and registry fees, each with when it came into force and was checked
+  - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
+  - says an expected value and its basis once the published ones run out
+  - holds nothing for a country the register has no rows for
 
 #### LegalFacts.test.ts (7)
 
@@ -3322,7 +3332,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (10)
+#### LegalFigures.test.ts (11)
 
 - **the figures register** (10)
   - keeps every row sourced, checked and its values in date order
@@ -3335,6 +3345,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
   - dates the next review and lists the rows due
+- **the activity-code editions (Research 25 L1 to L5)** (1)
+  - holds, for every list the app ships, the edition that list is built from, never projected
 
 #### LegalStarts.test.ts (5)
 

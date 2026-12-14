@@ -4,7 +4,7 @@ import { AnswerType } from "../enums/AnswerType.ts";
 import { frameworkRegistry } from "./FrameworkRegistry.ts";
 import { systems } from "../../data/systems";
 import { asBusinessCapabilityValue, asBusinessFoundationValue, createBusinessActivity } from "./answers/AnswerUtils.ts";
-import { nothingOpen, reviewItems } from "./ReviewItems.ts";
+import { figuresOnceEach, nothingOpen, reviewItems } from "./ReviewItems.ts";
 import { positioningLacks } from "./OpenItems.ts";
 import lumenText from "../../data/examples/lumen-and-loom-studio.json?raw";
 import quillText from "../../data/examples/quillfield-automation-llc.json?raw";
@@ -22,6 +22,17 @@ function load(which: "Lumen" | "Quillfield" = "Lumen") {
 const pageOf = (session: InterviewSession, type: AnswerType) => session.getSections().find(section => section.answer?.type === type)!;
 
 describe("the Review page's items", () => {
+
+    it("lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)", () => {
+        const today = new Date(2026, 11, 14);
+        const quill = reviewItems({ sessions: load("Quillfield"), titles, organisationName: "Quillfield", today }).filter(item => item.group === "figures");
+        expect(quill.map(item => item.figure)).toEqual(["US", "US-NY", "US"]);
+        expect(quill.every(item => item.source?.startsWith("https://"))).toBe(true);
+        const lumen = reviewItems({ sessions: load(), titles, organisationName: "Lumen", today }).filter(item => item.group === "figures");
+        expect(lumen.length).toBeGreaterThan(0);
+        const shared = figuresOnceEach([{ items: lumen }, { items: quill }, { items: lumen }]);
+        expect(shared.map(section => section.items.length)).toEqual([lumen.length, 3, 0]);
+    });
 
     test.each(["Lumen", "Quillfield"] as const)("%s, fully answered, is ready: nothing still open or missing", (which) => {
         const items = reviewItems({ sessions: load(which), titles, organisationName: which });

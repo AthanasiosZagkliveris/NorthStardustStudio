@@ -1,0 +1,83 @@
+import { currencyMark } from "../financial/Currencies.ts";
+import { countryCurrency, subdivisionOption } from "./LegalEntityJurisdictions.ts";
+import { figureExpectedOn, figureNote, legalFigure } from "./LegalFigures.ts";
+
+/*
+    THE FIGURES IN FORCE FOR AN ORGANISATION (Research 25 s6, R5; owner, 2026-12-14 10:17 UTC+2: "In Workbook, as for every country
+    (organisation) is different. If more than 1 organisation are in the same country could share the same"): the register's rows for the
+    Organisation's country and, where it has one, its state or province, each one sentence for the Workbook's Review: the figure and its value on
+    the day, then the register's own "i" sentence (when it came into force, the next or expected value, when it was checked) and its Source.
+    Read from the register every time, so Organisations in one country show the same rows; nothing is typed or kept per Organisation.
+*/
+
+interface FigureInForce {
+    /** The row's country key ("GB", "US-NY"): the Handbook's Total review shows each once. */
+    key: string;
+    text: string;
+    source: string;
+}
+
+/** Each band with its words, oldest first: "21 and over", "18 to 20", then "apprentices"; no words where one band covers every age. */
+function bandWords(bands: Record<string, number>): [string, string][] {
+    const ages = Object.keys(bands).filter(key => /^\d+$/.test(key)).map(Number).sort((a, b) => b - a);
+    const words: [string, string][] = ages.map((age, index) => [
+        String(age),
+        ages.length === 1 ? "" : index === 0 ? age + " and over" : age === 0 ? "under " + ages[index - 1] : age + " to " + (ages[index - 1] - 1)
+    ]);
+    if ("apprentice" in bands) {
+        words.push(["apprentice", "apprentices"]);
+    }
+    if ("starting-out" in bands) {
+        words.push(["starting-out", "starting-out and training"]);
+    }
+    return words;
+}
+
+/** One figure's value as the Review says it: "£12.71 (21 and over), £10.85 (18 to 20)", amounts to two decimals where any has pence. */
+function valueWords(id: string, value: Record<string, number>, mark: string): string {
+    const money = (amount: number) => mark + (Number.isInteger(amount) && id !== "minimum-wage" ? amount.toLocaleString("en-GB") : amount.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    if (id === "company-fees") {
+        return [value.formation !== undefined ? money(value.formation) + " to register" : "", value.annual !== undefined ? money(value.annual) + " a year" : ""].filter(Boolean).join(", ");
+    }
+    if (id === "consumption-tax-threshold") {
+        return "services" in value || "goods" in value
+            ? [value.services !== undefined ? money(value.services) + " for services" : "", value.goods !== undefined ? money(value.goods) + " for goods" : ""].filter(Boolean).join(", ")
+            : money(value["0"]);
+    }
+    return bandWords(value).map(([band, words]) => money(value[band]) + (words ? " (" + words + ")" : "")).join(", ");
+}
+
+/** The registration threshold's name by country (Questions 10, section 2). */
+const TAX_NAMES: Readonly<Record<string, string>> = { GB: "VAT", IE: "VAT", CA: "GST/HST", AU: "GST", NZ: "GST" };
+
+/** The figures in force on a day for an Organisation in a country (and state or province, by name as the Legal Entity holds it). */
+export function figuresInForce(country: string, subdivision: string, today: Date | string): FigureInForce[] {
+    const mark = currencyMark(countryCurrency(country));
+    const region = subdivisionOption(country, subdivision)?.code;
+    const rows: { id: string; key: string }[] = [
+        { id: "minimum-wage", key: country },
+        ...(region ? [{ id: "minimum-wage", key: country + "-" + region }] : []),
+        { id: "consumption-tax-threshold", key: country },
+        { id: "company-fees", key: country },
+        { id: "activity-codes", key: country }
+    ];
+    const out: FigureInForce[] = [];
+    for (const { id, key } of rows) {
+        const figure = legalFigure(id, key);
+        const value = figureExpectedOn<Record<string, number> | string>(id, key, today);
+        if (!figure || !value) {
+            continue;
+        }
+        const label = id === "consumption-tax-threshold" ? TAX_NAMES[country] + " registration threshold" : figure.label;
+        // (An edition is a name, said as it is.)
+        const said = (shown: Record<string, number> | string) => typeof shown === "string" ? shown : valueWords(id, shown, mark);
+        // (The row's unit says what one value is, "per hour", "per 12 months"; the fees and the edition say it in their own words.)
+        const per = id === "company-fees" || id === "activity-codes" ? "" : ", " + figure.unit;
+        out.push({
+            key,
+            text: label + per + ": " + said(value.value) + (figure.note ? "; " + figure.note : "") + ". " + figureNote(id, key, today, said),
+            source: figure.source.url
+        });
+    }
+    return out;
+}
