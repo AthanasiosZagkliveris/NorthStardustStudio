@@ -2,7 +2,8 @@ import { NO_REGISTRY_FORM, formationStatusOf, type LegalEntityValue } from "../a
 import { asBusinessCapabilityValue, isCostingStatus, withLegalEntityFounders } from "../answers/AnswerBusinessCapability.ts";
 import { parseAmount } from "../financial/Amounts.ts";
 import { founderMonthlySalary } from "../DemandCapacity.ts";
-import { usStateOf } from "./UsStates.ts";
+import { US_STATES_CHECKED, usStateOf } from "./UsStates.ts";
+import { figureOn, legalFigure } from "./LegalFigures.ts";
 
 /*
     THE LEGAL STARTS, STAGE 1 (Questions 10, section 6, decisions 1 (a), 5 and 8; the owner's delegation of 2026-11-19 19:48 UTC+2): what a fact the app holds makes
@@ -12,8 +13,16 @@ import { usStateOf } from "./UsStates.ts";
     what is not an official fixed fee (a premium, a quote) is left empty (Questions 2, rule 6). Ireland's figures wait for their official pages (Questions 10, section 5).
 */
 
-/** The date the official fees below were checked (Questions 10, section 2). */
-export const LEGAL_FEES_CHECKED = "2026-11-19";
+/** The day a country's official registry fees were last checked: the figures register's (LegalFigures.ts), the US states' table's for the US; "" where neither holds any. */
+export function legalFeesChecked(country: string): string {
+    return country === "US" ? US_STATES_CHECKED : legalFigure("company-fees", country)?.checked ?? "";
+}
+
+/** A registry fee of the country, as the cost cards hold amounts ("136.55", "57.20", "100"), and its official page; the figures register's, in force today. */
+function registryFee(country: string, band: "formation" | "annual", today: Date): { amount: string; source: string } {
+    const amount = figureOn<Record<string, number>>("company-fees", country, today)?.value[band] ?? 0;
+    return { amount: Number.isInteger(amount) ? String(amount) : amount.toFixed(2), source: legalFigure("company-fees", country)?.source.url ?? "" };
+}
 
 /** What a rule makes: a requirement card (with an expense paying for it, where there is a fixed fee), an expense on the registration number, or a tax registration row. */
 interface LegalStart {
@@ -38,10 +47,9 @@ export interface LegalFacts {
     paid: boolean;
 }
 
-const GOV_FEES = "https://www.gov.uk/government/publications/companies-house-fees/companies-house-fees";
 
 /** The rules of level (a), by country, from the legal form (Questions 10, section 2). */
-export function legalStartsFor({ entity, paid }: LegalFacts): LegalStart[] {
+export function legalStartsFor({ entity, paid }: LegalFacts, today: Date = new Date()): LegalStart[] {
     const { country, subdivision, legalForm } = entity.organisation;
     const form = legalForm.trim();
     // (Registered or not is worked out, never chosen: a registration number is the proof; formationStatusOf.)
@@ -55,9 +63,9 @@ export function legalStartsFor({ entity, paid }: LegalFacts): LegalStart[] {
         const llp = /\(LLP\)/.test(form);
         if (company || llp) {
             if (planned) {
-                starts.push({ rule: "GB1", kind: "expense", name: "Company incorporation", fee: { amount: "100", frequency: "One time", expenseName: "Company incorporation" }, source: GOV_FEES });
+                starts.push({ rule: "GB1", kind: "expense", name: "Company incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company incorporation" }, source: registryFee(country, "formation", today).source });
             }
-            starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every 12 months, confirming the company's details.", fee: { amount: "50", frequency: "Annually", expenseName: "Confirmation statement fee" }, source: GOV_FEES });
+            starts.push({ rule: "GB2", kind: "requirement", type: "additional", name: "Confirmation statement", says: "Sent to Companies House at least once every 12 months, confirming the company's details.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Confirmation statement fee" }, source: registryFee(country, "annual", today).source });
             starts.push({ rule: "GB3", kind: "requirement", type: "additional", name: "Annual accounts to Companies House", says: "Sent every year; a small or micro-entity company may send simpler accounts.", source: "https://www.gov.uk/annual-accounts" });
             starts.push({ rule: "GB4", kind: "requirement", type: "beneficial-owner", name: "People with significant control (PSC) register", says: "Everyone holding more than 25% of the shares or votes, or able to appoint most directors; changes reported within 14 days.", source: "https://www.gov.uk/guidance/people-with-significant-control-pscs" });
         }
@@ -103,25 +111,25 @@ export function legalStartsFor({ entity, paid }: LegalFacts): LegalStart[] {
         }
     }
     if (country === "CA" && form === "Corporation (federal)") {
-        const fees = "https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times";
+        const fees = registryFee(country, "formation", today).source;
         if (planned) {
-            starts.push({ rule: "CA1", kind: "expense", name: "Incorporation", fee: { amount: "200", frequency: "One time", expenseName: "Incorporation" }, source: fees });
+            starts.push({ rule: "CA1", kind: "expense", name: "Incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Incorporation" }, source: fees });
         }
-        starts.push({ rule: "CA2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with Corporations Canada every year.", fee: { amount: "12", frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
+        starts.push({ rule: "CA2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with Corporations Canada every year.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
     }
     if (country === "AU" && /Pty Ltd/.test(form)) {
-        const fees = "https://business.gov.au/news/changes-for-businesses-from-1-july-2026";
+        const fees = registryFee(country, "formation", today).source;
         if (planned) {
-            starts.push({ rule: "AU1", kind: "expense", name: "Company registration", fee: { amount: "636", frequency: "One time", expenseName: "Company registration" }, source: fees });
+            starts.push({ rule: "AU1", kind: "expense", name: "Company registration", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Company registration" }, source: fees });
         }
-        starts.push({ rule: "AU2", kind: "requirement", type: "additional", name: "Annual review", says: "ASIC's annual review of the company's details, with its fee.", fee: { amount: "342", frequency: "Annually", expenseName: "Annual review fee" }, source: fees });
+        starts.push({ rule: "AU2", kind: "requirement", type: "additional", name: "Annual review", says: "ASIC's annual review of the company's details, with its fee.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual review fee" }, source: fees });
     }
     if (country === "NZ" && /Limited Company|\(LTC\)/.test(form)) {
-        const fees = "https://companies-register.companiesoffice.govt.nz/help-centre/managing-your-online-account/schedule-of-fees/";
+        const fees = registryFee(country, "formation", today).source;
         if (planned) {
-            starts.push({ rule: "NZ1", kind: "expense", name: "Incorporation", fee: { amount: "136.55", frequency: "One time", expenseName: "Incorporation" }, source: fees });
+            starts.push({ rule: "NZ1", kind: "expense", name: "Incorporation", fee: { amount: registryFee(country, "formation", today).amount, frequency: "One time", expenseName: "Incorporation" }, source: fees });
         }
-        starts.push({ rule: "NZ2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with the Companies Office every year from the calendar year after incorporation.", fee: { amount: "57.20", frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
+        starts.push({ rule: "NZ2", kind: "requirement", type: "additional", name: "Annual return", says: "Filed with the Companies Office every year from the calendar year after incorporation.", fee: { amount: registryFee(country, "annual", today).amount, frequency: "Annually", expenseName: "Annual return fee" }, source: fees });
     }
     if (country === "IE" && /\((LTD|DAC|CLG)\)/.test(form)) {
         // (Ireland's fees wait for their official pages, which refused the fetch: Questions 10, section 5.)

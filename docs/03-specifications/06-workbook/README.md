@@ -104,7 +104,7 @@ One column (`.glossary-page`), each Organisation a section headed by its name, t
 | Key dates | the Opening Date, the business stage and the dates the answers set |
 | Missing from the documents | what a document part needs and the answers do not hold yet |
 
-Each item's **Go there** opens the page, card or field it is about (the field keys: `FieldKeys.ts`). Every gap, head and count is a token of the layout (layout rules, the Review: section 7, "The Review"); an Organisation's head and a group's head are the shared `FoldHead`, one count style; a group's count that repeats the Organisation's is left out; the key dates are never counted.
+Each item's **Go there** opens the page, card or field it is about (the field keys: `FieldKeys.ts`). An item about a figure the law sets (a registration threshold) ends with when the figure came into force and when the app last checked it, before its Source link ("In force from 1 Apr 2024. Checked 14 Dec 2026.": `figureNote`, the figures register, Research 25 s6 R3); the official fees' item says when the fees of the Organisation's country were checked (R4). Every gap, head and count is a token of the layout (layout rules, the Review: section 7, "The Review"); an Organisation's head and a group's head are the shared `FoldHead`, one count style; a group's count that repeats the Organisation's is left out; the key dates are never counted.
 
 ### The Total review (in the Handbook)
 

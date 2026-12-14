@@ -3,7 +3,7 @@
  * One part of LegalEntityEditor (see LegalEntityEditor.tsx): what it needs of the parts before it comes in as `earlier`; what the parts after it need goes out.
  */
 import TickField from "../../../controls/TickField.tsx";
-import { LEGAL_FEES_CHECKED, legalStartOf } from "../../../../framework/engine/legal/LegalStarts.ts";
+import { legalFeesChecked, legalStartOf } from "../../../../framework/engine/legal/LegalStarts.ts";
 import TextLink from "../../fields/TextLink.tsx";
 import { openExternal } from "../../../references/HarvardReference.tsx";
 import AddButton from "../../../controls/AddButton.tsx";
@@ -528,7 +528,7 @@ export function useLegalCardsAndSections(earlier: Earlier) {
                                 shared: (
                                     <div className="legal-entity-field legal-entity-field-wide">
                                         <p className="legal-entity-empty-note">
-                                            {"Official fee, checked " + shownDay(LEGAL_FEES_CHECKED) + ": "}
+                                            {"Official fee, checked " + shownDay(legalFeesChecked(entity.organisation.country)) + ": "}
                                             <TextLink as="a" href={start.source} target="_blank" rel="noreferrer" onClick={(event) => { event.preventDefault(); openExternal(start.source); }}>
                                                 {new URL(start.source).hostname.replace(/^www\./, "")}
                                             </TextLink>
