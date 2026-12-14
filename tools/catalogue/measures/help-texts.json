@@ -4295,18 +4295,6 @@
    ]
   },
   {
-   "label": "Insurance per employee ($)",
-   "place": "settings page",
-   "text": "An amount a month, for key-person and health cover.",
-   "lines": 3,
-   "points": 1,
-   "w": 360,
-   "chars": 51,
-   "scenes": [
-    "Global Settings"
-   ]
-  },
-  {
    "label": "Capitalisation limit ($)",
    "place": "settings page",
    "text": "A purchase of one unit at or above it is CapEx; below it, OpEx.",

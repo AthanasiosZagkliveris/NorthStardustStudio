@@ -33,7 +33,7 @@ import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
 
 /*
     THE CALCULATED LINES of the Financial Foundation (cost model, section 7; automatic rules X1 to X5, X11, X12): lines nobody types, worked out from the
-    cards, the sales and the Global Settings -- employer on-costs, insurance per employee, channel fees, royalties and partner commissions, depreciation and
+    cards, the sales and the Global Settings -- employer on-costs, key-person and health cover, channel fees, royalties and partner commissions, depreciation and
     amortisation, the opening inventory released to COGS as it is sold, the accumulated start-up row, and the rate of income tax.
 
     Everything here is a month-by-month series over the model's months (index 0 is the plan's first month), and a series is zero where its rule does not apply.
@@ -318,11 +318,12 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     const onCosts: CalculatedLine = { id: "on-costs", label: "Employer on-costs", values: salaries.map(amount => round(amount * (coefficient ?? 0) / 100)) };
 
     const keyPersonCards = counted.filter(line => line.costOption === "key-person-health");
-    const perEmployee = settingNumber(settings.insurancePerEmployee);
+    // (The card's own price for each person: no Settings figure repeats it, owner 2026-12-14, "optimise".)
+    const perEmployee = keyPersonCards.length > 0 ? parseAmount(keyPersonCards[0].amountText) : null;
     const employeeInsurance: CalculatedLine = {
         id: "employee-insurance",
         label: "Key-person & health insurance",
-        values: keyPersonCards.length > 0 ? headcount.map(people => round(people * (perEmployee ?? parseAmount(keyPersonCards[0].amountText) ?? 0))) : zeros()
+        values: keyPersonCards.length > 0 ? headcount.map(people => round(people * (perEmployee ?? 0))) : zeros()
     };
 
     /* Channel fees, royalties and partner commissions (X4, X5): a Percentage cost is a rate of the revenue it follows, a calculated COGS line. */
