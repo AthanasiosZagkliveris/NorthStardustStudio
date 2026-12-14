@@ -105,6 +105,9 @@ describe("the figures register", () => {
         expect(figureOn("consumption-tax-threshold", "IE", "2026-12-14")?.value).toEqual({ services: 42500, goods: 85000 });
         expect(["CA", "AU", "NZ"].map(country => figureOn<Record<string, number>>("consumption-tax-threshold", country, "2026-12-14")?.value["0"])).toEqual([30000, 75000, 60000]);
         expect(figureOn("consumption-tax-threshold", "US", "2026-12-14")).toBeNull();
+        // (The standard rate, for the tax a marketplace adds to its fee: owner, 2026-12-14 10:27 UTC+2.)
+        expect(["GB", "IE", "CA", "AU", "NZ"].map(country => figureOn<number>("consumption-tax-rate", country, "2026-12-14")?.value)).toEqual([20, 23, 5, 10, 15]);
+        expect(figureOn("consumption-tax-rate", "US", "2026-12-14")).toBeNull();
     });
 
     it("says in the \"i\" when a value started, the next one, and when it was checked", () => {

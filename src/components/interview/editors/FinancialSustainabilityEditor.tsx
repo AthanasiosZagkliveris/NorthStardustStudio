@@ -146,7 +146,7 @@ export default function FinancialSustainabilityEditor({
 
     // (THE SAME COSTS AS PAGE 4: the calculated lines, where the Global Settings are given.)
     const calculated = globalSettings
-        ? calculatedLines({ foundation: financial, revenuePage: effective, lines, capability: countedCapability(capability), settings: globalSettings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, engagement: asBusinessEngagementValue(engagement) }, incomeTaxRate(financial))
+        ? calculatedLines({ foundation: financial, revenuePage: effective, lines, capability: countedCapability(capability), settings: globalSettings, openingDate, drawings: ownersTakeDrawings(legalEntity.organisation.legalForm), country: legalEntity.organisation.country, notTaxRegistered: legalEntity.tax.consumptionTaxStatus !== "yes", engagement: asBusinessEngagementValue(engagement) }, incomeTaxRate(financial))
         : undefined;
     const result = sustainability(effective, financial, lines, legalEntity, format, calculated);
     // (Each Offering's sale against its costs, as Cost of each Offering shows it: Questions 20, 15.4.)

@@ -24,11 +24,11 @@ import {
     usefulLifeOf,
     amortisationOfCostOption
 } from "../GlobalSettings.ts";
-import { offeringChannelRevenue, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
+import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
 import type { BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
 import { BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER } from "../businessFoundation/channelCategories.ts";
 import { FEE_CHANNEL_CATEGORIES } from "../channels/ChannelFeeData.ts";
-import { foreignFeeNote, foreignFixedFee } from "../GlobalSettings.ts";
+import { feeTaxFactor, feeTaxNote, foreignFeeNote, foreignFixedFee } from "../GlobalSettings.ts";
 import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
 
 /*
@@ -135,17 +135,20 @@ function rateOf(line: CostLine, settings: GlobalSettingsValue): number | null {
  * A SHARE OF REVENUE AS THE FORECAST CHARGES IT, for the places that show it (the Inventory, the Channel Costs): the fee row a card's name takes -- commission and
  * chargebacks, and the fixed fee per order (left out where it is in another currency, with its note) --; null where no row takes the name.
  */
-export function chargedFeeFor(name: string, settings: GlobalSettingsValue, country: string, organisationCurrency: string): { percent: number; perOrder: number; text: string; note: string | null } | null {
+export function chargedFeeFor(name: string, settings: GlobalSettingsValue, country: string, organisationCurrency: string, notTaxRegistered = false): { percent: number; perOrder: number; text: string; note: string | null } | null {
     const row = channelFeeRowFor(name, settings.channelFees, country);
     if (!row) {
         return null;
     }
-    const percent = (settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0);
-    const fixed = settingNumber(row.fixedFee) ?? 0;
+    // (The tax a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
+    const taxed = feeTaxFactor(row, notTaxRegistered);
+    const percent = Math.round(((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed * 100) / 100;
+    const fixed = Math.round((settingNumber(row.fixedFee) ?? 0) * taxed * 100) / 100;
     const foreign = foreignFixedFee(row, organisationCurrency);
     const figure = (amount: number) => amount.toLocaleString(undefined, Number.isInteger(amount) ? { maximumFractionDigits: 2 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const text = percent.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "%" + (fixed > 0 ? " + " + (foreign ? row.currency.trim().toUpperCase() + " " : "") + figure(fixed) + " an order" : "");
-    return { percent, perOrder: foreign ? 0 : fixed, text, note: foreignFeeNote(row, organisationCurrency) };
+    const notes = [foreignFeeNote(row, organisationCurrency), feeTaxNote(row, notTaxRegistered)].filter((entry): entry is string => entry !== null);
+    return { percent, perOrder: foreign ? 0 : fixed, text, note: notes.length > 0 ? notes.join(" ") : null };
 }
 
 export function channelFeeRowFor(name: string, table: readonly ChannelFeeRow[], country = ""): ChannelFeeRow | undefined {
@@ -226,6 +229,8 @@ interface CalculationInput {
     country?: string;
     /** Customer Engagement: which subchannels hold an expense, and each Offering's Customer Sources through them (a channel's share of revenue). */
     engagement?: BusinessEngagementValue;
+    /** Whether the Legal Entity is not registered for VAT or GST: a marketplace's fee then carries the tax it adds (feeTaxFactor). */
+    notTaxRegistered?: boolean;
 }
 
 /**
@@ -343,12 +348,18 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
         const shares = revenueFractions(line.id, ids, input.engagement, input.revenuePage, feeIds.has(line.id) ? paying : undefined);
         const active = activeMonths(line, start);
         const table = channelFeeRowFor(line.name, settings.channelFees, input.country ?? "");
-        const percent = table ? (settingNumber(table.commission) ?? 0) + (settingNumber(table.chargeback) ?? 0) : rateOf(line, settings);
+        // (The tax a marketplace adds to its fee, for a business not registered for it: feeTaxFactor.)
+        const taxed = table ? feeTaxFactor(table, input.notTaxRegistered === true) : 1;
+        const percent = table ? ((settingNumber(table.commission) ?? 0) + (settingNumber(table.chargeback) ?? 0)) * taxed : rateOf(line, settings);
         // (A fixed fee in another currency is left out of the totals, and said so: foreignFixedFee.)
-        const fixed = table && !foreignFixedFee(table, organisationCurrency) ? settingNumber(table.fixedFee) ?? 0 : 0;
+        const fixed = table && !foreignFixedFee(table, organisationCurrency) ? (settingNumber(table.fixedFee) ?? 0) * taxed : 0;
         const foreign = table ? foreignFeeNote(table, organisationCurrency) : null;
         if (foreign && !notes.includes(line.name + ": " + foreign)) {
             notes.push(line.name + ": " + foreign);
+        }
+        const tax = table ? feeTaxNote(table, input.notTaxRegistered === true) : null;
+        if (tax && !notes.includes(line.name + ": " + tax)) {
+            notes.push(line.name + ": " + tax);
         }
         if (percent === null) {
             notes.push(line.name + ": no rate is given, and Settings have none for its option.");
@@ -379,11 +390,16 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             const ids = card.offeringIds.length > 0 && !card.offeringIds.includes("*") ? card.offeringIds : [...flows.keys()];
             const shares = revenueFractions(card.id, ids, input.engagement, input.revenuePage, feeIds.has(card.id) ? paying : undefined);
             const active = activeMonths({ startDate: card.startDate, endDate: card.endDate } as CostLine, start);
-            const percent = (settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0);
-            const fixed = foreignFixedFee(row, organisationCurrency) ? 0 : settingNumber(row.fixedFee) ?? 0;
+            const taxed = feeTaxFactor(row, input.notTaxRegistered === true);
+            const percent = ((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed;
+            const fixed = foreignFixedFee(row, organisationCurrency) ? 0 : (settingNumber(row.fixedFee) ?? 0) * taxed;
             const foreign = foreignFeeNote(row, organisationCurrency);
             if (foreign && !notes.includes(card.name + ": " + foreign)) {
                 notes.push(card.name + ": " + foreign);
+            }
+            const tax = feeTaxNote(row, input.notTaxRegistered === true);
+            if (tax && !notes.includes(card.name + ": " + tax)) {
+                notes.push(card.name + ": " + tax);
             }
             const values = zeros();
             ids.forEach(id => {
@@ -398,6 +414,48 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
             });
             percentageLines.push({ id: card.id, label: card.name, kind: "channel-fee", values: values.map(round) });
         });
+
+    /* A MARKETPLACE WITH NO FEE CARD (owner, 2026-12-14 10:27 UTC+2: "we need to find a way to calculate the fees per marketplace"): a Marketplace subchannel
+       named after a row of the Channel Fee Table (Etsy, eBay, Amazon) that holds no fee card of its own takes its fee all the same -- the marketplace keeps it
+       from every sale --, charged from that row on what is paid there (offeringPayingRevenue), each marketplace once, from the first month. A fee card on the
+       subchannel is charged above instead, so never twice. */
+    if (input.engagement) {
+        const engagement = input.engagement;
+        const marketplaces = engagement.segments.flatMap(segment => segment.channels)
+            .filter(channel => channel.category.trim() === MARKETPLACE_CHANNEL_CATEGORY && !paying.has(channel.id) && channel.name.trim() !== "");
+        const names = [...new Set(marketplaces.map(channel => channel.name.trim()))]
+            .filter(name => !marketplaces.some(channel => channel.name.trim() === name && paying.has(channel.id)));
+        const byPlace = names.length > 0 ? offeringPayingRevenue(engagement.demand, input.revenuePage.streams, engagement.segments, paying) : {};
+        names.forEach(name => {
+            const row = channelFeeRowFor(name, settings.channelFees, input.country ?? "");
+            if (!row) {
+                return;
+            }
+            const taxed = feeTaxFactor(row, input.notTaxRegistered === true);
+            const percent = ((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed;
+            const fixed = foreignFixedFee(row, organisationCurrency) ? 0 : (settingNumber(row.fixedFee) ?? 0) * taxed;
+            [foreignFeeNote(row, organisationCurrency), feeTaxNote(row, input.notTaxRegistered === true)].forEach(note => {
+                if (note && !notes.includes(name + ": " + note)) {
+                    notes.push(name + ": " + note);
+                }
+            });
+            const key = MARKETPLACE_CHANNEL_CATEGORY + "\u0001" + name;
+            const values = zeros();
+            flows.forEach((flow, offeringId) => {
+                const places = byPlace[offeringId] ?? {};
+                const whole = Object.entries(places).filter(([place]) => !place.startsWith("Direct Payment\u0001")).reduce((sum, [, amount]) => sum + amount, 0);
+                const share = whole > 0 ? (places[key] ?? 0) / whole : 0;
+                if (share > 0) {
+                    for (let index = 0; index < MODEL_MONTHS; index++) {
+                        values[index] += (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                    }
+                }
+            });
+            if (values.some(value => value > 0)) {
+                percentageLines.push({ id: "marketplace-fee:" + name.toLowerCase(), label: name + " fees", kind: "channel-fee", values: values.map(round) });
+            }
+        });
+    }
 
     /* Assets (X1, X2): what the rules capitalise, with the services bundled into it. */
     const assets: CapitalisedAsset[] = [];

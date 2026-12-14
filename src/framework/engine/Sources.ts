@@ -399,6 +399,42 @@ export const SOURCES = {
         checked: "2026-12-14"
     },
 
+    ukVatRates: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "VAT rates",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/vat-rates",
+        checked: "2026-12-14"
+    },
+
+    ieCurrentVatRates: {
+        authors: ["Revenue"],
+        year: "2026",
+        title: "Current VAT rates",
+        publisher: "Revenue, Ireland's tax authority",
+        url: "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
+        checked: "2026-12-14"
+    },
+
+    caGstHstWhichRate: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "Charge and collect the GST/HST: which rate to charge",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
+        checked: "2026-12-14"
+    },
+
+    auNzGstCompared: {
+        authors: ["Australian Taxation Office"],
+        year: "2026",
+        title: "Goods and services tax (comparing the New Zealand and Australian tax systems)",
+        publisher: "Australian Government",
+        url: "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/in-detail/trans-tasman-rules/comparing-the-new-zealand-and-australian-tax-system/goods-and-services-tax",
+        checked: "2026-12-14"
+    },
+
     ukRegisterForVat: {
         authors: ["GOV.UK"],
         year: "2026",
