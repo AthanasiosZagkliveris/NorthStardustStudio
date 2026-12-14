@@ -539,10 +539,10 @@ The buyer is a business, or the Segment is of businesses where both relationship
 - **The "i" says:** The shops where they buy what you sell: each becomes a channel on Customer Engagement. · A space inside another shop is a concession or shop-in-shop.
 - **Connections:** *Read by (built):* In Person › Studio / Shop; Retail & Wholesale › Retail Stockist (a people Segment) or Wholesale Account (a business Segment), Concession / Shop-in-shop, Distributor, Reseller, at Purchase (Questions 17).
 
-### 8. How do your customers pay?
+### 8. How do you take payments?
 
 - **Control:** ticks, as many as apply.
-- **Asked when:** Always. "Buy Now, Pay Later or financing" is not offered to Minors; "Invoice or purchase order" is not offered when the buyer is people only.
+- **Asked when:** they do not shop on a marketplace (owner, 2026-12-14 09:25 UTC+2: "there is no point to set a segment's payment method, if it is not supported by the marketplace"; the founder chooses the ways their own shop, website or invoices take). "Buy Now, Pay Later or financing" is not offered to Minors; "Invoice or purchase order" is not offered when the buyer is people only.
 - **Options:**
   - Credit / debit card
   - Digital wallets
@@ -552,6 +552,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - Bank transfer
   - (Owner, 2026-11-15 16:26: "Invoice, bank transfer or purchase order" split in two, so a bank transfer is a channel of its own; a saved answer of the old option reads as both.)
 - **The "i" says:**
+  - The ways you take payment in your own shop, on your website or by invoice. On a marketplace, the marketplace sets them.
   - Digital wallets are for example Apple Pay, Google Pay and PayPal. Buy Now, Pay Later is for example Klarna and Afterpay.
   - Cash is still about one payment in ten in the UK (UK Finance, 2024) [PAY-06].
   - Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.
@@ -564,24 +565,8 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Read by (not built yet):* The Offering's payment plan (instalments, invoicing). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 - **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Digital wallets while they buy on a phone, until answered; a saved copy unchanged since was taken out once.
 - **Invoice or purchase order starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8) where a manager signs off or a formal procurement decides (Who decides to buy, itself possibly a start), beside Digital wallets on a phone; a start, following its source until answered (`segmentAnswerStarts`).
-- **Only the ways their place of shopping takes** (owner, 2026-12-14: "Does not make sense to choose an option that that specific marketplace does not support"): the options follow question 7 and 7a.
-  - **Online, on a phone or a computer:** no Cash.
-  - **On a marketplace:** only the ways the ticked marketplaces take, all of them together; no Cash, since no marketplace takes it. Other written in under 7a, or no marketplace ticked yet, offers every way but Cash.
-
-    | Marketplace | Card | Digital wallets | Buy Now, Pay Later | Bank transfer | Invoice or purchase order | Source |
-    |---|---|---|---|---|---|---|
-    | Etsy | Yes | Yes | UK, US, Canada, Australia | Yes | No | PAY-07 |
-    | Amazon | Yes | No | Yes | Yes | Yes (Amazon Business) | PAY-09 |
-    | eBay | Yes | Yes | Yes | Yes | No | PAY-08 |
-    | Not On The High Street | Yes | Yes | Yes | No | No | PAY-10 |
-    | Folksy | Yes | Yes (PayPal) | No | No | No | PAY-11 |
-    | Gumroad | Yes | Yes | No | No | No | PAY-12 |
-    | Fiverr | Yes | Yes | US | No | No | PAY-13 |
-    | Upwork | Yes | Yes | No | US | No | PAY-14 |
-
-    The rows live in `MARKETPLACE_PAYS` (SegmentQuestions.ts); a country named in a cell is the only one where that way is offered.
-  - **In a shop, or both online & in shops:** every way.
-  - A saved way that no longer fits stays ticked with the usual note under the question, until it is unticked.
+- **Online, no Cash** (owner, 2026-12-14): where they shop online, on a phone or a computer, Cash is not offered; a saved Cash stays ticked with the usual note until it is unticked.
+- **On a marketplace, not asked** (owner, 2026-12-14 09:25 UTC+2): the marketplace sets how they pay (each one's ways: Research 1, PAY-07 to PAY-14), so the question and its saved answer leave the Segment there (the settling drops an answer no longer asked), and so does question 8a.
 - **On a marketplace, no Direct Payment channel** (owner, 2026-12-14, keep Customer Engagement to what the founder uses): the marketplace takes the payment, so how they pay makes no Card, Payment Link, Cash, Bank Transfer or Invoice subchannel there (Questions 17).
 - **A start unticked to none stays none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty answer is saved and read back (`SEGMENT_TICK_STARTS`: How they pay, Who decides to buy), so neither start comes back when its source changes.
 
