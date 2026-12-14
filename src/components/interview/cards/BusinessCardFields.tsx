@@ -111,6 +111,8 @@ export function BusinessField({
 
     info,
 
+    infoTone,
+
     inline = false,
 
     side = false,
@@ -127,6 +129,8 @@ export function BusinessField({
 
     label: string;
     info?: InfoPoint[];
+    /** The "i" drawn as the red warning mark ("!"), its points the warning (InfoNote `tone`). */
+    infoTone?: "warning";
     /** A class of the field's own, after the ones it has. */
     className?: string;
     /**
@@ -172,12 +176,12 @@ export function BusinessField({
                                     <FieldMark label={label} keyLabel={fieldId} />
                                 </FieldLabel>
                             </TickField>
-                            {info && <InfoNote label={label} points={info} fullList />}
+                            {info && <InfoNote label={label} points={info} fullList tone={infoTone} />}
                         </span>
                         <FieldStatus label={label} keyLabel={fieldId} />
                     </>
                 )
-                : <FieldHead label={label} info={info} fullList keyLabel={fieldId} labelClass="business-foundation-label" infoClass="business-foundation-label-info" statusAfter />}
+                : <FieldHead label={label} info={info} infoTone={infoTone} fullList keyLabel={fieldId} labelClass="business-foundation-label" infoClass="business-foundation-label-info" statusAfter />}
 
             {children}
 

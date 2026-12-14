@@ -6,6 +6,9 @@ import { labelWithCurrency, nameWithCurrency } from "../../../../framework/engin
 import { costIsShared } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import RadioChoice from "../../../controls/RadioChoice.tsx";
 import { COMPANY_FORM } from "../../../../framework/engine/legal/LegalFacts.ts";
+import { figureNote, hourlyPayOf, legalFigure, minimumWageRange, payAgainstMinimum } from "../../../../framework/engine/legal/LegalFigures.ts";
+import { subdivisionOption } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
+import type { InfoPoint } from "../../fields/InfoNote.tsx";
 import { BUSINESS_PEOPLE_GROUP_IDS, asLegalEntityValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 /** LF3's "i": the close relatives HSE40 and gov.uk name (Questions 10, stage 4). */
 const FAMILY_INFO = ["A close relative: husband, wife, civil partner, father, mother, grandfather, grandmother, stepfather, stepmother, son, daughter, grandson, granddaughter, stepson, stepdaughter, brother, sister, half-brother or half-sister.", "A business whose employees are all close relatives needs no employers' liability insurance.", "Based on: HSE40, the Health and Safety Executive's guide to the Employers' Liability (Compulsory Insurance) Act 1969."];
@@ -65,11 +68,37 @@ export function useCapabilityCardFields(earlier: Earlier) {
         wide?: { after: ReactNode },
         /** The card is a purchase of an asset (an asset group's): a Per unit price is then multiplied by the Qty. */
         purchase = false,
-        /** Where the card is filed: its group offers its own frequencies and units. */
-        where?: { scope: Scope; groupId: string; costOption?: string }
+        /** Where the card is filed: its group offers its own frequencies and units. A Staff card adds the hours a month they give and the day its pay starts. */
+        where?: { scope: Scope; groupId: string; costOption?: string; hoursAMonth?: string; payFrom?: string }
     ) {
         const place = where?.scope ?? "infrastructure";
         const groupId = where?.groupId ?? "";
+
+        // THE MINIMUM WAGE ON A STAFF CARD'S PAY (owner, 2026-12-14: "1. Cannot go lower that the minimum. 2. If the wadges are above the legal (above 21) no need
+        // to ask anything. 3. If goes between minimum (total) and the minimum (above 21), just appear a warning message ... a red exclamation mark"; Questions 10,
+        // "The minimum wage"): its pay an hour (a Per hour price, or a Monthly one over the hours they give) is raised to the lowest rate the law allows anyone
+        // when the cell is left; under the adult rate the Price's label carries the red "!" saying so. Read from the figures register, never held here.
+        const organisation = asLegalEntityValue(legalEntity).organisation;
+        const staff = (BUSINESS_PEOPLE_GROUP_IDS as readonly string[]).includes(groupId);
+        const payDay = where?.payFrom && /^\d{4}-\d{2}-\d{2}$/.test(where.payFrom) ? where.payFrom : todayIsoDate();
+        const wageRange = staff ? minimumWageRange(organisation.country, payDay, subdivisionOption(organisation.country, organisation.subdivision)?.code) : null;
+        const payCheck = (next: BusinessCostValue) => payAgainstMinimum(hourlyPayOf(next, where?.hoursAMonth ?? ""), wageRange);
+        const payWarning: { infoTone: "warning"; info: InfoPoint[] } | null = wageRange && payCheck(cost) === "under-adult" ? {
+            infoTone: "warning",
+            info: [
+                moneyFormatter(organisationCurrency)(hourlyPayOf(cost, where?.hoursAMonth ?? "") ?? 0) + " an hour is under the adult minimum wage, " + moneyFormatter(organisationCurrency)(wageRange.adult) + " an hour. It is legal only for someone younger or an apprentice on a lower band: check this person's age and band.",
+                figureNote<Record<string, number>>("minimum-wage", organisation.country, payDay, bands => moneyFormatter(organisationCurrency)(Math.max(...Object.values(bands)))),
+                ...(legalFigure("minimum-wage", organisation.country) ? [{ title: "Source", source: legalFigure("minimum-wage", organisation.country)!.source }] : [])
+            ].filter(point => point !== "")
+        } : null;
+        /** The pay raised to the lowest legal rate, where it was typed under it: a Per hour price to the rate, a Monthly one to the rate for the hours. */
+        const raisedPay = (next: BusinessCostValue): string | null => {
+            if (!wageRange || payCheck(next) !== "below") {
+                return null;
+            }
+            const hours = Number.parseFloat((where?.hoursAMonth ?? "").replace(/,/g, ""));
+            return (next.frequency === "monthly" ? Math.ceil(wageRange.lowest * hours * 100) / 100 : wageRange.lowest).toFixed(2);
+        };
 
         // THE FREQUENCIES THE GROUP OFFERS (all seven where it is not known; the one already chosen stays offered). One frequency is nothing to choose: it is
         // text, and a One-time one is implied, so it is not shown at all.
@@ -124,7 +153,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
 
                     {quantityField?.field}
 
-                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", control: <>
+                    <CardBody parts={[{ field: labelWithCurrency("Price", organisationCurrency), by: "business", ...(payWarning ?? {}), control: <>
                         {/* A number and nothing else: the currency is in the label, and "per month" is Frequency. */}
                         <NumberCell
                             limits={NUMBER_LIMITS.money}
@@ -135,6 +164,12 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             onChange={(event) => onNext({
                                 ...cost, price: limitedNumberText(event.target.value, cost.price, NUMBER_LIMITS.money)
                             })}
+                            onBlur={() => {
+                                const raised = raisedPay(cost);
+                                if (raised !== null) {
+                                    onNext({ ...cost, price: raised });
+                                }
+                            }}
                         />
                     </> }]} />
 
@@ -527,7 +562,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                     quantityField,
                     undefined,
                     purchase,
-                    { scope, groupId, costOption: slot.costOption }
+                    { scope, groupId, costOption: slot.costOption, hoursAMonth: slot.hoursAvailable, payFrom: slot.startDate }
                 )}
 
                 {isCostingStatus(slot.status) && slot.cost.frequency === "per-project" && paymentPlanFields(what, slot.startDate, slot.endDate, slot.paymentPlan, (next, dates) => onSlot({ paymentPlan: next, ...dates }), planTotalOf(slot.cost.price, slot.quantity))}
