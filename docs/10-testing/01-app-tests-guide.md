@@ -120,8 +120,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,056 | 106 |
-| [Business rules](#business-rules-every-test) | 939 | 73 |
+| [Screens](#screens-every-test) | 1,057 | 106 |
+| [Business rules](#business-rules-every-test) | 938 | 73 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,056 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,057 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -273,7 +273,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 240 tests)
+### src/components/interview/editors/ (18 files, 241 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -511,7 +511,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
   - asks the Personal Survival Budget of a founder with no salary, and says what the business must pay
 
-#### FundsBlock.test.tsx (10)
+#### FundsBlock.test.tsx (11)
 
 - **the funds before and after the opening** (3)
   - the Costs tile asks for the Opening Date while there is none
@@ -527,6 +527,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
   - draws a tile for each Offering, its full cost, price and margin, and floats its card: price, direct cost, contribution, full cost with its running share, and margin
+- **Costs by group (Questions 20, s1)** (1)
+  - lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole
 
 #### LegalEntityEditor.test.tsx (33)
 
@@ -1895,7 +1897,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-73 files, 939 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+73 files, 938 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 463 tests)
 
@@ -3078,7 +3080,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (6 files, 141 tests)
+### src/framework/engine/financial/ (6 files, 140 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3162,13 +3164,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the fund starts at the opening with the startup fund and grows by the monthly share until it reaches the target (4,000 at 4% is 160 a month)
   - cannot be reached with no OpEx or no rate
 
-#### costShares.test.ts (4)
+#### costShares.test.ts (3)
 
-- **costShares** (4)
-  - lists the running costs largest first, each with its share of the total
-  - names the five largest and puts the rest together as Everything else
-  - shows a single leftover cost by its own name
-  - leaves out costs of nothing and has no rows when nothing is spent
+- **costGroups** (2)
+  - groups the costs, the largest group first, each line a share of the whole total
+  - leaves out costs of nothing and has no groups when nothing is spent
+- **costGroupOf** (1)
+  - names a group by where the cost was recorded, in the app's own names
 
 #### FinancialModel.test.ts (37)
 
