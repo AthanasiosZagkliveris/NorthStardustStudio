@@ -45,6 +45,8 @@ const nameOf = (country: string): string => FEE_COUNTRIES.find(entry => entry.co
 const CHECKED = "checked 15/11/2026";
 /** The rows checked on 2026-11-17 (the owner's yes of 07:16; the coordinator's check against each provider's own page, Library proposals/2026-11-17-fee-rows-check.md). */
 const CHECKED_17 = "checked 17/11/2026";
+/** The marketplace rows checked again on 2026-12-14 against each marketplace's own page (owner, 2026-12-14 10:27 UTC+2: "find a way to calculate the fees per marketplace"). */
+const CHECKED_14 = "checked 14/12/2026";
 
 /** A checked row. */
 function checked(provider: string, country: string, commission: string, fixedFee: string, chargeback: string, note: string, currency = currencyOf(country)): ChannelFeeDatum {
@@ -139,12 +141,12 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("PayPal", "AU", "2.9", "0.30", "1", "Commercial transactions; " + CHECKED + " on PayPal's Australia fees page"),
     checked("PayPal", "NZ", "3.4", "0.45", "1", "Commercial transactions; " + CHECKED + " on PayPal's New Zealand fees page"),
 
-    checked("Etsy", "GB", "10.5", "0.20", "0", "6.5% transaction fee + 4% + 20p payment processing, and $0.20 a listing; " + CHECKED + " on Etsy's fee pages"),
-    checked("Etsy", "IE", "10.5", "0.30", "0", "6.5% transaction fee + 4% + €0.30 payment processing, and $0.20 a listing; " + CHECKED + " on Etsy's fee pages"),
-    checked("Etsy", "US", "9.5", "0.25", "0", "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing; " + CHECKED + " on Etsy's fee pages"),
-    checked("Etsy", "CA", "9.5", "0.25", "0", "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing; " + CHECKED + " on Etsy's fee pages"),
-    checked("Etsy", "AU", "9.5", "0.25", "0", "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing; " + CHECKED + " on Etsy's fee pages"),
-    checked("Etsy", "NZ", "9.5", "0.30", "0", "6.5% transaction fee + 3% + $0.30 payment processing, and $0.20 a listing; " + CHECKED + " on Etsy's fee pages"),
+    checked("Etsy", "GB", "10.98", "0.20", "0", "6.5% transaction fee + 4% + 20p payment processing + 0.48% regulatory operating fee, plus VAT, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202)"),
+    checked("Etsy", "IE", "10.5", "0.30", "0", "6.5% transaction fee + 4% + €0.30 payment processing, plus VAT, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "US", "9.5", "0.25", "0", "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "CA", "10", "0.25", "0", "6.5% transaction fee + 3% + C$0.25 payment processing (4% on international orders) + 0.5% regulatory operating fee, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202)"),
+    checked("Etsy", "AU", "9.5", "0.25", "0", "6.5% transaction fee + 3% + A$0.25 payment processing (4% on international orders), and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "NZ", "9.5", "0.30", "0", "6.5% transaction fee + 3% + NZ$0.30 payment processing (4% on international orders), and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
 
     checked("Amazon Handmade", "GB", "12", "0", "0", "Referral fee; " + CHECKED + " on Amazon's UK Handmade page"),
     notAvailable("Amazon Handmade", "IE"),
@@ -163,8 +165,8 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     // (eBay, checked 2026-11-17: in the UK a private seller pays no final value fee, a business one does; the private row is matched only by its own name.)
     checked("eBay (private seller)", "GB", "0", "0", "0", "A private seller in the UK; " + CHECKED_17 + " (ebay.co.uk help, ids 4822 and 4809)"),
     ...["IE", "US", "CA", "AU", "NZ"].map(country => notAvailable("eBay (private seller)", country, "One rate for every seller here: the eBay row")),
-    checked("eBay", "GB", "12.9", "0.30", "0.35", "A business seller: 12.9% + £0.30 an order (£0.40 over £10), and the 0.35% regulatory fee; Home 11.9%; " + CHECKED_17 + " (ebay.co.uk help, ids 4822 and 4809)"),
-    notChecked("eBay", "IE", "Not checked yet in Ireland; the 0.35% regulatory fee is known"),
+    checked("eBay", "GB", "12.9", "0.40", "0.35", "A business seller: 12.9% + £0.40 an order over £10 (£0.30 up to £10), and the 0.35% regulatory operating fee; Home, Furniture & DIY 11.9%; fees plus VAT; " + CHECKED_14 + " (ebay.co.uk help 4809; rates from 12/02/2026)"),
+    checked("eBay", "IE", "11", "0.35", "0.43", "11% up to €1,990 (2% above) + €0.35 an order (€0.05 under €10), and the 0.43% regulatory operating fee; " + CHECKED_14 + " (ebay.ie help 4822)"),
     checked("eBay", "US", "13.6", "0.30", "0", "13.6% + $0.30 an order ($0.40 over $10); " + CHECKED_17 + " (ebay.com seller fees)"),
     checked("eBay", "CA", "13.6", "0.30", "0", "13.6% + C$0.30 an order ($0.40 over $10); " + CHECKED_17 + " (ebay.ca help 4822)"),
     checked("eBay", "AU", "0", "0", "0", "0% up to A$25,000 of sales a year; " + CHECKED_17 + " (ebay.com.au help 4822)"),
@@ -176,14 +178,14 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Folksy", "GB", "6", "0", "0", "6% plus VAT (7.2%), and 15p plus VAT a listing; " + CHECKED_17),
     ...["IE", "US", "CA", "AU", "NZ"].map(country => notAvailable("Folksy", country, "UK sellers only")),
 
-    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Gumroad", country, "10", "0.50", "0", "10% + $0.50 a sale, in every country; " + CHECKED + " on Gumroad's pricing page", "USD")),
+    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Gumroad", country, "12.9", "0.80", "0", "10% + $0.50 a direct sale, and card processing 2.9% + $0.30 on top; Discover sales 30% in all; " + CHECKED_14 + " (gumroad.com help 66)", "USD")),
 
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Fiverr", country, "20", "0", "0", "20% of the order, in every country; " + CHECKED_17 + " (fiverr.com, Fiverr's own guide)")),
 
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Upwork", country, "15", "0", "0", "0% to 15% by plan, 15% the rate to use; " + CHECKED_17 + " (upwork.com/i/pricing)")),
 
     checked("TikTok Shop", "GB", "9", "0", "0", "9% including VAT, varying by category; " + CHECKED_17),
-    notChecked("TikTok Shop", "IE", "Not checked yet in Ireland: the rate varies by category"),
+    checked("TikTok Shop", "IE", "9", "0", "0", "9% from 08/01/2026 (7% in some categories); " + CHECKED_14 + " (TikTok Shop seller notice, via ChannelX 12/2025)"),
     checked("TikTok Shop", "US", "6", "0", "0", "6% for home categories; " + CHECKED_17),
     notAvailable("TikTok Shop", "CA"),
     notAvailable("TikTok Shop", "AU"),

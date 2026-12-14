@@ -20,15 +20,15 @@ describe("the starting values", () => {
             ["Zettle", "1.75", "0", "0.5"],
             ["Shopify Payments", "2", "0.25", "0.5"],
             ["PayPal", "2.9", "0.30", "1"],
-            ["Etsy", "10.5", "0.20", "0"],
+            ["Etsy", "10.98", "0.20", "0"],
             ["Amazon Handmade", "12", "0", "0"],
             ["Amazon", "15", "0", "0"],
             // (Checked 2026-11-17, the owner's yes of 07:16: eBay's two UK rows, Not On The High Street, Folksy, Fiverr, Upwork, TikTok Shop.)
             ["eBay (private seller)", "0", "0", "0"],
-            ["eBay", "12.9", "0.30", "0.35"],
+            ["eBay", "12.9", "0.40", "0.35"],
             ["Not On The High Street", "25", "0", "0"],
             ["Folksy", "6", "0", "0"],
-            ["Gumroad", "10", "0.50", "0"],
+            ["Gumroad", "12.9", "0.80", "0"],
             ["Fiverr", "20", "0", "0"],
             ["Upwork", "15", "0", "0"],
             ["TikTok Shop", "9", "0", "0"]
