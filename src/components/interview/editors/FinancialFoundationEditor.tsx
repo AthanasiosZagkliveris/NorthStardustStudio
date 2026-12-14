@@ -5,7 +5,7 @@ import { labelWithCurrency } from "../../../framework/engine/financial/Currencie
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
 import TextBox from "../../controls/TextBox.tsx";
 import NumberCell from "../../controls/NumberCell.tsx";
-import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
+import { calculatedLines, openingStockMonths } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds.ts";
 import { expenseNature, ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { COST_NATURE_LABELS } from "../../../framework/engine/financial/natures.ts";
@@ -574,6 +574,9 @@ export default function FinancialFoundationEditor({
         const founderPay = (row: CostRow) => row.line.sourcePath.includes("resource-group-founders") || row.line.id.startsWith("owner-pay-");
         const largest = rows.filter(row => row.bucket === "running" && row.amount > 0.005 && !founderPay(row))
             .sort((a, b) => b.amount - a.amount).slice(0, 3);
+        const largestBought = rows.filter(row => row.bucket === "launch" && row.nature === "capex" && row.amount > 0.005)
+            .sort((a, b) => b.amount - a.amount)[0];
+        const stockMonths = openingStockMonths(calculated.inventory);
         const largestLaunch = rows.filter(row => row.bucket === "launch" && row.nature !== "inventory" && row.amount > 0.005 && !founderPay(row))
             .sort((a, b) => b.amount - a.amount)[0];
 
@@ -677,6 +680,19 @@ export default function FinancialFoundationEditor({
                             ))}
                         </ul>
                     </div>
+                )}
+
+                {/* ENOUGH, WITHOUT FINANCIAL RISK (owner, 2026-12-14 07:40 UTC+2, point 4; Questions 20 s1, "Less risk while sales are unproven"): the largest asset bought
+                    outright, and how long the opening stock lasts at the expected sales, each one note, never blocking. */}
+                {largestBought && (
+                    <p className="financial-muted financial-inline-note" role="note">
+                        {(largestBought.line.name.trim() || "An asset") + ", " + format(largestBought.amount) + ", is bought outright. Renting, leasing or paying per use until the sales are proven lowers the first payments and the fixed costs."}
+                    </p>
+                )}
+                {funds.schedule.openingInventory > 0.005 && (
+                    <p className="financial-muted financial-inline-note" role="note">
+                        {"Opening stock, " + format(funds.schedule.openingInventory) + ", " + (stockMonths === null ? "is not used up within the plan at the expected sales" : "lasts about " + stockMonths + (stockMonths === 1 ? " month" : " months") + " of the expected sales") + ". Buying it closer to when it is needed keeps the cash free."}
+                    </p>
                 )}
 
                 {/* THE OFFERINGS' COSTS, a titled section of the Costs dialog (owner, 2026-12-13 23:29 UTC+2: rename the tile "Costs" and give the Offerings' costs

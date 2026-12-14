@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,563 tests in 248 files.**
+**2,565 tests in 248 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,076 | 110 |
-| [Business rules](#business-rules-every-test) | 1,004 | 82 |
+| [Business rules](#business-rules-every-test) | 1,006 | 82 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1932,9 +1932,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-82 files, 1,004 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+82 files, 1,006 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 469 tests)
+### src/framework/engine/ (42 files, 470 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2435,13 +2435,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **K5, the competitor's channels** (1)
   - gains Advertising, Print & mail and Samples & trials, and puts the customers' own groups first
 
-#### offeringEconomics.test.ts (4)
+#### offeringEconomics.test.ts (5)
 
-- **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (4)
+- **the cost of each Offering (Questions 20, 15.2: time-driven activity-based costing by the founders' delivery hours)** (5)
   - shares the running costs at a rate for each delivery hour available, and charges an Offering's own costs to it alone
   - shares by revenue where an Offering gives no hours per sale, and where no delivery hours are known
   - shares by revenue where the founders have no delivery hours available, with no division by nothing
   - says what a sale gives where its price is below its direct cost
+  - ranks the Offerings by what a delivery hour of each earns, the most first (CIMA limiting factor)
 
 #### offeringRemoval.test.ts (4)
 
@@ -3139,7 +3140,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (12 files, 174 tests)
+### src/framework/engine/financial/ (12 files, 175 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3156,7 +3157,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is its symbol where that says which currency it is, else its code
   - follows the label, and the accessible name keeps the code
 
-#### CalculatedLines.test.ts (47)
+#### CalculatedLines.test.ts (48)
 
 - **month positions** (1)
   - a date falls in a plan month, counted from the plan start
@@ -3199,7 +3200,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a row with no rate, or not available in the country, is never charged
   - a subchannel is matched by its own name, else by its expense cards' names
   - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)
-- **a share of revenue charged on each Offering's own revenue** (6)
+- **a share of revenue charged on each Offering's own revenue** (7)
   - 2% of A's 6,000 and B's 4,000 is 120 and 80, whatever the 70/30 shares say
   - with no shares saved, both carry the full rate
   - a channel's share of revenue: only what each Offering sells through the expense's own subchannels
@@ -3207,6 +3208,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
     - shares the revenue equally among the Purchase subchannels, none to Discover, and the uncovered own part to the payment services
     - charges a fee on what is paid at its subchannel, a payment service never on a marketplace sale, a commission on its source
     - with no fee at the Online Store, the payment service takes the Online Store's part too
+  - says how many months the opening stock lasts at the expected sales
 - **the VAT or GST a marketplace adds to its fee (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)** (3)
   - a business not registered pays the tax on Etsy's, eBay's and Amazon's UK fees; a registered one reclaims it
   - each country's own rate; no tax where the marketplace adds none or the row is the founder's
