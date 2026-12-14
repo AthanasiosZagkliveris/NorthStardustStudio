@@ -36,10 +36,6 @@ import { assetUnitCost, isCostingStatus, isPurchaseGroup, type BusinessCapabilit
 import { channelFeeRowFor, ownFeeChannelNames, shownChannelFees } from "../framework/engine/financial/CalculatedLines";
 import { capabilityCards, costCardName } from "../framework/engine/channels/ChannelResources";
 import { asBusinessEngagementValue } from "../framework/engine/businessFoundation/engagementReaders";
-import { businessFoundationSegments } from "../framework/engine/answers/AnswerUtils";
-import { segmentPaymentServices } from "../framework/engine/choices/SegmentQuestions";
-import { segmentIdentityOf } from "../framework/engine/SegmentContext";
-import { effectiveSegmentAnswers } from "../framework/engine/answers/EffectiveAnswers";
 import { OrganizationService } from "../services/OrganizationService";
 import { systems } from "../data/systems";
 import { StorageService } from "../services/StorageService";
@@ -297,23 +293,13 @@ export default function GlobalSettings() {
     const feeCountry = legalEntity.organisation.country.trim() || "GB";
     const engagementSection = business?.getFramework().sections.find(section => section.answer?.type === AnswerType.BusinessEngagement);
     const engagementValue = useMemo(() => asBusinessEngagementValue(business && engagementSection ? business.getResponse(engagementSection.number) : undefined), [business, engagementSection]);
-    // (The payment services the Segments name, Which payment services do you take payments with?: their rows show, and one written in has its own.)
-    const foundationSection = business?.getFramework().sections.find(section => section.answer?.type === AnswerType.BusinessFoundation);
-    // (The SETTLED answers, as Customer Engagement reads them: a payment service left behind by a changed answer makes no row.)
-    const segmentIdentity = segmentIdentityOf(legalEntity.organisation, stageOf(settings.openingDate, new Date(), stageDurationsOf(settings)));
-    const paymentServices = useMemo(() => businessFoundationSegments(business && foundationSection ? business.getResponse(foundationSection.number) : undefined)
-        .flatMap(segment => segmentPaymentServices(effectiveSegmentAnswers(segment, segmentIdentity), segmentIdentity.country)),
-    // (The identity is rebuilt each render from the same answers: its parts are the dependencies.)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [business, foundationSection, JSON.stringify(segmentIdentity)]);
     const usedNames = useMemo(() => [
         ...engagementValue.segments.flatMap(segment => segment.channels.map(channel => channel.name)),
-        ...capabilityCards(capabilityValue).map(card => costCardName(card)),
-        ...paymentServices
-    ].filter(name => name.trim() !== ""), [engagementValue, capabilityValue, paymentServices]);
+        ...capabilityCards(capabilityValue).map(card => costCardName(card))
+    ].filter(name => name.trim() !== ""), [engagementValue, capabilityValue]);
     // (A SUBCHANNEL THE USER NAMED where a fee is taken (ownFeeChannelNames) and no row of the country takes: a row of its own, ready to fill, "Entered by you";
     // it is kept once anything in it is typed. Owner, 2026-11-15 15:54.)
-    const ownRows = [...new Set([...ownFeeChannelNames(engagementValue), ...paymentServices])]
+    const ownRows = [...new Set(ownFeeChannelNames(engagementValue))]
         .filter(name => !settings.channelFees.some(row => (row.country || "GB") === feeCountry && channelFeeRowFor(name, [{ ...row, status: "checked", commission: row.commission || "0" }], feeCountry) !== undefined))
         .map(name => ({ ...createChannelFeeRow(feeCountry), id: "fee-own-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + feeCountry.toLowerCase(), channel: name, note: "Entered by you" }));
     const appFees = createGlobalSettings().channelFees;

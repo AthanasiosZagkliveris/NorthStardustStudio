@@ -614,10 +614,6 @@
                     "card",
                     "wallet"
                   ],
-                  "providers": [
-                    "shopify",
-                    "sumup"
-                  ],
                   "tam": [
                     "mid"
                   ],
@@ -1386,9 +1382,6 @@
                     "card",
                     "invoicepo",
                     "transfer"
-                  ],
-                  "providers": [
-                    "shopify"
                   ],
                   "tam": [
                     "boutique"

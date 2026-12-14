@@ -2,9 +2,9 @@
   "lumen": {
     "founders": "| Founder | Roles | Salary / month | Working Hours / month | Delivery Hours / month | Responsibilities |\n| --- | --- | --- | --- | --- | --- |\n| Maya Chen |  | £1,800 | 160 | 128 | Investigate Warping mill; Source yarns; Weave the first collection; Test fire-retardant finish; Sample headboard panels; Run first workshops; Freelance weaving tutor |\n| Oliver Grant |  | £1,800 | 160 | 48 | Set up Product photography; Launch website and journal (completed); Plan trade fair stand; Instagram content calendar; Build trade price list; DPD Local (courier); Royal Mail Tracked 48 |\n| Priya Shah |  | £1,800 | 160 | 40 | Register trade mark and ICO (completed); Set up Xero; Monthly bookkeeping; Set up repair service; Accountant; Lawyer; Hackney Wick Maker Yard; Hackney Sparks; FlameGuard Finishing; Shopify Payments; SumUp in-person card fees |\n\n",
     "forecast": "16ec62ab23356:15507",
-    "plan": "1f825933af844f:151709",
-    "exported": "e0e1372350345:53051",
-    "planSettings": "1b3c1a4cde36c7:151705",
+    "plan": "f61e8c3708f06:151562",
+    "exported": "1c24b84f23f7a5:52904",
+    "planSettings": "3f8d994e63f46:151558",
     "forecastSettings": "d95a1834ea0e0:17246"
   },
   "quillfield": {
@@ -2398,7 +2398,7 @@
       0,
       0
     ],
-    "planShape": "69e16fdc9490a:148433",
+    "planShape": "1376b8a7bee167:148286",
     "planNumbers": [
       64,
       2,
@@ -15836,7 +15836,7 @@
       4,
       5
     ],
-    "exportedShape": "12aeb9f6c9dda8:51819",
+    "exportedShape": "22261654056cf:51672",
     "exportedNumbers": [
       3,
       1,

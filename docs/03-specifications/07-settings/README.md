@@ -48,7 +48,7 @@ The rates and limits the calculated lines read, held in one place (the cost mode
 **Which rows the screen shows** (owner, 2026-11-15 15:10 and 16:37; layout rules, 1, "Related to the answers"):
 
 - the rows of the Legal Entity's country (the UK's while none is chosen),
-- of those, the ones a name of the user's own channels takes: a subchannel, an expense card, or a payment service the Segment names (Questions 12, Box 4, 8a) -- whatever its status, so a provider not checked yet, or not available in the country, says so;
+- of those, the ones a name of the user's own channels takes: a subchannel, or an expense card -- whatever its status, so a provider not checked yet, or not available in the country, says so;
 - an **"Entered by you"** row for each name written in under an Other (a marketplace, a payment service, a paying subchannel) that no row takes; it is kept once anything is typed in it.
 
 There is no "+ Add channel" and no x: a row appears with its channel and leaves with it. Every value stays editable.
@@ -57,7 +57,7 @@ There is no "+ Add channel" and no x: a row appears with its channel and leaves 
 
 **Who reads a row.** The match is by name, the more particular first (Stripe Terminal before Stripe; `channelFeeRowFor`), in the Legal Entity's country; a row with no rate, or not available there, is never charged.
 
-- A paying subchannel's card on Customer Engagement shows its **Fees** (its own name, its expense cards' names, then the Segment's payment services; Questions 17).
+- A paying subchannel's card on Customer Engagement shows its **Fees** (its own name, then its expense cards' names; Questions 17).
 - The forecast's channel fees ([Section 5, 30.4](../03-business-system/06-costs-funding-and-position.md#304-calculated-lines)): a "% of revenue" card is charged on each Offering's own revenue through the card's subchannels, at the full rate; a payment service's card with no price is charged from its row; never twice.
 
 ### Built from the review, 2026-11-20
