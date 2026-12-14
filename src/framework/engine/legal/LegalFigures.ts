@@ -228,6 +228,18 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         // (Announced with the autumn Budget: read again each December.)
         review: { yearlyOn: "12-01" }
     },
+    {
+        // (The survival budget's least for each dependant, as a cost (owner, 2026-12-14 13:26-13:27 UTC+2, "not about incomes but expenses"): Universal Credit's
+        // amount for each child or young person in education, and the lower addition for a disabled child, read from the same page as the standard allowance.)
+        id: "uc-child-amounts",
+        country: "GB",
+        label: "Universal Credit amounts for a child",
+        unit: "per month",
+        values: [{ from: "2026-04-06", value: { child: 303.94, "disabled-child-lower": 164.79 } }],
+        source: SOURCES.ukUniversalCreditAmounts,
+        checked: "2026-12-14",
+        review: { yearlyOn: "12-01" }
+    },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
     // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).
     companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),

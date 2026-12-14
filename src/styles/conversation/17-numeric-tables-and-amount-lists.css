@@ -899,3 +899,68 @@
     /* (An upright phone: the number stands inside the condition's box, as a Payment Plan milestone's, so every row starts on the labels' edge.) */
 
 }
+
+@layer app {
+
+    /* THE SURVIVAL BUDGET'S ROWS (Questions 20 s18): one grid for every list, total and sum -- the type | the amount (the Code step) | the + or x -- so the
+       amounts stand in one column down the card (owner, 2026-12-14 11:57 UTC+2, "Align the cells"). A list with no amount (none yet) keeps the type and the x. */
+    .business-capability-plan-row.business-capability-plan-stage.survival-row {
+
+        grid-template-columns: minmax(0, 1fr) var(--control-code) var(--size-box-button);
+        position: static;
+
+    }
+
+    .business-capability-plan-row.business-capability-plan-stage.survival-row-plain {
+
+        grid-template-columns: minmax(0, 1fr) var(--size-box-button);
+
+    }
+
+    /* (A count stands at the end of the amounts column, under the amounts' right edge.) */
+    .survival-count { justify-self: end; }
+
+    /* (A list's names above its amounts: the caption size, the row's gap less.) */
+    .survival-head { margin-bottom: calc(var(--space-field) * -1 + var(--gap-4)); }
+    .survival-head-text { font-size: var(--font-small); }
+
+    .survival-sum { min-height: var(--size-box-button); }
+    .survival-sum > .financial-total { margin: 0; }
+    .survival-sum-amount { text-align: right; padding-right: var(--gap-12); }
+    .survival-spare { margin: 0; }
+
+    /* (A ticked list's rows stand under its tick and label at every width, as on a phone: a field with a tick is otherwise one row (13-business-foundation.css),
+       which leaves the rows a narrow column beside the label in a floated card.) */
+    .business-foundation-field.financial-funding-wide:not(.optional-field):has(> .business-foundation-label-info > .business-foundation-tick-inline):has(.survival-whole) {
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--gap-6);
+
+    }
+
+    /* (A part's rows take the whole band, under the label.) */
+    .survival-whole { grid-column: 1 / -1; width: 100%; display: grid; }
+
+    /* (A debt's three cells, each with its name above, end under the amounts column where the row has room; on a phone they start at the row's left.) */
+    .survival-below-cells {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        gap: var(--gap-12);
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: calc(var(--size-box-button) + var(--gap-12));
+    }
+    .survival-labelled { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-4); }
+
+}
+
+@layer screen {
+
+    @media (max-width: 600px) {
+        .survival-below-cells { justify-content: flex-start; padding-right: 0; }
+    }
+
+}

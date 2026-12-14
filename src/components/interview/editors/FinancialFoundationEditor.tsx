@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, whatItWouldTake } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, whatItWouldTake } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -35,6 +35,8 @@ import OneLabelColumn from "../cards/OneLabelColumn.tsx";
 import OptionPicker from "../fields/OptionPicker.tsx";
 import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
+import { SurvivalCard, SurvivalSection, minimumPayOf, type SurvivalOwner } from "./SurvivalBudget.tsx";
+import { periodMonths } from "../../../framework/engine/financial/lists.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
@@ -1346,6 +1348,22 @@ export default function FinancialFoundationEditor({
             ? [pair("Funding", "Covered"), pair("Financial Runway", runway)]
             : [];
 
+    /* (The Survival Budget's owners, its figures' date and the loans' repayments a month.) */
+    const owners: SurvivalOwner[] = legalEntity.founders.map((founder, index) => ({ id: founder.id || "owner-" + index, name: founder.name.trim() || "Owner " + (index + 1) }));
+    // (The figures in force today, when the budget goes to a lender, or at the plan's first month where that is later.)
+    const startOrdinal = monthOrdinal(start);
+    const today = new Date().toISOString().slice(0, 10);
+    const startDay = startOrdinal === null ? "" : Math.floor(startOrdinal / 12) + "-" + String(startOrdinal % 12 + 1).padStart(2, "0") + "-01";
+    const survivalDate = startDay > today ? startDay : today;
+    const loans = stored.funding.filter(source => fundingType(source.type)?.nature === "debt");
+    const loanRepayments = loans.reduce((sum, source) => sum + (loanSchedule(source, start)?.firstPayment ?? 0) / periodMonths(source.loan.frequency), 0);
+    const survivalShown = legalEntity.organisation.country === "GB" && loans.length > 0;
+    const exact = moneyFormatter(currency);
+    const survivalProps = {
+        budgets: stored.survival, date: survivalDate, currency, format: exact, disabled,
+        onBudget: (id: string, next: SurvivalBudgetValue) => update({ survival: { ...live.current.survival, [id]: next } })
+    };
+
     const sections = [
         { id: "financial-costs", section: SECTIONS.costs, title: undefined as string | undefined, body: costsSection, items: stackedFace(costFace), anchor: "financial-costs financial-pre-operational-budget" },
         // (STEP 3, FUNDING: CAPITAL & FUNDING AND FINANCIAL POSITION, ONE TILE (Questions 20, section 13; owner, 2026-11-20 12:49 UTC+2, "proceed to changes"): the money in --
@@ -1362,7 +1380,15 @@ export default function FinancialFoundationEditor({
             ),
             items: stackedFace([...positionFace, ...(position.need > 0.005 ? [pair("Total Funding Need", format(position.need))] : [])]),
             anchor: "financial-funding financial-position financial-need"
-        }
+        },
+        // (THE SURVIVAL BUDGET (Questions 20 s18): UK only, a lender there asks for it by name (owner, 2026-12-14 13:26 UTC+2, "that tile also would appear only
+        // for the UK"), and only with a loan, as the funding doc set it (owner, 2026-12-13 21:55 UTC+2: no work for the founder without a reason).)
+        ...(survivalShown ? [{
+            id: "financial-survival", section: SECTIONS.survival, title: undefined as string | undefined,
+            body: () => <SurvivalSection owners={owners} loanRepayments={loanRepayments} {...survivalProps} />,
+            items: stackedFace(owners.map(owner => pair(owner.name, exact(minimumPayOf(stored.survival, owner.id, survivalDate)) + " a month"))),
+            anchor: "financial-survival"
+        }] : [])
     ];
 
     const hue = workHue("build");
@@ -1373,13 +1399,22 @@ export default function FinancialFoundationEditor({
         // (MASTER TILES KEEP THEIR SIZE AND THE 2 x 2 (owner's rule): three tiles fill three places of the four.)
         large: true,
         anchor: entry.anchor,
-        rail: railId(FINANCIAL_FOUNDATION_SECTIONS[index]),
+        rail: railId(entry.id === "financial-survival" ? SECTIONS.survival.title : FINANCIAL_FOUNDATION_SECTIONS[index]),
         items: entry.items,
         // (Capital & Funding's sources float from their tiles: owner, 2026-11-18 12:41.)
         // (Cost of each Offering's Offerings float from their tiles, as the funding sources do: owner, 2026-11-22 18:58 UTC+2.)
         ...(entry.id === "financial-costs" ? {
             holds: faceEconomics.rows.map(row => offeringCostId(row.streamId)),
             cardFor: (id: string) => offeringCostCard(id)
+        } : {}),
+        // (Several owners: each one's card floats from its box, as the funding sources' do.)
+        ...(entry.id === "financial-survival" && owners.length > 1 ? {
+            view: true,
+            holds: owners.map(owner => "survival-" + owner.id),
+            cardFor: (id: string) => {
+                const at = owners.findIndex(owner => "survival-" + owner.id === id);
+                return at < 0 ? null : <SurvivalCard owner={owners[at]} number={at + 1} {...survivalProps} />;
+            }
         } : {}),
         ...(entry.id === "financial-funding" ? {
             // (Its dialog opens however many sources it holds: the founders' capital and each category's tiles are in it.)
@@ -1395,7 +1430,7 @@ export default function FinancialFoundationEditor({
             }
         } : {}),
         content: () => (
-            <div className="column-tile-content" data-anchor={entry.id} data-rail={railId(FINANCIAL_FOUNDATION_SECTIONS[index])} role="group" aria-label={entry.title ?? entry.section.title}>
+            <div className="column-tile-content" data-anchor={entry.id} data-rail={railId(entry.id === "financial-survival" ? SECTIONS.survival.title : FINANCIAL_FOUNDATION_SECTIONS[index])} role="group" aria-label={entry.title ?? entry.section.title}>
                 <DialogHeading title={entry.title ?? entry.section.title} info={[...entry.section.instructions, ...entry.section.info]} band />
                 {/* (The page's chart colours, which the Financial pages define, hold in the dialog too.) */}
                 <div className="financial-page">{entry.body()}</div>
