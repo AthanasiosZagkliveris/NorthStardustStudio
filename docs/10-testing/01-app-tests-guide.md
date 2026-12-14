@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,481 tests in 235 files.**
+**2,487 tests in 236 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,060 | 106 |
-| [Business rules](#business-rules-every-test) | 938 | 73 |
+| [Screens](#screens-every-test) | 1,061 | 106 |
+| [Business rules](#business-rules-every-test) | 943 | 74 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,060 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,061 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -273,7 +273,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 244 tests)
+### src/components/interview/editors/ (18 files, 245 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -469,14 +469,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
   - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
 
-#### FinancialEditors.test.tsx (17)
+#### FinancialEditors.test.tsx (18)
 
 - **FinancialFoundationEditor folding** (1)
   - draws each funding source as a tile whose card opens from it (owner, 2026-11-18 12:41: "make the Funding Sources into tiles")
-- **FinancialSustainabilityEditor folding** (4)
+- **FinancialSustainabilityEditor folding** (5)
   - draws each revenue stream as a tile whose card opens from it
   - shows the frequency's label on a stream's tile, not its raw id
   - says the three pricing lines beside the price, always: the full cost, the market and what an hour earns (Questions 20 s1)
+  - keeps a low-income Segment's suggested price out of the market's upper third (Questions 20 s12.4)
   - formats a stream tile's price as money and drops an empty unit
 - **FinancialFoundationEditor number limits** (1)
   - refuses an interest rate over 100%, a minus sign and more than 600 payments
@@ -1900,7 +1901,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-73 files, 938 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+74 files, 943 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 463 tests)
 
@@ -2803,7 +2804,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 161 tests)
+### src/framework/engine/choices/ (8 files, 163 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -2817,7 +2818,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers BA9 the Values by their ids, keeps a tick on a Value still there, and writes the Lasting impression (Questions 11, BA9)
   - puts the trade's own terms first only where every Segment is a business
 
-#### CompetitorQuestions.test.ts (23)
+#### CompetitorQuestions.test.ts (25)
 
 - **what each type of competitor is asked (Questions 14)** (4)
   - asks a rival business everything, a substitute no size or reach, the others the ratings only
@@ -2850,6 +2851,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - ticks the Marketplace and Facebook rows where they reach customers there, while K6 is never answered
 - **K5: every channel a competitor uses opens its list of subchannels** (1)
   - gives each of K5's channels a list, Online / live's the live tools
+- **offeringCompetitors and marketPosition (Questions 20 s12)** (2)
+  - keeps the competitors of the same kind that meet the Offering's needs, each with the Offering it is closest to
+  - places the price by the Offering's strengths against the competitors' ratings
 
 #### MissionChoices.test.ts (5)
 
@@ -3083,7 +3087,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (6 files, 140 tests)
+### src/framework/engine/financial/ (7 files, 143 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3282,6 +3286,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - every type of a category that groups its types has a heading
 - **a funding source's name is who funds it** (1)
   - a saved provider becomes the name; a founder's capital keeps its founder
+
+#### priceRange.test.ts (3)
+
+- **priceRange** (3)
+  - never suggests under the full cost, and counts the sustainable price at the expected sales
+  - takes the market's third for the position, and fully booked hours move it up
+  - says when the sustainable price is above what the market pays
 
 ### src/framework/engine/legal/ (4 files, 29 tests)
 

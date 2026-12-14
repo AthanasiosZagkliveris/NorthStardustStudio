@@ -1,0 +1,70 @@
+/* Part of FinancialModel.ts's financial engine: an Offering's suggested price range (Questions 20 s12). */
+
+/** One Offering's sale as the price range reads it (offeringEconomics' row). */
+interface PricedRow {
+    offeringId: string;
+    price: number | null;
+    sales: number;
+    direct: number;
+    hours: number | null;
+    ownMonthly: number;
+    full: number;
+    contribution: number | null;
+}
+
+interface PriceRange {
+    /** The full cost of one sale: never price below it. */
+    floor: number;
+    /** The price at which the expected sales cover this Offering's own costs and its share of ALL the shared running costs, hours left over included. */
+    sustainable: number | null;
+    /** Sales a month this Offering needs at its price to carry that share; null where a sale gives nothing towards the running costs. */
+    salesNeeded: number | null;
+    /** The suggested range: the market's part for its position, never under the floor or the sustainable price; null high where no market is known. */
+    low: number;
+    high: number | null;
+    /** The founders' delivery hours the expected sales of every Offering take, against the hours they have: more than they have is short. */
+    hoursShort: number;
+    /** The sustainable price is above what the market pays. */
+    aboveMarket: boolean;
+}
+
+/**
+ * AN OFFERING'S SUGGESTED PRICE RANGE (owner, 2026-12-14 07:21-07:34 UTC+2: "find a way to shape the price": never lower than its costs, positioned by the
+ * competitors, sustainable, and combined with the expected sales; Questions 20 s12).
+ * - The floor is the full cost of one sale (Start Up Loans: never below what it costs; business.gov.au: cover all costs, then the margin).
+ * - The sustainable price is the break-even price at the expected sales (AgMRC: price = the cost of each sale + the fixed costs ÷ the volume): this Offering's
+ *   own running costs and its share of the shared ones -- by the delivery hours its expected sales take, else by its revenue -- over its sales a month, so
+ *   every shared cost is carried, hours left over too.
+ * - The sales needed at its price: that share ÷ what one sale gives towards it (Mississippi State Extension, break-even quantity).
+ * - The range is the market's lower, middle or upper third (marketPosition); fully booked hours move it up a third (demand above what the hours allow).
+ */
+export function priceRange(
+    row: PricedRow,
+    rows: readonly PricedRow[],
+    shared: number,
+    hoursAvailable: number | null,
+    market: { low: number; high: number } | null,
+    position: "lower" | "middle" | "upper"
+): PriceRange {
+    const used = rows.reduce((sum, entry) => sum + (entry.hours ?? 0) * entry.sales, 0);
+    const allHours = rows.every(entry => entry.hours !== null && entry.hours > 0);
+    const revenue = rows.reduce((sum, entry) => sum + (entry.price ?? 0) * entry.sales, 0);
+    const share = allHours && used > 0
+        ? (row.hours ?? 0) * row.sales / used
+        : revenue > 0 ? (row.price ?? 0) * row.sales / revenue : rows.length > 0 ? 1 / rows.length : 1;
+    const carried = row.ownMonthly + shared * share;
+    const sustainable = row.sales > 0 ? row.direct + carried / row.sales : null;
+    const salesNeeded = row.contribution !== null && row.contribution > 0.005 ? carried / row.contribution : null;
+    const hoursShort = hoursAvailable !== null ? Math.max(0, used - hoursAvailable) : 0;
+    const steps = ["lower", "middle", "upper"] as const;
+    const at = Math.min(2, steps.indexOf(position) + (hoursAvailable !== null && used >= hoursAvailable - 0.005 && used > 0 ? 1 : 0));
+    const least = Math.max(row.full, sustainable ?? 0);
+    if (!market) {
+        return { floor: row.full, sustainable, salesNeeded, low: least, high: null, hoursShort, aboveMarket: false };
+    }
+    const third = (market.high - market.low) / 3;
+    const bandLow = market.low + third * at;
+    const bandHigh = at === 2 ? market.high : market.low + third * (at + 1);
+    const low = Math.max(bandLow, least);
+    return { floor: row.full, sustainable, salesNeeded, low, high: Math.max(bandHigh, low), hoursShort, aboveMarket: (sustainable ?? 0) > market.high + 0.005 };
+}

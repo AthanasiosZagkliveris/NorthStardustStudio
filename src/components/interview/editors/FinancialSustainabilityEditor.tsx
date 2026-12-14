@@ -1,4 +1,5 @@
-import { competitorsPriceRange } from "../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorsPriceRange, marketPosition, offeringCompetitors, valueNoun } from "../../../framework/engine/choices/CompetitorQuestions.ts";
+import { priceRange } from "../../../framework/engine/financial/priceRange.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import { countedCapability } from "../../../framework/engine/cards/CardCompleteness.ts";
@@ -389,8 +390,28 @@ export default function FinancialSustainabilityEditor({
         const competitorsSegment = businessFoundationSegments(foundation).find(entry => entry.offerings.some(offering => offering.id === stream.offeringId));
         // (BY THE NEEDS MET (Questions 20, 15.3; owner, 2026-11-20 23:44 UTC+2): the competitors that meet at least one need this Offering meets (their K16), each named in
         // the line's "i"; while none ticks K16, every competitor of the Segment, said there.)
-        const competitorsNeeds = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.needsAddressed ?? [];
-        const competitorsRange = competitorsSegment ? competitorsPriceRange(competitorsSegment.competitors, competitorsNeeds) : null;
+        // (THE OFFERING'S OWN COMPETITORS (owner, 2026-12-14 07:28 UTC+2: found automatically, "Without adding any extra question"; Questions 20 s12): of the
+        // Segment's, those of its kind that meet its needs, each with the Offering of the Segment it is closest to (offeringCompetitors).)
+        const matched = competitorsSegment ? offeringCompetitors(competitorsSegment.competitors, competitorsSegment.offerings, stream.offeringId) : { competitors: [], byNeeds: false };
+        const ranged = competitorsPriceRange(matched.competitors);
+        const competitorsRange = ranged ? { ...ranged, byNeeds: matched.byNeeds } : null;
+        const strengths = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions?.o4 ?? [];
+        // (THE OTHER PRICE FACTORS THE ANSWERS HOLD (owner, 2026-12-14 07:34 UTC+2: "Check, if there are other extra factors that could influence the offering's
+        // price"; OpenStax, the five Cs of pricing; Questions 20 s12.4): customers' ability to pay keeps a low-income Segment out of the market's upper third; the
+        // rest are said in the suggested price's "i", never counted.)
+        const valued = marketPosition(matched.competitors, strengths);
+        const segmentIncome = Number.parseInt((competitorsSegment?.questions?.income ?? [])[0] ?? "", 10);
+        const lowIncome = Number.isFinite(segmentIncome) && segmentIncome <= 2;
+        const position = lowIncome && valued.position === "upper" ? { position: "middle" as const, criteria: valued.criteria } : valued;
+        const offeringAnswers = competitorsSegment?.offerings.find(offering => offering.id === stream.offeringId)?.questions ?? {};
+        const priceFactors = [
+            ...(lowIncome ? ["Its customers' household income is " + (segmentIncome === 1 ? "low" : "lower-middle") + " (the Segment), so the range keeps out of the market's upper third: the price must fit what they can pay."] : []),
+            ...((offeringAnswers.o3 ?? []).some(id => ["subscription", "retainer", "rent", "licence"].includes(id)) ? ["It is charged again and again: compare it with what competitors charge for the same period."] : []),
+            ...((offeringAnswers.o2 ?? []).some(id => ["idea", "building", "trial"].includes(id)) ? ["It is not on sale yet: an introductory price still has to reach the sustainable price."] : []),
+            ...(matched.competitors.some(competitor => Number.parseFloat((competitor.questions?.k4 ?? [])[0] ?? "") >= 4) ? ["Some of its competitors are growing (Competitors): expect them to compete on price or offer."] : []),
+            ...(matched.competitors.some(competitor => (competitor.questions?.["k9-rating"] ?? []).some(entry => entry === "economy:1" || entry === "economy:2")) ? ["The economy is rated a threat to its competitors (Competitors): customers may watch prices more closely."] : []),
+            ...(stored.vatBasis === "excluding" ? ["Its prices here are without VAT; competitors usually show consumers prices with VAT."] : [])
+        ];
         const groups: { key: string; title: string; info?: InfoPoint[]; body: ReactNode }[] = [
             {
                 key: "price", title: "Price", info: STREAM_HELP.price,
@@ -704,10 +725,19 @@ export default function FinancialSustainabilityEditor({
                         ? "Earns " + format(hourly) + " a delivery hour" + (economics.rate !== null ? ", running costs " + format(economics.rate) : "")
                         : "Earned an hour: no delivery hours yet"
                 ];
+                const range = priceRange(own, economics.rows, economics.shared, economics.hoursAvailable, competitorsRange, position.position);
+                const bookedUp = economics.hoursAvailable !== null && economics.rows.reduce((sum, entry) => sum + (entry.hours ?? 0) * entry.sales, 0) >= economics.hoursAvailable - 0.005;
+                const advice = [
+                    ...(range.hoursShort > 0.5 ? ["The expected sales of every Offering need " + formatUnits(Math.ceil(range.hoursShort)) + " more delivery hours a month than the founders have: add hours, someone paid by the hour, or raise the price so fewer sales are needed."] : []),
+                    ...(range.salesNeeded !== null && range.salesNeeded > own.sales + 0.005 && range.sustainable !== null ? ["At " + format(own.price) + " this Offering needs " + formatUnits(Math.ceil(range.salesNeeded)) + " sales a month and expects " + formatUnits(Math.round(own.sales * 10) / 10) + ": a price of " + format(range.sustainable) + " carries its costs at those sales, or lower the largest costs on Costs."] : []),
+                    ...(range.aboveMarket && competitorsRange ? ["Its sustainable price, " + format(range.sustainable ?? 0) + ", is above what its competitors charge, up to " + format(competitorsRange.high) + ": lower the largest costs on Costs, sell more, or set it apart so customers pay more."] : [])
+                ].slice(0, 3);
+                const positionWords = position.position === "lower" ? "Lower part of the market" : position.position === "upper" ? "Upper part of the market" : "Middle of the market";
                 return [{
                     key: "economics", title: "This Offering's Economics",
                     info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
                     body: (
+                        <>
                         <FigureTiles tiles={[
                             {
                                 label: "Price", value: priceShown(own.price, own.delivery, format),
@@ -719,12 +749,40 @@ export default function FinancialSustainabilityEditor({
                                 ...(short > 0 || (hourly !== null && economics.rate !== null && hourly < economics.rate) ? { tone: "risk" as const } : {}),
                                 detail: pricingLines
                             },
+                            {
+                                label: "Suggested price",
+                                value: range.high !== null ? format(range.low) + (range.high > range.low + 0.005 ? " to " + format(range.high) : "") : "From " + format(range.low),
+                                detail: [
+                                    ...(competitorsRange ? [positionWords] : []),
+                                    ...(range.sustainable !== null ? ["Sustainable at " + formatUnits(Math.round(own.sales * 10) / 10) + " a month: " + format(range.sustainable)] : [])
+                                ],
+                                info: [
+                                    "Never under the full cost, " + format(range.floor) + ", nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
+                                    competitorsRange
+                                        ? "Then the " + position.position + " third of what its competitors charge (" + competitorsRange.names.join(", ") + "): " + (position.position === "lower" ? "a lower price sets it apart." : position.position === "upper" ? "it is strong on " + position.criteria.map(valueNoun).join(" and ") + ", where they rate weak (1 or 2 of 5)." : "it is rated much as they are on what it does well.") + (range.hoursShort > 0.005 || bookedUp ? " The founders' hours are fully booked at the expected sales, so it moves up a third." : "")
+                                        : "No competitor of its kind with a price meets its needs yet: give their prices on Competitors to see where it stands.",
+                                    ...priceFactors,
+                                    "A guide for the price you type, never a price the app sets.",
+                                    "Based on: Start Up Loans, How to price your products and services; McKinsey, Setting value, not price (the customer value map); AgMRC, Breakeven selling price."
+                                ]
+                            },
+                            ...(range.salesNeeded !== null ? [{
+                                label: "Sales needed",
+                                value: formatUnits(Math.ceil(range.salesNeeded)) + " a month",
+                                detail: "Expects " + formatUnits(Math.round(own.sales * 10) / 10),
+                                ...(range.salesNeeded > own.sales + 0.005 ? { tone: "risk" as const } : {}),
+                                info: ["The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).", "Based on: Mississippi State University Extension, Product pricing and the breakeven concept."]
+                            }] : []),
                             { label: "Direct cost", value: format(own.direct) },
                             { label: "Contribution", value: own.contribution === null ? "—" : format(own.contribution), ...(below ? { tone: "risk" as const, detail: "Each sale costs more than its price." } : {}) },
                             { label: "Full cost", value: format(own.full), detail: "Running costs " + format(own.runningOfOne) },
                             { label: "Margin", value: own.margin === null ? "—" : Math.round(own.margin * 100) + "%", ...(own.margin !== null && own.margin < 0 ? { tone: "risk" as const } : {}) },
                             { label: recurring ? "Active " + capitalized(plural(unit, 2)) : "Sales a month", value: formatUnits(Math.round(own.sales * 10) / 10) }
                         ]} />
+                        {/* WHAT TO CHANGE (owner, 2026-12-14 07:34 UTC+2: "maybe we could recommend some changes too. For example if it is required more working hours
+                            to cover the demand, and be sustainable"; Questions 20 s12): at most three, each with its figure; never blocking. */}
+                        {advice.map(line => <p key={line} className="financial-muted financial-inline-note" role="note">{line}</p>)}
+                        </>
                     )
                 }];
             })())
