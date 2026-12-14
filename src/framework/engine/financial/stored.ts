@@ -1,6 +1,7 @@
 /* Part of FinancialModel.ts (split by its sections, 2026-11-10: the same code, in files of one topic each; FinancialModel.ts re-exports every part). */
 
 import { parseAmount } from "./Amounts.ts";
+import { asSurvivalBudget, type SurvivalBudgetValue } from "./survivalBudget.ts";
 import { asObject, asText, randomId } from "../answers/Readers.ts";
 import { type StrategyMonthValue } from "../answers/AnswerUtils.ts";
 import { COST_NATURES, type CostNature } from "./natures.ts";
@@ -222,6 +223,8 @@ export interface FinancialFoundationValue {
     funding: FundingSourceValue[];
     /** By Legal Entity founder id. */
     founderCapital: Record<string, FounderCapitalStanding>;
+    /** Each owner's Survival Budget (UK only), by Legal Entity founder id (Questions 20 s18). */
+    survival: Record<string, SurvivalBudgetValue>;
 }
 
 export const EMPTY_MONTH: StrategyMonthValue = { month: "", year: "" };
@@ -515,7 +518,9 @@ function parseFinancialFoundation(value: unknown): FinancialFoundationValue {
 
         }),
 
-        founderCapital
+        founderCapital,
+
+        survival: Object.fromEntries(Object.entries(asObject(source.survival)).map(([id, entry]) => [id, asSurvivalBudget(entry)]))
 
     };
 

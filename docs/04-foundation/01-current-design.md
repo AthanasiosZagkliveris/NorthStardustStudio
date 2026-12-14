@@ -282,7 +282,7 @@ Tile dialogs (`SectionTiles.tsx`): header with a trail and Back (`DialogHeading`
 | Business Plan, Business Model Canvas, Financial Forecast (annual, quarterly, monthly), with CSV and PDF | `components/workbook/BusinessDocumentsView.tsx`, `engine/BusinessDocuments.ts`, `FinancialForecast.ts` |
 | Export (Markdown and PDF) | `ExportContentBuilder.ts`, `MarkdownExporter.ts`, `PdfExporter.ts`, `ExportRenderers.ts` |
 | Calendar items from card dates (Key dates: plan start, registration, opening, the end of each stage's window; Warranty ends, Payment due, Contract or supply ends, Activity deadline, Legal fee, Starts, Activity starts, Founder starts) | `CalendarCardDates.ts`, `CalendarTaskService.ts` |
-| Charts | `CashTimelineChart` (`FinancialParts.tsx`); Strategic Roadmap (`StrategicRoadmapEditor`, `roadmapZoom.ts`, `roadmapTooltip.ts`) |
+| Charts | `FinancialChart` and its `CashTimelineChart` (`FinancialChart.tsx`); Strategic Roadmap (`StrategicRoadmapEditor`, `roadmapZoom.ts`, `roadmapTooltip.ts`) |
 | Review list | `ReviewService.ts` |
 | Palette | `Palette.ts` |
 
@@ -431,7 +431,7 @@ The first rule that fits sets the cost nature. The capitalisation limit is the u
 | C5 | Billing type Percentage or driver % of Rev |
 | C6, C8 | A recurring fixed cost: OpEx |
 | C7 | An Offering card with a Per unit or Per project driver, or in Materials, Delivery Team, Delivery Running Costs or Site Hire: COGS |
-| C10 | Employer on-costs and key-person or health insurance per employee |
+| C10 | Employer on-costs and key-person or health cover |
 | C11 | A repair (a later batch) |
 | C14 | Opening stock |
 | C15 | Any other cost after the opening: OpEx |
@@ -512,7 +512,6 @@ Settings is its own central screen, reached from the main menu or from the top o
 | Default useful life per asset group | Years | The depreciation line, unless the card sets its own | Computers 3, Vehicles 5, Machinery 10 |
 | Opening Date | A date, entered on the Organisation tile (Identity) and shown in Settings | C1: the split of every card by period | 1 April |
 | Target operating reserve months | A number of months of OpEx | The Operational Contingency Fund | 3 by default; an investor may ask for 6 |
-| Insurance per employee | An amount | The calculated OpEx line for key-person and health cover | An amount a month |
 | Corporate income tax rate | A percentage | The income tax line, calculated on net profit | A rate on profit |
 
 #### Channel Fee Table
@@ -716,7 +715,7 @@ A lower number beats a higher number. The reasons follow.
 | 10a | C15 | Any other company cost after the opening | OpEx: the last rule; it applies only when nothing above does. |
 | 10b | C16 | Pre-launch expense | Inside C1: Startup Expense (one-time) or Pre-Operating Expense (time-dependent), both written off. |
 | 11 | C13 | Manual change | Last: it applies after the opening only. |
-| Parallel | C10 | Employer on-costs, insurance per employee | Generated lines, not cards: they do not compete with the rules above. |
+| Parallel | C10 | Employer on-costs, key-person or health cover | Generated lines, not cards: they do not compete with the rules above. |
 
 ### 4. The four precedence decisions
 
@@ -740,7 +739,7 @@ A lower number beats a higher number. The reasons follow.
 | C7 | A card in the Offering place with a Per unit or Per project driver, or in Materials, Delivery Team, Delivery Running Costs or Site Hire | COGS. | 500 kg of material at 2. |
 | C8 | A recurring fixed cost in the Offering place; an Infrastructure card that is a lease, subscription, retainer or rent | OpEx. | A workshop rent; an office software plan. |
 | C9 | A card is linked to an activity card | Nothing changes: no card takes its cost nature from an activity card, and the activity card carries no cost nature. Each card follows its own rules. |  |
-| C10 | Employer on-costs, and key-person or health insurance per employee | A calculated line in OpEx from gross salaries and the rate in Settings. | Gross salaries 6,000 × 25%. |
+| C10 | Employer on-costs, and key-person or health cover | A calculated line in OpEx: gross salaries × the rate in Settings; the cover, the headcount × the key-person or health card's own price (no Settings figure repeats it, owner 2026-12-14). | Gross salaries 6,000 × 25%. |
 | C11 | A repair (a later batch, with actual data): a dated record that links a resource and a Technical Support supplier | Drawn from the Contingency Fund. In the forecast there is no repair card: the Operational Contingency reservation covers failures, and a scheduled service is a Technical Support supplier card with a start date. | Plan against actual becomes possible when actuals arrive. |
 | C12 | Stock loss and spoilage | Covered by the Contingency Fund. |  |
 | C13 | The user changes a cost nature on a card | The change stands; the rules do not overwrite it. It applies only to the months from the Opening Date: the months dated before it stay in the Pre-operational Budget (C1). | A card moved from OpEx to COGS changes its post-opening months only. |

@@ -1,6 +1,5 @@
 import CardBody from "../cards/CardBody.tsx";
 import ChoiceCard from "../../controls/ChoiceCard.tsx";
-import { salariedFounderIds } from "../../../framework/engine/legal/LegalStarts.ts";
 import VisionChoices from "./purpose/VisionChoices.tsx";
 import MissionChoices from "./purpose/MissionChoices.tsx";
 import ValuesChoices, { PurposeDrafts } from "./purpose/ValuesChoices.tsx";
@@ -65,8 +64,6 @@ function MultiPartAnswerRenderer({
     legalEntityPrefill,
 
     foundersProfile,
-
-    businessCapability,
 
     openingDate,
 
@@ -392,7 +389,6 @@ function MultiPartAnswerRenderer({
                     onChangeFoundersProfile={onChangeFoundersProfile}
                     asTiles
                     foundersOnly
-                    salariedFounderIds={salariedFounderIds(businessCapability, asLegalEntityValue(legalEntity))}
                     onChange={(next) => onChangeLegalEntity(next)}
                     disabled={disabled}
                 />

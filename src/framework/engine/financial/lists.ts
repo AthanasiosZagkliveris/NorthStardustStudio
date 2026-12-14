@@ -145,6 +145,12 @@ export function fundingType(id: string) {
     return FUNDING_TYPES.find(type => type.id === id);
 }
 
+/** Whether the plan holds a loan (a debt source on the Funding tile): the Survival Budget is asked, and its Minimum Pay counts, only then (Questions 20 s18;
+ * owner, 2026-12-14 17:34 UTC+2: "It requires to have active a funding"). */
+export function hasLoan(value: { funding: readonly { type: string }[] }): boolean {
+    return value.funding.some(source => fundingType(source.type)?.nature === "debt");
+}
+
 export const FUNDING_STATUSES = [
     { id: "planned", label: "Planned", explanation: "Identified, waiting to be pursued." },
     { id: "preparing", label: "Preparing", explanation: "An application or proposal is being prepared." },

@@ -4626,6 +4626,30 @@ export function measureOtherListJoined() {
 
 
 /**
+ * A SURVIVAL BUDGET'S AMOUNTS IN ONE COLUMN (Questions 20 s18; owner, 2026-12-14 11:57 UTC+2, "Align the cells"): in each list of the card (Income, Living Costs,
+ * Dependants), every row's cell ends on one right edge, and a list's rows stand under its label, never beside it.
+ */
+export function measureSurvivalColumns() {
+    const shown = node => { const s = getComputedStyle(node); return s.visibility !== "hidden" && s.display !== "none" && node.getClientRects().length > 0 && node.getBoundingClientRect().width > 0; };
+    const found = [];
+    for (const list of document.querySelectorAll(".survival-whole")) {
+        if (!shown(list)) {
+            continue;
+        }
+        const field = list.closest(".business-foundation-field");
+        const label = field?.querySelector(":scope > .business-foundation-label-info");
+        if (label && shown(label) && list.getBoundingClientRect().top < label.getBoundingClientRect().bottom - 1) {
+            found.push({ rule: "a survival budget's list stands under its label", detail: (label.textContent ?? "").trim() });
+        }
+        const edges = [...list.querySelectorAll(":scope .survival-row > input.number-cell")].filter(shown).map(cell => Math.round(cell.getBoundingClientRect().right));
+        if (edges.length > 1 && Math.max(...edges) - Math.min(...edges) > 1) {
+            found.push({ rule: "a survival budget's amounts end on one edge", detail: (label?.textContent ?? "").trim() + " " + edges.join(", ") });
+        }
+    }
+    return found;
+}
+
+/**
  * A FOUNDER'S FIGURES BESIDE THEIR LABELS (round 9, short fields label-left and cell-right; owner, 2026-12-09: "The capital cell could fit next to its
  * label"): where a founder's Ownership % and Capital stand under the name, each cell is on its own label's line, and no cell covers another.
  */

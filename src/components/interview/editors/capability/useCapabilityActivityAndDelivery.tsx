@@ -16,7 +16,8 @@ import { OPEN_EVENT, type OpenRequest } from "../../tiles/SectionTiles.tsx";
 import { BUSINESS_ACTIVITY_CATEGORIES, businessFoundationSegments, equalOfferingShares, soleGroupOf, BUSINESS_PARTNER_GROUPS, resourcesStartingTooLate, cappedUnits, cappedMeasure, businessUnitIsMeasured, unitsCap, BusinessActivityValue, partnerNoun, BusinessPartnerValue, BusinessResourceSlotValue, createBusinessActivity, createBusinessPartner, createBusinessResourceSlot, resourceUnitCount } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { BusinessCard, LinkSymbol, BusinessEmpty, OptionalField, BusinessRemove, uniqueChoices } from "../../cards/BusinessCardFields.tsx";
 import { DeliveryValue, createDelivery, deliveryAllocation, deliveryHours, WEEKS_PER_MONTH, demandResult, founderDeliveryHours } from "../../../../framework/engine/DemandCapacity.ts";
-import { asFinancialFoundationValue, moneyFormatter } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { asFinancialFoundationValue, moneyFormatter, oneSaleUses, saleUseText } from "../../../../framework/engine/financial/FinancialModel.ts";
+import { isCostingStatus, isPurchaseGroup, partnerHasQuantity, supplierConnections } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { parseAmount, parseDecimal } from "../../../../framework/engine/financial/Amounts.ts";
 import CardBoxes, { CardBox } from "../../cards/CardBoxes.tsx";
 import DialogSectionBand from "../../tiles/DialogSectionBand.tsx";
@@ -889,9 +890,14 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     const uses = [
                         ...(founders > 0 ? ["founders " + formatHours(Math.round(founders * 100) / 100) + " h"] : []),
                         ...perPerson.filter(row => row.external).map(row => row.label + " " + formatHours(Math.round((allocation[row.id] ?? 0) * 100) / 100) + " h"),
-                        ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : []),
-                        ...(supplier ? [(supplier.name.trim() || "the supplier") + "'s materials"] : [])
+                        ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : [])
                     ];
+                    const pays = oneSaleUses([
+                        ...capability.offering.resources.filter(card => card.offeringIds.includes(offeringId) && isCostingStatus(card.status))
+                            .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, purchase: isPurchaseGroup(card.group), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true })),
+                        ...[...capability.offering.professionals, ...capability.offering.providers].filter(card => card.offeringIds.includes(offeringId))
+                            .map(card => ({ name: card.name, price: card.cost.price, frequency: card.cost.frequency, unit: card.cost.unit, quantity: card.quantity, multiply: partnerHasQuantity(supplierConnections(capability, card.id), card.cost), dated: (card.startDate ?? "") !== "" || card.paymentPlan?.on === true }))
+                    ]).map(use => saleUseText(use, formatMoney));
                     const people = [...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers];
                     const limits = offeringLimits(
                         capabilityFounders,
@@ -909,6 +915,12 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 <p>
                                     <span className="delivery-pace-label">One sale uses:</span>{" "}
                                     {uses.join(" · ")}
+                                </p>
+                            )}
+                            {pays.length > 0 && (
+                                <p>
+                                    <span className="delivery-pace-label">Each sale pays for:</span>{" "}
+                                    {pays.join(" · ")}
                                 </p>
                             )}
                             {limit && (

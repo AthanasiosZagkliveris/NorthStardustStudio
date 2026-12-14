@@ -112,4 +112,15 @@ describe("InfoNote", () => {
 
     });
 
+    it("draws a warning as a red \"!\" that opens its note as an \"i\" does (owner, 2026-12-14)", () => {
+
+        render(<InfoNote tone="warning" label="Price" points={["Below the adult minimum wage."]} />);
+        const button = screen.getByRole("button", { name: "Price: warning" });
+        expect(button.textContent).toBe("!");
+        expect(button.className).toContain("info-note-warning");
+        fireEvent.click(button);
+        expect(screen.getByText("Below the adult minimum wage.")).toBeTruthy();
+
+    });
+
 });

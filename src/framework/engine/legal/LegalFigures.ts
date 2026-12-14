@@ -228,6 +228,65 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         // (Announced with the autumn Budget: read again each December.)
         review: { yearlyOn: "12-01" }
     },
+    {
+        // (The survival budget's least for each dependant, as a cost (owner, 2026-12-14 13:26-13:27 UTC+2, "not about incomes but expenses"): Universal Credit's
+        // amount for each child or young person in education, and the lower addition for a disabled child, read from the same page as the standard allowance.)
+        id: "uc-child-amounts",
+        country: "GB",
+        label: "Universal Credit amounts for a child",
+        unit: "per month",
+        values: [{ from: "2026-04-06", value: { child: 303.94, "disabled-child-lower": 164.79 } }],
+        source: SOURCES.ukUniversalCreditAmounts,
+        checked: "2026-12-14",
+        review: { yearlyOn: "12-01" }
+    },
+    // THE LEAST TO LIVE ON OUTSIDE THE UK (owner, 2026-12-14 14:12 UTC+2: "The survival budget is required only in the UK, but should work for all the
+    // countries"): each country's official figure, as published (a week, a fortnight or a month: the survival budget turns it into a month), for one person,
+    // a couple, and each child where the government sets an amount. Ireland, Australia, New Zealand: the state's jobseeker payment (as the UK's Universal
+    // Credit); the United States: the IRS Collection Financial Standards, by the household's size (rent apart, as the budget asks it). Canada has no one
+    // national figure (its Market Basket Measure is by region and family): the founder types their own.
+    {
+        id: "living-least", country: "IE", label: "Jobseeker's Allowance (aged 25 or over)", unit: "per week",
+        note: "A couple: the personal rate and the increase for a qualified adult.",
+        values: [{ from: "2026-01-01", value: { single: 254, couple: 422.6 } }],
+        source: SOURCES.ieBudget2026SocialWelfare, checked: "2026-12-14", review: { yearlyOn: "10-15" }
+    },
+    {
+        id: "child-least", country: "IE", label: "Child Support Payment", unit: "per week",
+        note: "A child under 12, and a child aged 12 and over.",
+        values: [{ from: "2026-01-01", value: { child: 58, young: 78 } }],
+        source: SOURCES.ieBudget2026SocialWelfare, checked: "2026-12-14", review: { yearlyOn: "10-15" }
+    },
+    {
+        id: "living-least", country: "AU", label: "JobSeeker Payment", unit: "per fortnight",
+        note: "A couple: twice the partnered rate.",
+        values: [{ from: "2026-09-20", value: { single: 824.9, couple: 1510.2 } }],
+        source: SOURCES.auDssRatesSeptember2026, checked: "2026-12-14", review: { yearlyOn: "03-20" }
+    },
+    {
+        // (The page gives no start: the rates found in force on the day read.)
+        id: "child-least", country: "AU", label: "Family Tax Benefit Part A (maximum rate)", unit: "per fortnight",
+        note: "A child 0 to 12, and a child 13 to 19 in secondary study.",
+        values: [{ from: "2026-12-14", startKnown: false, value: { child: 227.36, young: 295.82 } }],
+        source: SOURCES.auFamilyTaxBenefitA, checked: "2026-12-14", review: { yearlyOn: "06-15" }
+    },
+    {
+        id: "living-least", country: "NZ", label: "Jobseeker Support (after tax)", unit: "per week",
+        values: [{ from: "2026-04-01", value: { single: 372.55, couple: 633.94 } }],
+        source: SOURCES.nzBenefitRatesApril2026, checked: "2026-12-14", review: { yearlyOn: "03-01" }
+    },
+    {
+        id: "child-least", country: "NZ", label: "Family Tax Credit", unit: "per week",
+        note: "The first or only child, then each next child.",
+        values: [{ from: "2026-04-01", value: { child: 151.91, "child-next": 123.78 } }],
+        source: SOURCES.nzBenefitRatesApril2026, checked: "2026-12-14", review: { yearlyOn: "03-01" }
+    },
+    {
+        id: "living-least", country: "US", label: "IRS National Standards for living expenses", unit: "per month",
+        note: "By the household's size: food, housekeeping supplies, clothing, personal care and other items; each person after four adds the last amount.",
+        values: [{ from: "2026-06-29", value: { "1": 867, "2": 1558, "3": 1857, "4": 2176, extra: 397 } }],
+        source: SOURCES.usIrsNationalStandards, checked: "2026-12-14", review: { yearlyOn: "05-01" }
+    },
     // THE COMPANY REGISTRY'S FEES (Questions 10, section 2, GB1/GB2, CA1/CA2, AU1/AU2, NZ1/NZ2: LegalStarts reads them): forming the company, and its yearly
     // filing (the confirmation statement, the annual return or review). Ireland's wait for their official pages (Questions 10, section 5).
     companyFees("GB", { from: "2026-11-19", startKnown: false, value: { formation: 100, annual: 50 } }, SOURCES.ukCompaniesHouseFees, { months: 12 }),
@@ -459,6 +518,52 @@ export function minimumWageOn(country: string, date: Date | string, age: number,
         return regional;
     }
     return national === null ? regional : regional === null ? national : Math.max(national, regional);
+}
+
+/**
+ * THE TWO MINIMUMS A STAFF CARD'S PAY IS HELD TO (owner, 2026-12-14: "Cannot go lower that the minimum ... If the wadges are above the legal (above 21) no need
+ * to ask anything ... between ... just appear a warning message"): `lowest`, the lowest rate the law allows anyone on the day (the youngest band, the
+ * apprentice rate, New Zealand's starting-out rate), and `adult`, the rate for the oldest band. null where the register holds no rate for the country.
+ */
+export function minimumWageRange(country: string, date: Date | string, region?: string): { lowest: number; adult: number } | null {
+    const bandsIn = (key: string) => figureExpectedOn<WageBands>("minimum-wage", key, date)?.value;
+    const national = bandsIn(country);
+    const regional = region ? bandsIn(country + "-" + region) : undefined;
+    const ages = [...new Set([...Object.keys(national ?? {}), ...Object.keys(regional ?? {})].filter(key => /^\d+$/.test(key)).map(Number))];
+    const rates = [
+        ...ages.map(age => minimumWageOn(country, date, age, { region })),
+        minimumWageOn(country, date, 16, { region, apprentice: { firstYear: true } }),
+        // (A rate the card names, as New Zealand's starting-out and training rate, is in the national bands under its own key.)
+        ...Object.entries(national ?? {}).filter(([key]) => !/^\d+$/.test(key) && key !== "apprentice").map(([, rate]) => rate)
+    ].filter((rate): rate is number => rate !== null);
+    const adult = minimumWageOn(country, date, 200, { region });
+    return adult === null || rates.length === 0 ? null : { lowest: Math.min(...rates, adult), adult };
+}
+
+/** A Staff card's pay an hour: its price where it is paid Per hour, a Monthly price over the hours a month they give; null where neither is known. */
+export function hourlyPayOf(cost: { price: string; frequency: string; unit: string }, hoursAMonth = ""): number | null {
+    const price = Number.parseFloat(cost.price.replace(/,/g, ""));
+    const hours = Number.parseFloat(hoursAMonth.replace(/,/g, ""));
+    if (!(price > 0)) {
+        return null;
+    }
+    if (cost.frequency === "per-unit" && cost.unit === "hour") {
+        return price;
+    }
+    return cost.frequency === "monthly" && hours > 0 ? price / hours : null;
+}
+
+/**
+ * A pay against those minimums: "below" the lowest (raised to it), "under-adult" between the two (legal only for younger staff or apprentices: a warning),
+ * else "ok". An hourly pay of null (a monthly pay with no hours) is not judged.
+ */
+export function payAgainstMinimum(hourly: number | null, range: { lowest: number; adult: number } | null): "below" | "under-adult" | "ok" {
+    if (hourly === null || range === null || !(hourly > 0)) {
+        return "ok";
+    }
+    // (To the penny: £12.705 typed is not under £12.71.)
+    const pence = Math.round(hourly * 100);
+    return pence < Math.round(range.lowest * 100) ? "below" : pence < Math.round(range.adult * 100) ? "under-adult" : "ok";
 }
 
 /** A day as the app shows it: "1 Apr 2026". */

@@ -58,7 +58,7 @@ describe("the Global Settings screen", () => {
     it("shows the starting values and lists the figures of the cost model", () => {
         open();
         for (const name of [
-            "Employer on-cost coefficient", "Insurance per employee", "Capitalisation limit",
+            "Employer on-cost coefficient", "Capitalisation limit",
             "Royalty on sales", "Affiliate network or influencer commission", "Sales agent or B2B broker commission", "Target operating reserve"
         ]) {
             expect(screen.getByLabelText(name)).toBeTruthy();
@@ -112,9 +112,9 @@ describe("the Global Settings screen", () => {
         const other = OrganizationService.create("Quillfield").id;
         OrganizationService.setSelected(organizationId);
         open();
-        fireEvent.change(screen.getByLabelText("Insurance per employee"), { target: { value: "40" } });
-        expect(asGlobalSettings(OrganizationService.getGlobalSettings(other)).insurancePerEmployee).toBe("");
-        expect(saved().insurancePerEmployee).toBe("40");
+        fireEvent.change(screen.getByLabelText("Capitalisation limit"), { target: { value: "40" } });
+        expect(asGlobalSettings(OrganizationService.getGlobalSettings(other)).capitalisationLimit).toBe("");
+        expect(saved().capitalisationLimit).toBe("40");
     });
 
 });

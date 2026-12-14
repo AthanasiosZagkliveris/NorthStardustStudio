@@ -10,7 +10,8 @@ import { figureOn } from "./legal/LegalFigures.ts";
     are edited on their own screen, and are not part of the Legal Entity.
 
     Holds: the employer on-cost coefficient, the Channel Fee Table, the default rates of royalties and commissions, the capitalisation limit, the default
-    useful life of each asset group, the target operating reserve months, the insurance per employee and the corporate income tax rate.
+    useful life of each asset group, the target operating reserve months and the corporate income tax rate. (No insurance per employee: the key-person or
+    health card's own price is the one figure, owner 2026-12-14.)
     (The Opening Date and the business stages' durations are kept here too: the Opening Date is set on the Organization tile.)
 
     A figure is kept as the text typed ("" is not set); the readers below turn it into a number where one is needed.
@@ -64,8 +65,6 @@ export interface GlobalSettingsValue {
     startupContingencyRate: string;
     /** The Operational Contingency Fund: the percentage (3 to 5) of a month's OpEx set aside each month, until the target is reached. */
     operationalContingencyRate: string;
-    /** An amount a month, for key-person and health cover. */
-    insurancePerEmployee: string;
     // (No income tax rate: Page 4's Plan Settings own it, Records 2, section 5.5.6. A rate saved here before is moved there once: moveGlobalIncomeTax.)
 }
 
@@ -199,8 +198,7 @@ export function createGlobalSettings(): GlobalSettingsValue {
         amortisation: { ...DEFAULT_AMORTISATION },
         targetReserveMonths: "3",
         startupContingencyRate: "10",
-        operationalContingencyRate: "4",
-        insurancePerEmployee: ""
+        operationalContingencyRate: "4"
     };
 }
 
@@ -309,8 +307,7 @@ export function asGlobalSettings(value: unknown): GlobalSettingsValue {
             : Object.fromEntries(AMORTISATION_GROUPS.map(group => [group.id, figure(amortised[group.id])]).filter(([, years]) => years !== "")),
         targetReserveMonths: figure(source.targetReserveMonths),
         startupContingencyRate: figure(source.startupContingencyRate),
-        operationalContingencyRate: figure(source.operationalContingencyRate),
-        insurancePerEmployee: figure(source.insurancePerEmployee)
+        operationalContingencyRate: figure(source.operationalContingencyRate)
     };
 }
 

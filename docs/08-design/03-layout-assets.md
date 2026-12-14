@@ -92,7 +92,7 @@ A round "i" after a label that opens a note, a 16px circle on every screen with 
 | disc | 16 |
 | hitArea | 24 |
 | gap | 6 |
-| strokePlain | 1 |
+| strokePlain | 1.5 |
 | strokePage3 | 1.5 |
 | fontSizeVar | 12 |
 | fontWeight | 700 |
