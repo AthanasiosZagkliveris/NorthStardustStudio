@@ -522,53 +522,57 @@ export default function FinancialFoundationEditor({
                     </p>
                 )}
 
-                {/* How the running costs are shared: what serves one Offering alone is its own; the rest at a rate for each of the founders' delivery hours available. */}
-                {economics.rows.length > 0 && (
-                    <p className="financial-total" data-anchor="financial-offering-rate">
-                        <strong>
-                            <InfoText text="Running costs shared">
-                                <InfoNote
-                                    label="Running costs shared"
-                                    points={[
-                                        "The running costs a month, " + format(economics.running) + ": " + format(economics.own) + " serve one Offering alone and are its own; the other " + format(economics.shared) + " are shared.",
-                                        economics.rate !== null
-                                            ? "Shared at " + format(economics.rate) + " for each of the founders' " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
-                                            : "Shared by each Offering's revenue: give the founders' delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
-                                        "How they are shared changes each Offering's cost, never the total profit.",
-                                        "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing, Harvard Business Review; CIMA (2005), Management Accounting Official Terminology."
-                                    ]}
-                                    fullList
-                                />
-                            </InfoText>
-                        </strong>
-                        {economics.rate !== null ? ": " + format(economics.rate) + " a delivery hour" : ": by revenue"}
-                    </p>
-                )}
-
-                {/* A TILE FOR EACH OFFERING SOLD (Questions 20, 15.2; owner, 2026-11-22 18:58 UTC+2: "For the Offerings Costs make a tile for each offering with its cost"):
-                    its number and name, its full cost of one sale, its price and margin, as Revenue Streams' tiles are; pressed, its card floats with the figures of one sale
-                    (offeringCostCard, the master tile's cardFor). */}
-                <div className="financial-offering-costs" data-anchor="financial-offering-costs">
+                {/* THE OFFERINGS' COSTS, a titled section of the Costs dialog (owner, 2026-12-13 23:29 UTC+2: rename the tile "Costs" and give the Offerings' costs
+                    a section band; DialogSectionBand, the Themes' pattern): the running-cost rate, then a tile for each Offering sold. */}
+                <DialogSectionBand title="Cost of each Offering" tiles>
+                    {/* How the running costs are shared: what serves one Offering alone is its own; the rest at a rate for each of the founders' delivery hours available. */}
                     {economics.rows.length > 0 && (
-                        <CardBoxes
-                            label="Cost of each Offering"
-                            what="Offering"
-                            autoStart={false}
-                            items={economics.rows.map((row, at): CardBox => ({
-                                id: offeringCostId(row.streamId),
-                                number: at + 1,
-                                name: nameOfStream(row.offeringId),
-                                unnamed: "Offering " + (at + 1),
-                                own: true,
-                                lines: ["Full cost " + format(row.full), row.price === null ? "Not priced yet" : "Price " + format(row.price), "Margin " + percent(row.margin)],
-                                content: () => null
-                            }))}
-                        />
+                        <p className="financial-total" data-anchor="financial-offering-rate">
+                            <strong>
+                                <InfoText text="Running costs shared">
+                                    <InfoNote
+                                        label="Running costs shared"
+                                        points={[
+                                            "The running costs a month, " + format(economics.running) + ": " + format(economics.own) + " serve one Offering alone and are its own; the other " + format(economics.shared) + " are shared.",
+                                            economics.rate !== null
+                                                ? "Shared at " + format(economics.rate) + " for each of the founders' " + Math.round(economics.hoursAvailable ?? 0) + " delivery hours available a month: each Offering carries the hours one sale takes. Hours left over are capacity still free."
+                                                : "Shared by each Offering's revenue: give the founders' delivery hours on Infrastructure & Capability to share them by the time each sale takes.",
+                                            "How they are shared changes each Offering's cost, never the total profit.",
+                                            "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing, Harvard Business Review; CIMA (2005), Management Accounting Official Terminology."
+                                        ]}
+                                        fullList
+                                    />
+                                </InfoText>
+                            </strong>
+                            {economics.rate !== null ? ": " + format(economics.rate) + " a delivery hour" : ": by revenue"}
+                        </p>
                     )}
-                    {economics.rows.length === 0 && (
-                        <p className="financial-muted">No Revenue Stream yet: each Offering's cost shows once it is sold on Revenue Streams.</p>
-                    )}
-                </div>
+
+                    {/* A TILE FOR EACH OFFERING SOLD (Questions 20, 15.2; owner, 2026-11-22 18:58 UTC+2: "For the Offerings Costs make a tile for each offering with its cost"):
+                        its number and name, its full cost of one sale, its price and margin, as Revenue Streams' tiles are; pressed, its card floats with the figures of one sale
+                        (offeringCostCard, the master tile's cardFor). */}
+                    <div className="financial-offering-costs" data-anchor="financial-offering-costs">
+                        {economics.rows.length > 0 && (
+                            <CardBoxes
+                                label="Cost of each Offering"
+                                what="Offering"
+                                autoStart={false}
+                                items={economics.rows.map((row, at): CardBox => ({
+                                    id: offeringCostId(row.streamId),
+                                    number: at + 1,
+                                    name: nameOfStream(row.offeringId),
+                                    unnamed: "Offering " + (at + 1),
+                                    own: true,
+                                    lines: ["Full cost " + format(row.full), row.price === null ? "Not priced yet" : "Price " + format(row.price), "Margin " + percent(row.margin)],
+                                    content: () => null
+                                }))}
+                            />
+                        )}
+                        {economics.rows.length === 0 && (
+                            <p className="financial-muted">No Revenue Stream yet: each Offering's cost shows once it is sold on Revenue Streams.</p>
+                        )}
+                    </div>
+                </DialogSectionBand>
 
                 {/* The costs not counted yet, each with where it was recorded. */}
                 {uncounted.length > 0 && (

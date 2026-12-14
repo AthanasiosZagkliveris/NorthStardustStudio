@@ -55,7 +55,7 @@ describe("the funds before and after the opening", () => {
                 globalSettings={{ ...createGlobalSettings(), capitalisationLimit: "500" }}
             />
         );
-        openTile("Cost of each Offering");
+        openTile("Costs");
         expect(screen.getByText(/Give the Opening Date, on the Organization tile/)).toBeTruthy();
     });
 
@@ -94,7 +94,7 @@ describe("the Costs and Funding Need sections with the cost nature and the cash 
 
     it("is read only: the three totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed", () => {
         render(<Stateful />);
-        openTile("Cost of each Offering");
+        openTile("Costs");
         const costs = (document.querySelector("[data-anchor=financial-costs]") as HTMLElement).textContent ?? "";
         expect(costs).toMatch(/Launch budget/);
         expect(costs).toMatch(/Running costs a month/);
@@ -109,13 +109,13 @@ describe("the Costs and Funding Need sections with the cost nature and the cash 
 
     it("says what the Global Settings contribute: the Opening Date, the capitalisation limit and the reserves", () => {
         render(<Stateful />);
-        openTile("Cost of each Offering");
+        openTile("Costs");
         expect(document.body.textContent).toMatch(/From Settings: Opening Date 2027-04-01 .* capitalisation limit 500/);
     });
 
     it("shows the Total Pre-operational Budget under the costs", () => {
         render(<Stateful />);
-        openTile("Cost of each Offering");
+        openTile("Costs");
         const total = document.querySelector("[data-anchor='financial-pre-operational-budget']") as HTMLElement;
         expect(total.textContent).toMatch(/Total Pre-operational Budget.*: €30,000/);
         // (Its parts in its "i", no brackets: the round of 2026-11-20 18:35 UTC+2, item 9.)
@@ -180,7 +180,7 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
                 openingDate="2025-04-01"
             />
         );
-        openTile("Cost of each Offering");
+        openTile("Costs");
         // (A tile for each Offering (owner, 2026-11-22): its number and name, its full cost, price and margin.)
         const tiles = [...document.querySelectorAll<HTMLElement>(".financial-offering-costs button[aria-label^='Offering ']")];
         expect(tiles.map(tile => tile.getAttribute("aria-label")?.split(",")[0])).toEqual(["Offering 1: Homeware Collection", "Offering 2: Weaving Workshops", "Offering 3: Bespoke Commissions", "Offering 4: Trade Collection"]);
