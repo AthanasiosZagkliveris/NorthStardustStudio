@@ -118,6 +118,21 @@ describe("the channel fee data", () => {
         expect(read[read.length - 1].channel).toBe("Vinted");
     });
 
+    it("gives a table saved at version 3 the marketplace rows checked again on 2026-12-14, and keeps a row the founder changed", () => {
+        const v3 = createGlobalSettings().channelFees.map(row => {
+            if (row.id === "fee-etsy-gb") return { ...row, commission: "10.5", note: "old" };
+            if (row.id === "fee-etsy-us") return { ...row, commission: "11" };
+            if (row.id === "fee-ebay-ie") return { ...row, status: "not-checked" as const, commission: "", fixedFee: "", chargeback: "" };
+            return row;
+        });
+        const read = asGlobalSettings({ channelFees: v3, channelFeeDataVersion: 3 }).channelFees;
+        expect(read.find(row => row.id === "fee-etsy-gb")).toMatchObject({ commission: "10.98", status: "checked" });
+        expect(read.find(row => row.id === "fee-etsy-gb")?.note).toContain("0.48%");
+        expect(read.find(row => row.id === "fee-etsy-us")?.commission).toBe("11");
+        expect(read.find(row => row.id === "fee-ebay-ie")).toMatchObject({ commission: "11", status: "checked" });
+        expect(read).toHaveLength(v3.length);
+    });
+
     it("never offers a provider where it does not sell, and names Zettle PayPal Point of Sale in the US", () => {
         expect(providerOffered("Square", "NZ")).toBe(false);
         expect(providerOffered("Square", "GB")).toBe(true);
