@@ -6753,7 +6753,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               },
               {
                 "id": "funding-gzgkghcx",
@@ -6794,7 +6796,9 @@
                   "frequency": "monthly",
                   "payments": "60",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               },
               {
                 "id": "funding-s1bvmlvv",
@@ -6835,7 +6839,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               },
               {
                 "id": "funding-c033iraq",
@@ -6875,7 +6881,8 @@
                   "payments": "",
                   "method": "annuity"
                 },
-                "fees": "492"
+                "fees": "492",
+                "share": ""
               },
               {
                 "id": "funding-d06skip4",
@@ -6914,7 +6921,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               }
             ],
             "founderCapital": {},
