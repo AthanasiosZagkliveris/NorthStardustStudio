@@ -33,10 +33,10 @@ export function deliveryShare(stream: RevenueStreamValue): number {
 /**
  * A price as the documents and pages show it, its typed figure always in view
  * (owner, 2026-12-13: "Values, and texts should be the same"): "£180", or, with
- * a delivery charge counted in, "£184 (£180 + £4 delivery)".
+ * a delivery charge counted in, "£184: £180 and £4 for delivery" (in words, no sum in brackets: Design 2 s16, "Reading for everyone", item 4).
  */
 export function priceShown(total: number, delivery: number, format: (amount: number) => string): string {
-    return delivery > 0.005 ? format(total) + " (" + format(total - delivery) + " + " + format(delivery) + " delivery)" : format(total);
+    return delivery > 0.005 ? format(total) + ": " + format(total - delivery) + " and " + format(delivery) + " for delivery" : format(total);
 }
 
 /**

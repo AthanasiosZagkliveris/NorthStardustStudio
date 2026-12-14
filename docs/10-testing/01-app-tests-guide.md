@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,545 tests in 244 files.**
+**2,547 tests in 245 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,074 | 109 |
+| [Screens](#screens-every-test) | 1,076 | 110 |
 | [Business rules](#business-rules-every-test) | 988 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-109 files, 1,074 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+110 files, 1,076 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -221,7 +221,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - stands above its control, on its left edge, whatever stands there
   - stands under its control only where there is no room above
 
-### src/components/interview/cards/ (5 files, 24 tests)
+### src/components/interview/cards/ (6 files, 26 tests)
 
 #### BusinessCardFields.test.tsx (11)
 
@@ -272,6 +272,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **summaryText** (2)
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
+
+#### SumSteps.test.tsx (2)
+
+- **SumSteps (Interface 9 s5, a sum reads in words; Design 2 s16, "Reading for everyone")** (2)
+  - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
+  - draws a shortfall in the risk ink
 
 ### src/components/interview/editors/ (19 files, 250 tests)
 
@@ -536,7 +542,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a launch replaces the one-time costs it counts and the running months before the opening
   - no launch without an Opening Date after the first month
 - **Cost of each Offering, with an Offering sold (Questions 20, 15.2)** (1)
-  - draws a tile for each Offering, its full cost, price and margin, and floats its card: price, direct cost, contribution, full cost with its running share, and margin
+  - draws a tile for each Offering, its full cost, price and margin, and floats its card: one sale as a sum in words, the price, each cost taken away, what is left
 - **Costs by group (Questions 20, s1)** (4)
   - lists the running costs by the group where each was recorded, the largest first, and a group opens to its own costs, each a share of the whole
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded

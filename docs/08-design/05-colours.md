@@ -274,7 +274,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
 | `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 9 | 6, 8 |
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
-| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 1 |  |
+| `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 2 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
 | `--text-default` | Text | #1d2431 | #e6e8eb | #3b2f25 | 61 | 6, 7, 8 |
 | `--text-completed-ink` | Text | #3f4249 | #d9dbdd | #5c5448 | 9 | 3 |
@@ -288,10 +288,10 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-primary` | Text | #0b57d0 | #8ab4f8 | #3a5a78 | 35 | 2, 4, 5, 6, 7 |
 | `--text-primary-ink` | Text | #023a94 | #adccff | #1a456b | 2 | 6 |
 | `--text-quiet` | Text | #9498a0 | #94999e | #85796a | 2 |  |
-| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 16 | 6 |
+| `--text-secondary` | Text | #3f4249 | #c8cbce | #5c5448 | 17 | 6 |
 | `--text-short-ink` | Text | #732406 | #f6bc9d | #75201a | 1 | 6 |
 | `--text-soft` | Text | #303339 | #d9dbdd | #494135 | 3 |  |
-| `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 15 | 5, 6 |
+| `--text-strong` | Text | #1d2431 | #d9dbdd | #3b2f25 | 16 | 5, 6 |
 | `--text-subtle` | Text | #5f6672 | #acafb5 | #75614e | 30 | 5, 6 |
 | `--text-totals-ok` | Text | #0f662f | #76c788 | #2a633a | 1 |  |
 | `--text-warn` | Text | #732406 | #f6bc9d | #6a2f05 | 3 | 6 |
@@ -378,7 +378,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-primary-soft` | Its tint | #85b1fc | #043c8f | #91b5d8 | 2 |  |
 | `--line-quiet` | Its tint | #9498a0 | #7a7f87 | #85796a | 4 |  |
 | `--line-retention` | Its tint | #f4e1cc | #3f4348 | #d2c9bb | 1 |  |
-| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 33 | 2, 3, 4, 6 |
+| `--line-rule` | Its tint | #7c818a | #7a7f87 | #85796a | 34 | 2, 3, 4, 6 |
 | `--line-short` | Its tint | #b13d10 | #ef675b | #a34a40 | 2 |  |
 | `--line-totals` | Its tint | #c8cbcf | #3f4348 | #b9b0a2 | 1 |  |
 | `--line-warn` | Its tint | #e8c399 | #873d06 | #b9b0a2 | 1 |  |
@@ -641,6 +641,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `cards/fold-head.css` | `--line-rule`, `--text-default`, `--text-subtle` |
 | `cards/numbered-list.css` | `--line-primary`, `--text-subtle` |
 | `cards/section-band.css` | `--bg-primary`, `--line-rule`, `--text-on-fill` |
+| `cards/sum-steps.css` | `--line-rule`, `--text-danger-deep`, `--text-secondary`, `--text-strong` |
 | `cards/title-band.css` | `--bg-hover`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper` |
 | `colors.css` | `--text-body`, `--text-default`, `--text-muted`, `--text-secondary`, `--text-strong`, `--text-subtle`, `--theme-mark-ink`, `--theme-text-ink`, `--theme-text-ink-deep`, `--title-ink` |
 | `controls/accent-button.css` | `--line-card`, `--text-faint` |
@@ -722,5 +723,5 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `shell/tools-menu.css` | `--text-muted`, `--text-primary` |
 | `shell/workspace.css` | `--bg-primary`, `--bg-primary-hover-alt`, `--bg-status-ink`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--line-rule`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-strong`, `--text-subtle` |
 
-**148 colour tokens** are drawn by 87 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--text-primary` (32), `--line-rule` (31), `--theme-ground-paper` (30), `--text-subtle` (27).
+**148 colour tokens** are drawn by 88 stylesheets. The most shared: `--text-default` (57), `--text-muted` (42), `--line-primary` (40), `--bg-surface` (38), `--line-rule` (32), `--text-primary` (32), `--theme-ground-paper` (30), `--text-subtle` (27).
 <!-- /colours:register -->
