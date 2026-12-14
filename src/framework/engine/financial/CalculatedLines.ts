@@ -585,3 +585,26 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     };
 
 }
+
+/**
+ * HOW LONG THE OPENING STOCK LASTS (owner, 2026-12-14 07:40 UTC+2, point 4, "keep stock small"): the months from the first sale until the stock bought before
+ * the opening has all reached the cost of sales at the expected sales; null where none is bought, or where it is not used up within the plan.
+ */
+export function openingStockMonths(inventory: { purchased: readonly number[]; released: readonly number[] }): number | null {
+    const bought = inventory.purchased.reduce((sum, amount) => sum + amount, 0);
+    if (bought <= 0.005) {
+        return null;
+    }
+    const first = inventory.released.findIndex(amount => amount > 0);
+    if (first < 0) {
+        return null;
+    }
+    let used = 0;
+    for (let index = first; index < inventory.released.length; index++) {
+        used += inventory.released[index];
+        if (used >= bought - 0.01) {
+            return index - first + 1;
+        }
+    }
+    return null;
+}

@@ -7,7 +7,7 @@ import {
     createBusinessPartner,
     createBusinessResourceSlot
 } from "../answers/AnswerUtils";
-import { calculatedLines, channelFeeFor, channelFeeRowFor, chargedFeeFor, monthIndexOf, revenueFractions } from "./CalculatedLines";
+import { calculatedLines, channelFeeFor, channelFeeRowFor, chargedFeeFor, monthIndexOf, openingStockMonths, revenueFractions } from "./CalculatedLines";
 import { createDemand, createDemandSource, offeringPayingRevenue, referralOnly } from "../DemandCapacity";
 import { financialForecast, type ForecastTable } from "./FinancialForecast";
 import {
@@ -449,6 +449,12 @@ describe("a share of revenue charged on each Offering's own revenue", () => {
         it("with no fee at the Online Store, the payment service takes the Online Store's part too", () => {
             expect(revenueFractions("sumup", ["o1"], engagement, revenuePage, new Set(["etsy", "card"])).o1).toBeCloseTo(2 / 3);
         });
+    });
+
+    it("says how many months the opening stock lasts at the expected sales", () => {
+        expect(openingStockMonths({ purchased: [600, 0, 0, 0, 0], released: [0, 200, 200, 200, 0] })).toBe(3);
+        expect(openingStockMonths({ purchased: [600, 0, 0], released: [0, 100, 100] })).toBeNull();
+        expect(openingStockMonths({ purchased: [0, 0], released: [0, 0] })).toBeNull();
     });
 
 });
