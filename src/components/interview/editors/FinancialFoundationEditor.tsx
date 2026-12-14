@@ -1406,9 +1406,10 @@ export default function FinancialFoundationEditor({
             holds: faceEconomics.rows.map(row => offeringCostId(row.streamId)),
             cardFor: (id: string) => offeringCostCard(id)
         } : {}),
-        // (Several owners: each one's card floats from its box, as the funding sources' do.)
-        ...(entry.id === "financial-survival" && owners.length > 1 ? {
-            view: true,
+        // (Several owners: each one's card floats from its box, as the funding sources' do. A sole owner: the tile opens that one card, no dialog (one floated
+        // card = no dialog).)
+        ...(entry.id === "financial-survival" ? {
+            view: owners.length > 1,
             holds: owners.map(owner => "survival-" + owner.id),
             cardFor: (id: string) => {
                 const at = owners.findIndex(owner => "survival-" + owner.id === id);

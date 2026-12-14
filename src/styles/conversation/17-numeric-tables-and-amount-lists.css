@@ -947,13 +947,12 @@
        amounts stand in one column down the card (owner, 2026-12-14 11:57 UTC+2, "Align the cells"). A list with no amount (none yet) keeps the type and the x. */
     .business-capability-plan-row.business-capability-plan-stage.survival-row {
 
-        grid-template-columns: minmax(0, 1fr) var(--control-code) var(--size-box-button);
+        grid-template-columns: minmax(0, 1fr) var(--control-date) var(--size-box-button);
         position: static;
 
     }
 
     /* (A sole owner's card stands straight in the dialog, which has no x column to reach into: the + and x stay inside the band.) */
-    .survival-sole .business-capability-plan-row.business-capability-plan-stage.survival-row { margin-right: 0; }
 
     .business-capability-plan-row.business-capability-plan-stage.survival-row-plain {
 
