@@ -253,6 +253,60 @@ export const SOURCES = {
         checked: "2026-10-01"
     },
 
+    ukMinimumWage: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "National Minimum Wage and National Living Wage rates",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/national-minimum-wage-rates",
+        checked: "2026-12-14"
+    },
+
+    ieLowPayCommission2026: {
+        authors: ["Low Pay Commission"],
+        year: "2026",
+        title: "Recommendations for the National Minimum Wage, July 2026 (LPC No. 22)",
+        publisher: "Government of Ireland",
+        url: "https://assets.gov.ie/static/documents/14a24e70/Low_Pay_Commission_Annual_Report_2026.pdf",
+        checked: "2026-12-14"
+    },
+
+    nzMinimumWage: {
+        authors: ["Employment New Zealand"],
+        year: "2026",
+        title: "Minimum wage is increasing on 1 April 2026",
+        publisher: "Ministry of Business, Innovation and Employment",
+        url: "https://www.employment.govt.nz/news-and-updates/minimum-wage-is-increasing-on-1-april-2026",
+        checked: "2026-12-14"
+    },
+
+    auAnnualWageReview2026: {
+        authors: ["Fair Work Commission"],
+        year: "2026",
+        title: "Annual Wage Review 2025-26: decision announcement",
+        publisher: "Fair Work Commission",
+        url: "https://www.fwc.gov.au/documents/resources/annual-wage-review-2026-decision-announcement.pdf",
+        checked: "2026-12-14"
+    },
+
+    caFederalMinimumWage: {
+        authors: ["Employment and Social Development Canada"],
+        year: "2026",
+        title: "Government of Canada raises the federal minimum wage",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/employment-social-development/news/2026/03/government-of-canada-raises-the-federal-minimum-wage.html",
+        checked: "2026-12-14"
+    },
+
+    usStateMinimumWage: {
+        authors: ["U.S. Department of Labor"],
+        year: "2026",
+        title: "State minimum wage laws",
+        publisher: "U.S. Department of Labor, Wage and Hour Division",
+        url: "https://www.dol.gov/agencies/whd/minimum-wage/state",
+        checked: "2026-12-14"
+    },
+
     ukSicCodes: {
         authors: ["Companies House"],
         year: "2025",
