@@ -62,7 +62,10 @@ describe("the channels the Foundation suggests, stage by stage", () => {
     test("Buy Now, Pay Later at the payment link, media and reviews at the website, a marketplace shopper at the Marketplace (owner, 2026-11-13 16:50)", () => {
         const segment = quill.foundation.segments[0];
         const bare = { ...segment, profiles: [], offerings: [], questions: { ...segment.questions, pay: ["bnpl"], discover: ["media"], setting: ["marketplace"], authorise: [] } };
-        expect(journeySuggestions(bare).map(entry => entry.stage + " " + entry.category + " › " + entry.name)).toEqual(["discovery Website › Main Website", "purchase Marketplace › ", "purchase Direct Payment › Payment Link", "evaluation Website › Contact Page"]);
+        // (On a marketplace the marketplace takes the payment: no Direct Payment channel; owner, 2026-12-14.)
+        expect(journeySuggestions(bare).map(entry => entry.stage + " " + entry.category + " › " + entry.name)).toEqual(["discovery Website › Main Website", "purchase Marketplace › ", "evaluation Website › Contact Page"]);
+        const online = { ...bare, questions: { ...bare.questions, setting: ["desktop"] } };
+        expect(named(journeySuggestions(online), "purchase")).toContain("Direct Payment › Payment Link");
     });
 
     test("a suggestion is met once the channel exists: the same subchannel, or any channel of a category suggested alone", () => {

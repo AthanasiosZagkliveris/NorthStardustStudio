@@ -239,8 +239,10 @@ export function journeySuggestions(segment: BusinessCustomerSegmentValue, identi
     segmentWrittenIn(answers, "marketplaces").forEach(name => add("purchase", ["Marketplace", name], "the marketplaces they shop on", true));
     // (Shops that stock the products: a stockist for a people Segment, a wholesale account for a business one; owner, 2026-11-16 16:31.)
     (answers.shops ?? []).forEach(id => SHOPS[id] && add("purchase", id === "stockists" && segmentIsBusiness(segment) ? ["Retail & Wholesale", "Wholesale Account"] : SHOPS[id], "the shops they buy from", true));
-    (answers.pay ?? []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how they pay"));
-    if ((answers.authorise ?? []).includes("procurement")) {
+    // (ON A MARKETPLACE, NO DIRECT PAYMENT (owner, 2026-12-14): the marketplace takes the payment, so how they pay makes no channel of the founder's there.)
+    const marketplace = (answers.setting ?? []).includes("marketplace");
+    (marketplace ? [] : answers.pay ?? []).forEach(id => PAY[id] && add("purchase", ["Direct Payment", PAY[id]], "how they pay"));
+    if (!marketplace && (answers.authorise ?? []).includes("procurement")) {
         add("purchase", ["Direct Payment", "Invoice"], "how they decide to buy");
     }
 

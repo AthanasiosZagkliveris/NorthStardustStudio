@@ -564,6 +564,25 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Read by (not built yet):* The Offering's payment plan (instalments, invoicing). Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 - **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Digital wallets while they buy on a phone, until answered; a saved copy unchanged since was taken out once.
 - **Invoice or purchase order starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8) where a manager signs off or a formal procurement decides (Who decides to buy, itself possibly a start), beside Digital wallets on a phone; a start, following its source until answered (`segmentAnswerStarts`).
+- **Only the ways their place of shopping takes** (owner, 2026-12-14: "Does not make sense to choose an option that that specific marketplace does not support"): the options follow question 7 and 7a.
+  - **Online, on a phone or a computer:** no Cash.
+  - **On a marketplace:** only the ways the ticked marketplaces take, all of them together; no Cash, since no marketplace takes it. Other written in under 7a, or no marketplace ticked yet, offers every way but Cash.
+
+    | Marketplace | Card | Digital wallets | Buy Now, Pay Later | Bank transfer | Invoice or purchase order | Source |
+    |---|---|---|---|---|---|---|
+    | Etsy | Yes | Yes | UK, US, Canada, Australia | Yes | No | PAY-07 |
+    | Amazon | Yes | No | Yes | Yes | Yes (Amazon Business) | PAY-09 |
+    | eBay | Yes | Yes | Yes | Yes | No | PAY-08 |
+    | Not On The High Street | Yes | Yes | Yes | No | No | PAY-10 |
+    | Folksy | Yes | Yes (PayPal) | No | No | No | PAY-11 |
+    | Gumroad | Yes | Yes | No | No | No | PAY-12 |
+    | Fiverr | Yes | Yes | US | No | No | PAY-13 |
+    | Upwork | Yes | Yes | No | US | No | PAY-14 |
+
+    The rows live in `MARKETPLACE_PAYS` (SegmentQuestions.ts); a country named in a cell is the only one where that way is offered.
+  - **In a shop, or both online & in shops:** every way.
+  - A saved way that no longer fits stays ticked with the usual note under the question, until it is unticked.
+- **On a marketplace, no Direct Payment channel** (owner, 2026-12-14, keep Customer Engagement to what the founder uses): the marketplace takes the payment, so how they pay makes no Card, Payment Link, Cash, Bank Transfer or Invoice subchannel there (Questions 17).
 - **A start unticked to none stays none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty answer is saved and read back (`SEGMENT_TICK_STARTS`: How they pay, Who decides to buy), so neither start comes back when its source changes.
 
 ### 8a. Which payment services do you take payments with?
@@ -574,6 +593,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
 - **The "i" says:** The services that take the card and wallet payments: each one's fees come from Settings' Channel Fee Table for your country. · Tick Other to write another.
 - **Ordered (owner, 2026-11-17):** by where they shop (question 7): in a shop, SumUp, Square and Zettle first; online, Stripe, PayPal and Shopify Payments first; never locked.
 - **Connections:** *Read by (built):* each service is a "Payment processing fees" card on the Segment's Direct Payment channel, one card a service for the Organisation, made and kept by the rule of the subchannels the answers make (Questions 17); its fees are the country's row ([Settings](../03-specifications/07-settings/README.md#the-settings-screen)), charged in the forecast with or without a price on the card ([Costs, Funding & Position, 30.4](../03-specifications/03-business-system/06-costs-funding-and-position.md#304-calculated-lines)).
+- **Every service fits every place** (checked 2026-12-14, PAY-15): each one takes card payments in a shop and online (card readers send payment links; Stripe has its Terminal readers, Shopify Payments its POS), so the order by place is the only filter.
 - **Not asked where they shop on a marketplace** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8): the marketplace takes the payment and its own fee, so no payment service of the founder's is charged there (the fee rule of 2026-11-17, Questions 17, section 5); a card made from an earlier answer goes with it, while untouched.
 
 ### 4. How do your customers share what they like?
