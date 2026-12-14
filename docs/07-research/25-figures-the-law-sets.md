@@ -45,6 +45,8 @@ Each row is a figure or list the law or a standard sets. **Checked** is the date
 | L8 | Age limits by activity | Research 4 (designed, not built) | — | — | Enters the register when built |
 | L9 | Currencies by country | `financial/Currencies.ts`, `LegalEntityJurisdictions.ts` | ISO 4217 | — | Rarely changes |
 
+In the register since 2026-12-14: L1 to L5 are the `activity-codes` rows, one per country and a "default" row for ISIC. Each holds the edition the registry uses, with the newer edition and its status as the note, and is read again every 6 months, so the nightly check opens an issue twice a year to look for a move (Companies House to UK SIC 2026, the CRO to NACE Rev. 2.1, NAICS 2027 once adopted, a newer BIC list). A test fails when a list in `src/data/classifications` and its row name different editions. The Review's Figures in force shows the Organisation's edition (R5).
+
 ### 2.3 The sources and their dates
 
 `Sources.ts` holds 40 references, each with a `checked` date (2026-09-29 to 2026-11-10). Its rule says what may be cited; it does **not** say when a source must be read again. The fees (F2, F3) and the channel fees (F6) carry their own dates, each in its own form (a constant, a note's text). The only review today is the Review's "the official fees were last checked on …" item, at 12 months (`LegalSuggestions.ts`).
@@ -148,7 +150,7 @@ A year the forecast does not reach falls back to the next level; a value is labe
 | R2 | **Key dates from the law** (built 2026-12-14: the confirmation statement and the minimum wage's next change; the tax return dates wait for the accounting year end, which the app does not ask): the recurring deadlines the app already knows for the Organisation's legal form (confirmation statement, Company Tax Return, Corporation Tax payment, PAYE before the first payday) and the dates a used figure changes (1 April), each once in the key dates. | The key dates today hold only the plan's own milestones; the legal starts already hold these deadlines as text. |
 | R3 | **Checked date on legal items** (built 2026-12-14 for the threshold item): each legal item ends "Checked 19 Nov 2026" beside its Source, from the register. | Same lines as the "i" (5.3); the founder can judge how fresh a figure is. |
 | R4 | **The 12-month fee item reads the register** (built 2026-12-14): "the official fees were last checked …" comes from the rows the Organisation uses, not one constant. | One owner of the date. |
-| R5 | **Handbook: Figures in force**: under the Total review, the register's rows for the countries of the Organisations shown (the funnel's choice): figure, value, in force from, checked, source. | Lets the founder see every figure the app relies on, in one place. Optional: the owner's call. |
+| R5 | **Figures in force** (built 2026-12-14; owner, 10:17 UTC+2: "In Workbook, as for every country (organisation) is different. If more than 1 organisation are in the same country could share the same"): a group of each Organisation's Review, the register's rows for its country and state or province (minimum wage, registration threshold, registry fees), each with its value, its "i" sentence and its Source; not counted. In the Handbook's Total review each figure shows once, under the first Organisation that uses it. | Lets the founder see every figure the app relies on, in one place. |
 
 ## 7. The plan
 
@@ -159,7 +161,7 @@ A year the forecast does not reach falls back to the next level; a value is labe
 | 3 | Move F1 to F6 and L1 to L7 into the register; their code reads it; channel fee and fee dates from it | about 3 hours |
 | 4 | `FigureNote` in the "i" of every card or check that uses a register figure | about 1.5 hours |
 | 5 | `figures:due` and the nightly issue | about 1 hour |
-| 6 | Review R1 to R4 (R5 on the owner's word) | about 2 hours |
+| 6 | Review R1 to R5 | about 4 hours |
 | 2a | The log (`published`) and expected values (5.7) | with step 2 |
 | 7 | Minimum wage for IE, US (federal and each state), CA (federal), AU, NZ: done with step 2; the Canadian provinces and territories followed the same day | done |
 
@@ -167,7 +169,7 @@ Each step is its own short PR, merged once green.
 
 ## 8. Open for the owner
 
-- R5, the Handbook's "Figures in force" list: add it or not.
+Nothing open: the owner decided expected values (5.7) and the Figures in force list (R5) on 2026-12-14.
 
 ## 9. Sources
 
