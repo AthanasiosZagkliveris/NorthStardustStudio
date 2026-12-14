@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { preloadBusinessEditors } from "../components/interview/editors/answer/renderPageAnswers";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
@@ -40,6 +41,8 @@ let selected = "";
 
 /** Both examples saved, the one being read selected, one day for every run; then cleaned up. */
 export function useExamplesSaved(): void {
+    // (The Business System's editors load when first needed; the pages here draw them at once.)
+    beforeAll(() => preloadBusinessEditors());
     beforeEach(() => {
         localStorage.clear();
         for (const example of ALL) {

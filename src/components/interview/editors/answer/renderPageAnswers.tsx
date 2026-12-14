@@ -1,7 +1,7 @@
 /**
  * THE PAGE ANSWERS of the Business, Financial, Identity and Brand Systems: each hands its value to the editor of its page. One function per Answer Structure, each given the scope of the renderer (scope.ts). Split out of AnswerRenderer.tsx.
  */
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState, type ComponentType } from "react";
 import { paysAnyone } from "../../../../framework/engine/legal/LegalStarts.ts";
 import BrandStyleEditor from "../BrandStyleEditor.tsx";
 import LegalEntityEditor from "../LegalEntityEditor.tsx";
@@ -19,22 +19,33 @@ import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.t
  * Brand and Strategy Systems open without them. `preloadBusinessEditors` fetches them once the System page has drawn, while the browser is idle,
  * so the Business System's pages are ready before they are opened; until a part arrives, its place stays empty (no spinner, no frame that moves).
  */
-const loadBusinessFoundation = () => import("../BusinessFoundationEditor.tsx");
-const loadBusinessEngagement = () => import("../BusinessEngagementEditor.tsx");
-const loadBusinessCapability = () => import("../BusinessCapabilityEditor.tsx");
-const loadFinancialFoundation = () => import("../FinancialFoundationEditor.tsx");
-const loadFinancialSustainability = () => import("../FinancialSustainabilityEditor.tsx");
-const BusinessFoundationEditor = lazy(loadBusinessFoundation);
-const BusinessEngagementEditor = lazy(loadBusinessEngagement);
-const BusinessCapabilityEditor = lazy(loadBusinessCapability);
-const FinancialFoundationEditor = lazy(loadFinancialFoundation);
-const FinancialSustainabilityEditor = lazy(loadFinancialSustainability);
-
-/** Fetches the Business System's editors ahead of need (each import runs once; a failed fetch is tried again when the page is opened). */
-export function preloadBusinessEditors(): void {
-    for (const load of [loadBusinessFoundation, loadBusinessEngagement, loadBusinessCapability, loadFinancialFoundation, loadFinancialSustainability]) {
-        load().catch(() => undefined);
+/** One editor that loads when first needed: once its code has arrived (by `preloadBusinessEditors` or a first draw), it draws at once without suspending. */
+function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
+    let loaded: ComponentType<P> | null = null;
+    const fetch = () => load().then((part) => { loaded = part.default; return part; });
+    const Waiting = lazy(fetch);
+    function Part(props: P) {
+        const [Editor] = useState<ComponentType<P>>(() => loaded ?? Waiting);
+        return <Editor {...props} />;
     }
+    return { Part, fetch };
+}
+
+const businessFoundation = loadedWhenNeeded(() => import("../BusinessFoundationEditor.tsx"));
+const businessEngagement = loadedWhenNeeded(() => import("../BusinessEngagementEditor.tsx"));
+const businessCapability = loadedWhenNeeded(() => import("../BusinessCapabilityEditor.tsx"));
+const financialFoundation = loadedWhenNeeded(() => import("../FinancialFoundationEditor.tsx"));
+const financialSustainability = loadedWhenNeeded(() => import("../FinancialSustainabilityEditor.tsx"));
+const BusinessFoundationEditor = businessFoundation.Part;
+const BusinessEngagementEditor = businessEngagement.Part;
+const BusinessCapabilityEditor = businessCapability.Part;
+const FinancialFoundationEditor = financialFoundation.Part;
+const FinancialSustainabilityEditor = financialSustainability.Part;
+
+/** Fetches the Business System's editors ahead of need (each import runs once; a failed fetch is tried again when the page is opened). Tests await it before drawing a Business page. */
+export function preloadBusinessEditors(): Promise<void> {
+    const parts = [businessFoundation, businessEngagement, businessCapability, financialFoundation, financialSustainability];
+    return Promise.all(parts.map((part) => part.fetch().catch(() => undefined))).then(() => undefined);
 }
 
 export function renderBusinessFoundation(scope: AnswerScope) {

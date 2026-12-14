@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { preloadBusinessEditors } from "../components/interview/editors/answer/renderPageAnswers";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
@@ -7,6 +8,9 @@ import { OrganizationService } from "../services/OrganizationService";
 import { systems } from "./systems";
 import quillfield from "./examples/quillfield-automation-llc.json";
 import { APP_TERMS } from "./glossary";
+
+// (The Business System's editors load when first needed; the pages here draw them at once.)
+beforeAll(() => preloadBusinessEditors());
 
 /* A GLOSSARY PLACE LANDS ON WHAT IT NAMES (01-ai-collaboration-rules.md, "Read the app's structure by what a thing is"): each place's tile or field is found
    on the page it names, in the Quillfield example, by its id -- a target that matches nothing would open the page and land nowhere. */
