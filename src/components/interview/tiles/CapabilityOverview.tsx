@@ -214,14 +214,15 @@ export function shareLines(row: FloorRow, offerings: readonly { id: string; name
 }
 
 /**
- * COST PER OFFERING (owner, 2026-11-14 13:54 and 14:17): an Offering's share and the cost it comes to -- "50% · 12.50", with the Cost column's decimals; a
+ * COST PER OFFERING (owner, 2026-11-14 13:54 and 14:17): an Offering's share and the cost it comes to -- "50%, which is 12.50", with the Cost column's decimals; a
  * share of revenue the same, from that Offering's revenue a month, or its share and "when sales are set" while its sales or price are still to come.
  */
 export function costPerOfferingText(row: FloorRow, line: { percent: string; cost: number | null }): string {
+    // (Said in words, never joined by "·": Design 2 s16, "Reading for everyone", item 3.)
     if (line.cost !== null) {
-        return line.percent + " · " + amountText(Math.round(line.cost * 100) / 100);
+        return line.percent + ", which is " + amountText(Math.round(line.cost * 100) / 100);
     }
-    return isPercentRow(row) ? line.percent + " · when sales are set" : line.percent;
+    return isPercentRow(row) ? line.percent + ", worked out when sales are set" : line.percent;
 }
 
 /**

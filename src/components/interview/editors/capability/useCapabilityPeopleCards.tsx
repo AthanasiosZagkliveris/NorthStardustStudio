@@ -969,7 +969,7 @@ export function useCapabilityPeopleCards(earlier: Earlier) {
                         <NumberCell
  limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
                             aria-label={(partner.name.trim() || "Entry " + number) + " hours a month they can give"}
-                            placeholder="h"
+                            placeholder="hours"
                             disabled={disabled}
                             value={partner.hoursAvailable}
                             onChange={(event) => change({ hoursAvailable: limitedNumberText(event.target.value, partner.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}

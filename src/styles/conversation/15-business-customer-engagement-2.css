@@ -323,6 +323,11 @@
 
     align-self:flex-start;
 
+    /* (The cost and the actions, a line each: Design 2 s16, "Reading for everyone", item 3.) */
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+
     font-size:var(--font-small);
 
     color:var(--accent-ink);

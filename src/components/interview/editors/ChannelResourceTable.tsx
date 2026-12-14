@@ -82,7 +82,7 @@ export function Chips({ items }: { items: { key: string; node: ReactNode }[] }) 
 
 export default function ChannelResourceTable({ table, segmentName, onOpenCard, onOpenAction, onLit, summary: showSummary = true }: ChannelResourceTableProps) {
 
-    const { rows, summaryText, summary } = table;
+    const { rows, summaryLines, summary } = table;
 
     return (
         <div className="channel-resource-block">
@@ -194,11 +194,16 @@ export default function ChannelResourceTable({ table, segmentName, onOpenCard, o
 
             </div>
 
-            {showSummary && <p className="channel-resource-summary">
-                <span className="channel-resource-summary-label">{"Summary of the rows above (not a forecast): "}</span>
-                {summaryText || "no cost counted yet"}
-                {summary.notSummed > 0 && " · " + summary.notSummed + (summary.notSummed === 1 ? " resource" : " resources") + " not added up (another currency or frequency)"}
-            </p>}
+            {/* Each figure a line of its own (Design 2 s16, "Reading for everyone", item 3). */}
+            {showSummary && <div className="channel-resource-summary">
+                <span className="channel-resource-summary-label">{"Summary of the rows above (not a forecast)" + (summaryLines.length === 0 ? ": no cost counted yet" : ":")}</span>
+                {(summaryLines.length > 0 || summary.notSummed > 0) && (
+                    <ul className="financial-list">
+                        {summaryLines.map(line => <li key={line}>{line}</li>)}
+                        {summary.notSummed > 0 && <li>{summary.notSummed + (summary.notSummed === 1 ? " resource" : " resources") + " not added up (another currency or frequency)"}</li>}
+                    </ul>
+                )}
+            </div>}
 
         </div>
     );

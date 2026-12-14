@@ -95,8 +95,9 @@ export function variableCostText(entry: { words: string; amount: number }, forma
 export interface ChannelResourceTable {
     rows: ChannelResourceRow[];
     summary: ChannelResourceSummary;
-    /** "Fixed per month: £25 · Variable: £1.40 per order · One-time: £400"; "" with nothing priced. */
-    summaryText: string;
+    /** ["Fixed per month: £25", "Variable: £1.40 per order", "One-time: £400"], each shown on a line of its own (Design 2 s16, "Reading for everyone",
+     *  item 3); empty with nothing priced. */
+    summaryLines: string[];
     /** The currency of the Cost column's heading ("GBP"); "" while the organisation has none. */
     currency?: string;
 }
@@ -275,6 +276,6 @@ export function buildChannelResourceTable(
         parts.push("One-time: " + format(summary.oneTime));
     }
 
-    return { rows, summary, summaryText: parts.join(" · "), currency };
+    return { rows, summary, summaryLines: parts, currency };
 
 }

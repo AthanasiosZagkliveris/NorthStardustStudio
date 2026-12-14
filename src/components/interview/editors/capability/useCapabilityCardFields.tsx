@@ -943,7 +943,7 @@ export function useCapabilityCardFields(earlier: Earlier) {
                             <NumberCell
  limits={NUMBER_LIMITS.hoursMonth} kind="decimal"
                                 aria-label={"Resource " + number + " hours a month they can give"}
-                                placeholder="h"
+                                placeholder="hours"
                                 disabled={disabled}
                                 value={slot.hoursAvailable}
                                 onChange={(event) => onSlot({ hoursAvailable: limitedNumberText(event.target.value, slot.hoursAvailable, NUMBER_LIMITS.hoursMonth) })}
