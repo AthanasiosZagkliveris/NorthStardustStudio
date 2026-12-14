@@ -27,7 +27,7 @@ import {
 import { MARKETPLACE_CHANNEL_CATEGORY, offeringChannelRevenue, referralOnly, offeringMonthlyRevenue, offeringPayingRevenue } from "../DemandCapacity.ts";
 import type { BusinessEngagementValue } from "../businessFoundation/engagementReaders.ts";
 import { BUSINESS_CHANNEL_CATEGORIES, BUSINESS_CHANNEL_OTHER } from "../businessFoundation/channelCategories.ts";
-import { FEE_CHANNEL_CATEGORIES } from "../channels/ChannelFeeData.ts";
+import { FEE_CHANNEL_CATEGORIES, marketplacePlan } from "../channels/ChannelFeeData.ts";
 import { feeTaxFactor, feeTaxNote, foreignFeeNote, foreignFixedFee } from "../GlobalSettings.ts";
 import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
 
@@ -419,42 +419,73 @@ export function calculatedLines(input: CalculationInput, fromFoundationRate: num
     /* A MARKETPLACE WITH NO FEE CARD (owner, 2026-12-14 10:27 UTC+2: "we need to find a way to calculate the fees per marketplace"): a Marketplace subchannel
        named after a row of the Channel Fee Table (Etsy, eBay, Amazon) that holds no fee card of its own takes its fee all the same -- the marketplace keeps it
        from every sale --, charged from that row on what is paid there (offeringPayingRevenue), each marketplace once, from the first month. A fee card on the
-       subchannel is charged above instead, so never twice. */
+       subchannel is charged above instead, so never twice.
+       ITS SELLING PLAN AND JOINING FEE (marketplacePlan): with a fee card or without, a marketplace sold through pays its plan each month -- the amount per item
+       sold or the monthly plan, whichever is less that month -- and its joining fee in the first month it sells, with the tax a business not registered pays. */
     if (input.engagement) {
         const engagement = input.engagement;
         const marketplaces = engagement.segments.flatMap(segment => segment.channels)
-            .filter(channel => channel.category.trim() === MARKETPLACE_CHANNEL_CATEGORY && !paying.has(channel.id) && channel.name.trim() !== "");
-        const names = [...new Set(marketplaces.map(channel => channel.name.trim()))]
-            .filter(name => !marketplaces.some(channel => channel.name.trim() === name && paying.has(channel.id)));
+            .filter(channel => channel.category.trim() === MARKETPLACE_CHANNEL_CATEGORY && channel.name.trim() !== "");
+        const names = [...new Set(marketplaces.map(channel => channel.name.trim()))];
         const byPlace = names.length > 0 ? offeringPayingRevenue(engagement.demand, input.revenuePage.streams, engagement.segments, paying) : {};
         names.forEach(name => {
             const row = channelFeeRowFor(name, settings.channelFees, input.country ?? "");
             if (!row) {
                 return;
             }
-            const taxed = feeTaxFactor(row, input.notTaxRegistered === true);
-            const percent = ((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed;
-            const fixed = foreignFixedFee(row, organisationCurrency) ? 0 : (settingNumber(row.fixedFee) ?? 0) * taxed;
-            [foreignFeeNote(row, organisationCurrency), feeTaxNote(row, input.notTaxRegistered === true)].forEach(note => {
-                if (note && !notes.includes(name + ": " + note)) {
-                    notes.push(name + ": " + note);
-                }
-            });
             const key = MARKETPLACE_CHANNEL_CATEGORY + "\u0001" + name;
-            const values = zeros();
-            flows.forEach((flow, offeringId) => {
+            const shareOf = (offeringId: string) => {
                 const places = byPlace[offeringId] ?? {};
                 const whole = Object.entries(places).filter(([place]) => !place.startsWith("Direct Payment\u0001")).reduce((sum, [, amount]) => sum + amount, 0);
-                const share = whole > 0 ? (places[key] ?? 0) / whole : 0;
-                if (share > 0) {
-                    for (let index = 0; index < MODEL_MONTHS; index++) {
-                        values[index] += (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                return whole > 0 ? (places[key] ?? 0) / whole : 0;
+            };
+            const taxed = feeTaxFactor(row, input.notTaxRegistered === true);
+            const taxNote = feeTaxNote(row, input.notTaxRegistered === true);
+            const note = (text: string | null) => {
+                if (text && !notes.includes(name + ": " + text)) {
+                    notes.push(name + ": " + text);
+                }
+            };
+            const coveredByCard = marketplaces.some(channel => channel.name.trim() === name && paying.has(channel.id));
+            if (!coveredByCard) {
+                const percent = ((settingNumber(row.commission) ?? 0) + (settingNumber(row.chargeback) ?? 0)) * taxed;
+                const fixed = foreignFixedFee(row, organisationCurrency) ? 0 : (settingNumber(row.fixedFee) ?? 0) * taxed;
+                note(foreignFeeNote(row, organisationCurrency));
+                note(taxNote);
+                const values = zeros();
+                flows.forEach((flow, offeringId) => {
+                    const share = shareOf(offeringId);
+                    if (share > 0) {
+                        for (let index = 0; index < MODEL_MONTHS; index++) {
+                            values[index] += (flow.revenue[index] * percent / 100 + flow.orders[index] * fixed) * share;
+                        }
                     }
+                });
+                if (values.some(value => value > 0)) {
+                    percentageLines.push({ id: "marketplace-fee:" + name.toLowerCase(), label: name + " fees", kind: "channel-fee", values: values.map(round) });
+                }
+            }
+            const plan = marketplacePlan(row.channel, row.country || "GB");
+            if (!plan) {
+                return;
+            }
+            const items = zeros();
+            flows.forEach((flow, offeringId) => {
+                const share = shareOf(offeringId);
+                for (let index = 0; index < MODEL_MONTHS; index++) {
+                    items[index] += flow.units[index] * share;
                 }
             });
-            if (values.some(value => value > 0)) {
-                percentageLines.push({ id: "marketplace-fee:" + name.toLowerCase(), label: name + " fees", kind: "channel-fee", values: values.map(round) });
+            const first = items.findIndex(count => count > 0.0001);
+            if (first < 0) {
+                return;
             }
+            const values = items.map((count, index) => {
+                const monthly = count > 0.0001 ? Math.min(plan.perItem !== undefined ? plan.perItem * count : Infinity, plan.monthly ?? Infinity) : 0;
+                return ((Number.isFinite(monthly) ? monthly : 0) + (index === first ? plan.joining ?? 0 : 0)) * taxed;
+            });
+            note(plan.note);
+            percentageLines.push({ id: "marketplace-plan:" + name.toLowerCase(), label: name + (plan.joining !== undefined && plan.perItem === undefined && plan.monthly === undefined ? " joining fee" : " selling plan"), kind: "channel-fee", values: values.map(round) });
         });
     }
 
