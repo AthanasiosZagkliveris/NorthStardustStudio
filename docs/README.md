@@ -1,6 +1,6 @@
 # The documents of NorthStardustStudio
 
-Status: **index**, written 2026-12-13. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
+Status: **index**, written 2026-12-14. One line per document: where it is, what kind it is, what it holds, when it last changed (the date of its last commit).
 
 ## How the documents are kept
 
@@ -20,7 +20,7 @@ Status: **index**, written 2026-12-13. One line per document: where it is, what 
 5. [The design of the Foundation (`04-foundation/`, Foundation 1 and 2)](#5-the-design-of-the-foundation-04-foundation-foundation-1-and-2)
 6. [The questions (`05-questions/`, Questions 1 to 21)](#6-the-questions-05-questions-questions-1-to-21)
 7. [The interface (`06-interface/`, Interface 1 to 11)](#7-the-interface-06-interface-interface-1-to-11)
-8. [The research and the sources (`07-research/`, Research 1 to 24)](#8-the-research-and-the-sources-07-research-research-1-to-24)
+8. [The research and the sources (`07-research/`, Research 1 to 25)](#8-the-research-and-the-sources-07-research-research-1-to-25)
 9. [The design system (`08-design/`, Design 1 to 12)](#9-the-design-system-08-design-design-1-to-12)
 10. [The records (`09-records/`, Records 1 to 4)](#10-the-records-09-records-records-1-to-4)
 11. [The tests](#11-the-tests-10-testing)
@@ -99,21 +99,21 @@ How the questions work, then one document for each tile in the order the app sho
 | [05-questions/03-question-guide.md](05-questions/03-question-guide.md) | proposal | The question guide: the flow of the questions as trees, the key branches and how a question earns its place. | 2026-11-28 |
 | [05-questions/04-specs-and-limitations.md](05-questions/04-specs-and-limitations.md) | specification | The first published version (language, countries, legal forms, market structure, relationships, buyer and user, ages; it governs the other questionnaire documents, sections 1 to 9) and everything left for later (sections 10 to 15: other languages and countries, multi-sided, B2G, G2B, the detailed positioning data, age rules, research to do). | 2026-11-28 |
 | [05-questions/05-auto-filled-answers.md](05-questions/05-auto-filled-answers.md) | reference | Auto-filled answers: every answer the app drafts, starts, offers or works out from an earlier one (about 120): the field, the kind, its sources, the code and the document that describes it. | 2026-12-07 |
-| [05-questions/06-questions-register.md](05-questions/06-questions-register.md) | generated | The questions register: every question of the Foundation's cards by card and position, with its permanent code, saved id, control, limit, when it is asked, its start, options and "i", and the retired codes; generated from the code. | 2026-12-13 |
+| [05-questions/06-questions-register.md](05-questions/06-questions-register.md) | generated | The questions register: every question of the Foundation's cards by card and position, with its permanent code, saved id, control, limit, when it is asked, its start, options and "i", and the retired codes; generated from the code. | 2026-12-14 |
 | [05-questions/07-organisation-tile.md](05-questions/07-organisation-tile.md) | specification | The Organisation tile's fields as built: control, when asked, options, the help and the connections. | 2026-12-10 |
 | [05-questions/08-positioning-tile.md](05-questions/08-positioning-tile.md) | specification | The Positioning tile's questions as built, by stage: control, limits, options, the help and the connections. | 2026-12-07 |
 | [05-questions/09-purpose-and-beliefs.md](05-questions/09-purpose-and-beliefs.md) | specification | Purpose & Beliefs: the Identity System's Mission, Vision, Values, Principles, Philosophy and Manifesto as three pair tiles, each text with its guiding questions, control, length, "i" and connections (codes PB1 to PB6), built with the owner's decisions (section 6). | 2026-11-28 |
 | [05-questions/10-legal-starts.md](05-questions/10-legal-starts.md) | proposal | Legal starts: the registrations, taxes and legal expenses the Legal Entity can start from Definition and the Business pages, by country, each with its official source; the eight decisions; stages 1 to 4 built (section 6). | 2026-11-28 |
 | [05-questions/11-ambassador.md](05-questions/11-ambassador.md) | specification | The Ambassador: the Brand System's four tiles with their choices BA1 to BA4 and BA6 to BA9, the drafts and the Style suggestions; built in part (the Style suggestions are still to build). | 2026-11-28 |
 | [05-questions/12-segment-questions.md](05-questions/12-segment-questions.md) | specification | The Segment card's questions as built: every question and option in order, when it is asked, what its help says and what it comes from and is read by. | 2026-12-13 |
-| [05-questions/13-profile-questions.md](05-questions/13-profile-questions.md) | specification | The Profile card's questions, built in part: every question and option in order (the specialised needs and the kind of business are not built yet), when it is asked, the starting values, the help, and the layout of the card. | 2026-11-28 |
+| [05-questions/13-profile-questions.md](05-questions/13-profile-questions.md) | specification | The Profile card's questions, built in part: every question and option in order (the specialised needs and the kind of business are not built yet), when it is asked, the starting values, the help, and the layout of the card. | 2026-12-13 |
 | [05-questions/14-competitor-questions.md](05-questions/14-competitor-questions.md) | specification | The Competitor card: every question and option, as built (K1 to K10, in the card's order, by the competitor's type). | 2026-12-13 |
 | [05-questions/15-value-proposition.md](05-questions/15-value-proposition.md) | specification | The Value Proposition tile: what it asks, the draft sentence it writes and the open items it lists, built in part. | 2026-11-28 |
 | [05-questions/16-offering-questions.md](05-questions/16-offering-questions.md) | specification | The Offering card: every question and option (O1 to O18), built in part. | 2026-12-07 |
 | [05-questions/17-customer-engagement.md](05-questions/17-customer-engagement.md) | specification | Customer Engagement as the Engagement subchapter of each Segment's chapter, its Master Tiles, the Offering's four faces and the journey rebuild; built in part (the journey rebuild is still to build). | 2026-12-07 |
 | [05-questions/18-channel-fees-and-sales-forecast.md](05-questions/18-channel-fees-and-sales-forecast.md) | specification | Channel fees on Customer Engagement (the read-only Fees on a subchannel, the UK rows) and what Sales Forecast adds (Tried it, the time to buy, the market-size check); built. | 2026-12-07 |
-| [05-questions/19-capacity-and-delivery.md](05-questions/19-capacity-and-delivery.md) | specification | Capacity & Delivery: the Delivery tile renamed, Research 7's seven additions on the Delivery card (DV1 to DV13), the dialog and Sustainability's check, the Lumen Workshops through the Online Store, and the decisions; built in part (Sustainability's check, section 5, is still to build). | 2026-12-07 |
-| [05-questions/20-financials-and-inventory.md](05-questions/20-financials-and-inventory.md) | specification | The page Financials as one chapter of Master Tiles, the Offering Economics card, the questions RV1 and FN1, and the Inventory's changes IN1 to IN5; built in part (the questions and the Offering Economics card are still to build). | 2026-12-13 |
+| [05-questions/19-capacity-and-delivery.md](05-questions/19-capacity-and-delivery.md) | specification | Capacity & Delivery: the Delivery tile renamed, Research 7's seven additions on the Delivery card (DV1 to DV13), the dialog and Sustainability's check, the Lumen Workshops through the Online Store, and the decisions; built in part (Sustainability's check, section 5, is still to build). | 2026-12-13 |
+| [05-questions/20-financials-and-inventory.md](05-questions/20-financials-and-inventory.md) | specification | The page Financials as one chapter of Master Tiles, the Offering Economics card, the questions RV1 and FN1, and the Inventory's changes IN1 to IN5; built in part (the questions and the Offering Economics card are still to build). | 2026-12-14 |
 | [05-questions/21-strategy.md](05-questions/21-strategy.md) | specification | Strategy: SW1, the SWOT suggestions, SC1 to SC3 and the Compass draft, Themes, Goals and Metrics linked to the plan; built in part (SW1, SC1 to SC3 and the Compass draft). | 2026-12-13 |
 
 ## 7. The interface (`06-interface/`, Interface 1 to 11)
@@ -130,11 +130,11 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/06-popups.md](06-interface/06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-11-29 |
 | [06-interface/07-tooltips.md](06-interface/07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-11 |
 | [06-interface/08-help-texts.md](06-interface/08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-12 |
-| [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-03 |
+| [06-interface/09-help-texts-guide.md](06-interface/09-help-texts-guide.md) | specification | What a help text says: the analysis of the 159 help texts and a proposed structure per place and field, standard phrases, size budgets and a check. | 2026-12-13 |
 | [06-interface/10-symbols.md](06-interface/10-symbols.md) | current design | The 39 symbols of the Capabilities, the Systems and the Resources: grid, sizes and their three drawings, line, corners, tints, gaps, the rule that a symbol takes its card's hue, reading modes, each symbol's drawing by size, and the files the app reads. | 2026-12-11 |
 | [06-interface/11-first-visit-tour.md](06-interface/11-first-visit-tour.md) | specification | The first visit in order (the introduction, the Terms, the Organisations tour, the beginning questionnaire, the Capabilities tour), the text of each stop, the tour's style, the two hints and how the examples behave. | 2026-12-13 |
 
-## 8. The research and the sources (`07-research/`, Research 1 to 24)
+## 8. The research and the sources (`07-research/`, Research 1 to 25)
 
 The source register (1), the research behind the design (2), the lists and classifications (3), age limits (4), the owner's positioning data and its sources (5, 6), delivery and capacity (7), the Beta questionnaire that asks the founders (8), the kinds of app and what each system requires (9), protecting the app from copying (10), the Terms of Use (11), how fast the app answers (12), how the documents and the code are organised (13), tables and touch zoom on phones (14), the currencies (15), what TILES lacks against the planning apps (16), the help and data pages (17), welcoming new users (18), app tour videos (19), stopping layout regressions (20), calendars (21), settings (22), the competitors (23) and receiving funding (24).
 
@@ -164,6 +164,7 @@ The source register (1), the research behind the design (2), the lists and class
 | [07-research/22-settings.md](07-research/22-settings.md) | research | Settings: how Apple, Android, Windows, Notion, Google Calendar and Outlook lay out and run settings, the pattern they share, the TILES Settings today gathered in one place, the two compared, and a proposal of what to fix, change and optimise. | 2026-12-13 |
 | [07-research/23-competitors.md](07-research/23-competitors.md) | research | The competitors in one document: who they are, what they charge and how popular they are, what they offer (needs, AI, working with others, languages, currencies), how they look and welcome a new person, their terms, how they promote themselves, what users praise and complain about, how large they are, and TILES compared. | 2026-12-11 |
 | [07-research/24-receiving-funding.md](07-research/24-receiving-funding.md) | research | Receiving funding: what the documents already say about funding and who owns it, how start-up funding reaches the founder in the six countries (one payment, regular payments, uneven instalments, milestones, once a year, after the spending), the Funding tile's every field and option compared, the gaps, and Periodic laid out as the Payment Plan's Instalments. | 2026-12-11 |
+| [07-research/25-figures-the-law-sets.md](07-research/25-figures-the-law-sets.md) | research | Figures the law sets: every figure, list and edition in TILES that a law, a regulator or a standard sets (thresholds, fees, minimum wage, activity codes, legal forms, registrations), where each lives, when it was checked and next changes; how a register of rules in force is usually kept; the register proposed, its nightly review check, and the Review section's improvements. | 2026-12-14 |
 
 ## 9. The design system (`08-design/`, Design 1 to 12)
 
@@ -172,16 +173,16 @@ Every rule of how the app looks, in one place: the map of who owns which rule (1
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [08-design/01-design-system-map.md](08-design/01-design-system-map.md) | index | The design system: for each kind of design fact (tokens, text sizes, part sizes, components, layout, reactions, checks, history), the one document that owns it. | 2026-12-13 |
-| [08-design/02-layout-rules.md](08-design/02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-13 |
-| [08-design/03-layout-assets.md](08-design/03-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-13 |
+| [08-design/02-layout-rules.md](08-design/02-layout-rules.md) | rules | The measured rulebook of the Foundation pages (tokens, sizes, alignment, interactions) and the layout check. | 2026-12-14 |
+| [08-design/03-layout-assets.md](08-design/03-layout-assets.md) | rules | The numbers of each shared part (the layout rules, section 19), written from the contracts under `src/library` by `npm run docs:assets`. | 2026-12-14 |
 | [08-design/04-shared-components.md](08-design/04-shared-components.md) | current design | Which components are shared, with their props, and what is still hand-made. | 2026-12-12 |
 | [08-design/05-colours.md](08-design/05-colours.md) | current design | The colour guide of the whole app by part (Cards, Bands, Rails, Text, Icons, Controls, Defaults): each colour's role, token, light, dark and sepia value and contrast, written from the tokens; every colour token; and what the census of the running app found against it. | 2026-12-13 |
 | [08-design/06-library-system.md](08-design/06-library-system.md) | specification | The library system: the tables, the library, the inventory and the two logs, with the procedure to change an asset and the steps built. | 2026-11-28 |
-| [08-design/07-assets-library.md](08-design/07-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-12-11 |
+| [08-design/07-assets-library.md](08-design/07-assets-library.md) | generated | The assets library: every asset, its variants and its contract. | 2026-12-13 |
 | [08-design/08-components-list.md](08-design/08-components-list.md) | generated | The components, and which fields and cards use each. | 2026-12-11 |
 | [08-design/09-fields-list.md](08-design/09-fields-list.md) | generated | The fields, the add buttons and the field names. | 2026-12-08 |
 | [08-design/10-library-vs-app.md](08-design/10-library-vs-app.md) | generated | The library measured against the running app. | 2026-11-21 |
-| [08-design/11-library-log.md](08-design/11-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-11 |
+| [08-design/11-library-log.md](08-design/11-library-log.md) | log | The library log: every change to an asset of the library, newest on top. | 2026-12-13 |
 | [08-design/12-app-structure-log.md](08-design/12-app-structure-log.md) | log | The app structure log: every change of the tables, that is of the structure of the app, newest on top. | 2026-12-02 |
 
 ## 10. The records (`09-records/`, Records 1 to 4)
@@ -190,7 +191,7 @@ The log of every change (1), what has not been done (2), and the generated catal
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [09-records/01-log.md](09-records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-13 |
+| [09-records/01-log.md](09-records/01-log.md) | log | Every change to the app, the design, the documents or the plan, newest on top. The only place a change is written. | 2026-12-14 |
 | [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-11 |
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-07 |
 | [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-02 |
@@ -201,7 +202,7 @@ What the app's tests check, file by file, and how they run.
 
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
-| [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-13 |
+| [10-testing/01-app-tests-guide.md](10-testing/01-app-tests-guide.md) | reference | The app's tests: where they are, how they run (Vitest, the pre-commit hook, CI), and what every test file checks, in six groups (screens, business rules, saved data and examples, whole pages, design system and docs, content files). | 2026-12-14 |
 | [10-testing/02-layout-rule-coverage.md](10-testing/02-layout-rule-coverage.md) | generated | Which written layout rule (Design 2's tables) has a check: the rule table's check ids, or the probe, the Screens comparison or a test; and the rows with none yet. | 2026-12-13 |
 
 ## 12. Rules for the assistant (`11-ai/`)
