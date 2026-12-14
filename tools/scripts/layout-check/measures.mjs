@@ -5748,3 +5748,24 @@ export function measureInfoOneSize() {
     }
     return out;
 }
+
+/** CELLS ARE NOT LOGIN FIELDS (Design 2 s6; owner, 2026-12-14, Bitwarden's icon in the Landing's name box): a password manager reads a box's id, name, class,
+ *  placeholder, title and accessible name, and a box whose words hold a login word (Bitwarden's: username, user id, login, email; any password word) is taken
+ *  for a login field whatever opt-out it carries (Bitwarden honours data-bwignore only where its user switches that on). Every shown typed box is read; the
+ *  Beta pop-up's email, which is an email, is the one exception. The words are joined as Bitwarden joins them: lower case, hyphens, underscores and spaces out. */
+export function measureCellNotLogin() {
+    const LOGIN_WORDS = ["username", "userid", "customerid", "loginid", "login", "email", "password", "passwd", "benutzername", "benutzerid"];
+    const NOT_TYPED = new Set(["checkbox", "radio", "range", "file", "button", "submit", "reset", "hidden", "color", "image"]);
+    const found = [];
+    for (const box of document.querySelectorAll("input, textarea")) {
+        if (!box.getClientRects().length || (box.tagName === "INPUT" && NOT_TYPED.has(box.type)) || box.closest("[data-login-words-allowed]")) {
+            continue;
+        }
+        const words = [box.id, box.name, box.className, box.placeholder, box.title, box.getAttribute("aria-label")].filter(Boolean).join(" ").toLowerCase().replace(/[\s_-]/g, "");
+        const hit = LOGIN_WORDS.find(word => words.includes(word));
+        if (hit) {
+            found.push({ rule: "a typed cell's names hold no login word", detail: (box.getAttribute("aria-label") || box.placeholder || box.id || box.tagName.toLowerCase()) + ": \"" + hit + "\"" });
+        }
+    }
+    return found;
+}

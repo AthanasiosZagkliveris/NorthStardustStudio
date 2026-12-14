@@ -108,7 +108,7 @@ const ORGANISATIONS: Stop[] = [
         watch: (memo, path) => { if (path === "/workbook") memo.handbook = true; },
         done: (memo, path) => memo.handbook === true && path === "/"
     },
-    { key: "name", words: ORGANISATIONS_TOUR.name, target: () => shown(".user-name-input"), done: memo => boxLeft(memo, document.querySelector(".user-name-input")) },
+    { key: "name", words: ORGANISATIONS_TOUR.name, target: () => shown(".your-name-input"), done: memo => boxLeft(memo, document.querySelector(".your-name-input")) },
     { key: "organisation", words: ORGANISATIONS_TOUR.organisation, target: () => ownRows()[0]?.querySelector(".organization-name-input") ?? null, done: memo => boxLeft(memo, ownRows()[0]?.querySelector(".organization-name-input") ?? null) },
     {
         key: "add", words: ORGANISATIONS_TOUR.add,

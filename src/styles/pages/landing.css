@@ -325,7 +325,7 @@
    see Landing.tsx's `commitUserName`.
 ========================================================== */
 
-.user-name-section {
+.your-name-section {
 
     width: min(640px, 90vw);
 
@@ -344,7 +344,7 @@
     margin-bottom: var(--gap-12);
 }
 
-.user-name-input {
+.your-name-input {
 
     box-sizing: border-box;
 
@@ -367,7 +367,7 @@
     transition: border-color .15s ease, box-shadow .15s ease;
 }
 
-.user-name-input:focus {
+.your-name-input:focus {
 
     outline: none;
 
@@ -388,7 +388,7 @@
 
 /* Bold labels on the landing page, brought up to the app's 5%
    floor for bold text from the 0.4px (~3%) they carried. */
-.user-name-input {
+.your-name-input {
 
     letter-spacing: 0.05em;
 

@@ -113,7 +113,7 @@ function Question({ question, record, currency }: { question: BetaQuestion; reco
         case "consent":
             // (A consent is its own tick, its words the tick's, the "i" outside the label.)
             return (
-                <div className="beta-popup-consent">
+                <div className="beta-popup-consent" data-login-words-allowed>
                     <span className="business-foundation-label-info">
                         <TickField className="business-foundation-tick" checked={value === true} onChange={event => give(event.currentTarget.checked ? true : undefined)}>
                             <FieldLabel className="business-foundation-tick-label"><InfoText text={question.words}><InfoNote label={question.words} points={info} fullList /></InfoText></FieldLabel>
