@@ -169,7 +169,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 
 ### O3. On what terms do they pay for it?
 
-*Renamed (owner, 2026-11-07: "fix and optimise the cards, avoid overlapping and repetition"): "How do customers pay for it?" read as the Segment's "How do your customers pay?" (card, invoice); this asks the terms. A minimum term is written in the Notes. Id kept.*
+*Renamed (owner, 2026-11-07: "fix and optimise the cards, avoid overlapping and repetition"): "How do customers pay for it?" read as the Segment's "How do you take payments?" (card, invoice); this asks the terms. A minimum term is written in the Notes. Id kept.*
 
 - **Control:** one choice (a radio).
 - **Asked when:** always.
@@ -194,7 +194,7 @@ Related: Questions 12 (the Segment: age, how they pay, the kind of area), Questi
 - **Grouped (owner, 2026-11-17):** two headed groups, **One purchase** (one purchase, per session, rent, a project, commission, free) and **Ongoing** (a subscription, a licence, pay as they go, a retainer); A project or contract first in its group where the Segment pays by invoice or purchase order.
 - **Connections:**
   - **Starts from O1 (2026-11-09):** Online access, A subscription / membership; Project work, A project or contract; An ongoing service, A monthly retainer; A live online session or An in-person service, Per session / per hour; the others start nothing. A saved answer wins.
-  - *Comes from:* the Segment's "How do your customers pay?" (Questions 12, Box 4, question 8). Invoice, bank transfer or purchase order puts A project or contract first, as an order only (found by its id, so the options added do not move it). It reads the Segment's **settled** answer (`segmentSettle`, in `offeringContextOf`; 2026-11-08): an invoice saved on a people Segment, where invoicing is not offered, no longer puts it first.
+  - *Comes from:* the Segment's "How do you take payments?" (Questions 12, Box 4, question 8). Invoice, bank transfer or purchase order puts A project or contract first, as an order only (found by its id, so the options added do not move it). It reads the Segment's **settled** answer (`segmentSettle`, in `offeringContextOf`; 2026-11-08): an invoice saved on a people Segment, where invoicing is not offered, no longer puts it first.
   - *Read by (built, 2026-11-09, as starts):* Demand's "Customers Buy" (Customer Engagement), Delivery's "Delivered" (Infrastructure & Capability) and the Revenue stream's "Charged" (Revenue & Pricing) start from it on a card those pages have not saved yet (`offeringStarts`, EffectiveAnswers.ts); a one-off term (One purchase, Per session / per hour, Rent / hire, Commission on each sale, A project or contract) is one sale at a time and per unit, a recurring one (A subscription / membership, A monthly retainer, Pay as they go, A licence) every month; Free to them starts nothing. The mapping, with Charged's, is the map's. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
   - *Read by (built, 2026-11-09):* the Review: an Offering with no answer here is an open item ("[Offering]: the terms they pay on: not chosen yet.", `OpenItems.ts`). *Not built yet:* the Review's rule 14 (Questions 2, 11.5).
 
