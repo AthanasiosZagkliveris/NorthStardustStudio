@@ -101,7 +101,6 @@ const SEGMENT_CODES = {
     marketplaces: ["Box 4, 7a", "Box 4, 7 is On a marketplace (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list"],
     shops: ["Box 4, 7b", "Box 4, 7 is In a shop or Both online and in shops (owner, 2026-11-15 16:26)"],
     pay: ["Box 4, 8", "they do not shop on a marketplace, which sets how they pay (owner, 2026-12-14); no Cash online", "Digital wallets where they shop on a phone, Invoice or purchase order where a manager signs off or a formal procurement decides (owner, 2026-11-18), while no way of paying is chosen"],
-    providers: ["Box 4, 8a", "Box 4, 8 has Credit / debit card or Digital wallets and they do not shop on a marketplace (owner, 2026-11-15 16:26; 2026-11-18); ends in Other, written in as a numbered list"],
     authorise: ["Box 4, 9", "the buyer is a business; answered (not shown) for a self-employed customer", "where not answered, a Public body (Box 3, 1) or Large (Box 3, 2) sets Formal procurement, Micro or Self-employed One person decides"],
     tam: ["Box 5, 1", "always; \"potential buyers\" where the buyer is Proxy or Dual-Intent"],
     trajectory: ["Box 5, 2", "always"],

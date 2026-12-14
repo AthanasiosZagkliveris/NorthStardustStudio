@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,521 tests in 239 files.**
+**2,520 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,064 | 106 |
-| [Business rules](#business-rules-every-test) | 974 | 77 |
+| [Business rules](#business-rules-every-test) | 973 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1904,9 +1904,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-77 files, 974 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 973 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 469 tests)
+### src/framework/engine/ (42 files, 468 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2393,11 +2393,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - give a UK company's next confirmation statement, on its registration's anniversary
   - give the next change of the minimum wage where the business pays anyone, the state's or province's where it has one
 
-#### longLists.test.ts (7)
+#### longLists.test.ts (6)
 
-- **the Segment's long lists** (2)
+- **the Segment's long lists** (1)
   - offers the marketplaces the Offerings' forms sell on, Other always
-  - orders the payment services by where they shop
 - **the Profile's social media (C2)** (1)
   - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
 - **the Offering's O3, O6, O20 and O15** (3)
@@ -3035,7 +3034,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks where they see adverts only where adverts are ticked; the answer goes with the tick
 - **2.8: how they pay, from who decides; no payment service where they buy on a marketplace** (2)
   - starts Invoice or purchase order where a manager signs off or a formal procurement decides
-  - asks for the payment services only where they do not shop on a marketplace
+  - asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)
 - **how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)** (2)
   - is not asked where they shop on a marketplace, which sets how they pay
   - offers no Cash online, and every way in a shop
