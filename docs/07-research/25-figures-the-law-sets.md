@@ -1,0 +1,161 @@
+# 25. Figures the law sets
+
+Status: **research**, written 2026-12-14. Every figure, list and edition in TILES that a law, a regulator or a published standard sets and that changes over time: where each lives today, when it was checked and when it next changes; how such a register of "rules in force" is usually structured and kept (with sources); the register proposed for TILES, its checks and how the app updates; and a review of the Review section in the Workbook and the Handbook. Asked by the owner on 2026-12-14 (08:03 UTC+2): "I would like to build a kind of mechanism/tool. Identifying existing information in the app that is stored by the current laws and circumstances. That way, the app could update this information faster, or when it is online."; and (08:10 UTC+2): "Have a look in all the systems, settings of the app, and make sure that we have a solid list. Maybe the activities code or names change too! Or registration, requirements, etc. Think how to structure this document, do online research, and check how it is usually done, on what, etc. Also, currently there is in the handbook and workbook the Review section. Check if it needs any changes, improvement, or could add any extra information."
+
+Related: Questions 10 (the legal starts and suggestions), Questions 20 s13 (the Personal Survival Budget), Questions 18 (the channel fees), Research 3 (the lists and classifications), Research 4 (age limits by activity), Specifications 06-workbook ("The section: Review"), Specifications 07-settings.
+
+## 1. How the research was done
+
+**In the app.** Every engine module under `src/framework/engine/` and every data file under `src/data/` was searched for amounts, rates, thresholds, dates, editions and official links (`gov.uk`, `irs.gov`, `revenue.ie`, `canada.ca`, `business.gov.au`, `ird.govt.nz`, the state sites), and every Settings field that holds a rate. Each hit was read to see whether the figure is set by a law or standard (in the register) or is the app's own design value or the founder's answer (not in it).
+
+**Online.** How rules-as-code projects store figures that change (OpenFisca, PolicyEngine), how a compliance "legal register" is kept (ISO 14001 practice), how the governments publish their yearly figures (gov.uk, HMRC), and where each industry classification stands (ONS, Companies House, Eurostat, CSO, the US Office of Management and Budget). Sources in section 9.
+
+## 2. What the app holds today
+
+Each row is a figure or list the law or a standard sets. **Checked** is the date the app's value was last read from its official page; **Next known change** is a date already published.
+
+### 2.1 Figures (amounts, rates, thresholds)
+
+| # | Figure | Countries | Where it lives | Value held | Checked | Next known change |
+|---|---|---|---|---|---|---|
+| F1 | Consumption-tax registration threshold (VAT, GST, GST/HST) | GB, IE, CA, AU, NZ | `legal/LegalSuggestions.ts` `THRESHOLDS` | £90,000; €42,500 services / €85,000 goods; $30,000; $75,000; $60,000 | not recorded | none published |
+| F2 | Company formation and yearly filing fees (Companies House, Corporations Canada, ASIC, NZ Companies Office) | GB, CA, AU, NZ | `legal/LegalStarts.ts` (GB1, GB2, CA1, CA2, AU1, AU2, NZ1, NZ2) | e.g. GB £100 incorporation, £50 confirmation statement | 2026-11-19 (`LEGAL_FEES_CHECKED`) | AU fees index each 1 July |
+| F3 | US state filing fees, fixed yearly taxes, statewide sales tax | US (50 states + DC) | `legal/UsStates.ts` | per state | 2026-11-19 (`US_STATES_CHECKED`) | varies by state |
+| F4 | Data protection fee (ICO) | GB | `legal/LegalSuggestions.ts` (GB13), in the sentence | £52 smallest tier | not recorded | set by regulation |
+| F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | GB, IE | `legal/LegalStarts.ts`, in each `says` | as text | 2026-11-19 | none published |
+| F6 | Channel fees (commission, fixed fee, chargeback) of 93 payment providers and marketplaces | all six | `channels/ChannelFeeData.ts` | 60 rows checked, the rest not checked or not available | 2026-11-15 and 2026-11-17 (in each note) | providers change without notice |
+| F7 | **Minimum wage by age** | GB (then all six) | **not held** (the Costs work adds a Staff check) | — | — | GB: £12.71 / £10.85 / £8.00 / apprentice £8.00 from 1 April 2026; £13.21 / £11.27 / £8.31 / £8.31 from 1 April 2027 (gov.uk, read 2026-12-14) |
+| F8 | Default useful lives of assets | (reference schedule) | `UsefulLifeReferences.ts` | Texas state asset schedule | 2026-10-10 | — |
+| F9 | Contingency fund ranges, demand benchmarks (conversion rates and the like) | all | `GlobalSettings.ts` comments, `DemandCapacity.ts` | e.g. 10 to 20%, 6.6% | in `Sources.ts` | statistics, not law |
+
+**Not held as figures** (the founder types them, so no figure of the app can go out of date): income tax or corporate rate (`FinancialPlanSettings.tsx`, "Tax rate (%)"), employer on-costs (Global Settings, `onCostRate`), loan interest (Funding card), the Personal Survival Budget's amounts (Questions 20 s13). National Insurance bands, the personal allowance, SEIS/EIS limits, Universal Credit allowances and the Start Up Loans rate are **not in the app** today. They enter the register only when a card or check uses them (section 5.6).
+
+### 2.2 Lists and editions
+
+| # | List | Where it lives | Edition held | Newer edition | What it means for the app |
+|---|---|---|---|---|---|
+| L1 | UK SIC (activity codes) | `src/data/classifications/uk-sic-2007.json` | UK SIC 2007 with Companies House's condensed list | **UK SIC 2026**, published by the ONS, effective 14 April 2026; earliest planned statistical use is the 2031 Blue Book | Companies House still uses SIC 2007: "no final framework has yet been agreed or implemented", and a change "would require legislative change" (Companies House blog, reply of 10 June 2026). **Keep 2007** until Companies House moves |
+| L2 | NACE (Ireland) | `ie-nace-rev2.json` | NACE Rev. 2 | **NACE Rev. 2.1** (Regulation (EU) 2023/137), for European statistics from 1 January 2025; the CSO publishes on it from January 2026 | Irish companies still state the code named in the Companies Act 2014; watch the CRO |
+| L3 | ISIC (other countries) | `isic-rev4.json` | Rev. 4 | **ISIC Rev. 5** (UN Statistical Commission, 2023) | Default list only; move when the six-country work allows |
+| L4 | NAICS (US, Canada) | `us-naics-2022.json`, `ca-naics-2022.json` | 2022 | **NAICS 2027** proposed (Federal Register, 13 July 2026), for data from 1 January 2027 once OMB adopts it; NAICS Canada 2027 in revision | Add the 2027 edition when final; keep old codes readable |
+| L5 | ANZSIC (Australia), BIC (NZ) | `au-anzsic-2006.json`, `nz-bic-2022.json` | 2006 Rev. 2.0; BIC 2022 (valid 1 April 2022 to 1 April 2023, later changes not obtained) | BIC is updated yearly | Obtain the current BIC list |
+| L6 | Legal forms by country | `legal/LegalEntityJurisdictions.ts` | as written | none known | Changes with company law |
+| L7 | Registrations, requirements and their triggers (VAT, PAYE, ICO, food business, UKCA, music licence, business rates, HSE, professional bodies, RBO, PSC) | `legal/LegalStarts.ts`, `legal/LegalSuggestions.ts`, `legal/LegalFacts.ts` (by activity code prefixes) | as written, codes on SIC 2007 / NACE Rev. 2 / NAICS 2022 / ANZSIC 2006 | — | The code prefixes move with L1 to L5 |
+| L8 | Age limits by activity | Research 4 (designed, not built) | — | — | Enters the register when built |
+| L9 | Currencies by country | `financial/Currencies.ts`, `LegalEntityJurisdictions.ts` | ISO 4217 | — | Rarely changes |
+
+### 2.3 The sources and their dates
+
+`Sources.ts` holds 40 references, each with a `checked` date (2026-09-29 to 2026-11-10). Its rule says what may be cited; it does **not** say when a source must be read again. The fees (F2, F3) and the channel fees (F6) carry their own dates, each in its own form (a constant, a note's text). The only review today is the Review's "the official fees were last checked on …" item, at 12 months (`LegalSuggestions.ts`).
+
+**Findings.** (1) Figures that change by law are spread across six files with three ways of dating them, and F1 and F4 have no date at all. (2) No figure knows when it **starts or stops** being in force, so a forecast running into April 2027 cannot use the 2027 minimum wage, though it is already published. (3) Nothing warns the team when a figure is due for review; the founder hears it first, a year late. (4) The activity codes are on editions that have been replaced for statistics, but not yet for company registers, so the right action is to watch, not to switch.
+
+## 3. How it is usually done
+
+**Rules as code (OpenFisca, used by governments; PolicyEngine UK).** Every figure the law sets is a **parameter** in its own file: a description, a unit, a legislative **reference**, and **values keyed by the date each starts**; a value applies until the next date, so the history and the published future sit side by side, and the calculation asks for the value **at a date** (OpenFisca, Legislation parameters). A value can carry its own reference. Future values announced but not yet in law are marked as expected.
+
+**Legal registers (ISO 14001 and ISO 45001 practice).** A register lists each applicable law with what it requires, how it applies, the evaluation of compliance, actions and status. The standards set no review frequency; certification bodies recommend reviewing monthly so no change is missed (NQA, What does a good legal register look like).
+
+**How the governments publish.** The UK publishes its figures on fixed cycles: the minimum wage rates each 1 April, announced in the autumn Budget (gov.uk, National Minimum Wage rates, which already lists the April 2027 rates); payroll rates and thresholds for each tax year from 6 April (HMRC, Rates and thresholds for employers 2026 to 2027); company fees by regulation. Classifications move on long cycles: NAICS every five years, NACE and ISIC about every fifteen.
+
+**The pattern.** (a) one place for every figure; (b) each value dated by when it **starts**; (c) a reference per value; (d) a **checked** date and a **review** rhythm tied to the publisher's cycle (1 April, 6 April, 1 July, yearly, on change); (e) a routine that flags what is due; (f) the calculations read the value **in force on the date** they work for.
+
+## 4. What TILES needs
+
+1. One register for every row of section 2 (except F9, which is statistics).
+2. Values dated by start, so a forecast month uses the figure in force that month.
+3. A checked date and a next review date on every row.
+4. The "i" of a card or check that uses a figure shows the value, "In force from …", "Checked …" and its source.
+5. A nightly check that opens a GitHub issue when a row's review date has passed.
+6. Updates reach the founder with the next deploy: the installed app shows "A new version of Tiles is ready". The app never fetches government sites itself (the Terms and the Beta lock rest on no outside calls, and the official pages have no stable machine format).
+
+## 5. The proposal: the figures register
+
+### 5.1 One module
+
+`src/framework/engine/legal/LegalFigures.ts`, the one owner of every figure in section 2. Each row:
+
+| Field | Meaning |
+|---|---|
+| `id` | stable key, e.g. `minimum-wage`, `consumption-tax-threshold`, `companies-house-fees`, `uk-sic` |
+| `country` | ISO code (or `US-NY` for a state) |
+| `label` | what the "i" names it, in the app's wording |
+| `values` | a list of `{ from, value }`, oldest first; a value runs until the next `from`; values may be a number, an amount by band (`{ "21+": 12.71, "18-20": 10.85, ... }`) or an edition name |
+| `unit` | `per hour`, `per year`, `one time`, `edition` |
+| `source` | a `Sources.ts` key or the official page |
+| `checked` | the date the values were read from the source |
+| `review` | the rhythm: `yearly 04-01`, `yearly 07-01`, `yearly`, `on change` |
+| `nextReview` | worked out from `checked` and `review` (never typed) |
+
+Readers: `figureOn(id, country, date)` (the value in force on a date), `figureNow(id, country)`, `figureInfo(id, country)` (the lines for the "i").
+
+### 5.2 Moving the figures in
+
+The existing constants become rows and their code reads the register: F1 (`THRESHOLDS`), F2 and F5 (`LegalStarts.ts`'s fees and `LEGAL_FEES_CHECKED`), F3 (`US_STATES_CHECKED`: one row for the state table as a whole), F4, F6 (one row per country for the channel fee table's checked date; the rows stay in `ChannelFeeData.ts`, their owner), L1 to L7 (the edition held, with the newer edition and its status as a note). F7 enters new.
+
+### 5.3 The "i"
+
+Every card or check that uses a register figure shows, in its "i", three lines after the text: the value, "In force from 1 Apr 2026" (and "Changes to £13.21 on 1 Apr 2027" where a later value is known), "Checked 14 Dec 2026", and the Source link. One shared part (`FigureNote`) beside `SourceNote`, so every place shows it alike.
+
+### 5.4 The nightly check
+
+`npm run figures:due` lists the rows whose `nextReview` has passed; `nightly.yml` runs it and opens (or updates) one GitHub issue, "Figures due for review", listing each row, its source and its last check. Fixing a row means reading the source again, updating `values` and `checked`, and merging. A unit test fails if a row has no source, no checked date, or values out of date order.
+
+### 5.5 The review rhythms
+
+| Row | Rhythm |
+|---|---|
+| UK minimum wage | yearly, 1 April (announced in the autumn Budget: check in December) |
+| UK payroll and tax figures (when held) | yearly, 6 April |
+| Australian ASIC fees | yearly, 1 July |
+| Other fees and thresholds | yearly from the checked date |
+| Classifications, legal forms | every 6 months (watch for the register's move) |
+| Channel fees | every 6 months |
+
+### 5.6 What it does not do
+
+It does not add questions. It does not hold figures nobody uses: National Insurance bands, SEIS/EIS limits, Universal Credit allowances or the Start Up Loans rate enter only with the card or check that needs them. It does not fetch government sites; it does not change saved answers (a founder's own amounts stay theirs).
+
+## 6. The Review section
+
+**Today** (Specifications 06-workbook, "The section: Review"; `ReviewItems.ts`): four groups, Still open, Worth a second look, Key dates (not counted), Missing from the documents; each item one sentence with Go there and, for legal items, a Source link; the Handbook's Total review shows every Organisation. It already says when the official fees were checked more than 12 months ago.
+
+**Proposed changes** (each small; nothing removed):
+
+| # | Change | Why |
+|---|---|---|
+| R1 | **A figure changes**: in Worth a second look, one item when a register value that the Organisation's answers use changes within the plan, e.g. "The minimum wage for 21 and over rises to £13.21 on 1 Apr 2027: Staff card Barista is paid £12.80 an hour." Go there opens the card. | The founder sees a law change before it bites; it follows the register's dated values. |
+| R2 | **Key dates from the law**: the recurring deadlines the app already knows for the Organisation's legal form (confirmation statement, Company Tax Return, Corporation Tax payment, PAYE before the first payday) and the dates a used figure changes (1 April), each once in the key dates. | The key dates today hold only the plan's own milestones; the legal starts already hold these deadlines as text. |
+| R3 | **Checked date on legal items**: each legal item ends "Checked 19 Nov 2026" beside its Source, from the register. | Same lines as the "i" (5.3); the founder can judge how fresh a figure is. |
+| R4 | **The 12-month fee item reads the register**: "the official fees were last checked …" comes from the rows the Organisation uses, not one constant. | One owner of the date. |
+| R5 | **Handbook: Figures in force**: under the Total review, the register's rows for the countries of the Organisations shown (the funnel's choice): figure, value, in force from, checked, source. | Lets the founder see every figure the app relies on, in one place. Optional: the owner's call. |
+
+## 7. The plan
+
+| Step | What | Time |
+|---|---|---|
+| 1 | This document (docs PR) | done with this PR |
+| 2 | `LegalFigures.ts` with its readers and test; UK minimum wage 2024 to 2027 rows; the Staff minimum-wage check in the Costs work reads it | about 2 hours |
+| 3 | Move F1 to F6 and L1 to L7 into the register; their code reads it; channel fee and fee dates from it | about 3 hours |
+| 4 | `FigureNote` in the "i" of every card or check that uses a register figure | about 1.5 hours |
+| 5 | `figures:due` and the nightly issue | about 1 hour |
+| 6 | Review R1 to R4 (R5 on the owner's word) | about 2 hours |
+| 7 | Minimum wage for IE, US (federal; states as a later row), CA, AU, NZ from their official pages | about 1.5 hours |
+
+Each step is its own short PR, merged once green.
+
+## 8. Open for the owner
+
+- R5, the Handbook's "Figures in force" list: add it or not.
+
+## 9. Sources
+
+- Companies House (2026) *Keeping your standard industrial classification (SIC) code accurate*. Available at: https://companieshouse.blog.gov.uk/2026/05/28/keeping-your-standard-industrial-classification-sic-code-accurate/ (Accessed: 14 December 2026).
+- CSO (n.d.) *NACE: Classification of economic activities*. Available at: https://www.cso.ie/en/methods/classifications/csodatastandardsandclassifications/csostatisticalclassifications/nace-classificationofeconomicactivities (Accessed: 14 December 2026).
+- Eurostat (n.d.) *NACE: transition*. Available at: https://ec.europa.eu/eurostat/web/nace/transition (Accessed: 14 December 2026).
+- GOV.UK (2026) *National Minimum Wage and National Living Wage rates*. Available at: https://www.gov.uk/national-minimum-wage-rates (Accessed: 14 December 2026).
+- HMRC (2026) *Rates and thresholds for employers 2026 to 2027*. Available at: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027 (Accessed: 14 December 2026).
+- NQA (2021) *What does a good quality legal register look like?* Available at: https://www.nqa.com/medialibraries/NQA/NQA-Media-Library/PDFs/NQA-Webinar-What-Does-a-Good-Quality-Legal-Register-Look-Like-23-03-21-Guidance.pdf (Accessed: 14 December 2026).
+- Office for National Statistics (2026) *UK SIC 2026 revision process*. Available at: https://www.ons.gov.uk/methodology/classificationsandstandards/ukstandardindustrialclassificationofeconomicactivities/uksic2026revisionprocess (Accessed: 14 December 2026).
+- Office of Management and Budget (2026) *North American Industry Classification System: revision for 2027*, Federal Register, 13 July 2026. Available at: https://www.govinfo.gov/content/pkg/FR-2026-07-13/pdf/2026-14086.pdf (Accessed: 14 December 2026).
+- OpenFisca (n.d.) *Legislation parameters*. Available at: https://openfisca.readthedocs.io/en/latest/coding-the-legislation/legislation_parameters.html (Accessed: 14 December 2026).

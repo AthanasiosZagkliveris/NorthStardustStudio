@@ -1,6 +1,6 @@
 # Index of the documents
 
-Status: **index**, written 2026-12-13, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).
+Status: **index**, written 2026-12-14, written by `npm run docs:index` (the subjects are in `tools/scripts/docs/write-index.mjs`; do not edit by hand). An alphabetical list of subjects and where each is described. The contents by chapter are in [README.md](README.md); the places in the app are in [01-app/02-index.md](01-app/02-index.md); the terms are in [01-app/03-glossary.md](01-app/03-glossary.md).
 
 ## A
 
@@ -55,6 +55,7 @@ Status: **index**, written 2026-12-13, written by `npm run docs:index` (the subj
 ## F
 
 - **Fields, list**: [Design 9](08-design/09-fields-list.md)
+- **Figures the law sets (register of rules in force, review dates)**: [Research 25](07-research/25-figures-the-law-sets.md)
 - **Financial pages and Inventory (tiles)**: [Questions 20 (built in part)](05-questions/20-financials-and-inventory.md); [specifications, the Inventory](03-specifications/05-inventory/README.md)
 - **First version**: [Questions 4](05-questions/04-specs-and-limitations.md)
 - **Folders of the repository**: [ai/folder-plan](11-ai/05-folder-plan.md)
