@@ -668,7 +668,8 @@ and Business Foundation's lower sections keep their own page layouts.
   as it is", then "If the other controls do not change size per device, then, just adjust the i, and use that one everywhere"): a 16px circle (`--info-disc`,
   the laptop's body text; the radio's round) with a 12px letter (`--info-letter`, the caption step); it takes the press across 24 by 24px (`--size-mark`, an
   invisible `::after`; 44px on a touch screen, `--press-area`), so it meets 2.5.8 with no spacing exception. A Settings row's Reset is in the "i"'s family
-  and follows the same circle. Design 7 BTN.002; check `info-one-size`.
+  and follows the same circle. **One ring weight, 1.5px, for every "i"** (owner, 2026-12-14: "1.5px everywhere", the coloured card's stroke; drawn in whole
+  device pixels, an even 2px on a 150% screen). Design 7 BTN.002; check `info-one-size`, and the library's contract test for the ring.
 - Exception: a Text Hierarchy level's row (see "Declared exceptions") centres the tick, the
   name's whole block and the px box on the row's centre line.
 

@@ -7,7 +7,8 @@ import { lookHeight } from "../componentTokens.ts";
  * small round button after a label that opens a note. One rule for the gap and
  * the centre line (an "i" stands 6px, --info-gap, after its label's last word,
  * on that line's centre); three looks by where it stands:
- *   plain    the page's blue (line-primary, 1px stroke, white ground);
+ *   plain    the page's blue (line-primary, white ground);
+ *   (every look's stroke is 1.5px: owner, 2026-12-14, "1.5px everywhere")
  *   tinted   in a card or tile of a hue: its edge and letter take the card's tint;
  *   page-3   on the page-3 cards: no fill at rest (a wired button: the ground of
  *            the surface shows through), a stroke (1.5px declared, drawn as 1px at
@@ -37,7 +38,7 @@ export const infoNote: AssetContract = {
         hitArea: lookHeight("BTN.002"),
         /** The gap from the label's last word to the disc. */
         gap: 6,
-        strokePlain: 1,
+        strokePlain: 1.5,
         strokePage3: 1.5,
         fontSizeVar: 12,
         fontWeight: 700,
