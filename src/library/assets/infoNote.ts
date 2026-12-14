@@ -22,7 +22,7 @@ export const infoNote: AssetContract = {
     component: "src/components/interview/fields/InfoNote.tsx",
     stylesheet: "src/styles/conversation.css",
     alsoStylesheets: ["src/styles/section-tiles.css", "src/styles/cards/capability-edges.css", "src/styles/global.css"],
-    parts: ["button (a 16px disc with a stroke)", "the letter i (bold italic, 12px)", "an invisible 24px hit area (::after)"],
+    parts: ["button (a 16px disc with a stroke)", "the letter i (bold, upright as U+24D8 \u24d8, 12px)", "an invisible 24px hit area (::after)"],
     states: ["rest", "hover", "focus", "open"],
     variants: [
         { id: "plain", context: "page", note: "the base look: blue stroke and letter on a white disc, in a label outside any card of a hue" },

@@ -130,7 +130,8 @@
     font:inherit;
     font-size:var(--info-letter);
     font-weight:700;
-    font-style:italic;
+    /* (Upright, as the circled i of Unicode, U+24D8 "ⓘ": owner, 2026-12-14 07:23 UTC+2, "I prefer the i to be up right".) */
+    font-style:normal;
     line-height:1;
 
     /* The app's buttons track at 10%; a single letter in a disc
