@@ -3,6 +3,7 @@
 import { type CostFrequency } from "./lists.ts";
 import { isPerUnit, isScheduled, type CostLine } from "./costs.ts";
 import { monthlyEquivalent } from "./natures.ts";
+import { parseDecimal } from "./Amounts.ts";
 
 /* ==========================================================
    One Offering's costs
@@ -85,4 +86,61 @@ export function offeringCosts(lines: CostLine[], offeringId: string): OfferingCo
 
     return result;
 
+}
+
+/** One thing a sale of an Offering costs, from a card linked to it. */
+interface SaleUse {
+    name: string;
+    /** The amount, or for a share of the price its percent. */
+    amount: number;
+    per: "sale" | "order" | "project" | "percent";
+}
+
+/** A card linked to the Offering, as "One sale uses" reads it. */
+interface SaleCard {
+    name: string;
+    price: string;
+    frequency: string;
+    unit: string;
+    /** The card's Qty, multiplied in where a Per unit price is for part of the work (a partner's 0.4 of an hour). */
+    quantity?: string;
+    multiply?: boolean;
+    /** An asset bought (an asset group's card): used by each sale, paid once, so not a cost of the sale. */
+    purchase?: boolean;
+    /** A Per project card with a Start date or a payment plan: a dated payment in the calendar (isProjectPayment), not a cost of each sale. */
+    dated?: boolean;
+}
+
+/**
+ * WHAT ONE SALE USES, AND WHAT IT COSTS (owner, 2026-12-14 12:40 UTC+2: "So to make that offering only this 2 things were required?"): every card linked
+ * to the Offering whose price is paid with each sale -- materials and supplies per unit, per order (a courier), per project, and a share of the price (a
+ * payment or marketplace fee) -- read as the cost model reads it (fromCapabilityFrequency: Per unit of "order" is per order; an asset bought is not). The
+ * equipment used and the running costs stay apart: one sale does not pay for them. Largest first, the percents last.
+ */
+export function oneSaleUses(cards: readonly SaleCard[]): SaleUse[] {
+    const uses: SaleUse[] = [];
+    for (const card of cards) {
+        const price = parseDecimal(card.price);
+        if (price === null || price <= 0 || card.purchase || (card.frequency === "per-project" && card.dated)) {
+            continue;
+        }
+        const quantity = card.multiply ? parseDecimal(card.quantity ?? "") : null;
+        const amount = Math.round(price * (quantity !== null && quantity > 0 ? quantity : 1) * 100) / 100;
+        if (card.frequency === "percent-revenue") {
+            uses.push({ name: card.name.trim(), amount: price, per: "percent" });
+        } else if (card.frequency === "per-order" || (card.frequency === "per-unit" && card.unit.trim() === "order")) {
+            uses.push({ name: card.name.trim(), amount, per: "order" });
+        } else if (card.frequency === "per-unit") {
+            uses.push({ name: card.name.trim(), amount, per: "sale" });
+        } else if (card.frequency === "per-project") {
+            uses.push({ name: card.name.trim(), amount, per: "project" });
+        }
+    }
+    return uses.sort((a, b) => (a.per === "percent" ? 1 : 0) - (b.per === "percent" ? 1 : 0) || b.amount - a.amount);
+}
+
+/** One use as a short phrase: "Yarn £26.00", "DPD Local £7.50 an order", "Shopify Payments 2% of the price". */
+export function saleUseText(use: SaleUse, format: (amount: number) => string): string {
+    return use.per === "percent" ? use.name + " " + use.amount + "% of the price"
+        : use.name + " " + format(use.amount) + (use.per === "order" ? " an order" : use.per === "project" ? " a project" : "");
 }

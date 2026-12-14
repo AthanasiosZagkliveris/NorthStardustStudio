@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,533 tests in 242 files.**
+**2,535 tests in 243 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,070 | 108 |
-| [Business rules](#business-rules-every-test) | 980 | 78 |
+| [Business rules](#business-rules-every-test) | 982 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1918,7 +1918,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-78 files, 980 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+79 files, 982 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -3117,7 +3117,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (8 files, 158 tests)
+### src/framework/engine/financial/ (9 files, 160 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3326,6 +3326,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - every type of a category that groups its types has a heading
 - **a funding source's name is who funds it** (1)
   - a saved provider becomes the name; a founder's capital keeps its founder
+
+#### oneSaleUses.test.ts (2)
+
+- **oneSaleUses** (2)
+  - lists what each sale pays for, largest first, the percents last
+  - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
 
 #### priceRange.test.ts (3)
 
