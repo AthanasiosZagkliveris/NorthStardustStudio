@@ -64,6 +64,17 @@ export const SECTIONS = {
             "A need can be one amount by one date, or several amounts over time."
         ] as InfoPoint[]
     },
+    // (THE SURVIVAL BUDGET (Questions 20 s18; owner, 2026-12-14): what each owner needs from the business a month, as Start Up Loans' Personal Survival Budget asks.)
+    survival: {
+        title: "Survival Budget",
+        instructions: [
+            "Work out the least each owner needs from the business a month to live on."
+        ],
+        info: [
+            "A lender in the UK asks for it with a loan: Start Up Loans calls it a Personal Survival Budget.",
+            "Living expenses start at the least the government counts to live on in the Organisation's country (in the UK, the Universal Credit standard allowance); Living Costs' \"i\" names the figure."
+        ] as InfoPoint[]
+    },
     funding: {
         title: "Capital & Funding",
         instructions: [

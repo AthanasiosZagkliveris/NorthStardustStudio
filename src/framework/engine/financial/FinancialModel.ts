@@ -45,6 +45,7 @@ export * from "./revenue.ts";
 export * from "./breakEven.ts";
 export * from "./presenting.ts";
 export * from "./offeringCosts.ts";
+export * from "./survivalBudget.ts";
 export * from "./offeringEconomics.ts";
 export * from "./expectedSales.ts";
 export * from "./stressTest.ts";
