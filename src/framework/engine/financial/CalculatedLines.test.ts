@@ -338,13 +338,16 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeRowFor("PayPal", table)?.note).toContain("checked 15/11/2026");
         expect(channelFeeRowFor("Stripe", table, "US")).toMatchObject({ commission: "2.9", fixedFee: "0.30", currency: "USD" });
         expect(channelFeeRowFor("PayPal", table, "NZ")).toMatchObject({ commission: "3.4", fixedFee: "0.45", currency: "NZD" });
-        expect(table.filter(row => row.status === "checked").every(row => row.note.includes("checked 15/11/2026") || row.note.includes("checked 17/11/2026"))).toBe(true);
+        expect(table.filter(row => row.status === "checked").every(row => row.note.includes("checked 15/11/2026") || row.note.includes("checked 17/11/2026") || row.note.includes("checked 14/12/2026"))).toBe(true);
         // (PayPal Point of Sale, Zettle's US name, takes its own row before PayPal's; owner, 2026-11-17 07:16.)
         expect(channelFeeRowFor("PayPal Point of Sale", table, "US")).toMatchObject({ commission: "2.29", fixedFee: "0.09" });
     });
 
     test("a row with no rate, or not available in the country, is never charged", () => {
-        expect(channelFeeRowFor("TikTok Shop", table, "IE")).toBeUndefined();
+        expect(channelFeeRowFor("Zettle", table, "IE")).toBeUndefined();
+        // (Ireland's TikTok Shop and eBay rows were checked on 2026-12-14, so they are charged.)
+        expect(channelFeeRowFor("TikTok Shop", table, "IE")?.commission).toBe("9");
+        expect(channelFeeRowFor("eBay", table, "IE")).toMatchObject({ commission: "11", fixedFee: "0.35", chargeback: "0.43" });
         expect(channelFeeRowFor("Square", table, "NZ")).toBeUndefined();
         expect(channelFeeRowFor("Wolt", table, "GB")).toBeUndefined();
         expect(channelFeeRowFor("Amazon", table, "NZ")).toBeUndefined();
@@ -358,9 +361,9 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeFor(["Online Store", "Shopify Basic"], table)).toBeUndefined();
     });
 
-    test("the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.18)", () => {
+    test("the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)", () => {
         const etsy = channelFeeRowFor("Etsy", table)!;
-        expect(channelFeeOf(etsy, 95, 1)).toBeCloseTo(10.18, 1);
+        expect(channelFeeOf(etsy, 95, 1)).toBeCloseTo(10.78, 1);
     });
 });
 
