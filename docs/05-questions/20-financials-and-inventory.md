@@ -493,7 +493,7 @@ What each owner needs from the business a month to live on, as Start Up Loans' P
 - **One budget, not two** (owner's rule, "optimise": no duplicate fields): the tile replaces the Personal Survival Budget's two cells on the founder's card (household income and costs a month, s13). A founder the business pays no salary still has their Minimum Pay counted in Costs as the owner's minimum pay (s13 step 2), now read from the tile; a household typed on the card before still counts until a budget is made.
 - **The owner's pay against it** (owner, 2026-12-14 14:50 UTC+2, the card "Warn when the pay is below it"): the cash flow keeps the pay the founder set; where a salary is below the owner's Minimum Pay, the pay gets the warning mark (Interface 9 s7), in every country. Built after the minimum wage's warning mark.
 - **Not yet**: the lender's page in the documents is the funding work's.
-## 17. Staff pay and the minimum wage (owner, 2026-12-14 11:5x UTC+2)
+## 19. Staff pay and the minimum wage (owner, 2026-12-14 11:5x UTC+2)
 
 His words: "No need any age band, there are specific wadges. 1. Cannot go lower that the minimum. 2. If the wadges are above the legal (above 21) no need to ask anything. 3. If goes between minimum (total) and the minimum (above 21), just appear a warning message."
 

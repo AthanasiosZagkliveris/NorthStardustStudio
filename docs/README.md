@@ -86,7 +86,6 @@ The single description of the Foundation capability (1) and its Part F, the card
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-14 |
-| [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-13 |
 | [04-foundation/02-card-structure.md](04-foundation/02-card-structure.md) | current design | Card structure: what the user can reach in each card, row by row, and why. The structure tables and the catalogue record are generated from it. | 2026-12-12 |
 
 ## 6. The questions (`05-questions/`, Questions 1 to 21)
@@ -113,7 +112,6 @@ How the questions work, then one document for each tile in the order the app sho
 | [05-questions/16-offering-questions.md](05-questions/16-offering-questions.md) | specification | The Offering card: every question and option (O1 to O18), built in part. | 2026-12-14 |
 | [05-questions/17-customer-engagement.md](05-questions/17-customer-engagement.md) | specification | Customer Engagement as the Engagement subchapter of each Segment's chapter, its Master Tiles, the Offering's four faces and the journey rebuild; built in part (the journey rebuild is still to build). | 2026-12-14 |
 | [05-questions/18-channel-fees-and-sales-forecast.md](05-questions/18-channel-fees-and-sales-forecast.md) | specification | Channel fees on Customer Engagement (the read-only Fees on a subchannel, the UK rows) and what Sales Forecast adds (Tried it, the time to buy, the market-size check); built. | 2026-12-14 |
-| [05-questions/18-channel-fees-and-sales-forecast.md](05-questions/18-channel-fees-and-sales-forecast.md) | specification | Channel fees on Customer Engagement (the read-only Fees on a subchannel, the UK rows) and what Sales Forecast adds (Tried it, the time to buy, the market-size check); built. | 2026-12-12 |
 | [05-questions/19-capacity-and-delivery.md](05-questions/19-capacity-and-delivery.md) | specification | Capacity & Delivery: the Delivery tile renamed, Research 7's seven additions on the Delivery card (DV1 to DV13), the dialog and Sustainability's check, the Lumen Workshops through the Online Store, and the decisions; built in part (Sustainability's check, section 5, is still to build). | 2026-12-14 |
 | [05-questions/20-financials-and-inventory.md](05-questions/20-financials-and-inventory.md) | specification | The page Financials as one chapter of Master Tiles, the Offering Economics card, the questions RV1 and FN1, and the Inventory's changes IN1 to IN5; built in part (the questions and the Offering Economics card are still to build). | 2026-12-14 |
 | [05-questions/21-strategy.md](05-questions/21-strategy.md) | specification | Strategy: SW1, the SWOT suggestions, SC1 to SC3 and the Compass draft, Themes, Goals and Metrics linked to the plan; built in part (SW1, SC1 to SC3 and the Compass draft). | 2026-12-13 |
@@ -129,7 +127,6 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/03-frequency-options.md](06-interface/03-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-12-12 |
 | [06-interface/04-reactions.md](06-interface/04-reactions.md) | current design | How elements react to the pointer and the keyboard: the reactions by component. The check is in the layout rules; this is the lookup. | 2026-12-12 |
 | [06-interface/05-text-links.md](06-interface/05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-14 |
-| [06-interface/05-text-links.md](06-interface/05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-13 |
 | [06-interface/06-popups.md](06-interface/06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-12-12 |
 | [06-interface/07-tooltips.md](06-interface/07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-12 |
 | [06-interface/08-help-texts.md](06-interface/08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-12 |
@@ -198,7 +195,6 @@ The log of every change (1), what has not been done (2), and the generated catal
 | [09-records/02-to-do-list.md](09-records/02-to-do-list.md) | living list | The to-do list: the work for the Beta and Version 1, each item with its stage: the road, the requirements still open, the open decisions and the open points of the reviews. | 2026-12-12 |
 | [09-records/03-catalogue-record.md](09-records/03-catalogue-record.md) | generated | The catalogue record of the app's pages, tiles, cards and controls, from the card scan and the probes. | 2026-12-12 |
 | [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-14 |
-| [09-records/04-structure-tables.md](09-records/04-structure-tables.md) | generated | The structure tables of the app (pages, chapters, tiles, views, components, fields, card kinds), from the catalogue. | 2026-12-12 |
 
 ## 11. The tests (`10-testing/`)
 

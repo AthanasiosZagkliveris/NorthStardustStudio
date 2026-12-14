@@ -13,7 +13,6 @@ The standard for these documents is [the standard of the documents](../standard.
 | [03-frequency-options.md](03-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-12-12 |
 | [04-reactions.md](04-reactions.md) | current design | How elements react to the pointer and the keyboard: the reactions by component. The check is in the layout rules; this is the lookup. | 2026-12-12 |
 | [05-text-links.md](05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-14 |
-| [05-text-links.md](05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-13 |
 | [06-popups.md](06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-12-12 |
 | [07-tooltips.md](07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-12 |
 | [08-help-texts.md](08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-12 |
