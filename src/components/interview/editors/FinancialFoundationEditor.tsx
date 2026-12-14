@@ -795,12 +795,15 @@ export default function FinancialFoundationEditor({
                 </p>
             );
         }
+        // Each figure on a line of its own (Design 2 s16, "Reading for everyone", item 3): a list of figures is never one line joined by "·".
         const parts = [
-            "Received " + format(standing.received),
-            standing.confirmedFuture > 0 ? "Confirmed future " + format(standing.confirmedFuture) : "",
-            standing.pending > 0 ? "Pending " + format(standing.pending) : ""
+            "Received: " + format(standing.received),
+            standing.confirmedFuture > 0 ? "Confirmed future: " + format(standing.confirmedFuture) : "",
+            standing.pending > 0 ? "Pending: " + format(standing.pending) : ""
         ].filter(Boolean);
-        return <p className="financial-standing">{parts.join(" · ")}</p>;
+        return parts.length === 1
+            ? <p className="financial-standing">{parts[0]}</p>
+            : <ul className="financial-list financial-standing">{parts.map(part => <li key={part}>{part}</li>)}</ul>;
     }
 
     function scheduleFields(source: FundingSourceValue, what: string) {
@@ -1046,10 +1049,13 @@ export default function FinancialFoundationEditor({
                                 <InfoText text={frequency}>
                                     <InfoNote label="Loan repayment" points={LOAN_PAYMENT_HELP} />
                                 </InfoText>
-                                {" · "}Principal {format((schedule.firstRepayment ?? schedule.payments[0]).principal)} + interest {format((schedule.firstRepayment ?? schedule.payments[0]).interest)}
-                                {" · "}Total interest {format(schedule.totalInterest)}
-                                {" · "}Last payment {planMonthLabel(start, schedule.payments[schedule.payments.length - 1].month)}
                             </p>
+                            {/* One fact a line, signs in words (Design 2 s16, "Reading for everyone", items 3 and 4). */}
+                            <ul className="financial-list">
+                                <li>Pays back {format((schedule.firstRepayment ?? schedule.payments[0]).principal)} of the loan and {format((schedule.firstRepayment ?? schedule.payments[0]).interest)} of interest</li>
+                                <li>Total interest: {format(schedule.totalInterest)}</li>
+                                <li>Last payment: {planMonthLabel(start, schedule.payments[schedule.payments.length - 1].month)}</li>
+                            </ul>
                             <p className="financial-muted">
                                 Principal repayments are a financing outflow, not an operating cost; the interest is the cost of borrowing.
                             </p>
