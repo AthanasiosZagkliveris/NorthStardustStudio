@@ -174,6 +174,21 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         expect([moved.constraints, moved.holdUps, moved.holdUpsOther]).toEqual(["", ["other"], ["Three looms.", "Yarn takes a week."]]);
     });
 
+    it("says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)", () => {
+        const base = asBusinessCapabilityValue(undefined);
+        const initial = {
+            ...base,
+            offering: { ...base.offering, resources: [{ ...createBusinessResourceSlot(), id: "loom", name: "Floor loom", offeringIds: ["o-rug"] }] },
+            delivery: { "o-rug": { ...asBusinessCapabilityValue({ delivery: { "o-rug": {} } }).delivery["o-rug"], hours: { f1: "6" }, duration: "2", holdUps: ["equipment"], equipmentId: "loom", holdsAtOnce: "1" } }
+        };
+        render(<Harness initial={initial} />);
+        openTile("Capacity & Delivery");
+        openCard("Rugs");
+        const card = document.querySelector(".floating-card-host")!.textContent ?? "";
+        expect(card).toContain("One sale uses: founders 6 h · Floor loom for 2 weeks");
+        expect(card).toMatch(/Limited by:i? Floor loom, about 2 a month/);
+    });
+
     it("draws the 85% mark on every bar", () => {
         expect(stylesheet("delivery.css")).toMatch(/\.delivery-budget-ceiling\{[^}]*position:absolute;/);
     });

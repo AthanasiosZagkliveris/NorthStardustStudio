@@ -105,6 +105,15 @@ Research 7's additions 1, 2, 3 and 6 add lines to the band. None asks a new ques
 - **Now:** where a Segment's D3 is Evenings or Weekends and the Offering is delivered live (In Person, Online / Live subchannels), one line: "Your customers buy in the evenings and at weekends: plan the delivery hours for those times."
 - **With Questions 18's seasons:** the busiest month, "December needs 118% of Maya Chen's hours", in the band and in Sustainability's check.
 
+### 4.5 What one sale uses, and what limits the sales (owner, 2026-12-14 07:40 UTC+2, built)
+
+No new question: the Delivery card's Results read what is already given.
+
+- **One sale uses:** the founders' hours, each Staff, Partner or Supplier's hours, the equipment for the Calendar Time (DV7, DV4), and the supplier's materials (DV13). "One sale uses: founders 6 h · Floor loom for 2 weeks".
+- **Limited by:** each resource on its own, the sales a month it allows, were this the only Offering (`offeringLimits`): the founders' delivery hours over their hours a unit (4.2), a person's hours a month they can give (DV11) over their hours a unit, the equipment's places (DV8, times DV6's customers in a session) over the weeks each sale holds one. The smallest is shown, "Limited by: Floor loom, about 2 a month · expects 3"; its "i" lists every resource, the formula and the source.
+- **One note** when the expected sales pass the limit: give the limiting resource to the Offerings that earn most an hour first, then add to it in step with confirmed sales.
+- **Based on:** ACCA (2018) *Throughput accounting and the theory of constraints, part 2*: exploit the bottleneck first, elevate it only after.
+
 ## 5. Sustainability: "Can the Expected Sales Be Delivered?"
 
 - **Today** (`capacityBlocks`, the Business Plan's Operations, Capacity, since the round of 2026-11-20 18:35 UTC+2, Questions 20, section 14): each founder's delivery hours, recurring work, what remains and the busiest month, then the first month short or the busiest month's hours, and who delivers outside the founders' hours.

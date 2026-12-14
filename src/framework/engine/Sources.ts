@@ -696,6 +696,15 @@ export const SOURCES = {
         checked: "2026-10-10"
     },
 
+    throughputConstraints: {
+        authors: ["ACCA"],
+        year: "2018",
+        title: "Throughput accounting and the theory of constraints, part 2",
+        publisher: "ACCA",
+        url: "https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f5/technical-articles/throughput-constraints2.html",
+        checked: "2026-12-14"
+    },
+
     frs102Intangibles: {
         authors: ["ACCA"],
         year: "2018",
