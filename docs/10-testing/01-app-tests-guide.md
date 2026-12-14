@@ -3160,7 +3160,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the defaults start from the checked rates, Stripe Terminal before Stripe, each country its own row (owner, 2026-11-15 15:10)
   - a row with no rate, or not available in the country, is never charged
   - a subchannel is matched by its own name, else by its expense cards' names
-  - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.63, the 0.48% regulatory operating fee in)
+  - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)
 - **a share of revenue charged on each Offering's own revenue** (6)
   - 2% of A's 6,000 and B's 4,000 is 120 and 80, whatever the 70/30 shares say
   - with no shares saved, both carry the full rate

@@ -20,7 +20,7 @@ describe("the starting values", () => {
             ["Zettle", "1.75", "0", "0.5"],
             ["Shopify Payments", "2", "0.25", "0.5"],
             ["PayPal", "2.9", "0.30", "1"],
-            ["Etsy", "10.98", "0.20", "0"],
+            ["Etsy", "10.98", "0.35", "0"],
             ["Amazon Handmade", "12", "0", "0"],
             ["Amazon", "15", "0", "0"],
             // (Checked 2026-11-17, the owner's yes of 07:16: eBay's two UK rows, Not On The High Street, Folksy, Fiverr, Upwork, TikTok Shop.)
@@ -28,7 +28,7 @@ describe("the starting values", () => {
             ["eBay", "12.9", "0.40", "0.35"],
             ["Not On The High Street", "25", "0", "0"],
             ["Folksy", "6", "0", "0"],
-            ["Gumroad", "12.9", "0.80", "0"],
+            ["Gumroad", "12.9", "0.61", "0"],
             ["Fiverr", "20", "0", "0"],
             ["Upwork", "15", "0", "0"],
             ["TikTok Shop", "9", "0", "0"]
@@ -120,13 +120,13 @@ describe("the channel fee data", () => {
 
     it("gives a table saved at version 3 the marketplace rows checked again on 2026-12-14, and keeps a row the founder changed", () => {
         const v3 = createGlobalSettings().channelFees.map(row => {
-            if (row.id === "fee-etsy-gb") return { ...row, commission: "10.5", note: "old" };
+            if (row.id === "fee-etsy-gb") return { ...row, commission: "10.5", fixedFee: "0.20", note: "old" };
             if (row.id === "fee-etsy-us") return { ...row, commission: "11" };
             if (row.id === "fee-ebay-ie") return { ...row, status: "not-checked" as const, commission: "", fixedFee: "", chargeback: "" };
             return row;
         });
         const read = asGlobalSettings({ channelFees: v3, channelFeeDataVersion: 3 }).channelFees;
-        expect(read.find(row => row.id === "fee-etsy-gb")).toMatchObject({ commission: "10.98", status: "checked" });
+        expect(read.find(row => row.id === "fee-etsy-gb")).toMatchObject({ commission: "10.98", fixedFee: "0.35", status: "checked" });
         expect(read.find(row => row.id === "fee-etsy-gb")?.note).toContain("0.48%");
         expect(read.find(row => row.id === "fee-etsy-us")?.commission).toBe("11");
         expect(read.find(row => row.id === "fee-ebay-ie")).toMatchObject({ commission: "11", status: "checked" });

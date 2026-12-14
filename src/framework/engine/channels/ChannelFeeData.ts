@@ -47,6 +47,9 @@ const CHECKED = "checked 15/11/2026";
 const CHECKED_17 = "checked 17/11/2026";
 /** The marketplace rows checked again on 2026-12-14 against each marketplace's own page (owner, 2026-12-14 10:27 UTC+2: "find a way to calculate the fees per marketplace"). */
 const CHECKED_14 = "checked 14/12/2026";
+/** HMRC's monthly exchange rates for December 2026 (trade-tariff.service.gov.uk, per £1: USD 1.3158, EUR 1.2003, CAD 1.8828, AUD 1.9556, NZD 2.3947): a fee a
+ *  marketplace prices in US dollars is held in each country's own currency at these (owner, 2026-12-14 11:00 UTC+2: "Local amount at the official rate"). */
+const AT_HMRC_RATE = "US dollar amounts at HMRC's December 2026 rate";
 
 /** A checked row. */
 function checked(provider: string, country: string, commission: string, fixedFee: string, chargeback: string, note: string, currency = currencyOf(country)): ChannelFeeDatum {
@@ -141,12 +144,12 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("PayPal", "AU", "2.9", "0.30", "1", "Commercial transactions; " + CHECKED + " on PayPal's Australia fees page"),
     checked("PayPal", "NZ", "3.4", "0.45", "1", "Commercial transactions; " + CHECKED + " on PayPal's New Zealand fees page"),
 
-    checked("Etsy", "GB", "10.98", "0.20", "0", "6.5% transaction fee + 4% + 20p payment processing + 0.48% regulatory operating fee, plus VAT, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202)"),
-    checked("Etsy", "IE", "10.5", "0.30", "0", "6.5% transaction fee + 4% + €0.30 payment processing, plus VAT, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
-    checked("Etsy", "US", "9.5", "0.25", "0", "6.5% transaction fee + 3% + $0.25 payment processing, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
-    checked("Etsy", "CA", "10", "0.25", "0", "6.5% transaction fee + 3% + C$0.25 payment processing (4% on international orders) + 0.5% regulatory operating fee, and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202)"),
-    checked("Etsy", "AU", "9.5", "0.25", "0", "6.5% transaction fee + 3% + A$0.25 payment processing (4% on international orders), and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
-    checked("Etsy", "NZ", "9.5", "0.30", "0", "6.5% transaction fee + 3% + NZ$0.30 payment processing (4% on international orders), and $0.20 a listing; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "GB", "10.98", "0.35", "0", "6.5% transaction fee + 4% + 20p payment processing + 0.48% regulatory operating fee, plus VAT, and the $0.20 listing (£0.15), renewed with each sale; " + AT_HMRC_RATE + "; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202)"),
+    checked("Etsy", "IE", "10.5", "0.48", "0", "6.5% transaction fee + 4% + €0.30 payment processing, plus VAT, and the $0.20 listing (€0.18), renewed with each sale; " + AT_HMRC_RATE + "; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "US", "9.5", "0.45", "0", "6.5% transaction fee + 3% + $0.25 payment processing, and the $0.20 listing, renewed with each sale; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "CA", "10", "0.54", "0", "6.5% transaction fee + 3% + C$0.25 payment processing (4% on international orders) + 0.5% regulatory operating fee, and the $0.20 listing (C$0.29), renewed with each sale; " + AT_HMRC_RATE + "; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy, help 1500011073202)"),
+    checked("Etsy", "AU", "9.5", "0.55", "0", "6.5% transaction fee + 3% + A$0.25 payment processing (4% on international orders), and the $0.20 listing (A$0.30), renewed with each sale; " + AT_HMRC_RATE + "; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
+    checked("Etsy", "NZ", "9.5", "0.66", "0", "6.5% transaction fee + 3% + NZ$0.30 payment processing (4% on international orders), and the $0.20 listing (NZ$0.36), renewed with each sale; " + AT_HMRC_RATE + "; " + CHECKED_14 + " (etsy.com/legal/fees, Etsy Payments Policy)"),
 
     checked("Amazon Handmade", "GB", "12", "0", "0", "Referral fee; " + CHECKED + " on Amazon's UK Handmade page"),
     notAvailable("Amazon Handmade", "IE"),
@@ -178,7 +181,8 @@ export const CHANNEL_FEE_DATA: readonly ChannelFeeDatum[] = [
     checked("Folksy", "GB", "6", "0", "0", "6% plus VAT (7.2%), and 15p plus VAT a listing; " + CHECKED_17),
     ...["IE", "US", "CA", "AU", "NZ"].map(country => notAvailable("Folksy", country, "UK sellers only")),
 
-    ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Gumroad", country, "12.9", "0.80", "0", "10% + $0.50 a direct sale, and card processing 2.9% + $0.30 on top; Discover sales 30% in all; " + CHECKED_14 + " (gumroad.com help 66)", "USD")),
+    // (Gumroad prices in US dollars everywhere: $0.80 an order held in each country's currency at HMRC's rate, owner 2026-12-14 11:00 UTC+2.)
+    ...([["GB", "0.61"], ["IE", "0.73"], ["US", "0.80"], ["CA", "1.14"], ["AU", "1.19"], ["NZ", "1.46"]] as const).map(([country, fixed]) => checked("Gumroad", country, "12.9", fixed, "0", "10% + $0.50 a direct sale, and card processing 2.9% + $0.30 on top; Discover sales 30% in all" + (country === "US" ? "" : "; " + AT_HMRC_RATE) + "; " + CHECKED_14 + " (gumroad.com help 66)")),
 
     ...["GB", "IE", "US", "CA", "AU", "NZ"].map(country => checked("Fiverr", country, "20", "0", "0", "20% of the order, in every country; " + CHECKED_17 + " (fiverr.com, Fiverr's own guide)")),
 

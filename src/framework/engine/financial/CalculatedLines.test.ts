@@ -361,9 +361,9 @@ describe("the fees a subchannel pays (Questions 18, section 1.4; owner, 2026-11-
         expect(channelFeeFor(["Online Store", "Shopify Basic"], table)).toBeUndefined();
     });
 
-    test("the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.63, the 0.48% regulatory operating fee in)", () => {
+    test("the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)", () => {
         const etsy = channelFeeRowFor("Etsy", table)!;
-        expect(channelFeeOf(etsy, 95, 1)).toBeCloseTo(10.63, 1);
+        expect(channelFeeOf(etsy, 95, 1)).toBeCloseTo(10.78, 1);
     });
 });
 
