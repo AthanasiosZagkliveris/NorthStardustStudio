@@ -751,6 +751,18 @@ html.notepad-picking [data-pick-hover] {
 
     }
 
+    /* (WHERE THE PANEL COVERS THE PAGE, IT STEPS ASIDE WHILE PICKING (Design 2, "Linking"): on a phone held upright the panel is as wide as the window and stands over
+       the whole page, so "Link a field" hides it until the pick ends -- a field or card tapped, or Cancel -- and it comes back on its note. The banner stays.) */
+    @media (max-width: 600px) {
+
+        html.notepad-picking .notepad-panel {
+
+        visibility: hidden;
+
+    }
+
+    }
+
     @media (orientation: landscape) and (max-height: 479px) {
 
         .notepad-head {
