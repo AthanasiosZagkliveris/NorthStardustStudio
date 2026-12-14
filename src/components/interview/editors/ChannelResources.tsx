@@ -39,6 +39,7 @@ import type { ActionIsolation, ActionLit } from "./ActionMarkers.tsx";
 import { actionPlacements, markTint, resourceColours, tableActionIds } from "../../../framework/engine/ActionOrder.ts";
 
 import TextLink from "../fields/TextLink.tsx";
+import PickCancel from "../../notepad/PickCancel.tsx";
 import { deviceText } from "../../../data/deviceWords.ts";
 import { useTouch } from "../../controls/touch.ts";
 
@@ -176,6 +177,7 @@ export function ActionPicker() {
     return (
         <div className="notepad-pick-banner" role="status">
             {deviceText({ pointer: "Click an action to link it to " + pick.what + " · Esc to cancel", touch: "Tap an action to link it to " + pick.what }, touch)}
+            {touch && <PickCancel onCancel={() => ActionPickService.finish(null)} />}
         </div>
     );
 

@@ -343,6 +343,20 @@
 
 }
 
+/* (On a touch screen the banner ends in Cancel (PickCancel.tsx, Interface 9 s6): the undo toast's line, as wide as its words (to 16px from each side), the words and
+   the action on one baseline, 16px apart.) */
+.notepad-pick-banner:has(.undo-toast-button) {
+
+    width: max-content;
+
+    display: flex;
+    align-items: baseline;
+    gap: var(--gap-16);
+
+    padding: 8px 8px 8px 16px;
+
+}
+
 html.notepad-picking [data-field-key] {
 
     cursor: pointer;
