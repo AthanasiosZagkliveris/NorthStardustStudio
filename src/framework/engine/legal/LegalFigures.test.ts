@@ -132,3 +132,16 @@ describe("the figures register", () => {
         expect(figuresDue("2026-12-14")).toEqual([]);
     });
 });
+
+describe("the activity-code editions (Research 25 L1 to L5)", () => {
+    it("holds, for every list the app ships, the edition that list is built from, never projected", async () => {
+        const lists = import.meta.glob("../../../data/classifications/*.json", { eager: true, import: "default" }) as Record<string, { country: string; edition: string }>;
+        expect(Object.keys(lists).length).toBe(7);
+        for (const list of Object.values(lists)) {
+            const row = figureOn<string>("activity-codes", list.country, "2026-12-14");
+            expect(row, list.country).not.toBeNull();
+            expect(list.edition.includes(row!.value) || row!.value.includes(list.edition), list.country + ": " + row!.value + " / " + list.edition).toBe(true);
+            expect(figureExpectedOn("activity-codes", list.country, "2030-01-01")?.expected).toBe(false);
+        }
+    });
+});

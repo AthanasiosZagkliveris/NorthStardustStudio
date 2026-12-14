@@ -95,20 +95,21 @@ The Workbook's Review section: what is still to answer, worth a second look, mis
 
 ### What it shows
 
-One column (`.glossary-page`), each Organisation a section headed by its name, then four groups (`OrganizationReview.tsx`):
+One column (`.glossary-page`), each Organisation a section headed by its name, then five groups (`OrganizationReview.tsx`):
 
 | Group | What it lists |
 |---|---|
 | Still open | the questions and cards not answered yet, page by page |
 | Worth a second look | answers that contradict or outrun others (an Objective outside the Strategic Period, the period beside the Financial Plan, a skill not covered …) |
 | Key dates | the Opening Date, the business stage and the dates the answers set; the next confirmation statement of a UK company and the next change of the minimum wage where the business pays anyone (Questions 2, "Key dates") |
+| Figures in force | the figures the law sets for the Organisation's country and, where the Legal Entity names one, its state or province: the minimum wage by band, the VAT/GST registration threshold, the company registry fees and the activity-code edition (with the newer edition and its status). Each is one sentence: the value on the day (or the expected value and its basis), when it came into force, the next value, when it was checked, and its Source (`FiguresInForce.ts`, read from the figures register; Research 25 s6, R5, owner 2026-12-14 10:17 UTC+2: in the Workbook, as each country differs) |
 | Missing from the documents | what a document part needs and the answers do not hold yet |
 
-Each item's **Go there** opens the page, card or field it is about (the field keys: `FieldKeys.ts`). An item about a figure the law sets (a registration threshold) ends with when the figure came into force and when the app last checked it, before its Source link ("In force from 1 Apr 2024. Checked 14 Dec 2026.": `figureNote`, the figures register, Research 25 s6 R3); the official fees' item says when the fees of the Organisation's country were checked (R4). Every gap, head and count is a token of the layout (layout rules, the Review: section 7, "The Review"); an Organisation's head and a group's head are the shared `FoldHead`, one count style; a group's count that repeats the Organisation's is left out; the key dates are never counted.
+Each item's **Go there** opens the page, card or field it is about (the field keys: `FieldKeys.ts`). An item about a figure the law sets (a registration threshold) ends with when the figure came into force and when the app last checked it, before its Source link ("In force from 1 Apr 2024. Checked 14 Dec 2026.": `figureNote`, the figures register, Research 25 s6 R3); the official fees' item says when the fees of the Organisation's country were checked (R4). Every gap, head and count is a token of the layout (layout rules, the Review: section 7, "The Review"); an Organisation's head and a group's head are the shared `FoldHead`, one count style; a group's count that repeats the Organisation's is left out; the key dates and the figures in force are never counted.
 
 ### The Total review (in the Handbook)
 
-The header is the Landing page's (the Menu and the Handbook button); every Organisation in the Landing page's order, each its own section; with two Organisations or more, the Glossary's funnel chooses which show (`ResponsibilityFilter`). "No Organisations to show: the funnel leaves them all out." when none is ticked.
+The header is the Landing page's (the Menu and the Handbook button); every Organisation in the Landing page's order, each its own section; with two Organisations or more, the Glossary's funnel chooses which show (`ResponsibilityFilter`). "No Organisations to show: the funnel leaves them all out." when none is ticked. Organisations in one country share their figures in force: each figure shows once, under the first Organisation shown that uses it (`figuresOnceEach`).
 
 ### Where it is in the code
 

@@ -18,6 +18,7 @@ const GROUPS: { id: ReviewGroup; title: string }[] = [
     { id: "open", title: "Still open" },
     { id: "second-look", title: "Worth a second look" },
     { id: "key-dates", title: "Key dates" },
+    { id: "figures", title: "Figures in force" },
     { id: "missing", title: "Missing from the documents" }
 ];
 
@@ -58,12 +59,12 @@ export default function OrganizationReview({ name, items, current, onGo, named =
     void current;
     const open = true;
     const byGroup = (group: ReviewGroup): ReviewItem[] => items.filter(item => item.group === group);
-    // (The key dates are milestones, not things to do: they are not in the count of what is left to look at.)
-    const toLookAt = items.filter(item => item.group !== "key-dates");
+    // (The key dates are milestones and the figures in force facts, not things to do: they are not in the count of what is left to look at.)
+    const toLookAt = items.filter(item => item.group !== "key-dates" && item.group !== "figures");
     const id = "review-organization-" + name.replace(/[^A-Za-z0-9]+/g, "-");
     const shownGroups = GROUPS.filter(group => byGroup(group.id).length > 0);
     // (A group's count that only says the Organisation's again -- the one group counted -- is not shown: one count, said once.)
-    const counted = shownGroups.filter(group => group.id !== "key-dates");
+    const counted = shownGroups.filter(group => group.id !== "key-dates" && group.id !== "figures");
 
     return (
         <section className="review-organization" aria-label={name}>
