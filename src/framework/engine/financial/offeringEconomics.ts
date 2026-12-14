@@ -126,3 +126,15 @@ export function offeringEconomicsOf(
     }));
     return offeringEconomics(outlook, lines, deliveryHours(capability.founders), hoursPerSale);
 }
+
+/**
+ * WHICH OFFERING GETS THE SCARCE HOURS (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product", point 3; CIMA BA2, limiting factor
+ * analysis): where the founders' delivery hours are the limit, the Offerings ranked by what one delivery hour of each earns (its contribution over the hours
+ * one sale takes), the most first. An Offering with no hours per sale, or no contribution yet, is left out.
+ */
+export function rankedByEarnedAnHour(rows: readonly { streamId: string; contribution: number | null; hours: number | null }[]): { streamId: string; perHour: number }[] {
+    return rows
+        .filter(row => row.contribution !== null && row.hours !== null && row.hours > 0)
+        .map(row => ({ streamId: row.streamId, perHour: row.contribution! / row.hours! }))
+        .sort((a, b) => b.perHour - a.perHour);
+}

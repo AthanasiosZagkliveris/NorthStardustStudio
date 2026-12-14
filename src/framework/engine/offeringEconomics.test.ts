@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { offeringEconomics, type CostLine, type StreamAnalysis } from "./financial/FinancialModel.ts";
 import { createRevenueStream } from "./financial/FinancialModel.ts";
+import { rankedByEarnedAnHour } from "./financial/offeringEconomics.ts";
 
 /** A stream as break even reads it. */
 function analysis(offeringId: string, price: number, variable: number, volume: number): StreamAnalysis {
@@ -63,6 +64,15 @@ describe("the cost of each Offering (Questions 20, 15.2: time-driven activity-ba
         const below = offeringEconomics({ inputs: { fixed: 0 }, streams: [analysis("trade", 48, 72, 30)] }, [], 100, { trade: 1 });
         expect(below.rows[0]).toMatchObject({ contribution: -24, full: 72 });
         expect(below.rows[0].margin).toBeCloseTo(-0.5, 6);
+    });
+
+    it("ranks the Offerings by what a delivery hour of each earns, the most first (CIMA limiting factor)", () => {
+        expect(rankedByEarnedAnHour([
+            { streamId: "trade", contribution: 90, hours: 2 },
+            { streamId: "workshop", contribution: 300, hours: 2 },
+            { streamId: "print", contribution: 40, hours: null },
+            { streamId: "new", contribution: null, hours: 3 }
+        ])).toEqual([{ streamId: "workshop", perHour: 150 }, { streamId: "trade", perHour: 45 }]);
     });
 
 });

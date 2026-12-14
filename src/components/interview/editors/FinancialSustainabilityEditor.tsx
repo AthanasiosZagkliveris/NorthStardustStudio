@@ -16,6 +16,7 @@ import { offeringStartsById } from "../../../framework/engine/answers/EffectiveA
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines.ts";
 import { ownersTakeDrawings } from "../../../framework/engine/financial/FinancialForecast.ts";
 import { type GlobalSettingsValue } from "../../../framework/engine/GlobalSettings.ts";
+import { rankedByEarnedAnHour } from "../../../framework/engine/financial/offeringEconomics.ts";
 import { chargeOf, priceShown, chargesAllowed, costStartDates, derivedPlanStart, incomeTaxRate, legalExpenseDates, PAYMENT_TIMINGS, planLength, REVENUE_DEVELOPMENTS, REVENUE_CHARGES, REVENUE_UNITS, asFinancialFoundationValue, asFinancialSustainabilityValue, consolidateCosts, offeringEconomicsOf, createDetailedVolume, createRevenueStream, formatUnits, isRecurringRevenue, moneyFormatter, parseAmount, sustainability, withPlanStart, withDemand, type FinancialSustainabilityValue, type RevenueStreamValue } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
 import { deliveryAllocation, demandResult } from "../../../framework/engine/DemandCapacity.ts";
@@ -727,7 +728,14 @@ export default function FinancialSustainabilityEditor({
                 ];
                 const range = priceRange(own, economics.rows, economics.shared, economics.hoursAvailable, competitorsRange, position.position);
                 const bookedUp = economics.hoursAvailable !== null && economics.rows.reduce((sum, entry) => sum + (entry.hours ?? 0) * entry.sales, 0) >= economics.hoursAvailable - 0.005;
+                // (WHICH OFFERING GETS THE SCARCE HOURS (owner, 2026-12-14 07:40 UTC+2, point 3; CIMA BA2, limiting factor analysis): with the founders' delivery
+                // hours full, the Offerings by what one hour of each earns, the most first.)
+                const ranked = rankedByEarnedAnHour(economics.rows).map(entry => {
+                    const stream = result.streams.find(item => item.stream.id === entry.streamId)?.stream;
+                    return format(entry.perHour) + " on " + (stream ? offeringName(stream) : "an Offering");
+                });
                 const advice = [
+                    ...(bookedUp && ranked.length > 1 ? ["The founders' delivery hours are full. One delivery hour earns " + ranked.join(", ") + ": give the hours to the first, and add hours as its sales are confirmed."] : []),
                     ...(range.hoursShort > 0.5 ? ["The expected sales of every Offering need " + formatUnits(Math.ceil(range.hoursShort)) + " more delivery hours a month than the founders have: add hours, someone paid by the hour, or raise the price so fewer sales are needed."] : []),
                     ...(range.salesNeeded !== null && range.salesNeeded > own.sales + 0.005 && range.sustainable !== null ? ["At " + format(own.price) + " this Offering needs " + formatUnits(Math.ceil(range.salesNeeded)) + " sales a month and expects " + formatUnits(Math.round(own.sales * 10) / 10) + ": a price of " + format(range.sustainable) + " carries its costs at those sales, or lower the largest costs on Costs."] : []),
                     ...(range.aboveMarket && competitorsRange ? ["Its sustainable price, " + format(range.sustainable ?? 0) + ", is above what its competitors charge, up to " + format(competitorsRange.high) + ": lower the largest costs on Costs, sell more, or set it apart so customers pay more."] : [])
