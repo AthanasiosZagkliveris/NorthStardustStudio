@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,540 tests in 244 files.**
+**2,541 tests in 244 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,073 | 109 |
+| [Screens](#screens-every-test) | 1,074 | 109 |
 | [Business rules](#business-rules-every-test) | 984 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-109 files, 1,073 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+109 files, 1,074 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1790,7 +1790,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 27 tests)
+### src/components/notepad/ (3 files, 28 tests)
 
 #### linkDetail.test.ts (3)
 
@@ -1799,7 +1799,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names a whole card by its section, and a section by its title
   - goes deeper inside a card list: each card's place as it is numbered, from what is saved now
 
-#### Notepad.test.tsx (22)
+#### Notepad.test.tsx (23)
 
 - **the notepad** (4)
   - belongs to the person, not to an Organisation: kept under its own key, newest first
@@ -1824,8 +1824,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - draws its stroke inside the box, and outside it (the glow kept) while hovered, focused or its note is hovered
 - **what can be clicked in the Notepad** (1)
   - gives a note and a chip a field's hover, "Link a field" the app's one underline, a chip's × the app's one ×, and a note the app's one ×
-- **the Notepad panel** (3)
+- **the Notepad panel** (4)
   - slides in over the page (no reduced-motion slide), from the header to the foot of the window, with a shadow off its left edge
+  - steps aside while picking on a phone held upright, where it covers the page (Design 2, "Linking"); a wider window keeps it
   - stays open when the page is clicked (fields are linked by clicking them)
   - holds the person's own notes, not the card notes (owner, 2026-11-09: the Card Notes are the Workbook page's)
 - **an empty note (owner, 2026-11-09: "empty notes should be removed")** (1)
