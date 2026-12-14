@@ -875,7 +875,8 @@ export function financialPosition(
             text: "Based on current available funds, identified costs" + (withRevenue ? " and expected revenue" : "") + ", the organisation can operate for approximately " +
                 runwayMonths + " month" + (runwayMonths === 1 ? "" : "s") +
                 " before available funds are exhausted" +
-                (lowest ? " (lowest point " + format(lowest.balance) + " in " + lowest.label + ")" : "") + "."
+                // (A figure below zero in words, never a bare "-": Design 2 s16, "Reading for everyone".)
+                (lowest ? " (lowest point " + (lowest.balance < 0 ? format(-lowest.balance) + " below zero" : format(lowest.balance)) + " in " + lowest.label + ")" : "") + "."
         });
     }
 

@@ -205,6 +205,12 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-14, funding (Questions 20 s22): Lumen's Kickstarter gained its fees, £492 (Kickstarter's 5% and the card processing), in its Terms and purpose;
     still planned, so not counted. The plan and export digests were written again.
     No amount changed.
+
+    2026-12-15, documents against real published plans (Start Up Loans' template): the Business Plan's "What we know of them" gives each answer under its
+    short name ("Household income: Above the median"), never the app's question or "4 of 5", and the competitor table's Growing in words ("Slightly
+    growing"); Operations lists the Insurance with its cost; each Objective says its term (short, medium, long); Risks ends with a Back-up Plan in
+    words (whatItWouldTake); the Runway signal says "£X below zero", never "-£X". The plan digests were written again; the ratings' points went and
+    the insurance costs and the Back-up Plan's percents came. No amount changed.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

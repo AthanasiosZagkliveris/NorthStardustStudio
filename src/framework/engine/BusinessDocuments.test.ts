@@ -50,7 +50,9 @@ describe("business documents", () => {
             expect(entries.length, block).toBeGreaterThan(0);
         }
         expect(data.blocks.segments[0]).toContain("London Homemakers");
-        expect(data.blocks.partners.join(" ")).toContain("Accountant");
+        // (The partners it can't do without: the landlord and those whose work goes into an Offering; not the accountant, not a payment service.)
+        expect(data.blocks.partners.join(" ")).toContain("Hackney Wick Maker Yard");
+        expect(data.blocks.partners.join(" ")).not.toMatch(/Accountant|Shopify Payments|SumUp/);
         // Every bracket closed: "Name (Category)".
         data.blocks.activities.forEach(entry => expect(entry.split("(").length).toBe(entry.split(")").length));
         const md = markdown(businessModelCanvas(sessions));
@@ -314,7 +316,7 @@ describe("the industry outlook in the documents", () => {
         expect(market(withOutlook(""))).not.toContain("### Market Size and Industry Outlook");
         const given = market(withOutlook(trend));
         expect(given).not.toContain("Not covered by the Foundation answers.");
-        expect(given).toContain("Is your market growing or shrinking?: 5 of 5 (Booming)");
+        expect(given).toContain("Market trend: Growing fast");
     });
 
     test("the Business System's export carries it", () => {

@@ -47,6 +47,11 @@ function withBrackets(name: string, note: string): string {
 }
 
 /** A cost paid per unit sold: part of the cost of sales, not a resource the business keeps. */
+/** The first few of a list, and how many more: "Instagram, Pinterest, TikTok and 3 more". */
+function fewOf(items: readonly string[], join: (items: string[]) => string, few = 3): string {
+    return items.length > few ? join(items.slice(0, few)) + " and " + (items.length - few) + " more" : join([...items]);
+}
+
 function isPerUse(frequency: string): boolean {
     return frequency === "per-unit" || frequency === "per-order" || frequency === "per-project" || frequency === "percent-revenue";
 }
@@ -65,15 +70,16 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     const engaged = [...capability.professionals, ...capability.providers].filter(isEngaged);
     // A CANVAS BLOCK HOLDS A FEW SHORT ITEMS (Questions 20, section 9; Strategyzer: a crystal-clear canvas; owner, 2026-12-13: documents cover what real
     // ones require): the partners by kind, each kind one line, an Offering's own partner with its Offering in brackets.
+    // THE PARTNERS THE BUSINESS CAN'T DO WITHOUT (owner, 2026-12-14: compare the documents with real published canvases; UT Tyler's canvas: "the partners
+    // that you can't do business without"): those whose work goes into an Offering, and the landlord of the workspace. A payment service is a cost of each
+    // sale (Cost Structure), and an adviser who keeps the books is not a key partner; both stay in the plan's Operations.
     const kindLine = (kind: string, names: string[]) => names.length > 0 ? kind + ": " + names.join(", ") : "";
+    const key = (partner: { group: string }) => partner.group !== "platforms-payments";
     const partners = [
-        kindLine("Professionals", [
-            ...capability.professionals.filter(isEngaged).map(partner => partner.name.trim()),
-            ...capability.offering.professionals.map(partner => withBrackets(partner.name, offeringsFor(partner.offeringIds)))
-        ].filter(Boolean)),
+        kindLine("Professionals", capability.offering.professionals.filter(key).map(partner => withBrackets(partner.name, offeringsFor(partner.offeringIds))).filter(Boolean)),
         kindLine("Providers", [
-            ...capability.providers.filter(isEngaged).map(partner => partner.name.trim()),
-            ...capability.offering.providers.map(partner => withBrackets(partner.name, offeringsFor(partner.offeringIds)))
+            ...capability.providers.filter(isEngaged).filter(partner => partner.group === "property-vehicles-facilities").map(partner => partner.name.trim()),
+            ...capability.offering.providers.filter(key).map(partner => withBrackets(partner.name, offeringsFor(partner.offeringIds)))
         ].filter(entry => entry && !entry.startsWith("(")))
     ].filter(Boolean);
     const partnerIds = new Set([...engaged, ...capability.offering.professionals, ...capability.offering.providers].map(partner => partner.id));
@@ -99,7 +105,7 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     const activities = [
         ...offerings.map(offering => "Deliver " + offering.name.trim()),
         ...(hasChannels
-            ? ["Marketing and sales" + (channelKinds.length > 0 ? " through " + joinNames(channelKinds) : "")]
+            ? ["Marketing and sales" + (channelKinds.length > 0 ? " through " + (channelKinds.length > 3 ? fewOf(channelKinds, names => names.join(", ")) : joinNames(channelKinds)) : "")]
             : [])
     ];
 
@@ -120,13 +126,19 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
         .filter(group => group.id !== WORKSPACE_GROUP_ID)
         .flatMap(group => (capability.resources[group.id] ?? [])
             .flatMap(subsection => subsection.slots.filter(slot => kept(group.id, slot, subsection.id)).map(slot => slot.name.trim())));
+    // THE RESOURCES THE MODEL DEPENDS ON (owner, 2026-12-14: compare with real published canvases; Strategyzer: the most important assets): the workspace,
+    // then the equipment, the Offerings' own first; what is used up (materials), the utilities, the furniture and the papers (licences, insurance,
+    // certificates, kept in the plan's Operations) are not key resources. The first few, and how many more.
+    const ownEquipment = capability.offering.resources.filter(slot => slot.category === "equipment" && slot.name.trim() && !isPartner(slot.name, slot.providerId)).map(slot => slot.name.trim());
     const physical = [
         ...workspaces,
-        ...namesIn(BUSINESS_RESOURCE_GROUPS.map(group => group.id).filter(id => id !== "digital")),
-        ...capability.offering.resources.filter(slot => kept("offering", slot)).map(slot => slot.name.trim())
+        ...ownEquipment,
+        ...BUSINESS_RESOURCE_GROUPS.filter(group => group.id === "equipment" || group.id === "vehicles")
+            .flatMap(group => (capability.resources[group.id] ?? []).filter(subsection => subsection.id !== "vehicle-running-costs")
+                .flatMap(subsection => subsection.slots.filter(slot => slot.name.trim() && !isPartner(slot.name, slot.providerId)).map(slot => slot.name.trim())))
     ];
-    // The software, as its essentials: the first few, and how many more.
-    const systems = namesIn(["digital"]);
+    // The software, as its essentials: the Offerings' own first, the first few, and how many more.
+    const systems = [...capability.offering.resources.filter(slot => slot.category === "digital" && kept("offering", slot)).map(slot => slot.name.trim()), ...namesIn(["digital"])];
     const website = websiteOf(f);
     const trademark = [...f.lines.map(line => line.name), ...f.legalEntity.requirements.map(requirement => requirement.name)]
         .some(name => /trade ?mark/i.test(name));
@@ -149,10 +161,8 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     const resources = [
         ...(capability.founders.length > 0 ? ["Human: " + capability.founders.map(founder =>
             withBrackets(founder.name, founder.roles.filter(Boolean).join(", "))).join("; ")] : []),
-        ...(physical.length > 0 ? ["Physical: " + physical.join("; ")] : []),
-        ...(systems.length > 0
-            ? ["Physical (systems): " + systems.slice(0, 3).join("; ") + (systems.length > 3 ? " and " + (systems.length - 3) + " more" : "")]
-            : []),
+        ...(physical.length > 0 ? ["Physical: " + fewOf(physical, names => names.join("; "), 5)] : []),
+        ...(systems.length > 0 ? ["Physical (systems): " + fewOf(systems, names => names.join("; "))] : []),
         "Intellectual: " + intellectual.join("; "),
         ...(financial.length > 0 ? ["Financial: " + financial.join("; ")] : [])
     ];
@@ -173,9 +183,11 @@ export function businessModelCanvasData(sessions: FoundationSessions): {
     });
 
     // The channels by kind, each kind one line: "Social Media: Instagram, Pinterest".
-    const allChannels = f.engagement.segments.flatMap(entry => entry.channels.filter(channel => channel.name.trim()));
+    // (A payment channel is how a sale is taken, not how customers are reached; each kind names its first few channels: owner, 2026-12-14, compared with
+    // real published canvases.)
+    const allChannels = f.engagement.segments.flatMap(entry => entry.channels.filter(channel => channel.name.trim() && !/payment/i.test(channel.category)));
     const channelLines = [...new Set(allChannels.map(channel => channel.category))].map(category =>
-        withColon(category, [...new Set(allChannels.filter(channel => channel.category === category).map(channel => channel.name.trim()))].join(", ")));
+        withColon(category, fewOf([...new Set(allChannels.filter(channel => channel.category === category).map(channel => channel.name.trim()))], names => names.join(", "))));
 
     const segments = f.segments.map(segment =>
         segment.name.trim() + (segment.profiles.some(profile => profile.name.trim())

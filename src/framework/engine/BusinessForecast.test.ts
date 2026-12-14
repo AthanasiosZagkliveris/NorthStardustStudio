@@ -452,7 +452,7 @@ describe("Quillfield: the documents tie together", () => {
         expect(blocks.partners.join(" ")).toContain("Freelance developer (Automation Build)");
         expect(blocks.channels).toContain("Social Media: LinkedIn, X (Twitter)");
         expect(blocks.activities).toEqual(["Deliver AI Workflow Audit", "Deliver Automation Build", "Deliver Automation Care Retainer",
-            "Marketing and sales through social media, website, email, referral & affiliates, in person, online / live, file delivery, community and samples & trials"]);
+            "Marketing and sales through social media, website, email and 6 more"]);
         // The relationships are their own block, not repeated as activities.
         expect(blocks.activities.join(" ")).not.toMatch(/Support|Assistance|^Run /);
         expect(blocks.activities.join(" ")).not.toContain("Set up bookkeeping");
@@ -461,10 +461,10 @@ describe("Quillfield: the documents tie together", () => {
         const resources = blocks.resources.join(" ");
         // Strategyzer's four kinds, with the software as its essentials.
         expect(blocks.resources.map(entry => entry.split(":")[0])).toEqual(["Human", "Physical", "Physical (systems)", "Intellectual", "Financial"]);
-        // What a channel needs (the website, booking, email, video, event and LinkedIn costs) is an Offering's Capability resource;
-        // the tools the work needs anyway (Google Workspace, QuickBooks, Miro and Loom) stay with the systems on Infrastructure.
-        expect(resources).toContain("Webcam and headset; Video kit; Squarespace Core; Calendly Standard; Mailchimp Standard; Zoom Workplace Pro; LinkedIn Premium Business");
-        expect(resources).toContain("Physical (systems): Google Workspace; Make.com Core plan; Zapier Professional and 5 more");
+        // The equipment under Physical; the software as its essentials, the Offerings' own first (the website, booking and email), then how many more
+        // (owner, 2026-12-14: compared with real published canvases, a few items a block).
+        expect(resources).toContain("Physical: Laptop; 27-inch monitor; Webcam and headset; Video kit");
+        expect(resources).toContain("Physical (systems): Squarespace Core; Calendly Standard; Mailchimp Standard and 10 more");
         expect(resources).toContain("Intellectual: the Quillfield Automation brand; the website quillfieldautomation.com");
         expect(resources).toContain("Financial: $10,700 in hand; $15,000 sought (SBA Microloan intermediary)");
         expect(resources).not.toMatch(/Electricity|AI model and API usage|Coworking Space/);
