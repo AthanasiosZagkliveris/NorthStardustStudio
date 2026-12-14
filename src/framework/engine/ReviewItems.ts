@@ -10,6 +10,7 @@ import { pageStatuses } from "./status/PageStatus.ts";
 import { stageMessages, stageOf } from "./BusinessStage.ts";
 import { positioningName } from "./ActivityClassification.ts";
 import { keyDateText, keyDatesOfSessions } from "./KeyDates.ts";
+import { figuresInForce } from "./legal/FiguresInForce.ts";
 import { asGlobalSettings, stageDurationsOf } from "./GlobalSettings.ts";
 import { clearOpenings, valueInSentence } from "./choices/CompetitorQuestions.ts";
 import { BUSINESS_FOUNDATION_SUBSECTIONS } from "./answers/AnswerBusinessFoundation.ts";
@@ -39,13 +40,17 @@ function pageName(section: { number: number; title: string }): string {
       key-dates    Key dates: the milestones of the organization, past and
                    to come (KeyDates.ts); not counted among what is left
                    to look at.
+      figures      Figures in force: the figures the law sets for the
+                   Organisation's country and state or province, from the
+                   register (FiguresInForce.ts, Research 25 s6 R5); not
+                   counted either.
 
     Only what can be acted on in the app, each item one sentence and
     the place to go and answer it. Worked out from the saved answers
     every time.
 */
 
-export type ReviewGroup = "open" | "second-look" | "key-dates" | "missing";
+export type ReviewGroup = "open" | "second-look" | "key-dates" | "figures" | "missing";
 
 export interface ReviewPlace {
     systemNumber: number;
@@ -67,6 +72,8 @@ export interface ReviewItem {
     when?: "past" | "today" | "ahead";
     /** Its official page, drawn as a "Source" link after the sentence, never as a bare address in it (owner, 2026-11-30, round 16). */
     source?: string;
+    /** A figure in force: the register row's country key ("GB", "US-NY"), so the Total review shows each once. */
+    figure?: string;
 }
 
 interface ReviewInput {
@@ -241,6 +248,28 @@ function keyDateItems(input: ReviewInput): ReviewItem[] {
     return keyDatesOfSessions(foundationSessions(input), input.today).map(entry => ({ group: "key-dates" as const, text: keyDateText(entry, input.today), capability: "foundation", when: entry.when }));
 }
 
+/** THE FIGURES IN FORCE for the Organisation's country (and state or province), once the Legal Entity names the country. */
+function figureItems(input: ReviewInput): ReviewItem[] {
+    if (!input.sessions[1]) {
+        return [];
+    }
+    const { country, subdivision } = readFoundation(foundationSessions(input)).legalEntity.organisation;
+    return country ? figuresInForce(country, subdivision, input.today ?? new Date()).map(figure => ({ group: "figures" as const, text: figure.text, source: figure.source, capability: "foundation", figure: figure.key })) : [];
+}
+
+/**
+ * The Total review shows each figure once (owner, 2026-12-14 10:17 UTC+2: Organisations "in the same country could share the same"): a later
+ * Organisation leaves out the figures an earlier one shown already lists.
+ */
+export function figuresOnceEach<T extends { items: ReviewItem[] }>(sections: readonly T[]): T[] {
+    const listed = new Set<string>();
+    return sections.map(section => {
+        const items = section.items.filter(item => !item.figure || !listed.has(item.figure));
+        section.items.forEach(item => item.figure && listed.add(item.figure));
+        return { ...section, items };
+    });
+}
+
 /** Where the Business Plan says the Foundation answers do not cover something, and where to answer it. */
 const MISSING_PLACES: Record<string, { systemNumber: number; type: AnswerType; section?: string }> = {
     "Market Size and Industry Outlook": { systemNumber: 3, type: AnswerType.BusinessFoundation, section: "customer-segment-and-profile" },
@@ -307,7 +336,7 @@ function missing(input: ReviewInput): ReviewItem[] {
 
 /** Everything left to look at, in the Review page's order. */
 export function reviewItems(input: ReviewInput): ReviewItem[] {
-    return [...stillOpen(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...missing(input), ...uncoveredSkills(input)];
+    return [...stillOpen(input), ...secondLook(input), ...timing(input), ...keyDateItems(input), ...figureItems(input), ...missing(input), ...uncoveredSkills(input)];
 }
 
 /** Whether nothing is left to answer: nothing still open or missing from the documents. */

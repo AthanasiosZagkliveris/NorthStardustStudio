@@ -29,6 +29,7 @@ import { APP_GUIDE, FUTURE_FEATURES, SPECS_AND_LIMITATIONS, type HandbookPart } 
 import { deviceText } from "../data/deviceWords.ts";
 import { useTouch } from "../components/controls/touch.ts";
 import { organizationReview } from "../services/ReviewService";
+import { figuresOnceEach } from "../framework/engine/ReviewItems";
 import { BetaQuestionnaireService } from "../services/BetaQuestionnaireService.ts";
 import { foundationCompleted } from "../services/ProgressService.ts";
 import { FIRST_VISIT_REPLAY_EVENT } from "../services/WelcomeService.ts";
@@ -208,7 +209,8 @@ export default function Workbook() {
     }, [tab, organizationId, landing, location.key]);
     // The total review (the Landing page's) has a funnel of the Organisations, as the Glossary's (owner, 2026-11-09), where there are two or more.
     const organisationFunnel = landing && reviews.length > 1;
-    const reviewsShown = reviews.filter(section => !organisationsOff.has(section.name));
+    // (Each figure in force once in the Total review: Organisations in one country share it.)
+    const reviewsShown = figuresOnceEach(reviews.filter(section => !organisationsOff.has(section.name)));
 
     const title = tab === "review" && landing ? "Total review" : TAB_LABELS[tab];
 
