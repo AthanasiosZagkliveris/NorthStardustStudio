@@ -1906,7 +1906,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### FinancialDocuments.test.tsx (3)
 
 - **the Workbook's Financial Documents** (3)
-  - draw each document on its own tab: the Forecast with its two charts, the Funding Request, the Financial Plan with its Stress Test
+  - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
