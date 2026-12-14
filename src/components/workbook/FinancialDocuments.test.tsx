@@ -36,12 +36,12 @@ const tab = (name: string) => within(documents()).getByRole("tab", { name });
 
 describe("the Workbook's Financial Documents", () => {
 
-    it("draw each document on its own tab: the Forecast with its two charts, the Funding Request, the Financial Plan with its Stress Test", () => {
+    it("draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test", () => {
         openOn({ tab: "financial-documents" });
         expect(tab("Financial Forecast").getAttribute("aria-selected")).toBe("true");
         const captions = [...documents().querySelectorAll(".business-forecast-caption")].map(node => node.textContent);
-        // Its tables, the Loan Repayments and the Cash-Flow Forecast's two charts under it, each once.
-        expect(captions).toEqual(["Profit & Loss Forecast", "Profit Kept in the Business", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Funding Timeline", "Revenue-Adjusted Financial Position"]);
+        // Its tables, the Profit & Loss's two charts and the Cash-Flow Forecast's two under it, each once.
+        expect(captions).toEqual(["Profit & Loss Forecast", "Break-even", "Profit or Loss by Month", "Profit Kept in the Business", "Balance Sheet", "Cash-Flow Forecast", "Loan Repayments", "Funding Timeline", "Revenue-Adjusted Financial Position"]);
 
         act(() => { fireEvent.click(tab("Funding Request")); });
         expect(tab("Funding Request").getAttribute("aria-selected")).toBe("true");

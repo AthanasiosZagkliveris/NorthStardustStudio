@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,526 tests in 240 files.**
+**2,531 tests in 241 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,063 | 106 |
+| [Screens](#screens-every-test) | 1,068 | 107 |
 | [Business rules](#business-rules-every-test) | 980 | 78 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,063 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+107 files, 1,068 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -273,7 +273,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins the non-empty parts with a middle dot
   - is empty when nothing is filled in
 
-### src/components/interview/editors/ (18 files, 245 tests)
+### src/components/interview/editors/ (19 files, 250 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -468,6 +468,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps each organisation's country, legal form, activity and positioning through the answer
   - shows the country, the legal form and the activity code with the scheme's name in the editor (the first two: a software business of the target audience and another of it)
   - shows the positioning answers ticked in the Positioning tile (the first two: a software business of the target audience and another of it)
+
+#### FinancialChart.test.ts (5)
+
+- **the one chart part (Design 2 s14, One chart part for every money chart)** (5)
+  - puts gridlines at round amounts inside the range, zero among them
+  - labels a month each quarter, each half year past 36 months, and always the last
+  - says where cash is lowest and the months it marks, in order
+  - takes the break-even from the Profit & Loss: revenue against the costs, the first month revenue covers them
+  - says the deepest loss and the month the profit holds from
 
 #### FinancialEditors.test.tsx (18)
 
@@ -1897,7 +1906,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 #### FinancialDocuments.test.tsx (3)
 
 - **the Workbook's Financial Documents** (3)
-  - draw each document on its own tab: the Forecast with its two charts, the Funding Request, the Financial Plan with its Stress Test
+  - draw each document on its own tab: the Forecast with its four charts, the Funding Request, the Financial Plan with its Stress Test
   - opens on the document a link names
   - are where a Glossary place with a document leads: the Financial Documents, on that document's tab
 
