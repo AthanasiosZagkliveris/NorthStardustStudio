@@ -318,3 +318,29 @@ describe("2.8: a batch's set-up is asked of a physical item only", () => {
         expect(offeringStartsById([segment], "pattern", people).batches).toBeUndefined();
     });
 });
+
+describe("an Offering sold on a marketplace offers what the marketplace offers (2026-12-14)", () => {
+    const ids = (options: readonly { id: string }[]) => options.map(option => option.id);
+    it("lists only the terms the marketplaces ticked take, keeping the groups' headings", () => {
+        expect(ids(offeringOptions("o3", { type: "Product", marketplaces: ["etsy"] }))).toEqual(["once"]);
+        const sold = offeringOptions("o3", { type: "Product", marketplaces: ["etsy", "gumroad"] });
+        expect(ids(sold)).toEqual(["once", "free", "subscription", "licence"]);
+        expect(sold.find(option => option.id === "subscription")?.heading).toBe("Ongoing");
+        expect(ids(offeringOptions("o3", { type: "Product", marketplaces: ["etsy", "other"] }))).toContain("rent");
+        expect(ids(offeringOptions("o3", { type: "Product" }))).toHaveLength(10);
+    });
+    it("takes no deposit or invoice terms on a marketplace, and invoice terms only where the Segment takes invoices", () => {
+        expect(ids(offeringOptions("o3t", { type: "Service", marketplaces: ["fiverr"], pay: ["invoicepo"] }))).toEqual(["before", "after", "monthly"]);
+        expect(ids(offeringOptions("o3t", { type: "Service", pay: ["card"] }))).not.toContain("invoice");
+        expect(ids(offeringOptions("o3t", { type: "Service", pay: ["invoicepo"] }))).toContain("invoice");
+    });
+    it("gives no start that is not offered", () => {
+        expect(offeringShown({ o1: ["project"] }, { type: "Service", marketplaces: ["etsy"] }).o3).toBeUndefined();
+        expect(offeringShown({ o1: ["project"] }, { type: "Service", marketplaces: ["upwork"] }).o3t).toBeUndefined();
+    });
+    it("does not ask how you send the files where every marketplace hands them over", () => {
+        expect(offeringAsks("o21", { type: "Product", marketplaces: ["etsy", "gumroad"] }, { o6: ["auto"] })).toBe(false);
+        expect(offeringAsks("o21", { type: "Product", marketplaces: ["etsy", "folksy"] }, { o6: ["auto"] })).toBe(true);
+        expect(offeringAsks("o21", { type: "Product" }, { o6: ["auto"] })).toBe(true);
+    });
+});
