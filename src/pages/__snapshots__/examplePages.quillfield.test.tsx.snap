@@ -191,7 +191,7 @@ exports[`Quillfield Automation > Business System › 3. Infrastructure & Capabil
 `;
 
 exports[`Quillfield Automation > Business System › 3. Infrastructure & Capability > tile founders 1`] = `
-"FoundersFoundersBack1.Jordan EllisStart dateFounder & Automation ConsultantSolutions ArchitectSalary ($)FrequencyiMonthlyMonthlyWeeklyAnnuallyWorking HoursiDelivery Hoursi60% of working hoursAllowance ($)CommissionBonus ($)Linksi2/24Back‹›
+"FoundersFoundersBack1.Jordan EllisStart dateFounder & Automation ConsultantSolutions ArchitectSalary ($)iFrequencyiMonthlyMonthlyWeeklyAnnuallyWorking HoursiDelivery Hoursi60% of working hoursAllowance ($)CommissionBonus ($)Linksi2/24Back‹›
 [fields] 01/01/2027 | 4,500 | 160 | 96"
 `;
 
@@ -236,8 +236,8 @@ exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY 
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile financial-survival 1`] = `
-"Personal Budget1.Jordan EllisLivesiSelectSelectAloneWith a partnerWith parents or familyIn a shared homeDependantsiIncomeiLiving CostsiA Month ($)Rent or mortgageLiving expensesTotal a month$0DebtsiNotesMinimum PayiMinimum pay a month$0Recorded 10/11/2026 12:00
-[fields] "
+"Personal Budget1.Jordan EllisLivesiWith a partnerSelectAloneWith a partnerWith parents or familyIn a shared homeDependantsiHow ManyChild under 16SelectChild under 16Young person 16 to 19 in educationDisabled childAdult I care for, 35 hours a week or moreOther adult who relies on meIncomeiLiving CostsiA Month ($)Rent or mortgageLiving expenses1 child under 16Total a month$3,757DebtsiNotesShares the household costs with a partner; one child at school.Minimum PayiMinimum pay a month$1,879Recorded 10/11/2026 12:00
+[fields] 1 | 1,900 | 1,558.00 | 299.00 | Shares the household costs with a partner; one child at school."
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
@@ -246,7 +246,7 @@ exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY 
 `;
 
 exports[`Quillfield Automation > Business System › 4. Revenue & Pricing MM/YY - MM/YY 1`] = `
-"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $0 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $1,879 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
@@ -261,8 +261,8 @@ exports[`Quillfield Automation > Business System › 5. Costs, Funding & Positio
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile financial-survival 1`] = `
-"Personal Budget1.Jordan EllisLivesiSelectSelectAloneWith a partnerWith parents or familyIn a shared homeDependantsiIncomeiLiving CostsiA Month ($)Rent or mortgageLiving expensesTotal a month$0DebtsiNotesMinimum PayiMinimum pay a month$0Recorded 10/11/2026 12:00
-[fields] "
+"Personal Budget1.Jordan EllisLivesiWith a partnerSelectAloneWith a partnerWith parents or familyIn a shared homeDependantsiHow ManyChild under 16SelectChild under 16Young person 16 to 19 in educationDisabled childAdult I care for, 35 hours a week or moreOther adult who relies on meIncomeiLiving CostsiA Month ($)Rent or mortgageLiving expenses1 child under 16Total a month$3,757DebtsiNotesShares the household costs with a partner; one child at school.Minimum PayiMinimum pay a month$1,879Recorded 10/11/2026 12:00
+[fields] 1 | 1,900 | 1,558.00 | 299.00 | Shares the household costs with a partner; one child at school."
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY > tile sustainability-revenue-streams 1`] = `
@@ -271,7 +271,7 @@ exports[`Quillfield Automation > Business System › 5. Costs, Funding & Positio
 `;
 
 exports[`Quillfield Automation > Business System › 5. Costs, Funding & Position MM/YY - MM/YY 1`] = `
-"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $0 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
+"TilesQuillfield Automation…Saving…MenuWorkbookBusiness Systemi — 3. FinancialsFinancial FoundationCostsAI Workflow Audit $919Automation Build $3,962Automation Care Retainer $391Revenue StreamsAI Workflow Audit $2,500 / ProjectAutomation Build $7,500 / ProjectAutomation Care Retainer $1,200 / ClientFundingFunding Gap $15,411Total Funding Need $26,111Personal BudgetJordan Ellis $1,879 a monthPages‹1. Foundation & Engagement2. Infrastructure & Capability3. Financials›Back
 [fields] "
 `;
 
