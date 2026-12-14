@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { preloadBusinessEditors } from "../components/interview/editors/answer/renderPageAnswers";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
@@ -6,6 +7,9 @@ import Conversation from "./Conversation";
 import { OrganizationService } from "../services/OrganizationService";
 import { systems } from "../data/systems";
 import { FocusModeService } from "../services/FocusModeService";
+
+// (The Business System's editors load when first needed; the pages here draw them at once.)
+beforeAll(() => preloadBusinessEditors());
 
 // The Strategy confirmation is only reached through real Strategy
 // content; a stand-in Foundation page asks for it directly.
