@@ -431,6 +431,12 @@ describe("how you take payments: your choice, not asked on a marketplace (owner,
         expect(segmentQuestionAsked(question("pay"), { setting: ["store"] }, business)).toBe(true);
         expect(segmentSettle({ setting: ["marketplace"], pay: ["card"] }, business).pay).toBeUndefined();
     });
+    it("is asked in a shop only where they buy from your own shop", () => {
+        expect(segmentQuestionAsked(question("pay"), { setting: ["store"], shops: ["stockists", "resellers"] }, business)).toBe(false);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["store"], shops: ["own", "stockists"] }, business)).toBe(true);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["multi"], shops: ["stockists"] }, business)).toBe(true);
+        expect(segmentSettle({ setting: ["store"], shops: ["concession"], pay: ["card"] }, business).pay).toBeUndefined();
+    });
     it("offers no Cash online, and every way in a shop", () => {
         expect(pays({ setting: ["mobile"] })).not.toContain("cash");
         expect(pays({ setting: ["store"] })).toEqual(["card", "wallet", "cash", "bnpl", "invoicepo", "transfer"]);
