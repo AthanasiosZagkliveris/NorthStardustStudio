@@ -134,7 +134,9 @@ const ACCEPTED_DOMAINS = [
     "princeedwardisland.ca", // Government of Prince Edward Island
     "cnesst.gouv.qc.ca",  // CNESST, Québec's labour standards body
     "saskatchewan.ca",    // Government of Saskatchewan
-    "yukon.ca"            // Government of Yukon
+    "yukon.ca",           // Government of Yukon
+    "justice.gc.ca",      // Department of Justice Canada, its consolidated Acts (laws-lois.justice.gc.ca; Research 25)
+    "bankofcanada.ca"     // Bank of Canada, the central bank (its inflation forecast; LegalFigures.ts, Research 25)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -299,6 +301,24 @@ export const SOURCES = {
         title: "Annual Wage Review 2025-26: decision announcement",
         publisher: "Fair Work Commission",
         url: "https://www.fwc.gov.au/documents/resources/annual-wage-review-2026-decision-announcement.pdf",
+        checked: "2026-12-14"
+    },
+
+    caLabourCodeMinimumWage: {
+        authors: ["Parliament of Canada"],
+        year: "1985",
+        title: "Canada Labour Code (R.S.C., 1985, c. L-2), section 178.1: annual adjustment of the minimum wage",
+        publisher: "Department of Justice Canada",
+        url: "https://laws-lois.justice.gc.ca/eng/acts/L-2/page-25.html",
+        checked: "2026-12-14"
+    },
+
+    bankOfCanadaMprOctober2026: {
+        authors: ["Bank of Canada"],
+        year: "2026",
+        title: "Monetary Policy Report, October 2026: projections",
+        publisher: "Bank of Canada",
+        url: "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/projections/",
         checked: "2026-12-14"
     },
 

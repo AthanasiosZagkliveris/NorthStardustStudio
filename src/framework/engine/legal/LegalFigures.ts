@@ -26,6 +26,23 @@ interface DatedValue<T> {
     published?: string;
     /** false where `from` is only a day the value was found in force (the source gives no start): the "i" then says "In force on", not "In force from". */
     startKnown?: false;
+    /** An official estimate of a later value, not yet set in law (the Low Pay Commission's "central estimate"): never in force (`figureOn` skips it), used
+     *  by `figureExpectedOn` for its year ahead of the law's formula and the trend (Research 25 s5.7, level 3). */
+    estimate?: { source: Source };
+}
+
+/**
+ * A yearly rise the law itself sets by a formula (Research 25 s5.7, level 2): on each anniversary of the last value, the value grows by the price rise of the
+ * calendar year before, rounded up to `roundUpTo`, never falling. Until the prices are published, `forecast` holds the official inflation forecast for each
+ * year (per cent), from `forecastSource`; a year the forecast does not reach falls back to the trend.
+ */
+interface Indexation {
+    roundUpTo: number;
+    forecast: Readonly<Record<string, number>>;
+    law: Source;
+    forecastSource: Source;
+    /** What the "i" says the rise is: "the law's yearly rise by consumer prices, with the Bank of Canada's forecast". */
+    basis: string;
 }
 
 export interface LegalFigure<T = unknown> {
@@ -42,6 +59,8 @@ export interface LegalFigure<T = unknown> {
     /** What the "i" adds, where the figure has a variant the register does not hold (a region's or a small employer's rate). */
     note?: string;
     source: Source;
+    /** Where the law sets the yearly rise by a formula. */
+    indexation?: Indexation;
     /** The day the values were last read from the source (YYYY-MM-DD). */
     checked: string;
     review: Review;
@@ -149,15 +168,24 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         country: "CA",
         label: "Federal minimum wage",
         unit: "per hour",
-        // (For the federally regulated sectors (banks, telecoms, transport between provinces); a province's own rate applies to everyone else (a later row).
-        // Raised each 1 April by the previous year's average Consumer Price Index.)
+        // (For the federally regulated sectors (banks, telecoms, transport between provinces); a province's own rate applies to everyone else (a later row).)
         values: [
             { from: "2025-04-01", value: { "0": 17.75 } },
             { from: "2026-04-01", value: { "0": 18.15 } }
         ],
         source: SOURCES.caFederalMinimumWage,
+        // (Canada Labour Code s178.1: each 1 April, by the ratio of the previous calendar year's average Consumer Price Index to the year before's, rounded up
+        // to the nearest $0.05, never lower. The Bank of Canada's October 2026 projection: CPI inflation 2.9% in 2026, 3.1% in 2027, 2.2% in 2028.)
+        indexation: {
+            roundUpTo: 0.05,
+            forecast: { "2026": 2.9, "2027": 3.1, "2028": 2.2 },
+            law: SOURCES.caLabourCodeMinimumWage,
+            forecastSource: SOURCES.bankOfCanadaMprOctober2026,
+            basis: "the law's yearly rise by consumer prices, with the Bank of Canada's forecast"
+        },
         checked: "2026-12-14",
-        review: { yearlyOn: "03-01" }
+        // (The Bank of Canada's projection changes each quarter (January, April, July, October); the new rate is announced before 1 April.)
+        review: { months: 3 }
     },
     // THE CONSUMPTION-TAX REGISTRATION THRESHOLD, over 12 months (Questions 10, section 2: LegalSuggestions reads it). "0" the one threshold; Ireland's
     // "services" (and mixed) and "goods". Reviewed yearly, after each country's budget.
@@ -279,11 +307,12 @@ export function figureOn<T = unknown>(id: string, country: string, date: Date | 
     if (!figure) {
         return null;
     }
-    const index = figure.values.filter(entry => entry.from <= day).length - 1;
+    const published = figure.values.filter(entry => !entry.estimate);
+    const index = published.filter(entry => entry.from <= day).length - 1;
     if (index < 0) {
         return null;
     }
-    return { value: figure.values[index].value as T, from: figure.values[index].from, until: figure.values[index + 1]?.from ?? null };
+    return { value: published[index].value as T, from: published[index].from, until: published[index + 1]?.from ?? null };
 }
 
 /** How many past changes the expected rise is the average of (Research 25 s5.7). */
@@ -300,40 +329,74 @@ function bandsOf(value: unknown): Record<string, number> | null {
     return null;
 }
 
+/** What an expected value rests on, from the best supported (Research 25 s5.7; owner, 2026-12-14 10:04 UTC+2: "prioritise 1st the published, and then the
+ *  backed and labelled"): the law's formula with the official forecast, an official estimate, the trend of the last rises. */
+type Basis = "published" | "formula" | "estimate" | "trend";
+const BASIS_ORDER: readonly Basis[] = ["published", "formula", "estimate", "trend"];
+
 /**
- * THE VALUE EXPECTED ON A DAY (Research 25 s5.7): the published value while one is in force; after the last published value has run a year, the expected
- * value -- each later year (on the same day of the year as the last change) grows by the average yearly rise of the last three published changes, band by
- * band, to two decimals. `expected` says which it is; the "i" and the Review say "expected" beside a projected value. null where `figureOn` is null or the
- * figure is not a number (an edition is never projected).
+ * THE VALUE EXPECTED ON A DAY (Research 25 s5.7): the published value while one is in force. After the last published value has run a year, each later
+ * year (on the same day of the year as the last change) takes the best supported value there is: an official estimate for that year where one is held; else,
+ * where the law sets the rise by a formula, the formula with the official inflation forecast for the year before; else the trend, the average yearly rise of
+ * the last three published changes, band by band. Values are shown to two decimals. `expected` says whether the value is expected, `basis` on what it rests
+ * (the weakest step taken); the "i" and the Review say "expected" beside it. null where `figureOn` is null; a value that is not a figure (an edition's name)
+ * is never projected.
  */
-export function figureExpectedOn<T = unknown>(id: string, country: string, date: Date | string): { value: T; from: string; expected: boolean } | null {
+export function figureExpectedOn<T = unknown>(id: string, country: string, date: Date | string): { value: T; from: string; expected: boolean; basis: Basis } | null {
     const inForce = figureOn<T>(id, country, date);
     const figure = legalFigure(id, country);
-    if (!inForce || !figure || inForce.until !== null) {
-        return inForce && { value: inForce.value, from: inForce.from, expected: false };
+    if (!inForce || !figure) {
+        return null;
     }
+    const asPublished = { value: inForce.value, from: inForce.from, expected: false, basis: "published" as Basis };
     const day = dayOf(date);
     const [year, month, dayOfMonth] = inForce.from.split("-").map(Number);
+    const anniversary = (years: number) => dayOf(new Date(year + years, month - 1, dayOfMonth));
     let years = 0;
-    while (dayOf(new Date(year + years + 1, month - 1, dayOfMonth)) <= day) {
+    while ((inForce.until === null || anniversary(years + 1) < inForce.until) && anniversary(years + 1) <= day) {
         years++;
     }
     const last = bandsOf(inForce.value);
-    const recent = figure.values.slice(-(TREND_CHANGES + 1)).map(entry => bandsOf(entry.value));
-    if (years === 0 || !last || recent.length < 2 || recent.some(entry => entry === null)) {
-        return { value: inForce.value, from: inForce.from, expected: false };
+    if (inForce.until !== null || years === 0 || !last) {
+        return asPublished;
     }
-    const projected: Record<string, number> = {};
-    for (const band of Object.keys(last)) {
-        const rises = recent.slice(1).map((entry, index) => entry![band] / recent[index]![band]);
-        const rise = rises.reduce((sum, ratio) => sum + ratio, 0) / rises.length;
-        projected[band] = Math.round(last[band] * rise ** years * 100) / 100;
-    }
-    return {
-        value: (typeof inForce.value === "number" ? projected[""] : projected) as T,
-        from: dayOf(new Date(year + years, month - 1, dayOfMonth)),
-        expected: true
+    const published = figure.values.filter(entry => !entry.estimate);
+    const recent = published.slice(-(TREND_CHANGES + 1)).map(entry => bandsOf(entry.value));
+    const trendable = recent.length >= 2 && recent.every(entry => entry !== null);
+    let current = { ...last };
+    let basis: Basis = "published";
+    const weaker = (step: Basis) => {
+        basis = BASIS_ORDER.indexOf(step) > BASIS_ORDER.indexOf(basis) ? step : basis;
     };
+    for (let step = 1; step <= years; step++) {
+        const stepYear = year + step;
+        const estimate = figure.values.find(entry => entry.estimate && Number(entry.from.slice(0, 4)) === stepYear);
+        const inflation = figure.indexation?.forecast[String(stepYear - 1)];
+        if (estimate && bandsOf(estimate.value)) {
+            current = { ...bandsOf(estimate.value)! };
+            weaker("estimate");
+        } else if (figure.indexation && inflation !== undefined) {
+            const unit = figure.indexation.roundUpTo;
+            for (const band of Object.keys(current)) {
+                // (Rounded up to the law's step, never lower; the small allowance keeps a product like 18.15 x 1.029 from rounding up a step too far.)
+                current[band] = Math.max(current[band], Math.ceil(current[band] * (1 + inflation / 100) / unit - 1e-9) * unit);
+            }
+            weaker("formula");
+        } else if (trendable) {
+            for (const band of Object.keys(current)) {
+                const rises = recent.slice(1).map((entry, index) => entry![band] / recent[index]![band]);
+                current[band] *= rises.reduce((sum, ratio) => sum + ratio, 0) / rises.length;
+            }
+            weaker("trend");
+        } else {
+            return asPublished;
+        }
+    }
+    const shown: Record<string, number> = {};
+    for (const band of Object.keys(current)) {
+        shown[band] = Math.round(current[band] * 100) / 100;
+    }
+    return { value: (typeof inForce.value === "number" ? shown[""] : shown) as T, from: anniversary(years), expected: true, basis };
 }
 
 /**
@@ -373,6 +436,7 @@ function shownDay(day: string): string {
  * the place shows it ("£12.71"). Empty where the register holds no value on that day.
  *   "In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026."
  *   "Expected from 1 Apr 2028, the average of the last 3 rises. Checked 14 Dec 2026."
+ *   "Expected from 1 Apr 2027, the law's yearly rise by consumer prices, with the Bank of Canada's forecast. Checked 14 Dec 2026."
  */
 export function figureNote<T>(id: string, country: string, date: Date | string, shown: (value: T) => string): string {
     const figure = legalFigure(id, country);
@@ -383,7 +447,11 @@ export function figureNote<T>(id: string, country: string, date: Date | string, 
     }
     const checked = " Checked " + shownDay(figure.checked) + ".";
     if (expected.expected) {
-        return "Expected from " + shownDay(expected.from) + ", the average of the last " + Math.min(TREND_CHANGES, figure.values.length - 1) + " rises." + checked;
+        const published = figure.values.filter(entry => !entry.estimate).length;
+        const basis = expected.basis === "formula" ? figure.indexation!.basis
+            : expected.basis === "estimate" ? figure.values.filter(entry => entry.estimate && entry.from <= expected.from).reverse()[0].estimate!.source.publisher + "'s estimate"
+            : "the average of the last " + Math.min(TREND_CHANGES, published - 1) + " rises";
+        return "Expected from " + shownDay(expected.from) + ", " + basis + "." + checked;
     }
     const start = figure.values.find(entry => entry.from === inForce.from)?.startKnown === false ? "In force on " + shownDay(figure.checked) : "In force from " + shownDay(inForce.from);
     const next = inForce.until ? figure.values.find(entry => entry.from === inForce.until) : undefined;

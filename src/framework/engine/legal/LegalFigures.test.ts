@@ -76,6 +76,30 @@ describe("the figures register", () => {
         expect(figureExpectedOn("minimum-wage", "GB", "2020-01-01")).toBeNull();
     });
 
+    it("projects by the law's formula with the official inflation forecast before the trend, and by an official estimate before both", () => {
+        // (Canada Labour Code s178.1: up by the year before's price rise, rounded up to 5 cents; the Bank of Canada's forecast 2.9%, 3.1%, 2.2%.)
+        expect(figureExpectedOn("minimum-wage", "CA", "2027-04-01")).toMatchObject({ value: { "0": 18.7 }, from: "2027-04-01", expected: true, basis: "formula" });
+        expect(figureExpectedOn("minimum-wage", "CA", "2028-04-01")).toMatchObject({ value: { "0": 19.3 }, basis: "formula" });
+        expect(figureExpectedOn("minimum-wage", "CA", "2029-04-01")).toMatchObject({ value: { "0": 19.75 }, basis: "formula" });
+        // (No forecast for 2029: the trend takes over, and the value is labelled by its weakest step.)
+        expect(figureExpectedOn("minimum-wage", "CA", "2030-04-01")).toMatchObject({ value: { "0": Math.round(19.75 * (18.15 / 17.75) * 100) / 100 }, basis: "trend" });
+        expect(figureNote("minimum-wage", "CA", "2027-06-01", () => "")).toBe("Expected from 1 Apr 2027, the law's yearly rise by consumer prices, with the Bank of Canada's forecast. Checked 14 Dec 2026.");
+        expect(figureExpectedOn("minimum-wage", "GB", "2028-04-01")?.basis).toBe("trend");
+        expect(figureExpectedOn("minimum-wage", "GB", "2026-12-14")?.basis).toBe("published");
+
+        const gb = legalFigure("minimum-wage", "GB")! as unknown as { values: { from: string; value: Record<string, number>; estimate?: unknown }[] };
+        const estimate = { from: "2028-04-01", value: { "21": 13.6, "18": 11.6, "16": 8.55, apprentice: 8.55 }, estimate: { source: { publisher: "Low Pay Commission" } } };
+        gb.values.push(estimate);
+        try {
+            expect(figureOn("minimum-wage", "GB", "2028-06-01")?.from).toBe("2027-04-01");
+            expect(figureExpectedOn("minimum-wage", "GB", "2028-06-01")).toMatchObject({ value: estimate.value, basis: "estimate" });
+            expect(figureNote("minimum-wage", "GB", "2028-06-01", () => "")).toBe("Expected from 1 Apr 2028, Low Pay Commission's estimate. Checked 14 Dec 2026.");
+            expect(figureExpectedOn("minimum-wage", "GB", "2029-06-01")?.basis).toBe("trend");
+        } finally {
+            gb.values.pop();
+        }
+    });
+
     it("holds the consumption-tax registration thresholds of the five countries that have one", () => {
         expect(figureOn("consumption-tax-threshold", "GB", "2026-12-14")?.value).toEqual({ "0": 90000 });
         expect(figureOn("consumption-tax-threshold", "IE", "2026-12-14")?.value).toEqual({ services: 42500, goods: 85000 });

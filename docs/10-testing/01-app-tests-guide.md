@@ -3308,7 +3308,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
 
-### src/framework/engine/legal/ (5 files, 38 tests)
+### src/framework/engine/legal/ (5 files, 39 tests)
 
 #### LegalFacts.test.ts (7)
 
@@ -3322,14 +3322,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (9)
+#### LegalFigures.test.ts (10)
 
-- **the figures register** (9)
+- **the figures register** (10)
   - keeps every row sourced, checked and its values in date order
   - gives the value in force on a day, with when it started and when the next starts
   - gives the minimum wage by age and apprenticeship (gov.uk)
   - gives the minimum wage in each of the six countries, a US state's beside the federal one
   - projects a figure past its last published value by the average of its last three rises, marked expected
+  - projects by the law's formula with the official inflation forecast before the trend, and by an official estimate before both
   - holds the consumption-tax registration thresholds of the five countries that have one
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
