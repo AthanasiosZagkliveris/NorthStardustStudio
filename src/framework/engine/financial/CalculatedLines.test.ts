@@ -485,3 +485,46 @@ describe("the VAT or GST a marketplace adds to its fee (owner, 2026-12-14 10:27 
         expect(not.note).toContain("Plus VAT at 20%");
     });
 });
+
+describe("a marketplace with no fee card takes its fee all the same (owner, 2026-12-14 10:27 UTC+2: fees per marketplace)", () => {
+    const channel = (id: string, category: string, name: string, stages: string[]) => ({ id, category, name, offerings: ["*"], stages });
+    const engagementWith = (links: { id: string; segmentId: string; channelId: string; resourceId: string }[]) => asBusinessEngagementValue({
+        segments: [{ segmentId: "seg", offerings: [{ offeringId: "o1" }], channels: [
+            channel("web", "Website", "Online Store", ["purchase"]), channel("etsy", "Marketplace", "Etsy", ["purchase"])
+        ] }],
+        channelResources: links,
+        demand: { o1: { ...createDemand(), sources: [{ ...createDemandSource("other"), id: "s1", channelId: "etsy", estimate: "10" }] } }
+    });
+    const run = (engagement: ReturnType<typeof asBusinessEngagementValue>, notTaxRegistered = false, capability: object = {}) => {
+        const { foundation, revenuePage, lines, value, settings } = scenario(capability, {}, { price: "100", volume: "100" });
+        return calculatedLines({ foundation, revenuePage, lines, capability: value, settings, openingDate: OPENING, drawings: false, country: "GB", engagement, notTaxRegistered });
+    };
+
+    it("charges Etsy's row on the half of the revenue paid on Etsy", () => {
+        const result = run(engagementWith([]));
+        const etsy = result.percentageLines.find(line => line.id === "marketplace-fee:etsy");
+        expect(etsy?.label).toBe("Etsy fees");
+        const month = 3;
+        const revenue = revenuePageRevenue(result, month);
+        expect(etsy!.values[month]).toBeCloseTo(revenue / 2 * 0.1098 + revenue / 2 / 100 * 0.35, 1);
+    });
+
+    it("adds the VAT when the business is not registered, and says so", () => {
+        const plain = run(engagementWith([])).percentageLines.find(line => line.id === "marketplace-fee:etsy")!;
+        const taxed = run(engagementWith([]), true);
+        expect(taxed.percentageLines.find(line => line.id === "marketplace-fee:etsy")!.values[3]).toBeCloseTo(plain.values[3] * 1.2, 1);
+        expect(taxed.notes).toContain("Etsy: Plus VAT at 20%: the business is not VAT registered.");
+    });
+
+    it("never twice: a subchannel holding a fee card is charged through the card", () => {
+        const card = { offering: { providers: [supplier("etsy-fees", "platforms-payments", { name: "Etsy fees", startDate: "2027-01-01", cost: cost("", "percent-revenue") })] } };
+        const result = run(engagementWith([{ id: "l1", segmentId: "seg", channelId: "etsy", resourceId: "etsy-fees" }]), false, card);
+        expect(result.percentageLines.some(line => line.id === "marketplace-fee:etsy")).toBe(false);
+        expect(result.percentageLines.some(line => line.id === "etsy-fees")).toBe(true);
+    });
+});
+
+/** The revenue of a month, from the scenario's one stream (100 at 100 a month from April). */
+function revenuePageRevenue(_result: unknown, month: number): number {
+    return month >= 3 ? 100 * 100 : 0;
+}

@@ -1124,7 +1124,7 @@ export function offeringChannelRevenue(
 /** The channel category whose subchannels a payment service is (Card, Invoice, Bank transfer): how the founder takes the money on their own channels. */
 const PAYMENT_CHANNEL_CATEGORY = "Direct Payment";
 /** The channel category whose sales the marketplace takes the money for: its own fee only. */
-const MARKETPLACE_CHANNEL_CATEGORY = "Marketplace";
+export const MARKETPLACE_CHANNEL_CATEGORY = "Marketplace";
 /** The channel category of referrals and affiliates: a commission on the revenue of the Customer Source that names it. */
 const REFERRAL_CHANNEL_CATEGORY = "Referral & Affiliates";
 
