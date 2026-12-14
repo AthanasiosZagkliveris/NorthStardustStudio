@@ -18,7 +18,8 @@ export function openExternal(href: string) {
 
 /**
  * ONE HARVARD REFERENCE (Sources.ts, `harvardParts`): the authors and
- * year, the title of the work in italics, and its address, which is
+ * year, the title of the work (upright: Design 2 s16, "Reading for
+ * everyone"), and its address, which is
  * the link -- opened in the reader's own browser. A source whose
  * address is not on an accepted domain is drawn as plain text, never
  * as a link. Used by the "i" notes and by the References page.
@@ -27,8 +28,8 @@ export default function HarvardReference({ source }: { source: Source }) {
     const linked = isAcceptedUrl(source.url);
     return (
         <span className="harvard-reference">
-            {harvardParts(source).map((part, at) => part.italic
-                ? <em key={at}>{part.text}</em>
+            {harvardParts(source).map((part, at) => part.work
+                ? <cite key={at} className="harvard-reference-title">{part.text}</cite>
                 : part.link && linked
                     ? (
                         <TextLink as="a" key={at}

@@ -6,6 +6,13 @@
   box-sizing: border-box;
 }
 
+/* NO ITALICS IN THE APP (Design 2 s16, "Reading for everyone"; owner, 2026-12-14: "Already I have a rule regarding accessibility"): a slanted line is harder to
+   read for a reader with dyslexia (British Dyslexia Association, Dyslexia Style Guide), so the elements a browser slants by default stand upright too: the title
+   of a work in a Harvard reference (<cite>), an emphasis, a term. lint:reading fails any slant in src. */
+em, i, cite, dfn, var, address {
+  font-style: normal;
+}
+
 /* Always reserve the vertical scrollbar's width, whether or not the
    current page actually needs to scroll. Without this, a page short
    enough to fit the viewport has no scrollbar and its centered

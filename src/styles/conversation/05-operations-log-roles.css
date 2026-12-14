@@ -24,8 +24,6 @@
 .operational-log-empty{
 
     color:var(--text-subtle);
-    font-style:italic;
-
 }
 
 .operational-log-filters{
@@ -177,7 +175,6 @@
 .operational-log-retention-hint{
 
     font-size:var(--font-small);
-    font-style:italic;
     color:var(--text-subtle);
 
 }
@@ -325,8 +322,6 @@
 
     color:var(--text-subtle);
 
-    font-style:italic;
-
 }
 
 /* ==========================================================
@@ -344,8 +339,6 @@
 .roles-responsibilities-empty{
 
     color:var(--text-subtle);
-    font-style:italic;
-
 }
 
 .roles-responsibilities-table{
