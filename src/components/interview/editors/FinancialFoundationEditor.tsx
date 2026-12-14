@@ -1,4 +1,4 @@
-import { offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
+import { founderWorkingHours, offeringShareWeights } from "../../../framework/engine/DemandCapacity.ts";
 import CardBody from "../cards/CardBody.tsx";
 import { randomId } from "../../../framework/engine/answers/Readers.ts";
 import { labelWithCurrency } from "../../../framework/engine/financial/Currencies.ts";
@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan, fairPayTopUp } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -40,6 +40,8 @@ import { focusCard, type OpenPage } from "../tiles/jumpTo.ts";
 import { railId } from "../rails/railItems.ts";
 import { SurvivalCard, SurvivalSection, minimumPayOf, type SurvivalOwner } from "./SurvivalBudget.tsx";
 import { periodMonths } from "../../../framework/engine/financial/lists.ts";
+import { subdivisionOption } from "../../../framework/engine/legal/LegalEntityJurisdictions.ts";
+import { figureNote, legalFigure, minimumWageRange } from "../../../framework/engine/legal/LegalFigures.ts";
 import { toggledIn } from "../fields/toggledIn.ts";
 import TextLink from "../fields/TextLink.tsx";
 import { CATEGORY_INFO, LOAN_PAYMENT_HELP, LOAN_PRE_INTEREST_HELP, SECTIONS, explain } from "./financialFoundationTexts.ts";
@@ -482,10 +484,47 @@ export default function FinancialFoundationEditor({
     }
 
     /** The month the business's cash stops falling: the last month of the running costs' need (its span "Apr 2025 – Jan 2026" ends there); "" when revenue covers the costs from the start. */
+    /**
+     * BREAK EVEN WITH A FAIR PAY (Questions 20 s20; owner, 2026-12-13 21:23 UTC+2): the planned break even beside the one where each founder is paid at least the
+     * adult minimum wage for their working hours (fairPayTopUp). Null where no founder gives hours, so there is nothing to compare.
+     */
+    function fairBreakEven(): { planned: number | null; fair: number | null; rate: number | null } | null {
+        const organisation = legalEntity.organisation;
+        const region = subdivisionOption(organisation.country, organisation.subdivision)?.code;
+        if (!capability.founders.some(founder => (founderWorkingHours(founder) ?? 0) > 0)) {
+            return null;
+        }
+        const topUp = fairPayTopUp(capability.founders, lines, organisation.country, page.planStart, region);
+        const result = sustainability(revenuePage, page, lines, legalEntity, format, calculated, topUp);
+        return { planned: result.breakEvenMonth, fair: result.fairBreakEvenMonth, rate: minimumWageRange(organisation.country, new Date(), region)?.adult ?? null };
+    }
+
     function cashBreakEvenUntil(): string {
         const operating = position.needs.find(need => need.id === "initial-operating");
         const when = operating && operating.amount > 0.005 ? operating.when : "";
         return when.split(" \u2013 ").pop() ?? "";
+    }
+
+    /** The tile "Break even with a fair pay": its month, the planned one beside it where they differ, the rate and its source in its "i". */
+    function fairTile() {
+        const fair = fairBreakEven();
+        if (!fair) {
+            return [];
+        }
+        const country = legalEntity.organisation.country;
+        const monthText = (month: number | null) => month === null ? "Not in the plan" : planMonthLabel(page.planStart, month);
+        const source = legalFigure("minimum-wage", country);
+        return [{
+            label: "Break even with a fair pay",
+            value: monthText(fair.fair),
+            ...(fair.fair !== fair.planned ? { tone: "risk" as const, detail: ["Planned: " + monthText(fair.planned)] } : {}),
+            info: [
+                "The month the business would break even if each founder were paid at least the adult minimum wage for the hours they give. The planned break even counts the pay as typed.",
+                ...(fair.rate !== null ? ["The adult minimum wage today: " + format(fair.rate) + " an hour."] : []),
+                ...[figureNote<Record<string, number>>("minimum-wage", country, new Date(), bands => format(Math.max(...Object.values(bands))))].filter(text => text !== ""),
+                ...(source ? [{ title: "Source", source: source.source }] : [])
+            ] as InfoPoint[]
+        }];
     }
 
     /**
@@ -596,7 +635,8 @@ export default function FinancialFoundationEditor({
                             ...position.needs.filter(need => need.amount > 0.005).map(need => need.label + ": " + format(need.amount) + (need.when ? ", " + need.when : "") + "."),
                             "The same figure is the Total Funding Need on the Funding tile, where the money that covers it is recorded."
                         ]
-                    }] : [])
+                    }] : []),
+                    ...fairTile()
                 ]} />
                 {cashLevers(largestLaunch ? { name: largestLaunch.line.name.trim() || "A cost", amount: largestLaunch.amount } : undefined)}
 

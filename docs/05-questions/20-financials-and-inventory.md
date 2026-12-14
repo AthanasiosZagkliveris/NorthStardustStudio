@@ -507,3 +507,12 @@ His words: "No need any age band, there are specific wadges. 1. Cannot go lower 
 - **Between the two:** the price's label carries the red "!" (Interface 9 s7): the pay an hour against the adult rate, "legal only for someone younger or an apprentice", the figure's in-force date (`figureNote`) and its source.
 - No age is asked: the founder knows who they hire. Partners and Suppliers are independent and not checked; a founder's own pay is the survival budget's and fair pay's.
 
+## 20. Break even with a fair pay (owner, 2026-12-13 21:23 UTC+2; built 2026-12-14)
+
+A founder may plan to take little or nothing at first, which brings the planned break even forward. Beside it the app shows the month the business would break even if each founder were paid at least the adult minimum wage for the hours they give.
+
+- **Where:** the Costs dialog, a tile "Break even with a fair pay" after Cash to break even; in the Business Plan's Milestones and key figures, the row "Break even with a fair pay" after "Break even". Shown only where a founder gives working hours (Infrastructure → Founders).
+- **The sum:** for each founder, the adult minimum wage of the month (`minimumWageRange(country, month, region).adult`, the figures register, Research 25) times their working hours a month, less the pay they take (the salary typed, or else the owner's minimum pay counted in Costs, or nothing), never below £0, from the month their pay starts. That top-up is added to each month's costs before the income tax, and the first month at or above break even is the fair one (`fairPayTopUp` in fairPay.ts; `sustainability(..., fairPay)` returns `fairBreakEvenMonth`).
+- **The tile:** its month, or "Not in the plan"; where it differs from the planned month, the risk tone and "Planned: <month>" beside it. Its "i": what it counts, the adult rate today, the rate's in-force note and source.
+- No new question; nothing is changed in the cash flow.
+

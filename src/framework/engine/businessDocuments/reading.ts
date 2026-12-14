@@ -8,11 +8,11 @@ import { type ExportSectionContent } from "../export/ExportContentBuilder.ts";
 import { sessionExportContext } from "../export/ExportContentBuilder.ts";
 import { ownersTakeDrawings } from "../financial/FinancialForecast.ts";
 import { capabilityOf, costLines, heading, labelled } from "../export/ExportRenderers.ts";
-import { planLength, withDemand, allFunding, asFinancialFoundationValue, asFinancialSustainabilityValue, financialPosition, fundingType, isNonCash, statusStanding, parseAmount, moneyFormatter, planMonthLabel, incomeTaxRate, assetUnitCostsOf, sustainability, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type RevenueStreamValue } from "../financial/FinancialModel.ts";
+import { planLength, withDemand, allFunding, asFinancialFoundationValue, asFinancialSustainabilityValue, financialPosition, fundingType, isNonCash, statusStanding, parseAmount, moneyFormatter, planMonthLabel, incomeTaxRate, assetUnitCostsOf, sustainability, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, fairPayTopUp, type CostLine, type RevenueStreamValue } from "../financial/FinancialModel.ts";
 import { calculatedLines } from "../financial/CalculatedLines.ts";
 import { contingencyFunds, launchNeedOf } from "../financial/ContingencyFunds.ts";
 import { asGlobalSettings, capitalisationLimitOf, stageDurationsOf } from "../GlobalSettings.ts";
-import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
+import { countryCurrency, subdivisionOption } from "../legal/LegalEntityJurisdictions.ts";
 import { joinNames, preparedMonth, websiteOf } from "./plan.ts";
 import { segmentIdentityOf, settledSegmentAnswers } from "../SegmentContext.ts";
 import { effectiveOfferingAnswers, effectiveProfileAnswers } from "../answers/EffectiveAnswers.ts";
@@ -296,7 +296,9 @@ function readFoundationNow(sessions: FoundationSessions, options?: { wholeOnly?:
         : undefined;
 
     const position = financialPosition(financial, lines, legalEntity, currency, format, revenuePage, launched?.launch);
-    const outlook = sustainability(revenuePage, financial, lines, legalEntity, format, calculated);
+    // (With the break even where each founder is paid at least the adult minimum wage for their hours: the Costs dialog's "Break even with a fair pay".)
+    const outlook = sustainability(revenuePage, financial, lines, legalEntity, format, calculated,
+        fairPayTopUp(capability.founders, lines, legalEntity.organisation.country, financial.planStart, subdivisionOption(legalEntity.organisation.country, legalEntity.organisation.subdivision)?.code));
 
     const name = text(legalEntity.organisation.name) || text(sessions.organisationName) || "The organisation";
 
