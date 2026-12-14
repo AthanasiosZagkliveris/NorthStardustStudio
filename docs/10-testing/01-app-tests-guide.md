@@ -116,20 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-<<<<<<< HEAD
-**2,487 tests in 236 files.**
-=======
-**2,484 tests in 235 files.**
->>>>>>> cc7c126 (What one sale uses, and the resource that limits the sales)
+**2,490 tests in 236 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,061 | 106 |
-<<<<<<< HEAD
-| [Business rules](#business-rules-every-test) | 943 | 74 |
-=======
-| [Business rules](#business-rules-every-test) | 940 | 73 |
->>>>>>> cc7c126 (What one sale uses, and the resource that limits the sales)
+| [Screens](#screens-every-test) | 1,062 | 106 |
+| [Business rules](#business-rules-every-test) | 945 | 74 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -137,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,061 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,062 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1910,11 +1902,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-<<<<<<< HEAD
-74 files, 943 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
-=======
-73 files, 940 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
->>>>>>> cc7c126 (What one sale uses, and the resource that limits the sales)
+74 files, 945 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (41 files, 465 tests)
 

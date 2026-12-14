@@ -830,7 +830,7 @@ export function capacityCeiling(founders: readonly (FounderHours & { id: string 
 }
 
 /** One thing an Offering's sales a month are limited by, and how many it allows. */
-export interface OfferingLimit {
+interface OfferingLimit {
     kind: "founders" | "person" | "equipment";
     /** The founders' hours, a person's name, or the equipment's name. */
     name: string;
