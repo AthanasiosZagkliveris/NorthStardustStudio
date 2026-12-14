@@ -142,7 +142,7 @@ describe("the channel resources table, derived", () => {
     test("the summary adds up the rows: annual / 12 into the month, per-order apart, one-time apart", () => {
         // 25 + 120 / 12 + 100 = 135 a month.
         expect(table.summary).toEqual({ fixedPerMonth: 135, oneTime: 400, variable: [{ words: "per order", amount: 1.4 }], notSummed: 0 });
-        expect(table.summaryText).toBe("Fixed per month: £135 · Variable: £1.40 per order · One-time: £400");
+        expect(table.summaryLines).toEqual(["Fixed per month: £135", "Variable: £1.40 per order", "One-time: £400"]);
     });
 
     test("a share of revenue reads as a percentage, every other variable cost as an amount", () => {
@@ -153,13 +153,13 @@ describe("the channel resources table, derived", () => {
         const cap = asBusinessCapabilityValue(undefined);
         const fee = capabilityCards({ ...cap, offering: { ...cap.offering, resources: [slot("card-fee", "Card fees", { price: "1.5", frequency: "percent-revenue", offeringIds: ["off-a"] })] } } as typeof cap);
         const engaged = { ...engagement, channelResources: [{ id: "l-fee", segmentId: "seg-1", channelId: "mail", resourceId: "card-fee", actionIds: [] }] };
-        expect(buildChannelResourceTable(engaged, segment, fee, "GBP", offerings).summaryText).toBe("Variable: 1.5% of revenue");
+        expect(buildChannelResourceTable(engaged, segment, fee, "GBP", offerings).summaryLines).toEqual(["Variable: 1.5% of revenue"]);
     });
 
     test("with no channels there are no rows and no summary", () => {
         const empty = buildChannelResourceTable(engagement, { ...segment, channels: [] }, cards, "GBP");
         expect(empty.rows).toEqual([]);
-        expect(empty.summaryText).toBe("");
+        expect(empty.summaryLines).toEqual([]);
     });
 
     test("Lumen & Loom's first Segment: every linked card once", () => {

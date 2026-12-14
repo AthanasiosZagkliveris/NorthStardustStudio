@@ -188,7 +188,7 @@ export function costCardAmountText(card: CostCard, currency: string): string {
 }
 
 /**
- * "Costs: £180 a month · £400 one-time": what a channel's resources
+ * "Costs: £180 a month and £400 one-time": what a channel's resources
  * cost, by how often -- a yearly one as a twelfth a month. Null with
  * none priced.
  */
@@ -218,7 +218,8 @@ export function channelCostSummary(cards: readonly CostCard[], currency: string,
 
     // (Whether part of it is shared is said in the line's "i", never in brackets: owner, 2026-11-20 18:35 UTC+2; ChannelResources.tsx.)
     void shared;
-    return parts.length > 0 ? "Costs: " + parts.join(" · ") : null;
+    // (Said as a sentence, never joined by "·": Design 2 s16, "Reading for everyone", item 3.)
+    return parts.length > 0 ? "Costs: " + (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1]) : null;
 
 }
 

@@ -605,8 +605,8 @@ describe("action markers in the Customer Channel table", () => {
         const words = () => within(card() as HTMLElement).getByRole("button", { name: "2 actions" });
         // The card has no symbol: its summary line says "2 actions" (one action: "action"; none: "no actions").
         expect(card().querySelector(".action-symbol")).toBeNull();
-        expect(card().querySelector(".business-channel-resource-summary")?.textContent).toBe("No cost yet · 2 actions");
-        expect(document.querySelector('[data-channel-resource="link-ads"] .business-channel-resource-summary')?.textContent).toBe("No cost yet · action");
+        expect(card().querySelector(".business-channel-resource-summary")?.textContent).toBe("No cost yet2 actions");
+        expect(document.querySelector('[data-channel-resource="link-ads"] .business-channel-resource-summary')?.textContent).toBe("No cost yetaction");
         fireEvent.click(words());
         expect(words().getAttribute("aria-pressed")).toBe("true");
         expect(collapsed("a-pins")).toEqual([true]);
