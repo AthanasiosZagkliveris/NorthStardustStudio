@@ -191,6 +191,29 @@
 
 }
 
+/* THE WARNING MARK (owner, 2026-12-14: "a red exclamation mark, and by clicking the user could read the warning"): the "i"'s disc, size and press area, its
+   ring and letter in the danger ink (--text-danger on --line-danger, 4.5:1 on the cards' grounds), filled red under the pointer. Never tinted by its card:
+   a warning reads the same everywhere. */
+.info-note-button.info-note-warning,
+.info-note-button.info-note-warning:not(:hover):not(:focus-visible):not([aria-expanded="true"]){
+
+    border-color:var(--line-danger);
+
+    color:var(--text-danger);
+
+}
+
+.info-note-button.info-note-warning:hover,
+.info-note-button.info-note-warning[aria-expanded="true"]{
+
+    border-color:var(--bg-danger);
+
+    background:var(--bg-danger);
+
+    color:var(--text-on-fill);
+
+}
+
 /* Floated over the page for the reason every other panel here is:
    the fields are already laid out, and asking what a label means
    should not move what is under it. */

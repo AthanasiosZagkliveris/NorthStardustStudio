@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,535 tests in 243 files.**
+**2,537 tests in 243 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,070 | 108 |
-| [Business rules](#business-rules-every-test) | 982 | 79 |
+| [Screens](#screens-every-test) | 1,071 | 108 |
+| [Business rules](#business-rules-every-test) | 983 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-108 files, 1,070 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+108 files, 1,071 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1242,7 +1242,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - start a line of the Values for each kind ticked, in empty Values
   - never write into Values the founder wrote
 
-### src/components/interview/fields/ (13 files, 63 tests)
+### src/components/interview/fields/ (13 files, 64 tests)
 
 #### DynamicTable.test.tsx (5)
 
@@ -1279,14 +1279,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - joins a hyphen to the letter after it
   - leaves a hyphen that does not stand between two letters
 
-#### InfoNote.test.tsx (5)
+#### InfoNote.test.tsx (6)
 
-- **InfoNote** (5)
+- **InfoNote** (6)
   - renders a Formula point and a source link
   - never links a source whose domain is not accepted
   - glues the i to the last word of its label
   - leaves a label without a note as plain text
   - opens inside a locked card's disabled fieldset, by tap and by key (owner, 2026-12-03)
+  - draws a warning as a red "!" that opens its note as an "i" does (owner, 2026-12-14)
 
 #### InterviewInput.test.tsx (5)
 
@@ -1918,7 +1919,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-79 files, 982 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+79 files, 983 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -3351,7 +3352,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (6 files, 44 tests)
+### src/framework/engine/legal/ (6 files, 45 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3373,12 +3374,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (11)
+#### LegalFigures.test.ts (12)
 
-- **the figures register** (10)
+- **the figures register** (11)
   - keeps every row sourced, checked and its values in date order
   - gives the value in force on a day, with when it started and when the next starts
   - gives the minimum wage by age and apprenticeship (gov.uk)
+  - holds a Staff card's pay to the lowest legal rate and warns under the adult rate (owner, 2026-12-14)
   - gives the minimum wage in each of the six countries, a US state's beside the federal one
   - projects a figure past its last published value by the average of its last three rises, marked expected
   - projects by the law's formula with the official inflation forecast before the trend, and by an official estimate before both

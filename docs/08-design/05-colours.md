@@ -272,7 +272,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--text-black` | Text | #000000 | #e6e8eb | #2c251c | 4 |  |
 | `--text-body` | Text | #242424 | #e3e5e8 | #3b2f25 | 4 | 6 |
 | `--text-button-hover` | Text | #0b57d0 | #e6e8eb | #3a5a78 | 1 |  |
-| `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 8 | 6, 8 |
+| `--text-danger` | Text | #b00020 | #ff9b96 | #8d3837 | 9 | 6, 8 |
 | `--text-danger-alt` | Text | #7f0917 | #fdb6ac | #75201a | 2 | 6 |
 | `--text-danger-deep` | Text | #c2162a | #fdb6ac | #75201a | 1 |  |
 | `--text-deep` | Text | #16181c | #e3e5e8 | #2c251c | 1 |  |
@@ -300,7 +300,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--bg-budget` | Backgrounds | #4f46e5 | #4f46e5 | #4f55ad | 2 | 2, 7 |
 | `--bg-caution` | Backgrounds | #b13d10 | #a34d0f | #9a5328 | 1 |  |
 | `--bg-chart` | Backgrounds | #eff0f1 | #2f3338 | #f8efe0 | 1 |  |
-| `--bg-danger` | Backgrounds | #b00020 | #9e1616 | #8d3837 | 1 |  |
+| `--bg-danger` | Backgrounds | #b00020 | #9e1616 | #8d3837 | 2 |  |
 | `--bg-danger-deep` | Backgrounds | #c2162a | #b6322c | #75201a | 1 |  |
 | `--bg-danger-pressed` | Backgrounds | #7f0917 | #b6322c | #75201a | 1 |  |
 | `--bg-danger-strong` | Backgrounds | #c2162a | #b6322c | #a34a40 | 4 | 5, 8 |
@@ -357,7 +357,7 @@ Written by `npm run docs:colours` from `tokens.ts` and the source files that nam
 | `--line-card` | Lines | #c8cbcf | #52565b | #b9b0a2 | 15 | 3 |
 | `--line-caution` | Lines | #b13d10 | #e07839 | #9a5328 | 1 |  |
 | `--line-chart` | Lines | #fafafa | #212121 | #f8efe0 | 1 |  |
-| `--line-danger` | Lines | #b00020 | #ef675b | #8d3837 | 5 |  |
+| `--line-danger` | Lines | #b00020 | #ef675b | #8d3837 | 6 |  |
 | `--line-noted` | A field or card a note links to | #d15226 | #ee996a | #9a5328 | 1 | 3 |
 | `--glow-noted` | Its soft outer glow | rgba(209, 82, 38, 0.4) | rgba(238, 153, 106, 0.28) | rgba(154, 83, 40, 0.4) | 1 | 3 |
 | `--line-danger-alt` | Its tint | #7f0917 | #ff9b96 | #75201a | 1 |  |
@@ -676,7 +676,7 @@ Each of these meets a ground somewhere, but `tokens.ts` has no pair that measure
 | `conversation/09-brand-style-cards.css` | `--bg-card-tint`, `--bg-help`, `--bg-panel`, `--bg-primary`, `--line-primary`, `--text-default`, `--text-on-fill`, `--text-subtle`, `--theme-bg-bar`, `--theme-bg-bar-hover`, `--theme-bg-bar-open`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-bar-open`, `--theme-line-edge`, `--theme-text-bar-ink` |
 | `conversation/10-remove-buttons.css` | `--bg-danger-strong`, `--bg-surface`, `--line-card`, `--line-danger-strong`, `--line-primary`, `--text-default`, `--text-faint`, `--text-on-fill`, `--theme-bg-ground`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-accent-deeper` |
 | `conversation/11-legal-entity.css` | `--bg-card-tint`, `--bg-caution`, `--bg-danger`, `--bg-met`, `--bg-met-tint`, `--bg-over`, `--bg-panel`, `--bg-short-tint`, `--bg-surface`, `--bg-warn`, `--line-card`, `--line-danger`, `--line-met`, `--line-rule`, `--line-short`, `--line-warn`, `--text-danger-alt`, `--text-default`, `--text-met-ink`, `--text-muted`, `--text-on-fill`, `--text-short-ink`, `--text-strong`, `--text-subtle`, `--text-warn` |
-| `conversation/12-info-note.css` | `--bg-primary`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-primary`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-secondary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-text-ink` |
+| `conversation/12-info-note.css` | `--bg-danger`, `--bg-primary`, `--bg-surface`, `--capability-title-base`, `--line-card`, `--line-danger`, `--line-primary`, `--text-danger`, `--text-default`, `--text-on-fill`, `--text-primary`, `--text-secondary`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-text-ink` |
 | `conversation/13-business-foundation.css` | `--bg-card-tint`, `--bg-primary`, `--bg-surface`, `--line-card`, `--line-rule`, `--text-default`, `--text-muted`, `--text-on-fill`, `--text-primary`, `--text-subtle`, `--theme-bg-ground`, `--theme-bg-ink`, `--theme-bg-inner`, `--theme-ground-paper`, `--theme-line-accent`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink`, `--title-ink` |
 | `conversation/14-business-customer-engagement-1.css` | `--line-rule`, `--text-default`, `--text-muted`, `--theme-bg-ground`, `--theme-bg-hover`, `--theme-bg-inner`, `--theme-bg-wash`, `--theme-ground-paper`, `--theme-line-edge`, `--theme-line-ink`, `--theme-text-ink` |
 | `conversation/15-business-customer-engagement-2.css` | `--bg-panel`, `--line-primary`, `--text-default`, `--text-subtle`, `--theme-bg-hover`, `--theme-ground-paper`, `--theme-line-ink`, `--theme-text-ink` |

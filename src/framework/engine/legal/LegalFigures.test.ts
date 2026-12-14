@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, legalFigure, minimumWageOn, nextReview, type LegalFigure } from "./LegalFigures.ts";
+import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, hourlyPayOf, legalFigure, minimumWageOn, minimumWageRange, payAgainstMinimum, nextReview, type LegalFigure } from "./LegalFigures.ts";
 
 /* THE FIGURES THE LAW SETS (Research 25, section 5). */
 describe("the figures register", () => {
@@ -38,6 +38,22 @@ describe("the figures register", () => {
         expect(minimumWageOn("GB", "2026-06-01", 25, { apprentice: { firstYear: false } })).toBe(12.71);
         expect(minimumWageOn("GB", "2026-06-01", 15)).toBeNull();
         expect(minimumWageOn("XX", "2026-06-01", 25)).toBeNull();
+    });
+
+    it("holds a Staff card's pay to the lowest legal rate and warns under the adult rate (owner, 2026-12-14)", () => {
+        expect(minimumWageRange("GB", "2026-06-01")).toEqual({ lowest: 8, adult: 12.71 });
+        expect(minimumWageRange("NZ", "2026-06-01")?.lowest).toBeLessThan(minimumWageRange("NZ", "2026-06-01")!.adult);
+        expect(minimumWageRange("XX", "2026-06-01")).toBeNull();
+        const gb = minimumWageRange("GB", "2026-06-01");
+        expect(payAgainstMinimum(7.5, gb)).toBe("below");
+        expect(payAgainstMinimum(8, gb)).toBe("under-adult");
+        expect(payAgainstMinimum(12.705, gb)).toBe("ok");
+        expect(payAgainstMinimum(15, gb)).toBe("ok");
+        expect(payAgainstMinimum(null, gb)).toBe("ok");
+        expect(hourlyPayOf({ price: "12", frequency: "per-unit", unit: "hour" })).toBe(12);
+        expect(hourlyPayOf({ price: "1,600", frequency: "monthly", unit: "" }, "160")).toBe(10);
+        expect(hourlyPayOf({ price: "1600", frequency: "monthly", unit: "" })).toBeNull();
+        expect(hourlyPayOf({ price: "", frequency: "per-unit", unit: "hour" })).toBeNull();
     });
 
     it("gives the minimum wage in each of the six countries, a US state's beside the federal one", () => {

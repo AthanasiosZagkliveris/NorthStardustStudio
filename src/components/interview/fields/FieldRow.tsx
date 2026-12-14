@@ -7,9 +7,11 @@ import { FieldMark, FieldStatus } from "./fieldMarks.tsx";
 /**
  * THE HEAD OF A FIELD: its label (the field label) with its "i" 6px after the last word (`info`), its mark and its status line (inside the label, or after it inside the "i"'s holder: `statusAfter`), and what a place adds after its words (`extra`, a link symbol). The Business fields and the Legal Entity section's fields draw their label here; each passes its own classes.
  */
-export function FieldHead({ label, info, fullList = false, infoLead = false, keyLabel, labelClass, infoClass, statusAfter = false, extra, note }: {
+export function FieldHead({ label, info, infoTone, fullList = false, infoLead = false, keyLabel, labelClass, infoClass, statusAfter = false, extra, note }: {
     label: string;
     info?: readonly InfoPoint[];
+    /** The "i" drawn as the red warning mark ("!"): its points say what is wrong (InfoNote `tone`). */
+    infoTone?: "warning";
     fullList?: boolean;
     /** The first point of the "i" is its lead, plain text over the list (InfoNote `lead`). */
     infoLead?: boolean;
@@ -29,7 +31,7 @@ export function FieldHead({ label, info, fullList = false, infoLead = false, key
             <span className={infoClass}>
                 <FieldLabel className={labelClass}>
                     <InfoText text={label}>
-                        <InfoNote label={label} points={[...info]} fullList={fullList} lead={infoLead} />
+                        <InfoNote label={label} points={[...info]} fullList={fullList} lead={infoLead} tone={infoTone} />
                     </InfoText>
                     {note ? <> {note}</> : null}
                     <FieldMark label={label} keyLabel={keyLabel} />

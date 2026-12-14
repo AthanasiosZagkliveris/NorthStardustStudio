@@ -494,3 +494,15 @@ What each owner needs from the business a month to live on, as Start Up Loans' P
 - **One budget, not two** (owner's rule, "optimise": no duplicate fields): the tile replaces the Personal Survival Budget's two cells on the founder's card (household income and costs a month, s13). A founder the business pays no salary still has their Minimum Pay counted in Costs as the owner's minimum pay (s13 step 2), now read from the tile; a household typed on the card before still counts until a budget is made.
 - **The owner's pay against it** (owner, 2026-12-14 14:50 UTC+2, the card "Warn when the pay is below it"): the cash flow keeps the pay the founder set; where a salary is below the owner's Minimum Pay, the pay gets the warning mark (Interface 9 s7), in every country. Built after the minimum wage's warning mark.
 - **Not yet**: the lender's page in the documents is the funding work's.
+
+## 19. Staff pay and the minimum wage (owner, 2026-12-14 11:5x UTC+2)
+
+His words: "No need any age band, there are specific wadges. 1. Cannot go lower that the minimum. 2. If the wadges are above the legal (above 21) no need to ask anything. 3. If goes between minimum (total) and the minimum (above 21), just appear a warning message."
+
+- **Read from the register only:** the rates come from `minimumWageRange(country, date, region)` in LegalFigures.ts (Research 25): the lowest rate in force (in GB the under-18 and apprentice rate) and the adult rate (in GB 21 and over), for the Organisation's country and region on the card's Start date (today where it has none). No rate is held anywhere else.
+- **The hourly pay:** a price per hour as typed; a monthly pay over the card's "Hours a month they can give" (`hourlyPayOf`). Without hours a monthly pay is not checked.
+- **Never below the lowest rate:** leaving the cell, a pay under it is raised to it (a month: the lowest rate times the hours, rounded up to the pound).
+- **At or above the adult rate:** nothing shown.
+- **Between the two:** the price's label carries the red "!" (Interface 9 s7): the pay an hour against the adult rate, "legal only for someone younger or an apprentice", the figure's in-force date (`figureNote`) and its source.
+- No age is asked: the founder knows who they hire. Partners and Suppliers are independent and not checked; a founder's own pay is the survival budget's and fair pay's.
+
