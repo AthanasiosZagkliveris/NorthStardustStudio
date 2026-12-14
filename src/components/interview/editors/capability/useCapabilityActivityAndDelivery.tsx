@@ -862,7 +862,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                 {!recurring && weeks > 0 && (
                     <p>
                         <span className="delivery-pace-label">While one runs:</span>{" "}
-                        {perPerson.map(row => row.label + " " + formatHours(row.hours / weeks) + " h a week").join(", ")}
+                        {perPerson.map(row => row.label + " " + hoursText(row.hours / weeks) + " a week").join(", ")}
                         {" for " + formatHours(weeks) + (weeks === 1 ? " week" : " weeks")}
                     </p>
                 )}
@@ -874,13 +874,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                                 <InfoText text="At expected sales:">
                                     <InfoNote label="Expected sales" points={["Expected: " + formatHours(expected.volume) + (recurring ? " active clients" : " a month") + ".", ...DELIVERY_HELP.expected]} fullList />
                                 </InfoText>
-                            </span>{" "}
-                            {[
-                                founders > 0 ? "founders " + inFounderUnit(founders * expected.volume) : "no founders' time",
-                                ...(external > 0 ? ["external " + formatHours(external * expected.volume) + " h a month"] : []),
-                                ...(!recurring && weeks > 0 ? ["about " + formatHours(running) + " running at once"] : []),
-                                ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "the equipment") + " holds " + formatHours(holds)] : [])
-                            ].join(" · ")}
+                            </span>
                         </p>
                     )
                     : (
@@ -888,14 +882,25 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             Add this Offering's expected sales under Sales Forecast on Foundation & Engagement to see the hours it takes a month.
                         </p>
                     )}
+                {expected && (
+                    /* (One figure a line, never joined by "·": Design 2 s16, "Reading for everyone", item 3.) */
+                    <ul className="financial-list">
+                        {[
+                            founders > 0 ? "Founders " + inFounderUnit(founders * expected.volume) : "No founders' time",
+                            ...(external > 0 ? ["External " + hoursText(external * expected.volume) + " a month"] : []),
+                            ...(!recurring && weeks > 0 ? ["About " + formatHours(running) + " running at once"] : []),
+                            ...(!recurring && weeks > 0 && equipment && holds > 0 ? [(equipment.name.trim() || "The equipment") + " holds " + formatHours(holds)] : [])
+                        ].map(line => <li key={line}>{line}</li>)}
+                    </ul>
+                )}
 
                 {/* (WHAT ONE SALE USES AND WHAT LIMITS THE SALES (owner, 2026-12-14 07:40 UTC+2, "a connection between resources per product"): each resource
                     one sale draws on, and the one that allows the fewest sales a month; Questions 19 s4.4. No new question: read from the hours, the
                     people's hours a month and DV7/DV8.) */}
                 {(() => {
                     const uses = [
-                        ...(founders > 0 ? ["founders " + formatHours(Math.round(founders * 100) / 100) + " h"] : []),
-                        ...perPerson.filter(row => row.external).map(row => row.label + " " + formatHours(Math.round((allocation[row.id] ?? 0) * 100) / 100) + " h"),
+                        ...(founders > 0 ? ["Founders " + hoursText(Math.round(founders * 100) / 100)] : []),
+                        ...perPerson.filter(row => row.external).map(row => row.label + " " + hoursText(Math.round((allocation[row.id] ?? 0) * 100) / 100)),
                         ...(!recurring && equipment && weeks > 0 ? [(equipment.name.trim() || "the equipment") + " for " + formatHours(readHours(delivery?.duration) ?? 0) + " weeks"] : [])
                     ];
                     const pays = oneSaleUses([
@@ -919,15 +924,19 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                         <>
                             {uses.length > 0 && (
                                 <p>
-                                    <span className="delivery-pace-label">One sale uses:</span>{" "}
-                                    {uses.join(" · ")}
+                                    <span className="delivery-pace-label">One sale uses:</span>
                                 </p>
+                            )}
+                            {uses.length > 0 && (
+                                <ul className="financial-list">{uses.map(line => <li key={line}>{line}</li>)}</ul>
                             )}
                             {pays.length > 0 && (
                                 <p>
-                                    <span className="delivery-pace-label">Each sale pays for:</span>{" "}
-                                    {pays.join(" · ")}
+                                    <span className="delivery-pace-label">Each sale pays for:</span>
                                 </p>
+                            )}
+                            {pays.length > 0 && (
+                                <ul className="financial-list">{pays.map(line => <li key={line}>{line}</li>)}</ul>
                             )}
                             {limit && (
                                 <p>

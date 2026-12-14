@@ -185,7 +185,7 @@ describe("Capacity & Delivery, Questions 19 (owner, 2026-11-17)", () => {
         openTile("Capacity & Delivery");
         openCard("Rugs");
         const card = document.querySelector(".floating-card-host")!.textContent ?? "";
-        expect(card).toContain("One sale uses: founders 6 h · Floor loom for 2 weeks");
+        expect(card).toContain("One sale uses:Founders 6 hoursFloor loom for 2 weeks");
         expect(card).toMatch(/Limited by:i? Floor loom, about 2 a month/);
     });
 

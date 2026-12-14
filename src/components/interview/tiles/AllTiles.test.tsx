@@ -224,14 +224,14 @@ describe("a share of revenue's whole fee, as the forecast charges it (owner, 202
         const own = { ...createGlobalSettings(), channelFees: [{ id: "f1", country: "GB", channel: "Stripe", commission: "1.5", fixedFee: "0.20", chargeback: "0", currency: "GBP", status: "checked", checked: "", note: "" }] };
         const fee = chargedFeeFor("Stripe", own as never, "GB", "GBP")!;
         // (1,000 a month in orders of 50: 1.5% is 15, and 20 orders at 0.20 is 4.)
-        expect(fee).toMatchObject({ percent: 1.5, perOrder: 0.2, text: "1.5% + 0.20 an order", note: null });
-        expect(shareLines(row, offerings, { o1: 1000 }, {}, fee, { o1: 50 }).map(line => costPerOfferingText(row, line))).toEqual(["1.5% + 0.20 an order, which is 19"]);
-        expect(tableRows(row, String, "GBP", fee)[0].cost).toBe("1.5% + 0.20 an order");
+        expect(fee).toMatchObject({ percent: 1.5, perOrder: 0.2, text: "1.5% and 0.20 an order", note: null });
+        expect(shareLines(row, offerings, { o1: 1000 }, {}, fee, { o1: 50 }).map(line => costPerOfferingText(row, line))).toEqual(["1.5% and 0.20 an order, which is 19"]);
+        expect(tableRows(row, String, "GBP", fee)[0].cost).toBe("1.5% and 0.20 an order");
 
         const dollars = { ...own, channelFees: [{ ...own.channelFees[0], channel: "Gumroad", commission: "10", fixedFee: "0.50", currency: "USD" }] };
         const foreign = chargedFeeFor("Gumroad", dollars as never, "GB", "GBP")!;
-        expect(foreign).toMatchObject({ perOrder: 0, text: "10% + USD 0.50 an order", note: "The US$0.50 per order is in US dollars, so the totals leave it out." });
-        expect(shareLines({ ...row, name: "Gumroad" } as FloorRow, offerings, { o1: 1000 }, {}, foreign, { o1: 50 }).map(line => costPerOfferingText(row, line))).toEqual(["10% + USD 0.50 an order, which is 100"]);
+        expect(foreign).toMatchObject({ perOrder: 0, text: "10% and USD 0.50 an order", note: "The US$0.50 per order is in US dollars, so the totals leave it out." });
+        expect(shareLines({ ...row, name: "Gumroad" } as FloorRow, offerings, { o1: 1000 }, {}, foreign, { o1: 50 }).map(line => costPerOfferingText(row, line))).toEqual(["10% and USD 0.50 an order, which is 100"]);
     });
 });
 
