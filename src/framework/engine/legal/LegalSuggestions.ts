@@ -1,5 +1,5 @@
 import { PREMISES_GROUP_ID, WORKSPACE_GROUP_ID } from "../answers/AnswerBusinessCapability.ts";
-import { LEGAL_FEES_CHECKED, paidStaffOf } from "./LegalStarts.ts";
+import { legalFeesChecked, paidStaffOf } from "./LegalStarts.ts";
 import { effectiveOfferingAnswers } from "../answers/EffectiveAnswers.ts";
 import { segmentIdentityOf, segmentIsBusiness } from "../SegmentContext.ts";
 import { usStateOf } from "./UsStates.ts";
@@ -7,7 +7,7 @@ import { COMPANY_FORM, musicFromCode, personalDataFromCode, productKindsFromCode
 import { streamRevenue } from "../financial/revenue.ts";
 import { planMonthLabel } from "../financial/period.ts";
 import type { Foundation } from "../businessDocuments/reading.ts";
-import { figureOn, legalFigure } from "./LegalFigures.ts";
+import { figureNote, figureOn, legalFigure } from "./LegalFigures.ts";
 
 /*
     (Stage 3, decisions 3 and 4: an insurance premium is costed once, on its Insurance card in Infrastructure & Capability, and business rates with the premises;
@@ -74,7 +74,9 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
             out.push({
                 rule: country + "-tax",
                 text: tax.name + ": register once your turnover passes " + money(tax.symbol, amount) + " in 12 months (or is expected to within the next 30 days). Your forecast passes it in "
-                    + planMonthLabel(f.financial.planStart, month) + ": register within 30 days of it. Registering earlier, by choice, is possible too.",
+                    + planMonthLabel(f.financial.planStart, month) + ": register within 30 days of it. Registering earlier, by choice, is possible too. "
+                    // (R3, Research 25 s6: when the threshold started and when the app last read it, before the Source link.)
+                    + figureNote<Record<string, number>>("consumption-tax-threshold", country, today, bands => money(tax.symbol, (goods ? bands.goods : undefined) ?? bands.services ?? bands["0"])),
                 source: legalFigure("consumption-tax-threshold", country)!.source.url
             });
         }
@@ -142,8 +144,10 @@ export function legalSuggestions(f: Foundation, today: Date = new Date()): Legal
     }
 
     // A FEE WHOSE OFFICIAL CHECK IS OVER 12 MONTHS OLD (decision 5).
-    const checked = new Date(LEGAL_FEES_CHECKED + "T00:00:00");
-    if (f.legalEntity.expenses.some(expense => expense.rule) && today.getTime() - checked.getTime() > 365 * 24 * 3600 * 1000) {
+    // (The day comes from the figures register's row for the country's registry fees, LegalFigures.ts.)
+    const checkedDay = legalFeesChecked(country);
+    const checked = new Date(checkedDay + "T00:00:00");
+    if (checkedDay && f.legalEntity.expenses.some(expense => expense.rule) && today.getTime() - checked.getTime() > 365 * 24 * 3600 * 1000) {
         out.push({ rule: "fees", text: "The official fees were last checked on " + checked.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ": check them again on their official pages.", source: "" });
     }
 

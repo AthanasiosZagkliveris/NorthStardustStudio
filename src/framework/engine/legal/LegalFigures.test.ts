@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEGAL_FIGURES, figureExpectedOn, figureOn, figuresDue, legalFigure, minimumWageOn, nextReview, type LegalFigure } from "./LegalFigures.ts";
+import { LEGAL_FIGURES, figureExpectedOn, figureNote, figureOn, figuresDue, legalFigure, minimumWageOn, nextReview, type LegalFigure } from "./LegalFigures.ts";
 
 /* THE FIGURES THE LAW SETS (Research 25, section 5). */
 describe("the figures register", () => {
@@ -81,6 +81,21 @@ describe("the figures register", () => {
         expect(figureOn("consumption-tax-threshold", "IE", "2026-12-14")?.value).toEqual({ services: 42500, goods: 85000 });
         expect(["CA", "AU", "NZ"].map(country => figureOn<Record<string, number>>("consumption-tax-threshold", country, "2026-12-14")?.value["0"])).toEqual([30000, 75000, 60000]);
         expect(figureOn("consumption-tax-threshold", "US", "2026-12-14")).toBeNull();
+    });
+
+    it("says in the \"i\" when a value started, the next one, and when it was checked", () => {
+        const adult = (bands: Record<string, number>) => "£" + bands["21"].toFixed(2);
+        expect(figureNote("minimum-wage", "GB", "2026-12-14", adult)).toBe("In force from 1 Apr 2026; £13.21 from 1 Apr 2027. Checked 14 Dec 2026.");
+        expect(figureNote("minimum-wage", "GB", "2027-06-01", adult)).toBe("In force from 1 Apr 2027. Checked 14 Dec 2026.");
+        expect(figureNote("minimum-wage", "GB", "2028-06-01", adult)).toBe("Expected from 1 Apr 2028, the average of the last 3 rises. Checked 14 Dec 2026.");
+        expect(figureNote("company-fees", "GB", "2026-12-14", () => "")).toBe("In force on 19 Nov 2026. Checked 19 Nov 2026.");
+        expect(figureNote("minimum-wage", "XX", "2026-12-14", () => "")).toBe("");
+    });
+
+    it("holds the company registry fees and the Universal Credit standard allowance", () => {
+        expect(figureOn("company-fees", "GB", "2026-12-14")?.value).toEqual({ formation: 100, annual: 50 });
+        expect(figureOn("company-fees", "NZ", "2026-12-14")?.value).toEqual({ formation: 136.55, annual: 57.2 });
+        expect(figureOn<Record<string, number>>("uc-standard-allowance", "GB", "2026-12-14")?.value["single-25"]).toBe(424.9);
     });
 
     it("dates the next review and lists the rows due", () => {
