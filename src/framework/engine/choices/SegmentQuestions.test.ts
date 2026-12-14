@@ -410,7 +410,6 @@ describe("where they discover: the traditional ways", () => {
 });
 
 describe("2.8: how they pay, from who decides; no payment service where they buy on a marketplace", () => {
-    const question = (id: string) => SEGMENT_QUESTIONS.find(entry => entry.id === id)!;
 
     it("starts Invoice or purchase order where a manager signs off or a formal procurement decides", () => {
         expect(segmentAnswerStarts({ authorise: ["executive"] }, { authorise: ["executive"] }).pay).toEqual(["invoicepo"]);
@@ -418,10 +417,8 @@ describe("2.8: how they pay, from who decides; no payment service where they buy
         expect(segmentAnswerStarts({}, { setting: ["mobile"], authorise: ["procurement"] }).pay).toEqual(["wallet", "invoicepo"]);
         expect(segmentAnswerStarts({ authorise: ["solo"] }, { authorise: ["solo"] }).pay).toBeUndefined();
     });
-    it("asks for the payment services only where they do not shop on a marketplace", () => {
-        const context = { frame: "people" as const, lifeStages: [], scales: [], relations: [], userStages: [], stage: "manage", endsUser: false };
-        expect(segmentQuestionAsked(question("providers"), { pay: ["card"], setting: ["mobile"] }, context as never)).toBe(true);
-        expect(segmentQuestionAsked(question("providers"), { pay: ["card"], setting: ["marketplace"] }, context as never)).toBe(false);
+    it("asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)", () => {
+        expect(SEGMENT_QUESTIONS.some(entry => entry.id === "providers")).toBe(false);
     });
 });
 

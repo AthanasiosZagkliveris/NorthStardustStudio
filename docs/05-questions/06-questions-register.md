@@ -370,7 +370,6 @@ None.
 | 29 | Box 4, 7a | `marketplaces` | Which marketplaces do your customers shop on? | BusinessTicks (ends in Other, written in) | – | Box 4, 7 is On a marketplace (owner, 2026-11-15 16:26); ends in Other, written in as a numbered list | – | built | Questions 12, Box 4 |
 | 30 | Box 4, 7b | `shops` | Which shops or sellers do they buy from? | BusinessTicks | – | Box 4, 7 is In a shop or Both online and in shops (owner, 2026-11-15 16:26) | – | built | Questions 12, Box 4 |
 | 31 | Box 4, 8 | `pay` | How do you take payments? | BusinessTicks | – | they do not shop on a marketplace, which sets how they pay (owner, 2026-12-14); no Cash online | Digital wallets where they shop on a phone, Invoice or purchase order where a manager signs off or a formal procurement decides (owner, 2026-11-18), while no way of paying is chosen | built | Questions 12, Box 4 |
-| 32 | Box 4, 8a | `providers` | Which payment services do you take payments with? | BusinessTicks (ends in Other, written in) | – | Box 4, 8 has Credit / debit card or Digital wallets and they do not shop on a marketplace (owner, 2026-11-15 16:26; 2026-11-18); ends in Other, written in as a numbered list | – | built | Questions 12, Box 4 |
 
 - **Box 4, 1. How comfortable are your customers online?**
   - Options: the points 1 to 5 (Uneasy to Confident).
@@ -449,20 +448,15 @@ None.
     - Invoice or purchase order is offered for business customers only. Credit and Buy Now, Pay Later are for adults.
     - Choosing a phone as where they buy starts Digital wallets here; change it freely.
     - Select all that apply.
-- **Box 4, 8a. Which payment services do you take payments with?**
-  - Options: Stripe; SumUp; Square; Zettle; PayPal; Shopify Payments; Other.
-  - "i":
-    - The services that take the card and wallet payments: each one's fees come from the Channel Fee Table in Settings for your country.
-    - Tick Other to write another.
 
 ### 3.6 Market Size & Industry Outlook
 
 | Pos | Code | Saved id | Label | Control | Max | Asked when | Starts | Status | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| 33 | Box 5, 1 | `tam` | How many potential customers are there? | RadioChoice | – | always; "potential buyers" where the buyer is Proxy or Dual-Intent | – | built | Questions 12, Box 5 |
-| 34 | Box 5, 2 | `trajectory` | Is your market growing or shrinking? | RatingScale | – | always | – | built | Questions 12, Box 5 |
-| 35 | Box 5, 3 | `trends` | What is changing most for your customers? | BusinessTicks | 2 | always | – | built | Questions 12, Box 5 |
-| 36 | Box 5, 4 | `competition` | How crowded is your market? | RatingScale | – | always | – | built | Questions 12, Box 5 |
+| 32 | Box 5, 1 | `tam` | How many potential customers are there? | RadioChoice | – | always; "potential buyers" where the buyer is Proxy or Dual-Intent | – | built | Questions 12, Box 5 |
+| 33 | Box 5, 2 | `trajectory` | Is your market growing or shrinking? | RatingScale | – | always | – | built | Questions 12, Box 5 |
+| 34 | Box 5, 3 | `trends` | What is changing most for your customers? | BusinessTicks | 2 | always | – | built | Questions 12, Box 5 |
+| 35 | Box 5, 4 | `competition` | How crowded is your market? | RatingScale | – | always | – | built | Questions 12, Box 5 |
 
 - **Box 5, 1. How many potential customers are there?**
   - Options: Very small niche, under 1,000; Specialist, 1,000–49,999; Mid-market, 50,000–499,999; Mass market, 500,000 or more.
@@ -1166,10 +1160,10 @@ Registered before they are built, so their codes are fixed (the owner's approved
 |---|---|---|---|
 | Organisation | 11 | 0 | 0 |
 | Positioning | 8 | 0 | 3 |
-| Segment | 36 | 0 | 6 |
+| Segment | 35 | 0 | 6 |
 | Profile | 25 | 6 | 7 |
 | Competitor | 12 | 0 | 3 |
 | Value Proposition | 0 | 0 | 0 |
 | Offering | 19 | 1 | 4 |
 | Reserved (Purpose & Beliefs, Ambassador, SWOT, Compass, Legal facts, Financials) | 22 | 6 | 2 |
-| **All** | **133** | **13** | **25** |
+| **All** | **132** | **13** | **25** |
