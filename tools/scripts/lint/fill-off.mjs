@@ -5,6 +5,9 @@
  *
  *   npm run lint:fill
  *
+ * It also fails a typed cell whose written id, name, class, placeholder, title or accessible name holds a login word (username, login, email, password ...),
+ * which a password manager reads as a login field whatever opt-out the cell carries.
+ *
  * No baseline: every typed cell takes it.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -51,6 +54,33 @@ for (const file of listCode(SRC)) {
         }
         const line = text.slice(0, match.index).split("\n").length;
         findings.push(path.relative(SRC, file) + ":" + line + "  <" + match[1] + "> without {...FILL_OFF}");
+    }
+}
+// (NO LOGIN WORD IN A TYPED CELL'S NAMES (owner, 2026-12-14: Bitwarden's icon still in the Landing's name box, `id="user-name-input"`): a password manager reads a
+// box's id, name, class, placeholder, title and accessible name, joined without hyphens, underscores or spaces, and takes a box holding a login word for a login
+// field whatever opt-out it carries (Bitwarden honours data-bwignore only where its user switches that on). Every <input>/<textarea> and every shared typed
+// part is read for its written words. The Beta pop-up's email box is an email and keeps its words (its walk exception is `data-login-words-allowed`).)
+const LOGIN_WORDS = ["username", "userid", "customerid", "loginid", "login", "email", "password", "passwd", "benutzername", "benutzerid"];
+const TYPED_PARTS = /<(input|textarea|TextBox|TextField|NumberCell|CardNameInput|DateCellInput|QuietInput)(?=[\s/>])/g;
+const NAMED_BY = /\b(id|name|className|placeholder|title|aria-label|ariaLabel)=(?:"([^"]*)"|\{\s*["'`]([^"'`]*)["'`]\s*\})/g;
+for (const file of listCode(SRC)) {
+    if (/BetaPopups\.tsx$/.test(file)) {
+        continue;
+    }
+    const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, found => found.replace(/[^\n]/g, " "));
+    for (const match of text.matchAll(TYPED_PARTS)) {
+        const tag = openingTag(text, match.index);
+        if (NOT_TYPED.test(tag)) {
+            continue;
+        }
+        for (const named of tag.matchAll(NAMED_BY)) {
+            const words = (named[2] ?? named[3] ?? "").toLowerCase().replace(/[\s_-]/g, "");
+            const hit = LOGIN_WORDS.find(word => words.includes(word));
+            if (hit) {
+                const line = text.slice(0, match.index).split("\n").length;
+                findings.push(path.relative(SRC, file) + ":" + line + "  <" + match[1] + "> " + named[1] + " holds the login word \"" + hit + "\"");
+            }
+        }
     }
 }
 const quiet = readFileSync(path.join(SRC, "components", "controls", "useQuietInput.tsx"), "utf8");

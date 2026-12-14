@@ -100,7 +100,7 @@ export const appTables: readonly TableData[] = [
     "id": "L03",
     "name": "Enter your name",
     "type": "input",
-    "class": "user-name-input",
+    "class": "your-name-input",
     "size": "640x47, 18px, corners 12px",
     "reaction": "R17",
     "opens": "-"
