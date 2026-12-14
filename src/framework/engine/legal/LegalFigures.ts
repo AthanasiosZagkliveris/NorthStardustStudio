@@ -57,9 +57,19 @@ function usState(state: string, values: DatedValue<WageBands>[], note?: string):
     return {
         id: "minimum-wage", country: "US-" + state, label: "State minimum wage", unit: "per hour", values, note,
         source: SOURCES.usStateMinimumWage, checked: "2026-12-14",
-        // (Most states change on 1 January, some on 1 July: read again before each.)
-        review: { yearlyOn: "12-15" }
+        // (Most states change on 1 January: read again once the table shows them.)
+        review: { yearlyOn: "01-02" }
     };
+}
+
+/** A country's consumption-tax registration threshold (VAT, GST, GST/HST), in its currency. */
+function threshold(country: string, values: DatedValue<Record<string, number>>[], source: Source, reviewOn: string): LegalFigure<Record<string, number>> {
+    return { id: "consumption-tax-threshold", country, label: "Registration threshold", unit: "per 12 months", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
+}
+
+/** A Canadian province's or territory's general minimum wage; its review day just before its usual announcement. */
+function province(code: string, values: DatedValue<WageBands>[], source: Source, reviewOn: string): LegalFigure<WageBands> {
+    return { id: "minimum-wage", country: "CA-" + code, label: "Provincial minimum wage", unit: "per hour", values, source, checked: "2026-12-14", review: { yearlyOn: reviewOn } };
 }
 
 export const LEGAL_FIGURES: readonly LegalFigure[] = [
@@ -142,6 +152,28 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         checked: "2026-12-14",
         review: { yearlyOn: "03-01" }
     },
+    // THE CONSUMPTION-TAX REGISTRATION THRESHOLD, over 12 months (Questions 10, section 2: LegalSuggestions reads it). "0" the one threshold; Ireland's
+    // "services" (and mixed) and "goods". Reviewed yearly, after each country's budget.
+    threshold("GB", [{ from: "2024-04-01", value: { "0": 90000 } }], SOURCES.ukRegisterForVat, "12-01"),
+    threshold("IE", [{ from: "2025-01-01", value: { services: 42500, goods: 85000 } }], SOURCES.ieBudget2025Summary, "11-01"),
+    threshold("CA", [{ from: "1991-01-01", value: { "0": 30000 } }], SOURCES.caGstHstRegistrants, "05-01"),
+    threshold("AU", [{ from: "2007-07-01", value: { "0": 75000 } }], SOURCES.auGstRegistration, "06-01"),
+    threshold("NZ", [{ from: "2009-04-01", value: { "0": 60000 } }], SOURCES.nzGstRegistration, "06-01"),
+    // THE CANADIAN PROVINCES AND TERRITORIES (each from its own government's page, read 2026-12-14): a province's rate applies to every employer but the
+    // federally regulated ones, which pay the federal rate above (`minimumWageOn`). Values held from the first one confirmed on the page.
+    province("AB", [{ from: "2018-10-01", value: { "0": 15 } }], SOURCES.albertaMinimumWage, "10-01"),
+    province("BC", [{ from: "2025-06-01", value: { "0": 17.85 } }, { from: "2026-06-01", value: { "0": 18.25 } }], SOURCES.bcMinimumWage, "04-01"),
+    province("MB", [{ from: "2026-10-01", value: { "0": 16.4 } }], SOURCES.mbMinimumWage, "08-01"),
+    province("NB", [{ from: "2025-04-01", value: { "0": 15.65 } }, { from: "2026-04-01", value: { "0": 15.9 } }], SOURCES.nbMinimumWage, "02-15"),
+    province("NL", [{ from: "2025-04-01", value: { "0": 16 } }, { from: "2026-04-01", value: { "0": 16.35 } }], SOURCES.nlMinimumWage, "02-15"),
+    province("NS", [{ from: "2026-04-01", value: { "0": 16.75 } }, { from: "2026-10-01", value: { "0": 17 } }], SOURCES.nsMinimumWage, "02-01"),
+    province("NT", [{ from: "2026-09-01", value: { "0": 17.2 } }], SOURCES.ntMinimumWage, "07-01"),
+    province("NU", [{ from: "2025-09-01", value: { "0": 19.75 } }, { from: "2026-09-01", value: { "0": 20.17 } }], SOURCES.nuMinimumWage, "07-31"),
+    province("ON", [{ from: "2025-10-01", value: { "0": 17.6 } }, { from: "2026-10-01", value: { "0": 17.95 } }], SOURCES.onMinimumWage, "04-01"),
+    province("PE", [{ from: "2026-10-01", value: { "0": 17.3 } }, { from: "2027-04-01", value: { "0": 17.6 } }], SOURCES.peMinimumWage, "01-01"),
+    province("QC", [{ from: "2026-05-01", value: { "0": 16.6 } }], SOURCES.qcMinimumWage, "02-01"),
+    province("SK", [{ from: "2026-10-01", value: { "0": 15.7 } }], SOURCES.skMinimumWage, "07-01"),
+    province("YT", [{ from: "2026-04-01", value: { "0": 18.51 } }], SOURCES.ytMinimumWage, "02-01"),
     {
         id: "minimum-wage",
         country: "US",
@@ -150,7 +182,7 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         values: [{ from: "2009-07-24", value: { "0": 7.25 } }],
         source: SOURCES.usStateMinimumWage,
         checked: "2026-12-14",
-        review: { yearlyOn: "12-15" }
+        review: { yearlyOn: "01-02" }
     },
     usState("AK", [{ from: "2026-07-01", value: { "0": 14 } }]),
     usState("AZ", [{ from: "2026-07-01", value: { "0": 15.15 } }]),
@@ -281,7 +313,7 @@ export function figureExpectedOn<T = unknown>(id: string, country: string, date:
 /**
  * The hourly minimum wage that applies on a day to someone of an age, as expected on that day (`figureExpectedOn`): the band for the age (the highest
  * youngest-age at or below it); in the UK the apprentice rate for an apprentice under 19, or 19 or over in the first year (gov.uk); in the US the higher of the
- * federal rate and the state's (`region`, e.g. "CA"). null where the register holds no rate for the country (or the age is under every band).
+ * federal rate and the state's (`region`, e.g. "CA"); in Canada the province's (`region`, e.g. "ON"), else the federal rate. null where the register holds no rate for the country (or the age is under every band).
  */
 export function minimumWageOn(country: string, date: Date | string, age: number, options: { apprentice?: { firstYear: boolean }; region?: string } = {}): number | null {
     const bandsIn = (key: string) => figureExpectedOn<WageBands>("minimum-wage", key, date)?.value;
@@ -297,6 +329,10 @@ export function minimumWageOn(country: string, date: Date | string, age: number,
     };
     const national = forAge(bandsIn(country));
     const regional = options.region ? forAge(bandsIn(country + "-" + options.region)) : null;
+    // (In Canada the province's rate replaces the federal one, which covers only the federally regulated sectors; in the US the higher of the two applies.)
+    if (country === "CA" && regional !== null) {
+        return regional;
+    }
     return national === null ? regional : regional === null ? national : Math.max(national, regional);
 }
 

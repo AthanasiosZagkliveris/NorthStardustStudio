@@ -121,7 +121,20 @@ const ACCEPTED_DOMAINS = [
     "cro.ie",             // Companies Registration Office, Ireland (Questions 10)
     "revenue.ie",         // Revenue, Ireland's tax authority (Questions 10)
     "ico.org.uk",         // Information Commissioner's Office, the UK data protection regulator (Questions 10)
-    "floridarevenue.com"  // Florida Department of Revenue, the state's tax authority (UsStates.ts; Questions 10)
+    "floridarevenue.com", // Florida Department of Revenue, the state's tax authority (UsStates.ts; Questions 10)
+    // The Canadian provinces' and territories' own governments (their minimum wages, LegalFigures.ts; Research 25):
+    "alberta.ca",         // Government of Alberta
+    "gov.bc.ca",          // Province of British Columbia (incl. news.gov.bc.ca)
+    "gov.mb.ca",          // Government of Manitoba
+    "gnb.ca",             // Government of New Brunswick
+    "gov.nl.ca",          // Government of Newfoundland and Labrador (incl. its statistics agency, stats.gov.nl.ca)
+    "novascotia.ca",      // Province of Nova Scotia (incl. news.novascotia.ca)
+    "gov.nt.ca",          // Government of the Northwest Territories
+    "gov.nu.ca",          // Government of Nunavut
+    "princeedwardisland.ca", // Government of Prince Edward Island
+    "cnesst.gouv.qc.ca",  // CNESST, Québec's labour standards body
+    "saskatchewan.ca",    // Government of Saskatchewan
+    "yukon.ca"            // Government of Yukon
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -304,6 +317,168 @@ export const SOURCES = {
         title: "State minimum wage laws",
         publisher: "U.S. Department of Labor, Wage and Hour Division",
         url: "https://www.dol.gov/agencies/whd/minimum-wage/state",
+        checked: "2026-12-14"
+    },
+
+    ukRegisterForVat: {
+        authors: ["GOV.UK"],
+        year: "2026",
+        title: "Register for VAT",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/register-for-vat",
+        checked: "2026-12-14"
+    },
+
+    ieBudget2025Summary: {
+        authors: ["Revenue"],
+        year: "2024",
+        title: "Budget 2025 summary",
+        publisher: "Revenue, Ireland's tax authority",
+        url: "https://www.revenue.ie/en/corporate/press-office/budget-information/previous-years/2025/budget-summary.pdf",
+        checked: "2026-12-14"
+    },
+
+    caGstHstRegistrants: {
+        authors: ["Canada Revenue Agency"],
+        year: "2026",
+        title: "General Information for GST/HST Registrants (RC4022)",
+        publisher: "Government of Canada",
+        url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html",
+        checked: "2026-12-14"
+    },
+
+    auGstRegistration: {
+        authors: ["business.gov.au"],
+        year: "2026",
+        title: "Register for goods and services tax (GST)",
+        publisher: "Australian Government",
+        url: "https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst",
+        checked: "2026-12-14"
+    },
+
+    nzGstRegistration: {
+        authors: ["Inland Revenue"],
+        year: "2026",
+        title: "Registering for GST",
+        publisher: "Inland Revenue, New Zealand",
+        url: "https://www.ird.govt.nz/gst/registering-for-gst",
+        checked: "2026-12-14"
+    },
+
+    albertaMinimumWage: {
+        authors: ["Alberta"],
+        year: "2026",
+        title: "Minimum wage",
+        publisher: "Government of Alberta",
+        url: "https://www.alberta.ca/minimum-wage",
+        checked: "2026-12-14"
+    },
+
+    bcMinimumWage: {
+        authors: ["BC Gov News"],
+        year: "2026",
+        title: "B.C.'s minimum wage increases to $18.25, June 1",
+        publisher: "Province of British Columbia",
+        url: "https://news.gov.bc.ca/releases/2026LBR0021-000581",
+        checked: "2026-12-14"
+    },
+
+    mbMinimumWage: {
+        authors: ["Manitoba Employment Standards"],
+        year: "2026",
+        title: "Minimum wage",
+        publisher: "Government of Manitoba",
+        url: "https://www.gov.mb.ca/labour/standards/doc,minimum-wage,factsheet.html",
+        checked: "2026-12-14"
+    },
+
+    nbMinimumWage: {
+        authors: ["Government of New Brunswick"],
+        year: "2026",
+        title: "Minimum wage to increase to $15.90 per hour",
+        publisher: "Government of New Brunswick",
+        url: "https://www.gnb.ca/en/news/n-b.2026.02.minimum-wage-to-increase-to-1590-per-hour.html",
+        checked: "2026-12-14"
+    },
+
+    nlMinimumWage: {
+        authors: ["Newfoundland & Labrador Statistics Agency"],
+        year: "2026",
+        title: "Minimum wage rates for employees, Newfoundland and Labrador",
+        publisher: "Government of Newfoundland and Labrador",
+        url: "https://www.stats.gov.nl.ca/Statistics/Topics/minimumwage/PDF/Minimum_Wage_Rate.pdf",
+        checked: "2026-12-14"
+    },
+
+    nsMinimumWage: {
+        authors: ["Government of Nova Scotia"],
+        year: "2026",
+        title: "Minimum wage rises to $17",
+        publisher: "Province of Nova Scotia",
+        url: "https://news.novascotia.ca/en/2026/10/01/minimum-wage-rises-17",
+        checked: "2026-12-14"
+    },
+
+    ntMinimumWage: {
+        authors: ["Government of the Northwest Territories"],
+        year: "2026",
+        title: "NWT minimum wage set to increase Sept 1, 2026",
+        publisher: "Government of the Northwest Territories",
+        url: "https://www.gov.nt.ca/en/newsroom/nwt-minimum-wage-set-increase-sept-1-2026",
+        checked: "2026-12-14"
+    },
+
+    nuMinimumWage: {
+        authors: ["Government of Nunavut"],
+        year: "2026",
+        title: "Nunavut's minimum wage increases September 1 to $20.17 per hour",
+        publisher: "Government of Nunavut",
+        url: "https://www.gov.nu.ca/en/newsroom/nunavuts-minimum-wage-increases-september-1-2017-hour-2026-06-30",
+        checked: "2026-12-14"
+    },
+
+    onMinimumWage: {
+        authors: ["Government of Ontario"],
+        year: "2026",
+        title: "Minimum wage",
+        publisher: "Government of Ontario",
+        url: "https://www.ontario.ca/minimumwage",
+        checked: "2026-12-14"
+    },
+
+    peMinimumWage: {
+        authors: ["Government of Prince Edward Island"],
+        year: "2026",
+        title: "Minimum wage set to increase",
+        publisher: "Government of Prince Edward Island",
+        url: "https://www.princeedwardisland.ca/en/news/minimum-wage-set-to-increase",
+        checked: "2026-12-14"
+    },
+
+    qcMinimumWage: {
+        authors: ["CNESST"],
+        year: "2026",
+        title: "Minimum wage in Québec",
+        publisher: "Government of Québec (CNESST)",
+        url: "https://www.cnesst.gouv.qc.ca/en/working-conditions/wage-and-pay/wages/minimum-wage",
+        checked: "2026-12-14"
+    },
+
+    skMinimumWage: {
+        authors: ["Government of Saskatchewan"],
+        year: "2026",
+        title: "Protecting jobs and increasing workers' wages",
+        publisher: "Government of Saskatchewan",
+        url: "https://www.saskatchewan.ca/government/news-and-media/2026/june/29/protecting-jobs-and-increasing-workers-wages",
+        checked: "2026-12-14"
+    },
+
+    ytMinimumWage: {
+        authors: ["Government of Yukon"],
+        year: "2026",
+        title: "Find the minimum wage in the Yukon",
+        publisher: "Government of Yukon",
+        url: "https://yukon.ca/en/find-minimum-wage-yukon",
         checked: "2026-12-14"
     },
 
