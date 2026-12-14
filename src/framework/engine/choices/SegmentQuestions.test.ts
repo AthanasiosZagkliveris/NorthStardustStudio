@@ -216,7 +216,7 @@ describe("the Segment's questions", () => {
         // (In the card's order: how they share stands in Finding & Choosing, before how they pay, since 2026-11-16.)
         expect(segmentAnswerLines({ share: ["public", "friends"], pay: ["card"] })).toEqual([
             { label: "How do your customers share what they like?", value: "They post it publicly on social media; They tell friends and family" },
-            { label: "How do your customers pay?", value: "Credit / debit card" }
+            { label: "How do you take payments?", value: "Credit / debit card" }
         ]);
     });
 
@@ -425,27 +425,18 @@ describe("2.8: how they pay, from who decides; no payment service where they buy
     });
 });
 
-describe("how they pay follows where they shop (owner, 2026-12-14)", () => {
+describe("how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)", () => {
     const business = { ...OPEN, frame: "business" as const };
-    const pays = (answers: SegmentAnswers, context: SegmentContext = business) => ids(segmentOptions(question("pay"), answers, context));
+    const pays = (answers: SegmentAnswers) => ids(segmentOptions(question("pay"), answers, business));
 
-    it("offers no Cash online or on a marketplace, and every way in a shop", () => {
+    it("is not asked where they shop on a marketplace, which sets how they pay", () => {
+        expect(segmentQuestionAsked(question("pay"), { setting: ["marketplace"] }, business)).toBe(false);
+        expect(segmentQuestionAsked(question("pay"), { setting: ["store"] }, business)).toBe(true);
+        expect(segmentSettle({ setting: ["marketplace"], pay: ["card"] }, business).pay).toBeUndefined();
+    });
+    it("offers no Cash online, and every way in a shop", () => {
         expect(pays({ setting: ["mobile"] })).not.toContain("cash");
-        expect(pays({ setting: ["marketplace"] })).not.toContain("cash");
         expect(pays({ setting: ["store"] })).toEqual(["card", "wallet", "cash", "bnpl", "invoicepo", "transfer"]);
         expect(pays({ setting: ["multi"] })).toContain("cash");
-    });
-    it("offers on a marketplace only the ways its marketplaces take, all of them together", () => {
-        expect(pays({ setting: ["marketplace"], marketplaces: ["gumroad"] })).toEqual(["card", "wallet"]);
-        expect(pays({ setting: ["marketplace"], marketplaces: ["amazon"] })).toEqual(["card", "bnpl", "invoicepo", "transfer"]);
-        expect(pays({ setting: ["marketplace"], marketplaces: ["gumroad", "amazon"] })).toEqual(["card", "wallet", "bnpl", "invoicepo", "transfer"]);
-        expect(pays({ setting: ["marketplace"], marketplaces: ["gumroad", "other"] })).toEqual(["card", "wallet", "bnpl", "invoicepo", "transfer"]);
-    });
-    it("offers a way limited to some countries only there", () => {
-        expect(pays({ setting: ["marketplace"], marketplaces: ["fiverr"] }, { ...business, country: "GB" })).toEqual(["card", "wallet"]);
-        expect(pays({ setting: ["marketplace"], marketplaces: ["fiverr"] }, { ...business, country: "US" })).toEqual(["card", "wallet", "bnpl"]);
-    });
-    it("keeps a saved way that no longer fits until it is unticked", () => {
-        expect(pays({ setting: ["marketplace"], marketplaces: ["gumroad"], pay: ["cash"] })).toContain("cash");
     });
 });

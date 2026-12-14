@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,506 tests in 238 files.**
+**2,504 tests in 238 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 960 | 76 |
+| [Business rules](#business-rules-every-test) | 958 | 76 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1903,7 +1903,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-76 files, 960 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+76 files, 958 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 467 tests)
 
@@ -2815,7 +2815,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the Journey Stage column keeps its add button on one line** (1)
   - it is never narrower than the button (with the slack) and the cell padding at both sides
 
-### src/framework/engine/choices/ (8 files, 167 tests)
+### src/framework/engine/choices/ (8 files, 165 tests)
 
 #### AmbassadorChoices.test.ts (8)
 
@@ -2982,7 +2982,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **1.3, 2.6 and 2.12: the Profile's starts from where the Segment discovers and what makes it shop** (1)
   - starts D1 from free samples (the ways the Offerings fit) and from media and reviews, D3 from seasons
 
-#### SegmentQuestions.test.ts (43)
+#### SegmentQuestions.test.ts (41)
 
 - **the Segment's questions** (25)
   - gives every question unique option ids and every industry a sector
@@ -3033,11 +3033,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **2.8: how they pay, from who decides; no payment service where they buy on a marketplace** (2)
   - starts Invoice or purchase order where a manager signs off or a formal procurement decides
   - asks for the payment services only where they do not shop on a marketplace
-- **how they pay follows where they shop (owner, 2026-12-14)** (4)
-  - offers no Cash online or on a marketplace, and every way in a shop
-  - offers on a marketplace only the ways its marketplaces take, all of them together
-  - offers a way limited to some countries only there
-  - keeps a saved way that no longer fits until it is unticked
+- **how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)** (2)
+  - is not asked where they shop on a marketplace, which sets how they pay
+  - offers no Cash online, and every way in a shop
 
 #### StrategyChoices.test.ts (7)
 
