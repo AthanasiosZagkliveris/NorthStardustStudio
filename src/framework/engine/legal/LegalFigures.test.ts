@@ -19,7 +19,7 @@ describe("the figures register", () => {
 
     it("gives the value in force on a day, with when it started and when the next starts", () => {
         expect(figureOn("minimum-wage", "GB", "2026-12-14")).toEqual({
-            value: { "21+": 12.71, "18-20": 10.85, "under-18": 8, apprentice: 8 }, from: "2026-04-01", until: "2027-04-01"
+            value: { "21": 12.71, "18": 10.85, "16": 8, apprentice: 8 }, from: "2026-04-01", until: "2027-04-01"
         });
         expect(figureOn("minimum-wage", "GB", "2027-03-31")?.from).toBe("2026-04-01");
         expect(figureOn("minimum-wage", "GB", "2027-04-01")?.until).toBeNull();
@@ -33,10 +33,31 @@ describe("the figures register", () => {
         expect(minimumWageOn("GB", "2026-06-01", 20)).toBe(10.85);
         expect(minimumWageOn("GB", "2026-06-01", 17)).toBe(8);
         expect(minimumWageOn("GB", "2027-06-01", 25)).toBe(13.21);
-        expect(minimumWageOn("GB", "2026-06-01", 18, { firstYear: false })).toBe(8);
-        expect(minimumWageOn("GB", "2026-06-01", 25, { firstYear: true })).toBe(8);
-        expect(minimumWageOn("GB", "2026-06-01", 25, { firstYear: false })).toBe(12.71);
-        expect(minimumWageOn("US", "2026-06-01", 25)).toBeNull();
+        expect(minimumWageOn("GB", "2026-06-01", 18, { apprentice: { firstYear: false } })).toBe(8);
+        expect(minimumWageOn("GB", "2026-06-01", 25, { apprentice: { firstYear: true } })).toBe(8);
+        expect(minimumWageOn("GB", "2026-06-01", 25, { apprentice: { firstYear: false } })).toBe(12.71);
+        expect(minimumWageOn("GB", "2026-06-01", 15)).toBeNull();
+        expect(minimumWageOn("XX", "2026-06-01", 25)).toBeNull();
+    });
+
+    it("gives the minimum wage in each of the six countries, a US state's beside the federal one", () => {
+        expect(minimumWageOn("IE", "2026-06-01", 19)).toBe(12.74);
+        expect(minimumWageOn("IE", "2027-01-01", 30)).toBe(14.94);
+        expect(minimumWageOn("IE", "2026-06-01", 17)).toBe(9.91);
+        expect(minimumWageOn("NZ", "2026-06-01", 30)).toBe(23.95);
+        expect(minimumWageOn("AU", "2026-07-01", 30)).toBe(26.44);
+        expect(minimumWageOn("AU", "2026-06-30", 30)).toBe(24.95);
+        expect(minimumWageOn("CA", "2026-06-01", 30)).toBe(18.15);
+        expect(minimumWageOn("US", "2026-08-01", 30)).toBe(7.25);
+        expect(minimumWageOn("US", "2026-08-01", 30, { region: "CA" })).toBe(16.9);
+        expect(minimumWageOn("US", "2026-08-01", 30, { region: "GA" })).toBe(7.25);
+        expect(minimumWageOn("US", "2027-01-01", 30, { region: "MI" })).toBe(15);
+        // (Irish bands are the full rate's 90%, 80% and 70%, to the cent.)
+        for (const entry of legalFigure("minimum-wage", "IE")!.values as unknown as readonly { value: Record<string, number> }[]) {
+            expect(entry.value["19"]).toBe(Math.round(entry.value["20"] * 90) / 100);
+            expect(entry.value["18"]).toBe(Math.round(entry.value["20"] * 80) / 100);
+            expect(entry.value["0"]).toBe(Math.round(entry.value["20"] * 70) / 100);
+        }
     });
 
     it("projects a figure past its last published value by the average of its last three rises, marked expected", () => {
@@ -45,9 +66,9 @@ describe("the figures register", () => {
         const rise = (12.21 / 11.44 + 12.71 / 12.21 + 13.21 / 12.71) / 3;
         const in2028 = figureExpectedOn<Record<string, number>>("minimum-wage", "GB", "2028-04-01");
         expect(in2028).toMatchObject({ from: "2028-04-01", expected: true });
-        expect(in2028?.value["21+"]).toBe(Math.round(13.21 * rise * 100) / 100);
-        expect(figureExpectedOn<Record<string, number>>("minimum-wage", "GB", "2029-05-01")?.value["21+"]).toBe(Math.round(13.21 * rise ** 2 * 100) / 100);
-        expect(minimumWageOn("GB", "2028-06-01", 30)).toBe(in2028?.value["21+"]);
+        expect(in2028?.value["21"]).toBe(Math.round(13.21 * rise * 100) / 100);
+        expect(figureExpectedOn<Record<string, number>>("minimum-wage", "GB", "2029-05-01")?.value["21"]).toBe(Math.round(13.21 * rise ** 2 * 100) / 100);
+        expect(minimumWageOn("GB", "2028-06-01", 30)).toBe(in2028?.value["21"]);
         expect(figureExpectedOn("minimum-wage", "GB", "2020-01-01")).toBeNull();
     });
 

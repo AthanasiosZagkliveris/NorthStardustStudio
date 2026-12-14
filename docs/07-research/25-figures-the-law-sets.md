@@ -24,7 +24,7 @@ Each row is a figure or list the law or a standard sets. **Checked** is the date
 | F4 | Data protection fee (ICO) | GB | `legal/LegalSuggestions.ts` (GB13), in the sentence | £52 smallest tier | not recorded | set by regulation |
 | F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | GB, IE | `legal/LegalStarts.ts`, in each `says` | as text | 2026-11-19 | none published |
 | F6 | Channel fees (commission, fixed fee, chargeback) of 93 payment providers and marketplaces | all six | `channels/ChannelFeeData.ts` | 60 rows checked, the rest not checked or not available | 2026-11-15 and 2026-11-17 (in each note) | providers change without notice |
-| F7 | **Minimum wage by age** | GB (then all six) | **not held** (the Costs work adds a Staff check) | — | — | GB: £12.71 / £10.85 / £8.00 / apprentice £8.00 from 1 April 2026; £13.21 / £11.27 / £8.31 / £8.31 from 1 April 2027 (gov.uk, read 2026-12-14) |
+| F7 | **Minimum wage by age** | all six (US by state, Canada federal; the provinces to come) | `legal/LegalFigures.ts` (since 2026-12-14) | GB £12.71 / £10.85 / £8.00 / apprentice £8.00; IE €14.15 (19: 90%, 18: 80%, under 18: 70%); NZ $23.95, starting-out $19.16; AU $26.44 (from 1 July 2026); CA federal $18.15; US federal $7.25 and each state's | 2026-12-14 | GB £13.21 / £11.27 / £8.31 from 1 April 2027; IE €14.94 from 1 January 2027; Michigan $15.00 from 1 January 2027 |
 | F8 | Default useful lives of assets | (reference schedule) | `UsefulLifeReferences.ts` | Texas state asset schedule | 2026-10-10 | — |
 | F9 | Contingency fund ranges, demand benchmarks (conversion rates and the like) | all | `GlobalSettings.ts` comments, `DemandCapacity.ts` | e.g. 10 to 20%, 6.6% | in `Sources.ts` | statistics, not law |
 
@@ -151,7 +151,7 @@ Asked by the owner on 2026-12-14 (08:39 UTC+2): "for these changes should keep a
 | 5 | `figures:due` and the nightly issue | about 1 hour |
 | 6 | Review R1 to R4 (R5 on the owner's word) | about 2 hours |
 | 2a | The log (`published`) and expected values (5.7) | with step 2 |
-| 7 | Minimum wage for IE, US (federal; states as a later row), CA, AU, NZ from their official pages | about 1.5 hours |
+| 7 | Minimum wage for IE, US (federal and each state), CA (federal), AU, NZ: done with step 2; the Canadian provinces next | about 1.5 hours |
 
 Each step is its own short PR, merged once green.
 

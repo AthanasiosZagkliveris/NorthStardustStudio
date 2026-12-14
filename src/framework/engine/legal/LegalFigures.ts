@@ -37,18 +37,29 @@ export interface LegalFigure<T = unknown> {
     unit: string;
     /** Oldest first. */
     values: readonly DatedValue<T>[];
+    /** What the "i" adds, where the figure has a variant the register does not hold (a region's or a small employer's rate). */
+    note?: string;
     source: Source;
     /** The day the values were last read from the source (YYYY-MM-DD). */
     checked: string;
     review: Review;
 }
 
-/** The UK minimum wage's age bands (gov.uk): 21 and over (the National Living Wage), 18 to 20, under 18, and the apprentice rate. */
-interface MinimumWageBands {
-    "21+": number;
-    "18-20": number;
-    "under-18": number;
-    apprentice: number;
+/**
+ * A minimum wage's bands: the hourly rate from each age up (the key is the youngest age a band covers, "0" for every age), and, where the law has one, the
+ * apprentice rate (GB) or the starting-out and training rate (NZ), applied only where the card says so.
+ */
+type WageBands = Record<string, number>;
+
+/** Every US state's own minimum (the federal row "US" applies beside it, the higher wins: `minimumWageOn`). The US Department of Labor's table, updated 1 July
+ *  2026: the rate in force that day (its start not held); the state's own rate where it has none or a lower one, the federal rate taking over. */
+function usState(state: string, values: DatedValue<WageBands>[], note?: string): LegalFigure<WageBands> {
+    return {
+        id: "minimum-wage", country: "US-" + state, label: "State minimum wage", unit: "per hour", values, note,
+        source: SOURCES.usStateMinimumWage, checked: "2026-12-14",
+        // (Most states change on 1 January, some on 1 July: read again before each.)
+        review: { yearlyOn: "12-15" }
+    };
 }
 
 export const LEGAL_FIGURES: readonly LegalFigure[] = [
@@ -57,18 +68,136 @@ export const LEGAL_FIGURES: readonly LegalFigure[] = [
         country: "GB",
         label: "Minimum wage",
         unit: "per hour",
-        // (The rates from 1 April 2027 were published with the 2026 Budget and are already on the page.)
+        // (21 and over: the National Living Wage; 18 to 20; under 18 (16 and 17, above school age). The rates from 1 April 2027 were published in October 2026.)
         values: [
-            { from: "2024-04-01", value: { "21+": 11.44, "18-20": 8.6, "under-18": 6.4, apprentice: 6.4 } satisfies MinimumWageBands },
-            { from: "2025-04-01", value: { "21+": 12.21, "18-20": 10, "under-18": 7.55, apprentice: 7.55 } satisfies MinimumWageBands },
-            { from: "2026-04-01", value: { "21+": 12.71, "18-20": 10.85, "under-18": 8, apprentice: 8 } satisfies MinimumWageBands },
-            { from: "2027-04-01", value: { "21+": 13.21, "18-20": 11.27, "under-18": 8.31, apprentice: 8.31 } satisfies MinimumWageBands, published: "2026-10-28" }
+            { from: "2024-04-01", value: { "21": 11.44, "18": 8.6, "16": 6.4, apprentice: 6.4 } },
+            { from: "2025-04-01", value: { "21": 12.21, "18": 10, "16": 7.55, apprentice: 7.55 } },
+            { from: "2026-04-01", value: { "21": 12.71, "18": 10.85, "16": 8, apprentice: 8 } },
+            { from: "2027-04-01", value: { "21": 13.21, "18": 11.27, "16": 8.31, apprentice: 8.31 }, published: "2026-10-28" }
         ],
         source: SOURCES.ukMinimumWage,
         checked: "2026-12-14",
         // (Announced in the autumn Budget, in force each 1 April: read again each December.)
         review: { yearlyOn: "12-01" }
-    }
+    },
+    {
+        id: "minimum-wage",
+        country: "IE",
+        label: "Minimum wage",
+        unit: "per hour",
+        // (20 and over the full rate; 19 at 90%, 18 at 80%, under 18 at 70% (the Low Pay Commission's report, s1), to the cent. €14.94 from 1 January 2027: the
+        // Commission's recommendation of July 2026, set in Budget 2027.)
+        values: [
+            { from: "2025-01-01", value: { "20": 13.5, "19": 12.15, "18": 10.8, "0": 9.45 } },
+            { from: "2026-01-01", value: { "20": 14.15, "19": 12.74, "18": 11.32, "0": 9.91 } },
+            { from: "2027-01-01", value: { "20": 14.94, "19": 13.45, "18": 11.95, "0": 10.46 } }
+        ],
+        source: SOURCES.ieLowPayCommission2026,
+        checked: "2026-12-14",
+        // (Recommended each July, set in the October Budget, in force each 1 January.)
+        review: { yearlyOn: "11-01" }
+    },
+    {
+        id: "minimum-wage",
+        country: "NZ",
+        label: "Minimum wage",
+        unit: "per hour",
+        // (The adult rate from 16; the starting-out and training rate where the card says so. Not for those under 16.)
+        values: [
+            { from: "2025-04-01", value: { "16": 23.5, "starting-out": 18.8 } },
+            { from: "2026-04-01", value: { "16": 23.95, "starting-out": 19.16 } }
+        ],
+        source: SOURCES.nzMinimumWage,
+        checked: "2026-12-14",
+        // (Set by order each year, in force each 1 April, announced early in the year.)
+        review: { yearlyOn: "02-01" }
+    },
+    {
+        id: "minimum-wage",
+        country: "AU",
+        label: "National Minimum Wage",
+        unit: "per hour",
+        // (The adult rate. Junior, apprentice and award rates are the award's: the "i" says so.)
+        values: [
+            { from: "2025-07-01", value: { "0": 24.95 } },
+            { from: "2026-07-01", value: { "0": 26.44 } }
+        ],
+        source: SOURCES.auAnnualWageReview2026,
+        checked: "2026-12-14",
+        // (The Fair Work Commission's annual wage review, decided in June, in force each 1 July.)
+        review: { yearlyOn: "06-15" }
+    },
+    {
+        id: "minimum-wage",
+        country: "CA",
+        label: "Federal minimum wage",
+        unit: "per hour",
+        // (For the federally regulated sectors (banks, telecoms, transport between provinces); a province's own rate applies to everyone else (a later row).
+        // Raised each 1 April by the previous year's average Consumer Price Index.)
+        values: [
+            { from: "2025-04-01", value: { "0": 17.75 } },
+            { from: "2026-04-01", value: { "0": 18.15 } }
+        ],
+        source: SOURCES.caFederalMinimumWage,
+        checked: "2026-12-14",
+        review: { yearlyOn: "03-01" }
+    },
+    {
+        id: "minimum-wage",
+        country: "US",
+        label: "Federal minimum wage",
+        unit: "per hour",
+        values: [{ from: "2009-07-24", value: { "0": 7.25 } }],
+        source: SOURCES.usStateMinimumWage,
+        checked: "2026-12-14",
+        review: { yearlyOn: "12-15" }
+    },
+    usState("AK", [{ from: "2026-07-01", value: { "0": 14 } }]),
+    usState("AZ", [{ from: "2026-07-01", value: { "0": 15.15 } }]),
+    usState("AR", [{ from: "2026-07-01", value: { "0": 11 } }]),
+    usState("CA", [{ from: "2026-07-01", value: { "0": 16.9 } }]),
+    usState("CO", [{ from: "2026-07-01", value: { "0": 15.16 } }]),
+    usState("CT", [{ from: "2026-07-01", value: { "0": 16.94 } }]),
+    usState("DE", [{ from: "2026-07-01", value: { "0": 15 } }]),
+    usState("DC", [{ from: "2026-07-01", value: { "0": 18.4 } }]),
+    usState("FL", [{ from: "2026-07-01", value: { "0": 14 } }]),
+    usState("GA", [{ from: "2026-07-01", value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
+    usState("HI", [{ from: "2026-07-01", value: { "0": 16 } }]),
+    usState("ID", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("IL", [{ from: "2026-07-01", value: { "0": 15 } }]),
+    usState("IN", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("IA", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("KS", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("KY", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("ME", [{ from: "2026-07-01", value: { "0": 15.1 } }]),
+    usState("MD", [{ from: "2026-07-01", value: { "0": 15 } }]),
+    usState("MA", [{ from: "2026-07-01", value: { "0": 15 } }]),
+    usState("MI", [{ from: "2026-07-01", value: { "0": 13.73 } }, { from: "2027-01-01", value: { "0": 15 } }], "$15.00 from 1 January 2027"),
+    usState("MN", [{ from: "2026-07-01", value: { "0": 11.41 } }]),
+    usState("MO", [{ from: "2026-07-01", value: { "0": 15 } }]),
+    usState("MT", [{ from: "2026-07-01", value: { "0": 10.85 } }], "$4.00 for businesses outside the federal law with sales of $110,000 or less"),
+    usState("NE", [{ from: "2026-07-01", value: { "0": 15 } }]),
+    usState("NV", [{ from: "2026-07-01", value: { "0": 12 } }]),
+    usState("NH", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("NJ", [{ from: "2026-07-01", value: { "0": 15.92 } }], "$15.23 for employers of fewer than 6 and seasonal work"),
+    usState("NM", [{ from: "2026-07-01", value: { "0": 12 } }]),
+    usState("NY", [{ from: "2026-07-01", value: { "0": 16 } }], "$17.00 in New York City, Nassau, Suffolk and Westchester"),
+    usState("NC", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("ND", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("OH", [{ from: "2026-07-01", value: { "0": 11 } }], "$7.25 for employers with gross receipts under $405,000"),
+    usState("OK", [{ from: "2026-07-01", value: { "0": 7.25 } }], "$2.00 for employers with fewer than 10 full-time employees and sales of $100,000 or less"),
+    usState("OR", [{ from: "2026-07-01", value: { "0": 15.55 } }], "$16.80 in the Portland metro area, $14.55 in non-urban counties"),
+    usState("PA", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("RI", [{ from: "2026-07-01", value: { "0": 16 } }]),
+    usState("SD", [{ from: "2026-07-01", value: { "0": 11.85 } }]),
+    usState("TX", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("UT", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("VT", [{ from: "2026-07-01", value: { "0": 14.42 } }]),
+    usState("VA", [{ from: "2026-07-01", value: { "0": 12.77 } }]),
+    usState("WA", [{ from: "2026-07-01", value: { "0": 17.13 } }]),
+    usState("WV", [{ from: "2026-07-01", value: { "0": 8.75 } }]),
+    usState("WI", [{ from: "2026-07-01", value: { "0": 7.25 } }]),
+    usState("WY", [{ from: "2026-07-01", value: { "0": 5.15 } }], "the federal $7.25 applies to employers under the federal law"),
 ];
 
 /** A day as YYYY-MM-DD (a Date by its own calendar day, as the forecast's months are). */
@@ -150,18 +279,25 @@ export function figureExpectedOn<T = unknown>(id: string, country: string, date:
 }
 
 /**
- * The hourly minimum wage that applies on a day to someone of an age (gov.uk: the apprentice rate for an apprentice under 19, or 19 or over in the first year of
- * the apprenticeship; otherwise the rate for the age), as expected on that day (`figureExpectedOn`). null where the country has no row yet.
+ * The hourly minimum wage that applies on a day to someone of an age, as expected on that day (`figureExpectedOn`): the band for the age (the highest
+ * youngest-age at or below it); in the UK the apprentice rate for an apprentice under 19, or 19 or over in the first year (gov.uk); in the US the higher of the
+ * federal rate and the state's (`region`, e.g. "CA"). null where the register holds no rate for the country (or the age is under every band).
  */
-export function minimumWageOn(country: string, date: Date | string, age: number, apprentice?: { firstYear: boolean }): number | null {
-    const bands = figureExpectedOn<MinimumWageBands>("minimum-wage", country, date)?.value;
-    if (!bands) {
-        return null;
-    }
-    if (apprentice && (age < 19 || apprentice.firstYear)) {
-        return bands.apprentice;
-    }
-    return age >= 21 ? bands["21+"] : age >= 18 ? bands["18-20"] : bands["under-18"];
+export function minimumWageOn(country: string, date: Date | string, age: number, options: { apprentice?: { firstYear: boolean }; region?: string } = {}): number | null {
+    const bandsIn = (key: string) => figureExpectedOn<WageBands>("minimum-wage", key, date)?.value;
+    const forAge = (bands: WageBands | undefined) => {
+        if (!bands) {
+            return null;
+        }
+        if (options.apprentice && bands.apprentice !== undefined && (age < 19 || options.apprentice.firstYear)) {
+            return bands.apprentice;
+        }
+        const from = Object.keys(bands).filter(key => /^\d+$/.test(key)).map(Number).filter(youngest => youngest <= age);
+        return from.length ? bands[String(Math.max(...from))] : null;
+    };
+    const national = forAge(bandsIn(country));
+    const regional = options.region ? forAge(bandsIn(country + "-" + options.region)) : null;
+    return national === null ? regional : regional === null ? national : Math.max(national, regional);
 }
 
 /** The day a row is next due for review: the first review day after its last check. */
