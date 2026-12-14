@@ -845,6 +845,14 @@
 
 /* THE COSTS BY GROUP (FinancialFoundationEditor costGroupTable; Questions 20, s1): a group's row carries the label arrow before its name, the Activities' row
    gap after it (--space-cell); a group's own costs, shown under it, stand where its name starts, so the lines read as the group's. */
+/* (The tables stand on the dialog's own ground, as its bands' words do: a white table filled the dialog's width with a ground no tint step gives (Design 2 s8,
+   "Every tint has a reason"; rule part-tints).) */
+.financial-cost-groups{
+
+    background:transparent;
+
+}
+
 .financial-cost-groups .financial-cost-group > th > .label-arrow{
 
     /* (The press area overhangs the triangle on both sides, as everywhere (label-arrow.css): the gap is counted from the triangle, on a phone as on a laptop.) */
