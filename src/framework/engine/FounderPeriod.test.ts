@@ -191,6 +191,9 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     weekly fixture's export words) written again when the Homeware Collection's two "Other" hold-ups were rewritten as short reasons ("Only one
     weaver: two of the three looms run at a time."; "A new design waits until the long warp on the loom is woven off."), which drops the old
     text's 2, 2.5 and 4 hours from the weekly fixture's numbers. No amount changed: the forecast and the plan are as they were.
+
+    2026-12-14, reading for everyone (Design 2 s16; Interface 9 s5 item 8): a price with delivery reads "£184: £180 and £4 for delivery" (it was
+    "£184 (£180 + £4 delivery)"), so the plan and export digests were written again. Words only; no amount changed.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
