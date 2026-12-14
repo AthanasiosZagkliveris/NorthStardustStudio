@@ -32,8 +32,9 @@ describe("the examples are complete", () => {
             OrganizationService.saveDocument(document);
             OrganizationService.flushPendingWrites();
             const items = organizationReview(document.id);
-            // (The "second look" items are the finance pages' own findings -- a funding gap, a runway -- which the examples keep on purpose; the key dates are milestones, not things left to do.)
-            expect(items.filter(item => item.group !== "second-look" && item.group !== "key-dates").map(item => JSON.stringify(item).slice(0, 200))).toEqual([]);
+            // (The "second look" items are the finance pages' own findings -- a funding gap, a runway -- which the examples keep on purpose; the key dates are milestones
+            // and the figures in force facts, not things left to do.)
+            expect(items.filter(item => item.group !== "second-look" && item.group !== "key-dates" && item.group !== "figures").map(item => JSON.stringify(item).slice(0, 200))).toEqual([]);
         });
 
     });

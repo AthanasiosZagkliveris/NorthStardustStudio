@@ -681,7 +681,7 @@ The tools in the header of every page after the landing page: reading mode, Sear
 |---|---|---|---|---|---|---|
 | L01 | Reading mode: Light | button | header-tool.theme-switch-trigger | 112.56x36, 14px, corners 6px | R15 | option-picker-list 1654,64,113,180: Light Sepia Dark Auto |
 | L02 | Reload the app and refresh the examples | button | header-tool.app-reload | 109.34x36, 14px, corners 6px | R16 | - |
-| L03 | Enter your name | input | user-name-input | 640x47, 18px, corners 12px | R17 | - |
+| L03 | Enter your name | input | your-name-input | 640x47, 18px, corners 12px | R17 | - |
 | L04 | 1. | div (button) | organization-row-main | 596x66.8, 16px, corners 12px | R18 | - : |
 | L05 | Organization 1 name | input | organization-name-input | 489.84x36.8, 24px, corners 6px | R19 | - |
 | L06 | Remove Quillfield Automation | button | organization-remove | 32x32, 0px, corners 6px | R16 | - |

@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,506 tests in 238 files.**
+**2,513 tests in 239 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,064 | 106 |
-| [Business rules](#business-rules-every-test) | 959 | 76 |
+| [Business rules](#business-rules-every-test) | 966 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1904,9 +1904,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-76 files, 959 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 966 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 467 tests)
+### src/framework/engine/ (42 files, 469 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2313,7 +2313,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - keeps a tick when the item's words are edited, and matches the Profile by id
   - keeps each line's id through an edit, a new line, a split and a removal
 
-#### GlobalSettings.test.ts (18)
+#### GlobalSettings.test.ts (19)
 
 - **the starting values** (2)
   - hold the cost model's examples and leave a country's or the user's own figure empty
@@ -2326,8 +2326,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the readers** (2)
   - give the useful life of a group, the capitalisation limit and the reserve
   - work out the channel fee of the cost model: Stripe (UK cards, checked 14/11/2026) on 100,000 and 4,000 orders is 2,800
-- **the channel fee data** (5)
+- **the channel fee data** (6)
   - gives a table saved at version 2 the rows checked on 2026-11-17, keeps a row the founder changed, and adds the new providers in the data's order
+  - gives a table saved at version 3 the marketplace rows checked again on 2026-12-14, and keeps a row the founder changed
   - never offers a provider where it does not sell, and names Zettle PayPal Point of Sale in the US
   - holds a row for every listed provider and marketplace in each of the six countries
   - migrates a saved table: its rows become the UK's, and the rows it lacks are added once
@@ -2576,9 +2577,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - DV5's Constraints text is still read as what can hold up delivery
   - a stray key on a revenue stream (never saved as RV2) is ignored
 
-#### ReviewItems.test.ts (18)
+#### ReviewItems.test.ts (19)
 
-- **the Review page's items** (14)
+- **the Review page's items** (15)
+  - lists the figures in force for the Organisation's country and state, each with its Source, shown once each in the Total review (Research 25 s6, R5)
   - Lumen, fully answered, is ready: nothing still open or missing
   - Quillfield, fully answered, is ready: nothing still open or missing
   - a System not started is one item, with the way to it
@@ -3161,7 +3163,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the defaults start from the checked rates, Stripe Terminal before Stripe, each country its own row (owner, 2026-11-15 15:10)
   - a row with no rate, or not available in the country, is never charged
   - a subchannel is matched by its own name, else by its expense cards' names
-  - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.18)
+  - the fee on a sale: the sale x (commission + chargeback) + the fixed fee (Etsy on a £95 sale: about £10.78, the 0.48% regulatory operating fee and the listing in)
 - **a share of revenue charged on each Offering's own revenue** (6)
   - 2% of A's 6,000 and B's 4,000 is 120 and 80, whatever the 70/30 shares say
   - with no shares saved, both carry the full rate
@@ -3309,7 +3311,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
 
-### src/framework/engine/legal/ (5 files, 39 tests)
+### src/framework/engine/legal/ (6 files, 44 tests)
+
+#### FiguresInForce.test.ts (4)
+
+- **figures in force for an Organisation (Research 25 s6, R5)** (4)
+  - lists a UK Organisation's minimum wage bands, VAT threshold and registry fees, each with when it came into force and was checked
+  - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
+  - says an expected value and its basis once the published ones run out
+  - holds nothing for a country the register has no rows for
 
 #### LegalFacts.test.ts (7)
 
@@ -3323,7 +3333,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - is not asked of a sole trader or a sole proprietorship in the six countries
   - is asked of a company, of no form chosen yet and of any other country
 
-#### LegalFigures.test.ts (10)
+#### LegalFigures.test.ts (11)
 
 - **the figures register** (10)
   - keeps every row sourced, checked and its values in date order
@@ -3336,6 +3346,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - says in the "i" when a value started, the next one, and when it was checked
   - holds the company registry fees and the Universal Credit standard allowance
   - dates the next review and lists the rows due
+- **the activity-code editions (Research 25 L1 to L5)** (1)
+  - holds, for every list the app ships, the edition that list is built from, never projected
 
 #### LegalStarts.test.ts (5)
 
