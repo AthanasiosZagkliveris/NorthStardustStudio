@@ -24,7 +24,7 @@ Each row is a figure or list the law or a standard sets. **Checked** is the date
 | F4 | Data protection fee (ICO) | GB | `legal/LegalSuggestions.ts` (GB13), in the sentence | £52 smallest tier | not recorded | set by regulation |
 | F5 | Deadlines in the legal starts (confirmation statement 12 months, Company Tax Return 12 months, Corporation Tax 9 months and 1 day, PSC changes 14 days, PAYE before first payday, RBO 5 months) | GB, IE | `legal/LegalStarts.ts`, in each `says` | as text | 2026-11-19 | none published |
 | F6 | Channel fees (commission, fixed fee, chargeback) of 93 payment providers and marketplaces | all six | `channels/ChannelFeeData.ts` | 60 rows checked, the rest not checked or not available | 2026-11-15 and 2026-11-17 (in each note) | providers change without notice |
-| F7 | **Minimum wage by age** | GB (then all six) | **not held** (the Costs work adds a Staff check) | — | — | GB: £12.71 / £10.85 / £8.00 / apprentice £8.00 from 1 April 2026; £13.21 / £11.27 / £8.31 / £8.31 from 1 April 2027 (gov.uk, read 2026-12-14) |
+| F7 | **Minimum wage by age** | all six (US by state, Canada federal; the provinces to come) | `legal/LegalFigures.ts` (since 2026-12-14) | GB £12.71 / £10.85 / £8.00 / apprentice £8.00; IE €14.15 (19: 90%, 18: 80%, under 18: 70%); NZ $23.95, starting-out $19.16; AU $26.44 (from 1 July 2026); CA federal $18.15; US federal $7.25 and each state's | 2026-12-14 | GB £13.21 / £11.27 / £8.31 from 1 April 2027; IE €14.94 from 1 January 2027; Michigan $15.00 from 1 January 2027 |
 | F8 | Default useful lives of assets | (reference schedule) | `UsefulLifeReferences.ts` | Texas state asset schedule | 2026-10-10 | — |
 | F9 | Contingency fund ranges, demand benchmarks (conversion rates and the like) | all | `GlobalSettings.ts` comments, `DemandCapacity.ts` | e.g. 10 to 20%, 6.6% | in `Sources.ts` | statistics, not law |
 
@@ -116,6 +116,16 @@ Every card or check that uses a register figure shows, in its "i", three lines a
 
 It does not add questions. It does not hold figures nobody uses: National Insurance bands, SEIS/EIS limits, Universal Credit allowances or the Start Up Loans rate enter only with the card or check that needs them. It does not fetch government sites; it does not change saved answers (a founder's own amounts stay theirs).
 
+### 5.7 The log and the years ahead
+
+Asked by the owner on 2026-12-14 (08:39 UTC+2): "for these changes should keep a log and track, because e.g. a salary at the first year for an employer could have been legal, but it would require to increase it at the 2nd one"; and "is there any information or insights regarding future changes (3 year period)".
+
+**The log.** A row's values are never removed once past; each keeps its start day and, where known, the day it was published (`published`). The values are the figure's log, and the git history and the records log (Records 1) say who changed a row and when. A forecast reads the value of each of its months, so a salary legal in its first year is flagged in the month a later rate overtakes it (R1).
+
+**What is known three years ahead (UK minimum wage, read 2026-12-14).** In law, one year ahead: the rates from 1 April 2027 (£13.21, £11.27, £8.31, £8.31) were published in October 2026 (gov.uk, Minimum wage rates for 2027). The direction, without figures: the government's remit asks the Low Pay Commission to use two-thirds of median earnings as the key reference point, which the Commission estimates would need £13.44 by October 2027, and restates the commitment to align the 18 to 20 rate with the National Living Wage, the timing left to the Commission (LPC consultation letter 2026; LPC advice on 2027 rates). The recent rises: 6.7% (2025), 4.1% (2026), 3.9% (2027).
+
+**Expected values (proposed, the owner's choice pending).** After the last published value has run a year, `figureExpectedOn` projects it: each later year grows by the average yearly rise of the last three published changes, band by band, to two decimals, on the same day of the year (for the UK minimum wage about 4.9% a year: £13.86 from April 2028). A projected value is always marked "expected" in the "i" and the Review, never shown as law; an edition is never projected. The alternative is to use published values only, later years repeating the last one.
+
 ## 6. The Review section
 
 **Today** (Specifications 06-workbook, "The section: Review"; `ReviewItems.ts`): four groups, Still open, Worth a second look, Key dates (not counted), Missing from the documents; each item one sentence with Go there and, for legal items, a Source link; the Handbook's Total review shows every Organisation. It already says when the official fees were checked more than 12 months ago.
@@ -140,12 +150,14 @@ It does not add questions. It does not hold figures nobody uses: National Insura
 | 4 | `FigureNote` in the "i" of every card or check that uses a register figure | about 1.5 hours |
 | 5 | `figures:due` and the nightly issue | about 1 hour |
 | 6 | Review R1 to R4 (R5 on the owner's word) | about 2 hours |
-| 7 | Minimum wage for IE, US (federal; states as a later row), CA, AU, NZ from their official pages | about 1.5 hours |
+| 2a | The log (`published`) and expected values (5.7) | with step 2 |
+| 7 | Minimum wage for IE, US (federal and each state), CA (federal), AU, NZ: done with step 2; the Canadian provinces next | about 1.5 hours |
 
 Each step is its own short PR, merged once green.
 
 ## 8. Open for the owner
 
+- Expected values beyond the published ones, or published values only (5.7).
 - R5, the Handbook's "Figures in force" list: add it or not.
 
 ## 9. Sources
@@ -156,6 +168,8 @@ Each step is its own short PR, merged once green.
 - GOV.UK (2026) *National Minimum Wage and National Living Wage rates*. Available at: https://www.gov.uk/national-minimum-wage-rates (Accessed: 14 December 2026).
 - HMRC (2026) *Rates and thresholds for employers 2026 to 2027*. Available at: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027 (Accessed: 14 December 2026).
 - NQA (2021) *What does a good quality legal register look like?* Available at: https://www.nqa.com/medialibraries/NQA/NQA-Media-Library/PDFs/NQA-Webinar-What-Does-a-Good-Quality-Legal-Register-Look-Like-23-03-21-Guidance.pdf (Accessed: 14 December 2026).
+- Low Pay Commission (2026) *LPC advice to Government on 2027 minimum wage rates*. Available at: https://www.gov.uk/government/publications/minimum-wage-rates-for-2027/lpc-advice-to-government-on-2027-minimum-wage-rates (Accessed: 14 December 2026).
+- Low Pay Commission (2026) *LPC consultation letter 2026*. Available at: https://www.gov.uk/government/consultations/low-pay-commission-consultation-2026/lpc-consultation-letter-2026 (Accessed: 14 December 2026).
 - Office for National Statistics (2026) *UK SIC 2026 revision process*. Available at: https://www.ons.gov.uk/methodology/classificationsandstandards/ukstandardindustrialclassificationofeconomicactivities/uksic2026revisionprocess (Accessed: 14 December 2026).
 - Office of Management and Budget (2026) *North American Industry Classification System: revision for 2027*, Federal Register, 13 July 2026. Available at: https://www.govinfo.gov/content/pkg/FR-2026-07-13/pdf/2026-14086.pdf (Accessed: 14 December 2026).
 - OpenFisca (n.d.) *Legislation parameters*. Available at: https://openfisca.readthedocs.io/en/latest/coding-the-legislation/legislation_parameters.html (Accessed: 14 December 2026).
