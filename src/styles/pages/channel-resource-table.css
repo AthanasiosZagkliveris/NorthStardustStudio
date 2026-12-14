@@ -429,3 +429,10 @@ td :is(.channel-resource-place-rule, .channel-resource-head-rule){
     border-top-color:var(--table-line);
 
 }
+
+/* The summary's figures, one a line (Design 2 s16, "Reading for everyone", item 3), keep the summary's small size. */
+.channel-resource-summary .financial-list{
+
+    font-size:inherit;
+
+}

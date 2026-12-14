@@ -115,7 +115,7 @@ describe("the Channel resources table (Customer Engagement, 1. Customer Channel)
         expect(rows[1].className).toMatch(/tint-resource-2/);
         // The footer sums the rows, and says it is not a forecast.
         expect(screen.getByText(/Summary of the rows above \(not a forecast\)/).parentElement?.textContent)
-            .toContain("Fixed per month: £25 · Variable: £1.40 per order");
+            .toContain("Fixed per month: £25Variable: £1.40 per order");
         // Read-only: no field in it.
         expect(table.querySelector("input, textarea, select")).toBeNull();
     });
@@ -151,7 +151,7 @@ describe("the Channel resources table (Customer Engagement, 1. Customer Channel)
         };
         render(<ChannelResourceTable
             segmentName="Homes"
-            table={{ rows: [row], summary: { fixedPerMonth: null, oneTime: null, variable: [], notSummed: 0 }, summaryText: "" }}
+            table={{ rows: [row], summary: { fixedPerMonth: null, oneTime: null, variable: [], notSummed: 0 }, summaryLines: [] }}
         />);
         const cells = within(screen.getByRole("table")).getAllByRole("cell");
         const lists = cells.map(cell => [...cell.querySelectorAll("li")].map(item => item.textContent));

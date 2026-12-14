@@ -603,7 +603,7 @@ function ChannelResourceCard({
                 >
                     {cost || "No cost yet"}
                 </button>
-                {" · "}
+                {/* (The cost and the actions, a line each: Design 2 s16, "Reading for everyone", item 3.) */}
                 {linkedActions.length > 0
                     ? (
                         <button
