@@ -1,0 +1,93 @@
+/* A SUM IN WORDS (SumSteps.tsx; Interface 9 s5; Design 2 s16, "Reading for everyone"): the figure it starts from, one step a line, the one result in bold over
+   a rule, a plain sentence under it. The look of the founders' month on Capacity & Delivery (delivery.css, .delivery-budget-table), which is the same kind of
+   sum: the words at the left in the secondary ink, the figures at the right in the strong ink, the result's line its weight and tracking. */
+
+.sum-steps{
+
+    max-width:560px;
+
+    /* (Its room above, as a field's: it stood on the card's title band.) */
+    margin-top:var(--space-field);
+
+}
+
+.sum-steps-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    font-size:var(--font-body);
+
+}
+
+.sum-steps-table caption{
+
+    margin-bottom:4px;
+
+    text-align:left;
+
+    font-weight:600;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+    color:var(--text-strong);
+
+}
+
+.sum-steps-table th{
+
+    padding:3px 8px 3px 0;
+
+    text-align:left;
+
+    font-weight:400;
+    /* (Regular words take no tracking (Design 2 s6, "Tracking follows weight"): a card's label tracking reached the steps.) */
+    letter-spacing:var(--rest-tracking, 0em);
+
+    overflow-wrap:break-word;
+
+    color:var(--text-secondary);
+
+}
+
+.sum-steps-table td{
+
+    padding:3px 0;
+
+    text-align:right;
+
+    white-space:nowrap;
+
+    color:var(--text-strong);
+
+}
+
+.sum-steps-result th,
+.sum-steps-result td{
+
+    padding-top:5px;
+
+    border-top:1px solid var(--line-rule);
+
+    font-weight:600;
+    letter-spacing: calc(var(--rest-tracking, 0em) + var(--bold-tracking));
+
+}
+
+.sum-steps-short th,
+.sum-steps-short td{
+
+    color:var(--text-danger-deep);
+
+}
+
+.sum-steps-note{
+
+    margin:var(--space-label) 0 0;
+
+    font-size:var(--font-body);
+    line-height:1.5;
+
+    color:var(--text-secondary);
+
+}

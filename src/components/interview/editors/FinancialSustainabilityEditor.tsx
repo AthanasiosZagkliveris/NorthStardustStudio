@@ -754,7 +754,8 @@ export default function FinancialSustainabilityEditor({
                                 value: range.high !== null ? format(range.low) + (range.high > range.low + 0.005 ? " to " + format(range.high) : "") : "From " + format(range.low),
                                 detail: [
                                     ...(competitorsRange ? [positionWords] : []),
-                                    ...(range.sustainable !== null ? ["Sustainable at " + formatUnits(Math.round(own.sales * 10) / 10) + " a month: " + format(range.sustainable)] : [])
+                                    // (The sustainable price only where it is not the figure above already: Design 2 s16, item 2.)
+                                    ...(range.sustainable !== null && format(range.sustainable) !== format(range.low) && (range.high === null || format(range.sustainable) !== format(range.high)) ? ["Sustainable at " + formatUnits(Math.round(own.sales * 10) / 10) + " a month: " + format(range.sustainable)] : [])
                                 ],
                                 info: [
                                     "Never under the full cost, " + format(range.floor) + ", nor under the sustainable price: what one sale must bring for the expected sales to carry this Offering's own costs and its share of all the running costs, hours left over too.",
@@ -773,11 +774,9 @@ export default function FinancialSustainabilityEditor({
                                 ...(range.salesNeeded > own.sales + 0.005 ? { tone: "risk" as const } : {}),
                                 info: ["The sales a month at this price that carry this Offering's own costs and its share of the running costs: its share ÷ what one sale gives towards them (break-even quantity).", "Based on: Mississippi State University Extension, Product pricing and the breakeven concept."]
                             }] : []),
-                            { label: "Direct cost", value: format(own.direct) },
-                            { label: "Contribution", value: own.contribution === null ? "—" : format(own.contribution), ...(below ? { tone: "risk" as const, detail: "Each sale costs more than its price." } : {}) },
-                            { label: "Full cost", value: format(own.full), detail: "Running costs " + format(own.runningOfOne) },
-                            { label: "Margin", value: own.margin === null ? "—" : Math.round(own.margin * 100) + "%", ...(own.margin !== null && own.margin < 0 ? { tone: "risk" as const } : {}) },
-                            { label: recurring ? "Active " + capitalized(plural(unit, 2)) : "Sales a month", value: formatUnits(Math.round(own.sales * 10) / 10) }
+                            // (No Direct cost, Contribution, Full cost, Margin or Sales a month here (owner, 2026-12-14: "They are in a mess, optimise them"; Design 2
+                            // s16, "Reading for everyone", item 2): one sale's costs are the Offering's sum on the Costs tile, its sales the Expected Sales above.)
+                            ...(below ? [{ label: "Each sale", value: "Costs more than its price", tone: "risk" as const, info: ["Its own costs of one sale are more than its price, before any share of the running costs: one sale on the Costs tile."] as InfoPoint[] }] : [])
                         ]} />
                         {/* WHAT TO CHANGE (owner, 2026-12-14 07:34 UTC+2: "maybe we could recommend some changes too. For example if it is required more working hours
                             to cover the demand, and be sustainable"; Questions 20 s12): at most three, each with its figure; never blocking. */}
@@ -790,7 +789,9 @@ export default function FinancialSustainabilityEditor({
         const outcome = analysis && analysis.price !== null && (
                     <p className="financial-stream-result">
                         <span>At the normal level: <strong>{format(analysis.revenue)} a month</strong></span>
-                        <span>Left from each {unit} after its costs: <strong>{format(analysis.contribution ?? 0)}</strong></span>
+                        {/* (What one sale gives towards the running costs, said so: "Left from each product after its costs" read as the Costs tile's "Left from one
+                            sale", a different figure after the running costs too (Design 2 s16, "Reading for everyone", item 2).) */}
+                        <span>Each {unit} gives towards the running costs: <strong>{format(analysis.contribution ?? 0)}</strong></span>
                         {founderEffort + externalEffort > 0 && (
                             <span>
                                 Delivery: <strong>about {formatUnits(Math.round(analysis.volume * founderEffort))} founders' hours a month</strong>

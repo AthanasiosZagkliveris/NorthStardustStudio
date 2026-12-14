@@ -13,7 +13,7 @@ import { capitalisationLimitOf, createGlobalSettings, type GlobalSettingsValue }
 import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { JOINED_CHAPTER_KEY, useJoinedChapter } from "../tiles/joinedChapter.ts";
 import { type LegalEntityValue, type StrategyMonthValue, asBusinessCapabilityValue, asBusinessEngagementValue, asLegalEntityValue, businessFoundationSegments, withLegalEntityFounders } from "../../../framework/engine/answers/AnswerUtils.ts";
-import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, priceShown, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan } from "../../../framework/engine/financial/FinancialModel.ts";
+import { assetUnitCostsOf, incomeTaxRate, COST_FREQUENCIES, natureSplitOf, offeringEconomicsOf, sustainability, FINANCIAL_FOUNDATION_SECTIONS, FUNDING_CATEGORIES, FUNDING_SCHEDULES, FUNDING_STATUSES, FUNDING_TYPES, LOAN_METHODS, PERIOD_FREQUENCIES, planLength, asFinancialFoundationValue, consolidateCosts, createFundingSource, createMilestone, financialPosition, founderCapitalSources, fundingNeeds, fundingStanding, fundingType, isNonCash, loanSchedule, moneyFormatter, monthlyEquivalent, planMonthLabel, withPlanStart, derivedPlanStart, legalExpenseDates, costStartDates, type CostLine, type FinancialFoundationValue, asFinancialSustainabilityValue, withDemand, monthOrdinal, parseAmount, type FundingSourceValue, type FundingInstalment, type SurvivalBudgetValue, survivalDay, whatItWouldTake, hasLoan } from "../../../framework/engine/financial/FinancialModel.ts";
 import { costGroups, shareText, type CostGroupShare } from "../../../framework/engine/financial/costShares.ts";
 import FoldArrow from "../fields/FoldArrow.tsx";
 import { costSourcesFor } from "../../../framework/engine/export/ExportRenderers.ts";
@@ -24,6 +24,7 @@ import MilestoneRows, { MilestoneValues } from "../cards/MilestoneRows.tsx";
 import { PlanCount, PlanPercentCell, PlanTotalRow } from "../cards/PlanParts.tsx";
 import CardBoxes, { type CardBox } from "../cards/CardBoxes.tsx";
 import DialogSectionBand from "../tiles/DialogSectionBand.tsx";
+import SumSteps from "../cards/SumSteps.tsx";
 import SectionTiles, { DialogHeading, stackedFace, type FaceRow, type SectionTile } from "../tiles/SectionTiles.tsx";
 import { workHue } from "../../../framework/engine/WorkColours.ts";
 import { summaryText } from "../cards/cardSummary.ts";
@@ -353,7 +354,6 @@ export default function FinancialFoundationEditor({
         if (!row) {
             return null;
         }
-        const below = row.contribution !== null && row.contribution < 0;
         const percent = (share: number | null) => share === null ? "—" : Math.round(share * 100) + "%";
         return (
             <div className="column-tile-content financial-page financial-funding-floating">
@@ -366,35 +366,45 @@ export default function FinancialFoundationEditor({
                     open
                     disabled={disabled}
                 >
-                    <CardBody parts={[{ shared: (
-                    <FigureTiles tiles={[
-                                        { label: "Price", value: row.price === null ? "\u2014" : priceShown(row.price, row.delivery, format) },
-                                        { label: "Direct cost", value: format(row.direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] },
-                                        {
-                                            label: "Contribution",
-                                            value: row.contribution === null ? "\u2014" : format(row.contribution),
-                                            ...(below ? { tone: "risk" as const, detail: "Each sale costs more than its price." } : {}),
-                                            info: ["The price less the direct cost: what one sale gives towards the running costs."]
-                                        },
-                                        {
-                                            label: "Full cost",
-                                            value: format(row.full),
-                                            detail: "Running costs " + format(row.runningOfOne),
+                    {/* (ONE SALE AS A SUM IN WORDS (Interface 9 s5; Design 2 s16, "Reading for everyone"; owner, 2026-12-14: "They are in a mess, optimise them"): the
+                        price, then what is taken away, one step a line, and what is left as the one result; its share of the price one sentence under it. It was five
+                        tiles -- Price, Direct cost, Contribution, Full cost and Margin -- that the reader had to add up, and the Revenue Stream said them again.) */}
+                    <CardBody parts={[{ shared: row.price === null
+                        ? <p className="financial-muted">Not priced yet: give its price on Revenue Streams.</p>
+                        : (() => {
+                            const whole = (amount: number) => Math.round(amount);
+                            const price = whole(row.price);
+                            const direct = whole(row.direct);
+                            const running = whole(row.runningOfOne);
+                            const left = price - direct - running;
+                            return (
+                                <SumSteps
+                                    caption="One sale"
+                                    start={{ words: row.delivery > 0.005 ? "Price: " + format(row.price - row.delivery) + " and " + format(row.delivery) + " for delivery" : "Price", value: format(price) }}
+                                    steps={[
+                                        ...(direct > 0 ? [{ words: "Take away its own costs", value: format(direct), info: ["Its own costs of each sale: materials, per-order and per-project costs, and the fees of the channels it sells through, as the break even counts them."] as InfoPoint[] }] : []),
+                                        ...(running > 0 ? [{
+                                            words: "Take away its share of the running costs",
+                                            value: format(running),
                                             info: [
-                                                "The direct cost and its share of the running costs for one sale.",
                                                 row.sharedBy === "hours" && row.hours !== null
                                                     ? "Its share: " + row.hours.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " delivery hours a sale at the rate above" + (row.ownMonthly > 0.005 ? ", and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
-                                                    : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : ".")
-                                            ]
-                                        },
-                                        {
-                                            label: "Margin",
-                                            value: percent(row.margin),
-                                            ...(row.margin !== null && row.margin < 0 ? { tone: "risk" as const } : {}),
-                                            info: ["The price less the full cost, as a share of the price. A sale with a margin below nothing and a contribution above it still helps cover the running costs; the full cost is for planning and long-run pricing."]
-                                        }
-                                    ]} />
-                    ) }]} />
+                                                    : "Its share by its revenue: no delivery hours a sale are given for it on Capacity & Delivery" + (row.ownMonthly > 0.005 ? "; and its own " + format(row.ownMonthly) + " a month over its sales." : "."),
+                                                "How they are shared changes each Offering's cost, never the total profit."
+                                            ] as InfoPoint[]
+                                        }] : [])
+                                    ]}
+                                    result={left < 0
+                                        ? { words: "Lost on each sale", value: format(-left) }
+                                        : { words: "Left from one sale", value: format(left) }}
+                                    short={left < 0}
+                                    note={left < 0
+                                        ? (price - direct < 0 ? "Each sale costs more than its price, before the running costs." : "Each sale still gives " + format(price - direct) + " towards the running costs.")
+                                        : "That is " + percent(price > 0 ? left / price : null) + " of the price."}
+                                />
+                            );
+                        })()
+                    }]} />
                 </BusinessCard>
             </div>
         );

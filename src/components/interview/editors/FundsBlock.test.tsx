@@ -172,7 +172,7 @@ describe("fundingNeeds and financialPosition with a launch", () => {
 
 describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", () => {
 
-    it("draws a tile for each Offering, its full cost, price and margin, and floats its card: price, direct cost, contribution, full cost with its running share, and margin", async () => {
+    it("draws a tile for each Offering, its full cost, price and margin, and floats its card: one sale as a sum in words, the price, each cost taken away, what is left", async () => {
         const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
         const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
         const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
@@ -197,9 +197,13 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
         fireEvent.click(tiles[0]);
         const card = await screen.findByText("Homeware Collection", { selector: ".floating-card-body *" });
         const body = card.closest<HTMLElement>(".floating-card-body")!;
-        const labels = [...body.querySelectorAll(".financial-tile-label")].map(label => (label.textContent ?? "").replace(/i$/, ""));
-        expect(labels).toEqual(["Price", "Direct cost", "Contribution", "Full cost", "Margin"]);
-        expect(body.textContent).toMatch(/Running costs £/);
+        // (One sale as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result, its share of the price under it.)
+        const rows = [...body.querySelectorAll(".sum-steps-table tr")].map(row => [row.querySelector("th")?.textContent?.replace(/i$/, ""), row.querySelector("td")?.textContent]);
+        expect(rows.map(row => row[0])).toEqual(["Price: £180 and £4 for delivery", "Take away its own costs", "Take away its share of the running costs", "Left from one sale"]);
+        const pounds = rows.map(row => Number((row[1] ?? "").replace(/[£,]/g, "")));
+        expect(pounds[0] - pounds[1] - pounds[2]).toBe(pounds[3]);
+        expect(body.textContent).not.toMatch(/[+−]/);
+        expect(body.querySelector(".sum-steps-note")?.textContent).toMatch(/^That is \d+% of the price\.$/);
         expect(document.querySelector("[data-anchor=financial-offering-rate]")?.textContent).toMatch(/a delivery hour/);
     });
 

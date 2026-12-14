@@ -75,3 +75,4 @@
 @import "./cards/section-band.css" layer(parts); /* one part, drawn here only, after every page and screen rule (2026-12-05) */
 @import "./controls/number-cell.css" layer(parts); /* a number cell's width step from its field, after every page and screen rule (2026-12-08) */
 @import "./cards/side-row.css" layer(parts); /* a side row stacks where its picker's longest option does not fit beside its label (2026-12-10) */
+@import "./cards/sum-steps.css" layer(parts); /* a sum in words, one step a line, one result (2026-12-14) */
