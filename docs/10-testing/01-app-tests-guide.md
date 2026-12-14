@@ -116,11 +116,11 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,533 tests in 242 files.**
+**2,535 tests in 243 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,068 | 107 |
+| [Screens](#screens-every-test) | 1,070 | 108 |
 | [Business rules](#business-rules-every-test) | 982 | 79 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-107 files, 1,068 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+108 files, 1,070 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1832,7 +1832,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the Business System's joined pages from either of their sections, each at its place among the rail's pages
   - names the Identity System's one page from any of its sections, as the Brand System's is named
 
-### src/components/shell/ (7 files, 25 tests)
+### src/components/shell/ (8 files, 27 tests)
 
 #### AppHeader.test.tsx (3)
 
@@ -1853,6 +1853,12 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - takes the focus, keeps Tab going round its buttons, and gives the focus back when it closes
   - keeps the button that asked for the focus first
   - leaves Tab alone while no confirmation is open
+
+#### iosFocusZoom.test.ts (2)
+
+- **no zoom when a cell is tapped on iOS** (2)
+  - knows an iPhone, and an iPad that says it is a Mac, from a Mac and an Android phone
+  - adds maximum-scale=1 on iOS only, once, and leaves Android's pinch alone
 
 #### SaveStatus.test.tsx (3)
 
