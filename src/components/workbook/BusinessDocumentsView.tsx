@@ -5,7 +5,7 @@ import MenuOption from "../controls/MenuOption.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import ForecastTable from "./ForecastTable.tsx";
-import { CashTimelineChart } from "../interview/editors/FinancialParts.tsx";
+import { BreakEvenChart, CashTimelineChart, ProfitChart } from "../interview/editors/FinancialChart.tsx";
 
 import { ReviewManager } from "../../framework/application/ReviewManager.ts";
 import {
@@ -326,6 +326,16 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
                                 <ForecastTable table={table} currency={loaded.forecast.currency} format={loaded.forecast.format} annual={period === "annual"} />
                                 {/* (UNDER THE CASH-FLOW FORECAST, ITS TWO CHARTS (Questions 20, section 14; owner, 2026-11-20 18:35 UTC+2: records go to the Workbook): the funding's
                                     month by month, then with the expected revenue; each once.) */}
+                                {/* (UNDER THE PROFIT & LOSS, ITS TWO CHARTS (owner, 2026-12-14 12:08 UTC+2, "Charts - go on"; the charts proposal, charts 2 and 3): when the revenue
+                                    covers the costs, and each month's profit or loss; month by month whatever the period above.) */}
+                                {table.title === "Profit & Loss Forecast" && (
+                                    <>
+                                        <p className="business-forecast-caption">Break-even</p>
+                                        <BreakEvenChart months={loaded.forecast.forecast.months} profitAndLoss={loaded.forecast.forecast.profitAndLoss} format={loaded.forecast.format} />
+                                        <p className="business-forecast-caption">Profit or Loss by Month</p>
+                                        <ProfitChart months={loaded.forecast.forecast.months} profitAndLoss={loaded.forecast.forecast.profitAndLoss} format={loaded.forecast.format} />
+                                    </>
+                                )}
                                 {table.title === "Cash-Flow Forecast" && (
                                     <>
                                         {/* (THE LOAN REPAYMENTS, where a loan is recorded (owner, 2026-11-27 03:16 UTC+2): each loan and whether its repayments are counted.) */}

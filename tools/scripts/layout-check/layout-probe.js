@@ -424,6 +424,24 @@
                 fail("the documents' paper holds 4.5:1 in every reading mode", part, { contrast: rules.contrast(ink, ground), text: part.textContent.trim().slice(0, 40) });
             }
         }
+        // 0f. A CHART'S WORDS STAY INSIDE IT AND APART (owner, 2026-12-14 12:08 UTC+2, the charts proposal: "labels never overlap or clip at the document width";
+        //     Design 2 s14, "One chart part for every money chart"): every tick, month and marker label of a FinancialChart lies inside its drawing, and no two
+        //     month labels touch.
+        for (const svg of [...document.querySelectorAll(".financial-chart-plot > svg")].filter(visible)) {
+            const outer = svg.getBoundingClientRect();
+            const words = [...svg.querySelectorAll("text")].map(text => ({ text, box: text.getBoundingClientRect() })).filter(word => word.box.width > 0);
+            for (const word of words) {
+                if (word.box.left < outer.left - 1 || word.box.right > outer.right + 1 || word.box.top < outer.top - 1 || word.box.bottom > outer.bottom + 1) {
+                    fail("a chart's words stay inside the chart", word.text, { text: word.text.textContent.slice(0, 30) });
+                }
+            }
+            const months = words.filter(word => word.box.top > outer.top + outer.height * 0.8).sort((a, b) => a.box.left - b.box.left);
+            for (let at = 1; at < months.length; at++) {
+                if (months[at].box.left < months[at - 1].box.right + 2) {
+                    fail("a chart's month labels stand apart", months[at].text, { text: months[at - 1].text.textContent + " / " + months[at].text.textContent });
+                }
+            }
+        }
         // 0b. A DIALOG'S BANDS RUN SIDE TO SIDE (owner, 2026-11-14 12:41: "Fix the coloured bands to be side to side"): a band of a dialog's body that meets its left edge
         //     meets its right edge too (a field alone in its grid keeps no gap for a second column).
         for (const band of [...document.querySelectorAll(".section-tile-dialog-body .legal-entity-org-section")].filter(visible)) {

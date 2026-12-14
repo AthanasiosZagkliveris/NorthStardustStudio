@@ -907,7 +907,7 @@ export async function runLayoutCheck(page, { base = "http://localhost:1420", pro
                 }
             }
             // THE DOCUMENTS' PAPER in every reading mode (owner, 2026-11-14 23:37): from Financials, the Workbook's three documents, each read for the
-            // paper's contrast alone (rule 0e) in each theme.
+            // paper's contrast (rule 0e) and its charts' words (rule 0f) in each theme.
             if (/Financials/.test(name)) {
                 await page.setViewportSize({ width: 1920, height: 1000 });
                 const workbook = page.getByRole("button", { name: /Workbook/i }).first();
@@ -925,7 +925,7 @@ export async function runLayoutCheck(page, { base = "http://localhost:1420", pro
                             await page.evaluate(value => document.documentElement.setAttribute("data-theme", value), theme);
                             await page.waitForTimeout(200);
                             const found = await page.evaluate(spec => window.__layoutProbe.check(spec), SPEC);
-                            failures.push(...found.filter(failure => /documents' paper/.test(failure.rule)).map(failure => ({ page: "Workbook › " + tab, theme, width: 1920, ...failure })));
+                            failures.push(...found.filter(failure => /documents' paper|chart's words|chart's month labels/.test(failure.rule)).map(failure => ({ page: "Workbook › " + tab, theme, width: 1920, ...failure })));
                         }
                     }
                     await page.evaluate(value => document.documentElement.setAttribute("data-theme", value), "light");
