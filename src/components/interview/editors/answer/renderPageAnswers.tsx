@@ -1,7 +1,7 @@
 /**
  * THE PAGE ANSWERS of the Business, Financial, Identity and Brand Systems: each hands its value to the editor of its page. One function per Answer Structure, each given the scope of the renderer (scope.ts). Split out of AnswerRenderer.tsx.
  */
-import { lazy, Suspense, useState, type ComponentType } from "react";
+import { lazy, Suspense, useLayoutEffect, useState, type ComponentType } from "react";
 import { paysAnyone } from "../../../../framework/engine/legal/LegalStarts.ts";
 import BrandStyleEditor from "../BrandStyleEditor.tsx";
 import LegalEntityEditor from "../LegalEntityEditor.tsx";
@@ -19,6 +19,14 @@ import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.t
  * Brand and Strategy Systems open without them. `preloadBusinessEditors` fetches them once the System page has drawn, while the browser is idle,
  * so the Business System's pages are ready before they are opened; until a part arrives, its place stays empty (no spinner, no frame that moves).
  */
+/** Drawn with a part that had to wait for its code: once the part is on the page, the page's measures are taken again. */
+function Arrived() {
+    useLayoutEffect(() => {
+        window.requestAnimationFrame(() => window.dispatchEvent(new Event("tiles-fit")));
+    }, []);
+    return null;
+}
+
 /** One editor that loads when first needed: once its code has arrived (by `preloadBusinessEditors` or a first draw), it draws at once without suspending. */
 function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
     let loaded: ComponentType<P> | null = null;
@@ -26,7 +34,9 @@ function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: Compo
     const Waiting = lazy(fetch);
     function Part(props: P) {
         const [Editor] = useState<ComponentType<P>>(() => loaded ?? Waiting);
-        return <Editor {...props} />;
+        // (A part that arrived late tells the page it changed, as the tiles do once they fit (SectionTiles, "tiles-fit"): Back, the arrows and the rails
+        // place themselves again on the page as it now stands.)
+        return <>{<Editor {...props} />}{Editor === Waiting && <Arrived />}</>;
     }
     return { Part, fetch };
 }
