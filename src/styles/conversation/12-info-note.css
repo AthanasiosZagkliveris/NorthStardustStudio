@@ -947,6 +947,57 @@
     }
 
     }
+
+    /* (A TABLET'S TITLE IN THE HEADER, AS A PHONE'S (Design 2, "The page title in the header"; nightly check 2026-12-14, 768 upright): the title's line is a row,
+       its words cut with an ellipsis and its "i" whole after them, 6px from them. Before, the line was one cut run of text: a long System's name ("Identity
+       System", "Brand System", "Strategy System") cut the "i" away with the words, and a Business page's "i" stood before the page's name. Layout check
+       "header-note-after-title". A phone held sideways keeps its own rule above.) */
+    @media (min-width: 601px) and (min-height: 480px) and (max-height: 700px), (min-width: 601px) and (min-height: 480px) and (max-width: 1100px) {
+
+        .interview-header h1:has(> :is(.interview-header-page-title, .interview-header-system)) {
+
+        --interview-title-gap:var(--gap-8);
+
+        display:flex;
+        align-items:center;
+        column-gap:var(--interview-title-gap);
+
+    }
+
+        .interview-header h1 > :is(.interview-header-system, .interview-header-page-title, .interview-header-tab-name) {
+
+        min-width:0;
+        overflow:hidden;
+        text-overflow:ellipsis;
+
+    }
+
+        .interview-header h1 > .info-note {
+
+        flex:none;
+        margin-top:0;
+
+    }
+
+        .interview-header h1:has(> .interview-header-page-title) > .info-note {
+
+        order:2;
+
+    }
+
+        .interview-header h1 > .interview-header-page-title {
+
+        order:1;
+
+    }
+
+        .interview-header h1 > .info-note + .interview-header-page-title {
+
+        margin-inline-start:0;
+
+    }
+
+    }
 }
 
 @layer screen {

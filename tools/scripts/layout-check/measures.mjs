@@ -1733,11 +1733,19 @@ export function measureHeaderNote() {
     const words = document.createRange();
     words.selectNodeContents(title);
     const text = words.getBoundingClientRect();
-    const end = Math.min(text.right, title.getBoundingClientRect().right);
+    // (Where the words' own box cuts them, they end at its edge; where it does not, the words run on to their end, and an "i" they cover was cut away with
+    // them -- nightly 2026-12-14, a tablet's "Brand Syste..." over its "i".)
+    const end = getComputedStyle(title).overflowX === "visible" ? text.right : Math.min(text.right, title.getBoundingClientRect().right);
     const box = note.querySelector(".info-note-button")?.getBoundingClientRect() ?? note.getBoundingClientRect();
     const gap = Math.round(box.left - end);
     const off = Math.round((box.top + box.bottom) / 2 - (text.top + text.bottom) / 2);
-    if (gap < 4 || gap > 8 || Math.abs(off) > 2) {
+    // (A line that cuts what runs past its end cuts the "i" too: it stands within the line's own room, before the line's padding.)
+    const line = note.parentElement;
+    const lineStyle = getComputedStyle(line);
+    const room = line.getBoundingClientRect().right - parseFloat(lineStyle.paddingRight) - parseFloat(lineStyle.borderRightWidth);
+    if (lineStyle.overflowX !== "visible" && box.right > room + 0.5) {
+        found.push({ rule, detail: "the \"i\" cut away by its line, " + Math.round(box.right - room) + "px past its end" });
+    } else if (gap < 4 || gap > 8 || Math.abs(off) > 2) {
         found.push({ rule, detail: "the \"i\" " + gap + "px after the words, " + off + "px off their middle" });
     }
     return found;
