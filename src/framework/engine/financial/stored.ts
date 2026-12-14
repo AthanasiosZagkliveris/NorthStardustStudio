@@ -120,6 +120,10 @@ export interface FundingSourceValue {
     conditions: string;
     /** Equity: the share given in exchange, percent, as typed. */
     equity: string;
+    /** What raising it costs, paid when the money arrives (an arrangement fee, a platform's and the card payments' fees), as typed; "" is none (Questions 20 s22). */
+    fees: string;
+    /** A grant's share of the costs it pays, percent, as typed (its intervention rate); "" is all of them (Questions 20 s23). */
+    share: string;
     loan: LoanTermsValue;
 }
 
@@ -261,6 +265,8 @@ export function createFundingSource(category: FundingCategory): FundingSourceVal
         needIds: [],
         conditions: "",
         equity: "",
+        fees: "",
+        share: "",
         loan: {
             rate: "",
             interestType: "",
@@ -503,6 +509,8 @@ function parseFinancialFoundation(value: unknown): FinancialFoundationValue {
                 // (A source saved with the Other schedule (removed 2026-12-11) keeps its "How It Is Received" words in its Conditions.)
                 conditions: [asText(row.conditions), asText(schedule.kind) === "other" ? asText(schedule.note) : ""].filter(text => text.trim() !== "").join("\n"),
                 equity: asText(row.equity),
+                fees: asText(row.fees),
+                share: asText(row.share),
                 loan: {
                     rate: asText(loan.rate),
                     interestType: loan.interestType === "fixed" || loan.interestType === "variable"

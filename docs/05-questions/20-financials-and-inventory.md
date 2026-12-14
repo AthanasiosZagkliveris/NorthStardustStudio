@@ -516,3 +516,34 @@ A founder may plan to take little or nothing at first, which brings the planned 
 - **The tile:** its month, or "Not in the plan"; where it differs from the planned month, the risk tone and "Planned: <month>" beside it. Its "i": what it counts, the adult rate today, the rate's in-force note and source.
 - No new question; nothing is changed in the cash flow.
 
+
+## 21. What funders check (owner, 2026-12-14 21:58 UTC+2: "focus on completing the costs and funding"; the funding doc, section 5)
+
+The Funding dialog ends with a titled section, "What Funders Check": a figure tile for each check that a recorded source asks, its source in its "i". Nothing shows without such a source, and nothing is asked.
+
+- **Loan repayments** (any Debt source with repayments, whatever its status): a lender lends where the business's own cash can repay (SBA, 13 CFR 120.150, "the earnings or cashflow of applicant"; Start Up Loans, "generate enough money to help you meet your monthly loan repayments"). Counted a year at a time from the break even month: the year's revenue less its costs (the break even's months, tax included, the confirmed loans' interest they hold added back) against every loan's repayments that year. The repayments before break even come from the money raised, which Cash to break even counts (`loanCover` in funderChecks.ts).
+- **The tile:** "Covered"; or the risk tone with "£X short" and "In <first month> – <last month>" beside it; or "Not covered" with "No break even in the plan".
+- No minimum cover ratio (1.25 or another): no official source gives one number.
+## 22. What raising the money costs (owner, 2026-12-14, "focus on completing the costs and funding"; the funding doc, section 7)
+
+- **The cell:** "Fees (£)" on the Source & Amount band of a loan's card (any Debt type) and of a Reward or Equity Crowdfunding card, after Received So Far; empty is none. Its "i": a loan's arrangement fee, or what the platform keeps and the card payments cost, paid when the money arrives.
+- **Counted** (`fundingFee` in funding.ts): only a confirmed source's (planned money is not money, nor are its fees). Money in hand when the plan starts: the fee comes out of the opening money (and is a loss before the plan starts). Money still to come: paid in the month of its first arrival.
+- **Where it shows:** the cash timeline (Funding, Cash to break even, runway); the forecast's profit and loss as "Finance costs (funding fees)" after the loan interest, and its cash flow as "Funding fees paid" among the operating payments. Break even leaves it out, as it leaves out the funding.
+
+## 23. A grant's share of the costs, and match funding (owner, 2026-12-14, "focus on completing the costs and funding"; the funding doc, sections 5 and 7)
+
+- **The cell:** "Share of the Costs (%)" on a grant's card (any Non-repayable type), after Received So Far; empty is all of them (today's behaviour). Its "i": the rest is the business's own, its match funding, with the worked line "a grant paying 70% of £10,000 leaves £3,000 to find", and its source, GOV.UK's grants glossary ("intervention rate", "match funding").
+- **The check** (What Funders Check, s21): a tile "Match funding" where a grant pays less than all of its costs: each grant's own share (its amount × (100 − share) ÷ share), summed, against the other money recorded, every source that is not a grant or in kind, the founders' capital among it, whatever its status (`matchFunding` in funderChecks.ts). "Covered", or the risk tone and "£X short"; beside it "The business's share £Y".
+- **Paid after the costs** (the funding doc's tick) is not asked: a grant paid in arrears is recorded by its arrival months (When It Arrives), and the cash timeline already counts the costs paid before it comes.
+
+## 24. Reward crowdfunding is pre-sales (owner, 2026-12-14, "focus on completing the costs and funding"; the funding doc, section 7)
+
+- Backers pay for a reward, so a Reward Crowdfunding source's money is income, as a grant's is, not the owners' capital: the forecast's profit and loss counts it as "Other income (crowdfunding pre-sales)" in the month it arrives, its cash flow as "Crowdfunding pre-sales received" among the operating receipts; in hand before the plan, it is retained earnings. The cash timeline counts it as before.
+- Its fees (s22) are the platform's and the card payments'. Making and sending the rewards is a cost the founder records with the others.
+- VAT: a reward with value is a supply for VAT (HMRC VATFIN5550); a VAT-registered business types the amount before VAT. The Fees cell's "i" on a reward crowdfunding card says both, with the source.
+
+## 25. The Funding Request: what funders check, and what else to gather (owner, 2026-12-14; the funding doc, section 9)
+
+- **What Funders Check:** after Sources of Funds, a table Check | Result | Based on, each row in its tile's words (s21, s23): "Loan repayments, from the business's own cash" (Covered, "£X short, in <months>", or "Not covered: no break even in the plan"; SBA, 13 CFR 120.150; Start Up Loans) and "Match funding, the business's share £Y" (Covered or "£X short"; GOV.UK, Grants glossary). Nothing where no source asks a check.
+- **Terms:** a grant's "pays N% of the costs" and a source's "fees £X" join its Terms cell, as its card holds them.
+- **Other Documents to Gather** (the app never collects documents, it reminds): with a loan, in the UK, the business plan and cash flow forecast on Start Up Loans' own templates, each owner's personal survival budget (the Survival Budget on Financials), three months of personal bank statements, proof of identity and proof of address (Start Up Loans, The application process); in the US, for an SBA 7(a) or 504 loan, each owner's Personal Financial Statement, SBA Form 413 (SBA Information Notice 5000-813332). No other country: no official page found to say it.

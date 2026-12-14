@@ -6753,7 +6753,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               },
               {
                 "id": "funding-gzgkghcx",
@@ -6794,7 +6796,9 @@
                   "frequency": "monthly",
                   "payments": "60",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               },
               {
                 "id": "funding-s1bvmlvv",
@@ -6835,7 +6839,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               },
               {
                 "id": "funding-c033iraq",
@@ -6856,7 +6862,7 @@
                   "instalments": [],
                   "milestones": []
                 },
-                "purpose": "Pre-sell the Heritage Throw limited edition in the spring; Kickstarter keeps 5% and card processing about 3–5%.",
+                "purpose": "Pre-sell the Heritage Throw limited edition in the spring: about 60 backers. Kickstarter keeps 5% (£300) and card processing 3% and 20p a pledge (£192).",
                 "needIds": [],
                 "conditions": "",
                 "equity": "",
@@ -6874,7 +6880,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "492",
+                "share": ""
               },
               {
                 "id": "funding-d06skip4",
@@ -6913,7 +6921,9 @@
                   "frequency": "monthly",
                   "payments": "",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               }
             ],
             "founderCapital": {},

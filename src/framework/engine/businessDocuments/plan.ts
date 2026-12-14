@@ -17,7 +17,7 @@ import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERIN
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { demandBasis, details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
-import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
+import { COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
@@ -688,7 +688,51 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
             ...labelled("Period covered", "The plan's " + planLength(f.financial) + " months, " +
                 planMonthLabel(start, 1) + " – " + planMonthLabel(start, planLength(f.financial)) + "."),
             ...labelled("Repayment", joinSentences(cash.map(entry => repaymentPlan(f, entry.source))))
-        ])
+        ]),
+        ...funderCheckBlocks(f),
+        ...otherDocumentBlocks(f)
+    ];
+}
+
+/**
+ * WHAT FUNDERS CHECK, AS THE FUNDING DIALOG SAYS IT (Questions 20 s21, s23; the funding doc, section 9): each check a recorded source asks, its result in the
+ * same words as its tile, and the source it rests on.
+ */
+function funderCheckBlocks(f: Foundation): ExportBlock[] {
+    const cover = loanCover(f.financial, f.outlook.months, f.outlook.breakEvenMonth);
+    const match = matchFunding(allFunding(f.financial, f.legalEntity), f.financial.planStart);
+    const short = match ? match.needed - match.found : 0;
+    return titled("What Funders Check", table(["Check", "Result", "Based on"], [
+        ...(cover ? [["Loan repayments, from the business's own cash", cover.noBreakEven
+            ? "Not covered: no break even in the plan"
+            : cover.year === null ? "Covered" : f.format(cover.short) + " short, in " + cover.span,
+            "SBA, 13 CFR 120.150; Start Up Loans"]] : []),
+        ...(match ? [["Match funding, the business's share " + f.format(match.needed), short > 0.5 ? f.format(short) + " short" : "Covered",
+            "GOV.UK, Grants glossary"]] : [])
+    ]));
+}
+
+/**
+ * WHAT ELSE A LENDER ASKS FOR (the funding doc, section 9, "What the lender asks for besides the plan"; owner, 2026-12-13: the app never collects documents, it
+ * reminds): with a loan, the documents to gather besides these. The UK's Start Up Loans and the US SBA's loan programmes only, where an official page says so.
+ */
+function otherDocumentBlocks(f: Foundation): ExportBlock[] {
+    if (!f.financial.funding.some(source => isLoan(source))) {
+        return [];
+    }
+    const country = f.legalEntity.organisation.country;
+    const items = country === "GB"
+        ? [
+            "The business plan and the cash flow forecast, on Start Up Loans' own templates: these documents hold what they ask.",
+            "Each owner's personal survival budget, from the Survival Budget on Financials.",
+            "Three months of personal bank statements, proof of identity and proof of address."
+        ]
+        : country === "US"
+            ? ["For an SBA 7(a) or 504 loan, each owner's Personal Financial Statement, SBA Form 413: what they own and what they owe."]
+            : [];
+    return items.length === 0 ? [] : [
+        ...titled("Other Documents to Gather", list(items)),
+        ...paragraph(country === "GB" ? "Based on: Start Up Loans, The application process." : "Based on: SBA, Information Notice 5000-813332, SBA Form 413.")
     ];
 }
 
@@ -731,6 +775,14 @@ function fundingTerms(f: Foundation, source: FundingSource): string {
     }
     if (nature === "equity" && text(source.equity)) {
         parts.push(text(source.equity).replace(/%?$/, "%") + " of the business");
+    }
+    // (A grant's share of the costs and a source's fees, as its card holds them: Questions 20 s22, s23.)
+    if (nature === "non-repayable" && text(source.share)) {
+        parts.push("pays " + text(source.share).replace(/%?$/, "%") + " of the costs");
+    }
+    const fees = parseAmount(source.fees ?? "");
+    if (fees !== null && fees > 0.005) {
+        parts.push("fees " + f.format(fees));
     }
     return parts.join("; ");
 }

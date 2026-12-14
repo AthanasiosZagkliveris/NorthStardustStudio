@@ -218,6 +218,24 @@ export function fundingStanding(
 
 }
 
+/**
+ * WHAT RAISING IT COSTS (owner, 2026-12-14, "focus on completing the costs and funding"; the funding doc, section 7; Questions 20 s22): a source's fees as typed
+ * (a loan's arrangement fee; a crowdfunding platform's fee and the card payments' fees), paid when its money arrives: month 0 where the money was in hand when the
+ * plan starts (out of the opening money), else the month of its first arrival. Only a confirmed source's: planned money is not money, nor are its fees.
+ */
+export function fundingFee(source: FundingSourceValue, start: StrategyMonthValue): { month: number; amount: number } | null {
+    const fee = parseAmount(source.fees ?? "");
+    if (fee === null || fee <= 0.005 || statusStanding(source.status || "planned") !== "confirmed") {
+        return null;
+    }
+    const standing = fundingStanding(source, start);
+    if (standing.received > 0.005) {
+        return { month: 0, amount: fee };
+    }
+    const first = [...standing.future].sort((a, b) => a.month - b.month)[0];
+    return first ? { month: first.month, amount: fee } : null;
+}
+
 /** A founder's capital, from the Legal Entity, as a funding source. */
 export function founderCapitalSources(
     _value: FinancialFoundationValue,

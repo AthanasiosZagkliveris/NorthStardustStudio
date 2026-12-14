@@ -140,7 +140,8 @@ const ACCEPTED_DOMAINS = [
     "justice.gc.ca",      // Department of Justice Canada, its consolidated Acts (laws-lois.justice.gc.ca; Research 25)
     "bankofcanada.ca",    // Bank of Canada, the central bank (its inflation forecast; LegalFigures.ts, Research 25)
     "cso.ie",             // Central Statistics Office, Ireland's national statistics office (NACE; LegalFigures.ts, Research 25)
-    "statcan.gc.ca"       // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
+    "statcan.gc.ca",      // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
+    "startuploans.co.uk"  // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -1086,6 +1087,44 @@ export const SOURCES = {
         publisher: "Commerce Commission",
         url: "https://comcom.govt.nz/consumers/dealing-with-typical-situations/mobile-traders-and-door-to-door-sales/door-to-door-and-telemarketing-sales",
         checked: "2026-11-10"
+    },
+
+    sbaLendingCriteria: {
+        authors: ["U.S. Small Business Administration"],
+        year: "n.d.",
+        title: "13 CFR 120.150: What are SBA's lending criteria?",
+        in: "Electronic Code of Federal Regulations",
+        publisher: "National Archives and Records Administration",
+        url: "https://www.ecfr.gov/current/title-13/chapter-I/part-120/subpart-A/subject-group-ECFR4ae5195e7a3a8d1/section-120.150",
+        checked: "2026-12-14"
+    },
+
+    hmrcCrowdfunding: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "VATFIN5550: crowdfunding",
+        in: "VAT Finance Manual",
+        publisher: "HM Revenue & Customs",
+        url: "https://www.gov.uk/hmrc-internal-manuals/vat-finance-manual/vatfin5550",
+        checked: "2026-12-14"
+    },
+
+    grantsGlossary: {
+        authors: ["Ministry of Housing, Communities and Local Government"],
+        year: "2024",
+        title: "Grants glossary - A - Z",
+        publisher: "Ministry of Housing, Communities and Local Government",
+        url: "https://www.gov.uk/guidance/funding-glossary/a-z",
+        checked: "2026-12-14"
+    },
+
+    startUpLoansApplication: {
+        authors: ["Start Up Loans"],
+        year: "n.d.",
+        title: "The application process",
+        publisher: "British Business Bank",
+        url: "https://www.startuploans.co.uk/faqs/the-application-process",
+        checked: "2026-12-14"
     }
 
 } satisfies Record<string, Source>;
