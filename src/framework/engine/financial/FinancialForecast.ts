@@ -62,6 +62,7 @@ import {
     isPerUnitFrequency,
     isProjectPayment,
     projectExpenseSchedule,
+    fundingFee,
     fundingStanding,
     incomeTaxRate,
     fundingType,
@@ -315,9 +316,14 @@ export function financialForecast(
     const fundingIn = zeros();
     const loansIn = zeros();
     const grantsIn = zeros();
+    // REWARD CROWDFUNDING IS PRE-SALES (the funding doc, section 7; Questions 20 s24): backers pay for a reward, so the money is income, as a grant's is, not
+    // the owners' capital.
+    const presalesIn = zeros();
     const capitalIn = zeros();
     const loanPrincipal = zeros();
     const loanInterest = zeros();
+    // What raising the money cost (fundingFee; Questions 20 s22): a finance cost, paid when the money arrives.
+    const fundingFees = zeros();
     // The principal repaid a year past the model too, for the part
     // of a loan due within 12 months of its last month.
     const principalAhead = new Array<number>(MODEL_MONTHS + 12).fill(0);
@@ -335,17 +341,26 @@ export function financialForecast(
         // the owners' otherwise.
         if (nature === "debt") {
             openingLoans += standing.received;
-        } else if (nature === "non-repayable") {
+        } else if (nature === "non-repayable" || source.type === "reward-crowdfunding") {
             openingRetained += standing.received;
         } else {
             openingCapital += standing.received;
+        }
+
+        // (Its fees: before the plan, out of the opening money and a loss before the plan starts; in the plan, a finance cost of their month.)
+        const fee = fundingFee(source, start);
+        if (fee && fee.month === 0) {
+            opening -= fee.amount;
+            openingRetained -= fee.amount;
+        } else if (fee && fee.month <= MODEL_MONTHS) {
+            fundingFees[fee.month - 1] += fee.amount;
         }
 
         if (standing.confirmedFuture > 0) {
             standing.future.forEach(arrival => {
                 if (arrival.month <= MODEL_MONTHS) {
                     fundingIn[arrival.month - 1] += arrival.amount;
-                    const into = nature === "debt" ? loansIn : nature === "non-repayable" ? grantsIn : capitalIn;
+                    const into = nature === "debt" ? loansIn : nature === "non-repayable" ? grantsIn : source.type === "reward-crowdfunding" ? presalesIn : capitalIn;
                     into[arrival.month - 1] += arrival.amount;
                 }
             });
@@ -507,8 +522,10 @@ export function financialForecast(
     const expenses = sum(expenseRows);
     const operating = gross.map((amount, index) => amount - expenses[index]);
     const grants = cut(grantsIn);
+    const presales = cut(presalesIn);
     const interest = cut(loanInterest);
-    const profit = operating.map((amount, index) => amount + grants[index] - interest[index]);
+    const fees = cut(fundingFees);
+    const profit = operating.map((amount, index) => amount + grants[index] + presales[index] - interest[index] - fees[index]);
 
     /* Income tax, where a rate on profit is given: the rate on each
        plan year's profit before tax, and nothing on a loss (no loss
@@ -561,7 +578,9 @@ export function financialForecast(
             { ...flow("Total operating expenses", expenses), total: true },
             { ...flow("Operating profit", operating), total: true },
             ...(some(grants) ? [flow("Other income (grants)", grants)] : []),
+            ...(some(presales) ? [flow("Other income (crowdfunding pre-sales)", presales)] : []),
             ...(some(interest) ? [flow("Finance costs (loan interest)", interest)] : []),
+            ...(some(fees) ? [flow("Finance costs (funding fees)", fees)] : []),
             { ...flow("Profit before tax", profit), total: true },
             ...taxRows
         ]
@@ -588,12 +607,14 @@ export function financialForecast(
     const operatingRows = [
         flow("Receipts from customers", cut(received)),
         flow("Grants received", cut(grantsIn)),
+        flow("Crowdfunding pre-sales received", cut(presalesIn)),
         ...EXPENSE_NATURES.map(nature => flow(nature, negative(paidByNature[nature]))),
         ...calculatedCosts.map(entry => flow(entry.label, negative(entry.values))),
         flow("Variable costs of sales", negative(variable)),
         ...percentageRows.map(entry => flow(entry.label, negative(entry.values))),
         flow("Opening inventory bought", negative(inventoryPurchased)),
         flow("Interest paid", negative(loanInterest)),
+        flow("Funding fees paid", negative(fundingFees)),
         flow("Income tax paid", negative(taxPaid))
     ].filter(row => some(row.values) || row.label === "Receipts from customers");
     const investingRows = [

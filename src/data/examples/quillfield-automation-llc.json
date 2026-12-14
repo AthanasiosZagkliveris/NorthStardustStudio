@@ -4400,7 +4400,9 @@
                   "frequency": "monthly",
                   "payments": "36",
                   "method": "annuity"
-                }
+                },
+                "fees": "",
+                "share": ""
               }
             ],
             "founderCapital": {},

@@ -2254,7 +2254,8 @@ export function measurePartTints() {
     // (A card in a card, a theme box, a notes aside, a list, the Sales Forecast's answer box and a table's column-head row are grounds, not bands (Design 2 s8, the card's ground): a card takes the other of its hue's two tints, Design 2 s8 "Nested cards swap two tints"; the card part's own check measures them.)
     // (An Activity is a card too, on the ground the cards take (16-business-infrastructure.css, ".business-capability-activity"): where it fills its layer, as
     // the one Activity of a Stage does, it is not a band.)
-    const GROUND = ".business-foundation-card, .business-capability-activity, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
+    // (A figure tile (FigureTiles, .financial-tile) is a card on the dialog's ground, as the Costs dialog's are: a lone one fills a phone's width, and is still a card, not a band.)
+    const GROUND = ".business-foundation-card, .business-capability-activity, .financial-tile, .roadmap-theme-box, .brand-slot-aside, .numbered-list, .business-demand-result, .legal-entity-org-section:has(> .business-relationship-stage-row[data-head])";
     // (A box's title in a one-column card keeps its 24% on a phone, where its bar goes with the frames, owner 2026-11-28.)
     const BOX = ".business-segment-grid-single .business-segment-box > .legal-entity-org-section:first-child";
     const found = [];

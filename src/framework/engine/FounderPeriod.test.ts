@@ -201,6 +201,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     2026-12-14, the examples read as real cases (owner's list, "update the examples"). WRITE_GOLDEN=all: Lumen's three founders are paid £2,034 a month each
     (it was £1,800): the National Living Wage from April 2026, £12.71, for their 160 hours. Fixed costs £8,029 a month, break even Dec 2025 (it was Nov 2025),
     the funding gap £20,978; its story's figures follow. Each owner of both examples has a Survival or Personal Budget. The weekly fixture with them.
+
+    2026-12-14, funding (Questions 20 s22): Lumen's Kickstarter gained its fees, £492 (Kickstarter's 5% and the card processing), in its Terms and purpose;
+    still planned, so not counted. The plan and export digests were written again.
+    No amount changed.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
