@@ -489,6 +489,13 @@ export default function FinancialFoundationEditor({
         );
     }
 
+    /** The month the business's cash stops falling: the last month of the running costs' need (its span "Apr 2025 – Jan 2026" ends there); "" when revenue covers the costs from the start. */
+    function cashBreakEvenUntil(): string {
+        const operating = position.needs.find(need => need.id === "initial-operating");
+        const when = operating && operating.amount > 0.005 ? operating.when : "";
+        return when.split(" \u2013 ").pop() ?? "";
+    }
+
     function costsSection() {
 
         const setting = (text: string, empty = "not set") => text.trim() !== "" ? text.trim() : empty;
@@ -538,7 +545,19 @@ export default function FinancialFoundationEditor({
                         value: saleText.value,
                         detail: saleText.detail || undefined,
                         info: ["The variable costs that move with sales (COGS): prices per unit, and costs that are a percent of revenue. They decide the break-even."]
-                    }
+                    },
+                    // (CASH TO BREAK EVEN (owner, 2026-12-13 22:35 UTC+2: "show the money an organisation needs to be sustainable", to survive until profit without
+                    // extra money; 22:55 UTC+2: a short label, the detail in its "i"): the Total Funding Need, the same figure as the Funding tile's, its parts named.)
+                    ...(position.need > 0.005 ? [{
+                        label: "Cash to break even",
+                        value: format(position.need),
+                        ...(cashBreakEvenUntil() ? { detail: "Until " + cashBreakEvenUntil() } : {}),
+                        info: [
+                            "The money the business needs until its revenue pays for its costs, with no extra money: the lowest point its cash reaches.",
+                            ...position.needs.filter(need => need.amount > 0.005).map(need => need.label + ": " + format(need.amount) + (need.when ? ", " + need.when : "") + "."),
+                            "The same figure is the Total Funding Need on the Funding tile, where the money that covers it is recorded."
+                        ]
+                    }] : [])
                 ]} />
 
                 {/* THE COSTS BY GROUP (owner, 2026-12-13 22:16 UTC+2: "a table with % of total costs"; 23:29 UTC+2: grouped as Brixx groups them, a group drilled to
