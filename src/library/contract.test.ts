@@ -66,6 +66,9 @@ describe("the asset contracts", () => {
         expect(conversation).toContain("margin-left:var(--info-gap, " + g.gap + "px);");
         expect(stylesheet("global.css")).toContain("--info-gap: " + g.gap + "px;");
         expect(stylesheet("capability-edges.css")).toContain("border: " + g.strokePage3 + "px solid var(--info-ink);");
+        // (One ring weight for every "i": owner, 2026-12-14, "1.5px everywhere".)
+        expect(g.strokePlain).toBe(g.strokePage3);
+        expect(conversation).toContain("border:" + g.strokePlain + "px solid var(--line-primary);");
         expect(Object.keys(note.knownFindings ?? {})).toEqual(["tinted-rule-overridden"]);
     });
 
