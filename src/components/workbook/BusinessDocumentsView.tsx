@@ -5,7 +5,7 @@ import MenuOption from "../controls/MenuOption.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import ForecastTable from "./ForecastTable.tsx";
-import { CashTimelineChart } from "../interview/editors/FinancialParts.tsx";
+import { CashTimelineChart } from "../interview/editors/FinancialChart.tsx";
 
 import { ReviewManager } from "../../framework/application/ReviewManager.ts";
 import {
