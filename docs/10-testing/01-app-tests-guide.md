@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,500 tests in 237 files.**
+**2,503 tests in 237 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,061 | 106 |
-| [Business rules](#business-rules-every-test) | 956 | 75 |
+| [Screens](#screens-every-test) | 1,062 | 106 |
+| [Business rules](#business-rules-every-test) | 958 | 75 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,061 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,062 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -659,7 +659,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **the SWOT by the ratings (owner, 2026-11-22 21:23 UTC+2: "Fix the SWOT using the rating system")** (1)
   - writes a rated change's line straight into the Opportunities or the Threats, moves it with the rating, and asks no tick for it
 
-### src/components/interview/editors/capability/ (21 files, 259 tests)
+### src/components/interview/editors/capability/ (21 files, 260 tests)
 
 #### activities.test.tsx (12)
 
@@ -891,7 +891,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - a Warranty is a tick on equipment, with its date in a Calendar beside it once ticked
   - a Rate override is a contract's own percent, for a % of Rev price of Royalties and of a Revenue Partner
 
-#### delivery.test.tsx (9)
+#### delivery.test.tsx (10)
 
 - **BusinessCapabilityEditor Delivery** (6)
   - shows a person's hours with no unit after the box (the label names the hours)
@@ -900,9 +900,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks LC1 on Capacity & Delivery: the Legal Entity's Gaps and Cover read in once, each ticked skill with its cover, or a link to the Activities
   - sets a Delivery card's order number at the card's padding edge: no box of its own to the left of it
   - carries no static explanation: the paragraphs sit behind the "i" of the hours label
-- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (3)
+- **Capacity & Delivery, Questions 19 (owner, 2026-11-17)** (4)
   - asks DV6 for sessions (the hours then a session's), DV9 and DV10 for a product, and DV12 in place of Constraints, each tick opening its own question
   - moves a saved Constraints text once into Other, one row a sentence
+  - says what one sale uses and the resource that limits the sales (owner, 2026-12-14 07:40 UTC+2)
   - draws the 85% mark on every bar
 
 #### Extras.test.tsx (13)
@@ -1901,9 +1902,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-75 files, 956 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+75 files, 958 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (41 files, 463 tests)
+### src/framework/engine/ (41 files, 465 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2155,7 +2156,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **rule F1: the Total Pre-operational Budget** (1)
   - is CapEx + Startup Expenses + Pre-Operating Expenses: 30,000 + 5,000 + 9,000 = 44,000
 
-#### DemandCapacity.test.ts (41)
+#### DemandCapacity.test.ts (43)
 
 - **demandResult: answers saved with one model** (12)
   - gives nothing without a model
@@ -2208,6 +2209,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **one owner for the build-up (Questions 20, 15.1; 2026-11-21)** (2)
   - builds a recurring Offering up as its Demand works it out: the clients of the first month to the level, in its months
   - keeps the stream's own build-up where Demand gives no months (a one-off Offering, or no cancelling), and a month-by-month list always
+- **What limits an Offering's sales (owner, 2026-12-14 07:40 UTC+2)** (2)
+  - lists each resource one sale uses with the sales a month it allows, the smallest first
+  - leaves out a resource whose figures are not given
 
 #### demandReaders.test.ts (7)
 
