@@ -244,7 +244,7 @@ The rule (A4, Research 22 S7): a setting read by one card lives on that card; a 
 | VAT/GST basis | Every amount | Registered or not on the Legal Entity; amounts including or excluding it in Settings' Financial plan |
 | Opening Date, Plan Start, Plan Length | The stages, the plan, the Strategy | The Opening Date on the Organisation tile; the Plan Start worked out; the Plan Length in Settings |
 | Contingency rates, reserve months | The Funding Need, the Funding Request | Settings (Reserve) |
-| Employer on-cost rate, insurance per employee | Every person's cost | Settings (Pay & tax); a key-person health card may set its own |
+| Employer on-cost rate; key-person or health cover | Every person's cost | Settings (Pay & tax) for the rate; the key-person or health card's own price for the cover (owner, 2026-12-14) |
 | Capitalisation limit, useful life, amortisation | Every asset card | Settings (Assets); a card may set its own years |
 | Royalty, affiliate, agent rates | Every card with that option | Settings (Royalties & commissions); a card may set its own rate |
 | Channel Fee Table | Every channel and payment card | Settings (Channel Fee Table), a row by name |
