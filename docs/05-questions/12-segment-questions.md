@@ -413,7 +413,7 @@ The buyer is a business, or the Segment is of businesses where both relationship
   - *Read by (built):* The Market document and the export.
   - *Read by (not built yet):* The customer journey. Map: [what each later page reads](../03-specifications/03-business-system/README.md#what-each-later-page-reads-from-section-1-owner-2026-11-08).
 
-**Box 4 in two sections (owner, 2026-11-16 16:31).** Finding & Choosing: questions 1, 2, 5, 3, 4 (how they share, moved up) and 6, then 9 for a business. Buying & Paying: 7, 7a, 7b, 8, 8a. The codes stay; each section is headed as a group of fields.
+**Box 4 in two sections (owner, 2026-11-16 16:31).** Finding & Choosing: questions 1, 2, 5, 3, 4 (how they share, moved up) and 6, then 9 for a business. Buying & Paying: 7, 7a, 7b, 8 (8a removed 2026-12-14). The codes stay; each section is headed as a group of fields.
 
 ### 3. Where do your customers discover new products?
 
@@ -566,20 +566,13 @@ The buyer is a business, or the Segment is of businesses where both relationship
 - **Its start follows its source** (owner, 2026-11-17 08:38: "Bugs plus the first batch" of the review): Digital wallets while they buy on a phone, until answered; a saved copy unchanged since was taken out once.
 - **Invoice or purchase order starts** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8) where a manager signs off or a formal procurement decides (Who decides to buy, itself possibly a start), beside Digital wallets on a phone; a start, following its source until answered (`segmentAnswerStarts`).
 - **Online, no Cash** (owner, 2026-12-14): where they shop online, on a phone or a computer, Cash is not offered; a saved Cash stays ticked with the usual note until it is unticked.
-- **On a marketplace, not asked** (owner, 2026-12-14 09:25 UTC+2): the marketplace sets how they pay (each one's ways: Research 1, PAY-07 to PAY-14), so the question and its saved answer leave the Segment there (the settling drops an answer no longer asked), and so does question 8a.
+- **On a marketplace, not asked** (owner, 2026-12-14 09:25 UTC+2): the marketplace sets how they pay (each one's ways: Research 1, PAY-07 to PAY-14), so the question and its saved answer leave the Segment there (the settling drops an answer no longer asked).
 - **On a marketplace, no Direct Payment channel** (owner, 2026-12-14, keep Customer Engagement to what the founder uses): the marketplace takes the payment, so how they pay makes no Card, Payment Link, Cash, Bank Transfer or Invoice subchannel there (Questions 17).
 - **A start unticked to none stays none** (owner, 2026-11-18: a start follows its source until edited, and unticking every tick is an edit): the empty answer is saved and read back (`SEGMENT_TICK_STARTS`: How they pay, Who decides to buy), so neither start comes back when its source changes.
 
-### 8a. Which payment services do you take payments with?
+### 8a. Which payment services do you take payments with? (removed)
 
-- **Control:** ticks, as many as apply, ending in Other, written in as a numbered list (one name a row).
-- **Asked when:** question 8 has Credit / debit card or Digital wallets (owner, 2026-11-15 16:26).
-- **Options:** Stripe · SumUp · Square · Zettle · PayPal · Shopify Payments · Other.
-- **The "i" says:** The services that take the card and wallet payments: each one's fees come from Settings' Channel Fee Table for your country. · Tick Other to write another.
-- **Ordered (owner, 2026-11-17):** by where they shop (question 7): in a shop, SumUp, Square and Zettle first; online, Stripe, PayPal and Shopify Payments first; never locked.
-- **Connections:** *Read by (built):* each service is a "Payment processing fees" card on the Segment's Direct Payment channel, one card a service for the Organisation, made and kept by the rule of the subchannels the answers make (Questions 17); its fees are the country's row ([Settings](../03-specifications/07-settings/README.md#the-settings-screen)), charged in the forecast with or without a price on the card ([Costs, Funding & Position, 30.4](../03-specifications/03-business-system/06-costs-funding-and-position.md#304-calculated-lines)).
-- **Every service fits every place** (checked 2026-12-14, PAY-15): each one takes card payments in a shop and online (card readers send payment links; Stripe has its Terminal readers, Shopify Payments its POS), so the order by place is the only filter.
-- **Not asked where they shop on a marketplace** (built; owner, 2026-11-18 00:46, the review's second batch, 2.8): the marketplace takes the payment and its own fee, so no payment service of the founder's is charged there (the fee rule of 2026-11-17, Questions 17, section 5); a card made from an earlier answer goes with it, while untouched.
+- **Removed** (owner, 2026-12-14 09:55 UTC+2: "I think this question should not exist anymore"): the code stays retired. A payment service is the founder's own expense: its card on the sales place (a card reader on Direct Payment › Card, Shopify Payments on Website › Online Store) names it, and its fee comes from the Channel Fee Table row that card's name takes (Questions 18 s1.4). Cards made from an earlier answer go while untouched; an edited one stays. A saved answer is dropped by the settling.
 
 ### 4. How do your customers share what they like?
 
