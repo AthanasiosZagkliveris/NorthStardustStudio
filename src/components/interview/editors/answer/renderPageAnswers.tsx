@@ -1,13 +1,9 @@
 /**
  * THE PAGE ANSWERS of the Business, Financial, Identity and Brand Systems: each hands its value to the editor of its page. One function per Answer Structure, each given the scope of the renderer (scope.ts). Split out of AnswerRenderer.tsx.
  */
+import { lazy, Suspense, useLayoutEffect, useState, type ComponentType } from "react";
 import { paysAnyone } from "../../../../framework/engine/legal/LegalStarts.ts";
 import BrandStyleEditor from "../BrandStyleEditor.tsx";
-import BusinessCapabilityEditor from "../BusinessCapabilityEditor.tsx";
-import BusinessEngagementEditor from "../BusinessEngagementEditor.tsx";
-import BusinessFoundationEditor from "../BusinessFoundationEditor.tsx";
-import FinancialFoundationEditor from "../FinancialFoundationEditor.tsx";
-import FinancialSustainabilityEditor from "../FinancialSustainabilityEditor.tsx";
 import LegalEntityEditor from "../LegalEntityEditor.tsx";
 import FoundersProfileEditor from "../FoundersProfileEditor.tsx";
 import BrandInventoryEditor from "../BrandInventoryEditor.tsx";
@@ -16,6 +12,51 @@ import { asLegalEntityValue } from "../../../../framework/engine/answers/AnswerU
 import type { FoundersProfileValue } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import type { AnswerScope } from "./scope.ts";
 import { segmentIdentityOf } from "../../../../framework/engine/SegmentContext.ts";
+
+/*
+ * THE BUSINESS SYSTEM'S FIVE EDITORS LOAD WHEN THEY ARE FIRST NEEDED (Research 12 s4; owner, 2026-12-14: tasks of the December 13 round left undone,
+ * "make the app to run smoother and faster"). They are over two fifths of the System page's code (the page's part 850 kB -> 490 kB), so the Identity,
+ * Brand and Strategy Systems open without them. `preloadBusinessEditors` fetches them once the System page has drawn, while the browser is idle,
+ * so the Business System's pages are ready before they are opened; until a part arrives, its place stays empty (no spinner, no frame that moves).
+ */
+/** Drawn with a part that had to wait for its code: once the part is on the page, the page's measures are taken again. */
+function Arrived() {
+    useLayoutEffect(() => {
+        window.requestAnimationFrame(() => window.dispatchEvent(new Event("tiles-fit")));
+    }, []);
+    return null;
+}
+
+/** One editor that loads when first needed: once its code has arrived (by `preloadBusinessEditors` or a first draw), it draws at once without suspending. */
+function loadedWhenNeeded<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
+    let loaded: ComponentType<P> | null = null;
+    const fetch = () => load().then((part) => { loaded = part.default; return part; });
+    const Waiting = lazy(fetch);
+    function Part(props: P) {
+        const [Editor] = useState<ComponentType<P>>(() => loaded ?? Waiting);
+        // (A part that arrived late tells the page it changed, as the tiles do once they fit (SectionTiles, "tiles-fit"): Back, the arrows and the rails
+        // place themselves again on the page as it now stands.)
+        return <>{<Editor {...props} />}{Editor === Waiting && <Arrived />}</>;
+    }
+    return { Part, fetch };
+}
+
+const businessFoundation = loadedWhenNeeded(() => import("../BusinessFoundationEditor.tsx"));
+const businessEngagement = loadedWhenNeeded(() => import("../BusinessEngagementEditor.tsx"));
+const businessCapability = loadedWhenNeeded(() => import("../BusinessCapabilityEditor.tsx"));
+const financialFoundation = loadedWhenNeeded(() => import("../FinancialFoundationEditor.tsx"));
+const financialSustainability = loadedWhenNeeded(() => import("../FinancialSustainabilityEditor.tsx"));
+const BusinessFoundationEditor = businessFoundation.Part;
+const BusinessEngagementEditor = businessEngagement.Part;
+const BusinessCapabilityEditor = businessCapability.Part;
+const FinancialFoundationEditor = financialFoundation.Part;
+const FinancialSustainabilityEditor = financialSustainability.Part;
+
+/** Fetches the Business System's editors ahead of need (each import runs once; a failed fetch is tried again when the page is opened). Tests await it before drawing a Business page. */
+export function preloadBusinessEditors(): Promise<void> {
+    const parts = [businessFoundation, businessEngagement, businessCapability, financialFoundation, financialSustainability];
+    return Promise.all(parts.map((part) => part.fetch().catch(() => undefined))).then(() => undefined);
+}
 
 export function renderBusinessFoundation(scope: AnswerScope) {
 
@@ -26,6 +67,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
 
     return (
 
+        <Suspense fallback={null}>
         <BusinessFoundationEditor
             value={value}
             identity={segmentIdentityOf(organisation, businessStage)}
@@ -37,6 +79,7 @@ export function renderBusinessFoundation(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
+        </Suspense>
 
     );
 
@@ -48,6 +91,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
 
     return (
 
+        <Suspense fallback={null}>
         <BusinessEngagementEditor
             identity={segmentIdentityOf(asLegalEntityValue(legalEntity).organisation, businessStage)}
             value={value}
@@ -66,6 +110,7 @@ export function renderBusinessEngagement(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
+        </Suspense>
 
     );
 
@@ -77,6 +122,7 @@ export function renderBusinessCapability(scope: AnswerScope) {
 
     return (
 
+        <Suspense fallback={null}>
         <BusinessCapabilityEditor
             value={value}
             showInstructions={showInstructions}
@@ -100,6 +146,7 @@ export function renderBusinessCapability(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
+        </Suspense>
 
     );
 
@@ -111,6 +158,7 @@ export function renderFinancialFoundation(scope: AnswerScope) {
 
     return (
 
+        <Suspense fallback={null}>
         <FinancialFoundationEditor
             value={value}
             showInstructions={showInstructions}
@@ -131,6 +179,7 @@ export function renderFinancialFoundation(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
+        </Suspense>
 
     );
 
@@ -142,6 +191,7 @@ export function renderFinancialSustainability(scope: AnswerScope) {
 
     return (
 
+        <Suspense fallback={null}>
         <FinancialSustainabilityEditor
             value={value}
             showInstructions={showInstructions}
@@ -162,6 +212,7 @@ export function renderFinancialSustainability(scope: AnswerScope) {
             onChange={onChange}
             disabled={disabled}
         />
+        </Suspense>
 
     );
 

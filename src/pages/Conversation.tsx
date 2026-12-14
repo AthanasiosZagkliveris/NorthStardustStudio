@@ -13,6 +13,7 @@ import { SHOW_SEGMENT_EVENT, SegmentPageContext, createTileStore, type SegmentPa
 import { JoinedChapterContext } from "../components/interview/tiles/joinedChapter";
 import { asBusinessFoundationValue } from "../framework/engine/businessFoundation/foundationPage";
 import AnswerRenderer from "../components/interview/editors/AnswerRenderer";
+import { preloadBusinessEditors } from "../components/interview/editors/answer/renderPageAnswers.tsx";
 import type { PageSectionAnswer } from "../components/interview/editors/answer/shared.tsx";
 
 import { InterviewSession } from "../framework/interview";
@@ -146,6 +147,12 @@ export default function Conversation() {
     strategyPromptOpen.current = strategyPrompt !== null;
     const exportOpen = useRef(false);
     exportOpen.current = exportStep !== "none";
+
+    // (The Business System's editors load apart from this page; fetched here once the page has drawn and the browser is idle: renderPageAnswers.tsx.)
+    useEffect(() => {
+        const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 1));
+        idle(() => preloadBusinessEditors());
+    }, []);
 
     useEffect(() => {
         function onKey(event: KeyboardEvent) {
