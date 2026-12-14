@@ -187,6 +187,27 @@ describe("the notepad on the page", () => {
         expect(box.classList.contains("is-noted")).toBe(false);
     });
 
+    it("on a touch screen ends the picking with the banner's Cancel, linking nothing", () => {
+        const matchMedia = window.matchMedia;
+        window.matchMedia = ((query: string) => ({ matches: true, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+        try {
+            const organization = OrganizationService.create("Lumen");
+            OrganizationService.setSelected(organization.id);
+            NotepadService.addNote(organization.id);
+            page(organization.id);
+
+            act(() => { NotepadService.open(); });
+            act(() => { fireEvent.click(screen.getByRole("button", { name: "Link a field" })); });
+            expect(screen.getByRole("status").textContent).toBe("Tap a field or card to link itCancel");
+
+            act(() => { fireEvent.click(screen.getByRole("button", { name: "Cancel" })); });
+            expect(screen.queryByRole("status")).toBeNull();
+            expect(NotepadService.notes()[0].links).toEqual([]);
+        } finally {
+            window.matchMedia = matchMedia;
+        }
+    });
+
     it("shows a noted field's notes on hover and focus, and marks them and the field each way while the Notepad is open", () => {
         const organization = OrganizationService.create("Lumen");
         OrganizationService.setSelected(organization.id);

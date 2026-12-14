@@ -12,9 +12,7 @@ import { moneyText } from "../../../../framework/engine/export/ExportRenderers.t
 
 /** The channel categories that take a fee on a sale: a fee line on their subchannels' cards (Questions 18, section 1.3). */
 import { FEE_CHANNEL_CATEGORIES as FEE_CATEGORIES } from "../../../../framework/engine/channels/ChannelFeeData.ts";
-import { segmentPaymentServices } from "../../../../framework/engine/choices/SegmentQuestions.ts";
 import { withAnswerServiceCards } from "../../../../framework/engine/channels/ChannelResources.ts";
-import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import CellRemoveButton from "../../../controls/CellRemoveButton.tsx";
 import { BUSINESS_CHANNEL_ALL_OFFERINGS, BusinessChannelValue, BusinessOfferingRelationshipsValue, BusinessRelationshipInteractionValue, BusinessRelationshipTypeValue, BusinessSegmentEngagementValue, asBusinessEngagementValue, businessFoundationSegments, createBusinessOfferingRelationships, createBusinessRelationshipInteraction, createBusinessRelationshipType, createBusinessSegmentEngagement } from "../../../../framework/engine/answers/AnswerUtils.ts";
 import { consumeKey } from "../../fields/consumeKey.ts";
@@ -285,10 +283,11 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
         });
         const others = engagement.segments.filter(entry => !segments.some(segment => segment.id === entry.segmentId));
         let nextEngagement: typeof engagement = changed ? { ...engagement, segments: [...next, ...others], demand } : engagement;
-        // (THE EXPENSE CARDS THE ANSWERS MAKE: each payment service a Segment names, its card on the Segment's Direct Payment channel -- withAnswerServiceCards, the
-        // subchannels' rule; owner, 2026-11-15 16:35. Written only where the page can write Infrastructure & Capability too.)
+        // (THE PAYMENT SERVICE CARDS THE OLD QUESTION MADE (Which payment services..., removed; owner, 2026-12-14 09:55 UTC+2): with no service named any more,
+        // withAnswerServiceCards takes away each card it made that is still untouched (no price), and keeps one the founder edited. Written only where the page can
+        // write Infrastructure & Capability too.)
         if (onChangeCapability) {
-            const services = Object.fromEntries(segments.map(segment => [segment.id, segmentPaymentServices(effectiveSegmentAnswers(segment, identity), identity?.country)]));
+            const services = Object.fromEntries(segments.map(segment => [segment.id, [] as string[]]));
             const made = withAnswerServiceCards(nextEngagement, capabilityValue, services);
             if (made.capability !== capabilityValue) {
                 onChangeCapability(made.capability);
@@ -803,11 +802,7 @@ export function useEngagementState(props: BusinessEngagementEditorProps) {
             .map(link => cards.find(card => card.id === link.resourceId))
             .filter((card): card is CostCard => card !== undefined)
             .map(card => costCardName(card));
-        // (A Direct Payment channel takes its fees from the payment services the Segment names too (Which payment services do you take payments with?): after its own
-        // name and its expense cards'; owner, 2026-11-15 16:26.)
-        const segment = segments.find(entry => engagement.segments.some(answers => answers.segmentId === entry.id && answers.channels.some(candidate => candidate.id === channel.id)));
-        const services = segment && channel.category.trim() === "Direct Payment" ? segmentPaymentServices(effectiveSegmentAnswers(segment, identity), identity?.country) : [];
-        const found = channelFeeFor([channel.name, ...cardNames, ...services], feeTable, identity?.country ?? "");
+        const found = channelFeeFor([channel.name, ...cardNames], feeTable, identity?.country ?? "");
         const money = (amount: number) => moneyText(String(Math.round(amount * 100) / 100), currency);
         const served = channel.offerings.includes(BUSINESS_CHANNEL_ALL_OFFERINGS) ? offerings : offerings.filter(offering => channel.offerings.includes(offering.id));
         // (An Offering that sells nothing through this subchannel has no line, where a Customer Source names the subchannel: owner, 2026-11-16.)

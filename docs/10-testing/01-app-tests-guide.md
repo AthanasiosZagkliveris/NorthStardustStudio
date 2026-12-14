@@ -120,8 +120,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,063 | 106 |
-| [Business rules](#business-rules-every-test) | 974 | 77 |
+| [Screens](#screens-every-test) | 1,064 | 106 |
+| [Business rules](#business-rules-every-test) | 973 | 77 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,063 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,064 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1775,7 +1775,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - follows the system's light or dark for Auto, nothing stored, or anything else
   - falls back to Auto when storage throws
 
-### src/components/notepad/ (3 files, 26 tests)
+### src/components/notepad/ (3 files, 27 tests)
 
 #### linkDetail.test.ts (3)
 
@@ -1784,17 +1784,18 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names a whole card by its section, and a section by its title
   - goes deeper inside a card list: each card's place as it is numbered, from what is saved now
 
-#### Notepad.test.tsx (21)
+#### Notepad.test.tsx (22)
 
 - **the notepad** (4)
   - belongs to the person, not to an Organisation: kept under its own key, newest first
   - links a place once, finds the notes that link to a field, and forgets a removed link or note
   - says when a link no longer leads anywhere
   - names places by "#": Systems, pages and sections
-- **the notepad on the page** (5)
+- **the notepad on the page** (6)
   - opens from Notes in the Menu, with the count, and closes on Escape
   - deletes a note at once and offers it back, where it was, with its id, text and links
   - links a picked field without editing it, and outlines the field as in your notes
+  - on a touch screen ends the picking with the banner's Cancel, linking nothing
   - shows a noted field's notes on hover and focus, and marks them and the field each way while the Notepad is open
   - makes a link of what a picked element holds
 - **a dated note** (3)
@@ -1903,9 +1904,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-77 files, 974 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+77 files, 973 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 469 tests)
+### src/framework/engine/ (42 files, 468 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2392,11 +2393,10 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - give a UK company's next confirmation statement, on its registration's anniversary
   - give the next change of the minimum wage where the business pays anyone, the state's or province's where it has one
 
-#### longLists.test.ts (7)
+#### longLists.test.ts (6)
 
-- **the Segment's long lists** (2)
+- **the Segment's long lists** (1)
   - offers the marketplaces the Offerings' forms sell on, Other always
-  - orders the payment services by where they shop
 - **the Profile's social media (C2)** (1)
   - puts LinkedIn first for a business Segment, TikTok and Instagram for customers under 25
 - **the Offering's O3, O6, O20 and O15** (3)
@@ -3034,7 +3034,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - asks where they see adverts only where adverts are ticked; the answer goes with the tick
 - **2.8: how they pay, from who decides; no payment service where they buy on a marketplace** (2)
   - starts Invoice or purchase order where a manager signs off or a formal procurement decides
-  - asks for the payment services only where they do not shop on a marketplace
+  - asks no payment service any more: its fees are an expense card on the sales place (owner, 2026-12-14)
 - **how you take payments: your choice, not asked on a marketplace (owner, 2026-12-14)** (2)
   - is not asked where they shop on a marketplace, which sets how they pay
   - offers no Cash online, and every way in a shop

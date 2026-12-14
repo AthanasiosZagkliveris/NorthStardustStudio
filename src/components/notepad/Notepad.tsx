@@ -30,6 +30,7 @@ import DateCellInput, { isoToDisplay } from "../interview/fields/DateCellInput";
 import { PreferencesService } from "../../services/PreferencesService";
 
 import TextLink from "../interview/fields/TextLink.tsx";
+import PickCancel from "./PickCancel.tsx";
 import { useNotepad } from "./useNotepad";
 import { deviceText } from "../../data/deviceWords.ts";
 import { useTouch } from "../controls/touch.ts";
@@ -510,12 +511,13 @@ export function linkFor(element: HTMLElement, organizationId: string): Omit<Note
  * so, the fields and cards that can be linked light up under the
  * pointer, and a click links the one under it -- and edits nothing:
  * the click (and the press before it) goes no further. Escape
- * cancels.
+ * cancels (on a touch screen, the banner's Cancel).
  */
 export function NotepadPicker() {
 
     const { view } = useNotepad();
     const noteId = view.pickingFor;
+    const touch = useTouch();
 
     useEffect(() => {
 
@@ -600,9 +602,11 @@ export function NotepadPicker() {
         return null;
     }
 
+    // (A touch screen has no Escape: its banner ends in a Cancel, Interface 9 s6.)
     return (
         <div className="notepad-pick-banner" role="status">
-            Click a field or card to link it · Esc to cancel
+            {touch ? "Tap a field or card to link it" : "Click a field or card to link it · Esc to cancel"}
+            {touch && <PickCancel onCancel={() => NotepadService.pick(null)} />}
         </div>
     );
 
@@ -659,3 +663,4 @@ export function WorkbookCardNotes() {
     );
 
 }
+
