@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { asBusinessCompetitor } from "../answers/AnswerBusinessFoundation";
-import { competitorReviewStarts } from "./CompetitorQuestions";
+import { competitorReviewStarts, marketPosition, offeringCompetitors } from "./CompetitorQuestions";
 import { COMPETITOR_CHANNEL_OPTIONS, COMPETITOR_SUBCHANNELS } from "./CompetitorQuestions";
 
 import {
@@ -325,5 +325,32 @@ describe("K5: every channel a competitor uses opens its list of subchannels", ()
         expect(COMPETITOR_CHANNEL_OPTIONS.filter(option => (COMPETITOR_SUBCHANNELS[option.id] ?? []).length === 0).map(option => option.id)).toEqual([]);
         expect(COMPETITOR_SUBCHANNELS["online-live"].map(option => option.label)).toEqual(["Zoom", "Google Meet", "Microsoft Teams", "Live Stream"]);
         expect(COMPETITOR_SUBCHANNELS.email.map(option => option.label)).toContain("Newsletter");
+    });
+});
+
+describe("offeringCompetitors and marketPosition (Questions 20 s12)", () => {
+    const competitor = (name: string, k1: string[], k16: string[], k8: string[] = [], k15 = ["50", "100"]) => ({ name, type: "direct", questions: { k1, k16, k15, "k8-rating": k8 } });
+    const offerings = [
+        { id: "cushions", category: "Product", needsAddressed: ["warm", "lasting"], questions: { o4: ["quality-and-results"] } },
+        { id: "throws", category: "Product", needsAddressed: ["warm", "big"], questions: { o4: ["trust-and-reputation"] } },
+        { id: "workshops", category: "Service", needsAddressed: ["learn"], questions: { o4: [] } }
+    ];
+
+    it("keeps the competitors of the same kind that meet the Offering's needs, each with the Offering it is closest to", () => {
+        const all = [
+            competitor("Cushion studio", ["Product"], ["warm", "lasting"]),
+            competitor("Throw mill", ["Product"], ["warm", "big"]),
+            competitor("Blanket shop", ["Product"], ["warm"]),
+            competitor("Weaving school", ["Service"], ["learn"])
+        ];
+        expect(offeringCompetitors(all, offerings, "cushions").competitors.map(entry => entry.name)).toEqual(["Cushion studio", "Blanket shop"]);
+        expect(offeringCompetitors(all, offerings, "throws").competitors.map(entry => entry.name)).toEqual(["Throw mill", "Blanket shop"]);
+        expect(offeringCompetitors(all, offerings, "workshops").competitors.map(entry => entry.name)).toEqual(["Weaving school"]);
+    });
+
+    it("places the price by the Offering's strengths against the competitors' ratings", () => {
+        expect(marketPosition([competitor("A", [], [], ["quality-and-results:2"])], ["quality-and-results"])).toEqual({ position: "upper", criteria: ["quality-and-results"] });
+        expect(marketPosition([competitor("A", [], [], ["quality-and-results:4"])], ["quality-and-results"]).position).toBe("middle");
+        expect(marketPosition([], ["lower-price"]).position).toBe("lower");
     });
 });
