@@ -153,10 +153,12 @@
    24px SC 2.5.8 asks of a target, so the button claims the rest as
    invisible padding (::after, --size-mark) rather than growing the
    disc and pushing the label's line taller. */
-/* An "i" that follows a tick box's label in a label row stands on the row's centre line: the tick, its words, the "i" and the cell beside them share one middle (the middle alignment leaves the disc 1.5px under it). */
-.business-foundation-label-info > .info-note{
-    position:relative;
-    top:-1.5px;
+/* An "i" that follows a tick box's label in a label row stands on the row's centre line: the tick, its words, the "i" and the cell beside them share one middle.
+   The row is a flex line centred on its middle, so the "i" meets its words' centre line at any text size (a fixed 1.5px lift fitted 14px words only; the
+   Survival Budget's 16px labels stood 1.5px off, nightly issues 507 and 513). */
+.business-foundation-label-info:has(> .business-foundation-tick){
+    display:flex;
+    align-items:center;
 }
 .info-note-button::after{
 
