@@ -93,6 +93,37 @@ export function feeTaxed(provider: string, country: string): boolean {
 }
 
 /**
+ * A MARKETPLACE'S SELLING PLAN AND JOINING FEE (owner, 2026-12-14 10:27 UTC+2: fees per marketplace; each from the marketplace's own page, checked
+ * 14/12/2026), in the country's currency and before VAT or GST: an amount per item sold or a monthly plan -- the forecast charges whichever is less in each
+ * month, as a seller would choose (Amazon's Individual or Professional plan) --, and a one-off fee to join. Etsy's shop setup fee varies by seller and is
+ * shown when the shop opens, so it is not held.
+ */
+interface MarketplacePlan {
+    perItem?: number;
+    monthly?: number;
+    joining?: number;
+    note: string;
+}
+
+const MARKETPLACE_PLANS: Readonly<Record<string, Readonly<Record<string, MarketplacePlan>>>> = {
+    Amazon: {
+        GB: { perItem: 0.75, monthly: 25, note: "Individual plan £0.75 an item sold, or Professional £25 a month (sell.amazon.co.uk/pricing)" },
+        IE: { perItem: 0.99, monthly: 39, note: "Individual plan €0.99 an item sold, or Professional €39 a month (sellercentral.amazon.ie/welcome/pricing)" },
+        US: { perItem: 0.99, monthly: 39.99, note: "Individual plan $0.99 an item sold, or Professional $39.99 a month (sell.amazon.com/pricing)" },
+        CA: { perItem: 1.49, monthly: 29.99, note: "Individual plan C$1.49 an item sold, or Professional C$29.99 a month (sell.amazon.ca/pricing)" },
+        AU: { perItem: 0.99, monthly: 49.95, note: "Individual plan A$0.99 an item sold, or Professional A$49.95 a month (sell.amazon.com.au/pricing)" }
+    },
+    "Not On The High Street": {
+        GB: { joining: 199, note: "A one-off £199 joining fee (notonthehighstreet.com/join/why)" }
+    }
+};
+
+/** A marketplace's selling plan and joining fee in a country (MARKETPLACE_PLANS); undefined where it has none. */
+export function marketplacePlan(provider: string, country: string): MarketplacePlan | undefined {
+    return MARKETPLACE_PLANS[provider.trim()]?.[country.trim() || "GB"];
+}
+
+/**
  * WHETHER A PROVIDER SELLS IN A COUNTRY (owner, 2026-11-17 07:16): not where the fee data says it is not available there; a country not given, or a provider the
  * data does not list, counts as offered. Read by the Segment's marketplaces and payment services, so a provider is never suggested where it does not sell.
  */
