@@ -439,7 +439,7 @@ export async function bandHeights(page, ctx) {
 
 /**
  * EVERY MONEY CELL OF SETTINGS ONE SIZE (owner, 2026-12-10: "At the Settings page, all the related cells (money £) should have the same size"; Design 7,
- * VAR019): the Channel Fee Table's Per order, the Insurance per employee and the Capitalisation limit -- every cell whose label or column carries the
+ * VAR019): the Channel Fee Table's Per order and the Capitalisation limit -- every cell whose label or column carries the
  * currency -- are one width; and the fee table's column heads stand clear of each other (his screenshot: "Chargebacks (%)" over "Note").
  */
 export async function settingsMoneyOneSize(page, ctx) {

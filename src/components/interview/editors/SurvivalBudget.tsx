@@ -121,7 +121,7 @@ function budgetParts(id: string, what: string, props: SurvivalProps) {
     const set = (patch: Partial<SurvivalBudgetValue>) => onBudget(id, { ...b, ...patch });
 
     const moneyCell = (aria: string, value: string, onNext: (next: string) => void, onBlur?: () => void) => (
-        <NumberCell limits={NUMBER_LIMITS.money} cellStep="code" aria-label={aria} placeholder="0" disabled={disabled} value={value}
+        <NumberCell limits={NUMBER_LIMITS.money} cellStep="date" aria-label={aria} placeholder="0" disabled={disabled} value={value}
             onChange={(event) => onNext(limitedNumberText(event.target.value, value, NUMBER_LIMITS.money))} onBlur={onBlur} />
     );
     const countCell = (aria: string, value: string, onNext: (next: string) => void) => (
@@ -222,7 +222,7 @@ function budgetParts(id: string, what: string, props: SurvivalProps) {
                     </> })}
                 {b.debts.length > 2 && <SumLine name="Total a month" value={format(totalOf(b.debts, "month"))} />}
             </div>) : null },
-        { band: [{ note: "Notes", fieldId: "Notes", ariaLabel: what + " notes", disabled, value: b.notes, onChange: (next: string) => set({ notes: next }), bare: true }], key: "notes", note: true },
+        { note: "Notes", fieldId: "Notes", ariaLabel: what + " notes", disabled, value: b.notes, onChange: (next: string) => set({ notes: next }), bare: true },
         /* MINIMUM PAY, the card's result, last (owner, 2026-12-14 13:38 UTC+2, "Keep only the result line"): one result in bold, and where the income covers it, what is
            left over as a plain sentence (Interface 9 s5 item 8, a sum reads in words). */
         { field: "Minimum Pay", by: "business" as const, className: WIDE, info: ["What you need from the business a month to live on: the living costs (with a partner, your half), and the debt repayments, less your income. Never below £0."], control:
@@ -244,7 +244,7 @@ export function SurvivalCard({ owner, number, ...props }: SurvivalProps & { owne
     );
 }
 
-/** The tile's dialog: one owner's card straight in it (a sole owner, as the Founders card does), or each owner's box; then what the business must pay. */
+/** The tile's dialog with several owners: each owner's box, then what the business must pay. (A sole owner's tile opens the card itself.) */
 export function SurvivalSection({ owners, loanRepayments, ...props }: SurvivalProps & { owners: readonly SurvivalOwner[]; loanRepayments: number }) {
     const total = owners.reduce((sum, owner) => sum + minimumPayOf(props.budgets, owner.id, props.date, props.country), 0);
     return (
@@ -252,18 +252,12 @@ export function SurvivalSection({ owners, loanRepayments, ...props }: SurvivalPr
             <p className="financial-lead">{"The least each owner needs from the business a month to live on. " + (props.country === "GB"
                 ? "A lender asks for it with a loan."
                 : "A lender checks that the owners can live while the business repays.")}</p>
-            {owners.length > 1 ? (
+            {owners.length > 1 && (
                 <DialogSectionBand title="Owners" tiles info={["One budget for each owner."]}>
                     <CardBoxes label="Owners" what="Owner" autoStart={false} items={owners.map((owner, index): CardBox => ({
                         id: "survival-" + owner.id, number: index + 1, name: owner.name, unnamed: "Owner " + (index + 1), own: true,
                         lines: [props.format(minimumPayOf(props.budgets, owner.id, props.date, props.country)) + " a month"], content: () => null
                     }))} />
-                </DialogSectionBand>
-            ) : owners.length === 1 && (
-                <DialogSectionBand title={owners[0].name} fields>
-                    <div className="survival-sole">
-                        <CardBody parts={[{ bands: budgetParts(owners[0].id, owners[0].name, props) }]} />
-                    </div>
                 </DialogSectionBand>
             )}
             <DialogSectionBand title="What the Business Must Pay" fields>
