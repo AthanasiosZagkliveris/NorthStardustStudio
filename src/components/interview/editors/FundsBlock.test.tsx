@@ -92,13 +92,15 @@ describe("the Costs and Funding Need sections with the cost nature and the cash 
         );
     }
 
-    it("is read only: the three totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed", () => {
+    it("is read only: the totals on top, then the cost of each Offering (Questions 20, 15.2); every cost in full is the Inventory's, and nothing is typed", () => {
         render(<Stateful />);
         openTile("Costs");
         const costs = (document.querySelector("[data-anchor=financial-costs]") as HTMLElement).textContent ?? "";
         expect(costs).toMatch(/Launch budget/);
         expect(costs).toMatch(/Running costs a month/);
-        expect(costs).toMatch(/Cost of each sale/);
+        // (No "Cost of each sale": with several Offerings it added their costs of one sale into one figure that is no sale's; each Offering's direct cost is on its
+        // own card. Design 2 s16, "Reading for everyone", item 2.)
+        expect([...document.querySelectorAll(".financial-tile-label")].map(label => label.textContent)).not.toContain("Cost of each salei");
         const table = document.querySelector(".financial-offering-costs") as HTMLElement;
         expect(table.textContent).toMatch(/No Revenue Stream yet/);
         // (The ledger of every cost and its filters are gone: they repeated the Inventory.)
@@ -110,16 +112,22 @@ describe("the Costs and Funding Need sections with the cost nature and the cash 
     it("says what the Global Settings contribute: the Opening Date, the capitalisation limit and the reserves", () => {
         render(<Stateful />);
         openTile("Costs");
-        expect(document.body.textContent).toMatch(/From Settings: Opening Date 2027-04-01 .* capitalisation limit 500/);
+        // (A list, one setting a line, the date in the reader's format and the limit in money: Design 2 s16, "Reading for everyone", item 3.)
+        const lines = [...document.querySelectorAll(".financial-cost-note li")].map(line => line.textContent);
+        expect(lines[0]).toMatch(/^Opening Date: \d{2}\/\d{2}\/2027$/);
+        expect(lines).toContain("Capitalisation limit: €500");
+        expect(document.querySelector(".financial-cost-note")?.textContent).not.toContain("\u00b7");
     });
 
-    it("shows the Total Pre-operational Budget under the costs", () => {
+    it("shows the Total Pre-operational Budget once, as the Launch budget tile, the cash to raise with the contingency under it", () => {
         render(<Stateful />);
         openTile("Costs");
         const total = document.querySelector("[data-anchor='financial-pre-operational-budget']") as HTMLElement;
-        expect(total.textContent).toMatch(/Total Pre-operational Budget.*: €30,000/);
-        // (Its parts in its "i", no brackets: the round of 2026-11-20 18:35 UTC+2, item 9.)
+        expect(total.className).toContain("financial-tile");
+        expect(total.textContent).toMatch(/^Launch budgeti?€30,000€33,000 to raise before the opening, with the contingency$/);
+        // (Its parts in its "i", no brackets: the round of 2026-11-20 18:35 UTC+2, item 9; the line that said the figure again is gone.)
         expect(total.textContent).not.toContain("(Capital expenditure");
+        expect(document.body.textContent).not.toContain("Total Pre-operational Budget");
     });
 
     it("the Establishment need is the cash to raise before the opening: the 30,000 of CapEx and its 3,000 contingency, not counted again as running costs", () => {
@@ -304,7 +312,8 @@ describe("Costs by group (Questions 20, s1)", () => {
         const notes = [...document.querySelectorAll(".financial-section-body > .financial-inline-note")].map(note => note.textContent);
         expect(notes.length).toBeGreaterThan(0);
         expect(notes.length).toBeLessThanOrEqual(3);
-        expect(notes[0]).toMatch(/^£[\d,]+ of the cash to break even is not covered yet/);
+        // (The shortfall is the tile's line; the note says what to do and does not say the figure again: Design 2 s16, "Reading for everyone", item 2.)
+        expect(notes[0]).toMatch(/^(The funding you are seeking covers what is not covered yet|Ask for at least the amount not covered yet)/);
     });
 
 });

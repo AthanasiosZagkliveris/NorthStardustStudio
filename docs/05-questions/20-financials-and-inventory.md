@@ -27,7 +27,7 @@ Related: Questions 1, section 11 (the form), the two Financials specifications (
 
 | Master Tile | Its face lists | Dialog: nested sub tiles | Cards |
 |---|---|---|---|
-| **Costs** | Launch budget, running costs a month, cost of each sale | Launch: before the opening; Running costs: every month; Cost of each sale; One-time costs after the opening; Not counted yet (shown while it holds a line) | each sub tile opens **the Inventory's table** filtered to its heading (section 6); a line opens its card |
+| **Costs** | Launch budget, running costs a month, cash to break even (no "cost of each sale" since 2026-12-14: with several Offerings it added their costs of one sale into a figure that is no sale's; each Offering's direct cost is on its own card, Design 2 s16, "Reading for everyone") | Launch: before the opening; Running costs: every month; Cost of each sale; One-time costs after the opening; Not counted yet (shown while it holds a line) | each sub tile opens **the Inventory's table** filtered to its heading (section 6); a line opens its card |
 | **Funding Need** | Establishment, Operating, Offering with amounts | Establishment (Pre-operational Budget, Startup Contingency, Cash to raise), Operating (Operational Contingency Fund), Offering | read-only cards |
 | **Capital & Funding** | the sources by status | Internal (Founder's Capital), External (Non-repayable, Equity, Debt), Other | one card per source (3 a row, "+ Add card"); a loan's card holds its schedule |
 | **Financial Position** | the headline (the gap, or Covered with the runway) | six figure tiles, Funding Mix, Upcoming Obligations, Decision Signals; **Cash Timeline** as a Diagram tile | none |
