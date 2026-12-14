@@ -116,20 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,520 tests in 239 files.**
+**2,526 tests in 240 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,064 | 106 |
-| [Business rules](#business-rules-every-test) | 973 | 77 |
-**2,522 tests in 240 files.**
-**2,524 tests in 240 files.**
-**2,523 tests in 240 files.**
-
-| Group | Tests | Files |
-| --- | --- | --- |
-| [Screens](#screens-every-test) | 1,062 | 106 |
-| [Business rules](#business-rules-every-test) | 978 | 78 |
+| [Screens](#screens-every-test) | 1,063 | 106 |
+| [Business rules](#business-rules-every-test) | 980 | 78 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -137,8 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-106 files, 1,064 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
-106 files, 1,062 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+106 files, 1,063 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1912,9 +1903,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-77 files, 973 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
-78 files, 976 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
-78 files, 978 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+78 files, 980 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -3113,9 +3102,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (7 files, 151 tests)
-### src/framework/engine/financial/ (8 files, 153 tests)
-### src/framework/engine/financial/ (8 files, 155 tests)
+### src/framework/engine/financial/ (8 files, 158 tests)
 
 #### Amounts.test.ts (9)
 
