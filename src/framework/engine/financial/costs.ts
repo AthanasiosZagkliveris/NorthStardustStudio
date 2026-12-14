@@ -8,7 +8,7 @@ import { founderMonthlySalary } from "../DemandCapacity.ts";
 
 import { survivalMinimum } from "../answers/AnswerLegal.ts";
 import { survivalDay, survivalResult } from "./survivalBudget.ts";
-import { PER_UNIT_FREQUENCIES, SCHEDULED_FREQUENCIES, type CostBehaviour, type CostFrequency, type CostGroup } from "./lists.ts";
+import { PER_UNIT_FREQUENCIES, SCHEDULED_FREQUENCIES, hasLoan, type CostBehaviour, type CostFrequency, type CostGroup } from "./lists.ts";
 import { EMPTY_MONTH, type CostAsset, type FinancialFoundationValue, type OwnCostValue } from "./stored.ts";
 import { MODEL_MONTHS, monthOrdinal, notNegative, planMonth } from "./period.ts";
 import { numberAsText } from "./breakEven.ts";
@@ -395,7 +395,8 @@ export function consolidateCosts(
                 // the owner's Survival Budget (the Financials tile, 2026-12-14) says they need from the business is a cost of its own, a month: drawings, so no
                 // employer's on-costs (CalculatedLines reads only salary- lines). A household typed on the founder's card before the tile came still counts.)
                 const legal = sources.legalEntity.founders.find(entry => entry.id === founder.id);
-                const budget = value.survival[founder.id];
+                // (The budget counts only with a loan, as its tile shows only then.)
+                const budget = hasLoan(value) ? value.survival[founder.id] : undefined;
                 const minimum = budget
                     ? survivalResult(budget, survivalDay(value.planStart), sources.legalEntity.organisation.country).minimumPay
                     : legal ? survivalMinimum(legal) : null;
