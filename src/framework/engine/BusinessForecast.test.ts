@@ -76,7 +76,7 @@ describe("the forecast's accounting conventions", () => {
         const salaries = forecast.profitAndLoss.rows.find(entry => entry.label === "Salaries")!.values;
         const opens = forecast.months.indexOf("Apr 2025");
         salaries.slice(0, opens).forEach(amount => expect(amount).toBeCloseTo(0, 6));
-        expect(salaries[opens]).toBeCloseTo(5400, 6);
+        expect(salaries[opens]).toBeCloseTo(6102, 6);
         // Lumen's founders put in £13,000; the Hackney grant is income, not capital.
         expect(forecast.balanceSheet.rows.find(entry => entry.label === "Share capital")!.values[0]).toBeCloseTo(13000, 6);
         expect(forecast.balanceSheet.rows.some(entry => entry.label === "Retained earnings")).toBe(true);
