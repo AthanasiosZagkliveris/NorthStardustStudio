@@ -1420,18 +1420,6 @@
   },
   {
    "tag": "input",
-   "cls": "interview-input.settings-number",
-   "aria": "Insurance per employee",
-   "border": "1px rgb(11, 87, 208)",
-   "ring": "ring3",
-   "outline": "none",
-   "where": "settings page",
-   "scenes": [
-    "Global Settings"
-   ]
-  },
-  {
-   "tag": "input",
    "cls": "interview-input.settings-number.settings-percent",
    "aria": "Corporate income tax rate",
    "border": "1px rgb(11, 87, 208)",

@@ -6266,7 +6266,6 @@
     "targetReserveMonths": "3",
     "startupContingencyRate": "10",
     "operationalContingencyRate": "4",
-    "insurancePerEmployee": "",
     "amortisation": {
       "software-licences": "3",
       "website-domain": "3",
