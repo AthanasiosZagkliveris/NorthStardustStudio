@@ -901,7 +901,8 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     );
                     const limit = limits[0];
                     const unit = recurring ? " clients" : " a month";
-                    const short = limit && expected && expected.volume > limit.sales;
+                    // (Where the equipment limits and DV7/DV8's own note below already says so, that note stands alone.)
+                    const short = limit && expected && expected.volume > limit.sales && !(limit.kind === "equipment" && running > holds);
                     return (
                         <>
                             {uses.length > 0 && (
@@ -922,7 +923,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                             )}
                             {short && (
                                 <p className="delivery-muted" role="note">
-                                    {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : limit.name + "'s time") + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
+                                    {"The expected sales pass what " + (limit.kind === "founders" ? "the founders' hours allow" : limit.name + " allows") + ". Give " + (limit.kind === "founders" ? "these hours" : "the time of " + limit.name) + " to the Offerings that earn most an hour first, then add to it in step with confirmed sales."}
                                 </p>
                             )}
                         </>
