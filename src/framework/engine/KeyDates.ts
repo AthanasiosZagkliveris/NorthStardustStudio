@@ -6,8 +6,11 @@
 import { readFoundation, type FoundationSessions } from "./BusinessDocuments.ts";
 import { asGlobalSettings, stageDurationsOf } from "./GlobalSettings.ts";
 import { DEFAULT_STAGE_DURATIONS, addMonthsIso, dayWords, daysBetween, stageEnds, type StageDurations } from "./BusinessStage.ts";
+import { figureOn } from "./legal/LegalFigures.ts";
+import { paysAnyone } from "./legal/LegalStarts.ts";
+import { subdivisionOption } from "./legal/LegalEntityJurisdictions.ts";
 
-type KeyDateKind = "plan-start" | "registered" | "opening" | "launching-ends" | "managing-ends" | "growing-ends";
+type KeyDateKind = "plan-start" | "registered" | "opening" | "launching-ends" | "managing-ends" | "growing-ends" | "confirmation-statement" | "minimum-wage-changes";
 
 interface KeyDate {
     id: KeyDateKind;
@@ -66,16 +69,46 @@ export function keyDateText(entry: KeyDate, today: Date = new Date()): string {
     return entry.label + ": " + dayWords(entry.date) + " (" + relativeDay(entry.date, today) + "), " + entry.detail + ".";
 }
 
+/**
+ * THE KEY DATES THE LAW SETS (Research 25 s6, R2): the next day a UK company's confirmation statement falls due (the anniversary of its registration; filed
+ * within 14 days of it, Companies House), and, where the business pays anyone, the next day the minimum wage of its country (or state or province) changes, as
+ * the figures register holds it. Each only where its facts are answered.
+ */
+export function legalKeyDates(input: { country: string; subdivision: string; legalForm: string; registrationDate: string; paysStaff: boolean }, today: Date): Omit<KeyDate, "when">[] {
+    const now = todayIso(today);
+    const out: Omit<KeyDate, "when">[] = [];
+    if (input.country === "GB" && /Limited by Shares|Limited by Guarantee|Community Interest Company|\(LLP\)/.test(input.legalForm) && ISO.test(input.registrationDate)) {
+        let years = 1;
+        while (addMonthsIso(input.registrationDate, 12 * years) < now) {
+            years++;
+        }
+        out.push({ id: "confirmation-statement", date: addMonthsIso(input.registrationDate, 12 * years), label: "Confirmation statement due", detail: "send it to Companies House within 14 days" });
+    }
+    if (input.paysStaff) {
+        const region = subdivisionOption(input.country, input.subdivision)?.code;
+        const regional = region ? figureOn("minimum-wage", input.country + "-" + region, today) : null;
+        const next = (regional ?? figureOn("minimum-wage", input.country, today))?.until;
+        if (next) {
+            out.push({ id: "minimum-wage-changes", date: next, label: "Minimum wage changes", detail: "check the pay of everyone on the payroll" });
+        }
+    }
+    return out;
+}
+
 /** The key dates of an organization, read from its saved Foundation answers. */
 export function keyDatesOfSessions(sessions: FoundationSessions, today: Date = new Date()): KeyDate[] {
     const foundation = readFoundation(sessions);
     const start = foundation.financial.planStart;
     const planStart = start.year && start.month ? start.year + "-" + String(start.month).padStart(2, "0") + "-01" : "";
     const formation = foundation.legalEntity.formation;
-    return keyDates({
+    const { country, subdivision, legalForm } = foundation.legalEntity.organisation;
+    const now = todayIso(today);
+    const legal = legalKeyDates({ country, subdivision, legalForm, registrationDate: formation.date, paysStaff: paysAnyone(foundation.capability) }, today)
+        .map(entry => ({ ...entry, when: entry.date < now ? "past" as const : entry.date === now ? "today" as const : "ahead" as const }));
+    return [...keyDates({
         planStart,
         registrationDate: formation.date,
         openingDate: sessions.globalSettings === undefined ? "" : asGlobalSettings(sessions.globalSettings).openingDate,
         durations: sessions.globalSettings === undefined ? undefined : stageDurationsOf(asGlobalSettings(sessions.globalSettings))
-    }, today);
+    }, today), ...legal].sort((one, other) => one.date.localeCompare(other.date));
 }
