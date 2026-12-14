@@ -137,7 +137,7 @@ export const SPECS_AND_LIMITATIONS: readonly HandbookPart[] = [
             { points: [
                 "Early-stage businesses, run alone or by a small team.",
                 "Four Systems of the Foundation: Identity, Brand, Business and Strategy.",
-                "Five documents written from the answers: Business Plan, Business Model Canvas, Financial Forecast, Funding Request and Financial Plan."
+                "Six documents written from the answers: Business Plan, Business Model Canvas, One-Page Summary, Financial Forecast, Funding Request and Financial Plan."
             ] }
         ]
     },

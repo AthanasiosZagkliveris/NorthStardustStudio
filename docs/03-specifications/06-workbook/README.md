@@ -33,7 +33,7 @@ The Workbook's first section: the documents the Foundation's answers write that 
 
 ### The panel
 
-- **Tabs:** Business Plan, Business Model Canvas (`GROUP_TABS.business`, `BusinessDocumentsView.tsx`), the same tab component, title and "i" as Financial Documents.
+- **Tabs:** Business Plan, Business Model Canvas, One-Page Summary (`GROUP_TABS.business`, `BusinessDocumentsView.tsx`), the same tab component, title and "i" as Financial Documents.
 - **The title row** (`WorkbookTools`): three text sizes (Aa) and **Export**, one button with its symbol (owner, 2026-11-09), its menu the formats the document has: Markdown and PDF (a PDF, never HTML: the owner's rule for downloads).
 - The document shown below the tabs, as its export prints it, the organisation's name and logo on its cover (`brandPictures`, the Brand System).
 

@@ -21,7 +21,7 @@ Paths are written "System › page › tile". "Questions 2" is the document numb
 | Brand Images | Brand › Brand System › Style | Foundation 1, B.1 |
 | Break Even | Workbook › Financial Documents › Financial Plan, Break Even (with the Stress Test) | Section 4; Questions 20, section 14 |
 | Business | System 3: Foundation & Engagement, Infrastructure & Capability, Financials | `03-specifications/03-business-system/README.md` |
-| Business Documents | Header › Workbook › Business Documents (also System Selection › Foundation › the Business Documents button, and `/documents`): Business Plan, Business Model Canvas | Foundation 1, C.2 and C.11; `03-specifications/06-workbook/README.md` |
+| Business Documents | Header › Workbook › Business Documents (also System Selection › Foundation › the Business Documents button, and `/documents`): Business Plan, Business Model Canvas, One-Page Summary | Foundation 1, C.2 and C.11; `03-specifications/06-workbook/README.md` |
 | Business stages | Settings › Business stages (the four durations); worked out from the Opening Date | Questions 2, 8.2a; Questions 7 |
 
 ## C

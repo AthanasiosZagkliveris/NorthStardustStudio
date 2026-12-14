@@ -18,6 +18,7 @@ import {
     businessPlanForExport,
     financialPlan,
     fundingRequest,
+    onePageSummary,
     type FoundationSessions
 } from "../../framework/engine/BusinessDocuments.ts";
 import type { ExportContent } from "../../framework/engine/export/ExportContentBuilder.ts";
@@ -41,12 +42,12 @@ const reviewManager = new ReviewManager();
 /** The four Foundation Systems, in their order. */
 const FOUNDATION = systems.filter(system => system.capability === "foundation");
 
-type DocumentId = "plan" | "canvas" | "forecast" | "funding" | "financial-plan";
+type DocumentId = "plan" | "canvas" | "summary" | "forecast" | "funding" | "financial-plan";
 
 /** THE TWO KINDS OF DOCUMENT (Questions 20, section 14; owner, 2026-11-20 20:46 UTC+2): the Business Documents and the Financial Documents, each its tabs. */
 type DocumentGroup = "business" | "financial";
 const GROUP_TABS: Record<DocumentGroup, { id: DocumentId; label: string }[]> = {
-    business: [{ id: "plan", label: "Business Plan" }, { id: "canvas", label: "Business Model Canvas" }],
+    business: [{ id: "plan", label: "Business Plan" }, { id: "canvas", label: "Business Model Canvas" }, { id: "summary", label: "One-Page Summary" }],
     financial: [{ id: "forecast", label: "Financial Forecast" }, { id: "funding", label: "Funding Request" }, { id: "financial-plan", label: "Financial Plan" }]
 };
 const TAB_NAME = (id: DocumentId) => [...GROUP_TABS.business, ...GROUP_TABS.financial].find(tab => tab.id === id)?.label ?? "";
@@ -155,6 +156,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
             funding: fundingRequest(sessions),
             financialPlan: financialPlan(sessions),
             canvas: businessModelCanvas(sessions),
+            summary: onePageSummary(sessions),
             canvasData: businessModelCanvasData(sessions),
             forecast: businessForecast(sessions)
         };
@@ -186,7 +188,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
         return null;
     }
 
-    const content: ExportContent = documentId === "canvas" ? loaded.canvas : documentId === "funding" ? loaded.funding : documentId === "financial-plan" ? loaded.financialPlan : loaded.plan;
+    const content: ExportContent = documentId === "canvas" ? loaded.canvas : documentId === "summary" ? loaded.summary : documentId === "funding" ? loaded.funding : documentId === "financial-plan" ? loaded.financialPlan : loaded.plan;
 
     /* The forecast: to the plan's last year unless a nearer one is chosen. */
     const planYearCount = loaded.forecast.years;
@@ -369,7 +371,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
                     </div>
                 )}
 
-                {(documentId === "plan" || documentId === "funding" || documentId === "financial-plan") && (
+                {(documentId === "plan" || documentId === "summary" || documentId === "funding" || documentId === "financial-plan") && (
                     <article className="business-document">
                         {/* The logo, above the title as on the printed cover. */}
                         {content.documentLogo && (
