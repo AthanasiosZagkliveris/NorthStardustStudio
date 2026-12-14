@@ -13,7 +13,7 @@ Status: **reference**, written 2026-11-21. It describes the app as it is and poi
 
 North Stardust interviews an early-stage founder -- on their own or in a small team -- and writes their business documents from the answers. Its four Systems, answered in order, and their pages are [App 1, "The Foundation systems"](../01-app/01-contents.md#the-foundation-systems) (the one owner).
 
-The **Workbook** records what the answers work out: the Business Documents (Business Plan, Business Model Canvas), the Financial Documents (Financial Forecast, Funding Request, Financial Plan), the Review, the References, the Glossary and the Card Notes. The web and store version is the **Foundation edition**: these four Systems alone, the other capabilities hidden (Records 2, 5.7). The answers stay in the browser on the founder's device; there is no account or server yet. Desktop web, from a window 768px wide; WCAG 2.2 AA; UK English.
+The **Workbook** records what the answers work out: the Business Documents (Business Plan, Business Model Canvas, One-Page Summary), the Financial Documents (Financial Forecast, Funding Request, Financial Plan), the Review, the References, the Glossary and the Card Notes. The web and store version is the **Foundation edition**: these four Systems alone, the other capabilities hidden (Records 2, 5.7). The answers stay in the browser on the founder's device; there is no account or server yet. Desktop web, from a window 768px wide; WCAG 2.2 AA; UK English.
 
 ## 2. The guide
 

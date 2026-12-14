@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { InterviewSession } from "../../interview";
-import { businessModelCanvas, businessPlan, businessPlanForExport, financialPlan, fundingRequest, readFoundation } from "../BusinessDocuments.ts";
+import { businessModelCanvas, businessPlan, businessPlanForExport, financialPlan, fundingRequest, onePageSummary, readFoundation } from "../BusinessDocuments.ts";
 import { offeringName } from "../export/ExportRenderers.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { frameworkRegistry } from "../FrameworkRegistry.ts";
@@ -10,7 +10,7 @@ import quillfieldText from "../../../data/examples/quillfield-automation-llc.jso
 
 /*
     THE DOCUMENTS PRINT WHAT THE APP HOLDS (owner, 2026-12-13: "Values, and texts should be the same"; Questions 20 s9).
-    The Business Plan (with its Financial Appendix) and the Business Model Canvas are built from both examples, and:
+    The Business Plan (with its Financial Appendix), the Business Model Canvas and the One-Page Summary are built from both examples, and:
     1. the name the founder typed for a Segment, Profile, Offering, Competitor or funding source (two words or more) reads exactly as typed wherever the
        documents print it;
     2. an Offering's price, as typed, is in view in every table row that gives the Offering's price.
@@ -24,7 +24,8 @@ function documentsOf(example: Example) {
     const markdown = (content: ReturnType<typeof businessPlan>) => new MarkdownExporter().toMarkdown(sessions.business, "Foundation", content);
     const text = [
         markdown(businessPlanForExport(businessPlan(sessions), [fundingRequest(sessions), financialPlan(sessions)])),
-        markdown(businessModelCanvas(sessions))
+        markdown(businessModelCanvas(sessions)),
+        markdown(onePageSummary(sessions))
     ].join("\n");
     return { text, sessions };
 }
@@ -225,6 +226,20 @@ describe("each figure says what it counts", () => {
         expect(lumen).toContain("Three months of personal bank statements, proof of identity and proof of address.");
         const { text: quill } = documentsOf(JSON.parse(quillfieldText) as Example);
         expect(quill).toContain("each owner's Personal Financial Statement, SBA Form 413");
+    });
+
+    test("the One-Page Summary tells the plan's story in its own words and figures: problem, offer, competition, milestones, team, figures, the ask (Questions 20 s26)", () => {
+        const { sessions } = documentsOf(JSON.parse(lumenText) as Example);
+        const summary = new MarkdownExporter().toMarkdown(sessions.business, "Foundation", onePageSummary(sessions));
+        const order = ["The Problem", "The Offer", "Competition", "Milestones", "Team", "Key Figures", "The Ask"].map(title => summary.indexOf(". " + title + "\n"));
+        expect(order.every(at => at > 0)).toBe(true);
+        expect([...order].sort((a, b) => a - b)).toEqual(order);
+        // The same figures as the Business Plan and the Funding Request.
+        expect(summary).toMatch(/^\| Funding need \| £66,963 \|/m);
+        expect(summary).toMatch(/^\| Break even \| Dec 2025 \|/m);
+        expect(summary).toContain("is seeking £26,000 of additional funding towards a funding gap of £20,963.");
+        expect(summary).toContain("### Use of Funds");
+        expect(summary).toMatch(/^\| Founder \| Ownership \|/m);
     });
 
 });

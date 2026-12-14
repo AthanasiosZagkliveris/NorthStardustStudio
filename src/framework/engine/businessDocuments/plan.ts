@@ -68,16 +68,8 @@ function executiveSummary(f: Foundation): ExportBlock[] {
 
     // THE SUMMARY OPENS WITH THE PROBLEM (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require): each Segment's customers'
     // challenges, as typed on its Profiles (the pains of the Value Proposition Canvas), then who the business is and what it offers.
-    const problems = f.segments.map(segment => ({
-        name: segment.name.trim(),
-        challenges: segment.profiles.map(profile => text(profile.challenges)).filter(Boolean).join(" ")
-    })).filter(entry => entry.challenges);
-    const problem = problems.length === 1
-        ? labelled("The problem", problems[0].challenges)
-        : labelledList("The problem", problems.map(entry => (entry.name ? entry.name + ": " : "") + entry.challenges));
-
     return [
-        ...problem,
+        ...problemBlocks(f),
         ...paragraph([opening, offer].filter(Boolean).join(" ")),
         ...labelled("Mission", text(f.definition.mission)),
         ...labelled("Vision", text(f.definition.vision)),
@@ -88,6 +80,20 @@ function executiveSummary(f: Foundation): ExportBlock[] {
         ...labelled("Direction", f.strategyFoundation.compass)
     ];
 
+}
+
+/** The problem: each Segment's customers' challenges, as typed on its Profiles (the Executive Summary and the One-Page Summary open with it). */
+function problemBlocks(f: Foundation, titled = true): ExportBlock[] {
+    const problems = f.segments.map(segment => ({
+        name: segment.name.trim(),
+        challenges: segment.profiles.map(profile => text(profile.challenges)).filter(Boolean).join(" ")
+    })).filter(entry => entry.challenges);
+    const lines = problems.map(entry => (entry.name ? entry.name + ": " : "") + entry.challenges);
+    // (Under its own heading, "The Problem", the One-Page Summary gives the lines without the label.)
+    if (!titled) {
+        return problems.length === 1 ? paragraph(problems[0].challenges) : list(lines);
+    }
+    return problems.length === 1 ? labelled("The problem", problems[0].challenges) : labelledList("The problem", lines);
 }
 
 /** The legal form as chosen, or as typed when it is not listed. */
@@ -602,6 +608,26 @@ function riskBlocks(f: Foundation): ExportBlock[] {
     ];
 }
 
+/** Use of Funds: each need, its amount, its share of the funding need and when (the Funding Request and the One-Page Summary). */
+function useOfFundsTable(f: Foundation): ExportBlock[] {
+    const { format, position } = f;
+    return table(["Need", "Amount", "Share", "When"], [
+        ...position.needs.map(need => [need.label, format(need.amount), shareOf(need.amount, position.need), need.when]),
+        ["Total", format(position.need), position.need > 0.005 ? "100%" : "", ""]
+    ]);
+}
+
+/** The milestones the money reaches, from the plan's own months (the Funding Request and the One-Page Summary). */
+function milestonesTable(f: Foundation): ExportBlock[] {
+    const { position } = f;
+    return table(["Milestone", "Month"], [
+        ["The opening, the Establishment need paid", position.needs.find(need => need.id === "establishment")?.when.replace(/^(By|Before) /, "") ?? ""],
+        ["Break even", f.outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, f.outlook.breakEvenMonth) : ""],
+        ["Break even with a fair pay", fairBreakEvenText(f)],
+        ["The lowest cash, with the funding sought", position.sought && position.gap > 0.005 ? position.sought.lowestLabel : ""]
+    ].filter(row => row[1]));
+}
+
 /**
  * The Funding Request, as one account: what the plan needs and has,
  * the gap, what is being sought and what would still be short once it
@@ -643,16 +669,8 @@ function fundingRequestBlocks(f: Foundation): ExportBlock[] {
         ]),
         // EACH USE WITH ITS SHARE, AND THE MILESTONES THE MONEY REACHES (Questions 20, section 9; owner, 2026-12-13: documents cover what real ones require):
         // the shares of the funding need, then the opening, the break even and the lowest cash with the funding sought, all from the plan's own months.
-        ...titled("Use of Funds", table(["Need", "Amount", "Share", "When"], [
-            ...position.needs.map(need => [need.label, format(need.amount), shareOf(need.amount, position.need), need.when]),
-            ["Total", format(position.need), position.need > 0.005 ? "100%" : "", ""]
-        ])),
-        ...titled("Milestones", table(["Milestone", "Month"], [
-            ["The opening, the Establishment need paid", position.needs.find(need => need.id === "establishment")?.when.replace(/^(By|Before) /, "") ?? ""],
-            ["Break even", f.outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, f.outlook.breakEvenMonth) : ""],
-            ["Break even with a fair pay", fairBreakEvenText(f)],
-            ["The lowest cash, with the funding sought", position.sought && position.gap > 0.005 ? position.sought.lowestLabel : ""]
-        ].filter(row => row[1]))),
+        ...titled("Use of Funds", useOfFundsTable(f)),
+        ...titled("Milestones", milestonesTable(f)),
         // Before the opening and after it: the contingency funds, worked out from the Global Settings' rates and target (Questions 20, section 14).
         ...(f.funds ? [
             ...titled("Cash to Raise Before the Opening", table(["Part", "Amount"], [
@@ -1061,6 +1079,14 @@ export function financialPlan(sessions: FoundationSessions): ExportContent {
  * one table of the figures a reader looks for first, each as the Funding Request and the Financial Plan state it, then where each is set out in full.
  */
 function financialSummaryBlocks(f: Foundation): ExportBlock[] {
+    return [
+        ...keyFiguresTable(f),
+        ...paragraph("The Funding Request, the Financial Plan and the Financial Forecast are the Financial Documents of the Workbook, each written from the same answers as this plan.")
+    ];
+}
+
+/** The figures a reader looks for first, each as the Funding Request and the Financial Plan state it (the Business Plan and the One-Page Summary). */
+function keyFiguresTable(f: Foundation): ExportBlock[] {
     const { format, position, outlook } = f;
     return [
         ...table(["Figure", "Amount"], [
@@ -1072,8 +1098,7 @@ function financialSummaryBlocks(f: Foundation): ExportBlock[] {
             ["Fixed costs a month", outlook.inputs.fixed > 0 ? format(outlook.inputs.fixed) : ""],
             ["Break even", outlook.breakEvenMonth !== null ? planMonthLabel(f.financial.planStart, outlook.breakEvenMonth) : ""],
             ["Break even with a fair pay", fairBreakEvenText(f)]
-        ].filter(row => row[1])),
-        ...paragraph("The Funding Request, the Financial Plan and the Financial Forecast are the Financial Documents of the Workbook, each written from the same answers as this plan.")
+        ].filter(row => row[1]))
     ];
 }
 
@@ -1112,6 +1137,55 @@ export function businessPlan(sessions: FoundationSessions, options: { gaps?: boo
             .map(([title, blocks], index) => section(index + 1, title, [...blocks]))
     };
 
+}
+
+/**
+ * THE ONE-PAGE SUMMARY, a Business Document (Questions 20, section 26; owner, 2026-12-14: "focus on completing the costs and funding, and updating the
+ * examples, documents and code"): what an investor reads first, before the plan, in the order of SETsquared's executive summary guidelines (2022: one page,
+ * the pitch deck's story) and what the SBA asks of a summary when financing is sought. Nothing of its own: each part is the Business Plan's or the Funding
+ * Request's, in their words and figures. The lean, one-page plan the SBA describes is the Business Model Canvas.
+ */
+export function onePageSummary(sessions: FoundationSessions): ExportContent {
+    const f = readFoundation(sessions, { wholeOnly: true });
+    const { format, position } = f;
+    const offerings = f.segments.flatMap(segment => segment.offerings.filter(offering => offering.name.trim()).map(offering => {
+        const stream = f.revenuePage.streams.find(entry => entry.offeringId === offering.id);
+        return [offering.name, segment.name.trim(), priceText(stream, f.format), stream ? revenueModelLabel(stream) : ""];
+    }));
+    const competitors = f.segments
+        .map(segment => ({ name: segment.name.trim(), competitors: segment.competitors.map(competitor => competitor.name.trim()).filter(Boolean) }))
+        .filter(entry => entry.competitors.length > 0);
+    const seeking = position.gap > 0.005 ? position.pending > 0.005 ? position.pending : position.gap : 0;
+    const parts: [string, ExportBlock[]][] = [
+        ["The Problem", problemBlocks(f, false)],
+        ["The Offer", [
+            ...labelled("Mission", text(f.definition.mission)),
+            ...table(["Offering", "For", "Price", "Pricing model"], offerings)
+        ]],
+        ["Competition", competitors.length === 1
+            ? paragraph(joinNames(competitors[0].competitors) + ".")
+            : list(competitors.map(entry => (entry.name ? entry.name + ": " : "") + joinNames(entry.competitors) + "."))],
+        ["Milestones", milestonesTable(f)],
+        ["Team", founderTable(f)],
+        ["Key Figures", keyFiguresTable(f)],
+        ["The Ask", seeking > 0
+            ? [...paragraph(f.name + " is seeking " + format(seeking) + " of additional funding towards a funding gap of " + format(position.gap) + "."), ...titled("Use of Funds", useOfFundsTable(f))]
+            : []]
+    ];
+    return {
+        systemNumber: "",
+        systemName: "One-Page Summary " + f.name,
+        capability: "Foundation",
+        documentTitle: "One-Page Summary: " + f.name,
+        documentSubtitle: "What a funder reads first, drawn from the Business Plan and the Funding Request. " +
+            "Figures are estimates over a " + planLength(f.financial) + "-month plan from " + planMonthLabel(f.financial.planStart, 1) + ".",
+        documentMeta: coverLines(f),
+        documentLogo: brandPictures(f.brandInventoryValue).logo,
+        sections: parts
+            .map(([title, blocks]) => [title, withoutGaps(blocks)] as const)
+            .filter(([, blocks]) => blocks.length > 0)
+            .map(([title, blocks], index) => section(index + 1, title, [...blocks]))
+    };
 }
 
 /**
