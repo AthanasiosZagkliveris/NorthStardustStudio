@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,547 tests in 245 files.**
+**2,551 tests in 246 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,076 | 110 |
-| [Business rules](#business-rules-every-test) | 988 | 79 |
+| [Business rules](#business-rules-every-test) | 992 | 80 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1932,7 +1932,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-79 files, 988 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+80 files, 992 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 468 tests)
 
@@ -3137,7 +3137,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (9 files, 160 tests)
+### src/framework/engine/financial/ (10 files, 164 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3238,6 +3238,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **costGroups** (2)
   - groups the costs, the largest group first, each line a share of the whole total
   - leaves out costs of nothing and has no groups when nothing is spent
+
+#### fairPay.test.ts (4)
+
+- **the founders' top-up to a fair pay** (4)
+  - tops an unpaid founder's hours up to the adult minimum wage
+  - counts the salary typed, and nothing where it covers the hours
+  - starts from the month the founder's pay starts
+  - counts no founder who gives no hours
 
 #### FinancialModel.test.ts (37)
 

@@ -24,12 +24,13 @@ import DialogSectionBand from "../../tiles/DialogSectionBand.tsx";
 import CardBody from "../../cards/CardBody.tsx";
 import { CrumbNote, DialogHeading, TileAdd } from "../../tiles/SectionTiles.tsx";
 import InfoNote, { InfoPoint, InfoText } from "../../fields/InfoNote.tsx";
+import SumSteps from "../../cards/SumSteps.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
 import { CAPACITY_UTILISATION_HELP } from "../FinancialParts.tsx";
 import { toggledIn } from "../../fields/toggledIn.ts";
-import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
+import { DELIVERY_HELP, NEW_TEAM_CARD, TEAM_HELP, type TeamKind, formatHours, hoursText, readHours, deliveryIsEmpty, FIXED_ACTIVITY_IDS, ACTIVITY_CATEGORY_ORDER, Scope, blankSlot, blankActivity, blankPartner } from "../BusinessCapabilityModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import type { useCapabilityState } from "./useCapabilityState.tsx";
 import type { useCapabilityCardFields } from "./useCapabilityCardFields.tsx";
@@ -86,12 +87,13 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     {SKILLS.map(skill => {
                         const on = skills.ticked.includes(skill.id);
                         return (
-                            <Fragment key={skill.id}>
+                            // (A ticked skill and who covers it, one group: the cover line under the skill's words, closer to its skill than to the next tick.)
+                            <div className="delivery-skill" key={skill.id}>
                                 <TickField className="business-foundation-tick" disabled={disabled} checked={on} onChange={(event) => saveSkills({ skillsNeeded: event.currentTarget.checked ? [...skills.ticked, skill.id] : skills.ticked.filter(id => id !== skill.id), ...(skill.id === "other" && !event.currentTarget.checked ? { skillsOther: [] } : {}) })}>
                                     {skill.label}
                                 </TickField>
                                 {on && skill.id !== "other" && coverLine(skill.id)}
-                            </Fragment>
+                            </div>
                         );
                     })}
                 </div>
@@ -800,11 +802,15 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
        gave their hours a week, with the month beside it. */
     const weeklyView = founders.some(founder => founder.period === "week");
     function inFounderUnit(monthly: number): string {
-        // One decimal, so a budget adds up line by line.
-        const exact = (hours: number) => hours.toLocaleString("en-GB", { maximumFractionDigits: 1 });
+        // (Whole hours, or a decimal with exactly two digits (Design 2, decimals app-wide: 12.8 reads 12.80); the unit a word, "hours", never "h" (Design 2 s16,
+        // "Reading for everyone", item 4).)
+        const exact = (hours: number) => {
+            const rounded = Math.round(hours * 100) / 100;
+            return Number.isInteger(rounded) ? rounded.toLocaleString("en-GB") : rounded.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
         return weeklyView
-            ? exact(monthly / WEEKS_PER_MONTH) + " h a week (" + exact(monthly) + " a month)"
-            : exact(monthly) + " h a month";
+            ? exact(monthly / WEEKS_PER_MONTH) + " hours a week, " + exact(monthly) + " a month"
+            : exact(monthly) + " hours a month";
     }
     /**
      * What one Offering's hours mean for the people who give them:
@@ -1134,7 +1140,7 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     {legacy && (
                         <p className="delivery-muted">
                             {"Previously one total" +
-                                (legacyHidden > 0 ? " of " + formatHours(legacyHidden) + " h" : "") +
+                                (legacyHidden > 0 ? " of " + hoursText(legacyHidden) : "") +
                                 ": split it by person."}
                         </p>
                     )}
@@ -1142,19 +1148,21 @@ export function useCapabilityActivityAndDelivery(earlier: Earlier) {
                     {total > 0 && (
                         <p className="delivery-total">
                             <span>
-                                <InfoText
-                                    text={"Total: " + formatHours(total) + " h" + perUnit +
-                                        (externalTotal > 0
-                                            ? " · founders " + formatHours(foundersTotal) +
-                                                " h · external " + formatHours(externalTotal) + " h"
-                                            : "") +
-                                        (weekly ? " (about " + formatHours(total * WEEKS_PER_MONTH) + " h a month)" : "") +
-                                        (perSession > 1 ? " · about " + formatHours(Math.round(total / perSession * 100) / 100) + " h a customer" : "") +
-                                        (setup > 0 ? " · set-up adds " + formatHours(Math.round(setup * 100) / 100) + " h a unit" : "")}
-                                >
+                                {/* (The total, then what it holds as a list, one figure a line; hours a word (Design 2 s16, "Reading for everyone", items 3 and 4): it
+                                    ran on one line joined by "·", "3 h per unit · founders 2.5 h · external 0.5 h".) */}
+                                <InfoText text={"Total: " + hoursText(total) + perUnit}>
                                     <InfoNote label={offering.label + " unit"} points={DELIVERY_HELP.unit} fullList />
                                 </InfoText>
                             </span>
+                            {(externalTotal > 0 || weekly || perSession > 1 || setup > 0) && (
+                                <ul className="delivery-capacity-breakdown">
+                                    {externalTotal > 0 && <li>{"Founders: " + hoursText(foundersTotal)}</li>}
+                                    {externalTotal > 0 && <li>{"External: " + hoursText(externalTotal)}</li>}
+                                    {weekly && <li>{"About " + hoursText(total * WEEKS_PER_MONTH) + " a month"}</li>}
+                                    {perSession > 1 && <li>{"About " + hoursText(Math.round(total / perSession * 100) / 100) + " a customer"}</li>}
+                                    {setup > 0 && <li>{"Set-up adds " + hoursText(Math.round(setup * 100) / 100) + " a unit"}</li>}
+                                </ul>
+                            )}
                         </p>
                     )}
 
@@ -1415,7 +1423,7 @@ batches && (
         const recurring = recorded ? recorded === "monthly" : delivery.mode === "monthly";
         const total = Object.values(delivery.hours).reduce((sum, hours) => sum + (readHours(hours) ?? 0), 0);
         const unit = recurring ? (delivery.period === "week" ? " a client a week" : " a client a month") : offeringStartsById(businessFoundationSegments(foundation), offeringId).sessions ? " a session" : " a unit";
-        return [recurring ? "Every month" : "Per unit", ...(total > 0 ? [formatHours(total) + " h" + unit] : [])];
+        return [recurring ? "Every month" : "Per unit", ...(total > 0 ? [hoursText(total) + unit] : [])];
     }
     function deliverySection() {
 
@@ -1488,25 +1496,15 @@ batches && (
                         const label = founderChoices[position]?.label ?? founder.name;
                         return (
                             <div className="delivery-budget" key={founder.id}>
-                                <table className="delivery-budget-table">
-                                    <caption>{label}'s month at the expected sales</caption>
-                                    <tbody>
-                                        <tr>
-                                            <th scope="row">Delivery hours</th>
-                                            <td>{inFounderUnit(available)}</td>
-                                        </tr>
-                                        {items.map(item => (
-                                            <tr key={item.id}>
-                                                <th scope="row"><InfoText text={item.label}><InfoNote label={item.label} points={["Expected: " + item.volume + "."]} /></InfoText></th>
-                                                <td>−{inFounderUnit(item.hours)}</td>
-                                            </tr>
-                                        ))}
-                                        <tr className={"delivery-budget-left" + (left < 0 ? " delivery-budget-short" : "")}>
-                                            <th scope="row">{left < 0 ? "Short by" : "Left"}</th>
-                                            <td>{inFounderUnit(Math.abs(left))}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                {/* (THE MONTH AS A SUM IN WORDS (Interface 9 s5; Design 2 s16, "Reading for everyone"; owner, 2026-12-14: "check ... Capacity and Delivery"):
+                                    each Offering "uses" its hours, never a bare "−25 h"; one result, Left or Short by.) */}
+                                <SumSteps
+                                    caption={label + "'s month at the expected sales"}
+                                    start={{ words: "Delivery hours", value: inFounderUnit(available) }}
+                                    steps={items.map(item => ({ words: item.label + " uses", value: inFounderUnit(item.hours), info: ["Expected: " + item.volume + "."] }))}
+                                    result={{ words: left < 0 ? "Short by" : "Left", value: inFounderUnit(Math.abs(left)) }}
+                                    short={left < 0}
+                                />
                                 {budgetBar(label, used, available)}
                                 <p className="delivery-muted">
                                     <InfoText text={useLine(label, used, available)}>
@@ -1575,18 +1573,28 @@ batches && (
                     {/* PEOPLE WHO SAY THE HOURS THEY CAN GIVE (Questions 19, 14): Staff, Partners and Suppliers on a Delivery card, each a row and bar of their own. */}
                     {[...staffOf("offering"), ...capability.offering.professionals, ...capability.offering.providers].map(card => {
                         const given = readHours(card.hoursAvailable) ?? 0;
-                        const needed = offeringChoices.reduce((sum, choice) => {
+                        const uses = offeringChoices.map(choice => {
                             const expected = expectedFor(choice.id);
-                            return sum + (expected ? (deliveryAllocation(capability.delivery[choice.id])[card.id] ?? 0) * expected.volume : 0);
-                        }, 0);
+                            return { label: choice.label, hours: expected ? (deliveryAllocation(capability.delivery[choice.id])[card.id] ?? 0) * expected.volume : 0 };
+                        }).filter(use => use.hours > 0);
+                        const needed = uses.reduce((sum, use) => sum + use.hours, 0);
                         if (given <= 0 || needed <= 0) {
                             return null;
                         }
                         const name = card.name.trim() || "Unnamed card";
+                        const spare = given - needed;
+                        const month = (hours: number) => hoursText(Math.round(hours * 100) / 100) + " a month";
+                        // (Read as the founders' month is: a named sum, in words, one step a line (Design 2 s16, "Reading for everyone"; Interface 9 s5).)
                         return (
                             <div className="delivery-budget" key={card.id}>
+                                <SumSteps
+                                    caption={name + "'s month at the expected sales"}
+                                    start={{ words: "Hours available", value: month(given) }}
+                                    steps={uses.map(use => ({ words: use.label + " uses", value: month(use.hours) }))}
+                                    result={{ words: spare < 0 ? "Short by" : "Left", value: month(Math.abs(spare)) }}
+                                    short={spare < 0}
+                                />
                                 {budgetBar(name, needed, given)}
-                                <p className="delivery-muted">{name + ": " + formatHours(Math.round(needed * 10) / 10) + " h needed a month, " + formatHours(given) + " h available."}</p>
                             </div>
                         );
                     })}

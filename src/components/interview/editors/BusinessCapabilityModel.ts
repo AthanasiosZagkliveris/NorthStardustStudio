@@ -139,9 +139,16 @@ export const HOURS_PER_MONTH_HELP: InfoPoint[] = [
 ];
 
 
-/** Hours as the capacity lines give them: whole, or to one decimal. */
+/** Hours as the capacity lines give them: whole from 10, under it whole or a decimal with exactly two digits (Design 2, decimals app-wide: 2.5 reads 2.50). */
 export function formatHours(hours: number): string {
-    return hours.toLocaleString("en-GB", { maximumFractionDigits: hours < 10 ? 1 : 0 });
+    const rounded = hours < 10 ? Math.round(hours * 100) / 100 : Math.round(hours);
+    return Number.isInteger(rounded) ? rounded.toLocaleString("en-GB") : rounded.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/** Hours said as a word, never "h" (Design 2 s16, "Reading for everyone", item 4): "1 hour", "2.50 hours". */
+export function hoursText(hours: number): string {
+    const shown = formatHours(hours);
+    return shown + (shown === "1" ? " hour" : " hours");
 }
 
 /**
