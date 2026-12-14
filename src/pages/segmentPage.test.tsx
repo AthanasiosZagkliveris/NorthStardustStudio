@@ -1,5 +1,6 @@
 import { act } from "react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { preloadBusinessEditors } from "../components/interview/editors/answer/renderPageAnswers";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
@@ -8,6 +9,9 @@ import { OrganizationService } from "../services/OrganizationService";
 import { systems } from "../data/systems";
 import { revealSegmentOf } from "../components/interview/tiles/segmentPage";
 import lumen from "../data/examples/lumen-and-loom-studio.json";
+
+// (The Business System's editors load when first needed; the pages here draw them at once.)
+beforeAll(() => preloadBusinessEditors());
 
 /* FOUNDATION & ENGAGEMENT, ONE SEGMENT AT A TIME (PageGroups.ts, segmentPage.ts; the owner's approved plan of 2026-11-18, step 2; owner, 2026-11-19: "Place all
    the Tiles in the same chapter"): the Segment shown is one chapter of its seven Master Tiles, every other Segment drawn and hidden; a jump to a part of a
