@@ -695,7 +695,15 @@ export default function FinancialSustainabilityEditor({
                 // the full cost, and what one delivery hour of this Offering earns against what an hour of the shared running costs takes.)
                 const short = own.price < own.full - 0.005 ? own.full - own.price : 0;
                 const hourly = own.contribution !== null && own.hours !== null && own.hours > 0 ? own.contribution / own.hours : null;
-                const marketDetail = competitorsRange ? "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") : "";
+                // (THE THREE PRICING LINES, ALWAYS (owner, 2026-12-13 23:29 UTC+2: beside each price the full cost, the competitors' range and what an hour earns): each
+                // line says where its figure is still missing rather than being left out.)
+                const pricingLines = [
+                    short > 0 ? format(short) + " below the full cost of " + format(own.full) : "Full cost " + format(own.full),
+                    competitorsRange ? "Market " + format(competitorsRange.low) + (competitorsRange.high > competitorsRange.low ? " to " + format(competitorsRange.high) : "") : "Market: no competitor prices yet",
+                    hourly !== null
+                        ? "Earns " + format(hourly) + " a delivery hour" + (economics.rate !== null ? ", running costs " + format(economics.rate) : "")
+                        : "Earned an hour: no delivery hours yet"
+                ];
                 return [{
                     key: "economics", title: "This Offering's Economics",
                     info: ["One sale of this Offering, as the Costs tile on Financials counts it: its price beside what customers already pay, its own costs, and what is left.", "Based on: Kaplan and Anderson (2004), Time-driven activity-based costing; ICAEW, value-based pricing."] as InfoPoint[],
@@ -703,18 +711,18 @@ export default function FinancialSustainabilityEditor({
                         <FigureTiles tiles={[
                             {
                                 label: "Price", value: priceShown(own.price, own.delivery, format),
-                                ...(short > 0 ? { tone: "risk" as const } : {}),
-                                ...(short > 0 || marketDetail ? { detail: [short > 0 ? format(short) + " below the full cost" : "", marketDetail].filter(Boolean).join(" · ") } : {})
+                                info: [
+                                    "Full cost: the floor, what one sale costs with its share of the running costs. A price below it loses money on every sale.",
+                                    "Market: what the competitors charge for a like offering, from their prices on Competitors.",
+                                    "Earns a delivery hour: what is left of one sale after its own costs, for each founders' hour it takes, beside what an hour of the running costs takes. Below it, each hour spent on this Offering costs more than it brings."
+                                ],
+                                ...(short > 0 || (hourly !== null && economics.rate !== null && hourly < economics.rate) ? { tone: "risk" as const } : {}),
+                                detail: pricingLines
                             },
                             { label: "Direct cost", value: format(own.direct) },
                             { label: "Contribution", value: own.contribution === null ? "—" : format(own.contribution), ...(below ? { tone: "risk" as const, detail: "Each sale costs more than its price." } : {}) },
                             { label: "Full cost", value: format(own.full), detail: "Running costs " + format(own.runningOfOne) },
                             { label: "Margin", value: own.margin === null ? "—" : Math.round(own.margin * 100) + "%", ...(own.margin !== null && own.margin < 0 ? { tone: "risk" as const } : {}) },
-                            ...(hourly !== null && economics.rate !== null ? [{
-                                label: "Earned a delivery hour", value: format(hourly),
-                                detail: "An hour of running costs " + format(economics.rate),
-                                ...(hourly < economics.rate ? { tone: "risk" as const } : {})
-                            }] : []),
                             { label: recurring ? "Active " + capitalized(plural(unit, 2)) : "Sales a month", value: formatUnits(Math.round(own.sales * 10) / 10) }
                         ]} />
                     )

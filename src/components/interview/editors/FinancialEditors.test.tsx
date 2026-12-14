@@ -111,6 +111,19 @@ describe("FinancialSustainabilityEditor folding", () => {
 
     });
 
+    it("says the three pricing lines beside the price, always: the full cost, the market and what an hour earns (Questions 20 s1)", () => {
+        const value = asFinancialSustainabilityValue({ streams: [{ offeringId: "offering-1", price: "1200", unit: "Client", frequency: "monthly" }] });
+        render(<FinancialSustainabilityEditor value={value} foundation={foundation} currency="GBP" onChange={() => {}} />);
+        openTile("Revenue Streams");
+        openStream(1);
+        const price = [...document.querySelectorAll<HTMLElement>(".financial-tile")].find(tile => tile.querySelector(".financial-tile-label")?.textContent?.startsWith("Price"));
+        const lines = [...(price?.querySelectorAll(".financial-tile-detail") ?? [])].map(line => line.textContent);
+        expect(lines).toHaveLength(3);
+        expect(lines[0]).toMatch(/full cost/i);
+        expect(lines[1]).toMatch(/^Market/);
+        expect(lines[2]).toMatch(/hour/);
+    });
+
     it("formats a stream tile's price as money and drops an empty unit", () => {
 
         const value = asFinancialSustainabilityValue({

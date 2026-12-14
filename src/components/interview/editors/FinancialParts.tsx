@@ -147,8 +147,8 @@ export function FigureTable({ className, children }: { className?: string; child
 interface FigureTile {
     label: string;
     value: string;
-    /** A second line under the value. */
-    detail?: string;
+    /** A second line under the value; several, one under the other (the pricing lines). */
+    detail?: string | string[];
     info?: InfoPoint[];
     tone?: "risk" | "good" | "neutral";
 }
@@ -167,7 +167,7 @@ export function FigureTiles({ tiles }: { tiles: FigureTile[] }) {
                         </InfoText>
                     </span>
                     <span className="financial-tile-value">{tile.value}</span>
-                    {tile.detail && <span className="financial-tile-detail">{tile.detail}</span>}
+                    {(Array.isArray(tile.detail) ? tile.detail : tile.detail ? [tile.detail] : []).map(line => <span key={line} className="financial-tile-detail">{line}</span>)}
                 </div>
             ))}
         </div>
