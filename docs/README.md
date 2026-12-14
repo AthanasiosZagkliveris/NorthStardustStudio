@@ -86,6 +86,7 @@ The single description of the Foundation capability (1) and its Part F, the card
 | Document | Kind | What it holds | Updated |
 |---|---|---|---|
 | [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-14 |
+| [04-foundation/01-current-design.md](04-foundation/01-current-design.md) | current design | The single description of what the Foundation capability is: what the app does, how it is organised, the interface elements, the cost model, the automatic rules, the help texts and the colour map. | 2026-12-13 |
 | [04-foundation/02-card-structure.md](04-foundation/02-card-structure.md) | current design | Card structure: what the user can reach in each card, row by row, and why. The structure tables and the catalogue record are generated from it. | 2026-12-12 |
 
 ## 6. The questions (`05-questions/`, Questions 1 to 21)
@@ -127,6 +128,7 @@ The smaller things every screen shares, down to the smallest text: the text hold
 | [06-interface/03-frequency-options.md](06-interface/03-frequency-options.md) | generated | The Frequency options by group, compared with the code. | 2026-12-12 |
 | [06-interface/04-reactions.md](06-interface/04-reactions.md) | current design | How elements react to the pointer and the keyboard: the reactions by component. The check is in the layout rules; this is the lookup. | 2026-12-12 |
 | [06-interface/05-text-links.md](06-interface/05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-14 |
+| [06-interface/05-text-links.md](06-interface/05-text-links.md) | generated | The text link: look and behaviour, from the code and the walk of the app. | 2026-12-13 |
 | [06-interface/06-popups.md](06-interface/06-popups.md) | current design | Pop-ups in six categories, with their placement rules and the order of fallbacks. | 2026-12-12 |
 | [06-interface/07-tooltips.md](06-interface/07-tooltips.md) | current design | Which controls have a tooltip, what it says, its look and its rules. This document owns the tip. | 2026-12-12 |
 | [06-interface/08-help-texts.md](06-interface/08-help-texts.md) | generated | The help texts of the app, from the walk of the running app. | 2026-12-12 |
