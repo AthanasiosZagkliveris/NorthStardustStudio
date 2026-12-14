@@ -3840,7 +3840,7 @@
                   "Creative Director",
                   "Lead Weaver"
                 ],
-                "salary": "1800",
+                "salary": "2034",
                 "period": "",
                 "hours": "160",
                 "deliveryHours": "128",
@@ -3855,7 +3855,7 @@
                   "Commercial Director",
                   "Sales & Partnerships"
                 ],
-                "salary": "1800",
+                "salary": "2034",
                 "period": "",
                 "hours": "160",
                 "deliveryHours": "48",
@@ -3870,7 +3870,7 @@
                   "Operations & Finance Director",
                   "Company Secretary"
                 ],
-                "salary": "1800",
+                "salary": "2034",
                 "period": "",
                 "hours": "160",
                 "deliveryHours": "40",
@@ -6917,7 +6917,55 @@
               }
             ],
             "founderCapital": {},
-            "survival": {}
+            "survival": {
+              "founder-3aux8uyh": {
+                "lives": "alone",
+                "dependantsOn": false,
+                "dependants": [],
+                "incomeOn": false,
+                "income": [],
+                "rent": "850",
+                "everyday": "",
+                "dependantCosts": {},
+                "debtsOn": false,
+                "debts": [],
+                "notes": "Rents a one-bedroom flat in Hackney."
+              },
+              "founder-z2jgpf8v": {
+                "lives": "partner",
+                "dependantsOn": false,
+                "dependants": [],
+                "incomeOn": false,
+                "income": [],
+                "rent": "1100",
+                "everyday": "",
+                "dependantCosts": {},
+                "debtsOn": true,
+                "debts": [
+                  {
+                    "id": "debt-1",
+                    "type": "card",
+                    "owed": "2400",
+                    "months": "20",
+                    "month": "120"
+                  }
+                ],
+                "notes": "Shares the rent and bills with his partner."
+              },
+              "founder-3fhkh0cm": {
+                "lives": "family",
+                "dependantsOn": false,
+                "dependants": [],
+                "incomeOn": false,
+                "income": [],
+                "rent": "300",
+                "everyday": "250",
+                "dependantCosts": {},
+                "debtsOn": false,
+                "debts": [],
+                "notes": "Lives with her parents and pays them towards the household."
+              }
+            }
           }
         },
         {
@@ -7043,7 +7091,7 @@
         {
           "sectionNumber": 1,
           "value": {
-            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £7,300, mostly three modest director salaries and rent; revenue starts small and is expected to cover costs from November 2025. To close a funding gap of about £14,200 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £6,000 on Kickstarter in May 2025.",
+            "situation": "Lumen & Loom Studio Ltd was incorporated in March 2025 by Maya Chen, Oliver Grant and Priya Shah and opened its Hackney Wick studio in April 2025. We sell a handwoven homeware collection online and at London markets, run beginner weaving workshops, and are starting bespoke commissions and a trade collection for interior designers and boutique hotels. Customers find us through Instagram, markets, word of mouth and design fairs. We are funded by £13,000 of founders’ capital, a £25,000 Start Up Loan and an £8,000 Hackney grant (half received at the opening). Monthly fixed costs are about £8,000, mostly three director salaries at the National Living Wage and rent; revenue starts small and is expected to cover costs from December 2025. To close a funding gap of about £21,000 before then, we are raising £20,000 from angels under SEIS (closing in August 2025) and £6,000 on Kickstarter in May 2025.",
             "situationSource": "",
             "swot": {
               "strengths": [
@@ -7092,7 +7140,7 @@
               {
                 "id": "theme-c1woqy5y",
                 "name": "Financial Resilience",
-                "description": "Close the funding gap, reach break even by November 2025 and build three months of reserves, so the studio can grow without living month to month."
+                "description": "Close the funding gap, reach break even by December 2025 and build three months of reserves, so the studio can grow without living month to month."
               },
               {
                 "id": "theme-p8f8o5y7",
@@ -7176,13 +7224,13 @@
                           "year": "2025"
                         },
                         "end": {
-                          "month": "11",
+                          "month": "12",
                           "year": "2025"
                         }
                       },
                       "initiatives": [
                         "Weekly cash-flow review with all three founders",
-                        "Keep fixed costs under £7,800 a month",
+                        "Keep fixed costs under £8,500 a month",
                         "Raise the average order value with bundles"
                       ],
                       "metrics": [

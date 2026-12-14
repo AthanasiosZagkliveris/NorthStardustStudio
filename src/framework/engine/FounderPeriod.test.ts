@@ -197,6 +197,10 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
 
     2026-12-14, Break even with a fair pay (Questions 20 s20): the Business Plan's Milestones and key figures gained the row "Break even with a fair pay", so the
     plan digests (and the weekly fixture's plan shape) were written again. No amount changed.
+
+    2026-12-14, the examples read as real cases (owner's list, "update the examples"). WRITE_GOLDEN=all: Lumen's three founders are paid £2,034 a month each
+    (it was £1,800): the National Living Wage from April 2026, £12.71, for their 160 hours. Fixed costs £8,029 a month, break even Dec 2025 (it was Nov 2025),
+    the funding gap £20,978; its story's figures follow. Each owner of both examples has a Survival or Personal Budget. The weekly fixture with them.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

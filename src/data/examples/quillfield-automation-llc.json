@@ -4404,7 +4404,27 @@
               }
             ],
             "founderCapital": {},
-            "survival": {}
+            "survival": {
+              "founder-q7m2x4ke": {
+                "lives": "partner",
+                "dependantsOn": true,
+                "dependants": [
+                  {
+                    "id": "row-1",
+                    "type": "child",
+                    "amount": "1"
+                  }
+                ],
+                "incomeOn": false,
+                "income": [],
+                "rent": "1900",
+                "everyday": "",
+                "dependantCosts": {},
+                "debtsOn": false,
+                "debts": [],
+                "notes": "Shares the household costs with a partner; one child at school."
+              }
+            }
           }
         },
         {

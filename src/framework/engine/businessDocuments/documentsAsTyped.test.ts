@@ -178,10 +178,10 @@ describe("each figure says what it counts", () => {
     test("the Funding Request gives each use of funds its share, and the milestones the money reaches (Lumen)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toMatch(/^\| Need \| Amount \| Share \| When \|/m);
-        expect(documents).toMatch(/^\| Establishment \| £7,717 \| 13% \| By Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Total \| £60,183 \| 100% \|/m);
+        expect(documents).toMatch(/^\| Establishment \| £7,717 \| 12% \| By Apr 2025 \|/m);
+        expect(documents).toMatch(/^\| Total \| £66,963 \| 100% \|/m);
         expect(documents).toMatch(/^\| The opening, the Establishment need paid \| Apr 2025 \|/m);
-        expect(documents).toMatch(/^\| Break even \| Nov 2025 \|/m);
+        expect(documents).toMatch(/^\| Break even \| Dec 2025 \|/m);
     });
 
 
@@ -199,7 +199,7 @@ describe("each figure says what it counts", () => {
     test("the Canvas keeps a few short items a block: channels and partners by kind, the founders' pay as one cost (Lumen)", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         expect(documents).toContain("Social Media: Instagram, Pinterest, TikTok, YouTube, Substack, LinkedIn");
-        expect(documents).toContain("Founders' pay (£5,400 a month)");
+        expect(documents).toContain("Founders' pay (£6,102 a month)");
         expect(documents).toContain("Costs of each sale: £35 per product (Homeware Collection)");
         expect(documents).not.toContain("Instagram (Social Media)");
     });
@@ -209,10 +209,10 @@ describe("each figure says what it counts", () => {
         const { text: documents } = documentsOf(JSON.parse(lumenText) as Example);
         const part = documents.slice(documents.indexOf("## 10. Financial Documents"), documents.indexOf("## 11. "));
         expect(part).toMatch(/^\| Figure \| Amount \|/m);
-        expect(part).toMatch(/^\| Funding need \| £60,183 \|/m);
-        expect(part).toMatch(/^\| Funding gap \| £14,183 \|/m);
-        expect(part).toMatch(/^\| Break even \| Nov 2025 \|/m);
-        expect(documents).toContain("- Funding need: £60,183");
+        expect(part).toMatch(/^\| Funding need \| £66,963 \|/m);
+        expect(part).toMatch(/^\| Funding gap \| £20,963 \|/m);
+        expect(part).toMatch(/^\| Break even \| Dec 2025 \|/m);
+        expect(documents).toContain("- Funding need: £66,963");
     });
 
 });
