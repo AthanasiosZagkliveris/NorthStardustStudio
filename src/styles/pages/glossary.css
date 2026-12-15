@@ -766,21 +766,6 @@
 
     }
 
-    /* (The Forecast's Period and its years a row each in the panel, at its right, as the "Aa" over them (owner, 2026-12-15).) */
-
-        .workbook .workbook-tools-slot:has(> .workbook-forecast-choice) {
-
-        flex-direction: column;
-        align-items: flex-end;
-        gap: var(--gap-12);
-
-    }
-
-        .workbook .workbook-tools-slot > .workbook-forecast-choice {
-
-        margin-right: 0;
-
-    }
 
     }
 
@@ -1060,13 +1045,15 @@
 
 @layer app {
 
-/* (THE FORECAST'S PERIOD AND LENGTH IN THE TITLE ROW (owner, 2026-12-15: "Move these buttons at the heading part. Fix them to match the reading modes"): the two
-   radio groups (BusinessDocumentsView) before the text size's "Aa", each group a common gap and one more from the next, so the three groups read apart.) */
-.workbook-tools > .workbook-forecast-choice {
+/* (THE FORECAST'S PERIOD AND YEARS IN THE WORKBOOK'S FUNNEL (owner, 2026-12-15 13:32 UTC+2: "Create a funnel and place them in"; BusinessDocumentsView): each
+   radio group a column in the funnel's card, as the Calendar's funnel draws its choices (organization-calendar.css), 6px between choices, the card's line
+   between the two groups; in the phone's panel of buttons the same.) */
+:is(.responsibility-filter-panel, .responsibility-filter-inline) > .workbook-forecast-choice {
 
-    order: -1;
-
-    margin-right: var(--gap-12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-6);
 
 }
 

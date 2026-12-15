@@ -5,6 +5,7 @@ import MenuOption from "../controls/MenuOption.tsx";
 import { usePopupDismiss } from "../controls/PopupPanel.tsx";
 import WorkbookTools from "./WorkbookTools.tsx";
 import RadioChoice from "../controls/RadioChoice.tsx";
+import ResponsibilityFilter from "../interview/fields/ResponsibilityFilter.tsx";
 import ForecastTable from "./ForecastTable.tsx";
 import { BreakEvenChart, CashTimelineChart, ProfitChart } from "../interview/editors/FinancialChart.tsx";
 
@@ -237,25 +238,35 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
 
                 {/* ONE EXPORT (owner, 2026-11-09: "a single button, with CSV, MD and PDF drop down options. It should have its symbol too"), in the Workbook's
                     title row with the other buttons (WorkbookTools): the formats the document has, the Forecast's CSV too. */}
-                {/* (THE FORECAST'S PERIOD AND LENGTH IN THE TITLE ROW, AS THE TEXT SIZE'S RADIOS (owner, 2026-12-15: "Move these buttons at the heading part. Fix them to
-                    match the reading modes"): two radio groups beside the "Aa", the Forecast's alone; their pickers had stood on the sheet beside the logo (owner,
-                    2026-11-12). On an upright phone they go into the funnel's panel with the page's other buttons (WorkbookTools).) */}
+                {/* (THE FORECAST'S PERIOD AND LENGTH IN A FUNNEL (owner, 2026-12-15 13:32 UTC+2, the title row with Annually / Quarterly / Monthly, Year 1 to 3 and
+                    the "Aa": "Create a funnel and place them in"): the Workbook's one funnel (ResponsibilityFilter, as the Glossary's) in the title row, its card
+                    holding the two radio groups, a line between them; filled while either leaves its start (Annually, every year). On an upright phone the
+                    groups stand in the panel of the page's buttons directly (FilterInline).) */}
                 {documentId === "forecast" && <WorkbookTools>
-                    <RadioChoice
-                        className="workbook-forecast-choice"
-                        label="Forecast period"
-                        group="forecast-period"
-                        options={PERIODS.map(entry => ({ id: entry.id, label: entry.label }))}
-                        value={period}
-                        onChange={setPeriod}
-                    />
-                    <RadioChoice
-                        className="workbook-forecast-choice"
-                        label="Forecast"
-                        group="forecast-years"
-                        options={Array.from({ length: planYearCount }, (_, index) => ({ id: String(index + 1), label: "Year " + (index + 1), name: yearLabel(index + 1) }))}
-                        value={String(lastYear)}
-                        onChange={(next) => setUntilYear(Number(next) || planYearCount)}
+                    <ResponsibilityFilter
+                        label="Choose the Forecast's period and years"
+                        off={new Set()}
+                        onToggle={() => undefined}
+                        active={period !== "annual" || lastYear < planYearCount}
+                        content={<>
+                            <RadioChoice
+                                className="workbook-forecast-choice"
+                                label="Forecast period"
+                                group="forecast-period"
+                                options={PERIODS.map(entry => ({ id: entry.id, label: entry.label }))}
+                                value={period}
+                                onChange={setPeriod}
+                            />
+                            <hr className="responsibility-filter-rule" />
+                            <RadioChoice
+                                className="workbook-forecast-choice"
+                                label="Forecast"
+                                group="forecast-years"
+                                options={Array.from({ length: planYearCount }, (_, index) => ({ id: String(index + 1), label: "Year " + (index + 1), name: yearLabel(index + 1) }))}
+                                value={String(lastYear)}
+                                onChange={(next) => setUntilYear(Number(next) || planYearCount)}
+                            />
+                        </>}
                     />
                 </WorkbookTools>}
 
