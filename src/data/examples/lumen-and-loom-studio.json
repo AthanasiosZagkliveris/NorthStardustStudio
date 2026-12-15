@@ -6048,6 +6048,52 @@
                   "extraStatuses": [],
                   "insuranceId": "",
                   "insuresId": ""
+                },
+                {
+                  "id": "resource-apprentice27",
+                  "name": "Apprentice weaver",
+                  "quantity": "1",
+                  "hoursAvailable": "130",
+                  "description": "One local apprentice weaver from January 2027: the Hackney grant's condition, one local job by 2027, and the Make more by hand Theme. About 30 hours a week (130 hours a month) on the Homeware and Trade Collections, paid the London Living Wage, £14.80 an hour (Living Wage Foundation, October 2025): £1,924 a month, above the apprentice and adult minimum wage. Maya trains and supervises.",
+                  "status": "costs",
+                  "cost": {
+                    "price": "1924",
+                    "frequency": "monthly",
+                    "frequencyOther": "",
+                    "unit": "",
+                    "currency": ""
+                  },
+                  "providerId": "",
+                  "offeringIds": [
+                    "offering-nvfuu2km",
+                    "offering-kfyakcw5"
+                  ],
+                  "workspaceKind": "",
+                  "workspaceKindOther": "",
+                  "deposit": "",
+                  "category": "hr",
+                  "group": "delivery-team",
+                  "startDate": "2027-01-01",
+                  "endDate": "",
+                  "activityId": "",
+                  "usefulLife": "",
+                  "warranty": false,
+                  "warrantyUntil": "",
+                  "rateOverride": "",
+                  "costOption": "",
+                  "amortisationYears": "",
+                  "extras": {},
+                  "paymentPlan": {
+                    "on": false,
+                    "type": "",
+                    "count": "",
+                    "lines": []
+                  },
+                  "offeringShares": {},
+                  "extraStatuses": [],
+                  "insuranceId": "",
+                  "insuresId": "",
+                  "responsibleId": "founder-3aux8uyh"
                 }
               ],
               "activities": [
@@ -6849,7 +6895,7 @@
                 "category": "other",
                 "type": "reward-crowdfunding",
                 "provider": "",
-                "amount": "6000",
+                "amount": "7000",
                 "status": "planned",
                 "received": "",
                 "schedule": {
@@ -6862,7 +6908,7 @@
                   "instalments": [],
                   "milestones": []
                 },
-                "purpose": "Pre-sell the Heritage Throw limited edition in the spring: about 60 backers. Kickstarter keeps 5% (£300) and card processing 3% and 20p a pledge (£192).",
+                "purpose": "Pre-sell the Heritage Throw limited edition in the spring: about 70 backers at £100. Kickstarter keeps 5% (£350) and card processing 3% and 20p a pledge (£224).",
                 "needIds": [],
                 "conditions": "",
                 "equity": "",
@@ -6881,7 +6927,7 @@
                   "payments": "",
                   "method": "annuity"
                 },
-                "fees": "492",
+                "fees": "574",
                 "share": ""
               },
               {
@@ -6996,17 +7042,90 @@
                   "month": "04",
                   "year": "2025"
                 },
-                "development": "gradual",
+                "development": "detailed",
                 "initialVolume": "3",
                 "rampMonths": "8",
-                "detailed": [],
+                "detailed": [
+                  {
+                    "id": "volume-collection-1",
+                    "month": {
+                      "month": "04",
+                      "year": "2025"
+                    },
+                    "volume": "3"
+                  },
+                  {
+                    "id": "volume-collection-2",
+                    "month": {
+                      "month": "05",
+                      "year": "2025"
+                    },
+                    "volume": "4"
+                  },
+                  {
+                    "id": "volume-collection-3",
+                    "month": {
+                      "month": "06",
+                      "year": "2025"
+                    },
+                    "volume": "5"
+                  },
+                  {
+                    "id": "volume-collection-4",
+                    "month": {
+                      "month": "07",
+                      "year": "2025"
+                    },
+                    "volume": "6"
+                  },
+                  {
+                    "id": "volume-collection-5",
+                    "month": {
+                      "month": "08",
+                      "year": "2025"
+                    },
+                    "volume": "7"
+                  },
+                  {
+                    "id": "volume-collection-6",
+                    "month": {
+                      "month": "09",
+                      "year": "2025"
+                    },
+                    "volume": "8"
+                  },
+                  {
+                    "id": "volume-collection-7",
+                    "month": {
+                      "month": "10",
+                      "year": "2025"
+                    },
+                    "volume": "9"
+                  },
+                  {
+                    "id": "volume-collection-8",
+                    "month": {
+                      "month": "11",
+                      "year": "2025"
+                    },
+                    "volume": "10"
+                  },
+                  {
+                    "id": "volume-collection-2027",
+                    "month": {
+                      "month": "01",
+                      "year": "2027"
+                    },
+                    "volume": "22"
+                  }
+                ],
                 "variableCost": "",
                 "itemsPerOrder": "1.4",
                 "deliveryCharge": "4.95",
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "Average price before VAT across cushions (£135 with VAT; woven studio cushions sell at £77–£196), table runners (£110) and throws (£345 small, £450 single; Wallace Sewell's start at £385), online and at markets. About a third of the pieces are throws, so about £216 a piece with VAT, £180 without."
+                "description": "Average price before VAT across cushions (£135 with VAT; woven studio cushions sell at £77–£196), table runners (£110) and throws (£345 small, £450 single; Wallace Sewell's start at £385), online and at markets. About a third of the pieces are throws, so about £216 a piece with VAT, £180 without. From January 2027 the apprentice weaver doubles the studio's making: about 22 pieces a month."
               },
               {
                 "id": "stream-2bibg9vb",
@@ -7074,17 +7193,74 @@
                   "month": "12",
                   "year": "2025"
                 },
-                "development": "gradual",
+                "development": "detailed",
                 "initialVolume": "1",
                 "rampMonths": "6",
-                "detailed": [],
+                "detailed": [
+                  {
+                    "id": "volume-trade-1",
+                    "month": {
+                      "month": "12",
+                      "year": "2025"
+                    },
+                    "volume": "1"
+                  },
+                  {
+                    "id": "volume-trade-2",
+                    "month": {
+                      "month": "01",
+                      "year": "2026"
+                    },
+                    "volume": "1.4"
+                  },
+                  {
+                    "id": "volume-trade-3",
+                    "month": {
+                      "month": "02",
+                      "year": "2026"
+                    },
+                    "volume": "1.8"
+                  },
+                  {
+                    "id": "volume-trade-4",
+                    "month": {
+                      "month": "03",
+                      "year": "2026"
+                    },
+                    "volume": "2.2"
+                  },
+                  {
+                    "id": "volume-trade-5",
+                    "month": {
+                      "month": "04",
+                      "year": "2026"
+                    },
+                    "volume": "2.6"
+                  },
+                  {
+                    "id": "volume-trade-6",
+                    "month": {
+                      "month": "05",
+                      "year": "2026"
+                    },
+                    "volume": "3"
+                  },
+                  {
+                    "id": "volume-trade-2027",
+                    "month": {
+                      "month": "01",
+                      "year": "2027"
+                    },
+                    "volume": "6"
+                  }
+                ],
                 "variableCost": "",
                 "itemsPerOrder": "3",
                 "deliveryCharge": "",
                 "paymentTiming": "completion",
                 "paymentDelay": "1",
                 "firstPercent": "",
-                "description": "Trade price before VAT: half the RRP, the trade discount makers of handmade homeware give (a £135 cushion is £68 to the shop); cushions and runners of the core range only; 30-day payment terms."
+                "description": "Trade price before VAT: half the RRP, the trade discount makers of handmade homeware give (a £135 cushion is £68 to the shop); cushions and runners of the core range only; 30-day payment terms. From January 2027, with the apprentice, about 6 orders a month from more stockists."
               }
             ]
           }

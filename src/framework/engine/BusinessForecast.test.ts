@@ -68,7 +68,7 @@ describe("the forecast's accounting conventions", () => {
     });
 
     test("reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)", () => {
-        // (Lumen's Kickstarter, approved: £6,000 in Jun 2025, £480 of fees.)
+        // (Lumen's Kickstarter, approved: £7,000 in Jun 2025, £480 of fees.)
         const changed = JSON.parse(exampleText) as typeof example;
         const funding = (changed.systems["3"] as unknown as { responses: { value: { funding: { type: string; status: string; fees?: string; schedule: { kind: string; month: { month: string; year: string } } }[] } }[] }).responses[3].value.funding;
         const kickstarter = funding.find(source => source.type === "reward-crowdfunding")!;
@@ -80,9 +80,9 @@ describe("the forecast's accounting conventions", () => {
         const pl = (label: string) => forecast.profitAndLoss.rows.find(entry => entry.label === label)?.values ?? [];
         const cash = (label: string) => forecast.cashFlow.rows.find(entry => entry.label === label)?.values ?? [];
         const sheet = (label: string) => forecast.balanceSheet.rows.find(entry => entry.label === label)!.values;
-        expect(pl("Other income (crowdfunding pre-sales)")[june]).toBeCloseTo(6000, 6);
+        expect(pl("Other income (crowdfunding pre-sales)")[june]).toBeCloseTo(7000, 6);
         expect(pl("Finance costs (funding fees)")[june]).toBeCloseTo(480, 6);
-        expect(cash("Crowdfunding pre-sales received")[june]).toBeCloseTo(6000, 6);
+        expect(cash("Crowdfunding pre-sales received")[june]).toBeCloseTo(7000, 6);
         expect(cash("Funding fees paid")[june]).toBeCloseTo(-480, 6);
         expect(cash("Capital introduced")[june] ?? 0).toBeCloseTo(0, 6);
         sheet("Total assets").forEach((amount, index) =>
