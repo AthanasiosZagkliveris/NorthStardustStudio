@@ -109,6 +109,8 @@ Each Customer Channel Card should contain two main areas:
 
 ## 4. Information / References
 
+> **Superseded (as built, 2026-11-12):** the three reference columns are no longer on the page; Page 1 holds the Segment, Profiles and Offerings, and the channels open as tiles and floated cards ("As built" above). Kept as the requirement's record.
+
 ### Header
 
 Display:
@@ -601,6 +603,8 @@ Do not introduce CRM features, campaign planning, analytics, automation, convers
 ---
 
 ## 18. Final UI Structure
+
+> **Superseded (as built):** the page is now Master Tiles (Channels & Journey, Customer's Relationship, Sales Forecast), each opening a dialog of tiles and floated cards ("As built" above); the table below is the requirement's first sketch.
 
 ```text
 CUSTOMER CHANNELS
