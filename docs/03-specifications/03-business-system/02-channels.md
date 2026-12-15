@@ -511,7 +511,7 @@ A resource's "# Link an action" finds an Action of the Segment's **whole** Custo
 
 #### The isolated mode
 
-A click on the link or tag symbol of an Action isolates the rows involved (the others collapse away, and a shared Action shows every resource card linked to it in every channel kept). While a Segment is isolated nothing can be created in its table: every Add button is hidden, Enter in an Action line opens no new line, "Link an action" is inert, and the Links tick of a channel cannot open a new box; text already there stays editable. The isolation ends with a second click on the symbol, Escape, the note in the section's title row, or a click on empty space (anywhere that is not a control or a cell's content).
+A click on the link or $ symbol of an Action isolates the rows involved (the others collapse away, and a shared Action shows every resource card linked to it in every channel kept). While a Segment is isolated nothing can be created in its table: every Add button is hidden, Enter in an Action line opens no new line, "Link an action" is inert, and the Links tick of a channel cannot open a new box; text already there stays editable. The isolation ends with a second click on the symbol, Escape, the note in the section's title row, or a click on empty space (anywhere that is not a control or a cell's content).
 
 #### Column widths
 
