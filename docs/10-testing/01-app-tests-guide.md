@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,582 tests in 251 files.**
+**2,586 tests in 252 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,083 | 112 |
-| [Business rules](#business-rules-every-test) | 1,016 | 83 |
+| [Screens](#screens-every-test) | 1,084 | 112 |
+| [Business rules](#business-rules-every-test) | 1,019 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-112 files, 1,083 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+112 files, 1,084 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -1147,7 +1147,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - offers a business Segment's end user only working ages (owner, 2026-11-08; no retirees, phase 5)
   - takes the user's life stage that fits where only one does, even if it was never saved
 
-### src/components/interview/editors/legal/ (5 files, 61 tests)
+### src/components/interview/editors/legal/ (5 files, 62 tests)
 
 #### earlyPositioning.test.tsx (21)
 
@@ -1224,7 +1224,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads an older answer to what matters most as the outcome for the user
   - keeps the audience Enterprise or Public Sector: the scale is the app user's audience
 
-#### registrationsAndTaxes.test.tsx (12)
+#### registrationsAndTaxes.test.tsx (13)
 
 - **LegalEntityEditor registrations** (1)
   - heads one list of rows, each with its ×: the first moves the next up, the last leaves one empty row
@@ -1239,8 +1239,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **LegalEntityEditor requirement type and free-text numbers** (2)
   - offers plain Type options beside the reference, the country's usual kinds in the Type's note, and Other for a legal form not listed
   - asks registration and tax numbers on one line, a text input that slides (owner, 2026-12-12: "keep it in a single line")
-- **LegalEntityEditor VAT note** (2)
+- **LegalEntityEditor VAT note** (3)
   - explains the consumption tax beside its tick, outside the label, with the UK threshold and its GOV.UK source cited
+  - names the threshold the register holds for another country, with its own official source
   - gives no figure where none is verified
 - **LegalEntityEditor Add to Legal Entity Expenses** (2)
   - ticking a requirement makes an expense named as it is and linked to it; unticking takes it away, undoably
@@ -1947,7 +1948,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-83 files, 1,016 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,019 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 472 tests)
 
@@ -3432,7 +3433,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - counts each country's child amounts: by age, the first child apart (NZ), or the household's size (US)
   - reads a saved budget safely
 
-### src/framework/engine/legal/ (6 files, 45 tests)
+### src/framework/engine/legal/ (7 files, 48 tests)
 
 #### FiguresInForce.test.ts (4)
 
@@ -3441,6 +3442,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - adds the state's or province's own rate, and gives the same rows to every Organisation in one country
   - says an expected value and its basis once the published ones run out
   - holds nothing for a country the register has no rows for
+
+#### LawSources.test.ts (3)
+
+- **the country law behind an "i"** (3)
+  - cites an official page for income tax and employer costs in each of the six countries
+  - cites nothing where the app holds no page for the country
+  - cites the least to live on from the register's own source
 
 #### LegalFacts.test.ts (7)
 
