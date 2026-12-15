@@ -24,6 +24,7 @@ export function businessForecast(sessions: FoundationSessions) {
         timeline: f.position.timeline,
         runwayMonths: f.position.runwayMonths,
         revenueTimeline: f.outlook.revenueTimeline,
+        withoutFundingTimeline: f.outlook.withoutFundingTimeline,
         breakEvenMonth: f.outlook.breakEvenMonth,
         exhaustionMonth: f.outlook.exhaustionMonth,
         // (THE LOAN REPAYMENTS UNDER THE CASH-FLOW FORECAST (owner, 2026-11-27 03:16 UTC+2; Guide 3, section 5, row 16): each loan, its status and whether its

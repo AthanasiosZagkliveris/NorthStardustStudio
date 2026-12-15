@@ -550,6 +550,8 @@ export default function FinancialFoundationEditor({
                 ? "The funding you are seeking covers what is not covered yet, once it is confirmed."
                 : "Ask for at least the amount not covered yet, and record it on the Funding tile.",
             ...(levers.length > 0 ? ["Or any one of these keeps the cash above zero: " + levers.join(", ") + "."] : []),
+            // (ONE COMBINED CHANGE (the funding doc, section 6): where no single change is enough, the same step on prices, sales and costs together.)
+            ...(levers.length === 0 && take.together !== null ? ["No single change is enough. Together these keep the cash above zero: prices up " + take.together + "%, sales up " + take.together + "% and costs down " + take.together + "%."] : []),
             ...(largestLaunch && largestLaunch.amount >= position.gap * 0.1 ? ["The largest launch cost is " + largestLaunch.name + ", " + format(largestLaunch.amount) + ": spending less on it, or later, lowers the cash needed."] : [])
         ];
         return notes.map(note => <p key={note} className="financial-muted financial-inline-note" role="note">{note}</p>);

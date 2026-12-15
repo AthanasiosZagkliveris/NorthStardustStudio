@@ -354,6 +354,7 @@ export default function BusinessDocumentsView({ organizationId, group = "busines
                                         <p className="business-forecast-caption">Revenue-Adjusted Financial Position</p>
                                         <CashTimelineChart
                                             timeline={loaded.forecast.revenueTimeline}
+                                            without={loaded.forecast.withoutFundingTimeline}
                                             format={loaded.forecast.format}
                                             markers={[
                                                 ...(loaded.forecast.breakEvenMonth !== null ? [{ month: loaded.forecast.breakEvenMonth, label: "Break even", tone: "good" as const }] : []),

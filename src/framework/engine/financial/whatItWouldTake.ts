@@ -37,6 +37,8 @@ interface WhatItWouldTake {
     sales: number | null;
     costs: number | null;
     earlier: number | null;
+    /** Where no lever on its own would do: the smallest step, in percent, that prices up, sales up and costs down together would take (the funding doc, section 6); null when none within reach or not needed. */
+    together: number | null;
     /** Where the plan holds: how far each could go against it. */
     room: { sales: number; later: number; costs: number } | null;
 }
@@ -84,7 +86,7 @@ export function whatItWouldTake(
         };
         return {
             sought, holds, shortfall: 0, shortBy: "",
-            prices: null, sales: null, costs: null, earlier: null,
+            prices: null, sales: null, costs: null, earlier: null, together: null,
             room: {
                 sales: hasRevenue ? give(100, value => !holdsWith({ volume: -value })) : 0,
                 later: hasRevenue ? give(24, value => !holdsWith({ delay: value })) : 0,
@@ -94,15 +96,18 @@ export function whatItWouldTake(
     }
 
     const firstShort = planned.exhaustionMonth;
+    const prices = hasRevenue ? smallest(0, 300, value => holdsWith({ price: value })) : null;
+    const sales = hasRevenue ? smallest(0, 300, value => holdsWith({ volume: value })) : null;
+    const costs = smallest(0, 100, value => holdsWith({}, -value));
     return {
         sought,
         holds,
         shortfall: planned.shortfall,
         shortBy: firstShort === null ? planned.lowestLabel : planMonthLabel(foundation.planStart, firstShort),
-        prices: hasRevenue ? smallest(0, 300, value => holdsWith({ price: value })) : null,
-        sales: hasRevenue ? smallest(0, 300, value => holdsWith({ volume: value })) : null,
-        costs: smallest(0, 100, value => holdsWith({}, -value)),
+        prices, sales, costs,
         earlier: hasRevenue ? smallest(0, 12, value => holdsWith({ delay: -value })) : null,
+        // (ONE COMBINED CHANGE: only where no single one is enough; the same step on all three.)
+        together: hasRevenue && prices === null && sales === null && costs === null ? smallest(0, 99, value => holdsWith({ price: value, volume: value }, -value)) : null,
         room: null
     };
 

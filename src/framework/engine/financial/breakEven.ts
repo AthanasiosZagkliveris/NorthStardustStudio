@@ -238,6 +238,8 @@ interface SustainabilityResult {
     /** Revenue-adjusted: first month the balance falls below zero. */
     exhaustionMonth: number | null;
     revenueTimeline: CashMonth[];
+    /** The same months with no funding at all, the founders' capital included: its lowest balance is the cash to break even (Questions 20 s28). */
+    withoutFundingTimeline: CashMonth[];
     buffer: number | null;
     status: "above" | "sustainable" | "risk" | "not-reached" | "no-revenue";
     signals: Signal[];
@@ -365,11 +367,14 @@ export function sustainability(
     const fundingOnly = cashTimeline(foundation, lines, funding);
     const fundingRunway = runwayOf(fundingOnly.timeline);
 
-    const adjusted = cashTimeline(foundation, lines, funding, {
+    const operating = {
         inflow: received,
         // (With the calculated lines: the on-costs and insurance too, which the cash timeline of Page 4's own lines does not hold.)
         outflow: variableOut.map((amount, index) => amount + extraFixed[index])
-    });
+    };
+    const adjusted = cashTimeline(foundation, lines, funding, operating);
+    // (BEFORE AND AFTER (the funding doc, section 4, "the cash line without the funding, and with it"; owner's go 2026-12-15 08:33 UTC+2): no source at all.)
+    const withoutFunding = cashTimeline(foundation, lines, [], operating);
     const exhaustionIndex = runwayOf(adjusted.timeline);
     const exhaustionMonth = exhaustionIndex === null ? null : exhaustionIndex + 1;
 
@@ -471,7 +476,7 @@ export function sustainability(
     return {
         inputs, streams, expectedRevenue, expectedContribution,
         breakEvenRevenue, breakEvenScale, months, breakEvenMonth, fairBreakEvenMonth,
-        fundingRunway, exhaustionMonth, revenueTimeline: adjusted.timeline,
+        fundingRunway, exhaustionMonth, revenueTimeline: adjusted.timeline, withoutFundingTimeline: withoutFunding.timeline,
         buffer, status, signals
     };
 

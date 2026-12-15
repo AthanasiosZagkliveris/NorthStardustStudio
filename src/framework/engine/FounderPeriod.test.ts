@@ -217,6 +217,11 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     loss and cash flow lines are named Goods and materials, Staff and subcontractors, Premises, power and insurance and the rest, and a card goes
     under the heading of the group it is filed in (a landlord's rent is Premises, no longer Outsourced services). The digests were written again.
     No total changed.
+
+    2026-12-15, the examples made fundable (the funding doc, section 10; owner's pick 09:32 UTC+2, "Living Wage, sales doubled"): Lumen hires its apprentice
+    weaver from January 2027, the Hackney grant's condition of one local job (£1,924 a month, the London Living Wage for 130 hours); its Homeware Collection
+    rises to 22 pieces and its Trade Collection to 6 orders a month from then (month by month volumes, the same ramp before); its Kickstarter target is
+    £7,000 (fees £574), so the cash no longer falls short in July 2025. Every figure from 2027, and the funding sought, moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 
