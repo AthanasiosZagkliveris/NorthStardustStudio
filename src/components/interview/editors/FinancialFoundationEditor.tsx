@@ -426,7 +426,7 @@ export default function FinancialFoundationEditor({
      * A TABLE OF COSTS BY GROUP (Questions 20, s1): each group a row with its fold arrow (the label arrow, as the Activities' rows), its total and its share; opened,
      * its own costs under it, each with its share of the same total; then the Total at 100%. Nothing to show: nothing drawn.
      */
-    function costGroupTable(kind: "launch" | "running", title: string, amountHeading: string, table: { groups: CostGroupShare[]; total: number }, info: string[]) {
+    function costGroupTable(kind: "launch" | "running", title: string, amountHeading: string, table: { groups: CostGroupShare[]; total: number }, info: InfoPoint[]) {
         if (table.groups.length === 0) {
             return null;
         }
@@ -437,7 +437,7 @@ export default function FinancialFoundationEditor({
                         <InfoText text={title}>
                             <InfoNote
                                 label={title}
-                                points={[...info, "Based on: the common-size statement, each line as a share of the total (CIMA (2005), Management Accounting Official Terminology); costs grouped and drilled to their lines, as planning apps such as Brixx show them."]}
+                                points={info}
                                 fullList
                             />
                         </InfoText>
@@ -562,7 +562,7 @@ export default function FinancialFoundationEditor({
 
         // (WHAT THE MONEY IS FOR (owner, 2026-12-14 10:17 UTC+2: "is the grouping the proper one according to your research?"): a launch cost by its nature, as
         // the Launch budget counts it (Startup Expense, Pre-Operating Expense, CapEx); a running cost by its expense line, the same lines the profit and loss
-        // lists (expenseNature, IFRS for SMEs 5.11), so the dialog and the documents name every group alike. Not where the cost was recorded.)
+        // lists (expenseNature: HMRC's SA103F headings, boxes 17 to 30; owner, 2026-12-15), so the dialog and the documents name every group alike. Not where the cost was recorded.)
         const groupOf = (row: CostRow) => row.bucket === "launch"
             ? COST_NATURE_LABELS[row.nature as keyof typeof COST_NATURE_LABELS] ?? "Other expenses"
             : expenseNature(row.line);
@@ -648,10 +648,14 @@ export default function FinancialFoundationEditor({
                     its lines, each line a % of the total; Questions 20, s1): what launching takes, then what a month costs, each by the group where it was recorded,
                     the largest first, so the founder sees which few costs to work on. */}
                 {costGroupTable("launch", "Launch costs by group", "Amount", launchGroups, [
-                    "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart."
+                    "What is spent before the opening, by its nature: Startup Expense (one-time, written off), Pre-Operating Expense (time-dependent before the opening, written off) and CapEx (assets kept, depreciated). The largest first; open a group to see its costs. Each share is of the whole launch budget. Opening stock is apart.",
+                    "Each share is the cost as a part of the whole, as accountants read a common-size statement (CIMA, 2005)."
                 ])}
                 {costGroupTable("running", "Running costs by group", "A month", runningGroups, [
-                    "Each running cost a month, by the expense line the profit and loss names it under, the largest first; open a group to see its costs. Each share is of all the running costs a month. The few largest are where a change of supplier, hours or plan saves most."
+                    "Each running cost a month, under the heading HMRC's self-employment tax return gives it (boxes 17 to 30), the same headings the profit and loss uses. The largest first; open a group to see its costs. Each share is of all the running costs a month.",
+                    "Loan interest and depreciation are not running costs here: the profit and loss counts them on their own lines.",
+                    "The few largest are where a change of supplier, hours or plan saves most.",
+                    { title: "Source", source: SOURCES.hmrcSa103fNotes }
                 ])}
                 {/* (THE LARGEST EXPENSES as a list, one cost a line: Design 2 s16, "Reading for everyone", item 3; they ran on one line joined by "·".) */}
                 {largest.length > 0 && runningGroups.total > 0.005 && (

@@ -41,7 +41,7 @@ describe("the owner's minimum pay in Costs", () => {
         expect(line?.amount).toBe(1200);
         expect(line?.frequency).toBe("monthly");
         expect(line?.startDate).toBe("2027-01-01");
-        expect(line && expenseNature(line)).toBe("Salaries");
+        expect(line && expenseNature(line)).toBe("Staff and subcontractors");
     });
 
     it("is not counted where the founder has a salary, nor where the household needs nothing from the business", () => {
