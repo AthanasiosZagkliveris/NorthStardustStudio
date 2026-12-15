@@ -237,6 +237,50 @@ describe("FinancialSustainabilityEditor number limits", () => {
 
 });
 
+describe("FinancialSustainabilityEditor price options (Questions 20 s29)", () => {
+
+    it("turns one price into two options, the price their average by share, and back to one price when the second goes", () => {
+
+        let latest: unknown;
+        function StreamHarness() {
+            const [value, setValue] = useState<unknown>(asFinancialSustainabilityValue({
+                streams: [{ offeringId: "offering-1", price: "8" }]
+            }));
+            latest = value;
+            return (
+                <FinancialSustainabilityEditor
+                    value={value}
+                    foundation={{ segments: [{ offerings: [{ id: "offering-1", name: "Offering One" }] }] }}
+                    onChange={setValue}
+                />
+            );
+        }
+
+        render(<StreamHarness />);
+        openTile("Revenue Streams");
+        openStream(1);
+
+        fireEvent.click(screen.getByText("+ Add Price Option"));
+        typeInto(screen.getByLabelText(/price option 1 title$/), "Starter");
+        typeInto(screen.getByLabelText(/price option 2 title$/), "Pro");
+        typeInto(screen.getByLabelText(/price option 2 price/), "14");
+        typeInto(screen.getByLabelText(/price option 1 share of the sales percent$/), "70");
+        typeInto(screen.getByLabelText(/price option 2 share of the sales percent$/), "30");
+
+        const stream = asFinancialSustainabilityValue(latest).streams[0];
+        expect(stream.options?.map(option => [option.name, option.price, option.share])).toEqual([["Starter", "8", "70"], ["Pro", "14", "30"]]);
+        expect(stream.price).toBe("9.8");
+        expect((screen.getAllByLabelText(/Revenue Stream 1 price/)[0] as HTMLInputElement).readOnly).toBe(true);
+
+        fireEvent.click(screen.getByLabelText(/Remove .*price option 2/));
+        const single = asFinancialSustainabilityValue(latest).streams[0];
+        expect(single.options).toBeUndefined();
+        expect(single.price).toBe("8");
+
+    });
+
+});
+
 describe("the plan's income tax setting (Global Settings)", () => {
 
     it("asks for a basis, with none chosen at first, and a rate from 0 to 100 with two decimals", () => {

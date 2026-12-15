@@ -17,7 +17,7 @@ import { addressCity, BUSINESS_ACTIVITY_CATEGORIES, BUSINESS_CHANNEL_ALL_OFFERIN
 import { type ExportContent } from "../export/ExportContentBuilder.ts";
 import { financialForecast, forecastView, type ForecastViewTable } from "../financial/FinancialForecast.ts";
 import { details, financialFoundationBlocks, financialSustainabilityBlocks, heading, labelled, labelledList, list, offeringName, offeringNames, capacityBlocks, brandStyleBlocks, paragraph, table, titled , offeringSplitText } from "../export/ExportRenderers.ts";
-import { whatItWouldTake, COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare } from "../financial/FinancialModel.ts";
+import { whatItWouldTake, COST_FREQUENCIES, COST_GROUPS, FUNDING_STATUSES, planLength, revenueModelLabel, planYears, salesCapacity, allFunding, asFinancialFoundationValue, fundingStanding, fundingType, isLoan, isNonCash, loanSchedule, loanCover, matchFunding, isScheduled, monthlyEquivalent, parseAmount, moneyFormatter, planMonthLabel, spentBeforePlan, type CostLine, costAmountShown, offeringEconomicsOf, priceShown, deliveryShare, optionsSentence } from "../financial/FinancialModel.ts";
 import { monthsToTargetText } from "../financial/ContingencyFunds.ts";
 import { COUNTRIES, jurisdictionProfile } from "../legal/LegalEntityJurisdictions.ts";
 import { brandGuidePictures, brandPictures, costName, coverLines, listItems, monthName, payWord, priceText, readFoundation, section, shortMonth, swotStartsOf, text, type Foundation, type FoundationSessions } from "./reading.ts";
@@ -341,6 +341,9 @@ function marketingBlocks(f: Foundation): ExportBlock[] {
         ...bySegment,
         ...(salesRows.length > 0 || forecast.length > 0 ? [heading("Expected Sales")] : []),
         ...table(["Offering", "Sales a month", "Price", "Revenue a month"], salesRows),
+        // (PRICE OPTIONS (P4): an Offering's price with options is their average; the options are listed under the table, as the app holds them.)
+        ...list(f.outlook.streams.filter(entry => entry.price !== null && entry.volume > 0 && optionsSentence(entry.stream.options, f.format) !== "")
+            .map(entry => (offeringName(f.foundationValue, entry.stream.offeringId) || "An Offering") + "'s price is the average of its options: " + optionsSentence(entry.stream.options, f.format) + ".")),
         ...(forecast.length > 0 ? [heading("Where the Sales Come From", 2), ...forecast] : []),
         ...brandVoiceBlocks(f)
     ];

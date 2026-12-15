@@ -21,15 +21,16 @@ import { summaryText } from "../../cards/cardSummary.ts";
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import { COMPETITOR_TYPE_QUESTIONS, SUBSECTIONS, competitorParts } from "./shared.tsx";
 import type { FoundationCardScope } from "./useFoundationSubsections.tsx";
-import { competitorChannelOptions, competitorPriceRange } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
+import { competitorPriceUnits, competitorChannelOptions, competitorPriceRange, competitorPriceSaved, COMPETITOR_PRICE_OFTEN, COMPETITOR_RECURRING_UNITS } from "../../../../framework/engine/choices/CompetitorQuestions.ts";
 import NumberCell from "../../../controls/NumberCell.tsx";
+import TextBox from "../../../controls/TextBox.tsx";
 import OneLabelColumn from "../../cards/OneLabelColumn.tsx";
 import { NUMBER_LIMITS, limitedNumberText } from "../../fields/numberInput.ts";
 import { labelWithCurrency } from "../../../../framework/engine/financial/Currencies.ts";
 import { countryCurrency } from "../../../../framework/engine/legal/LegalEntityJurisdictions.ts";
 
 /** The card's side labels that stand as wide as their words: its Type's, under the name, and its price's From (demand.css, "A range, From and To"). */
-const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-compact > .business-field-inline > .business-foundation-label-info > .field-label, .business-demand-range > .business-field-inline:first-child > .field-label";
+const COMPETITOR_SIDE_LABELS = ".business-card-first-band .business-field-run-compact > .business-field-inline > .business-foundation-label-info > .field-label, .business-demand-range > .business-field-inline:first-child > .field-label, .business-demand-per > .business-field-inline > .field-label";
 
 import { journeySuggestions } from "../../../../framework/engine/JourneySuggestions.ts";
 import { BUSINESS_CHANNEL_CATEGORIES } from "../../../../framework/engine/answers/AnswerUtils.ts";
@@ -150,7 +151,8 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
     const openingTicks = (answers.k10 ?? []).filter(id => openings.some(opening => opening.id === id));
     const controls: Record<CompetitorQuestionId, () => ReactNode> = {
     k1: () => <FittingRadioChoice label={words("k1")} group={competitor.id + "-k1"} disabled={disabled} value={answers.k1?.[0] ?? ""} onChange={(next) => write({ ...answers, k1: [next] })} options={COMPETITOR_OFFER_OPTIONS} />,
-    // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency (no "Not known yet" box and no "per" line: owner, 2026-12-09, round 3).
+    // K15 (owner, 2026-11-18 03:08: "Build K15 and P7 now"; Questions 20, 12.2): From and To in the organisation's currency (no "Not known yet" box: owner, 2026-12-09,
+    // round 3), and Per (owner, 2026-12-15, superseding round 3's "no per line": a range per order beside a price per piece misled).
     // The competitor's own facts: never compared with the founder's price.
     k15: () => {
         const range = competitorPriceRange(answers);
@@ -166,7 +168,7 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                     value={range[key]}
                     onChange={(event) => {
                         const next = limitedNumberText(event.target.value, range[key], NUMBER_LIMITS.competitorPrice);
-                        write({ ...answers, k15: key === "from" ? [next, range.to] : [range.from, next] });
+                        write({ ...answers, k15: competitorPriceSaved({ ...range, [key]: next }) });
                     }}
                 />
             </> }]} />
@@ -178,6 +180,49 @@ export function competitorCard(scope: FoundationCardScope, competitor: BusinessC
                 <div className="business-demand-fields business-demand-range">
                     {amount("from", "From")}
                     {amount("to", "To")}
+                </div>
+                {/* (WHAT THE PRICE IS PER (owner, 2026-12-15 08:33 UTC+2): the units an Offering's price is per, so a range is only set beside a price per the same
+                    unit; under the range, as the stream card's Per stands under its Price.) */}
+                <div className="business-demand-fields business-demand-per">
+                <CardBody parts={[{ field: "Per", inline: true, by: "business", control: (
+                    <OptionPicker
+                        label={"Per, " + words("k15") + ", " + whose}
+                        hug
+                        options={competitorPriceUnits()}
+                        disabled={disabled}
+                        value={range.per}
+                        placeholder="Unit"
+                        onChange={(next) => write({ ...answers, k15: competitorPriceSaved({ ...range, per: next, often: COMPETITOR_RECURRING_UNITS.includes(next) ? range.often || "month" : "", perOther: next === "Other" ? range.perOther : "" }) })}
+                    />
+                ) }]} />
+                {/* (A UNIT OF ITS OWN, NAMED (the price proposal's P2; owner's pick 2026-12-15 09:32 UTC+2): as the stream card's Unit Name, so "square foot" meets
+                    "square foot".) */}
+                {range.per === "Other" && (
+                    <CardBody parts={[{ field: "Unit Name", inline: true, by: "business", control: (
+                        <TextBox
+                            className="interview-input"
+                            aria-label={"Unit name, " + words("k15") + ", " + whose}
+                            placeholder="e.g. square foot"
+                            disabled={disabled}
+                            value={range.perOther}
+                            onChange={(event) => write({ ...answers, k15: competitorPriceSaved({ ...range, perOther: event.target.value }) })}
+                        />
+                    ) }]} />
+                )}
+                {/* (HOW OFTEN (P1): only for a unit paid again and again, as a seat or a subscription is: once, a month or a year.) */}
+                {COMPETITOR_RECURRING_UNITS.includes(range.per) && (
+                    <CardBody parts={[{ field: "How Often", inline: true, by: "business", control: (
+                        <OptionPicker
+                            label={"How often, " + words("k15") + ", " + whose}
+                            hug
+                            options={COMPETITOR_PRICE_OFTEN.map(entry => entry.label)}
+                            disabled={disabled}
+                            value={COMPETITOR_PRICE_OFTEN.find(entry => entry.id === range.often)?.label ?? ""}
+                            placeholder="Select"
+                            onChange={(next) => write({ ...answers, k15: competitorPriceSaved({ ...range, often: COMPETITOR_PRICE_OFTEN.find(entry => entry.label === next)?.id ?? "" }) })}
+                        />
+                    ) }]} />
+                )}
                 </div>
                 {/* (From's cell starts where the Type's does: the card's side labels share one column, the widest of their words (owner, 2026-12-09: "Their
                     cells need alignment"; Design 2 s11, "A card's cells start at one left edge").) */}

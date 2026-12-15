@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { cleanup, fireEvent, render as renderBase, screen } from "@testing-library/react";
 import { openFolds } from "../../../test/openFolds.ts";
@@ -12,6 +12,7 @@ function render(ui: Parameters<typeof renderBase>[0], options?: Parameters<typeo
 }
 
 import FinancialFoundationEditor from "./FinancialFoundationEditor";
+import FinancialSustainabilityEditor from "./FinancialSustainabilityEditor";
 import { asBusinessCapabilityValue, asLegalEntityValue, createBusinessResourceSlot } from "../../../framework/engine/answers/AnswerUtils";
 import { calculatedLines } from "../../../framework/engine/financial/CalculatedLines";
 import { launchNeedOf } from "../../../framework/engine/financial/ContingencyFunds";
@@ -199,7 +200,7 @@ describe("Cost of each Offering, with an Offering sold (Questions 20, 15.2)", ()
         const body = card.closest<HTMLElement>(".floating-card-body")!;
         // (One sale as a sum in words (Interface 9 s5; Design 2 s16, "Reading for everyone"): one step a line, no sign, one result, its share of the price under it.)
         const rows = [...body.querySelectorAll(".sum-steps-table tr")].map(row => [row.querySelector("th")?.textContent?.replace(/i$/, ""), row.querySelector("td")?.textContent]);
-        expect(rows.map(row => row[0])).toEqual(["Price: £180 and £4 for delivery", "Take away its own costs", "Take away its share of the running costs", "Left from one sale"]);
+        expect(rows.map(row => row[0])).toEqual(["Price: £225 and £4 for delivery", "Take away its own costs", "Take away its share of the running costs", "Left from one sale"]);
         const pounds = rows.map(row => Number((row[1] ?? "").replace(/[£,]/g, "")));
         expect(pounds[0] - pounds[1] - pounds[2]).toBe(pounds[3]);
         expect(body.textContent).not.toMatch(/[+−]/);
@@ -266,8 +267,16 @@ describe("Costs by group (Questions 20, s1)", () => {
         expect(links.length).toBeGreaterThan(0);
         expect(links.length).toBeLessThanOrEqual(3);
         expect(line.textContent).not.toMatch(/Salary:/);
-        fireEvent.click(links[0]);
-        expect(opened).toHaveLength(1);
+        // (The card is looked for again and again for up to four seconds: run that out here, so no look is left
+        // running once the file's page has closed.)
+        vi.useFakeTimers();
+        try {
+            fireEvent.click(links[0]);
+            expect(opened).toHaveLength(1);
+            vi.advanceTimersByTime(10_000);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it("says the cash to break even, the Total Funding Need, with the month the cash stops falling", async () => {
@@ -320,4 +329,35 @@ describe("Costs by group (Questions 20, s1)", () => {
         expect(notes[0]).toMatch(/^(The funding you are seeking covers what is not covered yet|Ask for at least the amount not covered yet)/);
     });
 
+});
+
+describe("a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)", () => {
+
+    it("raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)", async () => {
+        const { default: lumen } = await import("../../../data/examples/lumen-and-loom-studio.json");
+        const business = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["3"].responses;
+        const valueOf = (section: number) => business.find(response => response.sectionNumber === section)?.value;
+        const typed = asFinancialSustainabilityValue(valueOf(4));
+        const identity = (lumen as unknown as { systems: Record<string, { responses: { sectionNumber: number; value: unknown }[] }> }).systems["1"].responses;
+        const legalEntity = asLegalEntityValue(identity.find(response => response.sectionNumber === 3)?.value);
+        const cheap = { ...typed, streams: typed.streams.map(stream => stream.id === "stream-lky54am1" ? { ...stream, price: "180" } : stream) };
+        const written: unknown[] = [];
+        render(
+            <FinancialSustainabilityEditor
+                value={cheap}
+                onChange={(next) => written.push(next)}
+                foundation={valueOf(1)}
+                engagement={valueOf(2)}
+                capability={valueOf(3)}
+                financialFoundation={valueOf(5)}
+                legalEntity={legalEntity}
+                currency="GBP"
+                openingDate="2025-04-01"
+            />
+        );
+        const raised = asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-lky54am1");
+        expect(Number(raised?.price)).toBeGreaterThan(200);
+        // (A price over its full cost stands: the Trade Collection's £90 is not written.)
+        expect(asFinancialSustainabilityValue(written[written.length - 1]).streams.find(stream => stream.id === "stream-xyojh0ww")?.price).toBe("90");
+    });
 });

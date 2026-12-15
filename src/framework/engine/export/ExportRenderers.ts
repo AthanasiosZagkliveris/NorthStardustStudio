@@ -1,7 +1,7 @@
 import { countryCurrency } from "../legal/LegalEntityJurisdictions.ts";
 import { stressTest } from "../financial/stressTest.ts";
 import { currencyMark } from "../financial/Currencies.ts";
-import { competitorPriceRange, competitorSettle } from "../choices/CompetitorQuestions.ts";
+import { competitorPriceText, competitorSettle } from "../choices/CompetitorQuestions.ts";
 import { segmentAnswerLines } from "../choices/SegmentQuestions.ts";
 import { profileAnswerLines, profileUserAnswerLines } from "../choices/ProfileQuestions.ts";
 import { offeringAnswerLines } from "../choices/OfferingQuestions.ts";
@@ -569,8 +569,7 @@ function segmentBlocks(segment: BusinessCustomerSegmentValue, index: number, org
                 : COMPETITOR_FIELDS),
             // (K15, what they charge, as the Business Plan's table says it: owner, 2026-11-18.)
             ...(() => {
-                const price = competitorPriceRange(competitorSettle(competitor.questions ?? {}, competitor.type));
-                const said = [price.from, price.to].filter(Boolean).map(amount => currencyMark(countryCurrency(organisation.country ?? "")) + amount).join(" to ");
+                const said = competitorPriceText(competitorSettle(competitor.questions ?? {}, competitor.type), currencyMark(countryCurrency(organisation.country ?? "")));
                 return said ? paragraph(said, "What they charge") : [];
             })(),
             // Two notes since 2026-11-05 (owner): strengths and weaknesses, opportunities and threats.

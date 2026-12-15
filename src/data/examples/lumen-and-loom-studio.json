@@ -972,7 +972,8 @@
                       ],
                       "k15": [
                         "77",
-                        "196"
+                        "196",
+                        "Product"
                       ],
                       "k16": [
                         "need-41brmd",
@@ -1051,7 +1052,8 @@
                       ],
                       "k15": [
                         "59",
-                        "215"
+                        "215",
+                        "Product"
                       ],
                       "k16": [
                         "need-41brmd",
@@ -1114,7 +1116,8 @@
                       ],
                       "k15": [
                         "15",
-                        "45"
+                        "45",
+                        "Product"
                       ]
                     }
                   },
@@ -1184,7 +1187,8 @@
                       ],
                       "k15": [
                         "60",
-                        "299"
+                        "299",
+                        "Participant"
                       ],
                       "k16": [
                         "need-1r8ym3j",
@@ -1524,7 +1528,7 @@
                     "name": "Contract textile mills",
                     "type": "direct",
                     "description": {
-                      "offerings": "Large contract fabric ranges, fire-rated, sold by the metre to the trade.",
+                      "offerings": "Large contract fabric ranges, fire-rated, sold by the metre to the trade; made-up cushions and throws from them at about £30 to £80 a piece.",
                       "market": "Hotels, offices and residential designers.",
                       "acquisition": "",
                       "experience": "Professional but impersonal."
@@ -1583,8 +1587,9 @@
                         "in-person:fair"
                       ],
                       "k15": [
-                        "1500",
-                        "6000"
+                        "30",
+                        "80",
+                        "Product"
                       ],
                       "k16": [
                         "need-1xkfvoq",
@@ -1659,7 +1664,8 @@
                       ],
                       "k15": [
                         "1800",
-                        "5000"
+                        "5000",
+                        "Project"
                       ],
                       "k16": [
                         "need-1xkfvoq",
@@ -6944,7 +6950,7 @@
                 "offeringId": "offering-nvfuu2km",
                 "model": "Product Sale",
                 "modelOther": "",
-                "price": "180",
+                "price": "225",
                 "unit": "Product",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -7036,7 +7042,7 @@
                 "paymentTiming": "",
                 "paymentDelay": "",
                 "firstPercent": "",
-                "description": "Average price before VAT across cushions (£135 with VAT; woven studio cushions sell at £77–£196), table runners (£110) and throws (£345 small, £450 single; Wallace Sewell's start at £385), online and at markets. About a third of the pieces are throws, so about £216 a piece with VAT, £180 without. From January 2027 the apprentice weaver doubles the studio's making: about 22 pieces a month."
+                "description": "Average price before VAT across cushions (£135 with VAT; woven studio cushions sell at £77–£196), table runners (£110) and throws (£345 small, £450 single; Wallace Sewell's start at £385), online and at markets. About half the pieces are throws, so about £270 a piece with VAT, £225 without: no lower than a piece's full cost once the apprentice is paid. From January 2027 the apprentice weaver doubles the studio's making: about 22 pieces a month."
               },
               {
                 "id": "stream-2bibg9vb",
@@ -7095,7 +7101,7 @@
                 "offeringId": "offering-kfyakcw5",
                 "model": "Product Sale",
                 "modelOther": "",
-                "price": "68",
+                "price": "90",
                 "unit": "Product",
                 "unitOther": "",
                 "frequency": "per-sale",
@@ -7171,7 +7177,7 @@
                 "paymentTiming": "completion",
                 "paymentDelay": "1",
                 "firstPercent": "",
-                "description": "Trade price before VAT: half the RRP, the trade discount makers of handmade homeware give (a £135 cushion is £68 to the shop); cushions and runners of the core range only; 30-day payment terms. From January 2027, with the apprentice, about 6 orders a month from more stockists."
+                "description": "Trade price before VAT: half the RRP, the trade discount makers of handmade homeware give (a piece the shop sells at £180 is £90 to it), no lower than a piece's full cost once the apprentice is paid; the core range only; 30-day payment terms. From January 2027, with the apprentice, about 6 orders a month from more stockists."
               }
             ]
           }
