@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,573 tests in 249 files.**
+**2,574 tests in 249 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,076 | 110 |
-| [Business rules](#business-rules-every-test) | 1,014 | 83 |
+| [Business rules](#business-rules-every-test) | 1,015 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1932,9 +1932,9 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-83 files, 1,014 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+83 files, 1,015 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
-### src/framework/engine/ (42 files, 470 tests)
+### src/framework/engine/ (42 files, 471 tests)
 
 #### ActionOrder.test.ts (8)
 
@@ -2029,13 +2029,13 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the plan's Market Analysis gives each segment's market size and outlook, or leaves the part out
   - the Business System's export carries it
 
-#### BusinessForecast.test.ts (53)
+#### BusinessForecast.test.ts (54)
 
 - **the forecast's accounting conventions** (3)
   - a sole proprietor's founder pay is drawings, and the balance sheet still balances
   - reward crowdfunding is pre-sales, its fees a finance cost, and the balance sheet still balances (Questions 20 s22, s24)
   - a company's founders are paid a salary; a grant is never capital
-- **Quillfield: an unresolved funding gap** (11)
+- **Quillfield: an unresolved funding gap** (12)
   - the Current Situation is drafted from the Business System
   - reads the Foundation once a draw: the same sessions give the one reading until the work in hand ends (Research 12, s4)
   - the Strategy System reads the financial plan's dates
@@ -2046,6 +2046,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - the $15,000 being sought still leaves cash short once it is repaid
   - the stress test: short as planned, and more so in every worse case
   - what it would take: any one of these closes the gap
+  - before and after: the cash without any funding runs below the cash with it (Questions 20 s28)
   - what if: prices 30% higher close it; a $16,000 loan does not
 - **Quillfield: the documents tie together** (22)
   - names the channels' journey stages as the page does, and their new channel names
