@@ -17,6 +17,7 @@ Documents cite one another by number ("Design 4" is `../08-design/04-shared-comp
 | If you are going to... | Read first | Then |
 |---|---|---|
 | Do any work at all (every session) | `01-ai-collaboration-rules.md`, `03-toolchain-and-verification-playbook.md` | |
+| Propose a new behaviour, rule, field or figure | `01-ai-collaboration-rules.md`, "Proposals: the Five-Step Proposal" | |
 | Open, update or merge a pull request | `09-github-process.md` | `03-toolchain-and-verification-playbook.md`, "Continuous integration" |
 | Change or add something on screen (a table, tile, card, page, control) | `02-review.md` (section 13, the checklist), then grep `../08-design/02-layout-rules.md` for the name of the thing | `08-card-kinds.md`; from `../08-design/`: `03-layout-assets.md`, `04-shared-components.md` (use the shared components); from `../06-interface/`: `04-reactions.md`, `07-tooltips.md`, `06-popups.md` |
 | Judge or review a screen | `02-review.md` (sections 1 to 12, the standard and how to measure it; section 13, the list to tick) | `../08-design/02-layout-rules.md` |
