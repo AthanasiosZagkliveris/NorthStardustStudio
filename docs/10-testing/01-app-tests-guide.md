@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,569 tests in 249 files.**
+**2,573 tests in 249 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,077 | 111 |
-| [Business rules](#business-rules-every-test) | 1,009 | 82 |
+| [Screens](#screens-every-test) | 1,076 | 110 |
+| [Business rules](#business-rules-every-test) | 1,014 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-111 files, 1,077 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+110 files, 1,076 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,12 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 251 tests)
-
-#### ActionMarkers.test.tsx (1)
-
-- **MarkIcon** (1)
-  - marks an action linked to a resource with the Finance System's $, filled, never the old tag
+### src/components/interview/editors/ (19 files, 250 tests)
 
 #### AssetPreviewImage.test.tsx (2)
 
@@ -1123,7 +1118,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lets an empty line go when focus leaves it, and keeps the one line of an empty row
   - keeps the one empty line of a row with no action, whatever focus does
 - **action markers in the Customer Channel table** (10)
-  - puts a link symbol on every row of a shared action and a $ symbol on a linked one, each in its own colour, with a line at the cell's edge
+  - puts a link symbol on every row of a shared action and a tag symbol on a linked one, each in its own colour, with a line at the cell's edge
   - numbers every placement down the whole table, under its list number, and the resource's chips with the same numbers
   - shows the app's tooltip, one line of words, on hover or focus, and Escape closes it
   - lights an action's twins when its row is pointed at, and a resource's actions when its card or its symbol is
@@ -1937,7 +1932,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-82 files, 1,009 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+83 files, 1,014 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 470 tests)
 
@@ -3148,7 +3143,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (12 files, 175 tests)
+### src/framework/engine/financial/ (13 files, 180 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3385,6 +3380,15 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - money in hand when the plan starts: the fee comes out of the opening money
   - money still to come: the fee is paid in the month it arrives
   - planned money has no fee yet; an empty cell is none
+
+#### fundingSchemes.test.ts (5)
+
+- **funding you can apply for (Questions 20 s27)** (5)
+  - opens the UK schemes to a new company limited by shares, each with what the app cannot tell
+  - says what to change: a sole trader is not open to SEIS, an older trade is past it
+  - a US sole proprietor can ask the SBA but must form a company for Regulation Crowdfunding
+  - Ireland's microfinance counts people and turnover; Australia lists nothing
+  - counts the months traded at the plan's first month
 
 #### oneSaleUses.test.ts (2)
 

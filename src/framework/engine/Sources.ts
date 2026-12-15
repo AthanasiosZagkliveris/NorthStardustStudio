@@ -141,7 +141,8 @@ const ACCEPTED_DOMAINS = [
     "bankofcanada.ca",    // Bank of Canada, the central bank (its inflation forecast; LegalFigures.ts, Research 25)
     "cso.ie",             // Central Statistics Office, Ireland's national statistics office (NACE; LegalFigures.ts, Research 25)
     "statcan.gc.ca",      // Statistics Canada, the national statistics office (NAICS Canada; LegalFigures.ts, Research 25)
-    "startuploans.co.uk"  // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
+    "startuploans.co.uk", // Start Up Loans, the British Business Bank's programme, owned by the UK government (what funders check; Questions 20 s21)
+    "futurpreneur.ca"     // Futurpreneur Canada, the Government of Canada-funded lender: its own eligibility page only (funding you can apply for; Questions 20 s27)
 ];
 
 /** The host of a URL, lower-cased and without "www."; empty when it is not a URL. */
@@ -1134,6 +1135,69 @@ export const SOURCES = {
         publisher: "British Business Bank",
         url: "https://www.startuploans.co.uk/faqs/the-application-process",
         checked: "2026-12-14"
+    },
+
+    startUpLoanEligibility: {
+        authors: ["British Business Bank"],
+        year: "n.d.",
+        title: "Apply for a Start Up Loan for your business",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/apply-start-up-loan",
+        checked: "2026-12-15"
+    },
+
+    seisEligibility: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "Apply to use the Seed Enterprise Investment Scheme to raise money for your company",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme",
+        checked: "2026-12-15"
+    },
+
+    eisEligibility: {
+        authors: ["HM Revenue & Customs"],
+        year: "n.d.",
+        title: "Apply to use the Enterprise Investment Scheme to raise money for your company",
+        publisher: "GOV.UK",
+        url: "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme",
+        checked: "2026-12-15"
+    },
+
+    microfinanceIreland: {
+        authors: ["Department of Enterprise, Tourism and Employment"],
+        year: "n.d.",
+        title: "Microenterprise Loan Fund Scheme",
+        publisher: "Government of Ireland",
+        url: "https://enterprise.gov.ie/en/what-we-do/supports-for-smes/access-to-finance/microenterprise-loan-fund-scheme",
+        checked: "2026-12-15"
+    },
+
+    sbaMicroloans: {
+        authors: ["U.S. Small Business Administration"],
+        year: "n.d.",
+        title: "Microloans",
+        publisher: "U.S. Small Business Administration",
+        url: "https://www.sba.gov/funding-programs/loans/microloans",
+        checked: "2026-12-15"
+    },
+
+    secRegulationCrowdfunding: {
+        authors: ["U.S. Securities and Exchange Commission"],
+        year: "n.d.",
+        title: "Regulation Crowdfunding",
+        publisher: "U.S. Securities and Exchange Commission",
+        url: "https://www.sec.gov/resources-small-businesses/exempt-offerings/regulation-crowdfunding",
+        checked: "2026-12-15"
+    },
+
+    futurpreneurEligibility: {
+        authors: ["Futurpreneur Canada"],
+        year: "n.d.",
+        title: "Eligibility",
+        publisher: "Futurpreneur Canada",
+        url: "https://futurpreneur.ca/eligibility/",
+        checked: "2026-12-15"
     }
 
 } satisfies Record<string, Source>;
