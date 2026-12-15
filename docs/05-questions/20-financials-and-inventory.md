@@ -278,6 +278,17 @@ In each Revenue Stream's This Offering's Economics, beside the Price tile (`pric
 - **The other price factors the answers hold** (owner, 07:34 UTC+2: "Check, if there are other extra factors that could influence the offering's price"; OpenStax, the five Cs of pricing; LibreTexts, factors that affect pricing decisions): a Segment whose household income is low or lower-middle (1 or 2) keeps the range out of the market's upper third (the customers' ability to pay); said in the suggested price's "i", never counted: a charge made again and again (O3: subscription, retainer, rent, licence) is compared with competitors' prices for the same period; an Offering not on sale yet (O2: idea, being built, trial) has an introductory price that must still reach the sustainable price; growing competitors (K4 4 or 5); the economy rated a threat to them (K9 1 or 2); prices kept without VAT (Financial Foundation's VAT basis) against consumer prices that usually include it. Channel fees are already in the direct cost; alternatives (substitutes) already count in the market.
 - Not counted (they cannot be worked out offline without guessing): price elasticity (it needs real sales at several prices or a customer survey), economic conditions (no live data offline), law (by country, the founder's own check).
 
+### 12.5 A price never under its full cost (2026-12-15)
+
+Asked (owner, 2026-12-15 11:02 UTC+2): "I have said price cannot be lower that its cost, it should change automatically." Superseding 12.4's "nothing is written into the price" for the floor alone:
+
+- **Typed under it:** a Price, or a price option, left under its floor -- the full cost of one sale (Cost of each Offering, 15.2) less the delivery charge the price counts -- is raised to it, to the penny above, when the cell is left (`raisedPrice` in `priceRange.ts`). The Price's "i" says the floor and that it is raised.
+- **A cost rises over it:** when a cost moves the full cost over a price already typed (a hire, a dearer material), the price rises to it by itself, while the Revenue page is open. Only where the running costs are shared by delivery hours: shared by revenue, the full cost moves with the price itself, so there it is raised only when typed.
+- With price options, each option is raised to the floor and the Price stays their average.
+- The suggested range above the floor (12.4) is still a guide: nothing above the floor is written.
+- Checks: `priceRange.test.ts` (raisedPrice), `FundsBlock.test.tsx` (Lumen's Homeware at £180 rises by itself; the Trade Collection's £90 stands).
+- Lumen's prices were raised to stand over their full cost with the apprentice paid: Homeware Collection £225 (was £180), Trade Collection £90 (was £68).
+
 ## 13. The Financials chapter: one proposal for the page (2026-11-20)
 
 The chapter as it is now is section 14, which took Cash Flow and Break-Even & Sustainability to the Workbook and left three Master Tiles; this section keeps the proposal and its sources as built that morning.

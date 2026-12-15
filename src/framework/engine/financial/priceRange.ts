@@ -68,3 +68,16 @@ export function priceRange(
     const low = Math.max(bandLow, least);
     return { floor: row.full, sustainable, salesNeeded, low, high: Math.max(bandHigh, low), hoursShort, aboveMarket: (sustainable ?? 0) > market.high + 0.005 };
 }
+
+/**
+ * NEVER UNDER ITS FULL COST (owner, 2026-12-14 07:21 UTC+2, the price range's floor; 2026-12-15 11:02 UTC+2: "price cannot be lower than its cost, it should change
+ * automatically"; Questions 20 s12.5): the price as typed, raised to the floor -- the full cost of one sale, less the delivery charge counted in it -- to the
+ * penny above, where it stands under it; null where it stands at or over it, or no floor is known.
+ */
+export function raisedPrice(typed: string, floor: number | null): string | null {
+    const price = Number.parseFloat(typed.replace(/,/g, ""));
+    if (floor === null || !(floor > 0) || !Number.isFinite(price) || price >= floor - 0.005) {
+        return null;
+    }
+    return (Math.ceil(floor * 100 - 1e-6) / 100).toFixed(2);
+}

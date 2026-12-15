@@ -226,6 +226,8 @@ type Example = { systems: Record<string, Parameters<typeof InterviewSession.from
     rises to 22 pieces and its Trade Collection to 6 orders a month from then (month by month volumes, the same ramp before); its Kickstarter target is
     £7,000 (fees £574), so the cash no longer falls short in July 2025. Every figure from 2027, and the funding sought, moved: written again.
     2026-12-15, the price proposal (P1 to P6) on top of the examples made fundable: the competitor lines and digests written again on the latest main.
+    2026-12-15, a price never under its full cost (Questions 20 s12.5): Lumen's Homeware Collection £225 (was £180) and Trade Collection £90 (was £68),
+    each over its full cost with the apprentice paid. Revenue, break even and the funding gap moved: written again.
 */
 const ENGAGEMENT = JSON.parse(engagementText) as Record<string, unknown>;
 

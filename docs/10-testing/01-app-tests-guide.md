@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,579 tests in 250 files.**
+**2,581 tests in 250 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
-| [Screens](#screens-every-test) | 1,078 | 111 |
-| [Business rules](#business-rules-every-test) | 1,018 | 83 |
+| [Screens](#screens-every-test) | 1,079 | 111 |
+| [Business rules](#business-rules-every-test) | 1,019 | 83 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -129,7 +129,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Screens: every test
 
-111 files, 1,078 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
+111 files, 1,079 tests. Each test draws a part of a screen (a card, an editor, a field, a tile, a rail, the Menu or the Notes) in a test browser, then presses, types and reads it as a person would.
 
 ### src/components/calendar/ (1 file, 8 tests)
 
@@ -279,7 +279,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - reads the figure it starts from, one step a line in words with no sign, then one result last, and one sentence under it
   - draws a shortfall in the risk ink
 
-### src/components/interview/editors/ (20 files, 252 tests)
+### src/components/interview/editors/ (20 files, 253 tests)
 
 #### ActionMarkers.test.tsx (1)
 
@@ -534,7 +534,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - shows skills saved as plain lines, untyped, with nothing lost
   - seeds a founder saved on the Legal Entity with roles and experience, and saves it as its own
 
-#### FundsBlock.test.tsx (14)
+#### FundsBlock.test.tsx (15)
 
 - **the funds before and after the opening** (3)
   - the Costs tile asks for the Opening Date while there is none
@@ -555,6 +555,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - names the three largest expenses besides the founders' pay, and each opens the card where it was recorded
   - says the cash to break even, the Total Funding Need, with the month the cash stops falling
   - says what to do when the money recorded does not cover the cash to break even (owner, 2026-12-14 07:59 UTC+2)
+- **a price never under its full cost (owner, 2026-12-15 11:02 UTC+2; Questions 20 s12.5)** (1)
+  - raises a price left under its full cost by a cost to that cost, by itself (Lumen's Homeware at £180 with its apprentice paid)
 
 #### LegalEntityEditor.test.tsx (33)
 
@@ -1939,7 +1941,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-83 files, 1,018 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+83 files, 1,019 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 471 tests)
 
@@ -3151,7 +3153,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 - **a field's kind** (1)
   - is an answer unless it is a status, a link, a display setting, a name or a choice with its own not-yet
 
-### src/framework/engine/financial/ (13 files, 183 tests)
+### src/framework/engine/financial/ (13 files, 184 tests)
 
 #### Amounts.test.ts (9)
 
@@ -3408,12 +3410,14 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - lists what each sale pays for, largest first, the percents last
   - leaves out assets bought and dated project payments, and multiplies a partner's part of an hour
 
-#### priceRange.test.ts (3)
+#### priceRange.test.ts (4)
 
 - **priceRange** (3)
   - never suggests under the full cost, and counts the sustainable price at the expected sales
   - takes the market's third for the position, and fully booked hours move it up
   - says when the sustainable price is above what the market pays
+- **a price never under its full cost (Questions 20 s12.5)** (1)
+  - a price under the floor is raised to it, to the penny above; at or over it, it stands
 
 #### survivalBudget.test.ts (7)
 
