@@ -1179,15 +1179,25 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
     @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 479px) {
 
+        /* (THE RAIL IN THE PAGE TITLE'S INK, in every reading mode (owner, 2026-12-15, the phone in Dark: "many things have broken", the bottom rail's
+           arrows and bullets unreadable): the capability's colour as the page title mixes it (--capability-title-weight over --capability-title-base), so
+           Foundation's navy, drawn as it is on a dark band, reads as the title does. Light keeps the colour itself (weight 100%). Layout check
+           "phone-rail-contrast".) */
+        .bullet-rails[style*="--capability-color"] {
+
+        --rail-capability-ink: color-mix(in srgb, var(--capability-color) var(--capability-title-weight, 100%), var(--capability-title-base, transparent));
+
+    }
+
         .bullet-rails[style*="--capability-color"] .bullet-rail {
 
-        --rail-dot: color-mix(in srgb, var(--capability-color) 38%, transparent);
-        --rail-dot-active: var(--capability-color);
-        --rail-bloom: color-mix(in srgb, var(--capability-color) 28%, transparent);
-        --rail-dot-hover: color-mix(in srgb, var(--capability-color) 75%, transparent);
-        --rail-hover-ring: color-mix(in srgb, var(--capability-color) 40%, transparent);
-        --rail-status: var(--capability-color);
-        --rail-status-hover: color-mix(in srgb, var(--capability-color) 65%, var(--text-strong));
+        --rail-dot: color-mix(in srgb, var(--rail-capability-ink) 38%, transparent);
+        --rail-dot-active: var(--rail-capability-ink);
+        --rail-bloom: color-mix(in srgb, var(--rail-capability-ink) 28%, transparent);
+        --rail-dot-hover: color-mix(in srgb, var(--rail-capability-ink) 75%, transparent);
+        --rail-hover-ring: color-mix(in srgb, var(--rail-capability-ink) 40%, transparent);
+        --rail-status: var(--rail-capability-ink);
+        --rail-status-hover: color-mix(in srgb, var(--rail-capability-ink) 65%, var(--text-strong));
 
     }
 
@@ -1195,7 +1205,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
         color: var(--bg-page);
 
-        filter: drop-shadow(1px 0 0 var(--capability-color)) drop-shadow(-1px 0 0 var(--capability-color)) drop-shadow(0 1px 0 var(--capability-color)) drop-shadow(0 -1px 0 var(--capability-color));
+        filter: drop-shadow(1px 0 0 var(--rail-capability-ink)) drop-shadow(-1px 0 0 var(--rail-capability-ink)) drop-shadow(0 1px 0 var(--rail-capability-ink)) drop-shadow(0 -1px 0 var(--rail-capability-ink));
 
     }
 
@@ -1204,7 +1214,7 @@ body:has(.section-tile-overlay, .floating-overlay) .bullet-rails {
 
         .bullet-rails[style*="--capability-color"] .page-arrow:not(.carousel-arrow):disabled {
 
-        --rail-arrow-faded: color-mix(in srgb, var(--capability-color) 38%, transparent);
+        --rail-arrow-faded: color-mix(in srgb, var(--rail-capability-ink) 38%, transparent);
 
         filter: drop-shadow(1px 0 0 var(--rail-arrow-faded)) drop-shadow(-1px 0 0 var(--rail-arrow-faded)) drop-shadow(0 1px 0 var(--rail-arrow-faded)) drop-shadow(0 -1px 0 var(--rail-arrow-faded));
 
