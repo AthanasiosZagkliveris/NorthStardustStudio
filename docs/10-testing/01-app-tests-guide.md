@@ -116,12 +116,12 @@ Every test is listed in its own words under [Every test, in detail](#every-test-
 
 Written by `npm run docs:tests` from the tests themselves (`vitest list`); do not edit it by hand. Each test is listed in its own words under the describe blocks it stands in; `npm run docs:tests:check` (in `npm run verify` and CI) fails when a test is added, renamed or removed without this list.
 
-**2,609 tests in 253 files.**
+**2,610 tests in 253 files.**
 
 | Group | Tests | Files |
 | --- | --- | --- |
 | [Screens](#screens-every-test) | 1,090 | 113 |
-| [Business rules](#business-rules-every-test) | 1,036 | 84 |
+| [Business rules](#business-rules-every-test) | 1,037 | 84 |
 | [Saved data and examples](#saved-data-and-examples-every-test) | 179 | 24 |
 | [Whole pages](#whole-pages-every-test) | 111 | 10 |
 | [Design system and docs](#design-system-and-docs-every-test) | 130 | 21 |
@@ -1961,7 +1961,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
 
 ## Business rules: every test
 
-84 files, 1,036 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
+84 files, 1,037 tests. Each test runs the app's logic without drawing anything: the questions and choices, the money, the legal and channel rules, the documents.
 
 ### src/framework/engine/ (42 files, 485 tests)
 
@@ -2840,7 +2840,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - makes a generated card serve the Offerings of its parent
   - adds, never removes: another connected card's Offerings are added, the user's own stay, and the parent's change does not take them off
 
-### src/framework/engine/channels/ (4 files, 39 tests)
+### src/framework/engine/channels/ (4 files, 40 tests)
 
 #### ChannelActions.test.ts (5)
 
@@ -2851,7 +2851,7 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - taking it out of a row keeps it in the others; out of the last, it is gone -- and undo brings it all back
   - the Lumen example shares its one repeated action between the studio and the markets
 
-#### ChannelResources.test.ts (18)
+#### ChannelResources.test.ts (19)
 
 - **a channel's resources** (12)
   - "+ Add resource" makes a blank Resource in Offering's Capability and links it, not in Infrastructure
@@ -2875,6 +2875,8 @@ Written by `npm run docs:tests` from the tests themselves (`vitest list`); do no
   - an answer gone takes its untouched card away; an edited one stays
 - **one card a payment service for the Organisation (owner, 2026-11-15 16:43)** (1)
   - a second Segment naming the same service has that card linked to its payment channel; an answer gone takes only its link
+- **a customer source's channels' running cost a month** (1)
+  - Lumen's Homeware Visitors: each card once, a month, one-time and per-sale costs left out
 
 #### ChannelResourceTable.test.ts (11)
 

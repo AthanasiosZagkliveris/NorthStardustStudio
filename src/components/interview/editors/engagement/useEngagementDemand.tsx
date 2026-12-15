@@ -32,12 +32,14 @@ import type { useEngagementRelationships } from "./useEngagementRelationships.ts
 import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
+import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
 
 type Earlier = ReturnType<typeof useEngagementState> & ReturnType<typeof useEngagementChannelBoxes> & ReturnType<typeof useEngagementRelationships>;
 
 export function useEngagementDemand(earlier: Earlier) {
 
-    const { capabilityValue, channelTileId, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
+    const { cards, currency, capabilityValue, channelTileId, disabled, engagement, folds, identity, onChange, openFoundationAt, openingDate, segmentOf, segments } = earlier;
     // (The folds of the floating card's sections: open until folded.)
     const sectionFold = useSectionFolds();
 
@@ -226,10 +228,11 @@ export function useEngagementDemand(earlier: Earlier) {
             );
             // (On the source's own card, the result as a row: its words alone as the value, its formula's "i" beside its label like every row's; owner, 2026-12-06,
             // the "i" stood after the value.)
+            // (Its label says "a Month" (C8, one term): the value is the figure alone.)
             const resultValue = type && (
                 <span className="business-demand-figure">
                     <span className={"business-demand-pill" + (counted ? "" : " business-demand-pill-pending")}>
-                        {counted ? "About " + part!.expected + perMonth : "Not counted yet"}
+                        {counted ? "About " + part!.expected : "Not counted yet"}
                     </span>
                 </span>
             );
@@ -382,10 +385,18 @@ export function useEngagementDemand(earlier: Earlier) {
             const closeText = close
                 ? "Sales arrive about " + (close.low === close.high ? close.low + (close.low === 1 ? " month" : " months") : close.low + " to " + close.high + " months") + " after first contact, as your buyers decide (Who decides to buy?)."
                 : "";
-            const noteLine = (note || closeText) && (
+            // (WHAT A CUSTOMER COSTS TO WIN (Questions 18, section 3, C9): its channels' running costs a month over the customers it brings a month.)
+            const channelCost = counted && part!.expected! > 0 ? channelsMonthlyCost(engagement, segment.id, demandChannelIds({ ...demand, sources: [source] }), cards, currency) : null;
+            const money = (amount: number) => moneyText(String(Math.round(amount * 100) / 100), currency);
+            // (Two lines, one figure each: Design 2 s16, "Reading for everyone".)
+            const costText = channelCost !== null && channelCost > 0 ? "Its channels cost about " + money(channelCost) + " a month." : "";
+            const perCustomerText = costText ? "About " + money(channelCost! / part!.expected!) + " to win each customer." : "";
+            const noteLine = (note || closeText || costText) && (
                 <>
                     {note && <SourceNote>{note}</SourceNote>}
                     {closeText && <SourceNote className="business-demand-close">{closeText}</SourceNote>}
+                    {costText && <SourceNote>{costText}</SourceNote>}
+                    {perCustomerText && <SourceNote>{perCustomerText}</SourceNote>}
                 </>
             );
             const basis = type && !excluded && (
@@ -432,7 +443,7 @@ export function useEngagementDemand(earlier: Earlier) {
                                     // Visitors card's "About 10 a month" under its title: "Text hierarchy". Only a CALCULATED source shows it: an entered figure is
                                     // its own result, so "Sales / Month 0" and "Expected Sales: About 0 a month" said one figure twice (Design 2 s16, "Reading for
                                     // everyone", item 2; owner, 2026-12-14).)
-                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && calculated && <CardBody key="result" parts={[{ side: true, field: "Expected Sales", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
+                                    (estimatedPicker || figures || figure) && <div key="figures" className="business-demand-side">{estimatedPicker}{figures}{resultValue && calculated && <CardBody key="result" parts={[{ side: true, field: demand.recurring ? "New Clients a Month" : "Sales a Month", by: "business", control: resultValue, info: resultHelp }]} />}</div>,
                                     noteLine,
                                     basis
                                 ]
