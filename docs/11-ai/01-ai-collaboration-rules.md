@@ -18,6 +18,16 @@ Standing rules for any AI assistant working on this project. They come from expl
 - **Do not change the layout, style or structure of the app** when the task is content or logic; reuse the existing components and styles (`02-review.md`, section 13, section 1). A look is fixed in a shared token or component, not in one page.
 - **Do not edit a generated document by hand** (`../README.md` says which are generated and by which command).
 
+## Proposals: the Five-Step Proposal
+
+Every new behaviour, rule, field or figure is proposed through the **Five-Step Proposal** before anything is built (owner, 2026-12-15 12:02 UTC+2: "Do online research, check what similar apps do, create 5 different scenarios, check the app how it works. This is the process that I have followed, and it should be a common procedure to structure an efficient proposal"; named 2026-12-15 12:37 UTC+2). A reported layout fault is fixed, not proposed; a question from the owner is answered, and is not a go to build.
+
+1. **Research.** Official and established sources first (government, regulators, standards bodies, universities, professional bodies), each opened and cited with its link and date. A figure with no source is not used.
+2. **Similar apps.** What the apps that solve the same problem do (for a business plan: LivePlan, Upmetrics, Brixx, PlanGuru, IdeaBuddy; for time and capacity: Float, Harvest, Runn), from their own help pages, with links. Say where none does it.
+3. **Five scenarios.** Five realistic organisations that differ in kind, country (the six the app serves: GB, IE, US, CA, AU, NZ), legal form, Offering and people. The two examples may be two of them. Each scenario is worked with figures, not described.
+4. **The app as it is.** For each scenario, what the app covers and what it misses today, read from the cards, the questions and the code, with the place named. A finding is checked in the app before it is written.
+5. **The proposal.** Numbered changes, each with what it covers (which scenarios), whether it adds, changes or removes a question, its hours, and a recommendation. Written as a Claude Doc; nothing is built until the owner's word, and the doc is changed when he answers.
+
 ## When genuinely unsure
 
 - **Ask, do not guess, where the decision is expensive to reverse or ambiguous by nature**: a structural choice with more than one reasonable reading, a priority between two pending pieces of work. Offer a few concrete options, not an open question.
