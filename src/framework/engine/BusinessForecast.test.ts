@@ -95,7 +95,7 @@ describe("the forecast's accounting conventions", () => {
         expect(forecast.profitKept).toBeNull();
         // Their salaries are a cost, analysed by nature.
         // (The plan starts in Feb 2025 with the trade mark and ICO fees; the salaries begin when the studio opens, in Apr 2025.)
-        const salaries = forecast.profitAndLoss.rows.find(entry => entry.label === "Salaries")!.values;
+        const salaries = forecast.profitAndLoss.rows.find(entry => entry.label === "Staff and subcontractors")!.values;
         const opens = forecast.months.indexOf("Apr 2025");
         salaries.slice(0, opens).forEach(amount => expect(amount).toBeCloseTo(0, 6));
         expect(salaries[opens]).toBeCloseTo(6102, 6);
