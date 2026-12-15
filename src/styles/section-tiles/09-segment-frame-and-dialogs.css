@@ -622,6 +622,19 @@
 
 }
 
+/* (And its buttons' colour family with it (Design 5 s5 and s6; walk row card-hue): a floated card that is no Business card's frame -- a Revenue Stream's, whose
+   "+ Add Price Option" stood in the app's blue -- draws its add buttons in its tile's hue, as the Business cards' frames do (global.css, "THE COLOUR FAMILY A
+   BUTTON IS DRAWN IN"). A completed card's own family, set on the card inside, still wins.) */
+.floating-card-host .floating-card-body > * {
+
+    --accent-ink: hsl(var(--floating-hue) var(--theme-text-ink));
+    --accent-line: hsl(var(--floating-hue) var(--theme-line-ink));
+    --accent-ground: color-mix(in srgb, hsl(var(--floating-hue) var(--theme-bg-inner)) var(--theme-ground-weight), var(--theme-ground-paper));
+    --accent-ground-hover: color-mix(in srgb, hsl(var(--floating-hue) var(--theme-bg-hover)) var(--theme-ground-weight), var(--theme-ground-paper));
+    --accent-hover-ink: hsl(var(--floating-hue) var(--theme-text-ink));
+
+}
+
 /* A tick whose cell is generated beside its label (the Rate override; a founder's, a staff member's or a space's Allowance, Commission, Bonus and charges): the label at
    the content's left edge, its cell right after it, its unit after the cell, on one line (layout rules section 8, "A field on one row, its cell at its step"; owner,
    2026-11-19 13:34 UTC+2). Every page-3 card, a founder's too. */
