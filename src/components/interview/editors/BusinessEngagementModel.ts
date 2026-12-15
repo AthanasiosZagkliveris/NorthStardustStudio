@@ -173,6 +173,8 @@ export const DEMAND_BUYING_HELP: InfoPoint[] = [
 /* How one source's sales are estimated. */
 export const DEMAND_BY_FIGURE = "Enter a figure";
 export const DEMAND_BY_CALCULATION = "Calculate";
+/** A Visitors source worked out by place: a line for each place people buy at (Questions 18, section 3, C1/R8). */
+export const DEMAND_BY_PLACE = "By place";
 
 /** A Customer Source's channel: what it is for (owner, 2026-11-12: "Fill it from the sources"). */
 export const DEMAND_SOURCE_CHANNEL_HELP: InfoPoint[] = [
@@ -182,7 +184,8 @@ export const DEMAND_SOURCE_CHANNEL_HELP: InfoPoint[] = [
 
 export const DEMAND_CALCULATION_HELP: InfoPoint[] = [
     { title: DEMAND_BY_FIGURE, text: "The sales (for an Offering bought every month, the new clients) you expect from this source in a normal month, with its basis." },
-    { title: DEMAND_BY_CALCULATION, text: "Worked out from a few inputs, such as the prospects reached and the share who buy." }
+    { title: DEMAND_BY_CALCULATION, text: "Worked out from a few inputs, such as the prospects reached and the share who buy." },
+    { title: DEMAND_BY_PLACE, text: "Visitors only: a line for each place people buy at, its visitors a month and the share who buy. A place's visitors are typed once and shared by every Offering sold there." }
 ];
 
 export const DEMAND_ASSUMPTIONS_PLACEHOLDER =

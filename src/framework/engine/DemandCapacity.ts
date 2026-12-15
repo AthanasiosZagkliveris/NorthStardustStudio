@@ -265,7 +265,15 @@ export interface DemandSource {
      */
     group?: string;
     channelIds?: string[];
+    /**
+     * A VISITORS SOURCE BY PLACE (Questions 18, section 3, C1/R8, approved 2026-12-15): a line for each place people buy at, its figures in `inputs` keyed
+     * "<figure>:<channel id>" -- Visitors / Month and Buy (%), or for a stockist (R6) Stockists, Orders / Month and Units / Order.
+     */
+    byPlace?: boolean;
 }
+
+/** A place's figure in a Visitors source by place: its key in `inputs`. */
+export const placeKey = (figure: string, channelId: string) => figure + ":" + channelId;
 
 export interface DemandValue {
     sources: DemandSource[];
@@ -329,7 +337,8 @@ function asDemandSource(value: unknown, position: number): DemandSource {
         ...(asText(source.name) ? { name: asText(source.name) } : {}),
         ...(source.fromAnswers === true ? { fromAnswers: true } : {}),
         ...(asText(source.group) ? { group: asText(source.group) } : {}),
-        ...(Array.isArray(source.channelIds) && source.channelIds.length > 0 ? { channelIds: [...new Set(source.channelIds.map(asText).filter(Boolean))] } : {})
+        ...(Array.isArray(source.channelIds) && source.channelIds.length > 0 ? { channelIds: [...new Set(source.channelIds.map(asText).filter(Boolean))] } : {}),
+        ...(source.byPlace === true ? { byPlace: true } : {})
     };
 }
 
@@ -535,6 +544,23 @@ function sourceResult(source: DemandSource, recurring: boolean, base: number | n
             return done(expected, c + " a month at full capacity, " + round(f! * 100) + "% filled: about " + expected + per);
         }
         case "marketplace": {
+            if (source.byPlace) {
+                // (A line for each place: visitors x Buy (%), or stockists x orders x units; a place whose figures are not all typed is left out.)
+                const places = [...new Set(Object.keys(source.inputs).filter(key => key.includes(":")).map(key => key.slice(key.indexOf(":") + 1)))];
+                const lines = places.flatMap(place => {
+                    const read = (figure: string) => readNumber(source.inputs[placeKey(figure, place)]);
+                    const [stockists, orders] = [read("stockists"), read("orders")];
+                    if (stockists !== null && orders !== null) {
+                        const units = read("units") ?? 1;
+                        return [{ sales: stockists * orders * Math.max(1, units), words: stockists + " stockists ordering " + orders + " a month, " + Math.max(1, units) + " each" }];
+                    }
+                    const [visitors, buy] = [read("visitors"), read("buy")];
+                    return visitors !== null && buy !== null ? [{ sales: visitors * Math.min(100, buy) / 100, words: visitors + " visitors, " + round(Math.min(100, buy)) + "% buy" }] : [];
+                });
+                if (lines.length === 0) return done(null, "");
+                const expected = round(lines.reduce((sum, line) => sum + line.sales, 0));
+                return done(expected, lines.map(line => line.words).join("; ") + ": about " + expected + per);
+            }
             const [v, b] = [n("visitors"), pct("buy")];
             if (!all(v, b)) return done(null, "");
             const expected = round(v! * b!);

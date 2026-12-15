@@ -19,7 +19,7 @@ import { NUMBER_LIMITS, NumberLimit, limitedNumberText, numberStep } from "../..
 import OptionPicker from "../../fields/OptionPicker.tsx";
 import StrategyTextArea from "../../fields/StrategyTextArea.tsx";
 import FoldArrow from "../../fields/FoldArrow.tsx";
-import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices } from "../BusinessEngagementModel.ts";
+import { DEMAND_COUNT_LIMITS, SECTIONS, DEMAND_BUY_ONCE, DEMAND_BUY_MONTHLY, DEMAND_BUYING_HELP, DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, DEMAND_BY_PLACE, DEMAND_CALCULATION_HELP, DEMAND_SOURCE_CHANNEL_HELP, DEMAND_ASSUMPTIONS_PLACEHOLDER, DEMAND_SOURCE_FORMULA_HELP, DEMAND_ACTIVE_CLIENTS_HELP, DEMAND_MONTHS_TO_NORMAL_HELP, capitalized, channelChoices } from "../BusinessEngagementModel.ts";
 import { offeringStartsById } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
 import { demandSourceKey, demandSourceOf, demandSuggestions, funnelIsTrial, monthsToClose } from "../../../../framework/engine/JourneySuggestions.ts";
 import FoldList, { FoldListLine } from "../../fields/FoldList.tsx";
@@ -29,9 +29,10 @@ import { EngagementCard, EngagementSection, useSectionFolds } from "./Engagement
 import type { useEngagementState } from "./useEngagementState.tsx";
 import type { useEngagementChannelBoxes } from "./useEngagementChannelBoxes.tsx";
 import type { useEngagementRelationships } from "./useEngagementRelationships.tsx";
-import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES } from "../../../../framework/engine/DemandCapacity.ts";
+import { demandFieldShown, marketShareLine, NOT_READY_NOTES, REPEAT_FREQUENCIES, placeKey } from "../../../../framework/engine/DemandCapacity.ts";
 import MonthYearPicker from "../../fields/MonthYearPicker.tsx";
 import { effectiveSegmentAnswers } from "../../../../framework/engine/answers/EffectiveAnswers.ts";
+import { segmentIsBusiness } from "../../../../framework/engine/SegmentContext.ts";
 import { channelsMonthlyCost } from "../../../../framework/engine/channels/ChannelResources.ts";
 import { moneyText } from "../../../../framework/engine/export/ExportRenderers.ts";
 
@@ -290,6 +291,17 @@ export function useEngagementDemand(earlier: Earlier) {
                     />
                 </> }]} />
             );
+            // (THE PLACES PEOPLE BUY AT among its channels -- an online store, a shop, a stall, a marketplace, a stockist --, a line each when worked out by place
+            // (Questions 18, section 3, C1/R8); a stockist serving a business Segment counts stockists, orders and units (R6).)
+            const places = type?.id === "marketplace"
+                ? (source.group ? source.channelIds ?? [] : [source.channelId]).map(id => channelOf(id))
+                    .filter((channel): channel is NonNullable<typeof channel> => !!channel && channel.stages.includes("purchase") && demandSourceOf(channel.category, channel.name) === "marketplace")
+                : [];
+            const stockist = (channel: { category: string }) => channel.category === "Retail & Wholesale" && segmentIsBusiness(segment);
+            const placesTyped = (): Record<string, string> => Object.fromEntries(Object.values(engagement.demand).flatMap(entry => entry?.sources ?? [])
+                .filter(other => other.type === "marketplace" && other.byPlace === true)
+                .flatMap(other => Object.entries(other.inputs))
+                .filter(([key, text]) => text.trim() !== "" && places.some(place => key === placeKey("visitors", place.id) || key === placeKey("stockists", place.id))));
             const estimatedPicker = type && type.fields.length > 0 && !type.alwaysCalculated && (
                 <CardBody key="estimated" parts={[{ field: "Estimated", info: DEMAND_CALCULATION_HELP, side: own, by: "business", control: <>
                     <OptionPicker
@@ -299,11 +311,14 @@ export function useEngagementDemand(earlier: Earlier) {
                            equal size"; Design 2 s4, "Cells paired in one step"); it was as wide as its longest option (owner, 2026-12-09, "Cells too large"). */
                         cellStep="date"
                         stepShared="estimated"
-                        options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION]}
+                        options={[DEMAND_BY_FIGURE, DEMAND_BY_CALCULATION, ...(places.length > 0 ? [DEMAND_BY_PLACE] : [])]}
                         disabled={disabled}
-                        value={source.calculate ? DEMAND_BY_CALCULATION : DEMAND_BY_FIGURE}
+                        value={source.calculate ? (source.byPlace && places.length > 0 ? DEMAND_BY_PLACE : DEMAND_BY_CALCULATION) : DEMAND_BY_FIGURE}
                         onChange={(next) => changeSource(source.id, {
-                            calculate: next === DEMAND_BY_CALCULATION
+                            calculate: next !== DEMAND_BY_FIGURE,
+                            byPlace: next === DEMAND_BY_PLACE,
+                            // (A place's visitors or stockists already typed for another Offering come with it: typed once for the Segment.)
+                            ...(next === DEMAND_BY_PLACE ? { inputs: { ...placesTyped(), ...source.inputs } } : {})
                         })}
                     />
                 </> }]} />
@@ -349,8 +364,43 @@ export function useEngagementDemand(earlier: Earlier) {
             const withCeiling = (field: { key: string }, typical: { help: string | readonly string[]; placeholder: string }) => field.key === "capacity" && ceiling !== null
                 ? { help: [...(typeof typical.help === "string" ? [typical.help] : typical.help), "Capacity & Delivery: the founders' delivery hours allow about " + ceiling + " a month of this Offering alone."], placeholder: "e.g. " + ceiling }
                 : typical;
+            // (A place's visitors are typed once for the Segment: written to every Offering's Visitors source by place that lists the place.)
+            const changePlace = (figure: string, channelId: string, next: string) => {
+                const key = placeKey(figure, channelId);
+                const shared = figure === "visitors" || figure === "stockists";
+                const written = (entry: DemandValue): DemandValue => ({
+                    ...entry,
+                    sources: entry.sources.map(other => other.id === source.id || (shared && other.type === "marketplace" && other.byPlace === true && (other.channelIds ?? [other.channelId]).includes(channelId))
+                        ? { ...other, inputs: { ...other.inputs, [key]: next } }
+                        : other)
+                });
+                const all = { ...engagement.demand, [offeringId]: demand };
+                onChange({ ...engagement, demand: Object.fromEntries(Object.entries(all).map(([id, entry]) => [id, entry && (shared || id === offeringId) ? written(entry) : entry])) });
+            };
+            const placeFigures = (channel: NonNullable<ReturnType<typeof channelOf>>) => (stockist(channel)
+                ? [["stockists", "Stockists", "The shops or trade accounts that stock it.", NUMBER_LIMITS.perItem], ["orders", "Orders / Month", "The orders each stockist places in a month.", NUMBER_LIMITS.perItem], ["units", "Units / Order", "The units in each order.", NUMBER_LIMITS.perItem]] as const
+                : [["visitors", "Visitors / Month", "People who visit this place in a month, typed once for every Offering sold there.", NUMBER_LIMITS.perMonth], ["buy", "Buy (%)", "The share of this place's visitors who buy this Offering.", NUMBER_LIMITS.percent]] as const
+            ).map(([figure, label, help, limits]) => numberField(
+                label,
+                help,
+                label + ", " + (channel.name.trim() || channel.category) + ", " + what,
+                "",
+                source.inputs[placeKey(figure, channel.id)] ?? "",
+                (next) => changePlace(figure, channel.id, next),
+                limits,
+                own,
+                true
+            ));
+            const byPlace = calculated && source.byPlace === true && places.length > 0;
             const figures = type && !excluded && (
-                calculated
+                byPlace
+                    ? places.map(channel => (
+                        <div key={channel.id} className="business-demand-place">
+                            <SourceNote>{channel.name.trim() || channel.category}</SourceNote>
+                            {placeFigures(channel)}
+                        </div>
+                    ))
+                    : calculated
                     ? type.fields.map(shown).map(field => ({ field, typical: withCeiling(field, demandFieldShown(type.id, field, sourceChannels)) })).map(({ field, typical }) => field.kind === "offering" || field.kind === "frequency" ? choiceField(field) : numberField(
                         field.label,
                         typical.help,

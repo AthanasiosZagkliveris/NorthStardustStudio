@@ -426,3 +426,14 @@ describe("demandResult: Repeat customers by how often they come back", () => {
         expect(demandResult(repeat({ again: "30", times: "2" })).expected).toBe(160);
     });
 });
+
+/* Questions 18, section 3, C1/R8 and R6 (approved 2026-12-15): a Visitors source by place. */
+describe("demandResult: Visitors by place", () => {
+    it("adds a line for each place: visitors x Buy (%), or stockists x orders x units", () => {
+        const byPlace = { ...createDemandSource("marketplace"), calculate: true, byPlace: true, inputs: { "visitors:store": "525", "buy:store": "1.1", "visitors:stall": "100", "buy:stall": "4", "stockists:shops": "6", "orders:shops": "1", "units:shops": "4" } };
+        expect(demandResult({ ...createDemand(), sources: [byPlace] }).expected).toBe(Math.round((5.775 + 4 + 24) * 100) / 100);
+        // (A place not fully typed is left out; the blended figures are not read by place.)
+        expect(demandResult({ ...createDemand(), sources: [{ ...byPlace, inputs: { "visitors:store": "525", visitors: "900", buy: "50" } }] }).expected).toBeNull();
+        expect(asDemandValue({ sources: [byPlace] }).sources[0].byPlace).toBe(true);
+    });
+});
