@@ -2966,6 +2966,9 @@ export function measureTextSizes() {
             // (A dialog's title in a band's box (a Mission & Vision part on a tablet or laptop, in capitals as every dialog title since 2026-12-09) is a dialog
             // title, not a band: acts.mjs's rule. On a phone such a part is a section band, in mixed case.)
             if (purpose === "item" && node.closest('[data-part~="dialog-title"]') && (!phone || getComputedStyle(node).textTransform !== "uppercase")) continue;
+            // (A dialog's tile titles on a phone take the small step (owner, 2026-12-15: "I prefer the smaller text, use that one on mobiles, for the in dialogue
+            // card tiles"): row dialog-tile-titles-item-size checks them.)
+            if (purpose === "item" && phone && node.matches(".section-tile-title") && node.closest(".section-tile-dialog")) continue;
             if (node.matches(":is(.section-band, .section-band-stacked) *") && ![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())) continue;
             const size = parseFloat(getComputedStyle(node).fontSize);
             // (A chapter heading too long for its frame steps down 2px at a time to 18px, on one line (fitHeading; Design 2 s4, "Text sizes by screen group", Rules).)
