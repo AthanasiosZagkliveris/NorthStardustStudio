@@ -1,6 +1,6 @@
 # The interface (Interface 1 to 11)
 
-Status: **index**, written 2026-12-15. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
+Status: **index**, written 2026-12-16. Written by `npm run docs:index` from `tools/scripts/docs/write-index.mjs`; do not edit by hand.
 
 The smaller things every screen shares, down to the smallest text: the text holders (1), the free texts (2), the Frequency options (3), the reactions (4), the text links (5), the pop-ups (6), the tooltips (7), the help texts (8), the guide to what an "i" says (9), the symbols of the Capabilities and the Systems (10) and the first visit (11). The shared components and the colours are in the design system (Design 4 and 5).
 

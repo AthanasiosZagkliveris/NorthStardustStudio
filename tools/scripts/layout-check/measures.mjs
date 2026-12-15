@@ -4758,6 +4758,32 @@ export function measureSurvivalGaps() {
 }
 
 /**
+ * A JOURNEY STAGE'S TABLE NO WIDER THAN ITS WORDS (owner, 2026-12-15, "Check the columns' width in the Journey table, and adjust it so could shorten the
+ * tables"): in a stage's table (data-record), every Channel, Subchannel and Offerings cell is as wide as its longest word, so the Actions take the rest.
+ */
+export function measureJourneyTableColumns() {
+    const RULE = "a journey stage's table: its name columns as wide as their longest word, the Actions the rest";
+    const found = [];
+    for (const table of document.querySelectorAll("table.capability-overview-table[data-record]")) {
+        if (!table.getClientRects().length || getComputedStyle(table).display !== "table") {
+            continue;
+        }
+        for (const part of table.querySelectorAll("tbody :is(th, td)[data-col]:not([data-col=\"actions\"]) > :not(.stage-record-expenses)")) {
+            const width = part.getBoundingClientRect().width;
+            const copy = part.cloneNode(true);
+            copy.style.cssText = "position:absolute;visibility:hidden;width:min-content;max-width:none";
+            part.parentElement.appendChild(copy);
+            const least = copy.getBoundingClientRect().width;
+            copy.remove();
+            if (width > least + 1) {
+                found.push({ rule: RULE, detail: (part.textContent ?? "").trim().slice(0, 40) + ": " + Math.round(width) + "px, its longest word " + Math.round(least) + "px" });
+            }
+        }
+    }
+    return found;
+}
+
+/**
  * A FOUNDER'S FIGURES BESIDE THEIR LABELS (round 9, short fields label-left and cell-right; owner, 2026-12-09: "The capital cell could fit next to its
  * label"): where a founder's Ownership % and Capital stand under the name, each cell is on its own label's line, and no cell covers another.
  */
