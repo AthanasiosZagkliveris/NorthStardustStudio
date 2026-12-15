@@ -478,6 +478,13 @@ describe("a revenue stream's card, 2026-11-20", () => {
         expect(shown.textContent).toMatch(/40.*to.*90/);
     });
 
+    it("says the competitors' prices once: with a price, as the Economics' Market line, not under the price", () => {
+        const shown = card({ price: "60", frequency: "per-sale", unit: "Product" });
+        expect(shown.textContent).not.toContain("competitors charge about");
+        expect(shown.textContent).toMatch(/Market \D*40 to \D*90/);
+        expect(shown.textContent).not.toMatch(/Expects \d/);
+    });
+
     it("folds Volume from Each Month, open while it holds no month, with its count", () => {
         const empty = card({ development: "detailed", detailed: [] });
         expect(empty.querySelector(".financial-schedule")).not.toBeNull();
